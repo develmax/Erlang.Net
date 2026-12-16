@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=ex_webview,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{stop,ignore,state}=M:code_change(vsn,extra,state),ok=M:terminate(normal,state),io:format("ok~n"),halt().

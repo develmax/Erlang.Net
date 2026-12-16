@@ -1,5 +1,7 @@
 # Next steps
 
+Extend caller facts to fixed-width binary extractions and masked arithmetic. [Validation](validation/part-2464-offset-argument/README.md).
+
 Extend caller facts to bounded arithmetic and delayed field tests. [Validation](validation/part-2463-outgoing-values/README.md).
 
 Group the remaining functions by the first divergent decision and caller facts. [Validation](validation/part-2462-branch-products/README.md).

@@ -20734,6 +20734,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOffsetArgument = "Retain both integer bounds for closed calls without narrowing an exported or escaped operand.";
+
+    private static void VerifyOffsetArgument()
+    {
+        const string source = """
+            -module(offset_argument).
+            -export([run/1, unknown/2, escape/0]).
+            run(X) -> {add(X,4),add(X,7),sub(X,5),sub(X,9)}.
+            add(X,V) -> return(X,V,V+3).
+            sub(X,V) -> return(X,V,V-2).
+            unknown(X,V) -> return(X,V,V-2).
+            escape() -> fun indirect/2.
+            indirect(X,V) -> return(X,V,V-2).
+            return(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "offset_argument.erl"));
+        var body = Body("add");
+        if (!Bounded(body, 4, 7) || !Bounded(Body("sub"), 5, 9)
+            || HasType(Body("indirect")) || HasType(Body("unknown")))
+        {
+            throw new InvalidOperationException(WrongOffsetArgument);
+        }
+
+        object Input(object[] instructions) =>
+            Items(instructions.Single(op => Opcode(op) == GcBifTwo), "Operands").ElementAt(3);
+
+        bool HasType(object[] instructions) => Input(instructions).GetType().GetProperty("TypeIndex")!.GetValue(Input(instructions)) is int;
+
+        bool Bounded(object[] instructions, long lower, long upper)
+        {
+            var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+            var types = Items(table, "Entries").ToArray();
+
+            return Property(Input(instructions), "TypeIndex") is int index
+                && (long)Property(types[index], "Minimum") == lower
+                && (long)Property(types[index], "Maximum") == upper;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongOffsetArgument);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28434,6 +28483,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMappedSequences();
         VerifyBranchProducts();
         VerifyOutgoingValues();
+        VerifyOffsetArgument();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

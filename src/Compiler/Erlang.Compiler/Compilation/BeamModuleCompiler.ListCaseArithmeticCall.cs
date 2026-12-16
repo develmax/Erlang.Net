@@ -186,7 +186,24 @@ internal sealed partial class BeamModuleCompiler
                     && (NaturalArgumentLowerBound(function, operand.Register)
                         ?? ReadForwardedNaturalLowerBound(function, operand.Register)) is long lower)
                 {
-                    owner.EmitTypedRegister(operand.Register, IntegerTypeBits, lower: lower);
+                    // Positive/natural facts are a widening. A closed set of
+                    // literal inputs can still supply both endpoints, even
+                    // through a back edge that forwards the input unchanged.
+                    if (CanUseEntryTypeFacts() && !owner.IsDeclaredNative((function.Name, function.Arity))
+                        && ReadPrivateIntegerBounds(function, operand.Register) is { } bounds
+                        && bounds.Lower >= lower)
+                    {
+                        owner.EmitTypedRegister(
+                            operand.Register,
+                            IntegerTypeBits,
+                            bounds.Lower,
+                            bounds.Upper
+                        );
+                    }
+                    else
+                    {
+                        owner.EmitTypedRegister(operand.Register, IntegerTypeBits, lower: lower);
+                    }
                 }
                 else
                 {

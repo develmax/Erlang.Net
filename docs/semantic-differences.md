@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2464. create_flex_panel/2 now matches in the normalized comparison. [Validation](validation/part-2464-offset-argument/README.md).
+
 Part 2463. aes_decrypt/3, aes_encrypt/4, parse_config/1, clauses/2 now match in the normalized comparison. [Validation](validation/part-2463-outgoing-values/README.md).
 
 Part 2462. to_xml/3 now matches in the normalized comparison. [Validation](validation/part-2462-branch-products/README.md).
