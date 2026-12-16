@@ -1,5 +1,7 @@
 # Next steps
 
+Check setup, publication and the live state across the final dispatch. [Validation](validation/part-2437-watched-exit/README.md).
+
 Retain correlation fields through nested receives and discard caught callback values. [Validation](validation/part-2436-callback-replies/README.md).
 
 Project the saved callback result after its success notification. [Validation](validation/part-2435-wrapped-options/README.md).

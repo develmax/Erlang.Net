@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=watched_exit,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),C=spawn(fun()->ok end),Mon=monitor(process,C),receive {'DOWN',Mon,process,C,_}->ok end,
+S!noise,S!{S,get,ref},S!{gone,C,reason},
+{'EXIT',reason}=(catch M:run(S,C,M,one)),
+receive {answer,ref,C,M}->ok after 0->error(no_reply) end,
+receive {ready,one}->ok after 0->error(first) end,
+S!{S,done},S!unrelated,S!{gone,C,shutdown},
+{'EXIT',normal}=(catch M:run(S,C,M,two)),
+receive unrelated->ok after 0->error(mailbox) end,receive {ready,two}->ok after 0->error(second) end,
+S!{gone,S,closed},S!{gone,C,closed},
+{'EXIT',closed}=(catch M:run(S,C,M,three)),
+receive {ready,three}->ok after 0->error(third) end,
+io:format("ok~n"),halt().

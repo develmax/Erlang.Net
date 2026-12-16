@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2437. loop_it/4 now matches in the normalized comparison. [Validation](validation/part-2437-watched-exit/README.md).
+
 Part 2436. start_it_old/4 now matches in the normalized comparison. [Validation](validation/part-2436-callback-replies/README.md).
 
 Part 2435. start_it/4 now matches in the normalized comparison. [Validation](validation/part-2435-wrapped-options/README.md).

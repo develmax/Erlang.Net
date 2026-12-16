@@ -1,0 +1,86 @@
+[
+  {
+    "Manifest": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralCatch.cs",
+    "Sha256": "06F7E42D98219B636E35490088196EF0461BCF7F18A5D219E9EC12F75C3702CF",
+    "Bytes": 371507
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralCatch.cs",
+    "Sha256": "06F7E42D98219B636E35490088196EF0461BCF7F18A5D219E9EC12F75C3702CF",
+    "Bytes": 371507
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Sha256": "87F4EC57FA8A8A4D191AB2985CA886D2F6BADB08AB721DB4D8813A2D85C20F6B",
+    "Bytes": 1480560
+  },
+  {
+    "Manifest": ".github/workflows/nif-upgrade-integrated.yml",
+    "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Sha256": "98698E94F028362D2544D356BC71C4F5FDCD22F7FA5D5E6A10E88083541BA5B4",
+    "Bytes": 39736
+  },
+  {
+    "Manifest": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+    "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Sha256": "98698E94F028362D2544D356BC71C4F5FDCD22F7FA5D5E6A10E88083541BA5B4",
+    "Bytes": 39736
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralCatch.cs",
+    "Sha256": "06F7E42D98219B636E35490088196EF0461BCF7F18A5D219E9EC12F75C3702CF",
+    "Bytes": 371507
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+    "Sha256": "9AAF5135ABB2830860D962B33682CFEE75CAB64223420454E81235DA68B463E1",
+    "Bytes": 257613
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Sha256": "98698E94F028362D2544D356BC71C4F5FDCD22F7FA5D5E6A10E88083541BA5B4",
+    "Bytes": 39736
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Sha256": "87F4EC57FA8A8A4D191AB2985CA886D2F6BADB08AB721DB4D8813A2D85C20F6B",
+    "Bytes": 1480560
+  },
+  {
+    "Manifest": ".github/workflows/nif-pending-native.yml",
+    "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Sha256": "B68EAC6214C55D7F3EAAB3E5942D70D91C654ECE1DE96C0FE15975F7B6653270",
+    "Bytes": 1793647
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralCatch.cs",
+    "Sha256": "06F7E42D98219B636E35490088196EF0461BCF7F18A5D219E9EC12F75C3702CF",
+    "Bytes": 371507
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Sha256": "B68EAC6214C55D7F3EAAB3E5942D70D91C654ECE1DE96C0FE15975F7B6653270",
+    "Bytes": 1793647
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": ".github/workflows/nif-pending-native.yml",
+    "Sha256": "732E144AD236C0DC172E27319BFD646FEDA6136A969CD4C0237A85FA5DD42462",
+    "Bytes": 6273
+  },
+  {
+    "Manifest": ".github/workflows/nif-reallocation-native.yml",
+    "Path": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Sha256": "49D6F79D908D1838A15C4DA306460D5A96AC1FE6E5B175696AF14F9744C447AC",
+    "Bytes": 1368616
+  }
+]

@@ -19392,6 +19392,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongWatchedExit = "Reserve only the delayed reason across a selective wait and share the discarded callback exit.";
+
+    private static void VerifyWatchedExit()
+    {
+        const string source = """
+            -module(watched_exit).
+            -export([run/4,finish/1]).
+            run(P,C,M,S) ->
+                receive
+                    {P,get,R} ->
+                        P ! {answer,R,C,M},
+                        run(P,C,M,S);
+                    {P,done} ->
+                        Next = before(M,S),
+                        exit(C,shutdown),
+                        receive {gone,C,_} -> ok end,
+                        catch M:finish(Next),
+                        exit(normal);
+                    {gone,P,Why} ->
+                        Next = before(M,S),
+                        exit(C,Why),
+                        receive {gone,C,_} -> ok end,
+                        catch M:finish(Next),
+                        exit(Why);
+                    {gone,C,Why} ->
+                        Next = before(M,S),
+                        catch M:finish(Next),
+                        exit(Why);
+                    _ -> run(P,C,M,S)
+                end.
+            before(_,S) -> {ready,S}.
+            finish(X) -> self() ! X, exit(ignored).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "watched_exit.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == LoopReceive) != 3
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || body.Count(op => Opcode(op) == RemoveMessage) != 7)
+        {
+            throw new InvalidOperationException(WrongWatchedExit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongWatchedExit);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27065,6 +27118,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTypedMail();
         VerifyWrappedOptions();
         VerifyCallbackReplies();
+        VerifyWatchedExit();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
