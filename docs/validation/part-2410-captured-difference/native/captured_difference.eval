@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=captured_difference,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P=#{z=>other,rows=>#{key=>[a,b,a]},skip=>[a]},
+{done,[{key,[b,a],other}]}=M:run(a,P),other=M:run(b,P),
+[{key,[2],3}]=M:plain(key,[1,2],[],[1],3),
+{'EXIT',{badarg,_}}=(catch M:run(a,P#{skip:=wrong})),io:format("ok~n"),halt().

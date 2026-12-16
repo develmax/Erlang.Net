@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=fold_rows,{ok,Beam}=file:read_file(File),{module,M}=code:load_binary(M,File,Beam),
+[{a,[1,2]},{b,[]},{reset,[]}]=M:collect([a,b],[{a,[1]},{b,[bad,{x,[2]}]}]),
+[{item,[b],error},{prior,[a]}]=orddict:fetch(special,M:collect(special,[{entries,#{item=>[a,b]}},{special,[{prior,[a]}]}])),
+[{x,[b]}]=orddict:fetch(rows,M:collect(rows,[{input,[bad,{M,[{b}]}]},{rows,[]}])),
+{'EXIT',{{bad_generator,invalid},_}}=(catch M:collect(rows,[{input,invalid},{rows,[]}])),
+io:format("ok~n"),halt().

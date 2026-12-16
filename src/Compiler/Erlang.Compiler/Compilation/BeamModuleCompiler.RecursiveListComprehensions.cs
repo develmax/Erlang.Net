@@ -206,8 +206,10 @@ internal sealed partial class BeamModuleCompiler
         var failures = new List<(int Core, int Ssa)>();
         int core = 0;
         int ssa = 2;
+        var columns = new List<(Pattern Shape, int Start, int Count)>();
         foreach (var clause in function.Clauses.SkipLast(1))
         {
+            int start = order.Count;
             var nodes = OrderedLocalDefinitions(clause.Body, ListComprehensionOrder.Core).ToArray();
             if (nodes.Length != LocalFunctionEntries.Walk(clause.Body).Count(node => node is Expr.ListComprehension or Expr.Fun
                 or Expr.BinaryComprehension or Expr.MapComprehension))
@@ -274,6 +276,22 @@ internal sealed partial class BeamModuleCompiler
                     }
                 );
             }
+            var columnShape = clause.Patterns[0] switch
+            {
+                AliasPattern { Left: Pattern.Variable, Right: var rightShape } => rightShape,
+                AliasPattern { Left: var leftShape, Right: Pattern.Variable } => leftShape,
+                var direct => direct
+            };
+            columns.Add((columnShape, start, order.Count - start));
+        }
+
+        // beam_core_to_ssa numbers lambdas in source order. The literal
+        // column is lowered before cons rows, so its generated definitions
+        // are visited last when draining the reversed definition list.
+        if (columns.Count > 1 && columns.All(column => column.Shape is Pattern.List or Pattern.Literal))
+        {
+            order = columns.OrderByDescending(column => column.Shape is Pattern.Literal)
+                .SelectMany(column => order.GetRange(column.Start, column.Count)).ToList();
         }
 
         string outerName = Name(core + 1, 0);
@@ -1304,11 +1322,31 @@ internal sealed partial class BeamModuleCompiler
 
             int boundary = firstClosure[index];
             int end = firstClosure[index + 1];
+            // Keep physical lambda indices tied to make_fun. Boundaries
+            // refer to the scheduled definition positions, not these indices.
+            var scheduled = new Dictionary<string, int>(StringComparer.Ordinal);
+            if (order.Any(item => item.Arity is int count && singletonTraversals.ContainsKey((item.Name, count))))
+            {
+                var names = order.Where(item => item.Arity is null).Select(item => item.Name).ToArray();
+                var positions = Enumerable.Range(boundary, end - boundary)
+                    .Where(slot => names.Contains(closures[slot].Name, StringComparer.Ordinal)).ToArray();
+                var emittedNames = names.Where(name => positions.Any(slot => closures[slot].Name == name)).ToArray();
+                if (positions.Length == emittedNames.Length)
+                {
+                    for (int rank = 0; rank < positions.Length; rank++)
+                    {
+                        scheduled[emittedNames[rank]] = positions[rank];
+                        coreDefinitionOrdinals[emittedNames[rank]] = rank;
+                    }
+                }
+            }
+
             foreach (var definition in order)
             {
                 if (definition.Arity is not { } arity)
                 {
-                    int emitted = closures.FindIndex(boundary, end - boundary, closure => closure.Name == definition.Name);
+                    int emitted = scheduled.TryGetValue(definition.Name, out int position)
+                        ? position : closures.FindIndex(boundary, end - boundary, closure => closure.Name == definition.Name);
                     if (emitted >= 0)
                     {
                         boundary = emitted + 1;
@@ -2595,13 +2633,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle

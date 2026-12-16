@@ -368,17 +368,17 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
                 || function.IsInlineFailure || parentFunction is null || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable first, Value: Expr.Call { Arguments: [Expr.Variable a] } leftCall },
                         Expr.Match { Pattern: Pattern.Variable second, Value: Expr.Call { Arguments: [Expr.Variable b] } rightCall },
                         Expr.Call { Arguments: [Expr.Fun { SelfName: null } callback, var seed, Expr.Variable items] } tail
                     ]
-                    }
-                }]
+                        }
+                    }]
                 || !ReadOnlyField(tuple, out int field, out var tag) || tuple.Items[field] is not Pattern.Variable projected
                 || !DistinctBindings(
                     left,
@@ -1679,9 +1679,419 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitFoldRows(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Arity != 2 || function.Clauses.Count < 2
+                || function.Clauses.Any(row => row.Guard is not null)
+                || ReadReferenceFold(function.Clauses[^1]) is not { } fallback)
+            {
+                return false;
+            }
+
+            // Plan each arm before emitting anything. A failed list length
+            // test skips the atom column, but a non-list can still enter it.
+            var pair = ReadPairFold(function.Clauses[0]);
+            var atoms = new List<(Atom Key, Action Emit)>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var row in function.Clauses.Skip(pair is null ? 0 : 1).SkipLast(1))
+            {
+                if (ReadCapturedFold(row) is not { } branch || !seen.Add(branch.Key.Name))
+                {
+                    return false;
+                }
+                atoms.Add(branch);
+            }
+
+            int next = Label();
+            int rest = atoms.Count == 0 || pair is null ? next : Label();
+            int failure = pair is null ? 0 : Label();
+            if (pair is not null)
+            {
+                owner.EmitNonemptyList(0, next);
+                owner.Op(GetTail, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 2);
+                owner.EmitNonemptyList(2, rest);
+                owner.Op(GetTail, XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 2);
+                owner.Op(IsNil, LabelTag, rest);
+                owner.Operand(XRegisterTag, 2);
+                pair.Value.Emit(failure);
+                Mark(next);
+            }
+
+            for (int index = 0; index < atoms.Count; index++)
+            {
+                int skip = index + 1 == atoms.Count ? rest : Label();
+                var (key, emit) = atoms[index];
+                owner.EmitAtomTest(0, key.Name, skip);
+                emit();
+                Mark(skip);
+            }
+            fallback();
+            if (pair is { } selected)
+            {
+                EmitBinaryDetailBadMatch(failure, selected.Match, selected.Producer);
+            }
+
+            return true;
+        }
+
+        private (Expr.Match Match, Expr.Call Producer, Action<int> Emit)? ReadPairFold(Clause row)
+        {
+            if (row is not
+                {
+                    Patterns: [AliasPattern alias, Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.List { Items: [Pattern.Variable first, Pattern.Variable second], Tail: null },
+                            Value: Expr.Call { Arguments: [Expr.Variable list, Expr.Variable context] } producer
+                        } match,
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable joined,
+                            Value: Expr.Call
+                            {
+                                Arguments: [Expr.List
+                                {
+                                    Items: [Expr.Variable head],
+                                    Tail: Expr.Call { Arguments: [Expr.Variable tail] } map
+                                }]
+                            } combine
+                        },
+                        Expr.Call
+                        {
+                            Arguments: [Expr.Fun { SelfName: null } closure, Expr.Variable seed,
+                                Expr.Call
+                            {
+                                Arguments: [
+                                    Expr.List { Items: [var prefix], Tail: Expr.Variable original },
+                                    Expr.List { Items: [var start, Expr.Variable middle, var end], Tail: null }]
+                            } zip]
+                        } reduce]
+                    }
+                }
+                || !TryReadPatternAlias(alias, out var keys, out var shape)
+                || shape is not Pattern.List { Items: [var a, var b], Tail: null }
+                || !IsEffectWildcard(a) || !IsEffectWildcard(b)
+                || !DistinctBindings(
+                    keys,
+                    input,
+                    first,
+                    second,
+                    joined
+                )
+                || list.Name != keys.Name || context.Name != input.Name || head.Name != first.Name || tail.Name != second.Name
+                || seed.Name != input.Name || original.Name != keys.Name || middle.Name != joined.Name
+                || !TryFoldSourceConstant(prefix, out var tag) || !TryFoldSourceConstant(start, out var left)
+                || !TryFoldSourceConstant(new Expr.List([end], null), out var right)
+                || !HasOrdinaryClosedTryTarget(producer) || !HasOrdinaryClosedTryTarget(map)
+                || localFunctions[(producer.Function, 2)] is not
+                {
+                    HasProperListResult: true, RecursiveGenerator.Qualifiers: [ComprehensionQualifier.Generator
+                    { Pattern: Erlang.Pattern.Variable, Strict: false }]
+                }
+                || !TryResolveOrdinaryCallTarget(combine, out _) || !TryResolveOrdinaryCallTarget(zip, out _)
+                || !TryResolveOrdinaryCallTarget(reduce, out _)
+                || ClosureCaptures.Capture(closure, new[] { keys, input, first, second, joined }
+                    .ToDictionary(v => v.Name, _ => (Term)Nil.Value, StringComparer.Ordinal)).Count != 0)
+            {
+                return null;
+            }
+
+            return (match, producer, Emit);
+
+            void Emit(int failure)
+            {
+                EmitFrameAllocation(2, 3);
+                EmitFrameInitialization(0, 1);
+                SaveOutgoingX(1, 1);
+                SaveOutgoingX(0, 2);
+                var at = EmitBranchCall(producer, location);
+                // The unfiltered mapper cannot return nil for a two-cell input.
+                owner.EmitListParts(
+                    0,
+                    YRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitNonemptyList(1, failure);
+                owner.EmitListParts(
+                    1,
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+                owner.Op(IsNil, LabelTag, failure);
+                owner.EmitTypedRegister(1, ProperListTypeBits);
+                owner.MoveToX0(XRegisterTag, 2);
+                at = EmitBranchCall(map, at);
+                EmitOwnedRecordHeap(2, 1);
+                owner.Op(PutList, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                EmitFrameInitialization(0, 1);
+                at = EmitBranchCall(combine, at);
+
+                owner.EmitClosureAllocation(6, 1, 1);
+                EmitGeneralClosure(closure, heapChecked: true, destinationTag: YRegisterTag);
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(tag);
+                owner.Operand(YRegisterTag, 2);
+                owner.Operand(XRegisterTag, 1);
+                EmitFormattingSingleton(XRegisterTag, 0, right);
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(left);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.Op(Swap, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    2
+                );
+                EmitRangeTrim(1, 2);
+                at = EmitBranchCall(zip, at);
+                ReloadOutgoingY(0, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    2
+                );
+                ReloadOutgoingY(1, 0);
+                EmitBranchTail(reduce, 2, at);
+            }
+        }
+
+        private (Atom Key, Action Emit)? ReadCapturedFold(Clause row)
+        {
+            if (row is not
+                {
+                    Patterns: [AliasPattern alias, Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable saved,
+                            Value: Expr.Call { Arguments: [var literal, Expr.Variable first] } read
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable items,
+                            Value: Expr.Call { Arguments: [Expr.Variable second] } collect
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable initial,
+                            Value: Expr.Call { Arguments: [Expr.Variable index, Expr.Variable third] } fetch
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable transformed,
+                            Value: Expr.Call { Arguments: [Expr.Call { Arguments: [Expr.Variable argument] } map] } combine
+                        },
+                        Expr.Call
+                        {
+                            Arguments: [Expr.Variable output,
+                            Expr.Call
+                            {
+                                Arguments: [Expr.Fun { SelfName: null } closure,
+                                Expr.Variable seed, Expr.Variable source]
+                            } reduce, Expr.Variable context]
+                        } finish]
+                    }
+                }
+                || !TryReadPatternAlias(alias, out var key, out var shape)
+                || shape is not Pattern.Literal { Value: Atom tag }
+                || !DistinctBindings(
+                    input,
+                    key,
+                    saved,
+                    items,
+                    initial,
+                    transformed
+                )
+                || first.Name != input.Name || second.Name != input.Name || third.Name != input.Name
+                || index.Name != key.Name || output.Name != key.Name || context.Name != input.Name
+                || argument.Name != initial.Name || seed.Name != initial.Name || source.Name != items.Name
+                || !TryFoldSourceConstant(literal, out var lookup)
+                || !TryResolveOrdinaryCallTarget(read, out _) || !TryResolveOrdinaryCallTarget(collect, out _)
+                || !TryResolveOrdinaryCallTarget(fetch, out _) || !TryResolveOrdinaryCallTarget(map, out _)
+                || !TryResolveOrdinaryCallTarget(combine, out _) || !TryResolveOrdinaryCallTarget(reduce, out _)
+                || !TryResolveOrdinaryCallTarget(finish, out _))
+            {
+                return null;
+            }
+
+            var bindings = new[] { input, key, saved, items, initial, transformed }
+                .ToDictionary(v => v.Name, _ => (Term)Nil.Value, StringComparer.Ordinal);
+            var captures = ClosureCaptures.Capture(closure, bindings);
+            if (captures.Count != 2 || !captures.ContainsKey(saved.Name) || !captures.ContainsKey(transformed.Name))
+            {
+                return null;
+            }
+
+            return (tag, Emit);
+
+            void Emit()
+            {
+                EmitFrameAllocation(2, 4);
+                EmitFrameInitialization(0, 3);
+                SaveOutgoingX(1, 3);
+                owner.EmitConstant(lookup, 0);
+                var at = EmitBranchCall(read, location);
+                SaveOutgoingX(0, 2);
+                ReloadOutgoingY(3, 0);
+                at = EmitBranchCall(collect, at);
+                SaveOutgoingX(0, 1);
+                ReloadOutgoingY(3, 1);
+                owner.EmitConstant(tag, 0);
+                at = EmitBranchCall(fetch, at);
+                SaveOutgoingX(0, 0);
+                at = EmitBranchCall(map, at);
+                at = EmitBranchCall(combine, at);
+
+                // Capture the last call directly from X0 alongside the older
+                // value that crossed all intermediate calls in the frame.
+                var previous = variables;
+                variables = new(StringComparer.Ordinal) { [saved.Name] = 2 };
+                try
+                {
+                    owner.EmitClosureAllocation(captures.Count, 1, 1);
+                    EmitGeneralClosure(
+                        closure,
+                        heapChecked: true,
+                        captureRegisters: new Dictionary<string, int>(StringComparer.Ordinal) { [transformed.Name] = 0 }
+                    );
+                }
+                finally
+                {
+                    variables = previous;
+                }
+
+                ReloadOutgoingY(0, 1);
+                ReloadOutgoingY(1, 2);
+                EmitRangeTrim(3, 1);
+                at = EmitBranchCall(reduce, at);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                ReloadOutgoingY(0, 2);
+                owner.EmitConstant(tag, 0);
+                EmitBranchTail(finish, 1, at);
+            }
+        }
+
+        private Action? ReadReferenceFold(Clause row)
+        {
+            if (row is not
+                {
+                    Patterns: [Pattern.Variable key, Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable rows,
+                            Value: Expr.Call { Arguments: [var literal, Expr.Variable first] } fetch
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable values,
+                            Value: Expr.Call { Arguments: [Expr.Variable list, Expr.Variable field] } map
+                        },
+                        Expr.Call
+                        {
+                            Arguments: [Expr.Variable output,
+                            Expr.Call
+                            {
+                                Arguments: [Expr.FunctionReference reference,
+                                Expr.Call { Arguments: [Expr.Variable index, Expr.Variable second] } read,
+                                Expr.Variable source]
+                            } reduce, Expr.Variable context]
+                        } finish]
+                    }
+                }
+                || !DistinctBindings(
+                    key,
+                    input,
+                    rows,
+                    values
+                ) || first.Name != input.Name || second.Name != input.Name
+                || list.Name != rows.Name || field.Name != key.Name || output.Name != key.Name || index.Name != key.Name
+                || source.Name != values.Name || context.Name != input.Name || !TryFoldSourceConstant(literal, out var lookup)
+                || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
+                || !TryResolveOrdinaryCallTarget(fetch, out _) || !TryResolveOrdinaryCallTarget(map, out _)
+                || !TryResolveOrdinaryCallTarget(read, out _) || !TryResolveOrdinaryCallTarget(reduce, out _)
+                || !TryResolveOrdinaryCallTarget(finish, out _))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                EmitFrameAllocation(2, 4);
+                EmitFrameInitialization(0, 2);
+                SaveOutgoingX(1, 2);
+                SaveOutgoingX(0, 3);
+                owner.EmitConstant(lookup, 0);
+                var at = EmitBranchCall(fetch, location);
+                ReloadOutgoingY(3, 1);
+                at = EmitBranchCall(map, at);
+
+                owner.EmitClosureAllocation(0, 1, 1);
+                owner.EmitDeclaredFunctionReference(
+                    reference,
+                    entry,
+                    1,
+                    YRegisterTag
+                );
+                ReloadOutgoingY(3, 2);
+                SaveOutgoingX(0, 0);
+                ReloadOutgoingY(2, 1);
+                owner.MoveToX0(XRegisterTag, 2);
+                at = EmitBranchCall(read, at);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                ReloadOutgoingY(0, 2);
+                ReloadOutgoingY(1, 0);
+                EmitRangeTrim(2, 2);
+                at = EmitBranchCall(reduce, at);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                ReloadOutgoingY(0, 2);
+                ReloadOutgoingY(1, 0);
+                EmitBranchTail(finish, 2, at);
+            };
+        }
+
         private bool TryEmitBoundClosureArgumentTail(FunctionDefinition function)
         {
-            if (TryEmitRetainedClosureWithSeed(function))
+            if (TryEmitFoldRows(function))
+            {
+                return true;
+            }
+
+            if (TryEmitCapturedDifference(function) || TryEmitRetainedClosureWithSeed(function))
             {
                 return true;
             }
@@ -1938,7 +2348,11 @@ internal sealed partial class BeamModuleCompiler
                 entryCaptureOrder?.TryGetValue(name, out int order) == true
                     ? (Local: false, Order: order)
                     : (Local: entryCaptureOrder is not null, Order: captureRegisters?.GetValueOrDefault(name) ?? variables[name])).ToArray();
-            if (UsesCoreNamedCallCaptureOrder(function, captures))
+            if (HasOrderedNestedCaptures(function, captures))
+            {
+                Array.Sort(captures, (a, b) => MapKeyOrder.Compare(Term.A(a), Term.A(b)));
+            }
+            else if (UsesCoreNamedCallCaptureOrder(function, captures))
             {
                 Array.Sort(captures, StringComparer.Ordinal);
             }
@@ -2215,6 +2629,106 @@ internal sealed partial class BeamModuleCompiler
             entryCaptureOrder = previousOrder;
 
             return true;
+        }
+
+        private bool TryEmitCapturedDifference(FunctionDefinition function)
+        {
+            if (recursiveClosure is not { SelfName: null, GuardFailure: null, CaptureCount: 2 }
+                || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
+                        Pattern.Variable captureA, Pattern.Variable captureB],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable first,
+                        Expr.Binary { Operator: ErlangOperators.SubtractList, Left: Expr.Variable source, Right: Expr.Variable excluded },
+                        Expr.Variable retained, Expr.Variable last]
+                    } tail
+                }]
+                || !DistinctBindings(
+                    key,
+                    items,
+                    state,
+                    captureA,
+                    captureB
+                ) || !HasOrdinaryClosedTryTarget(tail)
+                || first.Name != key.Name || source.Name != items.Name || last.Name != state.Name
+                || !(excluded.Name == captureA.Name && retained.Name == captureB.Name
+                    || excluded.Name == captureB.Name && retained.Name == captureA.Name))
+            {
+                return false;
+            }
+
+            // Lifted captures are appended to the formal arguments. Preserve
+            // the surviving capture and the two operands of the continuation.
+            int removed = excluded.Name == captureA.Name ? 3 : 4;
+            int kept = retained.Name == captureA.Name ? 3 : 4;
+            EmitFrameAllocation(function.Arity, 3);
+            SaveOutgoingX(kept, 0);
+            SaveOutgoingX(0, 1);
+            SaveOutgoingX(2, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                removed,
+                XRegisterTag,
+                1
+            );
+            Call(ErlangModuleNames.Module, ErlangOperators.SubtractList, 2);
+            ReloadOutgoingY(0, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(2, 3);
+            ReloadOutgoingY(1, 0);
+            EmitBranchTail(tail, 3, location);
+
+            return true;
+        }
+
+        private bool HasOrderedNestedCaptures(Expr.Fun closure, string[] captures)
+        {
+            if (captures.Length != 2 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || closure.SelfName is not null || parentFunction is not { } parent
+                || owner.SourceModule?.DeclaredFunctions.FirstOrDefault(definition =>
+                    definition.Name == parent.Name && definition.Arity == parent.Arity) is not { } original)
+            {
+                return false;
+            }
+
+            // Free call results in a single sequential scope keep their Core
+            // names. Entry bindings and shadowed names use the ordinary plan.
+            var rows = original.Clauses.Where(row => row.Guard is null && row.Body is Expr.Sequence
+            { Items: [.., Expr.Call final] } && final.Arguments.OfType<Expr.Call>()
+                    .SelectMany(call => call.Arguments).OfType<Expr.Fun>()
+                    .Any(fun => fun.DeclarationLine == closure.DeclarationLine)).ToArray();
+            if (rows is not [{ Body: Expr.Sequence sequence } selected])
+            {
+                return false;
+            }
+
+            var names = selected.Patterns.SelectMany(Semantics.Variables).ToHashSet(StringComparer.Ordinal);
+            var results = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var expression in sequence.Items.SkipLast(1))
+            {
+                if (expression is not Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call { DynamicRemote: false } }
+                    || !names.Add(binding.Name))
+                {
+                    return false;
+                }
+                results.Add(binding.Name);
+            }
+
+            return captures.All(results.Contains);
         }
 
         private bool TryEmitCapturedClosureEntry(FunctionDefinition function)

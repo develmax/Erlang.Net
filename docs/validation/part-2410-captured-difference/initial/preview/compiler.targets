@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.GeneralClosures.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.GeneralClosures.cs" Link="Compilation/BeamModuleCompiler.GeneralClosures.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.LinearStackSlots.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.LinearStackSlots.cs" Link="Compilation/BeamModuleCompiler.LinearStackSlots.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.RecursiveListComprehensions.cs" Link="Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.Closures.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.Closures.cs" Link="Compilation/BeamModuleCompiler.Closures.cs" />
+  </ItemGroup>
+</Project>

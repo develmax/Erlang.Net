@@ -659,7 +659,8 @@ internal sealed partial class BeamModuleCompiler
                 // A generator created at this boundary defines its own nested
                 // callback. Finish that definition before visiting its sibling.
                 if (work.Index >= 0 && closures.Count > nested && closures[nested].LexicalOwner is { } lexical
-                    && delayedChoices.ContainsKey((lexical.Name, lexical.Arity)))
+                    && (delayedChoices.ContainsKey((lexical.Name, lexical.Arity))
+                        || singletonTraversals.Values.Any(plan => ReferenceEquals(plan.Owner, lexical))))
                 {
                     pending.Push((work.Index, null));
                     Schedule(nested, closures.Count, false);

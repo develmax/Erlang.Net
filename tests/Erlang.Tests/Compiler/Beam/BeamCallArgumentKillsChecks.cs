@@ -18065,6 +18065,103 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCapturedDifference = "Allocate closure slots in capture and continuation order across subtraction.";
+
+    private static void VerifyCapturedDifference()
+    {
+        const string source = """
+            -module(captured_difference).
+            -export([run/2,plain/5]).
+            run(a,Inputs) ->
+                Zed = maps:get(z,Inputs),
+                Rows = maps:get(rows,Inputs),
+                Avoid = maps:get(skip,Inputs),
+                {done, maps:fold(fun(K,Vs,A)->add(K, Vs -- Avoid, Zed, A) end, [], Rows)};
+            run(_,_) -> other.
+            plain(K,Vs,A,Avoid,Zed) -> add(K,Vs -- Avoid,Zed,A).
+            add(K,Vs,Zed,A) -> [{K,Vs,Zed}|A].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "captured_difference.erl"));
+        var body = Body("-run/2-fun-0-");
+        if (!body.Where(op => Opcode(op) == Move).Take(3).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([4, 0, 2])
+            || !Body("plain").Where(op => Opcode(op) == Move).Take(3).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([4, 2, 0]))
+        {
+            throw new InvalidOperationException(WrongCapturedDifference);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCapturedDifference);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFoldOrder = "Schedule nested generator callbacks before sibling columns while keeping source ordinals.";
+    private const string WrongFoldRows = "Separate dispatch rows before closure evaluation and release dead arguments on each edge.";
+
+    private static void VerifyFoldRows()
+    {
+        const string source = """
+            -module(fold_rows).
+            -export([collect/2,pairs/0]).
+            pairs() -> [start,{rows,[{x,[a,b]},bad,{y,[c,d]}]}].
+            collect(Keys=[_,_], Dict) ->
+                [A,B]=[orddict:fetch(K,Dict) || K <- Keys],
+                C=lists:append([A|[V || {_,V} <- B]]),
+                lists:foldl(fun({K,V},D)->orddict:store(K,V,D) end,Dict,lists:zip([reset|Keys],[[],C,[]]));
+            collect(special=Key,Dict) ->
+                Zed=orddict:find(base,Dict),
+                Entries=entries(Dict),
+                Values=orddict:fetch(Key,Dict),
+                Avoid=lists:append([As || {_,As} <- Values]),
+                orddict:store(Key,maps:fold(fun(M,As,A)->add(M,As -- Avoid,Zed,A) end,Values,Entries),Dict);
+            collect(Key,Dict) ->
+                Rows=orddict:fetch(input,Dict),
+                FilteredRows=[{Id,Filtered}
+                 || {Mod,Allowed} <- Rows,
+                    [_|D] <- [Mod:pairs()],
+                    {Id,All} <- orddict:fetch(Key,D),
+                    Pred <- [fun(A) -> lists:keymember(A,1,Allowed) end],
+                    [_|_] = Filtered <- [lists:filter(Pred,All)]],
+                orddict:store(Key,lists:foldl(fun put_row/2,orddict:fetch(Key,Dict),FilteredRows),Dict).
+            add(K,L,Z,A) -> [{K,L,Z}|A].
+            entries(D) -> orddict:fetch(entries,D).
+            put_row(X,A) -> [X|A].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "fold_rows.erl"));
+        var definitions = Items(code, "Functions").Where(fn => ((string)Property(fn, "Name")).StartsWith("-collect/", StringComparison.Ordinal))
+            .OrderBy(fn => (int)Property(fn, "FirstInstructionIndex")).Select(fn => (string)Property(fn, "Name"));
+        if (!definitions.SequenceEqual([
+            "-collect/2-lc$^6/1-0-", "-collect/2-lc$^8/1-1-", "-collect/2-fun-5-",
+            "-collect/2-fun-2-", "-collect/2-lc$^1/1-3-", "-collect/2-lc$^0/1-2-",
+            "-collect/2-fun-4-", "-collect/2-lc$^3/1-5-"]))
+        {
+            throw new InvalidOperationException(WrongFoldOrder);
+        }
+
+        var body = Body("collect");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 3
+            || body.Count(op => Opcode(op) == BadMatch) != 1
+            || !body.Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([3, 4, 4]))
+        {
+            throw new InvalidOperationException(WrongFoldRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongFoldRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25710,6 +25807,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifySavedClosure();
         VerifyPairFlow();
         VerifyGuardedRows();
+        VerifyFoldRows();
+        VerifyCapturedDifference();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
