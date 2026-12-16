@@ -19503,6 +19503,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchConstants = "Rematerialize an invariant atom after a local selector while keeping exported and escaped parameters live.";
+
+    private static void VerifyBranchConstants()
+    {
+        const string source = """
+            -module(branch_constants).
+            -export([run/2,mixed/3,open/3,escape/0,lookup/1,relay/3]).
+            run(K,V) -> select(K,V,forever).
+            select(K,V,Limit) ->
+                case resolve(K) of
+                    {ok,P} -> branch_constants:relay(P,V,Limit);
+                    Error -> Error
+                end.
+            mixed(K,V,true) -> alternate(K,V,forever);
+            mixed(K,V,false) -> alternate(K,V,now).
+            alternate(K,V,Limit) ->
+                case resolve(K) of
+                    {ok,P} -> branch_constants:relay(P,V,Limit);
+                    Error -> Error
+                end.
+            open(K,V,Limit) ->
+                case resolve(K) of
+                    {ok,P} -> branch_constants:relay(P,V,Limit);
+                    Error -> Error
+                end.
+            escape() -> fun alternate/3.
+            resolve(K) -> branch_constants:lookup(K).
+            lookup(fail) -> missing;
+            lookup(K) -> {ok,K}.
+            relay(P,V,L) -> {P,V,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_constants.erl"));
+        var body = Body("select");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("open").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("alternate").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2))
+        {
+            throw new InvalidOperationException(WrongBranchConstants);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchConstants);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27178,6 +27229,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackReplies();
         VerifyWatchedExit();
         VerifySetupDelivery();
+        VerifyBranchConstants();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

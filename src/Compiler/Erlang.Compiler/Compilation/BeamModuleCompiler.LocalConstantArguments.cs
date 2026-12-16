@@ -125,8 +125,8 @@ internal sealed partial class BeamModuleCompiler
                             && forwardedValue.Name == names[index] && ResolvesErlangBif(put)
                         || constructor && value is not Integer
                         || value is Nil && clause.Body is Expr.Case
-                            && IsParameterLiveAcrossEntryCall(clause.Body, names[index])
-                        || value is Atom && (reorderedRelay || IsParameterLiveAcrossEntryCall(clause.Body, names[index]))))
+                            && IsParameterLiveAcrossEntryCall(clause.Body, names[index], SsaTypeInferenceEnabled ? localEntries : null)
+                        || value is Atom && (reorderedRelay || IsParameterLiveAcrossEntryCall(clause.Body, names[index], SsaTypeInferenceEnabled ? localEntries : null))))
                 {
                     constants.Add(names[index], value);
                 }
@@ -398,7 +398,11 @@ internal sealed partial class BeamModuleCompiler
         return reordered && available.Count == 0;
     }
 
-    private static bool IsParameterLiveAcrossEntryCall(Expr body, string parameter)
+    private static bool IsParameterLiveAcrossEntryCall(
+        Expr body,
+        string parameter,
+        IReadOnlySet<(string Name, int Arity)>? localEntries
+    )
     {
         // Call arguments are consumed together after their nested calls have returned.
         if (body is Expr.Call call)
@@ -409,7 +413,11 @@ internal sealed partial class BeamModuleCompiler
 
         // A selector call runs before any continuation reads the parameters.
         return body is Expr.Case { Value: Expr.Call selector } decision
-            && IsRegisterClobberingCall(selector)
+            // A local call also destroys the incoming X registers. A BIF
+            // with an unqualified name is not evidence of a local call.
+            && (IsRegisterClobberingCall(selector)
+                || selector is { Module: null, DynamicRemote: false }
+                    && localEntries?.Contains((selector.Function, selector.Arguments.Count)) == true)
             && decision.Clauses.All(branch => branch.Guard is null
                 && LocalFunctionEntries.Walk(branch.Body).All(expression =>
                     expression is not (Expr.Case or Expr.If or Expr.Receive or Expr.Try or Expr.Catch or Expr.Maybe

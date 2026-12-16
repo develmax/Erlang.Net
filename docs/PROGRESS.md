@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2439 matched 380/679 normalized functions, 0/24 files plus 13/13 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2439-local-selector/README.md).
+
 Part 2438 matched 1649/1649 normalized functions, 48/48 files plus 802/802 controls. A separate probe of 25 more found 24 different and one source rejection. The other 491 were not measured. [Validation](validation/part-2438-setup-delivery/README.md).
 
 Part 2437 matched 1648/1649 normalized functions, 47/48 files plus 16/16 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2437-watched-exit/README.md).

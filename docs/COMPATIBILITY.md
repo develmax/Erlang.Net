@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2439 checks the following behavior. Compare a singleton, a failed selector, two possible values, an exported entry and a captured function. Check the public session request against a local process with no network connection. [Validation](validation/part-2439-local-selector/README.md).
+
 Part 2438 checks the following behavior. Check successful publication, explicit error, two unexpected returns and the timing of the initial reply before an invalid record. [Validation](validation/part-2438-setup-delivery/README.md).
 
 Part 2437 checks the following behavior. Check an ignored message, request and reply, three distinct terminal reasons, selective skipping and the ignored callback exception. [Validation](validation/part-2437-watched-exit/README.md).

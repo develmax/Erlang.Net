@@ -1,5 +1,7 @@
 # Next steps
 
+Prioritize return-shape proofs and redundant tuple reconstruction across list folds. [Validation](validation/part-2439-local-selector/README.md).
+
 Rank the remaining release modules on the current compiler and keep the corpus gate open. [Validation](validation/part-2438-setup-delivery/README.md).
 
 Check setup, publication and the live state across the final dispatch. [Validation](validation/part-2437-watched-exit/README.md).
