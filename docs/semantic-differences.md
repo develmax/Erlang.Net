@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2475. ensure_tracer_module_loaded/2 now matches in the normalized comparison. [Validation](validation/part-2475-keyed-modules/README.md).
+
 Part 2474. session_info/1 session_create/3 session_destroy/1 info/3 process/4 port/4 send/3 recv/3 function/4 now match in the normalized comparison. [Validation](validation/part-2474-inherited-errors/README.md).
 
 Part 2473. do_parse_config/2 now matches in the normalized comparison. [Validation](validation/part-2473-record-options/README.md).

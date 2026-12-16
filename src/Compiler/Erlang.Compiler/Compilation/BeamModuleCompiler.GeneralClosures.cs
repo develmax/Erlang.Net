@@ -877,6 +877,177 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitKeyedModuleLoop(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable key, Pattern.List
+                    {
+                        Items: [Pattern.Tuple { Items: [Pattern.Variable matched, Pattern.Variable module, Pattern.Variable payload] }],
+                        Tail: Pattern.Variable rest
+                    }],
+                    Guard: Expr.Call { DynamicRemote: false, Function: AutoImportNames.IsAtom, Arguments: [Expr.Variable atom] } guard,
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable subject] } query,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                            Body: Expr.Call
+                            {
+                                DynamicRemote: true,
+                                Arguments: [Expr.Variable receiver, Expr.Literal { Value: Atom method }, Expr.List
+                                {
+                                    Tail: null,
+                                    Items: [Expr.Literal eventName, Expr.Call
+                                    {
+                                        DynamicRemote: false, Function: AutoImportNames.Self, Arguments: []
+                                    } self, Expr.Variable argument]
+                                }]
+                            } apply
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }],
+                            Body: Expr.Call { Module: null, DynamicRemote: false } advance
+                        }]
+                    } decision
+                },
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable other, Pattern.List { Items: [var ignored], Tail: Pattern.Variable tail }],
+                    Body: Expr.Call { Module: null, DynamicRemote: false } skip
+                },
+                { Guard: null, Patterns: [var first, var second], Body: Expr.Literal result }]
+                || !IsEffectWildcard(ignored) || !IsEffectWildcard(first) || !IsEffectWildcard(second)
+                || !DistinctBindings(
+                    key,
+                    module,
+                    payload,
+                    rest
+                )
+                || !DistinctBindings(other, tail) || matched.Name != key.Name || atom.Name != module.Name
+                || subject.Name != module.Name || receiver.Name != module.Name || argument.Name != payload.Name
+                || advance.Function != function.Name || skip.Function != function.Name
+                || !MatchesVariables(advance.Arguments, key, rest) || !MatchesVariables(skip.Arguments, other, tail)
+                || !owner.ResolvesErlangBif(guard) || !owner.ResolvesErlangBif(self) || !IsDirectExternal(query))
+            {
+                return false;
+            }
+
+            // Only the two proven back edges forward the key. An escaping entry needs the exact comparison.
+            HashSet<Atom> seeds = [];
+            bool known = HasOnlyLocalCalls(
+                function,
+                2,
+                (_, call) =>
+                {
+                    if (ReferenceEquals(call, advance) || ReferenceEquals(call, skip))
+                    {
+                        return true;
+                    }
+
+                    if (call.Arguments[0] is not Expr.Literal { Value: Atom seed })
+                    {
+                        return false;
+                    }
+
+                    seeds.Add(seed);
+
+                    return true;
+                }
+            ) && seeds.Count != 0;
+            Atom? singleton = known && seeds.Count == 1 ? seeds.Single() : null;
+            int frame = singleton is null ? 4 : 3;
+            int done = Label();
+            int next = Label();
+            int resume = Label();
+            int invoke = Label();
+            int failure = Label();
+            int entry = entries[(function.Name, function.Arity)];
+
+            owner.EmitNonemptyList(1, done);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            if (singleton is not null)
+            {
+                owner.EmitRecordTest(
+                    next,
+                    XRegisterTag,
+                    2,
+                    singleton,
+                    3
+                );
+            }
+            else
+            {
+                EmitTupleArityGuard(2, 3, next);
+                owner.EmitTuplePart(2, 0, 3);
+                owner.Op(ExactEqualTest, LabelTag, next);
+                owner.Operand(XRegisterTag, 3);
+                if (known)
+                {
+                    owner.EmitTypedRegister(0, AtomTypeBits);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+            }
+
+            owner.EmitTuplePart(2, 1, 3);
+            owner.Op(IsAtom, LabelTag, next);
+            owner.Operand(XRegisterTag, 3);
+            EmitFrameAllocation(4, frame);
+            for (int i = 0; i < frame; i++)
+            {
+                SaveOutgoingX(3 - i, i);
+            }
+            owner.MoveToX0(XRegisterTag, 3);
+            var at = EmitBranchCall(query, location);
+            EmitBooleanSelector(resume, invoke, failure);
+            ReloadOutgoingY(2, 1);
+            if (singleton is null)
+            {
+                ReloadOutgoingY(3, 0);
+            }
+            else
+            {
+                owner.EmitConstant(singleton, 0);
+            }
+            EmitTailLocal(entry, 2, frame);
+
+            // The payload is dead on the recursive path. Keep its tuple until the dynamic apply.
+            Mark(invoke);
+            owner.Op(BifZero, BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Self, 0));
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitTuplePart(
+                1,
+                2,
+                2,
+                YRegisterTag
+            );
+            ReloadOutgoingY(0, 3);
+            owner.EmitConstant(method, 4);
+            owner.EmitConstant(eventName.Value, 0);
+            owner.EmitCallLine(apply, at);
+            owner.Op(TailDynamicApply, BeamWire.UnsignedTag, 3);
+            owner.Operand(BeamWire.UnsignedTag, frame);
+            Mark(next);
+            EmitTailLocal(entry, 2, null);
+            Mark(done);
+            owner.EmitConstant(result.Value, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(failure);
+            EmitCaseEnd(CaseSourceLocation(decision));
+
+            return true;
+        }
+
         private bool TryEmitClosedCallbackDefaults(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
@@ -885,7 +1056,8 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (recursiveClosure is null && TryEmitStackRelay(function))
+            if (recursiveClosure is null && (TryEmitStackRelay(function)
+                || function.Arity == 2 && TryEmitKeyedModuleLoop(function)))
             {
                 return true;
             }

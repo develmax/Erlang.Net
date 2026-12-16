@@ -1,5 +1,7 @@
 # Next steps
 
+Share proved tag and key tests across rows with the same result. [Validation](validation/part-2475-keyed-modules/README.md).
+
 Defer single-use tuple fields past the branch that selects a dynamic module call. [Validation](validation/part-2474-inherited-errors/README.md).
 
 Re-rank the remaining candidate functions by their earliest common difference. [Validation](validation/part-2473-record-options/README.md).

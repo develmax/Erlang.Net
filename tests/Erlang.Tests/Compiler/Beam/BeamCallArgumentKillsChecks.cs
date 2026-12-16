@@ -21370,6 +21370,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKeyedModules = "Project a callback payload only in the dynamic branch and keep a proven key live at the loop header.";
+
+    private static void VerifyKeyedModules()
+    {
+        const string source = """
+            -module(keyed_modules).
+            -export([run/1,open/2]).
+            run(L) -> walk(mode,L).
+            walk(K,[{K,M,V}|R]) when is_atom(M) ->
+                case erlang:module_loaded(M) of
+                    false -> M:accept(selected,self(),V);
+                    true -> walk(K,R)
+                end;
+            walk(K,[_|R]) -> walk(K,R);
+            walk(_,_) -> done.
+            open(K,[{K,M,V}|R]) when is_atom(M) ->
+                case erlang:module_loaded(M) of
+                    false -> M:accept(selected,self(),V);
+                    true -> open(K,R)
+                end;
+            open(K,[_|R]) -> open(K,R);
+            open(_,_) -> done.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "keyed_modules.erl"));
+        var body = Body("walk");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").ElementAt(1)) == 4)
+            || !body.Any(op => Opcode(op) == TailDynamicApply)
+            || !body.SkipWhile(op => Opcode(op) != Allocate).Any(op => Opcode(op) == GetTupleElement)
+            || !Body("open").Any(op => Opcode(op) == TailDynamicApply))
+        {
+            throw new InvalidOperationException(WrongKeyedModules);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongKeyedModules);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29081,6 +29125,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBinaryColumns();
         VerifyOptionRecords();
         VerifyInheritedErrors();
+        VerifyKeyedModules();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
