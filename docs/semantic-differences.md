@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2458. wrap_utype/3 now matches in the normalized comparison. [Validation](validation/part-2458-saved-products/README.md).
+
 Part 2457. infer_module_app/1 set_arg_anns/3 now match in the normalized comparison. [Validation](validation/part-2457-record-replacements/README.md).
 
 Part 2456. find/3 update/3 now match in the normalized comparison. [Validation](validation/part-2456-predicate-scans/README.md).

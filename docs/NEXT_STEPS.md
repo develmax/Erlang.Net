@@ -1,5 +1,7 @@
 # Next steps
 
+Analyze forwarded fields at shared record dispatch joins. [Validation](validation/part-2458-saved-products/README.md).
+
 Inspect product construction and shared record tail decisions. [Validation](validation/part-2457-record-replacements/README.md).
 
 Inspect guarded record fallback and nested record updates. [Validation](validation/part-2456-predicate-scans/README.md).

@@ -771,6 +771,75 @@ internal sealed partial class BeamModuleCompiler
 
         // The failure edge must not depend on the destructured argument.
         // Keep the original tuple intact through the common arity check.
+        private sealed record SavedProductInputs(Erlang.Pattern.Variable Saved, Expr.Call? Conversion);
+
+        private bool TryEmitSavedCallProducts(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: var parameters, Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Erlang.Pattern.Variable saved, Value: Expr.Call produce },
+                    Expr.Case
+                        {
+                            Value: Expr.Call { Arguments: [Expr.Variable input] } select, Clauses: [
+                            { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom key }], Body: Expr.Tuple first },
+                            { Guard: null, Patterns: [Erlang.Pattern.Variable bound], Body: Expr.Tuple second }
+                    ]
+                        }
+                ]
+                    }
+                }
+                ] || parameters.Any(item => item is not Erlang.Pattern.Variable)
+                || parameters[0] is not Erlang.Pattern.Variable original || original.Name != input.Name
+                || !DistinctBindings([.. parameters.Cast<Erlang.Pattern.Variable>(), saved, bound])
+                || !MatchesVariables(produce.Arguments, parameters.Cast<Erlang.Pattern.Variable>().ToArray())
+                || !TryResolveOrdinaryCallTarget(produce, out var producer)
+                || !TryResolveOrdinaryCallTarget(select, out var selector)
+                || LocalFunctionEntries.Walk(second).OfType<Expr.Call>().ToArray() is not
+                    [Expr.Call { Arguments: [Expr.Variable value] } convert]
+                || value.Name != bound.Name || !TryResolveOrdinaryCallTarget(convert, out var conversion))
+            {
+                return false;
+            }
+
+            // Each branch is a pure constructor graph after extracting at most
+            // one effect. The input is dead when select consumes it. Retain
+            // the first result in that same slot through the second call.
+            var left = PlanBoundProducts(
+                [],
+                new Expr.Sequence([first]),
+                bound.Name,
+                resident: new SavedProductInputs(saved, null)
+            );
+            var right = PlanBoundProducts(
+                [],
+                new Expr.Sequence([second]),
+                bound.Name,
+                resident: new SavedProductInputs(saved, convert)
+            );
+            if (left is null || right is null)
+            {
+                return false;
+            }
+
+            int otherwise = Label();
+            EmitFrameAllocation(function.Arity, 1);
+            SaveOutgoingX(0, 0);
+            var at = EmitBranchCall(produce with { Module = producer }, location);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            at = EmitBranchCall(select with { Module = selector }, at);
+            owner.EmitAtomTest(0, key.Name, otherwise);
+            left();
+            Mark(otherwise);
+            EmitBranchCall(convert with { Module = conversion }, at);
+            right();
+
+            return true;
+        }
+
         private bool TryEmitTaggedProducts(FunctionDefinition function)
         {
             if (function.Arity < 2 || !CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
@@ -779,7 +848,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (TryEmitListProducts(function) || function.Arity == 2 && TryEmitSavedProductDispatch(function))
+            if (TryEmitSavedCallProducts(function) || TryEmitListProducts(function) || function.Arity == 2 && TryEmitSavedProductDispatch(function))
             {
                 return true;
             }
@@ -945,7 +1014,8 @@ internal sealed partial class BeamModuleCompiler
             List<(Pattern, int)> projected,
             Expr.Sequence body,
             string? consumed,
-            ReusedPair? reuse = null
+            ReusedPair? reuse = null,
+            SavedProductInputs? resident = null
         )
         {
             var originalPair = reuse is null ? null : new ProductValue { Y = 0 };
@@ -965,6 +1035,17 @@ internal sealed partial class BeamModuleCompiler
                 inputs.Add(input);
 
                 return Bind(name, input);
+            }
+
+            ProductValue? conversion = null;
+            if (resident is not null)
+            {
+                bindings.Add(resident.Saved.Name, new ProductValue { Y = 0 });
+                if (resident.Conversion is not null)
+                {
+                    conversion = new ProductValue { X = 0 };
+                    inputs.Add(conversion);
+                }
             }
 
             foreach (var (name, register) in projected)
@@ -997,6 +1078,11 @@ internal sealed partial class BeamModuleCompiler
 
             ProductValue? Pure(Expr expression)
             {
+                if (ReferenceEquals(expression, resident?.Conversion))
+                {
+                    return conversion;
+                }
+
                 if (reuse is not null && expression is Expr.Tuple
                     {
                         Items: [
@@ -1197,10 +1283,18 @@ internal sealed partial class BeamModuleCompiler
             }
             output.Last = nodes.Count;
 
-            return consumed is null && nodes.All(item => item.Words > 0) ? null : ScheduleProductRegion(inputs, nodes, reuse is not null);
+            if (consumed is null && nodes.All(item => item.Words > 0)
+                || resident is not null && (nodes.Any(item => item.Words == 0) || conversion is { Last: < 0 }))
+            {
+                return null;
+            }
+
+            int? frame = resident is not null ? 1 : reuse is not null ? 2 : null;
+
+            return ScheduleProductRegion(inputs, nodes, frame);
         }
 
-        private Action? ScheduleProductRegion(List<ProductValue> inputs, List<ProductValue> nodes, bool framed)
+        private Action? ScheduleProductRegion(List<ProductValue> inputs, List<ProductValue> nodes, int? frame)
         {
             int firstCall = nodes.FindIndex(item => item.Call is not null);
             int allocate = nodes.FindIndex(item => item.Arithmetic is null);
@@ -1226,7 +1320,7 @@ internal sealed partial class BeamModuleCompiler
 
             int initialized = saved.Count(item => item.Start < firstCall);
             int slots = saved.Length;
-            int dense = inputs.Max(item => item.X) + 1;
+            int dense = inputs.Select(item => item.X + 1).DefaultIfEmpty().Max();
 
             foreach (var node in nodes)
             {
@@ -1411,9 +1505,9 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                if (framed)
+                if (frame is int retained)
                 {
-                    owner.EmitFrameReturn(2);
+                    owner.EmitFrameReturn(retained);
                 }
                 else if (pure)
                 {

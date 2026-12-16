@@ -20465,6 +20465,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSavedProducts = "Use one slot across the selector and build independent result terms in live registers.";
+
+    private static void VerifySavedProducts()
+    {
+        const string source = """
+            -module(saved_products).
+            -export([run/3,other/2]).
+            run(K,E,O) ->
+                T = prepare(K,E,O),
+                case key(K) of
+                    none -> {node,[T]};
+                    A -> {node,[{id,atom_to_list(A)}],[T]}
+                end.
+            prepare(K,E,O) -> put(saved,K), {E,O}.
+            key(K) -> K.
+            other(K,X) ->
+                T = prepare(K,X,X),
+                case key(K) of
+                    none -> {node,[T]};
+                    A -> {pair,[{id,atom_to_list(A)}],[T,K]}
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "saved_products.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Swap)
+            || body.Any(op => Opcode(op) == InitYRegisters)
+            || body.Count(op => Opcode(op) == Return) != 2
+            || body.Count(op => Opcode(op) == PutList) != 3)
+        {
+            throw new InvalidOperationException(WrongSavedProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSavedProducts);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28159,6 +28202,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMappedCaptures();
         VerifyPredicateScan();
         VerifyRecordUpdates();
+        VerifySavedProducts();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
