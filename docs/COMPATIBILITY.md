@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2403 checks the following behavior. The fixture checks both append orders, missing and existing keys, a guard shortcut, and failure when an integer lookup finds a float key. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2403-key-append/README.md).
+
 Part 2402 checks the following behavior. The fixture checks disjoint rows, a dynamic source, filtering, skipped tuples, empty input and invalid generators. Public calls exercise parsing and flattening with and without an inherited dictionary. [Validation](validation/part-2402-singleton-traversals/README.md).
 
 Part 2401 checks the following behavior. The fixture exercises direct mode, normal and abnormal termination, timeout, and preservation of an unrelated earlier message. Public calls include string, map report and format messages at a fixed timestamp plus the handler lifecycle. [Validation](validation/part-2401-timed-monitor/README.md).

@@ -17810,6 +17810,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKeyedLists = "Project the second key before allocating and preserve numeric mismatch failure edges.";
+
+    private static void VerifyKeyedLists()
+    {
+        const string source = """
+            -module(keyed_lists).
+            -export([insert/2,add/4]).
+            insert({K,_}=T,Acc) -> integrate(lists:keyfind(K,1,Acc),T,Acc).
+            integrate({K,L},{K,R},Acc) -> lists:keyreplace(K,1,Acc,{K,L++R});
+            integrate(false,T,Acc) -> [T|Acc].
+            add(K,_,{present,{K,_}},Acc) -> Acc;
+            add(K,V,_,Acc) ->
+                case lists:keyfind(K,1,Acc) of
+                    {K,Old} -> lists:keyreplace(K,1,Acc,{K,V++Old});
+                    false -> [{K,V}|Acc]
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "keyed_lists.erl"));
+        if (Body("integrate").Count(op => Opcode(op) == GetTupleElement) != 4
+            || !Body("integrate").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("add").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("add").Count(op => Opcode(op) == GetTupleElement) != 4
+            || Body("add").Count(op => Opcode(op) == CaseEnd) != 1)
+        {
+            throw new InvalidOperationException(WrongKeyedLists);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongKeyedLists);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25448,6 +25486,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedPairs();
         VerifyTrackedModes();
         VerifySingletonRows();
+        VerifyKeyedLists();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

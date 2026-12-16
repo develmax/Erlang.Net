@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2403 matched 1595/1649 normalized functions, 44/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2403-key-append/README.md).
+
 Part 2402 matched 1593/1649 normalized functions, 44/48 files plus 11/11 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2402-singleton-traversals/README.md).
 
 Part 2401 matched 1586/1649 normalized functions, 44/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2401-timed-monitor/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Check list subtraction and capture order across dynamic calls. [Validation](validation/part-2403-key-append/README.md).
+
 Check the enclosing tuple and list dispatch after generator lifting. [Validation](validation/part-2402-singleton-traversals/README.md).
 
 Check lowering and capture order for nested list generators and singleton sources. [Validation](validation/part-2401-timed-monitor/README.md).

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2403. merge/3 and v/4 agree. [Validation](validation/part-2403-key-append/README.md).
+
 Part 2402. The helper names and call sites in diameter_make were compared independently of the file result. [Validation](validation/part-2402-singleton-traversals/README.md).
 
 Part 2401. log_internal/2 now agrees. All 24 functions of logger_simple_h agree. [Validation](validation/part-2401-timed-monitor/README.md).

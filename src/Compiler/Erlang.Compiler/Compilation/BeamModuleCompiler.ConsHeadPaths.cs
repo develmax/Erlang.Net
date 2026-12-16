@@ -18,9 +18,279 @@ internal sealed partial class BeamModuleCompiler
             return function.Arity switch
             {
                 1 => TryEmitRecursiveSplice(function, failure),
+                3 when owner.receiveScratchRegisters is null => TryEmitKeyedAppendRows(function, failure),
+                4 when owner.receiveScratchRegisters is null => TryEmitKeyedAppendCase(function),
                 2 => TryEmitTaggedListFold(function, failure) || TryEmitKeyReplacement(function, failure),
                 _ => false
             };
+        }
+
+        private static bool ReadKeyAppend(
+            Expr body,
+            Erlang.Pattern.Variable key,
+            Erlang.Pattern.Variable list,
+            Erlang.Pattern.Variable left,
+            Erlang.Pattern.Variable right,
+            out Expr.Binary append
+        )
+        {
+            if (body is Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.KeyReplace, DynamicRemote: false,
+                    Arguments: [Expr.Variable searched, Expr.Literal { Value: Integer position }, Expr.Variable source,
+                        Expr.Tuple
+                    {
+                        Items: [Expr.Variable copied, Expr.Binary
+                        { Operator: ErlangOperators.Append, Left: Expr.Variable first, Right: Expr.Variable second } operation]
+                    }]
+                }
+                && position.Value == 1 && searched.Name == key.Name && copied.Name == key.Name
+                && source.Name == list.Name && first.Name == left.Name && second.Name == right.Name)
+            {
+                append = operation;
+
+                return true;
+            }
+
+            append = null!;
+
+            return false;
+        }
+
+        private static bool IsFirstKeyLookup(Expr expression, string key, string list) =>
+            expression is Expr.Call
+            {
+                Module: ListModuleNames.Module, Function: ListModuleNames.KeyFind, DynamicRemote: false,
+                Arguments: [Expr.Variable searched, Expr.Literal { Value: Integer position }, Expr.Variable source]
+            } && position.Value == 1 && searched.Name == key && source.Name == list;
+
+        private void EmitKeyResultShape(int missing, int invalid)
+        {
+            owner.Op(IsTuple, LabelTag, missing);
+            owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+            owner.Op(TestArity, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+        }
+
+        private void EmitKeyAppendExit(
+            Expr.Binary append,
+            int keySlot,
+            int listSlot,
+            BeamSourceLocation at
+        )
+        {
+            int frame = Math.Max(keySlot, listSlot) + 1;
+            owner.EmitArithmeticLine(append.SourceLine, ref at);
+            EmitAppend();
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 3);
+            owner.Operand(YRegisterTag, keySlot);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(Term.I(1), 1);
+            ReloadOutgoingY(listSlot, 2);
+            ReloadOutgoingY(keySlot, 0);
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 4);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ListModuleNames.Module, ListModuleNames.KeyReplace, 4));
+            owner.Operand(BeamWire.UnsignedTag, frame);
+        }
+
+        private bool TryEmitKeyedAppendRows(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [
+                        Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable old] },
+                        Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable same, Erlang.Pattern.Variable added] },
+                        Erlang.Pattern.Variable list],
+                    Body: var body
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } },
+                        Erlang.Pattern.Variable pair, Erlang.Pattern.Variable rest],
+                    Body: Expr.List { Items: [Expr.Variable head], Tail: Expr.Variable tail }
+                }]
+                || key.Name != same.Name || !DistinctBindings(
+                    key,
+                    old,
+                    added,
+                    list
+                )
+                || !DistinctBindings(pair, rest) || pair.Name != head.Name || rest.Name != tail.Name
+                || !ReadKeyAppend(
+                    body,
+                    key,
+                    list,
+                    old,
+                    added,
+                    out var operation
+                )
+                || !HasOnlyLocalCalls(function, 3, IsKeyLookupSite))
+            {
+                return false;
+            }
+
+            int missing = Label();
+            EmitKeyResultShape(missing, failure);
+            owner.EmitTuplePart(0, 0, 3);
+            owner.EmitTuplePart(1, 0, 4);
+            // keyfind uses numeric equality. The repeated head variable still
+            // requires exact equality, and failure must see all three inputs.
+            owner.Op(ExactEqualTest, LabelTag, failure);
+            owner.Operand(XRegisterTag, 4);
+            owner.Operand(XRegisterTag, 3);
+            EmitFrameAllocation(4, 2);
+            SaveOutgoingX(3, 0);
+            SaveOutgoingX(2, 1);
+            owner.EmitTuplePart(1, 1, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitKeyAppendExit(
+                operation,
+                0,
+                1,
+                location
+            );
+            Mark(missing);
+            EmitOwnedRecordHeap(ConsHeapWords, 3);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 2, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            static bool IsKeyLookupSite(FunctionDefinition caller, Expr.Call call)
+            {
+                if (call.Arguments is not [var lookup, Expr.Variable input, Expr.Variable sequence])
+                {
+                    return false;
+                }
+
+                return caller.Clauses.Any(row => ReferenceEquals(row.Body, call)
+                    && row.Patterns.OfType<AliasPattern>().Any(alias => TryReadPatternAlias(alias, out var variable, out var shape)
+                        && input.Name == variable.Name && shape is Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable field, _] }
+                        && IsFirstKeyLookup(lookup, field.Name, sequence.Name)));
+            }
+        }
+
+        private bool TryEmitKeyedAppendCase(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.Variable match, var unused,
+                        Erlang.Pattern.Tuple
+                    {
+                        Items: [Erlang.Pattern.Literal { Value: Atom tag },
+                            Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable compared, var ignored] }]
+                    },
+                        Erlang.Pattern.Variable previous], Body: Expr.Variable unchanged
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable value, var any, Erlang.Pattern.Variable list],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call lookup,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple
+                            { Items: [Erlang.Pattern.Variable same, Erlang.Pattern.Variable old] }], Body: var replace
+                        },
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                            Body: Expr.List { Items: [Expr.Tuple { Items: [Expr.Variable a, Expr.Variable b] }], Tail: Expr.Variable tail }
+                        }]
+                    }
+                }]
+                || !IsEffectWildcard(unused) || !IsEffectWildcard(ignored) || !IsEffectWildcard(any)
+                || !DistinctBindings(match, previous) || match.Name != compared.Name || previous.Name != unchanged.Name
+                || !DistinctBindings(
+                    key,
+                    value,
+                    list,
+                    old
+                )
+                || same.Name != key.Name || a.Name != key.Name || b.Name != value.Name || tail.Name != list.Name
+                || !IsFirstKeyLookup(lookup, key.Name, list.Name)
+                || !(ReadKeyAppend(
+                    replace,
+                    key,
+                    list,
+                    value,
+                    old,
+                    out var append
+                ) || ReadKeyAppend(
+                    replace,
+                    key,
+                    list,
+                    old,
+                    value,
+                    out append
+                )))
+            {
+                return false;
+            }
+
+            int search = Label();
+            int missing = Label();
+            int invalid = Label();
+            EmitDetailRecordTest(
+                2,
+                2,
+                tag,
+                search
+            );
+            owner.EmitTuplePart(2, 1, 2);
+            owner.EmitTupleCheck(2, 2, search);
+            owner.EmitTuplePart(2, 0, 2);
+            owner.Op(ExactEqualTest, LabelTag, search);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.MoveToX0(XRegisterTag, 3);
+            owner.instructions.WriteByte(Return);
+
+            Mark(search);
+            EmitFrameAllocation(4, 3);
+            SaveOutgoingX(3, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                2
+            );
+            owner.EmitConstant(Term.I(1), 1);
+            var at = EmitBranchCall(lookup, location);
+            EmitKeyResultShape(missing, invalid);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(ExactEqualTest, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 2);
+            int saved = append.Left is Expr.Variable first && first.Name == value.Name ? 0 : 1;
+            owner.EmitTuplePart(0, 1, 1 - saved);
+            ReloadOutgoingY(1, saved);
+            owner.EmitSlotKills([1]);
+            EmitKeyAppendExit(
+                append,
+                2,
+                0,
+                at
+            );
+
+            Mark(missing);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 0);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(YRegisterTag, 1);
+            owner.Op(PutList, XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(3);
+            Mark(invalid);
+            owner.EmitLine(at);
+            owner.Op(CaseEnd, XRegisterTag, 0);
+
+            return true;
         }
 
         private bool TryEmitRecursiveSplice(FunctionDefinition function, int failure)

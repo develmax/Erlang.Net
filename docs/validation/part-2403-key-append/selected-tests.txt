@@ -1,0 +1,16 @@
+compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard
+compiler/beam/joins-two-protected-tuple-guard-values-in-source-order
+compiler/beam/keeps-a-checked-tuple-guard-fold-in-x
+compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keyfind-result-typed-tuple-test
+compiler/beam/partitions-keyfind-tuple-before-false-with-bound-key
+compiler/beam/reuses-a-checked-tuple-for-its-terminal-field-equality
+compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls
+compiler/beam/shares-a-checked-tuple-across-a-guard-retry
+compiler/beam/sinks-checked-tuple-fields-through-guards
+compiler/beam/streams-checked-tuple-fields-through-tail-call-guards
+compiler/beam/trims-keyfind-frames-after-a-pair-match
+compiler/beam/uses-successful-tuple-size-bounds-in-guards
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp
