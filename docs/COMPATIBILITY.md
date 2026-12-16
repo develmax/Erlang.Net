@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2424 checks the following behavior. Compare both RFC dictionary variants via build_CER/2. Exercise independent tuples, arbitrary list tails, wrong lengths, missing tags and unused receivers on both VMs. [Validation](validation/part-2424-remote-columns/README.md).
+
 Part 2423 checks the following behavior. Exercise both dictionary representations through build_CER/2 with the RFC 3588 and RFC 6733 dictionaries. The independent fixture also covers improper tails, long lists, nonintegers and tag rejection. [Validation](validation/part-2423-singleton-alternatives/README.md).
 
 Part 2422 checks the following behavior. Two independent callbacks use a different nested tuple path and exercise failure on an invalid generator source, skipped rows and ordered side effects. Public events verify formatted output, returned state and file updates. [Validation](validation/part-2422-projected-order/README.md).

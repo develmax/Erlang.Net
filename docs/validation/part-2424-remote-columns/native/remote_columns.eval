@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=remote_columns,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{{k,foo},[{a,[11,12]},{b,z}]}=M:run({row,[1,2],z},M),
+[{k,bar},2,3]=M:replace([1,2,3],M),[{k,bar}|x]=M:replace([1|x],M),
+{row,2,2,4,5,5}=M:cols([1,2,3,4,5],M),ok=M:project(b,ok,invalid),
+lists:foreach(fun({F,R})->try apply(M,F,[R,M]) of _->error(unexpected) catch error:{badmatch,R}->ok end end,[{cols,[1,2]},{cols,[1,2,3,4,5,6]},{replace,[]}]),
+try M:run(bad,M) catch error:function_clause->ok end,io:format("ok~n"),halt().

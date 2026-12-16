@@ -18747,6 +18747,62 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRemoteColumns = "Reuse dying slots across dynamic projections and preserve list failure values.";
+
+    private static void VerifyRemoteColumns()
+    {
+        const string source = """
+            -module(remote_columns).
+            -export([run/2,replace/2,cols/2,project/3,key/1,open/2,get/1,get/2,put/1,put/2]).
+            run({row,_,_}=R,D) ->
+              T=D:key(foo),
+              Z=lists:zip(D:get(T,names),tl(tuple_to_list(R))),
+              D:put(T,[{K,project(K,V,D)} || {K,V} <- Z]).
+            replace(R,D) ->
+              T=D:key(bar),
+              [_|L]=D:get(R),
+              D:put([T|L]).
+            cols(R,D) ->
+              [A,B,C,E,F]=D:get([one,two,three,four,five],R),
+              {row,inc(A),B,inc(C),inc(E),F}.
+            project(a=K,L,D) ->
+              T=D:key(K),
+              R=D:open(T,[]),
+              N=D:get(key,R),
+              [inc_pair(X,N) || X <- L];
+            project(_,V,_) -> V.
+            inc(X) -> X+1.
+            inc_pair(X,N) -> X+N.
+            key(V) -> {k,V}.
+            open({k,a},[]) -> 10.
+            get(L) -> L.
+            get({k,foo},names) -> [a,b];
+            get(key,N) -> N;
+            get(_,R) -> R.
+            put(L) -> L.
+            put(K,L) -> {K,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "remote_columns.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == TrimFrame)
+            || !Body("replace").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("cols").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("project").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongRemoteColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRemoteColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26407,6 +26463,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyEventMatrix();
         VerifyLiftedDefinitionOrder();
         VerifySingletonConversion();
+        VerifyRemoteColumns();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

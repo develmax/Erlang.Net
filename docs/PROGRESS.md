@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2424 matched 1623/1649 normalized functions, 46/48 files plus 34/34 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2424-remote-columns/README.md).
+
 Part 2423 matched 1618/1649 normalized functions, 46/48 files plus 9/9 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2423-singleton-alternatives/README.md).
 
 Part 2422 matched 1616/1649 normalized functions, 46/48 files plus 43/43 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2422-projected-order/README.md).

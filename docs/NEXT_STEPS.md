@@ -1,5 +1,7 @@
 # Next steps
 
+Check guard partitioning, exception handlers and tail fun arguments. [Validation](validation/part-2424-remote-columns/README.md).
+
 Check dynamic remote argument ordering. [Validation](validation/part-2423-singleton-alternatives/README.md).
 
 Check shared singleton conversions in diameter_capx. [Validation](validation/part-2422-projected-order/README.md).

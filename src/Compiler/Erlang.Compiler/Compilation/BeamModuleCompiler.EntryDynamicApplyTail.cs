@@ -6,12 +6,521 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record ColumnApply(Expr.Call Call, Atom Method, IReadOnlyList<Expr> Args);
+
+        private ColumnApply? ReadColumnApply(Expr expression, Pattern.Variable receiver)
+        {
+            if (expression is not Expr.Call { DynamicRemote: true } call
+                || ReadFixedApply(call) is not (Expr.Variable module, Expr.Literal { Value: Atom name }, var args)
+                || module.Name != receiver.Name)
+            {
+                return null;
+            }
+
+            return new(call, name, args);
+        }
+
+        private void CopyColumnX(int from, int to) => owner.MoveRegister(
+            XRegisterTag,
+            from,
+            XRegisterTag,
+            to
+        );
+
+        private void ExchangeColumn(int slot)
+        {
+            owner.Op(Swap, YRegisterTag, slot);
+            owner.Operand(XRegisterTag, 0);
+        }
+
+        // setup_args appends the module and function after the value operands.
+        // Schedule register dependencies before literals, and defer a final
+        // independent X0 write until the dead stack prefix has been removed.
+        private BeamSourceLocation EmitColumnCall(
+            ColumnApply apply,
+            BeamSourceLocation previous,
+            int? moduleSlot = null,
+            Action? registers = null,
+            Term? first = null,
+            Term? second = null,
+            Action? trim = null,
+            int? tail = null
+        )
+        {
+            int width = apply.Args.Count;
+            if (moduleSlot is int slot && width > 1)
+            {
+                ReloadOutgoingY(slot, width);
+            }
+            registers?.Invoke();
+            owner.EmitConstant(apply.Method, width + 1);
+            if (moduleSlot is int unary && width == 1)
+            {
+                ReloadOutgoingY(unary, width);
+            }
+            if (second is not null)
+            {
+                owner.EmitConstant(second, 1);
+            }
+            trim?.Invoke();
+            if (first is not null)
+            {
+                owner.EmitConstant(first, 0);
+            }
+
+            return EmitPreparedApply(
+                apply.Call,
+                width,
+                tail,
+                previous
+            );
+        }
+
+        private bool TryEmitRemoteColumns(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure)
+            {
+                return false;
+            }
+            if (function.IsRecursiveListMapper)
+            {
+                return TryEmitZippedColumnMapper(function);
+            }
+            if (function.Clauses is not [{ Guard: null, Body: Expr.Sequence sequence } clause])
+            {
+                return TryEmitRemoteDefault(function);
+            }
+            if (clause.Patterns is not [var pattern, Pattern.Variable module] || IsWildcard(module))
+            {
+                return false;
+            }
+
+            if (pattern is Pattern.Variable input && DistinctBindings(input, module))
+            {
+                return TryEmitRemoteProduct(sequence, input, module)
+                    || TryEmitRemoteReplacement(sequence, input, module);
+            }
+
+            return pattern is AliasPattern alias && TryReadPatternAlias(alias, out var row, out var shape)
+                && shape is Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple
+                && tuple.Items.Skip(1).All(IsEffectWildcard) && DistinctBindings(row, module)
+                && TryEmitZippedColumns(
+                    sequence,
+                    row,
+                    module,
+                    tag,
+                    tuple.Items.Count,
+                    failure
+                );
+        }
+
+        private bool TryEmitRemoteProduct(Expr.Sequence sequence, Pattern.Variable input, Pattern.Variable module)
+        {
+            if (sequence.Items is not [
+                Expr.Match { Pattern: Pattern.List { Tail: null } list, Value: var read } match,
+                var output]
+                || (output is Expr.RecordConstruction { Wildcard: null } record ? RecordExpressions.Create(record) : output)
+                    is not Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, ..] } result
+                || ReadColumnApply(read, module) is not { Args: [var key, Expr.Variable arg] } query
+                || arg.Name != input.Name || !TryFoldSourceConstant(key, out var constant)
+                || list.Items.Count < 2 || list.Items.Count + 1 != result.Items.Count
+                || list.Items.Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings([input, module, .. list.Items.Cast<Pattern.Variable>()]))
+            {
+                return false;
+            }
+
+            // X0 stays intact on all badmatch edges. The first mapped head
+            // can go directly to X1. Only later heads cross the first call.
+            var calls = new List<(int Index, Expr.Call Call)>();
+            int count = list.Items.Count;
+            for (int i = 0; i < count; i++)
+            {
+                var variable = (Pattern.Variable)list.Items[i];
+                Expr field = result.Items[i + 1];
+                if (field is Expr.Variable value && value.Name == variable.Name)
+                {
+                    continue;
+                }
+                if (field is not Expr.Call { Module: null, DynamicRemote: false } call
+                    || !MatchesVariables(call.Arguments, variable) || !HasOrdinaryClosedTryTarget(call))
+                {
+                    return false;
+                }
+                calls.Add((i, call));
+            }
+            if (calls.Count == 0 || calls[0].Index != 0)
+            {
+                return false;
+            }
+
+            int bad = Label();
+            int frame = count - 1;
+            EmitFrameAllocation(2, frame);
+            EmitFrameInitialization(0, frame);
+            var at = EmitColumnCall(
+                query,
+                location,
+                registers: () =>
+                {
+                    CopyColumnX(1, 2);
+                    CopyColumnX(0, 1);
+                },
+                first: constant
+            );
+            var slots = new int[count];
+            for (int i = 0; i < count; i++)
+            {
+                int cursor = i == 0 ? 0 : 2;
+                owner.EmitNonemptyList(cursor, bad);
+                slots[i] = count - i - 1;
+                owner.EmitListParts(
+                    cursor,
+                    i == 0 ? XRegisterTag : YRegisterTag,
+                    i == 0 ? 1 : slots[i],
+                    XRegisterTag,
+                    2
+                );
+            }
+            owner.EmitNilTest(XRegisterTag, 2, bad);
+
+            int live = 0;
+            owner.MoveToX0(XRegisterTag, 1);
+            foreach (var (index, call) in calls)
+            {
+                if (index != 0)
+                {
+                    // The old result and the next argument exchange homes.
+                    // No extra Y register is needed for a mapped column.
+                    ExchangeColumn(slots[index]);
+                    slots[live] = slots[index];
+                    live = index;
+                }
+                owner.EmitCallLine(call, at);
+                Call(null, call.Function, 1);
+                at = CallLocation(call, at);
+            }
+
+            EmitOwnedRecordHeap(count + 2, 1);
+            owner.EmitTupleHeader(XRegisterTag, count + 1);
+            owner.LiteralOperand(tag);
+            for (int i = 0; i < count; i++)
+            {
+                owner.Operand(i == live ? XRegisterTag : YRegisterTag, i == live ? 0 : slots[i]);
+            }
+            owner.EmitFrameReturn(frame);
+            EmitBinaryDetailBadMatch(bad, match, query.Call);
+
+            return true;
+        }
+
+        private bool TryEmitRemoteReplacement(Expr.Sequence sequence, Pattern.Variable input, Pattern.Variable module)
+        {
+            if (sequence.Items is not [
+                Expr.Match { Pattern: Pattern.Variable name, Value: var lookup },
+                Expr.Match { Pattern: Pattern.List { Items: [var head], Tail: Pattern.Variable rest }, Value: var read } match,
+                var construct]
+                || !IsEffectWildcard(head) || !DistinctBindings(
+                    input,
+                    module,
+                    name,
+                    rest
+                )
+                || ReadColumnApply(lookup, module) is not { Args: [Expr.Literal key] } first
+                || ReadColumnApply(read, module) is not { Args: [Expr.Variable arg] } query || arg.Name != input.Name
+                || ReadColumnApply(construct, module) is not
+                { Args: [Expr.List { Items: [Expr.Variable replacement], Tail: Expr.Variable tail }] } last
+                || replacement.Name != name.Name || tail.Name != rest.Name)
+            {
+                return false;
+            }
+
+            int bad = Label();
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            var at = EmitColumnCall(first, location, first: key.Value);
+            ExchangeColumn(1);
+            at = EmitColumnCall(query, at, 0);
+            owner.EmitNonemptyList(0, bad);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            owner.Op(GetTail, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 1), 0, 0);
+            EmitColumnCall(
+                last,
+                at,
+                0,
+                tail: 2
+            );
+            EmitBinaryDetailBadMatch(bad, match, query.Call);
+
+            return true;
+        }
+
+        private bool TryEmitRemoteDefault(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [AliasPattern key, Pattern.Variable list, Pattern.Variable module],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match { Pattern: Pattern.Variable name, Value: var lookup },
+                        Expr.Match { Pattern: Pattern.Variable item, Value: var create },
+                        Expr.Match { Pattern: Pattern.Variable value, Value: var read },
+                        Expr.Call finish]
+                    }
+                },
+                { Guard: null, Patterns: [var left, Pattern.Variable other, var right], Body: Expr.Variable unchanged }]
+                || !IsEffectWildcard(left) || !IsEffectWildcard(right) || IsWildcard(other) || other.Name != unchanged.Name
+                || !TryReadPatternAlias(key, out var input, out var pattern)
+                || pattern is not Pattern.Literal { Value: Atom tag }
+                || !DistinctBindings(
+                    input,
+                    list,
+                    module,
+                    name,
+                    item,
+                    value
+                )
+                || ReadColumnApply(lookup, module) is not { Args: [Expr.Variable alias] } first || alias.Name != input.Name
+                || ReadColumnApply(create, module) is not { Args: [Expr.Variable type, var init] } second
+                || type.Name != name.Name || !TryFoldSourceConstant(init, out var seed)
+                || ReadColumnApply(read, module) is not { Args: [Expr.Literal field, Expr.Variable record] } third
+                || record.Name != item.Name || !MatchesVariables(finish.Arguments, list, value)
+                || !HasOrdinaryClosedTryTarget(finish))
+            {
+                return false;
+            }
+
+            int fallback = Label();
+            EmitColumnComparison(0, tag, fallback);
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            var at = EmitColumnCall(
+                first,
+                location,
+                registers: () => CopyColumnX(2, 1),
+                first: tag
+            );
+            at = EmitColumnCall(
+                second,
+                at,
+                0,
+                second: seed
+            );
+            var live = new Dictionary<string, int> { [list.Name] = 1 };
+            EmitColumnCall(
+                third,
+                at,
+                0,
+                () => CopyColumnX(0, 1),
+                field.Value,
+                trim: () => CompactCallSlots(live, 2)
+            );
+            CopyColumnX(0, 1);
+            ReloadOutgoingY(live[list.Name], 0);
+            EmitTailLocal(owner.LocalCallTarget(finish.Function, 2, entries[(finish.Function, 2)]), 2, live.Count);
+            Mark(fallback);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private bool TryEmitZippedColumns(
+            Expr.Sequence sequence,
+            Pattern.Variable row,
+            Pattern.Variable module,
+            Atom tag,
+            int arity,
+            int failure
+        )
+        {
+            if (sequence.Items is not [
+                Expr.Match { Pattern: Pattern.Variable name, Value: var lookup },
+                Expr.Match
+                {
+                    Pattern: Pattern.Variable values, Value: Expr.Call
+                    {
+                        Module: ListModuleNames.Module, Function: ListModuleNames.Zip, DynamicRemote: false,
+                        Arguments: [var read, Expr.Call
+                        {
+                            Function: AutoImportNames.Tl, DynamicRemote: false,
+                            Arguments: [Expr.Call { Function: AutoImportNames.TupleToList, DynamicRemote: false } convert]
+                        } tail]
+                    } zip
+                },
+                var construct]
+                || !DistinctBindings(
+                    row,
+                    module,
+                    name,
+                    values
+                ) || !owner.ResolvesErlangBif(convert)
+                || !owner.ResolvesErlangBif(tail) || !MatchesVariables(convert.Arguments, row)
+                || ReadColumnApply(lookup, module) is not { Args: [Expr.Literal key] } first
+                || ReadColumnApply(read, module) is not { Args: [Expr.Variable type, Expr.Literal field] } query
+                || type.Name != name.Name || ReadColumnApply(construct, module) is not
+                { Args: [Expr.Variable target, Expr.Call transform] } last
+                || target.Name != name.Name || !HasOrdinaryClosedTryTarget(transform)
+                || !MatchesVariables(transform.Arguments, values, module))
+            {
+                return false;
+            }
+
+            // The checked tuple has a tag, so tuple_to_list produces a
+            // nonempty list. Its tail cannot raise or require a second BIF.
+            EmitDetailRecordTest(
+                0,
+                arity,
+                tag,
+                failure
+            );
+            EmitFrameAllocation(2, 3);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            var at = EmitColumnCall(first, location, first: key.Value);
+            SaveOutgoingX(0, 0);
+            at = EmitColumnCall(
+                query,
+                at,
+                1,
+                second: field.Value
+            );
+            ExchangeColumn(2);
+            owner.EmitCallLine(convert, at);
+            Call(ErlangModuleNames.Module, convert.Function, 1);
+            owner.Op(GetTail, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            ReloadOutgoingY(2, 0);
+            var live = new Dictionary<string, int> { [name.Name] = 0, [module.Name] = 1 };
+            int frame = CompactCallSlots(live, 3);
+            owner.EmitCallLine(zip, CallLocation(convert, at));
+            Call(zip.Module, zip.Function, 2);
+            ReloadOutgoingY(live[module.Name], 1);
+            at = CallLocation(zip, at);
+            owner.EmitCallLine(transform, at);
+            Call(null, transform.Function, 2);
+            EmitColumnCall(
+                last,
+                CallLocation(transform, at),
+                live[module.Name],
+                () => CopyColumnX(0, 1),
+                trim: () => ReloadOutgoingY(live[name.Name], 0),
+                tail: frame
+            );
+
+            return true;
+        }
+
+        // lists:zip/2 returns a proper list of pairs on every normal edge.
+        // Reject escaping helpers and require that every seed is the fresh
+        // zip binding, with no path through an arbitrary argument.
+        private bool TryEmitZippedColumnMapper(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || function.IsStrictRecursiveListMapper || !function.HasProperListResult
+                || function.RecursiveGenerator is not { Qualifiers: [ComprehensionQualifier.Generator { Strict: false }] }
+                || function.Clauses[0] is not
+                {
+                    Guard: null, Patterns: [
+                        Pattern.List { Items: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable val] }], Tail: Pattern.Variable rest },
+                        Pattern.Variable env],
+                    Body: Expr.List { Items: [var item], Tail: Expr.Call recur }
+                }
+                || (item is Expr.Block block ? block.Body : item) is not Expr.Tuple { Items: [Expr.Variable label, Expr.Call call] }
+                || !DistinctBindings(
+                    key,
+                    val,
+                    rest,
+                    env
+                ) || label.Name != key.Name
+                || !HasOrdinaryClosedTryTarget(call) || !MatchesVariables(
+                    call.Arguments,
+                    key,
+                    val,
+                    env
+                )
+                || !MatchesVariables(recur.Arguments, rest, env) || recur.Function != function.Name
+                || !HasOnlyLocalCalls(
+                    function,
+                    2,
+                    (caller, edge) => caller == function
+                        ? MatchesVariables(edge.Arguments, rest, env)
+                        : IsZipColumnSeed(caller, edge)
+                ))
+            {
+                return false;
+            }
+
+            int end = Label();
+            owner.EmitNonemptyList(0, end);
+            EmitFrameAllocation(2, 3);
+            SaveOutgoingX(1, 2);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitTuplePart(0, 1, 1);
+            ReloadOutgoingY(2, 2);
+            ReloadOutgoingY(0, 0);
+            owner.EmitCallLine(call, location);
+            Call(null, call.Function, 3);
+            ReloadOutgoingY(1, 2);
+            ReloadOutgoingY(2, 1);
+            SaveOutgoingX(0, 2);
+            var live = new Dictionary<string, int> { [key.Name] = 0, [val.Name] = 2 };
+            int frame = CompactCallSlots(live, 3);
+            owner.MoveToX0(XRegisterTag, 2);
+            Call(null, function.Name, 2);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, live[key.Name]);
+            owner.Operand(YRegisterTag, live[val.Name]);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+            owner.EmitFrameReturn(frame);
+            Mark(end);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private bool IsZipColumnSeed(FunctionDefinition caller, Expr.Call edge) =>
+            caller.Clauses is [
+                {
+                    Body: Expr.Sequence
+                    {
+                        Items: [.., Expr.Match
+                        {
+                            Pattern: Pattern.Variable pairs,
+                            Value: Expr.Call { Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Zip, Arguments.Count: 2 }
+                        }, Expr.Call final]
+                    }
+                }]
+            && edge.Arguments[0] is Expr.Variable input && input.Name == pairs.Name
+            && ReadFixedApply(final) is { } apply && apply.Arguments.Any(arg => ReferenceEquals(arg, edge));
+
         private bool TryEmitCallWrapperPaths(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 return false;
+            }
+
+            if (TryEmitRemoteColumns(function, failure))
+            {
+                return true;
             }
 
             if (function.Clauses is not [{ Guard: null } clause])
