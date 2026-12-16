@@ -18257,6 +18257,36 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTupleMapper = "Save only the recursive tail and rebuild tuple fields in source list order.";
+
+    private static void VerifyTupleMapper()
+    {
+        const string source = """
+            -module(tuple_mapper).
+            -export([run/1,reverse/1]).
+            run(Items) -> [lists:duplicate(2,[A,B]) || {A,B} <- Items].
+            reverse(Items) -> [lists:duplicate(2,[B,A]) || {A,B} <- Items].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tuple_mapper.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || body.Any(op => Opcode(op) == TrimFrame)
+            || !Body("-reverse/1-lc$^0/1-0-").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1))
+        {
+            throw new InvalidOperationException(WrongTupleMapper);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTupleMapper);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25906,6 +25936,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCapturedDifference();
         VerifyRowUpdates();
         VerifyProjectedFields();
+        VerifyTupleMapper();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -2598,7 +2598,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -2633,13 +2633,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle
@@ -4245,8 +4245,74 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitMappedPairList(FunctionDefinition function)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity != 1
+                || !function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || function.RecursiveGenerator is not
+                {
+                    Qualifiers: [ComprehensionQualifier.Generator
+                    {
+                        Strict: false, Pattern: Pattern.Tuple { Items: [Pattern.Variable left, Pattern.Variable right] }
+                    }],
+                    Items: [Expr.Call
+                    {
+                        Arguments: [var seed, Expr.List { Items: [Expr.Variable first, Expr.Variable second], Tail: null }]
+                    } consume]
+                }
+                || !DistinctBindings(left, right) || first.Name == second.Name
+                || !(first.Name == left.Name && second.Name == right.Name || first.Name == right.Name && second.Name == left.Name)
+                || !TryFoldSourceConstant(seed, out var initial) || !TryResolveOrdinaryCallTarget(consume, out _)
+                || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            // A rejected row keeps the tail in the recursive argument
+            // register. Only the successful path needs space for two cells.
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            EmitTupleArityGuard(1, 2, skip);
+            EmitFrameAllocation(2, 1, 2 * ConsHeapWords);
+            SaveOutgoingX(0, 0);
+            owner.EmitTuplePart(1, 0, 0);
+            owner.EmitTuplePart(1, 1, 1);
+
+            int head = first.Name == left.Name ? 0 : 1;
+            int tail = 1 - head;
+            owner.Op(PutList, XRegisterTag, tail);
+            owner.LiteralOperand(Nil.Value);
+            owner.Operand(XRegisterTag, tail);
+            owner.Op(PutList, XRegisterTag, head);
+            owner.Operand(XRegisterTag, tail);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitConstant(initial, 0);
+            var at = EmitBranchCall(consume, location);
+            owner.EmitMappingResult(entry, at == location ? null : location);
+
+            Mark(skip);
+            owner.Op(TailLocalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(LabelTag, entry);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitMappedCallFrame(FunctionDefinition function)
         {
+            if (TryEmitMappedPairList(function))
+            {
+                return true;
+            }
+
             if (function.RecursiveGenerator is not { Items: [var mapped], Qualifiers: [ComprehensionQualifier.Generator generator, ..] } plan
                 || !entries.TryGetValue((function.Name, function.Arity), out int entry))
             {

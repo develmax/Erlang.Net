@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2413 matched 1608/1649 normalized functions, 45/48 files plus 8/8 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2413-mapped-pairs/README.md).
+
 Part 2412 matched 1607/1649 normalized functions, 45/48 files plus 75/75 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2412-projected-fields/README.md).
 
 Part 2411 matched 1605/1649 normalized functions, 45/48 files plus 206/206 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2411-record-aliases/README.md).

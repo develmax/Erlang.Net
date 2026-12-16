@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2413. The recursive formatting helper now agrees. [Validation](validation/part-2413-mapped-pairs/README.md).
+
 Part 2412. Both aggregate consumers now agree. [Validation](validation/part-2412-projected-fields/README.md).
 
 Part 2411. Both record enrichment functions now agree. [Validation](validation/part-2411-record-aliases/README.md).

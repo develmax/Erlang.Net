@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2413 checks the following behavior. A fixture exercises both argument permutations, improper input and nonmatching rows. Public error_report handling through an IO server verifies formatted output and omission of a non-pair element. [Validation](validation/part-2413-mapped-pairs/README.md).
+
 Part 2412 checks the following behavior. The fixture checks both arities, unproven public calls, invalid inner shapes and a throwing consumer. Public handle_event calls exercise both header layouts through an Erlang IO server and verify the emitted text shape. [Validation](validation/part-2412-projected-fields/README.md).
 
 Part 2411 checks the following behavior. A synthetic module exercises a fresh record, an aliased record, wrong input tags, a missing key, a hit and an invalid lookup response. Public handle_event calls check ETS hit, miss, malformed tuple and bypass. [Validation](validation/part-2411-record-aliases/README.md).

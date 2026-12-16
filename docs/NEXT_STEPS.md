@@ -1,5 +1,7 @@
 # Next steps
 
+Check nested lookup continuations and shared case results. [Validation](validation/part-2413-mapped-pairs/README.md).
+
 Rank allocations around nested report and error calls. [Validation](validation/part-2412-projected-fields/README.md).
 
 Use the same record shape proofs when selecting the report and error paths. [Validation](validation/part-2411-record-aliases/README.md).
