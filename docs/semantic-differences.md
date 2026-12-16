@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2434. main_loop/2 now matches in the normalized comparison. [Validation](validation/part-2434-typed-mail/README.md).
+
 Part 2433. handle_msg/2 now matches in the normalized comparison. [Validation](validation/part-2433-pending-answers/README.md).
 
 Part 2432. kill_all_procs_1/3 now matches in the normalized comparison. [Validation](validation/part-2432-visit-counters/README.md).

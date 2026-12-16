@@ -1,5 +1,7 @@
 # Next steps
 
+Share nested record projections before tail dispatch. [Validation](validation/part-2434-typed-mail/README.md).
+
 Follow the integer record field across recursive mailbox handlers. [Validation](validation/part-2433-pending-answers/README.md).
 
 Check shared tuple dispatch and the original failing value across a reply. [Validation](validation/part-2432-visit-counters/README.md).

@@ -5050,12 +5050,226 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+
+        private bool TryEmitRecordCounterMailbox(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || function.Clauses is not [
+                {
+                    Body: Expr.Receive
+                    {
+                        Clauses: [_,
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom tag },
+                        Pattern.Variable parent, Pattern.Variable why]
+                            }], Body: Expr.Call stop
+                        },
+                        {
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom same },
+                        Pattern.Variable child, Pattern.Variable reason]
+                            }],
+                            Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.ExactEqual,
+                                Left: Expr.RecordAccess { Value: Expr.Variable carrier } watch, Right: Expr.Variable compared
+                            },
+                            Body: Expr.Call
+                            {
+                                Arguments: [Expr.Variable error, Expr.RecordUpdate
+                                {
+                                    Value: Expr.Variable copy,
+                                    Fields: [{ Index: var index, Value: Expr.Literal reset }]
+                                } clear]
+                            } close
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom trigger },
+                        var unused, Pattern.Literal { Value: Atom timeout }]
+                            }],
+                            Body: Expr.Call { Arguments: [Expr.Literal normal, Expr.Variable passed] } timed
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom eventTag },
+                        Pattern.Variable removed, var ignored]
+                            }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                        Expr.Match
+                                {
+                                    Pattern: Pattern.Variable list, Value: Expr.Call
+                                    {
+                                        Arguments: [Expr.Variable item,
+                            Expr.RecordAccess { Value: Expr.Variable prior } items]
+                                    } delete
+                                },
+                        Expr.Match
+                                {
+                                    Pattern: Pattern.Variable count, Value: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Minus,
+                                        Left: Expr.RecordAccess { Value: Expr.Variable old } number, Right: Expr.Literal { Value: Integer step }
+                                    } decrease
+                                },
+                        Expr.Call
+                                {
+                                    Arguments: [Expr.Variable retained, Expr.RecordUpdate
+                                    {
+                                        Value: Expr.Variable original,
+                                        Fields: [{ Index: var first, Value: Expr.Variable updated }, { Index: var second, Value: Expr.Variable computed }]
+                                    } change]
+                                } resume]
+                            }
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom query }, Pattern.Variable from] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Send,
+                                    Left: Expr.Variable target, Right: var answer
+                                } send, Expr.Call repeat]
+                            }
+                        }, _]
+                    }
+                }]
+                || ReadForwardedMailbox(function, 1) is not { } loop || !tag.Equals(same) || !tag.Equals(trigger) || !tag.Equals(eventTag)
+                || !IsEffectWildcard(unused) || !DistinctBindings([.. loop.Arguments, why]) || !DistinctBindings([.. loop.Arguments, child, reason])
+                || !DistinctBindings([.. loop.Arguments, removed, list, count]) || !DistinctBindings([.. loop.Arguments, from])
+                || !(IsEffectWildcard(ignored) || ignored is Pattern.Variable spare && DistinctBindings([.. loop.Arguments, removed, spare, list, count]))
+                || parent.Name != loop.Arguments[0].Name || retained.Name != parent.Name || !MatchesVariables(stop.Arguments, why, loop.Arguments[1])
+                || !HasOrdinaryClosedTryTarget(stop) || !HasOrdinaryClosedTryTarget(timed) || !HasOrdinaryClosedTryTarget(close)
+                || !HasOrdinaryClosedTryTarget(resume) || resume.Function != function.Name || !HasOrdinaryClosedTryTarget(repeat)
+                || repeat.Function != function.Name || !MatchesVariables(repeat.Arguments, loop.Arguments)
+                || child.Name != compared.Name || reason.Name != error.Name || removed.Name != item.Name || !TryResolveOrdinaryCallTarget(delete, out _)
+                || target.Name != from.Name || !TryFoldSourceConstant(answer, out var payload) || step.Value.Sign == 0
+                || new[] { carrier, copy, passed, prior, old, original }.Any(value => value.Name != loop.Arguments[1].Name)
+                || list.Name != updated.Name || computed.Name != count.Name || first >= second
+                || watch.Index != index || items.Index != first || number.Index != second
+                || clear.Name != watch.Name || clear.Arity != watch.Arity || change.Name != watch.Name || change.Arity != watch.Arity
+                || items.Name != watch.Name || items.Arity != watch.Arity || number.Name != watch.Name || number.Arity != watch.Arity
+                || !ProveRecordShape(
+                    function,
+                    1,
+                    watch.Name,
+                    watch.Arity,
+                    owner.exportedFunctions,
+                    localFunctions,
+                    owner.IsDeclaredNative,
+                    owner.ResolvesErlangBif,
+                    integerField: second
+                ))
+            {
+                return false;
+            }
+
+            EmitMailboxLoop(loop, Dispatch);
+
+            return true;
+
+            void Dispatch(int fallback, int entry)
+            {
+                int exit = Label();
+                int check = Label();
+                int expiration = Label();
+                int update = Label();
+                int reply = Label();
+                owner.EmitTupleArityDispatch(fallback, [(2, reply), (3, exit)]);
+                Mark(exit);
+                owner.EmitTuplePart(0, 0, 1);
+                owner.EmitTuplePart(0, 1, 2);
+                owner.EmitTuplePart(0, 2, 3);
+                owner.EmitAtomTest(1, tag.Name, fallback);
+                owner.Op(ExactEqualTest, LabelTag, check);
+                owner.Operand(XRegisterTag, 2);
+                owner.Operand(YRegisterTag, 1);
+                CopyColumnX(3, 0);
+                owner.instructions.WriteByte(RemoveMessage);
+                ReloadOutgoingY(0, 1);
+                Finish(stop);
+
+                Mark(check);
+                EmitSavedRecordField(0, index, 0);
+                owner.Op(ExactEqualTest, LabelTag, expiration);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 2);
+                EmitOwnedRecordHeap(watch.Arity + 1, 4);
+                CopyColumnX(3, 0);
+                owner.instructions.WriteByte(RemoveMessage);
+                EmitStackUpdateHeader(
+                    watch.Arity,
+                    0,
+                    1,
+                    true,
+                    1
+                );
+                owner.Operand(BeamWire.UnsignedTag, index + 1);
+                owner.LiteralOperand(reset.Value);
+                Finish(close);
+
+                Mark(expiration);
+                owner.EmitAtomTest(3, timeout.Name, update);
+                owner.instructions.WriteByte(RemoveMessage);
+                ReloadOutgoingY(0, 1);
+                owner.EmitConstant(normal.Value, 0);
+                Finish(timed);
+
+                Mark(update);
+                CopyColumnX(2, 0);
+                owner.instructions.WriteByte(RemoveMessage);
+                EmitSavedRecordField(0, first, 1);
+                var at = EmitBranchCall(delete, location);
+                EmitSavedRecordField(0, second, 1);
+                owner.EmitArithmeticLine(decrease.SourceLine, ref at);
+                EmitCheckedArithmetic(decrease.Operator, 2);
+                owner.EmitTypedRegister(1, IntegerTypeBits);
+                owner.LiteralOperand(step);
+                owner.Operand(XRegisterTag, 1);
+                EmitOwnedRecordHeap(watch.Arity + 1, 2);
+                EmitStackRecordUpdateTo(
+                    watch.Arity,
+                    0,
+                    1,
+                    false,
+                    (first, XRegisterTag, 0, 0),
+                    (second, XRegisterTag, 1, IntegerTypeBits)
+                );
+                ReloadOutgoingY(1, 0);
+                EmitTailLocal(entry, 2, 2);
+
+                Mark(reply);
+                owner.EmitTuplePart(0, 0, 1);
+                owner.EmitAtomTest(1, query.Name, fallback);
+                owner.instructions.WriteByte(RemoveMessage);
+                owner.EmitTuplePart(0, 1, 0);
+                owner.EmitConstant(payload, 1);
+                owner.EmitArithmeticLine(send.SourceLine, ref at);
+                owner.instructions.WriteByte(Send);
+                EmitMailboxRepeat(entry, 2);
+            }
+
+            void Finish(Expr.Call call) => EmitTailLocal(owner.LocalCallTarget(call.Function, 2, entries[(call.Function, 2)]), 2, 2);
+        }
+
         private bool TryEmitProjectedRecordBranches(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 return false;
+            }
+
+            if (!function.IsInlineFailure && TryEmitRecordCounterMailbox(function))
+            {
+                return true;
             }
 
             if (!function.IsInlineFailure && function.Arity is 1 or 2 && TryEmitCountedQueue(function))
@@ -5964,13 +6178,13 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable target, Fields: [
-                        {
-                            Value: Expr.Call
                             {
-                                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
-                                Arguments: [Expr.Variable reversed]
-                            } finish
-                        }]
+                                Value: Expr.Call
+                                {
+                                    Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                                    Arguments: [Expr.Variable reversed]
+                                } finish
+                            }]
                     } end
                 }
             ] || !DistinctBindings(
@@ -7303,7 +7517,8 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions,
             Func<(string Name, int Arity), bool> native,
             Func<Expr.Call, bool> resolvesBif,
-            int? resultField = null
+            int? resultField = null,
+            int? integerField = null
         )
         {
             var active = new HashSet<(string Function, int Arity, int? Parameter, int? Field)>();
@@ -7385,19 +7600,71 @@ internal sealed partial class BeamModuleCompiler
                 return proven;
             }
 
+            // A tag check alone says nothing about the type of a field. Trace
+            // unchanged fields back through the original carrier, including
+            // calls made from receive arms and variables bound by aliases.
+            bool IntegerValue(Expr expression, RecordProofScope scope)
+            {
+                switch (expression)
+                {
+                    case Expr.Literal { Value: Integer }:
+                        return true;
+                    case Expr.RecordAccess access:
+                        return access.Name == recordName && access.Arity == recordArity && access.Index == integerField
+                            && ProveValue(access.Value, null, scope);
+                    case Expr.Binary { Operator: ErlangOperators.Minus or ErlangOperators.Plus } arithmetic:
+                        return IntegerValue(arithmetic.Left, scope) && IntegerValue(arithmetic.Right, scope);
+                    case Expr.Variable variable:
+                        for (int i = scope.Prefix.Count - 1; i >= 0; i--)
+                        {
+                            if (scope.Prefix[i] is Expr.Match { Pattern: Pattern.Variable binding } match && binding.Name == variable.Name)
+                            {
+                                return IntegerValue(match.Value, scope with { Prefix = scope.Prefix.Take(i).ToArray() });
+                            }
+                        }
+
+                        return false;
+                    default:
+                        return false;
+                }
+            }
+
             bool ProveValue(Expr expression, int? field, RecordProofScope scope)
             {
                 switch (expression)
                 {
                     case Expr.RecordConstruction record when field is null:
-                        return record.Definition.Name == recordName && record.Definition.Fields.Count + 1 == recordArity;
+                        if (record.Definition.Name != recordName || record.Definition.Fields.Count + 1 != recordArity)
+                        {
+                            return false;
+                        }
+
+                        if (integerField is not int initialized)
+                        {
+                            return true;
+                        }
+
+                        return record.Wildcard is null && IntegerValue(RecordExpressions.Create(record).Items[initialized], scope);
                     case Expr.RecordUpdate update when field is null:
-                        return update.Name == recordName && update.Arity == recordArity;
+                        if (update.Name != recordName || update.Arity != recordArity)
+                        {
+                            return false;
+                        }
+
+                        if (integerField is not int changed)
+                        {
+                            return true;
+                        }
+
+                        return update.Fields.FirstOrDefault(item => item.Index == changed) is { } assignment
+                            ? IntegerValue(assignment.Value, scope)
+                            : ProveValue(update.Value, null, scope);
                     case Expr.Tuple tuple:
                         return field is int index
                             ? index < tuple.Items.Count && ProveValue(tuple.Items[index], null, scope)
                             : tuple.Items.Count == recordArity
-                                && tuple.Items[0] is Expr.Literal { Value: Atom tag } && tag.Name == recordName;
+                                && tuple.Items[0] is Expr.Literal { Value: Atom tag } && tag.Name == recordName
+                                && (integerField is not int offset || IntegerValue(tuple.Items[offset], scope));
                     case Expr.Match match:
                         return ProveValue(match.Value, field, scope);
                     case Expr.Sequence sequence:
@@ -7447,7 +7714,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         // A match also narrows its right-hand variable on the
                         // continuation, even when none of the fields is bound.
-                        if (match.Value is Expr.Variable checkedValue && checkedValue.Name == name
+                        if (integerField is null && match.Value is Expr.Variable checkedValue && checkedValue.Name == name
                             && tuple.Items.Count == recordArity
                             && tuple.Items[0] is Pattern.Literal { Value: Atom matchedTag } && matchedTag.Name == recordName)
                         {
@@ -7470,7 +7737,13 @@ internal sealed partial class BeamModuleCompiler
                         return field is null && ProveParameter(scope.Function, index);
                     }
 
-                    if (field is null && BindsNestedRecord(
+                    if (integerField is not null && field is null && pattern is AliasPattern alias
+                        && TryReadPatternAlias(alias, out var whole, out _) && whole.Name == name)
+                    {
+                        return ProveParameter(scope.Function, index);
+                    }
+
+                    if (integerField is null && field is null && BindsNestedRecord(
                         pattern,
                         name,
                         recordName,

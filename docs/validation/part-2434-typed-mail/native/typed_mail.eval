@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=typed_mail,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),S!noise,S!{gone,other,abc},S!{relay,S},S!{ask,S},S!{gone,p,late},
+{late,{s,c,[],-1}}=M:run(p,c),receive {s,c,[],-1}->ok after 0->error(relay) end,receive {reply,ok}->ok after 0->error(reply) end,
+S!{gone,c,late},{late,{s,none,[],0}}=M:run(p,c),
+S!{gone,other,late},{closed,{s,c,[],0}}=M:run(p,c),
+io:format("ok~n"),halt().
