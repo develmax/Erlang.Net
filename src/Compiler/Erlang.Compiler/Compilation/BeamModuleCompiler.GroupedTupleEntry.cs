@@ -939,6 +939,435 @@ internal sealed partial class BeamModuleCompiler
 
         // Plan each disjoint tag before writing the shared projections. Retry
         // edges still need the incoming arguments until the last test succeeds.
+        // Plan an entire width before emitting any instructions. Shared
+        // tags can share the second field, but a failed guard still needs
+        // the complete tuple in X0 for the next clause.
+        private bool TryEmitBinaryColumn(Clause[] rows, int failure, List<Action> cold)
+        {
+            if (recursiveClosure is not null || rows[0].Patterns.Count != 1
+                || rows.Length > 1 && rows[0].Patterns[0] is not Pattern.Tuple { Items.Count: 2 })
+            {
+                return false;
+            }
+
+            var plans = new SortedDictionary<Atom, (Action Emit, int Early)>(Comparer<Atom>.Create(CompareAtoms));
+            foreach (var row in rows)
+            {
+                if (row.Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable key, ..] } tuple]
+                    || !DistinctBindings(key) || !tuple.Items.Skip(2).All(p => IsEffectWildcard(p) || p is Pattern.Variable)
+                    || !DistinctBindings(tuple.Items.Skip(1).OfType<Pattern.Variable>().Where(v => !IsWildcard(v)).ToArray()))
+                {
+                    return false;
+                }
+
+                var emit = ReadBinaryColumn(
+                    row,
+                    tuple,
+                    key,
+                    failure,
+                    cold,
+                    out int early
+                );
+                if (emit is null || !plans.TryAdd(tag, (emit, early)))
+                {
+                    return false;
+                }
+            }
+
+            owner.EmitTuplePart(0, 0, 1);
+            if (plans.Count == 1)
+            {
+                var (tag, plan) = plans.First();
+                if (plan.Early != 0)
+                {
+                    owner.EmitTuplePart(0, plan.Early, 2);
+                }
+
+                owner.EmitAtomTest(1, tag.Name, failure);
+                plan.Emit();
+
+                return true;
+            }
+
+            owner.EmitTuplePart(0, 1, 2);
+            var labels = plans.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+            owner.EmitMembershipSelect(1, failure, plans.Select(pair => ((Term)pair.Key, labels[pair.Key])));
+            foreach (var (tag, plan) in plans.Reverse())
+            {
+                Mark(labels[tag]);
+                plan.Emit();
+            }
+
+            return true;
+        }
+
+        private Action? ReadBinaryColumn(
+            Clause row,
+            Pattern.Tuple tuple,
+            Pattern.Variable key,
+            int failure,
+            List<Action> cold,
+            out int early
+        )
+        {
+            early = 0;
+            if (row.Guard is Expr.Binary
+                {
+                    Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable test,
+                    Right: Expr.Literal { Value: Integer limit } bound
+                } && test.Name == key.Name && ReadBound(bound, out long high))
+            {
+                Expr.Bits bits;
+                bool withTail = false;
+                if (row.Body is Expr.Bits single && tuple.Items.Count == 2)
+                {
+                    bits = single;
+                    early = 1;
+                }
+                else if (row.Body is Expr.List { Tail: null, Items: [Expr.Bits prefix, Expr.Variable suffix] }
+                    && tuple.Items is [_, _, Pattern.Variable rest] && !IsWildcard(rest) && suffix.Name == rest.Name)
+                {
+                    bits = prefix;
+                    withTail = true;
+                }
+                else
+                {
+                    return null;
+                }
+
+                if (ReadFixedIntegerSegments(bits, key.Name) is not { } segments)
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    int input = withTail ? 1 : 2;
+                    if (withTail)
+                    {
+                        owner.EmitTuplePart(0, 1, input);
+                    }
+                    owner.Op(IsGreaterOrEqual, LabelTag, failure);
+                    owner.LiteralOperand(limit);
+                    owner.Operand(XRegisterTag, input);
+
+                    // A numeric upper bound does not imply an integer. The
+                    // segment conversion must still reject floating values.
+                    EmitRangedConstruction(
+                        bits,
+                        segments,
+                        input + 1,
+                        withTail ? 1 : 0,
+                        withTail ? 2 * ConsHeapWords : 0,
+                        () => owner.EmitTypedRegister(input, NumberTypeBits, upper: high),
+                        location
+                    );
+                    if (withTail)
+                    {
+                        owner.EmitTuplePart(0, 2, 0);
+                        EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                        EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+                    }
+                    owner.instructions.WriteByte(Return);
+                };
+            }
+
+            if (row.Guard is not null)
+            {
+                return null;
+            }
+
+            if (tuple.Items.Count == 2 && row.Body is Expr.List
+                {
+                    Tail: null, Items: [Expr.Bits literal,
+                    Expr.Call { Arguments: [Expr.Variable xs] } collect]
+                }
+                && xs.Name == key.Name && BindActionCall(ref collect) && TryFoldSourceConstant(literal, out var bytes) && bytes is BitString)
+            {
+                early = 1;
+
+                return () =>
+                {
+                    EmitFrameAllocation(3, 0);
+                    owner.MoveToX0(XRegisterTag, 2);
+                    EmitBranchCall(collect, location);
+                    EmitOwnedRecordHeap(2 * ConsHeapWords, 1);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                    EmitBranchCons(() => owner.LiteralOperand(bytes), 0, 0);
+                    owner.EmitFrameReturn(0);
+                };
+            }
+
+            if (row.Body is not Expr.Sequence
+                {
+                    Items: [
+                Expr.Match { Pattern: Pattern.Variable code, Value: var producer },
+                Expr.List { Tail: null, Items: [Expr.Bits header, ..] } list]
+                }
+                || IsWildcard(code) || tuple.Items.OfType<Pattern.Variable>().Any(v => v.Name == code.Name)
+                || ReadFixedIntegerSegments(header, code.Name) is not { } construction)
+            {
+                return null;
+            }
+
+            if (producer is Expr.Call { Arguments: [Expr.Variable arg] } convert && arg.Name == key.Name
+                && DirectiveTarget(convert) is { } target && ReadBinaryIdentityRange(target) is { } range
+                && tuple.Items is [_, _, Pattern.Variable data, ..] && !IsWildcard(data)
+                && list.Items is [_, Expr.Variable value, ..] && value.Name == data.Name
+                && TryFoldSourceConstant(new Expr.List(list.Items.Skip(2).ToArray(), null), out var tail))
+            {
+                early = 2;
+
+                return () =>
+                {
+                    EmitFrameAllocation(3, 1);
+                    SaveOutgoingX(2, 0);
+                    owner.EmitTuplePart(0, 1, 0);
+                    var at = EmitBranchCall(convert, location);
+                    EmitRangedConstruction(
+                        header,
+                        construction,
+                        1,
+                        0,
+                        2 * ConsHeapWords,
+                        () => owner.EmitTypedRegister(
+                            0,
+                            IntegerTypeBits,
+                            range.Low,
+                            range.High
+                        ),
+                        at
+                    );
+                    owner.Op(PutList, YRegisterTag, 0);
+                    owner.LiteralOperand(tail);
+                    owner.Operand(XRegisterTag, 1);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 0), 1, 0);
+                    owner.EmitFrameReturn(1);
+                };
+            }
+
+            return producer is Expr.Case { Value: Expr.Variable selector } choice && selector.Name == key.Name
+                ? ReadSelectedBinary(
+                    tuple,
+                    choice,
+                    header,
+                    construction,
+                    list,
+                    cold
+                ) : null;
+        }
+
+        private List<BinaryConstructionSegment>? ReadFixedIntegerSegments(Expr.Bits bits, string name)
+        {
+            if (bits.Segments is not [.., var last] || last.Value is not Expr.Variable input || input.Name != name
+                || !ReadUnsignedWidth(last, out _) || bits.Segments.SkipLast(1).Any(s => !ReadUnsignedWidth(s, out _)
+                    || s.Value is not Expr.Literal { Value: Integer }))
+            {
+                return null;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+
+            return segments is [.., { Kind: BitSegmentTypes.Integer, Size: Expr.Literal { Value: Integer } }]
+                && segments.Take(segments.Count - 1).All(s => s.Bytes is not null) ? segments : null;
+        }
+
+        private void EmitRangedConstruction(
+            Expr.Bits bits,
+            List<BinaryConstructionSegment> segments,
+            int live,
+            int destination,
+            int heap,
+            Action source,
+            BeamSourceLocation previous
+        )
+        {
+            owner.EmitArithmeticLine(bits.SourceLine, ref previous);
+            owner.BeginBinaryConstruction(
+                0,
+                live,
+                BinaryConstructionResultUnit(segments),
+                destination,
+                segments.Count,
+                heap
+            );
+            foreach (var segment in segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    source();
+                    owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+                }
+            }
+        }
+
+        // Join the successful result intervals of a literal dispatch with a
+        // bounded identity fallback. A missing key throws and has no value.
+        private (long Low, long High)? ReadBinaryIdentityRange(FunctionDefinition target)
+        {
+            if (target.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Variable source, Clauses: [..,
+                        { Patterns: [Pattern.Variable value], Guard: { } guard, Body: Expr.Variable returned }]
+                    } choice
+                }]
+                || IsWildcard(input) || source.Name != input.Name || IsWildcard(value) || returned.Name != value.Name
+                || PredicateConjuncts(guard).ToArray() is not [
+                    Expr.Call type,
+                    Expr.Binary { Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable first, Right: var minimum },
+                    Expr.Binary { Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable second, Right: var maximum }]
+                || !IsTypeCheck(type, AutoImportNames.IsInteger, value.Name) || first.Name != value.Name || second.Name != value.Name
+                || !ReadBound(minimum, out long low) || !ReadBound(maximum, out long high) || low > high)
+            {
+                return null;
+            }
+
+            foreach (var arm in choice.Clauses.SkipLast(1))
+            {
+                if (arm is not { Guard: null, Patterns: [Erlang.Pattern.Literal], Body: var result } || !ReadBound(result, out long number))
+                {
+                    return null;
+                }
+
+                low = Math.Min(low, number);
+                high = Math.Max(high, number);
+            }
+
+            return (low, high);
+        }
+
+        private Action? ReadSelectedBinary(
+            Pattern.Tuple tuple,
+            Expr.Case choice,
+            Expr.Bits header,
+            List<BinaryConstructionSegment> construction,
+            Expr.List list,
+            List<Action> cold
+        )
+        {
+            if (choice.Clauses.Count < 2 || list.Items is not [_, _, .., Expr.Call { Arguments: [Expr.Variable xs] } collect]
+                || !BindActionCall(ref collect))
+            {
+                return null;
+            }
+
+            var table = new SortedDictionary<Atom, long>(Comparer<Atom>.Create(CompareAtoms));
+            foreach (var arm in choice.Clauses)
+            {
+                if (arm is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom atom }] }
+                    || !ReadBound(arm.Body, out long number) || !table.TryAdd(atom, number))
+                {
+                    return null;
+                }
+            }
+
+            var inputs = tuple.Items.Select((pattern, index) => (pattern, index)).Skip(2)
+                .Where(pair => pair.pattern is Pattern.Variable && !IsWildcard(pair.pattern))
+                .ToDictionary(pair => ((Pattern.Variable)pair.pattern).Name, pair => pair.index);
+            if (!inputs.TryGetValue(xs.Name, out int collection))
+            {
+                return null;
+            }
+
+            var fields = new SortedSet<int>();
+            var parts = new List<(int Field, Term? Literal)>();
+            foreach (var item in list.Items.Skip(1).SkipLast(1))
+            {
+                if (item is Expr.Variable v && inputs.TryGetValue(v.Name, out int field))
+                {
+                    fields.Add(field);
+                    parts.Add((field, null));
+                }
+                else if (TryFoldSourceConstant(item, out var constant))
+                {
+                    parts.Add((0, constant));
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            if (fields.Count < 2 || fields.Count >= FirstReservedXRegister)
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int fail = Label();
+                var labels = table.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+                int join = Label();
+                owner.EmitTuplePart(0, 1, 1);
+                owner.EmitMembershipSelect(1, fail, table.Select(pair => ((Term)pair.Key, labels[pair.Key])));
+                foreach (var (tag, number) in table.Reverse())
+                {
+                    Mark(labels[tag]);
+                    owner.EmitConstant(new Integer(number), 1);
+                    if (tag != table.First().Key)
+                    {
+                        JumpTo(join);
+                    }
+                }
+
+                Mark(join);
+                EmitRangedConstruction(
+                    header,
+                    construction,
+                    2,
+                    1,
+                    0,
+                    () => owner.EmitTypedRegister(
+                        1,
+                        IntegerTypeBits,
+                        table.Values.Min(),
+                        table.Values.Max()
+                    ),
+                    location
+                );
+                EmitBranchFrame(2, 0);
+                owner.EmitTuplePart(0, collection, 0);
+                EmitBranchCall(collect, new BeamSourceLocation(header.PreprocessorFile ?? location.File, header.SourceLine));
+                EmitOwnedRecordHeap(list.Items.Count * ConsHeapWords, 1);
+                var registers = new Dictionary<int, int>();
+                foreach (int field in fields)
+                {
+                    int register = registers.Count + 1;
+                    owner.EmitTuplePart(
+                        1,
+                        field,
+                        register,
+                        YRegisterTag
+                    );
+                    registers.Add(field, register);
+                }
+
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                foreach (var (field, constant) in parts.AsEnumerable().Reverse())
+                {
+                    if (constant is null)
+                    {
+                        EmitBranchCons(() => owner.Operand(XRegisterTag, registers[field]), 0, 0);
+                    }
+                    else
+                    {
+                        EmitBranchCons(() => owner.LiteralOperand(constant), 0, 0);
+                    }
+                }
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                owner.EmitFrameReturn(2);
+                cold.Add(() =>
+                {
+                    Mark(fail);
+                    owner.EmitLine(new(choice.PreprocessorFile ?? location.File, choice.SourceLine));
+                    owner.Op(CaseEnd, XRegisterTag, 1);
+                });
+            };
+        }
+
         private bool TryEmitConstructorColumns(Clause[] rows, int failure, List<Action> cold)
         {
             if (rows.Length < 2 || rows.Any(row => row is not
@@ -1867,7 +2296,8 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                if (argumentBase == 0 && input == 0 && CanUseEntryTypeFacts() && TryEmitConstructorColumns(clauses, noMatch, productFailures))
+                if (argumentBase == 0 && input == 0 && CanUseEntryTypeFacts() && (TryEmitBinaryColumn(clauses, noMatch, productFailures)
+                        || TryEmitConstructorColumns(clauses, noMatch, productFailures)))
                 {
                     frames.Add(group.Key, peakSlot);
                     functionPeak = Math.Max(functionPeak, peakSlot);

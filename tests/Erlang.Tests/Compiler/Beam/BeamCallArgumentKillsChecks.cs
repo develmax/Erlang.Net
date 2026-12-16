@@ -21115,6 +21115,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedBits = "Build binary fields with edge-specific ranges before saving surviving tuple inputs.";
+
+    private static void VerifyTaggedBits()
+    {
+        const string source = """
+            -module(tagged_bits).
+            -export([run/1]).
+            run({wrap, Kind, First, Second, More}) ->
+                Code = case Kind of
+                           a -> 7;
+                           b -> 8;
+                           c -> 10
+                       end,
+                [<<Code:8>>,First,1,Second,2,[[K,1,V] || {K,V} <- More]];
+            run({with_tail,N,T}) when N =< 255 ->
+                [<<9:8,N:8>>,T];
+            run({number,N}) when N =< 255 ->
+                <<7:8,N:8>>;
+            run({converted,K,V,_}) ->
+                I = convert(K),
+                [<<23:8,I:8>>,V,1];
+            run({items,Pairs}) ->
+                [<<11:8>>,[[K,1,V] || {K,V} <- Pairs]].
+            convert(Key) ->
+                case Key of
+                    red -> 1;
+                    blue -> 2;
+                    green -> 3;
+                    I when is_integer(I), I >= 0, I =< 255 -> I
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tagged_bits.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == SelectValue) != 2
+            || !body.Any(op => Opcode(op) == SelectTupleArity)
+            || body.Count(op => Opcode(op) == Allocate) != 3
+            || body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) > 2)
+            || !body.Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongTaggedBits);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTaggedBits);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28822,6 +28875,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKeyedActions();
         VerifyProjectedSeries();
         VerifyModeScans();
+        VerifyTaggedBits();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

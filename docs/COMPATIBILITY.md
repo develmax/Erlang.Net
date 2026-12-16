@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2471 checks the following behavior. The fixture checks distinct sizes, negative truncation, invalid floating input, unsupported numeric values, bad selection before generator failure, skipped elements and unknown tags. Windows ERTS checks all six message encodings. [Validation](validation/part-2471-tagged-bits/README.md).
+
 Part 2470 checks the following behavior. The fixture checks distinct byte intervals, repeated and empty items, missing delimiters, and an exported caller with invalid mode, empty list and partial byte. Windows ERTS checks requests, options, case conversion, errors and truncated data. [Validation](validation/part-2470-mode-scans/README.md).
 
 Part 2469 checks the following behavior. The fixture checks permuted fields, observable call order, interrupted evaluation, malformed tuples, list identity and a frame-free row. Windows ERTS checks both address widths, zero fields, improper lists and unmatched tuple sizes. [Validation](validation/part-2469-projected-series/README.md).

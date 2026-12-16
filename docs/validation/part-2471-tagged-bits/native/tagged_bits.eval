@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=tagged_bits,{module,M}=code:load_abs(filename:rootname(File)),
+[<<8>>,a,1,b,2,[[k,1,v]]]=M:run({wrap,b,a,b,[0,{k,v}]}),
+[<<9,255>>,tail]=M:run({with_tail,-1,tail}),<<7,255>>=M:run({number,255}),
+[<<23,1>>,ok,1]=M:run({converted,red,ok,any}),
+[<<11>>,[]]=M:run({items,[skip]}),
+{'EXIT',{{case_clause,unknown},_}}=(catch M:run({wrap,unknown,a,b,bad})),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:run({items,bad})),
+{'EXIT',{badarg,_}}=(catch M:run({number,1.0})),
+lists:foreach(fun(V)->{'EXIT',{function_clause,_}}=(catch M:run(V)) end,[{},a,{unknown,1},{number,256},{with_tail,none,[]},{number,0,0}]),
+io:format("ok~n"),halt().

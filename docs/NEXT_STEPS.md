@@ -1,5 +1,7 @@
 # Next steps
 
+Group fixed width binary prefixes before decoding branch suffixes. [Validation](validation/part-2471-tagged-bits/README.md).
+
 Carry proven integer ranges into binary construction in tagged branches. [Validation](validation/part-2470-mode-scans/README.md).
 
 Propagate binary tail and list element facts across private recursion. [Validation](validation/part-2469-projected-series/README.md).
