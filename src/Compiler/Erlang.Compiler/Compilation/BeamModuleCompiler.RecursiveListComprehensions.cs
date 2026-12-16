@@ -103,6 +103,127 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
+    // v3_core creates the letrec before translating the result expression.
+    // Number from the outside in, then register the completed children first.
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)?
+        ExtractNestedListCalls(
+            FunctionDefinition function,
+            BeamSourceLocation fallback,
+            HashSet<(string Name, int Arity)> declared,
+            IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
+        )
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || automaticCoreInlining || UsesSourceInlining
+            || function.IsInlineFailure || function.Clauses is not [var clause]
+            || IsDeclaredNative((function.Name, function.Arity)))
+        {
+            return null;
+        }
+
+        var definitions = LocalFunctionEntries.Walk(clause.Body).Where(expression =>
+            expression is Expr.Fun or Expr.ListComprehension or Expr.MapComprehension or Expr.BinaryComprehension).ToArray();
+        if (definitions is not [Expr.ListComprehension root, Expr.ListComprehension, ..])
+        {
+            return null;
+        }
+
+        var helpers = new List<(FunctionDefinition Function, BeamSourceLocation Location)>();
+        if (Lower(root, null, 0) is not { } replacement || helpers.Count != definitions.Length)
+        {
+            return null;
+        }
+
+        int replaced = 0;
+        var body = BeamTargetedInlining.Rewrite(
+            clause.Body,
+            expression => expression,
+            rewriteScope: expression =>
+            {
+                if (!ReferenceEquals(expression, root))
+                {
+                    return null;
+                }
+
+                replaced++;
+
+                return replacement;
+            }
+        );
+        if (replaced != 1)
+        {
+            return null;
+        }
+
+        foreach (var (helper, _) in helpers)
+        {
+            declared.Add((helper.Name, helper.Arity));
+        }
+        recursiveDefinitionOrder.Add((function.Name, function.Arity), helpers.Select(p => (p.Function.Name, (int?)p.Function.Arity)).ToArray());
+
+        return (function with { Clauses = [clause with { Body = body }] }, helpers);
+
+        Expr.Call? Lower(Expr.ListComprehension query, string? parent, int depth)
+        {
+            if (query is not
+                {
+                    Items: [var value],
+                    Qualifiers: [ComprehensionQualifier.Generator
+                    {
+                        Strict: false, Pattern: Pattern.Variable item, Source: var source
+                    } generator]
+                }
+                || item.Name == VariableScopeNames.Wildcard
+                || parent is not null && (source is not Expr.Variable input || input.Name != parent)
+                || parent is null && source is not (Expr.Variable or Expr.Call { DynamicRemote: false }))
+            {
+                return null;
+            }
+
+            string name = MappingName(
+                function.Name,
+                function.Arity,
+                depth,
+                depth
+            );
+            if (declared.Contains((name, 1)) || Map(value) is not { } mapped)
+            {
+                return null;
+            }
+
+            int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
+                : query.PreprocessorLine != 0 ? query.PreprocessorLine : query.Source?.Line ?? fallback.Line;
+            var at = new BeamSourceLocation(generator.GeneratorFile ?? query.PreprocessorFile ?? fallback.File, line);
+            var helper = BuildRecursiveMapping(
+                name,
+                item,
+                mapped,
+                [],
+                invalidSourceLocation: generator.InputLine == 0 ? null
+                    : new BeamSourceLocation(generator.InputFile ?? at.File, generator.InputLine)
+            ) with
+            {
+                IsRecursiveListMapper = true,
+                HasProperListResult = true,
+                RecursiveGenerator = query with { Items = [mapped] }
+            };
+            helpers.Add((helper, at));
+
+            return new Expr.Call(null, name, [source]) { SourceLine = line, PreprocessorFile = at.File };
+
+            // The mapping depends only on the current cell. Leave captures,
+            // dynamic calls and other lexical environments to the general planner.
+            Expr? Map(Expr expression) => expression switch
+            {
+                Expr.Variable variable when variable.Name == item.Name => variable,
+                Expr.ListComprehension nested => Lower(nested, item.Name, depth + 1),
+                Expr.Call { Module: null, DynamicRemote: false, Arguments: [var argument] } call
+                    when localFunctions.ContainsKey((call.Function, 1)) && Map(argument) is { } operand =>
+                    call with { Arguments = [operand] },
+                _ => null
+            };
+        }
+    }
+
     private sealed record SingletonTraversal(
         FunctionDefinition Owner,
         string Outer,
@@ -431,6 +552,16 @@ internal sealed partial class BeamModuleCompiler
         if (ExtractNestedIdentityMappings(function, location, declared) is { } nestedIdentities)
         {
             return nestedIdentities;
+        }
+
+        if (ExtractNestedListCalls(
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } nestedCalls)
+        {
+            return nestedCalls;
         }
 
         if (ExtractCallbackGenerators(function, location, declared) is { } nestedCallbacks)
@@ -3521,22 +3652,45 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Guard: null,
                     Patterns: [Pattern.List { Items: [Pattern.Variable item] }],
-                    Body: Expr.List { Items: [Expr.Binary { Operator: ErlangOperators.Append } append] }
+                    Body: Expr.List { Items: [var element] }
                 }
                 || !entries.TryGetValue((function.Name, 1), out int entry))
             {
                 return false;
             }
 
-            Term[] prefix = ReadFoldedListMapperPrefix(append.Left);
-            Expr mapped = prefix.Length == 0 ? append : append.Right;
+            bool callChain = element is Expr.Call;
+            if (callChain && !(function is
+                {
+                    Arity: 1, HasNilTerminatedMapperResult: true, HasProperListResult: true,
+                    RecursiveGenerator.Qualifiers: [ComprehensionQualifier.Generator { Strict: false }],
+                    Clauses: [_, { Guard: null, Patterns: [var nil], Body: var result }, { Guard: null, Body: Expr.Call }]
+                } && IsEmptyListPattern(nil) && IsNilExpression(result)))
+            {
+                return false;
+            }
+
+            Expr mapped = element;
+            Term[] prefix = [];
+            if (element is Expr.Binary { Operator: ErlangOperators.Append } append)
+            {
+                prefix = ReadFoldedListMapperPrefix(append.Left);
+                mapped = prefix.Length == 0 ? append : append.Right;
+            }
+            else if (!callChain)
+            {
+                return false;
+            }
+
             var calls = new List<ListMapperCall>();
             if (!AppendListMapperCalls(
                 mapped,
                 item.Name,
                 calls,
-                allowAppend: true
-            ) || calls.Any(stage => stage.Call.Module is null
+                allowAppend: !callChain
+            ) || callChain && calls.Any(stage => stage.Arguments.Length != 1 || stage.Call.Module is not null
+                || !entries.ContainsKey((stage.Call.Function, 1)))
+                || calls.Any(stage => stage.Call.Module is null
                 && !entries.ContainsKey((stage.Call.Function, stage.Arguments.Length))
                 && owner.ResolveExternalModule(stage.Call.Function, stage.Arguments.Length) is null))
             {
@@ -3563,7 +3717,18 @@ internal sealed partial class BeamModuleCompiler
                 EmitFoldedListMapperPrefix(prefix, calls, entry);
             }
 
-            EmitRecursiveListMappingEnd(function, empty);
+            // Return to the generator location for recursion, then use the
+            // entry proof for this loop alone. The elements of a proper
+            // list may still be improper lists in the nested generator.
+            if (callChain && (owner.layoutProbeSource ?? owner).HasProperListEntryFact((function.Name, 1), 0))
+            {
+                Mark(empty);
+                owner.instructions.WriteByte(Return);
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, empty);
+            }
 
             return true;
         }

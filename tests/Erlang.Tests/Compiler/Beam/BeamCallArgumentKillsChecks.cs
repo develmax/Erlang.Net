@@ -23296,6 +23296,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedMapper = "Lift nested generator calls in lexical order and keep independent failure paths.";
+
+    private static void VerifyNestedMapper()
+    {
+        const string source = """
+            -module(nested_mapper).
+            -export([run/1,wrapped/1,produce/1]).
+            run(Gs) -> [[item(X) || X <- G] || G <- Gs].
+            wrapped(Gs) ->
+                pack([pack([item(X)
+                            || X <- G])
+                      || G <- Gs]).
+            produce(V) ->
+                Ls = [[item(X) || X <- G] || G <- rows(V)],
+                {V,Ls}.
+            rows({a,G}) -> [G];
+            rows(b) -> [].
+            item(X) -> put(seen,[X|get(seen)]), {item,X}.
+            pack(L) -> {packed,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_mapper.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        var inner = Body("-wrapped/1-lc$^1/1-1-");
+        var outer = Body("-produce/1-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == GetList)
+            || !Body("-run/1-lc$^1/1-1-").Any(op => Opcode(op) == GetList)
+            || !Body("-wrapped/1-lc$^0/1-0-").Any(op => Opcode(op) == GetList)
+            || !inner.SkipWhile(op => Opcode(op) != Swap).Skip(1).Take(1).Any(op => Opcode(op) == Line)
+            || outer.Any(op => Opcode(op) is IsNil or TailExternalCall)
+            || !Body("-produce/1-lc$^1/1-1-").Any(op => Opcode(op) == IsNil)
+            || !Body("-produce/1-lc$^1/1-1-").Any(op => Opcode(op) == GetList))
+        {
+            throw new InvalidOperationException(WrongNestedMapper);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNestedMapper);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31053,6 +31099,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMappedSpine();
         VerifyMappedCall();
         VerifyListFieldCursor();
+        VerifyNestedMapper();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
