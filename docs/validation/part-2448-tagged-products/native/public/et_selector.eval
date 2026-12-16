@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(), M=et_selector,ok=logger:set_primary_config(level,none),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun({Kind,N,L,To,Key})->
+Info={Kind,serial,from,to,data},Trace={seq_trace,lab,Info,reported},
+{true,{event,N,reported,{_,_,_},from,To,{L,lab},[{label,{L,lab}},{detail_level,N},{from,from},{to,To},{serial,serial},{Key,data}]}}=M:parse_event(et,Trace),
+{true,{event,N,Stamp,Stamp,from,To,{L,lab},_}}=M:parse_event(et,{seq_trace,lab,Info})
+end,[{send,15,seq_send,to,msg},{'receive',10,seq_receive,to,msg},{print,5,seq_print,from,user_info}]),
+false=M:parse_event(et,{seq_trace,lab,wrong}),false=M:parse_event(et,{seq_trace,lab,{unknown,a,b,c,d}}),
+io:format("ok~n"),halt().

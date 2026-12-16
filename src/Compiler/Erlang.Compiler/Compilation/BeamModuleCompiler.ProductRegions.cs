@@ -126,6 +126,121 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // The failure edge must not depend on the destructured argument.
+        // Keep the original tuple intact through the common arity check.
+        private bool TryEmitTaggedProducts(FunctionDefinition function)
+        {
+            if (function.Arity < 2 || !CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
+                || function.Clauses is not [
+                    { Guard: null, Patterns: var parameters, Body: Expr.Case { Value: Expr.Variable subject, Clauses: var arms } }]
+                || parameters.Any(item => item is not Erlang.Pattern.Variable)
+                || !DistinctBindings(parameters.Cast<Erlang.Pattern.Variable>().ToArray())
+                || parameters[^1] is not Erlang.Pattern.Variable source || source.Name != subject.Name
+                || arms is not [{ Patterns: [Pattern.Tuple first] }, _, ..,
+                {
+                    Guard: null, Patterns: [var other],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Call { Arguments: [var prefix, Expr.List { Tail: null, Items: [_, .., Expr.Variable input] } list] } effect,
+                        var result
+                    ]
+                    }
+                }]
+                || !IsWildcard(other) || first.Items.Count < 2
+                || parameters[0] is not Erlang.Pattern.Variable initial || input.Name != initial.Name
+                || !TryResolveOrdinaryCallTarget(effect, out var module)
+                || !AttributeLiteral.TryNormalizeConstant(prefix, out var argument)
+                || !AttributeLiteral.TryNormalizeConstant(result, out var answer)
+                || ReadProductConstants(list.Items.SkipLast(1)) is not { } constants)
+            {
+                return false;
+            }
+
+            int width = first.Items.Count;
+            int last = function.Arity - 1;
+            if (width + last > BeamWire.MaximumArity)
+            {
+                return false;
+            }
+
+            int Field(int i) => i == width - 1 ? last : i + function.Arity;
+
+            var branches = new SortedDictionary<Atom, Action>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var arm in arms.SkipLast(1))
+            {
+                if (arm is not { Guard: null, Patterns: [Pattern.Tuple tuple] }
+                    || !HasTupleTag(tuple, out var tag) || tuple.Items.Count != width
+                    || tuple.Items.Skip(1).Any(item => item is not Erlang.Pattern.Variable))
+                {
+                    return false;
+                }
+
+                var projected = parameters.SkipLast(1).Select((item, index) => (item, index)).ToList();
+                for (int i = 1; i < width; i++)
+                {
+                    if (!IsWildcard(tuple.Items[i]))
+                    {
+                        projected.Add((tuple.Items[i], Field(i)));
+                    }
+                }
+
+                var body = arm.Body as Expr.Sequence ?? new Expr.Sequence([arm.Body]);
+                if (projected.Any(pair => ((Erlang.Pattern.Variable)pair.item).Name == subject.Name)
+                    || PlanBoundProducts(projected, body, subject.Name) is not { } construct
+                    || !branches.TryAdd(tag, construct))
+                {
+                    return false;
+                }
+            }
+
+            var labels = branches.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+            int fallback = Label();
+            owner.Op(IsTuple, LabelTag, fallback);
+            owner.Operand(XRegisterTag, last);
+            owner.Op(TestArity, LabelTag, fallback);
+            owner.Operand(XRegisterTag, last);
+            owner.Operand(BeamWire.UnsignedTag, width);
+            for (int i = 0; i < width; i++)
+            {
+                owner.EmitTuplePart(last, i, Field(i));
+            }
+
+            owner.EmitMembershipSelect(Field(0), fallback, branches.Select(pair => ((Term)pair.Key, labels[pair.Key])));
+            foreach (var pair in branches.Reverse())
+            {
+                Mark(labels[pair.Key]);
+                pair.Value();
+            }
+
+            Mark(fallback);
+            EmitFrameAllocation(1, 0, list.Items.Count * ConsHeapWords);
+            owner.instructions.WriteByte(PutList);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(Nil.Value);
+            owner.Operand(XRegisterTag, 0);
+            for (int i = constants.Length - 1; i >= 0; i--)
+            {
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(constants[i]);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, i == 0 ? 1 : 0);
+            }
+
+            owner.EmitConstant(argument, 0);
+            EmitEntryCall(new EntryCall(
+                effect,
+                module,
+                [],
+                []
+            ));
+            owner.EmitConstant(answer, 0);
+            owner.EmitFrameReturn(0);
+
+            return true;
+        }
+
         private Action? PlanProductRegion(
             Erlang.Pattern.Tuple pattern,
             Erlang.Pattern.Variable state,
@@ -134,6 +249,22 @@ internal sealed partial class BeamModuleCompiler
             Expr.Sequence body
         )
         {
+            var projected = new List<(Pattern, int)> { (state, 1) };
+            for (int index = fields.Count - 1; index >= 0; index--)
+            {
+                var field = pattern.Items[fields[index]];
+                if (!IsEmptyListPattern(field))
+                {
+                    projected.Add((field, register(index)));
+                }
+            }
+
+            return PlanBoundProducts(projected, body, null);
+        }
+
+        private Action? PlanBoundProducts(List<(Pattern, int)> projected, Expr.Sequence body, string? consumed)
+        {
+            var atoms = new Dictionary<Atom, ProductValue>();
             var bindings = new Dictionary<string, ProductValue>(StringComparer.Ordinal);
             var inputs = new List<ProductValue>();
             var nodes = new List<ProductValue>();
@@ -141,7 +272,7 @@ internal sealed partial class BeamModuleCompiler
 
             bool Bind(Pattern target, ProductValue? value) =>
                 value is not null && target is Erlang.Pattern.Variable name && !IsWildcard(name)
-                && bindings.TryAdd(name.Name, value);
+                && name.Name != consumed && bindings.TryAdd(name.Name, value);
 
             bool Input(Pattern name, int x)
             {
@@ -151,14 +282,9 @@ internal sealed partial class BeamModuleCompiler
                 return Bind(name, input);
             }
 
-            if (!Input(state, 1))
+            foreach (var (name, register) in projected)
             {
-                return null;
-            }
-            for (int index = fields.Count - 1; index >= 0; index--)
-            {
-                var field = pattern.Items[fields[index]];
-                if (!IsEmptyListPattern(field) && !Input(field, register(index)))
+                if (!Input(name, register))
                 {
                     return null;
                 }
@@ -197,6 +323,18 @@ internal sealed partial class BeamModuleCompiler
                     .ToDictionary(item => item.Key, item => item.Value.Literal!, StringComparer.Ordinal)
                 ))
                 {
+                    // Intern atom operands for exact product value numbering.
+                    if (consumed is not null && literal is Atom atom)
+                    {
+                        if (!atoms.TryGetValue(atom, out var shared))
+                        {
+                            shared = new ProductValue { Literal = atom };
+                            atoms.Add(atom, shared);
+                        }
+
+                        return shared;
+                    }
+
                     return literal is Nil ? nil : new ProductValue { Literal = literal };
                 }
                 if (expression is Expr.RecordConstruction { Wildcard: null } record)
@@ -206,8 +344,9 @@ internal sealed partial class BeamModuleCompiler
                 if (expression is Expr.Tuple tuple)
                 {
                     var args = new ProductValue[tuple.Items.Count];
-                    for (int index = args.Length - 1; index >= 0; index--)
+                    for (int i = 0; i < args.Length; i++)
                     {
+                        int index = consumed is null ? args.Length - 1 - i : i;
                         if (Pure(tuple.Items[index]) is not { } value)
                         {
                             return null;
@@ -317,6 +456,15 @@ internal sealed partial class BeamModuleCompiler
                 {
                     return null;
                 }
+                if (consumed is not null)
+                {
+                    if (!Bind(match.Pattern, Pure(match.Value)))
+                    {
+                        return null;
+                    }
+
+                    continue;
+                }
                 if (match.Pattern is Erlang.Pattern.Tuple { Items: [var left, var right] })
                 {
                     if (match.Value is Expr.Tuple { Items: [var first, var second] })
@@ -355,14 +503,15 @@ internal sealed partial class BeamModuleCompiler
             }
             output.Last = nodes.Count;
 
-            return ScheduleProductRegion(inputs, nodes);
+            return consumed is null && nodes.All(item => item.Words > 0) ? null : ScheduleProductRegion(inputs, nodes);
         }
 
         private Action? ScheduleProductRegion(List<ProductValue> inputs, List<ProductValue> nodes)
         {
             int firstCall = nodes.FindIndex(item => item.Call is not null);
             int allocate = nodes.FindIndex(item => item.Arithmetic is null);
-            if (firstCall < 0 || allocate <= 0 || firstCall <= allocate || nodes.Any(item => item.Last < 0))
+            bool pure = nodes.All(item => item.Words > 0);
+            if ((!pure && (firstCall < 0 || allocate <= 0 || firstCall <= allocate)) || nodes.Any(item => item.Last < 0))
             {
                 return null;
             }
@@ -370,7 +519,7 @@ internal sealed partial class BeamModuleCompiler
             var all = inputs.Concat(nodes).ToArray();
             var saved = all.Where(item => nodes.Any(call => call.Call is not null
                 && call.Start > item.Start && call.Start < item.Last)).ToArray();
-            if (saved.Length == 0 || saved.Length > BeamWire.MaximumArity
+            if (!pure && saved.Length == 0 || saved.Length > BeamWire.MaximumArity
                 || saved.Any(item => item.Boundary || item.Start >= 0 && item.Start < allocate))
             {
                 return null;
@@ -462,7 +611,7 @@ internal sealed partial class BeamModuleCompiler
                 var previous = owner.lastEmittedLine;
                 foreach (var step in nodes)
                 {
-                    if (step.Start == allocate)
+                    if (!pure && step.Start == allocate)
                     {
                         EmitFrameAllocation(step.Live, remaining, step.Heap);
                         if (remaining > initialized)
@@ -568,7 +717,14 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                owner.EmitFrameReturn(remaining);
+                if (pure)
+                {
+                    owner.instructions.WriteByte(Return);
+                }
+                else
+                {
+                    owner.EmitFrameReturn(remaining);
+                }
             };
         }
     }

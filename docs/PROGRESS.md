@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2448 matched 399/679 normalized functions, 0/24 files plus 95/95 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2448-tagged-products/README.md).
+
 Part 2447 matched 398/679 normalized functions, 0/24 files plus 2/2 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2447-constructor-runs/README.md).
 
 Part 2446 matched 397/679 normalized functions, 0/24 files plus 3/3 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2446-tuple-inputs/README.md).

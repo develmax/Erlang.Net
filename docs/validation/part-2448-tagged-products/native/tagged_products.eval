@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=tagged_products,{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun({A,B,K,X,Y})->{ok,{item,{B,l},X,[{key,{B,l}},{k,K},{other,Y},{value,z}]}}=M:run(t,l,{A,x,y,z}) end,[{a,alpha,1,x,y},{b,beta,2,x,x},{c,gamma,3,y,x}]),
+undefined=get(last),lists:foreach(fun(T)->false=M:run(T,l,T),[bad,T]=erase(last) end,[bad,{}, {a,1,2},{d,x,y,z}]),
+false=M:check(1,{a,1.0,y}),false=M:check(1,{b,1,1.0}),false=M:check(1,{c,foo,y}),{1,y}=M:check(1,{a,1,y}),
+io:format("ok~n"),halt().

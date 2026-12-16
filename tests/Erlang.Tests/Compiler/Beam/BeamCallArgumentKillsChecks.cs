@@ -19924,6 +19924,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedProducts = "Share pure projections within each tuple arm and sink the frame to the fallback.";
+
+    private static void VerifyTaggedProducts()
+    {
+        const string source = """
+            -module(tagged_products).
+            -export([run/3,wide/4,check/2]).
+            -record(item,{key,owner,metadata}).
+            run(T,Label,Input) ->
+                case Input of
+                    {a,X,Y,Z} ->
+                        K=1, {ok,#item{key={alpha,Label},owner=X,metadata=[{key,{alpha,Label}},{k,K},{other,Y},{value,Z}]}};
+                    {b,X,_,Z} ->
+                        K=2, {ok,#item{key={beta,Label},owner=X,metadata=[{key,{beta,Label}},{k,K},{other,X},{value,Z}]}};
+                    {c,X,Y,Z} ->
+                        K=3, {ok,#item{key={gamma,Label},owner=Y,metadata=[{key,{gamma,Label}},{k,K},{other,X},{value,Z}]}};
+                    _ -> erlang:put(last,[bad,T]), false
+                end.
+            wide(T,Label,_Unused,Input) ->
+                case Input of
+                    {a,X,Y,Z} ->
+                        K=1, {ok,#item{key={alpha,Label},owner=X,metadata=[{key,{alpha,Label}},{k,K},{other,Y},{value,Z}]}};
+                    {b,X,_,Z} ->
+                        K=2, {ok,#item{key={beta,Label},owner=X,metadata=[{key,{beta,Label}},{k,K},{other,X},{value,Z}]}};
+                    {c,X,Y,Z} ->
+                        K=3, {ok,#item{key={gamma,Label},owner=Y,metadata=[{key,{gamma,Label}},{k,K},{other,X},{value,Z}]}};
+                    _ -> erlang:put(last,[bad,T]), false
+                end.
+            check(T,I) ->
+                case I of
+                    {a,T,Y} -> {T,Y};
+                    {b,X,X} -> {X,X};
+                    {c,X,Y} when is_list(X) -> {X,Y};
+                    _ -> erlang:put(last,[bad,T]), false
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tagged_products.erl"));
+        VerifyBody(Body("run"));
+        VerifyBody(Body("wide"));
+
+        void VerifyBody(object[] body)
+        {
+            if (body.Any(op => Opcode(op) == Allocate)
+                || body.Count(op => Opcode(op) == AllocateHeap) != 1
+                || !body.Any(op => Opcode(op) == SelectValue)
+                || body.Count(op => Opcode(op) == TestHeap && Value(Items(op, "Operands").First()) == 28) != 3)
+            {
+                throw new InvalidOperationException(WrongTaggedProducts);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTaggedProducts);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27608,6 +27670,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProvenTails();
         VerifyTupleOrigin();
         VerifyCaseProducts();
+        VerifyTaggedProducts();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

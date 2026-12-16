@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2448. parse_seq_event/5 now matches in the normalized comparison. [Validation](validation/part-2448-tagged-products/README.md).
+
 Part 2447. make_pattern/1 now matches in the normalized comparison. [Validation](validation/part-2447-constructor-runs/README.md).
 
 Part 2446. old_ctp/1 old_tp/2 error_to_exit/1 now match in the normalized comparison. [Validation](validation/part-2446-tuple-inputs/README.md).

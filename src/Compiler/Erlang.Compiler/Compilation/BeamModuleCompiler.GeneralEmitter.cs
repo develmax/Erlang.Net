@@ -1804,6 +1804,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSingletonConsumers(function)
                     || TryEmitProjectedSearches(function, failure)
                     || TryEmitRecordMapDispatch(function, failure)
+                    || TryEmitTaggedProducts(function)
                     || function.Arity is >= 1 and <= 3 && TryEmitProjectionDecision(function)
                     || TryEmitSplitRecursions(function, failure)
                     || TryEmitTaggedFormatting(function, failure)

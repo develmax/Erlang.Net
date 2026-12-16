@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2448 checks the following behavior. Both images check all three alternatives, wrong input shapes, unknown tags and fallback effects. The fixture retains tests for bound fields, repeated names and guard failure. Public parse_event/2 checks the entire event record with both timestamp forms. [Validation](validation/part-2448-tagged-products/README.md).
+
 Part 2447 checks the following behavior. Both images test literal, integer, wrong-type and exceptional results, including original function_clause arguments in the fixture. Public make_pattern/1 checks the complete nested trace specification. [Validation](validation/part-2447-constructor-runs/README.md).
 
 Part 2446 checks the following behavior. The fixture covers repeated variables, malformed inputs, unknown tags, exception reasons, original function_clause arguments and a use before the end of the sequence. Both et_selector images activate and clear tracing in isolated VMs on both module paths. [Validation](validation/part-2446-tuple-inputs/README.md).
