@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2505 checks the following behavior. Paired ERTS calls cover both decisions, an invalid tag and repeated bindings. Loopback socket probes verify the chunk terminator and closure on two disabled paths. A direct nested call and a single-use binding share this path, including the empty binary and nil fast paths and forwarding the original value on rejection. [Validation](validation/part-2505-shared-fields/README.md).
+
 Part 2504 checks the following behavior. Paired ERTS calls cover known and unknown atoms, list keys, rejected types and arities and a reversed result control. Loopback HTTP header probes cover built-in, custom atom and list headers with both protocol versions and connection modes. [Validation](validation/part-2504-keyed-field/README.md).
 
 Part 2503 checks the following behavior. Paired ERTS calls cover both decisions and a control where the fallback still needs both slots. Public probes cover term formatting and a rejected window. [Validation](validation/part-2503-alternative-kills/README.md).

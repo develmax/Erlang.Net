@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect caller facts on nested projections. [Validation](validation/part-2505-shared-fields/README.md).
+
 Check shared record projections before nested remote calls. [Validation](validation/part-2504-keyed-field/README.md).
 
 Check surviving caller proof and record layouts. [Validation](validation/part-2503-alternative-kills/README.md).

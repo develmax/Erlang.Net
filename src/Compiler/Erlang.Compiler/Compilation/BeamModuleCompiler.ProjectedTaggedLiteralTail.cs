@@ -72,8 +72,212 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitSharedTaggedFields(FunctionDefinition function, int failure)
+        {
+            Term? empty = null;
+            if (function.Clauses.Count == 4)
+            {
+                if (function.Clauses is not [
+                    { Guard: null, Patterns: [var left, var binary, var right], Body: Expr.Literal zero },
+                    { Guard: null, Patterns: [var before, var list, var after], Body: Expr.Literal nil },
+                    ..]
+                    || !IsEffectWildcard(left) || !IsEffectWildcard(right)
+                    || !IsEffectWildcard(before) || !IsEffectWildcard(after)
+                    || ReadClosedTuplePatternLiteral(binary) is not BitString { BitLength: 0 }
+                    || !IsEmptyListPattern(list) || !zero.Value.Equals(nil.Value))
+                {
+                    return false;
+                }
+
+                empty = zero.Value;
+            }
+
+            if (!CanEmitClosedTryTuple(function) || function.Clauses.Count is not (2 or 4)
+                || function.Clauses is not [..,
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple,
+                        Pattern.Variable argument, Pattern.Literal flag],
+                    Body: var expression
+                },
+                {
+                    Guard: null,
+                    Patterns: [var next, var ignored, var option],
+                    Body: Expr.Call alternate
+                }]
+                || EntryShape(next) is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom other }, ..] } fallback
+                || IsWildcard(argument) || !tag.Equals(other)
+                || tuple.Items.Count != fallback.Items.Count || !IsEffectWildcard(option))
+            {
+                return false;
+            }
+
+            var first = new HashSet<string>(StringComparer.Ordinal) { argument.Name };
+            var second = new HashSet<string>(StringComparer.Ordinal);
+            if (next is AliasPattern alias && (alias.Left as Pattern.Variable ?? alias.Right as Pattern.Variable) is { } name
+                && !IsWildcard(name))
+            {
+                second.Add(name.Name);
+            }
+
+            Expr.Call inner;
+            Expr.Call use;
+            if (expression is Expr.Call { Arguments: [.., Expr.Call nested] } direct)
+            {
+                inner = nested;
+                use = direct;
+            }
+            else if (expression is Expr.Sequence
+            {
+                Items: [
+                Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call producerCall },
+                Expr.Call { Arguments: [.., Expr.Variable result] } tail]
+            }
+                && !IsWildcard(binding) && binding.Name == result.Name && first.Add(binding.Name))
+            {
+                inner = producerCall;
+                use = tail;
+            }
+            else
+            {
+                return false;
+            }
+
+            bool forward = !IsEffectWildcard(ignored);
+            if (forward && (ignored is not Pattern.Variable input || !second.Add(input.Name)
+                    || alternate.Arguments is not [.., Expr.Variable original] || input.Name != original.Name)
+                || inner.Arguments is not [Expr.Variable forwarded] || argument.Name != forwarded.Name
+                || !TryResolveOrdinaryCallTarget(use, out var module)
+                || !TryResolveOrdinaryCallTarget(alternate, out _)
+                || ReadEntryCall(inner, [argument.Name]) is not { } producer)
+            {
+                return false;
+            }
+
+            var fields = new List<int>();
+            int selector = -1;
+            Term? literal = null;
+            for (int field = 1; field < tuple.Items.Count; field++)
+            {
+                Pattern left = tuple.Items[field];
+                Pattern right = fallback.Items[field];
+                if (IsEffectWildcard(right))
+                {
+                    if (IsEffectWildcard(left))
+                    {
+                        continue;
+                    }
+
+                    if (selector >= 0 || ReadClosedTuplePatternLiteral(left) is not { } test)
+                    {
+                        return false;
+                    }
+
+                    selector = field;
+                    literal = test;
+                    continue;
+                }
+
+                int index = fields.Count;
+                if (left is not Pattern.Variable a || right is not Pattern.Variable b
+                    || IsWildcard(a) || IsWildcard(b) || !first.Add(a.Name) || !second.Add(b.Name)
+                    || index >= alternate.Arguments.Count || index >= use.Arguments.Count
+                    || use.Arguments[index] is not Expr.Variable read || read.Name != a.Name
+                    || alternate.Arguments[index] is not Expr.Variable again || again.Name != b.Name)
+                {
+                    return false;
+                }
+
+                fields.Add(field);
+            }
+
+            int count = fields.Count;
+            int live = function.Arity + count;
+            if (literal is null || count < 2 || live >= FirstReservedXRegister
+                || use.Arguments.Count != count + 1 || alternate.Arguments.Count != count + (forward ? 1 : 0))
+            {
+                return false;
+            }
+
+            if (empty is not null)
+            {
+                int shortResult = Label();
+                int testFields = Label();
+                owner.Op(ExactNotEqualTest, LabelTag, shortResult);
+                owner.Operand(XRegisterTag, 1);
+                owner.LiteralOperand(new BitString([]));
+                EmitProjectionTest(IsNil, 1, testFields);
+                Mark(shortResult);
+                owner.EmitConstant(empty, 0);
+                owner.instructions.WriteByte(Return);
+                Mark(testFields);
+            }
+
+            // Both rows consume the same fields. Complete these reads before
+            // reusing X0 for the discriminator. Only the nested call needs Y.
+            int miss = Label();
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                0,
+                tag,
+                tuple.Items.Count
+            );
+            for (int index = 0; index < count; index++)
+            {
+                owner.EmitTuplePart(0, fields[index], function.Arity + index);
+            }
+
+            owner.EmitTuplePart(0, selector, 0);
+            EmitGuardedResultEquality(0, literal, miss);
+            EmitGuardedResultEquality(2, flag.Value, miss);
+            EmitFrameAllocation(live, count);
+            for (int index = 0; index < count; index++)
+            {
+                SaveOutgoingX(function.Arity + index, index);
+            }
+
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitEntryCall(producer);
+            for (int index = count - 1; index > 0; index--)
+            {
+                ReloadOutgoingY(index, index);
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                count
+            );
+            ReloadOutgoingY(0, 0);
+            EmitPreparedFrameTail(new EntryCall(
+                use,
+                module,
+                [],
+                []
+            ), CallLocation(inner, location), count);
+            Mark(miss);
+            var moves = Enumerable.Range(0, count)
+                .Select(index => (Destination: index, Source: function.Arity + index)).ToList();
+            if (forward)
+            {
+                moves.Add((count, 1));
+            }
+
+            owner.EmitOrderedTailMoves(moves, []);
+            EmitRegisterTailTarget(alternate, alternate.Arguments.Count);
+
+            return true;
+        }
+
         private bool TryEmitSingleValueColumns(FunctionDefinition function, int failure)
         {
+            if (TryEmitSharedTaggedFields(function, failure))
+            {
+                return true;
+            }
+
             if (function.Arity != 1 || !CanEmitClosedTryTuple(function) || function.IsInlineFailure)
             {
                 return false;
@@ -202,33 +406,33 @@ internal sealed partial class BeamModuleCompiler
         {
             if (function.Arity != 2 || !CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable record, Pattern.Variable supplied],
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Guard: null, Patterns: [Pattern.Variable record, Pattern.Variable supplied],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                             Expr.Match { Pattern: var shape, Value: Expr.Variable source },
                             Expr.Match { Pattern: Pattern.Variable received, Value: Expr.Call { Arguments: [Expr.Variable argument] } call },
                             Expr.Case
-                        {
-                            Value: Expr.Tuple pair, Clauses: [
                             {
-                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom disabled }, var skip] }],
-                                Body: var normal
-                            },
-                            {
-                                Guard: Expr.Call { DynamicRemote: false, Function: AutoImportNames.IsBinary } guard,
-                                Patterns: [Pattern.Tuple { Items: [Pattern.Variable check, Pattern.Literal { Value: Atom absent }] }],
-                                Body: var missing
-                            },
-                            {
-                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable a, Pattern.Variable b] }],
-                                Body: var equal
-                            },
-                            { Guard: null, Patterns: [Pattern.Variable fail], Body: var rejected }]
-                        }]
-                    }
-                }]
+                                Value: Expr.Tuple pair, Clauses: [
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom disabled }, var skip] }],
+                                    Body: var normal
+                                },
+                                {
+                                    Guard: Expr.Call { DynamicRemote: false, Function: AutoImportNames.IsBinary } guard,
+                                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable check, Pattern.Literal { Value: Atom absent }] }],
+                                    Body: var missing
+                                },
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable a, Pattern.Variable b] }],
+                                    Body: var equal
+                                },
+                                { Guard: null, Patterns: [Pattern.Variable fail], Body: var rejected }]
+                            }]
+                        }
+                    }]
                 || record.Name != source.Name || !DistinctBindings(record, supplied, received)
                 || ReadEventRecord(shape) is not { Fields.Count: 2, Alias: null } row
                 || !row.Fields.TryGetValue(argument.Name, out int field)

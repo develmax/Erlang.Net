@@ -1,0 +1,1146 @@
+[
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_config_plain.beam",
+    "Status": "Equal",
+    "Reference": "7c0f0f294a3e7a805c1167808703143388f320dabebafc82e8a6370076bb7c5b",
+    "Generated": "7c0f0f294a3e7a805c1167808703143388f320dabebafc82e8a6370076bb7c5b",
+    "OriginalBytes": 5516,
+    "GeneratedBytes": 5516
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_repeat.beam",
+    "Status": "Equal",
+    "Reference": "23e3a1bc3879acb7150aa281c97cd64b30d67eb7303f564b0c0a3112f4254d6f",
+    "Generated": "23e3a1bc3879acb7150aa281c97cd64b30d67eb7303f564b0c0a3112f4254d6f",
+    "OriginalBytes": 14100,
+    "GeneratedBytes": 14100
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_rpc.beam",
+    "Status": "Equal",
+    "Reference": "06f48dcc907592e55975c77ee7fbdbc31a4e8fd0608f84c74b43f9562c06ed40",
+    "Generated": "06f48dcc907592e55975c77ee7fbdbc31a4e8fd0608f84c74b43f9562c06ed40",
+    "OriginalBytes": 6148,
+    "GeneratedBytes": 6148
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_gl.beam",
+    "Status": "Equal",
+    "Reference": "d70330ae86363f7268816a24833a0b6b72522916607a4edfd5a6633f7aebc0d6",
+    "Generated": "d70330ae86363f7268816a24833a0b6b72522916607a4edfd5a6633f7aebc0d6",
+    "OriginalBytes": 14824,
+    "GeneratedBytes": 14824
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_types.beam",
+    "Status": "Equal",
+    "Reference": "63f52c3429675ac0d4797b4ff4e89e4e5c0cff809c210685acac348cb184c7f6",
+    "Generated": "63f52c3429675ac0d4797b4ff4e89e4e5c0cff809c210685acac348cb184c7f6",
+    "OriginalBytes": 14884,
+    "GeneratedBytes": 14884
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_autoexport.beam",
+    "Status": "Equal",
+    "Reference": "cd4500befac71856779787a0519b9347dc17e15e03ccfc81b9b2b92085e7716e",
+    "Generated": "cd4500befac71856779787a0519b9347dc17e15e03ccfc81b9b2b92085e7716e",
+    "OriginalBytes": 5168,
+    "GeneratedBytes": 5168
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\httpd_example.beam",
+    "Status": "Equal",
+    "Reference": "49cb547cdb297e7d2198440741225a3ce861ac7c7b95fd7007a84f287879e012",
+    "Generated": "49cb547cdb297e7d2198440741225a3ce861ac7c7b95fd7007a84f287879e012",
+    "OriginalBytes": 14452,
+    "GeneratedBytes": 14452
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\application.beam",
+    "Status": "Equal",
+    "Reference": "470e5eb8713718f9484b0afcbb9da080bb49e375df3779e1180a7e7001299aa8",
+    "Generated": "470e5eb8713718f9484b0afcbb9da080bb49e375df3779e1180a7e7001299aa8",
+    "OriginalBytes": 27696,
+    "GeneratedBytes": 27696
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\inet_dns_tsig.beam",
+    "Status": "Equal",
+    "Reference": "aa55de7cc469fce076bcc5120be1998c25b1728b481923affb298f0dabbf3562",
+    "Generated": "aa55de7cc469fce076bcc5120be1998c25b1728b481923affb298f0dabbf3562",
+    "OriginalBytes": 15900,
+    "GeneratedBytes": 15900
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\logger_disk_log_h.beam",
+    "Status": "Equal",
+    "Reference": "334d60f227a919f623004ba55b01423c8d6f3fbcda4d476cd7c7f16ad46fbb9e",
+    "Generated": "334d60f227a919f623004ba55b01423c8d6f3fbcda4d476cd7c7f16ad46fbb9e",
+    "OriginalBytes": 11284,
+    "GeneratedBytes": 11284
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v1.beam",
+    "Status": "Equal",
+    "Reference": "ba8c64caa4add2bbe9302cc077ddf6670d6ee2e4c013316a6ab8531716393095",
+    "Generated": "ba8c64caa4add2bbe9302cc077ddf6670d6ee2e4c013316a6ab8531716393095",
+    "OriginalBytes": 242360,
+    "GeneratedBytes": 242360
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v2.beam",
+    "Status": "Equal",
+    "Reference": "8a24110e2f4aa520e41c54ee7a63ac705a95f6de247739e895a5bfc71b33f346",
+    "Generated": "8a24110e2f4aa520e41c54ee7a63ac705a95f6de247739e895a5bfc71b33f346",
+    "OriginalBytes": 276424,
+    "GeneratedBytes": 276424
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v3.beam",
+    "Status": "Equal",
+    "Reference": "d68ea968820f57ba8b92ea7e1b2d0bfc8a95cf35c4f4c7843c3d91fdc9f24764",
+    "Generated": "d68ea968820f57ba8b92ea7e1b2d0bfc8a95cf35c4f4c7843c3d91fdc9f24764",
+    "OriginalBytes": 303788,
+    "GeneratedBytes": 303788
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_binary_term_id_gen.beam",
+    "Status": "Equal",
+    "Reference": "1429cdf039f6af922d2ac08f709f7819f5bb4528ebba060648391af6567ffbc4",
+    "Generated": "1429cdf039f6af922d2ac08f709f7819f5bb4528ebba060648391af6567ffbc4",
+    "OriginalBytes": 16720,
+    "GeneratedBytes": 16720
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_flex_scanner_handler.beam",
+    "Status": "Equal",
+    "Reference": "204dd4f915c68e7244792db783d894d2f11399cd39714fbbb934f87119702855",
+    "Generated": "204dd4f915c68e7244792db783d894d2f11399cd39714fbbb934f87119702855",
+    "OriginalBytes": 7336,
+    "GeneratedBytes": 7336
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_timer.beam",
+    "Status": "Equal",
+    "Reference": "9d29c6948c516c5f9dcd505abc953ee0697598ebdb6f61af325ed0d6334e4b94",
+    "Generated": "9d29c6948c516c5f9dcd505abc953ee0697598ebdb6f61af325ed0d6334e4b94",
+    "OriginalBytes": 4280,
+    "GeneratedBytes": 4280
+  },
+  {
+    "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_frag_hash.beam",
+    "Status": "Equal",
+    "Reference": "5192651239e33de2e38538ad1983cf1ef0556483d7ee3865242f6b0a507981fb",
+    "Generated": "5192651239e33de2e38538ad1983cf1ef0556483d7ee3865242f6b0a507981fb",
+    "OriginalBytes": 6776,
+    "GeneratedBytes": 6776
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\cdv_term_cb.beam",
+    "Status": "Equal",
+    "Reference": "02c52b80bc483c35c1790fbf6d5ad48c407b213aa1dc05d965920889576c133e",
+    "Generated": "02c52b80bc483c35c1790fbf6d5ad48c407b213aa1dc05d965920889576c133e",
+    "OriginalBytes": 5564,
+    "GeneratedBytes": 5564
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\EnrollmentMessageSyntax-2009.beam",
+    "Status": "Equal",
+    "Reference": "ad1f67280f2ebddd70be9151de4610c85d70bf10a770489599743d2a36954045",
+    "Generated": "ad1f67280f2ebddd70be9151de4610c85d70bf10a770489599743d2a36954045",
+    "OriginalBytes": 206700,
+    "GeneratedBytes": 206700
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIX1Implicit-2009.beam",
+    "Status": "Equal",
+    "Reference": "2e67439bd0a525610dc8b4b8b317a83f75e6b33508614dccdb81eae1581ef5cf",
+    "Generated": "2e67439bd0a525610dc8b4b8b317a83f75e6b33508614dccdb81eae1581ef5cf",
+    "OriginalBytes": 119760,
+    "GeneratedBytes": 119760
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIXAttributeCertificate-2009.beam",
+    "Status": "Equal",
+    "Reference": "b05d69f57e8295828e22c36d3fb44d01395d4f3483849b28c5f97569e708b92c",
+    "Generated": "b05d69f57e8295828e22c36d3fb44d01395d4f3483849b28c5f97569e708b92c",
+    "OriginalBytes": 115404,
+    "GeneratedBytes": 115404
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIXCMP-2023.beam",
+    "Status": "Equal",
+    "Reference": "be1e59d5e8a9564963b67de66ad03fb5ad998f61ac5c58fa454a360f4e6c4a9b",
+    "Generated": "be1e59d5e8a9564963b67de66ad03fb5ad998f61ac5c58fa454a360f4e6c4a9b",
+    "OriginalBytes": 159512,
+    "GeneratedBytes": 159512
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_generic_mnesia.beam",
+    "Status": "Equal",
+    "Reference": "7b7f78d74d38d9f6099175c2dc10b0fde057dfbaea81560183868cb3e0f7f13f",
+    "Generated": "7b7f78d74d38d9f6099175c2dc10b0fde057dfbaea81560183868cb3e0f7f13f",
+    "OriginalBytes": 15292,
+    "GeneratedBytes": 15292
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_lib.beam",
+    "Status": "Equal",
+    "Reference": "45895466654b4afc2255c4585cd18c869295b2f194a57f5292c74ae763bfd836",
+    "Generated": "45895466654b4afc2255c4585cd18c869295b2f194a57f5292c74ae763bfd836",
+    "OriginalBytes": 13836,
+    "GeneratedBytes": 13836
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\dtls_client_connection.beam",
+    "Status": "Equal",
+    "Reference": "7a69cdf65cb7f20fb7e4284da21314cfc5ec6ab5d848f3bc8381902a973b55c0",
+    "Generated": "7a69cdf65cb7f20fb7e4284da21314cfc5ec6ab5d848f3bc8381902a973b55c0",
+    "OriginalBytes": 40724,
+    "GeneratedBytes": 40724
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\dtls_server_connection.beam",
+    "Status": "Equal",
+    "Reference": "32b1a72ee676d4a30b13f3d97dec8e298bce10deef9ab5268d4c6b10b81c8f4c",
+    "Generated": "32b1a72ee676d4a30b13f3d97dec8e298bce10deef9ab5268d4c6b10b81c8f4c",
+    "OriginalBytes": 40468,
+    "GeneratedBytes": 40468
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\dtls_socket.beam",
+    "Status": "Equal",
+    "Reference": "a32e2e60ac7a393a9fd8f215530ad5de04ab4abdd46e604014556e9509e11712",
+    "Generated": "a32e2e60ac7a393a9fd8f215530ad5de04ab4abdd46e604014556e9509e11712",
+    "OriginalBytes": 23548,
+    "GeneratedBytes": 23548
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\tls_client_connection.beam",
+    "Status": "Equal",
+    "Reference": "ae518008783df8932fd0e01a450688251813e7a574dd66f1b4882b15d61b463b",
+    "Generated": "ae518008783df8932fd0e01a450688251813e7a574dd66f1b4882b15d61b463b",
+    "OriginalBytes": 36460,
+    "GeneratedBytes": 36460
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\tls_server_connection.beam",
+    "Status": "Equal",
+    "Reference": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "Generated": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "OriginalBytes": 36332,
+    "GeneratedBytes": 36332
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxAcceleratorTable.beam",
+    "Status": "Equal",
+    "Reference": "f571a03c566395df349f6763a7608b097de395dce45384990d943cf7e9823050",
+    "Generated": "f571a03c566395df349f6763a7608b097de395dce45384990d943cf7e9823050",
+    "OriginalBytes": 4696,
+    "GeneratedBytes": 4696
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxAuiNotebook.beam",
+    "Status": "Equal",
+    "Reference": "cf668637cc63391cb03541ac36b95c3a75a2ad170f1f31f4a1f9aedb26f108a8",
+    "Generated": "cf668637cc63391cb03541ac36b95c3a75a2ad170f1f31f4a1f9aedb26f108a8",
+    "OriginalBytes": 45984,
+    "GeneratedBytes": 45984
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxAuiPaneInfo.beam",
+    "Status": "Equal",
+    "Reference": "f86217efcb2eeb2d7997ccbf01b437855c5736e9b7d53e992eeb6616765d3ff4",
+    "Generated": "f86217efcb2eeb2d7997ccbf01b437855c5736e9b7d53e992eeb6616765d3ff4",
+    "OriginalBytes": 48456,
+    "GeneratedBytes": 48456
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxAuiSimpleTabArt.beam",
+    "Status": "Equal",
+    "Reference": "9e231a72a46cf3d26daa9e62c59752c58cd19cd928f9e66784186430ae433e22",
+    "Generated": "9e231a72a46cf3d26daa9e62c59752c58cd19cd928f9e66784186430ae433e22",
+    "OriginalBytes": 4052,
+    "GeneratedBytes": 4052
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxBitmap.beam",
+    "Status": "Equal",
+    "Reference": "8445775a86d0f66cfd5c7a03c7b0c4a4f5544beff7fa27147919ab5e6a69c4f7",
+    "Generated": "8445775a86d0f66cfd5c7a03c7b0c4a4f5544beff7fa27147919ab5e6a69c4f7",
+    "OriginalBytes": 22912,
+    "GeneratedBytes": 22912
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxBitmapButton.beam",
+    "Status": "Equal",
+    "Reference": "8ef4ba0c945eacd52ee00402c8b1068b2a27da6d78bf203fbaad6b94e2a947e0",
+    "Generated": "8ef4ba0c945eacd52ee00402c8b1068b2a27da6d78bf203fbaad6b94e2a947e0",
+    "OriginalBytes": 32572,
+    "GeneratedBytes": 32572
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxBoxSizer.beam",
+    "Status": "Equal",
+    "Reference": "96fb816123f2803d020da4f3021325cfabf407cce516fc7d1b935f8ebfa8dbfe",
+    "Generated": "96fb816123f2803d020da4f3021325cfabf407cce516fc7d1b935f8ebfa8dbfe",
+    "OriginalBytes": 10036,
+    "GeneratedBytes": 10036
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxBrush.beam",
+    "Status": "Equal",
+    "Reference": "328451a50c3b16c19d3bc6d13ce68d15c3ca0c9f008949e12b11d730313c3290",
+    "Generated": "328451a50c3b16c19d3bc6d13ce68d15c3ca0c9f008949e12b11d730313c3290",
+    "OriginalBytes": 10448,
+    "GeneratedBytes": 10448
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxBufferedDC.beam",
+    "Status": "Equal",
+    "Reference": "b4965c28a3f475c4dad1f035bc06d7569ac8b0fe152a3bc05a031fd2bb018df6",
+    "Generated": "b4965c28a3f475c4dad1f035bc06d7569ac8b0fe152a3bc05a031fd2bb018df6",
+    "OriginalBytes": 21720,
+    "GeneratedBytes": 21720
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxButton.beam",
+    "Status": "Equal",
+    "Reference": "00933518e18611d7375f2b017f3861c8d696acba7dd07e241b342cd0d1c82b81",
+    "Generated": "00933518e18611d7375f2b017f3861c8d696acba7dd07e241b342cd0d1c82b81",
+    "OriginalBytes": 37724,
+    "GeneratedBytes": 37724
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxCalendarCtrl.beam",
+    "Status": "Equal",
+    "Reference": "f860f9923f6f3c9aa228a77a60391b063a72b55ec70d724e9366829e350f9935",
+    "Generated": "f860f9923f6f3c9aa228a77a60391b063a72b55ec70d724e9366829e350f9935",
+    "OriginalBytes": 43812,
+    "GeneratedBytes": 43812
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxCaret.beam",
+    "Status": "Equal",
+    "Reference": "e776ded7737b65f051da97eab67d8b829af9384584d32e0add6fe54b6efe78a8",
+    "Generated": "e776ded7737b65f051da97eab67d8b829af9384584d32e0add6fe54b6efe78a8",
+    "OriginalBytes": 11820,
+    "GeneratedBytes": 11820
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxCheckBox.beam",
+    "Status": "Equal",
+    "Reference": "e6157bceafd049a38a524b529e1a1382ea334bc27f81b0ab92fcd37a4a86bd3f",
+    "Generated": "e6157bceafd049a38a524b529e1a1382ea334bc27f81b0ab92fcd37a4a86bd3f",
+    "OriginalBytes": 34316,
+    "GeneratedBytes": 34316
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxCheckListBox.beam",
+    "Status": "Equal",
+    "Reference": "a32c1e022e0bd03fb39cc8f8b2d8acf5acbe7e354c66a464d44f361c82c20c6a",
+    "Generated": "a32c1e022e0bd03fb39cc8f8b2d8acf5acbe7e354c66a464d44f361c82c20c6a",
+    "OriginalBytes": 34556,
+    "GeneratedBytes": 34556
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxChoice.beam",
+    "Status": "Equal",
+    "Reference": "e7569901f3e2051c91e30775415fce5c0894ab108f57d143d6f3c77c7d3055fe",
+    "Generated": "e7569901f3e2051c91e30775415fce5c0894ab108f57d143d6f3c77c7d3055fe",
+    "OriginalBytes": 36372,
+    "GeneratedBytes": 36372
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxChoicebook.beam",
+    "Status": "Equal",
+    "Reference": "7746d3673d4ef82d562bc8cc3ce5b16fc957560a6315ab728a51b23c36a17370",
+    "Generated": "7746d3673d4ef82d562bc8cc3ce5b16fc957560a6315ab728a51b23c36a17370",
+    "OriginalBytes": 43564,
+    "GeneratedBytes": 43564
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxClipboard.beam",
+    "Status": "Equal",
+    "Reference": "a66eb88cf98bb7e04189dbe9746e070594c5ec07f6f9b1726866732487df1e56",
+    "Generated": "a66eb88cf98bb7e04189dbe9746e070594c5ec07f6f9b1726866732487df1e56",
+    "OriginalBytes": 9892,
+    "GeneratedBytes": 9892
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxColourData.beam",
+    "Status": "Equal",
+    "Reference": "6cf6ad607d457a8d911f4f36b05a75b70912adcd19ed9bafed1b4bda6e6c27dc",
+    "Generated": "6cf6ad607d457a8d911f4f36b05a75b70912adcd19ed9bafed1b4bda6e6c27dc",
+    "OriginalBytes": 6344,
+    "GeneratedBytes": 6344
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxColourDialog.beam",
+    "Status": "Equal",
+    "Reference": "026c152f4c1e56f782a5d5c84a55c8eed6f1aeffbf8cf731bd222ce5cf3220a6",
+    "Generated": "026c152f4c1e56f782a5d5c84a55c8eed6f1aeffbf8cf731bd222ce5cf3220a6",
+    "OriginalBytes": 34112,
+    "GeneratedBytes": 34112
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxColourPickerCtrl.beam",
+    "Status": "Equal",
+    "Reference": "257840a3a99829efef6eedbafbc8fd44fdb6919ef7f8cecb2e06da4b11ad7717",
+    "Generated": "257840a3a99829efef6eedbafbc8fd44fdb6919ef7f8cecb2e06da4b11ad7717",
+    "OriginalBytes": 34324,
+    "GeneratedBytes": 34324
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxComboBox.beam",
+    "Status": "Equal",
+    "Reference": "18ad044aa5dd199fda14554f1101abb29c37c1f215c1dee6302df16148b007a0",
+    "Generated": "18ad044aa5dd199fda14554f1101abb29c37c1f215c1dee6302df16148b007a0",
+    "OriginalBytes": 44992,
+    "GeneratedBytes": 44992
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxCursor.beam",
+    "Status": "Equal",
+    "Reference": "c2d9e603326e86231849e82534692fd842b922fad29f242c4dbd0570d8b4a4d1",
+    "Generated": "c2d9e603326e86231849e82534692fd842b922fad29f242c4dbd0570d8b4a4d1",
+    "OriginalBytes": 9220,
+    "GeneratedBytes": 9220
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxDatePickerCtrl.beam",
+    "Status": "Equal",
+    "Reference": "8e86af9d9a464bd04d4e456f68030c2f3307df64824b35e6862936235133ebb1",
+    "Generated": "8e86af9d9a464bd04d4e456f68030c2f3307df64824b35e6862936235133ebb1",
+    "OriginalBytes": 35052,
+    "GeneratedBytes": 35052
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxDialog.beam",
+    "Status": "Equal",
+    "Reference": "e20306d2a43482003b897bc37ca55f5d96685fbfdee63ceaa5dfd67eb83d5ad1",
+    "Generated": "e20306d2a43482003b897bc37ca55f5d96685fbfdee63ceaa5dfd67eb83d5ad1",
+    "OriginalBytes": 40632,
+    "GeneratedBytes": 40632
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxDirPickerCtrl.beam",
+    "Status": "Equal",
+    "Reference": "1f970a41426ae8fcf78c04db37058c51952ed6aa14a040ae967aa20590156700",
+    "Generated": "1f970a41426ae8fcf78c04db37058c51952ed6aa14a040ae967aa20590156700",
+    "OriginalBytes": 34440,
+    "GeneratedBytes": 34440
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxDisplay.beam",
+    "Status": "Equal",
+    "Reference": "eac64142ece513355986997176376d71ef4be7630e60465517bb2924e03fa7ef",
+    "Generated": "eac64142ece513355986997176376d71ef4be7630e60465517bb2924e03fa7ef",
+    "OriginalBytes": 8168,
+    "GeneratedBytes": 8168
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxEvtHandler.beam",
+    "Status": "Equal",
+    "Reference": "355f2a5cad21cac04858b8778464a3f077c041f31584ecbdd723dc8ebc08afd9",
+    "Generated": "355f2a5cad21cac04858b8778464a3f077c041f31584ecbdd723dc8ebc08afd9",
+    "OriginalBytes": 16104,
+    "GeneratedBytes": 16104
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFileDataObject.beam",
+    "Status": "Equal",
+    "Reference": "ff8cc229d5bf729468070266ebd2524083b151aba1843f609070829585823078",
+    "Generated": "ff8cc229d5bf729468070266ebd2524083b151aba1843f609070829585823078",
+    "OriginalBytes": 4416,
+    "GeneratedBytes": 4416
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFilePickerCtrl.beam",
+    "Status": "Equal",
+    "Reference": "57ad25a32af0a57bd064c0c549ea1920d293f5395b1389e44e3a85aa6b6fd048",
+    "Generated": "57ad25a32af0a57bd064c0c549ea1920d293f5395b1389e44e3a85aa6b6fd048",
+    "OriginalBytes": 34908,
+    "GeneratedBytes": 34908
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFindReplaceDialog.beam",
+    "Status": "Equal",
+    "Reference": "6ca458a7a6f1935c87971bef1c948e35ab17490fd5b0a0224b8bfb2179caf69f",
+    "Generated": "6ca458a7a6f1935c87971bef1c948e35ab17490fd5b0a0224b8bfb2179caf69f",
+    "OriginalBytes": 34760,
+    "GeneratedBytes": 34760
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFlexGridSizer.beam",
+    "Status": "Equal",
+    "Reference": "a3107471effc56a26c17bd6f30402757d63076313718ce476d8451b720b3fbcf",
+    "Generated": "a3107471effc56a26c17bd6f30402757d63076313718ce476d8451b720b3fbcf",
+    "OriginalBytes": 18484,
+    "GeneratedBytes": 18484
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFont.beam",
+    "Status": "Equal",
+    "Reference": "edbfd60f99234d7f50135a9118f26c87443a18b84d98c140be11e7cd093efc9b",
+    "Generated": "edbfd60f99234d7f50135a9118f26c87443a18b84d98c140be11e7cd093efc9b",
+    "OriginalBytes": 16780,
+    "GeneratedBytes": 16780
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFontData.beam",
+    "Status": "Equal",
+    "Reference": "b05b93bb7516881d26e7991ab4918b897eeb1ce18a5509ad5dfc6265cc2fdb08",
+    "Generated": "b05b93bb7516881d26e7991ab4918b897eeb1ce18a5509ad5dfc6265cc2fdb08",
+    "OriginalBytes": 10032,
+    "GeneratedBytes": 10032
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFontDialog.beam",
+    "Status": "Equal",
+    "Reference": "f9e4bcffe65cc96459053c993ffbb92004725518a1dc9f531eb0a3edbc4f9064",
+    "Generated": "f9e4bcffe65cc96459053c993ffbb92004725518a1dc9f531eb0a3edbc4f9064",
+    "OriginalBytes": 32592,
+    "GeneratedBytes": 32592
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFontPickerCtrl.beam",
+    "Status": "Equal",
+    "Reference": "8e5d7068a0e4e40ce17ffb3cd2f0a1b8d667f89390945270ee620874570a89ea",
+    "Generated": "8e5d7068a0e4e40ce17ffb3cd2f0a1b8d667f89390945270ee620874570a89ea",
+    "OriginalBytes": 35004,
+    "GeneratedBytes": 35004
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxFrame.beam",
+    "Status": "Equal",
+    "Reference": "a2b1b12937fe7a55f22fa3c62b392d40aa8c22abbc251b6544527149879a981c",
+    "Generated": "a2b1b12937fe7a55f22fa3c62b392d40aa8c22abbc251b6544527149879a981c",
+    "OriginalBytes": 45900,
+    "GeneratedBytes": 45900
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGCDC.beam",
+    "Status": "Equal",
+    "Reference": "81111bc068ba10fa3c153fca01ef5eb7fe84081cdb561af42c05f843ee15abdd",
+    "Generated": "81111bc068ba10fa3c153fca01ef5eb7fe84081cdb561af42c05f843ee15abdd",
+    "OriginalBytes": 18488,
+    "GeneratedBytes": 18488
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGLCanvas.beam",
+    "Status": "Equal",
+    "Reference": "a4062531ed7c0f0a23fd4f6e0c0f8485279d54ea82ea51b0fbe7002fbcc6c9e0",
+    "Generated": "a4062531ed7c0f0a23fd4f6e0c0f8485279d54ea82ea51b0fbe7002fbcc6c9e0",
+    "OriginalBytes": 31796,
+    "GeneratedBytes": 31796
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGauge.beam",
+    "Status": "Equal",
+    "Reference": "b255094330eedff45972734ad753a9d4354d6f816a703e0555a10b3e7f662074",
+    "Generated": "b255094330eedff45972734ad753a9d4354d6f816a703e0555a10b3e7f662074",
+    "OriginalBytes": 33708,
+    "GeneratedBytes": 33708
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGenericDirCtrl.beam",
+    "Status": "Equal",
+    "Reference": "098af2f38bfc39b38c7f873536eb04b9c357025ee5389b00cf048fc242c73157",
+    "Generated": "098af2f38bfc39b38c7f873536eb04b9c357025ee5389b00cf048fc242c73157",
+    "OriginalBytes": 38116,
+    "GeneratedBytes": 38116
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGraphicsContext.beam",
+    "Status": "Equal",
+    "Reference": "0cc1e312ad85263cf12dd2a3e99349270930f6889cb61c9895d24ad512c5ffce",
+    "Generated": "0cc1e312ad85263cf12dd2a3e99349270930f6889cb61c9895d24ad512c5ffce",
+    "OriginalBytes": 35748,
+    "GeneratedBytes": 35748
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGraphicsRenderer.beam",
+    "Status": "Equal",
+    "Reference": "c72d32543c5100797644c35c2411e0eb1f2371ea693ddd6f9169e342e3099dcb",
+    "Generated": "c72d32543c5100797644c35c2411e0eb1f2371ea693ddd6f9169e342e3099dcb",
+    "OriginalBytes": 11720,
+    "GeneratedBytes": 11720
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGrid.beam",
+    "Status": "Equal",
+    "Reference": "4d1552d8d4e26628f39242264e067de0f63da843216289afaf075fb15c7cf44e",
+    "Generated": "4d1552d8d4e26628f39242264e067de0f63da843216289afaf075fb15c7cf44e",
+    "OriginalBytes": 137220,
+    "GeneratedBytes": 137220
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGridCellBoolEditor.beam",
+    "Status": "Equal",
+    "Reference": "96680fff73d887ae312558837f02aa0f70a4b4b05ec9ef8f6995a653bf752b7a",
+    "Generated": "96680fff73d887ae312558837f02aa0f70a4b4b05ec9ef8f6995a653bf752b7a",
+    "OriginalBytes": 6080,
+    "GeneratedBytes": 6080
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGridCellBoolRenderer.beam",
+    "Status": "Equal",
+    "Reference": "f27b0105977396a52cbe17bdc96f8aa6df06736495b33673d11801719e1ce2db",
+    "Generated": "f27b0105977396a52cbe17bdc96f8aa6df06736495b33673d11801719e1ce2db",
+    "OriginalBytes": 3588,
+    "GeneratedBytes": 3588
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGridCellNumberRenderer.beam",
+    "Status": "Equal",
+    "Reference": "d8ce576c8818281e61254fdf82433cd2c4f5b17d1cec806729b998a34d8be583",
+    "Generated": "d8ce576c8818281e61254fdf82433cd2c4f5b17d1cec806729b998a34d8be583",
+    "OriginalBytes": 3676,
+    "GeneratedBytes": 3676
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGridCellStringRenderer.beam",
+    "Status": "Equal",
+    "Reference": "6b454a31447639df94d2d55dcd4a4ddeed030b43ff8cf88719023ee776233b00",
+    "Generated": "6b454a31447639df94d2d55dcd4a4ddeed030b43ff8cf88719023ee776233b00",
+    "OriginalBytes": 3616,
+    "GeneratedBytes": 3616
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxGridSizer.beam",
+    "Status": "Equal",
+    "Reference": "9a48363200e05b6183c393e892dbb085af4025ae5178c55d828118f575e41b46",
+    "Generated": "9a48363200e05b6183c393e892dbb085af4025ae5178c55d828118f575e41b46",
+    "OriginalBytes": 14964,
+    "GeneratedBytes": 14964
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxHtmlWindow.beam",
+    "Status": "Equal",
+    "Reference": "b2d54e9e20d613ea27e55169cdf4bf397d3c80ad3f9b5ddc341479ff2eb72177",
+    "Generated": "b2d54e9e20d613ea27e55169cdf4bf397d3c80ad3f9b5ddc341479ff2eb72177",
+    "OriginalBytes": 44944,
+    "GeneratedBytes": 44944
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxIcon.beam",
+    "Status": "Equal",
+    "Reference": "ce56d9340070409db8d82bef62109482f752030febb527820a0a34fc2dc92fc5",
+    "Generated": "ce56d9340070409db8d82bef62109482f752030febb527820a0a34fc2dc92fc5",
+    "OriginalBytes": 8656,
+    "GeneratedBytes": 8656
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxIconBundle.beam",
+    "Status": "Equal",
+    "Reference": "f8814704b879fab6ee5f67c037d61dc0ebea760cda23457d27d67b9232a4b646",
+    "Generated": "f8814704b879fab6ee5f67c037d61dc0ebea760cda23457d27d67b9232a4b646",
+    "OriginalBytes": 9184,
+    "GeneratedBytes": 9184
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxIdleEvent.beam",
+    "Status": "Equal",
+    "Reference": "979c66724b3a4466928d121677e93d064fb428a84108171eaa6215de7511cef3",
+    "Generated": "979c66724b3a4466928d121677e93d064fb428a84108171eaa6215de7511cef3",
+    "OriginalBytes": 15640,
+    "GeneratedBytes": 15640
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxImage.beam",
+    "Status": "Equal",
+    "Reference": "254742965becfb843a523fc74993605b2a9850454becfd6cfad2cb991db3ebc8",
+    "Generated": "254742965becfb843a523fc74993605b2a9850454becfd6cfad2cb991db3ebc8",
+    "OriginalBytes": 62468,
+    "GeneratedBytes": 62468
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxImageList.beam",
+    "Status": "Equal",
+    "Reference": "ff00a6ad4dba428acad45f9029d7b1ed91c3a9acc91249e7751e49a485af9b45",
+    "Generated": "ff00a6ad4dba428acad45f9029d7b1ed91c3a9acc91249e7751e49a485af9b45",
+    "OriginalBytes": 14724,
+    "GeneratedBytes": 14724
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxLayoutAlgorithm.beam",
+    "Status": "Equal",
+    "Reference": "56ee20119dfe24ffaca66f1da8845197aaf2c51c7f55b6dacb054fba724052be",
+    "Generated": "56ee20119dfe24ffaca66f1da8845197aaf2c51c7f55b6dacb054fba724052be",
+    "OriginalBytes": 8808,
+    "GeneratedBytes": 8808
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxListBox.beam",
+    "Status": "Equal",
+    "Reference": "8789e41b97c7256e0b13f67f4be12c452edf7815b9a5357570f4888a5eaa0ebb",
+    "Generated": "8789e41b97c7256e0b13f67f4be12c452edf7815b9a5357570f4888a5eaa0ebb",
+    "OriginalBytes": 40504,
+    "GeneratedBytes": 40504
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxListCtrl.beam",
+    "Status": "Equal",
+    "Reference": "a339aa87813bdaa3a35ab20322ddb8b74193837826d703ec02d859f0d1efe2b9",
+    "Generated": "a339aa87813bdaa3a35ab20322ddb8b74193837826d703ec02d859f0d1efe2b9",
+    "OriginalBytes": 73256,
+    "GeneratedBytes": 73256
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxListItem.beam",
+    "Status": "Equal",
+    "Reference": "d535a75fdcd6aae6dd61f00ce4315422b2ced048367aa2764908092a7040e99e",
+    "Generated": "d535a75fdcd6aae6dd61f00ce4315422b2ced048367aa2764908092a7040e99e",
+    "OriginalBytes": 15072,
+    "GeneratedBytes": 15072
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxListItemAttr.beam",
+    "Status": "Equal",
+    "Reference": "421095829fde595c5cbd30a80944fd45437a9c7a14afc4958751281a7b3dc77c",
+    "Generated": "421095829fde595c5cbd30a80944fd45437a9c7a14afc4958751281a7b3dc77c",
+    "OriginalBytes": 7812,
+    "GeneratedBytes": 7812
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxListbook.beam",
+    "Status": "Equal",
+    "Reference": "5505b2bb89766591e5f5baf361222af2cc3fd613d63826a5f6cd550f41c6cc2a",
+    "Generated": "5505b2bb89766591e5f5baf361222af2cc3fd613d63826a5f6cd550f41c6cc2a",
+    "OriginalBytes": 43516,
+    "GeneratedBytes": 43516
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxLocale.beam",
+    "Status": "Equal",
+    "Reference": "6fd89bdc1213f69fbbba8c6a309c47ddeeeb5a5647d4216e195ad95c691696eb",
+    "Generated": "6fd89bdc1213f69fbbba8c6a309c47ddeeeb5a5647d4216e195ad95c691696eb",
+    "OriginalBytes": 19688,
+    "GeneratedBytes": 19688
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxLogNull.beam",
+    "Status": "Equal",
+    "Reference": "76c26592fa486a268899e69efe912bcd848d6de09e0e5085b8958301dc210514",
+    "Generated": "76c26592fa486a268899e69efe912bcd848d6de09e0e5085b8958301dc210514",
+    "OriginalBytes": 3232,
+    "GeneratedBytes": 3232
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMDIChildFrame.beam",
+    "Status": "Equal",
+    "Reference": "f900e150f89e906e515d37e0b1311abbe8a61044dbaed045bd17cc6356eb8475",
+    "Generated": "f900e150f89e906e515d37e0b1311abbe8a61044dbaed045bd17cc6356eb8475",
+    "OriginalBytes": 37432,
+    "GeneratedBytes": 37432
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMDIClientWindow.beam",
+    "Status": "Equal",
+    "Reference": "b7cdc71cb26f50262d33aa1f8bb14f68d0961bf93c4e72b481b163d683dbbba5",
+    "Generated": "b7cdc71cb26f50262d33aa1f8bb14f68d0961bf93c4e72b481b163d683dbbba5",
+    "OriginalBytes": 28496,
+    "GeneratedBytes": 28496
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMDIParentFrame.beam",
+    "Status": "Equal",
+    "Reference": "02a5c95709022b6bdf2465669d00551b5ffd0f37ac95d46da82b8e25984d3b71",
+    "Generated": "02a5c95709022b6bdf2465669d00551b5ffd0f37ac95d46da82b8e25984d3b71",
+    "OriginalBytes": 40484,
+    "GeneratedBytes": 40484
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMask.beam",
+    "Status": "Equal",
+    "Reference": "97c9786d3b863f3747c2273d949df55b1e5c43d7c1ce9b0ebf450b6a58ecd8fc",
+    "Generated": "97c9786d3b863f3747c2273d949df55b1e5c43d7c1ce9b0ebf450b6a58ecd8fc",
+    "OriginalBytes": 6380,
+    "GeneratedBytes": 6380
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMemoryDC.beam",
+    "Status": "Equal",
+    "Reference": "1dbcfdec27963a3e0deb52325e83baaf5b38d0594f24791eab73b3fdc69909ec",
+    "Generated": "1dbcfdec27963a3e0deb52325e83baaf5b38d0594f24791eab73b3fdc69909ec",
+    "OriginalBytes": 18596,
+    "GeneratedBytes": 18596
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMenu.beam",
+    "Status": "Equal",
+    "Reference": "67322e9ace18d7e7c205a1b632963ae48a1b2e6cb78e724af81b25d8ebeb4c0d",
+    "Generated": "67322e9ace18d7e7c205a1b632963ae48a1b2e6cb78e724af81b25d8ebeb4c0d",
+    "OriginalBytes": 37860,
+    "GeneratedBytes": 37860
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMenuBar.beam",
+    "Status": "Equal",
+    "Reference": "704238d6d79b5b333c224ba551541b3d14564420b6154fb1b30ee3fc2eacf3ee",
+    "Generated": "704238d6d79b5b333c224ba551541b3d14564420b6154fb1b30ee3fc2eacf3ee",
+    "OriginalBytes": 41912,
+    "GeneratedBytes": 41912
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxMiniFrame.beam",
+    "Status": "Equal",
+    "Reference": "6415850da98b430cf40ef45aa8ee5fd199add6c27d6bd994d2433ec19c6f88e6",
+    "Generated": "6415850da98b430cf40ef45aa8ee5fd199add6c27d6bd994d2433ec19c6f88e6",
+    "OriginalBytes": 35876,
+    "GeneratedBytes": 35876
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxNotebook.beam",
+    "Status": "Equal",
+    "Reference": "a4fc5306752c8d0097cd2274799a1b0dabd3ee09686de6da475fd72d1c1624b3",
+    "Generated": "a4fc5306752c8d0097cd2274799a1b0dabd3ee09686de6da475fd72d1c1624b3",
+    "OriginalBytes": 38060,
+    "GeneratedBytes": 38060
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxNotificationMessage.beam",
+    "Status": "Equal",
+    "Reference": "48f102c2c661e484b52c6a2d6101850043ac935018aec526a892cee7aa0a24c0",
+    "Generated": "48f102c2c661e484b52c6a2d6101850043ac935018aec526a892cee7aa0a24c0",
+    "OriginalBytes": 13804,
+    "GeneratedBytes": 13804
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxOverlay.beam",
+    "Status": "Equal",
+    "Reference": "7c466bdfdf52d4125e4ae0d82d92ff1ecf4ded01ed576d09b04e6d281e1aee3a",
+    "Generated": "7c466bdfdf52d4125e4ae0d82d92ff1ecf4ded01ed576d09b04e6d281e1aee3a",
+    "OriginalBytes": 3528,
+    "GeneratedBytes": 3528
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPageSetupDialogData.beam",
+    "Status": "Equal",
+    "Reference": "fc60e56222fb0cd007bc89f62af639b9b91cb650a66f6f33e28a00dec6936e02",
+    "Generated": "fc60e56222fb0cd007bc89f62af639b9b91cb650a66f6f33e28a00dec6936e02",
+    "OriginalBytes": 17372,
+    "GeneratedBytes": 17372
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPalette.beam",
+    "Status": "Equal",
+    "Reference": "7d00204e37075e8bd3c197bb526eafb15559fdd5aaa7c39ae77492cd3761c498",
+    "Generated": "7d00204e37075e8bd3c197bb526eafb15559fdd5aaa7c39ae77492cd3761c498",
+    "OriginalBytes": 7340,
+    "GeneratedBytes": 7340
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPanel.beam",
+    "Status": "Equal",
+    "Reference": "34f264c1da2966bccad946cac83a8a1bcaa9bbc1dacae3da65e3e13a601c796f",
+    "Generated": "34f264c1da2966bccad946cac83a8a1bcaa9bbc1dacae3da65e3e13a601c796f",
+    "OriginalBytes": 29248,
+    "GeneratedBytes": 29248
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPen.beam",
+    "Status": "Equal",
+    "Reference": "0e6fb8460ad64df726aabdbe7dc4200f00a8c005b926ec5568995dd97f1fdaa9",
+    "Generated": "0e6fb8460ad64df726aabdbe7dc4200f00a8c005b926ec5568995dd97f1fdaa9",
+    "OriginalBytes": 11228,
+    "GeneratedBytes": 11228
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPopupTransientWindow.beam",
+    "Status": "Equal",
+    "Reference": "397f406cabd6c7d87dbe2e8f383754e1c65fa72e61d75f618923efc8e02e0eb2",
+    "Generated": "397f406cabd6c7d87dbe2e8f383754e1c65fa72e61d75f618923efc8e02e0eb2",
+    "OriginalBytes": 29584,
+    "GeneratedBytes": 29584
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPopupWindow.beam",
+    "Status": "Equal",
+    "Reference": "d1f216aea1b9119e32b95890f927e613730541835377ee0dd9d311c7499b0c80",
+    "Generated": "d1f216aea1b9119e32b95890f927e613730541835377ee0dd9d311c7499b0c80",
+    "OriginalBytes": 30088,
+    "GeneratedBytes": 30088
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPostScriptDC.beam",
+    "Status": "Equal",
+    "Reference": "cd417c84c09da1e6478bedcbcb2fdf1fd1f60c5ccd6d66e0e7de0d18db3a9341",
+    "Generated": "cd417c84c09da1e6478bedcbcb2fdf1fd1f60c5ccd6d66e0e7de0d18db3a9341",
+    "OriginalBytes": 16228,
+    "GeneratedBytes": 16228
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPrintData.beam",
+    "Status": "Equal",
+    "Reference": "e1e772ea26c142239faf2d16cf2b38515a916acb597c81a290103e9b4f065a3e",
+    "Generated": "e1e772ea26c142239faf2d16cf2b38515a916acb597c81a290103e9b4f065a3e",
+    "OriginalBytes": 12412,
+    "GeneratedBytes": 12412
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPrintDialogData.beam",
+    "Status": "Equal",
+    "Reference": "3525ffb5fe4d215d0af3f45b6d7f5091c1d934a12acb173d303100759813e93d",
+    "Generated": "3525ffb5fe4d215d0af3f45b6d7f5091c1d934a12acb173d303100759813e93d",
+    "OriginalBytes": 14436,
+    "GeneratedBytes": 14436
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxPrinter.beam",
+    "Status": "Equal",
+    "Reference": "639d3e29a1b7cd392b780e6744bd83114df1599aab9a9d7c4166571b087ff889",
+    "Generated": "639d3e29a1b7cd392b780e6744bd83114df1599aab9a9d7c4166571b087ff889",
+    "OriginalBytes": 9888,
+    "GeneratedBytes": 9888
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxRadioButton.beam",
+    "Status": "Equal",
+    "Reference": "506347a7f41ee32e0e5ebca985ed68ce76c07c61185d57d8e8d310b16b199f86",
+    "Generated": "506347a7f41ee32e0e5ebca985ed68ce76c07c61185d57d8e8d310b16b199f86",
+    "OriginalBytes": 32216,
+    "GeneratedBytes": 32216
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxRegion.beam",
+    "Status": "Equal",
+    "Reference": "8087b71784a062cc1dc43f675717183110c3a46fd6e3c3aa60bd011c8110860f",
+    "Generated": "8087b71784a062cc1dc43f675717183110c3a46fd6e3c3aa60bd011c8110860f",
+    "OriginalBytes": 19280,
+    "GeneratedBytes": 19280
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSashLayoutWindow.beam",
+    "Status": "Equal",
+    "Reference": "a63eabfb9340e59fc4666b0679de1b90af11f1e6572dcfa4ecd5ef5069e9d57c",
+    "Generated": "a63eabfb9340e59fc4666b0679de1b90af11f1e6572dcfa4ecd5ef5069e9d57c",
+    "OriginalBytes": 33704,
+    "GeneratedBytes": 33704
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSashWindow.beam",
+    "Status": "Equal",
+    "Reference": "e8ee8a7633e1df3c2e6ad5b41656bd9f416247c2078b4b07e39248fd12a96faf",
+    "Generated": "e8ee8a7633e1df3c2e6ad5b41656bd9f416247c2078b4b07e39248fd12a96faf",
+    "OriginalBytes": 32752,
+    "GeneratedBytes": 32752
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxScreenDC.beam",
+    "Status": "Equal",
+    "Reference": "0f599bcb03cce11d4a583a96bbfabc9d4f9ed3231c4341298b5c5f98a1303f4e",
+    "Generated": "0f599bcb03cce11d4a583a96bbfabc9d4f9ed3231c4341298b5c5f98a1303f4e",
+    "OriginalBytes": 15756,
+    "GeneratedBytes": 15756
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxScrollBar.beam",
+    "Status": "Equal",
+    "Reference": "d3ca7e663b785eaa0b042d861fdd8b02bf510f6a26b9f2585138e4c23d5147aa",
+    "Generated": "d3ca7e663b785eaa0b042d861fdd8b02bf510f6a26b9f2585138e4c23d5147aa",
+    "OriginalBytes": 34892,
+    "GeneratedBytes": 34892
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxScrolledWindow.beam",
+    "Status": "Equal",
+    "Reference": "94470291d5a27fd45b47d66cc6b53844f69b3523b978c6b3261c7b2e949a0809",
+    "Generated": "94470291d5a27fd45b47d66cc6b53844f69b3523b978c6b3261c7b2e949a0809",
+    "OriginalBytes": 40568,
+    "GeneratedBytes": 40568
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSlider.beam",
+    "Status": "Equal",
+    "Reference": "e68ee28a26832ee532b9abe081d52898be03660147f7870bdf90fe4a517af38b",
+    "Generated": "e68ee28a26832ee532b9abe081d52898be03660147f7870bdf90fe4a517af38b",
+    "OriginalBytes": 36788,
+    "GeneratedBytes": 36788
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSpinButton.beam",
+    "Status": "Equal",
+    "Reference": "3b7484597fef934ab950ed87f15122b49773f3837c0b15c3e6812e4185eb5929",
+    "Generated": "3b7484597fef934ab950ed87f15122b49773f3837c0b15c3e6812e4185eb5929",
+    "OriginalBytes": 32460,
+    "GeneratedBytes": 32460
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSpinCtrl.beam",
+    "Status": "Equal",
+    "Reference": "9f51af500e0b0ba6daf221daa4e3f6b67289d7fa5abee20292bab9fb84a21cbe",
+    "Generated": "9f51af500e0b0ba6daf221daa4e3f6b67289d7fa5abee20292bab9fb84a21cbe",
+    "OriginalBytes": 34348,
+    "GeneratedBytes": 34348
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSplitterWindow.beam",
+    "Status": "Equal",
+    "Reference": "33ade18d5f11c451fd8a7bcd1633d25db75372634fb47b5286bc4ac187763bdb",
+    "Generated": "33ade18d5f11c451fd8a7bcd1633d25db75372634fb47b5286bc4ac187763bdb",
+    "OriginalBytes": 42724,
+    "GeneratedBytes": 42724
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStaticBitmap.beam",
+    "Status": "Equal",
+    "Reference": "3e59c11c3edfd44b3c057d6bbdfd23dc1a81bc4ca9f5c88b0484846d55d058d3",
+    "Generated": "3e59c11c3edfd44b3c057d6bbdfd23dc1a81bc4ca9f5c88b0484846d55d058d3",
+    "OriginalBytes": 31532,
+    "GeneratedBytes": 31532
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStaticBox.beam",
+    "Status": "Equal",
+    "Reference": "1c018c64fba13392225b7d2e8f1ff8ce510a65f26f817fc257bef615c4eef62d",
+    "Generated": "1c018c64fba13392225b7d2e8f1ff8ce510a65f26f817fc257bef615c4eef62d",
+    "OriginalBytes": 30556,
+    "GeneratedBytes": 30556
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStaticLine.beam",
+    "Status": "Equal",
+    "Reference": "6f9fc4067b53785d7670da529f3c5e5bfca2b605e9e12fe93b5645a9875df75e",
+    "Generated": "6f9fc4067b53785d7670da529f3c5e5bfca2b605e9e12fe93b5645a9875df75e",
+    "OriginalBytes": 30584,
+    "GeneratedBytes": 30584
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStaticText.beam",
+    "Status": "Equal",
+    "Reference": "c445b41f3592d2b28a7f0e623cc7988af10a535462db658d952178ba90a4478d",
+    "Generated": "c445b41f3592d2b28a7f0e623cc7988af10a535462db658d952178ba90a4478d",
+    "OriginalBytes": 32524,
+    "GeneratedBytes": 32524
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStatusBar.beam",
+    "Status": "Equal",
+    "Reference": "efed1ba0bd45dc9dff874d0768e8b7a9adae4d6f87de4bac1602f01d8e8c4579",
+    "Generated": "efed1ba0bd45dc9dff874d0768e8b7a9adae4d6f87de4bac1602f01d8e8c4579",
+    "OriginalBytes": 38700,
+    "GeneratedBytes": 38700
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStdDialogButtonSizer.beam",
+    "Status": "Equal",
+    "Reference": "e2c0cf8958f8cd3c7187673e791fcfb233adac67dfd3b7f8d6e9721944326562",
+    "Generated": "e2c0cf8958f8cd3c7187673e791fcfb233adac67dfd3b7f8d6e9721944326562",
+    "OriginalBytes": 12800,
+    "GeneratedBytes": 12800
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxStyledTextCtrl.beam",
+    "Status": "Equal",
+    "Reference": "1b939eef8bb9854f9128c6287bfbfc95e35d3e394f82a22034e973f53ecaa471",
+    "Generated": "1b939eef8bb9854f9128c6287bfbfc95e35d3e394f82a22034e973f53ecaa471",
+    "OriginalBytes": 236152,
+    "GeneratedBytes": 236152
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxSystemSettings.beam",
+    "Status": "Equal",
+    "Reference": "e0cd845fd82e0209d5a8175f9aadcf00e0553b6b61be73e80b4de43208051b33",
+    "Generated": "e0cd845fd82e0209d5a8175f9aadcf00e0553b6b61be73e80b4de43208051b33",
+    "OriginalBytes": 5064,
+    "GeneratedBytes": 5064
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxTextAttr.beam",
+    "Status": "Equal",
+    "Reference": "b4717ca24a1073ce15b0788db2de66c8b7db320708a9ab9205f4b16fc6e1f575",
+    "Generated": "b4717ca24a1073ce15b0788db2de66c8b7db320708a9ab9205f4b16fc6e1f575",
+    "OriginalBytes": 22972,
+    "GeneratedBytes": 22972
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxTextCtrl.beam",
+    "Status": "Equal",
+    "Reference": "e0ec5b9dd98d744d93289617ce880f73c83bc98aef3e6809ee82b44f70e43129",
+    "Generated": "e0ec5b9dd98d744d93289617ce880f73c83bc98aef3e6809ee82b44f70e43129",
+    "OriginalBytes": 60268,
+    "GeneratedBytes": 60268
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxTextEntryDialog.beam",
+    "Status": "Equal",
+    "Reference": "c157300d090791606ac119968d10353e6eb29271eb61b2d5a2229cc74311b136",
+    "Generated": "c157300d090791606ac119968d10353e6eb29271eb61b2d5a2229cc74311b136",
+    "OriginalBytes": 33780,
+    "GeneratedBytes": 33780
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxToggleButton.beam",
+    "Status": "Equal",
+    "Reference": "8701836af95d3283cf190ef968a3529b6654ded913721240e91be499568cb7f7",
+    "Generated": "8701836af95d3283cf190ef968a3529b6654ded913721240e91be499568cb7f7",
+    "OriginalBytes": 31768,
+    "GeneratedBytes": 31768
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxToolbook.beam",
+    "Status": "Equal",
+    "Reference": "9ca7aee6db0a5cda2373fbcf234bb66ddb42b9f4ff0ebcb818924ba3248bc04c",
+    "Generated": "9ca7aee6db0a5cda2373fbcf234bb66ddb42b9f4ff0ebcb818924ba3248bc04c",
+    "OriginalBytes": 43616,
+    "GeneratedBytes": 43616
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxTreeCtrl.beam",
+    "Status": "Equal",
+    "Reference": "416f7dcb280f2ff556ed9c3165f7f8b8271483e408912da72bcbd227f9eae9c9",
+    "Generated": "416f7dcb280f2ff556ed9c3165f7f8b8271483e408912da72bcbd227f9eae9c9",
+    "OriginalBytes": 74256,
+    "GeneratedBytes": 74256
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxTreebook.beam",
+    "Status": "Equal",
+    "Reference": "8e2fcce465de0fd12b161d1a28e2521d506946bf6a602ed6ca1034ddebbb8e44",
+    "Generated": "8e2fcce465de0fd12b161d1a28e2521d506946bf6a602ed6ca1034ddebbb8e44",
+    "OriginalBytes": 46568,
+    "GeneratedBytes": 46568
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxUpdateUIEvent.beam",
+    "Status": "Equal",
+    "Reference": "0a035ec77a839614671d285ea6daca167b09330a43349c23267e61fcc76febeb",
+    "Generated": "0a035ec77a839614671d285ea6daca167b09330a43349c23267e61fcc76febeb",
+    "OriginalBytes": 21932,
+    "GeneratedBytes": 21932
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxWindow.beam",
+    "Status": "Equal",
+    "Reference": "e40c0c84cf13d3f7aa88ab1b45ea3cd02f43d1e0fffbfb7f5a4eccf1e9263ea7",
+    "Generated": "e40c0c84cf13d3f7aa88ab1b45ea3cd02f43d1e0fffbfb7f5a4eccf1e9263ea7",
+    "OriginalBytes": 119184,
+    "GeneratedBytes": 119184
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxXmlResource.beam",
+    "Status": "Equal",
+    "Reference": "46736575ed6e829566588c93071f8ca992a817a5fa6241bbb0fc093112e2b6d9",
+    "Generated": "46736575ed6e829566588c93071f8ca992a817a5fa6241bbb0fc093112e2b6d9",
+    "OriginalBytes": 21916,
+    "GeneratedBytes": 21916
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wx_misc.beam",
+    "Status": "Equal",
+    "Reference": "0fd8af3e7fb8da90adad7ed2575b4ba0cef7d0c90843237fc7623fa02fec5d8f",
+    "Generated": "0fd8af3e7fb8da90adad7ed2575b4ba0cef7d0c90843237fc7623fa02fec5d8f",
+    "OriginalBytes": 16300,
+    "GeneratedBytes": 16300
+  },
+  {
+    "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xpath_lib.beam",
+    "Status": "Equal",
+    "Reference": "06dd488279cd37a4cf9d6dad0384265a17042c7eff24dbd8cbb78c713c8f3ca6",
+    "Generated": "06dd488279cd37a4cf9d6dad0384265a17042c7eff24dbd8cbb78c713c8f3ca6",
+    "OriginalBytes": 4052,
+    "GeneratedBytes": 4052
+  }
+]

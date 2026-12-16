@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=shared_pair,{module,M}=code:load_abs(filename:rootname(File)),
+[b,c]=M:run({box,[a,b,c],2,"active"},[1,1],false),
+[a,b]=M:run({box,[a],[b],"active"},bad,true),[x]=M:run({box,[x],[],"inactive"},bad,false),
+[a,b]=M:keep({box,[a],[b],"active"},bad,false),[x]=M:keep({box,[x],[x],"active"},[1],false),
+{'EXIT',{function_clause,_}}=(catch M:run(invalid,[],true)),empty=M:more(bad,<<>>,bad),empty=M:more(bad,[],bad),
+[b,c]=M:more({box,[a,b,c],2,"active"},[1,1],false),
+[b]=M:more({box,[a,b,c],2,"active"},1,true),
+{'EXIT',{function_clause,_}}=(catch M:more(invalid,[1],false)),io:format("ok~n"),halt().

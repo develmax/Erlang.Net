@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2505. send_final_chunk/3 send_chunk/3 now match in the normalized comparison. [Validation](validation/part-2505-shared-fields/README.md).
+
 Part 2504. transform/1 now matches in the normalized comparison. [Validation](validation/part-2504-keyed-field/README.md).
 
 Part 2503. find_icon/1 now matches in the normalized comparison. [Validation](validation/part-2503-alternative-kills/README.md).

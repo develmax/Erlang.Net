@@ -22609,6 +22609,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedPair = "Project common tagged fields before allocating the nested call frame and keep equality constraints.";
+
+    private static void VerifySharedPair()
+    {
+        const string source = """
+            -module(shared_pair).
+            -export([run/3,keep/3,more/3]).
+            -record(box,{left,right,category}).
+            run(#box{left=L,right=R,category="active"},Data,false) ->
+                lists:sublist(L,R,lists:sum(Data));
+            run(#box{left=L,right=R},_,_) -> lists:append(L,R).
+            keep(#box{left=L,right=L,category="active"},Data,false) ->
+                lists:sublist(L,1,lists:sum(Data));
+            keep(#box{left=L,right=R},_,_) -> lists:append(L,R).
+            more(_,<<>>,_) -> empty;
+            more(_,[],_) -> empty;
+            more(#box{left=L,right=R,category="active"},Data,false) ->
+                Count = lists:sum(Data),
+                lists:sublist(L,R,Count);
+            more(#box{left=L,right=R}= _Box,Count,_) -> lists:sublist(L,R,Count).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "shared_pair.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == GetTupleElement) != 3
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2
+                && Value(Items(op, "Operands").Last()) == 5)
+            || Array.FindLastIndex(body, op => Opcode(op) == GetTupleElement) >= Array.FindIndex(body, op => Opcode(op) == Allocate)
+            || Body("more").Count(op => Opcode(op) == GetTupleElement) != 3
+            || !Body("more").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("keep").Any(op => Opcode(op) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongSharedPair);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSharedPair);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30350,6 +30395,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchReader();
         VerifyBranchTrim();
         VerifyKeyedField();
+        VerifySharedPair();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
