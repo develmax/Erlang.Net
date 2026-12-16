@@ -436,8 +436,409 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private sealed record PrefixField(
+            BitSegment? Selector,
+            BitSegment Payload,
+            int Width,
+            Expr.Binary? Scale,
+            Integer? Factor
+        );
+
+        private bool TryEmitPrefixFold(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable accumulator],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match
+                            {
+                                Pattern: Pattern.Variable padding,
+                                Value: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.BitwiseAnd,
+                                    Left: Expr.Call { Function: AutoImportNames.BitSize, Arguments: [Expr.Variable measured] } size,
+                                    Right: Expr.Literal { Value: Integer mask }
+                                } align
+                            },
+                            Expr.Match
+                            {
+                                Pattern: Pattern.Tuple { Items: [Pattern.Variable length, Pattern.Variable suffix] },
+                                Value: Expr.Case { Value: Expr.Variable source, Clauses.Count: >= 2 } decision
+                            },
+                            Expr.Match
+                            {
+                                Pattern: Pattern.Tuple { Items: [Pattern.Variable result, Pattern.Variable rest] },
+                                Value: Expr.Call { Module: null, DynamicRemote: false } consume
+                            },
+                            Expr.If
+                            {
+                                Clauses: [
+                                {
+                                    Guard: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.GreaterOrEqual,
+                                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Integer limit }
+                                    },
+                                    Body: Expr.Call { Module: null, DynamicRemote: false } recur
+                                },
+                                {
+                                    Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                                    Body: Expr.Tuple
+                                    {
+                                        Items: [Expr.Call { Arguments.Count: 1 } finish, Expr.Variable returned]
+                                    }
+                                }
+                                ]
+                            }
+                        ]
+                        }
+                    }]
+                || input.Name != measured.Name || input.Name != source.Name || length.Name != tested.Name
+                || mask.Value < 0 || mask.Value > MaximumBitSize || !owner.ResolvesErlangBif(size)
+                || !DistinctBindings(
+                    input,
+                    accumulator,
+                    padding,
+                    length,
+                    suffix,
+                    result,
+                    rest
+                )
+                || !MatchesVariables(
+                    consume.Arguments,
+                    length,
+                    suffix,
+                    accumulator
+                )
+                || !MatchesVariables(recur.Arguments, rest, result) || recur.Function != function.Name
+                || !MatchesVariables(finish.Arguments, result) || returned.Name != rest.Name
+                || !TryResolveOrdinaryCallTarget(finish, out _) || !ReturnsPrefixPair(consume)
+                || !entries.TryGetValue((function.Name, 2), out int entry))
+            {
+                return false;
+            }
+
+            var fields = new List<PrefixField>();
+            foreach (var row in decision.Clauses)
+            {
+                if (ReadPrefixField(
+                    row,
+                    fields.Count,
+                    decision.Clauses.Count,
+                    input,
+                    accumulator,
+                    padding
+                ) is not { } field)
+                {
+                    return false;
+                }
+
+                fields.Add(field);
+            }
+
+            // bit_size can raise before a frame is needed. Its successful
+            // edge guarantees a matchable source for the shared skip.
+            int[] alternatives = fields.Skip(1).Select(_ => Label()).ToArray();
+            int joined = Label();
+            int done = Label();
+            int failed = Label();
+            owner.EmitCallLine(size, location);
+            var at = CallLocation(size, location);
+            EmitSizeInstruction(size.Function, 0, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            EmitFrameAllocation(3, 2);
+            EmitFrameInitialization(0, 2);
+            owner.EmitArithmeticLine(align.SourceLine, ref at);
+            EmitCheckedArithmetic(align.Operator, 3);
+            owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+            owner.LiteralOperand(mask);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern("no_fail"));
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(SkipBinaryBits, LabelTag, failed);
+            owner.Operand(XRegisterTag, 3);
+            owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                0,
+                (long)mask.Value
+            );
+            owner.Operand(BeamWire.UnsignedTag, BitSyntaxDefaults.BitStringUnit);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+
+            // The alternatives form a complete prefix code. A one advances
+            // the cursor to the next selector. A short payload cannot match
+            // another arm. Keep X0 unchanged up to the final size check.
+            for (int i = 0; i < fields.Count; i++)
+            {
+                if (i > 0)
+                {
+                    Mark(alternatives[i - 1]);
+                }
+
+                var field = fields[i];
+                if (field.Selector is { } selector)
+                {
+                    EmitBitMatchHeader(
+                        3,
+                        failed,
+                        9,
+                        1,
+                        BitSyntaxDefaults.BitStringUnit
+                    );
+                    EmitBitSegment(
+                        selector,
+                        1,
+                        4,
+                        XRegisterTag,
+                        2
+                    );
+                    owner.Op(ExactEqualTest, LabelTag, alternatives[i]);
+                    owner.Operand(XRegisterTag, 2);
+                    owner.Operand(BeamWire.IntegerTag, 0);
+                }
+
+                EmitBitMatchHeader(
+                    3,
+                    failed,
+                    13,
+                    field.Width,
+                    BitSyntaxDefaults.BitStringUnit
+                );
+                EmitBitSegment(
+                    field.Payload,
+                    field.Width,
+                    4,
+                    XRegisterTag,
+                    0
+                );
+                EmitByteTailOperands(4, 2, BitSyntaxDefaults.BitStringUnit);
+                if (field.Scale is { } multiply)
+                {
+                    var previous = at;
+                    owner.EmitArithmeticLine(multiply.SourceLine, ref previous);
+                    EmitCheckedArithmetic(multiply.Operator, 3);
+                    owner.EmitTypedRegister(
+                        0,
+                        IntegerTypeBits,
+                        0,
+                        (1L << field.Width) - 1
+                    );
+                    owner.LiteralOperand(field.Factor!);
+                    owner.Operand(XRegisterTag, 0);
+                }
+
+                SaveOutgoingX(0, 1);
+                owner.MoveToX0(XRegisterTag, 2);
+                if (i < alternatives.Length)
+                {
+                    JumpTo(joined);
+                }
+            }
+
+            Mark(joined);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(1, 0);
+            at = EmitBranchCall(consume, at);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                XRegisterTag,
+                YRegisterTag
+            );
+            owner.Op(IsGreaterOrEqual, LabelTag, done);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                0,
+                registerTag: YRegisterTag
+            );
+            owner.LiteralOperand(limit);
+            ReloadOutgoingY(0, 0);
+            EmitTailLocal(entry, 2, 2);
+
+            Mark(done);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            EmitRangeTrim(1, 1);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(finish, at);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+
+            EmitBinaryCaseFailure(decision, failed, 0);
+
+            return true;
+        }
+
+        private bool ReturnsPrefixPair(Expr.Call call)
+        {
+            if (!HasOrdinaryClosedTryTarget(call) || !localFunctions.TryGetValue((call.Function, 3), out var target)
+                || target.IsInlineFailure)
+            {
+                return false;
+            }
+
+            bool baseCase = false;
+            foreach (var row in target.Clauses)
+            {
+                var exit = row.Body is Expr.Sequence sequence ? sequence.Items[^1] : row.Body;
+                if (exit is Expr.Tuple { Items.Count: 2 })
+                {
+                    baseCase = true;
+                }
+                else if (exit is not Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 3 } tail
+                    || tail.Function != target.Name)
+                {
+                    return false;
+                }
+            }
+
+            return baseCase;
+        }
+
+        private static PrefixField? ReadPrefixField(
+            Clause row,
+            int index,
+            int count,
+            Pattern.Variable input,
+            Pattern.Variable accumulator,
+            Pattern.Variable padding
+        )
+        {
+            int depth = Math.Min(index + 1, count - 1);
+            if (row is not { Guard: null, Patterns: [BitPattern { Segments: var parts }] }
+                || parts.Count != depth + 3
+                || parts[0] is not
+                {
+                    Value: Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                    Specification:
+                    {
+                        Type: BitSegmentTypes.Integer, Unit: BitSyntaxDefaults.NumericUnit,
+                        Size: Expr.Variable skip, IsStringLiteral: false
+                    }
+                } || skip.Name != padding.Name
+                || parts[^2].Value is not Pattern.Variable value || !Unsigned(parts[^2].Specification)
+                || FixedSize(parts[^2].Specification) is not int width || width <= 0 || width > System.Numerics.BitOperations.Log2((ulong)MaximumBitSize) + 1
+                || parts[^1] is not
+                {
+                    Value: Pattern.Variable tail,
+                    Specification: { Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BitStringUnit, Size: null }
+                }
+                || !DistinctBindings(
+                    input,
+                    accumulator,
+                    padding,
+                    value,
+                    tail
+                ))
+            {
+                return null;
+            }
+
+            for (int i = 0; i < depth; i++)
+            {
+                var part = parts[i + 1];
+                if (part.Value is not Pattern.Literal { Value: Integer bit } || bit.Value != (i < index ? 1 : 0)
+                    || !Unsigned(part.Specification) || FixedSize(part.Specification) != 1)
+                {
+                    return null;
+                }
+            }
+
+            var selector = index == count - 1 ? null : parts[depth].Specification;
+            if (row.Body is Expr.Tuple pair && MatchesVariables(pair.Items, value, tail))
+            {
+                return new PrefixField(
+                    selector,
+                    parts[^2].Specification,
+                    width,
+                    null,
+                    null
+                );
+            }
+
+            if (row.Body is Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Variable scaled,
+                        Value: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Multiply,
+                            Left: Expr.Variable raw, Right: Expr.Literal { Value: Integer factor }
+                        } multiply
+                    },
+                        Expr.Tuple output
+                    ]
+                } && raw.Name == value.Name && factor.Value > 0
+                && DistinctBindings(
+                    input,
+                    accumulator,
+                    padding,
+                    value,
+                    tail,
+                    scaled
+                )
+                && MatchesVariables(output.Items, scaled, tail))
+            {
+                return new PrefixField(
+                    selector,
+                    parts[^2].Specification,
+                    width,
+                    multiply,
+                    factor
+                );
+            }
+
+            return null;
+
+            static bool Unsigned(BitSegment segment) => segment is
+            {
+                Type: BitSegmentTypes.Integer, Unit: BitSyntaxDefaults.NumericUnit, Signed: false,
+                Endian: BitByteOrders.Big, IsStringLiteral: false
+            };
+        }
+
         private bool TryEmitCountedBinaryPrefix(FunctionDefinition function)
         {
+            if (TryEmitPrefixFold(function))
+            {
+                return true;
+            }
+
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null
                 || function.Arity != 2 || owner.OnLoadFunction is not null
                 || function.Clauses is not

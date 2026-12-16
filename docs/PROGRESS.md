@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2526 matched 802/1656 normalized functions, 0/3 files plus 4/4 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
 Part 2525 matched 773/1656 normalized functions, 0/3 files plus 29/29 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2525-field-sequence/README.md).
 
 Part 2524 matched 990/2280 normalized functions, 0/16 files plus 142/142 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2524-producer-spines/README.md).

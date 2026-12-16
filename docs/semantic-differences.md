@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2526. Across the three modules 115 functions changed. The 29 open inputs now agree. The other 86 still need a bitstring proof before bit_size. The negative open/2 fixture retains the match error and still differs in instructions. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
 Part 2525. 15 complete functions now agree across all three modules. [Validation](validation/part-2525-field-sequence/README.md).
 
 Part 2524. 5 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2524-producer-spines/README.md).

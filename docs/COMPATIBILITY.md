@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2526 checks the following behavior. Paired ERTS runs cover an empty list, padding, a two-byte length, a 16384-element fragment and truncated input. The public calls exercise dec_StatisticsDescriptor, dec_TerminationIDList and dec_Value. The isolated fixture includes a consumer with a non-pair exit. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
 Part 2525 checks the following behavior. The isolated fixture checks a lower position, repeated reads, a tuple still needed in the result, failure before the first call, failure after a visible effect and a throwing first consumer. Three and four calls also match the normalized oracle. The negative fixture checked/1 retains two slots and still differs in instruction order. Both images of all three release modules exercised enc_AmmRequest, enc_ServiceChangeReply and failure cases of enc_ServiceChangeRequest, plus the prior length boundaries. [Validation](validation/part-2525-field-sequence/README.md).
 
 Part 2524 checks the following behavior. The isolated fixture covers a private relay, a mixed relay, empty input, an improper element, a failed producer and public failure cases. All sixteen module pairs executed module_info/1. Five also exercised validation of an empty module, list tag extraction, Mnesia status, BEAM digest computation and syntax trees. GUI and network operations were not tested. [Validation](validation/part-2524-producer-spines/README.md).

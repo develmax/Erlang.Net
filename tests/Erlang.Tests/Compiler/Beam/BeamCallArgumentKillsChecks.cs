@@ -23532,6 +23532,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPrefixReader = "Share the leading bit tests while preserving the original case failure and checking unknown pair results.";
+
+    private static void VerifyPrefixReader()
+    {
+        const string source = """
+            -module(prefix_reader).
+            -export([run/1,open/2]).
+            run(B) -> scan(B, []).
+            scan(B, A) ->
+                Pad=bit_size(B) band 7,
+                {N,T}=case B of
+                    <<_:Pad,0:1,S:7,R/bitstring>> -> {S,R};
+                    <<_:Pad,1:1,0:1,M:14,U/bitstring>> -> {M,U};
+                    <<_:Pad,1:1,1:1,L:6,V/bitstring>> ->
+                        K=L*16384,
+                        {K,V}
+                end,
+                {Out,Rest}=take(N,T,A),
+                if N>=16384 -> scan(Rest,Out);
+                   true -> {lists:reverse(Out),Rest}
+                end.
+            take(0,B,A) -> {A,B};
+            take(N,B,A) -> {H,T}=one(B),take(N-1,T,[H|A]).
+            one(<<H,T/bitstring>>) -> {H,T}.
+            open(B,A) ->
+                Pad=bit_size(B) band 7,
+                {N,T}=case B of
+                    <<_:Pad,0:1,S:7,R/bitstring>> -> {S,R};
+                    <<_:Pad,1:1,0:1,M:14,U/bitstring>> -> {M,U};
+                    <<_:Pad,1:1,1:1,L:6,V/bitstring>> -> K=L*1024,{K,V}
+                end,
+                {Out,Rest}=unsafe(N,T,A),
+                if N>=1024 -> open(Rest,Out);
+                   true -> {lists:reverse(Out),Rest}
+                end.
+            unsafe(1,_,_) -> absent;
+            unsafe(_,B,A) -> {A,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "prefix_reader.erl"));
+        var body = Body("scan");
+        if (Value(Items(body.Single(op => Opcode(op) == Allocate), "Operands").First()) != 2
+            || body.Count(op => Opcode(op) == SkipBinaryBits) != 1
+            || body.Count(op => Opcode(op) == BinaryMatch) != 5
+            || !body.Any(op => Opcode(op) == CaseEnd)
+            || !Body("open").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongPrefixReader);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongPrefixReader);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31295,6 +31355,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLoopSources();
         VerifyReversedShape();
         VerifyFieldSequence();
+        VerifyPrefixReader();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
