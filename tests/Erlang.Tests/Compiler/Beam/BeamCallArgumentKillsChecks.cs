@@ -23377,6 +23377,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLoopLines = "Restore generator lines at recursion and remove unreferenced terminal failures with source locations.";
+
+    private static void VerifyLoopLines()
+    {
+        const string source = """
+            -module(loop_lines).
+            -export([run/2,open/2]).
+            run(Flag,X) -> choose(Flag,[X,X]).
+            choose(true,Xs) ->
+                [lists:reverse(X)
+                 || X <- Xs];
+            choose(false,Xs) ->
+                [lists:sort(X)
+                 || X <- Xs].
+            open(true,Xs) ->
+                [lists:reverse(X)
+                 || X <- Xs];
+            open(false,Xs) ->
+                [lists:sort(X)
+                 || X <- Xs].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "loop_lines.erl"));
+        var body = Body("-choose/2-lc$^0/1-0-");
+        if (body.Any(op => Opcode(op) == TailExternalCall)
+            || Body("-choose/2-lc$^1/1-1-").Any(op => Opcode(op) == TailExternalCall)
+            || !Body("-open/2-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-open/2-lc$^1/1-1-").Any(op => Opcode(op) == TailExternalCall)
+            || !Body("-open/2-lc$^0/1-0-").SkipWhile(op => Opcode(op) != Swap).Skip(1).Take(1).Any(op => Opcode(op) == Line))
+        {
+            throw new InvalidOperationException(WrongLoopLines);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLoopLines);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31136,6 +31179,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListFieldCursor();
         VerifyNestedMapper();
         VerifyLoopExits();
+        VerifyLoopLines();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

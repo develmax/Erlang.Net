@@ -1,0 +1,10 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    Ops=[Opcode(I)||I<-Ins,Opcode(I)=/=line],
+    string:find(atom_to_list(element(1,N)),"-lc$")=/=nomatch andalso lists:member({test,is_nonempty_list},Ops) andalso (lists:member(call_ext,Ops) orelse lists:member(call_ext_only,Ops) orelse lists:member(swap,Ops)) andalso lists:member(put_list,Ops) andalso lists:member(call,Ops)
+    end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

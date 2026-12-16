@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2523 matched 985/2280 normalized functions, 0/16 files plus 135/135 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
+
 Part 2522 matched 976/2280 normalized functions, 0/16 files plus 142/142 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2522-generator-exits/README.md).
 
 Part 2521 matched 615/1248 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2521-nested-mapper/README.md).

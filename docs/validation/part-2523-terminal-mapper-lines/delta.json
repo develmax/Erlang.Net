@@ -1,0 +1,165 @@
+{
+  "asn1ct_constructed_per": {
+    "total": 222,
+    "equal": 76,
+    "old": 76,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "beam_lib": {
+    "total": 118,
+    "equal": 48,
+    "old": 47,
+    "gained": [
+      "'-md5/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-md5/1-lc$^0/1-0-'/1"
+    ]
+  },
+  "beam_validator": {
+    "total": 284,
+    "equal": 40,
+    "old": 40,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_release_test": {
+    "total": 64,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer": {
+    "total": 57,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_contracts": {
+    "total": 112,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_dbg": {
+    "total": 62,
+    "equal": 38,
+    "old": 37,
+    "gained": [
+      "'-get_values/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_values/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "diameter_info": {
+    "total": 102,
+    "equal": 49,
+    "old": 48,
+    "gained": [
+      "'-get_values/3-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_values/3-lc$^0/1-0-'/2"
+    ]
+  },
+  "edoc_data": {
+    "total": 76,
+    "equal": 26,
+    "old": 25,
+    "gained": [
+      "'-signature/5-lc$^1/1-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-sees/2-lc$^0/1-0-'/1",
+      "'-signature/5-lc$^1/1-1-'/1"
+    ]
+  },
+  "edoc_specs": {
+    "total": 66,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_syntax": {
+    "total": 464,
+    "equal": 351,
+    "old": 350,
+    "gained": [
+      "'-meta_subtrees/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-meta_subtrees/1-lc$^0/1-0-'/1"
+    ]
+  },
+  "mnesia": {
+    "total": 326,
+    "equal": 137,
+    "old": 135,
+    "gained": [
+      "'-list_backend_types/2-lc$^0/1-0-'/1",
+      "'-list_index_plugins/2-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-list_backend_types/2-lc$^0/1-0-'/1",
+      "'-list_index_plugins/2-lc$^0/1-0-'/1"
+    ]
+  },
+  "observer_port_wx": {
+    "total": 47,
+    "equal": 23,
+    "old": 22,
+    "gained": [
+      "'-sel/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-sel/1-lc$^0/1-0-'/1"
+    ]
+  },
+  "observer_sock_wx": {
+    "total": 47,
+    "equal": 24,
+    "old": 23,
+    "gained": [
+      "'-sel/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-sel/1-lc$^0/1-0-'/1"
+    ]
+  },
+  "observer_traceoptions_wx": {
+    "total": 92,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpc_lib": {
+    "total": 141,
+    "equal": 48,
+    "old": 48,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

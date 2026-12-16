@@ -1,0 +1,23 @@
+~ '-get_values/3-lc$^0/1-0-'/2
+{label,1}
+{line,[{location,[105,110,102,111,47,100,105,97,109,101,116,101,114,95,105,110,102,111,46,101,114,108],509}]}
+{func_info,{atom,diameter_info},{atom,'-get_values/3-lc$^0/1-0-'},2}
+{label,2}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{allocate,2,2}
+{move,{x,1},{y,1}}
+{get_list,{x,0},{x,0},{y,0}}
+{move,{literal,[63]},{x,2}}
+{call_ext,3,{extfunc,proplists,get_value,3}}
+{move,{y,0},{x,2}}
+{move,{y,1},{x,1}}
+{move,{x,0},{y,1}}
+{trim,1,1}
+{move,{x,2},{x,0}}
+{call,2,{diameter_info,'-get_values/3-lc$^0/1-0-',2}}
+{test_heap,2,1}
+{put_list,{y,0},{x,0},{x,0}}
+{deallocate,1}
+return
+{label,3}
+return

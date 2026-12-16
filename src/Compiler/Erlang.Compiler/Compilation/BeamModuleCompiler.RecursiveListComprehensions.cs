@@ -3688,8 +3688,8 @@ internal sealed partial class BeamModuleCompiler
                 item.Name,
                 calls,
                 allowAppend: !callChain
-            ) || callChain && calls.Any(stage => stage.Arguments.Length != 1 || stage.Call.Module is not null
-                || !entries.ContainsKey((stage.Call.Function, 1)))
+            ) || callChain && calls.Any(stage => stage.Arguments.Length != 1
+                || !TryResolveOrdinaryCallTarget(stage.Call, out _))
                 || calls.Any(stage => stage.Call.Module is null
                 && !entries.ContainsKey((stage.Call.Function, stage.Arguments.Length))
                 && owner.ResolveExternalModule(stage.Call.Function, stage.Arguments.Length) is null))

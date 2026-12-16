@@ -1,5 +1,7 @@
 # Next steps
 
+Propagate successful producer list proofs to complex callers. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
+
 Check the location attached to remaining error blocks before dropping their labels. [Validation](validation/part-2522-generator-exits/README.md).
 
 Check the propagated proper-list result of the outer producer independently of the inner elements. [Validation](validation/part-2521-nested-mapper/README.md).
