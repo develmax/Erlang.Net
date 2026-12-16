@@ -938,7 +938,23 @@ internal sealed partial class BeamModuleCompiler
 
                     if (binary.Operator is ErlangOperators.AndAlso or ErlangOperators.OrElse)
                     {
-                        Fact shortcutResult = Read(binary.Right, new(scope, StringComparer.Ordinal));
+                        // Only the evaluated edge reaches the next operand. Its
+                        // refinements cannot escape to the short edge. Reuse that
+                        // private scope along the right spine of either operator.
+                        var branchScope = new Dictionary<string, Fact>(scope, StringComparer.Ordinal);
+                        Expr right = binary.Right;
+                        while (right is Expr.Binary { Operator: ErlangOperators.OrElse or ErlangOperators.AndAlso } next)
+                        {
+                            if (Read(next.Left, branchScope) == Fact.Unreachable)
+                            {
+                                // The outer operator can still short-circuit.
+                                return Fact.Unknown;
+                            }
+
+                            right = next.Right;
+                        }
+
+                        Fact shortcutResult = Read(right, branchScope);
                         if (includeAtomDomains && shortcutResult.Atoms is { Values.Length: > 0 } shortcutAtoms
                             && shortcutAtoms.Values.All(atom => atom.Name is ErlangBooleanAtoms.True or ErlangBooleanAtoms.False))
                         {

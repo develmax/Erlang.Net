@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2509. The previous json worker crash is fixed. The 112-way run/1 selection table matches OTP. An initial report assertion compared all selections in the fixture and failed. The separate step/2 behavior control still lacks two boolean selections. See the retained disassemblies. json still differs as a whole file. [Validation](validation/part-2509-guard-chains/README.md).
+
 Part 2508. get_aes_salt/0 get_des_salt/0 now match in the normalized comparison. [Validation](validation/part-2508-projected-list/README.md).
 
 Part 2507. terminate/2 now matches in the normalized comparison. [Validation](validation/part-2507-discarded-protection/README.md).

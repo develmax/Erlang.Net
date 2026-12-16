@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2509 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core (right_assoc), beam_ssa_dead (combine_eqs), beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2509-guard-chains/README.md).
+
 Part 2508 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen (find_yregs, turn_yregs, linear_scan), beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2508-projected-list/README.md).
 
 Part 2507 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_ssa_type, beam_ssa_opt, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2507-discarded-protection/README.md).

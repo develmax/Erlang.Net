@@ -1,5 +1,7 @@
 # Next steps
 
+Use the fresh census to prioritize frame lifetime proofs. [Validation](validation/part-2509-guard-chains/README.md).
+
 Inspect redundant frame slots on adjacent calls. [Validation](validation/part-2508-projected-list/README.md).
 
 Review shared projections and live record arguments. [Validation](validation/part-2507-discarded-protection/README.md).

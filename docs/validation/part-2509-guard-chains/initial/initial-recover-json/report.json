@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\json.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\json.erl",
+      "Detail": "Original length 70960, generated length 84076. AtU8 1888->1878, Code 18671->32509, ImpT 484->508, ExpT 304->304, FunT 196->196, LitT 2374->2286, LocT 808->808, Attr 76->76, Line 700->730, Type 822->138",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

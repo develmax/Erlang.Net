@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=json,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+<<"123">>=iolist_to_binary(M:encode(123)),<<"true">>=iolist_to_binary(M:encode(true)),
+<<"\"AZ~\"">>=iolist_to_binary(M:encode(<<"AZ~">>)),
+<<"\"a\\nb\"">>=iolist_to_binary(M:encode(<<"a\nb">>)),
+<<"AZ~">>=M:decode(<<"\"AZ~\"">>),
+[true,42,null]=M:decode(<<"[true,42,null]">>),io:format("ok~n"),halt().

@@ -1,0 +1,24 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+Stack overflow.
+Repeated 83 times:
+--------------------------------
+   at Erlang.Compiler.BeamModuleCompiler+ProperListEntryFacts.Read(Erlang.Compiler.Expr, System.Collections.Generic.Dictionary`2<System.String,Fact>)
+--------------------------------
+   at Erlang.Compiler.BeamModuleCompiler+ProperListEntryFacts.ReadClauses(System.Collections.Generic.IReadOnlyList`1<Erlang.Compiler.Clause>, System.Collections.Generic.IReadOnlyList`1<Fact>, System.Collections.Generic.Dictionary`2<System.String,Fact>, Variable)
+   at Erlang.Compiler.BeamModuleCompiler+ProperListEntryFacts..ctor(Erlang.Compiler.BeamModuleCompiler, System.Collections.Generic.IReadOnlyDictionary`2<System.ValueTuple`2<System.String,Int32>,Erlang.Compiler.FunctionDefinition>, System.Collections.Generic.IReadOnlySet`1<System.ValueTuple`2<System.String,Int32>>, Boolean, Boolean, Boolean, Boolean, Boolean, Boolean, Boolean, Boolean, Boolean)
+   at Erlang.Compiler.BeamModuleCompiler.ReadPrivateEntryFacts(Boolean, Boolean)
+   at Erlang.Compiler.BeamModuleCompiler.HasMapEntryFact(System.ValueTuple`2<System.String,Int32>, Int32)
+   at Erlang.Compiler.BeamModuleCompiler+GeneralEmitter.HasClosedMapSource(Erlang.Compiler.FunctionDefinition, Int32)
+   at Erlang.Compiler.BeamModuleCompiler+GeneralEmitter.TryEmitClosedMapColumns(Erlang.Compiler.FunctionDefinition, Int32)
+   at Erlang.Compiler.BeamModuleCompiler+GeneralEmitter.Function(Erlang.Compiler.FunctionDefinition)
+   at Erlang.Compiler.BeamModuleCompiler.PlanGeneralFunctions(System.Collections.Generic.IReadOnlyList`1<Erlang.Compiler.FunctionDefinition>, System.Collections.Generic.IReadOnlyList`1<Erlang.Compiler.BeamSourceLocation>, System.Collections.Generic.IReadOnlyDictionary`2<System.ValueTuple`2<System.String,Int32>,Erlang.Compiler.FunctionDefinition>)
+   at Erlang.Compiler.BeamModuleCompiler.Emit(System.Collections.Generic.IReadOnlyList`1<Erlang.Compiler.FunctionDefinition>, System.Collections.Generic.IReadOnlyList`1<Erlang.Compiler.BeamSourceLocation>, System.Collections.Generic.IReadOnlySet`1<System.ValueTuple`2<System.String,Int32>>, Erlang.Compiler.BeamModuleMetadata)
+   at Erlang.Compiler.CodeGeneration.CompileBeamModule(System.String, Erlang.Compiler.BeamMacroPreprocessor, Erlang.Compiler.BeamReleaseBuildProfile)
+   at Erlang.Compiler.CodeGeneration.CompileBeamModule(System.String, System.String)
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyBranchChain()
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run()
+   at Program+<<Main>$>d__0.MoveNext()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[System.__Canon, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]](System.__Canon ByRef)
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]].Start[[System.__Canon, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]](System.__Canon ByRef)
+   at Program.<Main>$(System.String[])
+   at Program.<Main>(System.String[])

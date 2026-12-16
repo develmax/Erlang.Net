@@ -391,13 +391,13 @@ internal sealed partial class BeamModuleCompiler
             && function.Arity == 4 && function.Clauses is [
                 { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
         bool nestedResult = function.Arity == 2 && function.Clauses is [
+        {
+            Guard: null, Body: Expr.Case
             {
-                Guard: null, Body: Expr.Case
-                {
-                    Value: Expr.Call, Clauses: [
-                    { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
-                }
-            }];
+                Value: Expr.Call, Clauses: [
+                { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
+            }
+        }];
 
         bool intactList = function.Clauses is [
             { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
@@ -11411,6 +11411,18 @@ internal sealed partial class BeamModuleCompiler
 
                 return;
             }
+            if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } choices
+                && owner.receiveScratchRegisters is null
+                && TryEmitIntegerGuardSelection(
+                    null,
+                    choices,
+                    failure,
+                    selector
+                ))
+            {
+                return;
+            }
+
             if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } disjunction
                 && (owner.receiveScratchRegisters is not null || IsTotalTypeGuard(disjunction.Left)))
             {
@@ -11581,22 +11593,10 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } alternatives
-                && ReadIntegerGuardKey(alternatives.Left) is { } firstKey
-                && ReadIntegerGuardKey(alternatives.Right) is { } secondKey
-                && firstKey.Name == secondKey.Name && firstKey.Key.Value != secondKey.Key.Value
-                && HasUnconditionalParameters(clause))
+                && HasUnconditionalParameters(clause)
+                && TryEmitIntegerGuardSelection(clause, alternatives, failure))
             {
-                int register = Array.FindIndex(clause.Patterns.ToArray(),
-                    pattern => pattern is Pattern.Variable parameter && parameter.Name == firstKey.Name);
-                if (register >= 0)
-                {
-                    int success = Label();
-                    owner.EmitMembershipSelect(register, failure,
-                        new[] { firstKey.Key, secondKey.Key }.OrderBy(key => key.Value).Select(key => ((Term)key, success)));
-                    Mark(success);
-
-                    return null;
-                }
+                return null;
             }
 
             if (guard is not null && ReadTupleArityGuard(guard) is { Value: Expr.Variable tuple, Arity: var arity }
@@ -11695,6 +11695,74 @@ internal sealed partial class BeamModuleCompiler
 
             return null;
 
+        }
+
+        private bool TryEmitIntegerGuardSelection(
+            Clause? clause,
+            Expr.Binary guard,
+            int failure,
+            string? selector = null
+        )
+        {
+            // All tests must be total, exact comparisons on the same entry
+            // value. An arithmetic equality would also accept a float.
+            if (ReadIntegerGuardKey(guard.Left) is not { } first)
+            {
+                return false;
+            }
+
+            int register;
+            bool stack = false;
+            if (clause is not null)
+            {
+                register = Array.FindIndex(clause.Patterns.ToArray(),
+                    pattern => pattern is Pattern.Variable parameter && parameter.Name == first.Name);
+                if (register < 0)
+                {
+                    return false;
+                }
+            }
+            else if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled)
+            {
+                return false;
+            }
+            else if (selector == first.Name)
+            {
+                register = 0;
+            }
+            else if (variables.TryGetValue(first.Name, out register))
+            {
+                stack = true;
+            }
+            else
+            {
+                return false;
+            }
+
+            var keys = new HashSet<Integer> { first.Key };
+            Expr remaining = guard.Right;
+            while (remaining is Expr.Binary { Operator: ErlangOperators.OrElse } next)
+            {
+                if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                    || ReadIntegerGuardKey(next.Left) is not { } key || key.Name != first.Name || !keys.Add(key.Key))
+                {
+                    return false;
+                }
+
+                remaining = next.Right;
+            }
+
+            if (ReadIntegerGuardKey(remaining) is not { } last || last.Name != first.Name || !keys.Add(last.Key))
+            {
+                return false;
+            }
+
+            int success = Label();
+            owner.Op(SelectValue, stack ? YRegisterTag : XRegisterTag, register);
+            owner.EmitMembershipSelectTable(failure, keys.OrderBy(key => key.Value).Select(key => ((Term)key, success)).ToArray());
+            Mark(success);
+
+            return true;
         }
 
         private static (string Name, Integer Key)? ReadIntegerGuardKey(Expr guard) => guard switch
@@ -18508,24 +18576,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items:
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                        }],
-                        Body: Expr.Call
-                        {
-                            Module: null,
-                            DynamicRemote: false,
-                            Arguments: [Expr.Variable caughtInput]
-                        } caught
-                    }
+                            }],
+                            Body: Expr.Call
+                            {
+                                Module: null,
+                                DynamicRemote: false,
+                                Arguments: [Expr.Variable caughtInput]
+                            } caught
+                        }
                     ]
                 }
                 || input.Name != caughtInput.Name

@@ -1,0 +1,71 @@
+~ extract/1
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,branch_chain},{atom,extract},1}
+{label,2}
+{test,is_map,{f,3},[{x,0}]}
+{get_map_elements,{f,3},{tr,{x,0},{t_map,any,any}},{list,[{atom,k},{x,0}]}}
+return
+{label,3}
+{move,{atom,missing},{x,0}}
+return
+~ lookup/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,branch_chain},{atom,lookup},1}
+{label,2}
+{call_only,1,{branch_chain,extract,1}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,branch_chain},{atom,module_info},0}
+{label,2}
+{move,{atom,branch_chain},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,branch_chain},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,branch_chain},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ run/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,branch_chain},{atom,run},1}
+{label,2}
+{select_val,{x,0},{f,4},{list,[{integer,1},{f,3},{integer,3},{f,3},{integer,5},{f,3},{integer,7},{f,3},{integer,9},{f,3},{integer,11},{f,3},{integer,13},{f,3},{integer,15},{f,3},{integer,17},{f,3},{integer,19},{f,3},{integer,21},{f,3},{integer,23},{f,3},{integer,25},{f,3},{integer,27},{f,3},{integer,29},{f,3},{integer,31},{f,3},{integer,33},{f,3},{integer,35},{f,3},{integer,37},{f,3},{integer,39},{f,3},{integer,41},{f,3},{integer,43},{f,3},{integer,45},{f,3},{integer,47},{f,3},{integer,49},{f,3},{integer,51},{f,3},{integer,53},{f,3},{integer,55},{f,3},{integer,57},{f,3},{integer,59},{f,3},{integer,61},{f,3},{integer,63},{f,3},{integer,65},{f,3},{integer,67},{f,3},{integer,69},{f,3},{integer,71},{f,3},{integer,73},{f,3},{integer,75},{f,3},{integer,77},{f,3},{integer,79},{f,3},{integer,81},{f,3},{integer,83},{f,3},{integer,85},{f,3},{integer,87},{f,3},{integer,89},{f,3},{integer,91},{f,3},{integer,93},{f,3},{integer,95},{f,3},{integer,97},{f,3},{integer,99},{f,3},{integer,101},{f,3},{integer,103},{f,3},{integer,105},{f,3},{integer,107},{f,3},{integer,109},{f,3},{integer,111},{f,3},{integer,113},{f,3},{integer,115},{f,3},{integer,117},{f,3},{integer,119},{f,3},{integer,121},{f,3},{integer,123},{f,3},{integer,125},{f,3},{integer,127},{f,3},{integer,129},{f,3},{integer,131},{f,3},{integer,133},{f,3},{integer,135},{f,3},{integer,137},{f,3},{integer,139},{f,3},{integer,141},{f,3},{integer,143},{f,3},{integer,145},{f,3},{integer,147},{f,3},{integer,149},{f,3},{integer,151},{f,3},{integer,153},{f,3},{integer,155},{f,3},{integer,157},{f,3},{integer,159},{f,3},{integer,161},{f,3},{integer,163},{f,3},{integer,165},{f,3},{integer,167},{f,3},{integer,169},{f,3},{integer,171},{f,3},{integer,173},{f,3},{integer,175},{f,3},{integer,177},{f,3},{integer,179},{f,3},{integer,181},{f,3},{integer,183},{f,3},{integer,185},{f,3},{integer,187},{f,3},{integer,189},{f,3},{integer,191},{f,3},{integer,193},{f,3},{integer,195},{f,3},{integer,197},{f,3},{integer,199},{f,3},{integer,201},{f,3},{integer,203},{f,3},{integer,205},{f,3},{integer,207},{f,3},{integer,209},{f,3},{integer,211},{f,3},{integer,213},{f,3},{integer,215},{f,3},{integer,217},{f,3},{integer,219},{f,3},{integer,221},{f,3},{integer,223},{f,3}]}}
+{label,3}
+{move,{atom,yes},{x,0}}
+return
+{label,4}
+{move,{atom,no},{x,0}}
+return
+~ step/2
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,branch_chain},{atom,step},2}
+{label,2}
+{allocate,0,2}
+{test,is_ne_exact,{f,4},[{x,0},{atom,false}]}
+{test,is_eq_exact,{f,3},[{x,0},{atom,true}]}
+{move,{x,1},{x,0}}
+{jump,{f,4}}
+{label,3}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,badarg},{x,0}]}}
+{call_ext,1,{extfunc,erlang,error,1}}
+{label,4}
+{test,is_ne_exact,{f,6},[{x,0},{atom,true}]}
+{test,is_eq_exact,{f,5},[{x,0},{atom,false}]}
+{bif,get,{f,0},[{atom,fallback}],{x,0}}
+{deallocate,0}
+return
+{label,5}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,badarg},{x,0}]}}
+{call_ext_last,1,{extfunc,erlang,error,1},0}
+{label,6}
+{deallocate,0}
+return
