@@ -19445,6 +19445,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSetupDelivery = "Keep the setup result through publication and release all but the exit reason on failures.";
+
+    private static void VerifySetupDelivery()
+    {
+        const string source = """
+            -module(setup_delivery).
+            -record(cfg,{name,limit}).
+            -record(s,{child,config,channel}).
+            -export([run/3]).
+            run(P,C,K) ->
+                tell(P,{ready,self()}),
+                process_flag(trap_exit,true),
+                Group = case group_leader() == whereis(init) of
+                    true -> init;
+                    false -> group_leader()
+                end,
+                install(self(),self()),
+                Name=C#cfg.name,
+                install(key,{{mail,Name},self()}),
+                State=#s{config=C,channel=Group},
+                case start(State,K) of
+                    {ok,Pid} ->
+                        ok=check(C#cfg.limit),
+                        tell(P,{started,Name,{ok,self()}}),
+                        loop(P,State#s{child=Pid});
+                    {error,R} ->
+                        tell(P,{started,Name,{error,R}}),
+                        exit(R);
+                    Other ->
+                        tell(P,{started,Name,{error,Other}}),
+                        exit(Other)
+                end.
+            tell(P,T) -> P ! T.
+            install(A,B) -> put(A,B).
+            start(_,K) -> K.
+            check(_) -> ok.
+            loop(P,S) -> {P,S}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "setup_delivery.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 4
+            || body.Count(op => Opcode(op) == BadRecord) != 1
+            || body.Count(op => Opcode(op) == UpdateRecord) != 1)
+        {
+            throw new InvalidOperationException(WrongSetupDelivery);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSetupDelivery);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27119,6 +27177,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyWrappedOptions();
         VerifyCallbackReplies();
         VerifyWatchedExit();
+        VerifySetupDelivery();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

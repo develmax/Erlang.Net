@@ -1,5 +1,7 @@
 # Next steps
 
+Rank the remaining release modules on the current compiler and keep the corpus gate open. [Validation](validation/part-2438-setup-delivery/README.md).
+
 Check setup, publication and the live state across the final dispatch. [Validation](validation/part-2437-watched-exit/README.md).
 
 Retain correlation fields through nested receives and discard caught callback values. [Validation](validation/part-2436-callback-replies/README.md).
