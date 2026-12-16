@@ -1,5 +1,7 @@
 # Next steps
 
+Check accumulator shape and field lifetime across folds. [Validation](validation/part-2426-joined-columns/README.md).
+
 Check call sequences with a shared tuple input. [Validation](validation/part-2425-guarded-callbacks/README.md).
 
 Check guard partitioning, exception handlers and tail fun arguments. [Validation](validation/part-2424-remote-columns/README.md).

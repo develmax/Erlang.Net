@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2426 checks the following behavior. A second record arity tests both lifetime shapes and a result longer than one item, plus invalid input, empty and singleton paths. Exercise both dictionary representations through build_CER/2. [Validation](validation/part-2426-joined-columns/README.md).
+
 Part 2425 checks the following behavior. Check atom selection, list and non-list rejection, matched throw, unhandled badmap, tuple prefix failure and both callback paths on a separate module. Compare build_CER/2 for both dictionary variants. [Validation](validation/part-2425-guarded-callbacks/README.md).
 
 Part 2424 checks the following behavior. Compare both RFC dictionary variants via build_CER/2. Exercise independent tuples, arbitrary list tails, wrong lengths, missing tags and unused receivers on both VMs. [Validation](validation/part-2424-remote-columns/README.md).

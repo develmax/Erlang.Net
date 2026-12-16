@@ -18846,6 +18846,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongJoinedColumns = "Delay tuple projection to its first use and shorten both live prefixes.";
+
+    private static void VerifyJoinedColumns()
+    {
+        const string source = """
+            -module(join_columns).
+            -export([run/3,chain/3,choose/5,put/2]).
+            run(X,{ctx,A,_}=C,D) ->
+                B=read(X,D),
+                V=merge(A,B,C),
+                K=mask(A,B),
+                {V,K,B}.
+            chain(X,{ctx,A,_}=C,D) ->
+                T=read(read(A,D),D),
+                B=read(X,D),
+                V=merge(A,B,C),
+                {V,B,choose(V,A,B,D,D:put({code,ok},T))}.
+            choose([],_,_,D,T) -> D:put({code,empty},T);
+            choose(_,A,B,D,T) ->
+                case mask(A,B) of
+                    [] -> D:put({code,none},T);
+                    [_]=L -> D:put({key,one(L)},T)
+                end.
+            read(X,_) -> X.
+            merge(_,B,_) -> B.
+            mask([],_) -> [];
+            mask(long,_) -> [1,2];
+            mask(A,_) -> [A].
+            one([A]) -> A.
+            put(K,T) -> {K,T}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "join_columns.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("chain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0))
+        {
+            throw new InvalidOperationException(WrongJoinedColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongJoinedColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26508,6 +26559,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySingletonConversion();
         VerifyRemoteColumns();
         VerifyGuardedContinuations();
+        VerifyJoinedColumns();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
