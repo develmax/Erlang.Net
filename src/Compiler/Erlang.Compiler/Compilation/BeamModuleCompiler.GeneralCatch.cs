@@ -736,43 +736,43 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias, Pattern.Variable input],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [AliasPattern alias, Pattern.Variable input],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Match { Pattern: Pattern.Tuple fields, Value: Expr.Variable source } match,
                         Expr.Case
+                        {
+                            Value: Expr.Variable selected, Clauses: [
                             {
-                                Value: Expr.Variable selected, Clauses: [
+                                Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom variant }, Pattern.Variable list] }],
+                                Guard: Expr.Binary
                                 {
-                                    Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom variant }, Pattern.Variable list] }],
-                                    Guard: Expr.Binary
+                                    Operator: ErlangOperators.AndAlso,
+                                    Left: Expr.Call { Function: AutoImportNames.IsList, Arguments: [Expr.Variable checkedList] } check,
+                                    Right: Expr.Binary
                                     {
-                                        Operator: ErlangOperators.AndAlso,
-                                        Left: Expr.Call { Function: AutoImportNames.IsList, Arguments: [Expr.Variable checkedList] } check,
-                                        Right: Expr.Binary
-                                        {
-                                            Operator: ErlangOperators.GreaterOrEqual,
-                                            Left: Expr.Call { Function: AutoImportNames.Length, Arguments: [Expr.Variable measured] } length,
-                                            Right: Expr.Literal { Value: Integer minimum }
-                                        }
-                                    },
-                                    Body: Expr.Case
-                                    {
-                                        Value: Expr.Call { Module: null, DynamicRemote: false } reduce,
-                                        Clauses: [var within, var beyond]
+                                        Operator: ErlangOperators.GreaterOrEqual,
+                                        Left: Expr.Call { Function: AutoImportNames.Length, Arguments: [Expr.Variable measured] } length,
+                                        Right: Expr.Literal { Value: Integer minimum }
                                     }
                                 },
+                                Body: Expr.Case
                                 {
-                                    Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }],
-                                    Body: Expr.Sequence { Items: [var direct, var wrapped, var send] }
+                                    Value: Expr.Call { Module: null, DynamicRemote: false } reduce,
+                                    Clauses: [var within, var beyond]
                                 }
-                        ]
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }],
+                                Body: Expr.Sequence { Items: [var direct, var wrapped, var send] }
                             }
-                    ]
+                        ]
                         }
-                    }]
+                    ]
+                    }
+                }]
                 || !ReadEventState(alias, out var state, out var configuration)
                 || configuration is not [Pattern.Literal { Value: Atom config }, ..] || fields.Items is not [Pattern.Literal { Value: Atom record }, ..]
                 || configuration.Skip(1).Any(p => p is not Erlang.Pattern.Variable)
@@ -6021,8 +6021,189 @@ internal sealed partial class BeamModuleCompiler
                     [Expr.Literal { Value: Atom { Name: "error" } }, Expr.Variable value] && value.Name == variable.Name;
         }
 
+        private bool TryEmitDiscardedEntryCatch(FunctionDefinition function, int failure)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [
+                {
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [Expr.Catch { Operand: Expr.Call guarded }, ..]
+                    } sequence
+                } clause])
+            {
+                return false;
+            }
+
+            if (sequence.Items is [_, Expr.Literal result] && HasUnconditionalParameters(clause))
+            {
+                var parameters = clause.Patterns.Cast<Pattern.Variable>().Select(item => item.Name).ToArray();
+                if (ReadEntryCall(guarded, parameters) is not { } entry)
+                {
+                    return false;
+                }
+
+                EmitFrameAllocation(EntryCallLiveCount(entry, parameters), 1);
+                EmitDiscardedProtection(0, () => EmitEntryCall(entry));
+                owner.EmitConstant(result.Value, 0);
+                owner.EmitFrameReturn(1);
+
+                return true;
+            }
+
+            if (sequence.Items is not [_, Expr.Call effect, Expr.Call { Arguments.Count: 0 } tail]
+                || guarded.Arguments is not [Expr.RecordAccess { Value: Expr.Variable record } access, ..]
+                || guarded.Arguments.Count >= FirstReservedXRegister
+                || !TryResolveOrdinaryCallTarget(guarded, out var guardedModule)
+                || !TryResolveOrdinaryCallTarget(effect, out var effectModule)
+                || !TryResolveOrdinaryCallTarget(tail, out var tailModule))
+            {
+                return false;
+            }
+
+            // The tag check proves the field access cannot fail. Keep the
+            // receiver in X until the protected call consumes its argument.
+            var bindings = new HashSet<string>(StringComparer.Ordinal);
+            var fields = new Dictionary<string, int>(StringComparer.Ordinal);
+            int input = -1;
+            for (int index = 0; index < function.Arity; index++)
+            {
+                var pattern = clause.Patterns[index];
+                if (IsEffectWildcard(pattern))
+                {
+                    continue;
+                }
+
+                if (pattern is Pattern.Variable unused && bindings.Add(unused.Name))
+                {
+                    continue;
+                }
+
+                if (input >= 0 || pattern is not AliasPattern alias
+                    || (alias.Left as Pattern.Variable ?? alias.Right as Pattern.Variable) is not { } name
+                    || name.Name != record.Name || !bindings.Add(name.Name)
+                    || EntryShape(alias) is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple
+                    || tag.Name != access.Name || tuple.Items.Count != access.Arity)
+                {
+                    return false;
+                }
+
+                input = index;
+                for (int field = 1; field < tuple.Items.Count; field++)
+                {
+                    if (IsEffectWildcard(tuple.Items[field]))
+                    {
+                        continue;
+                    }
+
+                    if (tuple.Items[field] is not Pattern.Variable value || !bindings.Add(value.Name))
+                    {
+                        return false;
+                    }
+
+                    fields.Add(value.Name, field);
+                }
+            }
+
+            var sources = new List<int>();
+            foreach (var argument in effect.Arguments)
+            {
+                if (argument is not Expr.Variable variable || !fields.TryGetValue(variable.Name, out int source))
+                {
+                    return false;
+                }
+
+                sources.Add(source);
+            }
+
+            int token = sources.Count;
+            if (input < 0 || token == 0 || token >= FirstReservedXRegister || sources.Distinct().Count() != token)
+            {
+                return false;
+            }
+
+            var constants = new List<(int Destination, Term Value)>();
+            for (int index = 1; index < guarded.Arguments.Count; index++)
+            {
+                if (!AttributeLiteral.TryNormalizeConstant(guarded.Arguments[index], out Term constant))
+                {
+                    return false;
+                }
+
+                constants.Add((index, constant));
+            }
+
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                input,
+                Term.A(access.Name),
+                access.Arity
+            );
+            int width = token + 1;
+            EmitFrameAllocation(input + 1, width);
+            for (int index = 0; index < token; index++)
+            {
+                owner.EmitTuplePart(
+                    input,
+                    sources[index],
+                    token - index - 1,
+                    outputTag: YRegisterTag
+                );
+            }
+
+            EmitDiscardedProtection(token, () =>
+            {
+                owner.EmitTuplePart(input, access.Index, 0);
+                EmitEntryCall(new EntryCall(
+                    guarded,
+                    guardedModule,
+                    [],
+                    constants
+                ));
+            });
+            for (int index = token - 1; index >= 0; index--)
+            {
+                ReloadOutgoingY(token - index - 1, index);
+            }
+
+            EmitRangeTrim(width, 0);
+            owner.EmitCallLine(effect, CallLocation(guarded, location));
+            Call(effectModule, effect.Function, token);
+            EmitPreparedFrameTail(new EntryCall(
+                tail,
+                tailModule,
+                [],
+                []
+            ), CallLocation(effect, location), 0);
+
+            return true;
+        }
+
+        private void EmitDiscardedProtection(int token, Action emit)
+        {
+            // A discarded catch has no EXIT value to construct. Pop the tag
+            // on both edges before reusing its slot in the continuation.
+            int handler = Label();
+            int resume = Label();
+            owner.Op(TryEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, handler);
+            emit();
+            owner.Op(TryEnd, YRegisterTag, token);
+            JumpTo(resume);
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, token);
+            Mark(resume);
+        }
+
         private bool TryEmitDiscardedBranchCatch(FunctionDefinition function)
         {
+            if (TryEmitDiscardedEntryCatch(function, owner.nextLabel - 2))
+            {
+                return true;
+            }
+
             if (function.Clauses is not [
                 {
                     Guard: null, Body: Expr.Case

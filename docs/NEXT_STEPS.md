@@ -1,5 +1,7 @@
 # Next steps
 
+Review shared projections and live record arguments. [Validation](validation/part-2507-discarded-protection/README.md).
+
 Explore remaining stack slot order dependencies. [Validation](validation/part-2506-call-result-join/README.md).
 
 Inspect caller facts on nested projections. [Validation](validation/part-2505-shared-fields/README.md).

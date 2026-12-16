@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2507 checks the following behavior. Paired ERTS calls check success, failure, a retained effect, an invalid tag and observed exits. Both public terminate calls reject the invalid state and reach the second effect despite an invalid first receiver. Neither probe opens a window. Successful updates on freshly constructed records and badrecord on unknown inputs are checked separately. [Validation](validation/part-2507-discarded-protection/README.md).
+
 Part 2506 checks the following behavior. Both ERTS images exercise four ordinary calls, a rejected selector including the source line and a repeated variable mismatch. The public probe decodes a locally encoded SNMP message and checks the unsupported level path in an isolated VM. [Validation](validation/part-2506-call-result-join/README.md).
 
 Part 2505 checks the following behavior. Paired ERTS calls cover both decisions, an invalid tag and repeated bindings. Loopback socket probes verify the chunk terminator and closure on two disabled paths. A direct nested call and a single-use binding share this path, including the empty binary and nil fast paths and forwarding the original value on rejection. [Validation](validation/part-2505-shared-fields/README.md).

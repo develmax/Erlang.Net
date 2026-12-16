@@ -107,14 +107,14 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Value: Expr.Variable baseValue,
                         Fields: [
+                        {
+                            Index: var resultIndex, Value: Expr.Binary
                             {
-                                Index: var resultIndex, Value: Expr.Binary
-                                {
-                                    Operator: ErlangOperators.Plus,
-                                    Left: Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.RecordAccess read, Right: Expr.Variable added } sum,
-                                    Right: Expr.Literal { Value: Integer offset }
-                                } addition
-                            }]
+                                Operator: ErlangOperators.Plus,
+                                Left: Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.RecordAccess read, Right: Expr.Variable added } sum,
+                                Right: Expr.Literal { Value: Integer offset }
+                            } addition
+                        }]
                     } update]
                 }
                 ] || !BindOnce(
@@ -794,6 +794,23 @@ internal sealed partial class BeamModuleCompiler
                     break;
                 case Expr.Match match:
                     RememberRecordAccesses(match.Value);
+                    if (owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                        && match.Pattern is Pattern.Variable binding && !IsWildcard(binding))
+                    {
+                        // Only the normal edge binds the constructed tuple. Its
+                        // immutable tag and arity survive calls in the same slot.
+                        var constructed = match.Value switch
+                        {
+                            Expr.RecordConstruction value => RecordExpressions.Create(value),
+                            Expr.Tuple value => value,
+                            _ => null
+                        };
+                        if (constructed is { Items: [Expr.Literal { Value: Atom tag }, ..] })
+                        {
+                            RememberRecordShape(binding.Name, tag.Name, constructed.Items.Count);
+                        }
+                    }
+
                     break;
                 case Expr.Block block:
                     RememberRecordAccesses(block.Body);

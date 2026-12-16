@@ -22710,6 +22710,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDiscardGuard = "Retain only the field needed after a discarded catch and keep the handler for observed results.";
+
+    private static void VerifyDiscardGuard()
+    {
+        const string source = """
+            -module(discard_guard).
+            -export([run/2,used/1,plain/1,fresh/2,unknown/2]).
+            -record(box,{saved,other,source}).
+            run(_Reason, Box=#box{saved=Keep}) ->
+                catch lists:nth(Box#box.source, [a,b]),
+                save(Keep),
+                finish().
+            save(X) -> put(saved,X).
+            finish() -> [].
+            used(X) -> catch lists:last(X).
+            plain(X) -> catch lists:last(X), done.
+            fresh(A,B) ->
+                X=#box{saved=A,other={A,B}},
+                save(X),
+                V=save(B),
+                save(A),
+                {A,X#box{source=V}}.
+            unknown(A,X) ->
+                save(A),
+                {A,X#box{source=A}}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "discard_guard.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == TryEnter && Value(Items(op, "Operands").First()) == 1)
+            || !body.Any(op => Opcode(op) == TryCase)
+            || !body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 2)
+            || !Body("used").Any(op => Opcode(op) == CatchEnd)
+            || !Body("plain").Any(op => Opcode(op) == TryEnd)
+            || !Body("fresh").Any(op => Opcode(op) == UpdateRecord)
+            || Body("fresh").Any(op => Opcode(op) == IsTaggedTuple || Opcode(op) == BadRecord)
+            || !Body("unknown").Any(op => Opcode(op) == BadRecord))
+        {
+            throw new InvalidOperationException(WrongDiscardGuard);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDiscardGuard);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30453,6 +30504,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKeyedField();
         VerifySharedPair();
         VerifyBranchConsumer();
+        VerifyDiscardGuard();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

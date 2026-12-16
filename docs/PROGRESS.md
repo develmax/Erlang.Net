@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2507 matched 486/679 normalized functions, 4/24 files plus 230/230 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2507-discarded-protection/README.md).
+
 Part 2506 matched 485/679 normalized functions, 4/24 files plus 25/25 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2506-call-result-join/README.md).
 
 Part 2505 matched 484/679 normalized functions, 4/24 files plus 143/143 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2505-shared-fields/README.md).

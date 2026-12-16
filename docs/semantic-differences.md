@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2507. terminate/2 now matches in the normalized comparison. [Validation](validation/part-2507-discarded-protection/README.md).
+
 Part 2506. authenticate_outgoing/5 now matches in the normalized comparison. [Validation](validation/part-2506-call-result-join/README.md).
 
 Part 2505. send_final_chunk/3 send_chunk/3 now match in the normalized comparison. [Validation](validation/part-2505-shared-fields/README.md).

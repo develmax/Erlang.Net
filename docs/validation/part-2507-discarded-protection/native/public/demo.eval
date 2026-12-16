@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=demo,{module,M}=code:load_abs(filename:rootname(File)),
+{'EXIT',{function_clause,[{M,terminate,_,_}|_]}}=catch M:terminate(no,invalid),
+{'EXIT',{Why,Trace}}=catch M:terminate(no,{state,invalid,none,invalid,none,none,none}),
+function_clause=Why,{wxFrame,destroy,[invalid],_}=hd(Trace),io:format("ok~n"),halt().
