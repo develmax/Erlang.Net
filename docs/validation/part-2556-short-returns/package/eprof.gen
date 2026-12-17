@@ -1,0 +1,25 @@
+~ start_internal/0
+{label,1}
+{line,[{location,[101,112,114,111,102,46,101,114,108],798}]}
+{func_info,{atom,eprof},{atom,start_internal},0}
+{label,2}
+{allocate,0,0}
+{line,[{location,[101,112,114,111,102,46,101,114,108],799}]}
+{call,0,{eprof,start,0}}
+{test,is_tuple,{f,5},[{x,0}]}
+{test,test_arity,{f,5},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{select_val,{x,1},{f,5},{list,[{atom,error},{f,4},{atom,ok},{f,3}]}}
+{label,3}
+{move,{atom,ok},{x,0}}
+{deallocate,0}
+return
+{label,4}
+{get_tuple_element,{x,0},1,{x,1}}
+{test,is_tagged_tuple,{f,5},[{x,1},2,{atom,already_started}]}
+{move,{atom,ok},{x,0}}
+{deallocate,0}
+return
+{label,5}
+{deallocate,0}
+return

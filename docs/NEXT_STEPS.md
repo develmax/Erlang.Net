@@ -1,6 +1,6 @@
 # Next steps
 
-Check shared fallthrough and jump returns against beam_jump:unshare. [Validation](validation/part-2555-captured-callbacks/README.md).
+Compare entry frame intervals and trimming for repeated outgoing calls with saved results. [Validation](validation/part-2556-short-returns/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

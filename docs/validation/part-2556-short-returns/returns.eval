@@ -1,0 +1,18 @@
+{ok,Files}=file:read_file(Generated),
+{ok,Out}=file:open(element(2,Mode),[write,exclusive]),
+lists:foreach(fun(Rel)->
+ case catch Read(filename:join(Reference,Rel)) of
+ {ok,M,Fn}->
+ maps:foreach(fun({N,A},{_,Ins})->
+ (fun Scan([I|T],Acc)->
+ case T of
+ [{label,L},{deallocate,D},return|_]->
+ case [G||G={test,_,{f,K},_}<-Acc,K=:=L] of
+ []->ok;
+ [Test|_]->io:format(Out,"~w\t~w/~w\t~w\t~w\t~w\t~w~n",[M,N,A,D,Opcode(I),Opcode(Test),lists:sublist([Opcode(P)||P<-[I|Acc]],8)])
+ end;
+ _->ok end,Scan(T,[I|Acc]);
+ Scan([],_) -> ok end)(Ins,[])
+ end,Fn);
+ _->ok end end,string:tokens(binary_to_list(Files),"\r\n")),
+file:close(Out),halt().

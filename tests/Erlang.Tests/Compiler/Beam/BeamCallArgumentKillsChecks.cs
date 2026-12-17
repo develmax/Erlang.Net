@@ -24701,6 +24701,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongUnsharedExit = "Unshare short returns on successful value paths.";
+
+    private static void VerifyUnsharedExit()
+    {
+        const string source = """
+            -module(return_edges).
+            -export([tag/1,fallback/2,filtered/1,shared/1,protected/1]).
+            tag(X) -> case get(X) of {error,_} -> undefined; V -> V end.
+            fallback(X,D) -> case get(X) of undefined -> D; V -> V end.
+            filtered(X) -> case select(X) of [] -> empty; Other -> Other end.
+            select(X) -> lists:filter(fun(V) -> is_atom(V) end,X).
+            shared(X) -> case get(X) of {error,_} -> undefined; V -> V end =:= ok.
+            protected(F) -> case catch F() of {'EXIT',_} -> none; V -> V end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "return_edges.erl"));
+        if (Body("filtered").Count(op => Opcode(op) == Deallocate) != 2
+            || Body("protected").Count(op => Opcode(op) == Deallocate) != 2
+            || Body("tag").Count(op => Opcode(op) == Return) != 2
+            || Body("fallback").Count(op => Opcode(op) == Return) != 2
+            || Body("shared").Count(op => Opcode(op) == Deallocate) > 1)
+        {
+            throw new InvalidOperationException(WrongUnsharedExit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongUnsharedExit);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32656,6 +32691,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedPredicateOperand();
         VerifyProducerTailProof();
         VerifyCaptureArityProof();
+        VerifyUnsharedExit();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

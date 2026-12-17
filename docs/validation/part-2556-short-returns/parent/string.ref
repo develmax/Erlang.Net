@@ -1,0 +1,19 @@
+~ slice/2
+{label,1}
+{line,[{location,[115,116,114,105,110,103,46,101,114,108],376}]}
+{func_info,{atom,string},{atom,slice},2}
+{label,2}
+{test,is_integer,{f,1},[{x,1}]}
+{test,is_ge,{f,1},[{tr,{x,1},{t_integer,any}},{integer,0}]}
+{allocate,1,2}
+{move,{x,0},{y,0}}
+{line,[{location,[115,116,114,105,110,103,46,101,114,108],377}]}
+{call,2,{string,slice_l0,2}}
+{test,is_nil,{f,3},[{x,0}]}
+{test,is_binary,{f,3},[{y,0}]}
+{move,{literal,<<>>},{x,0}}
+{deallocate,1}
+return
+{label,3}
+{deallocate,1}
+return

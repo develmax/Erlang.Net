@@ -1,0 +1,13 @@
+~ ansi/1
+{label,1}
+{line,[{location,[115,104,101,108,108,95,100,111,99,115,46,101,114,108],1340}]}
+{func_info,{atom,shell_docs},{atom,ansi},1}
+{label,2}
+{allocate,0,1}
+{line,[{location,[115,104,101,108,108,95,100,111,99,115,46,101,114,108],1341}]}
+{call_ext,1,{extfunc,lists,usort,1}}
+{test,is_nil,{f,3},[{tr,{x,0},{t_list,any,any}}]}
+{move,{atom,reset},{x,0}}
+{label,3}
+{deallocate,0}
+return

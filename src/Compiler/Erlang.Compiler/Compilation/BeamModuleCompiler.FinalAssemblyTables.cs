@@ -5,6 +5,56 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // beam_jump eliminates fallthroughs before sharing, then unshares
+    // jumps into short return blocks. Keep the implicit edge until the
+    // direct emitter has finished scheduling its frame and trim operations.
+    private byte[]? UnshareFinalReturnEdges(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !code.Span.Contains(Return)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 1; index + 2 < body.Count; index++)
+        {
+            if (body[index].Definition.Opcode != Label
+                || body[index - 1].Definition.Opcode is not (Move or GetTupleElement or GetHead or GetTail
+                    or PutList or PutTuple or UpdateRecord or MakeFun or CreateBinary or CatchEnd or CallFun or CallFunTyped))
+            {
+                continue;
+            }
+
+            int last = index + 1;
+            if (body[last].Definition.Opcode == Deallocate)
+            {
+                last++;
+            }
+
+            if (last + 1 >= body.Count || body[last].Definition.Opcode != Return)
+            {
+                continue;
+            }
+
+            // The predecessor reaches the same handler and frame state.
+            // Preserve the original entry and every other incoming edge.
+            output.Write(code.Span[copied..body[index].Offset]);
+            output.Write(code.Span[body[index + 1].Offset..body[last + 1].Offset]);
+            copied = body[index].Offset;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     // beam_asm registers each function and assigns indices while visiting its final instructions.
     private ReadOnlyMemory<byte> OrderFinalAssemblyTables(ReadOnlyMemory<byte> code, int labelCount)
     {
@@ -13,6 +63,7 @@ internal sealed partial class BeamModuleCompiler
             return code;
         }
 
+        code = UnshareFinalReturnEdges(code, labelCount) ?? code;
         code = ReorderFinalLineLocations(code, labelCount) ?? code;
         var atomReferences = new List<CodeEdit>();
         IReadOnlyList<BeamInstruction> body;

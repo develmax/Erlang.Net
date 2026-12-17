@@ -1,0 +1,17 @@
+~ get_line/2
+{label,1}
+{line,[{location,[101,116,115,46,101,114,108],4000}]}
+{func_info,{atom,ets},{atom,get_line},2}
+{label,2}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{line,[{location,[101,116,115,46,101,114,108],4001}]}
+{call_ext,1,{extfunc,io,get_line,1}}
+{call,1,{ets,line_string,1}}
+{test,is_eq_exact,{f,3},[{x,0},{literal,[10]}]}
+{move,{y,0},{x,0}}
+{deallocate,1}
+return
+{label,3}
+{deallocate,1}
+return

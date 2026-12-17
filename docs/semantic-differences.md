@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2555. Ten functions gained across array, group, mnesia_index, ssh_cli and ssl_trace. The five fixture closure bodies now match the oracle. Three enclosing functions still differ. No whole file gains or losses. Guard alternatives, nested scopes and inferred local targets need separate proofs. [Validation](validation/part-2555-captured-callbacks/README.md).
+Part 2556. 35 functions gained across all 29 modules. The earlier experiment also matched ssl connection_information/2 but regressed the permanent frame test. Final placement preserves the frame test and leaves a trim difference in that function. No whole file gains or losses. [Validation](validation/part-2556-short-returns/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

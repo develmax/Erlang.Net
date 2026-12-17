@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=return_edges,{module,M}=code:load_abs(filename:rootname(File)),
+put(key,{error,bad}),undefined=M:tag(key),false=M:shared(key),fallback=M:fallback(absent,fallback),
+put(key,ok),ok=M:tag(key),true=M:shared(key),ok=M:fallback(key,fallback),
+empty=M:filtered([1]),[a]=M:filtered([a,1]),none=M:protected(fun()->error(bad) end),ok=M:protected(fun()->ok end),
+io:format("ok~n"),halt().
