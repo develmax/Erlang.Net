@@ -13,7 +13,7 @@ public sealed partial record ModuleDefinition(
 ) : ISourceLocalFunctionResolver
 {
     public IReadOnlyList<(string Name, int Arity)> DeclaredExports { get; } = Array.AsReadOnly(Exports.ToArray());
-    public IReadOnlyList<FunctionDefinition> DeclaredFunctions { get; } = Array.AsReadOnly(Functions.ToArray());
+    public IReadOnlyList<FunctionDefinition> DeclaredFunctions { get; internal init; } = Array.AsReadOnly(Functions.ToArray());
     public IReadOnlyList<(string Name, int Arity)> Exports { get; init; } = PredefinedModuleFunctions.Exports(Exports);
     public IReadOnlyList<FunctionDefinition> Functions { get; init; } = PredefinedModuleFunctions.Add(Name, Functions);
     public IReadOnlyList<ModuleAttribute> Attributes { get; init; } = Array.AsReadOnly((Attributes ?? []).ToArray());

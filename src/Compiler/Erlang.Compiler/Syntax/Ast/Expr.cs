@@ -66,6 +66,7 @@ public abstract record Expr
     public sealed record Call(string? Module, string Function, IReadOnlyList<Expr> Arguments) : Expr
     {
         public int SourceLine { get; init; }
+        internal bool HasExplicitEmptySourceLocation { get; init; }
         internal string? PreprocessorFile { get; init; }
         internal bool DynamicRemote { get; init; }
         internal bool IsCoreMapDefault { get; init; }

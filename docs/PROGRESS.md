@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2590 adds managed OTP 29.1.1 comment scanning and executes a source-built BEAM parse transform before direct emission in an explicit prepared host. The genuine merl_transform stage matched 32 annotated native forms, not the complete release image. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 Part 2584 replaced fixed retry layouts with shared failure tests, available tuple fields and live-range checks on post-call results. The release sample retained 41/58 matches and the four additional cases remain different. The 855/1,366 historical total combines earlier checkpoints. [Validation](validation/part-2584-match-retries/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
