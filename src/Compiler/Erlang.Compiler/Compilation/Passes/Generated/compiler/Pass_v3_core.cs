@@ -3643,6 +3643,11 @@ internal static partial class Pass_v3_core
     // v3_core:ta_sanitize_as/2
     internal static object Run_ta_sanitize_as_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_ta_sanitize_as_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_ta_sanitize_as_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             object temp3 = new object[] { "var", arg1, "_" };
@@ -3652,9 +3657,9 @@ internal static partial class Pass_v3_core
         }
         if (arg0 is Link cons5)
         {
-            object temp6 = Pass_v3_core.Run_ta_sanitize_as_2(cons5.Tail, arg1);
+            object temp6 = cons5.Head;
 
-            return new Link(cons5.Head, temp6);
+            return TransferCons(temp6, () => Pass_v3_core.Step_Run_ta_sanitize_as_2(cons5.Tail, arg1));
         }
         throw NoClause("v3_core", "ta_sanitize_as", new object[] { arg0, arg1 });
     }

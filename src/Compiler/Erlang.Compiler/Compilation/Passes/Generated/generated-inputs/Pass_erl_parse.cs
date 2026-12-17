@@ -806,11 +806,16 @@ internal static partial class Pass_erl_parse
     // erl_parse:var_list/1
     internal static object Run_var_list_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_var_list_1(arg0));
+    }
+
+    internal static object Step_Run_var_list_1(object arg0)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "cons" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "var")
         {
-            object temp4 = Pass_erl_parse.Run_var_list_1(tuple2[3]);
+            object temp4 = tuple3[2];
 
-            return new Link(tuple3[2], temp4);
+            return TransferCons(temp4, () => Pass_erl_parse.Step_Run_var_list_1(tuple2[3]));
         }
         if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "nil")
         {
@@ -923,11 +928,16 @@ internal static partial class Pass_erl_parse
     // erl_parse:native_record_name_list/1
     internal static object Run_native_record_name_list_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_native_record_name_list_1(arg0));
+    }
+
+    internal static object Step_Run_native_record_name_list_1(object arg0)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "cons" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "atom")
         {
-            object temp4 = Pass_erl_parse.Run_native_record_name_list_1(tuple2[3]);
+            object temp4 = tuple3[2];
 
-            return new Link(tuple3[2], temp4);
+            return TransferCons(temp4, () => Pass_erl_parse.Step_Run_native_record_name_list_1(tuple2[3]));
         }
         if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "nil")
         {

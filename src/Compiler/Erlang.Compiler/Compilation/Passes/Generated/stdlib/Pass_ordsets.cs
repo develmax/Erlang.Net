@@ -98,14 +98,19 @@ internal static partial class Pass_ordsets
     // ordsets:add_element/2
     internal static object Run_add_element_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_add_element_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_add_element_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && Guard(() =>
         {
             return Binary("\u003E", arg0, cons2.Head);
         }))
         {
-            object temp3 = Pass_ordsets.Run_add_element_2(arg0, cons2.Tail);
+            object temp3 = cons2.Head;
 
-            return new Link(cons2.Head, temp3);
+            return TransferCons(temp3, () => Pass_ordsets.Step_Run_add_element_2(arg0, cons2.Tail));
         }
         if (arg1 is Link cons4 && Guard(() =>
         {
@@ -128,14 +133,19 @@ internal static partial class Pass_ordsets
     // ordsets:del_element/2
     internal static object Run_del_element_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_del_element_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_del_element_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && Guard(() =>
         {
             return Binary("\u003E", arg0, cons2.Head);
         }))
         {
-            object temp3 = Pass_ordsets.Run_del_element_2(arg0, cons2.Tail);
+            object temp3 = cons2.Head;
 
-            return new Link(cons2.Head, temp3);
+            return TransferCons(temp3, () => Pass_ordsets.Step_Run_del_element_2(arg0, cons2.Tail));
         }
         if (arg1 is Link cons4 && Guard(() =>
         {
@@ -158,29 +168,34 @@ internal static partial class Pass_ordsets
     // ordsets:union/2
     internal static object Run_union_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_union_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_union_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
         {
             return Binary("\u003C", cons2.Head, cons3.Head);
         }))
         {
-            object temp4 = Pass_ordsets.Run_union_2(cons2.Tail, arg1);
+            object temp4 = cons2.Head;
 
-            return new Link(cons2.Head, temp4);
+            return TransferCons(temp4, () => Pass_ordsets.Step_Run_union_2(cons2.Tail, arg1));
         }
         if (arg0 is Link cons5 && arg1 is Link cons6 && Guard(() =>
         {
             return Binary("\u003E", cons5.Head, cons6.Head);
         }))
         {
-            object temp7 = Pass_ordsets.Run_union_2(cons6.Tail, arg0);
+            object temp7 = cons6.Head;
 
-            return new Link(cons6.Head, temp7);
+            return TransferCons(temp7, () => Pass_ordsets.Step_Run_union_2(cons6.Tail, arg0));
         }
         if (arg0 is Link cons8 && arg1 is Link cons9)
         {
-            object temp10 = Pass_ordsets.Run_union_2(cons8.Tail, cons9.Tail);
+            object temp10 = cons8.Head;
 
-            return new Link(cons8.Head, temp10);
+            return TransferCons(temp10, () => Pass_ordsets.Step_Run_union_2(cons8.Tail, cons9.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -200,7 +215,12 @@ internal static partial class Pass_ordsets
     }
 
     // ordsets:intersection/2
-    internal static object Run_intersection_2(object next0, object next1)
+    internal static object Run_intersection_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_intersection_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_intersection_2(object next0, object next1)
     {
         while (true)
         {
@@ -226,9 +246,9 @@ internal static partial class Pass_ordsets
             }
             if (arg0 is Link cons6 && arg1 is Link cons7)
             {
-                object temp8 = Pass_ordsets.Run_intersection_2(cons6.Tail, cons7.Tail);
+                object temp8 = cons6.Head;
 
-                return new Link(cons6.Head, temp8);
+                return TransferCons(temp8, () => Pass_ordsets.Step_Run_intersection_2(cons6.Tail, cons7.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -322,7 +342,12 @@ internal static partial class Pass_ordsets
     }
 
     // ordsets:subtract/2
-    internal static object Run_subtract_2(object next0, object next1)
+    internal static object Run_subtract_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_subtract_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_subtract_2(object next0, object next1)
     {
         while (true)
         {
@@ -333,9 +358,9 @@ internal static partial class Pass_ordsets
                 return Binary("\u003C", cons2.Head, cons3.Head);
             }))
             {
-                object temp4 = Pass_ordsets.Run_subtract_2(cons2.Tail, arg1);
+                object temp4 = cons2.Head;
 
-                return new Link(cons2.Head, temp4);
+                return TransferCons(temp4, () => Pass_ordsets.Step_Run_subtract_2(cons2.Tail, arg1));
             }
             if (arg0 is Link cons5 && arg1 is Link cons6 && Guard(() =>
             {

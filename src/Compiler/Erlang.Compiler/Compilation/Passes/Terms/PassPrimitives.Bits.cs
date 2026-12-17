@@ -73,6 +73,19 @@ internal static partial class PassPrimitives
         return BitConstruction.Create(parts.Select(p => ((Term)p, (Term?)null, spec)).ToArray(), true);
     }
 
+    public static IEnumerable<object> BinaryItems(object source, int width)
+    {
+        if (source is not BitString bits || width <= 0)
+        {
+            throw Failure(ErlangErrorReasons.BadArgument);
+        }
+
+        for (int offset = 0; offset <= bits.BitLength - width; offset += width)
+        {
+            yield return bits.SliceBits(offset, width);
+        }
+    }
+
     public static bool StartBits(out int offset)
     {
         offset = 0;

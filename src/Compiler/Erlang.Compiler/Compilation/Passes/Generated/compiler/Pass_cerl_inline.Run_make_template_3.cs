@@ -720,7 +720,12 @@ internal static partial class Pass_cerl_inline
     }
 
     // cerl_inline:kill_id_anns/1
-    internal static object Run_kill_id_anns_1(object next0)
+    internal static object Run_kill_id_anns_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_kill_id_anns_1(arg0));
+    }
+
+    internal static object Step_Run_kill_id_anns_1(object next0)
     {
         while (true)
         {
@@ -732,9 +737,9 @@ internal static partial class Pass_cerl_inline
             }
             if (arg0 is Link cons4)
             {
-                object temp5 = Pass_cerl_inline.Run_kill_id_anns_1(cons4.Tail);
+                object temp5 = cons4.Head;
 
-                return new Link(cons4.Head, temp5);
+                return TransferCons(temp5, () => Pass_cerl_inline.Step_Run_kill_id_anns_1(cons4.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {

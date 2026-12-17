@@ -1520,7 +1520,12 @@ internal static partial class Pass_beam_asm
     }
 
     // beam_asm:filter_essentials/1
-    internal static object Run_filter_essentials_1(object next0)
+    internal static object Run_filter_essentials_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_filter_essentials_1(arg0));
+    }
+
+    internal static object Step_Run_filter_essentials_1(object next0)
     {
         while (true)
         {
@@ -1563,9 +1568,9 @@ internal static partial class Pass_beam_asm
                 out var field8
             ) && offset4 == bits3.BitLength)
             {
-                object temp9 = Pass_beam_asm.Run_filter_essentials_1(cons2.Tail);
+                object temp9 = field7;
 
-                return new Link(field7, temp9);
+                return TransferCons(temp9, () => Pass_beam_asm.Step_Run_filter_essentials_1(cons2.Tail));
             }
             if (arg0 is Link cons10 && cons10.Head is BitString bits11 && StartBits(out var offset12) && offset12 == bits11.BitLength)
             {
@@ -1743,6 +1748,11 @@ internal static partial class Pass_beam_asm
     // beam_asm:build_bdi_fill_holes/1
     internal static object Run_build_bdi_fill_holes_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_build_bdi_fill_holes_1(arg0));
+    }
+
+    internal static object Step_Run_build_bdi_fill_holes_1(object arg0)
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -1756,18 +1766,18 @@ internal static partial class Pass_beam_asm
             object temp8 = Binary("\u002B", tuple5[0], 1L);
             if (Same(temp8, tuple7[0]))
             {
-                object temp10 = Pass_beam_asm.Run_build_bdi_fill_holes_1(cons4.Tail);
+                object temp10 = tuple5[1];
 
-                return new Link(tuple5[1], temp10);
+                return TransferCons(temp10, () => Pass_beam_asm.Step_Run_build_bdi_fill_holes_1(cons4.Tail));
             }
             object temp11 = ListOn(Empty, new object[] { });
             object temp12 = Table.Empty.Set("frame_size", "none", false).Set("vars", temp11, false);
             object temp13 = new object[] { temp8, temp12 };
             _ = temp13;
-            object temp14 = new Link(temp13, cons4.Tail);
-            object temp15 = Pass_beam_asm.Run_build_bdi_fill_holes_1(temp14);
+            object temp14 = tuple5[1];
+            object temp15 = new Link(temp13, cons4.Tail);
 
-            return new Link(tuple5[1], temp15);
+            return TransferCons(temp14, () => Pass_beam_asm.Step_Run_build_bdi_fill_holes_1(temp15));
         }
         throw NoClause("beam_asm", "build_bdi_fill_holes", new object[] { arg0 });
     }
@@ -1891,6 +1901,11 @@ internal static partial class Pass_beam_asm
     // beam_asm:bdi_encode_calls/1
     internal static object Run_bdi_encode_calls_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_bdi_encode_calls_1(arg0));
+    }
+
+    internal static object Step_Run_bdi_encode_calls_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "remote" && Guard(() =>
         {
             object temp4 = Binary("\u003E=", tuple3[3], 0L);
@@ -1932,9 +1947,9 @@ internal static partial class Pass_beam_asm
         {
             object temp17 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(cons15.Head);
             _ = temp17;
-            object temp18 = Pass_beam_asm.Run_bdi_encode_calls_1(cons15.Tail);
+            object temp18 = temp17;
 
-            return new Link(temp17, temp18);
+            return TransferCons(temp18, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons15.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

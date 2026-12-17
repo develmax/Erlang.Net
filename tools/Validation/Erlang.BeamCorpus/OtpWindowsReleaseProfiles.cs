@@ -6,7 +6,6 @@ internal static class OtpWindowsReleaseProfiles
     private const string BuildRoot = "/daily_build/otp_src/lib/";
     private const string WindowsLibrary = "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/";
     private const string PlatformCompiler = "10.0.6";
-    private const string LdapBuildDirectory = BuildRoot + "eldap/src";
     private const string BootstrapCompiler = "10.0.4";
     private static readonly string[] DocumentationWarnings =
     [
@@ -89,7 +88,7 @@ internal static class OtpWindowsReleaseProfiles
                 [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_doc", "nowarn_missing_spec_documented"]
             ),
             ("sasl-4.4", "examples/src") => SaslExample(module),
-            (_, "src") => SourceLibrary(application, module),
+            (_, "src") => OtpMakeTargets.Resolve(application, module, SourceLibrary(application, module)),
             _ => null
         };
     }
@@ -265,23 +264,7 @@ internal static class OtpWindowsReleaseProfiles
             InsertedAttributeName = "app_vsn"
         },
         "stdlib-8.1" => CoreLibrary("stdlib", module, ["../include", "../../kernel/include"]),
-        // Target-specific -D options in kernel/src/Makefile and compiler/src/Makefile.
-        "kernel-11.0.4" when module == "erl_epmd" => WithBuildDefinitions(
-            CoreLibrary("kernel", module, ["../include"]),
-            new Dictionary<string, Term>
-            {
-                ["erlang_daemon_port"] = Term.I(4369),
-                ["epmd_dist_high"] = Term.I(6),
-                ["epmd_dist_low"] = Term.I(5),
-                ["epmd_node_type"] = Term.I(110),
-                ["epmd_port_no"] = Term.I(4369)
-            }
-        ),
         "kernel-11.0.4" => CoreLibrary("kernel", module, ["../include"]),
-        "compiler-10.0.6" when module == "beam_asm" => WithBuildDefinitions(
-            CompilerLibrary(module),
-            new Dictionary<string, Term> { ["COMPILER_VSN"] = Term.String("10.0.6") }
-        ),
         "compiler-10.0.6" => CompilerLibrary(module),
         _ => null
     };
@@ -295,9 +278,7 @@ internal static class OtpWindowsReleaseProfiles
             [.. DocumentationWarnings, "warn_export_vars", "warn_unused_import", "warn_missing_spec", "warn_obsolete_bool_op"]
         );
 
-        return module is "dialyzer_cl_parse" or "dialyzer_cplt" or "dialyzer_iplt" or "dialyzer_plt" or "typer"
-            ? WithBuildDefinitions(profile, new Dictionary<string, Term> { ["VSN"] = Term.String("v6.0.3") })
-            : profile;
+        return profile;
     }
 
     private static BeamReleaseBuildProfile Et(string module)
@@ -482,9 +463,11 @@ internal static class OtpWindowsReleaseProfiles
 
     // lib/eldap/src/Makefile invokes erlc -bber +legacy_erlang_types.
     // The schema declares the module. The application supplies this rule.
-    internal static BeamReleaseBuildProfile LegacyBer(string module)
+    internal static BeamReleaseBuildProfile LegacyBer(string module, string application)
     {
-        const string source = LdapBuildDirectory;
+        int suffix = application.LastIndexOf('-');
+        string source = BuildRoot + (suffix > 0 && char.IsAsciiDigit(application.ElementAtOrDefault(suffix + 1))
+            ? application[..suffix] : application) + "/src";
         string[] includes = [source + "/../include", source + "/../ebin", ".", source + "/../asn1"];
 
         Term Include(int index) => Term.Tuple(Term.A("i"), Term.String(includes[index]));
@@ -511,20 +494,21 @@ internal static class OtpWindowsReleaseProfiles
         );
     }
 
-    internal static string LdapAsn1Options =>
-        "[warnings,ber,errors,\n"
-        + $" {{cwd,\"{LdapBuildDirectory}\"}},\n {{outdir,\"{LdapBuildDirectory}/../ebin\"}},\n"
-        + $" {{i,\"{LdapBuildDirectory}/../include\"}},\n {{i,\"{LdapBuildDirectory}/../ebin\"}},\n"
-        + " warnings_as_errors,warnings_as_errors,legacy_erlang_types,debug_info,\n"
-        + $" {DocumentationWarnings[0]},{DocumentationWarnings[1]},\n"
-        + $" {DocumentationWarnings[2]},nowarn_deprecated_catch,\n {{i,\".\"}},\n"
-        + $" {{i,\"{LdapBuildDirectory}/../asn1\"}}]";
+    internal static Term[] BerOptions(string source) =>
+    [
+        Term.A("warnings"), Term.A("ber"), Term.A("errors"),
+        Term.Tuple(Term.A("cwd"), Term.String(source)),
+        Term.Tuple(Term.A("outdir"), Term.String(source + "/../ebin")),
+        Term.Tuple(Term.A("i"), Term.String(source + "/../include")),
+        Term.Tuple(Term.A("i"), Term.String(source + "/../ebin")),
+        Term.A("warnings_as_errors"), Term.A("warnings_as_errors"),
+        Term.A("legacy_erlang_types"), Term.A("debug_info"),
+        .. DocumentationWarnings.Select(Term.A), Term.A("nowarn_deprecated_catch")
+    ];
 
     private static BeamReleaseBuildProfile Asn1Library(string module)
     {
-        string[] includes = module == "asn1ct_func"
-            ? [BuildRoot + "stdlib", "../rt_templates"]
-            : [BuildRoot + "stdlib"];
+        string[] includes = [BuildRoot + "stdlib"];
         var profile = Create(
             "asn1",
             module,
@@ -532,9 +516,7 @@ internal static class OtpWindowsReleaseProfiles
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
         );
 
-        return module == "asn1ct"
-            ? WithBuildDefinitions(profile, new Dictionary<string, Term> { ["vsn"] = Term.String("5.5.2") })
-            : profile;
+        return profile;
     }
 
     private static BeamReleaseBuildProfile Preloaded(string module, bool assembly = false)
@@ -686,7 +668,7 @@ internal static class OtpWindowsReleaseProfiles
             module,
             ["../../stdlib/include", "."],
             [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op",
-                .. module == "core_parse" ? Array.Empty<string>() : new[] { "inline" },
+                "inline",
                 "warn_unused_import", "warn_missing_spec"]
         );
 

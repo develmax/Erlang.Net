@@ -298,6 +298,11 @@ internal static partial class Pass_compile
     // compile:expand_opt/2
     internal static object Run_expand_opt_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_expand_opt_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_expand_opt_2(object arg0, object arg1)
+    {
         if (arg0 is "basic_validation")
         {
             return ListOn(arg1, new object[] { "no_code_generation", "to_pp", "binary" });
@@ -316,9 +321,9 @@ internal static partial class Pass_compile
         }
         if (arg0 is "r26")
         {
-            object temp2 = Pass_compile.Run_expand_opt_2("r27", arg1);
+            object temp2 = "no_bsm_opt";
 
-            return new Link("no_bsm_opt", temp2);
+            return TransferCons(temp2, () => Pass_compile.Step_Run_expand_opt_2("r27", arg1));
         }
         if (arg0 is "r27")
         {
@@ -1711,9 +1716,9 @@ internal static partial class Pass_compile
                 return Builtin("erlang", "is_function", new object[] { tuple41[1] });
             }))
             {
-                object temp42 = Pass_compile.Run_select_passes_2(cons40.Tail, arg1);
+                object temp42 = cons40.Head;
 
-                return new Link(cons40.Head, temp42);
+                return TransferCons(temp42, () => Pass_compile.Step_Run_select_passes_2(cons40.Tail, arg1));
             }
             if (arg0 is Link cons43 && cons43.Head is object[] { Length: 3 } tuple44 && Guard(() =>
             {
@@ -1725,9 +1730,9 @@ internal static partial class Pass_compile
                 }) : "false");
             }))
             {
-                object temp46 = Pass_compile.Run_select_passes_2(cons43.Tail, arg1);
+                object temp46 = cons43.Head;
 
-                return new Link(cons43.Head, temp46);
+                return TransferCons(temp46, () => Pass_compile.Step_Run_select_passes_2(cons43.Tail, arg1));
             }
             if (arg0 is Link cons47 && cons47.Head is object[] { Length: 2 } tuple48 && tuple48[0] is "src_listing")
             {
@@ -3190,7 +3195,12 @@ internal static partial class Pass_compile
     }
 
     // compile:compile_options/1
-    internal static object Run_compile_options_1(object next0)
+    internal static object Run_compile_options_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_compile_options_1(arg0));
+    }
+
+    internal static object Step_Run_compile_options_1(object next0)
     {
         while (true)
         {
@@ -3206,9 +3216,9 @@ internal static partial class Pass_compile
             }
             if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "attribute" && tuple6[2] is "compile")
             {
-                object temp7 = Pass_compile.Run_compile_options_1(cons5.Tail);
+                object temp7 = tuple6[3];
 
-                return new Link(tuple6[3], temp7);
+                return TransferCons(temp7, () => Pass_compile.Step_Run_compile_options_1(cons5.Tail));
             }
             if (arg0 is Link cons8)
             {

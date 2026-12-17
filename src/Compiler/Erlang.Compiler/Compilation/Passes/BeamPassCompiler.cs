@@ -63,19 +63,24 @@ internal sealed partial class BeamPassCompiler
     internal static Task<byte[]> CompileHosted(
         string sourcePath,
         BeamIncludeResolver resolver,
-        BeamReleaseBuildProfile profile,
+        BeamReleaseBuildProfile? buildProfile,
         string? singleTransform,
         Func<string, Term, Term, Task<Term>?> invoke,
         CancellationToken cancellation
     ) => OnWorkerAsync(() =>
     {
         cancellation.ThrowIfCancellationRequested();
+        var profile = buildProfile ?? DefaultProfile(sourcePath);
         var (metadata, maybeEnabled) = ReadSource(
             sourcePath,
             null,
             resolver,
             profile
         );
+        if (buildProfile is null)
+        {
+            metadata = metadata with { CompileInfo = null };
+        }
         cancellation.ThrowIfCancellationRequested();
 
         return CompileForms(
@@ -161,7 +166,7 @@ internal sealed partial class BeamPassCompiler
 
     private static byte[] OnWorker(Func<byte[]> compile) => OnWorkerAsync(compile).GetAwaiter().GetResult();
 
-    private static Task<T> OnWorkerAsync<T>(Func<T> compile)
+    internal static Task<T> OnWorkerAsync<T>(Func<T> compile)
     {
         var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
 

@@ -137,6 +137,11 @@ internal static partial class Pass_eunit_autoexport
     // eunit_autoexport:rewrite/2
     internal static object Run_rewrite_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_rewrite_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rewrite_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "module" && tuple3[3] is object[] { Length: 2 } tuple4)
         {
             return Pass_eunit_autoexport.Run_module_decl_4(
@@ -157,9 +162,9 @@ internal static partial class Pass_eunit_autoexport
         }
         if (arg0 is Link cons7)
         {
-            object temp8 = Pass_eunit_autoexport.Run_rewrite_2(cons7.Tail, arg1);
+            object temp8 = cons7.Head;
 
-            return new Link(cons7.Head, temp8);
+            return TransferCons(temp8, () => Pass_eunit_autoexport.Step_Run_rewrite_2(cons7.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

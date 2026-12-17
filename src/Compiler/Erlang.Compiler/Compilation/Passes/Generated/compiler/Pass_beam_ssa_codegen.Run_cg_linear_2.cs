@@ -2094,7 +2094,12 @@ internal static partial class Pass_beam_ssa_codegen
     }
 
     // beam_ssa_codegen:opt_call_moves_1/2
-    internal static object Run_opt_call_moves_1_2(object next0, object next1)
+    internal static object Run_opt_call_moves_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_opt_call_moves_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_opt_call_moves_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -2137,18 +2142,18 @@ internal static partial class Pass_beam_ssa_codegen
                 }
                 if (temp23 is "false")
                 {
-                    object temp27 = new Link(cons21.Head, cons21.Tail);
-                    object temp28 = Pass_beam_ssa_codegen.Run_opt_call_moves_1_2(temp27, arg1);
+                    object temp27 = cons18.Head;
+                    object temp28 = new Link(cons21.Head, cons21.Tail);
 
-                    return new Link(cons18.Head, temp28);
+                    return TransferCons(temp27, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(temp28, arg1));
                 }
                 throw Failure("case_clause", temp23);
             }
             if (arg0 is Link cons29)
             {
-                object temp30 = Pass_beam_ssa_codegen.Run_opt_call_moves_1_2(cons29.Tail, arg1);
+                object temp30 = cons29.Head;
 
-                return new Link(cons29.Head, temp30);
+                return TransferCons(temp30, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(cons29.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -2608,6 +2613,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:build_stk/3
     internal static object Run_build_stk_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_build_stk_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_build_stk_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             object temp3 = new object[] { "x", 1L };
@@ -2619,9 +2629,9 @@ internal static partial class Pass_beam_ssa_codegen
         {
             object temp6 = new object[] { "put_list", cons5.Head, arg2, arg1 };
             _ = temp6;
-            object temp7 = Pass_beam_ssa_codegen.Run_build_stk_3(cons5.Tail, arg1, arg1);
+            object temp7 = temp6;
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp7, () => Pass_beam_ssa_codegen.Step_Run_build_stk_3(cons5.Tail, arg1, arg1));
         }
         if (ReferenceEquals(arg0, Empty) && arg2 is "nil")
         {

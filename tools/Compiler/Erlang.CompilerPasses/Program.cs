@@ -1,6 +1,7 @@
 using Erlang.Compiler;
 
-if (args.Length != 2)
+bool asn1 = args is [_, _, "--asn1"];
+if (args.Length != 2 && !asn1)
 {
     Console.Error.WriteLine(PassGenerationDiagnostics.Usage);
 
@@ -14,15 +15,20 @@ if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any
 }
 
 Directory.CreateDirectory(output);
-var inputs = PassSources.Read(Path.GetFullPath(args[0]));
+var inputs = PassSources.Read(Path.GetFullPath(args[0]), asn1);
 var closure = new PassClosure(inputs.Select(i => i.Module).ToArray());
-var reachable = closure.Collect();
+// ASN.1 selects codec modules dynamically and calls behaviour callbacks by name.
+var reachable = asn1
+    ? closure.Trace(inputs.SelectMany(input => input.Module.DeclaredExports
+        .Select(export => (input.Module.Name, export.Name, export.Arity))).ToArray())
+    : closure.Collect();
 var tails = new PassTailCalls(inputs.Select(i => i.Module), reachable, closure.Resolve);
 var generator = new PassWriter(
     reachable,
     output,
     closure.Resolve,
-    tails
+    tails,
+    asn1
 );
 
 foreach (var input in inputs)

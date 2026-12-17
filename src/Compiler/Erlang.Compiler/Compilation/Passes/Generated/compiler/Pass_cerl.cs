@@ -575,11 +575,16 @@ internal static partial class Pass_cerl
     // cerl:list_elements/1
     internal static object Run_list_elements_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_list_elements_1(arg0));
+    }
+
+    internal static object Step_Run_list_elements_1(object arg0)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "c_cons")
         {
-            object temp3 = Pass_cerl.Run_list_elements_1(tuple2[3]);
+            object temp3 = tuple2[2];
 
-            return new Link(tuple2[2], temp3);
+            return TransferCons(temp3, () => Pass_cerl.Step_Run_list_elements_1(tuple2[3]));
         }
         if (arg0 is object[] { Length: 3 } tuple4 && tuple4[0] is "c_literal")
         {
@@ -2098,11 +2103,16 @@ internal static partial class Pass_cerl
     // cerl:lit_list_vals/1
     internal static object Run_lit_list_vals_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_lit_list_vals_1(arg0));
+    }
+
+    internal static object Step_Run_lit_list_vals_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "c_literal")
         {
-            object temp4 = Pass_cerl.Run_lit_list_vals_1(cons2.Tail);
+            object temp4 = tuple3[2];
 
-            return new Link(tuple3[2], temp4);
+            return TransferCons(temp4, () => Pass_cerl.Step_Run_lit_list_vals_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

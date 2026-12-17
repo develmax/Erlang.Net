@@ -1234,6 +1234,11 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:ust_unlimited/3
     internal static object Run_ust_unlimited_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_ust_unlimited_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_ust_unlimited_3(object arg0, object arg1, object arg2)
+    {
         if (arg2 is "none")
         {
             return arg0;
@@ -1244,9 +1249,9 @@ internal static partial class Pass_beam_ssa_type
         }
         if (arg0 is Link cons4)
         {
-            object temp5 = Pass_beam_ssa_type.Run_ust_unlimited_3(cons4.Tail, arg1, arg2);
+            object temp5 = cons4.Head;
 
-            return new Link(cons4.Head, temp5);
+            return TransferCons(temp5, () => Pass_beam_ssa_type.Step_Run_ust_unlimited_3(cons4.Tail, arg1, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {

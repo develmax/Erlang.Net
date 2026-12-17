@@ -170,12 +170,17 @@ internal static partial class Pass_epp
     // epp:parse_file/1
     internal static object Run_parse_file_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_parse_file_1(arg0));
+    }
+
+    internal static object Step_Run_parse_file_1(object arg0)
+    {
         object temp2 = Pass_epp.Run_parse_erl_form_1(arg0);
         if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
         {
-            object temp5 = Pass_epp.Run_parse_file_1(arg0);
+            object temp5 = tuple4[1];
 
-            return new Link(tuple4[1], temp5);
+            return TransferCons(temp5, () => Pass_epp.Step_Run_parse_file_1(arg0));
         }
         if (temp2 is object[] { Length: 2 } tuple6 && tuple6[0] is "error")
         {
@@ -1976,6 +1981,11 @@ internal static partial class Pass_epp
     // epp:file_name/1
     internal static object Run_file_name_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_file_name_1(arg0));
+    }
+
+    internal static object Step_Run_file_name_1(object arg0)
+    {
         if (arg0 is Link cons2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
@@ -1986,9 +1996,9 @@ internal static partial class Pass_epp
             }) : "false");
         }))
         {
-            object temp4 = Pass_epp.Run_file_name_1(cons2.Tail);
+            object temp4 = cons2.Head;
 
-            return new Link(cons2.Head, temp4);
+            return TransferCons(temp4, () => Pass_epp.Step_Run_file_name_1(cons2.Tail));
         }
         if (arg0 is Link cons5)
         {

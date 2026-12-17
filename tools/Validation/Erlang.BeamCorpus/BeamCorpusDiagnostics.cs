@@ -12,6 +12,8 @@ internal static class BeamCorpusDiagnostics
     internal const string InvalidModuleSelection =
         "The module selection must contain at least one path and no duplicates.";
 
+    internal const string InvalidRecipe = "Unsupported or cyclic OTP build definition.";
+
     internal static string DifferentSchema(string expected, string actual) =>
         $"The ASN.1 module {actual} does not match the requested module {expected}.";
 

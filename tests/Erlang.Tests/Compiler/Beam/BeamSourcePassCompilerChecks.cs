@@ -18,6 +18,15 @@ internal static class BeamSourcePassCompilerChecks
 
     internal static async Task Run()
     {
+        // More than 50,000 tokens in one form exercises non-tail list
+        // reconstruction in epp:expand_macros/2 without relying on Cowlib.
+        string fields = string.Join(",", Enumerable.Range(0, 26000).Select(i => (i % 251).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        string large = "-module(large_tokens).\n-export([size/0]).\nsize() -> tuple_size({" + fields + "}).\n";
+        BeamOtpImageChecks.Require(
+            CodeGeneration.CompileBeamModule(large, "large_tokens.erl"),
+            "39410cd6c2433d7b099e54f29cf90939de5269574e38ddcabf97ca1b21e2eff6"
+        );
+
         DirectoryInfo directory = Directory.CreateTempSubdirectory("erlang-source-pass-");
         string path = Path.Combine(directory.FullName, Module + ".erl");
         try

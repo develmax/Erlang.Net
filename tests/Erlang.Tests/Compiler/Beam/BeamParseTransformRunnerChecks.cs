@@ -34,9 +34,94 @@ internal static class BeamParseTransformRunnerChecks
             [{attribute, {2,4}, transform_marker, {first, Value}} | Forms].
         """;
 
+    private const string PathFailure = "Expected transform resolution in code path and directive order.";
+    private const string PathSubject = """
+        -module(path_subject).
+        -compile([{parse_transform,path_first},{parse_transform,path_last}]).
+        -export([value/0]).
+        value() -> 1.
+        """;
+
+    private const string FirstSource = """
+        -module(path_first).
+        -export([parse_transform/2]).
+        parse_transform(Forms, Opts) -> path_helper:rewrite(Forms, Opts).
+        """;
+
+    private const string LastSource = """
+        -module(path_last).
+        -export([parse_transform/2]).
+        parse_transform([{function,F,value,0,[{clause,C,[],[],[{integer,I,41}]}]}|T], _O) ->
+            [{function,F,value,0,[{clause,C,[],[],[{integer,I,42}]}]}|T];
+        parse_transform([H|T], O) -> [H|parse_transform(T,O)];
+        parse_transform([], _) -> [].
+        """;
+
+    private const string HelperSource = """
+        -module(path_helper).
+        -export([rewrite/2]).
+        rewrite([{integer,A,1}|Tail], O) -> [{integer,A,41}|rewrite(Tail,O)];
+        rewrite([H|T], O) -> [rewrite(H,O)|rewrite(T,O)];
+        rewrite(T, O) when is_tuple(T) -> list_to_tuple(rewrite(tuple_to_list(T), O));
+        rewrite(T, _) -> T.
+        """;
+
+    private static async Task CheckCodePath(CancellationToken cancellation)
+    {
+        var directory = Directory.CreateTempSubdirectory("erlang-transform-path-");
+        try
+        {
+            string root = directory.FullName;
+            string fallback = Directory.CreateDirectory(Path.Combine(root, "next")).FullName;
+            string source = Path.Combine(root, "path_subject.erl");
+            File.WriteAllText(source, PathSubject + "\n");
+
+            static void Provider(string folder, string name, string body)
+            {
+                byte[] bytes = CodeGeneration.CompileBeamModule(body, name + ".erl");
+                File.WriteAllBytes(Path.Combine(folder, name + ".beam"), bytes);
+            }
+
+            Provider(root, "path_first", FirstSource);
+            Provider(root, "path_last", LastSource);
+            Provider(fallback, "path_helper", HelperSource);
+            var actual = await CodeGeneration.CompileBeamFileWithCodePathAsync(
+                source, [root, fallback], cancellation: cancellation);
+
+            // Pinned erlc +deterministic -pa <providers> on the same subject.
+            BeamOtpImageChecks.Require(actual, "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75");
+            Provider(root, "path_helper", HelperSource.Replace("41", "11", StringComparison.Ordinal));
+            var shadowed = await CodeGeneration.CompileBeamFileWithCodePathAsync(
+                source, [root, fallback], cancellation: cancellation);
+            var reordered = await CodeGeneration.CompileBeamFileWithCodePathAsync(
+                source, [fallback, root], cancellation: cancellation);
+            if (!actual.AsSpan().SequenceEqual(reordered) || shadowed.AsSpan().SequenceEqual(actual))
+            {
+                throw new InvalidOperationException(PathFailure);
+            }
+
+            try
+            {
+                _ = await CodeGeneration.CompileBeamFileWithCodePathAsync(
+                    source, [fallback], cancellation: cancellation);
+            }
+            catch (CompileException)
+            {
+                return;
+            }
+
+            throw new InvalidOperationException(PathFailure);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     internal static async Task Run()
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        await CheckCodePath(deadline.Token);
         Term forms = ReadSubjectForms();
         byte[] transformer = CodeGeneration.CompileBeamModule(TransformerSource, Transformer + ".erl");
         byte[] firstPeer = CodeGeneration.CompileBeamModule(PeerSource, Peer + ".erl");

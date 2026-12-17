@@ -286,6 +286,11 @@ internal static partial class Pass_beam_jump
     // beam_jump:eliminate_moves_blk/2
     internal static object Run_eliminate_moves_blk_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_eliminate_moves_blk_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_eliminate_moves_blk_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && ReferenceEquals(cons4.Tail, Empty) && tuple3[2] is Link cons5 && ReferenceEquals(cons5.Tail, Empty) && tuple3[3] is "move" && arg1 is object[] { Length: 2 } tuple6 && Same(tuple6[1], cons4.Head))
         {
             return arg0;
@@ -300,9 +305,9 @@ internal static partial class Pass_beam_jump
         }
         if (arg0 is Link cons17 && cons17.Head is object[] { Length: 4 } tuple18 && tuple18[0] is "set" && tuple18[1] is Link cons19 && ReferenceEquals(cons19.Tail, Empty) && tuple18[2] is Link cons20 && ReferenceEquals(cons20.Tail, Empty) && tuple18[3] is "move" && arg1 is object[] { Length: 2 } tuple21)
         {
-            object temp22 = Pass_beam_jump.Run_eliminate_moves_blk_2(cons17.Tail, arg1);
+            object temp22 = cons17.Head;
 
-            return new Link(cons17.Head, temp22);
+            return TransferCons(temp22, () => Pass_beam_jump.Step_Run_eliminate_moves_blk_2(cons17.Tail, arg1));
         }
 
         return arg0;
@@ -911,6 +916,11 @@ internal static partial class Pass_beam_jump
     // beam_jump:add_scope/2
     internal static object Run_add_scope_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_add_scope_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_add_scope_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "line")
         {
             object temp4 = Builtin("lists", "keymember", new object[] { "scope", 1L, tuple3[1] });
@@ -925,17 +935,17 @@ internal static partial class Pass_beam_jump
             }
             if (temp4 is "true")
             {
-                object temp10 = Pass_beam_jump.Run_add_scope_2(cons2.Tail, arg1);
+                object temp10 = cons2.Head;
 
-                return new Link(cons2.Head, temp10);
+                return TransferCons(temp10, () => Pass_beam_jump.Step_Run_add_scope_2(cons2.Tail, arg1));
             }
             throw Failure("case_clause", temp4);
         }
         if (arg0 is Link cons11)
         {
-            object temp12 = Pass_beam_jump.Run_add_scope_2(cons11.Tail, arg1);
+            object temp12 = cons11.Head;
 
-            return new Link(cons11.Head, temp12);
+            return TransferCons(temp12, () => Pass_beam_jump.Step_Run_add_scope_2(cons11.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2181,6 +2191,11 @@ internal static partial class Pass_beam_jump
     // beam_jump:unshare_short/2
     internal static object Run_unshare_short_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_unshare_short_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_unshare_short_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "jump" && tuple3[1] is object[] { Length: 2 } tuple4 && tuple4[0] is "f")
         {
             object temp5 = arg1;
@@ -2192,17 +2207,17 @@ internal static partial class Pass_beam_jump
             }
             if (temp5 is Table map10)
             {
-                object temp11 = Pass_beam_jump.Run_unshare_short_2(cons2.Tail, arg1);
+                object temp11 = cons2.Head;
 
-                return new Link(cons2.Head, temp11);
+                return TransferCons(temp11, () => Pass_beam_jump.Step_Run_unshare_short_2(cons2.Tail, arg1));
             }
             throw Failure("case_clause", temp5);
         }
         if (arg0 is Link cons12)
         {
-            object temp13 = Pass_beam_jump.Run_unshare_short_2(cons12.Tail, arg1);
+            object temp13 = cons12.Head;
 
-            return new Link(cons12.Head, temp13);
+            return TransferCons(temp13, () => Pass_beam_jump.Step_Run_unshare_short_2(cons12.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

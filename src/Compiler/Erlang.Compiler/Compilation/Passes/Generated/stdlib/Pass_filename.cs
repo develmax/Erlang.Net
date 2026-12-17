@@ -3161,7 +3161,12 @@ internal static partial class Pass_filename
     }
 
     // filename:do_flatten/2
-    internal static object Run_do_flatten_2(object next0, object next1)
+    internal static object Run_do_flatten_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_do_flatten_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_do_flatten_2(object next0, object next1)
     {
         while (true)
         {
@@ -3189,9 +3194,9 @@ internal static partial class Pass_filename
             }
             if (arg0 is Link cons7)
             {
-                object temp8 = Pass_filename.Run_do_flatten_2(cons7.Tail, arg1);
+                object temp8 = cons7.Head;
 
-                return new Link(cons7.Head, temp8);
+                return TransferCons(temp8, () => Pass_filename.Step_Run_do_flatten_2(cons7.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {

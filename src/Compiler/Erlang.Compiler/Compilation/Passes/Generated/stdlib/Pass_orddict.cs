@@ -130,6 +130,11 @@ internal static partial class Pass_orddict
     // orddict:store/3
     internal static object Run_store_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_store_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_store_3(object arg0, object arg1, object arg2)
+    {
         if (arg2 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
         {
             return Binary("\u003C", arg0, tuple3[0]);
@@ -144,9 +149,9 @@ internal static partial class Pass_orddict
             return Binary("\u003E", arg0, tuple6[0]);
         }))
         {
-            object temp7 = Pass_orddict.Run_store_3(arg0, arg1, cons5.Tail);
+            object temp7 = cons5.Head;
 
-            return new Link(cons5.Head, temp7);
+            return TransferCons(temp7, () => Pass_orddict.Step_Run_store_3(arg0, arg1, cons5.Tail));
         }
         if (arg2 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9)
         {
@@ -164,7 +169,12 @@ internal static partial class Pass_orddict
     }
 
     // orddict:filter/2
-    internal static object Run_filter_2(object next0, object next1)
+    internal static object Run_filter_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_filter_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_filter_2(object next0, object next1)
     {
         while (true)
         {
@@ -176,9 +186,9 @@ internal static partial class Pass_orddict
                 object temp5 = Apply(temp4, new object[] { tuple3[0], tuple3[1] });
                 if (temp5 is "true")
                 {
-                    object temp7 = Pass_orddict.Run_filter_2(arg0, cons2.Tail);
+                    object temp7 = cons2.Head;
 
-                    return new Link(cons2.Head, temp7);
+                    return TransferCons(temp7, () => Pass_orddict.Step_Run_filter_2(arg0, cons2.Tail));
                 }
                 if (temp5 is "false")
                 {
@@ -202,25 +212,30 @@ internal static partial class Pass_orddict
     // orddict:merge/3
     internal static object Run_merge_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_merge_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_merge_3(object arg0, object arg1, object arg2)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && arg2 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
         {
             return Binary("\u003C", tuple3[0], tuple5[0]);
         }))
         {
-            object temp6 = new Link(cons4.Head, cons4.Tail);
-            object temp7 = Pass_orddict.Run_merge_3(arg0, cons2.Tail, temp6);
+            object temp6 = cons2.Head;
+            object temp7 = new Link(cons4.Head, cons4.Tail);
 
-            return new Link(cons2.Head, temp7);
+            return TransferCons(temp6, () => Pass_orddict.Step_Run_merge_3(arg0, cons2.Tail, temp7));
         }
         if (arg1 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && arg2 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && Guard(() =>
         {
             return Binary("\u003E", tuple9[0], tuple11[0]);
         }))
         {
-            object temp12 = new Link(cons8.Head, cons8.Tail);
-            object temp13 = Pass_orddict.Run_merge_3(arg0, temp12, cons10.Tail);
+            object temp12 = cons10.Head;
+            object temp13 = new Link(cons8.Head, cons8.Tail);
 
-            return new Link(cons10.Head, temp13);
+            return TransferCons(temp12, () => Pass_orddict.Step_Run_merge_3(arg0, temp13, cons10.Tail));
         }
         if (arg1 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && arg2 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17)
         {

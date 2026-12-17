@@ -937,20 +937,25 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:bs_translate/1
     internal static object Run_bs_translate_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_bs_translate_1(arg0));
+    }
+
+    internal static object Step_Run_bs_translate_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "bs_get_tail")
         {
-            object temp4 = Pass_beam_ssa_codegen.Run_bs_translate_1(cons2.Tail);
+            object temp4 = cons2.Head;
 
-            return new Link(cons2.Head, temp4);
+            return TransferCons(temp4, () => Pass_beam_ssa_codegen.Step_Run_bs_translate_1(cons2.Tail));
         }
         if (arg0 is Link cons5)
         {
             object temp6 = Pass_beam_ssa_codegen.Run_bs_translate_instr_1(cons5.Head);
             if (temp6 is "none")
             {
-                object temp8 = Pass_beam_ssa_codegen.Run_bs_translate_1(cons5.Tail);
+                object temp8 = cons5.Head;
 
-                return new Link(cons5.Head, temp8);
+                return TransferCons(temp8, () => Pass_beam_ssa_codegen.Step_Run_bs_translate_1(cons5.Tail));
             }
             if (temp6 is object[] { Length: 3 } tuple9)
             {
@@ -1070,6 +1075,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:bs_seq_match_fixup/1
     internal static object Run_bs_seq_match_fixup_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_bs_seq_match_fixup_1(arg0));
+    }
+
+    internal static object Step_Run_bs_seq_match_fixup_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "test_tail" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "ensure_exactly" && Same(tuple5[1], tuple3[1]))
         {
             object temp6 = new object[] { "ensure_exactly", tuple3[1] };
@@ -1103,9 +1113,9 @@ internal static partial class Pass_beam_ssa_codegen
         }
         if (arg0 is Link cons20)
         {
-            object temp21 = Pass_beam_ssa_codegen.Run_bs_seq_match_fixup_1(cons20.Tail);
+            object temp21 = cons20.Head;
 
-            return new Link(cons20.Head, temp21);
+            return TransferCons(temp21, () => Pass_beam_ssa_codegen.Step_Run_bs_seq_match_fixup_1(cons20.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1116,6 +1126,11 @@ internal static partial class Pass_beam_ssa_codegen
 
     // beam_ssa_codegen:bs_eq_fixup/1
     internal static object Run_bs_eq_fixup_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_bs_eq_fixup_1(arg0));
+    }
+
+    internal static object Step_Run_bs_eq_fixup_1(object arg0)
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "=:=" && tuple3[1] is "nil")
         {
@@ -1137,9 +1152,9 @@ internal static partial class Pass_beam_ssa_codegen
         }
         if (arg0 is Link cons8)
         {
-            object temp9 = Pass_beam_ssa_codegen.Run_bs_eq_fixup_1(cons8.Tail);
+            object temp9 = cons8.Head;
 
-            return new Link(cons8.Head, temp9);
+            return TransferCons(temp9, () => Pass_beam_ssa_codegen.Step_Run_bs_eq_fixup_1(cons8.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1209,6 +1224,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:bs_translate_fixup_tail/2
     internal static object Run_bs_translate_fixup_tail_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_bs_translate_fixup_tail_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_bs_translate_fixup_tail_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "ensure_at_least")
         {
             object temp4 = Binary("\u002B", tuple3[1], arg1);
@@ -1218,9 +1238,9 @@ internal static partial class Pass_beam_ssa_codegen
         }
         if (arg0 is Link cons6)
         {
-            object temp7 = Pass_beam_ssa_codegen.Run_bs_translate_fixup_tail_2(cons6.Tail, arg1);
+            object temp7 = cons6.Head;
 
-            return new Link(cons6.Head, temp7);
+            return TransferCons(temp7, () => Pass_beam_ssa_codegen.Step_Run_bs_translate_fixup_tail_2(cons6.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1371,6 +1391,21 @@ internal static partial class Pass_beam_ssa_codegen
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_typed_args_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_typed_args_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = arg1;
@@ -1379,15 +1414,15 @@ internal static partial class Pass_beam_ssa_codegen
                 object temp9 = Pass_beam_ssa_codegen.Run_beam_arg_2(cons2.Head, arg2);
                 object temp10 = new object[] { "tr", temp9, entry8 };
                 _ = temp10;
-                object temp11 = Binary("\u002B", arg3, 1L);
-                object temp12 = Pass_beam_ssa_codegen.Run_typed_args_1_4(
+                object temp11 = temp10;
+                object temp12 = Binary("\u002B", arg3, 1L);
+
+                return TransferCons(temp11, () => Pass_beam_ssa_codegen.Step_Run_typed_args_1_4(
                     cons2.Tail,
                     arg1,
                     arg2,
-                    temp11
-                );
-
-                return new Link(temp10, temp12);
+                    temp12
+                ));
             }
             if (temp3 is Table map13)
             {

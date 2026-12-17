@@ -202,13 +202,12 @@ public static partial class CodeGeneration
         string sourcePath,
         string? otpLibraryDirectory,
         IReadOnlyList<string>? includeDirectories,
-        BeamReleaseBuildProfile profile,
+        BeamReleaseBuildProfile? profile,
         string? singleTransform,
         Func<string, Term, Term, Task<Term>?> invoke,
         CancellationToken cancellation
     )
     {
-        ArgumentNullException.ThrowIfNull(profile);
         cancellation.ThrowIfCancellationRequested();
         string path = Path.GetFullPath(sourcePath);
 

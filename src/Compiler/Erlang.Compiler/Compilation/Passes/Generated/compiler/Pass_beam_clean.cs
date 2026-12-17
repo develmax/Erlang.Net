@@ -256,6 +256,11 @@ internal static partial class Pass_beam_clean
     // beam_clean:move_out_funs_is/1
     internal static object Run_move_out_funs_is_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_move_out_funs_is_1(arg0));
+    }
+
+    internal static object Step_Run_move_out_funs_is_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "block")
         {
             object temp4 = ListOn(Empty, new object[] { });
@@ -264,9 +269,9 @@ internal static partial class Pass_beam_clean
         }
         if (arg0 is Link cons5)
         {
-            object temp6 = Pass_beam_clean.Run_move_out_funs_is_1(cons5.Tail);
+            object temp6 = cons5.Head;
 
-            return new Link(cons5.Head, temp6);
+            return TransferCons(temp6, () => Pass_beam_clean.Step_Run_move_out_funs_is_1(cons5.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -557,7 +562,12 @@ internal static partial class Pass_beam_clean
     }
 
     // beam_clean:remove_lines/1
-    internal static object Run_remove_lines_1(object next0)
+    internal static object Run_remove_lines_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_remove_lines_1(arg0));
+    }
+
+    internal static object Step_Run_remove_lines_1(object next0)
     {
         while (true)
         {
@@ -578,9 +588,9 @@ internal static partial class Pass_beam_clean
             }
             if (arg0 is Link cons9)
             {
-                object temp10 = Pass_beam_clean.Run_remove_lines_1(cons9.Tail);
+                object temp10 = cons9.Head;
 
-                return new Link(cons9.Head, temp10);
+                return TransferCons(temp10, () => Pass_beam_clean.Step_Run_remove_lines_1(cons9.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -591,7 +601,12 @@ internal static partial class Pass_beam_clean
     }
 
     // beam_clean:remove_lines_block/1
-    internal static object Run_remove_lines_block_1(object next0)
+    internal static object Run_remove_lines_block_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_remove_lines_block_1(arg0));
+    }
+
+    internal static object Step_Run_remove_lines_block_1(object next0)
     {
         while (true)
         {
@@ -603,9 +618,9 @@ internal static partial class Pass_beam_clean
             }
             if (arg0 is Link cons5)
             {
-                object temp6 = Pass_beam_clean.Run_remove_lines_block_1(cons5.Tail);
+                object temp6 = cons5.Head;
 
-                return new Link(cons5.Head, temp6);
+                return TransferCons(temp6, () => Pass_beam_clean.Step_Run_remove_lines_block_1(cons5.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {

@@ -47,13 +47,39 @@ try
 
         return 0;
     }
-    if (args.Length is < 3 or > 4)
+    if (args.Length < 3 || (args.Length > 4 && args[0] != "compile-beam"))
         throw new ArgumentException(ToolDiagnostics.InputOutputPaths);
     sourcePath = Path.GetFullPath(args[1]);
     sourceText = await File.ReadAllTextAsync(sourcePath);
     if (args[0] == "compile-beam")
     {
-        byte[] beam = CodeGeneration.CompileBeamFile(sourcePath, args.Length == 4 ? args[3] : null);
+        var codePath = new List<string>();
+        string? library = null;
+        for (int index = 3; index < args.Length; index++)
+        {
+            string option = args[index];
+            if (option is "-pa" or "-pz")
+            {
+                if (++index == args.Length)
+                {
+                    throw new ArgumentException(ToolDiagnostics.BeamCodePath);
+                }
+
+                codePath.Insert(option == "-pa" ? 0 : codePath.Count, args[index]);
+            }
+            else if (library is null && index == 3)
+            {
+                library = option;
+            }
+            else
+            {
+                throw new ArgumentException(ToolDiagnostics.BeamCodePath);
+            }
+        }
+
+        byte[] beam = codePath.Count == 0
+            ? CodeGeneration.CompileBeamFile(sourcePath, library)
+            : await CodeGeneration.CompileBeamFileWithCodePathAsync(sourcePath, codePath, library);
         string beamPath = Path.GetFullPath(args[2]);
         Directory.CreateDirectory(Path.GetDirectoryName(beamPath)!);
         await File.WriteAllBytesAsync(beamPath, beam);

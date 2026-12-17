@@ -10,11 +10,17 @@ internal static class BeamEldapEmissionChecks
     internal static void Check()
     {
         const string name = "ELDAPv3";
-        var schema = new Asn1BerSchema(Encoding.UTF8.GetString(BeamModuleEmissionChecks.Read(name + ".asn1")));
+        var profile = OtpWindowsReleaseProfiles.LegacyBer(name, "eldap-1.3.1");
+        string input = profile.WorkingDirectory + "/../asn1/" + name + ".asn1";
         var directory = Directory.CreateTempSubdirectory("erlang-beam-eldap-");
         try
         {
-            Asn1BerErlangWriter.Write(schema, directory.FullName, OtpWindowsReleaseProfiles.LdapAsn1Options);
+            OtpAsn1Source.Write(
+                input,
+                new Dictionary<string, string> { [input] = Encoding.UTF8.GetString(BeamModuleEmissionChecks.Read(name + ".asn1")) },
+                directory.FullName,
+                OtpWindowsReleaseProfiles.BerOptions(profile.WorkingDirectory)
+            );
             string header = name + ".hrl";
             if (!File.ReadAllBytes(Path.Combine(directory.FullName, header)).AsSpan()
                 .SequenceEqual(BeamModuleEmissionChecks.Read(header)))
@@ -44,7 +50,6 @@ internal static class BeamEldapEmissionChecks
             {
                 throw new InvalidOperationException("The generated LDAP helpers differ from the OTP source order.");
             }
-            var profile = OtpWindowsReleaseProfiles.LegacyBer(name);
             byte[] actual = CodeGeneration.CompileBeamFile(source, buildProfile: profile);
             var chunks = BeamDocumentationEmissionChecks.Chunks(actual);
             byte[] debug = chunks.Single(chunk => chunk.Id == "Dbgi").Data;

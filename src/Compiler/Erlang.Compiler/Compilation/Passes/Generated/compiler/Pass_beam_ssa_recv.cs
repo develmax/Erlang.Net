@@ -1222,6 +1222,21 @@ internal static partial class Pass_beam_ssa_recv
 
     // beam_ssa_recv:plan_uses_1/4
     internal static object Run_plan_uses_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        return CompleteTransfers(Step_Run_plan_uses_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_plan_uses_1_4(
         object next0,
         object next1,
         object next2,
@@ -1265,14 +1280,14 @@ internal static partial class Pass_beam_ssa_recv
                     {
                         object temp17 = new object[] { tuple3[0], tuple3[1], tuple16[1] };
                         _ = temp17;
-                        object temp18 = Pass_beam_ssa_recv.Run_plan_uses_1_4(
+                        object temp18 = temp17;
+
+                        return TransferCons(temp18, () => Pass_beam_ssa_recv.Step_Run_plan_uses_1_4(
                             cons2.Tail,
                             arg1,
                             arg2,
                             arg3
-                        );
-
-                        return new Link(temp17, temp18);
+                        ));
                     }
                     if (temp14 is "false")
                     {
@@ -2181,15 +2196,20 @@ internal static partial class Pass_beam_ssa_recv
     // beam_ssa_recv:insert_reserve_is/3
     internal static object Run_insert_reserve_is_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_insert_reserve_is_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_insert_reserve_is_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && Same(arg2, tuple3[2]))
         {
             return new Link(arg1, arg0);
         }
         if (arg0 is Link cons4)
         {
-            object temp5 = Pass_beam_ssa_recv.Run_insert_reserve_is_3(cons4.Tail, arg1, arg2);
+            object temp5 = cons4.Head;
 
-            return new Link(cons4.Head, temp5);
+            return TransferCons(temp5, () => Pass_beam_ssa_recv.Step_Run_insert_reserve_is_3(cons4.Tail, arg1, arg2));
         }
         throw NoClause("beam_ssa_recv", "insert_reserve_is", new object[] { arg0, arg1, arg2 });
     }
@@ -2233,6 +2253,11 @@ internal static partial class Pass_beam_ssa_recv
     // beam_ssa_recv:insert_bind_is/3
     internal static object Run_insert_bind_is_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_insert_bind_is_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_insert_bind_is_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 5 } tuple5 && tuple5[0] is "b_set" && tuple5[3] is object[] { Length: 2 } tuple6 && tuple6[0] is "succeeded" && ReferenceEquals(cons4.Tail, Empty))
         {
             return new Link(arg1, arg0);
@@ -2253,9 +2278,9 @@ internal static partial class Pass_beam_ssa_recv
                 throw Failure("badmatch", temp14);
             }
             _ = temp14;
-            object temp15 = Pass_beam_ssa_recv.Run_insert_bind_is_3(cons12.Tail, arg1, arg2);
+            object temp15 = cons12.Head;
 
-            return new Link(cons12.Head, temp15);
+            return TransferCons(temp15, () => Pass_beam_ssa_recv.Step_Run_insert_bind_is_3(cons12.Tail, arg1, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2644,7 +2669,12 @@ internal static partial class Pass_beam_ssa_recv
     }
 
     // beam_ssa_recv:coi_creations/3
-    internal static object Run_coi_creations_3(object next0, object next1, object next2)
+    internal static object Run_coi_creations_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_coi_creations_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_coi_creations_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -2664,9 +2694,9 @@ internal static partial class Pass_beam_ssa_recv
                     );
                     if (temp8 is object[] { Length: 3 } tuple10 && tuple10[0] is "makes_ref")
                     {
-                        object temp11 = Pass_beam_ssa_recv.Run_coi_creations_3(cons2.Tail, arg1, arg2);
+                        object temp11 = entry6;
 
-                        return new Link(entry6, temp11);
+                        return TransferCons(temp11, () => Pass_beam_ssa_recv.Step_Run_coi_creations_3(cons2.Tail, arg1, arg2));
                     }
                     next0 = cons2.Tail;
                     next1 = arg1;
@@ -2683,9 +2713,9 @@ internal static partial class Pass_beam_ssa_recv
                 }
                 if (temp3 is Table map17 && map17.Find(cons2.Head, out var entry18) && entry18 is object[] { Length: 2 } tuple19 && tuple19[0] is "parameter")
                 {
-                    object temp20 = Pass_beam_ssa_recv.Run_coi_creations_3(cons2.Tail, arg1, arg2);
+                    object temp20 = entry18;
 
-                    return new Link(entry18, temp20);
+                    return TransferCons(temp20, () => Pass_beam_ssa_recv.Step_Run_coi_creations_3(cons2.Tail, arg1, arg2));
                 }
                 if (temp3 is Table map21)
                 {

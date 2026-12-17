@@ -175,7 +175,12 @@ internal static partial class Pass_beam_doc
     }
 
     // beam_doc:normalize_warn_missing_doc/2
-    internal static object Run_normalize_warn_missing_doc_2(object next0, object next1)
+    internal static object Run_normalize_warn_missing_doc_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_normalize_warn_missing_doc_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_normalize_warn_missing_doc_2(object next0, object next1)
     {
         while (true)
         {
@@ -248,9 +253,9 @@ internal static partial class Pass_beam_doc
             }
             if (arg0 is Link cons27)
             {
-                object temp28 = Pass_beam_doc.Run_normalize_warn_missing_doc_2(cons27.Tail, arg1);
+                object temp28 = cons27.Head;
 
-                return new Link(cons27.Head, temp28);
+                return TransferCons(temp28, () => Pass_beam_doc.Step_Run_normalize_warn_missing_doc_2(cons27.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
             {

@@ -40,6 +40,11 @@ internal sealed class PassTailCalls
                 {
                     switch (expression)
                     {
+                        case Expr.List { Items: [Expr.Variable or Expr.Literal], Tail: Expr.Call next }:
+                            // Self recursion under a cons needs a pending head,
+                            // even when it is outside a receive callback.
+                            Visit(next, true);
+                            break;
                         case Expr.Call call:
                             int arity = call.Arguments.Count;
                             string owner = resolve(

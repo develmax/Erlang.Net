@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "702D099F83E102FED6E59BD2470608F122EA0BE8264B6EDF59CE207DCD250B9F",
+      "Sha256": "96DF42D79359BDE78BCE55A94D95F398C7FA4EE1C197F57EAACB76A65127912B",
       "HashMode": "TextLF"
     },
     {
@@ -427,8 +427,314 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/BeamPassCompiler.cs",
-      "Bytes": 19942,
-      "Sha256": "5D18ACD3483FC7A0C10F5315D6B2EF846E202B0B924083C0A71319A426A38D6F",
+      "Bytes": 20130,
+      "Sha256": "C0215729F55493A8C3E3F04C4466C91FB68290D42897FA43FA5325A447E1B559",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Asn1Compiler.cs",
+      "Bytes": 1787,
+      "Sha256": "E41AAC852C97BB96A6B970D374B2C6B15F9055C8758B4D5A240361EE42B00793",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Asn1Services.cs",
+      "Bytes": 6957,
+      "Sha256": "452E519A2C524610CD51334645A14D537D476174EE7C89F9CA027BB36C39E5C2",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1_db.cs",
+      "Bytes": 20650,
+      "Sha256": "F6B54D249A33DD537FC1FBF19B2AC1ED7E840F83109097F4642357E04A6C22EC",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct.cs",
+      "Bytes": 157737,
+      "Sha256": "37F874BC83D11E3342CE4C3C59BD0F624CC816F392B621525BA2AF4DB761A0FF",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct.Run_get_gen_state_field_2.cs",
+      "Bytes": 41257,
+      "Sha256": "DFFCD595B3ACE8F435CA7BF849BAB515AE3B824C72A079952D38B87B1621CC2A",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_check.cs",
+      "Bytes": 163169,
+      "Sha256": "BFBA58A0080827649CC26CF62D4DEDBD45833EB2FD667A31803E75AB1819A9E0",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_check.Run_check_type_3.cs",
+      "Bytes": 156060,
+      "Sha256": "41A3D9F691997B5140F35B9B1AAC26F657F9EFF870CEE6A1CB75078BC59A20CF",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_check.Run_get_tableconstraint_info_4.cs",
+      "Bytes": 78387,
+      "Sha256": "E51FA54FE21C62A8CF2569777A68E494AC7C952957F764F85345CB8FE3CF9F6E",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_check.Run_match_parameter_3.cs",
+      "Bytes": 166791,
+      "Sha256": "F1E6A3561EB467EE7F7C262F513E61DE2359E25E49067F9AE8A3411EA9A7593C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_check.Run_match_syntax_type_3.cs",
+      "Bytes": 147920,
+      "Sha256": "1297429D02E96CD61170E8F332178F3A71C719E8387B18639AEBCD85435DB439",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_constructed_ber_bin_v2.cs",
+      "Bytes": 166975,
+      "Sha256": "22D7CFA06E9AEAEE9EC30C107884CBCB86A9DD182900752A30C3229FF7937089",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_constructed_ber_bin_v2.Run_print_attribute_comment_4.cs",
+      "Bytes": 8250,
+      "Sha256": "6263E678630376CF7053A5BF65F3EA92948126848FA485543C09140B9C55AFBE",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_constructed_per.cs",
+      "Bytes": 167411,
+      "Sha256": "44FEB44DEB12D23A1F2D87F800D54FEEF57BEAA8F4872509B83CEFFA85E81F4E",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_constructed_per.Run_enc_obj_5.cs",
+      "Bytes": 100121,
+      "Sha256": "3A31FD0A9DA83645A9D65BF7B2FAC2C4291701D1C11E414E1D66C9B3C2E71A47",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_func.cs",
+      "Bytes": 17985,
+      "Sha256": "E5BFBDCDFB022E3100F1EC0F0D621F4745DF15DF5D08FA114382E789C0D5924F",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen.cs",
+      "Bytes": 165755,
+      "Sha256": "868F1037F0F37227205711CB0528A7ED203C2AECD895C58878212B237B273EC3",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen.Run_get_inner_1.cs",
+      "Bytes": 20323,
+      "Sha256": "3453D335AA743209EBA72C45E9B7431E7D3C2B10B5620219BDA2B167C10E342A",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen_ber_bin_v2.cs",
+      "Bytes": 159603,
+      "Sha256": "AC6EC053797E4D2F69DA4809EFBE20B58569B3E74EFE22BB8246A36F4537FDAB",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen_ber_bin_v2.Run_gen_inlined_dec_funs1_5.cs",
+      "Bytes": 27859,
+      "Sha256": "7864E66B6F9804A00E86926D89D2E479CC305E95B17ADFFD1130894D36166374",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen_check.cs",
+      "Bytes": 45094,
+      "Sha256": "8E6F79B801C9CCBC69F7970D2C0ADED902CE2BF394B9715B33706C153336612F",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen_jer.cs",
+      "Bytes": 51706,
+      "Sha256": "3F9DD641703A2FB33D124E3E52A6045AB640569E2267BDF0DA97E00122B486C8",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_gen_per.cs",
+      "Bytes": 43363,
+      "Sha256": "8C909608F7834788913E1DA813873DA98FB0B961036337CDEC2791CA148A7369",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_imm.cs",
+      "Bytes": 158390,
+      "Sha256": "A89BFAA7B51DE700117BB000926510832D3D64893DF6E94383EB4B17F997D586",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_imm.Run_enc_cg_put_bits_2.cs",
+      "Bytes": 56036,
+      "Sha256": "66A612F4743689169BB607ECFE8179AAB343D0636040E1BF9328317E15AC88F3",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_imm.Run_per_enc_constrained_huge_2.cs",
+      "Bytes": 165707,
+      "Sha256": "9D03F93FF6BE71AD9D943742D34DFA15E3660BC6573E391DC0BD74A34CBCB6D2",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_name.cs",
+      "Bytes": 16413,
+      "Sha256": "EDBC7F7788CD869565E6C8E36FD3EB2D66E533186722D880AB7E32457EA746FF",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_parser2.cs",
+      "Bytes": 161049,
+      "Sha256": "7575B3BCB364205E7D9D3A687AE96B846EB01D69CB4F68378A5670A244DB16F1",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_parser2.Run_parse_ObjectSetAssignment_1.cs",
+      "Bytes": 122423,
+      "Sha256": "F7B12EA1AF3B69EE0E13A63531135329F540F9E0CC83EA9D3228DF313B3C2537",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_partial_decode.cs",
+      "Bytes": 45596,
+      "Sha256": "B439715F84044E203859BDE23F6206A43AE185695BA185AC87382E02845348E3",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_pretty_format.cs",
+      "Bytes": 16472,
+      "Sha256": "704EFD5D2760071DC390DBF60008D04F04B67A5DBE4C0C33748882879FD84D74",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_table.cs",
+      "Bytes": 4481,
+      "Sha256": "845CEB3796B83AA479BE8A4D4EB678C9EC80651EC8B936758A01657D865C359D",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_tok.cs",
+      "Bytes": 45073,
+      "Sha256": "3AADE28D8AFE7489DD572FF44C962ECBA5315C778C504CB7D355603CDF18B423",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_value.cs",
+      "Bytes": 48673,
+      "Sha256": "9DE672B4DA21D0592200CD8A721082B87F2B6DF08EF05AC3D4F19FB7260BD022",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/Asn1Exports.cs",
+      "Bytes": 97544,
+      "Sha256": "4930D1BEE8ED9B7885068DE6BE66B35A3BEE307AB38E3D6B77DCB8426CF869EA",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/generated-inputs/Pass_asn1ct_eval_ext.cs",
+      "Bytes": 4949,
+      "Sha256": "07DFB5B3B3005C2FE798A78B3AEDB1D9F699CF2CE333253DF3BBEAE1052E7DEE",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/generated-inputs/Pass_asn1ct_rtt.cs",
+      "Bytes": 82380,
+      "Sha256": "94A35317D33898589ED891BCE01AB234AA3FB19F28B6CC00887921A144D79BDF",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/generated-inputs/Pass_asn1ct_rtt.Run_code_0.cs",
+      "Bytes": 200984,
+      "Sha256": "0F6EE3249A5234EAE885DF04F862B6E6ED5D15D6BC4B48F81D5D163BD6D79F3E",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_alias.Run_forced_aliasing_is_3.cs",
+      "Bytes": 7874,
+      "Sha256": "CA60DD96F045B89F29D11AC8B9F612B83FCC5496670D3009D2EFC193A8CD29C1",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_opt.Run_cse_suitable_1.cs",
+      "Bytes": 170461,
+      "Sha256": "59BABDD62DD14A051BAACFCE9313001ECE374B7FF266699D7BAAA8028E5DB067",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_opt.Run_opt_tup_size_is_4.cs",
+      "Bytes": 164140,
+      "Sha256": "0C12472041E77341116386AA83754307E97E21AB3DF557C6A45261DBFBBB5AAD",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_opt.Run_restore_nifs_2.cs",
+      "Bytes": 4722,
+      "Sha256": "AAADE0A807555EB37476DFC02F505C24B314CC4D89784B96DE6C088EAF30235D",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_pre_codegen.Run_res_place_gc_instrs_2.cs",
+      "Bytes": 68144,
+      "Sha256": "6AADC760AD2475E05A89C6F902F6AA11806FEBF4C9EACC5701DFB32830BDD6EC",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_validator.Run_branch_3.cs",
+      "Bytes": 65138,
+      "Sha256": "2AF280D24952509959CB56365F0A7A43A07EA0DCDD886860B1C8A2ADDAE383EC",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_validator.Run_validate_bif_7.cs",
+      "Bytes": 172803,
+      "Sha256": "610D04E036F55681F167F2EF85A5930A0F7BC0DE665A532BE796596F8DA89292",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_behaviour_callbacks_3.cs",
+      "Bytes": 163126,
+      "Sha256": "9180573A2D6F65ADC93DFBBDD5187E6C957F6E5EFA6CFB0D6C3D00B0E749066B",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_bin_element_4.cs",
+      "Bytes": 174432,
+      "Sha256": "52567983B15B9BA44424FA537B5740DA20D94BD39FFAB44B2429DEE190B3BE1A",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_ginit_fields_6.cs",
+      "Bytes": 165367,
+      "Sha256": "78CAAF8369650D075E70B41AC798BB0F1BC33D1F852D1AA268F025CE5470DFF5",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_pat_var_5.cs",
+      "Bytes": 100684,
+      "Sha256": "9E58D3BE16D722C16E0B250D4EE7B9E1E15509FE6946EB6323B3E2F48130079F",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_pp.Run_write_singleton_atom_type_2.cs",
+      "Bytes": 11201,
+      "Sha256": "3CC1E010F9A088190B61EC81FCAC0716DA2EB27C1DD2F6A52423AECB932EEE14",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/syntax_tools/Pass_erl_syntax.Run_strict_binary_generator_2.cs",
+      "Bytes": 125397,
+      "Sha256": "FA591C40A57ABB98FF5CD26B878F8AB5B43294B3774C590FE884342AF2B307D1",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Transforms/BeamTransformCodePath.cs",
+      "Bytes": 4756,
+      "Sha256": "CE06DB5686E5248A94DB366729AE806ADE00A4113E3A2B8A42167B941AAB939D",
       "HashMode": "TextLF"
     },
     {
@@ -445,14 +751,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_asm.cs",
-      "Bytes": 107595,
-      "Sha256": "CB0C299B0D59735202623F6BF58ED98DE3A77C8A14782913085D5ADA52850410",
+      "Bytes": 108115,
+      "Sha256": "101E7B65AE737B856CCACF5AA0E5D432FE8572545245E71186CEAB6A53139A8D",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_block.cs",
-      "Bytes": 49109,
-      "Sha256": "E75183C2DFD8C549FAC02C9F4427E023FF6CF00C727E57F85CE30E4A81C250A6",
+      "Bytes": 49426,
+      "Sha256": "E9AC3132D7D2A16ED383130F779E64C2072C71A28DF9A98425178FC0247E5979",
       "HashMode": "TextLF"
     },
     {
@@ -463,8 +769,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_call_types.Run_beam_bounds_type_3.cs",
-      "Bytes": 26383,
-      "Sha256": "0C283A6786B7FBF5C531B440725431AEE0B6001982ECA4EC70D646A0D3EA9F42",
+      "Bytes": 26588,
+      "Sha256": "5ACD6A85D6F0B8229CFAE3182E3E6DA3053138B624418CAFB60C946CBEAF9214",
       "HashMode": "TextLF"
     },
     {
@@ -475,14 +781,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_clean.cs",
-      "Bytes": 24620,
-      "Sha256": "518AFFD388B3AE21FECEA4BDC8F9254F307A32543053191A0090293F5389EC3A",
+      "Bytes": 25111,
+      "Sha256": "14C0C1583E7AF50843A5A053017B4E31F5CF89A65A433050742FE7D02E5F5231",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_core_to_ssa.Run_fix_phis_1_3.cs",
-      "Bytes": 12320,
-      "Sha256": "6EE39D4DE6A3668FB115F9D8CCA10991E9A849690210ECF2516506065EEE377C",
+      "Bytes": 12541,
+      "Sha256": "46C6A1BFAC8ECBA9533759458E31B97918C0D2F89BE1E5401B026BF5F133A04B",
       "HashMode": "TextLF"
     },
     {
@@ -493,8 +799,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_core_to_ssa.Run_umatch_3.cs",
-      "Bytes": 163035,
-      "Sha256": "B91C45E7B8268C067FF1BE73B448DD8D756A799793FA481A217BD02B90876813",
+      "Bytes": 163610,
+      "Sha256": "2DDF3558AE769F5CCA2734D093F55F19F0541DF3C92B23EDEB4B4AD9ECDAB799",
       "HashMode": "TextLF"
     },
     {
@@ -511,8 +817,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_doc.cs",
-      "Bytes": 133364,
-      "Sha256": "AEE90ECA5E57C1EFFC2B2633600EB4BB47D5BEB9C09BD80C740D576853E27408",
+      "Bytes": 133568,
+      "Sha256": "5694FA2073A273CB53D52CC562D9AFDF04F4A74FE3EC601DCA5A97CAB1A6EAF9",
       "HashMode": "TextLF"
     },
     {
@@ -523,32 +829,26 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_jump.cs",
-      "Bytes": 93533,
-      "Sha256": "B195ABEC6B6B41DDEC0AEBBEE305FDD09FA042D1171137F64567F98541C16976",
+      "Bytes": 94101,
+      "Sha256": "D68840ED14E4E01AFC00255820509A1BF1B212A0593A20DF0E2939DF2D9812D9",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa.cs",
-      "Bytes": 118250,
-      "Sha256": "A1B831D370B94B15305D6A228505FB6BB2B0C65A06DDC2DD2119965F7B8CF9FB",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_alias.Run_forced_aliasing_get_aliases_3.cs",
-      "Bytes": 3972,
-      "Sha256": "D6382E1AF30A94921858DEF5114AFCFCA8542DD1A5DE774109A17E37014F6533",
+      "Bytes": 118612,
+      "Sha256": "09BABA9386692C9100EC153E0F751EC53823CC7B6F6A8D63083C6D90CAB0E686",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_alias.cs",
-      "Bytes": 171969,
-      "Sha256": "4859214AF3B968585D9000F3A67451AC3CD90F506CD6F3F92E1FD7D5C20E18C7",
+      "Bytes": 168766,
+      "Sha256": "0F91CC069D8830DAF5E6640A87E7A4163C3EDADAB25C4B3152F9B3C07690B6DB",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_bc_size.cs",
-      "Bytes": 71875,
-      "Sha256": "6012CF224ABA3FFECD1D88B5257CB4B3ED17E65C49631E523EEC2F7628FB8A5B",
+      "Bytes": 72034,
+      "Sha256": "37BD044EA935CC75AB42E6C7ABA18C98ECC6E5D599BD7BC7E99A36EEE8F140BE",
       "HashMode": "TextLF"
     },
     {
@@ -559,86 +859,68 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_bool.cs",
-      "Bytes": 168441,
-      "Sha256": "12D2F9E238BAA814A47152AE53B3F9B42265B2D4882CC8A58053028D641DD165",
+      "Bytes": 168623,
+      "Sha256": "6AD22D96E38612F2E606FA3368DEEDDEE028183740070285DA67900CBCA7E85A",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_bsm.cs",
-      "Bytes": 111253,
-      "Sha256": "D353E6FF3E7FADA5CE25C6F2C666A7090F63B2782164B160E30489199435F8F6",
+      "Bytes": 111467,
+      "Sha256": "A4A7CE04C55B1E93D35B60FAB297F68431AF8BD8B0BB9FFB7181292EE559D2F0",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_codegen.Run_cg_bs_skip_3.cs",
-      "Bytes": 67485,
-      "Sha256": "2B3B8B7909CBCA78475145FDE6334A6454A32D47D97971968572921EBE96E66A",
+      "Bytes": 68489,
+      "Sha256": "22126EB7B83616E629C5CB17055D0FFAEADF70423D87EF8E373A1126B46D7B1D",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_codegen.Run_cg_linear_2.cs",
-      "Bytes": 166823,
-      "Sha256": "F0976447CA5884FCA84C9AD1A261FDC02F17D90264C3B07F34FDF6BB94C3A29C",
+      "Bytes": 167211,
+      "Sha256": "E3AE88424CF02562FB6EFFC1587E7176FD9187743B2E11A45EF83ABA6D682BD4",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_codegen.cs",
-      "Bytes": 165704,
-      "Sha256": "ED547923970C4C037048A53CC763CC8C7F1FA2C67DB183F815778B5D6DE7E52D",
+      "Bytes": 167416,
+      "Sha256": "51737D677327FE47491095AC4E85034720D41552951420327552E35790A82F1D",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_dead.cs",
-      "Bytes": 132090,
-      "Sha256": "131CDF712060CAF67158761226FE59A0C9FC5755A33F4ADA85FAA45F82C6CE7D",
+      "Bytes": 132285,
+      "Sha256": "6FFAE7774C4B6A92E70039B30148F87DD2B6DEED9233A38647EAC375E994E27C",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_destructive_update.cs",
-      "Bytes": 133445,
-      "Sha256": "836EC335EF998897407F6A4A5CAB1E049157136BADB5325F5C4ED49D3638A070",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_opt.Run_combine_put_maps_2.cs",
-      "Bytes": 169252,
-      "Sha256": "4712E8554C3FAC723D8194BAA8596A38E42783277D585095E9E0EE02B49638E8",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_opt.Run_opt_sw_3.cs",
-      "Bytes": 163708,
-      "Sha256": "104D0517CB815DEFECB8787D51EC33D62F1279A6253CE6FF70763422E3F23F60",
+      "Bytes": 133632,
+      "Sha256": "4FF276A2D0DD180F9003D778CB8E80E02A56EFD1FFAD98F999257B0707F388DF",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_opt.cs",
-      "Bytes": 168787,
-      "Sha256": "E8FFE2F7BD8EC5ECA26D9B87175D87FA18F8C8569BB9E44487CD279E6B7C2C47",
+      "Bytes": 167095,
+      "Sha256": "EBA211EF4D5D5D611535010D93A44BD3BB74503A5E510AFE37492D1463F6F92B",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_pre_codegen.Run_place_frames_1_5.cs",
-      "Bytes": 171828,
-      "Sha256": "D6A1B366F7F84197F165DC39E83BA413241DB2F4C70E485BE0B7B4AFD39D5162",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_pre_codegen.Run_res_place_gc_instrs_rev_2.cs",
-      "Bytes": 63387,
-      "Sha256": "3DD0CE9C05313D5939A648F7CAEA57F4E708A99483D20C9ADFC39036B3CF880A",
+      "Bytes": 167816,
+      "Sha256": "0CBFDB4FD76805C410EFE77640588B7F78F9B56ADD97AC817F489B737B2D4D50",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_pre_codegen.cs",
-      "Bytes": 170727,
-      "Sha256": "74FBDDA72D6751C46C46E97DA3AABC2372DCDD2DC3F04178C4315D1478772FB6",
+      "Bytes": 170915,
+      "Sha256": "5BA8C1D4DB5AE3F1B35B6EC732C20A772057E91B73CC77A469EB324513DB6322",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_recv.cs",
-      "Bytes": 105894,
-      "Sha256": "AC8F7DC55C830010BBFD23CEA802A0E09D2E7F44C6F06BF2C7AC037DD431FB55",
+      "Bytes": 106818,
+      "Sha256": "520CDD5656EE1B6E67CDB7B57A1FD76880181F7BE53CB8E117D231413673847A",
       "HashMode": "TextLF"
     },
     {
@@ -649,14 +931,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_ss.cs",
-      "Bytes": 75295,
-      "Sha256": "6AF4A46F61DCE8320799D497164EF16CCE06B8DAF81F12712981FB63D28EE133",
+      "Bytes": 75492,
+      "Sha256": "66409AA5D9CA867C176ECEFC08310920BE2E14A07CEA033FA1791904EBB33A1C",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_throw.cs",
-      "Bytes": 59804,
-      "Sha256": "CF90F93FEDBA82BC02162513DC38D74E39A4839A6A65C5E1DAD87D19D1B010F1",
+      "Bytes": 59987,
+      "Sha256": "DA0473E0790180B1B6DA8888BD7394DE160793E2443AD776930560016703C51F",
       "HashMode": "TextLF"
     },
     {
@@ -667,20 +949,20 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_type.Run_simplify_is_record_5.cs",
-      "Bytes": 161448,
-      "Sha256": "5FF98C969488F30D40078216E665EF461546987F04C3DF0A7448AB51B87310CC",
+      "Bytes": 161645,
+      "Sha256": "3A67D760610D069A0885706CF173FE9C9E7B066AE9ACA03841B0A8630BE869C2",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_ssa_type.cs",
-      "Bytes": 169386,
-      "Sha256": "F2BE80794FA2355F8F7D6F8968012A30314C60C099F2F2BC0B46FB3175574F9A",
+      "Bytes": 169830,
+      "Sha256": "F5DC97B683326D599DC76BA36A1AF22E1B840FFACDA17FAAC0E06F64A3A7DD38",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_trim.cs",
-      "Bytes": 75313,
-      "Sha256": "24E45E871693E51110B1F7FD9E141A9D230423F97BCAE38841A97217598023A6",
+      "Bytes": 76221,
+      "Sha256": "73B381FF6696B2F9B106794DB94629FBBB089D826099EDD69F18486FBB816E5E",
       "HashMode": "TextLF"
     },
     {
@@ -691,8 +973,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_types.cs",
-      "Bytes": 165628,
-      "Sha256": "504F3DF7A143FC2A1B10EAAE278A8BAEDE140A5765C9CA5652C97D1E4D43913E",
+      "Bytes": 165824,
+      "Sha256": "DAD654813D905A0FFBB644B66E7FA0F03FA32201B1D4217C05FDF18705D5CF5B",
       "HashMode": "TextLF"
     },
     {
@@ -702,33 +984,21 @@
       "HashMode": "TextLF"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_validator.Run_fork_state_2.cs",
-      "Bytes": 64054,
-      "Sha256": "80291BC51B1B9FA850C7FFAE74BBE5BD08DB289221B27051903F5ACB250BB3B2",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_validator.Run_validate_bif_1_7.cs",
-      "Bytes": 172158,
-      "Sha256": "4697344C378FCE150BE5E17D67BA00FD5211ABD7516F435B9C240443804B6345",
-      "HashMode": "TextLF"
-    },
-    {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_validator.cs",
-      "Bytes": 176404,
-      "Sha256": "52497FBF81581085425C5BE6C6EEEC2B323109EBFCD611C2CFF9D6F4E3BC1B8C",
+      "Bytes": 175397,
+      "Sha256": "E82742BEA7D6E05440C0D7C59D5E310FF7AED6052469279BFA4F5FE18A0D876D",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_beam_z.cs",
-      "Bytes": 16283,
-      "Sha256": "CE58AB06581136B655AEE1135263C7FF54B920D3919ED7C250787B56732823B6",
+      "Bytes": 16700,
+      "Sha256": "EBE3D7392538EE84D8EE6CEBE339682F754C15DDE2B761D43C7D0EE9849CD2FB",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_cerl.cs",
-      "Bytes": 63016,
-      "Sha256": "6BA4B94D34666C11C8198177B52F7AAD42AB5F121148178F120DC0697DC23C84",
+      "Bytes": 63334,
+      "Sha256": "5082E519DB66F2931F983BC009EABD38669D0CD36554140C6A36B15DAD634880",
       "HashMode": "TextLF"
     },
     {
@@ -739,8 +1009,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_cerl_inline.Run_make_template_3.cs",
-      "Bytes": 51550,
-      "Sha256": "55BC57A1826E98EA9EDE43BF18104DF8AE31DD82F6B1D66473718D2DC88B4D94",
+      "Bytes": 51707,
+      "Sha256": "C6EBE90BA977C7B102FDF8B2CF9373DE525B54A189CD61A0A6DF3F7CFC1F997D",
       "HashMode": "TextLF"
     },
     {
@@ -757,14 +1027,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_compile.Run_legalize_vars_2.cs",
-      "Bytes": 74581,
-      "Sha256": "A6A807A64686282534405BAB07BD7D0E90062B2F317E7D05248CCA0291C106F3",
+      "Bytes": 74730,
+      "Sha256": "48BCA48BE32FC5BF51A0C1DE3FEEB8655A2A3E4A1B016CFE4AF16DA93C1F9ECF",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_compile.cs",
-      "Bytes": 163989,
-      "Sha256": "2650FE2A0A208DA4DEB6B9B11CC462CC421AC9D3D114F6342A0A4FA24E844135",
+      "Bytes": 164354,
+      "Sha256": "024F95B2B3A8698DDC89A65713D4B2F5C9A5E8723B36BC6F17C787ADDEBF1B3E",
       "HashMode": "TextLF"
     },
     {
@@ -781,8 +1051,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_rec_env.cs",
-      "Bytes": 17525,
-      "Sha256": "89087F431AC923A09EDB5782E42B93C9E47608A8B43C370F33F7B585EF6DC24C",
+      "Bytes": 17689,
+      "Sha256": "F7EB1736F3105895C23BFAC2B2B12AD9093BE44159872AF953C76ECAC3B00F65",
       "HashMode": "TextLF"
     },
     {
@@ -799,14 +1069,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_sys_core_fold.Run_eval_case_warn_1.cs",
-      "Bytes": 100292,
-      "Sha256": "73DEE5AA9A8C3DF1455FCBCA8C0E7F650E61CBCB40880DC0900BBD8C38353BC0",
+      "Bytes": 100675,
+      "Sha256": "AFB3F4571885EBB54D9D3FA21EFD61907261620C13AACEB368BAF526AE82CD4B",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_sys_core_fold.cs",
-      "Bytes": 170291,
-      "Sha256": "2AAE26151629BFE0BB343AE3C2FD51440D1E8FD047C8EFA2BEE59998863B6D8D",
+      "Bytes": 171063,
+      "Sha256": "BFB75694D290531B48FA76F169BC05F773C231C33044BAAD40B5015B671AAB70",
       "HashMode": "TextLF"
     },
     {
@@ -817,14 +1087,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_sys_core_inline.cs",
-      "Bytes": 18910,
-      "Sha256": "08389BF04C5DFEBE63E86750CE2EC6D7F4935548FE2F3901EEB323B9B27F7530",
+      "Bytes": 19071,
+      "Sha256": "450E05AB37150D92A32772BFAB157D748B32DEC8BAD81B9C2BC3E3DC8D69669A",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_sys_coverage.cs",
-      "Bytes": 87518,
-      "Sha256": "3C64DBE2DC2E033D8CC1B1856A19525AB70BB9C94D8E83933C9235122134BD7B",
+      "Bytes": 87704,
+      "Sha256": "76E05E3651FDB5FF431969B76176BA57FED60F44885F507096B7CFBDF3F74DDF",
       "HashMode": "TextLF"
     },
     {
@@ -835,14 +1105,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_v3_core.Run_after_block_2.cs",
-      "Bytes": 166661,
-      "Sha256": "9522C783ABCF6D4DB8D04437A7AB0F742EA9369F8EDFC7DE71DC4B59A7D668CE",
+      "Bytes": 167535,
+      "Sha256": "FA9E3F2B6BBA56B20AF06FCCF433F8851279F7CF579164C1A0E5908EEC016F4B",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_v3_core.Run_ren_pat_bin_5.cs",
-      "Bytes": 142374,
-      "Sha256": "927EDB90D16988DCE0682079EB59BA12C8B2EB48383E8262F70F728A42ABF80F",
+      "Bytes": 142867,
+      "Sha256": "59D840B7F6A099675A1FF4DF2CFFDFFA66445D79DF9BFA9AFE9D286BDCBB25A3",
       "HashMode": "TextLF"
     },
     {
@@ -853,8 +1123,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/compiler/Pass_v3_core.cs",
-      "Bytes": 164499,
-      "Sha256": "2A904296E820D4A1423536483BE4D2545BDE946AD37A6E95A1AC03B7226A1222",
+      "Bytes": 164679,
+      "Sha256": "E9652FF8554A945CD3AA3ECB94C051F7D453FAE77C688ABCCCB9462E94AC126B",
       "HashMode": "TextLF"
     },
     {
@@ -865,8 +1135,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/eunit/Pass_eunit_autoexport.cs",
-      "Bytes": 10553,
-      "Sha256": "4ECCADD2D9B1FF5F9F8241B37383F47B0CDC9AB763B914309B89369AB1EB168B",
+      "Bytes": 10719,
+      "Sha256": "8A377DE43881D103626008C83B181EFA8F073E6B5998C6121685B17C2316B216",
       "HashMode": "TextLF"
     },
     {
@@ -949,8 +1219,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/generated-inputs/Pass_erl_parse.cs",
-      "Bytes": 133424,
-      "Sha256": "22B82D6F4CE17C0C8CD2C10000BC142587B93E2188DDE36F63E1D0544CC255BD",
+      "Bytes": 133752,
+      "Sha256": "4597781CE87F2777AF8003B40E199DBE93303C6F64F928BAE9B0E51E4800F369",
       "HashMode": "TextLF"
     },
     {
@@ -991,14 +1261,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_epp.Run_skip_toks_3.cs",
-      "Bytes": 75920,
-      "Sha256": "1A1D5A0C3EC1064927CCC6648A2260E0BEC5FFAAF5A7942A10D318F508F3A9DB",
+      "Bytes": 76297,
+      "Sha256": "B7F024AECBBA7E23ADFA1D1C585CAE5EA8B7F7FAC254788A1C52E3FA8F2369B0",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_epp.cs",
-      "Bytes": 168567,
-      "Sha256": "35D510A8C4CB08B300F54D39B2EFEFFC3802EE13EAAAB528A8A9001C9E0B1159",
+      "Bytes": 168871,
+      "Sha256": "0AF7FB89F84C43E471F398E772DAB42DA9B17CD3673AA96B0BEF194F21EB07FF",
       "HashMode": "TextLF"
     },
     {
@@ -1039,8 +1309,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_features.cs",
-      "Bytes": 35123,
-      "Sha256": "7931C1C49CDB6064EC57EF33BD752361F6BA0110FD59E5BA685EE579B07A589B",
+      "Bytes": 35289,
+      "Sha256": "F6EAB3EFD2507CA2BD067744A27492552D10A3F3D7D69CA4499751317E978342",
       "HashMode": "TextLF"
     },
     {
@@ -1050,45 +1320,15 @@
       "HashMode": "TextLF"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_behaviour_deprecated_3.cs",
-      "Bytes": 164198,
-      "Sha256": "62A75D07D8F66F8F6BFA21E46FBCCFD5E6B3A8EB9D34A44D0756A91649AAFC6B",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_bit_size_check_4.cs",
-      "Bytes": 174248,
-      "Sha256": "C3E57F8C985A14F571A98C4C86F093894D1DC8A8C22A05E144A7C4DEBDCCF59D",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_exist_native_record_field_2.cs",
-      "Bytes": 166536,
-      "Sha256": "211BE491B0CEB6BF0AE4A94E6F3E6D253275B026A3E98A8838A04AB6711AC5F0",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.Run_warn_underscore_match_pat_3.cs",
-      "Bytes": 94882,
-      "Sha256": "1418B468CE9CCD8E93C8C748E1E5C68C630761270397004391C05367D6BA0E9E",
-      "HashMode": "TextLF"
-    },
-    {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_lint.cs",
-      "Bytes": 168245,
-      "Sha256": "B070D18E5DACFF4207629AEE90DBE0A47FBBEA3B7333CF0BA6DB2F7D4D73D57E",
-      "HashMode": "TextLF"
-    },
-    {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_pp.Run_write_string_2.cs",
-      "Bytes": 10959,
-      "Sha256": "572A8DF38B13544D2EF7D9BCE0C0E53F6981D80E37471CECFD97019EBF6AE7D5",
+      "Bytes": 164874,
+      "Sha256": "26D956F52A7EF0A8190FEC1EEADF51BEFD9506EC95E3D76651777676709BF829",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_pp.cs",
-      "Bytes": 167346,
-      "Sha256": "AB7C2690666147D12BEAE7EA6408CD53AE4C4FD839F4D4DE3AB99F80530417B1",
+      "Bytes": 167247,
+      "Sha256": "46D453902CF83F57A2BC88945FC081607D63397C1C38DDDF723A7AE74605452A",
       "HashMode": "TextLF"
     },
     {
@@ -1117,8 +1357,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_filename.cs",
-      "Bytes": 110056,
-      "Sha256": "86CA4234E4FEB9941A34A2280F1DFE2999F7690B8A64577D8099A2332A97F1A4",
+      "Bytes": 110228,
+      "Sha256": "63FD5D641CAFDEEB1A22FD20DB79CDEB9BF451C3E00373F729735CEDF2A9E32F",
       "HashMode": "TextLF"
     },
     {
@@ -1147,14 +1387,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_io_lib_format.cs",
-      "Bytes": 104684,
-      "Sha256": "9EC96620E842D3A91B9D9A16C1399EC3F48E50A58C35D890A896618872F620EC",
+      "Bytes": 106309,
+      "Sha256": "3029567177265BEDAC8A424040078FCA3A86FCCE2158D28721E7FF19DC32BA7C",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_io_lib_pretty.Run_print_length_7.cs",
-      "Bytes": 137634,
-      "Sha256": "ED891641773493AF2A56C78726538C1DEEDBA8BA78A435F4815C548485D085F8",
+      "Bytes": 139837,
+      "Sha256": "C7395CA1E1BAB84A5CD6D72169E03C50D544E68708CBF53EBC3E104A49001031",
       "HashMode": "TextLF"
     },
     {
@@ -1171,14 +1411,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_orddict.cs",
-      "Bytes": 9152,
-      "Sha256": "FA384F0C3BC01BEF02A958519C33009617FF931C6D81967D15B4101E51CE100E",
+      "Bytes": 9693,
+      "Sha256": "BCE6BF4B8A24A2B722286ECABAD54E48200720D12804466DC4E1D9A2AA9D2404",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_ordsets.cs",
-      "Bytes": 12012,
-      "Sha256": "1822461B8C3744863CECF8C4A4E18B693948996D80F70AC6A795BB00192A2AFA",
+      "Bytes": 12896,
+      "Sha256": "A45A40E118DAE44271E402803A2797EC8EF468A00B8011969293A920D64470B8",
       "HashMode": "TextLF"
     },
     {
@@ -1189,8 +1429,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_proplists.cs",
-      "Bytes": 28762,
-      "Sha256": "542DF0F957B51FC78FBF969BCC7B083C9AFB523EBD8695BA864F9D9D6D03CD82",
+      "Bytes": 29570,
+      "Sha256": "340F6A5BFDD17F9EC0EC3E0511B436D9BBEE8C7A625D23B495DEA50F3D53DC9A",
       "HashMode": "TextLF"
     },
     {
@@ -1213,8 +1453,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_string.cs",
-      "Bytes": 159680,
-      "Sha256": "5DDF9746A6585F0895BDB618C3F7CAE3AAF3E21667A50E639CC7BC3D69B71ADE",
+      "Bytes": 161171,
+      "Sha256": "6084987A85C7CE195CF3F5DC3CEF41CA650F13E1E3254DB34E7176F88225F09A",
       "HashMode": "TextLF"
     },
     {
@@ -1224,21 +1464,15 @@
       "HashMode": "TextLF"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/syntax_tools/Pass_erl_syntax.Run_revert_strict_binary_generator_1.cs",
-      "Bytes": 124939,
-      "Sha256": "9724009616256FEA9458B9ED5C2CE2442D18F274CA3CB2282B5F7A538A1E055F",
-      "HashMode": "TextLF"
-    },
-    {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/syntax_tools/Pass_erl_syntax.cs",
-      "Bytes": 151393,
-      "Sha256": "407E2BE4E829D177DC4AAF1A0B03D3DB09F9894FB3201F09CFA340F99DC76067",
+      "Bytes": 151251,
+      "Sha256": "04FC436DC9E75C166BD6B29A1A21E956BD4FFDE537AB54D81ADAE1F2703BE242",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/syntax_tools/Pass_merl.cs",
-      "Bytes": 90933,
-      "Sha256": "E9012C9C0FEDC9570352EEAC6B60E2C6AD9F35F5F3980F7EE8773EF091CF9E75",
+      "Bytes": 91250,
+      "Sha256": "214D15E376E1C43D280C1D16BA8A66415A8F5FB6748B28F3DE5FC011C6FD2B68",
       "HashMode": "TextLF"
     },
     {
@@ -1249,8 +1483,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/PassDiagnostics.cs",
-      "Bytes": 2416,
-      "Sha256": "48706D6AC640E343184EB7FEB98A3A7B8B23F610829FDF6A906033E077E209E6",
+      "Bytes": 2790,
+      "Sha256": "8D0AB696694AD276CFADD2B2AA35CB9DD5ADAE2D2004DCBA89527C0D13C7021C",
       "HashMode": "TextLF"
     },
     {
@@ -1261,8 +1495,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Bits.cs",
-      "Bytes": 4967,
-      "Sha256": "EE2A99AA61F4BA1E24D0AA6F08FA2F9AD1B882B0A770FADD3EFDA766D484F6E2",
+      "Bytes": 5348,
+      "Sha256": "4A3E76709F511FA4988DF31CE0E62B13BA9D2621FE8C8C13A451777F340569EE",
       "HashMode": "TextLF"
     },
     {
@@ -1291,8 +1525,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Processes.cs",
-      "Bytes": 6279,
-      "Sha256": "83534B44F74F15DF497901A191DD804AFAC17D9B06C5F81FED98DF7C7884182E",
+      "Bytes": 6310,
+      "Sha256": "9763DD0692A8E9281E84DCC07B52030AF89ADC7B8E97A40309DFFE94CB028933",
       "HashMode": "TextLF"
     },
     {
@@ -1309,14 +1543,14 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Session.cs",
-      "Bytes": 6661,
-      "Sha256": "43D6935E1FDA32984A8277C1A47AE3963521F9B41546CFCF3FFC6F733B8A1D4C",
+      "Bytes": 7452,
+      "Sha256": "333DAE8794ED672467CCAB7DAC3CA75F10AB5C53450222B9ADFCCD4FD8EE64FD",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.cs",
-      "Bytes": 17009,
-      "Sha256": "D8F5F9382154596A2F48A458C25C97E3BE291E76170283DF3146614712C3CF6B",
+      "Bytes": 17626,
+      "Sha256": "C329B7586731BF81065E0278EFA94BD0C852657A91FCA56908F0D01D2F75CBBC",
       "HashMode": "TextLF"
     },
     {
@@ -1327,8 +1561,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Transforms/CodeGeneration.ParseTransform.cs",
-      "Bytes": 2901,
-      "Sha256": "1EFEE34855046B1D8352D0AEA4CDC05941AF8BC2504CAE41500536D39E80DA79",
+      "Bytes": 3950,
+      "Sha256": "E69B878F09F253DE25A403983E7881ABC66196289FD7546EAA5E5388B574CF3F",
       "HashMode": "TextLF"
     },
     {
@@ -1339,8 +1573,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Bytes": 23872,
-      "Sha256": "D2E2ACEED1C830FAAB9A89D2BD60FA39F74AC7FB68FF34C20C8D4780FA69FA01",
+      "Bytes": 23821,
+      "Sha256": "CF46963C1632FCA796D385EE2C05B60DECF200DE817F5F3D1A5244DA81F04A5B",
       "HashMode": "TextLF"
     },
     {
@@ -20377,8 +20611,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1292542,
-      "Sha256": "051DC309FA0F5AC069C82447B0A3B237F63C125BFE6AA7F8F71BA6A95BE75F04",
+      "Bytes": 1302700,
+      "Sha256": "FBCB58B52B44A37A921422780A9EEC2720E1CA998E601BB0834FF6CAE7BEA783",
       "HashMode": "TextLF"
     },
     {

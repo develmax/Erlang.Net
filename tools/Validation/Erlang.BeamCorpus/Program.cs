@@ -1,13 +1,30 @@
+using Erlang;
 using System.Text.Json;
 using System.Diagnostics;
 using Erlang.Compiler;
 
 if (args is ["--generate-asn1", var schemaPath, var outputDirectory])
 {
-    var schema = new Asn1BerSchema(File.ReadAllText(schemaPath));
-    Asn1BerErlangWriter.Write(schema, outputDirectory);
+    try
+    {
+        string directory = Path.GetDirectoryName(Path.GetFullPath(schemaPath))!;
+        var inputs = Directory.EnumerateFiles(directory, "*.asn*")
+            .ToDictionary(path => Path.GetFileName(path), File.ReadAllText);
+        OtpAsn1Source.Write(
+            Path.GetFileName(schemaPath),
+            inputs,
+            outputDirectory,
+            [Term.A("ber"), Term.A("legacy_erlang_types"), Term.A("noobj"), Term.Tuple(Term.A("outdir"), Term.String("."))]
+        );
 
-    return 0;
+        return 0;
+    }
+    catch (Exception error) when (error is InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException)
+    {
+        Console.Error.WriteLine(error.Message);
+
+        return 2;
+    }
 }
 
 if (args is ["--generate-pass-sources", var manifest, var passOutput, var otpLibrary, var compilerVersion, .. var passIncludes])

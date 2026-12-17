@@ -392,6 +392,11 @@ internal static partial class Pass_epp
     // epp:macro_expansion/2
     internal static object Run_macro_expansion_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_macro_expansion_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_macro_expansion_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ")" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "dot" && ReferenceEquals(cons4.Tail, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -405,9 +410,9 @@ internal static partial class Pass_epp
         }
         if (arg0 is Link cons10)
         {
-            object temp11 = Pass_epp.Run_macro_expansion_2(cons10.Tail, cons10.Head);
+            object temp11 = cons10.Head;
 
-            return new Link(cons10.Head, temp11);
+            return TransferCons(temp11, () => Pass_epp.Step_Run_macro_expansion_2(cons10.Tail, cons10.Head));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -782,9 +787,9 @@ internal static partial class Pass_epp
         }
         if (arg0 is Link cons54)
         {
-            object temp55 = Pass_epp.Run_expand_macros_2(cons54.Tail, arg1);
+            object temp55 = cons54.Head;
 
-            return new Link(cons54.Head, temp55);
+            return TransferCons(temp55, () => Pass_epp.Step_Run_expand_macros_2(cons54.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1350,15 +1355,15 @@ internal static partial class Pass_epp
         {
             object temp3 = Builtin("erlang", "element", new object[] { 2L, cons2.Head });
             _ = temp3;
-            object temp4 = Pass_epp.Run_expand_arg_5(
+            object temp4 = cons2.Head;
+
+            return TransferCons(temp4, () => Pass_epp.Step_Run_expand_arg_5(
                 cons2.Tail,
                 arg1,
                 temp3,
                 arg3,
                 arg4
-            );
-
-            return new Link(cons2.Head, temp4);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1709,6 +1714,11 @@ internal static partial class Pass_epp
     // epp:coalesce_strings/1
     internal static object Run_coalesce_strings_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_coalesce_strings_1(arg0));
+    }
+
+    internal static object Step_Run_coalesce_strings_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "string")
         {
             object temp4 = new Link(tuple3[2], Empty);
@@ -1717,9 +1727,9 @@ internal static partial class Pass_epp
         }
         if (arg0 is Link cons5)
         {
-            object temp6 = Pass_epp.Run_coalesce_strings_1(cons5.Tail);
+            object temp6 = cons5.Head;
 
-            return new Link(cons5.Head, temp6);
+            return TransferCons(temp6, () => Pass_epp.Step_Run_coalesce_strings_1(cons5.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

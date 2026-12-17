@@ -15,18 +15,35 @@ internal static partial class PassPrimitives
     // This control value never crosses the pass boundary as an Erlang term.
     // Ordinary callers enter through CompleteTransfers; tail edges call the
     // next step directly to keep the CLR stack independent of the token count.
-    private sealed class TailTransfer(Func<object> invoke)
+    private sealed class TailTransfer(Func<object> invoke, object? head = null)
     {
+        internal object? Head => head;
+
         internal object Invoke() => invoke();
     }
 
     internal static object Transfer(Func<object> invoke) => new TailTransfer(invoke);
 
+    internal static object TransferCons(object head, Func<object> invoke) => new TailTransfer(invoke, head);
+
     internal static object CompleteTransfers(object result)
     {
+        Stack<object>? pending = null;
         while (result is TailTransfer next)
         {
+            if (next.Head is { } head)
+            {
+                (pending ??= new()).Push(head);
+            }
+
             result = next.Invoke();
+        }
+
+        // Construct the spine only after a successful tail result. A fault
+        // discards all pending constructors, as in the original expression.
+        while (pending is not null && pending.TryPop(out object? item))
+        {
+            result = new Link(item, result);
         }
 
         return result;

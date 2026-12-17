@@ -2858,6 +2858,11 @@ internal static partial class Pass_beam_ssa
     // beam_ssa:update_phi_labels_is/3
     internal static object Run_update_phi_labels_is_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_update_phi_labels_is_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_update_phi_labels_is_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "phi")
         {
             var items4 = new List<object>();
@@ -2878,9 +2883,9 @@ internal static partial class Pass_beam_ssa
             record11[4] = temp9;
             object temp12 = record11;
             _ = temp12;
-            object temp13 = Pass_beam_ssa.Run_update_phi_labels_is_3(cons2.Tail, arg1, arg2);
+            object temp13 = temp12;
 
-            return new Link(temp12, temp13);
+            return TransferCons(temp13, () => Pass_beam_ssa.Step_Run_update_phi_labels_is_3(cons2.Tail, arg1, arg2));
         }
 
         return arg0;
@@ -2898,16 +2903,21 @@ internal static partial class Pass_beam_ssa
     }
 
     // beam_ssa:used_args/1
-    internal static object Run_used_args_1(object next0)
+    internal static object Run_used_args_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_used_args_1(arg0));
+    }
+
+    internal static object Step_Run_used_args_1(object next0)
     {
         while (true)
         {
             object arg0 = next0;
             if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_var")
             {
-                object temp4 = Pass_beam_ssa.Run_used_args_1(cons2.Tail);
+                object temp4 = cons2.Head;
 
-                return new Link(cons2.Head, temp4);
+                return TransferCons(temp4, () => Pass_beam_ssa.Step_Run_used_args_1(cons2.Tail));
             }
             if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "b_remote" && tuple6[1] is object[] { Length: 2 } tuple7 && tuple7[0] is "b_literal" && tuple6[2] is object[] { Length: 2 } tuple8 && tuple8[0] is "b_literal")
             {

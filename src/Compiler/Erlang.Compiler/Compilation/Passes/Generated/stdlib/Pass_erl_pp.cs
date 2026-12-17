@@ -1237,11 +1237,16 @@ internal static partial class Pass_erl_pp
     // erl_pp:pname/1
     internal static object Run_pname_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_pname_1(arg0));
+    }
+
+    internal static object Step_Run_pname_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is "")
         {
-            object temp3 = Pass_erl_pp.Run_pname_1(cons2.Tail);
+            object temp3 = 46L;
 
-            return new Link(46L, temp3);
+            return TransferCons(temp3, () => Pass_erl_pp.Step_Run_pname_1(cons2.Tail));
         }
         if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
         {
@@ -4488,14 +4493,6 @@ internal static partial class Pass_erl_pp
     internal static object Run_write_atom_2(object arg0, object arg1)
     {
         object temp2 = Record(arg1, "pp", 7)[1];
-
-        return Apply(temp2, new object[] { arg0 });
-    }
-
-    // erl_pp:write_singleton_atom_type/2
-    internal static object Run_write_singleton_atom_type_2(object arg0, object arg1)
-    {
-        object temp2 = Record(arg1, "pp", 7)[2];
 
         return Apply(temp2, new object[] { arg0 });
     }

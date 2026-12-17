@@ -173,7 +173,8 @@ internal static partial class PassPrimitives
         var child = new Session
         {
             WorkingDirectory = owner.WorkingDirectory,
-            Files = owner.Files
+            Files = owner.Files,
+            Asn1 = owner.Asn1
         };
         var worker = new Thread(
             () =>

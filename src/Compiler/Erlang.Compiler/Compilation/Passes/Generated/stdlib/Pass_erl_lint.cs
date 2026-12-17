@@ -2504,19 +2504,24 @@ internal static partial class Pass_erl_lint
     // erl_lint:eval_file_attr/2
     internal static object Run_eval_file_attr_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_eval_file_attr_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_eval_file_attr_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "file" && tuple3[3] is object[] { Length: 2 } tuple4)
         {
-            object temp5 = Pass_erl_lint.Run_eval_file_attr_2(cons2.Tail, tuple4[0]);
+            object temp5 = cons2.Head;
 
-            return new Link(cons2.Head, temp5);
+            return TransferCons(temp5, () => Pass_erl_lint.Step_Run_eval_file_attr_2(cons2.Tail, tuple4[0]));
         }
         if (arg0 is Link cons6)
         {
             object temp7 = Pass_erl_lint.Run_set_form_file_2(cons6.Head, arg1);
             _ = temp7;
-            object temp8 = Pass_erl_lint.Run_eval_file_attr_2(cons6.Tail, arg1);
+            object temp8 = temp7;
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp8, () => Pass_erl_lint.Step_Run_eval_file_attr_2(cons6.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3712,98 +3717,6 @@ internal static partial class Pass_erl_lint
             return Pass_erl_lint.Run_maybe_add_warning_3(arg0, arg1, arg2);
         }
         throw NoClause("erl_lint", "add_behaviour_warning", new object[] { arg0, arg1, arg2 });
-    }
-
-    // erl_lint:behaviour_callbacks/3
-    internal static object Run_behaviour_callbacks_3(object arg0, object arg1, object arg2)
-    {
-        object tried2;
-        try
-        {
-            object temp3 = new Link("callbacks", Empty);
-            tried2 = Builtin("erlang", "apply", new object[] { arg1, "behaviour_info", temp3 });
-        }
-        catch (Fault exc4)
-        {
-            object temp5 = exc4.Triple;
-            if (temp5 is object[] { Length: 3 } tuple7)
-            {
-                object temp8 = new object[] { "undefined_behaviour", arg1 };
-                object temp9 = Pass_erl_lint.Run_add_behaviour_warning_3(arg0, temp8, arg2);
-                _ = temp9;
-                object temp10 = Pass_erl_lint.Run_check_module_name_3(arg1, arg0, temp9);
-                _ = temp10;
-                object temp11 = ListOn(Empty, new object[] { });
-                object temp12 = ListOn(Empty, new object[] { });
-
-                return new object[] { temp11, temp12, temp10 };
-            }
-            throw;
-        }
-        if (tried2 is "undefined")
-        {
-            object temp14 = new object[] { "undefined_behaviour_callbacks", arg1 };
-            object temp15 = Pass_erl_lint.Run_add_behaviour_warning_3(arg0, temp14, arg2);
-            _ = temp15;
-            object temp16 = ListOn(Empty, new object[] { });
-            object temp17 = ListOn(Empty, new object[] { });
-
-            return new object[] { temp16, temp17, temp15 };
-        }
-        object temp18 = Pass_erl_lint.Run_is_fa_list_1(tried2);
-        if (temp18 is "true")
-        {
-            object tried20;
-            try
-            {
-                object temp21 = new Link("optional_callbacks", Empty);
-                tried20 = Builtin("erlang", "apply", new object[] { arg1, "behaviour_info", temp21 });
-            }
-            catch (Fault exc22)
-            {
-                object temp23 = exc22.Triple;
-                if (temp23 is object[] { Length: 3 } tuple25)
-                {
-                    object temp26 = ListOn(Empty, new object[] { });
-
-                    return new object[] { tried2, temp26, arg2 };
-                }
-                throw;
-            }
-            if (tried20 is "undefined")
-            {
-                object temp28 = ListOn(Empty, new object[] { });
-
-                return new object[] { tried2, temp28, arg2 };
-            }
-            object temp29 = Pass_erl_lint.Run_is_fa_list_1(tried20);
-            if (temp29 is "true")
-            {
-                return new object[] { tried2, tried20, arg2 };
-            }
-            if (temp29 is "false")
-            {
-                object temp31 = new object[] { "ill_defined_optional_callbacks", arg1 };
-                _ = temp31;
-                object temp32 = Pass_erl_lint.Run_add_behaviour_warning_3(arg0, temp31, arg2);
-                _ = temp32;
-                object temp33 = ListOn(Empty, new object[] { });
-
-                return new object[] { tried2, temp33, temp32 };
-            }
-            throw Failure("case_clause", temp29);
-        }
-        if (temp18 is "false")
-        {
-            object temp34 = new object[] { "ill_defined_behaviour_callbacks", arg1 };
-            object temp35 = Pass_erl_lint.Run_add_behaviour_warning_3(arg0, temp34, arg2);
-            _ = temp35;
-            object temp36 = ListOn(Empty, new object[] { });
-            object temp37 = ListOn(Empty, new object[] { });
-
-            return new object[] { temp36, temp37, temp35 };
-        }
-        throw Failure("case_clause", temp18);
     }
 
 }

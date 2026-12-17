@@ -370,6 +370,11 @@ internal static partial class Pass_beam_call_types
     // beam_call_types:lut_element_types/3
     internal static object Run_lut_element_types_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_lut_element_types_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_lut_element_types_3(object arg0, object arg1, object arg2)
+    {
         if (arg2 is Table map2 && Guard(() =>
         {
             return Binary("\u003E", arg0, arg1);
@@ -379,10 +384,10 @@ internal static partial class Pass_beam_call_types
         }
         object temp3 = Pass_beam_types.Run_get_tuple_element_2(arg0, arg2);
         _ = temp3;
-        object temp4 = Binary("\u002B", arg0, 1L);
-        object temp5 = Pass_beam_call_types.Run_lut_element_types_3(temp4, arg1, arg2);
+        object temp4 = temp3;
+        object temp5 = Binary("\u002B", arg0, 1L);
 
-        return new Link(temp3, temp5);
+        return TransferCons(temp4, () => Pass_beam_call_types.Step_Run_lut_element_types_3(temp5, arg1, arg2));
     }
 
     // beam_call_types:lists_zip_types/1

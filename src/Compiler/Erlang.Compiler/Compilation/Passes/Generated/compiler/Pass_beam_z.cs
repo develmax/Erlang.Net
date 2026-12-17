@@ -83,11 +83,16 @@ internal static partial class Pass_beam_z
     // beam_z:undo_renames/1
     internal static object Run_undo_renames_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_undo_renames_1(arg0));
+    }
+
+    internal static object Step_Run_undo_renames_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "call_ext" && Same(tuple3[1], 2L) && tuple3[2] is "send")
         {
-            object temp4 = Pass_beam_z.Run_undo_renames_1(cons2.Tail);
+            object temp4 = "send";
 
-            return new Link("send", temp4);
+            return TransferCons(temp4, () => Pass_beam_z.Step_Run_undo_renames_1(cons2.Tail));
         }
         if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "apply" && cons5.Tail is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "deallocate" && cons7.Tail is Link cons9 && cons9.Head is "return")
         {
@@ -173,9 +178,9 @@ internal static partial class Pass_beam_z
             );
             object temp83 = Builtin("lists", "dropwhile", new object[] { temp82, cons76.Tail });
             _ = temp83;
-            object temp84 = Pass_beam_z.Run_undo_renames_1(temp83);
+            object temp84 = cons76.Head;
 
-            return new Link(cons76.Head, temp84);
+            return TransferCons(temp84, () => Pass_beam_z.Step_Run_undo_renames_1(temp83));
         }
         if (arg0 is Link cons85 && cons85.Head is object[] { Length: 3 } tuple86 && tuple86[0] is "get_hd" && cons85.Tail is Link cons87 && cons87.Head is object[] { Length: 3 } tuple88 && tuple88[0] is "get_tl" && Same(tuple88[1], tuple86[1]) && Guard(() =>
         {
@@ -298,7 +303,12 @@ internal static partial class Pass_beam_z
     }
 
     // beam_z:remove_redundant_lines_1/2
-    internal static object Run_remove_redundant_lines_1_2(object next0, object next1)
+    internal static object Run_remove_redundant_lines_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_remove_redundant_lines_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_remove_redundant_lines_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -306,15 +316,15 @@ internal static partial class Pass_beam_z
             object arg1 = next1;
             if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "debug_line")
             {
-                object temp4 = Pass_beam_z.Run_remove_redundant_lines_1_2(cons2.Tail, "none");
+                object temp4 = cons2.Head;
 
-                return new Link(cons2.Head, temp4);
+                return TransferCons(temp4, () => Pass_beam_z.Step_Run_remove_redundant_lines_1_2(cons2.Tail, "none"));
             }
             if (arg0 is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "executable_line")
             {
-                object temp7 = Pass_beam_z.Run_remove_redundant_lines_1_2(cons5.Tail, "none");
+                object temp7 = cons5.Head;
 
-                return new Link(cons5.Head, temp7);
+                return TransferCons(temp7, () => Pass_beam_z.Step_Run_remove_redundant_lines_1_2(cons5.Tail, "none"));
             }
             if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "line")
             {
@@ -332,17 +342,17 @@ internal static partial class Pass_beam_z
                     return "true";
                 }))
                 {
-                    object temp11 = Pass_beam_z.Run_remove_redundant_lines_1_2(cons8.Tail, tuple9[1]);
+                    object temp11 = cons8.Head;
 
-                    return new Link(cons8.Head, temp11);
+                    return TransferCons(temp11, () => Pass_beam_z.Step_Run_remove_redundant_lines_1_2(cons8.Tail, tuple9[1]));
                 }
                 throw Failure("if_clause");
             }
             if (arg0 is Link cons12)
             {
-                object temp13 = Pass_beam_z.Run_remove_redundant_lines_1_2(cons12.Tail, arg1);
+                object temp13 = cons12.Head;
 
-                return new Link(cons12.Head, temp13);
+                return TransferCons(temp13, () => Pass_beam_z.Step_Run_remove_redundant_lines_1_2(cons12.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {

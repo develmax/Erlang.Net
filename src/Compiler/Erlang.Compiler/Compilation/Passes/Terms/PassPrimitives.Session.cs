@@ -13,6 +13,7 @@ internal static partial class PassPrimitives
         public readonly PassMailbox Inbox = new();
         public readonly List<(Session Child, Thread Worker)> Children = new();
         public PassSourceFiles? Files;
+        public Asn1Services? Asn1;
         public bool TrapExit;
         public readonly Dictionary<object, object> Persistent = new(Exact.Instance);
         public readonly Dictionary<object, object> Dict = new(Exact.Instance);
@@ -53,6 +54,7 @@ internal static partial class PassPrimitives
         var child = new Session
         {
             Files = parent.Files,
+            Asn1 = parent.Asn1,
             WorkingDirectory = parent.WorkingDirectory
         };
         try
@@ -73,6 +75,17 @@ internal static partial class PassPrimitives
     internal sealed class SessionTable(int keyPosition, bool bag)
     {
         private readonly Dictionary<object, List<object>> rows = new(Exact.Instance);
+
+        internal SessionTable Snapshot()
+        {
+            var copy = new SessionTable(keyPosition, bag);
+            foreach (var pair in rows)
+            {
+                copy.rows.Add(pair.Key, [.. pair.Value]);
+            }
+
+            return copy;
+        }
 
         private void Insert(object argument)
         {
@@ -95,6 +108,16 @@ internal static partial class PassPrimitives
 
         public object Execute(string operation, object[] arguments)
         {
+            if (operation == "tab2list")
+            {
+                return From(rows.Values.SelectMany(group => group));
+            }
+
+            if (operation == "info" && arguments[1] is "size")
+            {
+                return (long)rows.Values.Sum(group => group.Count);
+            }
+
             object key = arguments[1];
             switch (operation)
             {
@@ -113,6 +136,11 @@ internal static partial class PassPrimitives
                 case "lookup_element":
                     if (!rows.TryGetValue(key, out var records))
                     {
+                        if (arguments.Length == 4)
+                        {
+                            return arguments[3];
+                        }
+
                         throw Failure(ErlangErrorReasons.BadArgument);
                     }
 

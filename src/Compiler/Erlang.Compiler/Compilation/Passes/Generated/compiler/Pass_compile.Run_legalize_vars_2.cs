@@ -1580,7 +1580,12 @@ internal static partial class Pass_compile
     }
 
     // compile:pre_defs/1
-    internal static object Run_pre_defs_1(object next0)
+    internal static object Run_pre_defs_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_pre_defs_1(arg0));
+    }
+
+    internal static object Step_Run_pre_defs_1(object next0)
     {
         while (true)
         {
@@ -1594,9 +1599,9 @@ internal static partial class Pass_compile
             }
             if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "d")
             {
-                object temp8 = Pass_compile.Run_pre_defs_1(cons6.Tail);
+                object temp8 = tuple7[1];
 
-                return new Link(tuple7[1], temp8);
+                return TransferCons(temp8, () => Pass_compile.Step_Run_pre_defs_1(cons6.Tail));
             }
             if (arg0 is Link cons9)
             {

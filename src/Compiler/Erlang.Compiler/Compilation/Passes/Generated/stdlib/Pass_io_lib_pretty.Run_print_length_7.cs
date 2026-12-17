@@ -406,6 +406,29 @@ internal static partial class Pass_io_lib_pretty
         object arg7
     )
     {
+        return CompleteTransfers(Step_Run_print_length_map_pairs_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
+    }
+
+    internal static object Step_Run_print_length_map_pairs_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
+    {
         if (arg0 is "none")
         {
             return ListOn(Empty, new object[] { });
@@ -483,20 +506,20 @@ internal static partial class Pass_io_lib_pretty
                 throw Failure("badmatch", temp15);
             }
             _ = temp15;
-            object temp17 = Binary("-", arg1, 1L);
-            object temp18 = Pass_io_lib_pretty.Run_tsub_2(temp13, tuple16[1]);
-            object temp19 = Pass_io_lib_pretty.Run_print_length_map_pairs_8(
+            object temp17 = temp14;
+            object temp18 = Binary("-", arg1, 1L);
+            object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp13, tuple16[1]);
+
+            return TransferCons(temp17, () => Pass_io_lib_pretty.Step_Run_print_length_map_pairs_8(
                 temp10,
-                temp17,
-                arg2,
                 temp18,
+                arg2,
+                temp19,
                 arg4,
                 arg5,
                 arg6,
                 arg7
-            );
-
-            return new Link(temp14, temp19);
+            ));
         }
         throw NoClause("io_lib_pretty", "print_length_map_pairs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
     }
@@ -842,6 +865,29 @@ internal static partial class Pass_io_lib_pretty
         object arg7
     )
     {
+        return CompleteTransfers(Step_Run_print_length_tuple1_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
+    }
+
+    internal static object Step_Run_print_length_tuple1_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
+    {
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "tuple_size", new object[] { arg0 });
@@ -924,20 +970,20 @@ internal static partial class Pass_io_lib_pretty
         _ = temp17;
         object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp14, tuple18[1]);
         _ = temp19;
-        object temp20 = Binary("\u002B", arg1, 1L);
-        object temp21 = Binary("-", arg2, 1L);
-        object temp22 = Pass_io_lib_pretty.Run_print_length_tuple1_8(
+        object temp20 = temp16;
+        object temp21 = Binary("\u002B", arg1, 1L);
+        object temp22 = Binary("-", arg2, 1L);
+
+        return TransferCons(temp20, () => Pass_io_lib_pretty.Step_Run_print_length_tuple1_8(
             arg0,
-            temp20,
             temp21,
+            temp22,
             temp19,
             arg4,
             arg5,
             arg6,
             arg7
-        );
-
-        return new Link(temp16, temp22);
+        ));
     }
 
     // io_lib_pretty:print_length_record/8
@@ -1020,6 +1066,31 @@ internal static partial class Pass_io_lib_pretty
 
     // io_lib_pretty:print_length_fields/9
     internal static object Run_print_length_fields_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
+    {
+        return CompleteTransfers(Step_Run_print_length_fields_9(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8
+        ));
+    }
+
+    internal static object Step_Run_print_length_fields_9(
         object arg0,
         object arg1,
         object arg2,
@@ -1118,21 +1189,24 @@ internal static partial class Pass_io_lib_pretty
             _ = temp18;
             object temp20 = Pass_io_lib_pretty.Run_tsub_2(temp15, tuple19[1]);
             _ = temp20;
-            object temp21 = Binary("-", arg1, 1L);
-            object temp22 = Binary("\u002B", arg4, 1L);
-            object temp23 = Pass_io_lib_pretty.Run_print_length_fields_9(
-                cons10.Tail,
-                temp21,
-                temp20,
-                arg3,
-                temp22,
-                arg5,
-                arg6,
-                arg7,
-                arg8
-            );
+            object temp21 = temp17;
+            object temp22 = Binary("-", arg1, 1L);
+            object temp23 = Binary("\u002B", arg4, 1L);
 
-            return new Link(temp17, temp23);
+            return TransferCons(
+                temp21,
+                () => Pass_io_lib_pretty.Step_Run_print_length_fields_9(
+                    cons10.Tail,
+                    temp22,
+                    temp20,
+                    arg3,
+                    temp23,
+                    arg5,
+                    arg6,
+                    arg7,
+                    arg8
+                )
+            );
         }
         throw NoClause("io_lib_pretty", "print_length_fields", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8 });
     }
@@ -1220,6 +1294,27 @@ internal static partial class Pass_io_lib_pretty
         object arg6
     )
     {
+        return CompleteTransfers(Step_Run_print_length_list1_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
+    }
+
+    internal static object Step_Run_print_length_list1_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -1294,19 +1389,19 @@ internal static partial class Pass_io_lib_pretty
                 throw Failure("badmatch", temp16);
             }
             _ = temp16;
-            object temp18 = Binary("-", arg1, 1L);
-            object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp13, tuple17[1]);
-            object temp20 = Pass_io_lib_pretty.Run_print_length_list1_7(
+            object temp18 = temp15;
+            object temp19 = Binary("-", arg1, 1L);
+            object temp20 = Pass_io_lib_pretty.Run_tsub_2(temp13, tuple17[1]);
+
+            return TransferCons(temp18, () => Pass_io_lib_pretty.Step_Run_print_length_list1_7(
                 cons9.Tail,
-                temp18,
                 temp19,
+                temp20,
                 arg3,
                 arg4,
                 arg5,
                 arg6
-            );
-
-            return new Link(temp15, temp20);
+            ));
         }
         object temp21 = Binary("-", arg1, 1L);
 
@@ -2636,6 +2731,11 @@ internal static partial class Pass_io_lib_pretty
     // io_lib_pretty:expand_list/3
     internal static object Run_expand_list_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_expand_list_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_expand_list_3(object arg0, object arg1, object arg2)
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -2666,10 +2766,10 @@ internal static partial class Pass_io_lib_pretty
                 throw Failure("badmatch", temp8);
             }
             _ = temp8;
-            object temp10 = Pass_io_lib_pretty.Run_tsub_2(temp6, tuple9[1]);
-            object temp11 = Pass_io_lib_pretty.Run_expand_list_3(cons2.Tail, temp10, arg2);
+            object temp10 = temp7;
+            object temp11 = Pass_io_lib_pretty.Run_tsub_2(temp6, tuple9[1]);
 
-            return new Link(temp7, temp11);
+            return TransferCons(temp10, () => Pass_io_lib_pretty.Step_Run_expand_list_3(cons2.Tail, temp11, arg2));
         }
         if (arg0 is object[] { Length: 4 } tuple12)
         {

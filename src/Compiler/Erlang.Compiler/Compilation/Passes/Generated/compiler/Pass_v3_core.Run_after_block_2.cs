@@ -82,6 +82,11 @@ internal static partial class Pass_v3_core
     // v3_core:try_build_stacktrace/2
     internal static object Run_try_build_stacktrace_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_try_build_stacktrace_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_try_build_stacktrace_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "iclause")
         {
             object temp4 = tuple3[2];
@@ -93,9 +98,9 @@ internal static partial class Pass_v3_core
             object temp10 = cons9.Head;
             if (temp10 is object[] { Length: 3 } tuple12 && tuple12[0] is "c_var" && tuple12[2] is "_")
             {
-                object temp13 = Pass_v3_core.Run_try_build_stacktrace_2(cons2.Tail, arg1);
+                object temp13 = cons2.Head;
 
-                return new Link(cons2.Head, temp13);
+                return TransferCons(temp13, () => Pass_v3_core.Step_Run_try_build_stacktrace_2(cons2.Tail, arg1));
             }
             object temp14 = cons5.Head;
             object temp15 = ListOn(Empty, new object[] { cons7.Head, cons8.Head, arg1 });
@@ -127,9 +132,9 @@ internal static partial class Pass_v3_core
             record34[4] = temp32;
             object temp35 = record34;
             _ = temp35;
-            object temp36 = Pass_v3_core.Run_try_build_stacktrace_2(cons2.Tail, arg1);
+            object temp36 = temp35;
 
-            return new Link(temp35, temp36);
+            return TransferCons(temp36, () => Pass_v3_core.Step_Run_try_build_stacktrace_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1023,6 +1028,23 @@ internal static partial class Pass_v3_core
 
     // v3_core:bin_expand_string/5
     internal static object Run_bin_expand_string_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        return CompleteTransfers(Step_Run_bin_expand_string_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_bin_expand_string_5(
         object next0,
         object next1,
         object next2,
@@ -1044,15 +1066,15 @@ internal static partial class Pass_v3_core
             {
                 object temp2 = Pass_v3_core.Run_make_combined_3(arg1, arg2, arg3);
                 _ = temp2;
-                object temp3 = Pass_v3_core.Run_bin_expand_string_5(
+                object temp3 = temp2;
+
+                return TransferCons(temp3, () => Pass_v3_core.Step_Run_bin_expand_string_5(
                     arg0,
                     arg1,
                     0L,
                     0L,
                     arg4
-                );
-
-                return new Link(temp2, temp3);
+                ));
             }
             if (arg0 is Link cons4)
             {
@@ -2643,6 +2665,21 @@ internal static partial class Pass_v3_core
 
     // v3_core:make_refill/4
     internal static object Run_make_refill_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        return CompleteTransfers(Step_Run_make_refill_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_make_refill_4(
         object next0,
         object next1,
         object next2,
@@ -2685,15 +2722,15 @@ internal static partial class Pass_v3_core
                     temp15
                 );
                 _ = temp16;
-                object temp17 = Binary("\u002B", arg1, 1L);
-                object temp18 = Pass_v3_core.Run_make_refill_4(
+                object temp17 = temp16;
+                object temp18 = Binary("\u002B", arg1, 1L);
+
+                return TransferCons(temp17, () => Pass_v3_core.Step_Run_make_refill_4(
                     cons5.Tail,
-                    temp17,
+                    temp18,
                     cons6.Tail,
                     arg3
-                );
-
-                return new Link(temp16, temp18);
+                ));
             }
             if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
             {

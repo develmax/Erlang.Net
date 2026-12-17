@@ -195,7 +195,12 @@ internal static partial class Pass_proplists
     }
 
     // proplists:get_all_values/2
-    internal static object Run_get_all_values_2(object next0, object next1)
+    internal static object Run_get_all_values_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_get_all_values_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_get_all_values_2(object next0, object next1)
     {
         while (true)
         {
@@ -213,9 +218,9 @@ internal static partial class Pass_proplists
                     }) : "false");
                 }))
                 {
-                    object temp5 = Pass_proplists.Run_get_all_values_2(arg0, cons2.Tail);
+                    object temp5 = "true";
 
-                    return new Link("true", temp5);
+                    return TransferCons(temp5, () => Pass_proplists.Step_Run_get_all_values_2(arg0, cons2.Tail));
                 }
                 if (Guard(() =>
                 {
@@ -233,9 +238,9 @@ internal static partial class Pass_proplists
                     object temp9 = cons2.Head;
                     if (temp9 is object[] { Length: 2 } tuple11)
                     {
-                        object temp12 = Pass_proplists.Run_get_all_values_2(arg0, cons2.Tail);
+                        object temp12 = tuple11[1];
 
-                        return new Link(tuple11[1], temp12);
+                        return TransferCons(temp12, () => Pass_proplists.Step_Run_get_all_values_2(arg0, cons2.Tail));
                     }
                     next0 = arg0;
                     next1 = cons2.Tail;
@@ -322,7 +327,12 @@ internal static partial class Pass_proplists
     }
 
     // proplists:delete/2
-    internal static object Run_delete_2(object next0, object next1)
+    internal static object Run_delete_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_delete_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_delete_2(object next0, object next1)
     {
         while (true)
         {
@@ -366,9 +376,9 @@ internal static partial class Pass_proplists
                     return "true";
                 }))
                 {
-                    object temp8 = Pass_proplists.Run_delete_2(arg0, cons2.Tail);
+                    object temp8 = cons2.Head;
 
-                    return new Link(cons2.Head, temp8);
+                    return TransferCons(temp8, () => Pass_proplists.Step_Run_delete_2(arg0, cons2.Tail));
                 }
                 throw Failure("if_clause");
             }
@@ -628,6 +638,21 @@ internal static partial class Pass_proplists
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_expand_2_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_expand_2_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg3 is Link cons2)
         {
             if (Guard(() =>
@@ -676,14 +701,14 @@ internal static partial class Pass_proplists
                 return "true";
             }))
             {
-                object temp9 = Pass_proplists.Run_expand_2_4(
+                object temp9 = cons2.Head;
+
+                return TransferCons(temp9, () => Pass_proplists.Step_Run_expand_2_4(
                     arg0,
                     arg1,
                     arg2,
                     cons2.Tail
-                );
-
-                return new Link(cons2.Head, temp9);
+                ));
             }
             throw Failure("if_clause");
         }
@@ -780,6 +805,11 @@ internal static partial class Pass_proplists
     // proplists:flatten/1
     internal static object Run_flatten_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_flatten_1(arg0));
+    }
+
+    internal static object Step_Run_flatten_1(object arg0)
+    {
         if (arg0 is Link cons2 && Guard(() =>
         {
             return Builtin("erlang", "is_list", new object[] { cons2.Head });
@@ -791,9 +821,9 @@ internal static partial class Pass_proplists
         }
         if (arg0 is Link cons4)
         {
-            object temp5 = Pass_proplists.Run_flatten_1(cons4.Tail);
+            object temp5 = cons4.Head;
 
-            return new Link(cons4.Head, temp5);
+            return TransferCons(temp5, () => Pass_proplists.Step_Run_flatten_1(cons4.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

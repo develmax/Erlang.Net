@@ -2157,14 +2157,19 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:update_arg_types/3
     internal static object Run_update_arg_types_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_update_arg_types_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_update_arg_types_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && arg1 is Link cons3)
         {
             object temp4 = cons3.Head;
             object temp5 = ExpectMap(temp4).Set(arg2, cons2.Head, false);
             _ = temp5;
-            object temp6 = Pass_beam_ssa_type.Run_update_arg_types_3(cons2.Tail, cons3.Tail, arg2);
+            object temp6 = temp5;
 
-            return new Link(temp5, temp6);
+            return TransferCons(temp6, () => Pass_beam_ssa_type.Step_Run_update_arg_types_3(cons2.Tail, cons3.Tail, arg2));
         }
         if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
         {
@@ -2426,22 +2431,27 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:ranges_get_arg_types/3
     internal static object Run_ranges_get_arg_types_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_ranges_get_arg_types_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_ranges_get_arg_types_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_var")
         {
             object temp4 = arg2;
             if (temp4 is Table map6 && map6.Find(arg1, out var entry7))
             {
-                object temp8 = Binary("\u002B", arg1, 1L);
-                object temp9 = Pass_beam_ssa_type.Run_ranges_get_arg_types_3(cons2.Tail, temp8, arg2);
+                object temp8 = entry7;
+                object temp9 = Binary("\u002B", arg1, 1L);
 
-                return new Link(entry7, temp9);
+                return TransferCons(temp8, () => Pass_beam_ssa_type.Step_Run_ranges_get_arg_types_3(cons2.Tail, temp9, arg2));
             }
             if (temp4 is Table map10)
             {
-                object temp11 = Binary("\u002B", arg1, 1L);
-                object temp12 = Pass_beam_ssa_type.Run_ranges_get_arg_types_3(cons2.Tail, temp11, arg2);
+                object temp11 = "any";
+                object temp12 = Binary("\u002B", arg1, 1L);
 
-                return new Link("any", temp12);
+                return TransferCons(temp11, () => Pass_beam_ssa_type.Step_Run_ranges_get_arg_types_3(cons2.Tail, temp12, arg2));
             }
             throw Failure("case_clause", temp4);
         }
@@ -2449,10 +2459,10 @@ internal static partial class Pass_beam_ssa_type
         {
             object temp15 = Pass_beam_types.Run_make_type_from_value_1(tuple14[1]);
             _ = temp15;
-            object temp16 = Binary("\u002B", arg1, 1L);
-            object temp17 = Pass_beam_ssa_type.Run_ranges_get_arg_types_3(cons13.Tail, temp16, arg2);
+            object temp16 = temp15;
+            object temp17 = Binary("\u002B", arg1, 1L);
 
-            return new Link(temp15, temp17);
+            return TransferCons(temp16, () => Pass_beam_ssa_type.Step_Run_ranges_get_arg_types_3(cons13.Tail, temp17, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {

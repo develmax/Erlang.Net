@@ -2560,6 +2560,11 @@ internal static partial class Pass_beam_types
     // beam_types:limit_depth_record_set/2
     internal static object Run_limit_depth_record_set_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_limit_depth_record_set_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_limit_depth_record_set_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "t_record")
         {
             if (Guard(() =>
@@ -2569,9 +2574,9 @@ internal static partial class Pass_beam_types
             {
                 object temp5 = Pass_beam_types.Run_limit_depth_record_2(cons2.Head, arg1);
                 _ = temp5;
-                object temp6 = Pass_beam_types.Run_limit_depth_record_set_2(cons2.Tail, arg1);
+                object temp6 = temp5;
 
-                return new Link(temp5, temp6);
+                return TransferCons(temp6, () => Pass_beam_types.Step_Run_limit_depth_record_set_2(cons2.Tail, arg1));
             }
             if (Guard(() =>
             {

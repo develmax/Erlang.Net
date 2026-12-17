@@ -599,6 +599,11 @@ internal static partial class Pass_sys_coverage
     // sys_coverage:munge_fun_clauses/2
     internal static object Run_munge_fun_clauses_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_munge_fun_clauses_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_munge_fun_clauses_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && arg1 is object[] { Length: 10 } tuple3 && tuple3[0] is "vars")
         {
             object temp4 = cons2.Head;
@@ -631,9 +636,9 @@ internal static partial class Pass_sys_coverage
             _ = temp16;
             object temp17 = new object[] { "clause", tuple5[1], tuple5[2], tuple10[0], tuple12[0] };
             _ = temp17;
-            object temp18 = Pass_sys_coverage.Run_munge_fun_clauses_2(cons2.Tail, temp16);
+            object temp18 = temp17;
 
-            return new Link(temp17, temp18);
+            return TransferCons(temp18, () => Pass_sys_coverage.Step_Run_munge_fun_clauses_2(cons2.Tail, temp16));
         }
         if (ReferenceEquals(arg0, Empty))
         {

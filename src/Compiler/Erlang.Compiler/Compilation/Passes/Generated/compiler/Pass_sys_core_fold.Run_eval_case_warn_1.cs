@@ -364,7 +364,12 @@ internal static partial class Pass_sys_core_fold
     }
 
     // sys_core_fold:case_opt_nomatch/3
-    internal static object Run_case_opt_nomatch_3(object next0, object next1, object next2)
+    internal static object Run_case_opt_nomatch_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_case_opt_nomatch_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_case_opt_nomatch_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -397,9 +402,9 @@ internal static partial class Pass_sys_core_fold
                     next2 = arg2;
                     continue;
                 }
-                object temp10 = Pass_sys_core_fold.Run_case_opt_nomatch_3(arg0, cons2.Tail, arg2);
+                object temp10 = cons2.Head;
 
-                return new Link(cons2.Head, temp10);
+                return TransferCons(temp10, () => Pass_sys_core_fold.Step_Run_case_opt_nomatch_3(arg0, cons2.Tail, arg2));
             }
             if (ReferenceEquals(arg1, Empty))
             {
@@ -1879,6 +1884,11 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:delay_build_cs/2
     internal static object Run_delay_build_cs_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_delay_build_cs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_delay_build_cs_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "c_clause")
         {
             object temp4 = Pass_sys_core_fold.Run_delay_build_expr_2(tuple3[4], arg1);
@@ -1888,9 +1898,9 @@ internal static partial class Pass_sys_core_fold
             record6[4] = temp4;
             object temp7 = record6;
             _ = temp7;
-            object temp8 = Pass_sys_core_fold.Run_delay_build_cs_2(cons2.Tail, arg1);
+            object temp8 = temp7;
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp8, () => Pass_sys_core_fold.Step_Run_delay_build_cs_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

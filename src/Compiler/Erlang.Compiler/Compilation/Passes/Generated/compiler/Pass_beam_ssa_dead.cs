@@ -2761,7 +2761,12 @@ internal static partial class Pass_beam_ssa_dead
     }
 
     // beam_ssa_dead:opt_switch_1/3
-    internal static object Run_opt_switch_1_3(object next0, object next1, object next2)
+    internal static object Run_opt_switch_1_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_opt_switch_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_opt_switch_1_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -2783,9 +2788,9 @@ internal static partial class Pass_beam_ssa_dead
                 }
                 if (temp4 is Table map8)
                 {
-                    object temp9 = Pass_beam_ssa_dead.Run_opt_switch_1_3(cons2.Tail, arg1, arg2);
+                    object temp9 = cons2.Head;
 
-                    return new Link(cons2.Head, temp9);
+                    return TransferCons(temp9, () => Pass_beam_ssa_dead.Step_Run_opt_switch_1_3(cons2.Tail, arg1, arg2));
                 }
                 throw Failure("case_clause", temp4);
             }

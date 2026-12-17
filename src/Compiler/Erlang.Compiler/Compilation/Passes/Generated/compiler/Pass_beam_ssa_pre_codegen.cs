@@ -1545,11 +1545,16 @@ internal static partial class Pass_beam_ssa_pre_codegen
     // beam_ssa_pre_codegen:bs_insert_deferred/2
     internal static object Run_bs_insert_deferred_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_bs_insert_deferred_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_bs_insert_deferred_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "bs_extract")
         {
-            object temp4 = Pass_beam_ssa_pre_codegen.Run_bs_insert_deferred_2(cons2.Tail, arg1);
+            object temp4 = cons2.Head;
 
-            return new Link(cons2.Head, temp4);
+            return TransferCons(temp4, () => Pass_beam_ssa_pre_codegen.Step_Run_bs_insert_deferred_2(cons2.Tail, arg1));
         }
 
         return Binary("\u002B\u002B", arg1, arg0);
