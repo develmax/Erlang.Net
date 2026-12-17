@@ -24336,6 +24336,38 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMapArguments = "Preserve displaced captures and place each list head directly in its call argument.";
+
+    private static void VerifyMapArguments()
+    {
+        const string source = """
+            -module(map_arguments).
+            -export([middle/4,last/3,twice/3]).
+            middle(Seq,A,B,C) -> [row(A,X,C,B) || X <- Seq].
+            last(Seq,A,B) -> [row(A,B,X) || X <- Seq].
+            twice(Seq,A,B) -> [row(X,A,A,B) || X <- Seq].
+            row(A,B,C,D) -> {A,B,C,D}.
+            row(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "map_arguments.erl"));
+        if (!Body("-middle/4-lc$^0/1-0-").Any(item => Opcode(item) == GetList && Value(Items(item, "Operands").ElementAt(1)) == 1)
+            || Body("-middle/4-lc$^0/1-0-").Count(item => Opcode(item) == Swap) != 1
+            || !Body("-last/3-lc$^0/1-0-").Any(item => Opcode(item) == GetList && Value(Items(item, "Operands").ElementAt(1)) == 2))
+        {
+            throw new InvalidOperationException(WrongMapArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMapArguments);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32281,6 +32313,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyMapArguments();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

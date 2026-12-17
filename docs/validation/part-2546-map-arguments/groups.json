@@ -1,0 +1,3234 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 96,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_components_call/6-fun-1-'/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_get_extension/1-fun-0-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_open_type/3-fun-1-'/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-fun-1-'/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "add_textual_order/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "do_gen_dec_fragmented_1/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "emit_gen_dec_group_item/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "emit_getchoice/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_fetch_field/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_flatten_components/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_objset_imm/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "filter_ext_add_groups/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_choice_line/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_constructed_imm/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_decode_choice/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_decode_sof_components/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_enc_components_call/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_choice_imm/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_constructed_imm/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "index_object_set_2/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "optionals/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "record_name/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "split_complist/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "get_function_type/4"
+      ],
+      [
+        "edlin_type_suggestion",
+        "lookup_type/4"
+      ],
+      [
+        "edoc_data",
+        "'-function_filter/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "edoc_data",
+        "'-module_args/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "author/1"
+      ],
+      [
+        "edoc_data",
+        "get_args/5"
+      ],
+      [
+        "edoc_data",
+        "get_callback_functions/2"
+      ],
+      [
+        "edoc_data",
+        "get_deprecated/1"
+      ],
+      [
+        "edoc_data",
+        "get_doc/1"
+      ],
+      [
+        "edoc_data",
+        "get_expr_ref/1"
+      ],
+      [
+        "edoc_data",
+        "get_pcdata_tag/2"
+      ],
+      [
+        "edoc_data",
+        "get_throws/3"
+      ],
+      [
+        "edoc_data",
+        "get_title/2"
+      ],
+      [
+        "edoc_data",
+        "hidden_filter/2"
+      ],
+      [
+        "edoc_data",
+        "href/2"
+      ],
+      [
+        "edoc_data",
+        "merge_returns/2"
+      ],
+      [
+        "edoc_data",
+        "overview_1/4"
+      ],
+      [
+        "edoc_data",
+        "see/3"
+      ],
+      [
+        "edoc_data",
+        "signature/5"
+      ],
+      [
+        "mnesia_dumper",
+        "disc_insert/8"
+      ],
+      [
+        "mnesia_dumper",
+        "do_perform_dump/5"
+      ],
+      [
+        "mnesia_dumper",
+        "insert/8"
+      ],
+      [
+        "mnesia_dumper",
+        "needs_dump_ets/1"
+      ],
+      [
+        "mnesia_dumper",
+        "open_disc_copies/2"
+      ],
+      [
+        "mnesia_dumper",
+        "prepare_open/2"
+      ],
+      [
+        "mnesia_dumper",
+        "raw_named_dump_table/2"
+      ],
+      [
+        "mnesia_dumper",
+        "regulator_loop/0"
+      ],
+      [
+        "mnesia_dumper",
+        "scan_decisions/3"
+      ],
+      [
+        "mnesia_dumper",
+        "start_regulator/0"
+      ],
+      [
+        "mnesia_dumper",
+        "val/1"
+      ],
+      [
+        "msacc",
+        "available/0"
+      ],
+      [
+        "msacc",
+        "keyfind/3"
+      ],
+      [
+        "msacc",
+        "keyreplace/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-fun-0-'/7"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-1-'/9"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-2-'/7"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-4-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-5-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-6-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-7-'/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_2/3"
+      ],
+      [
+        "observer_perf_wx",
+        "destroy_gc/1"
+      ],
+      [
+        "observer_perf_wx",
+        "interval_dialog/2"
+      ],
+      [
+        "observer_perf_wx",
+        "lmax/3"
+      ],
+      [
+        "observer_perf_wx",
+        "make_win/4"
+      ],
+      [
+        "observer_perf_wx",
+        "precalc/4"
+      ],
+      [
+        "observer_perf_wx",
+        "slider/5"
+      ],
+      [
+        "observer_perf_wx",
+        "to_string/1"
+      ],
+      [
+        "reltool_target",
+        "do_gen_rel/3"
+      ],
+      [
+        "reltool_target",
+        "do_gen_script/5"
+      ],
+      [
+        "reltool_target",
+        "do_gen_spec/1"
+      ],
+      [
+        "reltool_target",
+        "do_install/2"
+      ],
+      [
+        "reltool_target",
+        "do_spec_rel_files/2"
+      ],
+      [
+        "reltool_target",
+        "eval_spec/3"
+      ],
+      [
+        "reltool_target",
+        "gen_rel/2"
+      ],
+      [
+        "reltool_target",
+        "gen_rel_files/2"
+      ],
+      [
+        "reltool_target",
+        "gen_script/4"
+      ],
+      [
+        "reltool_target",
+        "gen_spec/1"
+      ],
+      [
+        "reltool_target",
+        "gen_target/2"
+      ],
+      [
+        "reltool_target",
+        "spec_app/2"
+      ],
+      [
+        "reltool_target",
+        "spec_app_file/3"
+      ],
+      [
+        "reltool_target",
+        "spec_bin_files/5"
+      ],
+      [
+        "reltool_target",
+        "spec_start_file/1"
+      ],
+      [
+        "reltool_target",
+        "strip_sys_files/4"
+      ],
+      [
+        "tprof",
+        "'-ad_hoc_run/5-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "'-disable_patterns/4-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-3-'/3"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-4-'/3"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "'-inspect_processes/2-fun-1-'/2"
+      ],
+      [
+        "tprof",
+        "start_timer/3"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 84,
+    "modules": 8,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-dec_external/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-dec_external/2-zlc$^1/2-1-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-def_values/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-def_values/2-lc$^2/1-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-enc_map_match/2-fun-2-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-enc_objset_imm/6-lc$^1/1-0-'/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_do_pack/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_do_pack/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-inlined-1-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-inlined-2-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_objsets_fun/2-lc$^0/1-1-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_arity1/3-lc$^0/1-1-'/4"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_atoms1/3-lc$^0/1-1-'/4"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_function_type/4-lc$^1/1-0-'/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_types1/5-lc$^1/1-2-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-lookup_type/4-lc$^0/1-1-'/2"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-lookup_type/4-lc$^2/1-0-'/2"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^0/1-1-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^1/1-2-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^10/1-10-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^11/1-9-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^12/1-14-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^13/1-13-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^14/1-8-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^15/1-12-'/6"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^16/1-0-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^2/1-3-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^3/1-4-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^4/1-5-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^5/1-6-'/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^7/1-7-'/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^8/1-11-'/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-type_traverser/5-lc$^9/1-15-'/5"
+      ],
+      [
+        "edoc_data",
+        "'-callbacks/4-lc$^1/1-0-'/2"
+      ],
+      [
+        "edoc_data",
+        "'-callbacks/4-lc$^2/1-1-'/3"
+      ],
+      [
+        "edoc_data",
+        "'-callbacks/4-lc$^3/1-2-'/3"
+      ],
+      [
+        "edoc_data",
+        "'-functions/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "edoc_data",
+        "'-get_callback_functions/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "'-hidden_filter/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "mnesia_dumper",
+        "'-insert_op/5-inlined-1-'/1"
+      ],
+      [
+        "mnesia_dumper",
+        "'-insert_op/5-lc$^0/1-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-stats/0-inlined-1-'/1"
+      ],
+      [
+        "msacc",
+        "'-stats/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/2-lc$^3/1-3-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-lc$^1/1-1-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-lc$^2/1-0-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-restart_fetcher/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-create_mandatory_path/3-fun-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^3/1-3-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^4/1-4-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^6/1-5-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^7/1-6-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^2/1-4-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^3/1-3-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^4/1-2-'/4"
+      ],
+      [
+        "reltool_target",
+        "'-do_spec_rel_files/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_spec_rel_files/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-sort_apps/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-sort_apps/4-lc$^1/1-1-'/4"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-lc$^1/1-1-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-lc$^2/1-2-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-lc$^3/1-3-'/1"
+      ],
+      [
+        "tprof",
+        "'-children/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-collect/3-fun-1-'/5"
+      ],
+      [
+        "tprof",
+        "'-collect/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "tprof",
+        "'-disable_pattern/6-lc$^1/1-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-lc$^1/1-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-lc$^2/1-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-foreach/4-lc$^0/1-0-'/5"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-lc$^0/1-2-'/1"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-lc$^3/1-3-'/3"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-zlc$^1/2-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-format_impl/2-inlined-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-lc$^0/1-2-'/1"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-lc$^3/1-3-'/3"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-zlc$^1/2-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-lc$^2/1-2-'/2"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-lc$^3/1-3-'/2"
+      ],
+      [
+        "tprof",
+        "'-inspect_processes/2-lc$^0/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 30,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-create_optionality_table/1-lc$^1/1-0-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-textual_order/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_choice2/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_enc_choices/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_enc_components_call1/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "opt_imm_1/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "zip_components_1/2"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_arity1/3-lc$^1/1-0-'/2"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_atoms1/3-lc$^1/1-0-'/2"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_types1/5-lc$^2/1-1-'/2"
+      ],
+      [
+        "edoc_data",
+        "'-authors/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "'-get_args/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "'-references/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "'-sees/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "'-signature/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "'-todos/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_data",
+        "merge_args/7"
+      ],
+      [
+        "mnesia_dumper",
+        "close_files/4"
+      ],
+      [
+        "msacc",
+        "'-map/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_3/5-lc$^0/1-0-'/5"
+      ],
+      [
+        "observer_perf_wx",
+        "'-collect_data/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "strip/3"
+      ],
+      [
+        "reltool_target",
+        "'-do_merge_apps/5-lc$^0/1-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-load_app_mods/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_app_file/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "do_merge_apps/5"
+      ],
+      [
+        "reltool_target",
+        "find_all/6"
+      ],
+      [
+        "reltool_target",
+        "is_already_merged/3"
+      ],
+      [
+        "reltool_target",
+        "sort_apps/4"
+      ],
+      [
+        "reltool_target",
+        "sort_used_and_incl_apps/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 19,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-dec_map_extaddgroup_no_val/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-enc_map_match/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_encode_eag_map/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "extgrouppos/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "wrap_eags/4"
+      ],
+      [
+        "edoc_data",
+        "'-sees/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "edoc_data",
+        "fix_argnames/3"
+      ],
+      [
+        "edoc_data",
+        "get_equiv/2"
+      ],
+      [
+        "mnesia_dumper",
+        "'-chunk_from_log/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "msacc",
+        "from_file/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-handle_event/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "calc_delta/2"
+      ],
+      [
+        "observer_perf_wx",
+        "uppercase/1"
+      ],
+      [
+        "reltool_target",
+        "'-make_set/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-merge_apps/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "escape_backslash/1"
+      ],
+      [
+        "reltool_target",
+        "find_pos/2"
+      ],
+      [
+        "reltool_target",
+        "make_set/1"
+      ],
+      [
+        "tprof",
+        "'-combine_trace/1-lc$^1/1-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 13,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-enc_map_match/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "do_gen_decode_sof/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_complist/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_function_type/4-lc$^0/1-2-'/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_function_type/4-lc$^2/1-1-'/3"
+      ],
+      [
+        "edoc_data",
+        "'-behaviours/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "mnesia_dumper",
+        "commit_ext/1"
+      ],
+      [
+        "mnesia_dumper",
+        "disc_delete_indecies/3"
+      ],
+      [
+        "observer_perf_wx",
+        "precalc/1"
+      ],
+      [
+        "reltool_target",
+        "gen_app/1"
+      ],
+      [
+        "reltool_target",
+        "strip_rel_info/2"
+      ],
+      [
+        "tprof",
+        "'-combine_trace/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "tprof",
+        "'-inspect_total/5-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 9,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "create_optionality_table/1"
+      ],
+      [
+        "edoc_data",
+        "callbacks/4"
+      ],
+      [
+        "edoc_data",
+        "overview/4"
+      ],
+      [
+        "mnesia_dumper",
+        "adjust_log_writes/1"
+      ],
+      [
+        "msacc",
+        "stats/0"
+      ],
+      [
+        "observer_perf_wx",
+        "setup_graph_drawing/1"
+      ],
+      [
+        "reltool_target",
+        "create_mandatory_path/3"
+      ],
+      [
+        "reltool_target",
+        "strip_name_ebin/3"
+      ],
+      [
+        "tprof",
+        "collect_trace/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 16,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_objset_2/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_obj/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "extensible_dec/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "extensible_enc/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_choice1/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_line_dec_inf/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_line_open_type/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "get_atoms1/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "get_types1/5"
+      ],
+      [
+        "mnesia_dumper",
+        "'-insert_op/5-fun-2-'/2"
+      ],
+      [
+        "mnesia_dumper",
+        "insert_op/5"
+      ],
+      [
+        "msacc",
+        "'-add_counters/2-fun-0-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_info/2"
+      ],
+      [
+        "tprof",
+        "'-collect_trace/5-fun-0-'/5"
+      ],
+      [
+        "tprof",
+        "handle_call/3"
+      ],
+      [
+        "tprof",
+        "return_profile/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 12,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_match_extadd_fun/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "extadd_group_fun/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_extension_value/0"
+      ],
+      [
+        "edlin_type_suggestion",
+        "code_get_doc_cache/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "type_traverser_cache/5"
+      ],
+      [
+        "edlin_type_suggestion",
+        "type_tree/4"
+      ],
+      [
+        "mnesia_dumper",
+        "open_dcl/1"
+      ],
+      [
+        "msacc",
+        "get_thread_perc/3"
+      ],
+      [
+        "reltool_target",
+        "subst_src_scripts/5"
+      ],
+      [
+        "tprof",
+        "'-disable_pattern/6-fun-5-'/4"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-6-'/4"
+      ],
+      [
+        "tprof",
+        "disable_patterns/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "external_imm/2"
+      ],
+      [
+        "mnesia_dumper",
+        "dets_cleared/1"
+      ],
+      [
+        "mnesia_dumper",
+        "dets_incr_counter/2"
+      ],
+      [
+        "mnesia_dumper",
+        "dets_insert/5"
+      ],
+      [
+        "mnesia_dumper",
+        "dets_updated/2"
+      ],
+      [
+        "mnesia_dumper",
+        "insert_rec/4"
+      ],
+      [
+        "msacc",
+        "'-print_stats_header/2-fun-0-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_call/3"
+      ],
+      [
+        "reltool_target",
+        "'-strip_sys_files/4-fun-0-'/2"
+      ],
+      [
+        "tprof",
+        "collect/3"
+      ],
+      [
+        "tprof",
+        "format_impl/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 19,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-comp_call_pre_post/9-fun-0-'/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-extadd_group_fun/4-fun-0-'/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-extadd_group_fun/4-fun-1-'/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_open_type/3-fun-0-'/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-fun-2-'/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_open_type/5-fun-0-'/10"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_pack/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_decode_sof/4"
+      ],
+      [
+        "mnesia_dumper",
+        "do_dump_to_logfile/3"
+      ],
+      [
+        "mnesia_dumper",
+        "get_log_writes/0"
+      ],
+      [
+        "mnesia_dumper",
+        "insert_recs/5"
+      ],
+      [
+        "mnesia_dumper",
+        "opt_dump_log/1"
+      ],
+      [
+        "mnesia_dumper",
+        "update/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-3-'/4"
+      ],
+      [
+        "reltool_target",
+        "check_apps/2"
+      ],
+      [
+        "reltool_target",
+        "load_app_mods/4"
+      ],
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-0-'/3"
+      ],
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-1-'/5"
+      ],
+      [
+        "tprof",
+        "foreach/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_imm/5-fun-0-'/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-fun-0-'/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_objsets_fun/2-fun-1-'/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "extgroup_pos_and_length/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_components_call/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_enc_choice/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "zip_components/2"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-lookup_type/4-fun-1-'/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "get_arity1/3"
+      ],
+      [
+        "mnesia_dumper",
+        "'-insert_ext_ops/4-fun-0-'/4"
+      ],
+      [
+        "mnesia_dumper",
+        "load_from_logfile/3"
+      ],
+      [
+        "msacc",
+        "'-get_thread_perc/3-F/2-0-'/4"
+      ],
+      [
+        "tprof",
+        "combine_trace/1"
+      ],
+      [
+        "tprof",
+        "inspect_processes/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_comp_call/8"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_extaddGroup_no_val/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_eag_map/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "mark_optional/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "optionals/2"
+      ],
+      [
+        "edoc_data",
+        "function_filter/3"
+      ],
+      [
+        "edoc_data",
+        "module/4"
+      ],
+      [
+        "mnesia_dumper",
+        "do_insert_rec/5"
+      ],
+      [
+        "observer_perf_wx",
+        "restart_fetcher/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_escripts/3-fun-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-spec_lib_files/1-fun-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "spec_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_map_extaddgroup_no_val_1/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "dec_objset_optional/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "ext_length/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_choice/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_component_no_val/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_enc_line_imm/7"
+      ],
+      [
+        "edoc_data",
+        "merge_args/9"
+      ],
+      [
+        "mnesia_dumper",
+        "try_create_disc_only_copy/4"
+      ],
+      [
+        "observer_perf_wx",
+        "getTextExtent/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setFont/3"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_comp_calls/9"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "textual_order/1"
+      ],
+      [
+        "msacc",
+        "merge_threads/2"
+      ],
+      [
+        "observer_perf_wx",
+        "strokeLines/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_app/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_app_file/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "reltool_target",
+        "abs_to_rel_path/3"
+      ],
+      [
+        "reltool_target",
+        "subst_var/4"
+      ],
+      [
+        "tprof",
+        "'-collect_ad_hoc/3-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-enc_map_match/2-fun-2-'/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-inlined-1-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-inlined-2-'/2"
+      ],
+      [
+        "mnesia_dumper",
+        "'-insert_op/5-inlined-0-'/1"
+      ],
+      [
+        "msacc",
+        "'-stats/0-inlined-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-create_mandatory_path/3-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "'-collect/3-fun-0-'/5"
+      ],
+      [
+        "tprof",
+        "'-format_impl/2-inlined-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_external/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_extaddgroup/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "translate_missing_value/2"
+      ],
+      [
+        "mnesia_dumper",
+        "dump_to_logfile/2"
+      ],
+      [
+        "msacc",
+        "stats/2"
+      ],
+      [
+        "observer_perf_wx",
+        "bytes/2"
+      ],
+      [
+        "tprof",
+        "format_each/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_enc_line_imm_1/6"
+      ],
+      [
+        "edoc_data",
+        "get_deprecated/4"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_sync_event/3"
+      ],
+      [
+        "reltool_target",
+        "find_pos/3"
+      ],
+      [
+        "reltool_target",
+        "merge_apps/2"
+      ],
+      [
+        "reltool_target",
+        "spec_create_dir/4"
+      ],
+      [
+        "tprof",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 21,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_constructed_imm/3-fun-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "do_gen_decode_fragmented/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "do_gen_decode_sof_plain/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_var_type_call/6"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_do_pack/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_line_imm/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_open_type/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_sof_imm/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-slider/5-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_3/5"
+      ],
+      [
+        "observer_perf_wx",
+        "drawRoundedRectangle/6"
+      ],
+      [
+        "observer_perf_wx",
+        "drawText/4"
+      ],
+      [
+        "observer_perf_wx",
+        "draw_borders/4"
+      ],
+      [
+        "observer_perf_wx",
+        "draw_win/4"
+      ],
+      [
+        "observer_perf_wx",
+        "step/3"
+      ],
+      [
+        "observer_perf_wx",
+        "strokeLine/5"
+      ],
+      [
+        "observer_perf_wx",
+        "terminate/2"
+      ],
+      [
+        "reltool_target",
+        "cr_path/3"
+      ],
+      [
+        "tprof",
+        "'-format_impl/2-fun-1-'/4"
+      ],
+      [
+        "tprof",
+        "inspect/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "any_non_value_1/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "dec_objset_default/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "get_input_vars_1/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "is_mandatory_predef_tab_c/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "simplified_type/3"
+      ],
+      [
+        "mnesia_dumper",
+        "regulate/1"
+      ],
+      [
+        "tprof",
+        "disable_pattern/6"
+      ],
+      [
+        "tprof",
+        "enable_pattern/6"
+      ],
+      [
+        "tprof",
+        "spawn_profiled/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-enc_extensions/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_dumper",
+        "'-temp_set_master_nodes/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-handle_info/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^3/1-3-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_dir/1-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "'-stats/0-F/2-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setBrush/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setPen/2"
+      ],
+      [
+        "reltool_target",
+        "spec_mod/2"
+      ],
+      [
+        "reltool_target",
+        "spec_rel_files/1"
+      ],
+      [
+        "tprof",
+        "start_result/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_line_other/4"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_decode_constructed/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "print_type/4"
+      ],
+      [
+        "observer_perf_wx",
+        "refresh_panel/4"
+      ],
+      [
+        "tprof",
+        "inspect_total/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "get_types/4"
+      ],
+      [
+        "mnesia_dumper",
+        "insert_ops/6"
+      ],
+      [
+        "reltool_target",
+        "match/2"
+      ],
+      [
+        "tprof",
+        "toggle_trace/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "index_object_set_1/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "to_textual_order/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "value_match_map/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "value_match_rec/2"
+      ],
+      [
+        "mnesia_dumper",
+        "disc_delete_table/2"
+      ],
+      [
+        "mnesia_dumper",
+        "storage_semantics/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_spec_escript/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "variable_dir/4"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-comp_call_pre_post/9-fun-2-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "choice_constraint/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_optionals/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "get_input_var/2"
+      ],
+      [
+        "observer_perf_wx",
+        "make_splines/7"
+      ],
+      [
+        "observer_perf_wx",
+        "spline_tan/4"
+      ],
+      [
+        "reltool_target",
+        "strip_prefix/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "attribute_comment/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "def_values/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_table/3"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_line_special/5"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_event/2"
+      ],
+      [
+        "reltool_target",
+        "merge_app/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "do_close/5"
+      ],
+      [
+        "observer_perf_wx",
+        "collect_data/3"
+      ],
+      [
+        "observer_perf_wx",
+        "info/3"
+      ],
+      [
+        "tprof",
+        "disable_session_trace/3"
+      ],
+      [
+        "tprof",
+        "enable_session_trace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "delete_cstruct/4"
+      ],
+      [
+        "mnesia_dumper",
+        "insert_cstruct/5"
+      ],
+      [
+        "msacc",
+        "print/3"
+      ],
+      [
+        "tprof",
+        "select_pids/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_dec_map_optional/1"
+      ],
+      [
+        "edoc_data",
+        "'-params/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^1/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_data",
+        "'-function/6-lc$^0/1-0-'/5"
+      ],
+      [
+        "reltool_target",
+        "subst_file/4"
+      ],
+      [
+        "tprof",
+        "'-start_timer/3-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "'-merge_threads/2-fun-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-print_thread_info/2-fun-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-stats/0-fun-1-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/2-fun-1-'/2"
+      ],
+      [
+        "msacc",
+        "'-statssort/1-fun-0-'/2"
+      ],
+      [
+        "msacc",
+        "get_thread_perc/2"
+      ],
+      [
+        "msacc",
+        "print_thread_info/2"
+      ],
+      [
+        "tprof",
+        "ad_hoc_run/5"
+      ],
+      [
+        "tprof",
+        "do_profile/2"
+      ],
+      [
+        "tprof",
+        "init/1"
+      ],
+      [
+        "tprof",
+        "start/1"
+      ],
+      [
+        "tprof",
+        "start_link/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "getSize/1"
+      ],
+      [
+        "observer_perf_wx",
+        "translate/6"
+      ],
+      [
+        "observer_perf_wx",
+        "window_geom/5"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-fun-2-'/2"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-fun-2-'/2"
+      ],
+      [
+        "tprof",
+        "collect_ad_hoc/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-create_optionality_table/1-fun-0-'/1"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "comp_call_pre_post/9"
+      ],
+      [
+        "tprof",
+        "inspect_sort/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_ne_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-dec_map_extaddgroup_no_val/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_atoms1/3-lc$^3/1-3-'/1"
+      ],
+      [
+        "edlin_type_suggestion",
+        "'-get_types/4-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_choice1/4-fun-3-'/3"
+      ],
+      [
+        "reltool_target",
+        "check_sys/2"
+      ],
+      [
+        "reltool_target",
+        "lookup_spec/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "enc_extensions/5"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "enc_map_match/2"
+      ],
+      [
+        "mnesia_dumper",
+        "perform_update/4"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-collect_data/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-strokeLines/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "tprof",
+        "'-inspect_processes/2-fun-2-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "calc_max1/1"
+      ],
+      [
+        "observer_perf_wx",
+        "get_dirty_cpu/1"
+      ],
+      [
+        "tprof",
+        "divide/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_objset_optional_1/2"
+      ],
+      [
+        "tprof",
+        "make_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "enc_func/2"
+      ],
+      [
+        "reltool_target",
+        "spec_opt_copy_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "flat_complist/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_eag_record/1"
+      ],
+      [
+        "edoc_data",
+        "callback/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "'-get_arity1/3-lc$^3/1-3-'/1"
+      ],
+      [
+        "reltool_target",
+        "match/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq",
+    "generated": "test,is_eq",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "'-get_constraint/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "msacc",
+        "percentage/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_data",
+        "function/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_1/6"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_data",
+        "functions/3"
+      ],
+      [
+        "tprof",
+        "'-disable_pattern/6-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "change_disc_to_ram/6"
+      ],
+      [
+        "reltool_target",
+        "emit/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "external_copies/1"
+      ],
+      [
+        "reltool_target",
+        "spec_lib_files/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "print_int/3"
+      ],
+      [
+        "observer_perf_wx",
+        "make_lines/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "init_data/2"
+      ],
+      [
+        "tprof",
+        "trace_flags/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "reltool_target",
+        "cleanup_spec/2"
+      ],
+      [
+        "reltool_target",
+        "do_eval_spec/4"
+      ],
+      [
+        "reltool_target",
+        "do_filter_spec/4"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_other/4-fun-1-'/2"
+      ],
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_other/4-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "get_arity/3"
+      ],
+      [
+        "edlin_type_suggestion",
+        "get_atoms/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_data",
+        "is_hidden/1"
+      ],
+      [
+        "edoc_data",
+        "is_private/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "chunk_from_log/4"
+      ],
+      [
+        "mnesia_dumper",
+        "log_terms/5"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-precalc/1-lc$^0/1-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-precalc/4-lc$^2/1-1-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "do_check_sys/2"
+      ],
+      [
+        "reltool_target",
+        "safe_lookup_spec/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-2-'/5"
+      ],
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-3-'/7"
+      ]
+    ]
+  },
+  {
+    "reference": "update_record",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-add_textual_order1/2-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-create_optionality_table/1-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-enc_map_match/2-lc$^3/1-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "'-gen_dec_line_special/5-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_objset/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "dec_objset_1/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "emit_extaddgroupTerms/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "emit_gen_dec_imm/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "enc_dig_out_value/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "enc_optionals_1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "extgrouppos/4"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_constructed_per",
+        "gen_encode_constructed/3"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "'-get_atoms/3-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "get_constraint/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "strip_anno/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_type_suggestion",
+        "type_traverser/5"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_data",
+        "'-callbacks/4-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_data",
+        "'-types/3-lc$^0/1-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_data",
+        "description/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "open_files/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_dumper",
+        "perform_dump/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "msacc",
+        "print_stats_header/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "print_stats_overview/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-draw_win/4-fun-0-'/14"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "add_lines/6"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "make_gc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "make_lines/6"
+      ]
+    ]
+  },
+  {
+    "reference": "fmove",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "spline/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "splines/7"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "'-do_gen_config/2-fun-5-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-fun-4-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "do_gen_config/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "reltool_target",
+        "install/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "reltool_target",
+        "sort_appl_list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "spec_escripts/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "'-children/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "'-disable_pattern/6-fun-4-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "'-foreach/4-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "children/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "format_labelled/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "toggle_process_trace/4"
+      ]
+    ]
+  }
+]

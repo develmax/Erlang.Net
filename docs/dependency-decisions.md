@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2545 reuses the C# local definition ordering and list helper builder following Apache-2.0 OTP v3_core:expr/2, lc_tq/5 and beam_core_to_ssa:try_cg/7. No new dependency. [Validation](validation/part-2545-try-siblings/README.md).
+Part 2546 reuses the C# ordered register moves and recursive mapper following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen:order_moves/1 and collect_chain/3. No new dependency. [Validation](validation/part-2546-map-arguments/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2545. Six more match including both argparse:parse/3 helpers, the captured map key helper in observer_perf_wx and three functions in observer_app_wx. No whole file gains or losses. [Validation](validation/part-2545-try-siblings/README.md).
+Part 2546. Five helpers in edlin_type_suggestion now agree. Two observer_perf_wx helpers still differ in capture ordering. No whole file gains or losses. [Validation](validation/part-2546-map-arguments/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

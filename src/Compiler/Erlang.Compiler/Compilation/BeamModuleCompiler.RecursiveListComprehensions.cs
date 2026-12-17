@@ -661,21 +661,21 @@ internal sealed partial class BeamModuleCompiler
             && mapper is
             {
                 SelfName: null, Clauses: [
-                {
-                    Guard: null, Patterns: [Pattern.Variable source],
-                    Body: Expr.Call
                     {
-                        DynamicRemote: false, Arguments: [Expr.ListComprehension
+                        Guard: null, Patterns: [Pattern.Variable source],
+                        Body: Expr.Call
                         {
-                            Items: [Expr.Tuple output],
-                            Qualifiers: [ComprehensionQualifier.Generator
+                            DynamicRemote: false, Arguments: [Expr.ListComprehension
                             {
-                                Strict: false,
-                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
-                            }]
-                        } nested]
-                    }
-                }]
+                                Items: [Expr.Tuple output],
+                                Qualifiers: [ComprehensionQualifier.Generator
+                                {
+                                    Strict: false,
+                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                                }]
+                            } nested]
+                        }
+                    }]
             }
             && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
             && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
@@ -2924,13 +2924,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle
@@ -5089,6 +5089,63 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 Call(null, call.Function, width);
+            }
+            // The generator element dies in this call. Place it directly in
+            // its argument register and reload a displaced capture from its
+            // saved slot. Schedule the other copies together to preserve cycles.
+            else if (captures.Length > 1 && mapped is Expr.Call direct && direct.Arguments.Count == width
+                && direct.Arguments.All(argument => argument is Expr.Variable)
+                && TryResolveOrdinaryCallTarget(direct, out var module))
+            {
+                var arguments = direct.Arguments.Cast<Expr.Variable>().Select(variable => variable.Name).ToArray();
+                var slots = captures.Select((capture, index) => (capture.Name, Register: index + 1))
+                    .ToDictionary(pair => pair.Name, pair => pair.Register, StringComparer.Ordinal);
+                int headRegister = Array.IndexOf(arguments, input.Name);
+                if (headRegister < 0 || arguments.Distinct(StringComparer.Ordinal).Count() != width
+                    || arguments.Any(name => name != input.Name && !slots.ContainsKey(name)))
+                {
+                    return false;
+                }
+
+                var copies = new List<(int Destination, int Source)>();
+                var saved = new List<(int Destination, int Source)>();
+                for (int destination = 0; destination < width; destination++)
+                {
+                    if (destination == headRegister)
+                    {
+                        continue;
+                    }
+
+                    int register = slots[arguments[destination]];
+                    if (register == headRegister)
+                    {
+                        saved.Add((destination, width - register));
+                    }
+                    else if (register != destination)
+                    {
+                        copies.Add((destination, register));
+                    }
+                }
+
+                empty = Label();
+                owner.EmitNonemptyList(0, empty);
+                EmitFrameAllocation(width, width);
+                SaveMappedCaptures(width);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    headRegister,
+                    YRegisterTag,
+                    0
+                );
+                owner.EmitOrderedTailMoves(copies, [], saved);
+                target = CallLocation(direct, location);
+                if (target != location)
+                {
+                    owner.EmitLine(target);
+                }
+
+                Call(module, direct.Function, width);
             }
             // A sole callback capture already has a direct closure mapper.
             else if (captures.Length > 1
