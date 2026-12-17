@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2581. Seven module identities were checked on Windows ERTS. The fixture covers exact equality, inequality, an integer limit, unguarded input and a branch with a non-atom fallback. [Validation](validation/part-2581-captured-types/README.md).
+Part 2582 preserved 41 matches and 17 differences against Windows OTP in a 58-file sample. Three additional source probes agreed in behavior on the tested inputs and differed from erlc in whole-file bytes. [Validation](validation/part-2582-compiler-layout/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

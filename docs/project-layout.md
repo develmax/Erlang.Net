@@ -1,5 +1,7 @@
 # Source project layout
 
+See the [compiler directory guide](../src/Compiler/Erlang.Compiler/Compilation/README.md) for source processing, analysis, direct BEAM emission, optimization and assembly.
+
 Part486 categorizes `src` and, following the user's additional request, `tools`. Test projects retain their existing locations. Assembly identities, package identities, namespaces, backend selection and embedded resource names remain unchanged. This layout does not promote API compatibility.
 
 ```text

@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2581 matched 468/1838 normalized functions, 0/7 candidate files and 41/41 controls. The last full inventory was 854/1366 at Part 2507. Part 2538 gained snmpa_conf and this control remains equal. The cumulative 855 is provisional. [Validation](validation/part-2581-captured-types/README.md).
+Part 2582 reorganized 2,229 compiler files without changing C# contents. All 58 sampled BEAM outputs retained their bytes. The cumulative 855/1,366 estimate still spans multiple checkpoints. [Validation](validation/part-2582-compiler-layout/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2581 reuses the C# closure table, callback copy tracer, typed comparison emitter and decoder following Apache-2.0 OTP beam_ssa_type:opt_make_fun and update_arg_types plus beam_a:rename_instr. No new dependency. [Validation](validation/part-2581-captured-types/README.md).
+Part 2582 retained the SDK compile glob, compiler dependencies, pinned OTP 29.1.1 reference and Apache-2.0 notices. No library or external implementation was added. [Validation](validation/part-2582-compiler-layout/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

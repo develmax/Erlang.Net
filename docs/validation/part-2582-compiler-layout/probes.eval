@@ -1,0 +1,11 @@
+Results = [begin
+  {module,M}=code:ensure_loaded(M),
+  L=[M:calc(X) || X <- [{go,13},{go,17},{go,29},{go,30},{go,1.5},{go,no},zz]],
+  [{a,2}]=M:keep(a,[{b,1},{a,2}]),
+  {'EXIT',{function_clause,_}} = (catch M:keep(1,[])),
+  L
+end || M <- [alder_6713,rowan_9041,hazel_4186]],
+[First,First,Last]=Results,
+[{no,13},{yes,54},{yes,66},{yes,67},{no,1.5},{no,no},other]=First,
+[{no,13},{no,17},{no,29},{yes,103},{no,1.5},{no,no},other]=Last,
+io:format("~w~n",[Results]),halt().
