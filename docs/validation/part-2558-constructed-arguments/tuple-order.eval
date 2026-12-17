@@ -1,0 +1,19 @@
+{ok,Files}=file:read_file(Generated),
+{ok,Out}=file:open(element(2,Mode),[write,exclusive]),
+lists:foreach(fun(Rel)->
+ case catch Read(filename:join(Reference,Rel)) of
+ {ok,M,Fn}->
+ maps:foreach(fun({N,A},{_,Ins})->
+ (fun Scan([I|T],Acc)->
+ case [I|T] of
+ [{put_tuple2,{x,1},_},{move,A1,{x,D1}},{move,A2,{x,D2}}|Tail] when D1+D2=:=2, D1=/=D2 ->
+ case lists:dropwhile(fun({line,_})->true;(_)->false end,Tail) of
+ [{Op,3,_,_}|_] when Op=:=call_last;Op=:=call_ext_last ->
+ F=fun({x,_})->x;({y,_})->y;(_)->literal end,
+ io:format(Out,"~w\t~w/~w\t~w\t~w\t~w\t~w~n",[M,N,A,D1,F(A1),F(A2),Op]);
+ _->ok end;
+ _->ok end,Scan(T,[I|Acc]);
+ Scan([],_) -> ok end)(Ins,[])
+ end,Fn);
+ _->ok end end,string:tokens(binary_to_list(Files),"\r\n")),
+file:close(Out),halt().

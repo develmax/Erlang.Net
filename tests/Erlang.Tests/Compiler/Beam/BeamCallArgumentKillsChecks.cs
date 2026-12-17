@@ -24823,6 +24823,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongConstructedArguments = "Schedule remaining argument copies after constructing an argument.";
+
+    private static void VerifyConstructedArguments()
+    {
+        const string source = """
+            -module(constructed_args).
+            -export([stack/2,constant/1,alias/2,reverse/2]).
+            stack(A,B) -> case check(B) of true -> send(A,{key,B},tag); false -> error end.
+            constant(B) -> case check(B) of true -> send(first,{key,B},tag); false -> error end.
+            alias(A,B) -> case check(B) of true -> send(A,{key,B},A); false -> error end.
+            reverse(A,B) -> case check(B) of true -> send(first,{key,B},A); false -> error end.
+            check(B) -> is_integer(B).
+            send(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "constructed_args.erl"));
+
+        bool Ordered(string name)
+        {
+            var path = Body(name);
+            int tuple = Array.FindIndex(path, op => Opcode(op) == PutTuple);
+
+            return tuple >= 0 && tuple + 2 < path.Length
+                && Opcode(path[tuple + 1]) == Move && Opcode(path[tuple + 2]) == Move
+                && Value(Items(path[tuple + 1], "Operands").Last()) == 2
+                && Value(Items(path[tuple + 2], "Operands").Last()) == 0;
+        }
+
+        if (!Ordered("stack") || !Ordered("constant") || !Ordered("reverse") || !Ordered("alias"))
+        {
+            throw new InvalidOperationException(WrongConstructedArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongConstructedArguments);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32781,6 +32824,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyUnsharedExit();
         VerifyDeadFailureSlot();
         VerifyTupleOriginProof();
+        VerifyConstructedArguments();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

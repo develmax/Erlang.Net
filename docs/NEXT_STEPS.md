@@ -1,6 +1,6 @@
 # Next steps
 
-Schedule tuple projections after the last test needing the intact input and recompute the list split live prefix. [Validation](validation/part-2557-tuple-result-checks/README.md).
+Check which closure return proofs permit register exchanges across make_fun3. [Validation](validation/part-2558-constructed-arguments/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

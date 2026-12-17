@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=constructed_args,{module,M}=code:load_abs(filename:rootname(File)),
+{a,{key,1},tag}=M:stack(a,1),error=M:stack(a,bad),
+{first,{key,3},tag}=M:constant(3),{a,{key,4},a}=M:alias(a,4),{first,{key,5},a}=M:reverse(a,5),
+io:format("ok~n"),halt().

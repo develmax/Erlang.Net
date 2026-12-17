@@ -1,0 +1,3163 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 105,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "'-collect_mfas/1-fun-1-'/2"
+      ],
+      [
+        "eprof",
+        "collect_bpd/0"
+      ],
+      [
+        "eprof",
+        "filter_mfa/2"
+      ],
+      [
+        "ftp_internal",
+        "file_read/1"
+      ],
+      [
+        "ftp_internal",
+        "setup_ctrl_connection/4"
+      ],
+      [
+        "ftp_internal",
+        "start_options/1"
+      ],
+      [
+        "ftp_internal",
+        "start_service/1"
+      ],
+      [
+        "ftp_internal",
+        "verbose/3"
+      ],
+      [
+        "global",
+        "'-handle_call/3-fun-1-'/2"
+      ],
+      [
+        "global",
+        "can_set_lock/1"
+      ],
+      [
+        "global",
+        "check_dupname/2"
+      ],
+      [
+        "global",
+        "check_sync_nodes/1"
+      ],
+      [
+        "global",
+        "del_name/2"
+      ],
+      [
+        "global",
+        "delete_global_name2/2"
+      ],
+      [
+        "global",
+        "delete_global_name2/4"
+      ],
+      [
+        "global",
+        "delete_global_name_keep_pid/2"
+      ],
+      [
+        "global",
+        "delete_node_resource_info/1"
+      ],
+      [
+        "global",
+        "delete_node_resources/2"
+      ],
+      [
+        "global",
+        "do_ops/5"
+      ],
+      [
+        "global",
+        "extra_info/2"
+      ],
+      [
+        "global",
+        "get_lost_connection_info/1"
+      ],
+      [
+        "global",
+        "handle_del_lock/3"
+      ],
+      [
+        "global",
+        "ins_name/6"
+      ],
+      [
+        "global",
+        "ins_name_ext/7"
+      ],
+      [
+        "global",
+        "insert_lock/4"
+      ],
+      [
+        "global",
+        "is_node_local/1"
+      ],
+      [
+        "global",
+        "lock_is_set/5"
+      ],
+      [
+        "global",
+        "lock_still_set/3"
+      ],
+      [
+        "global",
+        "loop_the_locker/1"
+      ],
+      [
+        "global",
+        "loop_the_registrar/0"
+      ],
+      [
+        "global",
+        "pid_locks/1"
+      ],
+      [
+        "global",
+        "random_notify_name/3"
+      ],
+      [
+        "global",
+        "re_register_name/3"
+      ],
+      [
+        "global",
+        "register_name/3"
+      ],
+      [
+        "global",
+        "resolve_it/4"
+      ],
+      [
+        "global",
+        "resolver/2"
+      ],
+      [
+        "global",
+        "restart_connect/3"
+      ],
+      [
+        "global",
+        "save_node_resource_info/2"
+      ],
+      [
+        "global",
+        "select_node/1"
+      ],
+      [
+        "global",
+        "send/2"
+      ],
+      [
+        "global",
+        "sync_others/1"
+      ],
+      [
+        "global",
+        "unregister_name/1"
+      ],
+      [
+        "global",
+        "update_locker_known/1"
+      ],
+      [
+        "global",
+        "update_locker_known/2"
+      ],
+      [
+        "global",
+        "wait_cancel_lock/6"
+      ],
+      [
+        "global",
+        "where/1"
+      ],
+      [
+        "io_lib",
+        "bformat/2"
+      ],
+      [
+        "io_lib",
+        "bformat/3"
+      ],
+      [
+        "io_lib",
+        "build_text/1"
+      ],
+      [
+        "io_lib",
+        "build_text/2"
+      ],
+      [
+        "io_lib",
+        "collect_chars_eager/4"
+      ],
+      [
+        "io_lib",
+        "format/2"
+      ],
+      [
+        "io_lib",
+        "format/3"
+      ],
+      [
+        "io_lib",
+        "limit_map/2"
+      ],
+      [
+        "io_lib",
+        "limit_term/2"
+      ],
+      [
+        "io_lib",
+        "quote_atom/2"
+      ],
+      [
+        "io_lib",
+        "scan_format/2"
+      ],
+      [
+        "io_lib",
+        "write/2"
+      ],
+      [
+        "io_lib",
+        "write_binary_bin/4"
+      ],
+      [
+        "io_lib",
+        "write_binary_bin0/4"
+      ],
+      [
+        "io_lib",
+        "write_map_assoc_bin/7"
+      ],
+      [
+        "io_lib",
+        "write_possibly_quoted_atom/2"
+      ],
+      [
+        "io_lib",
+        "write_record_bin/6"
+      ],
+      [
+        "io_lib",
+        "write_string_bin/3"
+      ],
+      [
+        "memsup",
+        "get_ext_memory_usage/3"
+      ],
+      [
+        "memsup",
+        "get_ext_memory_usage/4"
+      ],
+      [
+        "memsup",
+        "get_ext_memory_usage_cancelled/1"
+      ],
+      [
+        "memsup",
+        "get_memory_usage/3"
+      ],
+      [
+        "memsup",
+        "init/1"
+      ],
+      [
+        "memsup",
+        "port_idle/1"
+      ],
+      [
+        "memsup",
+        "tag2atag/2"
+      ],
+      [
+        "memsup",
+        "terminate/2"
+      ],
+      [
+        "snmp_config",
+        "'-write_agent_snmp_vacm_conf/3-fun-3-'/3"
+      ],
+      [
+        "snmp_config",
+        "'-write_config_file/6-fun-0-'/3"
+      ],
+      [
+        "snmp_config",
+        "append_config_file/7"
+      ],
+      [
+        "snmp_config",
+        "ask_priv_key/2"
+      ],
+      [
+        "snmp_config",
+        "close_config_file/3"
+      ],
+      [
+        "snmp_config",
+        "config2/0"
+      ],
+      [
+        "snmp_config",
+        "config_agent_snmp/2"
+      ],
+      [
+        "snmp_config",
+        "config_agent_sys/0"
+      ],
+      [
+        "snmp_config",
+        "config_agent_transport/1"
+      ],
+      [
+        "snmp_config",
+        "config_agent_transports/2"
+      ],
+      [
+        "snmp_config",
+        "config_manager_sys/0"
+      ],
+      [
+        "snmp_config",
+        "do_verify_address/3"
+      ],
+      [
+        "snmp_config",
+        "ensure_started/1"
+      ],
+      [
+        "snmp_config",
+        "mk_name/2"
+      ],
+      [
+        "snmp_config",
+        "read_config_file/4"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_key2/3"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_conf/5"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_notify_conf/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_params_conf/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_vacm_conf/3"
+      ],
+      [
+        "snmp_config",
+        "write_config_file/6"
+      ],
+      [
+        "sudoku_game",
+        "check_must/1"
+      ],
+      [
+        "sudoku_game",
+        "init/1"
+      ],
+      [
+        "sudoku_game",
+        "loop/1"
+      ],
+      [
+        "sudoku_game",
+        "pick_shown/5"
+      ],
+      [
+        "sudoku_game",
+        "solve/6"
+      ],
+      [
+        "sudoku_game",
+        "solve_1/3"
+      ],
+      [
+        "system_information",
+        "check_runtime_dependencies/3"
+      ],
+      [
+        "system_information",
+        "emit_application_info/2"
+      ],
+      [
+        "system_information",
+        "from_fd/1"
+      ],
+      [
+        "system_information",
+        "hexstring/1"
+      ],
+      [
+        "system_information",
+        "mk_app_vsn_str/2"
+      ],
+      [
+        "system_information",
+        "remove_trailing_zeroes/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 22,
+    "modules": 8,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "collect_bpdf/2"
+      ],
+      [
+        "ftp_internal",
+        "'-socket_options/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "global",
+        "'-exclude_known/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "global",
+        "check_replies/3"
+      ],
+      [
+        "global",
+        "exchange_names/4"
+      ],
+      [
+        "global",
+        "remove_lock/6"
+      ],
+      [
+        "io_lib",
+        "char_list/1"
+      ],
+      [
+        "io_lib",
+        "collect_line_list/2"
+      ],
+      [
+        "io_lib",
+        "deep_char_list/2"
+      ],
+      [
+        "io_lib",
+        "deep_latin1_char_list/2"
+      ],
+      [
+        "io_lib",
+        "latin1_char_list/1"
+      ],
+      [
+        "io_lib",
+        "printable_latin1_list/1"
+      ],
+      [
+        "io_lib",
+        "printable_unicode_list/1"
+      ],
+      [
+        "memsup",
+        "get_worst_memory_user/3"
+      ],
+      [
+        "snmp_config",
+        "verify_lines/4"
+      ],
+      [
+        "sudoku_game",
+        "check_must2/6"
+      ],
+      [
+        "system_information",
+        "build_app_table/2"
+      ],
+      [
+        "system_information",
+        "find_modules_from_code/2"
+      ],
+      [
+        "system_information",
+        "get_apps/2"
+      ],
+      [
+        "system_information",
+        "gp_meets_min_req_tail/2"
+      ],
+      [
+        "system_information",
+        "print_applications/2"
+      ],
+      [
+        "system_information",
+        "print_modules_from_code/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 17,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "'-collect_bpdfp/3-fun-0-'/3"
+      ],
+      [
+        "eprof",
+        "handle_call/3"
+      ],
+      [
+        "ftp_internal",
+        "handle_call/3"
+      ],
+      [
+        "ftp_internal",
+        "handle_cast/2"
+      ],
+      [
+        "ftp_internal",
+        "handle_ctrl_result/2"
+      ],
+      [
+        "ftp_internal",
+        "handle_info/2"
+      ],
+      [
+        "global",
+        "'-make_node_vsn_list/2-fun-0-'/2"
+      ],
+      [
+        "global",
+        "handle_call/3"
+      ],
+      [
+        "global",
+        "handle_info/2"
+      ],
+      [
+        "io_lib",
+        "get_until/4"
+      ],
+      [
+        "memsup",
+        "dummy_reply/1"
+      ],
+      [
+        "memsup",
+        "handle_call/3"
+      ],
+      [
+        "memsup",
+        "handle_info/2"
+      ],
+      [
+        "snmp_config",
+        "'-sort_lines/2-fun-0-'/3"
+      ],
+      [
+        "sudoku_game",
+        "'-solve_1/3-fun-0-'/5"
+      ],
+      [
+        "sudoku_game",
+        "'-solve_1/3-fun-1-'/5"
+      ],
+      [
+        "system_information",
+        "handle_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 36,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "set_pattern_trace/2"
+      ],
+      [
+        "ftp_internal",
+        "activate_connection/3"
+      ],
+      [
+        "ftp_internal",
+        "append_bin/3"
+      ],
+      [
+        "ftp_internal",
+        "send_bin/3"
+      ],
+      [
+        "global",
+        "'-delete_node_resources/2-fun-0-'/3"
+      ],
+      [
+        "global",
+        "'-register_name/3-fun-0-'/4"
+      ],
+      [
+        "global",
+        "'-register_name_external/3-fun-0-'/4"
+      ],
+      [
+        "global",
+        "handle_set_lock/3"
+      ],
+      [
+        "global",
+        "notify_all_name/3"
+      ],
+      [
+        "global",
+        "sync_other/2"
+      ],
+      [
+        "global",
+        "timer/2"
+      ],
+      [
+        "io_lib",
+        "bwrite/2"
+      ],
+      [
+        "io_lib",
+        "write_binary/3"
+      ],
+      [
+        "io_lib",
+        "write_latin1_string/2"
+      ],
+      [
+        "io_lib",
+        "write_map_assoc/5"
+      ],
+      [
+        "io_lib",
+        "write_string/2"
+      ],
+      [
+        "io_lib",
+        "write_string_as_latin1/2"
+      ],
+      [
+        "snmp_config",
+        "append_config_file/6"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_agent/0"
+      ],
+      [
+        "snmp_config",
+        "is_members/2"
+      ],
+      [
+        "snmp_config",
+        "verify_netif_recbuf_or_sndbuf/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/6"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/7"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/3"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/5"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_usm_conf/4"
+      ],
+      [
+        "sudoku_game",
+        "'-init/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-fun-1-'/2"
+      ],
+      [
+        "sudoku_game",
+        "empty_table/1"
+      ],
+      [
+        "system_information",
+        "'-check_runtime_dependencies/0-fun-0-'/4"
+      ],
+      [
+        "system_information",
+        "'-check_runtime_dependencies/3-fun-0-'/3"
+      ],
+      [
+        "system_information",
+        "'-emit_code_info/1-fun-0-'/2"
+      ],
+      [
+        "system_information",
+        "emit_code_path_info/2"
+      ],
+      [
+        "system_information",
+        "emit_module_info_from_path/2"
+      ],
+      [
+        "system_information",
+        "get_beam_name/0"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 19,
+    "modules": 5,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "eprof",
+        "'-collect_bpd/0-lc$^0/1-1-'/1"
+      ],
+      [
+        "eprof",
+        "'-collect_bpd/0-lc$^1/1-0-'/1"
+      ],
+      [
+        "eprof",
+        "'-collect_mfas/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "global",
+        "'-del_name/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "global",
+        "'-del_name/2-lc$^1/1-1-'/4"
+      ],
+      [
+        "global",
+        "'-do_ops/5-inlined-2-'/2"
+      ],
+      [
+        "global",
+        "'-do_ops/5-inlined-5-'/2"
+      ],
+      [
+        "global",
+        "'-do_ops/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "global",
+        "'-do_ops/5-lc$^1/1-1-'/6"
+      ],
+      [
+        "global",
+        "'-do_ops/5-lc$^3/1-3-'/1"
+      ],
+      [
+        "global",
+        "'-do_ops/5-lc$^4/1-4-'/2"
+      ],
+      [
+        "global",
+        "'-do_ops/5-lc$^6/1-6-'/1"
+      ],
+      [
+        "global",
+        "'-pid_locks/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "global",
+        "'-pid_locks/1-lc$^1/1-1-'/3"
+      ],
+      [
+        "snmp_config",
+        "'-write_agent_snmp_target_params_conf/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "system_information",
+        "'-hexstring/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "system_information",
+        "'-print_application/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "system_information",
+        "'-to_fd/1-lc$^1/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 15,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "rename/3"
+      ],
+      [
+        "ftp_internal",
+        "socket_options/1"
+      ],
+      [
+        "ftp_internal",
+        "user/3"
+      ],
+      [
+        "ftp_internal",
+        "user/4"
+      ],
+      [
+        "global",
+        "insert_global_name/6"
+      ],
+      [
+        "global",
+        "new_nodes/6"
+      ],
+      [
+        "global",
+        "random_exit_name/3"
+      ],
+      [
+        "global",
+        "set_lock_known/2"
+      ],
+      [
+        "global",
+        "trace_message/2"
+      ],
+      [
+        "global",
+        "trans_all_known/1"
+      ],
+      [
+        "io_lib",
+        "write_record/4"
+      ],
+      [
+        "snmp_config",
+        "do_host/1"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_community_conf/1"
+      ],
+      [
+        "system_information",
+        "consult_fd_1/3"
+      ],
+      [
+        "system_information",
+        "emit_code_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "'-sort_mfa/2-fun-1-'/2"
+      ],
+      [
+        "eprof",
+        "'-sort_mfa/2-fun-2-'/2"
+      ],
+      [
+        "eprof",
+        "spin_profile/3"
+      ],
+      [
+        "eprof",
+        "string_bp_mfa/4"
+      ],
+      [
+        "eprof",
+        "terminate/2"
+      ],
+      [
+        "global",
+        "'-init/1-fun-0-'/2"
+      ],
+      [
+        "global",
+        "allow_tuple_fun/1"
+      ],
+      [
+        "global",
+        "remove_lost_connection_info/1"
+      ],
+      [
+        "global",
+        "remove_node2/3"
+      ],
+      [
+        "memsup",
+        "get_os_wordsize/1"
+      ],
+      [
+        "snmp_config",
+        "guess_agent_name/0"
+      ],
+      [
+        "snmp_config",
+        "guess_engine_name/0"
+      ],
+      [
+        "system_information",
+        "get_compiler_version/1"
+      ],
+      [
+        "system_information",
+        "print_module/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "millisec_passed/1"
+      ],
+      [
+        "global",
+        "random_element/1"
+      ],
+      [
+        "io_lib",
+        "limit_map_assoc/3"
+      ],
+      [
+        "io_lib",
+        "test_limit_map_assoc/3"
+      ],
+      [
+        "memsup",
+        "minutes_to_ms/1"
+      ],
+      [
+        "memsup",
+        "sec_to_ms/1"
+      ],
+      [
+        "sudoku_game",
+        "all/3"
+      ],
+      [
+        "sudoku_game",
+        "indx/2"
+      ],
+      [
+        "sudoku_game",
+        "mat/2"
+      ],
+      [
+        "sudoku_game",
+        "rc_in_mat/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-9-'/1"
+      ],
+      [
+        "ftp_internal",
+        "valid_socket_option/1"
+      ],
+      [
+        "io_lib",
+        "collect_chars/4"
+      ],
+      [
+        "io_lib",
+        "get_option/3"
+      ],
+      [
+        "memsup",
+        "'-reply/3-fun-0-'/3"
+      ],
+      [
+        "snmp_config",
+        "config/0"
+      ],
+      [
+        "snmp_config",
+        "config_agent/0"
+      ],
+      [
+        "snmp_config",
+        "config_manager/0"
+      ],
+      [
+        "system_information",
+        "check_runtime_dependency/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "'-analyze/4-fun-0-'/4"
+      ],
+      [
+        "eprof",
+        "format/3"
+      ],
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-1-'/1"
+      ],
+      [
+        "global",
+        "'-delete_lock/2-fun-0-'/3"
+      ],
+      [
+        "global",
+        "handle_cast/2"
+      ],
+      [
+        "global",
+        "the_locker_message/2"
+      ],
+      [
+        "memsup",
+        "'-clear_alarms/0-fun-0-'/1"
+      ],
+      [
+        "sudoku_game",
+        "indx/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 6,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "'-validate_options/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "global",
+        "'-check_replies/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmp_config",
+        "prepend_lines/3"
+      ],
+      [
+        "sudoku_game",
+        "find_game2/3"
+      ],
+      [
+        "sudoku_game",
+        "get_poss/3"
+      ],
+      [
+        "system_information",
+        "mk_gp_vsn_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 5,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "set_process_trace/3"
+      ],
+      [
+        "ftp_internal",
+        "validate_options/3"
+      ],
+      [
+        "snmp_config",
+        "process_ata_vsns/5"
+      ],
+      [
+        "sudoku_game",
+        "delete/3"
+      ],
+      [
+        "system_information",
+        "comma_separated_foreach/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 17,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "accept_data_connection/1"
+      ],
+      [
+        "ftp_internal",
+        "accept_data_connection_tls_options/1"
+      ],
+      [
+        "ftp_internal",
+        "send_bin/2"
+      ],
+      [
+        "ftp_internal",
+        "setup_data_connection/1"
+      ],
+      [
+        "global",
+        "'-do_ops/5-fun-5-'/4"
+      ],
+      [
+        "global",
+        "handle_nodeup/2"
+      ],
+      [
+        "global",
+        "inform_connection_loss/2"
+      ],
+      [
+        "global",
+        "is_node_potentially_known/2"
+      ],
+      [
+        "global",
+        "mk_known_list/2"
+      ],
+      [
+        "memsup",
+        "get_memory_usage/1"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_atl_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_config_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_term_disco_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_atl_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_config_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_opt/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 15,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "dec/1"
+      ],
+      [
+        "global",
+        "find_node_tag2/2"
+      ],
+      [
+        "io_lib",
+        "limit/2"
+      ],
+      [
+        "io_lib",
+        "limit_map_body/4"
+      ],
+      [
+        "io_lib",
+        "limit_tail/2"
+      ],
+      [
+        "io_lib",
+        "test_limit/2"
+      ],
+      [
+        "io_lib",
+        "test_limit_map_body/2"
+      ],
+      [
+        "io_lib",
+        "test_limit_tail/2"
+      ],
+      [
+        "io_lib",
+        "write1/4"
+      ],
+      [
+        "io_lib",
+        "write_map/4"
+      ],
+      [
+        "io_lib",
+        "write_map_body/5"
+      ],
+      [
+        "io_lib",
+        "write_record_1/5"
+      ],
+      [
+        "io_lib",
+        "write_tail/4"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_usm_conf/5"
+      ],
+      [
+        "sudoku_game",
+        "find_game/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 14,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "call/4"
+      ],
+      [
+        "ftp_internal",
+        "pwd_result/1"
+      ],
+      [
+        "global",
+        "'-handle_cast/2-fun-0-'/2"
+      ],
+      [
+        "global",
+        "'-resolved/5-fun-0-'/2"
+      ],
+      [
+        "global",
+        "cancel_resolved_locker/3"
+      ],
+      [
+        "global",
+        "change_our_node_name/2"
+      ],
+      [
+        "global",
+        "exchange/3"
+      ],
+      [
+        "global",
+        "handle_nodedown/3"
+      ],
+      [
+        "global",
+        "resend_pre_connect/1"
+      ],
+      [
+        "global",
+        "resolved/5"
+      ],
+      [
+        "global",
+        "send_cancel_connect_message/2"
+      ],
+      [
+        "snmp_config",
+        "read_and_parse_term/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/11"
+      ],
+      [
+        "system_information",
+        "to_fd/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "sort_mfa/2"
+      ],
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-0-'/1"
+      ],
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-3-'/1"
+      ],
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-5-'/1"
+      ],
+      [
+        "ftp_internal",
+        "'-start_options/1-fun-1-'/1"
+      ],
+      [
+        "ftp_internal",
+        "'-start_options/1-fun-2-'/1"
+      ],
+      [
+        "ftp_internal",
+        "connect/5"
+      ],
+      [
+        "ftp_internal",
+        "ctrl_result_response/3"
+      ],
+      [
+        "ftp_internal",
+        "is_name_sane/1"
+      ],
+      [
+        "memsup",
+        "dummy_reply/2"
+      ],
+      [
+        "memsup",
+        "param_type/2"
+      ],
+      [
+        "system_information",
+        "load_report/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "do_terminate/2"
+      ],
+      [
+        "ftp_internal",
+        "init/1"
+      ],
+      [
+        "ftp_internal",
+        "progress_report/2"
+      ],
+      [
+        "global",
+        "'-handle_call/3-fun-0-'/3"
+      ],
+      [
+        "snmp_config",
+        "default_dir/2"
+      ],
+      [
+        "snmp_config",
+        "verify_dir/1"
+      ],
+      [
+        "system_information",
+        "emit_module_info/2"
+      ],
+      [
+        "system_information",
+        "from_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 10,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "collect_bpdfp/3"
+      ],
+      [
+        "ftp_internal",
+        "open_options/1"
+      ],
+      [
+        "global",
+        "'-resolved/5-fun-2-'/2"
+      ],
+      [
+        "global",
+        "'-resolved/5-fun-4-'/6"
+      ],
+      [
+        "global",
+        "cancel_locker/4"
+      ],
+      [
+        "global",
+        "make_node_vsn_list/2"
+      ],
+      [
+        "global",
+        "re_register_name/2"
+      ],
+      [
+        "global",
+        "register_name/2"
+      ],
+      [
+        "global",
+        "register_name_external/2"
+      ],
+      [
+        "global",
+        "register_name_external/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "activate_data_connection/1"
+      ],
+      [
+        "ftp_internal",
+        "send_data_message/2"
+      ],
+      [
+        "global",
+        "find_node_tag/2"
+      ],
+      [
+        "global",
+        "remove_node/3"
+      ],
+      [
+        "sudoku_game",
+        "solve/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "local_lock_check/2"
+      ],
+      [
+        "global",
+        "split_node/3"
+      ],
+      [
+        "io_lib",
+        "write_string1/3"
+      ],
+      [
+        "sudoku_game",
+        "'-solve/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "gen_loop/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "activate_connection/1"
+      ],
+      [
+        "global",
+        "lock_on_known_nodes/3"
+      ],
+      [
+        "global",
+        "trans/4"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_service_opts/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "code_change/3"
+      ],
+      [
+        "global",
+        "unlink_pid/1"
+      ],
+      [
+        "snmp_config",
+        "ask_auth_key/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "'-sync_others/1-fun-1-'/2"
+      ],
+      [
+        "snmp_config",
+        "sort_lines/2"
+      ],
+      [
+        "system_information",
+        "check_runtime_dependencies/0"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "convert_usm_key/2"
+      ],
+      [
+        "sudoku_game",
+        "solve_2/3"
+      ],
+      [
+        "system_information",
+        "rtdepstrs2rtdeps/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 27,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "memsup",
+        "get_os_wordsize_with_uname/0"
+      ],
+      [
+        "snmp_config",
+        "verify_agent_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_atl_repair/1"
+      ],
+      [
+        "snmp_config",
+        "verify_atl_seqno/1"
+      ],
+      [
+        "snmp_config",
+        "verify_atl_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_bool/1"
+      ],
+      [
+        "snmp_config",
+        "verify_db_init_error/1"
+      ],
+      [
+        "snmp_config",
+        "verify_dets_repair/1"
+      ],
+      [
+        "snmp_config",
+        "verify_irb/1"
+      ],
+      [
+        "snmp_config",
+        "verify_mib_storage_action/1"
+      ],
+      [
+        "snmp_config",
+        "verify_mib_storage_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_notif_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_port_number_info/1"
+      ],
+      [
+        "snmp_config",
+        "verify_prio/1"
+      ],
+      [
+        "snmp_config",
+        "verify_retransmission_timeout/1"
+      ],
+      [
+        "snmp_config",
+        "verify_sec_level/1"
+      ],
+      [
+        "snmp_config",
+        "verify_sec_model/1"
+      ],
+      [
+        "snmp_config",
+        "verify_sec_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_term_disco_behaviour/1"
+      ],
+      [
+        "snmp_config",
+        "verify_transport_domain/1"
+      ],
+      [
+        "snmp_config",
+        "verify_transport_kind/1"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_auth_protocol/1"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_priv_protocol/1"
+      ],
+      [
+        "snmp_config",
+        "verify_verbosity/1"
+      ],
+      [
+        "snmp_config",
+        "verify_version/1"
+      ],
+      [
+        "snmp_config",
+        "verify_versions/1"
+      ],
+      [
+        "snmp_config",
+        "verify_yes_or_no/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "collect_chars_list/3"
+      ],
+      [
+        "io_lib",
+        "collect_line/4"
+      ],
+      [
+        "io_lib",
+        "string_char/4"
+      ],
+      [
+        "io_lib",
+        "write_bin1/6"
+      ],
+      [
+        "io_lib",
+        "write_binary_body/4"
+      ],
+      [
+        "io_lib",
+        "write_map_body_bin/7"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_usm_conf2/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "append_chunk/2"
+      ],
+      [
+        "ftp_internal",
+        "quote/2"
+      ],
+      [
+        "ftp_internal",
+        "send_chunk/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/4"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/6"
+      ],
+      [
+        "snmp_config",
+        "write_manager_snmp_conf/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "print_bp_mfa/4"
+      ],
+      [
+        "sudoku_game",
+        "check_must3/5"
+      ],
+      [
+        "sudoku_game",
+        "get_nots/3"
+      ],
+      [
+        "sudoku_game",
+        "poss/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "activate_ctrl_connection/1"
+      ],
+      [
+        "ftp_internal",
+        "send_file/2"
+      ],
+      [
+        "ftp_internal",
+        "start_chunk/1"
+      ],
+      [
+        "global",
+        "locker_trace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "'-sum_bp_total_n_us/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "all/1"
+      ],
+      [
+        "sudoku_game",
+        "validate/4"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "global",
+        "'-do_ops/5-inlined-0-'/2"
+      ],
+      [
+        "global",
+        "'-do_ops/5-inlined-1-'/2"
+      ],
+      [
+        "snmp_config",
+        "'-write_agent_snmp_target_params_conf/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "get_state_reply/3"
+      ],
+      [
+        "global",
+        "lock_nodes_safely/3"
+      ],
+      [
+        "sudoku_game",
+        "get_known/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "sync_loop/2"
+      ],
+      [
+        "io_lib",
+        "write_record_bin1/7"
+      ],
+      [
+        "io_lib",
+        "write_tail_bin/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib",
+        "name_chars/1"
+      ],
+      [
+        "snmp_config",
+        "incr_timer_value/2"
+      ],
+      [
+        "snmp_config",
+        "verify_max_message_size/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "write/5"
+      ],
+      [
+        "io_lib",
+        "write_char/1"
+      ],
+      [
+        "sudoku_game",
+        "rcm/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "memsup",
+        "clear_alarm/1"
+      ],
+      [
+        "memsup",
+        "set_alarm/2"
+      ],
+      [
+        "sudoku_game",
+        "'-get_known/1-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "collect_bpd/1"
+      ],
+      [
+        "snmp_config",
+        "ask/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "profile/4"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/12"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "close_connection/1"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_disco_opt/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "handle_caller/1"
+      ],
+      [
+        "memsup",
+        "process_memory/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "start_link/1"
+      ],
+      [
+        "system_information",
+        "gp_meets_min_req/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "'-init_the_locker_fun/1-fun-0-'/1"
+      ],
+      [
+        "memsup",
+        "port_shutdown/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "gns_volatile_multicast/5"
+      ],
+      [
+        "snmp_config",
+        "config_sys/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "init/1"
+      ],
+      [
+        "io_lib",
+        "needs_escape/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "set_lock/3"
+      ],
+      [
+        "io_lib",
+        "name_char/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "trace_message/3"
+      ],
+      [
+        "io_lib",
+        "format_prompt/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib",
+        "tsub/2"
+      ],
+      [
+        "sudoku_game",
+        "new_game/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "memsup",
+        "format_status/1"
+      ],
+      [
+        "snmp_config",
+        "'-write_agent_snmp_files/11-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "memsup",
+        "get_ext_memory_usage/2"
+      ],
+      [
+        "snmp_config",
+        "process_ata_address/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_config_file/5"
+      ],
+      [
+        "system_information",
+        "print_application/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file/2"
+      ],
+      [
+        "sudoku_game",
+        "new_game/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_atl_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_config_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_disco_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_orig_disco_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_term_disco_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_atl_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_config_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_services/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "add_to_known/2"
+      ],
+      [
+        "global",
+        "init_connect/6"
+      ],
+      [
+        "global",
+        "lock_is_set_true_received/6"
+      ],
+      [
+        "global",
+        "locker_lock_id/2"
+      ],
+      [
+        "global",
+        "save_lost_connection_info/4"
+      ],
+      [
+        "global",
+        "send_cancel_connect/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 6,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "config_manager_snmp/2"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_user/0"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_usm/0"
+      ],
+      [
+        "snmp_config",
+        "verify_port_number/1"
+      ],
+      [
+        "snmp_config",
+        "verify_pos_integer/1"
+      ],
+      [
+        "snmp_config",
+        "verify_timeout/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "verify_dets_auto_save/1"
+      ],
+      [
+        "snmp_config",
+        "verify_irb_user/1"
+      ],
+      [
+        "snmp_config",
+        "verify_netif_req_limit/1"
+      ],
+      [
+        "snmp_config",
+        "verify_user_id/1"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "handle_user/4"
+      ],
+      [
+        "ftp_internal",
+        "handle_user_account/2"
+      ],
+      [
+        "ftp_internal",
+        "handle_user_passwd/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "collect_line_bin/4"
+      ],
+      [
+        "io_lib",
+        "string_bin_escape_latin1/6"
+      ],
+      [
+        "io_lib",
+        "string_bin_escape_unicode/6"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "limit_tuple/3"
+      ],
+      [
+        "io_lib",
+        "write_tuple/5"
+      ],
+      [
+        "io_lib",
+        "write_tuple_bin/7"
+      ]
+    ]
+  },
+  {
+    "reference": "loop_rec",
+    "generated": "loop_rec",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "memsup",
+        "flush/1"
+      ],
+      [
+        "memsup",
+        "get_ext_memory_usage_cancelled/2"
+      ],
+      [
+        "memsup",
+        "get_memory_usage_cancelled/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "put_list",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "write_agent_snmp_context_conf/1"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_standard_conf/2"
+      ],
+      [
+        "snmp_config",
+        "write_manager_snmp_conf/4"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ftp_internal",
+        "connect2/5"
+      ],
+      [
+        "ftp_internal",
+        "start_link/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "cafu/5"
+      ],
+      [
+        "io_lib",
+        "write_binary_body_bin/4"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "verify_passwd/1"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_key/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "level/1"
+      ],
+      [
+        "sudoku_game",
+        "mindx/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "'-sort_mfa/2-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "analyze/4"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eprof",
+        "divide/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "get_trace_options/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eprof",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_boolean",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-6-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "'-open_options/1-fun-8-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ftp_internal",
+        "cast/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "'-add_to_known/2-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "'-do_ops/5-fun-2-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "'-gns_volatile_multicast/5-fun-0-'/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "'-resolved/5-fun-3-'/7"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "'-sync_others/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "add_node/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "lock_is_set/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "minmax/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "node_vsn/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "random_sleep/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "send_again/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "send_lock_set/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "global",
+        "set_lock/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "global",
+        "set_lock_on_nodes/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "collect_chars1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib",
+        "test_limit_tuple/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "write_bin/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib",
+        "write_binary/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "read_lines/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "verify_module/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "verify_transport_address/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file_service/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-check_must/1-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tl",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-empty_table/1-lc$^3/1-3-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "add/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "other_mats/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "update_must/4"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "system_information",
+        "get_dynamic_libraries/0"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "system_information",
+        "get_value/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "system_information",
+        "meets_min_req/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "system_information",
+        "print_environment/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "system_information",
+        "print_module_from_code/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "system_information",
+        "to_file/1"
+      ]
+    ]
+  }
+]

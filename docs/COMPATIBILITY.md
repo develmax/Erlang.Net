@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2557. Eight modules returned their identities on the installed, parent and candidate builds under Windows ERTS. The fixture covers direct and relayed products, a mixed atom and tuple producer, a wrong tag, and an empty list in a product. It checks exact badmatch values. [Validation](validation/part-2557-tuple-result-checks/README.md).
+Part 2558. Eight modules returned their identities on the installed, parent and candidate images under Windows ERTS. The fixture checks a stack input on either side of a tuple, independent literals, repeated saved inputs and the rejected branch. [Validation](validation/part-2558-constructed-arguments/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

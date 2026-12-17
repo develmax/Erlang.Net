@@ -5,12 +5,74 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // Constructors can acquire their outgoing X register during frame
+    // compaction. That removes an identity move from setup_args. Schedule
+    // the remaining copies with the same order_moves chains as direct calls.
+    private static int[]? ReadConstructedArgumentOrder(
+        IReadOnlyList<BeamInstruction> body,
+        int first,
+        out int end
+    )
+    {
+        end = first;
+        BeamInstruction producer = body[first - 1];
+        BeamOperand? constructed = producer.Definition.Opcode switch
+        {
+            PutTuple => producer.Operands[0],
+            PutList => producer.Operands[^1],
+            MakeFun => producer.Operands[1],
+            _ => null
+        };
+        if (constructed is not { Kind: WireOperand.X, TypeIndex: null })
+        {
+            return null;
+        }
+
+        bool stack = false;
+        while (end < body.Count && body[end] is { Definition.Opcode: Move, Operands: [var source, var target] })
+        {
+            // An X input can impose a dependency. Multiple stack loads
+            // need the earlier Y numbering used by beam_block:sort_moves.
+            if (target.Kind != WireOperand.X || target.Value == constructed.Value
+                || !(IsNonRegisterValue(source) || !stack && source.Kind == WireOperand.Y))
+            {
+                return null;
+            }
+
+            stack |= source.Kind == WireOperand.Y;
+            end++;
+        }
+
+        int call = end;
+        while (call < body.Count && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        int arity = end - first + 1;
+        if (end - first < 2 || constructed.Value >= arity || call == body.Count
+            || body[call].Definition.Opcode is not (LocalCall or ExternalCall or TailLocalCall or TailExternalCall
+                or TailLocalCallWithFrame or TailExternalCallWithFrame)
+            || body[call].Operands[0].Value != arity)
+        {
+            return null;
+        }
+
+        return ReadPartialCallCopies(
+            body,
+            first,
+            end,
+            arity,
+            includeStack: true
+        );
+    }
+
     // beam_jump eliminates fallthroughs before sharing, then unshares
     // jumps into short return blocks. Keep the implicit edge until the
     // direct emitter has finished scheduling its frame and trim operations.
-    private byte[]? UnshareFinalReturnEdges(ReadOnlyMemory<byte> code, int labelCount)
+    private byte[]? FinalizeArgumentAndReturnEdges(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !code.Span.Contains(Return)
+        if (ModuleOptimizationDisabled || !code.Span.Contains(Return) && !code.Span.Contains(Move)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
             return null;
@@ -20,6 +82,24 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 1; index + 2 < body.Count; index++)
         {
+            if (body[index].Definition.Opcode == Move
+                && ReadConstructedArgumentOrder(body, index, out int end) is { } order)
+            {
+                if (!order.SequenceEqual(Enumerable.Range(index, end - index)))
+                {
+                    output.Write(code.Span[copied..body[index].Offset]);
+                    foreach (int move in order)
+                    {
+                        output.Write(code.Span[body[move].Offset..body[move + 1].Offset]);
+                    }
+
+                    copied = body[end].Offset;
+                }
+
+                index = end - 1;
+                continue;
+            }
+
             if (body[index].Definition.Opcode != Label
                 || body[index - 1].Definition.Opcode is not (Move or GetTupleElement or GetHead or GetTail
                     or PutList or PutTuple or UpdateRecord or MakeFun or CreateBinary or CatchEnd or CallFun or CallFunTyped))
@@ -63,7 +143,7 @@ internal sealed partial class BeamModuleCompiler
             return code;
         }
 
-        code = UnshareFinalReturnEdges(code, labelCount) ?? code;
+        code = FinalizeArgumentAndReturnEdges(code, labelCount) ?? code;
         code = ReorderFinalLineLocations(code, labelCount) ?? code;
         var atomReferences = new List<CodeEdit>();
         IReadOnlyList<BeamInstruction> body;
