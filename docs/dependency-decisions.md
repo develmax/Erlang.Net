@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2543 reuses the C# compact operand reader following Apache-2.0 OTP beam_ssa:normalize/1 and is_commutative/1. No new dependency. [Validation](validation/part-2543-commutative-bifs/README.md).
+Part 2544 reuses the C# list helper builder and map emitter following Apache-2.0 OTP v3_core:lc_tq/5, beam_ssa_codegen and the pinned release list generator instructions. No new dependency. [Validation](validation/part-2544-map-generators/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

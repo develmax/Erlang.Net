@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2543. edlin_context:is_binding/1 now agrees. The two-callback fixture still uses an extra result store and lacks a trim. No whole file gains or losses. [Validation](validation/part-2543-commutative-bifs/README.md).
+Part 2544. Five new helpers and two callers now agree across edlin_expand, inet, msacc and net. No whole file gains or losses. [Validation](validation/part-2544-map-generators/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

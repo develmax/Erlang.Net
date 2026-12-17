@@ -661,21 +661,21 @@ internal sealed partial class BeamModuleCompiler
             && mapper is
             {
                 SelfName: null, Clauses: [
-                {
-                    Guard: null, Patterns: [Pattern.Variable source],
-                    Body: Expr.Call
                     {
-                        DynamicRemote: false, Arguments: [Expr.ListComprehension
+                        Guard: null, Patterns: [Pattern.Variable source],
+                        Body: Expr.Call
                         {
-                            Items: [Expr.Tuple output],
-                            Qualifiers: [ComprehensionQualifier.Generator
+                            DynamicRemote: false, Arguments: [Expr.ListComprehension
                             {
-                                Strict: false,
-                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
-                            }]
-                        } nested]
-                    }
-                }]
+                                Items: [Expr.Tuple output],
+                                Qualifiers: [ComprehensionQualifier.Generator
+                                {
+                                    Strict: false,
+                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                                }]
+                            } nested]
+                        }
+                    }]
             }
             && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
             && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
@@ -1702,6 +1702,8 @@ internal sealed partial class BeamModuleCompiler
             }
             && IsRetainedConsAlias(cellAlias, returnedCell.Name);
 
+        var selection = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && appendTail is null
+            ? ReadMapListSelection(comprehension) : null;
         if (comprehension is not
             {
                 Items: [var mapped], Qualifiers: [ComprehensionQualifier.Generator
@@ -1711,7 +1713,7 @@ internal sealed partial class BeamModuleCompiler
             || generator.Strict && (!allowStrict || discarded
                 || comprehension.Qualifiers.Count != 1 && !CanLiftStrictListComparison(item, source, filter)
                 || item is not (Pattern.Variable or Pattern.Tuple)
-                    && !(item is AliasPattern strictAlias && IsRecursiveTupleGeneratorAlias(strictAlias))
+                    && selection is null && !(item is AliasPattern strictAlias && IsRecursiveTupleGeneratorAlias(strictAlias))
                 || LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
                     expression is Expr.Try or Expr.Receive or Expr.Maybe
                     or Expr.BinaryComprehension or Expr.MapComprehension))
@@ -1731,7 +1733,8 @@ internal sealed partial class BeamModuleCompiler
                     && (comprehension.Qualifiers.Count == 1 && ReadTupleListProjection(item, mapped) is not null
                         || !generator.Strict && item is Pattern.Tuple && filter is not null
                             && ComprehensionGuard.IsTest(filter, sourceModule)))
-            || !(item is Pattern.Variable && (generator.Strict || simpleElement || flatElement || guardedElement || independent || filter is not null
+            || !(selection is not null
+                || item is Pattern.Variable && (generator.Strict || simpleElement || flatElement || guardedElement || independent || filter is not null
                     || recordFieldSource || lexicalElement || orderedFilters is not null || source is Expr.Call or Expr.List
                     || mapped is Expr.Call { DynamicRemote: false } or Expr.Apply { Function: Expr.Variable })
                 || item is (Pattern.Tuple or Pattern.List)
@@ -1872,6 +1875,11 @@ internal sealed partial class BeamModuleCompiler
                 .Select(variable => variable.Name)
                 .Where(name => !bound.Contains(name))
                 .ToHashSet(StringComparer.Ordinal);
+        }
+
+        if (selection?.Capture is { } keyCapture)
+        {
+            free.Add(keyCapture);
         }
 
         if (appendTail is Expr.Variable capturedTail)
@@ -2056,7 +2064,42 @@ internal sealed partial class BeamModuleCompiler
                     Right: Expr.Literal { Value: Integer }
                 }
             } && ResolvesErlangBif(measuredList) && lengthInput.Name == formal.Name;
+
+        // A length call in an earlier, unconditionally evaluated right
+        // hand side must have completed before control reaches this row.
+        bool HasCompletedLength(string input)
+        {
+            if (parentClause.Body is not Expr.Sequence sequence)
+            {
+                return false;
+            }
+
+            bool completed = false;
+            foreach (var statement in sequence.Items)
+            {
+                Expr rhs = statement is Expr.Match binding ? binding.Value : statement;
+                if (ReferenceEquals(rhs, comprehension))
+                {
+                    return completed;
+                }
+
+                if (rhs is Expr.Binary { Operator: ErlangOperators.IntegerDivide, Right: var divisor })
+                {
+                    rhs = divisor;
+                }
+
+                if (rhs is Expr.Call { Function: AutoImportNames.Length, DynamicRemote: false, Arguments: [Expr.Variable list] } length
+                    && list.Name == input && ResolvesErlangBif(length))
+                {
+                    completed = true;
+                }
+            }
+
+            return false;
+        }
+
         bool properSource = provenCells || closedListSource || measuredSource
+            || selection is not null && OnLoadFunction is null && source is Expr.Variable listInput && HasCompletedLength(listInput.Name)
             || independent && !discarded && appendTail is null && HasProjectedAppendGenerator(parentClause, comprehension, localFunctions)
             || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
@@ -2099,7 +2142,7 @@ internal sealed partial class BeamModuleCompiler
                 ? null : ReadCapturedListLength(parentClause, comprehension, captures),
             // Here the result is constructed from a nil base, a recursive call, and optional cons cells.
             HasProperListResult = !discarded && !properSource && appendTail is null,
-            RecursiveGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !generator.Strict && !discarded && appendTail is null
+            RecursiveGenerator = selection is not null || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !generator.Strict && !discarded && appendTail is null
                 ? comprehension : null,
             MappedReturnTypes = filter is not null && captures.Length == 0 && item is Pattern.Tuple
                 ? ReadMappedReturnTypes(ReadListProducerElement(parentClause, comprehension, source), localFunctions) : null,
@@ -2581,6 +2624,78 @@ internal sealed partial class BeamModuleCompiler
         };
     }
 
+    // A relaxed generator skips non-maps, absent keys and failed guards.
+    // An alias keeps the original map alive until the row has been accepted.
+    private sealed record MapListSelection(Atom? Key, Term? Expected, string? Capture);
+
+    private static MapListSelection? ReadMapListSelection(Expr.ListComprehension query)
+    {
+        if (query is not
+            {
+                Items: [Expr.Variable result],
+                Qualifiers: [ComprehensionQualifier.Generator { Strict: var strict, Pattern: var item }, ..]
+            } || result.Name == VariableScopeNames.Wildcard)
+        {
+            return null;
+        }
+
+        if (item is MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom key }, Value: Pattern.Variable value }] }
+            && query.Qualifiers.Count == 1 && value.Name == result.Name)
+        {
+            return new(key, null, null);
+        }
+
+        if (strict)
+        {
+            return null;
+        }
+
+        if (item is MapPattern { Fields: [{ Key: Expr.Variable dynamicKey, Value: Pattern.Variable selectedValue }] }
+            && query.Qualifiers.Count == 1 && selectedValue.Name == result.Name && dynamicKey.Name != result.Name)
+        {
+            return new(null, null, dynamicKey.Name);
+        }
+
+        var map = item switch
+        {
+            AliasPattern { Left: Pattern.Variable left, Right: MapPattern right } when left.Name == result.Name => right,
+            AliasPattern { Left: MapPattern left, Right: Pattern.Variable right } when right.Name == result.Name => left,
+            _ => null
+        };
+        if (map is { Fields: [] } && query.Qualifiers.Count == 1)
+        {
+            return new(null, null, null);
+        }
+
+        if (map is not { Fields: [{ Key: Expr.Literal { Value: Atom field }, Value: var pattern }] })
+        {
+            return null;
+        }
+
+        if (query.Qualifiers.Count == 1 && pattern is Pattern.Literal { Value: Atom } constant)
+        {
+            return new(field, constant.Value, null);
+        }
+
+        if (pattern is Pattern.Variable projected && projected.Name != result.Name
+            && projected.Name != VariableScopeNames.Wildcard
+            && query.Qualifiers is [_, ComprehensionQualifier.Filter
+            {
+                Expression: Expr.Binary
+                {
+                    Operator: ErlangOperators.ExactEqual,
+                    Left: Expr.Variable selected,
+                    Right: Expr.Variable expected
+                }
+            }]
+            && selected.Name == projected.Name && expected.Name != result.Name && expected.Name != projected.Name)
+        {
+            return new(field, null, expected.Name);
+        }
+
+        return null;
+    }
+
     private static bool IsRecursiveListPattern(Pattern pattern) => pattern switch
     {
         Pattern.Variable or Pattern.Literal => true,
@@ -2731,7 +2846,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -2766,13 +2881,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle
@@ -3645,6 +3760,77 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitMapListSelection(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || !function.IsRecursiveListMapper
+                || function.RecursiveGenerator is not { } query || ReadMapListSelection(query) is not { } selection
+                || function.Arity != (selection.Capture is null ? 1 : 2)
+                || selection.Capture is { } captured && (function.Clauses[0].Patterns[1] is not Erlang.Pattern.Variable parameter || parameter.Name != captured)
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            int head = function.Arity;
+            int empty = Label();
+            int skip = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                head,
+                XRegisterTag,
+                0
+            );
+            int result = function.IsStrictRecursiveListMapper ? head + 1 : head;
+            if (selection.Key is null)
+            {
+                EmitMapTest(head, skip);
+                if (selection.Capture is not null)
+                {
+                    owner.Op(GetMapElements, LabelTag, skip);
+                    owner.EmitTypedRegister(head, MapTypeBits);
+                    owner.instructions.WriteByte(ExtendedListOperand);
+                    owner.Operand(BeamWire.UnsignedTag, 2);
+                    owner.Operand(XRegisterTag, 1);
+                    owner.Operand(XRegisterTag, result);
+                }
+            }
+            else
+            {
+                bool compare = selection.Expected is not null || selection.Capture is not null;
+                int field = compare ? head + 1 : result;
+                EmitCheckedMapRead(
+                    head,
+                    selection.Key,
+                    field,
+                    skip
+                );
+                if (compare)
+                {
+                    owner.Op(ExactEqualTest, LabelTag, skip);
+                    owner.Operand(XRegisterTag, field);
+                    if (selection.Expected is { } constant)
+                    {
+                        owner.LiteralOperand(constant);
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, 1);
+                    }
+                }
+            }
+
+            EmitFrameAllocation(result + 1, 1);
+            SaveOutgoingX(result, 0);
+            owner.EmitRecursiveCons(entry, function.Arity);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, head);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitRecursiveListCallMapping(FunctionDefinition function)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || !function.IsRecursiveListMapper
@@ -3979,7 +4165,9 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitCapturedListMapping(FunctionDefinition function)
         {
-            if (TryEmitStaticListClosureMapping(function) || TryEmitImmediateListMapping(function))
+            // Both strict and relaxed generators reach this dispatch.
+            if (TryEmitMapListSelection(function)
+                || TryEmitStaticListClosureMapping(function) || TryEmitImmediateListMapping(function))
             {
                 return true;
             }

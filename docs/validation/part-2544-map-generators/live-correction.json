@@ -1,0 +1,53 @@
+{
+  "'-field/1-lc$^0/1-0-'/1": {
+    "expected": [
+      "{allocate,1,2}"
+    ],
+    "actual": [
+      "{allocate,1,1}"
+    ],
+    "fixed": [
+      "{allocate,1,2}"
+    ]
+  },
+  "'-filter/2-lc$^0/1-0-'/2": {
+    "expected": [
+      "{allocate,1,3}"
+    ],
+    "actual": [
+      "{allocate,1,1}"
+    ],
+    "fixed": [
+      "{allocate,1,3}"
+    ]
+  },
+  "'-maps_only/1-lc$^0/1-0-'/1": {
+    "expected": [
+      "{allocate,1,2}"
+    ],
+    "actual": [
+      "{allocate,1,1}"
+    ],
+    "fixed": [
+      "{allocate,1,2}"
+    ]
+  },
+  "'-marked/1-lc$^0/1-0-'/1": {
+    "expected": [
+      "{allocate,1,2}"
+    ],
+    "actual": [
+      "{allocate,1,1}"
+    ],
+    "fixed": [
+      "{allocate,1,2}"
+    ]
+  },
+  "strict/1": {
+    "expected": [],
+    "actual": [
+      "{allocate,3,1}"
+    ],
+    "fixed": []
+  }
+}

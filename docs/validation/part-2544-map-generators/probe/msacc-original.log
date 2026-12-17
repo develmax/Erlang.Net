@@ -1,0 +1,14 @@
+Average thread real-time    : 73 us
+Accumulated system run-time : 70 us
+Average scheduler run-time  : 31 us
+
+        Thread emulator    sleep
+
+Stats per thread:
+       aux( 1)   13.79%   86.21%
+ scheduler( 1)   33.33%   66.67%
+ scheduler( 2)   42.53%   57.47%
+
+Stats per type:
+           aux   13.79%   86.21%
+     scheduler   38.27%   61.73%

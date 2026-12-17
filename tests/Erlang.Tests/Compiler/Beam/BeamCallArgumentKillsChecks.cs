@@ -24250,6 +24250,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSelectMaps = "Lift relaxed map selections into recursive list helpers without dropping the row.";
+
+    private static void VerifySelectMaps()
+    {
+        const string source = """
+            -module(select_maps).
+            -export([field/1,maps_only/1,marked/1,filter/2,strict/1,by_key/2,checked/1]).
+            field(Xs) -> [V || #{k := V} <- Xs].
+            maps_only(Xs) -> [M || #{}=M <- Xs].
+            marked(Xs) -> [M || #{flag := ok}=M <- Xs].
+            filter(Xs,K) -> [M || #{k := V}=M <- Xs, V =:= K].
+            strict(Xs) -> [V || #{k := V} <:- Xs].
+            by_key(Xs,K) -> [V || #{K := V} <- Xs].
+            checked(Xs) -> N=length(Xs), L=[M || #{flag := ok}=M <- Xs], {N,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "select_maps.erl"));
+
+        bool HasFrame(string name, int live) =>
+            Body(name).Any(op => Opcode(op) == Allocate
+                && Value(Items(op, "Operands").First()) == 1 && Value(Items(op, "Operands").Last()) == live);
+
+        if (!HasFrame("-field/1-lc$^0/1-0-", 2) || !HasFrame("-filter/2-lc$^0/1-0-", 3)
+            || !HasFrame("-strict/1-lc$^0/1-0-", 3) || !HasFrame("-by_key/2-lc$^0/1-0-", 3)
+            || Body("-checked/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
+            || !Body("-field/1-lc$^0/1-0-").Any(item => Opcode(item) == GetMapElements)
+            || !Body("-maps_only/1-lc$^0/1-0-").Any(item => Opcode(item) == IsMap)
+            || !Body("-marked/1-lc$^0/1-0-").Any(item => Opcode(item) == ExactEqualTest)
+            || !Body("-filter/2-lc$^0/1-0-").Any(item => Opcode(item) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongSelectMaps);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSelectMaps);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32195,6 +32238,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifySelectMaps();
         VerifyBifOrder();
         VerifyForwardArgs();
         VerifyDelayedFields();

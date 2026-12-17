@@ -1,0 +1,91 @@
+{
+  "argparse": {
+    "total": 87,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "edlin_expand": {
+    "total": 137,
+    "equal": 32,
+    "old": 32,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-expand_function_parameter_type/7-lc$^0/1-0-'/1",
+      "expand_function_parameter_type/7"
+    ],
+    "extra": 2
+  },
+  "gen_tcp_socket": {
+    "total": 158,
+    "equal": 42,
+    "old": 42,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "inet": {
+    "total": 251,
+    "equal": 126,
+    "old": 125,
+    "gained": [
+      "net_collect_ifopts/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-net_collect_ifopts/3-lc$^0/1-0-'/2",
+      "net_collect_ifopts/3"
+    ],
+    "extra": 0
+  },
+  "msacc": {
+    "total": 51,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-print_stats_overview/2-lc$^0/1-0-'/1",
+      "print_stats_overview/2"
+    ],
+    "extra": 1
+  },
+  "net": {
+    "total": 78,
+    "equal": 41,
+    "old": 40,
+    "gained": [
+      "win_indexes/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-win_indexes/0-lc$^0/1-0-'/1",
+      "'-win_indexes/0-lc$^1/1-1-'/1",
+      "win_indexes/0"
+    ],
+    "extra": 0
+  },
+  "observer_perf_wx": {
+    "total": 101,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "prim_socket": {
+    "total": 156,
+    "equal": 92,
+    "old": 92,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}
