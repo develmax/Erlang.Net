@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2594 — Windows source admission
+
+All 13 source checks passed locally after refreshing the nested monitor and native manifests. [Part 2594 evidence](validation/part-2594-pr152-admission/after.json) covers preflight only.
+
 ## Part 2593 — The Erlang compiler matches the Windows release
 
 The same C# compiler passes now process ordinary source, transformed forms and the release profile. Assembly input joins the post-code-generation passes. The old direct emitter was removed. An uncached comparison matched **1,366/1,366 complete files** totaling 52,525,792 bytes. This adds 512 matches over the stored full census and 28 on the 78-file Part 2592 selection, with no losses. All seven additional source examples matched without a build profile.

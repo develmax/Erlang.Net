@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2594 — Source admission
+
+The failed Windows jobs stopped before test execution. Updating input identities changes no Erlang semantics or runtime classifications.
+
 ## Part 2593 — Remaining scope after source-to-BEAM parity
 
 There are no observed byte differences in the measured 1,366-file Windows OTP 29.1.1 release. The compiler uses the recorded Windows build environment, reachable translated passes and selected transform providers. The BER generator covers the exercised schema constructs. Arbitrary application build recipes, all ASN.1 options, unsupported transforms and complete diagnostic equivalence require additional inputs and tests. The separate managed-code generator has its own language coverage.

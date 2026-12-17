@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2592-pr150-validation/regression/full-managed.json",
+  "ComparisonTestReport": "validation/part-2593-compiler-passes/regression/full-managed.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -478,6 +478,7 @@
         "Part 2067: the ranked historical worklist has 155 verified source witnesses and 670 pending paths. The active acceptance snapshot has 17 actual equal files and native preparation, plus selected Diameter and Merl outcomes.",
         "Part 2068: large-root observation reuse preserves two exact trial outputs and native loading. The trial changes remain isolated and the original compiler continues the full acceptance.",
         "Part 2069: sixteen additional persisted files are exact and prepare in pinned Windows ERTS. Record expansion and graph outcomes agree. The historical worklist now records 170 exact source witnesses.",
+        "Part 2594. Refreshed Windows source admissions. The compiler and runtime are unchanged. The previous 10,734-test snapshot remains the readiness input.",
         "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module)."
       ],
       "Id": "Compiler",

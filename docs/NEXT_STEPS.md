@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2594 — Check the PR 152 validation run
+
+Check each Windows job on the updated PR head. Use [the previous failure list](validation/part-2594-pr152-admission/ci.json) to distinguish admission failures from subsequent test failures.
+
 ## After Part 2593
 
 1. Keep [ordinary source controls](validation/part-2593-compiler-passes/novel/README.md) and [Windows release inputs](validation/part-2593-compiler-passes/corpus/inputs.json) separate. For future compiler changes select examples by the affected pass and its negative controls. Check the full release from scratch when the shared lowering or input closure changes.

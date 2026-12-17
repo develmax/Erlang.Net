@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2594 — Validation scope
+
+No compiler or runtime changes. The 1,366 whole-file comparisons and 10,734 combined test passes belong to Part 2593. The [registration counts](validation/part-2594-pr152-admission/registered.json) are unchanged.
+
 ## Part 2593 — Compiler output and runtime coverage
 
 [Windows OTP 29.1.1](validation/part-2593-compiler-passes/README.md) matched all **1,366 whole files** and 103,748 decoded functions. Pinned ERTS loaded all outputs and executed `module_info(module)`. Seventeen selected behavior checks and seven new source examples provide separate evidence. Managed preparation reached 1,365 modules and isolated execution reached 1,359 with explicit providers. This leaves a primitive dependency in `erl_ddll` and six on-load environments. No managed MFA registration or compatibility classification changed.

@@ -1,0 +1,11 @@
+test_actual_committed_workflow_matches_all_dependency_bytes (test_source_bindings.IntegratedBindingsTests.test_actual_committed_workflow_matches_all_dependency_bytes) ... ok
+test_current_source_freezes_survive_windows_checkout_filters (test_source_bindings.IntegratedBindingsTests.test_current_source_freezes_survive_windows_checkout_filters) ... ok
+test_known_producer_roles_cannot_drop_required_fields (test_source_bindings.IntegratedBindingsTests.test_known_producer_roles_cannot_drop_required_fields) ... ok
+test_packet_attribute_never_resolves_to_repository_attribute (test_source_bindings.IntegratedBindingsTests.test_packet_attribute_never_resolves_to_repository_attribute) ... ok
+test_stale_or_missing_environment_pin_is_rejected_before_execution (test_source_bindings.IntegratedBindingsTests.test_stale_or_missing_environment_pin_is_rejected_before_execution) ... ok
+test_stale_powershell_caller_is_rejected_before_observer_execution (test_source_bindings.IntegratedBindingsTests.test_stale_powershell_caller_is_rejected_before_observer_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.304s
+
+OK
