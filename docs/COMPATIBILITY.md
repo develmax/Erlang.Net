@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2563. Twelve modules returned their identities on the installed, parent and candidate images under Windows ERTS. The fixture checks mixed numeric equality, term order, a tuple field, a nonboolean result and a fallible element guard. [Validation](validation/part-2563-guard-results/README.md).
+Part 2564. Sixteen modules were loaded under Windows ERTS and returned their identities. The fixture checks uncaptured, captured and alternative patterns, a catch-all, two sibling lambdas and function_clause errors. [Validation](validation/part-2564-residual-ids/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

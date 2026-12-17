@@ -25125,6 +25125,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongResidualIds = "Reserve all partial lambda failure names before lifting anonymous definitions.";
+
+    private static void VerifyResidualIds()
+    {
+        const string source = """
+            -module(residual_ids).
+            -compile(inline).
+            -export([field/1,pair/2,key/1,joined/1,plain/1,two/1]).
+            field(L) -> lists:map(fun({X,_}) -> X end,L).
+            pair(L,P) -> lists:map(fun({X,_}) -> {P,X} end,L).
+            key(L) -> lists:map(fun({a,X}) -> X; ({b,Y}) -> Y end,L).
+            joined(L) -> lists:map(fun({a,X}) -> X; (Y) -> Y end,L).
+            plain(L) -> lists:map(fun(X) -> {ok,X} end,L).
+            two(L) -> {lists:map(fun({X,_}) -> X end,L),lists:map(fun({_,Y}) -> Y end,L)}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "residual_ids.erl"));
+
+        if (Body("-field/1-anonymous-1-").Length == 0
+            || Body("-pair/2-anonymous-1-").Length == 0
+            || Body("-pair/2-inlined-0-").Length == 0
+            || Body("-key/1-anonymous-1-").Length == 0
+            || Body("-joined/1-anonymous-0-").Length == 0
+            || Body("-plain/1-anonymous-0-").Length == 0
+            || !Body("-two/1-anonymous-2-").Any(op => Opcode(op) == GetTupleElement && Value(Items(op, "Operands").ElementAt(1)) == 0)
+            || !Body("-two/1-anonymous-3-").Any(op => Opcode(op) == GetTupleElement && Value(Items(op, "Operands").ElementAt(1)) == 1))
+        {
+            throw new InvalidOperationException(WrongResidualIds);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongResidualIds);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33089,6 +33129,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOrderedFieldCycles();
         VerifyTerminalFunArguments();
         VerifyGuardResults();
+        VerifyResidualIds();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

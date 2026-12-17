@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2563 reuses the C# predicate return traversal and type encoder following Apache-2.0 OTP beam_ssa_opt:ssa_opt_redundant_br and redundant_br_safe_bool, beam_ssa_codegen and beam_ssa_type. No new dependency. [Validation](validation/part-2563-guard-results/README.md).
+Part 2564 reuses the C# closure identity and local definition order planners following Apache-2.0 OTP cerl_inline:kill_id_anns, beam_core_to_ssa:translate_fc_args and uexpr, v3_core:safe_list. No new dependency. [Validation](validation/part-2564-residual-ids/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

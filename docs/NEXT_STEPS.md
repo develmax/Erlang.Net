@@ -1,6 +1,6 @@
 # Next steps
 
-Account for function_clause reservations before assigning residual lambda identities. [Validation](validation/part-2563-guard-results/README.md).
+Check closed callback transfers, including arity, captures and the lambda operand of call_fun2. [Validation](validation/part-2564-residual-ids/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

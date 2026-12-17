@@ -1,0 +1,23 @@
+~ '-flatten_exports/1-anonymous-1-'/1
+{label,1}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],299}]}
+{func_info,{atom,beam_asm},{atom,'-flatten_exports/1-anonymous-1-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},3]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,2}}
+{get_tuple_element,{x,0},2,{x,0}}
+{bs_create_bin,{f,0},0,3,32,{x,0},{list,[{atom,integer},1,1,nil,{x,1},{integer,32},{atom,integer},2,1,nil,{x,2},{integer,32},{atom,integer},3,1,nil,{x,0},{integer,32}]}}
+return
+~ flatten_exports/1
+{label,1}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],298}]}
+{func_info,{atom,beam_asm},{atom,flatten_exports},1}
+{label,2}
+{allocate_heap,0,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{beam_asm,'-flatten_exports/1-anonymous-1-',1},4,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],299}]}
+{call_ext,2,{extfunc,lists,map,2}}
+{call_ext_last,1,{extfunc,erlang,list_to_binary,1},0}
