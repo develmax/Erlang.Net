@@ -1,0 +1,53 @@
+{
+  "megaco_per_media_gateway_control_v1": {
+    "total": 493,
+    "equal": 300,
+    "old": 298,
+    "gained": [
+      "enc_IP4Address/1",
+      "enc_IP6Address/1"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_IP4Address/1",
+      "enc_IP6Address/1"
+    ],
+    "extra": 0
+  },
+  "megaco_per_media_gateway_control_v2": {
+    "total": 564,
+    "equal": 341,
+    "old": 337,
+    "gained": [
+      "enc_IP4Address/1",
+      "enc_IP6Address/1",
+      "enc_IndAudEventBufferDescriptor/1",
+      "enc_IndAudSignal/1"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_IP4Address/1",
+      "enc_IP6Address/1",
+      "enc_IndAudEventBufferDescriptor/1",
+      "enc_IndAudSignal/1"
+    ],
+    "extra": 0
+  },
+  "megaco_per_media_gateway_control_v3": {
+    "total": 599,
+    "equal": 356,
+    "old": 353,
+    "gained": [
+      "enc_IP4Address/1",
+      "enc_IP6Address/1",
+      "enc_IndAudEventBufferDescriptor/1"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_IP4Address/1",
+      "enc_IP6Address/1",
+      "enc_IndAudEventBufferDescriptor/1"
+    ],
+    "extra": 0
+  }
+}

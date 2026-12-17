@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+A=M:enc_IP4Address({'IP4Address',[1,2,3,4],asn1_NOVALUE}),
+B=M:enc_IP4Address({'IP4Address',<<1,2,3,4>>,65535}),
+C=M:enc_IP6Address({'IP6Address',<<0:128>>,0}),
+D=M:enc_IP6Address({'IP6Address',<<0:128>>,asn1_NOVALUE}),
+[begin {'EXIT',{error,{asn1,{illegal_integer,X}}}}=catch M:enc_IP4Address({'IP4Address',<<0:32>>,X}) end || X <- [-1,65536,bad]],
+{'EXIT',{badarg,_}}=catch M:enc_IP6Address({bad,bad,asn1_NOVALUE}),
+{'EXIT',{if_clause,_}}=catch M:enc_IP4Address({bad,[],bad}),
+io:format("~w~n",[{A,B,C,D}]),halt().

@@ -23868,6 +23868,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
+
+    private static void VerifyCheckedBits()
+    {
+        const string source = """
+            -module(checked_bits).
+            -export([packed/1,other/1]).
+            packed(T) ->
+                [begin A=element(3,T), if A =:= none -> absent; true -> present end end, marker,
+                 begin B=element(2,T), C=iolist_to_binary(B), D=byte_size(C), if D =:= 2 -> C end end |
+                 begin E=element(3,T), if E =:= none -> [];
+                                            E bsr 5 =:= 0 -> <<E:5>>;
+                                            true -> exit({problem,{range,E}}) end end].
+            other(T) ->
+                [begin A=element(3,T), if A =:= none -> absent; true -> present end end,
+                 begin B=element(2,T), C=iolist_to_binary(B), D=byte_size(C), if D =:= 1 -> C end end |
+                 begin E=element(3,T), if E =:= none -> [];
+                                            E bsr 5 =:= 0 -> <<E:8>>;
+                                            true -> exit({problem,{range,E}}) end end].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_bits.erl"));
+        if (!Body("packed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("packed").Count(op => Opcode(op) == GetTupleElement) != 2
+            || Body("packed").Any(op => Opcode(op) == TrimFrame)
+            || Body("other").Count(op => Opcode(op) == BifTwo) < 2)
+        {
+            throw new InvalidOperationException(WrongCheckedBits);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCheckedBits);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedOctets = "Retain converted bytes across guarded calls and trim on the selected edge.";
 
     private static void VerifyCheckedOctets()
@@ -31772,6 +31812,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBinaryFields();
         VerifyDeferredPayload();
         VerifyLocalRows();
+        VerifyCheckedBits();
         VerifyCheckedOctets();
         VerifyProjectedFlags();
         VerifySortedFields();

@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2534. Windows ERTS checked the three versions of enc_StatisticsParameter for absent and present values, enc_PropertyParm, enc_EventParameter and enc_SigParameter for absent values, and error order for invalid input and length. The independent fixture also checks a branch that returns the original value instead of the converted bytes. [Validation](validation/part-2534-sized-fields/README.md).
+Part 2535. Windows ERTS exercised enc_IP4Address and enc_IP6Address with absent fields and boundary values, invalid conversion and length, and exit terms for negative, oversized and noninteger operands. Extra Windows ERTS probes exercise the changed audited descriptors in versions 2 and 3. The fixture checks a non-octet width and a deliberately mismatched width. All 17 ERTS runs exited normally, with identical output for each set of probes. [Validation](validation/part-2535-guarded-bit-tails/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

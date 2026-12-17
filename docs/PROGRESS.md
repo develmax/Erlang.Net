@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2534 matched 988/1656 normalized functions, 0/3 candidate files and 48/48 controls. The last corpus inventory remains 854/1366 at Part 2507. [Validation](validation/part-2534-sized-fields/README.md).
+Part 2535 matched 997/1656 normalized functions, 0/3 candidate files and 48/48 controls. The last corpus inventory remains 854/1366 at Part 2507. [Validation](validation/part-2535-guarded-bit-tails/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 

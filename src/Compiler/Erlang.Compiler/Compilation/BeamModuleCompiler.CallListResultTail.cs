@@ -2271,23 +2271,23 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable input],
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Guard: null, Patterns: [Pattern.Variable input],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                         Expr.Case { Value: Expr.Variable subject } choice,
                         Expr.Match { Pattern: MapPattern pattern, Value: Expr.Variable source } match,
                         Expr.Binary
-                        {
-                            Operator: ErlangOperators.OrElse, Left: Expr.Call
                             {
-                                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
-                                Arguments: [Expr.Variable tested, var members]
-                            } predicate, Right: Expr.Call reject
-                        }, _, .., Expr.Variable returned]
-                    } body
-                }]
+                                Operator: ErlangOperators.OrElse, Left: Expr.Call
+                                {
+                                    Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
+                                    Arguments: [Expr.Variable tested, var members]
+                                } predicate, Right: Expr.Call reject
+                            }, _, .., Expr.Variable returned]
+                        } body
+                    }]
                 || input.Name != subject.Name || input.Name != source.Name || input.Name != returned.Name
                 || ReadAtomMapFields(pattern) is not { } fields || !DistinctBindings([input, .. fields.Select(f => f.Variable)])
                 || fields.Length != body.Items.Count - 3 || fields.All(f => f.Variable.Name != tested.Name)
@@ -4441,6 +4441,86 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record GuardedBitTail(
+            Expr.Binary Shift,
+            Expr.Bits Binary,
+            List<BinaryConstructionSegment> Segments,
+            Expr.Call Exit,
+            List<Atom> Tags
+        );
+
+        private GuardedBitTail? ReadGuardedBitTail(Expr.If choice, Pattern.Variable field)
+        {
+            if (choice.Clauses is not [_,
+                {
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.ExactEqual,
+                        Left: Expr.Binary
+                        {
+                            Operator: ErlangOperators.ShiftRight, Left: Expr.Variable source,
+                            Right: Expr.Literal { Value: Integer amount }
+                        } shift,
+                        Right: Expr.Literal { Value: Integer zero }
+                    },
+                    Body: Expr.Bits { Segments: [{ Type: BitSegmentTypes.Integer, Value: Expr.Variable value } segment] } bits
+                }, var fallback]
+                || source.Name != field.Name || value.Name != field.Name || zero.Value != 0
+                || FixedSize(segment) is not int size || size <= 0 || amount.Value != size * segment.Unit
+                || ReadTaggedExit(fallback.Body, field.Name) is not { } error
+                || !TryResolveOrdinaryCallTarget(error.Call, out var module, allowControlTransfer: true) || module != ErlangModuleNames.Module)
+            {
+                return null;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments is not [{ Bytes: null, Size: Expr.Literal }])
+            {
+                return null;
+            }
+
+            return new GuardedBitTail(
+                shift,
+                bits,
+                segments,
+                error.Call,
+                error.Tags
+            );
+        }
+
+        // Failure of the shift is guard failure. Only its successful edge
+        // establishes integer operands for the test and the construction.
+        private void EmitGuardedBitTail(
+            GuardedBitTail plan,
+            int rejected,
+            int words,
+            BeamSourceLocation previous
+        )
+        {
+            owner.Op(GcBifTwo, LabelTag, rejected);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, plan.Shift.Operator, 2));
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(((Expr.Literal)plan.Shift.Right).Value);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(ExactEqualTest, LabelTag, rejected);
+            owner.EmitTypedRegister(2, IntegerTypeBits);
+            owner.LiteralOperand(Term.I(0));
+            owner.EmitArithmeticLine(plan.Binary.SourceLine, ref previous);
+            owner.BeginBinaryConstruction(
+                0,
+                2,
+                BinaryConstructionResultUnit(plan.Segments),
+                1,
+                plan.Segments.Count,
+                words
+            );
+            var segment = plan.Segments[0];
+            EmitBinaryConstructionSegment(segment);
+            owner.EmitTypedRegister(1, IntegerTypeBits);
+            owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+        }
+
         // Each call consumes a field of the same tuple. The first element/2
         // can fail before allocation. Only its normal edge proves a lower
         // bound for subsequent reads, even across a clobbering call.
@@ -4466,9 +4546,16 @@ internal sealed partial class BeamModuleCompiler
                 && ReadChoice(tail) is { } suffix && suffix.Position == flag.Position
                 && TryFoldSourceConstant(flag.Equal, out var equal)
                 && TryFoldSourceConstant(flag.Other, out var other)
-                && IsNilExpression(suffix.Equal) && suffix.Other is Expr.Call terminal
-                && MatchesVariables(terminal.Arguments, suffix.Field) && TryResolveOrdinaryCallTarget(terminal, out _))
+                && flag.Decision.Clauses.Count == 2 && IsNilExpression(suffix.Equal))
             {
+                var bitTail = ReadGuardedBitTail(suffix.Decision, suffix.Field);
+                var terminal = suffix.Other as Expr.Call;
+                if (bitTail is null && (suffix.Decision.Clauses.Count != 2 || terminal is null
+                    || !MatchesVariables(terminal.Arguments, suffix.Field) || !TryResolveOrdinaryCallTarget(terminal, out _)))
+                {
+                    return false;
+                }
+
                 int first = 1;
                 while (first < list.Items.Count && AttributeLiteral.TryNormalizeConstant(list.Items[first], out var literal))
                 {
@@ -4500,11 +4587,16 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
+                if (bitTail is not null && (sized is null || calls.Count != 0))
+                {
+                    return false;
+                }
+
                 // Literals are materialized only by put_list. A checked binary
                 // must survive until after the tail call, even on its own.
                 // With no later producer the binary cannot share the
                 // tuple's slot until the suffix has been projected.
-                int resultSlots = Math.Max(1, calls.Count);
+                int resultSlots = bitTail is null ? Math.Max(1, calls.Count) : 0;
                 int width = resultSlots + (sized.HasValue ? 2 : 1);
                 int tupleSlot = width - 1;
                 int flagSlot = tupleSlot - 1;
@@ -4536,7 +4628,13 @@ internal sealed partial class BeamModuleCompiler
                     failed = Label();
                     owner.EmitTuplePart(0, field.Index - 1, 0);
                     marker = EmitConvertedByteSize(field.Convert, field.Measure, marker);
-                    SaveOutgoingX(0, 0);
+                    // A guarded bit construction never calls out on the
+                    // success path, so the measured value stays in X0.
+                    if (bitTail is null)
+                    {
+                        SaveOutgoingX(0, 0);
+                    }
+
                     owner.Op(ExactEqualTest, LabelTag, failed);
                     owner.EmitTypedRegister(
                         1,
@@ -4549,7 +4647,7 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitTuplePart(
                         tupleSlot,
                         next - 1,
-                        0,
+                        bitTail is null ? 0 : 1,
                         YRegisterTag
                     );
                 }
@@ -4577,29 +4675,57 @@ internal sealed partial class BeamModuleCompiler
 
                 // The final projection kills the tuple. Its slot can now
                 // hold the last result on both sides of the tail decision.
-                bool trim = calls.Count == 0;
-                EmitExactInput(trim ? 0 : 1, suffix.Key, present);
-                BuildList(false);
-                Mark(present);
-                if (trim)
+                bool trim = calls.Count == 0 && bitTail is null;
+                if (bitTail is not null)
                 {
-                    // Only the saved binary and flag cross this call. The
-                    // tuple is dead, so the lowest slot can move into it.
-                    owner.MoveRegister(
-                        YRegisterTag,
-                        0,
-                        YRegisterTag,
-                        tupleSlot
+                    int rejected = Label();
+                    EmitExactInput(1, suffix.Key, present);
+                    BuildList(false);
+                    Mark(present);
+                    EmitGuardedBitTail(
+                        bitTail,
+                        rejected,
+                        checked(list.Items.Count * ConsHeapWords),
+                        marker
                     );
-                    EmitRangeTrim(1, width - 1);
+                    BuildList(true);
+                    Mark(rejected);
+                    EmitTaggedExit(
+                        bitTail.Exit,
+                        bitTail.Tags,
+                        marker,
+                        framed: true,
+                        live: 2,
+                        source: 1,
+                        frameSlots: width
+                    );
                 }
                 else
                 {
-                    owner.MoveToX0(XRegisterTag, 1);
+                    EmitExactInput(trim ? 0 : 1, suffix.Key, present);
+                    BuildList(false);
+                    Mark(present);
+                    if (trim)
+                    {
+                        // Only the saved binary and flag cross this call. The
+                        // tuple is dead, so the lowest slot can move into it.
+                        owner.MoveRegister(
+                            YRegisterTag,
+                            0,
+                            YRegisterTag,
+                            tupleSlot
+                        );
+                        EmitRangeTrim(1, width - 1);
+                    }
+                    else
+                    {
+                        owner.MoveToX0(XRegisterTag, 1);
+                    }
+
+                    EmitBranchCall(terminal!, marker);
+                    BuildList(true);
                 }
 
-                EmitBranchCall(terminal, marker);
-                BuildList(true);
                 if (sized is { Check: var check })
                 {
                     Mark(failed);
@@ -4624,8 +4750,12 @@ internal sealed partial class BeamModuleCompiler
 
                 void BuildList(bool hasTail)
                 {
-                    EmitOwnedRecordHeap(checked(list.Items.Count * ConsHeapWords), hasTail ? 1 : 0);
-                    int? rest = hasTail ? 0 : null;
+                    if (!hasTail || bitTail is null)
+                    {
+                        EmitOwnedRecordHeap(checked(list.Items.Count * ConsHeapWords), hasTail || bitTail is not null ? 1 : 0);
+                    }
+
+                    int? rest = hasTail ? bitTail is null ? 0 : 1 : null;
                     for (int i = calls.Count - 1; i >= 0; i--)
                     {
                         int slot = SavedResult(i);
@@ -4634,7 +4764,11 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     int removed = hasTail && trim ? 1 : 0;
-                    if (sized.HasValue)
+                    if (bitTail is not null)
+                    {
+                        EmitBranchCons(() => owner.Operand(XRegisterTag, 0), rest, 0);
+                    }
+                    else if (sized.HasValue)
                     {
                         int binarySlot = removed == 0 ? 0 : tupleSlot - removed;
                         EmitBranchCons(() => owner.Operand(YRegisterTag, binarySlot), rest, 0);
@@ -4749,7 +4883,7 @@ internal sealed partial class BeamModuleCompiler
 
             int ResultSlot(int i) => i == slots - 1 ? source : source - 1 - i;
 
-            (Expr.Call Read, Pattern.Variable Field, int Position, Atom Key, Expr Equal, Expr Other)? ReadChoice(Expr value)
+            (Expr.Call Read, Pattern.Variable Field, int Position, Atom Key, Expr Equal, Expr Other, Expr.If Decision)? ReadChoice(Expr value)
             {
                 while (value is Expr.Block block)
                 {
@@ -4767,15 +4901,12 @@ internal sealed partial class BeamModuleCompiler
                                 Arguments: [Expr.Literal { Value: Integer index }, Expr.Variable tuple]
                             } read
                         },
-                            Expr.If
-                        {
-                            Clauses: [
-                            { Guard: { } test, Body: var yes },
-                            { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: var no }
-                                ]
-                        }
+                            Expr.If { Clauses: var branches } decision
                         ]
                     }
+                    || branches.Count is not (2 or 3)
+                    || branches[0] is not { Guard: { } test, Body: var yes }
+                    || branches[^1] is not { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: var no }
                     || tuple.Name != input.Name || index.Value <= 0 || index.Value > int.MaxValue
                     || IsWildcard(field) || !names.Add(field.Name) || !owner.ResolvesErlangBif(read)
                     || ReadSavedAtomEquality(test) is not { } check || check.Variable != field.Name)
@@ -4783,7 +4914,7 @@ internal sealed partial class BeamModuleCompiler
                     return null;
                 }
 
-                return (read, field, (int)index.Value, check.Key, yes, no);
+                return (read, field, (int)index.Value, check.Key, yes, no, decision);
             }
 
             (int Index, Expr.Call Convert, Expr.Call Measure, Integer Length, Expr.If Check)? ReadSizedField(Expr value)

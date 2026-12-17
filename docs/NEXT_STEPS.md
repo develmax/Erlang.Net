@@ -1,6 +1,6 @@
 # Next steps
 
-Check unsigned integer guard paths at bitstring tails, including exit reasons and operand liveness. [Validation](validation/part-2534-sized-fields/README.md).
+Inspect checked fields with intermediate bitstring joins and later tuple reads outside the established width. [Validation](validation/part-2535-guarded-bit-tails/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
