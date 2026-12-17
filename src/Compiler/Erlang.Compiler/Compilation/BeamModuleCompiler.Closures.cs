@@ -79,7 +79,7 @@ internal sealed partial class BeamModuleCompiler
             ClosureTail? tail = tails[index];
             int ordinal = tail is null ? --anonymousOrdinal : recursiveOrdinal++;
             if (ReadReturnedClosure(
-                function,
+                directLambdaOwners.GetValueOrDefault((function.Name, function.Arity)) ?? function,
                 parent,
                 functions[index],
                 location,

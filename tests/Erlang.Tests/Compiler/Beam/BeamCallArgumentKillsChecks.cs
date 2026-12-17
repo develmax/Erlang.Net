@@ -25250,6 +25250,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDirectLambdas = "Call a closed lambda directly only when every use has the declared arity.";
+
+    private static void VerifyDirectLambdas()
+    {
+        const string source = """
+            -module(direct_lambdas).
+            -export([bound/1,create/2,escape/1,captured/2,wrong/0]).
+            bound(A) -> F=fun(X) -> {value,X} end, {F(A),F(next)}.
+            create(L,B) -> Make=fun(P) -> fun(X)-> {P,X} end end,
+                case B of true -> lists:map(Make(left), L); false -> lists:map(Make(right), L) end.
+            escape(V) -> F=fun(X) -> X end, {F(V),F}.
+            captured(A,B) -> F=fun(X)-> {A,X} end, F(B).
+            wrong() -> F=fun(X)-> X end, F().
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "direct_lambdas.erl"));
+
+        if (Body("bound").Count(op => Opcode(op) == LocalCall) != 2
+            || Body("bound").Any(op => Opcode(op) == MakeFun)
+            || Body("create").Any(op => Opcode(op) == MakeFun)
+            || Body("-create/2-fun-0-").Length == 0
+            || !Body("-create/2-fun-1-").Any(op => Opcode(op) == MakeFun)
+            || !Body("escape").Any(op => Opcode(op) == MakeFun)
+            || !Body("wrong").Any(op => Opcode(op) == MakeFun))
+        {
+            throw new InvalidOperationException(WrongDirectLambdas);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDirectLambdas);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33217,6 +33255,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyResidualIds();
         VerifyKnownTargets();
         VerifyClosureGroups();
+        VerifyDirectLambdas();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

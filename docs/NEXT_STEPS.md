@@ -1,6 +1,6 @@
 # Next steps
 
-Check lambda table ordering for repeated named function references in lists. [Validation](validation/part-2566-closure-groups/README.md).
+Trace remaining reordered branches before local fun references and match exits. [Validation](validation/part-2567-direct-lambdas/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

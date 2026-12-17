@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2566 reuses the C# layout planner and outgoing argument scheduler following Apache-2.0 OTP beam_ssa_codegen:classify_heap_need and setup_args, beam_ssa_pre_codegen:linear_scan. No new dependency. [Validation](validation/part-2566-closure-groups/README.md).
+Part 2567 reuses the C# capture analysis and expression rewriter following Apache-2.0 OTP beam_ssa_type:opt_fun_call, beam_core_to_ssa:uexpr and beam_asm lambda indexing. No new dependency. [Validation](validation/part-2567-direct-lambdas/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

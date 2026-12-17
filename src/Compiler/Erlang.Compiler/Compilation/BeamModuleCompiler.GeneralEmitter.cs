@@ -543,7 +543,8 @@ internal sealed partial class BeamModuleCompiler
 
         internal void Function(FunctionDefinition function)
         {
-            parentFunction ??= function;
+            // Nested closures keep the original lexical name after direct lifting.
+            parentFunction ??= (owner.layoutProbeSource ?? owner).directLambdaOwners.GetValueOrDefault((function.Name, function.Arity)) ?? function;
             if (owner.receiveScratchRegisters is null && (TryEmitFoldedTailTest(function)
                     || TryEmitBinaryReceiveFold(function)
                     || TryEmitGuardedDynamicTail(function)

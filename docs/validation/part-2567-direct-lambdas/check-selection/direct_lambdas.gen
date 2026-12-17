@@ -1,0 +1,132 @@
+~ '-bound/1-fun-0-'/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,direct_lambdas},{atom,'-bound/1-fun-0-'},1}
+{label,2}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,value},{x,0}]}}
+return
+~ '-captured/2-fun-0-'/2
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,direct_lambdas},{atom,'-captured/2-fun-0-'},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,1},{x,0}]}}
+return
+~ '-create/2-fun-0-'/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,direct_lambdas},{atom,'-create/2-fun-0-'},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,1},{x,0}]}}
+return
+~ '-create/2-fun-1-'/1
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,direct_lambdas},{atom,'-create/2-fun-1-'},1}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},1}
+{make_fun3,{direct_lambdas,'-create/2-fun-0-',2},3,uniq,{x,0},{list,[{x,0}]}}
+return
+~ '-escape/1-fun-0-'/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,direct_lambdas},{atom,'-escape/1-fun-0-'},1}
+{label,2}
+return
+~ '-wrong/0-fun-0-'/1
+{label,1}
+{line,[{location,[],8}]}
+{func_info,{atom,direct_lambdas},{atom,'-wrong/0-fun-0-'},1}
+{label,2}
+return
+~ bound/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,direct_lambdas},{atom,bound},1}
+{label,2}
+{allocate,1,1}
+{init_yregs,{list,[{y,0}]}}
+{call,1,{direct_lambdas,'-bound/1-fun-0-',1}}
+{move,{x,0},{y,0}}
+{move,{atom,next},{x,0}}
+{call,1,{direct_lambdas,'-bound/1-fun-0-',1}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{y,0},{x,0}]}}
+{deallocate,1}
+return
+~ captured/2
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,direct_lambdas},{atom,captured},2}
+{label,2}
+{allocate_heap,1,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{direct_lambdas,'-captured/2-fun-0-',2},1,uniq,{y,0},{list,[{x,0}]}}
+{move,{x,1},{x,0}}
+{move,{y,0},{x,1}}
+{call_fun,1}
+{deallocate,1}
+return
+~ create/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,direct_lambdas},{atom,create},2}
+{label,2}
+{select_val,{x,1},{f,5},{list,[{atom,false},{f,4},{atom,true},{f,3}]}}
+{label,3}
+{allocate,1,1}
+{move,{x,0},{y,0}}
+{move,{atom,left},{x,0}}
+{line,[{location,[],5}]}
+{call,1,{direct_lambdas,'-create/2-fun-1-',1}}
+{move,{y,0},{x,1}}
+{call_ext_last,2,{extfunc,lists,map,2},1}
+{label,4}
+{allocate,1,1}
+{move,{x,0},{y,0}}
+{move,{atom,right},{x,0}}
+{call,1,{direct_lambdas,'-create/2-fun-1-',1}}
+{move,{y,0},{x,1}}
+{call_ext_last,2,{extfunc,lists,map,2},1}
+{label,5}
+{case_end,{x,1}}
+~ escape/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,direct_lambdas},{atom,escape},1}
+{label,2}
+{allocate_heap,1,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{direct_lambdas,'-escape/1-fun-0-',1},0,uniq,{y,0},{list,[]}}
+{move,{y,0},{x,1}}
+{call_fun,1}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{x,0},{y,0}]}}
+{deallocate,1}
+return
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,direct_lambdas},{atom,module_info},0}
+{label,2}
+{move,{atom,direct_lambdas},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,direct_lambdas},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,direct_lambdas},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ wrong/0
+{label,1}
+{line,[{location,[],8}]}
+{func_info,{atom,direct_lambdas},{atom,wrong},0}
+{label,2}
+{allocate_heap,0,{alloc,[{words,0},{floats,0},{funs,1}]},0}
+{make_fun3,{direct_lambdas,'-wrong/0-fun-0-',1},2,uniq,{x,0},{list,[]}}
+{call_fun,0}
+{deallocate,0}
+return
