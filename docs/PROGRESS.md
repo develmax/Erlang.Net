@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2592 closes validation of the merged PR 150 tree. The full managed harness passed 10,718 cases and the remote Windows platform passed 7,845. The compact compiler matched 50/78 whole files, including 12/12 controls. The package checks finished after recovery from disk exhaustion. [Scopes and failures](validation/part-2592-pr150-validation/README.md).
+
 Part 2591 integrates main f53eadd0b and repairs the ten Windows PR 150 regressions in the direct emitter. After integrating main, 11/11 targeted tests passed in 13.100 seconds, including all ten original failures and the selected parse transform. The standard boot child passed 32 file-service comparisons in 43.301 seconds. [Validation](validation/part-2591-frame-repair/README.md).
 
 Part 2590 adds managed OTP 29.1.1 comment scanning and executes a source-built BEAM parse transform before direct emission in an explicit prepared host. The genuine merl_transform stage matched 32 annotated native forms, not the complete release image. [Scoped validation](validation/part-2590-merl-transform/README.md).

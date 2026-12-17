@@ -1,0 +1,199 @@
+{
+  "allEmitted": {
+    "candidate": 4273,
+    "delta": 1878,
+    "equal": 2643,
+    "files": 77,
+    "groups": {
+      "assignment": {
+        "exclusiveBlockers": null,
+        "files": 16,
+        "functions": 159,
+        "onlyFirstSymptom": []
+      },
+      "dispatch": {
+        "exclusiveBlockers": null,
+        "files": 10,
+        "functions": 64,
+        "onlyFirstSymptom": []
+      },
+      "early": {
+        "exclusiveBlockers": null,
+        "files": 20,
+        "functions": 423,
+        "onlyFirstSymptom": []
+      },
+      "helper set": {
+        "exclusiveBlockers": null,
+        "files": 6,
+        "functions": 319,
+        "onlyFirstSymptom": []
+      },
+      "late": {
+        "exclusiveBlockers": null,
+        "files": 15,
+        "functions": 60,
+        "onlyFirstSymptom": []
+      },
+      "other": {
+        "exclusiveBlockers": null,
+        "files": 24,
+        "functions": 375,
+        "onlyFirstSymptom": []
+      },
+      "target": {
+        "exclusiveBlockers": null,
+        "files": 20,
+        "functions": 206,
+        "onlyFirstSymptom": [
+          "megaco_erl_dist_encoder_mc"
+        ]
+      },
+      "test": {
+        "exclusiveBlockers": null,
+        "files": 7,
+        "functions": 30,
+        "onlyFirstSymptom": []
+      },
+      "wide": {
+        "exclusiveBlockers": null,
+        "files": 23,
+        "functions": 242,
+        "onlyFirstSymptom": []
+      }
+    },
+    "reference": 4450
+  },
+  "historical": {
+    "assignment": {
+      "exclusiveBlockers": null,
+      "files": 13,
+      "functions": 140,
+      "onlyFirstSymptom": []
+    },
+    "dispatch": {
+      "exclusiveBlockers": null,
+      "files": 7,
+      "functions": 55,
+      "onlyFirstSymptom": []
+    },
+    "early": {
+      "exclusiveBlockers": null,
+      "files": 17,
+      "functions": 333,
+      "onlyFirstSymptom": []
+    },
+    "helper set": {
+      "exclusiveBlockers": null,
+      "files": 5,
+      "functions": 318,
+      "onlyFirstSymptom": []
+    },
+    "late": {
+      "exclusiveBlockers": null,
+      "files": 13,
+      "functions": 58,
+      "onlyFirstSymptom": []
+    },
+    "other": {
+      "exclusiveBlockers": null,
+      "files": 21,
+      "functions": 326,
+      "onlyFirstSymptom": []
+    },
+    "target": {
+      "exclusiveBlockers": null,
+      "files": 18,
+      "functions": 199,
+      "onlyFirstSymptom": [
+        "megaco_erl_dist_encoder_mc"
+      ]
+    },
+    "test": {
+      "exclusiveBlockers": null,
+      "files": 5,
+      "functions": 22,
+      "onlyFirstSymptom": []
+    },
+    "wide": {
+      "exclusiveBlockers": null,
+      "files": 20,
+      "functions": 211,
+      "onlyFirstSymptom": []
+    }
+  },
+  "old12": {
+    "candidate": 266,
+    "delta": 0,
+    "equal": 266,
+    "files": 12,
+    "groups": {},
+    "reference": 266
+  },
+  "primary": {
+    "candidate": 3786,
+    "delta": 1662,
+    "earlierEqual": 2371,
+    "equal": 2371,
+    "files": 65,
+    "groups": {
+      "assignment": {
+        "exclusiveBlockers": null,
+        "files": 13,
+        "functions": 140,
+        "onlyFirstSymptom": []
+      },
+      "dispatch": {
+        "exclusiveBlockers": null,
+        "files": 7,
+        "functions": 55,
+        "onlyFirstSymptom": []
+      },
+      "early": {
+        "exclusiveBlockers": null,
+        "files": 17,
+        "functions": 333,
+        "onlyFirstSymptom": []
+      },
+      "helper set": {
+        "exclusiveBlockers": null,
+        "files": 5,
+        "functions": 318,
+        "onlyFirstSymptom": []
+      },
+      "late": {
+        "exclusiveBlockers": null,
+        "files": 13,
+        "functions": 58,
+        "onlyFirstSymptom": []
+      },
+      "other": {
+        "exclusiveBlockers": null,
+        "files": 21,
+        "functions": 326,
+        "onlyFirstSymptom": []
+      },
+      "target": {
+        "exclusiveBlockers": null,
+        "files": 18,
+        "functions": 199,
+        "onlyFirstSymptom": [
+          "megaco_erl_dist_encoder_mc"
+        ]
+      },
+      "test": {
+        "exclusiveBlockers": null,
+        "files": 5,
+        "functions": 22,
+        "onlyFirstSymptom": []
+      },
+      "wide": {
+        "exclusiveBlockers": null,
+        "files": 20,
+        "functions": 211,
+        "onlyFirstSymptom": []
+      }
+    },
+    "reference": 3962
+  }
+}

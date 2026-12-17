@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Keep validation of the merged frame repair separate — 2026-12-17
+
+Part 2592 records the unchanged tree shared by 12d2a9a72 and 023f3a16c. Rank first instruction differences separately from whole files. Count exclusive blockers only after proving that every other observed difference in a file is resolved.
+
 ## Keep folded list reads live until scheduling is final — 2026-12-17
 
 Part 2591 treats both destinations of a fused list read as consumers of one input interval. Preserve the post-kill X0 reload and combine heap reservations across non-collecting projections after register assignment. [Validation](validation/part-2591-frame-repair/README.md).

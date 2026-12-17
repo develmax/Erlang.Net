@@ -1,0 +1,45 @@
+{
+  "completed": "validate.ps1 177-214, 227-230 from the same inputs; dispatch and Runtime-only blocks not entered by All",
+  "currentSha256": "36cf3f48ed879a93f1d39c56b3407c69875f8543277e06ccbba46b248d48acbe",
+  "logIdentities": [
+    {
+      "bytes": 13948,
+      "log": "stdout.log",
+      "sha256": "352e68bfcbec549d9006a3799de8168608a8fe418a6d88a2511827bc4d340772"
+    },
+    {
+      "bytes": 311,
+      "log": "stderr.log",
+      "sha256": "ae1bcc0caf40294e1b6ad3713c7d01136ed23cd25c9bc8c02f74a2880d608326"
+    },
+    {
+      "bytes": 25756,
+      "log": "compiler-single/build.log",
+      "sha256": "7ed3e1d894c5a7eb3a5273fcfa92d5edd09ea80a5c10783b16b7208f955729c1"
+    },
+    {
+      "bytes": 720512,
+      "log": "continue-build/stdout.log",
+      "sha256": "15a7b7edb22973df5ccae390ce229178fd16a9a5035e6e8c7f8f85408f152bec"
+    },
+    {
+      "bytes": 696,
+      "log": "continue-build/stderr.log",
+      "sha256": "060d291bd87971bf6a4cb8dea09263e7f71ba1c6fb3406064568365445950e13"
+    },
+    {
+      "bytes": 31810,
+      "log": "continue-syntax/stdout.log",
+      "sha256": "56cdd69a9866f2c8b1be45d07a1ad979c9c347d04ebb1371758abe20b0bc62b2"
+    },
+    {
+      "bytes": 0,
+      "log": "continue-syntax/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "preflightAndBuild": "validate.ps1 1-176 completed, 177 ENOSPC",
+  "previousSha256": "f96831ef78a27c55e72d2904c1eb0019df66730abd00c8b8a58851ebde9f4627",
+  "revision": "12d2a9a72b567fab427b90bc9a034a775e9eeab7",
+  "stoppedUtc": "2026-12-17T17:58:56.738988+00:00"
+}

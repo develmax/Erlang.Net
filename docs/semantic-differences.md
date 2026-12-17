@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2592 still observes 27 differing files and one ERL003 rejection on 78 compact compiler inputs. The rejection occurs in release source preparation for a self-hosted transform. Width, allocation and branch differences overlap across functions. [Detailed evidence](validation/part-2592-pr150-validation/README.md).
+
 Part 2591 restores the decoder and constructor placement contracts in the unprofiled emitter. The independent release pass experiment has a different compiler identity. Branch release equality still needs measurement after the merge. [Validation](validation/part-2591-frame-repair/README.md).
 
 Part 2590 removes the witnessed source-form blocker for the prepared-host merl_transform path. The annotated forms match, but the release image differs: 17,852 bytes versus the 17,592-byte Windows reference. Code differs (4,487 versus 4,103 bytes); the remaining work includes allocation and flow. [Scoped validation](validation/part-2590-merl-transform/README.md).

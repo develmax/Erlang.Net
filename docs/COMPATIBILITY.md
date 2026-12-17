@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2592 confirms 77 native admissions and 14 selected behavior comparisons for the compact emitter on the merged PR 150 tree. Of 78 release inputs, 50 whole files and 2,643 of 4,450 normalized function comparisons matched. One self-hosted transform was rejected. [Detailed counts](validation/part-2592-pr150-validation/README.md).
+
 Part 2591 preserves fused list input lifetimes, the final X0 reload and the scheduled heap reservation across checked decoding and construction. The scanner and explicitly selected transform remain available. Registered MFAs are unchanged. [Validation](validation/part-2591-frame-repair/README.md).
 
 Part 2590 exercised four erl_comment_scan APIs against 88 native in-memory and 32 native file cases. The file cases also matched using actual OTP services in the managed host. A real quote/qquote fixture matched three native execution results. Complete stacks, additional platforms, arbitrary transforms and release binary parity remain unproved. [Scoped validation](validation/part-2590-merl-transform/README.md).

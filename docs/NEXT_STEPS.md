@@ -1,5 +1,7 @@
 # Next steps
 
+After Part 2592, verify the translated pass path with and without a release profile, including a source-built transform provider and negative controls. Preserve raw instruction tests separately from source compilation. Compare the same 78 paths before final uncached Windows acceptance.
+
 Complete the remaining Part 2591 controls and the project gate. Compare the integrated release selection with the prior 65-path report. Keep the independent release pass translation and its full corpus evidence separate. [Validation](validation/part-2591-frame-repair/README.md).
 
 Run the remaining current-head package gates for Part 2590, then apply common OTP register and control-flow analysis to the matching merl_transform forms. Check source-justified guards and operands before the final unnormalized Windows release SHA. Do not introduce per-module instruction rules. [Scoped validation](validation/part-2590-merl-transform/README.md).

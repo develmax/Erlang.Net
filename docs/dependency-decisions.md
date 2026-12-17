@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2592 — 2026-12-17 — Reproduce the merged compact compiler
+
+Reused the in-tree C# BeamCorpus, readiness and runtime harnesses. Pinned OTP 29.1.1 compiler sources and ERTS provide comparison evidence under the existing upstream notices. No additional .NET package or runtime dependency was needed.
+
 Part 2591 checked OTP 29.1.1 beam_ssa_pre_codegen and beam_ssa_codegen at ad05823719d77c8faee87348ea39513d4e2f99c5 under Apache-2.0. Reuse the C# projection interval scan, post-kill move scheduling and construction heap combination. No external allocator, compiler package or new runtime dependency. [Validation](validation/part-2591-frame-repair/README.md).
 
 Part 2590 inspected pinned erl_comment_scan and the relevant epp encoding reader. The managed scanner elects Apache-2.0 and retains upstream notices. It reuses the OTP-compatible string and file/logging boundaries rather than introducing a dependency or copying a BEAM. The compiler reuses the BEAM interpreter and direct emitter. [Scoped validation](validation/part-2590-merl-transform/README.md).
