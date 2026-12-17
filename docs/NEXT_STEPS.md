@@ -1,6 +1,6 @@
 # Next steps
 
-Inspect checked fields with intermediate bitstring joins and later tuple reads outside the established width. [Validation](validation/part-2535-guarded-bit-tails/README.md).
+Share the tuple projection and integer mask fold across disjunctive guards. Preserve early failures and scalar type proofs. [Validation](validation/part-2536-projected-lists/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

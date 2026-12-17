@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2535. Windows ERTS exercised enc_IP4Address and enc_IP6Address with absent fields and boundary values, invalid conversion and length, and exit terms for negative, oversized and noninteger operands. Extra Windows ERTS probes exercise the changed audited descriptors in versions 2 and 3. The fixture checks a non-octet width and a deliberately mismatched width. All 17 ERTS runs exited normally, with identical output for each set of probes. [Validation](validation/part-2535-guarded-bit-tails/README.md).
+Part 2536. Windows ERTS loaded all 14 modules in three versions. Five files written through public configuration APIs match by content across the three runs. The fixture exercises aliases, repeated variables, distinct constants and malformed inputs. Four of eight synthetic instruction streams still differ. The first build exposed CS0119 and CS8604. The first fixture invocation split a path into characters in PowerShell. Both failures are retained under initial and the corrected runs passed. [Validation](validation/part-2536-projected-lists/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

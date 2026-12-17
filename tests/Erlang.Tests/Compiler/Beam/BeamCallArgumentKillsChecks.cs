@@ -23868,6 +23868,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedSelect = "Share only equivalent projected list calls and retain the fallback input.";
+
+    private static void VerifyProjectedSelect()
+    {
+        const string source = """
+            -module(projected_select).
+            -export([pair/2,plain/3,shape/2,step/2,same/2]).
+            pair(F,{alpha=K,V}) -> lists:foldl(F,one,[K,V]);
+            pair(F,{beta=K,V}) -> lists:foldl(F,one,[K,V]);
+            pair(F,{delta=K,V}) -> lists:foldl(F,two,[K,V]);
+            pair(_,T) -> reject({bad,T}).
+            plain(F,alpha=K,V) -> lists:foldl(F,one,[K,V]);
+            plain(F,beta=K,V) -> lists:foldl(F,one,[K,V]);
+            plain(F,delta=K,V) -> lists:foldl(F,two,[K,V]);
+            plain(_,K,V) -> reject({bad,{K,V}}).
+            shape(F,{short,A,B}) -> lists:foldl(F,one,[A,B]);
+            shape(F,{long,A,B,C}) -> lists:foldl(F,two,[A,B,C]);
+            shape(_,T) -> reject({bad,T}).
+            step(_,[]) -> done;
+            step(F,[H|T]) when is_list(H) ->
+                lists:foldl(F,zero,[H]), step(F,T);
+            step(_,T) -> reject({bad,T}).
+            same(F,{A,A}) -> lists:foldl(F,zero,[A,A]);
+            same(_,T) -> reject({bad,T}).
+            reject(E) -> E.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_select.erl"));
+        if (!Body("pair").Any(op => Opcode(op) == SelectValue)
+            || Body("pair").Count(op => Opcode(op) == PutList) != 4
+            || Body("plain").Count(op => Opcode(op) == PutList) != 4
+            || !Body("shape").Any(op => Opcode(op) == SelectTupleArity)
+            || !Body("step").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 2)
+            || !Body("same").Any(op => Opcode(op) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongProjectedSelect);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedSelect);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -31812,6 +31860,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBinaryFields();
         VerifyDeferredPayload();
         VerifyLocalRows();
+        VerifyProjectedSelect();
         VerifyCheckedBits();
         VerifyCheckedOctets();
         VerifyProjectedFlags();

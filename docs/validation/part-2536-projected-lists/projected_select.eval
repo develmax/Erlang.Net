@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=projected_select,{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(X,A)->{X,A} end,
+{b,{alpha,one}}=M:pair(F,{alpha,b}),{7,{beta,one}}=M:pair(F,{beta,7}),{z,{delta,two}}=M:pair(F,{delta,z}),
+{bad,other}=M:pair(F,other),{bad,{none,2}}=M:pair(F,{none,2}),{bad,{alpha}}=M:pair(F,{alpha}),
+{b,{beta,one}}=M:plain(F,beta,b),{bad,{wrong,7}}=M:plain(F,wrong,7),
+{2,{1,one}}=M:shape(F,{short,1,2}),{3,{2,{1,two}}}=M:shape(F,{long,1,2,3}),
+{bad,{wrong,1,2}}=M:shape(F,{wrong,1,2}),{bad,{long,1,2}}=M:shape(F,{long,1,2}),
+{bad,{a,b}}=M:same(F,{a,b}),{x,{x,zero}}=M:same(F,{x,x}),
+G=fun(X,zero)->put(key,[X|get(key)]) end,put(key,[]),done=M:step(G,[[a],[b]]),[[b],[a]]=get(key),
+{bad,[3,4]}=M:step(G,[[],3,4]),[[],[b],[a]]=get(key),{bad,tail}=M:step(F,[[]|tail]),
+io:format("ok~n"),halt().
