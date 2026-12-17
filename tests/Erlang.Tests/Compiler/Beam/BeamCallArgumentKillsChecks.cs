@@ -25723,6 +25723,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongForwardedMoves = "Order independent arguments before trimming a forwarded result.";
+
+    private static void VerifyForwardedMoves()
+    {
+        const string source = """
+            -module(forwarded_moves).
+            -export([tail/1,trimmed/1,double/2,shift/2]).
+            tail(A) -> take3(erlang:term_to_binary(A),A,ok).
+            trimmed(A) -> {done,take3(erlang:term_to_binary(A),ok,A)}.
+            double(A,B) -> take4(erlang:term_to_binary(A),A,ok,B).
+            shift(A,B) -> take3(A,erlang:term_to_binary(B),ok).
+            take3(A,B,C) -> {A,B,C}.
+            take4(A,B,C,D) -> {A,B,C,D}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "forwarded_moves.erl"));
+
+        int[] Destinations(string name) => Body(name).SkipWhile(op => Opcode(op) != ExternalCall)
+            .Skip(1).TakeWhile(op => Opcode(op) == Move)
+            .Select(op => (int)Value(Items(op, "Operands").Last())).ToArray();
+
+        if (!Destinations("trimmed").SequenceEqual([2, 1])
+            || !Destinations("tail").SequenceEqual([2, 1])
+            || !Destinations("double").SequenceEqual([2, 3, 1])
+            || !Destinations("shift").SequenceEqual([1, 2, 0]))
+        {
+            throw new InvalidOperationException(WrongForwardedMoves);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongForwardedMoves);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33701,6 +33740,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPartialCallbacks();
         VerifyCallbackOrdinals();
         VerifyOpaqueBranches();
+        VerifyForwardedMoves();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

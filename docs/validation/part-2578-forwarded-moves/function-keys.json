@@ -1,0 +1,206 @@
+{
+  "edoc_layout": {
+    "parent": {
+      "missing": [
+        "'-function/3-lc$^0/1-4-'/1",
+        "'-function/3-lc$^1/1-5-'/1",
+        "'-function/3-lc$^2/1-2-'/1",
+        "'-function/3-lc$^3/1-3-'/1",
+        "'-function/3-lc$^4/1-0-'/2",
+        "'-function/3-lc$^5/1-1-'/1"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-function/3-lc$^0/1-4-'/1",
+        "'-function/3-lc$^1/1-5-'/1",
+        "'-function/3-lc$^2/1-2-'/1",
+        "'-function/3-lc$^3/1-3-'/1",
+        "'-function/3-lc$^4/1-0-'/2",
+        "'-function/3-lc$^5/1-1-'/1"
+      ],
+      "extra": []
+    }
+  },
+  "gen_tcp_socket": {
+    "parent": {
+      "missing": [
+        "'-setopts_opts/2-lc$^0/1-0-'/4",
+        "'-socket_getopt_value/2-lc$^0/1-0-'/1",
+        "'-terminate/2-lc$^0/1-0-'/1",
+        "'-which_default_bind_address2/1-lc$^0/1-0-'/1",
+        "'-wrap_counters/4-lc$^0/1-0-'/4"
+      ],
+      "extra": [
+        "server_read_opts/0",
+        "socket_send_error/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-setopts_opts/2-lc$^0/1-0-'/4",
+        "'-socket_getopt_value/2-lc$^0/1-0-'/1",
+        "'-terminate/2-lc$^0/1-0-'/1",
+        "'-which_default_bind_address2/1-lc$^0/1-0-'/1",
+        "'-wrap_counters/4-lc$^0/1-0-'/4"
+      ],
+      "extra": [
+        "server_read_opts/0",
+        "socket_send_error/1"
+      ]
+    }
+  },
+  "gen_udp_socket": {
+    "parent": {
+      "missing": [
+        "'-terminate/2-lc$^0/1-0-'/1",
+        "'-which_default_bind_address2/1-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "server_read_opts/0",
+        "server_write_opts/0"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-terminate/2-lc$^0/1-0-'/1",
+        "'-which_default_bind_address2/1-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "server_read_opts/0",
+        "server_write_opts/0"
+      ]
+    }
+  },
+  "mnesia_lib": {
+    "parent": {
+      "missing": [
+        "'-dir_info/0-lc$^0/1-0-'/1",
+        "'-read_log_files/0-lc$^0/1-0-'/1",
+        "'-vcore/1-fun-0-'/1"
+      ],
+      "extra": [
+        "'-mkcore/1-fun-0-'/0",
+        "'-mkcore/1-fun-1-'/0",
+        "'-mkcore/1-fun-10-'/0",
+        "'-mkcore/1-fun-11-'/0",
+        "'-mkcore/1-fun-12-'/0",
+        "'-mkcore/1-fun-13-'/0",
+        "'-mkcore/1-fun-14-'/0",
+        "'-mkcore/1-fun-15-'/0",
+        "'-mkcore/1-fun-16-'/0",
+        "'-mkcore/1-fun-17-'/0",
+        "'-mkcore/1-fun-18-'/0",
+        "'-mkcore/1-fun-19-'/0",
+        "'-mkcore/1-fun-2-'/0",
+        "'-mkcore/1-fun-20-'/1",
+        "'-mkcore/1-fun-3-'/0",
+        "'-mkcore/1-fun-4-'/0",
+        "'-mkcore/1-fun-5-'/0",
+        "'-mkcore/1-fun-6-'/0",
+        "'-mkcore/1-fun-7-'/1",
+        "'-mkcore/1-fun-8-'/0",
+        "'-mkcore/1-fun-9-'/0",
+        "'-vcore/1-fun-0-'/2"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-dir_info/0-lc$^0/1-0-'/1",
+        "'-read_log_files/0-lc$^0/1-0-'/1",
+        "'-vcore/1-fun-0-'/1"
+      ],
+      "extra": [
+        "'-mkcore/1-fun-0-'/0",
+        "'-mkcore/1-fun-1-'/0",
+        "'-mkcore/1-fun-10-'/0",
+        "'-mkcore/1-fun-11-'/0",
+        "'-mkcore/1-fun-12-'/0",
+        "'-mkcore/1-fun-13-'/0",
+        "'-mkcore/1-fun-14-'/0",
+        "'-mkcore/1-fun-15-'/0",
+        "'-mkcore/1-fun-16-'/0",
+        "'-mkcore/1-fun-17-'/0",
+        "'-mkcore/1-fun-18-'/0",
+        "'-mkcore/1-fun-19-'/0",
+        "'-mkcore/1-fun-2-'/0",
+        "'-mkcore/1-fun-20-'/1",
+        "'-mkcore/1-fun-3-'/0",
+        "'-mkcore/1-fun-4-'/0",
+        "'-mkcore/1-fun-5-'/0",
+        "'-mkcore/1-fun-6-'/0",
+        "'-mkcore/1-fun-7-'/1",
+        "'-mkcore/1-fun-8-'/0",
+        "'-mkcore/1-fun-9-'/0",
+        "'-vcore/1-fun-0-'/2"
+      ]
+    }
+  },
+  "shell_docs": {
+    "parent": {
+      "missing": [
+        "'-filter_mfa/2-lc$^0/1-1-'/3",
+        "'-filter_mfa/2-lc$^1/1-0-'/4",
+        "'-filtermap_mfa/3-lc$^0/1-1-'/4",
+        "'-filtermap_mfa/3-lc$^1/1-0-'/5",
+        "'-get_bullet/2-lc$^0/1-0-'/1",
+        "'-render_type_signature/2-lc$^0/1-0-'/2"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-filter_mfa/2-lc$^0/1-1-'/3",
+        "'-filter_mfa/2-lc$^1/1-0-'/4",
+        "'-filtermap_mfa/3-lc$^0/1-1-'/4",
+        "'-filtermap_mfa/3-lc$^1/1-0-'/5",
+        "'-get_bullet/2-lc$^0/1-0-'/1",
+        "'-render_type_signature/2-lc$^0/1-0-'/2"
+      ],
+      "extra": []
+    }
+  },
+  "sofs": {
+    "parent": {
+      "missing": [
+        "'-a_function/2-anonymous-1-'/1",
+        "'-family/2-anonymous-1-'/1",
+        "'-join/4-inlined-1-'/1"
+      ],
+      "extra": [
+        "'-a_function/2-fun-0-'/1",
+        "'-family/2-fun-0-'/1",
+        "'-join/4-inlined-0-'/1",
+        "unify_types/2"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-a_function/2-anonymous-1-'/1",
+        "'-family/2-anonymous-1-'/1",
+        "'-join/4-inlined-1-'/1"
+      ],
+      "extra": [
+        "'-a_function/2-fun-0-'/1",
+        "'-family/2-fun-0-'/1",
+        "'-join/4-inlined-0-'/1",
+        "unify_types/2"
+      ]
+    }
+  },
+  "sudoku_game": {
+    "parent": {
+      "missing": [
+        "'-loop/1-lc$^2/1-2-'/2"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-loop/1-lc$^2/1-2-'/2"
+      ],
+      "extra": []
+    }
+  }
+}

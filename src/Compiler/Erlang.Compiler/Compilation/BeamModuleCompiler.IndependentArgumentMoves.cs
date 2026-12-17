@@ -380,6 +380,12 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            if (!completeTrimsOnly && extraArguments == 0 && ReadForwardedResultOrder(body, end, arity) is { } forwarded)
+            {
+                WriteMoves(end - forwarded.Length, end, forwarded);
+                continue;
+            }
+
             // The Y-to-Y moves are relocations inserted by beam_trim.
             // Preceding Y-to-X argument loads still use the original frame.
             if (completeTrimsOnly && extraArguments == 0 && arity >= 3 && end > arity
@@ -395,6 +401,12 @@ internal sealed partial class BeamModuleCompiler
                     })
                 {
                     boundary--;
+                }
+
+                if (ReadForwardedResultOrder(body, boundary, arity) is { } partialTrim)
+                {
+                    WriteMoves(boundary - partialTrim.Length, boundary, partialTrim);
+                    continue;
                 }
 
                 int first = boundary - arity;
@@ -447,6 +459,12 @@ internal sealed partial class BeamModuleCompiler
 
             if (discardedSlots > 0)
             {
+                if (ReadForwardedResultOrder(body, end, arity) is { } fullTrim)
+                {
+                    WriteMoves(end - fullTrim.Length, end, fullTrim);
+                    continue;
+                }
+
                 // A literal used only by the following call needs no stack
                 // slot. Finish the list and trim before materializing X0.
                 if (count == 1 && start >= 2 && body[end].Definition.Opcode == TrimFrame
@@ -889,6 +907,66 @@ internal sealed partial class BeamModuleCompiler
 
             copied = body[end].Offset;
         }
+    }
+
+    private static int[]? ReadForwardedResultOrder(IReadOnlyList<BeamInstruction> body, int end, int arity)
+    {
+        // setup_args omits X0 when a returning call supplies it. Recover
+        // the other assignments before beam_trim relocates any Y slots.
+        int count = arity - 1;
+        int first = end - count;
+        if (count < 2 || first < 1 || body[first - 1].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return null;
+        }
+
+        var byArgument = new int[arity];
+        bool stack = false;
+        bool literal = false;
+        for (int index = first; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ TypeIndex: null } source, { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+                }
+                || target.Value <= 0 || target.Value >= arity || byArgument[(int)target.Value] != 0)
+            {
+                return null;
+            }
+
+            if (source.Kind == BeamOperandParameters.Y)
+            {
+                stack = true;
+            }
+            else if (IsNonRegisterValue(source))
+            {
+                literal = true;
+            }
+            else
+            {
+                return null;
+            }
+
+            byArgument[(int)target.Value] = index;
+        }
+
+        if (!stack || !literal)
+        {
+            return null;
+        }
+
+        // Without X dependencies each move is a separate chain. There
+        // is no final X0 assignment to exempt from beam_block:sort_moves.
+        int[] order = IndependentCallMoveOrder(count);
+        for (int index = 0; index < order.Length; index++)
+        {
+            order[index] = byArgument[order[index] + 1];
+        }
+
+        SortOutgoingStackLoads(body, order, preserveReceiver: false);
+
+        return order;
     }
 
     private static bool IsCompleteStackSetup(IReadOnlyList<BeamInstruction> body, int first, int end)

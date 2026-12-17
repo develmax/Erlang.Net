@@ -1,0 +1,94 @@
+{
+  "edoc_layout": {
+    "total": 164,
+    "equal": 81,
+    "old": 80,
+    "gained": [
+      "t_tuple/2"
+    ],
+    "lost": [],
+    "changed": [
+      "t_abstype/3",
+      "t_tuple/2"
+    ],
+    "extra": 0
+  },
+  "gen_tcp_socket": {
+    "total": 158,
+    "equal": 42,
+    "old": 42,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "gen_udp_socket": {
+    "total": 121,
+    "equal": 32,
+    "old": 32,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "mnesia_lib": {
+    "total": 206,
+    "equal": 100,
+    "old": 99,
+    "gained": [
+      "db_init_chunk/1"
+    ],
+    "lost": [],
+    "changed": [
+      "db_foldl/6",
+      "db_init_chunk/1"
+    ],
+    "extra": 22
+  },
+  "shell_docs": {
+    "total": 123,
+    "equal": 44,
+    "old": 44,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "render_element/5"
+    ],
+    "extra": 0
+  },
+  "sofs": {
+    "total": 255,
+    "equal": 39,
+    "old": 38,
+    "gained": [
+      "join_element/3"
+    ],
+    "lost": [],
+    "changed": [
+      "comp/2",
+      "fam2/2",
+      "join_element/3",
+      "multiple_relative_product/2"
+    ],
+    "extra": 4
+  },
+  "sudoku_game": {
+    "total": 62,
+    "equal": 21,
+    "old": 18,
+    "gained": [
+      "'-init/1-fun-0-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-loop/1-fun-1-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init/1-fun-0-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-loop/1-fun-1-'/2",
+      "gen_loop/3",
+      "loop/1"
+    ],
+    "extra": 0
+  }
+}

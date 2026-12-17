@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2577. 3 more normalized functions matched across 3 modules. No whole file gains or losses. [Validation](validation/part-2577-opaque-branches/README.md).
+Part 2578. 6 more normalized functions matched across 4 modules. No whole file gains or losses. [Validation](validation/part-2578-forwarded-moves/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

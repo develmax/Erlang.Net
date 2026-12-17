@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=forwarded_moves,{module,M}=code:load_abs(filename:rootname(File)),
+A=term_to_binary(a),B=term_to_binary(b),
+{A,a,ok}=M:tail(a),{done,{A,ok,a}}=M:trimmed(a),
+{A,a,ok,b}=M:double(a,b),{a,B,ok}=M:shift(a,b),
+io:format("ok~n"),halt().
