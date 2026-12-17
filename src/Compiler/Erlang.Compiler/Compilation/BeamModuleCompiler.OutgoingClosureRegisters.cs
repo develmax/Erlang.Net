@@ -306,28 +306,95 @@ internal sealed partial class BeamModuleCompiler
 
         using var output = new MemoryStream();
         int copied = 0;
+        HashSet<int>? untyped = null;
+        HashSet<int>? tuples = null;
         for (int make = 0; make + 2 < body.Count; make++)
         {
             if (body[make] is not
                 {
                     Definition.Opcode: MakeFun,
-                    Operands: [_, { Kind: BeamOperandParameters.X, TypeIndex: null } temporary, ..]
+                    Operands: [var lambda, { Kind: BeamOperandParameters.X, TypeIndex: null } temporary, _, ..]
+                })
+            {
+                continue;
+            }
+
+            bool exchange = body[make + 1].Definition.Opcode == Swap;
+            BeamOperand target;
+            int copy;
+            // Preserve a typed closure's exchange. An early argument move
+            // may have bypassed the annotation barrier. Rebuild the cycle
+            // only for an empty environment and a fresh register immediately
+            // above the live prefix, so no capture or GC root is displaced.
+            if (!exchange && make >= 2 && body[make - 1].Offset >= copied
+                && body[make].Operands.Count == 3 && body[make].Operands[2].Value.IsZero
+                && body[make - 2] is { Definition.Opcode: TestHeap, Operands: [_, var live] }
+                && body[make - 1] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [var input, { Kind: BeamOperandParameters.X, TypeIndex: null } scratch]
                 }
-                || ReadOutgoingClosureCopy(body, make, temporary) is not { } copy)
+                && input == temporary && scratch.Value == live.Value && input.Value < live.Value
+                && lambda.Value.Sign >= 0 && lambda.Value < closures.Count
+                && (tuples ??= FindTupleClosureReturns(body))
+                    .Contains(MapClosureEntryLabel(closures[(int)lambda.Value].Entry)))
+            {
+                output.Write(code.Span[copied..body[make - 1].Offset]);
+                WriteClosureDestination(make, scratch);
+                output.WriteByte(Swap);
+                WriteRegister(output, temporary);
+                WriteRegister(output, scratch);
+                copied = body[make + 1].Offset;
+
+                continue;
+            }
+
+            if (exchange)
+            {
+                // beam_block:swap_opt_block can fold the swap only within
+                // one block. A result_type annotation splits the block after
+                // make_fun3. Require a return path with unrestricted result.
+                var pair = body[make + 1].Operands;
+                if (pair.Count != 2 || !pair.Contains(temporary)
+                    || closures.Count == 0 || lambda.Value.Sign < 0 || lambda.Value >= closures.Count
+                    || closures[(int)lambda.Value].Arity <= closures[(int)lambda.Value].CaptureCount
+                    || body[make].Operands.Skip(3).Any(value => SameProjectionRegister(value, temporary))
+                    || !(untyped ??= FindUnrestrictedClosureReturns(body))
+                        .Contains(MapClosureEntryLabel(closures[(int)lambda.Value].Entry)))
+                {
+                    continue;
+                }
+
+                target = pair[0] == temporary ? pair[1] : pair[0];
+                if (target is not { Kind: BeamOperandParameters.X, TypeIndex: null } || target == temporary)
+                {
+                    continue;
+                }
+
+                copy = make + 1;
+            }
+            else if (ReadOutgoingClosureCopy(body, make, temporary) is { } reload)
+            {
+                copy = reload;
+                target = body[copy].Operands[1];
+            }
+            else
             {
                 continue;
             }
 
             // make_fun3 reads the complete capture vector before writing its
             // destination. The call's register can therefore also be a capture.
-            int firstOperand = body[make].Offset + 1;
-            var cursor = new BeamCursor(code[firstOperand..]);
-            _ = BeamCompactReader.Read(cursor);
-            int destination = firstOperand + cursor.Position;
-            _ = BeamCompactReader.Read(cursor);
-            output.Write(code.Span[copied..destination]);
-            WriteRegister(output, body[copy].Operands[1]);
-            output.Write(code.Span[(firstOperand + cursor.Position)..body[copy].Offset]);
+            output.Write(code.Span[copied..body[make].Offset]);
+            if (exchange)
+            {
+                output.WriteByte(Move);
+                WriteRegister(output, target);
+                WriteRegister(output, temporary);
+            }
+
+            WriteClosureDestination(make, target);
+            output.Write(code.Span[body[make + 1].Offset..body[copy].Offset]);
             copied = body[copy + 1].Offset;
             make = copy;
         }
@@ -340,6 +407,109 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+
+        void WriteClosureDestination(int index, BeamOperand target)
+        {
+            int firstOperand = body[index].Offset + 1;
+            var cursor = new BeamCursor(code[firstOperand..]);
+            _ = BeamCompactReader.Read(cursor);
+            int destination = firstOperand + cursor.Position;
+            _ = BeamCompactReader.Read(cursor);
+            output.Write(code.Span[body[index].Offset..destination]);
+            WriteRegister(output, target);
+            output.Write(code.Span[(firstOperand + cursor.Position)..body[index + 1].Offset]);
+        }
+    }
+
+    private static HashSet<int> FindTupleClosureReturns(IReadOnlyList<BeamInstruction> body)
+    {
+        var entries = new HashSet<int>();
+        int entry = -1;
+        for (int index = 1; index < body.Count; index++)
+        {
+            if (body[index - 1].Definition.Opcode == FunctionInfo)
+            {
+                entry = body[index] is { Definition.Opcode: Label, Operands: [var label] } ? (int)label.Value : -1;
+                continue;
+            }
+
+            if (entry < 0)
+            {
+                continue;
+            }
+
+            // A single straight-line constructor reached through argument
+            // tests. Reject branches, calls, alternative entries and handlers.
+            if (body[index].Definition.Opcode == Return
+                && body[index - 1] is
+                {
+                    Definition.Opcode: PutTuple,
+                    Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true }, ..]
+                })
+            {
+                entries.Add(entry);
+            }
+
+            if (body[index].Definition.Opcode is not
+                (IsTuple or TestArity or IsTaggedTuple or GetTupleElement or TestHeap or PutTuple or Move or Line))
+            {
+                entry = -1;
+            }
+        }
+
+        return entries;
+    }
+
+    private static HashSet<int> FindUnrestrictedClosureReturns(IReadOnlyList<BeamInstruction> body)
+    {
+        var entries = new HashSet<int>();
+        int entry = -1;
+        int start = 0;
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        for (int index = 1; index < body.Count; index++)
+        {
+            if (body[index - 1].Definition.Opcode == FunctionInfo)
+            {
+                start = index + 1;
+                entry = body[index] is { Definition.Opcode: Label, Operands: [var label] } ? (int)label.Value : -1;
+            }
+
+            if (entry < 0 || body[index].Definition.Opcode != Return)
+            {
+                continue;
+            }
+
+            int producer = index - 1;
+            while (producer > 0 && body[producer].Definition.Opcode == Label)
+            {
+                producer--;
+            }
+
+            if (body[producer].Definition.Opcode == Deallocate && producer > 0)
+            {
+                producer--;
+            }
+
+            // An exception handler may return a thrown term of any type.
+            // Projecting an unconstrained argument field also permits any term.
+            if (body[producer].Definition.Opcode == CatchEnd
+                || body[producer] is { Definition.Opcode: GetTupleElement, Operands: [var input, var field, var result] }
+                && input == x0 && result == x0
+                && (producer == start + 1 && field.Value.Sign > 0
+                    && body[start] is { Definition.Opcode: IsTaggedTuple, Operands: [_, var tagged, _, _] } && tagged == x0
+                    || producer == start + 3
+                    && body[start] is { Definition.Opcode: IsTuple, Operands: [_, var tuple] } && tuple == x0
+                    && body[start + 1] is { Definition.Opcode: SelectTupleArity, Operands: [var selected, ..] }
+                    && SameProjectionRegister(selected, x0) && body[start + 2].Definition.Opcode == Label
+                    || producer == start + 2
+                    && body[start] is { Definition.Opcode: IsTuple, Operands: [_, var plain] } && plain == x0
+                    && body[start + 1] is { Definition.Opcode: TestArity, Operands: [_, var tested, _] } && tested == x0))
+            {
+                entries.Add(entry);
+            }
+        }
+
+        return entries;
     }
 
     private static int? ReadOutgoingClosureCopy(

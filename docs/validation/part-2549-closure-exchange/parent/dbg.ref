@@ -1,0 +1,10 @@
+~ wrap_postsort/1
+{label,1}
+{line,[{location,[100,98,103,46,101,114,108],2951}]}
+{func_info,{atom,dbg},{atom,wrap_postsort},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{x,1}}
+{make_fun3,{dbg,wrap_name,1},35,uniq,{x,0},{list,[]}}
+{line,[{location,[100,98,103,46,101,114,108],2952}]}
+{call_ext_only,2,{extfunc,lists,map,2}}

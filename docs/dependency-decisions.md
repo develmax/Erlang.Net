@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2548 reuses the C# stack operand decoder following Apache-2.0 OTP beam_ssa_codegen:prefer_xregs_is/4 and prefer_xregs_prune/3. No new dependency. [Validation](validation/part-2548-spill-fields/README.md).
+Part 2549 reuses the C# closure destination writer and instruction reader following Apache-2.0 OTP beam_ssa_type:opt_make_fun/4, beam_ssa_codegen and beam_block:swap_opt_block/2. No new dependency. [Validation](validation/part-2549-closure-exchange/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,0 +1,42 @@
+{
+  "lib\\common_test-1.31.2\\ebin\\ct_logs.beam": {
+    "status": "Different",
+    "expected": "e281b0eab179c2df8623a6fbb8bda8ad8bd520191795e9de8b325e8d6e26b704",
+    "actual": "be9956090e8b5321d7dd8c1d9eb67ea3cf6a11d62674d3f01495dfd93b1c149c"
+  },
+  "lib\\common_test-1.31.2\\ebin\\ct_master_logs.beam": {
+    "status": "Different",
+    "expected": "cf14241537b8ae666d48717ad6b2c1a4c658f73392d9a868e5a0aa536e4f0b41",
+    "actual": "b0bc45b48be0a53c3f25b5feb886b3351e634a8cde4fd3bc2d1ea982164a13d2"
+  },
+  "lib\\compiler-10.0.6\\ebin\\compile.beam": {
+    "status": "Different",
+    "expected": "142d29bf0a3c0395b432f20f2568aec3c9ed749213d6957fde7ae132f14b3a3b",
+    "actual": "447361b1a24e5146ef4a896c179323ef0cd5a94e489dd70e8173752b00ea2353"
+  },
+  "lib\\runtime_tools-2.5\\ebin\\dbg.beam": {
+    "status": "Different",
+    "expected": "b186e1e8cbd2e2ef5a4b3f8df458d2d08a11e70daaf5bb887bbdf902caea1c19",
+    "actual": "dbc4c1e30e84ca973591d5b99db6948534f6bda32e36b033dafd5b6f97ac3194"
+  },
+  "lib\\sasl-4.4\\ebin\\release_handler_1.beam": {
+    "status": "Different",
+    "expected": "14bcb96816adfc94fc11effb3fd8af42181a5a515ad4c8b0c09ff7189be5eb75",
+    "actual": "259f59deef30fa7a077249d9625b987c878ec1cc72c1db70e7389c835861c350"
+  },
+  "lib\\sasl-4.4\\ebin\\systools_make.beam": {
+    "status": "Different",
+    "expected": "8b59ced67169800ebd77d48fe2eefe048d44047b5115f5f05a2007dc3e490182",
+    "actual": "ca2f187090bfe4edb492a791858304abe68a7871d5e24b44923ded43e8efadf1"
+  },
+  "lib\\stdlib-8.1\\ebin\\qlc.beam": {
+    "status": "Different",
+    "expected": "5e8f17859686f6546299a31cc5305a13381a5ed0e0d4e96bc6e7cb40a949d17c",
+    "actual": "58f406a8c6ae690c52d0dc9105caffc3a90edb6c6548f89e1d8e83514aa96d8d"
+  },
+  "lib\\stdlib-8.1\\ebin\\sofs.beam": {
+    "status": "Different",
+    "expected": "8af8174f52b7c5fe951bed82495331f9189c261bebbaa970307f49ac7c3b66c8",
+    "actual": "0653a08eee2df4b4bde8fd5bd028f0f3bc8e2c4e41996f317b6fed93bccd15b6"
+  }
+}

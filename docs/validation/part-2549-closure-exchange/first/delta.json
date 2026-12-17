@@ -1,0 +1,94 @@
+{
+  "compile": {
+    "total": 210,
+    "equal": 46,
+    "old": 46,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 31
+  },
+  "ct_logs": {
+    "total": 244,
+    "equal": 105,
+    "old": 105,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "ct_master_logs": {
+    "total": 76,
+    "equal": 47,
+    "old": 47,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "dbg": {
+    "total": 187,
+    "equal": 83,
+    "old": 82,
+    "gained": [
+      "wrap_postsort/1"
+    ],
+    "lost": [],
+    "changed": [
+      "wrap_postsort/1"
+    ],
+    "extra": 4
+  },
+  "qlc": {
+    "total": 398,
+    "equal": 138,
+    "old": 137,
+    "gained": [
+      "local_post/1"
+    ],
+    "lost": [],
+    "changed": [
+      "local_post/1"
+    ],
+    "extra": 0
+  },
+  "release_handler_1": {
+    "total": 65,
+    "equal": 27,
+    "old": 26,
+    "gained": [
+      "resume/1"
+    ],
+    "lost": [],
+    "changed": [
+      "resume/1"
+    ],
+    "extra": 0
+  },
+  "sofs": {
+    "total": 255,
+    "equal": 38,
+    "old": 37,
+    "gained": [
+      "sets_to_list/1"
+    ],
+    "lost": [],
+    "changed": [
+      "sets_to_list/1"
+    ],
+    "extra": 4
+  },
+  "systools_make": {
+    "total": 217,
+    "equal": 69,
+    "old": 68,
+    "gained": [
+      "sort_appl_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "sort_appl_list/2"
+    ],
+    "extra": 1
+  }
+}

@@ -24439,6 +24439,38 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongClosureExchange = "Fold a closure exchange only when no result annotation separates it from the swap.";
+
+    private static void VerifyClosureExchange()
+    {
+        const string source = """
+            -module(closure_exchange).
+            -export([plain/1,tagged/1,typed/1,protected/1]).
+            plain(Rows) -> lists:map(fun({_,V}) -> V end,Rows).
+            tagged(Rows) -> lists:map(fun({item,V,_}) -> V end,Rows).
+            typed(Rows) -> lists:map(fun({_,V}) -> {ok,V} end,Rows).
+            protected(Fs) -> lists:map(fun(F) -> catch F() end,Fs).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "closure_exchange.erl"));
+        if (Body("plain").Any(op => Opcode(op) == Swap)
+            || Body("tagged").Any(op => Opcode(op) == Swap)
+            || Body("protected").Any(op => Opcode(op) == Swap)
+            || !Body("typed").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongClosureExchange);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongClosureExchange);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32387,6 +32419,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaptureFields();
         VerifyMapArguments();
         VerifySpillFields();
+        VerifyClosureExchange();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

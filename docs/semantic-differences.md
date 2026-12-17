@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2548. observer_perf_wx:precalc/1 now agrees. Seven other functions changed and remain different. No whole file gains or losses. [Validation](validation/part-2548-spill-fields/README.md).
+Part 2549. Six functions gained across six modules. ct_logs:get_format_args/1 still uses a different lambda index. No whole file gains or losses. [Validation](validation/part-2549-closure-exchange/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 
