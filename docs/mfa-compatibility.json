@@ -24823,23 +24823,23 @@
       "Sha256": "0E609D073E0F9AEF064C90FC5AE49D1B8912B77E8DCB504C8A48E3EBF461A036"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/CompileException.cs",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Diagnostics/CompileException.cs",
       "Sha256": "CFE6B9E98D61D7DCB05730A9F6665853134BDCEC32212F561ECA14E78EFA2949"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/CompiledBindingScope.cs",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/CompiledBindingScope.cs",
       "Sha256": "E3D670DE237A87C20277CCF82134FC049AED7AA643ACBC511D85D7BF0A00A0F3"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/CompiledComprehensionFrames.cs",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/CompiledComprehensionFrames.cs",
       "Sha256": "6B01D65557B5CF975FD45E75DDF19158D0EB3F3FFAF7EAC035882D93554C2007"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/CompiledExpressionBindings.cs",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/CompiledExpressionBindings.cs",
       "Sha256": "C270D9BF48E183171B521AA7C9E98EC0ED7849A8D983EDDC4642EECE84404AF7"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/CompilerDiagnosticCodes.cs",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Diagnostics/CompilerDiagnosticCodes.cs",
       "Sha256": "E9A3A0D933AB51E9712A6957A24EACC531CCD551D42DE3CB8FF09479C0E309CC"
     },
     {
@@ -24851,7 +24851,7 @@
       "Sha256": "13FBAD08FC4EC9EDD2B4CCDB661115A43F4CB737F681DCE0F5EDEB096BB2EC2F"
     },
     {
-      "Path": "src/Compiler/Erlang.Compiler/Compilation/ModuleAtomCodeNames.cs",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/ModuleAtomCodeNames.cs",
       "Sha256": "643FD7A03BA97F53A2F9D010CF3EC7315E0FA21676DD447285E146917A0D9F00"
     },
     {

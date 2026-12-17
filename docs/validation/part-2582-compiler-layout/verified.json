@@ -1,0 +1,40 @@
+{
+  "base": "526c5e4f37a2795cc5d94321d9077cf6414e1c28",
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "oldCompiler": "5ecb28ec4d4eafd7acea31000b1334e4ef5e9cc7271caaef628d51b7eca23f06",
+  "newCompiler": "67675b22dcdc60387af54a16b21770c675bd10d11316dd6a0af932dcd1943354",
+  "compiledTestAssembly": "c5dd9c2b6e63986d7f96f91468357321831c0837410905e814f170b246a2fc7b",
+  "relocated": 2229,
+  "unchangedSourceHashes": 2252,
+  "counts": {
+    "Equal": 41,
+    "Different": 17,
+    "Unsupported": 0,
+    "SourceRejected": 0
+  },
+  "filesIdenticalToParent": 58,
+  "addedMatches": [],
+  "lostMatches": [],
+  "seconds": 196.6139538,
+  "probes": {
+    "alder_6713.beam": {
+      "before": "98b725f5a7458bca098c23b23e588fb52bfc8502a65d4e29da1e9c23698d4431",
+      "after": "98b725f5a7458bca098c23b23e588fb52bfc8502a65d4e29da1e9c23698d4431",
+      "otp": "d0cb8571f0ac4bca015b809361a8f530f6d9d8717a860bee09ace7a6d4555f36",
+      "equalOTP": false
+    },
+    "hazel_4186.beam": {
+      "before": "8dfd1c3abe682ee748d6579d4f888db1e12cee4a989296f541383c2c3c5aa24d",
+      "after": "8dfd1c3abe682ee748d6579d4f888db1e12cee4a989296f541383c2c3c5aa24d",
+      "otp": "e71ef4aceee2fe77d8f62947aea3afa0e320d1713995f07b908d237c1e59de27",
+      "equalOTP": false
+    },
+    "rowan_9041.beam": {
+      "before": "94e4d2b6f09f2f137ee2f2fa7af67e4463673bf4d78cd1d135f33373e3b19e15",
+      "after": "94e4d2b6f09f2f137ee2f2fa7af67e4463673bf4d78cd1d135f33373e3b19e15",
+      "otp": "7407bc042bb83970689d822095920ca44bdbf39698e82000e99b92f199e9ec16",
+      "equalOTP": false
+    }
+  },
+  "tests": 200
+}
