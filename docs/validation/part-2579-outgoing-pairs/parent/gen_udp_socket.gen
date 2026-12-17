@@ -1,0 +1,17 @@
+~ controlling_process/4
+{label,1}
+{line,[{location,[103,101,110,95,117,100,112,95,115,111,99,107,101,116,46,101,114,108],610}]}
+{func_info,{atom,gen_udp_socket},{atom,controlling_process},4}
+{label,2}
+{allocate,3,4}
+{move,{x,2},{y,0}}
+{move,{x,1},{y,1}}
+{move,{x,0},{y,2}}
+{move,{x,1},{x,0}}
+{move,{x,3},{x,1}}
+{line,[{location,[103,101,110,95,117,100,112,95,115,111,99,107,101,116,46,101,114,108],611}]}
+send
+{move,{y,1},{x,1}}
+{move,{y,0},{x,2}}
+{move,{y,2},{x,0}}
+{call_last,3,{gen_udp_socket,controlling_process,3},3}

@@ -1,6 +1,6 @@
 # Next steps
 
-Review outgoing copies after tuple construction and message sends. [Validation](validation/part-2578-forwarded-moves/README.md).
+Review remaining outgoing copies with partially retained X arguments. [Validation](validation/part-2579-outgoing-pairs/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

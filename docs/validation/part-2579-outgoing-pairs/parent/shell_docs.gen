@@ -1,0 +1,20 @@
+~ render_cb/5
+{label,1}
+{line,[{location,[115,104,101,108,108,95,100,111,99,115,46,101,114,108],807}]}
+{func_info,{atom,shell_docs},{atom,render_cb},5}
+{label,2}
+{test_heap,5,5}
+{put_tuple2,{x,1},{list,[{x,0},{atom,callback},{x,1},{x,2}]}}
+{move,{x,4},{x,0}}
+{move,{x,3},{x,2}}
+{call_only,3,{shell_docs,renderer,3}}
+~ render_typecb/5
+{label,1}
+{line,[{location,[115,104,101,108,108,95,100,111,99,115,46,101,114,108],721}]}
+{func_info,{atom,shell_docs},{atom,render_typecb},5}
+{label,2}
+{test_heap,5,5}
+{put_tuple2,{x,1},{list,[{x,0},{atom,type},{x,1},{x,2}]}}
+{move,{x,4},{x,0}}
+{move,{x,3},{x,2}}
+{call_only,3,{shell_docs,renderer,3}}

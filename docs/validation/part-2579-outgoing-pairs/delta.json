@@ -1,0 +1,79 @@
+{
+  "edoc_layout": {
+    "total": 164,
+    "equal": 81,
+    "old": 81,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "gen_tcp_socket": {
+    "total": 158,
+    "equal": 43,
+    "old": 42,
+    "gained": [
+      "controlling_process/4"
+    ],
+    "lost": [],
+    "changed": [
+      "controlling_process/4"
+    ],
+    "extra": 2
+  },
+  "gen_udp_socket": {
+    "total": 121,
+    "equal": 33,
+    "old": 32,
+    "gained": [
+      "controlling_process/4"
+    ],
+    "lost": [],
+    "changed": [
+      "controlling_process/4"
+    ],
+    "extra": 2
+  },
+  "mnesia_lib": {
+    "total": 206,
+    "equal": 100,
+    "old": 100,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 22
+  },
+  "shell_docs": {
+    "total": 123,
+    "equal": 46,
+    "old": 44,
+    "gained": [
+      "render_cb/5",
+      "render_typecb/5"
+    ],
+    "lost": [],
+    "changed": [
+      "render_cb/5",
+      "render_typecb/5"
+    ],
+    "extra": 0
+  },
+  "sofs": {
+    "total": 255,
+    "equal": 39,
+    "old": 39,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 4
+  },
+  "sudoku_game": {
+    "total": 62,
+    "equal": 21,
+    "old": 21,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}

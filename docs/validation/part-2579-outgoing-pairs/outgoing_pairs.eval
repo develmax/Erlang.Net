@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=outgoing_pairs,{module,M}=code:load_abs(filename:rootname(File)),
+{e,{a,key,b,c},d}=M:wrap(a,b,c,d,e),{c,{a,key,b,d},e}=M:chain(a,b,c,d,e),
+P=self(),{a,P,c}=M:send(a,P,c,first),{c,P,c}=M:alias(a,P,c,second),
+receive first->ok after 0->error(missing) end,receive second->ok after 0->error(missing) end,
+io:format("ok~n"),halt().

@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2578. Seven module identities were checked on Windows ERTS. The fixture checks tail and returning calls, full trim, two stack sources and a dependent X0 copy. [Validation](validation/part-2578-forwarded-moves/README.md).
+Part 2579. Seven module identities were checked on Windows ERTS. The fixture checks delivery and argument order with distinct and repeated stack inputs, a tuple result, and an X argument that must be read before overwrite. [Validation](validation/part-2579-outgoing-pairs/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

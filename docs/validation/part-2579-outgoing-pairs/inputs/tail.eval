@@ -1,0 +1,9 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"frontier.txt")),
+lists:foreach(fun(Rel)->
+  lists:foreach(fun({Root,Suffix})->
+    {ok,M,Fn}=Read(filename:join(Root,Rel)),
+    Path=filename:join(element(2,Mode),atom_to_list(M)++Suffix),
+    ok=file:write_file(Path,[[io_lib:format("~~ ~w/~w~n",[N,A]),[io_lib:format("~w~n",[I]) || I<-Ins]] || {{N,A},{_,Ins}}<-lists:sort(maps:to_list(Fn))],[exclusive])
+  end,[{Reference,".ref"},{Generated,".gen"}])
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

@@ -199,7 +199,8 @@ internal sealed partial class BeamModuleCompiler
 
     private byte[]? OrderFinalSplitStackArguments(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(InitYRegisters)
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            || !(code.Span.Contains(InitYRegisters) || code.Span.Contains(Send) || code.Span.Contains(PutTuple))
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
         {
             return null;
@@ -314,6 +315,7 @@ internal sealed partial class BeamModuleCompiler
         int dictionaryLookupImport = -1
     )
     {
+        bool onlyFinalCopies = splitStackOnly && !code.Span.Contains(InitYRegisters);
         using var output = new MemoryStream();
         int copied = 0;
         for (int call = 0; call < body.Count; call++)
@@ -353,6 +355,19 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+
+            if (splitStackOnly && body[call].Definition.Opcode is (TailLocalCall or TailExternalCall
+                or TailLocalCallWithFrame or TailExternalCallWithFrame)
+                && ReadFinalIndependentCopies(body, end, arity) is { } finalOrder)
+            {
+                WriteMoves(end - finalOrder.Length, end, finalOrder);
+                continue;
+            }
+
+            if (onlyFinalCopies)
+            {
+                continue;
+            }
 
             if (!completeTrimsOnly && extraArguments == 0 && arity == 3
                 && end >= 3 && IsIndependentArithmeticResultSetup(body, end))
@@ -907,6 +922,64 @@ internal sealed partial class BeamModuleCompiler
 
             copied = body[end].Offset;
         }
+    }
+
+    private static int[]? ReadFinalIndependentCopies(IReadOnlyList<BeamInstruction> body, int end, int arity)
+    {
+        // Late scheduling can expose the entire argument vector after a
+        // send, or all but the argument just built by put_tuple2.
+        if (arity < 2 || end < arity)
+        {
+            return null;
+        }
+
+        int first = end - arity;
+        bool saved = first > 0 && body[first - 1].Definition.Opcode == Send;
+        int ready = -1;
+        if (!saved)
+        {
+            if (arity < 3 || body[first] is not
+                { Definition.Opcode: PutTuple, Operands: [{ Kind: BeamOperandParameters.X } tuple, ..] }
+                || tuple.Value >= arity)
+            {
+                return null;
+            }
+
+            ready = (int)tuple.Value;
+            first++;
+        }
+
+        var destinations = new SortedDictionary<int, int>();
+        for (int index = first; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ TypeIndex: null } source, { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+                }
+                || target.Value >= arity || target.Value == ready
+                || !destinations.TryAdd((int)target.Value, index))
+            {
+                return null;
+            }
+
+            // A send invalidates X. For a built tuple, restrict every
+            // source to the suffix beyond the whole outgoing X prefix.
+            if (saved ? source.Kind != BeamOperandParameters.Y
+                : source.Kind != BeamOperandParameters.X || source.Value < arity)
+            {
+                return null;
+            }
+        }
+
+        var byArgument = destinations.Values.ToArray();
+        var order = IndependentCallMoveOrder(byArgument.Length).Select(index => byArgument[index]).ToArray();
+        if (saved)
+        {
+            SortOutgoingStackLoads(body, order, originalSlots: ReadStackOrderBeforeSend(body, first - 1));
+        }
+
+        return order;
     }
 
     private static int[]? ReadForwardedResultOrder(IReadOnlyList<BeamInstruction> body, int end, int arity)

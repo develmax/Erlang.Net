@@ -25762,6 +25762,43 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOutgoingPairs = "Order only independent tail copies after sends and tuple construction.";
+
+    private static void VerifyOutgoingPairs()
+    {
+        const string source = """
+            -module(outgoing_pairs).
+            -export([wrap/5,send/4,chain/5,alias/4]).
+            wrap(A,B,C,D,E) -> take(E,{A,key,B,C},D).
+            send(A,P,C,M) -> P ! M, take(A,P,C).
+            chain(A,B,C,D,E) -> take(C,{A,key,B,D},E).
+            alias(A,P,C,M) -> P ! M, take(C,P,C).
+            take(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "outgoing_pairs.erl"));
+
+        int[] Destinations(string name, int count) => Body(name).Where(op => Opcode(op) == Move)
+            .TakeLast(count).Select(op => (int)Value(Items(op, "Operands").Last())).ToArray();
+
+        if (!Destinations("send", 3).SequenceEqual([2, 1, 0])
+            || !Destinations("alias", 3).SequenceEqual([2, 1, 0])
+            || !Destinations("wrap", 2).SequenceEqual([2, 0])
+            || !Destinations("chain", 2).SequenceEqual([0, 2]))
+        {
+            throw new InvalidOperationException(WrongOutgoingPairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongOutgoingPairs);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33741,6 +33778,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackOrdinals();
         VerifyOpaqueBranches();
         VerifyForwardedMoves();
+        VerifyOutgoingPairs();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();
