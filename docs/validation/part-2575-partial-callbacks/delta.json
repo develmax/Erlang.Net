@@ -1,0 +1,84 @@
+{
+  "beam_core_to_ssa": {
+    "total": 343,
+    "equal": 47,
+    "old": 47,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 58
+  },
+  "diameter_codegen": {
+    "total": 184,
+    "equal": 92,
+    "old": 91,
+    "gained": [
+      "'-gen_hrl/2-inlined-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-gen_hrl/2-fun-0-'/2",
+      "'-gen_hrl/2-inlined-0-'/1",
+      "'-gen_hrl/2-inlined-1-'/1"
+    ],
+    "extra": 3
+  },
+  "erl_features": {
+    "total": 63,
+    "equal": 25,
+    "old": 25,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 3
+  },
+  "sofs": {
+    "total": 255,
+    "equal": 38,
+    "old": 38,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 4
+  },
+  "ssl_handshake": {
+    "total": 279,
+    "equal": 76,
+    "old": 75,
+    "gained": [
+      "'-filter_hashsigns/4-inlined-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-filter_hashsigns/4-fun-1-'/3",
+      "'-filter_hashsigns/4-inlined-0-'/1",
+      "'-filter_hashsigns/4-inlined-1-'/1",
+      "empty_extensions/2"
+    ],
+    "extra": 0
+  },
+  "tprof": {
+    "total": 133,
+    "equal": 54,
+    "old": 53,
+    "gained": [
+      "'-format_impl/2-inlined-1-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-format_impl/2-fun-1-'/4",
+      "'-format_impl/2-inlined-0-'/2",
+      "'-format_impl/2-inlined-1-'/2"
+    ],
+    "extra": 1
+  },
+  "wxe_server": {
+    "total": 42,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  }
+}

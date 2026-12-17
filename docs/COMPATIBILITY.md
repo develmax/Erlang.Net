@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2574. Seven module identities were checked on Windows ERTS. The fixture covers saved and directly passed closures, alternative captures, unknown input, a wrong arity and a join with a non-function. [Validation](validation/part-2574-stack-callback/README.md).
+Part 2575. Seven module identities were checked on Windows ERTS. The fixture covers unary map and binary fold callbacks, a total first function, two captured functions and a rejected input. [Validation](validation/part-2575-partial-callbacks/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

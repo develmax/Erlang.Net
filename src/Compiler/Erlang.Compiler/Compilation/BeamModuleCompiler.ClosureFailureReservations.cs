@@ -17,75 +17,65 @@ internal sealed partial class BeamModuleCompiler
             int ordinal
         )
         {
-            if (ordinal is not (0 or 1) || !owner.HasStableListCallbackOrder
-                || lexicalOwner.Clauses is not [{ Guard: null } clause]
-                || !HasPartialTupleCallback(selected))
+            if (ordinal is not (0 or 1) || !owner.HasStableListCallbackOrder || selected.SelfName is not null)
             {
                 return false;
             }
 
-            var expressions = LocalFunctionEntries.ClauseExpressions([clause]).SelectMany(LocalFunctionEntries.Walk).ToArray();
-            if (expressions.OfType<Expr.Fun>().ToArray() is not [var first, var second]
-                || !ReferenceEquals(second, selected)
-                || !HasPartialTupleCallback(first)
-                || expressions.Any(expression => expression is Expr.FunctionReference or Expr.ListComprehension
-                    or Expr.BinaryComprehension or Expr.MapComprehension or Expr.Try or Expr.Catch or Expr.Receive
-                    or Expr.Maybe or Expr.Case or Expr.If or Expr.Apply or Expr.Call { DynamicRemote: true }))
+            // beam_core_to_ssa:translate_fc_args reserves the name during
+            // translation. A later lift may remove the first failure stub.
+            // Follow evaluation order, independent of v3_core's fun numbers.
+            Expr.Fun? first = null;
+            Clause? containing = null;
+            bool seen = false;
+            foreach (Clause clause in lexicalOwner.Clauses)
             {
-                return false;
-            }
-
-            // The Core traversal reaches the closed callback's failure before the captured one,
-            // even though lifting will leave its own function entry to report function_clause.
-            var callbacks = LinearValueCalls(clause.Body).Where(call =>
-                call is
+                foreach (Expr expression in LocalFunctionEntries.ClauseExpressions([clause]).SelectMany(LocalFunctionEntries.Walk))
                 {
-                    Function: ListModuleNames.Map or ListModuleNames.ForEach,
-                    Arguments: [Expr.Fun, _]
+                    if (expression is Expr.Fun callback)
+                    {
+                        if (first is null)
+                        {
+                            first = callback;
+                            containing = clause;
+                        }
+                        else if (seen || !ReferenceEquals(containing, clause) || !ReferenceEquals(callback, selected))
+                        {
+                            return false;
+                        }
+                        else
+                        {
+                            seen = true;
+                        }
+                    }
+                    else if (expression is Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
+                        or Expr.Receive or Expr.FunctionReference)
+                    {
+                        // letrec_local_function and anonymous references can
+                        // consume the same counter before the next failure.
+                        return false;
+                    }
                 }
-                && (call.Module == ListModuleNames.Module
-                    || call.Module is null && !entries.ContainsKey((call.Function, call.Arguments.Count))
-                        && owner.ResolveExternalModule(call.Function, call.Arguments.Count) == ListModuleNames.Module)
-            ).ToArray();
+            }
 
-            if (callbacks is not [var prior, var later]
-                || !ReferenceEquals(prior.Arguments[0], first) || prior.Arguments[1] is not Expr.Variable
-                || !ReferenceEquals(later.Arguments[0], selected))
+            if (!seen || first is not { SelfName: null } || !first.Clauses.All(HasRejectingHead))
             {
                 return false;
             }
 
-            if (first.CoreOrdinal == 0 && ordinal == 1)
+            return containing is not null && LinearClosures(containing.Body).SequenceEqual(
+                new[] { first, selected }, ReferenceEqualityComparer.Instance
+            );
+
+            static bool HasRejectingHead(Clause clause) =>
+                clause.Patterns.Any(pattern => pattern is AstPattern.Tuple or MapPattern);
+
+            static IEnumerable<Expr.Fun> LinearClosures(Expr expression) => expression switch
             {
-                return ClosureCaptures.Names(first) is { Length: 0 };
-            }
-
-            if (first.CoreOrdinal != 1 || selected.CoreOrdinal != 0 || ordinal != 0
-                || clause.Body is not Expr.List { Items: [var left, var right], Tail: null }
-                || !ReferenceEquals(left, prior) || !ReferenceEquals(right, later))
-            {
-                return false;
-            }
-
-            // The left callback is the first evaluated argument, so only the
-            // function head's bindings can be in scope when it is constructed.
-            // Rewritten fun nodes may no longer have a cached capture plan.
-            var bindings = clause.Patterns.SelectMany(Semantics.Variables)
-                .Distinct(StringComparer.Ordinal)
-                .ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal);
-
-            // v3_core names these funs right to left. SSA visits their failures left to right.
-            return ClosureCaptures.Capture(first, bindings).Count == 0;
-
-            static bool HasPartialTupleCallback(Expr.Fun callback) =>
-                callback is { SelfName: null, Clauses: [{ Guard: null, Patterns: [AstPattern.Tuple] }] };
-
-            static IEnumerable<Expr.Call> LinearValueCalls(Expr expression) => expression switch
-            {
-                Expr.Call call => [call],
-                Expr.Sequence or Expr.List or Expr.Tuple or Expr.Block =>
-                    LocalFunctionEntries.Children(expression).SelectMany(LinearValueCalls),
-                Expr.Match { Pattern: AstPattern.Variable or AstPattern.Tuple, Value: var value } => LinearValueCalls(value),
+                Expr.Fun callback => [callback],
+                Expr.Call { DynamicRemote: false } or Expr.Sequence or Expr.List or Expr.Tuple or Expr.Block =>
+                    LocalFunctionEntries.Children(expression).SelectMany(LinearClosures),
+                Expr.Match { Value: var value } => LinearClosures(value),
                 _ => []
             };
         }

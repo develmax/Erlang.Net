@@ -25608,6 +25608,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPartialCallbacks = "Reserve failure names in evaluation order.";
+
+    private static void VerifyPartialCallbacks()
+    {
+        const string source = """
+            -module(partial_callbacks).
+            -export([pair/2,fold/2,open/2,same/2]).
+            pair(L,K) -> A=lists:map(fun({X,Y})-> {Y,X} end,L), lists:map(fun({X,Y})-> {X,Y,K} end,A).
+            fold(L,K) -> A=lists:foldl(fun({X,Y},Acc)-> [{Y,X}|Acc] end,[],L), lists:map(fun({X,Y})-> {X,Y,K} end,A).
+            open(L,K) -> A=lists:map(fun(X)-> {X,X} end,L), lists:map(fun({X,Y})-> {X,Y,K} end,A).
+            same(L,K) -> A=lists:map(fun({X,Y})-> {Y,X,K} end,L), lists:map(fun({X,Y,Z})-> {X,Y,K,Z} end,A).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "partial_callbacks.erl"));
+
+        if (Body("-pair/2-inlined-1-").Length == 0
+            || Body("-fold/2-inlined-1-").Length == 0
+            || Body("-open/2-inlined-0-").Length == 0
+            || Body("-same/2-inlined-0-").Length == 0
+            || Body("-same/2-inlined-1-").Length == 0)
+        {
+            throw new InvalidOperationException(WrongPartialCallbacks);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongPartialCallbacks);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33583,6 +33617,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPrivateSources();
         VerifyCallbackTags();
         VerifyStackCallback();
+        VerifyPartialCallbacks();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();
