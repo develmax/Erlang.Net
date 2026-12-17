@@ -1,5 +1,11 @@
 # Compatibility overview
 
+## Part 2593 — Compiler output and runtime coverage
+
+[Windows OTP 29.1.1](validation/part-2593-compiler-passes/README.md) matched all **1,366 whole files** and 103,748 decoded functions. Pinned ERTS loaded all outputs and executed `module_info(module)`. Seventeen selected behavior checks and seven new source examples provide separate evidence. Managed preparation reached 1,365 modules and isolated execution reached 1,359 with explicit providers. This leaves a primitive dependency in `erl_ddll` and six on-load environments. No managed MFA registration or compatibility classification changed.
+
+## Previous measurements
+
 Part 2592 confirms 77 native admissions and 14 selected behavior comparisons for the compact emitter on the merged PR 150 tree. Of 78 release inputs, 50 whole files and 2,643 of 4,450 normalized function comparisons matched. One self-hosted transform was rejected. [Detailed counts](validation/part-2592-pr150-validation/README.md).
 
 Part 2591 preserves fused list input lifetimes, the final X0 reload and the scheduled heap reservation across checked decoding and construction. The scanner and explicitly selected transform remain available. Registered MFAs are unchanged. [Validation](validation/part-2591-frame-repair/README.md).

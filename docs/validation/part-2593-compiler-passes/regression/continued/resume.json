@@ -1,0 +1,19 @@
+{
+  "Initial": "db9dbcc1bc4330685cc8c9faf6384f2db8f8d3d2adc78e6240fc622fc935051c",
+  "Failure": "ffb07f7fbf104f45161e90619472ca59f4735b468c30a2f0ca17154a96103514",
+  "Tool": "3eefbf3ab54907ae8de75e074c2317fdf37f68614f20096cb851113d37b18273",
+  "Adapted": "54f467d6e7aaf98f7a4e14df497112a6079975e7d14b978cb5836cf217d23481",
+  "Reused": "Only lines 47-86, successful library contracts and backend samples. Managed sources below differ only in layout. Full preflight, rebuild, style and remaining steps included. Tools path anchored to repository.",
+  "ChangedCode": [
+    "src/Compiler/Erlang.Compiler/Compilation/Transforms/CodeGeneration.ParseTransform.cs",
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFrameValidation.cs",
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLiteralCallFailureProof.cs",
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Processes.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Sequences.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Session.cs",
+    "tools/Validation/Erlang.BeamCorpus/Asn1BerErlangRuntime.cs"
+  ],
+  "RawLiteralsUnchanged": 25,
+  "VerifiedRows": 2990
+}

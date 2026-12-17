@@ -1,0 +1,73 @@
+using System.Diagnostics;
+using System.Text.Json;
+using Erlang;
+using Erlang.Tests;
+
+string root = Path.GetFullPath(args[0]);
+using var log = new StreamWriter(new FileStream(args[2], FileMode.CreateNew, FileAccess.Write, FileShare.Read));
+log.AutoFlush = true;
+int loaded = 0;
+int info = 0;
+foreach (string record in File.ReadLines(args[1]))
+{
+    string[] cells = record.Split('\t');
+    string relative = cells[0];
+    string[] imports = cells[6].Split(',',StringSplitOptions.RemoveEmptyEntries);
+    string path = Path.Join(root, relative);
+    string? preparation = null;
+    string? execution = null;
+    string? sha = null;
+    string? name = null;
+    int? functions = null;
+    bool? onLoad = null;
+    var started = Stopwatch.StartNew();
+    try
+    {
+        byte[] image = File.ReadAllBytes(path);
+        await using var runtime = new ProcessRuntime();
+        await using var module = runtime.Modules.PrepareBeam(image,new BeamDependencySelection(imports));
+        name = module.Name;
+        if (name != Path.GetFileNameWithoutExtension(relative))
+        {
+            throw new InvalidDataException(name);
+        }
+
+        sha = module.OriginalBeamSha256;
+        functions = int.Parse(cells[2]);
+        onLoad = module.HasOnLoad;
+        loaded++;
+        try
+        {
+            if (module.HasOnLoad)
+            {
+                throw new InvalidOperationException("Separate on_load process required.");
+            }
+            var publication = runtime.Modules.PublishPreparedBeam(module);
+            if (publication.Status != BeamPublicationStatus.Published)
+            {
+                throw new InvalidOperationException(publication.Status.ToString());
+            }
+            await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+            Term result = await actor.InvokeAsync(async context => await runtime.Modules.Call(context,module.Name,"module_info",Term.A("module")));
+            if (result.Equals(Term.A(module.Name)))
+            {
+                info++;
+            }
+            else
+            {
+                execution = result.ToString();
+            }
+        }
+        catch (Exception ex)
+        {
+            execution = ex.GetType().Name + " " + ex.Message;
+        }
+    }
+    catch (Exception ex)
+    {
+        preparation = ex.GetType().Name + " " + ex.Message + " " + ex.GetBaseException().Message;
+    }
+
+    log.WriteLine(JsonSerializer.Serialize(new { relative, name, sha, functions, onLoad, preparation, execution, elapsedMs = started.Elapsed.TotalMilliseconds }));
+}
+Console.WriteLine($"Prepared {loaded}. Ran module_info(module) {info}.");

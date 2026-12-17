@@ -1,0 +1,76 @@
+{
+  "FileEntry": 7,
+  "TextEntry": 6,
+  "Equal": 7,
+  "Different": 0,
+  "SourceRejected": 0,
+  "Unsupported": 0,
+  "CompilerError": 0,
+  "FirstConsumerErrorSHA256": "0a17f697fa5c33a2f1eca5cb246dcf3bd5e5cb5594a0ba69279f72cbf44dda0c",
+  "Probe": "Each file and reference image loaded and probe/0 executed in ERTS. Six text images verified independently by file comparison. No earlier measurement for these modules.",
+  "Results": {
+    "amber_relay": {
+      "Source": "b513d4516bf65a7b098b7b207eb6204e0ebc818a9d52bc909aa328f279c9700f",
+      "Expected": "1c42baa0deb9d3aae1dba432dc363ac2fb06eb1b73ce0ea4ba739cdfa8c30044",
+      "File": "1c42baa0deb9d3aae1dba432dc363ac2fb06eb1b73ce0ea4ba739cdfa8c30044",
+      "Text": "1c42baa0deb9d3aae1dba432dc363ac2fb06eb1b73ce0ea4ba739cdfa8c30044",
+      "Bytes": 780,
+      "Functions": 5,
+      "Probe": "ok on both"
+    },
+    "cobalt_delta": {
+      "Source": "e98628e55acb0e85e6e23d2df47e1a021964ccf5e7e0ca6c6e7534ddd746afe2",
+      "Expected": "81266613d9f591225b8d1e6a68b2a3b635a37dd4496d94283dfda6d2ba5e9ded",
+      "File": "81266613d9f591225b8d1e6a68b2a3b635a37dd4496d94283dfda6d2ba5e9ded",
+      "Text": "81266613d9f591225b8d1e6a68b2a3b635a37dd4496d94283dfda6d2ba5e9ded",
+      "Bytes": 820,
+      "Functions": 5,
+      "Probe": "ok on both"
+    },
+    "copper_thicket": {
+      "Source": "6af4879e358acdbd1e50d992d04216afee1fa245d25db58c2425ec9cf203cf34",
+      "Expected": "b003efac7bd5905153ff89df4a2d4b003e1eb62dae6d2354ff3984c6885c59af",
+      "File": "b003efac7bd5905153ff89df4a2d4b003e1eb62dae6d2354ff3984c6885c59af",
+      "Text": "b003efac7bd5905153ff89df4a2d4b003e1eb62dae6d2354ff3984c6885c59af",
+      "Bytes": 1188,
+      "Functions": 9,
+      "Probe": "ok on both"
+    },
+    "harbor_ridge": {
+      "Source": "9f19f95e10692427084e2a5eb196131ff0f23efb78d1de4b756a992da5e4e3c8",
+      "Expected": "77bc2b4aed705ba1d666174bc4dab5335ab2ce243a6ab1b02b09e8529c1e519e",
+      "File": "77bc2b4aed705ba1d666174bc4dab5335ab2ce243a6ab1b02b09e8529c1e519e",
+      "Text": "77bc2b4aed705ba1d666174bc4dab5335ab2ce243a6ab1b02b09e8529c1e519e",
+      "Bytes": 1140,
+      "Functions": 5,
+      "Probe": "ok on both"
+    },
+    "mint_portage": {
+      "Source": "6c4548dffd89b0fc91c635fae6be9bb22c23cac38900286d1ce08bc38b5c446a",
+      "Expected": "7f9739bdbeae92590541cbae505ca153e1e050b0d202c6b3a9440065257672cc",
+      "File": "7f9739bdbeae92590541cbae505ca153e1e050b0d202c6b3a9440065257672cc",
+      "Text": null,
+      "Bytes": 596,
+      "Functions": 4,
+      "Probe": "ok on both"
+    },
+    "quartz_cove": {
+      "Source": "e820a206fb35bdaf258adea916b806621bc85505b35d7ea9faa1247aea44929e",
+      "Expected": "aaa1ae2e0a04e94f9adee797621dd70e37a97c892d8d73bbf9273b7e2e248d01",
+      "File": "aaa1ae2e0a04e94f9adee797621dd70e37a97c892d8d73bbf9273b7e2e248d01",
+      "Text": "aaa1ae2e0a04e94f9adee797621dd70e37a97c892d8d73bbf9273b7e2e248d01",
+      "Bytes": 956,
+      "Functions": 4,
+      "Probe": "ok on both"
+    },
+    "tarn_sill": {
+      "Source": "797461e56a3e37e1f0de06bbbbab0020b4c0b9f9aa7472fdde9fd29daef464d8",
+      "Expected": "8565b5e58a045f8f7ea0e65133385f4ecf804e5ff41914215d8a91b8393048f5",
+      "File": "8565b5e58a045f8f7ea0e65133385f4ecf804e5ff41914215d8a91b8393048f5",
+      "Text": "8565b5e58a045f8f7ea0e65133385f4ecf804e5ff41914215d8a91b8393048f5",
+      "Bytes": 840,
+      "Functions": 5,
+      "Probe": "ok on both"
+    }
+  }
+}

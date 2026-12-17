@@ -1,0 +1,13 @@
+[Path]=init:get_plain_arguments(),
+{ok,Image}=file:read_file(Path),
+Name=list_to_atom(filename:basename(Path,".beam")),
+true=code:unstick_mod(Name),
+case code:load_binary(Name,Path,Image) of
+    {module,Name}->
+        Name=Name:module_info(module),
+        true=lists:member({module_info,1},Name:module_info(exports)),
+        halt(0);
+    {error,Reason}->
+        erlang:display({Name,Reason}),
+        halt(1)
+end.

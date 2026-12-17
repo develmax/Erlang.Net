@@ -1,0 +1,14 @@
+{
+  "Inputs": "BC3DD978FE7365720EDA6B319506617BC2280A038F07E757E54BC92C3CBCD311",
+  "Revision": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+  "CompilerEnvironment": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+  "Python": "Python 3.12.3",
+  "Previous": "36CF3F48ED879A93F1D39C56B3407C69875F8543277E06CCBBA46B248D48ACBE",
+  "Runtime": "10.0.11",
+  "ProcessorCount": "3",
+  "FreeBytesAtStart": 22743756800,
+  "SDK": "10.0.400",
+  "Command": "pwsh -NoProfile -File tools/validate.ps1 -Part All -TestRuntimeVersion 10.0.11",
+  "ValidationScript": "3EEFBF3AB54907AE8DE75E074C2317FDF37F68614F20096CB851113D37B18273",
+  "Start": "2026-12-17T21:17:01.6568920+00:00"
+}

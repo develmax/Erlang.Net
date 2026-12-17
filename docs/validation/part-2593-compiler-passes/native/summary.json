@@ -1,0 +1,15 @@
+{
+  "Executed": 1366,
+  "FunctionCount": 103748,
+  "FunctionDigest": "efb7f8b43f7563583ec91f62ec9b572f0cffd19e280205be3c769729e7a45861",
+  "Instructions": 2941335,
+  "OnLoad": [
+    "lib/wx-2.7/ebin/gl.beam",
+    "lib/crypto-5.10/ebin/crypto.beam",
+    "lib/public_key-1.21.7/ebin/pubkey_os_cacerts.beam",
+    "lib/stdlib-8.1/ebin/zstd.beam",
+    "lib/runtime_tools-2.5/ebin/dyntrace.beam",
+    "lib/asn1-5.5.2/ebin/asn1rt_nif.beam"
+  ],
+  "Prepared": 1366
+}

@@ -1,0 +1,12 @@
+[Source, Directory] = init:get_plain_arguments(),
+{ok,arithmetic,Reference,_} = compile:file(Source, [binary, deterministic, return_errors, return_warnings]),
+ok = file:write_file(filename:join(Directory, "otp.beam"), Reference, [exclusive]),
+{ok,Candidate} = file:read_file(filename:join(Directory, "arithmetic.beam")),
+{module,arithmetic} = code:load_binary(arithmetic, Source, Candidate),
+84 = arithmetic:double(42),
+positive = arithmetic:classify(0.0),
+negative = arithmetic:classify(-0.0),
+negative = arithmetic:classify(arithmetic:zero()),
+true = Candidate =:= Reference,
+io:format("whole file equal (~B bytes), double and signed zero passed~n", [byte_size(Reference)]),
+halt().

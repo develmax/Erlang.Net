@@ -1,5 +1,13 @@
 # Project progress
 
+## Part 2593 — The Erlang compiler matches the Windows release
+
+The same C# compiler passes now process ordinary source, transformed forms and the release profile. Assembly input joins the post-code-generation passes. The old direct emitter was removed. An uncached comparison matched **1,366/1,366 complete files** totaling 52,525,792 bytes. This adds 512 matches over the stored full census and 28 on the 78-file Part 2592 selection, with no losses. All seven additional source examples matched without a build profile.
+
+[Inputs, timings and regression](validation/part-2593-compiler-passes/README.md) · [Routing audit](validation/part-2593-compiler-passes/audit/README.md) · [Remaining runtime and generator boundaries](NEXT_STEPS.md)
+
+## Previous measurements
+
 Part 2592 closes validation of the merged PR 150 tree. The full managed harness passed 10,718 cases and the remote Windows platform passed 7,845. The compact compiler matched 50/78 whole files, including 12/12 controls. The package checks finished after recovery from disk exhaustion. [Scopes and failures](validation/part-2592-pr150-validation/README.md).
 
 Part 2591 integrates main f53eadd0b and repairs the ten Windows PR 150 regressions in the direct emitter. After integrating main, 11/11 targeted tests passed in 13.100 seconds, including all ten original failures and the selected parse transform. The standard boot child passed 32 file-service comparisons in 43.301 seconds. [Validation](validation/part-2591-frame-repair/README.md).

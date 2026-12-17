@@ -1,5 +1,15 @@
 # Next steps
 
+## After Part 2593
+
+1. Keep [ordinary source controls](validation/part-2593-compiler-passes/novel/README.md) and [Windows release inputs](validation/part-2593-compiler-passes/corpus/inputs.json) separate. For future compiler changes select examples by the affected pass and its negative controls. Check the full release from scratch when the shared lowering or input closure changes.
+2. Reproduce the remaining [managed loader limits](validation/part-2593-compiler-passes/managed/summary.json) as runtime tasks. Audit `erl_ddll` primitive availability and the six on-load environments with their real OTP dependencies before changing registration or reporting more library behavior.
+3. Extend schema and transform coverage from new independently compiled inputs. Keep the reproducible [pass translator](../tools/Compiler/Erlang.CompilerPasses/README.md) aligned with the pinned sources. Separate host features and release settings from optimizer decisions.
+
+## Previous plans
+
+The release comparison and removal of the alternate emitter requested below were completed in [Part 2593](validation/part-2593-compiler-passes/README.md).
+
 After Part 2592, verify the translated pass path with and without a release profile, including a source-built transform provider and negative controls. Preserve raw instruction tests separately from source compilation. Compare the same 78 paths before final uncached Windows acceptance.
 
 Complete the remaining Part 2591 controls and the project gate. Compare the integrated release selection with the prior 65-path report. Keep the independent release pass translation and its full corpus evidence separate. [Validation](validation/part-2591-frame-repair/README.md).

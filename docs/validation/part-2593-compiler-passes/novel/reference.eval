@@ -1,0 +1,20 @@
+Files = filelib:wildcard("sources/*.erl"),
+true = length(Files) > 0,
+lists:foreach(fun(Source) ->
+    {ok,Mod,Expected,_} = compile:file(Source, [binary, deterministic, {i,"first"}, {i,"second"}, return_errors, return_warnings]),
+    Name = atom_to_list(Mod) ++ ".beam",
+    Stored = filename:join("reference", Name),
+    ok = file:write_file(Stored, Expected, [exclusive]),
+    Actual = filename:join("by-file", Name),
+    {ok,FileData}=file:read_file(Actual),
+    {module,Mod}=code:load_binary(Mod,Actual,FileData),
+    ok = Mod:probe(),
+    true = code:delete(Mod),
+    _ = code:purge(Mod),
+    {module,Mod}=code:load_binary(Mod,Stored,Expected),
+    ok = Mod:probe(),
+    {beam_file,Mod,_,_,_,Fs}=beam_disasm:file(FileData),
+    Same = FileData =:= Expected,
+    io:format("~s ~B ~B ~p~n",[Name,byte_size(FileData),length(Fs),Same])
+end, Files),
+halt().

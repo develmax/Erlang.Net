@@ -1,0 +1,19 @@
+[Index,Images,Report]=init:get_plain_arguments(),
+{ok,Data}=file:read_file(Index),
+{ok,Output}=file:open(Report,[write,exclusive,raw,binary]),
+lists:foreach(fun(Line)->
+    Path=filename:join(Images,Line),
+    {ok,Image}=file:read_file(Path),
+    Name=list_to_atom(filename:basename(Path,".beam")),
+    true=code:unstick_mod(Name),
+    Status=case code:load_binary(Name,Path,Image) of
+        {module,Name}->
+            Name=Name:module_info(module),
+            true=lists:member({module_info,1},Name:module_info(exports)),
+            executed;
+        {error,Reason}->{error,Reason}
+    end,
+    ok=file:write(Output,io_lib:format("~ts\t~w~n",[Line,Status]))
+end,[binary_to_list(S) || S <- binary:split(Data,[<<13>>,<<10>>],[global,trim_all])]),
+ok=file:close(Output),
+halt().

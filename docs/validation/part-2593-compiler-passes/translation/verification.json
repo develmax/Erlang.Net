@@ -1,0 +1,49 @@
+{
+  "DefinitionAndProject": [
+    {
+      "After": "a68826fe0dcc6185b5cfc4dfab519d063741abef31d81c56232baebec48c3430",
+      "Before": "3928d7c6433e4e6e4b56748221f99ba721e111493b4b270a24333a9b5e2f04d9",
+      "Change": "Remove single final CR before LF",
+      "Path": "tools/Compiler/Erlang.CompilerPasses/Erlang.CompilerPasses.csproj",
+      "SameLines": true
+    },
+    {
+      "After": "e2ecc1a1e5297f310f0fbf2476c378cfc5002151e15c76b8cdb2eec58d22b36d",
+      "Before": "f24a14ff6832299a5e0067b2785c1d47e6524659e380791d49ba428a2d802f45",
+      "Change": "Remove single final CR before LF",
+      "Path": "tools/Compiler/Erlang.CompilerPasses/bootstrap.defines",
+      "SameLines": true
+    }
+  ],
+  "EarlierTools": "2e279e8b5d839397d2dc97e2f2483de261f49f603752dc5738770186ba0b3644",
+  "NewTools": "c744b1959ab3242acbf2e33f69d9afc6fc74d072eb541551a75abb0878848707",
+  "GenerationHost": "Erlang.CompilerPasses",
+  "Build": {
+    "Exit": 0,
+    "Seconds": 5.608999999938533,
+    "command": [
+      "dotnet",
+      "build",
+      "tools/Compiler/Erlang.CompilerPasses",
+      "-m:1",
+      "-c",
+      "Release",
+      "--nologo",
+      "--no-restore",
+      "-p:RunAnalyzersDuringBuild=false",
+      "-p:BuildProjectReferences=false"
+    ],
+    "commitMB": 51197,
+    "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+    "guard": true,
+    "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+    "start": "2026-12-17 21:48:59.384199+00:00"
+  },
+  "InitialIndexFailureSHA256": "c960b8f385ebaaf9a65ccf09b47a68a84b15841f8c7486177a4955bdff0aab1e",
+  "FinalIndexCheckSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "InputCount": 104,
+  "RawMatches": 136,
+  "StyleMatches": 136,
+  "RawTable": "7a6a134fb794f20246a43d744086bbbaf57d35894e1c508bbbdb94abeb9018b9",
+  "FormattedTable": "ff7926013b1b0667890840d095187beca50ef5d199930eb6db8a2b4195373b1c"
+}

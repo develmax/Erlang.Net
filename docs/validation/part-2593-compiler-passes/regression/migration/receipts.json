@@ -1,0 +1,552 @@
+{
+  "real63first": {
+    "ReportSha256": "efcb26143d7701d48aebd009863e6ba657b193020edd98a20753f076ce2d8945",
+    "Receipt": {
+      "Exit": 1,
+      "Seconds": 8.422000000020489,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:55:36.151321+00:00"
+    }
+  },
+  "stage63b": {
+    "ReportSha256": "27ae819848bfcf8506ba375d46d3e5d91e32144790b5996bafa477b2f4bf3e38",
+    "Receipt": {
+      "Exit": 1,
+      "Seconds": 33.656999999890104,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:59:55.414533+00:00"
+    }
+  },
+  "stage63c": {
+    "ReportSha256": "efdf41c18d99e0f05a41c7cdb8cb9ad9a53e578ae3dccd2d3cf3cd9055bd2962",
+    "Receipt": {
+      "Exit": 0,
+      "Seconds": 41.26600000006147,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 21:02:12.808481+00:00"
+    }
+  },
+  "unit62build": {
+    "ReportSha256": "9f44bb664fbe6d7b545002e185e08d2beb9b70f68b11df0bf7a1f1934ff0e048",
+    "Receipt": {
+      "Exit": 1,
+      "Seconds": 4.016000000061467,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:51:35.061136+00:00"
+    }
+  },
+  "unit62host": {
+    "ReportSha256": "abf31250b514f59de2bdcde9426f044c7174ec3dd35fed81bf86110db5a9f8f5",
+    "Receipt": {
+      "Exit": 0,
+      "Seconds": 4.405999999959022,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:51:59.098604+00:00"
+    }
+  },
+  "unit-resource62": {
+    "ReportSha256": "abf31250b514f59de2bdcde9426f044c7174ec3dd35fed81bf86110db5a9f8f5",
+    "Receipt": {
+      "Exit": 0,
+      "Seconds": 4.406999999890104,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:52:37.083054+00:00"
+    }
+  },
+  "probe61build": {
+    "ReportSha256": "3cbea5e08868e9dd509b43817fad4b4bec9f7edb257ec705751b5efbb90f9cb8",
+    "Receipt": {
+      "Exit": 0,
+      "Seconds": 5.219000000040978,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:27:50.578496+00:00"
+    }
+  },
+  "probe61explicit": {
+    "ReportSha256": "be34f5d5088e3c028cd838563cff79561358706eca852a457e7baf5a254a8778",
+    "Receipt": {
+      "Exit": 0,
+      "Seconds": 4.4219999997876585,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:30:51.581760+00:00"
+    }
+  },
+  "probe61lists": {
+    "ReportSha256": "f79c7261d1de8484570c78dca9bb87c4b19c8d03a305583ca090d7a53f8cd5e1",
+    "Receipt": {
+      "Exit": 0,
+      "Seconds": 4.4060000001918525,
+      "env": "DOTNET_PROCESSOR_COUNT=2;DOTNET_GCConserveMemory=5;DOTNET_GCHeapHardLimit=136000000;DOTNET_gcServer=0",
+      "head": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+      "start": "2026-12-17 20:36:19.866831+00:00"
+    }
+  },
+  "transition61/frame61": {
+    "ReportSha256": "54c3eaa72688046222acf2d24d6c9e6639c0ba2cb9434d956ca5f3bbbade9be4",
+    "Receipt": {
+      "Compiler": "8C4A5472A05D753384273141D5EF0FC30FECBE379A35F17C83E4C21CBDFB5C33",
+      "Runner": "AF0DA2C37D4A4805B9EF3AA0A6A9F7AEE1B006EA88AFAC81559B6598BBD55B8E",
+      "Exit": 0,
+      "OTPSeconds": 0.6382871,
+      "Seconds": 5.8685436,
+      "Oracle": "DFE04B7FC8B830F98436EC1A911C75986AE9607BDA59F9CA12EDD966ACD9B15B"
+    },
+    "Records": [
+      {
+        "name": "beam_closed_select_return",
+        "hash": "7a419d44170e4ee625ccc965fb4bf630d98a89555b35d3924ebf09eac54fa0d0",
+        "actual": "7a419d44170e4ee625ccc965fb4bf630d98a89555b35d3924ebf09eac54fa0d0",
+        "message": null,
+        "seconds": 2.5162117
+      },
+      {
+        "name": "beam_closed_try_tail_line",
+        "hash": "be9ec70fd3104b8c5e624a9c768076f54a03163c4bb1b5d4d4d9c5ef1e2810a2",
+        "actual": "be9ec70fd3104b8c5e624a9c768076f54a03163c4bb1b5d4d4d9c5ef1e2810a2",
+        "message": null,
+        "seconds": 0.3044337
+      },
+      {
+        "name": "beam_coalesced_map_scratch",
+        "hash": "168dc3c243f3a63b9f4828dbac9882f03748c4ead9119498e2d0b69267dcb663",
+        "actual": "168dc3c243f3a63b9f4828dbac9882f03748c4ead9119498e2d0b69267dcb663",
+        "message": null,
+        "seconds": 0.2241013
+      },
+      {
+        "name": "beam_cold_boolean_case_line",
+        "hash": "3502ed2a93f5c528737db5b25f3dd6fd352b40c5b3f6e930840ac4b55dc6fdf2",
+        "actual": "3502ed2a93f5c528737db5b25f3dd6fd352b40c5b3f6e930840ac4b55dc6fdf2",
+        "message": null,
+        "seconds": 0.2593096
+      },
+      {
+        "name": "beam_compact_catch_entry",
+        "hash": "ac923c2e32fe7ba3e3c8fa268736f679cde3084b370fc0fc19d0f9b6a27ff952",
+        "actual": "ac923c2e32fe7ba3e3c8fa268736f679cde3084b370fc0fc19d0f9b6a27ff952",
+        "message": null,
+        "seconds": 0.1490969
+      },
+      {
+        "name": "beam_covered_call_frame_initialization",
+        "hash": "8a8d5d3e1b8473ea69003b6186be445758527df44e90214259e055a0dfba0718",
+        "actual": "8a8d5d3e1b8473ea69003b6186be445758527df44e90214259e055a0dfba0718",
+        "message": null,
+        "seconds": 0.1233833
+      },
+      {
+        "name": "beam_deferred_record_tail_argument",
+        "hash": "28936304d911a39e9195581f140336e2112b8b6aec5eecb68004fa9053813fba",
+        "actual": "28936304d911a39e9195581f140336e2112b8b6aec5eecb68004fa9053813fba",
+        "message": null,
+        "seconds": 0.1778979
+      },
+      {
+        "name": "beam_dictionary_list_argument_order",
+        "hash": "7cd1a6f5bf8964068f7ada5622200c87f1210bb8a6b9711551c70f5ab4836a87",
+        "actual": "7cd1a6f5bf8964068f7ada5622200c87f1210bb8a6b9711551c70f5ab4836a87",
+        "message": null,
+        "seconds": 0.1467932
+      },
+      {
+        "name": "beam_disjoint_frame_reuse",
+        "hash": "bfaa3a1bc778188b342fe567e6a1d7743c737d775de86ca677fed2b24db4ecd1",
+        "actual": "bfaa3a1bc778188b342fe567e6a1d7743c737d775de86ca677fed2b24db4ecd1",
+        "message": null,
+        "seconds": 0.1171163
+      },
+      {
+        "name": "beam_early_nested_record_frames",
+        "hash": "ab182f82d7c05e2e42a93f6a97d8d85a3b5a2c850b9e2be60e75721a820ae371",
+        "actual": "ab182f82d7c05e2e42a93f6a97d8d85a3b5a2c850b9e2be60e75721a820ae371",
+        "message": null,
+        "seconds": 0.1386466
+      },
+      {
+        "name": "beam_entry_list_kind_order",
+        "hash": "43e23de5932d394dac7ed75aee2a88718856b299378f836f2751c46a43f7c919",
+        "actual": "43e23de5932d394dac7ed75aee2a88718856b299378f836f2751c46a43f7c919",
+        "message": null,
+        "seconds": 0.2147238
+      },
+      {
+        "name": "beam_entry_literal_rematerialization",
+        "hash": "251922c2597cae41f564dfef43ace46f2d15da91e370a2a17738de37038a7cd4",
+        "actual": "251922c2597cae41f564dfef43ace46f2d15da91e370a2a17738de37038a7cd4",
+        "message": null,
+        "seconds": 0.1715823
+      },
+      {
+        "name": "beam_final_assembly_tables",
+        "hash": "e0188595fcc33e030c31442dd5c984f59780ab089db07dabd5833f5b44baeafb",
+        "actual": "e0188595fcc33e030c31442dd5c984f59780ab089db07dabd5833f5b44baeafb",
+        "message": "System.NotSupportedException: The BEAM external import is outside the supported host subset\r\n   at Erlang.BeamExternalImports.Resolve(BeamLinkedCode code, String module, String function, Int32 arity) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamExternalImports.cs:line 40\r\n   at Erlang.BeamExternalImports.Resolve(BeamLinkedCode code, Int32 index) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamExternalImports.cs:line 11\r\n   at Erlang.BeamRegisterValidation.ValidateCore(BeamLinkedCode code, BeamLinkedFunction entry, HashSet`1 visited) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamRegisterValidation.cs:line 446\r\n   at Erlang.BeamRegisterValidation.Validate(BeamLinkedCode code, BeamLinkedFunction entry) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamRegisterValidation.cs:line 9\r\n   at Erlang.BeamModule.InvokePublicOwned(ProcessContext context, String function, IReadOnlyList`1 arguments, BeamLinkedFunction entry) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamModule.DirectEntry.cs:line 14\r\n   at Erlang.Tests.BeamPassProbe.<>c__DisplayClass1_0.<<Verify>b__0>d.MoveNext() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 20\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.BeamPassProbe.Verify(String module, String source, String expected) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 18\r\n   at Erlang.Tests.BeamPassProbe.Verify(String module, String source, String expected) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 18\r\n   at Erlang.Tests.BeamPassProbe.Verify(String module, String source, String expected) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 18\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\Program.cs:line 21",
+        "seconds": 0.2692783
+      },
+      {
+        "name": "beam_final_line_order",
+        "hash": "857a3795e310ef3e0483cf3856eb0cd275c65ef8c85405c39067d9c6c92a3a49",
+        "actual": "857a3795e310ef3e0483cf3856eb0cd275c65ef8c85405c39067d9c6c92a3a49",
+        "message": null,
+        "seconds": 0.1518069
+      },
+      {
+        "name": "beam_guarded_returning_tail_frame",
+        "hash": "fa09f51cac12edfb4cff033885a17b5ef0c96f421771d7c8ccae527f9c46ba5f",
+        "actual": "fa09f51cac12edfb4cff033885a17b5ef0c96f421771d7c8ccae527f9c46ba5f",
+        "message": null,
+        "seconds": 0.122894
+      }
+    ]
+  },
+  "transition61/project61": {
+    "ReportSha256": "d57202fa120ee3189591daffc917ae2749f2497ebba9091f9f6693f9b4726345",
+    "Receipt": {
+      "OTPSeconds": 0.8418151,
+      "Compiler": "8C4A5472A05D753384273141D5EF0FC30FECBE379A35F17C83E4C21CBDFB5C33",
+      "Seconds": 6.6941021,
+      "Runner": "72C40245ABCC24C9AC2D3B62FABA973BF735B09982B3E0A423109D363508F691",
+      "Exit": 0,
+      "Oracle": "DFE04B7FC8B830F98436EC1A911C75986AE9607BDA59F9CA12EDD966ACD9B15B"
+    },
+    "Records": [
+      {
+        "name": "beam_consumed_tuple_carrier",
+        "hash": "3bf907740f08a5b58d893bca150ff101a601d60df21e840aaa80015b5937f578",
+        "actual": "3bf907740f08a5b58d893bca150ff101a601d60df21e840aaa80015b5937f578",
+        "message": null,
+        "seconds": 3.0183965
+      },
+      {
+        "name": "beam_deferred_construction_field",
+        "hash": "1dfe303056a1db42367d5578b03789005cbec3d4343cc88f08505303bfb1855a",
+        "actual": "1dfe303056a1db42367d5578b03789005cbec3d4343cc88f08505303bfb1855a",
+        "message": null,
+        "seconds": 0.1870208
+      },
+      {
+        "name": "beam_entry_field_argument",
+        "hash": "a56b040c3c94c533784c3f8e29001978da77e137425703fd3685c91873253083",
+        "actual": "a56b040c3c94c533784c3f8e29001978da77e137425703fd3685c91873253083",
+        "message": null,
+        "seconds": 0.4506839
+      },
+      {
+        "name": "beam_exhaustive_comparison_branch",
+        "hash": "3267a326a7a9a2528f00c1041c9362c08a7228e8788704a732af5a6bec98cf71",
+        "actual": "3267a326a7a9a2528f00c1041c9362c08a7228e8788704a732af5a6bec98cf71",
+        "message": null,
+        "seconds": 0.2410798
+      },
+      {
+        "name": "beam_guarded_call_payload_carrier",
+        "hash": "00c7679042e1a582fd6710feb570853fc0b744adc6f6bdd3bbdc4e9035904f73",
+        "actual": "00c7679042e1a582fd6710feb570853fc0b744adc6f6bdd3bbdc4e9035904f73",
+        "message": null,
+        "seconds": 0.1992277
+      },
+      {
+        "name": "beam_inner_checked_return_layout",
+        "hash": "8f2b353e3363bcffd6f8b49acdb762d7ee8ebf9539768b7b37dae9666bc472fa",
+        "actual": "8f2b353e3363bcffd6f8b49acdb762d7ee8ebf9539768b7b37dae9666bc472fa",
+        "message": null,
+        "seconds": 0.2570014
+      },
+      {
+        "name": "beam_joined_cons_root",
+        "hash": "d7f6a8dedbef87519403796e5c1837eb1f4e9db965f598dc8b121e42f32ac872",
+        "actual": "d7f6a8dedbef87519403796e5c1837eb1f4e9db965f598dc8b121e42f32ac872",
+        "message": null,
+        "seconds": 0.0856073
+      },
+      {
+        "name": "beam_known_key_find_return",
+        "hash": "eae85184f6aa2dfb002ba698e47640cf1c8b0d7d66970e45d900bd5dd99b9ca3",
+        "actual": "eae85184f6aa2dfb002ba698e47640cf1c8b0d7d66970e45d900bd5dd99b9ca3",
+        "message": null,
+        "seconds": 0.1464854
+      },
+      {
+        "name": "beam_list_call_retry_layout",
+        "hash": "406c5928df5445ef4eaa7f6735a880816fb36bddd6b66e35a3c518aea85a6408",
+        "actual": "406c5928df5445ef4eaa7f6735a880816fb36bddd6b66e35a3c518aea85a6408",
+        "message": "System.NotSupportedException: The BEAM external import is outside the supported host subset\r\n   at Erlang.BeamExternalImports.Resolve(BeamLinkedCode code, String module, String function, Int32 arity) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamExternalImports.cs:line 40\r\n   at Erlang.BeamExternalImports.Resolve(BeamLinkedCode code, Int32 index) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamExternalImports.cs:line 11\r\n   at Erlang.BeamRegisterValidation.ValidateCore(BeamLinkedCode code, BeamLinkedFunction entry, HashSet`1 visited) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamRegisterValidation.cs:line 379\r\n   at Erlang.BeamRegisterValidation.Validate(BeamLinkedCode code, BeamLinkedFunction entry) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamRegisterValidation.cs:line 9\r\n   at Erlang.BeamModule.InvokePublicOwned(ProcessContext context, String function, IReadOnlyList`1 arguments, BeamLinkedFunction entry) in <repo>\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamModule.DirectEntry.cs:line 14\r\n   at Erlang.Tests.BeamPassProbe.<>c__DisplayClass1_0.<<Verify>b__0>d.MoveNext() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 25\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.BeamPassProbe.Verify(String module, String source, String expected, String[] dependencies) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 23\r\n   at Erlang.Tests.BeamPassProbe.Verify(String module, String source, String expected, String[] dependencies) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 23\r\n   at Erlang.Tests.BeamPassProbe.Verify(String module, String source, String expected, String[] dependencies) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\BeamPassProbe.cs:line 23\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\transition61\\Probe\\Program.cs:line 22",
+        "seconds": 0.2330673
+      },
+      {
+        "name": "beam_local_tagged_tuple_payload",
+        "hash": "0147fcc5f071a21796a5f3d28ed739cd3fb7c514ca2efbc059a167f609c5b2c4",
+        "actual": "0147fcc5f071a21796a5f3d28ed739cd3fb7c514ca2efbc059a167f609c5b2c4",
+        "message": null,
+        "seconds": 0.109329
+      },
+      {
+        "name": "beam_nested_checked_call_roots",
+        "hash": "44d14bce263ffa518afe92bd5ddd085571f754f32934b63fef1df0bb132a5ab6",
+        "actual": "44d14bce263ffa518afe92bd5ddd085571f754f32934b63fef1df0bb132a5ab6",
+        "message": null,
+        "seconds": 0.3215237
+      },
+      {
+        "name": "beam_nested_record_update_relay",
+        "hash": "83e8015b75bc55ebbd0459ed19b2c4d10ea132040b7a0c934968406eb6407129",
+        "actual": "83e8015b75bc55ebbd0459ed19b2c4d10ea132040b7a0c934968406eb6407129",
+        "message": null,
+        "seconds": 0.31588
+      },
+      {
+        "name": "beam_overwritten_frame_move",
+        "hash": "29898e14404383f561f9016a61e0d2479f382f4f46662b2bf39931166caa6ea5",
+        "actual": "29898e14404383f561f9016a61e0d2479f382f4f46662b2bf39931166caa6ea5",
+        "message": null,
+        "seconds": 0.1116206
+      }
+    ]
+  },
+  "transition61/imports61": {
+    "ReportSha256": "2f9e5dbf5ed25c57755e5dda52febc123e77536f52a4121f38d6bc37e31f7f27",
+    "Receipt": {
+      "OTPSeconds": 0.3979643,
+      "Seconds": 3.4837437,
+      "Oracle": "DFE04B7FC8B830F98436EC1A911C75986AE9607BDA59F9CA12EDD966ACD9B15B",
+      "Compiler": "8C4A5472A05D753384273141D5EF0FC30FECBE379A35F17C83E4C21CBDFB5C33",
+      "Runner": "72C40245ABCC24C9AC2D3B62FABA973BF735B09982B3E0A423109D363508F691",
+      "Exit": 0
+    },
+    "Records": [
+      {
+        "name": "beam_final_assembly_tables",
+        "hash": "e0188595fcc33e030c31442dd5c984f59780ab089db07dabd5833f5b44baeafb",
+        "actual": "e0188595fcc33e030c31442dd5c984f59780ab089db07dabd5833f5b44baeafb",
+        "message": null,
+        "seconds": 2.6830708
+      },
+      {
+        "name": "beam_final_assembly_tables_types",
+        "hash": "9a24985af1176c8a98b5f607d9a6f5e169fcab4d59d7c182e57d1442afc27c39",
+        "actual": "9a24985af1176c8a98b5f607d9a6f5e169fcab4d59d7c182e57d1442afc27c39",
+        "message": null,
+        "seconds": 0.1577502
+      },
+      {
+        "name": "beam_final_assembly_tables_one",
+        "hash": "2346ed1bb0c384df59277112b3da9fb44f4ca8bd9220eae246b83a5bb3f28ab0",
+        "actual": "2346ed1bb0c384df59277112b3da9fb44f4ca8bd9220eae246b83a5bb3f28ab0",
+        "message": null,
+        "seconds": 0.0650371
+      }
+    ]
+  },
+  "transition61/lists61": {
+    "ReportSha256": "cebbb7a3b30db035b55b3655b927d3ffe646d68a52b9d5b18e5d66b0ffb51c71",
+    "Receipt": {
+      "Compiler": "8C4A5472A05D753384273141D5EF0FC30FECBE379A35F17C83E4C21CBDFB5C33",
+      "Oracle": "DFE04B7FC8B830F98436EC1A911C75986AE9607BDA59F9CA12EDD966ACD9B15B",
+      "Seconds": 3.6984251,
+      "Runner": "0C4CCB08D7DD2A805975FB1922C8C3182C48D7425E882A5E211205E27F8A4E52",
+      "OTPSeconds": 0.4967235,
+      "Exit": 0
+    },
+    "Records": [
+      {
+        "name": "beam_list_call_retry_layout",
+        "hash": "406c5928df5445ef4eaa7f6735a880816fb36bddd6b66e35a3c518aea85a6408",
+        "actual": "406c5928df5445ef4eaa7f6735a880816fb36bddd6b66e35a3c518aea85a6408",
+        "message": null,
+        "seconds": 2.9806359
+      }
+    ]
+  },
+  "migration62/raw62": {
+    "ReportSha256": "eda89dcdcaa8cdbe82762b702c1b89015378fe075ee49cc09393c8436f47b0c0",
+    "Receipt": {
+      "Test": "D02654706B132E0BF3FAC72756B3985E4DAAF81F105E6CE5085645918526C247",
+      "Compiler": "8C4A5472A05D753384273141D5EF0FC30FECBE379A35F17C83E4C21CBDFB5C33",
+      "Seconds": 6.3736263,
+      "Scope": "5F46905B3DB8CE6D96CF5B232A3434601ED06426872FB24C43FF38C02F5884F4",
+      "Exit": 0
+    },
+    "Records": [
+      {
+        "name": "6.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamCheckedConsRetryGateChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamCheckedConsRetryGateChecks.cs:line 59\r\n   at Erlang.Tests.BeamCheckedConsRetryGateChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamCheckedConsRetryGateChecks.cs:line 50\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 2.51791
+      },
+      {
+        "name": "35.Run",
+        "error": null,
+        "seconds": 0.1127189
+      },
+      {
+        "name": "38.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamEntryListKindOrderChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamEntryListKindOrderChecks.cs:line 60\r\n   at Erlang.Tests.BeamEntryListKindOrderChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamEntryListKindOrderChecks.cs:line 49\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.2274734
+      },
+      {
+        "name": "41.Run",
+        "error": null,
+        "seconds": 0.4443494
+      },
+      {
+        "name": "59.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamProtectedListResultRootChecks.Prepare(Byte[] code) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamProtectedListResultRootChecks.cs:line 302\r\n   at Erlang.Tests.BeamProtectedListResultRootChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamProtectedListResultRootChecks.cs:line 69\r\n   at Erlang.Tests.BeamProtectedListResultRootChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamProtectedListResultRootChecks.cs:line 56\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.2915905
+      },
+      {
+        "name": "84.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamTaggedEntryTryFrameChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamTaggedEntryTryFrameChecks.cs:line 52\r\n   at Erlang.Tests.BeamTaggedEntryTryFrameChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamTaggedEntryTryFrameChecks.cs:line 45\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.1420129
+      },
+      {
+        "name": "87.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamTerminalHeapTupleReadsChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamTerminalHeapTupleReadsChecks.cs:line 50\r\n   at Erlang.Tests.BeamTerminalHeapTupleReadsChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamTerminalHeapTupleReadsChecks.cs:line 43\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.1901964
+      },
+      {
+        "name": "94.Check",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamUnusedTryLandingCopiesChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamUnusedTryLandingCopiesChecks.cs:line 45\r\n   at Erlang.Tests.BeamUnusedTryLandingCopiesChecks.Check() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\BeamUnusedTryLandingCopiesChecks.cs:line 36\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.1204345
+      },
+      {
+        "name": "96.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamCheckedCallResultConsChecks.ToImage(Byte[] code) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamCheckedCallResultConsChecks.cs:line 120\r\n   at Erlang.Tests.BeamCheckedCallResultConsChecks.<>c__DisplayClass11_0.<<CheckExecution>b__0>d.MoveNext() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamCheckedCallResultConsChecks.cs:line 66\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.BeamCheckedCallResultConsChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamCheckedCallResultConsChecks.cs:line 60\r\n   at Erlang.Tests.BeamCheckedCallResultConsChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamCheckedCallResultConsChecks.cs:line 60\r\n   at Erlang.Tests.BeamCheckedCallResultConsChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamCheckedCallResultConsChecks.cs:line 60\r\n   at Erlang.Tests.BeamCheckedCallResultConsChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamCheckedCallResultConsChecks.cs:line 48\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.189983
+      },
+      {
+        "name": "103.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamTupleTagRetryChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamTupleTagRetryChecks.cs:line 50\r\n   at Erlang.Tests.BeamTupleTagRetryChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Binary\\BeamTupleTagRetryChecks.cs:line 43\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.1025501
+      },
+      {
+        "name": "174.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamBinaryHostBytes.Image(Byte[] body, Int32 arity, Byte[] strings, Int32 labels) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamBinaryHostBytes.cs:line 27\r\n   at Erlang.Tests.BeamAtomicProjectionFrameChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamAtomicProjectionFrameChecks.cs:line 83\r\n   at Erlang.Tests.BeamAtomicProjectionFrameChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamAtomicProjectionFrameChecks.cs:line 58\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.2345311
+      },
+      {
+        "name": "175.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamCallResultExchangeChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamCallResultExchangeChecks.cs:line 81\r\n   at Erlang.Tests.BeamCallResultExchangeChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamCallResultExchangeChecks.cs:line 50\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.2423783
+      },
+      {
+        "name": "180.Fallthrough",
+        "error": null,
+        "seconds": 0.1932545
+      },
+      {
+        "name": "180.Heap",
+        "error": null,
+        "seconds": 0.1621601
+      },
+      {
+        "name": "201.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamHeapArithmeticDestinationChecks.Prepare(Byte[] code) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamHeapArithmeticDestinationChecks.cs:line 101\r\n   at Erlang.Tests.BeamHeapArithmeticDestinationChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamHeapArithmeticDestinationChecks.cs:line 48\r\n   at Erlang.Tests.BeamHeapArithmeticDestinationChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamHeapArithmeticDestinationChecks.cs:line 38\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.2236913
+      },
+      {
+        "name": "203.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamInterCallFrameSlotChecks.Load(Byte[] program) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamInterCallFrameSlotChecks.cs:line 164\r\n   at Erlang.Tests.BeamInterCallFrameSlotChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamInterCallFrameSlotChecks.cs:line 70\r\n   at Erlang.Tests.BeamInterCallFrameSlotChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamInterCallFrameSlotChecks.cs:line 51\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.1350613
+      },
+      {
+        "name": "215.Run",
+        "error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)\r\n   at Erlang.Tests.BeamOpcodeEdgeBytes.Image(Byte[] instructions, Int32 labels, Int32 functions, Int32 arity, String importFunction, Int32 importArity, Boolean preserveLineChunk) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamOpcodeEdgeBytes.cs:line 41\r\n   at Erlang.Tests.BeamBinaryHostBytes.Image(Byte[] body, Int32 arity, Byte[] strings, Int32 labels) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\BeamBinaryHostBytes.cs:line 27\r\n   at Erlang.Tests.BeamOwnedEntryFrameChecks.CheckExecution() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamOwnedEntryFrameChecks.cs:line 56\r\n   at Erlang.Tests.BeamOwnedEntryFrameChecks.Run() in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\tests\\Compiler\\Beam\\Frames\\BeamOwnedEntryFrameChecks.cs:line 50\r\n   at Program.<Main>$(String[] args) in <repo>\\artifacts\\beam-local\\part-2593-integrated\\migration62\\unit\\Program.cs:line 223",
+        "seconds": 0.1639748
+      },
+      {
+        "name": "222.Run",
+        "error": null,
+        "seconds": 0.2403912
+      },
+      {
+        "name": "222.RunCollectors",
+        "error": null,
+        "seconds": 0.2066366
+      }
+    ]
+  },
+  "migration62/resource62": {
+    "ReportSha256": "75507dcd397b1bd661f8a3bc0fe0d5003652271e5f429885f3c739ee287a1892",
+    "Receipt": {
+      "Test": "1142746A03DD762D5595CDCFE9434466CBBE83EB03C9D6DEC134866511555DB1",
+      "Seconds": 4.6066402,
+      "Compiler": "8C4A5472A05D753384273141D5EF0FC30FECBE379A35F17C83E4C21CBDFB5C33",
+      "Scope": "B759162DFE16399E26AEC23721531F077473912E3293E6D125FDA108DE10A2B9",
+      "Exit": 0
+    },
+    "Records": [
+      {
+        "name": "6.Run",
+        "error": null,
+        "seconds": 2.1132521
+      },
+      {
+        "name": "38.Run",
+        "error": null,
+        "seconds": 0.2297222
+      },
+      {
+        "name": "59.Run",
+        "error": null,
+        "seconds": 0.321402
+      },
+      {
+        "name": "84.Run",
+        "error": null,
+        "seconds": 0.1312039
+      },
+      {
+        "name": "87.Run",
+        "error": null,
+        "seconds": 0.1880036
+      },
+      {
+        "name": "94.Check",
+        "error": null,
+        "seconds": 0.1106666
+      },
+      {
+        "name": "96.Run",
+        "error": null,
+        "seconds": 0.1600734
+      },
+      {
+        "name": "103.Run",
+        "error": null,
+        "seconds": 0.1059326
+      },
+      {
+        "name": "174.Run",
+        "error": null,
+        "seconds": 0.211041
+      },
+      {
+        "name": "175.Run",
+        "error": null,
+        "seconds": 0.2218214
+      },
+      {
+        "name": "201.Run",
+        "error": null,
+        "seconds": 0.2153422
+      },
+      {
+        "name": "203.Run",
+        "error": null,
+        "seconds": 0.1809227
+      },
+      {
+        "name": "215.Run",
+        "error": null,
+        "seconds": 0.1715937
+      }
+    ]
+  }
+}

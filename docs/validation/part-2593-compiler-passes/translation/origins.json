@@ -1,0 +1,834 @@
+[
+  {
+    "Bytes": 11969,
+    "Input": "generated-inputs/beam_opcodes.erl",
+    "Normalized": "3e3e2e4ad6984908910ac9e5990d069c024f3ee7bdff701184b700f850cb72a5",
+    "Origin": "lib/compiler-10.0.6/src/beam_opcodes.erl",
+    "Raw": "3e3e2e4ad6984908910ac9e5990d069c024f3ee7bdff701184b700f850cb72a5",
+    "RawOrigin": "3e3e2e4ad6984908910ac9e5990d069c024f3ee7bdff701184b700f850cb72a5"
+  },
+  {
+    "Bytes": 13295,
+    "Input": "generated-inputs/beam_opcodes.hrl",
+    "Normalized": "6d431d02982f963b1aef975f43cb4dc90f7fa7375ae4b296963a2fb0bc2ae4ce",
+    "Origin": "lib/compiler-10.0.6/src/beam_opcodes.hrl",
+    "Raw": "6d431d02982f963b1aef975f43cb4dc90f7fa7375ae4b296963a2fb0bc2ae4ce",
+    "RawOrigin": "6d431d02982f963b1aef975f43cb4dc90f7fa7375ae4b296963a2fb0bc2ae4ce"
+  },
+  {
+    "Bytes": 956510,
+    "Input": "generated-inputs/erl_parse.erl",
+    "Normalized": "b443a299d074a66fe399e56fc1eb342bae71d8d03f7392d2c284eda411e119ef",
+    "Origin": "lib/stdlib-8.1/src/erl_parse.erl",
+    "Raw": "b443a299d074a66fe399e56fc1eb342bae71d8d03f7392d2c284eda411e119ef",
+    "RawOrigin": "b443a299d074a66fe399e56fc1eb342bae71d8d03f7392d2c284eda411e119ef"
+  },
+  {
+    "Bytes": 3429,
+    "Input": "generated-inputs/file.hrl",
+    "Normalized": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299",
+    "Origin": "lib/kernel-11.0.4/include/file.hrl",
+    "Raw": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299",
+    "RawOrigin": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299"
+  },
+  {
+    "Bytes": 2567,
+    "Input": "generated-inputs/swar_ascii.hrl",
+    "Normalized": "6803ca275eb3eec4079fb76e01944494ad9345cfac33d3cc91b318f2516ce3a9",
+    "Origin": "lib/stdlib-8.1/src/swar_ascii.hrl",
+    "Raw": "6803ca275eb3eec4079fb76e01944494ad9345cfac33d3cc91b318f2516ce3a9",
+    "RawOrigin": "6803ca275eb3eec4079fb76e01944494ad9345cfac33d3cc91b318f2516ce3a9"
+  },
+  {
+    "Bytes": 898216,
+    "Input": "generated-inputs/unicode_util.erl",
+    "Normalized": "82cda59a022d642b61a858407043e06b775d9602cedafc3edf58577622f79870",
+    "Origin": "lib/stdlib-8.1/src/unicode_util.erl",
+    "Raw": "82cda59a022d642b61a858407043e06b775d9602cedafc3edf58577622f79870",
+    "RawOrigin": "82cda59a022d642b61a858407043e06b775d9602cedafc3edf58577622f79870"
+  },
+  {
+    "Bytes": 4650,
+    "Input": "source/lib/compiler/src/beam_a.erl",
+    "Normalized": "9940637931f1b580c91e2dcca9deaca44df5a8f1ec9ea410dff8adf0920be252",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_a.erl",
+    "Raw": "9940637931f1b580c91e2dcca9deaca44df5a8f1ec9ea410dff8adf0920be252",
+    "RawOrigin": "9940637931f1b580c91e2dcca9deaca44df5a8f1ec9ea410dff8adf0920be252"
+  },
+  {
+    "Bytes": 30915,
+    "Input": "source/lib/compiler/src/beam_asm.erl",
+    "Normalized": "5c8f303f851100ba2ebd42bb618ed21f76ba06afbb5210cbc93d62877b71187e",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_asm.erl",
+    "Raw": "5c8f303f851100ba2ebd42bb618ed21f76ba06afbb5210cbc93d62877b71187e",
+    "RawOrigin": "5c8f303f851100ba2ebd42bb618ed21f76ba06afbb5210cbc93d62877b71187e"
+  },
+  {
+    "Bytes": 1486,
+    "Input": "source/lib/compiler/src/beam_asm.hrl",
+    "Normalized": "5757e9f9caaa1df26f463a72ea9c386d13117fbf510c3b40f9fbabbea3055eae",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_asm.hrl",
+    "Raw": "5757e9f9caaa1df26f463a72ea9c386d13117fbf510c3b40f9fbabbea3055eae",
+    "RawOrigin": "5757e9f9caaa1df26f463a72ea9c386d13117fbf510c3b40f9fbabbea3055eae"
+  },
+  {
+    "Bytes": 13835,
+    "Input": "source/lib/compiler/src/beam_block.erl",
+    "Normalized": "ff9b98a1969c1c55a36614fe9ef1a3336d40a88f24b99580b4ebee2dd7a28b17",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_block.erl",
+    "Raw": "ff9b98a1969c1c55a36614fe9ef1a3336d40a88f24b99580b4ebee2dd7a28b17",
+    "RawOrigin": "ff9b98a1969c1c55a36614fe9ef1a3336d40a88f24b99580b4ebee2dd7a28b17"
+  },
+  {
+    "Bytes": 18204,
+    "Input": "source/lib/compiler/src/beam_bounds.erl",
+    "Normalized": "2eea3cb83aff05d23d2c841e798b0f6c3b8f376b5edccfe6bffea735f89e8696",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_bounds.erl",
+    "Raw": "2eea3cb83aff05d23d2c841e798b0f6c3b8f376b5edccfe6bffea735f89e8696",
+    "RawOrigin": "2eea3cb83aff05d23d2c841e798b0f6c3b8f376b5edccfe6bffea735f89e8696"
+  },
+  {
+    "Bytes": 59111,
+    "Input": "source/lib/compiler/src/beam_call_types.erl",
+    "Normalized": "d8d17562dd004d5a5788b8d2f7faa822d1dd98bfc42a8755c42bbdb7dab36828",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_call_types.erl",
+    "Raw": "d8d17562dd004d5a5788b8d2f7faa822d1dd98bfc42a8755c42bbdb7dab36828",
+    "RawOrigin": "d8d17562dd004d5a5788b8d2f7faa822d1dd98bfc42a8755c42bbdb7dab36828"
+  },
+  {
+    "Bytes": 6247,
+    "Input": "source/lib/compiler/src/beam_clean.erl",
+    "Normalized": "eff1bb88d2a32f9fadcd508387d3a0850413a3ac896ae101d17f29a9b23d17dc",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_clean.erl",
+    "Raw": "eff1bb88d2a32f9fadcd508387d3a0850413a3ac896ae101d17f29a9b23d17dc",
+    "RawOrigin": "eff1bb88d2a32f9fadcd508387d3a0850413a3ac896ae101d17f29a9b23d17dc"
+  },
+  {
+    "Bytes": 141865,
+    "Input": "source/lib/compiler/src/beam_core_to_ssa.erl",
+    "Normalized": "bb0b219345b962c4f00cdebdae7995df0529a7e2b3e6e273dc4b3457a5a23527",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_core_to_ssa.erl",
+    "Raw": "bb0b219345b962c4f00cdebdae7995df0529a7e2b3e6e273dc4b3457a5a23527",
+    "RawOrigin": "bb0b219345b962c4f00cdebdae7995df0529a7e2b3e6e273dc4b3457a5a23527"
+  },
+  {
+    "Bytes": 14319,
+    "Input": "source/lib/compiler/src/beam_dict.erl",
+    "Normalized": "703c99a580cac1b0867ec12cd594bb646ed0ff8a294f72b3d03431756a1886f8",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_dict.erl",
+    "Raw": "703c99a580cac1b0867ec12cd594bb646ed0ff8a294f72b3d03431756a1886f8",
+    "RawOrigin": "703c99a580cac1b0867ec12cd594bb646ed0ff8a294f72b3d03431756a1886f8"
+  },
+  {
+    "Bytes": 54621,
+    "Input": "source/lib/compiler/src/beam_doc.erl",
+    "Normalized": "012e8d5e2fe944a865c278d2747672eaf4b0b25e8cdb0c22a80bff23d3bd0b57",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_doc.erl",
+    "Raw": "012e8d5e2fe944a865c278d2747672eaf4b0b25e8cdb0c22a80bff23d3bd0b57",
+    "RawOrigin": "012e8d5e2fe944a865c278d2747672eaf4b0b25e8cdb0c22a80bff23d3bd0b57"
+  },
+  {
+    "Bytes": 2967,
+    "Input": "source/lib/compiler/src/beam_flatten.erl",
+    "Normalized": "10c3d7aa83e28d128e1cf9d4c9dd33137f911cc4bad82cb36373db3e82a6c8ac",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_flatten.erl",
+    "Raw": "10c3d7aa83e28d128e1cf9d4c9dd33137f911cc4bad82cb36373db3e82a6c8ac",
+    "RawOrigin": "10c3d7aa83e28d128e1cf9d4c9dd33137f911cc4bad82cb36373db3e82a6c8ac"
+  },
+  {
+    "Bytes": 32873,
+    "Input": "source/lib/compiler/src/beam_jump.erl",
+    "Normalized": "e18879776a0211ba208d5cee6b5b05aad28b80b2f2678ab5039e34a7cf733ba7",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_jump.erl",
+    "Raw": "e18879776a0211ba208d5cee6b5b05aad28b80b2f2678ab5039e34a7cf733ba7",
+    "RawOrigin": "e18879776a0211ba208d5cee6b5b05aad28b80b2f2678ab5039e34a7cf733ba7"
+  },
+  {
+    "Bytes": 46322,
+    "Input": "source/lib/compiler/src/beam_ssa.erl",
+    "Normalized": "5805424436760158325933359fe427441783e61f106cb76cc5a642e2dc070d06",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa.erl",
+    "Raw": "5805424436760158325933359fe427441783e61f106cb76cc5a642e2dc070d06",
+    "RawOrigin": "5805424436760158325933359fe427441783e61f106cb76cc5a642e2dc070d06"
+  },
+  {
+    "Bytes": 2830,
+    "Input": "source/lib/compiler/src/beam_ssa.hrl",
+    "Normalized": "7ed5c591458ef6ef260fe8fd4591d797acee48d2a38a54b5ef1737a955afad62",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa.hrl",
+    "Raw": "7ed5c591458ef6ef260fe8fd4591d797acee48d2a38a54b5ef1737a955afad62",
+    "RawOrigin": "7ed5c591458ef6ef260fe8fd4591d797acee48d2a38a54b5ef1737a955afad62"
+  },
+  {
+    "Bytes": 70287,
+    "Input": "source/lib/compiler/src/beam_ssa_alias.erl",
+    "Normalized": "82fca3f35ed0e6b923c513bdf3fcd8ad0afc4fe7f8606f4c6901d62d9ada132e",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_alias.erl",
+    "Raw": "82fca3f35ed0e6b923c513bdf3fcd8ad0afc4fe7f8606f4c6901d62d9ada132e",
+    "RawOrigin": "82fca3f35ed0e6b923c513bdf3fcd8ad0afc4fe7f8606f4c6901d62d9ada132e"
+  },
+  {
+    "Bytes": 1676,
+    "Input": "source/lib/compiler/src/beam_ssa_alias_debug.hrl",
+    "Normalized": "8729f3b0e3dfa0ad2852c8af49ef160d7454e9ab794d397b125db0803d17bd23",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_alias_debug.hrl",
+    "Raw": "8729f3b0e3dfa0ad2852c8af49ef160d7454e9ab794d397b125db0803d17bd23",
+    "RawOrigin": "8729f3b0e3dfa0ad2852c8af49ef160d7454e9ab794d397b125db0803d17bd23"
+  },
+  {
+    "Bytes": 21725,
+    "Input": "source/lib/compiler/src/beam_ssa_bc_size.erl",
+    "Normalized": "6107a9078cd434f5608aa3c6b1ed33a1360fd519be7802663229e18b68612dd3",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_bc_size.erl",
+    "Raw": "6107a9078cd434f5608aa3c6b1ed33a1360fd519be7802663229e18b68612dd3",
+    "RawOrigin": "6107a9078cd434f5608aa3c6b1ed33a1360fd519be7802663229e18b68612dd3"
+  },
+  {
+    "Bytes": 63099,
+    "Input": "source/lib/compiler/src/beam_ssa_bool.erl",
+    "Normalized": "f8a868bc6fa5e5d7ee25877e69057699292c77da1deaa70712be65c6b1f9d702",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_bool.erl",
+    "Raw": "f8a868bc6fa5e5d7ee25877e69057699292c77da1deaa70712be65c6b1f9d702",
+    "RawOrigin": "f8a868bc6fa5e5d7ee25877e69057699292c77da1deaa70712be65c6b1f9d702"
+  },
+  {
+    "Bytes": 45702,
+    "Input": "source/lib/compiler/src/beam_ssa_bsm.erl",
+    "Normalized": "f7cb069100ad21446669bf690cda9e8ec3973e59e6c2c64e00d5a2772a7736c0",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_bsm.erl",
+    "Raw": "f7cb069100ad21446669bf690cda9e8ec3973e59e6c2c64e00d5a2772a7736c0",
+    "RawOrigin": "f7cb069100ad21446669bf690cda9e8ec3973e59e6c2c64e00d5a2772a7736c0"
+  },
+  {
+    "Bytes": 113233,
+    "Input": "source/lib/compiler/src/beam_ssa_codegen.erl",
+    "Normalized": "67a6bec52055069db56127dd74b4babba7ae0f01bdb77afa9c6ac9fbab5741cd",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_codegen.erl",
+    "Raw": "67a6bec52055069db56127dd74b4babba7ae0f01bdb77afa9c6ac9fbab5741cd",
+    "RawOrigin": "67a6bec52055069db56127dd74b4babba7ae0f01bdb77afa9c6ac9fbab5741cd"
+  },
+  {
+    "Bytes": 55200,
+    "Input": "source/lib/compiler/src/beam_ssa_dead.erl",
+    "Normalized": "ca2c38ab2c73a0400022a227086db0fc77a2d4440f2be76681cbcf2d5245c4b1",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_dead.erl",
+    "Raw": "ca2c38ab2c73a0400022a227086db0fc77a2d4440f2be76681cbcf2d5245c4b1",
+    "RawOrigin": "ca2c38ab2c73a0400022a227086db0fc77a2d4440f2be76681cbcf2d5245c4b1"
+  },
+  {
+    "Bytes": 51511,
+    "Input": "source/lib/compiler/src/beam_ssa_destructive_update.erl",
+    "Normalized": "26fbd9b8319849c9b818fad502d8b5b580d6509b62584f91c1928a1079e958ca",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_destructive_update.erl",
+    "Raw": "26fbd9b8319849c9b818fad502d8b5b580d6509b62584f91c1928a1079e958ca",
+    "RawOrigin": "26fbd9b8319849c9b818fad502d8b5b580d6509b62584f91c1928a1079e958ca"
+  },
+  {
+    "Bytes": 154489,
+    "Input": "source/lib/compiler/src/beam_ssa_opt.erl",
+    "Normalized": "da7642f074eadb1529ef2b1188289d2e7d3703ed20fdece9b047029d6f9447b2",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_opt.erl",
+    "Raw": "da7642f074eadb1529ef2b1188289d2e7d3703ed20fdece9b047029d6f9447b2",
+    "RawOrigin": "da7642f074eadb1529ef2b1188289d2e7d3703ed20fdece9b047029d6f9447b2"
+  },
+  {
+    "Bytes": 3018,
+    "Input": "source/lib/compiler/src/beam_ssa_opt.hrl",
+    "Normalized": "b154285e8e85e4a6c61f92f2ce47bbadf138732bf2134657aaf43e59c23f173c",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_opt.hrl",
+    "Raw": "b154285e8e85e4a6c61f92f2ce47bbadf138732bf2134657aaf43e59c23f173c",
+    "RawOrigin": "b154285e8e85e4a6c61f92f2ce47bbadf138732bf2134657aaf43e59c23f173c"
+  },
+  {
+    "Bytes": 133734,
+    "Input": "source/lib/compiler/src/beam_ssa_pre_codegen.erl",
+    "Normalized": "f3ab1baa7354283615cb62092ab6a1f1698dd91530d220c1094f6c7c1ee8c277",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_pre_codegen.erl",
+    "Raw": "f3ab1baa7354283615cb62092ab6a1f1698dd91530d220c1094f6c7c1ee8c277",
+    "RawOrigin": "f3ab1baa7354283615cb62092ab6a1f1698dd91530d220c1094f6c7c1ee8c277"
+  },
+  {
+    "Bytes": 37257,
+    "Input": "source/lib/compiler/src/beam_ssa_recv.erl",
+    "Normalized": "b52f7ae2cc5efc2430e6fcdf2fd9f89a7154b85a1839e07e2eb1547dcebf0246",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_recv.erl",
+    "Raw": "b52f7ae2cc5efc2430e6fcdf2fd9f89a7154b85a1839e07e2eb1547dcebf0246",
+    "RawOrigin": "b52f7ae2cc5efc2430e6fcdf2fd9f89a7154b85a1839e07e2eb1547dcebf0246"
+  },
+  {
+    "Bytes": 16195,
+    "Input": "source/lib/compiler/src/beam_ssa_share.erl",
+    "Normalized": "ddc290b56c1582bc0a9ac4cb6d153106a320061afb192c090d23c94f28ec80f0",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_share.erl",
+    "Raw": "ddc290b56c1582bc0a9ac4cb6d153106a320061afb192c090d23c94f28ec80f0",
+    "RawOrigin": "ddc290b56c1582bc0a9ac4cb6d153106a320061afb192c090d23c94f28ec80f0"
+  },
+  {
+    "Bytes": 40235,
+    "Input": "source/lib/compiler/src/beam_ssa_ss.erl",
+    "Normalized": "402ab917c25651b9124b46e9a82c6917da75896fffbcc7dae7ab8c69c8a674a7",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_ss.erl",
+    "Raw": "402ab917c25651b9124b46e9a82c6917da75896fffbcc7dae7ab8c69c8a674a7",
+    "RawOrigin": "402ab917c25651b9124b46e9a82c6917da75896fffbcc7dae7ab8c69c8a674a7"
+  },
+  {
+    "Bytes": 19742,
+    "Input": "source/lib/compiler/src/beam_ssa_throw.erl",
+    "Normalized": "b06d13ca85b0ceb37e01971b7fc18e561862ba98c459102431af075588174a3a",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_throw.erl",
+    "Raw": "b06d13ca85b0ceb37e01971b7fc18e561862ba98c459102431af075588174a3a",
+    "RawOrigin": "b06d13ca85b0ceb37e01971b7fc18e561862ba98c459102431af075588174a3a"
+  },
+  {
+    "Bytes": 123267,
+    "Input": "source/lib/compiler/src/beam_ssa_type.erl",
+    "Normalized": "0cdc11a524b0ba5bc884b7dcf768d6127d057c0942e1663acec971f5d0be015c",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_ssa_type.erl",
+    "Raw": "0cdc11a524b0ba5bc884b7dcf768d6127d057c0942e1663acec971f5d0be015c",
+    "RawOrigin": "0cdc11a524b0ba5bc884b7dcf768d6127d057c0942e1663acec971f5d0be015c"
+  },
+  {
+    "Bytes": 21191,
+    "Input": "source/lib/compiler/src/beam_trim.erl",
+    "Normalized": "7a083de5e5bab425a858771654bf037b63b2983b6cb8bd3c1b28bf50f51af273",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_trim.erl",
+    "Raw": "7a083de5e5bab425a858771654bf037b63b2983b6cb8bd3c1b28bf50f51af273",
+    "RawOrigin": "7a083de5e5bab425a858771654bf037b63b2983b6cb8bd3c1b28bf50f51af273"
+  },
+  {
+    "Bytes": 67152,
+    "Input": "source/lib/compiler/src/beam_types.erl",
+    "Normalized": "b9386f53dd990c2923107b263f379bb8b917da48ca429e9b0593a7aa6a6b17d3",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_types.erl",
+    "Raw": "b9386f53dd990c2923107b263f379bb8b917da48ca429e9b0593a7aa6a6b17d3",
+    "RawOrigin": "b9386f53dd990c2923107b263f379bb8b917da48ca429e9b0593a7aa6a6b17d3"
+  },
+  {
+    "Bytes": 8385,
+    "Input": "source/lib/compiler/src/beam_types.hrl",
+    "Normalized": "8ca3d58b154829fd35bbbfb9daef9be0cc217e86b61093aa9d322f16348fb7a9",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_types.hrl",
+    "Raw": "8ca3d58b154829fd35bbbfb9daef9be0cc217e86b61093aa9d322f16348fb7a9",
+    "RawOrigin": "8ca3d58b154829fd35bbbfb9daef9be0cc217e86b61093aa9d322f16348fb7a9"
+  },
+  {
+    "Bytes": 5857,
+    "Input": "source/lib/compiler/src/beam_utils.erl",
+    "Normalized": "edcb008120fadeb142fafe3866d7c8e2258f680f5d25b159b9fdd9d51b497b2c",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_utils.erl",
+    "Raw": "edcb008120fadeb142fafe3866d7c8e2258f680f5d25b159b9fdd9d51b497b2c",
+    "RawOrigin": "edcb008120fadeb142fafe3866d7c8e2258f680f5d25b159b9fdd9d51b497b2c"
+  },
+  {
+    "Bytes": 128751,
+    "Input": "source/lib/compiler/src/beam_validator.erl",
+    "Normalized": "f5f03b92ee252ecf4ec2d6d7ada75f31ae620f5bda911d9dd0260e4bdc70526b",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_validator.erl",
+    "Raw": "f5f03b92ee252ecf4ec2d6d7ada75f31ae620f5bda911d9dd0260e4bdc70526b",
+    "RawOrigin": "f5f03b92ee252ecf4ec2d6d7ada75f31ae620f5bda911d9dd0260e4bdc70526b"
+  },
+  {
+    "Bytes": 5056,
+    "Input": "source/lib/compiler/src/beam_z.erl",
+    "Normalized": "68d6bc1cfb5b30cb18f8bad398a898c7daab6486601cbdf841f7f32f1e425ccd",
+    "Origin": "OTP-29.1.1:lib/compiler/src/beam_z.erl",
+    "Raw": "68d6bc1cfb5b30cb18f8bad398a898c7daab6486601cbdf841f7f32f1e425ccd",
+    "RawOrigin": "68d6bc1cfb5b30cb18f8bad398a898c7daab6486601cbdf841f7f32f1e425ccd"
+  },
+  {
+    "Bytes": 119739,
+    "Input": "source/lib/compiler/src/cerl.erl",
+    "Normalized": "98c7cc3ca9d7560a9b0fe44c405045aa1eaf13c8b400f9f7c2d9cdff83b7c2d7",
+    "Origin": "OTP-29.1.1:lib/compiler/src/cerl.erl",
+    "Raw": "98c7cc3ca9d7560a9b0fe44c405045aa1eaf13c8b400f9f7c2d9cdff83b7c2d7",
+    "RawOrigin": "98c7cc3ca9d7560a9b0fe44c405045aa1eaf13c8b400f9f7c2d9cdff83b7c2d7"
+  },
+  {
+    "Bytes": 13793,
+    "Input": "source/lib/compiler/src/cerl_clauses.erl",
+    "Normalized": "0e41cfa03b9d504ac029cbdde876709ca4f5e0c29596aac7b9839a5fc8f7280e",
+    "Origin": "OTP-29.1.1:lib/compiler/src/cerl_clauses.erl",
+    "Raw": "0e41cfa03b9d504ac029cbdde876709ca4f5e0c29596aac7b9839a5fc8f7280e",
+    "RawOrigin": "0e41cfa03b9d504ac029cbdde876709ca4f5e0c29596aac7b9839a5fc8f7280e"
+  },
+  {
+    "Bytes": 105264,
+    "Input": "source/lib/compiler/src/cerl_inline.erl",
+    "Normalized": "079ac8b1ea8bbdc0f2d35b5a0ac9a511ae607466b05135dda7fc9c100d6d0e14",
+    "Origin": "OTP-29.1.1:lib/compiler/src/cerl_inline.erl",
+    "Raw": "079ac8b1ea8bbdc0f2d35b5a0ac9a511ae607466b05135dda7fc9c100d6d0e14",
+    "RawOrigin": "079ac8b1ea8bbdc0f2d35b5a0ac9a511ae607466b05135dda7fc9c100d6d0e14"
+  },
+  {
+    "Bytes": 34275,
+    "Input": "source/lib/compiler/src/cerl_trees.erl",
+    "Normalized": "e645417071f58ffa16f9527cf2f3aee4add9ec45751baf6fe1861ea1a0592429",
+    "Origin": "OTP-29.1.1:lib/compiler/src/cerl_trees.erl",
+    "Raw": "e645417071f58ffa16f9527cf2f3aee4add9ec45751baf6fe1861ea1a0592429",
+    "RawOrigin": "e645417071f58ffa16f9527cf2f3aee4add9ec45751baf6fe1861ea1a0592429"
+  },
+  {
+    "Bytes": 117442,
+    "Input": "source/lib/compiler/src/compile.erl",
+    "Normalized": "c386a2b42181d7e1ef8964893e415fc723b374d697400d678bc15d70c4722541",
+    "Origin": "OTP-29.1.1:lib/compiler/src/compile.erl",
+    "Raw": "c386a2b42181d7e1ef8964893e415fc723b374d697400d678bc15d70c4722541",
+    "RawOrigin": "c386a2b42181d7e1ef8964893e415fc723b374d697400d678bc15d70c4722541"
+  },
+  {
+    "Bytes": 5576,
+    "Input": "source/lib/compiler/src/core_lib.erl",
+    "Normalized": "393db3b7c43184931dbf9665832cb0602100efe2bb0ef3fa5443edba05413ad2",
+    "Origin": "OTP-29.1.1:lib/compiler/src/core_lib.erl",
+    "Raw": "393db3b7c43184931dbf9665832cb0602100efe2bb0ef3fa5443edba05413ad2",
+    "RawOrigin": "393db3b7c43184931dbf9665832cb0602100efe2bb0ef3fa5443edba05413ad2"
+  },
+  {
+    "Bytes": 3972,
+    "Input": "source/lib/compiler/src/core_parse.hrl",
+    "Normalized": "d990ca44736908b7c418051758bc94040636db6c55567a764548866623f6e16a",
+    "Origin": "OTP-29.1.1:lib/compiler/src/core_parse.hrl",
+    "Raw": "d990ca44736908b7c418051758bc94040636db6c55567a764548866623f6e16a",
+    "RawOrigin": "d990ca44736908b7c418051758bc94040636db6c55567a764548866623f6e16a"
+  },
+  {
+    "Bytes": 9528,
+    "Input": "source/lib/compiler/src/erl_bifs.erl",
+    "Normalized": "19b7fc0d4fad216a81dbf086bf7d9ebcddf76e21e1394572c756ef4ddda30247",
+    "Origin": "OTP-29.1.1:lib/compiler/src/erl_bifs.erl",
+    "Raw": "19b7fc0d4fad216a81dbf086bf7d9ebcddf76e21e1394572c756ef4ddda30247",
+    "RawOrigin": "19b7fc0d4fad216a81dbf086bf7d9ebcddf76e21e1394572c756ef4ddda30247"
+  },
+  {
+    "Bytes": 17924,
+    "Input": "source/lib/compiler/src/rec_env.erl",
+    "Normalized": "5299191e93a10249d63ff770c38f81184bfaedf5cc461206e6f798d1e6f29f50",
+    "Origin": "OTP-29.1.1:lib/compiler/src/rec_env.erl",
+    "Raw": "5299191e93a10249d63ff770c38f81184bfaedf5cc461206e6f798d1e6f29f50",
+    "RawOrigin": "5299191e93a10249d63ff770c38f81184bfaedf5cc461206e6f798d1e6f29f50"
+  },
+  {
+    "Bytes": 11462,
+    "Input": "source/lib/compiler/src/sys_core_alias.erl",
+    "Normalized": "c3113a1626c47d4541be322fc3294228e302803120bf7179a1b006c1ab0ee4fa",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_core_alias.erl",
+    "Raw": "c3113a1626c47d4541be322fc3294228e302803120bf7179a1b006c1ab0ee4fa",
+    "RawOrigin": "c3113a1626c47d4541be322fc3294228e302803120bf7179a1b006c1ab0ee4fa"
+  },
+  {
+    "Bytes": 2722,
+    "Input": "source/lib/compiler/src/sys_core_bsm.erl",
+    "Normalized": "dbcd94a502bbd8449b5ac366ff12b7bd2375ab809a7a0601ac1468842a5c4cb4",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_core_bsm.erl",
+    "Raw": "dbcd94a502bbd8449b5ac366ff12b7bd2375ab809a7a0601ac1468842a5c4cb4",
+    "RawOrigin": "dbcd94a502bbd8449b5ac366ff12b7bd2375ab809a7a0601ac1468842a5c4cb4"
+  },
+  {
+    "Bytes": 104460,
+    "Input": "source/lib/compiler/src/sys_core_fold.erl",
+    "Normalized": "8b29294dc2019a0fd858afef1e9aef60bf42bb94fb0889763f1bd8b423fd0775",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_core_fold.erl",
+    "Raw": "8b29294dc2019a0fd858afef1e9aef60bf42bb94fb0889763f1bd8b423fd0775",
+    "RawOrigin": "8b29294dc2019a0fd858afef1e9aef60bf42bb94fb0889763f1bd8b423fd0775"
+  },
+  {
+    "Bytes": 15964,
+    "Input": "source/lib/compiler/src/sys_core_fold_lists.erl",
+    "Normalized": "5ce369ea01c73ceff6ed361241eeb1eebdec2d16f295336bce12437ddea2ebc8",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_core_fold_lists.erl",
+    "Raw": "5ce369ea01c73ceff6ed361241eeb1eebdec2d16f295336bce12437ddea2ebc8",
+    "RawOrigin": "5ce369ea01c73ceff6ed361241eeb1eebdec2d16f295336bce12437ddea2ebc8"
+  },
+  {
+    "Bytes": 6690,
+    "Input": "source/lib/compiler/src/sys_core_inline.erl",
+    "Normalized": "8a59c870e48cc6c9d745563996e83bbd145be0c17203df763fd037b70c920580",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_core_inline.erl",
+    "Raw": "8a59c870e48cc6c9d745563996e83bbd145be0c17203df763fd037b70c920580",
+    "RawOrigin": "8a59c870e48cc6c9d745563996e83bbd145be0c17203df763fd037b70c920580"
+  },
+  {
+    "Bytes": 28533,
+    "Input": "source/lib/compiler/src/sys_coverage.erl",
+    "Normalized": "7f45d0a63ff1500abbe70b7e179d4df307e9d5e6f4685d61be199cc0420cbeb6",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_coverage.erl",
+    "Raw": "7f45d0a63ff1500abbe70b7e179d4df307e9d5e6f4685d61be199cc0420cbeb6",
+    "RawOrigin": "7f45d0a63ff1500abbe70b7e179d4df307e9d5e6f4685d61be199cc0420cbeb6"
+  },
+  {
+    "Bytes": 6851,
+    "Input": "source/lib/compiler/src/sys_pre_attributes.erl",
+    "Normalized": "ef42806f9a822bf97b6e59989ce68712da662fdafbad3055bd32663eaf95c8ab",
+    "Origin": "OTP-29.1.1:lib/compiler/src/sys_pre_attributes.erl",
+    "Raw": "ef42806f9a822bf97b6e59989ce68712da662fdafbad3055bd32663eaf95c8ab",
+    "RawOrigin": "ef42806f9a822bf97b6e59989ce68712da662fdafbad3055bd32663eaf95c8ab"
+  },
+  {
+    "Bytes": 189470,
+    "Input": "source/lib/compiler/src/v3_core.erl",
+    "Normalized": "b406f7f4c6f7b58dc9aa4608703c82eaf302714c874f38dd1c7fec62d4017637",
+    "Origin": "OTP-29.1.1:lib/compiler/src/v3_core.erl",
+    "Raw": "b406f7f4c6f7b58dc9aa4608703c82eaf302714c874f38dd1c7fec62d4017637",
+    "RawOrigin": "b406f7f4c6f7b58dc9aa4608703c82eaf302714c874f38dd1c7fec62d4017637"
+  },
+  {
+    "Bytes": 9080,
+    "Input": "source/lib/diameter/src/compiler/diameter_exprecs.erl",
+    "Normalized": "298ad7dc5a103a8248f1628f4ccfa2d4ce82425abb34ce6c1401ba1ab9e168d9",
+    "Origin": "OTP-29.1.1:lib/diameter/src/compiler/diameter_exprecs.erl",
+    "Raw": "298ad7dc5a103a8248f1628f4ccfa2d4ce82425abb34ce6c1401ba1ab9e168d9",
+    "RawOrigin": "298ad7dc5a103a8248f1628f4ccfa2d4ce82425abb34ce6c1401ba1ab9e168d9"
+  },
+  {
+    "Bytes": 2277,
+    "Input": "source/lib/diameter/src/compiler/diameter_forms.hrl",
+    "Normalized": "c711726a98d4455ad260c8e83206088ea3f629fc69d0d9442349ae3f34315936",
+    "Origin": "OTP-29.1.1:lib/diameter/src/compiler/diameter_forms.hrl",
+    "Raw": "c711726a98d4455ad260c8e83206088ea3f629fc69d0d9442349ae3f34315936",
+    "RawOrigin": "c711726a98d4455ad260c8e83206088ea3f629fc69d0d9442349ae3f34315936"
+  },
+  {
+    "Bytes": 3813,
+    "Input": "source/lib/eunit/src/eunit_autoexport.erl",
+    "Normalized": "c7a26b14de6b5b2accc83b6827fac383ce7aa56ac8dd41a4a316eb5bee400e31",
+    "Origin": "OTP-29.1.1:lib/eunit/src/eunit_autoexport.erl",
+    "Raw": "c7a26b14de6b5b2accc83b6827fac383ce7aa56ac8dd41a4a316eb5bee400e31",
+    "RawOrigin": "c7a26b14de6b5b2accc83b6827fac383ce7aa56ac8dd41a4a316eb5bee400e31"
+  },
+  {
+    "Bytes": 2658,
+    "Input": "source/lib/eunit/src/eunit_internal.hrl",
+    "Normalized": "0e06a96b302003dabc18a44b16831888dcc7bfd47f70981f1880be95ab694718",
+    "Origin": "OTP-29.1.1:lib/eunit/src/eunit_internal.hrl",
+    "Raw": "0e06a96b302003dabc18a44b16831888dcc7bfd47f70981f1880be95ab694718",
+    "RawOrigin": "0e06a96b302003dabc18a44b16831888dcc7bfd47f70981f1880be95ab694718"
+  },
+  {
+    "Bytes": 1197,
+    "Input": "source/lib/kernel/include/eep48.hrl",
+    "Normalized": "805b8801f04a7b001256a00a0373cc25c66aa21a9c3a321c37c89b915f259000",
+    "Origin": "OTP-29.1.1:lib/kernel/include/eep48.hrl",
+    "Raw": "805b8801f04a7b001256a00a0373cc25c66aa21a9c3a321c37c89b915f259000",
+    "RawOrigin": "805b8801f04a7b001256a00a0373cc25c66aa21a9c3a321c37c89b915f259000"
+  },
+  {
+    "Bytes": 3429,
+    "Input": "source/lib/kernel/include/file.hrl",
+    "Normalized": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299",
+    "Origin": "OTP-29.1.1:lib/kernel/include/file.hrl",
+    "Raw": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299",
+    "RawOrigin": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299"
+  },
+  {
+    "Bytes": 25668,
+    "Input": "source/lib/stdlib/doc/src/ms_transform.md",
+    "Normalized": "8b5489cecbf22a939272aa9cd979dde81c101a232d5d303094317b2773c2ec6a",
+    "Origin": "OTP-29.1.1:lib/stdlib/doc/src/ms_transform.md",
+    "Raw": "8b5489cecbf22a939272aa9cd979dde81c101a232d5d303094317b2773c2ec6a",
+    "RawOrigin": "8b5489cecbf22a939272aa9cd979dde81c101a232d5d303094317b2773c2ec6a"
+  },
+  {
+    "Bytes": 16331,
+    "Input": "source/lib/stdlib/doc/src/sofs.md",
+    "Normalized": "3f113e8981898e755bea74403fe48cdd3a10bbd4502638f947578feaf4e9290d",
+    "Origin": "OTP-29.1.1:lib/stdlib/doc/src/sofs.md",
+    "Raw": "3f113e8981898e755bea74403fe48cdd3a10bbd4502638f947578feaf4e9290d",
+    "RawOrigin": "3f113e8981898e755bea74403fe48cdd3a10bbd4502638f947578feaf4e9290d"
+  },
+  {
+    "Bytes": 1238,
+    "Input": "source/lib/stdlib/include/erl_bits.hrl",
+    "Normalized": "8c3881c2726ee310853df43bfcd24529e397172b56c25374b25519c1bbce9f78",
+    "Origin": "OTP-29.1.1:lib/stdlib/include/erl_bits.hrl",
+    "Raw": "8c3881c2726ee310853df43bfcd24529e397172b56c25374b25519c1bbce9f78",
+    "RawOrigin": "8c3881c2726ee310853df43bfcd24529e397172b56c25374b25519c1bbce9f78"
+  },
+  {
+    "Bytes": 1663,
+    "Input": "source/lib/stdlib/include/erl_compile.hrl",
+    "Normalized": "bc8f37babd74d3acd2d4399dfe2e3d1435407b4d66083b0cbc328bab41c57b5e",
+    "Origin": "OTP-29.1.1:lib/stdlib/include/erl_compile.hrl",
+    "Raw": "bc8f37babd74d3acd2d4399dfe2e3d1435407b4d66083b0cbc328bab41c57b5e",
+    "RawOrigin": "bc8f37babd74d3acd2d4399dfe2e3d1435407b4d66083b0cbc328bab41c57b5e"
+  },
+  {
+    "Bytes": 26080,
+    "Input": "source/lib/stdlib/src/digraph.erl",
+    "Normalized": "374df538d41734bad836ab3f1e2f9d1478d79a306ee6fc767d033e46dd722927",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/digraph.erl",
+    "Raw": "374df538d41734bad836ab3f1e2f9d1478d79a306ee6fc767d033e46dd722927",
+    "RawOrigin": "374df538d41734bad836ab3f1e2f9d1478d79a306ee6fc767d033e46dd722927"
+  },
+  {
+    "Bytes": 20188,
+    "Input": "source/lib/stdlib/src/digraph_utils.erl",
+    "Normalized": "5e6b3f73550deec93759e5ccb5d68e00161880057f880bf15f56611bedcc49b8",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/digraph_utils.erl",
+    "Raw": "5e6b3f73550deec93759e5ccb5d68e00161880057f880bf15f56611bedcc49b8",
+    "RawOrigin": "5e6b3f73550deec93759e5ccb5d68e00161880057f880bf15f56611bedcc49b8"
+  },
+  {
+    "Bytes": 85332,
+    "Input": "source/lib/stdlib/src/epp.erl",
+    "Normalized": "f8754d17e985ebc2e6361d58ccda80370a8a17931ceff99a0c6e0be83ed07fd4",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/epp.erl",
+    "Raw": "f8754d17e985ebc2e6361d58ccda80370a8a17931ceff99a0c6e0be83ed07fd4",
+    "RawOrigin": "f8754d17e985ebc2e6361d58ccda80370a8a17931ceff99a0c6e0be83ed07fd4"
+  },
+  {
+    "Bytes": 15503,
+    "Input": "source/lib/stdlib/src/erl_anno.erl",
+    "Normalized": "c1230bd58705ef8f5f070bed0a516a7d919458ef3d76da7758b518524bbae387",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_anno.erl",
+    "Raw": "c1230bd58705ef8f5f070bed0a516a7d919458ef3d76da7758b518524bbae387",
+    "RawOrigin": "c1230bd58705ef8f5f070bed0a516a7d919458ef3d76da7758b518524bbae387"
+  },
+  {
+    "Bytes": 6611,
+    "Input": "source/lib/stdlib/src/erl_bits.erl",
+    "Normalized": "d1deff5899b4da9097605b411c6d29b9a5de58abb578336e514cf67e2a2772ab",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_bits.erl",
+    "Raw": "d1deff5899b4da9097605b411c6d29b9a5de58abb578336e514cf67e2a2772ab",
+    "RawOrigin": "d1deff5899b4da9097605b411c6d29b9a5de58abb578336e514cf67e2a2772ab"
+  },
+  {
+    "Bytes": 96068,
+    "Input": "source/lib/stdlib/src/erl_eval.erl",
+    "Normalized": "ad99783a03597f16fc59a64772db662165311eff893dd8dc806421497c5812fd",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_eval.erl",
+    "Raw": "ad99783a03597f16fc59a64772db662165311eff893dd8dc806421497c5812fd",
+    "RawOrigin": "ad99783a03597f16fc59a64772db662165311eff893dd8dc806421497c5812fd"
+  },
+  {
+    "Bytes": 46128,
+    "Input": "source/lib/stdlib/src/erl_expand_records.erl",
+    "Normalized": "e15be4ec55253aba245d41b3af4b542ed8744bd45693d4f48f7967a62c82041d",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_expand_records.erl",
+    "Raw": "e15be4ec55253aba245d41b3af4b542ed8744bd45693d4f48f7967a62c82041d",
+    "RawOrigin": "e15be4ec55253aba245d41b3af4b542ed8744bd45693d4f48f7967a62c82041d"
+  },
+  {
+    "Bytes": 21662,
+    "Input": "source/lib/stdlib/src/erl_features.erl",
+    "Normalized": "a70921d90084c411b6afb488379fe58bdbe72338f328b6206e69ac3ebbfac668",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_features.erl",
+    "Raw": "a70921d90084c411b6afb488379fe58bdbe72338f328b6206e69ac3ebbfac668",
+    "RawOrigin": "a70921d90084c411b6afb488379fe58bdbe72338f328b6206e69ac3ebbfac668"
+  },
+  {
+    "Bytes": 18240,
+    "Input": "source/lib/stdlib/src/erl_internal.erl",
+    "Normalized": "d7d62083e74560591851d85821b379274fdcc88a7e10870ae6a7448775abef9d",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_internal.erl",
+    "Raw": "d7d62083e74560591851d85821b379274fdcc88a7e10870ae6a7448775abef9d",
+    "RawOrigin": "d7d62083e74560591851d85821b379274fdcc88a7e10870ae6a7448775abef9d"
+  },
+  {
+    "Bytes": 229242,
+    "Input": "source/lib/stdlib/src/erl_lint.erl",
+    "Normalized": "d849facd432331bceaf4c244a7d71b3b74cd962297b464b016a449c1e50e9292",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_lint.erl",
+    "Raw": "d849facd432331bceaf4c244a7d71b3b74cd962297b464b016a449c1e50e9292",
+    "RawOrigin": "d849facd432331bceaf4c244a7d71b3b74cd962297b464b016a449c1e50e9292"
+  },
+  {
+    "Bytes": 50674,
+    "Input": "source/lib/stdlib/src/erl_pp.erl",
+    "Normalized": "4f58c533c40fad1d5657e9b42176138547dbcf2dcc7b6f0e8ee3fedfb497a1b6",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_pp.erl",
+    "Raw": "4f58c533c40fad1d5657e9b42176138547dbcf2dcc7b6f0e8ee3fedfb497a1b6",
+    "RawOrigin": "4f58c533c40fad1d5657e9b42176138547dbcf2dcc7b6f0e8ee3fedfb497a1b6"
+  },
+  {
+    "Bytes": 92381,
+    "Input": "source/lib/stdlib/src/erl_scan.erl",
+    "Normalized": "3681f47a6a432eebcb01f9278cd9729b2ccda2978fb2c8a2729792c2142834f4",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/erl_scan.erl",
+    "Raw": "3681f47a6a432eebcb01f9278cd9729b2ccda2978fb2c8a2729792c2142834f4",
+    "RawOrigin": "3681f47a6a432eebcb01f9278cd9729b2ccda2978fb2c8a2729792c2142834f4"
+  },
+  {
+    "Bytes": 17990,
+    "Input": "source/lib/stdlib/src/eval_bits.erl",
+    "Normalized": "620e1e29f2d2d7b181422dc6efce441ead273ca8adb490430a83860eb89c1899",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/eval_bits.erl",
+    "Raw": "620e1e29f2d2d7b181422dc6efce441ead273ca8adb490430a83860eb89c1899",
+    "RawOrigin": "620e1e29f2d2d7b181422dc6efce441ead273ca8adb490430a83860eb89c1899"
+  },
+  {
+    "Bytes": 51249,
+    "Input": "source/lib/stdlib/src/filename.erl",
+    "Normalized": "9a8b531082382bc570bc45b23856e7451fb3f7fb895a0e5c518c143f4ff36ef7",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/filename.erl",
+    "Raw": "9a8b531082382bc570bc45b23856e7451fb3f7fb895a0e5c518c143f4ff36ef7",
+    "RawOrigin": "9a8b531082382bc570bc45b23856e7451fb3f7fb895a0e5c518c143f4ff36ef7"
+  },
+  {
+    "Bytes": 40332,
+    "Input": "source/lib/stdlib/src/gb_sets.erl",
+    "Normalized": "d06de6e9bc2ff396e40140098c31dffc51c9e3366ca18f538462dcbcb4fa8687",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/gb_sets.erl",
+    "Raw": "d06de6e9bc2ff396e40140098c31dffc51c9e3366ca18f538462dcbcb4fa8687",
+    "RawOrigin": "d06de6e9bc2ff396e40140098c31dffc51c9e3366ca18f538462dcbcb4fa8687"
+  },
+  {
+    "Bytes": 29151,
+    "Input": "source/lib/stdlib/src/gb_trees.erl",
+    "Normalized": "890b641fa4e901c4f11bf65288ea12e8a8c0480d3a4867274f699fb4ef9c60a3",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/gb_trees.erl",
+    "Raw": "890b641fa4e901c4f11bf65288ea12e8a8c0480d3a4867274f699fb4ef9c60a3",
+    "RawOrigin": "890b641fa4e901c4f11bf65288ea12e8a8c0480d3a4867274f699fb4ef9c60a3"
+  },
+  {
+    "Bytes": 45767,
+    "Input": "source/lib/stdlib/src/graph.erl",
+    "Normalized": "54ab6535b39f6b1ae1943aefaf7b2bb9af905cfce6e31e0c866e7eb9908ad63a",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/graph.erl",
+    "Raw": "54ab6535b39f6b1ae1943aefaf7b2bb9af905cfce6e31e0c866e7eb9908ad63a",
+    "RawOrigin": "54ab6535b39f6b1ae1943aefaf7b2bb9af905cfce6e31e0c866e7eb9908ad63a"
+  },
+  {
+    "Bytes": 61968,
+    "Input": "source/lib/stdlib/src/io_lib.erl",
+    "Normalized": "b6da306a37f9ddb4fad3779e65f154f09815cc1ebeb7fca991983033d92fc7c6",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/io_lib.erl",
+    "Raw": "b6da306a37f9ddb4fad3779e65f154f09815cc1ebeb7fca991983033d92fc7c6",
+    "RawOrigin": "b6da306a37f9ddb4fad3779e65f154f09815cc1ebeb7fca991983033d92fc7c6"
+  },
+  {
+    "Bytes": 39807,
+    "Input": "source/lib/stdlib/src/io_lib_format.erl",
+    "Normalized": "8ecbee07d2a39edf081e2888ddb47e8fdfc4b58ee452dd34306e1d1d3cf32c7f",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/io_lib_format.erl",
+    "Raw": "8ecbee07d2a39edf081e2888ddb47e8fdfc4b58ee452dd34306e1d1d3cf32c7f",
+    "RawOrigin": "8ecbee07d2a39edf081e2888ddb47e8fdfc4b58ee452dd34306e1d1d3cf32c7f"
+  },
+  {
+    "Bytes": 63844,
+    "Input": "source/lib/stdlib/src/io_lib_pretty.erl",
+    "Normalized": "c489356b654c63453ef217bf73235ab7f2df1e99fe5cdd8b0424461d860d910b",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/io_lib_pretty.erl",
+    "Raw": "c489356b654c63453ef217bf73235ab7f2df1e99fe5cdd8b0424461d860d910b",
+    "RawOrigin": "c489356b654c63453ef217bf73235ab7f2df1e99fe5cdd8b0424461d860d910b"
+  },
+  {
+    "Bytes": 37389,
+    "Input": "source/lib/stdlib/src/ms_transform.erl",
+    "Normalized": "f33295402a1a5f481b86f90f4adced04368305e8e2305575484f09c2a60780e4",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/ms_transform.erl",
+    "Raw": "f33295402a1a5f481b86f90f4adced04368305e8e2305575484f09c2a60780e4",
+    "RawOrigin": "f33295402a1a5f481b86f90f4adced04368305e8e2305575484f09c2a60780e4"
+  },
+  {
+    "Bytes": 15849,
+    "Input": "source/lib/stdlib/src/orddict.erl",
+    "Normalized": "ca497657f8813aeecd732003f85885b9545681918beed4d29cf539790a6723e1",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/orddict.erl",
+    "Raw": "ca497657f8813aeecd732003f85885b9545681918beed4d29cf539790a6723e1",
+    "RawOrigin": "ca497657f8813aeecd732003f85885b9545681918beed4d29cf539790a6723e1"
+  },
+  {
+    "Bytes": 13585,
+    "Input": "source/lib/stdlib/src/ordsets.erl",
+    "Normalized": "526d1505d6cc482497f812879cdb41c533ea4bfc103e74850245f84c465cd70d",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/ordsets.erl",
+    "Raw": "526d1505d6cc482497f812879cdb41c533ea4bfc103e74850245f84c465cd70d",
+    "RawOrigin": "526d1505d6cc482497f812879cdb41c533ea4bfc103e74850245f84c465cd70d"
+  },
+  {
+    "Bytes": 17444,
+    "Input": "source/lib/stdlib/src/otp_internal.erl",
+    "Normalized": "12d858d70cefa0f161201a8477cdbda8501616edec8703d4473988b5827da910",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/otp_internal.erl",
+    "Raw": "12d858d70cefa0f161201a8477cdbda8501616edec8703d4473988b5827da910",
+    "RawOrigin": "12d858d70cefa0f161201a8477cdbda8501616edec8703d4473988b5827da910"
+  },
+  {
+    "Bytes": 1401,
+    "Input": "source/lib/stdlib/src/otp_internal.hrl",
+    "Normalized": "a5836239984fb619f23bd09cab3fa25993b078e6dfffdf9675fc3d24364731b2",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/otp_internal.hrl",
+    "Raw": "a5836239984fb619f23bd09cab3fa25993b078e6dfffdf9675fc3d24364731b2",
+    "RawOrigin": "a5836239984fb619f23bd09cab3fa25993b078e6dfffdf9675fc3d24364731b2"
+  },
+  {
+    "Bytes": 21898,
+    "Input": "source/lib/stdlib/src/proplists.erl",
+    "Normalized": "a0cabb89dd3fc82ddcefc2c14502d12b6a4e0503a84b45867fcc18ee1f2e96a0",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/proplists.erl",
+    "Raw": "a0cabb89dd3fc82ddcefc2c14502d12b6a4e0503a84b45867fcc18ee1f2e96a0",
+    "RawOrigin": "a0cabb89dd3fc82ddcefc2c14502d12b6a4e0503a84b45867fcc18ee1f2e96a0"
+  },
+  {
+    "Bytes": 8118,
+    "Input": "source/lib/stdlib/src/records.erl",
+    "Normalized": "564c31a3136213e8a8dd6ea5233182a626444dc4282766709fa7400b7ce7160c",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/records.erl",
+    "Raw": "564c31a3136213e8a8dd6ea5233182a626444dc4282766709fa7400b7ce7160c",
+    "RawOrigin": "564c31a3136213e8a8dd6ea5233182a626444dc4282766709fa7400b7ce7160c"
+  },
+  {
+    "Bytes": 32003,
+    "Input": "source/lib/stdlib/src/sets.erl",
+    "Normalized": "74cd10e9fcf5e653ab7b999c733ac1b531f3b80a45c63ae5f87c638f3aa83812",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/sets.erl",
+    "Raw": "74cd10e9fcf5e653ab7b999c733ac1b531f3b80a45c63ae5f87c638f3aa83812",
+    "RawOrigin": "74cd10e9fcf5e653ab7b999c733ac1b531f3b80a45c63ae5f87c638f3aa83812"
+  },
+  {
+    "Bytes": 117792,
+    "Input": "source/lib/stdlib/src/sofs.erl",
+    "Normalized": "9b87da843d93d687e0a8bf7a0642aa521d10658b561cf2cdd7514e7180801e70",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/sofs.erl",
+    "Raw": "9b87da843d93d687e0a8bf7a0642aa521d10658b561cf2cdd7514e7180801e70",
+    "RawOrigin": "9b87da843d93d687e0a8bf7a0642aa521d10658b561cf2cdd7514e7180801e70"
+  },
+  {
+    "Bytes": 101466,
+    "Input": "source/lib/stdlib/src/string.erl",
+    "Normalized": "6229c2a49b5dc201541cb6782c35555dffd8b854e2fdc6eb2f40e31cb63d6fb7",
+    "Origin": "OTP-29.1.1:lib/stdlib/src/string.erl",
+    "Raw": "6229c2a49b5dc201541cb6782c35555dffd8b854e2fdc6eb2f40e31cb63d6fb7",
+    "RawOrigin": "6229c2a49b5dc201541cb6782c35555dffd8b854e2fdc6eb2f40e31cb63d6fb7"
+  },
+  {
+    "Bytes": 1905,
+    "Input": "source/lib/syntax_tools/include/merl.hrl",
+    "Normalized": "c1b21d7a6ce44baeecd055a5f8e375d9328226d33702e95992dcd88734edcf9b",
+    "Origin": "OTP-29.1.1:lib/syntax_tools/include/merl.hrl",
+    "Raw": "c1b21d7a6ce44baeecd055a5f8e375d9328226d33702e95992dcd88734edcf9b",
+    "RawOrigin": "c1b21d7a6ce44baeecd055a5f8e375d9328226d33702e95992dcd88734edcf9b"
+  },
+  {
+    "Bytes": 10937,
+    "Input": "source/lib/syntax_tools/src/erl_comment_scan.erl",
+    "Normalized": "e8ab152a88b356528ff36cea7bba86c1ae1be149e2ecb07238f34a24ab2985b9",
+    "Origin": "OTP-29.1.1:lib/syntax_tools/src/erl_comment_scan.erl",
+    "Raw": "e8ab152a88b356528ff36cea7bba86c1ae1be149e2ecb07238f34a24ab2985b9",
+    "RawOrigin": "e8ab152a88b356528ff36cea7bba86c1ae1be149e2ecb07238f34a24ab2985b9"
+  },
+  {
+    "Bytes": 228602,
+    "Input": "source/lib/syntax_tools/src/erl_syntax.erl",
+    "Normalized": "3d309106bf3897feb8e00c66c33220815ffc7e31be771e786916ca14c5e6f804",
+    "Origin": "OTP-29.1.1:lib/syntax_tools/src/erl_syntax.erl",
+    "Raw": "3d309106bf3897feb8e00c66c33220815ffc7e31be771e786916ca14c5e6f804",
+    "RawOrigin": "3d309106bf3897feb8e00c66c33220815ffc7e31be771e786916ca14c5e6f804"
+  },
+  {
+    "Bytes": 46552,
+    "Input": "source/lib/syntax_tools/src/merl.erl",
+    "Normalized": "526d5be0465d96c9c2fad09e52251df049337227ab0a63eb4850e429b3c7be8e",
+    "Origin": "OTP-29.1.1:lib/syntax_tools/src/merl.erl",
+    "Raw": "526d5be0465d96c9c2fad09e52251df049337227ab0a63eb4850e429b3c7be8e",
+    "RawOrigin": "526d5be0465d96c9c2fad09e52251df049337227ab0a63eb4850e429b3c7be8e"
+  },
+  {
+    "Bytes": 11174,
+    "Input": "source/lib/syntax_tools/src/merl_transform.erl",
+    "Normalized": "7616ac35f93fc19abbe54bafe2f1b6c619a546643223b565f7b4036029c27ad7",
+    "Origin": "OTP-29.1.1:lib/syntax_tools/src/merl_transform.erl",
+    "Raw": "7616ac35f93fc19abbe54bafe2f1b6c619a546643223b565f7b4036029c27ad7",
+    "RawOrigin": "7616ac35f93fc19abbe54bafe2f1b6c619a546643223b565f7b4036029c27ad7"
+  }
+]

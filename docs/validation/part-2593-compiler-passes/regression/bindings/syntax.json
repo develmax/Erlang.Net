@@ -1,0 +1,58 @@
+[
+  {
+    "After": "1EFEE34855046B1D8352D0AEA4CDC05941AF8BC2504CAE41500536D39E80DA79",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "752A8D291EFAAE72F02EB8AD4A2E7552AD91EFA3D32EEE19745627236757D1C4",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Transforms/CodeGeneration.ParseTransform.cs"
+  },
+  {
+    "After": "9B5B02E29FC807B65B545D4A8091BBA9D51DEA772F91DA390C9F04959391CF40",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "BF5D0507D88849BF87ABD2E272D96C59B56B40570C48C047EE9582AF10513CCF",
+    "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFrameValidation.cs"
+  },
+  {
+    "After": "D3ECD0EC2DABFA9DD5D8DB84881741461859805F20BC429D903A0706C0BFBD77",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "A65F042EE5BAB16D6C3CC23B00F7584472F010AEC21D3575DAC20FA389464272",
+    "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLiteralCallFailureProof.cs"
+  },
+  {
+    "After": "80DA3A3F7FD2E5BF08581C124A1D53638FF74DDC0E05D84833955E8EC5BB52F0",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "F450A927AF5CB2F85B795C4E4EB2642CC892DF6668FE429ADA1939B972F67B99",
+    "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs"
+  },
+  {
+    "After": "83534B44F74F15DF497901A191DD804AFAC17D9B06C5F81FED98DF7C7884182E",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "51781D44A83FC1F594516C13E0D7FFAEF183FD8C955D8885C2F8F10BBD8B0851",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Processes.cs"
+  },
+  {
+    "After": "6C2E22F58B62900C237E5479514D2CC8A90236344575EF91FA2B833FD55AD816",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "86DF9104D014BD32D29DE3EF5D61F8CFA17A23F2CAF31319428BA1B644D27DFF",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Sequences.cs"
+  },
+  {
+    "After": "43D6935E1FDA32984A8277C1A47AE3963521F9B41546CFCF3FFC6F733B8A1D4C",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "977DBF45EF4B9A9515CAF39223A16E1FAF1B2C5D649159D38A6DC5002DE3BB3B",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Session.cs"
+  },
+  {
+    "After": "1B104753DB7A777469144376FDFCE6F4592B47C578947480149886F5B0FC5DD4",
+    "FullTreeEquivalent": true,
+    "ParseErrors": 0,
+    "Before": "1396A76009BF7A7F0F0216F4E9E2A28DF311760C755F68F20333164144E423DF",
+    "Path": "tools/Validation/Erlang.BeamCorpus/Asn1BerErlangRuntime.cs"
+  }
+]

@@ -1,0 +1,11 @@
+0 {{1,30},epp,{illegal,"unbalanced",'else'}}
+1 {{1,39},epp,{illegal,"unterminated",ifdef}}
+2 {{1,48},epp,{illegal,"repeated",'else'}}
+3 ok 60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1
+4 {{1,30},epp,{bad,'if'}}
+5 {{1,41},epp,{duplicated_argument,'A'}}
+6 {{1,70},epp,{mismatch,'M'}}
+7 {{1,55},epp,{arg_error,'M'}}
+8 ok 60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1
+9 ok 60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1
+10 ok 60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1

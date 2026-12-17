@@ -1,5 +1,13 @@
 # Semantic differences
 
+## Part 2593 — Remaining scope after source-to-BEAM parity
+
+There are no observed byte differences in the measured 1,366-file Windows OTP 29.1.1 release. The compiler uses the recorded Windows build environment, reachable translated passes and selected transform providers. The BER generator covers the exercised schema constructs. Arbitrary application build recipes, all ASN.1 options, unsupported transforms and complete diagnostic equivalence require additional inputs and tests. The separate managed-code generator has its own language coverage.
+
+The [managed loader](validation/part-2593-compiler-passes/managed/summary.json) still lacks the complete driver primitive set for `erl_ddll`. In the isolated host, six on-load modules require additional services or native libraries. See the [audit](validation/part-2593-compiler-passes/audit/README.md) and [validation](validation/part-2593-compiler-passes/README.md).
+
+## Earlier observations
+
 Part 2592 still observes 27 differing files and one ERL003 rejection on 78 compact compiler inputs. The rejection occurs in release source preparation for a self-hosted transform. Width, allocation and branch differences overlap across functions. [Detailed evidence](validation/part-2592-pr150-validation/README.md).
 
 Part 2591 restores the decoder and constructor placement contracts in the unprofiled emitter. The independent release pass experiment has a different compiler identity. Branch release equality still needs measurement after the merge. [Validation](validation/part-2591-frame-repair/README.md).

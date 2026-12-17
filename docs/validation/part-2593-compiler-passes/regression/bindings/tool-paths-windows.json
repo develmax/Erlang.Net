@@ -1,0 +1,26 @@
+{
+  "Passed": true,
+  "Platform": "win32",
+  "SourceBindings": {
+    "tools/Native/Erlang.NifOrdinaryLoaderObservations/run.py": "955B996D48361E9067E402E68D6A1F6CFB5242ADA6B22916218841CBDAA0DAA9",
+    "tools/Native/Erlang.NifLinuxCallbackObservations/prepare.py": "70775B8A71118BEFD8EAFE3BCEB905245ED2537199377CD429426D39B09F974B",
+    ".github/workflows/nif-linux-callback17.yml": "3BBEE9C44C4A17C1EDDEBE22A5F811B3E3C8EA2389AE54AB8DD0EFFCB6397F92",
+    "tools/Validation/ReviewFollowup498/check-tool-paths.py": "E90B78C3483555BE0BC6C8339087C1EF5525C633C79908040AE7BFBBA173AC23",
+    "tools/Native/Erlang.NifEntryOriginalObservations/common.py": "655DE0072EF0833C34F5FB60497D80BD5ACF098B7A7E19D1D23356D144152CBE",
+    "tools/Distribution/Erlang.GuestConnectedSendObservations/owned_process.py": "846101AD4F92121ACB128EAFB3228DD66D8A524CE0539A25E020A77010CFF071",
+    "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45",
+    "tools/Distribution/Erlang.GuestConnectedSendObservations/passive_etf.py": "A069AD650B3EA1BE6B90DE60117B84ED7A1A6B67128CC41E7ECAEFD2889C1713"
+  },
+  "ImportedModules": {
+    "common": "tools/Native/Erlang.NifEntryOriginalObservations/common.py",
+    "owned_process": "tools/Distribution/Erlang.GuestConnectedSendObservations/owned_process.py",
+    "source_inputs": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py",
+    "passive_etf": "tools/Distribution/Erlang.GuestConnectedSendObservations/passive_etf.py"
+  },
+  "PreparedObservers": [
+    "tools/Native/Erlang.NifMapSizeOriginalObservations",
+    "tools/Native/Erlang.NifMakeReferenceOriginalObservations"
+  ],
+  "WorkflowCommandsResolved": 4,
+  "NativeExecutionClaimed": false
+}

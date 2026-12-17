@@ -58,13 +58,18 @@ Compile Erlang source to C#:
 dotnet tools/Build/Erlang.Tool/bin/Debug/net10.0/Erlang.Tool.dll compile examples/HelloHybrid/arithmetic.erl artifacts/arithmetic.g.cs
 ```
 
-Compile an Erlang source file to BEAM with the experimental C# backend:
+**Compile Erlang to BEAM**
+
+The [Erlang compiler](src/Compiler/Erlang.Compiler/Compilation/README.md) is implemented in C#. It takes Erlang source and build options, runs the translated OTP 29.1.1 passes and writes a BEAM module. From a built checkout, try the [arithmetic example](examples/HelloHybrid/arithmetic.erl).
 
 ```powershell
-dotnet tools/Build/Erlang.Tool/bin/Debug/net10.0/Erlang.Tool.dll compile-beam input.erl output.beam
+$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
+dotnet tools/Build/Erlang.Tool/bin/Debug/net10.0/Erlang.Tool.dll compile-beam examples/HelloHybrid/arithmetic.erl artifacts/arithmetic.beam
 ```
 
-The current profile supports selected calls, BIFs, literal and constructor emission, and pattern matching. It writes line, attribute, and limited documentation metadata. The Windows x64 build uses pinned OTP zlib for compressed metadata. Pass the OTP installation's `lib` directory as an optional final argument to resolve `-include_lib`. The Windows OTP 29.1.1 release comparison generates all 1,366 images and records 389 byte-identical matches. See the [current BEAM checks and release corpus](docs/validation/part-1545/README.md).
+The optional final argument is an OTP installation's `lib` directory for `-include_lib`. The Windows x64 build uses the pinned zlib implementation for compressed sections. The separate `compile` command above generates C# for managed execution.
+
+The [Windows release comparison](docs/validation/part-2593-compiler-passes/README.md) matched **1,366 of 1,366 complete BEAM files** from the recorded sources and build inputs. The comparison includes metadata, digests and padding. [Seven additional examples](docs/validation/part-2593-compiler-passes/novel/README.md) exercise ordinary compilation without a release profile. See [how to repeat the comparison](tools/Validation/Erlang.BeamCorpus/README.md) and [the independent runtime results](docs/validation/part-2593-compiler-passes/managed/summary.json) for scope.
 
 Generate the pinned source inventory without changing the reference checkout:
 

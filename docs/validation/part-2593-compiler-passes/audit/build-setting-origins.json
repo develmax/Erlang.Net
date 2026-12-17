@@ -1,0 +1,114 @@
+[
+  {
+    "File": "lib/kernel/src/Makefile",
+    "Start": 223,
+    "End": 227,
+    "Reason": "EPMD macro names",
+    "WholeSourceSHA256": "205224489196a9d54e16953e1a12acc7d6fd11c678a6ed8e679a1d5df14815e0",
+    "LinesLfSHA256": "75022d88d016837089e7ed3c6f4126bdf23a82f194c8ea6d1256ee141e812276"
+  },
+  {
+    "File": "lib/kernel/src/Makefile",
+    "Start": 232,
+    "End": 233,
+    "Reason": "Kernel daemon client build flags",
+    "WholeSourceSHA256": "205224489196a9d54e16953e1a12acc7d6fd11c678a6ed8e679a1d5df14815e0",
+    "LinesLfSHA256": "be0bfd4695f180c8072036c1a343ca94dcef9a974f5b2cc5af8cd326c2f25805"
+  },
+  {
+    "File": "erts/epmd/epmd.mk",
+    "Start": 31,
+    "End": 31,
+    "Reason": "Port",
+    "WholeSourceSHA256": "235d559748068ad771b7afd389ffd95a118b741205666b42917e4d6e2553b34b",
+    "LinesLfSHA256": "2f9de8cf0a05a046363d61e55352dd0ba84b30a46fba6bd2b1e7b49111be50e3"
+  },
+  {
+    "File": "erts/epmd/epmd.mk",
+    "Start": 51,
+    "End": 51,
+    "Reason": "Node type",
+    "WholeSourceSHA256": "235d559748068ad771b7afd389ffd95a118b741205666b42917e4d6e2553b34b",
+    "LinesLfSHA256": "f077f059759c519fa7b6fee9d4b29d6f4a7367d449c64cff09c091d9762a1011"
+  },
+  {
+    "File": "erts/epmd/epmd.mk",
+    "Start": 74,
+    "End": 75,
+    "Reason": "Protocol levels",
+    "WholeSourceSHA256": "235d559748068ad771b7afd389ffd95a118b741205666b42917e4d6e2553b34b",
+    "LinesLfSHA256": "aa526de36b3c841fe593f9728d3574d88edad47054abc1f341f593eb3dd07d17"
+  },
+  {
+    "File": "lib/compiler/src/Makefile",
+    "Start": 143,
+    "End": 144,
+    "Reason": "Application inline flag",
+    "WholeSourceSHA256": "41e633d023b8e70886e9bda1db95b963c96fc301e53d31730b75db28247a24f0",
+    "LinesLfSHA256": "93c48e10b91b0e2238efdd5866980e98d275c4e2029518fdbe530cfe5f9368fb"
+  },
+  {
+    "File": "lib/compiler/src/Makefile",
+    "Start": 182,
+    "End": 183,
+    "Reason": "Assembler compilation version",
+    "WholeSourceSHA256": "41e633d023b8e70886e9bda1db95b963c96fc301e53d31730b75db28247a24f0",
+    "LinesLfSHA256": "1d7f5f5a71803733315ac28b3a7e1859c1d2dc73e31245d8c6b1784f9d118fe7"
+  },
+  {
+    "File": "lib/compiler/src/Makefile",
+    "Start": 185,
+    "End": 187,
+    "Reason": "Remove inline for the generated Core parser",
+    "WholeSourceSHA256": "41e633d023b8e70886e9bda1db95b963c96fc301e53d31730b75db28247a24f0",
+    "LinesLfSHA256": "f9b2e4e4cab69324f2e4884f73004ddcc24459b84a0a146266e8c2e00c58c8d9"
+  },
+  {
+    "File": "lib/dialyzer/src/Makefile",
+    "Start": 119,
+    "End": 132,
+    "Reason": "Version definitions on the command line, PLT variants and typer",
+    "WholeSourceSHA256": "0d5c46f503f8d8e224873af80461a23b6272eb5e5fb2bd048bb9c29cf4c11e82",
+    "LinesLfSHA256": "82391a36365abc73dcb8c5c50da9fab9ed9f2ea41d6585295bfb3bb0514a8ae3"
+  },
+  {
+    "File": "lib/asn1/src/Makefile",
+    "Start": 136,
+    "End": 140,
+    "Reason": "Compiler version macro and runtime template include",
+    "WholeSourceSHA256": "f283e9b4e344458df565378467f18414021d74a15934bb9ae5a476d8deaf0bbb",
+    "LinesLfSHA256": "74b10cb8f8af95e7d5cbf75de0400bf14393b60e8985bd2ad2985aace5824ce0"
+  },
+  {
+    "File": "lib/syntax_tools/src/Makefile",
+    "Start": 100,
+    "End": 106,
+    "Reason": "Bootstrap without self-transform followed by release transform",
+    "WholeSourceSHA256": "23d8e2355b1bf153ab0a999f169f08fc1672c75e4c71b91aaf0cb79686e1cc40",
+    "LinesLfSHA256": "ecde0a38a28f4787aff4918d1c5ec28567aba55d8d7b4c9b135477d6998f8700"
+  },
+  {
+    "File": "lib/eldap/src/Makefile",
+    "Start": 94,
+    "End": 94,
+    "Reason": "Generate BER using legacy Erlang types",
+    "WholeSourceSHA256": "cfc4579b4822f44c307fa65df18acc654269cc1978bd18c2d2f1e33b5d3f87b1",
+    "LinesLfSHA256": "701be5174cbb57f0aa08c31ef365a6be71f660998a28767558c3282af7be5ac5"
+  },
+  {
+    "File": "lib/public_key/asn1/Makefile",
+    "Start": 101,
+    "End": 101,
+    "Reason": "Generator flags",
+    "WholeSourceSHA256": "d7dbe49380fb031314d4795a5fae9df46a727e882ed92e630efd05078e6f14a6",
+    "LinesLfSHA256": "2b78dea3009f0aac4f253e7947e60dde730757a7f9fded8e0297716af186aee1"
+  },
+  {
+    "File": "lib/public_key/asn1/Makefile",
+    "Start": 125,
+    "End": 129,
+    "Reason": "DER and ASN.1 configuration",
+    "WholeSourceSHA256": "d7dbe49380fb031314d4795a5fae9df46a727e882ed92e630efd05078e6f14a6",
+    "LinesLfSHA256": "ebc1d92064f977f58922b3b84a568499f683ff565fe041c58a6d876d70ec85bc"
+  }
+]

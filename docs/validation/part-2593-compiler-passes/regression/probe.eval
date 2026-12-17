@@ -1,0 +1,17 @@
+[Root,Names]=init:get_plain_arguments(),
+{ok,Data}=file:read_file(Names),
+lists:foreach(fun(Row)->
+    Key=binary_to_list(Row),
+    File=filename:join([Root,"source",Key++".erl"]),
+    try
+        {ok,M,B,Warnings}=compile:file(File,[binary,deterministic,return_errors,return_warnings]),
+        Key=atom_to_list(M),
+        {module,M}=code:load_binary(M,File,B),
+        true=erlang:function_exported(M,probe,0),
+        {beam_file,M,_,_,_,Functions}=beam_disasm:file(B),
+        OpCount=lists:sum([length(Ins)||{function,_,_,_,Ins}<-Functions]),
+        ok=M:probe(),
+        ok=file:write_file(filename:join([Root,"reference",Key++".beam"]),B,[exclusive]),
+        io:format("pass ~ts ~B ~B ~B ~B~n",[Key,length(Warnings),length(Functions),OpCount,byte_size(B)])
+    catch Class:Reason:Trace->io:format("FAIL ~ts ~p ~0p ~0p~n",[Key,Class,Reason,Trace]) end
+end,binary:split(Data,[<<13>>,<<10>>],[global,trim_all])),halt().

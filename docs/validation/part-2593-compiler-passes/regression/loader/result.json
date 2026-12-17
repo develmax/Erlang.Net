@@ -1,0 +1,156 @@
+{
+  "Partial": true,
+  "SelectedCount": 24,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/adjacent-arithmetic-number-result",
+    "compiler/beam/adjacent-call-keeps-result-live",
+    "compiler/beam/dispatches-exhaustive-list-predicate-cases",
+    "compiler/beam/generated-list-result-types-its-local-consumer",
+    "compiler/beam/generic-map-patterns-annotate-proven-inputs",
+    "compiler/beam/inferred-local-proper-list-result",
+    "compiler/beam/local-success-integer-result",
+    "compiler/beam/math-success-numeric-results",
+    "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+    "compiler/beam/prepared-exports-defer-to-the-invoking-runtime",
+    "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+    "compiler/beam/repeated-numeric-operand",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "runtime/beam/artifact-inspector383/default-and-runtime-policies-distinct",
+    "runtime/beam/artifact-inspector383/malformed-export-refuses",
+    "runtime/beam/artifact-inspector383/new-fun-literal-still-refuses",
+    "runtime/beam/artifact-inspector383/no-runtime-table-or-invocation-leak",
+    "runtime/beam/artifact-inspector383/on-load-metadata-no-execution",
+    "runtime/beam/artifact-inspector383/retained-original-callbacks",
+    "runtime/beam/literal-export382/general-etf-factory-policy-unchanged",
+    "runtime/beam/literal-export382/interning-and-runtime-separation",
+    "runtime/beam/literal-export382/lazy-current-registry-pointer",
+    "runtime/beam/literal-export382/local-function-factory-still-required",
+    "runtime/beam/literal-export382/malformed-export-literals-refuse"
+  ],
+  "Passed": 24,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/adjacent-arithmetic-number-result",
+      "Status": "Passed",
+      "Milliseconds": 1089
+    },
+    {
+      "Name": "compiler/beam/generic-map-patterns-annotate-proven-inputs",
+      "Status": "Passed",
+      "Milliseconds": 802
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "compiler/beam/generated-list-result-types-its-local-consumer",
+      "Status": "Passed",
+      "Milliseconds": 290
+    },
+    {
+      "Name": "compiler/beam/prepared-exports-defer-to-the-invoking-runtime",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+      "Status": "Passed",
+      "Milliseconds": 1049
+    },
+    {
+      "Name": "compiler/beam/local-success-integer-result",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "compiler/beam/repeated-numeric-operand",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/inferred-local-proper-list-result",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/math-success-numeric-results",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/beam/dispatches-exhaustive-list-predicate-cases",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "compiler/beam/adjacent-call-keeps-result-live",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "runtime/beam/literal-export382/lazy-current-registry-pointer",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/beam/literal-export382/interning-and-runtime-separation",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "runtime/beam/literal-export382/general-etf-factory-policy-unchanged",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "runtime/beam/literal-export382/malformed-export-literals-refuse",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/beam/literal-export382/local-function-factory-still-required",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/retained-original-callbacks",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/no-runtime-table-or-invocation-leak",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/default-and-runtime-policies-distinct",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/malformed-export-refuses",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/on-load-metadata-no-execution",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/new-fun-literal-still-refuses",
+      "Status": "Passed",
+      "Milliseconds": 20
+    }
+  ]
+}

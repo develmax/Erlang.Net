@@ -1,0 +1,26 @@
+{
+  "revision": "d919def3c4ff1b295eebe825c5db5e16e9b79760",
+  "run": "https://github.com/develmax/Erlang.Net/actions/runs/50171198595",
+  "failures": [
+    {
+      "id": 154719394351,
+      "errors": [
+        "2026-12-17T22:37:25.2790063Z FAIL runtime/beam/literal-export382/general-etf-factory-policy-unchanged: System.InvalidOperationException: BEAM literal external function decoding control failed",
+        "2026-12-17T22:37:29.9831707Z FAIL runtime/beam/artifact-inspector383/default-and-runtime-policies-distinct: System.InvalidOperationException: Build-only BEAM artifact inspection policy failed"
+      ]
+    },
+    {
+      "id": 154719394382,
+      "errors": [
+        "2026-12-17T22:27:36.2836911Z FAIL runtime/library441/ets-compressed-real-storage-and-mutations: System.TimeoutException: The operation has timed out.",
+        "2026-12-17T22:27:47.8975389Z FAIL runtime/library442/ets-compressed-authentic-fun-key-value-owned-census: System.TimeoutException: The operation has timed out."
+      ]
+    },
+    {
+      "id": 154719394639,
+      "errors": [
+        "2026-12-17T22:22:46.8351482Z ValueError: Source input changed: src/Runtime/Erlang.Runtime.Core/Services/RuntimeAssemblyNames.cs"
+      ]
+    }
+  ]
+}

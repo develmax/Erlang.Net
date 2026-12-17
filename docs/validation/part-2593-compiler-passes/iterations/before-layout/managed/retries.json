@@ -1,0 +1,206 @@
+{
+  "lib/kernel-11.0.4/ebin/erl_ddll.beam": {
+    "Phase": "providers",
+    "InputSHA256": "3fa1034243c56854ed9be22a948df39e1fe8f524f51fe48b969a4f4ea0d973ad",
+    "Receipt": {
+      "Seconds": 0.6456466,
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Inputs": "D6CD113937F733220B2C74B3AF7C0ED5A83EE18B74A00B648F97FF044A903A7D",
+      "Provider": "inventory",
+      "Runner": "F1E0CA420C15738F951A84F7B25F77491DADBF700D8601F2F1F20654ECFDA025",
+      "Exit": 0,
+      "Admission": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6"
+    },
+    "RawOutcomeSHA256": "34b3b313f2feaad3357a10bc6c0f1601290df5a09c2472ba73ab607a80a6d113",
+    "Result": {
+      "relative": "lib/kernel-11.0.4/ebin/erl_ddll.beam",
+      "name": null,
+      "sha": null,
+      "functions": null,
+      "onLoad": null,
+      "preparation": "Unsupported reachable BEAM register instruction (erl_ddll, demonitor, 1), (erl_ddll, info, 2), (erl_ddll, format_error_int, 1), (erl_ddll, monitor, 2), (erl_ddll, try_load, 3), (erl_ddll, try_unload, 2), (erl_ddll, loaded_drivers, 0)",
+      "execution": null,
+      "elapsedMs": 499.5652
+    }
+  },
+  "lib/stdlib-8.1/ebin/ets.beam": {
+    "Phase": "providers",
+    "InputSHA256": "7f717621018abb4ddfadbf7150b9d331676e878a82817d332688eb3320c21a48",
+    "Receipt": {
+      "Seconds": 1.5223746,
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Inputs": "A604F53645EE5EE37A6293DF1847903D144F43A971AD8B51ACF64EC196A02995",
+      "Provider": "ets-storage",
+      "Runner": "F1E0CA420C15738F951A84F7B25F77491DADBF700D8601F2F1F20654ECFDA025",
+      "Exit": 0,
+      "Admission": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6"
+    },
+    "RawOutcomeSHA256": "1b6b24532581e7f1586cb14a2d8ec16cad3ec12bc83b016bbe7283dbb3c8d126",
+    "Result": {
+      "relative": "lib/stdlib-8.1/ebin/ets.beam",
+      "name": "ets",
+      "sha": "7F717621018ABB4DDFADBF7150B9D331676E878A82817D332688EB3320C21A48",
+      "functions": 151,
+      "onLoad": false,
+      "preparation": null,
+      "execution": null,
+      "elapsedMs": 1310.3117
+    }
+  },
+  "lib/stdlib-8.1/ebin/re.beam": {
+    "Phase": "providers",
+    "InputSHA256": "209f22d045a795a01ff7d6f4322b7ac2c32c261192a4014370a55bd1a1619015",
+    "Receipt": {
+      "Seconds": 5.0870198,
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Inputs": "42A66F097383DEFC9F34FB7EAA5F0C95CD332111D37BC3FED72B2C791D9C483B",
+      "Provider": "regex",
+      "Runner": "F1E0CA420C15738F951A84F7B25F77491DADBF700D8601F2F1F20654ECFDA025",
+      "Exit": 0,
+      "Admission": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6"
+    },
+    "RawOutcomeSHA256": "d8312c170109b371482dadb76a5a46393a53b021dee7be8ba8ee878af8542694",
+    "Result": {
+      "relative": "lib/stdlib-8.1/ebin/re.beam",
+      "name": "re",
+      "sha": "209F22D045A795A01FF7D6F4322B7AC2C32C261192A4014370A55BD1A1619015",
+      "functions": 68,
+      "onLoad": false,
+      "preparation": null,
+      "execution": null,
+      "elapsedMs": 4969.7638
+    }
+  },
+  "lib/asn1-5.5.2/ebin/asn1rt_nif.beam": {
+    "Phase": "onload",
+    "InputSHA256": "c0e58a4246ed68b42978a9360a2bb4919979cbc0df750dc83de74fe72cc1a080",
+    "Receipt": {
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Seconds": 1.6180981,
+      "Exit": 0,
+      "Inputs": "E78D50BC2430529CD35CE831692A747E2CA0B4DF69E3B8FE386EDCF3BF5634A5",
+      "Runner": "0BE10996F668557D1C797AE27D41033205F168EE74539D6DABBEDCCF07A5756A"
+    },
+    "RawOutcomeSHA256": "140bf847c229db41a3bccdcf9177c8d48c386b9f9286341f8986d4d925fa367f",
+    "Result": {
+      "relative": "lib/asn1-5.5.2/ebin/asn1rt_nif.beam",
+      "name": "asn1rt_nif",
+      "sha": "C0E58A4246ED68B42978A9360A2BB4919979CBC0DF750DC83DE74FE72CC1A080",
+      "functions": 9,
+      "onLoad": true,
+      "preparation": null,
+      "execution": "InvalidOperationException {undef,[{code,priv_dir,[asn1],[]},{asn1rt_nif,load_nif,0,[{file,[97,115,110,49,114,116,95,110,105,102,46,101,114,108]},{line,43}]}]}",
+      "elapsedMs": 1382.1583
+    }
+  },
+  "lib/crypto-5.10/ebin/crypto.beam": {
+    "Phase": "onload",
+    "InputSHA256": "d0ff5973fead5133a5d7cce5ec75b1430e98634424ef46f3ddaa9bca7cd50cbf",
+    "Receipt": {
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Seconds": 1.4555159,
+      "Exit": 0,
+      "Inputs": "D6D5CD76F0AB919F85142273815190C9532CBF5A75A2797934668024D61678D0",
+      "Runner": "0BE10996F668557D1C797AE27D41033205F168EE74539D6DABBEDCCF07A5756A"
+    },
+    "RawOutcomeSHA256": "bcc6ff9094a0cb260b9f5047901ca3885dfcc222ba30f3ed963527bd818aa5ff",
+    "Result": {
+      "relative": "lib/crypto-5.10/ebin/crypto.beam",
+      "name": "crypto",
+      "sha": "D0FF5973FEAD5133A5D7CCE5EC75B1430E98634424EF46F3DDAA9BCA7CD50CBF",
+      "functions": 252,
+      "onLoad": true,
+      "preparation": null,
+      "execution": "InvalidOperationException {undef,[{code,get_mode,[],[]},{crypto,on_load,0,[{file,[99,114,121,112,116,111,46,101,114,108]},{line,4434}]}]}",
+      "elapsedMs": 1327.6906
+    }
+  },
+  "lib/runtime_tools-2.5/ebin/dyntrace.beam": {
+    "Phase": "onload",
+    "InputSHA256": "0687692434b05f415c18aa779c67e15835077d5aeaaa680989288182c5ac6530",
+    "Receipt": {
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Seconds": 1.1422149,
+      "Exit": 0,
+      "Inputs": "D40EAFA958281AE84C3F51509C978B554F39E558ECD4527189FBC5C2F9112484",
+      "Runner": "0BE10996F668557D1C797AE27D41033205F168EE74539D6DABBEDCCF07A5756A"
+    },
+    "RawOutcomeSHA256": "159be3959011ddead7c6edcd86ef5d66d3d4ebaf88d88291041d69e3923c45ad",
+    "Result": {
+      "relative": "lib/runtime_tools-2.5/ebin/dyntrace.beam",
+      "name": "dyntrace",
+      "sha": "0687692434B05F415C18AA779C67E15835077D5AEAAA680989288182C5AC6530",
+      "functions": 50,
+      "onLoad": true,
+      "preparation": null,
+      "execution": "InvalidOperationException {undef,[{code,priv_dir,[runtime_tools],[]},{dyntrace,on_load,0,[{file,[100,121,110,116,114,97,99,101,46,101,114,108]},{line,154}]}]}",
+      "elapsedMs": 1022.6157
+    }
+  },
+  "lib/wx-2.7/ebin/gl.beam": {
+    "Phase": "onload",
+    "InputSHA256": "a3e5d6ac464b8ecef44b6969492b46a5e93c6a198a5e98e3440d30145bcc70a0",
+    "Receipt": {
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Seconds": 1.4505042,
+      "Exit": 0,
+      "Inputs": "78717F9A23FA77BE9D009A61D5CB7E56E4FAF0191A6B698F8AAA5BCB691CC5DF",
+      "Runner": "0BE10996F668557D1C797AE27D41033205F168EE74539D6DABBEDCCF07A5756A"
+    },
+    "RawOutcomeSHA256": "93b16320766f41d616063891b253546ccf4a2b77888f9602184425f4a1f8a789",
+    "Result": {
+      "relative": "lib/wx-2.7/ebin/gl.beam",
+      "name": "gl",
+      "sha": "A3E5D6AC464B8ECEF44B6969492B46A5E93C6A198A5E98E3440D30145BCC70A0",
+      "functions": 1068,
+      "onLoad": true,
+      "preparation": null,
+      "execution": "InvalidOperationException {undef,[{code,priv_dir,[wx],[]},{gl,init_nif,0,[{file,[103,101,110,47,103,108,46,101,114,108]},{line,323}]}]}",
+      "elapsedMs": 1336.7249
+    }
+  },
+  "lib/public_key-1.21.7/ebin/pubkey_os_cacerts.beam": {
+    "Phase": "onload",
+    "InputSHA256": "3cbcf8974f000ab0987576edeefe7f2f333c47b68c75221a4d5ddd2f53c74dd8",
+    "Receipt": {
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Seconds": 1.474151,
+      "Exit": 0,
+      "Inputs": "82F2550DBA7687059D767AD807D0164F3DA9C95AD7F9C1DCD3E5FB80C12B5B14",
+      "Runner": "0BE10996F668557D1C797AE27D41033205F168EE74539D6DABBEDCCF07A5756A"
+    },
+    "RawOutcomeSHA256": "a4db9842c2ba82a659e2f9af72b281b95fa60102985a7c8c06838d2a6a6d6c91",
+    "Result": {
+      "relative": "lib/public_key-1.21.7/ebin/pubkey_os_cacerts.beam",
+      "name": "pubkey_os_cacerts",
+      "sha": "3CBCF8974F000AB0987576EDEEFE7F2F333C47B68C75221A4D5DDD2F53C74DD8",
+      "functions": 29,
+      "onLoad": true,
+      "preparation": null,
+      "execution": "InvalidOperationException {undef,[{os,type,[],[]},{pubkey_os_cacerts,on_load,0,[{file,[112,117,98,107,101,121,95,111,115,95,99,97,99,101,114,116,115,46,101,114,108]},{line,266}]}]}",
+      "elapsedMs": 1331.0999
+    }
+  },
+  "lib/stdlib-8.1/ebin/zstd.beam": {
+    "Phase": "onload",
+    "InputSHA256": "dbcbcb263bbe36226687999f96bcd1f4860cf83ea1db25f0fbaa10c59970aa43",
+    "Receipt": {
+      "Runtime": "12D9EDFF5775DBBFB90013E7EB5D2717FBFEFE06CB5776243EB2631193D7C6A7",
+      "Seconds": 1.23852,
+      "Exit": 0,
+      "Inputs": "F835EE720BFDBD24F28841DE662D4843615FEDA67EA0C64AEEE767D6E90779EF",
+      "Runner": "0BE10996F668557D1C797AE27D41033205F168EE74539D6DABBEDCCF07A5756A"
+    },
+    "RawOutcomeSHA256": "8817f9343f9fb71b49829575da20413e0bb43dd8849c57390b33b87b9bf63694",
+    "Result": {
+      "relative": "lib/stdlib-8.1/ebin/zstd.beam",
+      "name": "zstd",
+      "sha": "DBCBCB263BBE36226687999F96BCD1F4860CF83EA1DB25F0FBAA10C59970AA43",
+      "functions": 48,
+      "onLoad": true,
+      "preparation": null,
+      "execution": "InvalidOperationException: badmatch on {error,{load_failed,PathDetail}}. The private host path is omitted.",
+      "elapsedMs": 1125.8704
+    }
+  }
+}

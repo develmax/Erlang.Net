@@ -1,0 +1,5 @@
+FAIL diagnostic/ldap 7,239
+System.InvalidOperationException: The generated ELDAPv3 BEAM differs from the OTP release.
+   at Erlang.Tests.BeamEldapEmissionChecks.Check() in <repo>\artifacts\r93\tests\Suite\Compiler\Beam\BeamEldapEmissionChecks.cs:line 74
+   at Program.<>c.<<Main>$>b__0_0() in <repo>\artifacts\r93\tests\DirectRuntime\Program.cs:line 11
+   at Program.<Main>$(String[] args) in <repo>\artifacts\r93\tests\DirectRuntime\Program.cs:line 63

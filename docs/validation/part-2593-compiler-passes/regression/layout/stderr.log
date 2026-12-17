@@ -1,0 +1,13 @@
+src/Compiler/Erlang.Compiler/Compilation/Transforms/CodeGeneration.ParseTransform.cs
+src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFrameValidation.cs
+src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLiteralCallFailureProof.cs
+src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs
+src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Processes.cs
+src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Sequences.cs
+src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Session.cs
+tools/Validation/Erlang.BeamCorpus/Asn1BerErlangRuntime.cs
+Exception: <repo>\tools\validate.ps1:43
+Line |
+  43 |  … ASTEXITCODE -ne 0) { throw "dotnet failed: $($Arguments -join ' ')" }
+     |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | dotnet failed: run --project tools/Build/Erlang.Style --no-build -- --check .
