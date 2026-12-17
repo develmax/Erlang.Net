@@ -1,0 +1,80 @@
+{
+  "cdv_wx": {
+    "total": 29,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "demo": {
+    "total": 32,
+    "equal": 30,
+    "old": 30,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "dist_util": {
+    "total": 63,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "edlin_context": {
+    "total": 36,
+    "equal": 10,
+    "old": 9,
+    "gained": [
+      "is_binding/1"
+    ],
+    "lost": [],
+    "changed": [
+      "is_binding/1"
+    ],
+    "extra": 0
+  },
+  "inet_tcp_dist": {
+    "total": 59,
+    "equal": 26,
+    "old": 26,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "megaco_codec_meas": {
+    "total": 70,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "observer_procinfo": {
+    "total": 50,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "public_key": {
+    "total": 153,
+    "equal": 62,
+    "old": 62,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "verify_hostname_fqdns/2"
+    ],
+    "extra": 0
+  }
+}

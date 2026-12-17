@@ -24210,6 +24210,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBifOrder = "Place the register first for commutative BIFs while preserving subtraction.";
+
+    private static void VerifyBifOrder()
+    {
+        const string source = """
+            -module(bif_order).
+            -export([match/1,plus/1,minus/1,order/2,mask/1]).
+            match(X) -> nomatch =/= re:run(unicode:characters_to_nfc_list(X),"^[A-Z]",[unicode,ucp]).
+            plus(X) -> 23 + erlang:list_to_integer(X).
+            minus(X) -> 23 - erlang:list_to_integer(X).
+            order(F,G) -> F() =:= G().
+            mask(X) -> 1023 band erlang:list_to_integer(X).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "bif_order.erl"));
+
+        bool RegisterFirst(string name, int opcode)
+        {
+            var operation = Body(name).Single(item => Opcode(item) == opcode);
+            var first = Items(operation, "Operands").TakeLast(3).First();
+
+            return (string)Property(first, "Kind") == "x";
+        }
+
+        if (!RegisterFirst("match", BifTwo) || !RegisterFirst("plus", GcBifTwo)
+            || !RegisterFirst("mask", GcBifTwo) || RegisterFirst("minus", GcBifTwo))
+        {
+            throw new InvalidOperationException(WrongBifOrder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBifOrder);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32155,6 +32195,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyBifOrder();
         VerifyForwardArgs();
         VerifyDelayedFields();
         VerifyGuardedFun();

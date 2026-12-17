@@ -1,0 +1,1849 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 69,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cdv_wx",
+        "default_menus/0"
+      ],
+      [
+        "cdv_wx",
+        "init/1"
+      ],
+      [
+        "cdv_wx",
+        "load_dump/2"
+      ],
+      [
+        "cdv_wx",
+        "maybe_warn_filename/1"
+      ],
+      [
+        "cdv_wx",
+        "setup/1"
+      ],
+      [
+        "demo",
+        "init/1"
+      ],
+      [
+        "dist_util",
+        "con_loop/2"
+      ],
+      [
+        "dist_util",
+        "connection/1"
+      ],
+      [
+        "dist_util",
+        "convert_old_hsdata/1"
+      ],
+      [
+        "dist_util",
+        "do_alive/1"
+      ],
+      [
+        "dist_util",
+        "do_setnode/1"
+      ],
+      [
+        "dist_util",
+        "is_name_ok/2"
+      ],
+      [
+        "dist_util",
+        "mark_nodeup/3"
+      ],
+      [
+        "dist_util",
+        "mark_pending/1"
+      ],
+      [
+        "dist_util",
+        "recv_challenge/1"
+      ],
+      [
+        "dist_util",
+        "recv_challenge_ack/3"
+      ],
+      [
+        "dist_util",
+        "recv_challenge_reply/3"
+      ],
+      [
+        "dist_util",
+        "recv_name/1"
+      ],
+      [
+        "dist_util",
+        "recv_status/1"
+      ],
+      [
+        "dist_util",
+        "recv_status_reply/1"
+      ],
+      [
+        "dist_util",
+        "send_challenge/2"
+      ],
+      [
+        "dist_util",
+        "send_name/1"
+      ],
+      [
+        "dist_util",
+        "to_port/3"
+      ],
+      [
+        "edlin_context",
+        "get_context/1"
+      ],
+      [
+        "edlin_context",
+        "over_fun_function/2"
+      ],
+      [
+        "edlin_context",
+        "over_keyword_or_fun/1"
+      ],
+      [
+        "edlin_context",
+        "over_list/1"
+      ],
+      [
+        "edlin_context",
+        "over_map_record_or_tuple/1"
+      ],
+      [
+        "edlin_context",
+        "over_module/2"
+      ],
+      [
+        "edlin_context",
+        "over_number/1"
+      ],
+      [
+        "edlin_context",
+        "over_parenthesis_or_call/1"
+      ],
+      [
+        "edlin_context",
+        "over_pid_port_or_ref/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "do_accept/7"
+      ],
+      [
+        "inet_tcp_dist",
+        "do_setup/7"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_listen/4"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_select/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "flush_controller/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_hs_data/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "get_port_range/0"
+      ],
+      [
+        "inet_tcp_dist",
+        "get_remote_id/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "setopts/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "splitnode/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "tick/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "avg/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "display_os_info/0"
+      ],
+      [
+        "megaco_codec_meas",
+        "do_measure/8"
+      ],
+      [
+        "megaco_codec_meas",
+        "do_measure_codec/7"
+      ],
+      [
+        "megaco_codec_meas",
+        "flex_scanner_handler/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "format_diff/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "measure_decode/6"
+      ],
+      [
+        "megaco_codec_meas",
+        "measure_encode/6"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_tab/2"
+      ],
+      [
+        "observer_procinfo",
+        "'-filter_monitor_info/0-fun-1-'/1"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_stack_page/2-fun-0-'/4"
+      ],
+      [
+        "observer_procinfo",
+        "init_process_page/2"
+      ],
+      [
+        "observer_procinfo",
+        "io_request/2"
+      ],
+      [
+        "observer_procinfo",
+        "io_server/1"
+      ],
+      [
+        "observer_procinfo",
+        "terminate/2"
+      ],
+      [
+        "public_key",
+        "'-verify_hostname_match_loop/5-fun-2-'/5"
+      ],
+      [
+        "public_key",
+        "ascii_to_lower/1"
+      ],
+      [
+        "public_key",
+        "decrypt_public/3"
+      ],
+      [
+        "public_key",
+        "encrypt_public/3"
+      ],
+      [
+        "public_key",
+        "ml_kem_priv_key_dec/3"
+      ],
+      [
+        "public_key",
+        "mldsa_priv_key_dec/3"
+      ],
+      [
+        "public_key",
+        "ocsp_extensions/1"
+      ],
+      [
+        "public_key",
+        "short_name_hash/1"
+      ],
+      [
+        "public_key",
+        "sign/4"
+      ],
+      [
+        "public_key",
+        "validate/2"
+      ],
+      [
+        "public_key",
+        "verify_hostname_match_wildcard/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 16,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cdv_wx",
+        "do_load_dump/2"
+      ],
+      [
+        "cdv_wx",
+        "erts_doc_dir/0"
+      ],
+      [
+        "dist_util",
+        "check_allowed/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "'-gen_listen/3-fun-0-'/4"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_setup/5"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_accept_connection/6"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_setup/6"
+      ],
+      [
+        "inet_tcp_dist",
+        "listen_loop/4"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_process_page/2-fun-0-'/3"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_state_page/3-fun-0-'/4"
+      ],
+      [
+        "observer_procinfo",
+        "init_panel/4"
+      ],
+      [
+        "public_key",
+        "'-verify_hostname_match_loop/5-fun-0-'/4"
+      ],
+      [
+        "public_key",
+        "decrypt_private/3"
+      ],
+      [
+        "public_key",
+        "encrypt_private/3"
+      ],
+      [
+        "public_key",
+        "pkix_crls_validate/3"
+      ],
+      [
+        "public_key",
+        "pkix_sign/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "gen_challenge/0"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_listen/3"
+      ],
+      [
+        "megaco_codec_meas",
+        "measure_warmup/6"
+      ],
+      [
+        "megaco_codec_meas",
+        "start_flex_scanner/0"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_log_page/3-fun-1-'/4"
+      ],
+      [
+        "observer_procinfo",
+        "fetch_state_info/1"
+      ],
+      [
+        "observer_procinfo",
+        "get_name/1"
+      ],
+      [
+        "observer_procinfo",
+        "io_get_data/1"
+      ],
+      [
+        "observer_procinfo",
+        "process_info_fields/2"
+      ],
+      [
+        "public_key",
+        "combine/2"
+      ],
+      [
+        "public_key",
+        "sort_dp_crls/2"
+      ],
+      [
+        "public_key",
+        "verify_hostname_match_loop/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "cleanup_net_ticker_spawn_options/1"
+      ],
+      [
+        "dist_util",
+        "is_allowed/2"
+      ],
+      [
+        "dist_util",
+        "split_node/1"
+      ],
+      [
+        "edlin_context",
+        "extract_argument2/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "'-merge_options/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "do_expand_messages/3"
+      ],
+      [
+        "megaco_codec_meas",
+        "t1/4"
+      ],
+      [
+        "public_key",
+        "'-set_padding/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "public_key",
+        "combine/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cdv_wx",
+        "handle_event/2"
+      ],
+      [
+        "cdv_wx",
+        "handle_info/2"
+      ],
+      [
+        "demo",
+        "handle_event/2"
+      ],
+      [
+        "dist_util",
+        "send_tick/2"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_stack_page/2-fun-2-'/3"
+      ],
+      [
+        "observer_procinfo",
+        "handle_cast/2"
+      ],
+      [
+        "observer_procinfo",
+        "handle_event/2"
+      ],
+      [
+        "public_key",
+        "pkix_issuer_id/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "dflag2str/1"
+      ],
+      [
+        "edlin_context",
+        "matching_paren/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "expand_option/1"
+      ],
+      [
+        "public_key",
+        "ec_curve_type/1"
+      ],
+      [
+        "public_key",
+        "verify_hostname_extract_fqdn_default/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_context",
+        "to_atom/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_setup/4"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_tab_row/2"
+      ],
+      [
+        "public_key",
+        "match_wild/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_context",
+        "get_context/2"
+      ],
+      [
+        "edlin_context",
+        "odd_quotes/3"
+      ],
+      [
+        "edlin_context",
+        "over_keyword_expression/2"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening_quote/3"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening_return/2"
+      ],
+      [
+        "edlin_context",
+        "read_char/1"
+      ],
+      [
+        "edlin_context",
+        "read_opening_char/1"
+      ],
+      [
+        "edlin_context",
+        "read_operator1/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "split_node/3"
+      ],
+      [
+        "megaco_codec_meas",
+        "start/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "'-merge_options/1-fun-0-'/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "'-dec_times/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "'-enc_times/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "'-process_measure_results/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "'-process_measure_results/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "public_key",
+        "compute_key/3"
+      ],
+      [
+        "public_key",
+        "pkix_dist_point/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "accept_loop/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "get_ifs/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "merge_options/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "merge_options/4"
+      ],
+      [
+        "megaco_codec_meas",
+        "start/2"
+      ],
+      [
+        "public_key",
+        "ml_kem_priv_key_dec/2"
+      ],
+      [
+        "public_key",
+        "mldsa_priv_key_dec/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "check_mandatory/3"
+      ],
+      [
+        "dist_util",
+        "need_to_tick/4"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_tab_header/3"
+      ],
+      [
+        "public_key",
+        "handle_pkcs_frame_error/3"
+      ],
+      [
+        "public_key",
+        "pem_entry_encode/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "recv_challenge_new/2"
+      ],
+      [
+        "observer_procinfo",
+        "init/1"
+      ],
+      [
+        "public_key",
+        "exists_duplicate_cert/1"
+      ],
+      [
+        "public_key",
+        "normalise_attribute/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "check_dflags/2"
+      ],
+      [
+        "dist_util",
+        "make_this_flags/6"
+      ],
+      [
+        "dist_util",
+        "recv_complement/1"
+      ],
+      [
+        "dist_util",
+        "send_aux_tick/2"
+      ],
+      [
+        "public_key",
+        "compute_key/2"
+      ],
+      [
+        "public_key",
+        "ec_curve_spec/1"
+      ],
+      [
+        "public_key",
+        "ml_kem_priv_key_enc/1"
+      ],
+      [
+        "public_key",
+        "mldsa_priv_key_enc/1"
+      ],
+      [
+        "public_key",
+        "pem_entry_encode/3"
+      ],
+      [
+        "public_key",
+        "pkix_crl_verify/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 8,
+    "modules": 2,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "observer_procinfo",
+        "'-filter_monitor_info/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_procinfo",
+        "'-handle_event/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "public_key",
+        "'-ascii_to_lower/1-lbc$^0/2-0-'/2"
+      ],
+      [
+        "public_key",
+        "'-pkix_ocsp_validate/5-lc$^1/1-0-'/2"
+      ],
+      [
+        "public_key",
+        "'-pkix_verify_hostname/3-lc$^1/1-0-'/1"
+      ],
+      [
+        "public_key",
+        "'-pkix_verify_hostname/3-lc$^2/1-1-'/1"
+      ],
+      [
+        "public_key",
+        "'-pkix_verify_hostname/3-lc$^3/1-2-'/1"
+      ],
+      [
+        "public_key",
+        "'-verify_hostname_fqdns/2-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "config_to_string/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "expand_codecs/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "process_bench_results/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_tab1/2"
+      ],
+      [
+        "public_key",
+        "pkix_crls_validate/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "dec_times/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "enc_times/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "message_sizes/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "tot_times/2"
+      ],
+      [
+        "public_key",
+        "sort_crls/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "do_mark_pending/4"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_dict_page/3-fun-0-'/4"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_message_page/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "handshake_other_started/1"
+      ],
+      [
+        "dist_util",
+        "handshake_we_started/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "listen_options/0"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "is_pending/2"
+      ],
+      [
+        "dist_util",
+        "wait_pending/1"
+      ],
+      [
+        "public_key",
+        "encode_name_for_short_hash/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "recv_name_new/2"
+      ],
+      [
+        "dist_util",
+        "recv_name_old/2"
+      ],
+      [
+        "edlin_context",
+        "look_for_non_operator_separator/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "send_status/2"
+      ],
+      [
+        "dist_util",
+        "setup_timer/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "controller/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cdv_wx",
+        "handle_cast/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "check_ip/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "send_challenge_reply/3"
+      ],
+      [
+        "megaco_codec_meas",
+        "'-tot_times/2-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_context",
+        "extract_argument/1"
+      ],
+      [
+        "public_key",
+        "format_verify_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_context",
+        "over_to_opening_paren/2"
+      ],
+      [
+        "megaco_codec_meas",
+        "expand_codec/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "call_epmd_function/3"
+      ],
+      [
+        "observer_procinfo",
+        "fetch_state_info2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "measure/3"
+      ],
+      [
+        "public_key",
+        "do_pem_entry_decode/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "measure/8"
+      ],
+      [
+        "public_key",
+        "default_options/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 6,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "'-pkix_path_validation/3-fun-0-'/3"
+      ],
+      [
+        "public_key",
+        "'-pkix_path_validation/3-fun-1-'/3"
+      ],
+      [
+        "public_key",
+        "generate_key/1"
+      ],
+      [
+        "public_key",
+        "otp_cert/1"
+      ],
+      [
+        "public_key",
+        "pem_entry_decode/1"
+      ],
+      [
+        "public_key",
+        "to_lower_ascii/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "do_measure_codec_loop/7"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_decode_time/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_encode_time/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_message_size/1"
+      ],
+      [
+        "megaco_codec_meas",
+        "store_excel_total_time/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "pkix_crl_issuer/1"
+      ],
+      [
+        "public_key",
+        "pkix_is_issuer/2"
+      ],
+      [
+        "public_key",
+        "pkix_match_dist_point/2"
+      ],
+      [
+        "public_key",
+        "pkix_ocsp_validate/5"
+      ],
+      [
+        "public_key",
+        "pkix_verify_hostname/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_procinfo",
+        "init_dict_page/3"
+      ],
+      [
+        "observer_procinfo",
+        "init_log_page/3"
+      ],
+      [
+        "observer_procinfo",
+        "init_message_page/3"
+      ],
+      [
+        "observer_procinfo",
+        "init_state_page/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "der_priv_key_decode/1"
+      ],
+      [
+        "public_key",
+        "do_pkix_crls_validate/5"
+      ],
+      [
+        "public_key",
+        "format_sign_key/1"
+      ],
+      [
+        "public_key",
+        "verify_hostname_match_default0/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "adjust_flags/2"
+      ],
+      [
+        "dist_util",
+        "name_type/1"
+      ],
+      [
+        "dist_util",
+        "publish_type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "'-path_validation/2-fun-1-'/2"
+      ],
+      [
+        "public_key",
+        "group_dp_crls/2"
+      ],
+      [
+        "public_key",
+        "pkix_test_data/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "pkix_decode_cert/2"
+      ],
+      [
+        "public_key",
+        "pkix_encode/3"
+      ],
+      [
+        "public_key",
+        "verify/5"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "pkix_hash_type/1"
+      ],
+      [
+        "public_key",
+        "pkix_sign_types/1"
+      ],
+      [
+        "public_key",
+        "pkix_verify/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_context",
+        "over_to_opening1/2"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening_paren/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "detect_version/4"
+      ],
+      [
+        "megaco_codec_meas",
+        "process_results/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_procinfo",
+        "'-init_stack_page/2-fun-1-'/3"
+      ],
+      [
+        "observer_procinfo",
+        "init_stack_page/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_procinfo",
+        "'-init_stack_page/2-inlined-0-'/2"
+      ],
+      [
+        "observer_procinfo",
+        "'-init_stack_page/2-inlined-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_procinfo",
+        "'-stringify_bins/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_procinfo",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "der_decode/2"
+      ],
+      [
+        "public_key",
+        "der_encode/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cdv_wx",
+        "get_active_pid/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cdv_wx",
+        "pid2panel/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "expand_mandatory_25_flag/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "publish_flag/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dist_util",
+        "send_challenge_ack/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dist_util",
+        "start_timer/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_context",
+        "over_to_opening_quote/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "gen_accept/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "is_node_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "nodelay/0"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "display_system_info/0"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "display_time/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "flex_scanner_handler/2"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "meas_init/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "measure_codec/7"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco_codec_meas",
+        "process_bench_result_name/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_procinfo",
+        "format_label/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_procinfo",
+        "global_pid_node_pref/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "'-combine/2-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "'-verify_hostname_match_loop/5-fun-1-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "'-verify_hostname_match_loop/5-fun-3-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "ec_normalize_params/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "format_rsa_private_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "handle_trace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "l16_to_tup/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "match_wild_sfx/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "oid2ssh_curvename/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "path_validation/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "pem_entry_decode/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "pkix_path_validation/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "public_key",
+        "rsa_opts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "public_key",
+        "verify_hostname_fqdns/2"
+      ]
+    ]
+  }
+]

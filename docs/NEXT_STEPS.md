@@ -1,6 +1,6 @@
 # Next steps
 
-Normalize variable and literal operands for commutative SSA operations. [Validation](validation/part-2542-forwarded-literals/README.md).
+Audit list generator helper extraction and the lifetime of short-lived call results. [Validation](validation/part-2543-commutative-bifs/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

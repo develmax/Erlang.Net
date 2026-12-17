@@ -145,6 +145,57 @@ internal sealed partial class BeamModuleCompiler
                 && atomNames[import.Function - 1] == function;
         }
 
+        // beam_ssa:normalize/1 puts the variable before the literal.
+        // Move only encoded sources after evaluation, including any type
+        // index attached to the register. Failure, live count and destination
+        // retain their positions for both collecting and non-collecting BIFs.
+        byte[]? NormalizeCommutativeSources()
+        {
+            byte[]? normalized = null;
+            foreach (var instruction in body)
+            {
+                if (instruction.Definition.Opcode is not (BifTwo or GcBifTwo)
+                    || instruction.Operands is not [.., var target, var left, var right, _]
+                    || !IsNonRegisterValue(left)
+                    || right.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
+                {
+                    continue;
+                }
+
+                var import = importsByIndex[(int)target.Value];
+                if (import.Arity != 2 || atomNames[import.Module - 1] != ErlangModuleNames.Module
+                    || atomNames[import.Function - 1] is not
+                        (ErlangOperators.And or ErlangOperators.Or or ErlangOperators.Xor
+                        or ErlangOperators.BitwiseAnd or ErlangOperators.BitwiseOr or ErlangOperators.BitwiseXor
+                        or ErlangOperators.Plus or ErlangOperators.Multiply
+                        or ErlangOperators.ExactEqual or ErlangOperators.ExactNotEqual
+                        or ErlangOperators.NumericEqual or ErlangOperators.NumericNotEqual))
+                {
+                    continue;
+                }
+
+                int operands = instruction.Offset + 1;
+                var cursor = new BeamCursor(code[operands..]);
+                _ = BeamCompactReader.Read(cursor);
+                if (instruction.Definition.Opcode == GcBifTwo)
+                {
+                    _ = BeamCompactReader.Read(cursor);
+                }
+
+                _ = BeamCompactReader.Read(cursor);
+                int first = operands + cursor.Position;
+                SkipComparisonSource(cursor, left);
+                int second = operands + cursor.Position;
+                SkipComparisonSource(cursor, right);
+                int end = operands + cursor.Position;
+                normalized ??= code.ToArray();
+                code.Span[second..end].CopyTo(normalized.AsSpan(first));
+                code.Span[first..second].CopyTo(normalized.AsSpan(first + (end - second)));
+            }
+
+            return normalized;
+        }
+
         bool IsPublicEntry(BeamInstruction instruction) => exportedFunctions.Contains((
             atomNames[(int)instruction.Operands[1].Value - 1],
             (int)instruction.Operands[2].Value
@@ -246,6 +297,7 @@ internal sealed partial class BeamModuleCompiler
                 ) : null)
                 ?? InvertBranchTests(code, body, labelOperands)
                 ?? NormalizeIntegerComparisons(code, body)
+                ?? (shareReturns || ModuleOptimizationDisabled || !SsaTypeInferenceEnabled ? null : NormalizeCommutativeSources())
                 ?? NormalizeNilEqualityTests(code, body)
                 ?? NormalizeNonnumericComparisonTests(code, body)
                 ?? AnnotateBinaryExtractRanges(code, body, atomNames)
