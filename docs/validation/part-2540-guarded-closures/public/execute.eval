@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=ct_property_test,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+[sequential,sequential]=M:sequential_parallel([a,b]),
+Out=M:sequential_parallel({[a],[[b,c],[d]]}),io:format("~w~n",[Out]),
+try M:sequential_parallel(bad) of X->error(X) catch error:function_clause->ok end,
+halt().

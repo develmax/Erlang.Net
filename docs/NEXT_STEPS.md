@@ -1,6 +1,6 @@
 # Next steps
 
-Extend the private fun proof to aliases and tuple branches, retaining indirect calls for ambiguous or captured functions. [Validation](validation/part-2539-known-closures/README.md).
+Check recursive callback forwarding and the lifetime of projected fields across multiple calls. [Validation](validation/part-2540-guarded-closures/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -2467,6 +2467,271 @@ internal sealed partial class BeamModuleCompiler
         }
 
 
+        // Join the target identity at every incoming call, including
+        // single-assignment aliases. A same-shaped but different lambda
+        // does not constitute a single target.
+        private LiftedClosure? KnownUnaryClosure(FunctionDefinition function, int argument)
+        {
+            LiftedClosure? found = null;
+            if (!HasOnlyLocalCalls(function, function.Arity, Accept))
+            {
+                return null;
+            }
+
+            return found;
+
+            bool Accept(FunctionDefinition caller, Expr.Call call) =>
+                caller.Clauses.Any(row => HasUnshadowedInvocation(row, call))
+                && HasKnownArgumentBinding(
+                    caller,
+                    call,
+                    argument,
+                    Check
+                );
+
+            bool Check(Expr expression)
+            {
+                if (expression is not Expr.Fun { SelfName: null } source
+                    || owner.closures.Where(c => ReferenceEquals(c.SourceLambda, source)).ToArray() is not
+                        [{ Arity: 1, CaptureCount: 0 } target]
+                    || entries.ContainsKey((target.Name, target.Arity))
+                    || found is not null && !ReferenceEquals(found, target))
+                {
+                    return false;
+                }
+
+                found = target;
+
+                return true;
+            }
+        }
+
+        private bool TryEmitSplitClosureCalls(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: not null, Patterns: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable unused, Erlang.Pattern.Variable input],
+                    Body: Expr.Apply { Function: Expr.Variable apply, Arguments: [Expr.Variable passed] }
+                } head,
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable left, Erlang.Pattern.Variable right,
+                  Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable x, Erlang.Pattern.Variable y] }],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.List
+                        {
+                            Items: [
+                      Expr.Apply { Function: Expr.Variable a, Arguments: [Expr.Variable one] } item],
+                            Tail: Expr.Apply { Function: Expr.Variable b, Arguments: [Expr.Variable two] } rest
+                        }]
+                    } tail
+                }]
+                || !HasUnconditionalParameters(head) || !DistinctBindings(
+                    left,
+                    right,
+                    x,
+                    y
+                )
+                || first.Name != apply.Name || input.Name != passed.Name || left.Name != a.Name || right.Name != b.Name
+                || x.Name != one.Name || y.Name != two.Name
+                || ReadEntryTypeGuard(head, head.Guard) is not { Opcode: IsList, Register: 2 }
+                || !TryResolveOrdinaryCallTarget(tail, out var module)
+                || KnownUnaryClosure(function, 0) is not { } primary || KnownUnaryClosure(function, 1) is not { } secondary)
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int pair = Label();
+            int entry = owner.DeferListClosureTarget(primary.Name);
+            owner.Op(IsList, LabelTag, pair);
+            owner.Operand(XRegisterTag, 2);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitTailLocal(entry, 1, null);
+            Mark(pair);
+            owner.EmitTupleCheck(2, 2, failure);
+            EmitFrameAllocation(3, 1);
+            owner.EmitTuplePart(2, 0, 0);
+            owner.EmitTuplePart(
+                2,
+                1,
+                0,
+                XRegisterTag,
+                YRegisterTag
+            );
+            var line = location;
+            owner.EmitArithmeticLine(item.SourceLine, ref line);
+            owner.EmitFieldCall(1, entry);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitArithmeticLine(rest.SourceLine, ref line);
+            owner.EmitFieldCall(1, owner.DeferListClosureTarget(secondary.Name));
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            EmitBranchTail(tail with { Module = module }, 1, line);
+
+            return true;
+        }
+
+        private bool TryEmitTaggedClosureAlternatives(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || function.Clauses is not [
+                {
+                    Patterns: [AliasPattern alias, Erlang.Pattern.Variable first, Erlang.Pattern.Variable unused],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.GreaterOrEqual,
+                        Left: Expr.Variable key, Right: Expr.Literal { Value: Integer threshold }
+                    },
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom yes },
+                    Expr.Apply { Function: Expr.Variable f, Arguments: [Expr.Variable x] } primary]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable other, _, Erlang.Pattern.Variable second],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom no },
+                    Expr.Apply { Function: Expr.Variable g, Arguments: [Expr.Variable y] } fallback]
+                    }
+                } otherwise]
+                || !HasUnconditionalParameters(otherwise)
+                || !TryReadPatternAlias(alias, out var input, out var shape) || shape is not Erlang.Pattern.Tuple tuple
+                || tuple.Items is not [Erlang.Pattern.Variable selector, ..]
+                || tuple.Items.Skip(1).Any(item => !IsWildcard(item))
+                || !DistinctBindings(selector, input, first) || unused.Name == input.Name
+                || unused.Name == first.Name || unused.Name == selector.Name || selector.Name != key.Name
+                || first.Name != f.Name || second.Name != g.Name || x.Name != input.Name || y.Name != other.Name
+                || KnownUnaryClosure(function, 1) is not { } left || KnownUnaryClosure(function, 2) is not { } right)
+            {
+                return false;
+            }
+
+            int alternate = Label();
+            owner.EmitTupleCheck(0, tuple.Items.Count, alternate);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, alternate);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(threshold);
+            ReturnTag(primary, left, yes);
+            Mark(alternate);
+            ReturnTag(fallback, right, no);
+
+            return true;
+
+            void ReturnTag(Expr.Apply invoke, LiftedClosure target, Atom tag)
+            {
+                EmitFrameAllocation(1, 0);
+                var at = location;
+                owner.EmitArithmeticLine(invoke.SourceLine, ref at);
+                owner.EmitFieldCall(1, owner.DeferListClosureTarget(target.Name));
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(tag);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitFrameReturn();
+            }
+        }
+
+        private bool TryEmitKnownValidation(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable initial, Erlang.Pattern.Variable predicate, Erlang.Pattern.Variable input],
+                    Guard: Expr.Binary { Operator: ErlangOperators.AndAlso } both,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                      Expr.Match { Pattern: Erlang.Pattern.Variable saved, Value: Expr.Call { Module: null, DynamicRemote: false } lookup },
+                      Expr.Case
+                        {
+                            Value: Expr.Apply { Function: Expr.Variable apply, Arguments: [Expr.Variable value] } check,
+                            Clauses: [
+                            { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom good }], Body: Expr.Variable returned },
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom bad }],
+                                Body: Expr.Call
+                                {
+                                    Function: AutoImportNames.Exit, Arguments: [
+                                  Expr.Tuple { Items: [Expr.Literal { Value: Atom error }, Expr.Variable name, Expr.Variable argument] }]
+                                } exit
+                            }]
+                        }]
+                    }
+                } clause]
+                || !DistinctBindings(
+                    key,
+                    initial,
+                    predicate,
+                    input,
+                    saved
+                )
+                || !MatchesVariables(
+                    lookup.Arguments,
+                    key,
+                    input,
+                    initial
+                ) || !entries.ContainsKey((lookup.Function, 3))
+                || check.Arguments.Count != 1 || apply.Name != predicate.Name || saved.Name != value.Name
+                || saved.Name != returned.Name || argument.Name != saved.Name || name.Name != key.Name
+                || good.Equals(bad) || !owner.ResolvesErlangBif(exit)
+                || ReadEntryTypeGuard(clause, both.Left) is not { Opcode: IsList, Register: 3 }
+                || ReadEntryTypeGuard(clause, both.Right) is not { Opcode: IsFunction, Register: 2 }
+                || KnownUnaryClosure(function, 2) is not { SourceLambda: { } lambda } validator
+                || !lambda.Clauses.All(row => row.Body is Expr.Literal { Value: Atom tag } && (tag.Equals(good) || tag.Equals(bad)))
+                || ReadClosedSingletonArgument(function, 0) is not Atom constant)
+            {
+                return false;
+            }
+
+            Term? fallback = null;
+            if (!HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (_, call) =>
+                {
+                    if (call.Arguments[1] is not Expr.Literal { Value: Integer number }
+                        || fallback is not null && !fallback.Equals(number))
+                    {
+                        return false;
+                    }
+
+                    fallback = number;
+
+                    return true;
+                }
+            ) || fallback is null)
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int rejected = Label();
+            owner.Op(IsList, LabelTag, failure);
+            owner.Operand(XRegisterTag, 3);
+            EmitFrameAllocation(4, 1);
+            EmitFrameInitialization(0, 1);
+            owner.EmitOrderedTailMoves([(1, 3)], [(2, fallback)]);
+            var previous = EmitBranchCall(lookup, location);
+            SaveOutgoingX(0, 0);
+            owner.EmitArithmeticLine(check.SourceLine, ref previous);
+            owner.EmitFieldCall(1, owner.DeferListClosureTarget(validator.Name));
+            EmitExactInput(0, good, rejected);
+            owner.MoveToX0(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            Mark(rejected);
+            EmitOwnedRecordHeap(4, 0);
+            owner.EmitTupleHeader(XRegisterTag, 3);
+            owner.LiteralOperand(error);
+            owner.LiteralOperand(constant);
+            owner.Operand(YRegisterTag, 0);
+            EmitBranchTail(exit with { Module = ErlangModuleNames.Module }, 1, previous);
+
+            return true;
+        }
+
         // beam_ssa_type:opt_fun_call/7 can replace a fun passed between
         // functions by its local target when its environment is empty.
         // Keep the original make_fun and the caller's argument evaluation.
@@ -2502,9 +2767,19 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var targets = new Dictionary<string, LiftedClosure>(StringComparer.Ordinal);
-            if (inputs.Count == 0 || !HasOnlyLocalCalls(function, function.Arity, Accept))
+            if (inputs.Count == 0)
             {
                 return false;
+            }
+
+            foreach (var (name, argument) in inputs)
+            {
+                if (KnownUnaryClosure(function, argument) is not { } known)
+                {
+                    return false;
+                }
+
+                targets.Add(name, known);
             }
 
             var body = sequence with { Items = sequence.Items.Select(Replace).ToArray() };
@@ -2538,30 +2813,6 @@ internal sealed partial class BeamModuleCompiler
 
             return true;
 
-            bool Accept(FunctionDefinition caller, Expr.Call call)
-            {
-                if (!caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)))
-                {
-                    return false;
-                }
-
-                foreach (var (name, index) in inputs)
-                {
-                    if (call.Arguments[index] is not Expr.Fun { SelfName: null } source
-                        || owner.closures.Where(c => ReferenceEquals(c.SourceLambda, source)).ToArray() is not
-                            [{ Arity: 1, CaptureCount: 0 } target]
-                        || entries.ContainsKey((target.Name, target.Arity))
-                        || targets.TryGetValue(name, out var previous) && !ReferenceEquals(target, previous))
-                    {
-                        return false;
-                    }
-
-                    targets[name] = target;
-                }
-
-                return true;
-            }
-
             Expr Replace(Expr expression) => expression switch
             {
                 Expr.Match { Pattern: Erlang.Pattern.Variable } match => match with { Value = Replace(match.Value) },
@@ -2575,6 +2826,13 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitClosurePipelines(FunctionDefinition function)
         {
+            if (recursiveClosure is null && CanUseEntryTypeFacts() && owner.receiveScratchRegisters is null
+                && !function.IsInlineFailure && !owner.IsDeclaredNative((function.Name, function.Arity))
+                && (TryEmitSplitClosureCalls(function) || TryEmitTaggedClosureAlternatives(function) || TryEmitKnownValidation(function)))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause))
@@ -3660,12 +3918,12 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var pattern], Body: Expr.Call
                     {
-                        Guard: null, Patterns: [var pattern], Body: Expr.Call
-                        {
-                            Arguments: [var first, Expr.FunctionReference reference, ..]
-                        } call
-                    }]
+                        Arguments: [var first, Expr.FunctionReference reference, ..]
+                    } call
+                }]
                 || call.Arguments.Count >= FirstReservedXRegister
                 || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
                 || !TryResolveOrdinaryCallTarget(call, out string? module) || module == ErlangModuleNames.Module)

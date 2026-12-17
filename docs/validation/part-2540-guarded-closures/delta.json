@@ -1,0 +1,86 @@
+{
+  "ct_property_test": {
+    "total": 74,
+    "equal": 28,
+    "old": 27,
+    "gained": [
+      "traverse_commands/3"
+    ],
+    "lost": [],
+    "changed": [
+      "traverse_commands/3"
+    ],
+    "extra": 1
+  },
+  "dbg_iserver": {
+    "total": 39,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "dbg_wx_win": {
+    "total": 22,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "demo": {
+    "total": 32,
+    "equal": 29,
+    "old": 29,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "ex_webview": {
+    "total": 29,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "megaco_config": {
+    "total": 132,
+    "equal": 67,
+    "old": 67,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "pubkey_cert": {
+    "total": 161,
+    "equal": 44,
+    "old": 43,
+    "gained": [
+      "validity_format/3"
+    ],
+    "lost": [],
+    "changed": [
+      "validity_format/3"
+    ],
+    "extra": 0
+  },
+  "snmpa_supervisor": {
+    "total": 46,
+    "equal": 25,
+    "old": 24,
+    "gained": [
+      "get_option/4"
+    ],
+    "lost": [],
+    "changed": [
+      "get_option/4"
+    ],
+    "extra": 0
+  }
+}

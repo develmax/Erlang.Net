@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=guarded_fun,{module,M}=code:load_abs(filename:rootname(File)),
+[2,1]=M:split([1,2]),[2,1,3,4]=M:split({[1,2],[[4],[3]]}),
+try M:split(4) of V->error(V) catch error:function_clause->ok end,
+{high,13}=M:tag({12,a}),{low,{other,{11,b}}}=M:tag({11,b}),{low,{other,atom}}=M:tag(atom),
+42=M:validate([]),13=M:validate([{size,13}]),
+try M:validate([{size,no}]) of R->error(R) catch exit:{wrong,size,no}->ok end,
+try M:validate(3) of Z->error(Z) catch error:function_clause->ok end,
+[1]=M:public(fun(X)->X end,bad,[1]),
+try M:public(bad,bad,[]) of W->error(W) catch error:{badfun,bad}->ok end,
+[{{1,4},1},{{5,8},3}]=M:bins([3,{6,3}],[{{1,4},0},{{5,8},0}]),
+io:format("ok~n"),halt().

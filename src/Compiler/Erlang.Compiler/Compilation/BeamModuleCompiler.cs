@@ -676,6 +676,12 @@ internal sealed partial class BeamModuleCompiler(
                 line,
                 publicFunctions.Contains((function.Name, function.Arity))
             );
+
+            // Earlier bodies can use fewer labels once their lifted fun
+            // targets are known. Recursive tails and later direct calls
+            // must use the actual entry, never a branch in the same body.
+            localEntries[(function.Name, function.Arity)] = nextLabel - 1;
+
             if (function.IsInlineFailure)
             {
                 Op(Jump, LabelTag, nextLabel - 2);
