@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Tests=case M of
+ dist_util -> [{split_node,[Arg]} || Arg<-['bob@host','h','@host','bob@','a@b@c',[]]];
+ inet_tcp_dist -> [{is_node_name,[Arg]}|| Arg<-['bob@host','a','@host','a@','b@c@d',42]];
+ edlin_context -> [{get_context,[lists:reverse(S)]}||S<-["Apple","_Ab","abc","Hello ","Z_",[197,98]]]
+end,
+lists:foreach(fun({F,A})->try apply(M,F,A) of X->io:format("~w~n",[{A,X}]) catch C:E->io:format("~w~n",[{A,C,E}]) end end,Tests),
+halt().

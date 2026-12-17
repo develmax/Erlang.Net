@@ -579,12 +579,18 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            if (count >= 2 && count < arity && start >= 2
+            // setup_args omits the identity assignment to X0 when the
+            // previous call supplies the first argument. Only literal
+            // sources can enter this path, so no chain can read a clobbered X.
+            bool forwardedResult = extraArguments == 0 && count == arity - 1 && start > 0
+                && body[start - 1].Definition.Opcode is (LocalCall or ExternalCall);
+            bool forwardedParameters = start >= 2
                 && body[call].Definition.Opcode is (TailLocalCall or TailExternalCall)
                 && body[start - 1].Definition.Opcode == Label
                 && body[start - 2] is { Definition.Opcode: FunctionInfo, Operands: [_, _, var incoming] }
-                && incoming.Value == arity - count
-                && TryReadLiteralTailMoveOrder(
+                && incoming.Value == arity - count;
+            if (count >= 2 && count < arity && (forwardedResult || forwardedParameters)
+                && TryReadForwardedLiteralOrder(
                     body,
                     start,
                     end,
@@ -621,9 +627,7 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            bool retainedResult = extraArguments == 0 && count == arity - 1 && start > 0
-                && body[start - 1].Definition.Opcode is (LocalCall or ExternalCall)
-                && !CallFollowsFrameTrim(body, start - 1);
+            bool retainedResult = forwardedResult && !CallFollowsFrameTrim(body, start - 1);
             BeamOperand? constructed = null;
             if (count != arity && !retainedResult)
             {
@@ -990,7 +994,7 @@ internal sealed partial class BeamModuleCompiler
         return chains.SelectMany(chain => chain).Select(copy => copy.Value).ToArray();
     }
 
-    private static bool TryReadLiteralTailMoveOrder(
+    private static bool TryReadForwardedLiteralOrder(
         IReadOnlyList<BeamInstruction> body,
         int start,
         int end,

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=forward_args,{module,M}=code:load_abs(filename:rootname(File)),
+[4,3,2]=M:slice([1,2,3,4,5]),
+true=M:match("Apple"),false=M:match("orange"),
+[2,1]=M:other([1,2,3],2),"cb"=M:copy("ac"),
+try M:slice(invalid) of T->error(T) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

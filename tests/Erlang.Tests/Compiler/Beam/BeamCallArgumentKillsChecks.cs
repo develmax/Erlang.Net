@@ -24173,6 +24173,43 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongForwardArgs = "Order independent literals around a forwarded call result without overwriting X0.";
+
+    private static void VerifyForwardArgs()
+    {
+        const string source = """
+            -module(forward_args).
+            -export([slice/1,match/1,other/2,copy/1]).
+            slice(X) -> lists:sublist(lists:reverse(X),2,3).
+            match(X) -> nomatch =/= re:run(unicode:characters_to_nfc_list(X),"^[A-Z]",[unicode,ucp]).
+            other(X,N) -> lists:sublist(lists:reverse(X),N,2).
+            copy(X) -> re:replace(lists:reverse(X),"a","b",[{return,list}]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "forward_args.erl"));
+
+        static int[] Destinations(object[] instructions) =>
+            instructions.Where(op => Opcode(op) == Move)
+                .Select(op => (int)Value(Items(op, "Operands").Last())).ToArray();
+
+        if (!Destinations(Body("slice")).SequenceEqual(new[] { 2, 1 })
+            || !Destinations(Body("match")).Take(2).SequenceEqual(new[] { 2, 1 })
+            || !Destinations(Body("copy")).SequenceEqual(new[] { 2, 3, 1 })
+            || !Destinations(Body("other")).SequenceEqual(new[] { 0, 2, 1 }))
+        {
+            throw new InvalidOperationException(WrongForwardArgs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongForwardArgs);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32118,6 +32155,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyForwardArgs();
         VerifyDelayedFields();
         VerifyGuardedFun();
         VerifyKnownFun();

@@ -1,0 +1,17 @@
+~ local_pid_str/1
+{label,1}
+{line,[{location,[111,98,115,101,114,118,101,114,95,112,114,111,99,105,110,102,111,46,101,114,108],484}]}
+{func_info,{atom,observer_procinfo},{atom,local_pid_str},1}
+{label,2}
+{allocate,0,1}
+{line,[{location,[111,98,115,101,114,118,101,114,95,112,114,111,99,105,110,102,111,46,101,114,108],491}]}
+{call_ext,1,{extfunc,erlang,pid_to_list,1}}
+{move,{literal,[60,40,91,48,45,57,93,123,49,44,125,41]},{x,1}}
+{move,nil,{x,2}}
+{move,{literal,[{return,list}]},{x,3}}
+{call_ext,4,{extfunc,re,replace,4}}
+{test_heap,4,1}
+{put_list,{integer,48},{x,0},{x,0}}
+{put_list,{integer,60},{x,0},{x,0}}
+{deallocate,0}
+return

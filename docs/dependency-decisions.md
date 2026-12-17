@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2541 reuses the C# frame and list emitters following Apache-2.0 OTP beam_ssa_opt:filter_gc_deflocs/5, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2541-deferred-apply/README.md).
+Part 2542 reuses the C# independent move scheduler following Apache-2.0 OTP beam_ssa_codegen:order_moves/1, collect_chain/3 and beam_block:sort_moves/1. No new dependency. [Validation](validation/part-2542-forwarded-literals/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

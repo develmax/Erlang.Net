@@ -1,0 +1,42 @@
+{
+  "lib\\kernel-11.0.4\\ebin\\dist_util.beam": {
+    "status": "Different",
+    "expected": "520ce67a1bcc6afd056d5a65488594f1ffb7a66072f0e2801f39b6a23b713005",
+    "actual": "c0e86aa1329301c8a2568df3c6be0f6812c41efaed8799f5f8e304e16f89cc8c"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet_tcp_dist.beam": {
+    "status": "Different",
+    "expected": "a5ae2b16dd061e81b74e316a7d37cfbdd860988baf47d2bb9c9bc7428a20721a",
+    "actual": "03daef39ef3921fa391b71261e63480258dee1d865d770b717accb7f7e7d97a3"
+  },
+  "lib\\megaco-4.9.2\\doc\\examples\\meas\\megaco_codec_meas.beam": {
+    "status": "Different",
+    "expected": "615dc28a0741ad20279ce0a978bfecd7d5d74682dfedff51c0c987eb245462b4",
+    "actual": "bfb62c1f0fa40b876804e9c5c1034c618270fc7eb48d6b3d1010e2e5f12c83c0"
+  },
+  "lib\\observer-2.19\\ebin\\cdv_wx.beam": {
+    "status": "Different",
+    "expected": "5ed8f98aa4603ab54486a55df9a278319ed0ff294ac872bda031c3c8d64ff611",
+    "actual": "2315fe08644ce82cab32c887ba2c4288f67cc8409b29cf19d9e344028b6e8f26"
+  },
+  "lib\\observer-2.19\\ebin\\observer_procinfo.beam": {
+    "status": "Different",
+    "expected": "5c452b00450135b472c9a4e3877a979c8f4772f671392b8064d16924128a271d",
+    "actual": "46ee95047bd63cdffeedf1ef8f6a1619371e465fc8433a2863894ee848dd631d"
+  },
+  "lib\\public_key-1.21.7\\ebin\\public_key.beam": {
+    "status": "Different",
+    "expected": "13050fe3d7832004cb6385cce88281d08adaee0a444f24cf9547622d0c66dd21",
+    "actual": "a236629dbbe3595990deb014011f918b6e62f61278ad83cd2be1db2226b24e3a"
+  },
+  "lib\\stdlib-8.1\\ebin\\edlin_context.beam": {
+    "status": "Different",
+    "expected": "12d32980ed06b4f1fed139cc45e98fc94e1c37b518dca95e10ac6e372e8878f0",
+    "actual": "47796b7bc08a8cbc662b0cd4ec7ee8f2fe99a1c6c650a7b068c8cea7f6c6b37b"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\demo.beam": {
+    "status": "Different",
+    "expected": "72865efc5fc1688a98b9945c89cef0d2532430fc5362a35107217a17fb06fffc",
+    "actual": "29db9d59e9fe704fde94256e5b5a295518c651af3513420d1d44059663f02b7d"
+  }
+}

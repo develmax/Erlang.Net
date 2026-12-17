@@ -1,6 +1,6 @@
 # Next steps
 
-Check stack slot allocation and argument ordering within long call sequences. [Validation](validation/part-2541-deferred-apply/README.md).
+Normalize variable and literal operands for commutative SSA operations. [Validation](validation/part-2542-forwarded-literals/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

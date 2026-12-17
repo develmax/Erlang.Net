@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2541. Windows ERTS loaded the eight candidates in three versions and read their module identities. The fixture checks the property list, function_clause on a bad pair even with an invalid suffix and badarg on an invalid suffix alone. The exported entry retains the outer tuple test. [Validation](validation/part-2541-deferred-apply/README.md).
+Part 2542. Windows ERTS loaded all eight modules for the original, parent and candidate. All 18 public calls across dist_util, inet_tcp_dist and edlin_context agreed in all three runs. The fixture checked Unicode matching, list slicing, replacement and an invalid input. A separate BIF operand order difference remains in its match function. [Validation](validation/part-2542-forwarded-literals/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

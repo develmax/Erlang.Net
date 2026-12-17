@@ -1,0 +1,15 @@
+~ is_binding/1
+{label,1}
+{line,[{location,[101,100,108,105,110,95,99,111,110,116,101,120,116,46,101,114,108],681}]}
+{func_info,{atom,edlin_context},{atom,is_binding},1}
+{label,2}
+{allocate,0,1}
+{line,[{location,[101,100,108,105,110,95,99,111,110,116,101,120,116,46,101,114,108],682}]}
+{call_ext,1,{extfunc,unicode,characters_to_nfc_list,1}}
+{move,{literal,[unicode,ucp]},{x,2}}
+{move,{literal,[94,91,95,91,58,117,112,112,101,114,58,93,93,91,91,58,97,108,112,104,97,58,93,93,42,36]},{x,1}}
+{line,[{location,[101,100,108,105,110,95,99,111,110,116,101,120,116,46,101,114,108],683}]}
+{call_ext,3,{extfunc,re,run,3}}
+{bif,'=/=',{f,0},[{x,0},{atom,nomatch}],{x,0}}
+{deallocate,0}
+return

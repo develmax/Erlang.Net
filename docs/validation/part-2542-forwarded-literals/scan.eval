@@ -1,0 +1,27 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"all.txt")),
+Scan=fun Loop([I|Rest],A)->
+ case Opcode(I) of
+   C when C=:=call; C=:=call_ext ->
+    {Moves,T}=lists:splitwith(fun({move,{x,_},_})->false;({move,_,{x,D}}) when D>0 -> true;(_)->false end,Rest),
+    L=length(Moves), Dests=[D||{move,_,{x,D}}<-Moves],
+    P=lists:dropwhile(fun(J)->Opcode(J)=:=line end,T),
+    case P of
+     [Next|_] when L>=2,is_tuple(Next),tuple_size(Next)>=2,element(2,Next)=:=L+1 ->
+      case lists:member(Opcode(Next),[call,call_ext,call_last,call_ext_last,call_only,call_ext_only]) andalso lists:sort(Dests)=:=lists:seq(1,L) of
+       true->Loop(Rest,[{I,Next,[{D,case S of {y,Q}->Q;_->l end}||{move,S,{x,D}}<-Moves]}|A]);
+       false->Loop(Rest,A)
+      end;
+     _->Loop(Rest,A)
+    end;
+   _->Loop(Rest,A)
+ end;
+ Loop([],A)->A end,
+lists:foreach(fun(Rel)->
+ {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+ lists:foreach(fun({{F,Ar},{_,Ins}})->
+   lists:foreach(fun({_,_,Ds})->
+    io:format("~s\t~w/~w\t~w~n",[Rel,F,Ar,Ds])
+   end,Scan(Ins,[]))
+ end,maps:to_list(Fn))
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

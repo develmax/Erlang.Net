@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2541. demo:load_example/2 now agrees. No whole image gains or losses. [Validation](validation/part-2541-deferred-apply/README.md).
+Part 2542. observer_procinfo:local_pid_str/1 and public_key:normalise_string/1 now agree. No whole file gains or losses. [Validation](validation/part-2542-forwarded-literals/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 
