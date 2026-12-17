@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2552. Eight modules loaded and returned their identities on three builds under Windows ERTS. The fixture exercises member and keymember, a captured predicate, a private predicate, short-circuit membership on an improper list, and badarg from invalid input, an arbitrary atom or a returned keyfind tuple. [Validation](validation/part-2552-boolean-calls/README.md).
+Part 2553. The eight modules loaded and returned their identities in three builds under Windows ERTS. The fixture exercised tuple patterns, captured terms, tuple construction, function_clause and a non-boolean lookup that must raise badarg. [Validation](validation/part-2553-nested-predicates/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

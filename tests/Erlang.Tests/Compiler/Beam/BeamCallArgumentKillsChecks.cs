@@ -24589,6 +24589,38 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedPredicateOperand = "Preserve predicate proofs after tuple patterns and constructed arguments.";
+
+    private static void VerifyProjectedPredicateOperand()
+    {
+        const string source = """
+            -module(nested_predicate).
+            -export([exclude/2,keys/2,contains/3,opaque/2]).
+            exclude(Items,Keys) -> lists:filter(fun({X,_}) -> not lists:member(X,Keys) end,Items).
+            keys(Items,Keys) -> lists:filter(fun({X,_}) -> not lists:keymember(X,1,Keys) end,Items).
+            contains(A,B,Keys) -> not lists:member({A,B},Keys).
+            opaque(A,Keys) -> not lists:keyfind(element(1,A),1,Keys).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_predicate.erl"));
+        if (!Body("-exclude/2-fun-0-").Any(op => Opcode(op) == BifTwo)
+            || !Body("-keys/2-fun-0-").Any(op => Opcode(op) == BifTwo)
+            || !Body("contains").Any(op => Opcode(op) == BifTwo)
+            || !Body("opaque").Any(op => Opcode(op) == BifOne))
+        {
+            throw new InvalidOperationException(WrongProjectedPredicateOperand);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedPredicateOperand);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32541,6 +32573,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListSplit();
         VerifyConsMoves();
         VerifyCallBoolean();
+        VerifyProjectedPredicateOperand();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

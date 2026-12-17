@@ -76,6 +76,34 @@ internal sealed partial class BeamModuleCompiler
 
         private void EmitBooleanNot(Expr.Unary expression, int? failure)
         {
+            if (failure is null && CanUseEntryTypeFacts() && owner.receiveScratchRegisters is null
+                && expression.Operand is Expr.Call { DynamicRemote: false } call
+                && !owner.ResolvesErlangBif(call) && TryResolveOrdinaryCallTarget(call, out string? module))
+            {
+                // A pattern or a constructed argument may require general
+                // expression lowering. The result proof applies only on the
+                // successful call edge. Let argument evaluation fail normally.
+                if (IsPredicateCall(call))
+                {
+                    Expression(call, null);
+                    EmitBooleanResultNegation();
+
+                    return;
+                }
+
+                if (ReturnsLookupResult(module, call.Function, call.Arguments.Count))
+                {
+                    Expression(call, null);
+                    var at = CallLocation(call, location);
+                    owner.EmitArithmeticLine(expression.SourceLine, ref at);
+                    EmitBooleanNotInstruction(0);
+                    owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+                    owner.Operand(XRegisterTag, 0);
+
+                    return;
+                }
+            }
+
             int? slot = GuardSlot(expression.Operand, failure);
             if (failure is null)
             {

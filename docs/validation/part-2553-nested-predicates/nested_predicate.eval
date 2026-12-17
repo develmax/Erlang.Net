@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=nested_predicate,{module,M}=code:load_abs(filename:rootname(File)),
+[{a,2}]=M:exclude([{b,3},{a,2}],[b]),
+[{a,2}]=M:keys([{b,3},{a,2}],[{b,ok}]),
+false=M:contains(a,2,[{a,2}]),true=M:contains(a,3,[{a,2}]),
+try M:exclude([a],[]) of V->error(V) catch error:function_clause->ok end,
+try M:opaque({k},[{k,v}]) of W->error(W) catch error:badarg->ok end,
+io:format("ok~n"),halt().

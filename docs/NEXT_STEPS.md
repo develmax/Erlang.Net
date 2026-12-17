@@ -1,6 +1,6 @@
 # Next steps
 
-Extend successful call result proofs to list tail tests. [Validation](validation/part-2552-boolean-calls/README.md).
+Continue with producer result types and list tests. [Validation](validation/part-2553-nested-predicates/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
