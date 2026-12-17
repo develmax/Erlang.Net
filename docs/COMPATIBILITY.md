@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2536. Windows ERTS loaded all 14 modules in three versions. Five files written through public configuration APIs match by content across the three runs. The fixture exercises aliases, repeated variables, distinct constants and malformed inputs. Four of eight synthetic instruction streams still differ. The first build exposed CS0119 and CS8604. The first fixture invocation split a path into characters in PowerShell. Both failures are retained under initial and the corrected runs passed. [Validation](validation/part-2536-projected-lists/README.md).
+Part 2537. Windows ERTS loaded 14 modules as original, parent and candidate. The public target address constructors passed for IPv4, IPv6, the direct atom path, invalid types, tuple lengths and out-of-range ports. The fixture covers a private helper and its exported counterpart. The private helper still lacks two line annotations when the scalar mask starts on a separate line. [Validation](validation/part-2537-projected-masks/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

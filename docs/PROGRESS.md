@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2536 matched 841/1455 normalized functions, 0/14 candidate files and 66/66 controls. The last corpus inventory remains 854/1366 at Part 2507. [Validation](validation/part-2536-projected-lists/README.md).
+Part 2537 matched 845/1455 normalized functions, 0/14 candidate files and 8/8 controls. The last corpus inventory remains 854/1366 at Part 2507. [Validation](validation/part-2537-projected-masks/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 

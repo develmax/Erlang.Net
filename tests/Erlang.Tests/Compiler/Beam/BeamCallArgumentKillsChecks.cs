@@ -23916,6 +23916,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedMask = "Elide tuple checks only when every caller proves the tuple and scalar types.";
+
+    private static void VerifyProjectedMask()
+    {
+        const string source = """
+            -module(projected_mask).
+            -export([dispatch/4,open/2]).
+            dispatch(A,T,N,B) when is_atom(T) -> finish(A,T,N,B);
+            dispatch(A,T,N,B)
+              when ((tuple_size(T) =:= 2 andalso ((element(1,T) bor element(2,T)) band -16) =:= 0) orelse
+                    (tuple_size(T) =:= 3 andalso ((element(1,T) bor element(2,T) bor element(3,T)) band -256) =:= 0))
+                   andalso (N band -32) =:= 0 ->
+                {K,V}=closed(T,N),
+                finish(A,K,V,B).
+            closed(T,N)
+              when (tuple_size(T) =:= 2 andalso ((element(1,T) bor element(2,T)) band -16) =:= 0)
+                   andalso (N band -32) =:= 0 -> {short,{T,N}};
+            closed(T,N)
+              when (tuple_size(T) =:= 3 andalso ((element(1,T) bor element(2,T) bor element(3,T)) band -256) =:= 0)
+                   andalso (N band -32) =:= 0 -> {long,{T,N}}.
+            open(T,N)
+              when (tuple_size(T) =:= 2 andalso ((element(1,T) bor element(2,T)) band -16) =:= 0)
+                   andalso (N band -32) =:= 0 -> {short,{T,N}};
+            open(T,N)
+              when (tuple_size(T) =:= 3 andalso ((element(1,T) bor element(2,T) bor element(3,T)) band -256) =:= 0)
+                   andalso (N band -32) =:= 0 -> {long,{T,N}}.
+            finish(A,K,V,B) -> {A,K,V,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_mask.erl"));
+        if (Body("dispatch").Count(op => Opcode(op) == TestArity) != 2
+            || !Body("dispatch").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("closed").Any(op => Opcode(op) == IsTuple)
+            || Body("closed").Count(op => Opcode(op) == TestArity) != 2
+            || !Body("open").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongProjectedMask);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedMask);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -31861,6 +31910,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyProjectedMask();
         VerifyCheckedBits();
         VerifyCheckedOctets();
         VerifyProjectedFlags();

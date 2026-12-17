@@ -544,8 +544,323 @@ internal sealed partial class BeamModuleCompiler
             Expr FirstTest
         );
 
+        private sealed record ProjectedMask(int Width, Integer Mask, Expr Test);
+
+        // tuple_size(T) =:= N dominates all of these element/2 reads.
+        // The first bor can still fail, and so can each new field.
+        private ProjectedMask? ReadProjectedMask(Expr guard, string tuple)
+        {
+            if (guard is not Expr.Binary { Operator: ErlangOperators.AndAlso } both
+                || ReadTupleArityGuard(both.Left) is not { Value: Expr.Variable read, Arity: var width }
+                || read.Name != tuple || width is < 2 or >= FirstReservedXRegister
+                || ReadZeroMask(both.Right) is not { } mask)
+            {
+                return null;
+            }
+
+            var expression = mask.Input;
+            for (int i = width; i > 0; i--)
+            {
+                var part = expression;
+                if (i > 1)
+                {
+                    if (expression is not Expr.Binary { Operator: ErlangOperators.BitwiseOr } merge)
+                    {
+                        return null;
+                    }
+
+                    expression = merge.Left;
+                    part = merge.Right;
+                }
+
+                if (part is not Expr.Call
+                    {
+                        Function: AutoImportNames.Element,
+                        Arguments: [Expr.Literal { Value: Integer index }, Expr.Variable source]
+                    } field || index.Value != i || source.Name != tuple || !owner.ResolvesErlangBif(field))
+                {
+                    return null;
+                }
+            }
+
+            return new ProjectedMask(width, mask.Mask, both.Right);
+        }
+
+        private (ProjectedMask First, ProjectedMask Second, Integer? Scalar)? ReadMaskUnion(Expr guard, string tuple, string? scalar)
+        {
+            Integer? scalarMask = null;
+            if (guard is Expr.Binary { Operator: ErlangOperators.AndAlso } both
+                && ReadZeroMask(both.Right) is { Input: Expr.Variable argument } mask && argument.Name == scalar)
+            {
+                scalarMask = mask.Mask;
+                guard = both.Left;
+            }
+
+            if (guard is not Expr.Binary { Operator: ErlangOperators.OrElse } choice
+                || ReadProjectedMask(choice.Left, tuple) is not { } first
+                || ReadProjectedMask(choice.Right, tuple) is not { } second || first.Width == second.Width)
+            {
+                return null;
+            }
+
+            return (first, second, scalarMask);
+        }
+
+        private bool ReadMaskedPairResult(Clause clause, out Atom tag)
+        {
+            tag = null!;
+            if (clause.Patterns is not [Pattern.Variable input, Pattern.Variable scalar] || !DistinctBindings(input, scalar))
+            {
+                return false;
+            }
+
+            if (clause.Body is Expr.Tuple { Items: [Expr.Literal { Value: Atom key }, Expr.Tuple nested] }
+                && MatchesVariables(nested.Items, input, scalar))
+            {
+                tag = key;
+
+                return true;
+            }
+
+            if (clause.Body is Expr.Sequence
+                {
+                    Items: [
+                Expr.Match { Pattern: Pattern.Variable address, Value: Expr.Tuple value },
+                Expr.Tuple { Items: [Expr.Literal { Value: Atom domain }, Expr.Variable resultName] }]
+                }
+                && DistinctBindings(input, scalar, address)
+                && MatchesVariables(value.Items, input, scalar) && resultName.Name == address.Name)
+            {
+                tag = domain;
+
+                return true;
+            }
+
+            if (clause.Body is not Expr.Sequence
+                {
+                    Items: [
+                Expr.Match { Pattern: Pattern.Variable pair, Value: Expr.Tuple tuple },
+                Expr.Match { Pattern: Pattern.Variable kind, Value: Expr.Literal { Value: Atom atom } },
+                Expr.Tuple result]
+                }
+                || !DistinctBindings(
+                    input,
+                    scalar,
+                    pair,
+                    kind
+                )
+                || !MatchesVariables(tuple.Items, input, scalar) || !MatchesVariables(result.Items, kind, pair))
+            {
+                return false;
+            }
+
+            tag = atom;
+
+            return true;
+        }
+
+        private bool TryEmitProjectedMaskResults(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || function.Clauses.Count < 2)
+            {
+                return false;
+            }
+
+            var arms = new List<(ProjectedMask Plan, Integer Mask, Atom Tag)>();
+            foreach (var clause in function.Clauses)
+            {
+                if (clause.Patterns is not [Pattern.Variable input, Pattern.Variable argument]
+                    || clause.Guard is not Expr.Binary { Operator: ErlangOperators.AndAlso } guard
+                    || ReadProjectedMask(guard.Left, input.Name) is not { } tuple
+                    || ReadZeroMask(guard.Right) is not { Input: Expr.Variable number } mask
+                    || number.Name != argument.Name || !ReadMaskedPairResult(clause, out var tag))
+                {
+                    return false;
+                }
+
+                arms.Add((tuple, mask.Mask, tag));
+            }
+
+            // A private helper can omit both type checks only when every
+            // actual call is dominated by these proofs. A fun reference,
+            // export, or an unguarded call invalidates the shortcut.
+            bool proven = !owner.IsDeclaredNative((function.Name, function.Arity))
+                && HasOnlyLocalCalls(
+                    function,
+                    function.Arity,
+                    (caller, call) =>
+                {
+                    if (call.Arguments is not [Expr.Variable input, var value])
+                    {
+                        return false;
+                    }
+
+                    var name = (value as Expr.Variable)?.Name;
+
+                    return caller.Clauses.Any(clause =>
+                        clause.Body is Expr.Sequence { Items: [Expr.Match { Value: var producer }, ..] }
+                        && ReferenceEquals(producer, call) && clause.Guard is { } guard
+                        && ReadMaskUnion(guard, input.Name, name) is { } union
+                        && (value is Expr.Literal { Value: Integer } || name is not null && union.Scalar is not null));
+                }
+                );
+
+            int failure = owner.nextLabel - 2;
+            if (!proven)
+            {
+                owner.Op(IsTuple, LabelTag, failure);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            for (int i = 0; i < arms.Count; i++)
+            {
+                var arm = arms[i];
+                int next = i + 1 == arms.Count ? failure : Label();
+                EmitProjectedMask(
+                    arm.Plan,
+                    0,
+                    2,
+                    next,
+                    next
+                );
+                EmitScalarMask(
+                    1,
+                    2,
+                    arm.Mask,
+                    next,
+                    proven
+                );
+                EmitOwnedRecordHeap(6, 2);
+                owner.EmitTagMatchTuple(0, (XRegisterTag, 0), (XRegisterTag, 1));
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(arm.Tag);
+                owner.Operand(XRegisterTag, 0);
+                owner.instructions.WriteByte(Return);
+                if (next != failure)
+                {
+                    Mark(next);
+                }
+            }
+
+            return true;
+        }
+
+        private bool TryEmitProjectedMaskCall(FunctionDefinition function)
+        {
+            if (function.Arity < 3 || function.Arity + 1 >= FirstReservedXRegister || function.Clauses is not [
+                { Body: Expr.Call { Module: null } direct } first,
+                {
+                    Guard: { } guard, Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable left, Pattern.Variable right] },
+                            Value: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable tuple, var scalar] } produce
+                        },
+                        Expr.Call { Module: null, DynamicRemote: false } tail
+                    ]
+                    }
+                } second]
+                || !HasUnconditionalParameters(first) || !HasUnconditionalParameters(second)
+                || ReadEntryTypeGuard(first, first.Guard) is not { Opcode: IsAtom } test
+                || ReadMaskUnion(guard, tuple.Name, (scalar as Expr.Variable)?.Name) is not { } choice
+                || !localFunctions.TryGetValue((produce.Function, 2), out var callee)
+                || owner.IsDeclaredNative((produce.Function, 2)) || callee.Clauses.Count == 0
+                || !callee.Clauses.All(row => ReadMaskedPairResult(row, out _)))
+            {
+                return false;
+            }
+
+            var parameters = second.Patterns.Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings([.. parameters, left, right])
+                || parameters[test.Register].Name != tuple.Name || test.Register == 0
+                || ReadEntryCall(direct, first.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToArray()) is not { Module: null } straight
+                || ReadEntryCall(produce, parameters.Select(p => p.Name).ToArray()) is not { Module: null } convert)
+            {
+                return false;
+            }
+
+            int number = Array.FindIndex(parameters, p => p.Name == (scalar as Expr.Variable)?.Name);
+            if (choice.Scalar is null ? scalar is not Expr.Literal { Value: Integer } : number < 0 || number == test.Register)
+            {
+                return false;
+            }
+
+            var saved = Enumerable.Range(0, function.Arity).Reverse().Where(i => i != number && i != test.Register).ToArray();
+            if (ReadEntryCall(tail, [VariableScopeNames.Wildcard, left.Name, right.Name],
+                    saved.Select(i => parameters[i].Name).ToArray()) is not { Module: null, SavedInputs: { } loads } finish
+                || finish.ConstructedArgument is not null || finish.FunctionArgument is not null || finish.RegisterConstructions is not null
+                || loads.Count != saved.Length || loads.Select(x => x.Source).Distinct().Count() != saved.Length
+                || tail.Arguments is not [_, Expr.Variable a, Expr.Variable b, ..] || a.Name != left.Name || b.Name != right.Name)
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int check = Label();
+            int alternative = Label();
+            int join = Label();
+            owner.Op(IsAtom, LabelTag, check);
+            owner.Operand(XRegisterTag, test.Register);
+            EmitRegisterTailCall(straight);
+            Mark(check);
+            owner.Op(IsTuple, LabelTag, failure);
+            owner.Operand(XRegisterTag, test.Register);
+            EmitProjectedMask(
+                choice.First,
+                test.Register,
+                function.Arity,
+                alternative,
+                failure,
+                join
+            );
+            EmitProjectedMask(
+                choice.Second,
+                test.Register,
+                function.Arity,
+                failure,
+                failure,
+                entry: alternative
+            );
+            Mark(join);
+            if (choice.Scalar is { } mask)
+            {
+                EmitScalarMask(
+                    number,
+                    function.Arity,
+                    mask,
+                    failure,
+                    proven: false
+                );
+            }
+
+            EmitFrameAllocation(function.Arity, saved.Length);
+            for (int i = 0; i < saved.Length; i++)
+            {
+                SaveOutgoingX(saved[i], i);
+            }
+
+            EmitEntryCallArguments(convert);
+            EmitBranchCall(produce, owner.lastEmittedLine);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitOrderedTailMoves(finish.Moves, finish.Constants, loads);
+            int arity = tail.Arguments.Count;
+            EmitTailLocal(owner.LocalCallTarget(tail.Function, arity, entries[(tail.Function, arity)]), arity, saved.Length);
+
+            return true;
+        }
+
+
         private bool TryEmitEntryTupleMaskTail(FunctionDefinition function)
         {
+            if (recursiveClosure is null && !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && function.Clauses.Count > 1 && (TryEmitProjectedMaskResults(function) || TryEmitProjectedMaskCall(function)))
+            {
+                return true;
+            }
+
             if (function.Clauses is not [{ Body: Expr.Call { Module: not (null or ErlangModuleNames.Module) } call } clause]
                 || ReadEntryTupleMaskGuard(function, clause) is not { } plan
                 || call.Arguments.Count != plan.Parameters.Length
@@ -646,18 +961,76 @@ internal sealed partial class BeamModuleCompiler
 
         private BeamSourceLocation EmitEntryTupleMaskGuard(EntryTupleMaskGuard plan, int failure, bool arityChecked = false)
         {
-            int accumulator = plan.Parameters.Length;
+            var mask = new ProjectedMask(plan.Fields.Length, plan.TupleMask, plan.FirstTest);
+            var previous = EmitMaskFold(
+                plan.Parameters.Length,
+                plan.Tuple,
+                failure,
+                mask,
+                arityChecked
+            );
+            if (plan.Scalar >= 0)
+            {
+                EmitScalarMask(
+                    plan.Scalar,
+                    plan.Parameters.Length,
+                    plan.ScalarMask,
+                    failure,
+                    proven: false
+                );
+            }
+
+            return previous;
+        }
+
+        private void EmitProjectedMask(
+            ProjectedMask plan,
+            int tuple,
+            int live,
+            int arityFailure,
+            int failure,
+            int? success = null,
+            int? entry = null
+        )
+        {
+            if (entry is int label)
+            {
+                Mark(label);
+            }
+
+            owner.Op(TestArity, LabelTag, arityFailure);
+            owner.Operand(XRegisterTag, tuple);
+            owner.Operand(BeamWire.UnsignedTag, plan.Width);
+            EmitMaskFold(
+                live,
+                tuple,
+                failure,
+                plan,
+                true,
+                success
+            );
+        }
+
+        private BeamSourceLocation EmitMaskFold(
+            int accumulator,
+            int tuple,
+            int failure,
+            ProjectedMask maskPlan,
+            bool arityChecked,
+            int? success = null
+        )
+        {
             int field = accumulator + 1;
             if (!arityChecked)
             {
-                owner.EmitTupleCheck(plan.Tuple, plan.Fields.Length, failure);
+                owner.EmitTupleCheck(tuple, maskPlan.Width, failure);
             }
-            owner.EmitTuplePart(plan.Tuple, 0, accumulator);
+            owner.EmitTuplePart(tuple, 0, accumulator);
             int union = owner.Import(ErlangModuleNames.Module, ErlangOperators.BitwiseOr, 2);
-            for (int index = 1; index < plan.Fields.Length; index++)
+            for (int index = 1; index < maskPlan.Width; index++)
             {
-                owner.EmitTuplePart(plan.Tuple, index, field);
-                EmitGuardBif(failure, field + 1, union);
+                owner.EmitTuplePart(tuple, index, field);
+                EmitFoldGuardBif(failure, field + 1, union);
                 if (index == 1)
                 {
                     owner.Operand(XRegisterTag, accumulator);
@@ -672,7 +1045,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var previous = location;
-            if (plan.FirstTest is Expr.Binary { SourceLine: > 0 } maskCheck)
+            if (maskPlan.Test is Expr.Binary { SourceLine: > 0 } maskCheck)
             {
                 var maskLocation = new BeamSourceLocation(location.File, maskCheck.SourceLine);
                 if (maskLocation != (arityChecked ? owner.lastEmittedLine : previous))
@@ -683,39 +1056,50 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int mask = owner.Import(ErlangModuleNames.Module, ErlangOperators.BitwiseAnd, 2);
-            EmitGuardBif(0, accumulator + 1, mask);
+            EmitFoldGuardBif(0, accumulator + 1, mask);
             owner.EmitTypedRegister(accumulator, IntegerTypeBits);
-            owner.LiteralOperand(plan.TupleMask);
-            EmitMaskResult();
-
-            if (plan.Scalar < 0)
-            {
-                return previous;
-            }
-
-            // The scalar is an untouched entry argument. A non-integer still
-            // follows the original clause failure edge.
-            EmitGuardBif(failure, accumulator, mask);
-            owner.Operand(XRegisterTag, plan.Scalar);
-            owner.LiteralOperand(plan.ScalarMask);
-            EmitMaskResult();
+            owner.LiteralOperand(maskPlan.Mask);
+            EmitMaskResult(accumulator, failure, success);
 
             return previous;
+        }
 
-            void EmitGuardBif(int rejected, int live, int import)
+        private void EmitScalarMask(
+            int number,
+            int live,
+            Integer mask,
+            int failure,
+            bool proven
+        )
+        {
+            int import = owner.Import(ErlangModuleNames.Module, ErlangOperators.BitwiseAnd, 2);
+            EmitFoldGuardBif(proven ? 0 : failure, live, import);
+            if (proven)
             {
-                owner.Op(GcBifTwo, LabelTag, rejected);
-                owner.Operand(BeamWire.UnsignedTag, live);
-                owner.Operand(BeamWire.UnsignedTag, import);
+                owner.EmitTypedRegister(number, IntegerTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, number);
             }
 
-            void EmitMaskResult()
-            {
-                owner.Operand(XRegisterTag, accumulator);
-                owner.Op(ExactEqualTest, LabelTag, failure);
-                owner.EmitTypedRegister(accumulator, IntegerTypeBits);
-                owner.Operand(BeamWire.IntegerTag, 0);
-            }
+            owner.LiteralOperand(mask);
+            EmitMaskResult(live, failure, null);
+        }
+
+        private void EmitFoldGuardBif(int rejected, int live, int import)
+        {
+            owner.Op(GcBifTwo, LabelTag, rejected);
+            owner.Operand(BeamWire.UnsignedTag, live);
+            owner.Operand(BeamWire.UnsignedTag, import);
+        }
+
+        private void EmitMaskResult(int accumulator, int failure, int? success)
+        {
+            owner.Operand(XRegisterTag, accumulator);
+            owner.Op(success.HasValue ? ExactNotEqualTest : ExactEqualTest, LabelTag, success ?? failure);
+            owner.EmitTypedRegister(accumulator, IntegerTypeBits);
+            owner.Operand(BeamWire.IntegerTag, 0);
         }
     }
 }

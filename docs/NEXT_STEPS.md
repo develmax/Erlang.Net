@@ -1,6 +1,6 @@
 # Next steps
 
-Share the tuple projection and integer mask fold across disjunctive guards. Preserve early failures and scalar type proofs. [Validation](validation/part-2536-projected-lists/README.md).
+Preserve distinct line annotations on proven scalar tests and lower guarded calls with correlated tuple fields and atom tables. [Validation](validation/part-2537-projected-masks/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
