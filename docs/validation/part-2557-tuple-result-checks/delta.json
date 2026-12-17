@@ -1,0 +1,119 @@
+{
+  "demo": {
+    "total": 32,
+    "equal": 30,
+    "old": 30,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "init/1"
+    ],
+    "extra": 0
+  },
+  "demo_html_tagger": {
+    "total": 57,
+    "equal": 21,
+    "old": 21,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "anchor0/1"
+    ],
+    "extra": 0
+  },
+  "dialyzer_contracts": {
+    "total": 112,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "epp_dodger": {
+    "total": 59,
+    "equal": 30,
+    "old": 30,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "quickscan_macros/2"
+    ],
+    "extra": 0
+  },
+  "io_lib_pretty": {
+    "total": 124,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "cind_field/7",
+      "expand/3",
+      "intermediate/7",
+      "pp_element_bin/11",
+      "pp_field/8",
+      "pp_field_bin/11",
+      "pp_fields_tail_bin/12",
+      "pp_list/9",
+      "pp_list_bin/13",
+      "pp_map/8",
+      "pp_map_bin/11",
+      "pp_pair_bin/11",
+      "pp_pairs_tail_bin/12",
+      "pp_record/9",
+      "pp_record_bin/12",
+      "pp_tail_bin/14",
+      "print_bin/10",
+      "print_length/7",
+      "print_length_fields/9",
+      "print_length_map_pairs/8",
+      "print_length_native_record/7",
+      "print_length_record/8"
+    ],
+    "extra": 0
+  },
+  "mod_dir": {
+    "total": 19,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "do_dir/1"
+    ],
+    "extra": 0
+  },
+  "observer_lib": {
+    "total": 99,
+    "equal": 39,
+    "old": 37,
+    "gained": [
+      "progress_dialog_destroy/1",
+      "progress_dialog_pulse/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-display_info/3-lc$^1/1-0-'/2",
+      "create_box/2",
+      "link_entry2/4",
+      "progress_dialog_destroy/1",
+      "progress_dialog_pulse/1",
+      "progress_dialog_update/2"
+    ],
+    "extra": 0
+  },
+  "sudoku_game": {
+    "total": 62,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-get_known/1-fun-0-'/3",
+      "pick_shown/5",
+      "solve_1/3"
+    ],
+    "extra": 0
+  }
+}

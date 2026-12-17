@@ -1,6 +1,6 @@
 # Next steps
 
-Compare entry frame intervals and trimming for repeated outgoing calls with saved results. [Validation](validation/part-2556-short-returns/README.md).
+Schedule tuple projections after the last test needing the intact input and recompute the list split live prefix. [Validation](validation/part-2557-tuple-result-checks/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

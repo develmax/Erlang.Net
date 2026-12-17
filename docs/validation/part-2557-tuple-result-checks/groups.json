@@ -1,0 +1,2328 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 50,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo",
+        "init/1"
+      ],
+      [
+        "demo_html_tagger",
+        "anchor0/1"
+      ],
+      [
+        "demo_html_tagger",
+        "erl2htmlfile/1"
+      ],
+      [
+        "demo_html_tagger",
+        "erl2htmltext/1"
+      ],
+      [
+        "demo_html_tagger",
+        "normalize_tok/1"
+      ],
+      [
+        "demo_html_tagger",
+        "splitErlang/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_extraneous_1/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_missing/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contract_from_form/7-fun-0-'/8"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/2-fun-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "bad_extraneous_map/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "extra_contract_warning/6"
+      ],
+      [
+        "dialyzer_contracts",
+        "get_invalid_contract_warnings_modules/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "process_contract_remote_types_module/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "rcv_ext_types/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_cycles/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "solve_constraints/3"
+      ],
+      [
+        "epp_dodger",
+        "parse_form/4"
+      ],
+      [
+        "epp_dodger",
+        "rewrite_1/1"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_map/7"
+      ],
+      [
+        "io_lib_pretty",
+        "intermediate/7"
+      ],
+      [
+        "io_lib_pretty",
+        "print/2"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_map_pair/8"
+      ],
+      [
+        "io_lib_pretty",
+        "write_field_bin/2"
+      ],
+      [
+        "mod_dir",
+        "dir/3"
+      ],
+      [
+        "mod_dir",
+        "format/2"
+      ],
+      [
+        "mod_dir",
+        "format/4"
+      ],
+      [
+        "mod_dir",
+        "header/2"
+      ],
+      [
+        "mod_dir",
+        "icon/2"
+      ],
+      [
+        "observer_lib",
+        "'-add_scroll_entries/2-fun-2-'/4"
+      ],
+      [
+        "observer_lib",
+        "calc_last/2"
+      ],
+      [
+        "observer_lib",
+        "colors/1"
+      ],
+      [
+        "observer_lib",
+        "create_status_bar/1"
+      ],
+      [
+        "observer_lib",
+        "display_progress_dialog/3"
+      ],
+      [
+        "observer_lib",
+        "display_yes_no_dialog/1"
+      ],
+      [
+        "observer_lib",
+        "ensure_last_is_dot/1"
+      ],
+      [
+        "observer_lib",
+        "finish_progress/1"
+      ],
+      [
+        "observer_lib",
+        "link_entry/2"
+      ],
+      [
+        "observer_lib",
+        "make_obsbin/2"
+      ],
+      [
+        "observer_lib",
+        "parse_string/1"
+      ],
+      [
+        "observer_lib",
+        "progress_dialog_new/3"
+      ],
+      [
+        "observer_lib",
+        "progress_loop/4"
+      ],
+      [
+        "observer_lib",
+        "report_progress/1"
+      ],
+      [
+        "observer_lib",
+        "user_term_multiline/3"
+      ],
+      [
+        "sudoku_game",
+        "check_must/1"
+      ],
+      [
+        "sudoku_game",
+        "init/1"
+      ],
+      [
+        "sudoku_game",
+        "loop/1"
+      ],
+      [
+        "sudoku_game",
+        "pick_shown/5"
+      ],
+      [
+        "sudoku_game",
+        "solve/6"
+      ],
+      [
+        "sudoku_game",
+        "solve_1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 24,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "'-to_html/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "demo_html_tagger",
+        "apply_patches/3"
+      ],
+      [
+        "demo_html_tagger",
+        "do_patch/2"
+      ],
+      [
+        "demo_html_tagger",
+        "find_imported_module/1"
+      ],
+      [
+        "demo_html_tagger",
+        "fix_remote/1"
+      ],
+      [
+        "demo_html_tagger",
+        "merge_anchors/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_contract_list_1/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_extraneous/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraints_to_string/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "contract_from_form/7"
+      ],
+      [
+        "dialyzer_contracts",
+        "get_invalid_contract_warnings_funs/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "initialize_constraints/9"
+      ],
+      [
+        "dialyzer_contracts",
+        "is_overloaded/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "locate_invalid_elems/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_uses/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "t_from_forms_without_remote/4"
+      ],
+      [
+        "epp_dodger",
+        "quickscan_form/1"
+      ],
+      [
+        "epp_dodger",
+        "skip_macro_args/3"
+      ],
+      [
+        "epp_dodger",
+        "tokens_to_string/1"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_fields_tail/8"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_pairs_tail/8"
+      ],
+      [
+        "observer_lib",
+        "fill_info/3"
+      ],
+      [
+        "observer_lib",
+        "update_info/2"
+      ],
+      [
+        "sudoku_game",
+        "check_must2/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "final1/2"
+      ],
+      [
+        "demo_html_tagger",
+        "resolve/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contracts/3-fun-0-'/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "contract_to_string_1/1"
+      ],
+      [
+        "io_lib_pretty",
+        "list_length/3"
+      ],
+      [
+        "io_lib_pretty",
+        "list_length_tail/3"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-fun-4-'/4"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-lc$^3/1-4-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-get_max_width/2-fun-0-'/3"
+      ],
+      [
+        "observer_lib",
+        "stop_timer/1"
+      ],
+      [
+        "observer_lib",
+        "to_link/1"
+      ],
+      [
+        "sudoku_game",
+        "indx/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "'-analyse/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "demo_html_tagger",
+        "'-analyse/1-lc$^1/1-1-'/3"
+      ],
+      [
+        "demo_html_tagger",
+        "'-analyse/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contracts_without_fun/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-process_contract_remote_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "epp_dodger",
+        "fix_define/1"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_record/8"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_tag_tuple/7"
+      ],
+      [
+        "io_lib_pretty",
+        "is_flat/2"
+      ],
+      [
+        "sudoku_game",
+        "find_game2/3"
+      ],
+      [
+        "sudoku_game",
+        "get_poss/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-process_contract_remote_types_module/2-fun-1-'/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "from_form_with_check/8"
+      ],
+      [
+        "epp_dodger",
+        "format_error/1"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_element/7"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_element/8"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_element_bin/11"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_binary/7"
+      ],
+      [
+        "io_lib_pretty",
+        "printable_list/4"
+      ],
+      [
+        "observer_lib",
+        "mix/3"
+      ],
+      [
+        "sudoku_game",
+        "'-solve_1/3-fun-0-'/5"
+      ],
+      [
+        "sudoku_game",
+        "'-solve_1/3-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo",
+        "handle_event/2"
+      ],
+      [
+        "demo_html_tagger",
+        "calls/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-get_invalid_contract_warnings_funs/4-fun-0-'/7"
+      ],
+      [
+        "dialyzer_contracts",
+        "form_vars/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_use/2"
+      ],
+      [
+        "epp_dodger",
+        "find_invalid_unicode/1"
+      ],
+      [
+        "epp_dodger",
+        "rewrite_form/1"
+      ],
+      [
+        "observer_lib",
+        "'-interval_dialog/4-fun-0-'/3"
+      ],
+      [
+        "observer_lib",
+        "create_box/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "contains/2"
+      ],
+      [
+        "demo_html_tagger",
+        "simplify/1"
+      ],
+      [
+        "demo_html_tagger",
+        "to_html/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contracts_without_fun/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "io_lib_pretty",
+        "write_pair/1"
+      ],
+      [
+        "observer_lib",
+        "add_box/6"
+      ],
+      [
+        "observer_lib",
+        "update_scroll_boxes/2"
+      ],
+      [
+        "sudoku_game",
+        "all/1"
+      ],
+      [
+        "sudoku_game",
+        "validate/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 14,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-constraints_fixpoint/9-fun-0-'/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contract_from_form/7-fun-1-'/9"
+      ],
+      [
+        "dialyzer_contracts",
+        "process_contract/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "store_tmp_contract/6"
+      ],
+      [
+        "io_lib_pretty",
+        "expand_list/4"
+      ],
+      [
+        "io_lib_pretty",
+        "print/6"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_list/7"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_native_record/7"
+      ],
+      [
+        "observer_lib",
+        "'-add_scroll_entries/2-fun-0-'/4"
+      ],
+      [
+        "observer_lib",
+        "progress_handler/5"
+      ],
+      [
+        "sudoku_game",
+        "'-init/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-fun-1-'/2"
+      ],
+      [
+        "sudoku_game",
+        "empty_table/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "final/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "contract_opaque_warning/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "extra_range_warning/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "invalid_contract_warning/6"
+      ],
+      [
+        "dialyzer_contracts",
+        "missing_range_warning/4"
+      ],
+      [
+        "epp_dodger",
+        "macro/5"
+      ],
+      [
+        "sudoku_game",
+        "check_must3/5"
+      ],
+      [
+        "sudoku_game",
+        "get_nots/3"
+      ],
+      [
+        "sudoku_game",
+        "poss/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "merge_forms/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraints_to_subs/10"
+      ],
+      [
+        "dialyzer_contracts",
+        "find_uses/1"
+      ],
+      [
+        "io_lib_pretty",
+        "while_fail/3"
+      ],
+      [
+        "sudoku_game",
+        "solve_2/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 19,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "fix_form/1"
+      ],
+      [
+        "epp_dodger",
+        "quickscan_macros/2"
+      ],
+      [
+        "epp_dodger",
+        "scan_form/2"
+      ],
+      [
+        "epp_dodger",
+        "scan_macros/3"
+      ],
+      [
+        "epp_dodger",
+        "scan_macros_1/4"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_binary/4"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_fields_tail_bin/12"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_list_bin/13"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_map_bin/11"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_pairs_tail_bin/12"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_record_bin/12"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_tag_tuple_bin/11"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_tail_bin/14"
+      ],
+      [
+        "io_lib_pretty",
+        "write_fields_bin/2"
+      ],
+      [
+        "io_lib_pretty",
+        "write_fields_tail_bin/2"
+      ],
+      [
+        "io_lib_pretty",
+        "write_list_bin/4"
+      ],
+      [
+        "io_lib_pretty",
+        "write_tail_bin/4"
+      ],
+      [
+        "sudoku_game",
+        "'-solve/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "gen_loop/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 14,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "blame_remote_list/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "butlast/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "sequence/2"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_tail/8"
+      ],
+      [
+        "io_lib_pretty",
+        "expand_list/3"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_fields_tail/9"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_map/8"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_pairs_tail/9"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_record/9"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_tail/10"
+      ],
+      [
+        "io_lib_pretty",
+        "write_fields/1"
+      ],
+      [
+        "io_lib_pretty",
+        "write_fields_tail/1"
+      ],
+      [
+        "io_lib_pretty",
+        "write_tail/2"
+      ],
+      [
+        "sudoku_game",
+        "delete/3"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 10,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-check_contract/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contract/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contract/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-locate_invalid_elems/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-locate_invalid_elems/2-zlc$^0/2-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-inlined-2-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-add_scroll_entries/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-lc$^2/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "check_contract/3"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_field/7"
+      ],
+      [
+        "io_lib_pretty",
+        "cind_pair/7"
+      ],
+      [
+        "io_lib_pretty",
+        "expand/3"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_bin/11"
+      ],
+      [
+        "io_lib_pretty",
+        "write/1"
+      ],
+      [
+        "io_lib_pretty",
+        "write_bin/2"
+      ],
+      [
+        "observer_lib",
+        "is_darkmode/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "check_contract_list/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "process_contracts/3"
+      ],
+      [
+        "io_lib_pretty",
+        "get_option/3"
+      ],
+      [
+        "io_lib_pretty",
+        "write_atom/2"
+      ],
+      [
+        "io_lib_pretty",
+        "write_string/2"
+      ],
+      [
+        "observer_lib",
+        "update_info2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "check_extraneous_1/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "picky_contract_check/7"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_cycles/2"
+      ],
+      [
+        "epp_dodger",
+        "parse_file/3"
+      ],
+      [
+        "epp_dodger",
+        "parse_tokens/2"
+      ],
+      [
+        "observer_lib",
+        "interval_dialog/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "fix_exports/1"
+      ],
+      [
+        "demo_html_tagger",
+        "fix_imports/2"
+      ],
+      [
+        "demo_html_tagger",
+        "merge_specs/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_domains/1"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_binary/7"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "dodge_file/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "get_contract_signature/1"
+      ],
+      [
+        "observer_lib",
+        "scroll_size/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "constraint_to_string/2"
+      ],
+      [
+        "io_lib_pretty",
+        "printable_latin1_bin/2"
+      ],
+      [
+        "observer_lib",
+        "create_menu/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "constraints_fixpoint/9"
+      ],
+      [
+        "io_lib_pretty",
+        "printable_bin/5"
+      ],
+      [
+        "sudoku_game",
+        "find_game/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "is_remote_types_related/6"
+      ],
+      [
+        "epp_dodger",
+        "rewrite/1"
+      ],
+      [
+        "io_lib_pretty",
+        "printable_char/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 25,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "'-print_length/7-fun-0-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length/7-fun-1-'/7"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_binary/7-fun-0-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_binary/7-fun-1-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_binary/7-fun-2-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_binary/7-fun-3-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_binary/7-fun-4-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_binary/7-fun-5-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_fields/9-fun-0-'/10"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_list1/7-fun-0-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_map/7-fun-0-'/7"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_map_pairs/8-fun-0-'/9"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_native_record/7-fun-0-'/7"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_native_record_fields/8-fun-0-'/9"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_record/8-fun-0-'/8"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_tuple/7-fun-0-'/7"
+      ],
+      [
+        "io_lib_pretty",
+        "'-print_length_tuple1/8-fun-0-'/9"
+      ],
+      [
+        "io_lib_pretty",
+        "find_upper/11"
+      ],
+      [
+        "io_lib_pretty",
+        "last_depth/2"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_binary_bin/10"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_field/8"
+      ],
+      [
+        "sudoku_game",
+        "all/3"
+      ],
+      [
+        "sudoku_game",
+        "indx/2"
+      ],
+      [
+        "sudoku_game",
+        "mat/2"
+      ],
+      [
+        "sudoku_game",
+        "rc_in_mat/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "parse/5"
+      ],
+      [
+        "observer_lib",
+        "'-add_entries/5-lc$^1/1-0-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-add_entries/5-lc$^2/1-1-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-add_entries/5-lc$^4/1-2-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-lc$^1/1-3-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-lc$^5/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "anchor/1"
+      ],
+      [
+        "demo_html_tagger",
+        "loop/2"
+      ],
+      [
+        "demo_html_tagger",
+        "to_html1/1"
+      ],
+      [
+        "observer_lib",
+        "get_box_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print_length_map/7"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_record/8"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_tuple/7"
+      ],
+      [
+        "observer_lib",
+        "create_menus/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "find_imported_module1/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraint_form_to_remote_modules/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "insert_constraints/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "chars/2"
+      ],
+      [
+        "observer_lib",
+        "add_entries/5"
+      ],
+      [
+        "observer_lib",
+        "setup_timer/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "indent/2"
+      ],
+      [
+        "sudoku_game",
+        "level/1"
+      ],
+      [
+        "sudoku_game",
+        "mindx/2"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "'-apply_patches/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contracts_without_fun/3-lc$^2/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "anchor1/1"
+      ],
+      [
+        "observer_lib",
+        "create_menu_item/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "linkname/2"
+      ],
+      [
+        "observer_lib",
+        "to_str/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-process_contract_remote_types_module/2-fun-0-'/4"
+      ],
+      [
+        "sudoku_game",
+        "'-check_must/1-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "warn_spec_missing_fun/2"
+      ],
+      [
+        "epp_dodger",
+        "start_pos/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "printable_latin1_list/2"
+      ],
+      [
+        "mod_dir",
+        "icon/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "write/2"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "pp/8"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_field/8"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_field_bin/11"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_pair/8"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_pair_bin/11"
+      ],
+      [
+        "io_lib_pretty",
+        "search_depth/10"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "cind_list/7"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_list/9"
+      ],
+      [
+        "io_lib_pretty",
+        "pp_tag_tuple/8"
+      ],
+      [
+        "io_lib_pretty",
+        "write_list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print_length_list1/7"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_map_pairs/8"
+      ],
+      [
+        "io_lib_pretty",
+        "print_length_native_record_fields/8"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "general_domain/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_uses/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "parse_form/3"
+      ],
+      [
+        "epp_dodger",
+        "quick_parse_form/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "cind_rec/6"
+      ],
+      [
+        "io_lib_pretty",
+        "rec_indent/5"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "pp_binary_bin_ind/10"
+      ],
+      [
+        "io_lib_pretty",
+        "printable_unicode_bin/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print/10"
+      ],
+      [
+        "io_lib_pretty",
+        "print_bin/10"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "apply_patches/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "reformat/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "demo_html_tagger",
+        "revert_forms/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-fun-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "bad_extraneous_list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "is_not_nil_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "overlapping_contract_warning/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "process_contract_remote_types/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "rcv_ext_types/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "strip_fun/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "do_parse_file/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "filter_form/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "macro_atom/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "macro_call/6"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "parentheses/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "quick_macro_atom/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "quickscan_macros_1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "cind/7"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "indent/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "map_value_indent/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_map",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print_bin/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print_length/7"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print_length_fields/9"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "print_length_tuple1/8"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "printable_bin0/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "io_lib_pretty",
+        "tsub/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mod_dir",
+        "do_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-display_info/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-display_info/3-lc$^1/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "call_ext_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-to_str/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_lib",
+        "add_scroll_entries/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "create_attrs/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function",
+    "generated": "test,is_function",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "get_value/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_lib",
+        "html_window/2"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "link_entry2/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "progress_dialog_update/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_lib",
+        "start_timer/2"
+      ]
+    ]
+  },
+  {
+    "reference": "recv_marker_reserve",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "sync_destroy_progress_dialog/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "timer_config/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_lib",
+        "user_term/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tl",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-empty_table/1-lc$^3/1-3-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-get_known/1-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "add/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "get_known/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "new_game/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "new_game/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "other_mats/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "rcm/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "solve/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "update_must/4"
+      ]
+    ]
+  }
+]

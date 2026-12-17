@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2556. 35 functions gained across all 29 modules. The earlier experiment also matched ssl connection_information/2 but regressed the permanent frame test. Final placement preserves the frame test and leaves a trim difference in that function. No whole file gains or losses. [Validation](validation/part-2556-short-returns/README.md).
+Part 2557. Two functions gained in observer_lib, progress_dialog_destroy/1 and progress_dialog_pulse/1. The four local tuple shape checks in demo init/1 are gone. Field order, live ranges, slot assignment and nested dispatch still differ. No whole file gains or losses. [Validation](validation/part-2557-tuple-result-checks/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.FrameSize.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.FrameSize.cs" Link="Compilation/BeamModuleCompiler.FrameSize.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.SharedReturns.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.SharedReturns.cs" Link="Compilation/BeamModuleCompiler.SharedReturns.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.TerminalPairConstructionRoots.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.TerminalPairConstructionRoots.cs" Link="Compilation/BeamModuleCompiler.TerminalPairConstructionRoots.cs" />
+  </ItemGroup>
+</Project>
+
+

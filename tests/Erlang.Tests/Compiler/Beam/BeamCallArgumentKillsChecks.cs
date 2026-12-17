@@ -24736,6 +24736,93 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTrailingFrameGrowth = "A dead failure must not grow the compacted frame.";
+
+    private static void VerifyDeadFailureSlot()
+    {
+        // A compacted frame has one live slot. After a proven check
+        // disappears the old failure block no longer has a predecessor.
+        byte[] instructions =
+        [
+            .. Start(
+                1,
+                2,
+                2,
+                1
+            ),
+            Allocate, U(1), U(1),
+            Move, X(0), Y(0),
+            Move, Y(0), X(0),
+            Deallocate, U(1),
+            Return,
+            Label, U(3),
+            Move, Y(1), X(0),
+            BadMatch, X(0),
+            EndCode
+        ];
+        var structure = BeamBinaryHostAccess.Call(
+            BeamBinaryHostAccess.Type("BeamStructureReader"),
+            "Read",
+            new ReadOnlyMemory<byte>(Image(instructions[..^1], labels: 4)),
+            new EtfDecodeOptions()
+        );
+        var body = BeamBinaryHostAccess.Call(BeamBinaryHostAccess.Type("BeamInstructionReader"), "Read", structure);
+        var growth = BeamBinaryHostAccess.Call(
+            typeof(BeamModuleCompiler),
+            "RemoveUnusedTrailingFrameSlots",
+            new ReadOnlyMemory<byte>(instructions),
+            body
+        );
+        if (growth is not null)
+        {
+            throw new InvalidOperationException(WrongTrailingFrameGrowth);
+        }
+    }
+
+    private const string WrongTupleOriginProof = "Require a closed tuple result before removing arity checks.";
+
+    private static void VerifyTupleOriginProof()
+    {
+        const string source = """
+            -module(tuple_origins).
+            -export([read/1,open/1,tag/1,nested/1,known/1,external/1,leak/0]).
+            read(X) -> {A,[B],_}=product(X), {A,B}.
+            tag(X) -> {ok,[B],_}=product(X), B.
+            open(X) -> {A,[B],_}=unknown(X), {A,B}.
+            nested(X) -> {A,[B],_}=relay(X), {A,B}.
+            relay(X) -> case X of {} -> {other,[],false}; _ -> product(X) end.
+            product(X) -> {X,[X],other}.
+            unknown(X) -> case X of false -> none; _ -> {X,[X],other} end.
+            known(X) -> field(product(X)).
+            field({_,_,V}) -> V.
+            external({_,_,V}) -> V.
+            leak() -> fun escaped/1.
+            escaped({_,_,V}) -> V.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tuple_origins.erl"));
+        if (Body("field").Any(op => Opcode(op) is IsTuple or TestArity)
+            || !Body("escaped").Any(op => Opcode(op) == IsTuple)
+            || !Body("external").Any(op => Opcode(op) == TestArity)
+            || Body("read").Any(op => Opcode(op) is IsTuple or TestArity)
+            || Body("nested").Any(op => Opcode(op) is IsTuple or TestArity)
+            || !Body("nested").Any(op => Opcode(op) == IsNonemptyList)
+            || !Body("open").Any(op => Opcode(op) == IsTuple)
+            || !Body("tag").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongTupleOriginProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTupleOriginProof);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32692,6 +32779,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProducerTailProof();
         VerifyCaptureArityProof();
         VerifyUnsharedExit();
+        VerifyDeadFailureSlot();
+        VerifyTupleOriginProof();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

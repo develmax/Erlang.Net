@@ -1,0 +1,42 @@
+{
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_contracts.beam": {
+    "status": "Different",
+    "expected": "0271ff65ebfc384c1ce0e8d3d74d1bd6ae64b93df01349a361e79484fbf9dbff",
+    "actual": "b7ad4bc8d0182cbb083a987010a8e87eb623fe1f4a3825d0e1b18e0cb652d3fd"
+  },
+  "lib\\inets-9.8\\ebin\\mod_dir.beam": {
+    "status": "Different",
+    "expected": "050244d99eee0e47f76436c4bab27e6e94b466e03979e6c2065768e40e5574d1",
+    "actual": "da76c6e7ef2f0b1ac03ccad816e8397b33eec09cd91e8ac38aa1d5d1e6a1390b"
+  },
+  "lib\\observer-2.19\\ebin\\observer_lib.beam": {
+    "status": "Different",
+    "expected": "35cfce54ddc1469a7ec3cbc64595110f637bcafe498235edcbade9a2ab68c92c",
+    "actual": "e0b4236cd835cae2a0b3c86023137d47230964895ac93e79547518dbf2382c71"
+  },
+  "lib\\stdlib-8.1\\ebin\\io_lib_pretty.beam": {
+    "status": "Different",
+    "expected": "9cb44f50f59e62e3d7995fc0696bc4121ac34e0163a98cb2a4af7d039e10c836",
+    "actual": "bbf8428ea64bc07cbdda916c26fce0eeb53cfcf884a6a8e2b16cffe4f7613d90"
+  },
+  "lib\\syntax_tools-4.1.1\\ebin\\epp_dodger.beam": {
+    "status": "Different",
+    "expected": "d2b949c6b5c2759c1297caa0ada7f23b1f936fbaa68b11082d28beacc4e8496d",
+    "actual": "bcec7cfacf836e74819f8ebc4902b44b2d553ce419fb55dfc6434a800c772254"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\demo.beam": {
+    "status": "Different",
+    "expected": "72865efc5fc1688a98b9945c89cef0d2532430fc5362a35107217a17fb06fffc",
+    "actual": "3ddc3c263f41964a796eb4e33b71ce4dd78778cfa47266ba612342343f8136d2"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\demo_html_tagger.beam": {
+    "status": "Different",
+    "expected": "7d9bf05d80325bdf7d6efd5cd8e5a19c4b398b475e1f060dc0655f7ebf04390d",
+    "actual": "f9ec24567f0b77783fa7c39a095cad2bb83d7ad3cbb94655ece5fe39df7f34ca"
+  },
+  "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.beam": {
+    "status": "Different",
+    "expected": "3c2581d8d335d6d4966ad6fb6b4378d4fa242997a3a72df5056b632d819dba0b",
+    "actual": "75a4e682f410d59601dbe7eb14acb8c9c7d9ce8c665ce21667a61e5eefd069c8"
+  }
+}

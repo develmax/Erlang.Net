@@ -301,6 +301,7 @@ internal sealed partial class BeamModuleCompiler
                 ?? NormalizeNilEqualityTests(code, body)
                 ?? NormalizeNonnumericComparisonTests(code, body)
                 ?? AnnotateBinaryExtractRanges(code, body, atomNames)
+                ?? (shareReturns ? null : RemoveProvenLocalTupleChecks(code, body))
                 ?? NormalizeTaggedTupleBranches(code, body)
                 ?? (shareReturns ? null : ShareCheckedEntryRecordTests(code, body, labelOperands))
                 ?? AnnotateKeyFindTupleTests(

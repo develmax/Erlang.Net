@@ -65,6 +65,14 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int usedSlots = used.Count == 0 ? 0 : used.Max() + 1;
+            // This linear scan includes unreachable failure blocks. A
+            // stale operand outside a compacted frame cannot justify growing
+            // the allocation again. Only ownership analysis can remap it.
+            if (usedSlots > frameSize)
+            {
+                continue;
+            }
+
             bool removeFrame = leaf && usedSlots == 0;
             for (int index = start; index < end; index++)
             {

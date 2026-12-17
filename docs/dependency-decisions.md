@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2556 reuses the C# instruction decoder and short return logic following Apache-2.0 OTP beam_jump:eliminate_fallthroughs/2 and unshare/1. No new dependency. [Validation](validation/part-2556-short-returns/README.md).
+Part 2557 reuses the C# fixed tuple result analysis and physical entry map following Apache-2.0 OTP beam_ssa_type and beam_call_types. No new dependency. [Validation](validation/part-2557-tuple-result-checks/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

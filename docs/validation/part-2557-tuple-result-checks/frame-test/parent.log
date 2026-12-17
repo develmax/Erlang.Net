@@ -1,0 +1,14 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.IO.InvalidDataException: Invalid generic BEAM opcode or operand boundary
+   at Erlang.BeamInstructionReader.ReadOperands(BeamCodeHeader code, Int32 atomCount, Int32 literalCount, Action`3 recordLabelOperand, Action`3 recordStackOperand, Action`3 recordAtomOperand) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 140
+   at Erlang.BeamInstructionReader.Read(BeamCodeHeader code, Int32 atomCount, Int32 literalCount, Action`3 recordLabelOperand, Action`3 recordStackOperand) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 14
+   at Erlang.BeamInstructionReader.Read(BeamStructure structure) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 6
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Erlang.Tests.BeamBinaryHostAccess.Call(Object owner, String method, Object[] values) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\Binary\BeamBinaryHostAccess.cs:line 52
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyDeadFailureSlot() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2558-b-final\frame-test\preview\BeamCallArgumentKillsChecks.cs:line 24769
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2558-b-final\frame-test\preview\BeamCallArgumentKillsChecks.cs:line 32782
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed
