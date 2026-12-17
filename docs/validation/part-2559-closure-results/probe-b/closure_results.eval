@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=closure_results,{module,M}=code:load_abs(filename:rootname(File)),
+["1"]=M:direct([1]),[[],[1,2]]=M:chain([skip,[2,1,1]]),
+[{value,a}]=M:typed([a]),[[1,3]]=M:cycle([{next,[3,1]}]),
+io:format("ok~n"),halt().

@@ -1,0 +1,2940 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 69,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "'-do_par_fun/2-fun-1-'/2"
+      ],
+      [
+        "code",
+        "'-do_par_fun_each/3-fun-0-'/3"
+      ],
+      [
+        "code",
+        "'-get_doc/2-fun-0-'/5"
+      ],
+      [
+        "code",
+        "do_par/2"
+      ],
+      [
+        "code",
+        "do_prepare_loading/1"
+      ],
+      [
+        "code",
+        "do_start/0"
+      ],
+      [
+        "code",
+        "ensure_loaded/1"
+      ],
+      [
+        "code",
+        "get_chunk_1/2"
+      ],
+      [
+        "code",
+        "get_doc_chunk/2"
+      ],
+      [
+        "code",
+        "get_doc_chunk_from_ast/1"
+      ],
+      [
+        "code",
+        "has_ext/3"
+      ],
+      [
+        "code",
+        "load_code_server_prerequisites/0"
+      ],
+      [
+        "code",
+        "module_md5_1/1"
+      ],
+      [
+        "code",
+        "module_status/2"
+      ],
+      [
+        "code",
+        "prepare_loading_3/1"
+      ],
+      [
+        "code",
+        "start_get_mode/0"
+      ],
+      [
+        "core_pp",
+        "format_map_pair/4"
+      ],
+      [
+        "core_pp",
+        "format_record_pair/4"
+      ],
+      [
+        "core_pp",
+        "format_values/2"
+      ],
+      [
+        "dialyzer_dep",
+        "'-traverse/4-fun-0-'/2"
+      ],
+      [
+        "dialyzer_dep",
+        "state__add_letrecs/3"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse/4"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse_clauses/6"
+      ],
+      [
+        "epp_dodger",
+        "parse_form/4"
+      ],
+      [
+        "epp_dodger",
+        "rewrite_1/1"
+      ],
+      [
+        "erl_pp",
+        "'-legalize_vars/1-fun-0-'/2"
+      ],
+      [
+        "erl_pp",
+        "'-wordtable/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_pp",
+        "bit_elem/2"
+      ],
+      [
+        "erl_pp",
+        "guard_type/2"
+      ],
+      [
+        "erl_pp",
+        "legalize_name/3"
+      ],
+      [
+        "erl_pp",
+        "record_field/2"
+      ],
+      [
+        "erl_pp",
+        "same_line/4"
+      ],
+      [
+        "erl_pp",
+        "write_a_string/4"
+      ],
+      [
+        "merl",
+        "'-alpha/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "merl",
+        "'-tsubst/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "merl",
+        "match_template/3"
+      ],
+      [
+        "merl",
+        "metavar/1"
+      ],
+      [
+        "merl",
+        "parse_3/2"
+      ],
+      [
+        "merl",
+        "parse_4/2"
+      ],
+      [
+        "merl",
+        "parse_5/2"
+      ],
+      [
+        "merl",
+        "pp/2"
+      ],
+      [
+        "merl",
+        "quote_1/3"
+      ],
+      [
+        "merl",
+        "subtrees/1"
+      ],
+      [
+        "merl",
+        "template_1/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform_sub_tree/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-enc_transform_sub_tree/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-encode_extensions/1-fun-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_cert1/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_otp_cert_polices/2"
+      ],
+      [
+        "systools_make",
+        "'-add_subdirs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-create_include_path/2-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "add_apply_upgrade/2"
+      ],
+      [
+        "systools_make",
+        "add_erts_bin/3"
+      ],
+      [
+        "systools_make",
+        "add_erts_bin/4"
+      ],
+      [
+        "systools_make",
+        "add_to/5"
+      ],
+      [
+        "systools_make",
+        "add_to_tar/3"
+      ],
+      [
+        "systools_make",
+        "check_applications/1"
+      ],
+      [
+        "systools_make",
+        "check_mods/4"
+      ],
+      [
+        "systools_make",
+        "check_modules/3"
+      ],
+      [
+        "systools_make",
+        "check_rel/1"
+      ],
+      [
+        "systools_make",
+        "check_relup/1"
+      ],
+      [
+        "systools_make",
+        "check_sys_config/1"
+      ],
+      [
+        "systools_make",
+        "check_xref/3"
+      ],
+      [
+        "systools_make",
+        "dirp/1"
+      ],
+      [
+        "systools_make",
+        "do_make_hybrid_boot/4"
+      ],
+      [
+        "systools_make",
+        "dupl_regs/1"
+      ],
+      [
+        "systools_make",
+        "generate_script/4"
+      ],
+      [
+        "systools_make",
+        "read_file/2"
+      ],
+      [
+        "systools_make",
+        "smart_guess/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 44,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "all_available/3"
+      ],
+      [
+        "code",
+        "ensure_modules_loaded_2/2"
+      ],
+      [
+        "code",
+        "prepare_check_uniq_1/2"
+      ],
+      [
+        "code",
+        "prepare_ensure/2"
+      ],
+      [
+        "code",
+        "search/1"
+      ],
+      [
+        "core_pp",
+        "unindent/3"
+      ],
+      [
+        "dialyzer_dep",
+        "'-state__new/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "dialyzer_dep",
+        "'-state__new/1-lc$^3/1-3-'/2"
+      ],
+      [
+        "dialyzer_dep",
+        "bind_list1/3"
+      ],
+      [
+        "dialyzer_dep",
+        "merge_outs/2"
+      ],
+      [
+        "epp_dodger",
+        "quickscan_form/1"
+      ],
+      [
+        "epp_dodger",
+        "skip_macro_args/3"
+      ],
+      [
+        "epp_dodger",
+        "tokens_to_string/1"
+      ],
+      [
+        "erl_pp",
+        "'-falist/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_pp",
+        "has_nl/1"
+      ],
+      [
+        "merl",
+        "compare_trees_1/2"
+      ],
+      [
+        "merl",
+        "compare_trees_2/2"
+      ],
+      [
+        "merl",
+        "parse_forms/1"
+      ],
+      [
+        "merl",
+        "switch/2"
+      ],
+      [
+        "merl",
+        "switch_2/4"
+      ],
+      [
+        "merl",
+        "template_2/3"
+      ],
+      [
+        "merl",
+        "template_3/3"
+      ],
+      [
+        "systools_make",
+        "a_list_p/1"
+      ],
+      [
+        "systools_make",
+        "add_subdirs/1"
+      ],
+      [
+        "systools_make",
+        "cas/2"
+      ],
+      [
+        "systools_make",
+        "check_dirs/1"
+      ],
+      [
+        "systools_make",
+        "check_path/1"
+      ],
+      [
+        "systools_make",
+        "check_vars/1"
+      ],
+      [
+        "systools_make",
+        "create_load_appls/1"
+      ],
+      [
+        "systools_make",
+        "create_start_appls/2"
+      ],
+      [
+        "systools_make",
+        "do_replace_module_load/3"
+      ],
+      [
+        "systools_make",
+        "do_replace_paths1/3"
+      ],
+      [
+        "systools_make",
+        "find_all/6"
+      ],
+      [
+        "systools_make",
+        "get_apps/3"
+      ],
+      [
+        "systools_make",
+        "get_items/2"
+      ],
+      [
+        "systools_make",
+        "get_module_load/2"
+      ],
+      [
+        "systools_make",
+        "get_path/2"
+      ],
+      [
+        "systools_make",
+        "lookup_file/2"
+      ],
+      [
+        "systools_make",
+        "read_application/6"
+      ],
+      [
+        "systools_make",
+        "replace_apps/3"
+      ],
+      [
+        "systools_make",
+        "replace_paths/3"
+      ],
+      [
+        "systools_make",
+        "sort_appls/4"
+      ],
+      [
+        "systools_make",
+        "split_app_incl/3"
+      ],
+      [
+        "systools_make",
+        "t_list_p/1"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 32,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "code",
+        "'-all_available/2-F/2-1-'/2"
+      ],
+      [
+        "code",
+        "'-all_available/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "code",
+        "'-do_par_fun/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "code",
+        "'-load_code_server_prerequisites/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "core_pp",
+        "'-format_1/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "core_pp",
+        "'-format_1/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "core_pp",
+        "'-format_1/2-lc$^2/1-2-'/1"
+      ],
+      [
+        "core_pp",
+        "format_clauses/2"
+      ],
+      [
+        "core_pp",
+        "format_funcs/2"
+      ],
+      [
+        "dialyzer_dep",
+        "'-merge_outs/2-zlc$^0/2-0-'/2"
+      ],
+      [
+        "erl_pp",
+        "'-legalize_vars/1-inlined-1-'/1"
+      ],
+      [
+        "merl",
+        "'-alpha_1/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "merl",
+        "'-alpha_1/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "merl",
+        "'-meta_template_1/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "merl",
+        "'-meta_template_1/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "merl",
+        "'-subst_1/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "merl",
+        "'-subst_1/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "merl",
+        "'-tree_1/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "merl",
+        "'-tree_1/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform/1-lc$^2/1-1-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform/1-lc$^3/1-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-enc_transform/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-add_erts_bin/4-lc$^1/1-1-'/5"
+      ],
+      [
+        "systools_make",
+        "'-check_applications/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-check_applications/1-lc$^1/1-1-'/5"
+      ],
+      [
+        "systools_make",
+        "'-check_modules/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-check_modules/3-lc$^1/1-1-'/4"
+      ],
+      [
+        "systools_make",
+        "'-create_mandatory_path/3-fun-0-'/3"
+      ],
+      [
+        "systools_make",
+        "'-dupl_regs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-dupl_regs/1-lc$^1/1-1-'/5"
+      ],
+      [
+        "systools_make",
+        "'-sort_appls/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "'-sort_appls/4-lc$^1/1-1-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 17,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "'-modified_modules/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "code",
+        "path_files/1"
+      ],
+      [
+        "code",
+        "verify_prepared/1"
+      ],
+      [
+        "core_pp",
+        "clean_anno_carefully_1/1"
+      ],
+      [
+        "dialyzer_dep",
+        "'-state__new/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "epp_dodger",
+        "fix_define/1"
+      ],
+      [
+        "erl_pp",
+        "maybe_sep1/9"
+      ],
+      [
+        "merl",
+        "'-merge_comments/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "merl",
+        "match_1/3"
+      ],
+      [
+        "merl",
+        "match_template_1/3"
+      ],
+      [
+        "systools_make",
+        "'-add_additional_files/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "'-make_set/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "check_apps/1"
+      ],
+      [
+        "systools_make",
+        "find_pos/2"
+      ],
+      [
+        "systools_make",
+        "get_flag/2"
+      ],
+      [
+        "systools_make",
+        "make_set/1"
+      ],
+      [
+        "systools_make",
+        "valid_variables/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 17,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "'-all_available/2-fun-1-'/3"
+      ],
+      [
+        "code",
+        "'-module_status/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "code",
+        "filter2/3"
+      ],
+      [
+        "code",
+        "finish_loading/1"
+      ],
+      [
+        "code",
+        "load_binary/3"
+      ],
+      [
+        "dialyzer_dep",
+        "state__new/1"
+      ],
+      [
+        "erl_pp",
+        "call/4"
+      ],
+      [
+        "erl_pp",
+        "consecutive/6"
+      ],
+      [
+        "erl_pp",
+        "frmt/3"
+      ],
+      [
+        "erl_pp",
+        "fun_clause/2"
+      ],
+      [
+        "merl",
+        "split_forms/3"
+      ],
+      [
+        "pubkey_cert_records",
+        "dec_transform_dist_point/1"
+      ],
+      [
+        "systools_make",
+        "'-add_dirs/4-fun-0-'/4"
+      ],
+      [
+        "systools_make",
+        "'-add_modules/5-fun-0-'/5"
+      ],
+      [
+        "systools_make",
+        "mk_tar/6"
+      ],
+      [
+        "systools_make",
+        "no_dupl/2"
+      ],
+      [
+        "systools_make",
+        "specified/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 17,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "'-load_mods/1-fun-0-'/1"
+      ],
+      [
+        "code",
+        "atomic_load/1"
+      ],
+      [
+        "code",
+        "get_object_code/1"
+      ],
+      [
+        "code",
+        "prepare_loading/1"
+      ],
+      [
+        "core_pp",
+        "format_list_tail/2"
+      ],
+      [
+        "core_pp",
+        "strip_line/1"
+      ],
+      [
+        "erl_pp",
+        "sep/1"
+      ],
+      [
+        "merl",
+        "alpha_1/2"
+      ],
+      [
+        "merl",
+        "meta_template_1/1"
+      ],
+      [
+        "merl",
+        "parse_1/1"
+      ],
+      [
+        "merl",
+        "subst_1/2"
+      ],
+      [
+        "merl",
+        "switch_1/4"
+      ],
+      [
+        "merl",
+        "tree_1/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "extension_id/1"
+      ],
+      [
+        "systools_make",
+        "'-check_src/4-fun-0-'/3"
+      ],
+      [
+        "systools_make",
+        "form_reading/1"
+      ],
+      [
+        "systools_make",
+        "load_appl_mods/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 16,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "normalize_paths/3"
+      ],
+      [
+        "core_pp",
+        "format_anno/2"
+      ],
+      [
+        "core_pp",
+        "width/4"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse_list/5"
+      ],
+      [
+        "epp_dodger",
+        "fix_form/1"
+      ],
+      [
+        "epp_dodger",
+        "quickscan_macros/2"
+      ],
+      [
+        "epp_dodger",
+        "scan_form/2"
+      ],
+      [
+        "epp_dodger",
+        "scan_macros/3"
+      ],
+      [
+        "epp_dodger",
+        "scan_macros_1/4"
+      ],
+      [
+        "erl_pp",
+        "'-handle_step/4-fun-0-'/4"
+      ],
+      [
+        "erl_pp",
+        "guard_no_when/2"
+      ],
+      [
+        "erl_pp",
+        "pname/1"
+      ],
+      [
+        "merl",
+        "flatten_text/1"
+      ],
+      [
+        "merl",
+        "limit/2"
+      ],
+      [
+        "merl",
+        "match_glob/4"
+      ],
+      [
+        "merl",
+        "match_template_2/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 20,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "core_pp",
+        "add_indent/2"
+      ],
+      [
+        "core_pp",
+        "format_def/2"
+      ],
+      [
+        "core_pp",
+        "format_record_id/1"
+      ],
+      [
+        "core_pp",
+        "indent/1"
+      ],
+      [
+        "core_pp",
+        "maybe_anno/3"
+      ],
+      [
+        "dialyzer_dep",
+        "state__add_deps/3"
+      ],
+      [
+        "dialyzer_dep",
+        "state__add_esc/2"
+      ],
+      [
+        "erl_pp",
+        "'-legalize_vars/1-fun-1-'/2"
+      ],
+      [
+        "erl_pp",
+        "constraint/2"
+      ],
+      [
+        "erl_pp",
+        "field_type/2"
+      ],
+      [
+        "erl_pp",
+        "fun_type/2"
+      ],
+      [
+        "erl_pp",
+        "lattribute/2"
+      ],
+      [
+        "erl_pp",
+        "ltype/2"
+      ],
+      [
+        "erl_pp",
+        "map_pair_type/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "oid_to_ml_dsa_algo/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "oid_to_ml_kem_algo/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "oid_to_slh_dsa_algo/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "translate_cert_polices/1"
+      ],
+      [
+        "systools_make",
+        "'-undefined_applications/1-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "form_err/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "all_available/2"
+      ],
+      [
+        "core_pp",
+        "get_line/1"
+      ],
+      [
+        "erl_pp",
+        "bit_elem_type/1"
+      ],
+      [
+        "erl_pp",
+        "lc_qual/2"
+      ],
+      [
+        "merl",
+        "compile_and_load/2"
+      ],
+      [
+        "systools_make",
+        "'-format_error/1-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-format_error/1-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "'-format_error/1-fun-2-'/1"
+      ],
+      [
+        "systools_make",
+        "add_top_apps_to_uses/3"
+      ],
+      [
+        "systools_make",
+        "check_module/4"
+      ],
+      [
+        "systools_make",
+        "find_app/2"
+      ],
+      [
+        "systools_make",
+        "find_pos/3"
+      ],
+      [
+        "systools_make",
+        "override_include/3"
+      ],
+      [
+        "systools_make",
+        "read_release/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 13,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "filter/3"
+      ],
+      [
+        "code",
+        "partition_load/3"
+      ],
+      [
+        "epp_dodger",
+        "format_error/1"
+      ],
+      [
+        "erl_pp",
+        "fun_clauses/3"
+      ],
+      [
+        "erl_pp",
+        "lexpr/3"
+      ],
+      [
+        "merl",
+        "parse_error/1"
+      ],
+      [
+        "systools_make",
+        "'-add_applications/5-fun-0-'/6"
+      ],
+      [
+        "systools_make",
+        "'-check_appl/1-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-collect_applications/2-fun-0-'/4"
+      ],
+      [
+        "systools_make",
+        "'-create_kernel_procs/1-fun-0-'/2"
+      ],
+      [
+        "systools_make",
+        "check_item/2"
+      ],
+      [
+        "systools_make",
+        "form_warn/2"
+      ],
+      [
+        "systools_make",
+        "sort_used_and_incl_appls/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "get_type_docs_from_ast/2"
+      ],
+      [
+        "dialyzer_dep",
+        "bind_pats_list/3"
+      ],
+      [
+        "dialyzer_dep",
+        "set__union/2"
+      ],
+      [
+        "dialyzer_dep",
+        "state__store_callsite/4"
+      ],
+      [
+        "epp_dodger",
+        "find_invalid_unicode/1"
+      ],
+      [
+        "epp_dodger",
+        "rewrite_form/1"
+      ],
+      [
+        "erl_pp",
+        "sig_type/1"
+      ],
+      [
+        "erl_pp",
+        "stack_backtrace/3"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-decode_extensions/2-fun-0-'/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_supportedPublicKey/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "partition_on_load/1"
+      ],
+      [
+        "dialyzer_dep",
+        "all_vars/2"
+      ],
+      [
+        "epp_dodger",
+        "quick_parse_form/3"
+      ],
+      [
+        "erl_pp",
+        "lexprs/2"
+      ],
+      [
+        "erl_pp",
+        "ltypes/2"
+      ],
+      [
+        "erl_pp",
+        "record_fields/2"
+      ],
+      [
+        "erl_pp",
+        "tuple/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform/1-fun-1-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-enc_transform/1-fun-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "where_is_file/2"
+      ],
+      [
+        "core_pp",
+        "format_clause_1/2"
+      ],
+      [
+        "epp_dodger",
+        "parse_file/3"
+      ],
+      [
+        "epp_dodger",
+        "parse_tokens/2"
+      ],
+      [
+        "merl",
+        "compare_trees/2"
+      ],
+      [
+        "merl",
+        "parse_2/1"
+      ],
+      [
+        "systools_make",
+        "add_dir/4"
+      ],
+      [
+        "systools_make",
+        "add_priv/3"
+      ],
+      [
+        "systools_make",
+        "make_script/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 5,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "core_pp",
+        "spaces/1"
+      ],
+      [
+        "dialyzer_dep",
+        "is_escape_op/2"
+      ],
+      [
+        "epp_dodger",
+        "rewrite/1"
+      ],
+      [
+        "erl_pp",
+        "word/2"
+      ],
+      [
+        "systools_make",
+        "is_app_type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "code",
+        "'-all_available/2-F/2-2-'/2"
+      ],
+      [
+        "core_pp",
+        "clean_anno_carefully/1"
+      ],
+      [
+        "core_pp",
+        "core_atom/1"
+      ],
+      [
+        "core_pp",
+        "is_trivial_guard/1"
+      ],
+      [
+        "core_pp",
+        "nl_indent/1"
+      ],
+      [
+        "core_pp",
+        "unindent/2"
+      ],
+      [
+        "erl_pp",
+        "'-legalize_vars/1-inlined-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-create_mandatory_path/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "ensure_modules_loaded/1"
+      ],
+      [
+        "erl_pp",
+        "state/1"
+      ],
+      [
+        "merl",
+        "match/2"
+      ],
+      [
+        "systools_make",
+        "make_script/3"
+      ],
+      [
+        "systools_make",
+        "make_tar/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 10,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "map__add/3"
+      ],
+      [
+        "dialyzer_dep",
+        "state__calls/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__deps/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__esc/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__get_rvals/2"
+      ],
+      [
+        "dialyzer_dep",
+        "state__letrecs/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__num_rvals/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "encode_supportedPublicKey/1"
+      ],
+      [
+        "systools_make",
+        "check_rel1/1"
+      ],
+      [
+        "systools_make",
+        "get_release1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "'-get_function_docs_from_ast/2-fun-0-'/3"
+      ],
+      [
+        "erl_pp",
+        "legalize_vars/1"
+      ],
+      [
+        "systools_make",
+        "add_appl/7"
+      ],
+      [
+        "systools_make",
+        "add_system_files/4"
+      ],
+      [
+        "systools_make",
+        "get_outdir/1"
+      ],
+      [
+        "systools_make",
+        "get_path/1"
+      ],
+      [
+        "systools_make",
+        "get_script_name/2"
+      ],
+      [
+        "systools_make",
+        "get_variables/1"
+      ],
+      [
+        "systools_make",
+        "parse_application/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "get_function_docs_from_ast/2"
+      ],
+      [
+        "core_pp",
+        "do_format_bitstr/2"
+      ],
+      [
+        "systools_make",
+        "'-kernel_processes/0-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "add_applications/5"
+      ],
+      [
+        "systools_make",
+        "check_appl/1"
+      ],
+      [
+        "systools_make",
+        "create_include_path/2"
+      ],
+      [
+        "systools_make",
+        "create_mandatory_path/3"
+      ],
+      [
+        "systools_make",
+        "strip_name_ebin/3"
+      ],
+      [
+        "systools_make",
+        "undefined_applications/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "bit_elems/2"
+      ],
+      [
+        "erl_pp",
+        "guard0/2"
+      ],
+      [
+        "erl_pp",
+        "latin1_state/1"
+      ],
+      [
+        "erl_pp",
+        "unicode_state/1"
+      ],
+      [
+        "merl",
+        "print/1"
+      ],
+      [
+        "merl",
+        "show/1"
+      ],
+      [
+        "merl",
+        "template_vars/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_extensions/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "encode_extensions/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "add_patha/2"
+      ],
+      [
+        "code",
+        "add_pathsa/2"
+      ],
+      [
+        "code",
+        "add_pathsz/2"
+      ],
+      [
+        "code",
+        "add_pathz/2"
+      ],
+      [
+        "code",
+        "replace_path/3"
+      ],
+      [
+        "code",
+        "set_path/2"
+      ],
+      [
+        "erl_pp",
+        "lattribute/3"
+      ],
+      [
+        "merl",
+        "compare_leaves/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "load_file/1"
+      ],
+      [
+        "code",
+        "which/1"
+      ],
+      [
+        "dialyzer_dep",
+        "output/1"
+      ],
+      [
+        "dialyzer_dep",
+        "set__is_element/2"
+      ],
+      [
+        "dialyzer_dep",
+        "set__size/1"
+      ],
+      [
+        "dialyzer_dep",
+        "set__to_ordsets/1"
+      ],
+      [
+        "systools_make",
+        "format_error/1"
+      ],
+      [
+        "systools_make",
+        "return/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "core_pp",
+        "format_anno_list/2"
+      ],
+      [
+        "core_pp",
+        "format_hseq/4"
+      ],
+      [
+        "core_pp",
+        "format_vseq/5"
+      ],
+      [
+        "erl_pp",
+        "bit_elem_types/1"
+      ],
+      [
+        "erl_pp",
+        "cr_clause/2"
+      ],
+      [
+        "erl_pp",
+        "fl1/5"
+      ],
+      [
+        "erl_pp",
+        "try_clause/2"
+      ],
+      [
+        "merl",
+        "pp_1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "get_function_docs_from_ast/1"
+      ],
+      [
+        "code",
+        "get_type_docs_from_ast/1"
+      ],
+      [
+        "erl_pp",
+        "lc_quals/2"
+      ],
+      [
+        "erl_pp",
+        "nonzero/1"
+      ],
+      [
+        "systools_make",
+        "create_path/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "load_abs/1"
+      ],
+      [
+        "erl_pp",
+        "fold_vars/3"
+      ],
+      [
+        "erl_pp",
+        "map_vars/2"
+      ],
+      [
+        "erl_pp",
+        "options/1"
+      ],
+      [
+        "merl",
+        "compile/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "core_pp",
+        "format_guard_1/2"
+      ],
+      [
+        "dialyzer_dep",
+        "bind_defs/2"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse_defs/5"
+      ],
+      [
+        "erl_pp",
+        "message/2"
+      ],
+      [
+        "erl_pp",
+        "specattr/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "load_bins/1"
+      ],
+      [
+        "code",
+        "load_mods/1"
+      ],
+      [
+        "merl",
+        "merge_comments/3"
+      ],
+      [
+        "systools_make",
+        "undef_appls/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "core_pp",
+        "is_simple_term/1"
+      ],
+      [
+        "erl_pp",
+        "'-fl/7-fun-0-'/6"
+      ],
+      [
+        "erl_pp",
+        "hash_after_integer/2"
+      ],
+      [
+        "systools_make",
+        "get_release/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "core_pp",
+        "maybe_anno/4"
+      ],
+      [
+        "erl_pp",
+        "f/5"
+      ],
+      [
+        "erl_pp",
+        "fl/7"
+      ],
+      [
+        "merl",
+        "merge_comments/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "load_abs/2"
+      ],
+      [
+        "epp_dodger",
+        "macro_atom/2"
+      ],
+      [
+        "erl_pp",
+        "indentation/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "add_external/1"
+      ],
+      [
+        "epp_dodger",
+        "do_parse_file/4"
+      ],
+      [
+        "erl_pp",
+        "map_field/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "record_name/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "namedCurves/1"
+      ],
+      [
+        "systools_make",
+        "'-create_path/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "ensure_prepare_loading/3"
+      ],
+      [
+        "dialyzer_dep",
+        "is_escape_op/3"
+      ],
+      [
+        "dialyzer_dep",
+        "is_literal_op/2"
+      ],
+      [
+        "dialyzer_dep",
+        "is_literal_op/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "'-insert_sep/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "locate_src/2"
+      ],
+      [
+        "systools_make",
+        "var_dir/4"
+      ],
+      [
+        "systools_make",
+        "variable_dir/4"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "module_changed_on_disk/2"
+      ],
+      [
+        "dialyzer_dep",
+        "primop/3"
+      ],
+      [
+        "dialyzer_dep",
+        "remote_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "core_pp",
+        "format_1/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "supportedCurvesTypes/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "supportedPublicKeyAlgorithms/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "bind_list/3"
+      ],
+      [
+        "erl_pp",
+        "abstract/2"
+      ],
+      [
+        "erl_pp",
+        "indent/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "parse/5"
+      ],
+      [
+        "erl_pp",
+        "'-lexprs/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_pp",
+        "'-ltypes/3-lc$^0/1-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "'-prepare_loading_3/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-add_erts_bin/4-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "modp/1"
+      ],
+      [
+        "merl",
+        "meta_template_2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "core_pp",
+        "needs_line_anno/1"
+      ],
+      [
+        "dialyzer_dep",
+        "is_only_external/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "merge_outs/1"
+      ],
+      [
+        "systools_make",
+        "duplicates/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "traverse_clauses/5"
+      ],
+      [
+        "systools_make",
+        "kernel_processes/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "filter_form/1"
+      ],
+      [
+        "systools_make",
+        "check_mod/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "macro/5"
+      ],
+      [
+        "systools_make",
+        "add_variable_tar/4"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "incr/2"
+      ],
+      [
+        "systools_make",
+        "strip_prefix/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "lfunction/2"
+      ],
+      [
+        "systools_make",
+        "collect_applications/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "line_size/3"
+      ],
+      [
+        "systools_make",
+        "cat/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "simple_type/2"
+      ],
+      [
+        "systools_make",
+        "xref_p/1"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "spacetab/0"
+      ],
+      [
+        "systools_make",
+        "check_src/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "merl",
+        "make_tree/2"
+      ],
+      [
+        "systools_make",
+        "cr_path/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "write_atom/2"
+      ],
+      [
+        "erl_pp",
+        "write_char/2"
+      ],
+      [
+        "erl_pp",
+        "write_singleton_atom_type/2"
+      ],
+      [
+        "erl_pp",
+        "write_string/2"
+      ],
+      [
+        "erl_pp",
+        "write_value/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "nsz/2"
+      ],
+      [
+        "erl_pp",
+        "spaces/2"
+      ],
+      [
+        "erl_pp",
+        "write_a_string/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "'-check_xref/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "behave/1"
+      ],
+      [
+        "systools_make",
+        "mandatory_applications/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "'-do_make_hybrid_boot/4-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-do_make_hybrid_boot/4-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "'-do_make_hybrid_boot/4-fun-3-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "add_path/2"
+      ],
+      [
+        "code",
+        "add_paths/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "get_chunk/2"
+      ],
+      [
+        "code",
+        "module_md5/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "core_pp",
+        "format/1"
+      ],
+      [
+        "core_pp",
+        "format_all/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "cond_clause/2"
+      ],
+      [
+        "erl_pp",
+        "if_clause/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "maybe_newlines/6"
+      ],
+      [
+        "erl_pp",
+        "maybe_sep/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "pubkey_cert_records",
+        "dec_transform/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "enc_transform/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "close_tar/2"
+      ],
+      [
+        "systools_make",
+        "del_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "error_mandatory_application/2"
+      ],
+      [
+        "systools_make",
+        "open_tar/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "make_script/1"
+      ],
+      [
+        "systools_make",
+        "make_tar/1"
+      ]
+    ]
+  },
+  {
+    "reference": "deallocate",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "beam_file_md5/2"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "call",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "build/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "do_par_fun_each/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "do_par_recv/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "ensure_modules_loaded_1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "get_doc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "code",
+        "prepare_check_uniq/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "code",
+        "prepare_loading_2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "core_pp",
+        "format_bitstr/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-map__finalize/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-state__store_callsite/4-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "set__filter/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "state__store_num_rvals/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "macro_call/6"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "parentheses/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "quick_macro_atom/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp_dodger",
+        "quickscan_macros_1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp_dodger",
+        "start_pos/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "'-fun_clauses/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "binary_type/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "func_clause/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "insert_newlines/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "lguard/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "list/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "nl_indent/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "trim",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "typeattr/3"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "return",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "merl",
+        "template_0/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "merl",
+        "template_vars_1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "'-add_top_apps_to_uses/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "'-check_sys_config/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "check_xref/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "form_tar_err/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "get_regexp_path/0"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "mk_tar/5"
+      ]
+    ]
+  }
+]

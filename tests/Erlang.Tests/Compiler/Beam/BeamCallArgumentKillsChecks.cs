@@ -24866,6 +24866,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongClosureResults = "Propagate opaque tail results through closure calls and preserve typed exchanges.";
+
+    private static void VerifyClosureResults()
+    {
+        const string source = """
+            -module(closure_results).
+            -export([direct/1,chain/1,typed/1,cycle/1]).
+            direct(X) -> lists:map(fun(A) -> io_lib:format("~p",[A]) end,X).
+            chain(X) -> lists:map(fun relay/1,X).
+            relay(A) -> finish(A).
+            finish(skip) -> [];
+            finish(A) -> ordsets:from_list(A).
+            typed(X) -> lists:map(fun(A) -> {value,A} end,X).
+            cycle(X) -> lists:map(fun walk/1,X).
+            walk({next,A}) -> walk(A);
+            walk(A) -> finish(A).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "closure_results.erl"));
+
+        bool Forwarded(string name)
+        {
+            var path = Body(name);
+            int make = Array.FindIndex(path, op => Opcode(op) == MakeFun);
+
+            return make > 0 && Opcode(path[make - 1]) == Move
+                && Value(Items(path[make], "Operands").Skip(1).First()) == 0
+                && !path.Any(op => Opcode(op) == Swap);
+        }
+
+        if (!Forwarded("direct") || !Forwarded("chain") || !Forwarded("cycle")
+            || !Body("typed").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongClosureResults);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongClosureResults);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32825,6 +32871,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeadFailureSlot();
         VerifyTupleOriginProof();
         VerifyConstructedArguments();
+        VerifyClosureResults();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

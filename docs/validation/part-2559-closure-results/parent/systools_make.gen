@@ -1,0 +1,10 @@
+~ format_errors/1
+{label,1}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],2433}]}
+{func_info,{atom,systools_make},{atom,format_errors},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{systools_make,'-format_errors/1-fun-0-',1},32,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],2434}]}
+{call_ext_only,2,{extfunc,lists,map,2}}

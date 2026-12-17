@@ -1507,17 +1507,17 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
                 || function.IsInlineFailure || parentFunction is null || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Match { Pattern: Pattern.Variable first, Value: Expr.Call { Arguments: [Expr.Variable a] } leftCall },
                         Expr.Match { Pattern: Pattern.Variable second, Value: Expr.Call { Arguments: [Expr.Variable b] } rightCall },
                         Expr.Call { Arguments: [Expr.Fun { SelfName: null } callback, var seed, Expr.Variable items] } tail
                     ]
-                        }
-                    }]
+                    }
+                }]
                 || !ReadOnlyField(tuple, out int field, out var tag) || tuple.Items[field] is not Pattern.Variable projected
                 || !DistinctBindings(
                     left,
@@ -3918,12 +3918,12 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [var pattern], Body: Expr.Call
                     {
-                        Arguments: [var first, Expr.FunctionReference reference, ..]
-                    } call
-                }]
+                        Guard: null, Patterns: [var pattern], Body: Expr.Call
+                        {
+                            Arguments: [var first, Expr.FunctionReference reference, ..]
+                        } call
+                    }]
                 || call.Arguments.Count >= FirstReservedXRegister
                 || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
                 || !TryResolveOrdinaryCallTarget(call, out string? module) || module == ErlangModuleNames.Module)
@@ -4051,15 +4051,9 @@ internal sealed partial class BeamModuleCompiler
 
         private static bool HasOpaqueCallResult(Expr expression)
         {
-            // The catch-all arm in beam_call_types:types/3 returns any().
-            const string mathModule = "math";
             Expr last = expression is Expr.Sequence sequence ? sequence.Items[^1] : expression;
 
-            return last is Expr.Call
-            {
-                DynamicRemote: false,
-                Module: not (null or ErlangModuleNames.Module or ListModuleNames.Module or MapModuleNames.Module or mathModule)
-            };
+            return last is Expr.Call { DynamicRemote: false, Module: { } module } && HasOpaqueExternalResult(module);
         }
 
         private bool TryEmitRegisterCapturedClosure(FunctionDefinition function)

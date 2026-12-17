@@ -1,0 +1,10 @@
+~ map__finalize/1
+{label,1}
+{line,[{location,[100,105,97,108,121,122,101,114,95,100,101,112,46,101,114,108],502}]}
+{func_info,{atom,dialyzer_dep},{atom,map__finalize},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{x,1}}
+{make_fun3,{dialyzer_dep,'-map__finalize/1-fun-0-',2},1,uniq,{x,0},{list,[]}}
+{line,[{location,[100,105,97,108,121,122,101,114,95,100,101,112,46,101,114,108],503}]}
+{call_ext_only,2,{extfunc,dict,map,2}}

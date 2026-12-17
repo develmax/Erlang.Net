@@ -460,8 +460,21 @@ internal sealed partial class BeamModuleCompiler
         return entries;
     }
 
-    private static HashSet<int> FindUnrestrictedClosureReturns(IReadOnlyList<BeamInstruction> body)
+    // beam_call_types:types/3 defaults to any outside the specialized modules.
+    private static bool HasOpaqueExternalResult(string module)
     {
+        const string mathModule = "math";
+
+        return module is not (ErlangModuleNames.Module or ListModuleNames.Module or MapModuleNames.Module or mathModule);
+    }
+
+    private HashSet<int> FindUnrestrictedClosureReturns(IReadOnlyList<BeamInstruction> body)
+    {
+        var atomNames = atoms.OrderBy(pair => pair.Value).Select(pair => pair.Key).ToArray();
+        var opaqueImports = imports.Where(pair => HasOpaqueExternalResult(atomNames[pair.Key.Module - 1]))
+            .Select(pair => pair.Value).ToHashSet();
+        var callers = new Dictionary<int, HashSet<int>>();
+        var opaqueResults = new HashSet<int>();
         var entries = new HashSet<int>();
         int entry = -1;
         int start = 0;
@@ -474,7 +487,36 @@ internal sealed partial class BeamModuleCompiler
                 entry = body[index] is { Definition.Opcode: Label, Operands: [var label] } ? (int)label.Value : -1;
             }
 
-            if (entry < 0 || body[index].Definition.Opcode != Return)
+            if (entry < 0)
+            {
+                continue;
+            }
+
+            // A tail call forwards the callee's result without refining it.
+            // Track only argument-independent evidence through the call graph.
+            // A projection may be specialized at another call site.
+            var instruction = body[index];
+            if (instruction.Definition.Opcode is TailLocalCall or TailLocalCallWithFrame)
+            {
+                int callee = (int)instruction.Operands[1].Value;
+                if (!callers.TryGetValue(callee, out var parents))
+                {
+                    parents = [];
+                    callers.Add(callee, parents);
+                }
+
+                parents.Add(entry);
+                continue;
+            }
+
+            if (instruction.Definition.Opcode is TailExternalCall or TailExternalCallWithFrame
+                && opaqueImports.Contains((int)instruction.Operands[1].Value))
+            {
+                opaqueResults.Add(entry);
+                continue;
+            }
+
+            if (instruction.Definition.Opcode != Return)
             {
                 continue;
             }
@@ -508,6 +550,27 @@ internal sealed partial class BeamModuleCompiler
                 entries.Add(entry);
             }
         }
+
+        // Joining any with another return type yields any. Visit recursive
+        // components only when a path to an opaque call has been established.
+        var pending = new Queue<int>(opaqueResults);
+        while (pending.TryDequeue(out int callee))
+        {
+            if (!callers.TryGetValue(callee, out var parents))
+            {
+                continue;
+            }
+
+            foreach (int parent in parents)
+            {
+                if (opaqueResults.Add(parent))
+                {
+                    pending.Enqueue(parent);
+                }
+            }
+        }
+
+        entries.UnionWith(opaqueResults);
 
         return entries;
     }
