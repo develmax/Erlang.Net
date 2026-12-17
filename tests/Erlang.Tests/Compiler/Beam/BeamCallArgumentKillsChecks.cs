@@ -24513,6 +24513,42 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongConsMoves = "Build adjacent cons cells without a temporary when the inputs expire.";
+
+    private static void VerifyConsMoves()
+    {
+        const string source = """
+            -module(cons_moves).
+            -export([pair/2,fail/2,with_tail/3,retained/2,shared/2]).
+            pair(A,B) -> emit(pair,[A,B],[]).
+            fail(A,B) -> erlang:error(badarg,[A,B]).
+            with_tail(A,B,T) -> [A,B|T].
+            retained(A,B) -> emit(B,[A,B],A).
+            shared(A,B) -> emit([A,B],A,B).
+            emit(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "cons_moves.erl"));
+        var fail = Body("fail");
+        int first = Array.FindIndex(fail, op => Opcode(op) == PutList);
+        if (first <= 0 || Opcode(fail[first - 1]) != TestHeap || Opcode(fail[first + 1]) != PutList
+            || Value(Items(fail[first], "Operands").Last()) != 1
+            || Value(Items(fail[first + 1], "Operands").First()) != 0
+            || Value(Items(Body("retained").First(op => Opcode(op) == PutList), "Operands").Last()) < 2)
+        {
+            throw new InvalidOperationException(WrongConsMoves);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongConsMoves);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32463,6 +32499,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySpillFields();
         VerifyClosureExchange();
         VerifyListSplit();
+        VerifyConsMoves();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

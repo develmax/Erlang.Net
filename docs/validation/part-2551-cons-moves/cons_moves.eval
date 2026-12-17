@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=cons_moves,{module,M}=code:load_abs(filename:rootname(File)),
+{pair,[a,b],[]}=M:pair(a,b),[a,b|rest]=M:with_tail(a,b,rest),
+{b,[a,b],a}=M:retained(a,b),{[a,b],a,b}=M:shared(a,b),
+try M:fail(a,b) of U->error(U) catch error:badarg:Stack -> [{M,fail,[a,b],_}|_]=Stack,ok end,
+io:format("ok~n"),halt().

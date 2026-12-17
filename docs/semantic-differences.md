@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2550. No whole file gains or losses. All 17 historical short list differences on erl_syntax were already resolved on the parent compiler. [Validation](validation/part-2550-list-split/README.md).
+Part 2551. Fifteen functions across all eight candidates gained. gen_sctp:recv/2 changed but still differs. No whole file gains or losses. [Validation](validation/part-2551-cons-moves/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

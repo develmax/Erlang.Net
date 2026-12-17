@@ -1,0 +1,121 @@
+{
+  "beam_lib": {
+    "total": 118,
+    "equal": 49,
+    "old": 48,
+    "gained": [
+      "diff_only/2"
+    ],
+    "lost": [],
+    "changed": [
+      "diff_only/2"
+    ],
+    "extra": 1
+  },
+  "fprof": {
+    "total": 140,
+    "equal": 46,
+    "old": 42,
+    "gained": [
+      "analyse/2",
+      "load_profile/2",
+      "profile/2",
+      "save_profile/2"
+    ],
+    "lost": [],
+    "changed": [
+      "analyse/2",
+      "load_profile/2",
+      "profile/2",
+      "save_profile/2"
+    ],
+    "extra": 1
+  },
+  "gen_event": {
+    "total": 107,
+    "equal": 44,
+    "old": 41,
+    "gained": [
+      "start/2",
+      "start_link/2",
+      "start_monitor/2"
+    ],
+    "lost": [],
+    "changed": [
+      "start/2",
+      "start_link/2",
+      "start_monitor/2"
+    ],
+    "extra": 0
+  },
+  "gen_sctp": {
+    "total": 40,
+    "equal": 18,
+    "old": 16,
+    "gained": [
+      "controlling_process/2",
+      "open/2"
+    ],
+    "lost": [],
+    "changed": [
+      "controlling_process/2",
+      "open/2",
+      "recv/2"
+    ],
+    "extra": 0
+  },
+  "snmpa_target_cache": {
+    "total": 42,
+    "equal": 22,
+    "old": 21,
+    "gained": [
+      "start_link/2"
+    ],
+    "lost": [],
+    "changed": [
+      "start_link/2"
+    ],
+    "extra": 0
+  },
+  "snmpm_net_if": {
+    "total": 88,
+    "equal": 41,
+    "old": 40,
+    "gained": [
+      "start_link/2"
+    ],
+    "lost": [],
+    "changed": [
+      "start_link/2"
+    ],
+    "extra": 0
+  },
+  "snmpm_net_if_mt": {
+    "total": 97,
+    "equal": 35,
+    "old": 34,
+    "gained": [
+      "start_link/2"
+    ],
+    "lost": [],
+    "changed": [
+      "start_link/2"
+    ],
+    "extra": 0
+  },
+  "socket": {
+    "total": 185,
+    "equal": 73,
+    "old": 71,
+    "gained": [
+      "recv/2",
+      "recvfrom/2"
+    ],
+    "lost": [],
+    "changed": [
+      "recv/2",
+      "recvfrom/2"
+    ],
+    "extra": 1
+  }
+}

@@ -109,11 +109,57 @@ internal sealed partial class BeamModuleCompiler
 
         using var output = new MemoryStream();
         int copied = 0;
+        BeamProjectionFlow? flow = null;
         for (int index = 0; index + 4 < body.Count; index++)
         {
             BeamInstruction staged = body[index];
             BeamInstruction independent = body[index + 2];
             BeamInstruction copy = body[index + 3];
+            if (staged is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } original,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } savedHead]
+                }
+                && body[index + 1] is
+                {
+                    Definition.Opcode: PutList,
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } item,
+                    { Kind: BeamOperandParameters.X or BeamOperandParameters.Nil, TypeIndex: null } suffix, var intermediate]
+                }
+                && independent is
+                {
+                    Definition.Opcode: PutList,
+                    Operands: [var firstHead, var firstTail, { Kind: BeamOperandParameters.X, TypeIndex: null } final]
+                }
+                && original == intermediate && original == firstTail && firstHead == savedHead
+                && savedHead != original && savedHead != item && savedHead != suffix && original != item)
+            {
+                // The inner cons consumes its head before defining the tail
+                // of the outer cons. Reuse the first available register only
+                // if both its old value and the displaced copies are dead.
+                flow ??= new BeamProjectionFlow(body);
+                int use = index + 2;
+                var inner = item.Value < savedHead.Value ? item : savedHead;
+                if ((original == final || flow.IsFallthroughTemporaryDead(use, original))
+                    && (savedHead == final || flow.IsFallthroughTemporaryDead(use, savedHead))
+                    && (inner == savedHead || inner == final || flow.IsFallthroughTemporaryDead(use, inner)))
+                {
+                    output.Write(code.Span[copied..staged.Offset]);
+                    output.WriteByte(PutList);
+                    WriteRegister(output, item);
+                    WriteTupleJoinOperand(output, suffix);
+                    WriteRegister(output, inner);
+                    output.WriteByte(PutList);
+                    WriteRegister(output, original);
+                    WriteRegister(output, inner);
+                    WriteRegister(output, final);
+                    copied = copy.Offset;
+                    index = use;
+                    continue;
+                }
+            }
+
             if (staged is not
                 {
                     Definition.Opcode: Move,

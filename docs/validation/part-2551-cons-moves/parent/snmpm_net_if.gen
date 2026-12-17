@@ -1,0 +1,13 @@
+~ start_link/2
+{label,1}
+{line,[{location,[115,110,109,112,109,95,110,101,116,95,105,102,46,101,114,108],115}]}
+{func_info,{atom,snmpm_net_if},{atom,start_link},2}
+{label,2}
+{test_heap,4,2}
+{move,{x,0},{x,2}}
+{put_list,{x,1},nil,{x,0}}
+{put_list,{x,2},{x,0},{x,1}}
+{move,nil,{x,2}}
+{move,{atom,snmpm_net_if},{x,0}}
+{line,[{location,[115,110,109,112,109,95,110,101,116,95,105,102,46,101,114,108],120}]}
+{call_ext_only,3,{extfunc,gen_server,start_link,3}}

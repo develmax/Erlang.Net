@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2550 reuses the C# branch liveness analysis and compact operand writer following Apache-2.0 OTP beam_ssa_pre_codegen:opt_get_list_is/4, expire_active/4, select_register/2 and beam_z:undo_renames/1. No new dependency. [Validation](validation/part-2550-list-split/README.md).
+Part 2551 reuses the C# branch liveness analysis and compact operand writer following Apache-2.0 OTP beam_ssa_pre_codegen:expire_active/4, select_register/2 and beam_ssa_codegen. No new dependency. [Validation](validation/part-2551-cons-moves/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 
