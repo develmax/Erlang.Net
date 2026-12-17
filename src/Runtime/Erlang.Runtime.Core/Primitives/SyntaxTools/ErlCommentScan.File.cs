@@ -2,6 +2,8 @@
 // Copyright 1997-2006 Richard Carlsson
 // Copyright Ericsson AB 2009-2025. All Rights Reserved.
 // OTP-29.1.1 erl_comment_scan:file/1 and relevant epp.erl encoding reader.
+// epp.erl portions: Copyright Ericsson AB 1996-2026. All Rights Reserved.
+// https://github.com/erlang/otp/blob/OTP-29.1.1/lib/stdlib/src/epp.erl
 
 namespace Erlang;
 
