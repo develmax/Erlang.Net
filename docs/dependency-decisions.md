@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2562 reuses the C# terminal closure frame pass and argument cycle writer following Apache-2.0 OTP beam_ssa_pre_codegen:need_frame_1 and collect_available, beam_call_types:types/3, beam_block:swap_opt_block. No new dependency. [Validation](validation/part-2562-terminal-funs/README.md).
+Part 2563 reuses the C# predicate return traversal and type encoder following Apache-2.0 OTP beam_ssa_opt:ssa_opt_redundant_br and redundant_br_safe_bool, beam_ssa_codegen and beam_ssa_type. No new dependency. [Validation](validation/part-2563-guard-results/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

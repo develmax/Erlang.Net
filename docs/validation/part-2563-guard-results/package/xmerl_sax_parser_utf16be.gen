@@ -1,0 +1,31 @@
+~ '-parse_version_info/3-fun-0-'/1
+{label,1}
+{line,[{location,[120,109,101,114,108,95,115,97,120,95,112,97,114,115,101,114,95,117,116,102,49,54,98,101,46,101,114,108],506}]}
+{func_info,{atom,xmerl_sax_parser_utf16be},{atom,'-parse_version_info/3-fun-0-'},1}
+{label,2}
+{test,is_ge,{f,3},[{x,0},{integer,48}]}
+{bif,'>=',{f,0},[{integer,57},{tr,{x,0},any}],{x,0}}
+return
+{label,3}
+{move,{atom,false},{x,0}}
+return
+~ is_ideographic/1
+{label,1}
+{line,[{location,[120,109,101,114,108,95,115,97,120,95,112,97,114,115,101,114,95,117,116,102,49,54,98,101,46,101,114,108],4263}]}
+{func_info,{atom,xmerl_sax_parser_utf16be},{atom,is_ideographic},1}
+{label,2}
+{test,is_ge,{f,3},[{x,0},{integer,19968}]}
+{test,is_ge,{f,3},[{integer,40869},{x,0}]}
+{move,{atom,true},{x,0}}
+return
+{label,3}
+{test,is_eq_exact,{f,4},[{x,0},{integer,12295}]}
+{move,{atom,true},{x,0}}
+return
+{label,4}
+{test,is_ge,{f,5},[{x,0},{integer,12321}]}
+{bif,'>=',{f,0},[{integer,12329},{tr,{x,0},any}],{x,0}}
+return
+{label,5}
+{move,{atom,false},{x,0}}
+return

@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ExactMatchPredicateReturns.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ExactMatchPredicateReturns.cs" Link="Compilation/BeamModuleCompiler.ExactMatchPredicateReturns.cs" />
+  </ItemGroup>
+</Project>

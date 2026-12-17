@@ -1,6 +1,6 @@
 # Next steps
 
-Follow proven local closure invocations to the source of their arity and return type. [Validation](validation/part-2562-terminal-funs/README.md).
+Account for function_clause reservations before assigning residual lambda identities. [Validation](validation/part-2563-guard-results/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

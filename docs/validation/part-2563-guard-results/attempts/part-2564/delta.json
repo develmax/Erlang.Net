@@ -1,0 +1,178 @@
+{
+  "code_server": {
+    "total": 144,
+    "equal": 50,
+    "old": 49,
+    "gained": [
+      "'-is_numstr/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-is_numstr/1-fun-0-'/1"
+    ],
+    "extra": 1
+  },
+  "dialyzer_utils": {
+    "total": 157,
+    "equal": 50,
+    "old": 50,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "is_fa/1"
+    ],
+    "extra": 1
+  },
+  "ftp_internal": {
+    "total": 120,
+    "equal": 59,
+    "old": 58,
+    "gained": [
+      "'-open_options/1-fun-6-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-open_options/1-fun-6-'/1",
+      "'-open_options/1-fun-9-'/1"
+    ],
+    "extra": 0
+  },
+  "release_handler": {
+    "total": 172,
+    "equal": 62,
+    "old": 61,
+    "gained": [
+      "check_timeout/1"
+    ],
+    "lost": [],
+    "changed": [
+      "check_timeout/1",
+      "install_option/1"
+    ],
+    "extra": 0
+  },
+  "reltool_utils": {
+    "total": 72,
+    "equal": 33,
+    "old": 32,
+    "gained": [
+      "'-split_app_name/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-split_app_name/1-fun-0-'/1"
+    ],
+    "extra": 0
+  },
+  "snmpa_mib": {
+    "total": 85,
+    "equal": 58,
+    "old": 55,
+    "gained": [
+      "'-get_cacheopt_age/2-fun-0-'/1",
+      "'-get_cacheopt_autogc/2-fun-0-'/1",
+      "'-get_cacheopt_gcverbose/2-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_cacheopt_age/2-fun-0-'/1",
+      "'-get_cacheopt_autogc/2-fun-0-'/1",
+      "'-get_cacheopt_gcverbose/2-fun-0-'/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_sax_parser_latin1": {
+    "total": 170,
+    "equal": 14,
+    "old": 13,
+    "gained": [
+      "'-parse_version_info/3-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_version_info/3-fun-0-'/1",
+      "is_base_char/1",
+      "is_digit/1",
+      "is_ideographic/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_sax_parser_list": {
+    "total": 170,
+    "equal": 14,
+    "old": 13,
+    "gained": [
+      "'-parse_version_info/3-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_version_info/3-fun-0-'/1",
+      "is_base_char/1",
+      "is_digit/1",
+      "is_ideographic/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_sax_parser_utf16be": {
+    "total": 170,
+    "equal": 13,
+    "old": 12,
+    "gained": [
+      "'-parse_version_info/3-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_version_info/3-fun-0-'/1",
+      "is_base_char/1",
+      "is_digit/1",
+      "is_ideographic/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_sax_parser_utf16le": {
+    "total": 170,
+    "equal": 13,
+    "old": 12,
+    "gained": [
+      "'-parse_version_info/3-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_version_info/3-fun-0-'/1",
+      "is_base_char/1",
+      "is_digit/1",
+      "is_ideographic/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_sax_parser_utf8": {
+    "total": 170,
+    "equal": 13,
+    "old": 12,
+    "gained": [
+      "'-parse_version_info/3-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_version_info/3-fun-0-'/1",
+      "is_base_char/1",
+      "is_digit/1",
+      "is_ideographic/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_xsd_type": {
+    "total": 166,
+    "equal": 67,
+    "old": 66,
+    "gained": [
+      "'-check_time/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-check_simpleType/3-fun-3-'/1",
+      "'-check_time/1-fun-0-'/1"
+    ],
+    "extra": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 12,
+  "Counts": {
+    "Different": 12
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_utils.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_utils.erl",
+      "Detail": "Original length 71616, generated length 73264. AtU8 5463-\u003E4989, Code 18024-\u003E20386, ImpT 1648-\u003E1660, ExpT 352-\u003E352, FunT 700-\u003E724, LitT 1162-\u003E1069, LocT 1540-\u003E1360, Attr 39-\u003E39, Line 964-\u003E984, Type 68-\u003E39",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ftp-1.2.6\\ebin\\ftp_internal.beam",
+      "Status": "Different",
+      "Source": "lib\\ftp-1.2.6\\src\\ftp_internal.erl",
+      "Detail": "Original length 87124, generated length 90884. AtU8 3600-\u003E3599, Code 22997-\u003E26843, ImpT 976-\u003E952, ExpT 568-\u003E568, FunT 460-\u003E460, LitT 1744-\u003E1673, LocT 880-\u003E880, Attr 70-\u003E70, Line 1136-\u003E1168, Type 43-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\code_server.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\code_server.erl",
+      "Detail": "Original length 61600, generated length 63644. AtU8 3744-\u003E3714, Code 17641-\u003E19738, ImpT 1108-\u003E1096, ExpT 136-\u003E136, FunT 340-\u003E340, LitT 754-\u003E772, LocT 1600-\u003E1588, Attr 39-\u003E39, Line 928-\u003E964, Type 72-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\reltool-1.1\\ebin\\reltool_utils.beam",
+      "Status": "Different",
+      "Source": "lib\\reltool-1.1\\src\\reltool_utils.erl",
+      "Detail": "Original length 42348, generated length 42728. AtU8 2252-\u003E2253, Code 6922-\u003E7298, ImpT 880-\u003E880, ExpT 592-\u003E592, FunT 268-\u003E268, LitT 1507-\u003E1533, LocT 280-\u003E280, Attr 64-\u003E64, Line 398-\u003E400, Type 44-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\sasl-4.4\\ebin\\release_handler.beam",
+      "Status": "Different",
+      "Source": "lib\\sasl-4.4\\src\\release_handler.erl",
+      "Detail": "Original length 94360, generated length 96412. AtU8 5002-\u003E5003, Code 24036-\u003E26064, ImpT 1252-\u003E1228, ExpT 592-\u003E592, FunT 388-\u003E388, LitT 1577-\u003E1577, LocT 1480-\u003E1480, Attr 70-\u003E70, Line 1722-\u003E1776, Type 24-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa_mib.erl",
+      "Detail": "Original length 40964, generated length 41904. AtU8 2183-\u003E2191, Code 9783-\u003E10662, ImpT 484-\u003E508, ExpT 460-\u003E460, FunT 124-\u003E124, LitT 2248-\u003E2271, LocT 568-\u003E568, Attr 135-\u003E135, Line 542-\u003E554, Type 22-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_latin1.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_latin1.erl",
+      "Detail": "Original length 204676, generated length 212896. AtU8 4271-\u003E4261, Code 75327-\u003E88313, ImpT 688-\u003E712, ExpT 112-\u003E112, FunT 2428-\u003E2428, LitT 5944-\u003E5937, LocT 1936-\u003E1936, Attr 39-\u003E39, Line 2503-\u003E2657, Type 5021-\u003E86",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_list.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_list.erl",
+      "Detail": "Original length 183284, generated length 194304. AtU8 4269-\u003E4259, Code 59785-\u003E74424, ImpT 688-\u003E712, ExpT 112-\u003E112, FunT 2428-\u003E2428, LitT 5939-\u003E7002, LocT 1936-\u003E1936, Attr 39-\u003E39, Line 2458-\u003E2618, Type 4919-\u003E68",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf16be.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_utf16be.erl",
+      "Detail": "Original length 206512, generated length 220572. AtU8 4272-\u003E4262, Code 76574-\u003E95460, ImpT 688-\u003E712, ExpT 112-\u003E112, FunT 2452-\u003E2452, LitT 5960-\u003E5953, LocT 1936-\u003E1936, Attr 39-\u003E39, Line 2503-\u003E2657, Type 5093-\u003E104",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf16le.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_utf16le.erl",
+      "Detail": "Original length 206540, generated length 220600. AtU8 4272-\u003E4262, Code 76574-\u003E95460, ImpT 688-\u003E712, ExpT 112-\u003E112, FunT 2452-\u003E2452, LitT 5960-\u003E5953, LocT 1936-\u003E1936, Attr 39-\u003E39, Line 2503-\u003E2657, Type 5093-\u003E104",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf8.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_utf8.erl",
+      "Detail": "Original length 206260, generated length 220320. AtU8 4269-\u003E4259, Code 76609-\u003E95503, ImpT 688-\u003E712, ExpT 112-\u003E112, FunT 2452-\u003E2452, LitT 5967-\u003E5960, LocT 1936-\u003E1936, Attr 39-\u003E39, Line 2503-\u003E2657, Type 5093-\u003E104",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xsd_type.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_xsd_type.erl",
+      "Detail": "Original length 73176, generated length 75908. AtU8 5461-\u003E5361, Code 21130-\u003E24269, ImpT 616-\u003E652, ExpT 220-\u003E220, FunT 1324-\u003E1324, LitT 887-\u003E881, LocT 1780-\u003E1744, Attr 39-\u003E39, Line 938-\u003E954, Type 372-\u003E50",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

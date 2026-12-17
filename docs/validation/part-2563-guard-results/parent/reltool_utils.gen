@@ -1,0 +1,16 @@
+~ '-split_app_name/1-fun-0-'/1
+{label,1}
+{line,[{location,[114,101,108,116,111,111,108,95,117,116,105,108,115,46,101,114,108],89}]}
+{func_info,{atom,reltool_utils},{atom,'-split_app_name/1-fun-0-'},1}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,0},{integer,46}]}
+{move,{atom,true},{x,0}}
+return
+{label,3}
+{test,is_ge,{f,4},[{x,0},{integer,48}]}
+{test,is_ge,{f,4},[{integer,57},{x,0}]}
+{move,{atom,true},{x,0}}
+return
+{label,4}
+{move,{atom,false},{x,0}}
+return

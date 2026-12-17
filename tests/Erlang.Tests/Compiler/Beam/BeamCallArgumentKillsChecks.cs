@@ -25072,6 +25072,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardResults = "Return the final total guard predicate and keep fallible guard edges.";
+
+    private static void VerifyGuardResults()
+    {
+        const string source = """
+            -module(guard_results).
+            -export([nonneg/1,dec/1,edge/1,below/1,eq/2,alt/2,flag/1,other/1,unsafe/1,seek/2]).
+            nonneg(X) when is_integer(X), X>=0 -> true;
+            nonneg(_) -> false.
+            dec(X) when X>=$0, X=<$9 -> true;
+            dec(_) -> false.
+            edge(X) -> is_integer(X) andalso X>=1.
+            below(X) when is_integer(X), X<4 -> true;
+            below(_) -> false.
+            eq(X,Y) when X==Y -> true;
+            eq(_,_) -> false.
+            alt(X,Y) when X>Y -> true;
+            alt(_,_) -> false.
+            flag({key,X}) when is_integer(X) -> true;
+            flag(_) -> false.
+            other(X) when X>=0 -> ok;
+            other(_) -> false.
+            unsafe(X) when element(1,X) -> true;
+            unsafe(_) -> false.
+            seek(Key,[H|Tail]) when Key > H -> seek(Key,Tail);
+            seek(Key,[H|_]) when Key < H -> false;
+            seek(_,[_|_]) -> true;
+            seek(_,[]) -> false.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guard_results.erl"));
+
+        if (!Body("below").Any(op => Opcode(op) == BifTwo)
+            || !Body("eq").Any(op => Opcode(op) == BifTwo)
+            || !Body("alt").Any(op => Opcode(op) == BifTwo)
+            || !Body("flag").Any(op => Opcode(op) == BifOne)
+            || !Body("seek").Any(op => Opcode(op) == IsGreaterOrEqual)
+            || !Body("other").Any(op => Opcode(op) == IsGreaterOrEqual)
+            || !Body("unsafe").Any(op => Opcode(op) == BifTwo))
+        {
+            throw new InvalidOperationException(WrongGuardResults);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGuardResults);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33035,6 +33088,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleArgumentCycles();
         VerifyOrderedFieldCycles();
         VerifyTerminalFunArguments();
+        VerifyGuardResults();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

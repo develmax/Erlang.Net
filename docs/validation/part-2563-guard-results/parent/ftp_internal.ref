@@ -1,0 +1,29 @@
+~ '-open_options/1-fun-8-'/1
+{label,1}
+{line,[{location,[102,116,112,95,105,110,116,101,114,110,97,108,46,101,114,108],2377}]}
+{func_info,{atom,ftp_internal},{atom,'-open_options/1-fun-8-'},1}
+{label,2}
+{test,is_integer,{f,3},[{x,0}]}
+{bif,'>=',{f,0},[{tr,{x,0},{t_integer,any}},{integer,0}],{x,0}}
+return
+{label,3}
+{bif,'=:=',{f,0},[{x,0},{atom,infinity}],{x,0}}
+return
+~ '-open_options/1-fun-9-'/1
+{label,1}
+{line,[{location,[102,116,112,95,105,110,116,101,114,110,97,108,46,101,114,108],2382}]}
+{func_info,{atom,ftp_internal},{atom,'-open_options/1-fun-9-'},1}
+{label,2}
+{test,is_tuple,{f,4},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},3]}
+{get_tuple_element,{x,0},0,{x,1}}
+{test,is_atom,{f,3},[{x,1}]}
+{get_tuple_element,{x,0},1,{x,0}}
+{bif,is_atom,{f,0},[{x,0}],{x,0}}
+return
+{label,3}
+{move,{atom,false},{x,0}}
+return
+{label,4}
+{bif,'=:=',{f,0},[{x,0},{atom,ignore}],{x,0}}
+return

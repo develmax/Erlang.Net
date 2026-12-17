@@ -1,0 +1,11 @@
+~ '-get_cacheopt_age/2-fun-0-'/1
+{label,1}
+{line,[{location,[115,110,109,112,97,95,109,105,98,46,101,114,108],800}]}
+{func_info,{atom,snmpa_mib},{atom,'-get_cacheopt_age/2-fun-0-'},1}
+{label,2}
+{test,is_integer,{f,3},[{x,0}]}
+{bif,'>=',{f,0},[{tr,{x,0},{t_integer,any}},{integer,1}],{x,0}}
+return
+{label,3}
+{move,{atom,false},{x,0}}
+return
