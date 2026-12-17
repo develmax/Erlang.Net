@@ -1,0 +1,79 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 10,
+  "Counts": {
+    "Different": 10
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\erl_types.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\erl_types.erl",
+      "Detail": "Original length 269708, generated length 293512. AtU8 10858-\u003E8672, Code 83799-\u003E110950, ImpT 916-\u003E940, ExpT 2164-\u003E2164, FunT 1996-\u003E2068, LitT 3195-\u003E2959, LocT 4324-\u003E3388, Attr 243-\u003E243, Line 3803-\u003E3918, Type 234-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\init.beam",
+      "Status": "Different",
+      "Source": "lib\\erts-17.1\\src\\init.erl",
+      "Detail": "Original length 70224, generated length 72588. AtU8 4637-\u003E4534, Code 18875-\u003E21389, ImpT 1132-\u003E1132, ExpT 304-\u003E304, FunT 412-\u003E412, LitT 1393-\u003E1396, LocT 1768-\u003E1732, Attr 39-\u003E39, Line 1038-\u003E1066, Type 83-\u003E44",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\global.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\global.erl",
+      "Detail": "Original length 104464, generated length 108168. AtU8 5810-\u003E5619, Code 28208-\u003E32252, ImpT 1372-\u003E1408, ExpT 472-\u003E472, FunT 892-\u003E892, LitT 1846-\u003E1899, LocT 2092-\u003E1984, Attr 70-\u003E70, Line 1927-\u003E1992, Type 236-\u003E42",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_schema.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_schema.erl",
+      "Detail": "Original length 169696, generated length 174524. AtU8 10925-\u003E10601, Code 48570-\u003E53957, ImpT 2248-\u003E2332, ExpT 1048-\u003E1048, FunT 1564-\u003E1564, LitT 5021-\u003E4852, LocT 3088-\u003E2944, Line 3702-\u003E3790, Type 158-\u003E66",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_dbg.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_dbg.erl",
+      "Detail": "Original length 36660, generated length 37376. AtU8 2149-\u003E2089, Code 6928-\u003E7733, ImpT 772-\u003E796, ExpT 412-\u003E412, FunT 364-\u003E364, LocT 580-\u003E556, Attr 70-\u003E70, Line 430-\u003E444, Type 83-\u003E40",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_xfer.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_xfer.erl",
+      "Detail": "Original length 49704, generated length 50584. AtU8 2628-\u003E2622, Code 12677-\u003E14062, ImpT 256-\u003E256, ExpT 472-\u003E472, FunT 172-\u003E172, LitT 1348-\u003E1319, LocT 436-\u003E436, Attr 39-\u003E39, Line 644-\u003E654, Type 551-\u003E68",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\c.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\c.erl",
+      "Detail": "Original length 56188, generated length 57156. AtU8 2750-\u003E2762, Code 12646-\u003E13703, ImpT 1348-\u003E1384, ExpT 676-\u003E676, FunT 436-\u003E436, LitT 3841-\u003E3841, LocT 1012-\u003E1012, Attr 39-\u003E39, Line 796-\u003E800, Type 159-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\zip.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\zip.erl",
+      "Detail": "Original length 106408, generated length 110464. AtU8 4516-\u003E4507, Code 27475-\u003E31826, StrT 38-\u003E18, ImpT 1132-\u003E1156, ExpT 292-\u003E292, FunT 796-\u003E820, LitT 1467-\u003E1475, LocT 1804-\u003E1804, Attr 97-\u003E97, Line 1487-\u003E1606, Type 516-\u003E70",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\lcnt.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\lcnt.erl",
+      "Detail": "Original length 58140, generated length 60280. AtU8 2509-\u003E2413, Code 15126-\u003E17503, ImpT 760-\u003E784, ExpT 568-\u003E568, FunT 268-\u003E268, LitT 2315-\u003E2278, LocT 1120-\u003E1072, Attr 152-\u003E152, Line 770-\u003E814, Type 174-\u003E52",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_ucs.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_ucs.erl",
+      "Detail": "Original length 22672, generated length 22264. AtU8 1151-\u003E1157, Code 6269-\u003E6820, ImpT 244-\u003E268, ExpT 400-\u003E400, FunT 268-\u003E268, LocT 232-\u003E232, Attr 39-\u003E39, Line 336-\u003E336, Type 1170-\u003E184",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

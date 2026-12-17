@@ -1,0 +1,22 @@
+~ t/1
+{label,1}
+{line,[{location,[122,105,112,46,101,114,108],864}]}
+{func_info,{atom,zip},{atom,t},1}
+{label,2}
+{test,is_pid,{f,3},[{x,0}]}
+{call_only,1,{zip,zip_t,1}}
+{label,3}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{zip,raw_short_print_info_etc,5},4,uniq,{x,1},{list,[]}}
+{call_only,2,{zip,t,2}}
+~ tt/1
+{label,1}
+{line,[{location,[122,105,112,46,101,114,108],895}]}
+{func_info,{atom,zip},{atom,tt},1}
+{label,2}
+{test,is_pid,{f,3},[{x,0}]}
+{call_only,1,{zip,zip_tt,1}}
+{label,3}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{zip,raw_long_print_info_etc,5},5,uniq,{x,1},{list,[]}}
+{call_only,2,{zip,t,2}}

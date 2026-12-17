@@ -5,7 +5,7 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
-    private byte[]? FoldTerminalClosureFrames(ReadOnlyMemory<byte> code, int labelCount)
+    private byte[]? FoldTerminalClosureFrames(ReadOnlyMemory<byte> code, int labelCount, bool retiredCaptureOnly = false)
     {
         if (ModuleOptimizationDisabled || !code.Span.Contains(MakeFun))
         {
@@ -35,11 +35,14 @@ internal sealed partial class BeamModuleCompiler
         {
             BeamInstruction allocate = body[index];
             if (allocate is not { Definition.Opcode: AllocateHeap, Operands: [var frame, _, var live] }
-                || frame.Value > 1 || TerminalClosureEntryArity(body, index) is not { } arity || live.Value > arity)
+                || frame.Value > 1)
             {
                 continue;
             }
 
+            // need_frame examines individual blocks. A straight-line
+            // allocation through a matching tail release has no intervening
+            // edge, handler or X clobber, even after a failed entry guard.
             int closureIndex = index + 1;
             BeamOperand? preserved = null;
             if (body[closureIndex] is
@@ -55,9 +58,10 @@ internal sealed partial class BeamModuleCompiler
             }
 
             BeamInstruction closure = body[closureIndex];
+            var slot = new BeamOperand(BeamOperandParameters.Y, 0);
             if (closure.Definition.Opcode != MakeFun
-                || closure.Operands.Skip(3).Any(operand => operand.Kind != BeamOperandParameters.X
-                    || operand.TypeIndex is not null || operand.Value >= live.Value))
+                || closure.Operands.Skip(3).Any(operand => !(operand == slot && preserved is not null)
+                    && (operand.Kind != BeamOperandParameters.X || operand.TypeIndex is not null || operand.Value >= live.Value)))
             {
                 continue;
             }
@@ -70,16 +74,27 @@ internal sealed partial class BeamModuleCompiler
             // A saved argument consumed in the first free X register can
             // trade places with the closure. Literal arguments emitted in
             // between cannot read either register or trigger collection.
-            if (frame.Value.IsOne && preserved == original && SsaTypeInferenceEnabled
+            if (preserved is not null && preserved != original && body[next] is
+                {
+                    Definition.Opcode: Move, Operands: [var from, var restored]
+                } && from == slot && restored == preserved)
+            {
+                // The input survives make_fun3. Its save and reload cancel,
+                // including any use of the same saved value as a capture.
+                next++;
+            }
+            else if (frame.Value.IsOne && preserved == original && SsaTypeInferenceEnabled
                 && body[next] is
                 {
                     Definition.Opcode: Move, Operands: [
                     { Kind: BeamOperandParameters.Y, Value.IsZero: true, TypeIndex: null },
                     { Kind: BeamOperandParameters.X, TypeIndex: null } saved]
-                } && saved.Value == live.Value)
+                } && (saved.Value == live.Value || saved.Value < preserved.Value
+                    && body[closureIndex].Operands.Skip(3).Contains(saved)))
             {
                 swap = true;
                 destination = saved;
+                nextArgument = (int)BigInteger.Max(saved.Value, original.Value) + 1;
                 next++;
             }
             else if (frame.Value.IsOne)
@@ -115,6 +130,12 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
+            if (retiredCaptureOnly && (!swap || destination.Value >= original.Value
+                || !closure.Operands.Skip(3).Contains(destination)))
+            {
+                continue;
+            }
+
             int lines = next;
             while (swap && lines < body.Count && body[lines] is
                 {
@@ -146,7 +167,7 @@ internal sealed partial class BeamModuleCompiler
                 || destination is not { Kind: BeamOperandParameters.X, TypeIndex: null }
                 || destination.Value >= outgoing.Value || destination.Value > live.Value
                 || (swap ? outgoing.Value != nextArgument : outgoing.Value > BigInteger.Max(live.Value, destination.Value + 1))
-                || !EndOfTerminalClosure(body, callIndex + 1)
+                || swap && original.Value >= outgoing.Value
                 || (body[callIndex].Definition.Opcode == TailExternalCallWithFrame
                     && !AllowsUnframedTerminalClosureCall((int)target.Value)))
             {
@@ -170,14 +191,25 @@ internal sealed partial class BeamModuleCompiler
             output.Write(code.Span[(allocate.Offset + 1 + allocation.Position)..body[index + 1].Offset]);
             output.Write(code.Span[closure.Offset..destinationStart]);
             BeamCompactWriter.Write(output, XRegisterTag, destination.Value);
-            output.Write(code.Span[(closure.Offset + 1 + closureOperands.Position)..body[closureIndex + 1].Offset]);
+            if (preserved is not null && closure.Operands.Skip(3).Contains(slot))
+            {
+                output.WriteByte(ExtendedListOperand);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, closure.Operands.Count - 3);
+                foreach (var capture in closure.Operands.Skip(3))
+                {
+                    WriteRegister(output, capture == slot ? preserved : capture);
+                }
+            }
+            else
+            {
+                output.Write(code.Span[(closure.Offset + 1 + closureOperands.Position)..body[closureIndex + 1].Offset]);
+            }
+
             output.Write(code.Span[body[next].Offset..body[lines].Offset]);
             if (swap)
             {
                 highestOpcode = Math.Max(highestOpcode, Swap);
-                output.WriteByte(Swap);
-                WriteRegister(output, original);
-                WriteRegister(output, destination);
+                WriteCallArgumentCycle(output, [(int)original.Value, (int)destination.Value]);
             }
 
             output.Write(code.Span[body[lines].Offset..call.Offset]);
@@ -206,40 +238,5 @@ internal sealed partial class BeamModuleCompiler
 
         bool IsTrap(string function, int arity) => atoms.TryGetValue(function, out int functionAtom)
             && imports.TryGetValue((erlang, functionAtom, arity), out int target) && target == import;
-    }
-
-    private static int? TerminalClosureEntryArity(IReadOnlyList<BeamInstruction> body, int allocation)
-    {
-        int label = allocation - 1;
-        while (label > 0 && body[label].Definition.Opcode == Line)
-        {
-            label--;
-        }
-
-        return label > 0 && body[label].Definition.Opcode == Label
-            && body[label - 1] is { Definition.Opcode: FunctionInfo, Operands: [_, _, var arity] }
-            ? (int)arity.Value
-            : null;
-    }
-
-    private static bool EndOfTerminalClosure(IReadOnlyList<BeamInstruction> body, int next)
-    {
-        if (body[next].Definition.Opcode == EndCode)
-        {
-            return true;
-        }
-
-        if (body[next].Definition.Opcode != Label)
-        {
-            return false;
-        }
-
-        next++;
-        while (next < body.Count && body[next].Definition.Opcode == Line)
-        {
-            next++;
-        }
-
-        return next < body.Count && body[next].Definition.Opcode == FunctionInfo;
     }
 }

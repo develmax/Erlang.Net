@@ -1,6 +1,6 @@
 # Next steps
 
-Check whether the heap reservation for a closure tail argument requires a stack frame. [Validation](validation/part-2561-ordered-field-cycles/README.md).
+Follow proven local closure invocations to the source of their arity and return type. [Validation](validation/part-2562-terminal-funs/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

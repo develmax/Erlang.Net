@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=terminal_fun,{module,M}=code:load_abs(filename:rootname(File)),
+P=self(),{a,P,I}=M:forward(a,P),b=I(b),[a]=M:guarded([a]),none=M:guarded(a),
+{b,G}=M:selected(a,b),{a,c}=G(c),[a,b]=M:recursive([[a],[b]]),
+{D,[]}=M:opaque([]),"ab"=D(<<"ab">>),{T,[]}=M:typed([]),{key,1}=T(1),
+none=M:skip(P),{a,F}=M:skip(a),a=F(a),{a,R}=M:store(a),{a,b}=R(b),
+io:format("ok~n"),halt().

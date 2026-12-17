@@ -468,10 +468,27 @@ internal sealed partial class BeamModuleCompiler
         return module is not (ErlangModuleNames.Module or ListModuleNames.Module or MapModuleNames.Module or mathModule);
     }
 
+    // beam_call_types:types/3 models only these lists functions.
+    // All other exports fall through to the unconstrained result.
+    private static bool HasListCallType(string name, int arity) => arity switch
+    {
+        1 => name is ListModuleNames.Append or ListModuleNames.DropLast or ListModuleNames.Flatten
+            or ListModuleNames.Reverse or ListModuleNames.Sort or ListModuleNames.UniqueSort or ListModuleNames.Unzip,
+        2 => name is ListModuleNames.Append or ListModuleNames.Subtract or ListModuleNames.All or ListModuleNames.Any
+            or ListModuleNames.Member or ListModuleNames.Prefix or ListModuleNames.Suffix or ListModuleNames.DropWhile
+            or ListModuleNames.Duplicate or ListModuleNames.Filter or ListModuleNames.Map or ListModuleNames.TakeWhile
+            or ListModuleNames.Zip or ListModuleNames.Partition or ListModuleNames.Search or ListModuleNames.SplitWith,
+        3 => name is ListModuleNames.KeyMember or ListModuleNames.KeyFind or ListModuleNames.FoldLeft
+            or ListModuleNames.FoldRight or ListModuleNames.ZipWith or ListModuleNames.MapFoldLeft or ListModuleNames.MapFoldRight,
+        _ => false
+    };
+
     private HashSet<int> FindUnrestrictedClosureReturns(IReadOnlyList<BeamInstruction> body)
     {
         var atomNames = atoms.OrderBy(pair => pair.Value).Select(pair => pair.Key).ToArray();
-        var opaqueImports = imports.Where(pair => HasOpaqueExternalResult(atomNames[pair.Key.Module - 1]))
+        var opaqueImports = imports.Where(pair => HasOpaqueExternalResult(atomNames[pair.Key.Module - 1])
+                || atomNames[pair.Key.Module - 1] == ListModuleNames.Module
+                && !HasListCallType(atomNames[pair.Key.Function - 1], pair.Key.Arity))
             .Select(pair => pair.Value).ToHashSet();
         var callers = new Dictionary<int, HashSet<int>>();
         var opaqueResults = new HashSet<int>();
@@ -530,6 +547,14 @@ internal sealed partial class BeamModuleCompiler
             if (body[producer].Definition.Opcode == Deallocate && producer > 0)
             {
                 producer--;
+            }
+
+            // Ending a successful try does not change the call result in X0.
+            if (producer > start && body[producer].Definition.Opcode == TryEnd
+                && body[producer - 1] is { Definition.Opcode: ExternalCall, Operands: [_, var imported] }
+                && opaqueImports.Contains((int)imported.Value))
+            {
+                opaqueResults.Add(entry);
             }
 
             // An exception handler may return a thrown term of any type.

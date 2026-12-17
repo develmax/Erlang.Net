@@ -25012,6 +25012,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTerminalFunArguments = "Elide terminal closure frames across guards and captured argument saves.";
+
+    private static void VerifyTerminalFunArguments()
+    {
+        const string source = """
+            -module(terminal_fun).
+            -export([forward/2,guarded/1,selected/2,recursive/1,opaque/1,typed/1,skip/1,store/1]).
+            forward(A,B) when is_pid(B) -> collect(A,B,fun id/1).
+            guarded(A) when is_list(A) -> use(fun() -> A end);
+            guarded(_) -> none.
+            selected(A,B) -> both(B,fun(X) -> {A,X} end).
+            recursive(A) when is_list(A) -> lists:flatmap(fun recursive/1,A);
+            recursive(A) -> [A].
+            opaque(A) when is_list(A) -> both(fun decode/1,A);
+            opaque(A) -> A.
+            typed(A) when is_list(A) -> both(fun id_pair/1,A);
+            typed(A) -> A.
+            skip(A) when is_pid(A) -> none;
+            skip(A) -> both(A,fun id/1).
+            store(A) -> both(A,fun(X) -> {A,X} end).
+            id_pair(A) -> {key,A}.
+            id(A) -> A.
+            decode(A) -> try unicode:characters_to_list(A) catch _:_ -> error end.
+            use(F) -> F().
+            collect(A,B,F) -> {A,B,F}.
+            both(A,B) -> {A,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "terminal_fun.erl"));
+
+        bool Unframed(string name)
+        {
+            var path = Body(name);
+
+            return path.Any(op => Opcode(op) == TestHeap)
+                && path.Any(op => Opcode(op) == MakeFun)
+                && !path.Any(op => Opcode(op) == AllocateHeap);
+        }
+
+        if (!Unframed("forward") || !Unframed("guarded") || !Unframed("selected")
+            || !Unframed("skip") || !Unframed("store") || !Unframed("typed")
+            || !Unframed("opaque") || !Unframed("recursive")
+            || !Body("selected").Any(op => Opcode(op) == Swap)
+            || !Body("typed").Any(op => Opcode(op) == Swap)
+            || Body("opaque").Any(op => Opcode(op) == Swap)
+            || Body("recursive").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongTerminalFunArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTerminalFunArguments);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32974,6 +33034,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClosureResults();
         VerifyTupleArgumentCycles();
         VerifyOrderedFieldCycles();
+        VerifyTerminalFunArguments();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

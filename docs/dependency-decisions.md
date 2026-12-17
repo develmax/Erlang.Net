@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2561 reuses the C# projection flow and argument cycle writer following Apache-2.0 OTP beam_ssa_opt:ssa_opt_get_tuple_element, beam_ssa_pre_codegen:collect_available and beam_ssa_codegen:break_up_cycle. No new dependency. [Validation](validation/part-2561-ordered-field-cycles/README.md).
+Part 2562 reuses the C# terminal closure frame pass and argument cycle writer following Apache-2.0 OTP beam_ssa_pre_codegen:need_frame_1 and collect_available, beam_call_types:types/3, beam_block:swap_opt_block. No new dependency. [Validation](validation/part-2562-terminal-funs/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

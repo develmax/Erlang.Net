@@ -1954,6 +1954,9 @@ internal sealed partial class BeamModuleCompiler(
         code = AnnotateHeadsAfterNilFailure(code, labelCount) ?? code;
         // Argument copies and their trim epochs are now final.
         code = ScheduleMeasuredArgumentTrims(code, labelCount) ?? code;
+        // A capture may become the final use of its X argument only
+        // after frame compaction and argument copies have settled.
+        code = FoldTerminalClosureFrames(code, labelCount, retiredCaptureOnly: true) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

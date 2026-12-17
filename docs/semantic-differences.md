@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2561. Five functions gained in asn1ct_check, auth, dets_v9, supervisor and ttb. No whole file gains or losses. [Validation](validation/part-2561-ordered-field-cycles/README.md).
+Part 2562. 29 functions gained across nine modules. The fixture still emits call_fun in use/1 where OTP has a known target. No whole file gains or losses. [Validation](validation/part-2562-terminal-funs/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 
