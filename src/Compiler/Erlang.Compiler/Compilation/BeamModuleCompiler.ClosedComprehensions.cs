@@ -14,107 +14,139 @@ internal sealed partial class BeamModuleCompiler
     )
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || automaticCoreInlining || ErasesCoreClosureIds
-            || OnLoadFunction is not null || function.IsInlineFailure || function.Clauses is not
-            [
-            {
-                Body: Expr.Sequence
+            || OnLoadFunction is not null || function.IsInlineFailure
+            || function.Clauses is not [{ Body: Expr.Sequence sequence } entry])
+        {
+            return null;
+        }
+
+        // Preserve earlier evaluations and their bindings. A match on a
+        // previously assigned name is an equality test, not a definition.
+        if (!sequence.Items.Any(item => item is Expr.Match { Value: Expr.Fun }))
+        {
+            return null;
+        }
+
+        var bound = entry.Patterns.SelectMany(Semantics.Variables).ToHashSet(StringComparer.Ordinal);
+        for (int position = 0; position + 1 < sequence.Items.Count; position++)
+        {
+            var item = sequence.Items[position];
+            if (item is Expr.Match
                 {
-                    Items: [Expr.Match
-                    {
-                        Pattern: Erlang.Pattern.Variable binding,
-                        Value: Expr.Fun { SelfName: null, Clauses: [var head, ..] } lambda
-                    }, _, ..]
-                } sequence
-            } entry
-            ]
-            || binding.Name == VariableScopeNames.Wildcard)
-        {
-            return null;
-        }
+                    Pattern: Erlang.Pattern.Variable { Name: not VariableScopeNames.Wildcard } binding,
+                    Value: Expr.Fun { SelfName: null, Clauses: [var head, ..] } lambda
+                }
+                && !bound.Contains(binding.Name)
+                && ClosureCaptures.Capture(lambda, bound.ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal)).Count == 0
+                && Lift(
+                    position,
+                    binding,
+                    lambda,
+                    head
+                ) is { } result)
+            {
+                return result;
+            }
 
-        var inputs = entry.Patterns.SelectMany(Semantics.Variables).Distinct(StringComparer.Ordinal)
-            .ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal);
-        if (inputs.ContainsKey(binding.Name) || ClosureCaptures.Capture(lambda, inputs).Count != 0)
-        {
-            return null;
-        }
-
-        var rest = sequence.Items.Skip(1).ToArray();
-        int arity = head.Patterns.Count;
-        int reads = 0;
-        int calls = 0;
-        foreach (var node in rest.SelectMany(LocalFunctionEntries.Walk))
-        {
-            if (node is Expr.Fun or Expr.ListComprehension or Expr.MapComprehension or Expr.BinaryComprehension)
+            try
+            {
+                Semantics.TrackSourceBindings(item, bound);
+            }
+            catch (CompileException)
             {
                 return null;
             }
+        }
 
-            if (node is Expr.Variable variable && variable.Name == binding.Name)
-            {
-                reads++;
-            }
+        return null;
 
-            if (node is Expr.Apply { Function: Expr.Variable callee } apply && callee.Name == binding.Name)
+        (FunctionDefinition Parent, FunctionDefinition Helper, BeamSourceLocation Location)? Lift(
+            int position,
+            Erlang.Pattern.Variable binding,
+            Expr.Fun lambda,
+            Clause head
+        )
+        {
+            var rest = sequence.Items.Skip(position + 1).ToArray();
+            int arity = head.Patterns.Count;
+            int reads = 0;
+            int calls = 0;
+            foreach (var node in rest.SelectMany(LocalFunctionEntries.Walk))
             {
-                if (apply.Arguments.Count != arity)
+                if (node is Expr.ListComprehension or Expr.MapComprehension or Expr.BinaryComprehension
+                    || node is Expr.Fun nested && (nested.CoreOrdinal == null || lambda.CoreOrdinal == null
+                        || LocalFunctionEntries.Walk(nested).OfType<Expr.Variable>().Any(v => v.Name == binding.Name)))
                 {
                     return null;
                 }
 
-                calls++;
-            }
-        }
-
-        if (calls == 0 || calls != reads)
-        {
-            return null;
-        }
-
-        int ordinal = lambda.CoreOrdinal ?? LocalFunctionEntries.ClauseExpressions(lambda.Clauses)
-            .SelectMany(LocalFunctionEntries.Walk).Count(node => node is Expr.Fun);
-        string name = AnonymousClosureName(function, ordinal);
-        if (declared.Contains((name, arity)))
-        {
-            return null;
-        }
-
-        int rewritten = 0;
-        bool rebound = false;
-        Expr body = BeamTargetedInlining.Rewrite(
-            rest.Length == 1 ? rest[0] : sequence with { Items = rest },
-            expression =>
-            {
-                if (expression is Expr.Apply { Function: Expr.Variable callee } apply && callee.Name == binding.Name)
+                if (node is Expr.Variable variable && variable.Name == binding.Name)
                 {
-                    rewritten++;
-
-                    return new Expr.Call(null, name, apply.Arguments)
-                    {
-                        SourceLine = apply.SourceLine,
-                        CanDiscardBifContinuation = apply.CanDiscardContinuation
-                    };
+                    reads++;
                 }
 
-                return expression;
-            },
-            pattern =>
-            {
-                rebound |= Semantics.Variables(pattern).Contains(binding.Name);
+                if (node is Expr.Apply { Function: Expr.Variable callee } apply && callee.Name == binding.Name)
+                {
+                    if (apply.Arguments.Count != arity)
+                    {
+                        return null;
+                    }
 
-                return pattern;
+                    calls++;
+                }
             }
-        );
-        if (rebound || rewritten != calls || LocalFunctionEntries.Walk(body).OfType<Expr.Variable>().Any(v => v.Name == binding.Name))
-        {
-            return null;
+
+            if (calls == 0 || calls != reads)
+            {
+                return null;
+            }
+
+            int ordinal = lambda.CoreOrdinal ?? LocalFunctionEntries.ClauseExpressions(lambda.Clauses)
+                .SelectMany(LocalFunctionEntries.Walk).Count(node => node is Expr.Fun);
+            string name = AnonymousClosureName(function, ordinal);
+            if (declared.Contains((name, arity)))
+            {
+                return null;
+            }
+
+            int rewritten = 0;
+            bool rebound = false;
+            Expr body = BeamTargetedInlining.Rewrite(
+                sequence.Items.Count == 2 ? rest[0] : sequence with { Items = [.. sequence.Items.Take(position), .. rest] },
+                expression =>
+                {
+                    if (expression is Expr.Apply { Function: Expr.Variable callee } apply && callee.Name == binding.Name)
+                    {
+                        rewritten++;
+
+                        return new Expr.Call(null, name, apply.Arguments)
+                        {
+                            SourceLine = apply.SourceLine,
+                            CanDiscardBifContinuation = apply.CanDiscardContinuation
+                        };
+                    }
+
+                    return expression;
+                },
+                pattern =>
+                {
+                    rebound |= Semantics.Variables(pattern).Contains(binding.Name);
+
+                    return pattern;
+                },
+                rewriteScope: expression => expression is Expr.Fun ? expression : null
+            );
+            if (rebound || rewritten != calls || LocalFunctionEntries.Walk(body).OfType<Expr.Variable>().Any(v => v.Name == binding.Name))
+            {
+                return null;
+            }
+
+            declared.Add((name, arity));
+            directLambdaOwners.Add((name, arity), function);
+            var source = lambda.DeclarationLine == 0 ? location : new BeamSourceLocation(lambda.DeclarationFile, lambda.DeclarationLine);
+
+            return (function with { Clauses = [entry with { Body = body }] }, new FunctionDefinition(name, arity, lambda.Clauses), source);
         }
-
-        declared.Add((name, arity));
-        directLambdaOwners.Add((name, arity), function);
-        var source = lambda.DeclarationLine == 0 ? location : new BeamSourceLocation(lambda.DeclarationFile, lambda.DeclarationLine);
-
-        return (function with { Clauses = [entry with { Body = body }] }, new FunctionDefinition(name, arity, lambda.Clauses), source);
     }
 
     private (IReadOnlyList<FunctionDefinition>, IReadOnlyList<BeamSourceLocation>) ExtractClosedComprehensions(

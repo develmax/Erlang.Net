@@ -1,0 +1,126 @@
+{
+  "asn1ct_parser2": {
+    "total": 206,
+    "equal": 62,
+    "old": 62,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "asn1ct_value": {
+    "total": 38,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "ct_logs": {
+    "total": 244,
+    "equal": 109,
+    "old": 105,
+    "gained": [
+      "create_io_fun/4",
+      "get_format_args/1",
+      "sort_all_runs/1",
+      "sort_ct_runs/1"
+    ],
+    "lost": [],
+    "changed": [
+      "close/3",
+      "create_io_fun/4",
+      "delete_tests_from_cache/2",
+      "dir_diff_tests/6",
+      "get_format_args/1",
+      "get_ts_html_wrapper/7",
+      "header/4",
+      "insert_javascript/1",
+      "logger_loop/1",
+      "make_all_runs_from_cache/4",
+      "make_all_runs_index/2",
+      "print_to_log/7",
+      "read_summary/2",
+      "rm_tc_gl/2",
+      "runentry/3",
+      "simulate/0",
+      "simulate_logger_loop/0",
+      "sort_all_runs/1",
+      "sort_and_filter_logdirs/3",
+      "sort_ct_runs/1",
+      "update_tests_in_cache/2"
+    ],
+    "extra": 0
+  },
+  "erl_types": {
+    "total": 540,
+    "equal": 202,
+    "old": 202,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-t_map_get/2-fun-1-'/2",
+      "'-t_map_is_key/2-fun-1-'/2",
+      "'-t_map_pairwise_merge/3-fun-1-'/3",
+      "can_unfold_more/2",
+      "from_form/5",
+      "get_modules_mentioned/4",
+      "inf_union/2",
+      "is_limited/2",
+      "map_from_form/6",
+      "promote_to_mand/2",
+      "record_from_form/6",
+      "remote_from_form1/12",
+      "t_form_to_string/1",
+      "t_is_singleton/1",
+      "t_limit_k/2",
+      "t_subtract_aux/2",
+      "t_to_string/2",
+      "t_unify_table_only/3",
+      "type_from_form1/11",
+      "verify_possible/2",
+      "verify_possible_1/2"
+    ],
+    "extra": 4
+  },
+  "mnesia_frag": {
+    "total": 133,
+    "equal": 43,
+    "old": 43,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-do_select/5-fun-6-'/5",
+      "'-expand_cstruct/2-lc$^1/1-0-'/2",
+      "adjust_before_merge/1",
+      "adjust_before_split/1",
+      "expand_cstruct/2",
+      "make_frag_names_and_acquire_locks/4",
+      "replace_frag_hash/2"
+    ],
+    "extra": 0
+  },
+  "reltool_target": {
+    "total": 130,
+    "equal": 39,
+    "old": 39,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "snmp_config": {
+    "total": 220,
+    "equal": 93,
+    "old": 93,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "sort_lines/2",
+      "write_agent_snmp_vacm_conf/3",
+      "write_config_file/6"
+    ],
+    "extra": 1
+  }
+}

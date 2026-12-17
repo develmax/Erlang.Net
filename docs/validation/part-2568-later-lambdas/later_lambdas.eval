@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=later_lambdas,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,ok}=M:after_call(ok),ok=get(previous),{{a,a},{b,a}}=M:apply_pair(a),
+{b,v}=M:captured([a,b]),{t,F}=M:escape(t),v=F(v),
+{'EXIT',{{badarity,_},_}}=(catch M:wrong(late)),late=get(previous),
+io:format("ok~n"),halt().

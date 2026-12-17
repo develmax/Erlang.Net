@@ -1,6 +1,6 @@
 # Next steps
 
-Trace remaining reordered branches before local fun references and match exits. [Validation](validation/part-2567-direct-lambdas/README.md).
+Check when calls to captured lambdas may pass their environment directly. [Validation](validation/part-2568-later-lambdas/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

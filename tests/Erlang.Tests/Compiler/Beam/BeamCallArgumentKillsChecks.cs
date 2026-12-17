@@ -25288,6 +25288,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLaterLambdas = "Keep earlier bindings and effects while lifting a later closed callback.";
+
+    private static void VerifyLaterLambdas()
+    {
+        const string source = """
+            -module(later_lambdas).
+            -export([after_call/1,apply_pair/1,captured/1,escape/1,wrong/1]).
+            after_call(A) -> put(previous,A), F=fun() -> get(previous) end, {F(),F()}.
+            apply_pair(X) -> F=fun(A,G)-> G(A) end, {F(X,fun(A)-> {a,A} end),F(X,fun(B)-> {b,B} end)}.
+            captured(A) -> T=lists:last(A), F=fun(X)-> {T,X} end, F(v).
+            escape(A) -> put(previous,A), F=fun(X)-> X end, {F(A),F}.
+            wrong(A) -> put(previous,A), F=fun(X) -> X end, F().
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "later_lambdas.erl"));
+
+        if (Body("after_call").Count(op => Opcode(op) == LocalCall) != 2
+            || Body("after_call").Any(op => Opcode(op) == MakeFun)
+            || !Body("captured").Any(op => Opcode(op) == MakeFun)
+            || !Body("escape").Any(op => Opcode(op) == MakeFun)
+            || !Body("wrong").Any(op => Opcode(op) == MakeFun))
+        {
+            throw new InvalidOperationException(WrongLaterLambdas);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLaterLambdas);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33256,6 +33291,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKnownTargets();
         VerifyClosureGroups();
         VerifyDirectLambdas();
+        VerifyLaterLambdas();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

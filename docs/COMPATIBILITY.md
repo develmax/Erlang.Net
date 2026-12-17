@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2567. Seven modules were loaded under Windows ERTS and returned their identities. The fixture checks repeated local calls, a returned closure in two branches, an escaping value, captured input and badarity. [Validation](validation/part-2567-direct-lambdas/README.md).
+Part 2568. Seven module identities were checked on Windows ERTS. The fixture checks the order of process dictionary effects, a local capture, two independent callbacks, an escaping value and badarity. [Validation](validation/part-2568-later-lambdas/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 
