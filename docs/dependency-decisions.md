@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2589 compared the Apache-2.0 OTP 29.1.1 beam_ssa_pre_codegen find_yregs_is and beam_ssa_codegen prefer_xregs with the existing C# value identities and register preservation logic. Reused BeamFrameValueLiveness and the branch writer without additional dependencies. [Validation](validation/part-2589-yregs/README.md).
+
 Part 2588 compared the Apache-2.0 OTP 29.1.1 beam_ssa_codegen register preferences and beam_ssa_pre_codegen live intervals with the existing .NET value intervals. Reused BeamProjectionFlow and the compact frame writer, with no new library dependency. [Validation](validation/part-2588-projections/README.md).
 
 Part 2587 compared the Apache-2.0 OTP 29.1.1 beam_ssa_codegen X preferences and beam_ssa_pre_codegen register reservation with the existing .NET value intervals. Reused BeamProjectionFlow and the compact frame writer, with no new library dependency. [Validation](validation/part-2587-roots/README.md).

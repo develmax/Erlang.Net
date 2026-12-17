@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2588 passed 364 distinct focused tests. Three drivers checked normal values and exact badmatch terms. All 24 differing images loaded and executed module_info. No registered MFA changed. [Validation](validation/part-2588-projections/README.md).
+Part 2589 passed 364 focused tests. Three probes checked 275 inputs on each of three builds. All 24 differing modules loaded and answered module_info. No registered MFA changed. [Validation](validation/part-2589-yregs/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

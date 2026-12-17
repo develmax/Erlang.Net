@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Preserve a call result until a live edge crosses a clobber — 2026-12-17
+
+Prove availability of X0 through live successor paths. Keep the continuation at width zero after the last spill disappears. Calls on cold branches still require a save when a later restore reads the value. [Validation](validation/part-2589-yregs/README.md).
+
 ## Use distinct X lifetimes for projection inputs and outputs — 2026-12-17
 
 Protect the original X0 for failures. A temporary list tail can occupy the former cons register after the read. Check outstanding intervals, the other destination, live X operands and collection boundaries. [Validation](validation/part-2588-projections/README.md).

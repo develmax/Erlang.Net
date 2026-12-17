@@ -61,7 +61,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         int frame = (int)body[allocation].Operands[0].Value;
-        if (frame < 2 || frame > BeamOperandParameters.MaximumRegister)
+        if (frame < (rewrites?.ValuesOnly == true ? 1 : 2) || frame > BeamOperandParameters.MaximumRegister)
         {
             return null;
         }

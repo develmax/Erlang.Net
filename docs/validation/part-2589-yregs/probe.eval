@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),
+{beam_file,_,_,_,_,Fs}=beam_disasm:file(File),
+[io:format("~w~n",[I])||{function,F,_,_,Is}<-Fs,F=:=run orelse F=:=observe,I<-Is],
+{module,guard_result}=code:load_binary(guard_result,File,element(2,file:read_file(File))),
+Values=[none,atom,[],#{},<<1>>,1.0|lists:seq(1,128)],
+Results=[begin E=if T==none -> empty; true -> ok end,E=guard_result:run(T),T=guard_result:observe(T),{E,T} end||T<-Values],
+io:format("~w ~w~n",[length(Results),erlang:md5(term_to_binary(Results))]),halt().

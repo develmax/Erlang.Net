@@ -68,6 +68,14 @@ internal static class BeamCheckedNestedTupleRetryChecks
             throw new InvalidOperationException(WrongValueRanges);
         }
 
+        if (Reallocate(GuardedResult()) is not { } guarded
+            || !guarded.SequenceEqual(GuardedResult(compact: true)) || Reallocate(guarded) is not null
+            || Reallocate(GuardedResult(successCall: true)) is not null
+            || Reallocate(GuardedResult(failureCall: true)) is not null)
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
         VerifyGuardedConstruction();
         VerifyConstructionHeap();
         VerifyResultAcrossFailure();
@@ -95,6 +103,30 @@ internal static class BeamCheckedNestedTupleRetryChecks
             code,
             5
         );
+    }
+
+    private static byte[] GuardedResult(bool compact = false, bool successCall = false, bool failureCall = false)
+    {
+        byte width = U(compact ? 0 : 1);
+        byte value = compact ? X(0) : Y(0);
+        byte[] initialize = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
+        byte[] save = compact ? [] : [Move, X(0), Y(0)];
+        byte[] restore = compact ? [] : [Move, Y(0), X(0)];
+        byte[] success = successCall ? [ExternalCall, U(1), U(0)] : [];
+        byte[] failure = failureCall ? [ExternalCall, U(1), U(0)] : [];
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                1
+            ),
+            Allocate, width, U(1), .. initialize, ExternalCall, U(1), U(0), .. save,
+            IsAtom, F(3), value, .. success, .. restore, Deallocate, width, Return,
+            Label, U(3), .. failure, .. restore, Deallocate, width, Return, EndCode
+        ];
     }
 
     private static void VerifyGuardedConstruction()

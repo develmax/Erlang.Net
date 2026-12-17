@@ -1,0 +1,1092 @@
+{
+  "asn1ct_check": {
+    "after": 144,
+    "before": 144,
+    "changedFrameWidths": {
+      "check_object/3": {
+        "checks": [
+          9,
+          10,
+          10
+        ],
+        "stack": [
+          129,
+          186,
+          177
+        ],
+        "widths": [
+          [
+            7,
+            6
+          ],
+          [
+            7
+          ],
+          [
+            7
+          ]
+        ]
+      },
+      "check_objectdefn/3": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          8,
+          42,
+          40
+        ],
+        "widths": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "check_sequence/3": {
+        "checks": [
+          2,
+          2,
+          2
+        ],
+        "stack": [
+          21,
+          29,
+          23
+        ],
+        "widths": [
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "check_valuedef/2": {
+        "checks": [
+          16,
+          17,
+          17
+        ],
+        "stack": [
+          108,
+          219,
+          205
+        ],
+        "widths": [
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "componentrelation1/3": {
+        "checks": [
+          5,
+          5,
+          5
+        ],
+        "stack": [
+          43,
+          64,
+          62
+        ],
+        "widths": [
+          [
+            6
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ]
+        ]
+      },
+      "include_default_class1/3": {
+        "checks": [
+          1,
+          2,
+          2
+        ],
+        "stack": [
+          15,
+          29,
+          27
+        ],
+        "widths": [
+          [
+            4
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "innertype_comprel1/3": {
+        "checks": [
+          5,
+          5,
+          5
+        ],
+        "stack": [
+          39,
+          65,
+          63
+        ],
+        "widths": [
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            8
+          ]
+        ]
+      },
+      "instantiate_ptype/3": {
+        "checks": [
+          2,
+          3,
+          3
+        ],
+        "stack": [
+          12,
+          44,
+          42
+        ],
+        "widths": [
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "match_syntax_external/3": {
+        "checks": [
+          6,
+          6,
+          6
+        ],
+        "stack": [
+          47,
+          62,
+          60
+        ],
+        "widths": [
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "match_syntax_params/4": {
+        "checks": [
+          2,
+          2,
+          2
+        ],
+        "stack": [
+          32,
+          45,
+          51
+        ],
+        "widths": [
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 451
+  },
+  "asn1ct_partial_decode": {
+    "after": 13,
+    "before": 13,
+    "changedFrameWidths": {
+      "exclusive_decode_choice_cs/3": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          46,
+          59,
+          57
+        ],
+        "widths": [
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 27
+  },
+  "beam_core_to_ssa": {
+    "after": 47,
+    "before": 47,
+    "changedFrameWidths": {
+      "'-group_native_records/2-fun-0-'/2": {
+        "checks": [
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          0,
+          7,
+          2
+        ],
+        "widths": [
+          [],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "'-iletrec_funs_gen/3-anonymous-1-'/3": {
+        "checks": [
+          1,
+          2,
+          2
+        ],
+        "stack": [
+          18,
+          32,
+          30
+        ],
+        "widths": [
+          [
+            3
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "clause_count_segments/1": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          0,
+          25,
+          23
+        ],
+        "widths": [
+          [],
+          [
+            3
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "handle_debug_line/2": {
+        "checks": [
+          1,
+          2,
+          2
+        ],
+        "stack": [
+          0,
+          7,
+          4
+        ],
+        "widths": [
+          [],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "restore_vars/2": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          0,
+          6,
+          4
+        ],
+        "widths": [
+          [],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "try_cg_guard/6": {
+        "checks": [
+          13,
+          13,
+          13
+        ],
+        "stack": [
+          103,
+          173,
+          161
+        ],
+        "widths": [
+          [
+            9
+          ],
+          [
+            11
+          ],
+          [
+            11
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 343
+  },
+  "cdv_wx": {
+    "after": 17,
+    "before": 17,
+    "changedFrameWidths": {
+      "default_menus/0": {
+        "checks": [
+          0,
+          2,
+          2
+        ],
+        "stack": [
+          0,
+          22,
+          19
+        ],
+        "widths": [
+          [
+            0
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 29
+  },
+  "ct_cover": {
+    "after": 7,
+    "before": 7,
+    "changedFrameWidths": {
+      "get_spec_test/1": {
+        "checks": [
+          6,
+          5,
+          5
+        ],
+        "stack": [
+          35,
+          72,
+          69
+        ],
+        "widths": [
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  },
+  "ct_ssh": {
+    "after": 91,
+    "before": 91,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 95
+  },
+  "dbg_iserver": {
+    "after": 24,
+    "before": 24,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 39
+  },
+  "dbg_wx_win": {
+    "after": 12,
+    "before": 12,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  },
+  "demo": {
+    "after": 30,
+    "before": 30,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 32
+  },
+  "dets_server": {
+    "after": 24,
+    "before": 24,
+    "changedFrameWidths": {
+      "do_link/2": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          17,
+          28,
+          24
+        ],
+        "widths": [
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "do_open/5": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          20,
+          19,
+          17
+        ],
+        "widths": [
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 36
+  },
+  "dtls_packet_demux": {
+    "after": 34,
+    "before": 34,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 45
+  },
+  "erl_lint": {
+    "after": 146,
+    "before": 146,
+    "changedFrameWidths": {
+      "'-check_unused_types_1/2-fun-1-'/5": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          15,
+          25,
+          23
+        ],
+        "widths": [
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "'-export_type/3-fun-0-'/3": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          22,
+          38,
+          35
+        ],
+        "widths": [
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "check_modifiers/2": {
+        "checks": [
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          6,
+          21,
+          15
+        ],
+        "widths": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "check_multi_field_init/4": {
+        "checks": [
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          6,
+          11,
+          9
+        ],
+        "widths": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "define_function/4": {
+        "checks": [
+          4,
+          4,
+          4
+        ],
+        "stack": [
+          30,
+          39,
+          38
+        ],
+        "widths": [
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "format_fa/1": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          6,
+          9,
+          6
+        ],
+        "widths": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "format_function/5": {
+        "checks": [
+          2,
+          3,
+          3
+        ],
+        "stack": [
+          17,
+          40,
+          34
+        ],
+        "widths": [
+          [
+            4
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "fun_clauses/3": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          12,
+          34,
+          32
+        ],
+        "widths": [
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "function/5": {
+        "checks": [
+          1,
+          2,
+          2
+        ],
+        "stack": [
+          2,
+          17,
+          16
+        ],
+        "widths": [
+          [
+            1
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "ginit_fields/6": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          29,
+          47,
+          45
+        ],
+        "widths": [
+          [
+            4
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "import/3": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          26,
+          48,
+          46
+        ],
+        "widths": [
+          [
+            4
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "includes_qlc_hrl/2": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          2,
+          9,
+          4
+        ],
+        "widths": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "is_guard_test2/2": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          15,
+          116,
+          113
+        ],
+        "widths": [
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "keyword_warning/3": {
+        "checks": [
+          1,
+          1,
+          1
+        ],
+        "stack": [
+          12,
+          18,
+          14
+        ],
+        "widths": [
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "on_load/3": {
+        "checks": [
+          3,
+          3,
+          3
+        ],
+        "stack": [
+          0,
+          29,
+          27
+        ],
+        "widths": [
+          [],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "start_state/2": {
+        "checks": [
+          3,
+          4,
+          4
+        ],
+        "stack": [
+          6,
+          55,
+          41
+        ],
+        "widths": [
+          [
+            1,
+            2
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 612
+  },
+  "erl_types": {
+    "after": 205,
+    "before": 205,
+    "changedFrameWidths": {
+      "sup_record_fields/2": {
+        "checks": [
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          4,
+          22,
+          19
+        ],
+        "widths": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 540
+  },
+  "ex_webview": {
+    "after": 23,
+    "before": 23,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 29
+  },
+  "httpd_response": {
+    "after": 17,
+    "before": 17,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 28
+  },
+  "megaco_erl_dist_encoder_mc": {
+    "after": 14,
+    "before": 14,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 16
+  },
+  "megaco_filter": {
+    "after": 11,
+    "before": 11,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 21
+  },
+  "mod_dir": {
+    "after": 12,
+    "before": 12,
+    "changedFrameWidths": {
+      "format/4": {
+        "checks": [
+          11,
+          11,
+          11
+        ],
+        "stack": [
+          130,
+          160,
+          154
+        ],
+        "widths": [
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            13
+          ]
+        ]
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 19
+  },
+  "snmpc_mib_to_hrl": {
+    "after": 14,
+    "before": 14,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 26
+  },
+  "snmpm_usm": {
+    "after": 35,
+    "before": 35,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 41
+  },
+  "ssh_fsm_kexinit": {
+    "after": 12,
+    "before": 12,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 16
+  },
+  "sudoku_gui": {
+    "after": 15,
+    "before": 15,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  },
+  "tls_handshake": {
+    "after": 3,
+    "before": 3,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 16
+  },
+  "xref_reader": {
+    "after": 8,
+    "before": 8,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  }
+}

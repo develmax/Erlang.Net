@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2588 removed 734 normalized Y references across the selected changed bodies. Immediate use and trim placement still affect tuple field order. Normalized release matches cover 958/2549 functions among the 24 different files. [Validation](validation/part-2588-projections/README.md).
+Part 2589 removed 142 normalized Y references. The direct emitter still materializes some short-circuit booleans where OTP emits a branch. Matching normalized functions cover 958/2549 across 24 differing modules. [Validation](validation/part-2589-yregs/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

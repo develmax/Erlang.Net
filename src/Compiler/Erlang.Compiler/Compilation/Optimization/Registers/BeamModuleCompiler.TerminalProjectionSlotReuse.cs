@@ -46,7 +46,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        if (!reused || ReadDisjointFrameOwnership(body, entry, end) is not { } ownership
+        if (ReadDisjointFrameOwnership(body, entry, end) is not { } ownership
             || ownership.Uses.Count != 1 || !ownership.Uses.ContainsKey(allocation)
             || !CanRewriteInterCallFrame(
                 body,
@@ -251,10 +251,9 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        // prefer_xregs: a construction need not acquire a stack home just
-        // because the provisional emitter used one. Keep X0 from a save
-        // through its last use, or reuse it for a constructor result. Inputs
-        // are read before the destination is written at the same instruction.
+        // find_yregs_is / prefer_xregs. A saved result needs a home only
+        // when a live edge crosses a clobber. In this lowered representation
+        // a write to the physical result register is also a clobber.
         bool promotedField = false;
         if (rewrites.Flow is { } graph)
         {
@@ -320,9 +319,7 @@ internal sealed partial class BeamModuleCompiler
                         continue;
                     }
 
-                    if (!sites.Any(at => (IsConstructor(body[at].Definition.Opcode) || IsProjection(body[at].Definition.Opcode))
-                            && operands.TryGetValue(at, out var inputs) && inputs.Contains(value))
-                        || occupied.Any(range => range.First <= final && first <= range.Last))
+                    if (occupied.Any(range => range.First <= final && first <= range.Last))
                     {
                         continue;
                     }
@@ -331,10 +328,20 @@ internal sealed partial class BeamModuleCompiler
                     var through = new List<int>();
                     var roots = new List<int>();
                     var restores = new List<int>();
+                    bool consumed = false;
                     bool preserved = true;
                     foreach (int at in sites)
                     {
                         var step = body[at];
+                        // The live prefix of a collecting BIF is fixed. Do
+                        // not move an operand outside its declared roots.
+                        if (step.Definition.Opcode is GcBifOne or GcBifTwo or GcBifThree
+                            && step.Operands[1].Value.IsZero)
+                        {
+                            preserved = false;
+                            break;
+                        }
+
                         if (step is
                             {
                                 Definition.Opcode: Move,
@@ -343,8 +350,25 @@ internal sealed partial class BeamModuleCompiler
                             } && source.Value == slot)
                         {
                             restores.Add(at);
+                            continue;
                         }
-                        else if (effects[at - start].FallsThrough && at + 1 < end
+
+                        if (operands.TryGetValue(at, out var inputs) && inputs.Contains(value))
+                        {
+                            // Phi copies constrain both the incoming value and
+                            // the home shared by the predecessor definitions.
+                            // Keep that reservation until the join is assigned.
+                            if (step.Definition.Opcode == Move && inputs.Length == 2
+                                && joins.Contains(Root(inputs[1])))
+                            {
+                                preserved = false;
+                                break;
+                            }
+
+                            consumed = true;
+                        }
+
+                        if (effects[at - start].FallsThrough && at + 1 < end
                             && incoming[at - start + 1]?.GetValueOrDefault(slot, -1) == value)
                         {
                             through.Add(at);
@@ -360,7 +384,7 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
 
-                    if (preserved)
+                    if (preserved && consumed)
                     {
                         promoted.Add(value, (0, first));
                         rewrites.Removed.UnionWith(restores);
@@ -479,7 +503,10 @@ internal sealed partial class BeamModuleCompiler
                     ? 0 : interval.Begin
             });
         var (count, homes) = BeamFrameValueLiveness.AllocateBranchedYSlots(ranges);
-        if (count == 0 || count > width || count == width && !promotedField)
+        // A non-tail call still needs the continuation even when no
+        // values survive it. Retain allocate/deallocate with width zero.
+        if (!reused && promoted.Count == 0 || count == 0 && ordered.Count != 0
+            || count > width || count == width && !promotedField)
         {
             return null;
         }

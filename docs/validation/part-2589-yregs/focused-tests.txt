@@ -1,0 +1,12 @@
+compiler/beam/allocates-frames-only-on-the-required-part-of-a-tagged-choice
+compiler/beam/places-independent-protected-frames-after-literal-entry-guard
+compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless
+compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames
+compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection
+compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result
+compiler/beam/reuses-a-retired-slot-only-on-the-owned-checked-call-path
+compiler/beam/reuses-retired-entry-slot-before-following-call
+compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler
+compiler/beam/reuses-disjoint-try-tag-stack-slots
+compiler/beam/localizes-guarded-receive-recurrence-frames
+compiler/beam/allocates-catch-frame-only-on-protected-branch
