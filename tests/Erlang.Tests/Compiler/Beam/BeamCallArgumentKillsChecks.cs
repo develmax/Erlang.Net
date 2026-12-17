@@ -24021,6 +24021,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKnownFun = "Call a unique unary closure directly only when no environment is needed.";
+
+    private static void VerifyKnownFun()
+    {
+        const string source = """
+            -module(known_fun).
+            -export([run/1,captured/2,choose/2,public/2]).
+            run(X) -> work(X, fun(A) -> lists:reverse(A) end, fun(B) -> lists:sort(B) end).
+            captured(X,Y) -> keep(X, fun(A) -> lists:append(A,Y) end).
+            choose(a,X) -> multiple(X,fun(A) -> lists:reverse(A) end);
+            choose(b,X) -> multiple(X,fun(B) -> lists:sort(B) end).
+            work(X,F,G) ->
+                T=lists:reverse(X),
+                lists:append(T,lists:seq(1,2)),
+                lists:append(F(T), [3]),
+                lists:append(G(T), [4]),
+                lists:append(lists:reverse(X),T).
+            keep(X,F) ->
+                T=lists:reverse(X),
+                lists:append(F(T),[5]),
+                lists:append(T,F(X)).
+            multiple(X,F) ->
+                T=lists:reverse(X),
+                lists:append(F(T),[6]),
+                lists:append(T,F(X)).
+            public(X,F) ->
+                T=lists:reverse(X),
+                lists:append(F(T),[7]),
+                lists:append(T,F(X)).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "known_fun.erl"));
+        if (Body("work").Count(op => Opcode(op) == LocalCall) != 2
+            || !Body("work").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("keep").Any(op => Opcode(op) is CallFun or CallFunTyped)
+            || !Body("multiple").Any(op => Opcode(op) is CallFun or CallFunTyped)
+            || !Body("public").Any(op => Opcode(op) is CallFun or CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongKnownFun);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongKnownFun);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -31966,6 +32017,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyKnownFun();
         VerifyProjectedFlow();
         VerifyProjectedMask();
         VerifyCheckedBits();

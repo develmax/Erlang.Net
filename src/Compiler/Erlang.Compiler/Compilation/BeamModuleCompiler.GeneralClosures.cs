@@ -2467,6 +2467,112 @@ internal sealed partial class BeamModuleCompiler
         }
 
 
+        // beam_ssa_type:opt_fun_call/7 can replace a fun passed between
+        // functions by its local target when its environment is empty.
+        // Keep the original make_fun and the caller's argument evaluation.
+        private bool TryEmitKnownClosureCalls(FunctionDefinition function, Clause clause)
+        {
+            if (function.Arity == 0 || clause.Body is not Expr.Sequence { Items: [_, .., Expr.Call] } sequence
+                || !sequence.Items.Any(item => item is Expr.Apply or Expr.Match { Value: Expr.Apply }
+                    || item is Expr.Call call && call.Arguments.Any(arg => arg is Expr.Apply)
+                    || item is Expr.Match { Value: Expr.Call nested } && nested.Arguments.Any(arg => arg is Expr.Apply)))
+            {
+                return false;
+            }
+
+            var parameters = clause.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToArray();
+            var inputs = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var item in sequence.Items.SelectMany(LocalFunctionEntries.Walk))
+            {
+                if (item is Expr.Fun or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension)
+                {
+                    return false;
+                }
+
+                if (item is Expr.Apply { Function: Expr.Variable variable, Arguments.Count: 1 })
+                {
+                    int index = Array.IndexOf(parameters, variable.Name);
+                    if (index < 0)
+                    {
+                        return false;
+                    }
+
+                    inputs[variable.Name] = index;
+                }
+            }
+
+            var targets = new Dictionary<string, LiftedClosure>(StringComparer.Ordinal);
+            if (inputs.Count == 0 || !HasOnlyLocalCalls(function, function.Arity, Accept))
+            {
+                return false;
+            }
+
+            var body = sequence with { Items = sequence.Items.Select(Replace).ToArray() };
+            var bound = new Dictionary<(string Name, int Arity), int>(entries);
+            foreach (var target in targets.Values)
+            {
+                bound[(target.Name, target.Arity)] = 0;
+            }
+
+            // Plan on an isolated entry map. A rejected plan cannot register
+            // deferred targets, consume labels or change the caller's frame.
+            var emitter = new GeneralEmitter(
+                owner,
+                bound,
+                localFunctions,
+                location,
+                frameSize,
+                lexicalOwner: function
+            );
+            if (emitter.ReadSavedCallSequence(body, parameters) is not { } plan)
+            {
+                return false;
+            }
+
+            foreach (var target in targets.Values)
+            {
+                bound[(target.Name, target.Arity)] = owner.DeferListClosureTarget(target.Name);
+            }
+
+            emitter.EmitSavedCallSequence(plan);
+
+            return true;
+
+            bool Accept(FunctionDefinition caller, Expr.Call call)
+            {
+                if (!caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)))
+                {
+                    return false;
+                }
+
+                foreach (var (name, index) in inputs)
+                {
+                    if (call.Arguments[index] is not Expr.Fun { SelfName: null } source
+                        || owner.closures.Where(c => ReferenceEquals(c.SourceLambda, source)).ToArray() is not
+                            [{ Arity: 1, CaptureCount: 0 } target]
+                        || entries.ContainsKey((target.Name, target.Arity))
+                        || targets.TryGetValue(name, out var previous) && !ReferenceEquals(target, previous))
+                    {
+                        return false;
+                    }
+
+                    targets[name] = target;
+                }
+
+                return true;
+            }
+
+            Expr Replace(Expr expression) => expression switch
+            {
+                Expr.Match { Pattern: Erlang.Pattern.Variable } match => match with { Value = Replace(match.Value) },
+                Expr.Call { DynamicRemote: false } call => call with { Arguments = call.Arguments.Select(Replace).ToArray() },
+                Expr.Apply { Function: Expr.Variable variable, Arguments.Count: 1 } apply
+                    when targets.TryGetValue(variable.Name, out var target) =>
+                    new Expr.Call(null, target.Name, apply.Arguments) { SourceLine = apply.SourceLine },
+                _ => expression
+            };
+        }
+
         private bool TryEmitClosurePipelines(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
@@ -2476,7 +2582,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            return recursiveClosure is null ? TryEmitCallThenClosure(clause)
+            return recursiveClosure is null ? TryEmitKnownClosureCalls(function, clause) || TryEmitCallThenClosure(clause)
                 : recursiveClosure.SelfName is null && (TryEmitCapturedArithmetic(clause) || TryEmitCapturedChoice(clause));
         }
 
@@ -4050,16 +4156,16 @@ internal sealed partial class BeamModuleCompiler
             if (recursiveClosure is not { SelfName: null, GuardFailure: null, CaptureCount: 2 }
                 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                    {
-                        Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
                         Pattern.Variable captureA, Pattern.Variable captureB],
-                        Body: Expr.Call
-                        {
-                            Arguments: [Expr.Variable first,
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable first,
                         Expr.Binary { Operator: ErlangOperators.SubtractList, Left: Expr.Variable source, Right: Expr.Variable excluded },
                         Expr.Variable retained, Expr.Variable last]
-                        } tail
-                    }]
+                    } tail
+                }]
                 || !DistinctBindings(
                     key,
                     items,

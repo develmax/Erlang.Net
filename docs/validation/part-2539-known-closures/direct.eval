@@ -1,0 +1,11 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"all.txt")),
+lists:foreach(fun(Rel)->
+ {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+ lists:foreach(fun({{F,A},{_,Ins}})->
+    Calls=[Name || {call,1,{_,Name,1}}<-Ins,is_atom(Name),lists:prefix("-",atom_to_list(Name)),string:find(atom_to_list(Name),"-fun-")=/=nomatch],
+    case A>=1 andalso Calls=/=[] andalso length(Ins)<160 of
+      true -> io:format("~s	~w/~w	~w	~w~n",[Rel, F,A,length(Ins),Calls]);
+      false -> ok end
+ end,maps:to_list(Fn))
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

@@ -1,0 +1,4 @@
+[File,Dir]=init:get_plain_arguments(),M=snmpa_conf,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+IP={127,0,0,1},Row=M:target_addr_entry("row",IP,162,"tag","params","",[]),
+ok=M:write_target_addr_config(Dir,[],[Row]),
+{ok,B}=file:read_file(filename:join(Dir,"target_addr.conf")),io:format("~p~n",[B]),halt().

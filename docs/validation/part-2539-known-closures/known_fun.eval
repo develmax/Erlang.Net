@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=known_fun,{module,M}=code:load_abs(filename:rootname(File)),
+[2,1,2,1]=M:run([1,2]),
+[2,1,1,2,5]=M:captured([1,2],[5]),
+[2,1,2,1]=M:choose(a,[1,2]),[2,1,1,2]=M:choose(b,[1,2]),
+put(n,[]),[2,1,1,2]=M:public([1,2],fun(V)->put(n,[V|get(n)]),V end),
+[[1,2],[2,1]]=get(n),
+try M:public([1],bad) of R->error(R) catch error:{badfun,bad}->ok end,
+io:format("ok~n"),halt().

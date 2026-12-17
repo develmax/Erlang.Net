@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Call a unique unary closure directly only when no environment is needed.\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyKnownFun() in D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\beam-parity-local-20261216\\part-2540\\preview\\BeamCallArgumentKillsChecks.cs:line 24061\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\beam-parity-local-20261216\\part-2540\\preview\\BeamCallArgumentKillsChecks.cs:line 32020\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 35357
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Next steps
 
-Prioritize frame placement, trimmed stack slots and delayed projections in wx callbacks. Recheck snmpa_conf when touching these paths. [Validation](validation/part-2538-projected-tails/README.md).
+Extend the private fun proof to aliases and tuple branches, retaining indirect calls for ambiguous or captured functions. [Validation](validation/part-2539-known-closures/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
