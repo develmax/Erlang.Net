@@ -40,7 +40,7 @@ internal static class BeamCheckedNestedTupleRetryChecks
 
         byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
             compiler,
-            "ShareCheckedNestedTupleRetryPrefix",
+            "ShareMatchFailurePrefixes",
             code,
             5
         );

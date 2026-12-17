@@ -1,0 +1,368 @@
+{
+  "count": 11,
+  "functions": {
+    "beam_ssa_dead": {
+      "comb_is/3": {
+        "candidate": {
+          "allocate": 1,
+          "get_tuple_element": 1,
+          "init_yregs": 0,
+          "is_tagged_tuple": 2,
+          "is_tuple": 0,
+          "move": 8,
+          "test_arity": 0
+        },
+        "otp": {
+          "allocate": 1,
+          "get_tuple_element": 1,
+          "init_yregs": 0,
+          "is_tagged_tuple": 2,
+          "is_tuple": 0,
+          "move": 6,
+          "test_arity": 0
+        },
+        "parent": {
+          "allocate": 1,
+          "get_tuple_element": 1,
+          "init_yregs": 0,
+          "is_tagged_tuple": 3,
+          "is_tuple": 0,
+          "move": 8,
+          "test_arity": 0
+        }
+      },
+      "invert_test/1": {
+        "candidate": {
+          "allocate": 2,
+          "get_tuple_element": 5,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 1,
+          "test_arity": 2
+        },
+        "otp": {
+          "allocate": 0,
+          "get_tuple_element": 5,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 10,
+          "test_arity": 0
+        },
+        "parent": {
+          "allocate": 2,
+          "get_tuple_element": 5,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 2,
+          "move": 1,
+          "test_arity": 2
+        }
+      },
+      "shortcut_safe_br/5": {
+        "candidate": {
+          "allocate": 1,
+          "get_tuple_element": 5,
+          "init_yregs": 2,
+          "is_tagged_tuple": 4,
+          "is_tuple": 1,
+          "move": 11,
+          "test_arity": 1
+        },
+        "otp": {
+          "allocate": 1,
+          "get_tuple_element": 5,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 2,
+          "move": 7,
+          "test_arity": 1
+        },
+        "parent": {
+          "allocate": 1,
+          "get_tuple_element": 5,
+          "init_yregs": 2,
+          "is_tagged_tuple": 4,
+          "is_tuple": 1,
+          "move": 11,
+          "test_arity": 1
+        }
+      },
+      "will_succeed/2": {
+        "candidate": {
+          "allocate": 2,
+          "get_tuple_element": 30,
+          "init_yregs": 2,
+          "is_tagged_tuple": 8,
+          "is_tuple": 9,
+          "move": 24,
+          "test_arity": 10
+        },
+        "otp": {
+          "allocate": 1,
+          "get_tuple_element": 22,
+          "init_yregs": 0,
+          "is_tagged_tuple": 5,
+          "is_tuple": 1,
+          "move": 8,
+          "test_arity": 6
+        },
+        "parent": {
+          "allocate": 2,
+          "get_tuple_element": 30,
+          "init_yregs": 2,
+          "is_tagged_tuple": 8,
+          "is_tuple": 11,
+          "move": 24,
+          "test_arity": 10
+        }
+      }
+    },
+    "systools_make": {
+      "check_item/2": {
+        "candidate": {
+          "allocate": 1,
+          "get_tuple_element": 32,
+          "init_yregs": 1,
+          "is_tagged_tuple": 15,
+          "is_tuple": 16,
+          "move": 61,
+          "test_arity": 16
+        },
+        "otp": {
+          "allocate": 10,
+          "get_tuple_element": 4,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 3,
+          "move": 50,
+          "test_arity": 3
+        },
+        "parent": {
+          "allocate": 1,
+          "get_tuple_element": 32,
+          "init_yregs": 1,
+          "is_tagged_tuple": 15,
+          "is_tuple": 16,
+          "move": 61,
+          "test_arity": 16
+        }
+      },
+      "mandatory_applications/4": {
+        "candidate": {
+          "allocate": 0,
+          "get_tuple_element": 2,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 8,
+          "test_arity": 1
+        },
+        "otp": {
+          "allocate": 0,
+          "get_tuple_element": 2,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 0,
+          "move": 8,
+          "test_arity": 0
+        },
+        "parent": {
+          "allocate": 0,
+          "get_tuple_element": 2,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 8,
+          "test_arity": 1
+        }
+      },
+      "read_application/6": {
+        "candidate": {
+          "allocate": 3,
+          "get_tuple_element": 16,
+          "init_yregs": 3,
+          "is_tagged_tuple": 6,
+          "is_tuple": 4,
+          "move": 61,
+          "test_arity": 3
+        },
+        "otp": {
+          "allocate": 2,
+          "get_tuple_element": 12,
+          "init_yregs": 5,
+          "is_tagged_tuple": 3,
+          "is_tuple": 3,
+          "move": 40,
+          "test_arity": 2
+        },
+        "parent": {
+          "allocate": 3,
+          "get_tuple_element": 17,
+          "init_yregs": 3,
+          "is_tagged_tuple": 6,
+          "is_tuple": 4,
+          "move": 61,
+          "test_arity": 3
+        }
+      },
+      "sort_appls/4": {
+        "candidate": {
+          "allocate": 4,
+          "get_tuple_element": 14,
+          "init_yregs": 3,
+          "is_tagged_tuple": 1,
+          "is_tuple": 3,
+          "move": 79,
+          "test_arity": 3
+        },
+        "otp": {
+          "allocate": 4,
+          "get_tuple_element": 12,
+          "init_yregs": 6,
+          "is_tagged_tuple": 1,
+          "is_tuple": 2,
+          "move": 57,
+          "test_arity": 2
+        },
+        "parent": {
+          "allocate": 4,
+          "get_tuple_element": 14,
+          "init_yregs": 3,
+          "is_tagged_tuple": 1,
+          "is_tuple": 3,
+          "move": 79,
+          "test_arity": 3
+        }
+      },
+      "split_app_incl/3": {
+        "candidate": {
+          "allocate": 1,
+          "get_tuple_element": 12,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 2,
+          "move": 12,
+          "test_arity": 4
+        },
+        "otp": {
+          "allocate": 1,
+          "get_tuple_element": 9,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 6,
+          "test_arity": 0
+        },
+        "parent": {
+          "allocate": 1,
+          "get_tuple_element": 12,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 4,
+          "move": 12,
+          "test_arity": 4
+        }
+      },
+      "valid_variables/1": {
+        "candidate": {
+          "allocate": 2,
+          "get_tuple_element": 4,
+          "init_yregs": 2,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 13,
+          "test_arity": 1
+        },
+        "otp": {
+          "allocate": 2,
+          "get_tuple_element": 2,
+          "init_yregs": 0,
+          "is_tagged_tuple": 0,
+          "is_tuple": 1,
+          "move": 7,
+          "test_arity": 1
+        },
+        "parent": {
+          "allocate": 2,
+          "get_tuple_element": 4,
+          "init_yregs": 2,
+          "is_tagged_tuple": 0,
+          "is_tuple": 2,
+          "move": 13,
+          "test_arity": 2
+        }
+      }
+    },
+    "tls_dtls_client_connection": {
+      "select_client_cert_key_pair/8": {
+        "candidate": {
+          "allocate": 1,
+          "get_tuple_element": 6,
+          "init_yregs": 1,
+          "is_tagged_tuple": 6,
+          "is_tuple": 1,
+          "move": 46,
+          "test_arity": 0
+        },
+        "otp": {
+          "allocate": 1,
+          "get_tuple_element": 6,
+          "init_yregs": 2,
+          "is_tagged_tuple": 4,
+          "is_tuple": 2,
+          "move": 36,
+          "test_arity": 0
+        },
+        "parent": {
+          "allocate": 1,
+          "get_tuple_element": 6,
+          "init_yregs": 1,
+          "is_tagged_tuple": 6,
+          "is_tuple": 1,
+          "move": 46,
+          "test_arity": 0
+        }
+      }
+    },
+    "xmerl_sax_parser": {}
+  },
+  "totals": {
+    "allocate": {
+      "candidate": 18,
+      "otp": 23,
+      "parent": 18
+    },
+    "get_tuple_element": {
+      "candidate": 127,
+      "otp": 80,
+      "parent": 128
+    },
+    "init_yregs": {
+      "candidate": 14,
+      "otp": 13,
+      "parent": 14
+    },
+    "is_tagged_tuple": {
+      "candidate": 42,
+      "otp": 15,
+      "parent": 43
+    },
+    "is_tuple": {
+      "candidate": 39,
+      "otp": 16,
+      "parent": 45
+    },
+    "move": {
+      "candidate": 324,
+      "otp": 235,
+      "parent": 324
+    },
+    "test_arity": {
+      "candidate": 41,
+      "otp": 15,
+      "parent": 42
+    }
+  }
+}

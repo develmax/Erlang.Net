@@ -1,6 +1,6 @@
 # Next steps
 
-Carry shared constructor fields through the call-frame planner. Start with the two preserved entry-frame failures, then compare both/2 and tuple/1 in pattern_matrix for projection sinking and result register preference. Preserve the original arguments on a function_clause exit. [Validation](validation/part-2583-match-columns/README.md).
+Carry tuple field identities through register assignment. Compare the X0 and X1 choices before tail calls in matching_paths:typed/1 and range/1. Preserve GC roots on guarded/2 and stale/2. Extend the constructor matrix across calling and protected clauses only after checking frame ownership and function_clause arguments. [Validation](validation/part-2584-match-retries/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

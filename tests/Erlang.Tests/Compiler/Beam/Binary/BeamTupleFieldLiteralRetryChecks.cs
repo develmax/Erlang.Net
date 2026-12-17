@@ -146,7 +146,7 @@ internal static class BeamTupleFieldLiteralRetryChecks
         if (Apply(beforeTagSharing) is not null
             || Call(
                 compiler,
-                "ShareCheckedTaggedTupleGuardRetries",
+                "ShareMatchFailurePrefixes",
                 (ReadOnlyMemory<byte>)beforeTagSharing,
                 LabelCount
             ) is not byte[] shared || !shared.AsSpan().SequenceEqual(input)
@@ -156,9 +156,22 @@ internal static class BeamTupleFieldLiteralRetryChecks
             throw new InvalidOperationException(WrongPath);
         }
 
+        byte[] typedGuard = [IsInteger, F(RetryLabel), X(2), IsGreaterOrEqual, F(RetryLabel), X(2), I(4),
+            Move, X(2), X(0), Return, Label, U(RetryLabel)];
+        byte[] exit = [Move, X(2), X(0), Return, Label, U(RejectLabel), Move, X(1), X(0), Return, EndCode];
+        byte[] one = [.. prefix, .. first, .. typedGuard, .. first, .. exit];
+        byte[] oneExpected = [.. prefix, .. first, .. typedGuard, .. exit];
+        byte[] overwritten = [.. prefix, .. first, Move, X(1), X(2), .. typedGuard, .. first, .. exit];
+        byte[] incomplete = [.. prefix, IsAtom, F(RetryLabel), X(1), .. first, .. typedGuard, .. first, .. exit];
+        if (Apply(one) is not { } factored || !factored.SequenceEqual(oneExpected) || Apply(factored) is not null
+            || Apply(overwritten) is not null || Apply(incomplete) is not null)
+        {
+            throw new InvalidOperationException(WrongPath);
+        }
+
         byte[]? Apply(byte[] bytes) => (byte[]?)Call(
             compiler,
-            "ReuseInterleavedRetryTupleProjections",
+            "ReuseStableRetryTupleProjections",
             (ReadOnlyMemory<byte>)bytes,
             LabelCount
         );

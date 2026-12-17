@@ -1,0 +1,182 @@
+[
+  {
+    "Manifest": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+    "Sha256": "92D7E66BE265C60F3C4EA3758E0EB7EDDED0342E5164117C71DCE08A1A818ACB",
+    "Bytes": 101583
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Guards/BeamModuleCompiler.TaggedGuardRetries.cs",
+    "Sha256": "7E93E3C1BEDB371E819241D405005247353321051F445E09DE4D6B5B458C5CDB",
+    "Bytes": 7827
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.CheckedNestedTupleRetry.cs",
+    "Sha256": "38A4FCF7383D1F24F4B1B7E0EBC2B0D7B0860589D8F3D7619523021896DD792E",
+    "Bytes": 4778
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.StableRetryTupleProjections.cs",
+    "Sha256": "0A7FED6284EE57143B70C483125A8A9E90C3186E35032CCCF6CAB85B51B5DAF5",
+    "Bytes": 5759
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.LeafFrameRegisters.cs",
+    "Sha256": "5FEBAED0A26D0AFFC7BBBDE6128689612693089760AF98F7B5C6146C8D39B270",
+    "Bytes": 51810
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+    "Sha256": "92D7E66BE265C60F3C4EA3758E0EB7EDDED0342E5164117C71DCE08A1A818ACB",
+    "Bytes": 101583
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Guards/BeamModuleCompiler.TaggedGuardRetries.cs",
+    "Sha256": "7E93E3C1BEDB371E819241D405005247353321051F445E09DE4D6B5B458C5CDB",
+    "Bytes": 7827
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.CheckedNestedTupleRetry.cs",
+    "Sha256": "38A4FCF7383D1F24F4B1B7E0EBC2B0D7B0860589D8F3D7619523021896DD792E",
+    "Bytes": 4778
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.StableRetryTupleProjections.cs",
+    "Sha256": "0A7FED6284EE57143B70C483125A8A9E90C3186E35032CCCF6CAB85B51B5DAF5",
+    "Bytes": 5759
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.LeafFrameRegisters.cs",
+    "Sha256": "5FEBAED0A26D0AFFC7BBBDE6128689612693089760AF98F7B5C6146C8D39B270",
+    "Bytes": 51810
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Sha256": "9F66EFAA18436774DC5918F3D83CFA54C0D836B376B5A44CE53C8DBC20334E03",
+    "Bytes": 1525981
+  },
+  {
+    "Manifest": ".github/workflows/nif-upgrade-integrated.yml",
+    "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Sha256": "9EF6D9B0B31EC3D92A39FB802F8718BAF0DF71126CFD4172D46F37B8D187347C",
+    "Bytes": 39736
+  },
+  {
+    "Manifest": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+    "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Sha256": "9EF6D9B0B31EC3D92A39FB802F8718BAF0DF71126CFD4172D46F37B8D187347C",
+    "Bytes": 39736
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+    "Sha256": "92D7E66BE265C60F3C4EA3758E0EB7EDDED0342E5164117C71DCE08A1A818ACB",
+    "Bytes": 101583
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Guards/BeamModuleCompiler.TaggedGuardRetries.cs",
+    "Sha256": "7E93E3C1BEDB371E819241D405005247353321051F445E09DE4D6B5B458C5CDB",
+    "Bytes": 7827
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.CheckedNestedTupleRetry.cs",
+    "Sha256": "38A4FCF7383D1F24F4B1B7E0EBC2B0D7B0860589D8F3D7619523021896DD792E",
+    "Bytes": 4778
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.StableRetryTupleProjections.cs",
+    "Sha256": "0A7FED6284EE57143B70C483125A8A9E90C3186E35032CCCF6CAB85B51B5DAF5",
+    "Bytes": 5759
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.LeafFrameRegisters.cs",
+    "Sha256": "5FEBAED0A26D0AFFC7BBBDE6128689612693089760AF98F7B5C6146C8D39B270",
+    "Bytes": 51810
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+    "Sha256": "1867A7C4DE1F4F0E5D5FDC9B4E3E134867AAC5B3D585E37F87E04479B127201A",
+    "Bytes": 257613
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+    "Sha256": "9EF6D9B0B31EC3D92A39FB802F8718BAF0DF71126CFD4172D46F37B8D187347C",
+    "Bytes": 39736
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+    "Sha256": "9F66EFAA18436774DC5918F3D83CFA54C0D836B376B5A44CE53C8DBC20334E03",
+    "Bytes": 1525981
+  },
+  {
+    "Manifest": ".github/workflows/nif-pending-native.yml",
+    "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Sha256": "AD0D1A8E632EA7FDE94D5BC97838F85C3741149A94B0EAC5FBB11B6A0295A35E",
+    "Bytes": 1839110
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+    "Sha256": "92D7E66BE265C60F3C4EA3758E0EB7EDDED0342E5164117C71DCE08A1A818ACB",
+    "Bytes": 101583
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Guards/BeamModuleCompiler.TaggedGuardRetries.cs",
+    "Sha256": "7E93E3C1BEDB371E819241D405005247353321051F445E09DE4D6B5B458C5CDB",
+    "Bytes": 7827
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.CheckedNestedTupleRetry.cs",
+    "Sha256": "38A4FCF7383D1F24F4B1B7E0EBC2B0D7B0860589D8F3D7619523021896DD792E",
+    "Bytes": 4778
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/ProjectionFlow/BeamModuleCompiler.StableRetryTupleProjections.cs",
+    "Sha256": "0A7FED6284EE57143B70C483125A8A9E90C3186E35032CCCF6CAB85B51B5DAF5",
+    "Bytes": 5759
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.LeafFrameRegisters.cs",
+    "Sha256": "5FEBAED0A26D0AFFC7BBBDE6128689612693089760AF98F7B5C6146C8D39B270",
+    "Bytes": 51810
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+    "Sha256": "AD0D1A8E632EA7FDE94D5BC97838F85C3741149A94B0EAC5FBB11B6A0295A35E",
+    "Bytes": 1839110
+  },
+  {
+    "Manifest": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Path": ".github/workflows/nif-pending-native.yml",
+    "Sha256": "5B751E60E9ECB7C8D6F3A13F7ADDE28E1861A78C8244526C14377907F36BD8E4",
+    "Bytes": 6273
+  },
+  {
+    "Manifest": ".github/workflows/nif-reallocation-native.yml",
+    "Path": "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+    "Sha256": "0661CBAAEC1BB38E4E613068F944AE1BB494C9C527D88BFB8FCBBF9839D0E2FF",
+    "Bytes": 1414079
+  }
+]

@@ -4,13 +4,7 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
-    private byte[]? ReuseStableRetryTupleProjections(ReadOnlyMemory<byte> code, int labelCount) =>
-        RewriteStableRetryTupleProjections(code, labelCount, interleaved: false);
-
-    private byte[]? ReuseInterleavedRetryTupleProjections(ReadOnlyMemory<byte> code, int labelCount) =>
-        RewriteStableRetryTupleProjections(code, labelCount, interleaved: true);
-
-    private byte[]? RewriteStableRetryTupleProjections(ReadOnlyMemory<byte> code, int labelCount, bool interleaved)
+    private byte[]? ReuseStableRetryTupleProjections(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(GetTupleElement)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
@@ -22,138 +16,70 @@ internal sealed partial class BeamModuleCompiler
         var edits = new List<CodeEdit>();
         int entry = -1;
         bool unprotected = false;
-        for (int retry = 0; retry + 3 < body.Count; retry++)
+        for (int retry = 0; retry + 2 < body.Count; retry++)
         {
             if (body[retry].Definition.Opcode == FunctionInfo)
             {
                 entry = retry + 1;
                 unprotected = HasUnprotectedCheckedFailureRegion(body, entry, entry);
-
                 continue;
             }
 
             if (!unprotected || retry <= entry || body[retry].Definition.Opcode != Label
-                || body[retry + 1].Definition.Opcode != GetTupleElement)
-            {
-                continue;
-            }
-
-            flow ??= new BeamProjectionFlow(body);
-            var carrier = body[retry + 1].Operands[0];
-            if (carrier is not { Kind: BeamOperandParameters.X, TypeIndex: null })
-            {
-                continue;
-            }
-
-            if (interleaved)
-            {
-                if (CanReuseInterleavedRetryFields(
-                    body,
-                    flow,
-                    entry,
-                    retry,
-                    carrier
-                ))
-                {
-                    RemoveProjection(retry + 1, retry + 2);
-                    RemoveProjection(retry + 3, retry + 4);
-                }
-
-                continue;
-            }
-
-            if (body[retry + 2].Definition.Opcode != GetTupleElement)
-            {
-                continue;
-            }
-
-            int end = retry + 1;
-            var destinations = new HashSet<BeamOperand>();
-            while (end < body.Count && body[end] is
+                || body[retry + 1] is not
                 {
                     Definition.Opcode: GetTupleElement,
-                    Operands:
-                    [
-                        var tuple, _,
-                    { Kind: BeamOperandParameters.X, TypeIndex: null } result
-                    ]
-                } && tuple == carrier && result != carrier && destinations.Add(result)
-                && flow.HasStableProjectionOnEveryRetryEdge(
-                    entry,
-                    retry,
-                    body[end]
-                ))
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } carrier, _, _]
+                })
             {
-                end++;
+                continue;
             }
 
-            // The original projection instructions remain on the earlier
-            // predecessors. A later retry may reuse them too, because every
-            // admitted edge is forward and preserves each physical value.
-            if (end < body.Count && end >= retry + 3 && body[end].Definition.Opcode != GetTupleElement)
+            // Intersect available projections on all incoming edges. Pure
+            // tests can split the reads without redefining their operands.
+            flow ??= new BeamProjectionFlow(body);
+            var destinations = new HashSet<BeamOperand>();
+            int saved = edits.Count;
+            for (int index = retry + 1; index + 1 < body.Count; index++)
             {
-                RemoveProjection(retry + 1, end);
-                retry = end - 1;
+                var instruction = body[index];
+                if (instruction.Definition.Opcode == Line || IsEntryFramePredicate(instruction.Definition.Opcode))
+                {
+                    continue;
+                }
+
+                if (instruction.Definition.Opcode != GetTupleElement)
+                {
+                    break;
+                }
+
+                if (instruction.Operands is not
+                    [var tuple, _, { Kind: BeamOperandParameters.X, TypeIndex: null } result]
+                    || tuple != carrier || result == carrier || !destinations.Add(result)
+                    || !flow.HasStableProjectionOnEveryRetryEdge(
+                        entry,
+                        retry,
+                        instruction,
+                        allowSingleGuard: true
+                    ))
+                {
+                    // Treat the run as one parallel assignment. Never drop a
+                    // partial group if one value depends on a different path.
+                    edits.RemoveRange(saved, edits.Count - saved);
+                    break;
+                }
+
+                edits.Add(new CodeEdit(
+                    instruction.Offset,
+                    body[index + 1].Offset,
+                    0,
+                    0,
+                    IsRemoval: true
+                ));
             }
         }
 
         return ApplyDuplicatedFrameReadEdits(code, edits);
-
-        void RemoveProjection(int start, int end)
-        {
-            edits.Add(new(
-                body[start].Offset,
-                body[end].Offset,
-                0,
-                0,
-                IsRemoval: true
-            ));
-        }
-    }
-
-    private static bool CanReuseInterleavedRetryFields(
-        IReadOnlyList<BeamInstruction> body,
-        BeamProjectionFlow flow,
-        int entry,
-        int retry,
-        BeamOperand carrier
-    )
-    {
-        if (retry + 4 >= body.Count || body[retry + 1].Operands[^1] is not
-            { Kind: BeamOperandParameters.X, TypeIndex: null } first || first == carrier
-            || body[retry + 3] is not
-            {
-                Definition.Opcode: GetTupleElement,
-                Operands: [var tuple, _, { Kind: BeamOperandParameters.X, TypeIndex: null } second]
-            } || tuple != carrier || second == first || second == carrier
-            || body[retry + 2] is not
-            {
-                Definition.Opcode: ExactEqualTest,
-                Operands: [var rejected, var left, var firstLiteral]
-            } || left != first || rejected.Value.IsZero || !IsNonRegisterValue(firstLiteral)
-            || body[retry + 4] is not
-            {
-                Definition.Opcode: ExactEqualTest,
-                Operands: [var otherRejected, var right, var secondLiteral]
-            } || right != second || rejected != otherRejected || !IsNonRegisterValue(secondLiteral))
-        {
-            return false;
-        }
-
-        // A retry reached only by a failing exact literal test can already
-        // carry both fields. The interleaved tests keep their original order.
-        return flow.HasStableProjectionOnEveryRetryEdge(
-            entry,
-            retry,
-            body[retry + 1],
-            allowSingleExactFailure: true
-        )
-            && flow.HasStableProjectionOnEveryRetryEdge(
-                entry,
-                retry,
-                body[retry + 3],
-                allowSingleExactFailure: true
-            );
     }
 
     private sealed partial class BeamProjectionFlow
@@ -162,18 +88,23 @@ internal sealed partial class BeamModuleCompiler
             int entry,
             int retry,
             BeamInstruction projection,
-            bool allowSingleExactFailure = false,
+            bool allowSingleGuard = false,
             bool allowStableSelector = false
         )
         {
-            if (predecessors[retry].Count == 0 || predecessors[retry].Count == 1
-                && (!allowSingleExactFailure || body[predecessors[retry][0]] is not
-                {
-                    Definition.Opcode: ExactEqualTest,
-                    Operands: [var failure, _, var literal]
-                } || failure.Value != body[retry].Operands[0].Value || !IsNonRegisterValue(literal)))
+            if (predecessors[retry].Count == 0)
             {
                 return false;
+            }
+
+            if (predecessors[retry] is [var only])
+            {
+                var guard = body[only];
+                if (!allowSingleGuard || !IsEntryFramePredicate(guard.Definition.Opcode)
+                    || guard.Operands[0].Value != body[retry].Operands[0].Value)
+                {
+                    return false;
+                }
             }
 
             var carrier = projection.Operands[0];

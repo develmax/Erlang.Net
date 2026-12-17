@@ -1,0 +1,20 @@
+{
+  "beforeAssembly": "951b294841d27af50b2455a42919b67792d0de46b5c89fd1543f18733dba4854",
+  "compiler": "bc15e0ce75dc45587bf8b2dfdc999bb976ab16d64fb13cc1489da557ec60e876",
+  "distinctPassed": 364,
+  "early": [
+    "compiler/beam/omits-unused-bindings-under-case-list-patterns",
+    "compiler/beam/folds-closed-compound-patterns",
+    "compiler/beam/rooted-call-arithmetic-corridors"
+  ],
+  "first": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots"
+  ],
+  "focusedRecovery": [
+    "compiler/beam/promotes-guarded-tail-arguments-after-one-returning-call"
+  ],
+  "late": [
+    "compiler/beam/promotes-guarded-tail-arguments-after-one-returning-call"
+  ],
+  "testOnlyUpdate": "2f5480ca3dd8c7a801d2ffd996eca560613a9de2710715e92f7df04c3e0bb73c"
+}

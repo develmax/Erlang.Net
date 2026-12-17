@@ -1,0 +1,56 @@
+{
+  "beam_ssa_dead": {
+    "after": 14,
+    "before": 14,
+    "candidate": 91,
+    "changed": [
+      "comb_is/3",
+      "invert_test/1",
+      "shortcut_safe_br/5",
+      "will_succeed/2"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 88,
+    "parent": 91
+  },
+  "systools_make": {
+    "after": 73,
+    "before": 73,
+    "candidate": 208,
+    "changed": [
+      "check_item/2",
+      "mandatory_applications/4",
+      "read_application/6",
+      "sort_appls/4",
+      "split_app_incl/3",
+      "valid_variables/1"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 217,
+    "parent": 208
+  },
+  "tls_dtls_client_connection": {
+    "after": 6,
+    "before": 6,
+    "candidate": 35,
+    "changed": [
+      "select_client_cert_key_pair/8"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 36,
+    "parent": 35
+  },
+  "xmerl_sax_parser": {
+    "after": 5,
+    "before": 5,
+    "candidate": 23,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 23,
+    "parent": 23
+  }
+}
