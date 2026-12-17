@@ -1,0 +1,17 @@
+{
+  "base": "f1a7dc3e04e087431443a2c7091ddddd4aa1cf3a",
+  "compiler": "de74f984ce9f94e08138b433b0832b45d8ae0e10ce4e999ad48bedf30c4baea8",
+  "corpus": "d76fc5acbe37fadaaac58230d8b4c9564e4c527f6b21edf88fa735dfc76350ef",
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "parent": "bc15e0ce75dc45587bf8b2dfdc999bb976ab16d64fb13cc1489da557ec60e876",
+  "recoveryTests": "c98e4b0a568f4490b0da205dc555d1612c0a8ae72dddd382ce68734b51fb023e",
+  "sources": {
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs": "313124a60a2a7d6c59dad4b6d759ecd4d0e1d72591dc8b9f2d3d09d8b8126f5c",
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.BranchFrameCopies.cs": "16cfeebe2962a2e0f1a219614d70834330c46de024545434b6f3210facde88c0",
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.BranchStackSlots.cs": "1b54419c5619586cd6598327ca34b3fb94705c29737814a79155a63db1a553ce",
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.LinearStackSlots.cs": "884138d5a9924f66de76a1c8c375c22449d64acec78ae2f9a73e4a8985469f3e",
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Registers/BeamModuleCompiler.TerminalProjectionSlotReuse.cs": "cc4bd5813cdb0bf95fead9784ee9d3e1bbaf542cd132c9077efecf46546fd54c",
+    "tests/Erlang.Tests/Compiler/Beam/BeamCheckedNestedTupleRetryChecks.cs": "52dc1766fc3810550308016ffae9ad2eeb41eb13239dc88451c149ba4be0ccd5"
+  },
+  "tests": "334bc022986f463863631d6ecf383d71dc49bdde01cd44433c602ede06ff28ca"
+}

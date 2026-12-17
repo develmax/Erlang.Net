@@ -1,6 +1,6 @@
 # Next steps
 
-Carry tuple field identities through register assignment. Compare the X0 and X1 choices before tail calls in matching_paths:typed/1 and range/1. Preserve GC roots on guarded/2 and stale/2. Extend the constructor matrix across calling and protected clauses only after checking frame ownership and function_clause arguments. [Validation](validation/part-2584-match-retries/README.md).
+Check allocation and projection ordering at the first remaining divergence in demo:init/1. Inspect the constructor partition before allocation in handle_event/2. Preserve all 41 equal release controls and verify negative failure edges. Recompute the full release total only from a fresh run. [Validation](validation/part-2585-frame-values/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

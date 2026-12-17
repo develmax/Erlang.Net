@@ -349,14 +349,34 @@ internal sealed partial class BeamModuleCompiler
         ComputeLive();
         if (rewrites is not null)
         {
-            if (!TryPlanBranchStackCopies(
+            if (!rewrites.ValuesOnly && !TryPlanBranchStackCopies(
                 body,
                 start,
                 effects,
                 live,
                 exceptional,
                 rewrites
-            ) || rewrites.Removed.Count == 0)
+            ))
+            {
+                return null;
+            }
+
+            if (rewrites.ValuesOnly)
+            {
+                return hasBackEdge || trim != end || exceptional is not null
+                    ? null
+                    : AllocateFrameValues(
+                        body,
+                        entry,
+                        allocation,
+                        end,
+                        effects,
+                        live,
+                        rewrites
+                    );
+            }
+
+            if (rewrites.Removed.Count == 0)
             {
                 return null;
             }

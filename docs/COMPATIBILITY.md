@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2584 passed 364 distinct focused tests with one test-only recovery on the final compiler. The release runs retained 41 Equal and 17 Different plus four separate Different images. The five deterministic fixtures retained three matches. The independent nested_reference control matched OTP in full. [Validation](validation/part-2584-match-retries/README.md).
+Part 2585 passed 364 focused compiler cases. All 24 differing BEAMs loaded in Windows OTP. The SNMP comparison covers 64 no-authentication inputs. No new library API is claimed. [Validation](validation/part-2585-frame-values/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

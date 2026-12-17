@@ -1,0 +1,46 @@
+{
+  "coverage": {
+    "extended": {
+      "counts": {
+        "Different": 18,
+        "Equal": 35
+      },
+      "receipt": {
+        "Compiler": "D0B74EDB8B2BAFAEF36BD22C8B41F23F6C3C08C06525D01375340771B543DEE7",
+        "Exit": 1,
+        "Scope": "745846429797E5010445C944E49EE729E0008FEEC28406FD7D345D0C4D2807DF",
+        "Seconds": 262.7685736,
+        "Started": "2026-12-17T14:36:04.8546645+03:00"
+      }
+    },
+    "pilot": {
+      "counts": {
+        "Different": 6,
+        "Equal": 6
+      },
+      "receipt": {
+        "Compiler": "D0B74EDB8B2BAFAEF36BD22C8B41F23F6C3C08C06525D01375340771B543DEE7",
+        "Exit": 1,
+        "Scope": "5CFA095A91048C21F231806FD3EC65ABD171ACF3D9EC2E87A15573F20CA718A0",
+        "Seconds": 15.2554954,
+        "Started": "2026-12-17T14:35:37.3508706+03:00"
+      }
+    }
+  },
+  "results": {
+    "after": 958,
+    "before": 958,
+    "changed": 8,
+    "different": 24,
+    "equal": 41,
+    "functionChanges": 26,
+    "functions": 2549,
+    "gained": 0,
+    "gainedFunctions": 0,
+    "lost": 0,
+    "lostFunctions": 0,
+    "smaller": 23,
+    "widthGains": 3,
+    "widthLosses": 0
+  }
+}

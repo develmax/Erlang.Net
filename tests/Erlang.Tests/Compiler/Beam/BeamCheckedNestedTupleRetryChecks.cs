@@ -10,6 +10,8 @@ internal static class BeamCheckedNestedTupleRetryChecks
     internal const string TestName = "compiler/beam/shares-checked-prefix-before-nested-tuple-retry";
     private const string WrongLayout = "Only the nested pair checks should enter the retry after its common prefix is shared.";
 
+    private const string WrongValueRanges = "Allocate separate definitions by lifetime and preserve values on every failure edge.";
+
     internal static Task Run()
     {
         var compiler = new BeamModuleCompiler("beam_checked_nested_tuple_retry");
@@ -29,7 +31,43 @@ internal static class BeamCheckedNestedTupleRetryChecks
             throw new InvalidOperationException(WrongLayout);
         }
 
+        if (Reallocate(ValueRanges()) is not { } reduced || !reduced.SequenceEqual(ValueRanges(compact: true))
+            || Reallocate(reduced) is not null || Reallocate(ValueRanges(overlap: true)) is not null
+            || Reallocate(ValueRanges(coldRead: true)) is not null || Reallocate(ValueRanges(unassigned: true)) is not null)
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
+        if (Reallocate(ProjectedArgument()) is not { } projected
+            || !projected.SequenceEqual(ProjectedArgument(compact: true))
+            || Reallocate(projected) is not null || Reallocate(ProjectedArgument(failureReadsArgument: true)) is not null
+            || Reallocate(ProjectedArgument(collect: true)) is not null)
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
+        if (Reallocate(ProjectedArgument(restore: true)) is not { } restored
+            || !restored.SequenceEqual(ProjectedArgument(compact: true, restore: true)))
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
+        if (Reallocate(ValueRanges(callAfterLastUse: true)) is not { } kills
+            || !kills.SequenceEqual(ValueRanges(compact: true, callAfterLastUse: true)))
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
+        VerifyGuardedConstruction();
+
         return Task.CompletedTask;
+
+        byte[]? Reallocate(ReadOnlyMemory<byte> code) => (byte[]?)Call(
+            compiler,
+            "ReallocateComplexBranchFrames",
+            code,
+            6
+        );
 
         byte[]? Order(ReadOnlyMemory<byte> code) => (byte[]?)Call(
             compiler,
@@ -44,6 +82,111 @@ internal static class BeamCheckedNestedTupleRetryChecks
             code,
             5
         );
+    }
+
+    private static void VerifyGuardedConstruction()
+    {
+        const string source = """
+            -module(guarded_construction).
+            -export([shape/2]).
+            -record(form, {tag, fields = [], kind = plain}).
+            shape(Fields, Tag) when is_list(Fields) ->
+                #form{tag=record, fields={#form{tag=fields,fields=Fields},Tag}};
+            shape(N, Tag) when is_integer(N), 0 =< N, N =< 255 ->
+                #form{tag=record, fields={#form{tag=fields,fields=lists:duplicate(N,empty)},Tag}}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_construction.erl"));
+        var frames = Items(code, "Instructions")
+            .Where(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode") == Allocate)
+            .Select(instruction => (int)(System.Numerics.BigInteger)Property(Items(instruction, "Operands").First(), "Value"));
+        if (!frames.SequenceEqual([1]))
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
+        static IEnumerable<object> Items(object owner, string name) =>
+            ((System.Collections.IEnumerable)Property(owner, name)).Cast<object>();
+    }
+
+    private static byte[] ProjectedArgument(
+        bool compact = false,
+        bool failureReadsArgument = false,
+        bool collect = false,
+        bool restore = false
+    )
+    {
+        byte width = U(compact ? 2 : 3);
+        byte first = Y(compact ? 1 : 2);
+        byte second = Y(compact ? 0 : 1);
+        byte field = compact ? X(1) : Y(0);
+        byte[] initialize = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
+        byte[] load = compact ? [] : [Move, field, X(1)];
+        // Restoring the original X register forbids local copy propagation.
+        // It must not block independent allocation of the projection.
+        byte[] copy = restore ? [Move, X(0), first, Move, first, X(0)] : [];
+        byte[] root = collect ? [TestHeap, U(2), U(1)] : [];
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ),
+            Allocate, width, U(2), .. initialize, Move, X(1), second, Move, X(0), first,
+            ExternalCall, U(2), U(0), Move, A(1), X(1),
+            IsTaggedTuple, F(3), X(0), U(2), A(1),
+            GetTupleElement, X(0), U(1), field, .. root, IsInteger, F(3), field,
+            .. load, ExternalCall, U(2), U(0), Move, first, X(1), Move, X(0), first,
+            ExternalCall, U(2), U(0), Move, first, X(0), .. copy, Move, second, X(1),
+            TailExternalCallWithFrame, U(2), U(0), width,
+            Label, U(3), Move, failureReadsArgument ? X(1) : first, X(0), Deallocate, width, Return, EndCode
+        ];
+    }
+
+    private static byte[] ValueRanges(
+        bool compact = false,
+        bool overlap = false,
+        bool coldRead = false,
+        bool unassigned = false,
+        bool callAfterLastUse = false
+    )
+    {
+        byte width = U(compact ? 2 : 3);
+        byte first = Y(compact ? 1 : 2);
+        byte kept = Y(compact ? 0 : 1);
+        byte joined = Y(compact ? 1 : 0);
+        byte result = Y(compact ? 0 : 2);
+        byte[] initialize = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
+        byte[] sibling = unassigned ? [] : [Move, X(0), joined];
+        byte[] failure = coldRead ? [IsInteger, F(5), X(0)] : [];
+        byte[] cold = coldRead ? [Label, U(5), Move, first, X(0), Deallocate, width, Return] : [];
+        // The joined home stays live through this call. The other slot dies
+        // with X1's argument and is only redefined after the call returns.
+        byte[] clear = compact ? [InitYRegisters, ExtendedListOperand, U(1), kept] : [];
+        byte[] call = callAfterLastUse ? [.. clear, ExternalCall, U(2), U(0)] : [];
+        byte[] retained = overlap ? [Move, first, X(1)] : [];
+
+        // Three overlapping pairs of physical slots need just two homes.
+        // Both arms define the join value. A failure can keep the old input live.
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ),
+            Allocate, width, U(2), .. initialize, Move, X(0), first, Move, X(1), kept,
+            ExternalCall, U(2), U(0), IsAtom, F(3), X(0),
+            Move, first, X(1), Move, X(0), joined, .. failure, Jump, F(4),
+            Label, U(3), Move, first, X(1), .. sibling,
+            Label, U(4), .. retained, ExternalCall, U(2), U(0),
+            Move, kept, X(1), .. call, Move, X(0), result, ExternalCall, U(2), U(0),
+            Move, joined, X(0), Move, result, X(1),
+            TailExternalCallWithFrame, U(2), U(0), width, .. cold, EndCode
+        ];
     }
 
     private static byte[] ProjectionFixture(

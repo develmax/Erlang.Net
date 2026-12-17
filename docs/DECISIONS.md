@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Keep definition identities through branch allocation — 2026-12-17
+
+Separate the legality of removing a copy from the legality of assigning its stack home. Discard tentative substitutions on rejection. Propagate the pre-write state on failure, constrain joins only for live values, and intersect definite definitions before placing call kills. Leave handlers, receive loops and trim epochs to their current owners. [Validation](validation/part-2585-frame-values/README.md).
+
 ## Schedule register promotion after sharing failure paths — 2026-12-17
 
 Share predicates and available field definitions only with a proof on every incoming edge. Delay post-call field promotion until the retry graph is simplified. Reuse liveness and interference over the whole continuation, preserving the frame for the return address. Keep early guard arithmetic, collection and protected regions outside this late proof. [Validation](validation/part-2584-match-retries/README.md).

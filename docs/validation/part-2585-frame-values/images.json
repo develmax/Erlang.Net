@@ -1,0 +1,2320 @@
+{
+  "ELDAPv3": {
+    "beam": "lib/eldap-1.3.1/ebin/ELDAPv3.beam",
+    "candidate": "f137904a4b15ce2fc382264b168b606ab9728b7a5a7c8d641c6937d87cb2ed9d",
+    "equal": true,
+    "otp": "f137904a4b15ce2fc382264b168b606ab9728b7a5a7c8d641c6937d87cb2ed9d",
+    "parent": "f137904a4b15ce2fc382264b168b606ab9728b7a5a7c8d641c6937d87cb2ed9d",
+    "priorEqual": true
+  },
+  "asn1ct_check": {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_check.beam",
+    "candidate": "1cb4814fdfb961cd5c456f712bbdd8fd8fd8233c0cbcf464623f3d48a3e31b1f",
+    "chunks": {
+      "AtU8": [
+        13186,
+        12817,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        267,
+        267,
+        true
+      ],
+      "Code": [
+        73621,
+        87834,
+        false
+      ],
+      "Dbgi": [
+        147975,
+        147975,
+        true
+      ],
+      "Docs": [
+        250,
+        250,
+        true
+      ],
+      "ExpT": [
+        64,
+        64,
+        false
+      ],
+      "FunT": [
+        964,
+        1012,
+        false
+      ],
+      "ImpT": [
+        1168,
+        1192,
+        false
+      ],
+      "Line": [
+        4315,
+        4681,
+        false
+      ],
+      "LitT": [
+        9789,
+        7787,
+        false
+      ],
+      "LocT": [
+        5356,
+        5212,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        338,
+        89,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "6e63abec1a97a8e971331bbb4dd978e2ea5f7d6ebaeea268c41ff0c4db7a4f7a",
+    "parent": "ae3c990befc6b71d62630fdd655b4e515e851a928eb585d1010803cdba232240",
+    "priorEqual": false
+  },
+  "asn1ct_func": {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "candidate": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+    "equal": true,
+    "otp": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+    "parent": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+    "priorEqual": true
+  },
+  "asn1ct_name": {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_name.beam",
+    "candidate": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "equal": true,
+    "otp": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "parent": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "priorEqual": true
+  },
+  "asn1ct_partial_decode": {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_partial_decode.beam",
+    "candidate": "84e6648481e1125273bb8574678d87b4e9edcf235a521fc3fe8a56eec46a48c8",
+    "chunks": {
+      "AtU8": [
+        1311,
+        1315,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        276,
+        276,
+        true
+      ],
+      "Code": [
+        4753,
+        5100,
+        false
+      ],
+      "Dbgi": [
+        12033,
+        12033,
+        true
+      ],
+      "Docs": [
+        248,
+        248,
+        true
+      ],
+      "ExpT": [
+        52,
+        52,
+        false
+      ],
+      "ImpT": [
+        304,
+        316,
+        false
+      ],
+      "Line": [
+        250,
+        252,
+        false
+      ],
+      "LitT": [
+        626,
+        604,
+        false
+      ],
+      "LocT": [
+        280,
+        280,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        52,
+        26,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "aa04d4de4963472b61df30ec2f132110a5014b07c11e3f9192128c5e4165ba8d",
+    "parent": "84e6648481e1125273bb8574678d87b4e9edcf235a521fc3fe8a56eec46a48c8",
+    "priorEqual": false
+  },
+  "asn1ct_pretty_format": {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam",
+    "candidate": "116992165809a225ec42a9e4284733970505aca24cf1f31fbc20dad5424ae071",
+    "equal": true,
+    "otp": "116992165809a225ec42a9e4284733970505aca24cf1f31fbc20dad5424ae071",
+    "parent": "116992165809a225ec42a9e4284733970505aca24cf1f31fbc20dad5424ae071",
+    "priorEqual": true
+  },
+  "asn1ct_table": {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_table.beam",
+    "candidate": "3d8d6c1404c3024075db71458ea6a965f72fe81c535d30114a056be788ab9872",
+    "equal": true,
+    "otp": "3d8d6c1404c3024075db71458ea6a965f72fe81c535d30114a056be788ab9872",
+    "parent": "3d8d6c1404c3024075db71458ea6a965f72fe81c535d30114a056be788ab9872",
+    "priorEqual": true
+  },
+  "beam_a": {
+    "beam": "lib/compiler-10.0.6/ebin/beam_a.beam",
+    "candidate": "580f58bd4bb081d30efe4d28ca97906a5a44bcc43df4a939986b92cfc694c91f",
+    "equal": true,
+    "otp": "580f58bd4bb081d30efe4d28ca97906a5a44bcc43df4a939986b92cfc694c91f",
+    "parent": "580f58bd4bb081d30efe4d28ca97906a5a44bcc43df4a939986b92cfc694c91f",
+    "priorEqual": true
+  },
+  "beam_core_to_ssa": {
+    "beam": "lib/compiler-10.0.6/ebin/beam_core_to_ssa.beam",
+    "candidate": "48fab6bdd76bf76e914110106b3a259162799e3a94fda5f525dd9b87a598a07a",
+    "chunks": {
+      "AtU8": [
+        9665,
+        8946,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        417,
+        417,
+        true
+      ],
+      "Code": [
+        55510,
+        65829,
+        false
+      ],
+      "Dbgi": [
+        107237,
+        107237,
+        true
+      ],
+      "Docs": [
+        278,
+        278,
+        true
+      ],
+      "ExpT": [
+        52,
+        52,
+        false
+      ],
+      "FunT": [
+        1396,
+        1396,
+        false
+      ],
+      "ImpT": [
+        1180,
+        1180,
+        false
+      ],
+      "Line": [
+        2677,
+        2972,
+        false
+      ],
+      "LitT": [
+        2098,
+        1857,
+        false
+      ],
+      "LocT": [
+        4072,
+        4000,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        234,
+        64,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+    "parent": "691dde1655333274e90294ee48587e4aebb3f0acc5e0b2ac71c36a77422053fc",
+    "priorEqual": false
+  },
+  "cdv_wx": {
+    "beam": "lib/observer-2.19/ebin/cdv_wx.beam",
+    "candidate": "559784bfb14ff43f74e452af1178bebe5513907680f9c26c95634f77b64094cf",
+    "chunks": {
+      "AtU8": [
+        1635,
+        1635,
+        false
+      ],
+      "Attr": [
+        69,
+        69,
+        false
+      ],
+      "CInf": [
+        451,
+        451,
+        true
+      ],
+      "Code": [
+        4376,
+        4676,
+        false
+      ],
+      "Dbgi": [
+        20408,
+        20408,
+        true
+      ],
+      "Docs": [
+        486,
+        486,
+        true
+      ],
+      "ExpT": [
+        172,
+        172,
+        false
+      ],
+      "ImpT": [
+        892,
+        904,
+        false
+      ],
+      "Line": [
+        306,
+        308,
+        false
+      ],
+      "LitT": [
+        2220,
+        1693,
+        false
+      ],
+      "LocT": [
+        184,
+        184,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        16,
+        12,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "5ed8f98aa4603ab54486a55df9a278319ed0ff294ac872bda031c3c8d64ff611",
+    "parent": "559784bfb14ff43f74e452af1178bebe5513907680f9c26c95634f77b64094cf",
+    "priorEqual": false
+  },
+  "cprof": {
+    "beam": "lib/tools-4.2.3/ebin/cprof.beam",
+    "candidate": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8",
+    "equal": true,
+    "otp": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8",
+    "parent": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8",
+    "priorEqual": true
+  },
+  "ct_config_plain": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_config_plain.beam",
+    "candidate": "7c0f0f294a3e7a805c1167808703143388f320dabebafc82e8a6370076bb7c5b",
+    "equal": true,
+    "otp": "7c0f0f294a3e7a805c1167808703143388f320dabebafc82e8a6370076bb7c5b",
+    "parent": "7c0f0f294a3e7a805c1167808703143388f320dabebafc82e8a6370076bb7c5b",
+    "priorEqual": true
+  },
+  "ct_conn_log_h": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_conn_log_h.beam",
+    "candidate": "118ac69ceb5c977ba5487049a443c68148dd6cebe4f19f318c9d0de48a68a022",
+    "equal": true,
+    "otp": "118ac69ceb5c977ba5487049a443c68148dd6cebe4f19f318c9d0de48a68a022",
+    "parent": "118ac69ceb5c977ba5487049a443c68148dd6cebe4f19f318c9d0de48a68a022",
+    "priorEqual": true
+  },
+  "ct_cover": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_cover.beam",
+    "candidate": "f402614c21534f1a7111956b2be8d48c9dbf86c22afa34bf8d2ff42c682f7b07",
+    "chunks": {
+      "AtU8": [
+        1002,
+        1001,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        469,
+        469,
+        true
+      ],
+      "Code": [
+        4220,
+        4893,
+        false
+      ],
+      "Dbgi": [
+        10876,
+        10876,
+        true
+      ],
+      "Docs": [
+        695,
+        695,
+        true
+      ],
+      "ExpT": [
+        76,
+        76,
+        false
+      ],
+      "FunT": [
+        52,
+        52,
+        false
+      ],
+      "ImpT": [
+        340,
+        352,
+        false
+      ],
+      "Line": [
+        196,
+        216,
+        false
+      ],
+      "LitT": [
+        438,
+        463,
+        false
+      ],
+      "LocT": [
+        196,
+        196,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        38,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "424cfd3127d21a3c2a95b0eb75a3be6e325ace1a82f2185d077cb9a13fe8d90b",
+    "parent": "f402614c21534f1a7111956b2be8d48c9dbf86c22afa34bf8d2ff42c682f7b07",
+    "priorEqual": false
+  },
+  "ct_ftp": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_ftp.beam",
+    "candidate": "b7705f456754337d476436680df55fc8f6357a303c5cb31ad273df05c88af586",
+    "equal": true,
+    "otp": "b7705f456754337d476436680df55fc8f6357a303c5cb31ad273df05c88af586",
+    "parent": "b7705f456754337d476436680df55fc8f6357a303c5cb31ad273df05c88af586",
+    "priorEqual": true
+  },
+  "ct_repeat": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_repeat.beam",
+    "candidate": "23e3a1bc3879acb7150aa281c97cd64b30d67eb7303f564b0c0a3112f4254d6f",
+    "equal": true,
+    "otp": "23e3a1bc3879acb7150aa281c97cd64b30d67eb7303f564b0c0a3112f4254d6f",
+    "parent": "23e3a1bc3879acb7150aa281c97cd64b30d67eb7303f564b0c0a3112f4254d6f",
+    "priorEqual": true
+  },
+  "ct_slave": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_slave.beam",
+    "candidate": "036b337cd4c5b3b819fd932a32d989ecc9a0a900a41e4f357269116ec981eb58",
+    "equal": true,
+    "otp": "036b337cd4c5b3b819fd932a32d989ecc9a0a900a41e4f357269116ec981eb58",
+    "parent": "036b337cd4c5b3b819fd932a32d989ecc9a0a900a41e4f357269116ec981eb58",
+    "priorEqual": true
+  },
+  "ct_ssh": {
+    "beam": "lib/common_test-1.31.2/ebin/ct_ssh.beam",
+    "candidate": "da396ba693f43cdfdb9ab877df70dd1e92d820c572c2f39f53e4c61b3e36f5b2",
+    "chunks": {
+      "AtU8": [
+        1122,
+        1130,
+        false
+      ],
+      "Attr": [
+        98,
+        98,
+        false
+      ],
+      "CInf": [
+        467,
+        467,
+        true
+      ],
+      "Code": [
+        10659,
+        10938,
+        false
+      ],
+      "Dbgi": [
+        32917,
+        32917,
+        true
+      ],
+      "Docs": [
+        4104,
+        4104,
+        true
+      ],
+      "ExpT": [
+        988,
+        988,
+        false
+      ],
+      "FunT": [
+        28,
+        28,
+        false
+      ],
+      "ImpT": [
+        736,
+        736,
+        false
+      ],
+      "Line": [
+        542,
+        542,
+        false
+      ],
+      "LitT": [
+        1188,
+        1188,
+        false
+      ],
+      "LocT": [
+        160,
+        160,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        17,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "09ba3473cee3ed5160111ae22dbb1b4961f7a0e321012ff12c2868abf02e059d",
+    "parent": "da396ba693f43cdfdb9ab877df70dd1e92d820c572c2f39f53e4c61b3e36f5b2",
+    "priorEqual": false
+  },
+  "cth_conn_log": {
+    "beam": "lib/common_test-1.31.2/ebin/cth_conn_log.beam",
+    "candidate": "909cd6a1725a250fc83630ddf4b8009e140533135152eaf01ff14c2fada30dc2",
+    "equal": true,
+    "otp": "909cd6a1725a250fc83630ddf4b8009e140533135152eaf01ff14c2fada30dc2",
+    "parent": "909cd6a1725a250fc83630ddf4b8009e140533135152eaf01ff14c2fada30dc2",
+    "priorEqual": true
+  },
+  "dbg_iserver": {
+    "beam": "lib/debugger-7.0/ebin/dbg_iserver.beam",
+    "candidate": "708a082012c3480a80e0f72fbdec8d6df38d17ca742d1e4b64bfce252afcefa9",
+    "chunks": {
+      "AtU8": [
+        1501,
+        1455,
+        false
+      ],
+      "Attr": [
+        70,
+        70,
+        false
+      ],
+      "CInf": [
+        263,
+        263,
+        true
+      ],
+      "Code": [
+        7914,
+        9381,
+        false
+      ],
+      "Dbgi": [
+        13425,
+        13425,
+        true
+      ],
+      "Docs": [
+        497,
+        497,
+        true
+      ],
+      "ExpT": [
+        208,
+        208,
+        false
+      ],
+      "FunT": [
+        196,
+        196,
+        false
+      ],
+      "ImpT": [
+        484,
+        496,
+        false
+      ],
+      "Line": [
+        374,
+        380,
+        false
+      ],
+      "LitT": [
+        346,
+        346,
+        false
+      ],
+      "LocT": [
+        268,
+        244,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        54,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "5d12c9ef5e0bebf46d8b7af806a6f549c96069fdf4796a62a64b2718dcd1d50f",
+    "parent": "708a082012c3480a80e0f72fbdec8d6df38d17ca742d1e4b64bfce252afcefa9",
+    "priorEqual": false
+  },
+  "dbg_wx_win": {
+    "beam": "lib/debugger-7.0/ebin/dbg_wx_win.beam",
+    "candidate": "776f1694b2ce348000ceec67c7df94d5c662aaefa0d260ee735f348d4ccf8e7f",
+    "chunks": {
+      "AtU8": [
+        999,
+        1000,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        262,
+        262,
+        true
+      ],
+      "Code": [
+        3227,
+        3450,
+        false
+      ],
+      "Dbgi": [
+        15061,
+        15061,
+        true
+      ],
+      "Docs": [
+        526,
+        526,
+        true
+      ],
+      "ExpT": [
+        184,
+        184,
+        false
+      ],
+      "FunT": [
+        52,
+        52,
+        false
+      ],
+      "ImpT": [
+        556,
+        556,
+        false
+      ],
+      "Line": [
+        224,
+        224,
+        false
+      ],
+      "LitT": [
+        349,
+        349,
+        true
+      ],
+      "LocT": [
+        88,
+        88,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        14,
+        14,
+        true
+      ]
+    },
+    "equal": false,
+    "otp": "f5e47ebdd7b3772c4f9877d2b438046d88287fbc9713586a68a7ace93b48ad1d",
+    "parent": "776f1694b2ce348000ceec67c7df94d5c662aaefa0d260ee735f348d4ccf8e7f",
+    "priorEqual": false
+  },
+  "demo": {
+    "beam": "lib/wx-2.7/doc/examples/demo/demo.beam",
+    "candidate": "122a188445de4e31ec9dee7f00f1526baafa00de8d2b72afc2618c41a2ba44a4",
+    "chunks": {
+      "AtU8": [
+        1884,
+        1884,
+        false
+      ],
+      "Attr": [
+        69,
+        69,
+        false
+      ],
+      "CInf": [
+        312,
+        312,
+        true
+      ],
+      "Code": [
+        4306,
+        4339,
+        false
+      ],
+      "Dbgi": [
+        18733,
+        18733,
+        true
+      ],
+      "ExpT": [
+        172,
+        172,
+        false
+      ],
+      "FunT": [
+        124,
+        124,
+        false
+      ],
+      "ImpT": [
+        1084,
+        1084,
+        false
+      ],
+      "Line": [
+        352,
+        352,
+        false
+      ],
+      "LitT": [
+        1560,
+        1560,
+        true
+      ],
+      "LocT": [
+        220,
+        220,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        1,
+        1,
+        true
+      ],
+      "Type": [
+        20,
+        18,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "72865efc5fc1688a98b9945c89cef0d2532430fc5362a35107217a17fb06fffc",
+    "parent": "753c2183736a38ee5e466b8e08b4b6c835b5e39cc4c08958562bc36aa745f0cf",
+    "priorEqual": false
+  },
+  "dets_server": {
+    "beam": "lib/stdlib-8.1/ebin/dets_server.beam",
+    "candidate": "61f144a07db7d85930c378dab9dcab45653d2a3e16e628ab8f5b85a220a1b696",
+    "chunks": {
+      "AtU8": [
+        950,
+        950,
+        false
+      ],
+      "Attr": [
+        70,
+        70,
+        false
+      ],
+      "CInf": [
+        368,
+        368,
+        true
+      ],
+      "Code": [
+        4197,
+        4705,
+        false
+      ],
+      "Dbgi": [
+        10263,
+        10263,
+        true
+      ],
+      "Docs": [
+        559,
+        559,
+        true
+      ],
+      "ExpT": [
+        232,
+        232,
+        false
+      ],
+      "FunT": [
+        100,
+        100,
+        false
+      ],
+      "ImpT": [
+        496,
+        496,
+        false
+      ],
+      "Line": [
+        262,
+        276,
+        false
+      ],
+      "LitT": [
+        314,
+        314,
+        true
+      ],
+      "LocT": [
+        208,
+        208,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        30,
+        16,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "c0dce09c3f0ea58ec433365f4c481d4fe666ca7f5fd74b9c9d795a36306bc0bb",
+    "parent": "c87e6bfb4f837556312b4a5c88164990abc7b6bf014d9d6791eb9b5c4bb60477",
+    "priorEqual": false
+  },
+  "dialyzer_timing": {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam",
+    "candidate": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "equal": true,
+    "otp": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "parent": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "priorEqual": true
+  },
+  "diameter": {
+    "beam": "lib/diameter-2.7.2/ebin/diameter.beam",
+    "candidate": "d74f72f5c0d43950359858c6d95b78a225ff3b39b5971641352c9f64ce3983c6",
+    "equal": true,
+    "otp": "d74f72f5c0d43950359858c6d95b78a225ff3b39b5971641352c9f64ce3983c6",
+    "parent": "d74f72f5c0d43950359858c6d95b78a225ff3b39b5971641352c9f64ce3983c6",
+    "priorEqual": true
+  },
+  "diameter_dict_scanner": {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_dict_scanner.beam",
+    "candidate": "6688e033388f62c2c53ad6cf20b6ab5c9ccd0b4f84a1ae45f2d5251d094be7c3",
+    "equal": true,
+    "otp": "6688e033388f62c2c53ad6cf20b6ab5c9ccd0b4f84a1ae45f2d5251d094be7c3",
+    "parent": "6688e033388f62c2c53ad6cf20b6ab5c9ccd0b4f84a1ae45f2d5251d094be7c3",
+    "priorEqual": true
+  },
+  "diameter_lib": {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_lib.beam",
+    "candidate": "4fc309c6b359b5a3ba2e96affcb766828392642c5e5b1ec971d28bb406b59c55",
+    "equal": true,
+    "otp": "4fc309c6b359b5a3ba2e96affcb766828392642c5e5b1ec971d28bb406b59c55",
+    "parent": "4fc309c6b359b5a3ba2e96affcb766828392642c5e5b1ec971d28bb406b59c55",
+    "priorEqual": true
+  },
+  "diameter_session": {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_session.beam",
+    "candidate": "2c07f760e6b0707116868590252c7ee62d9b915db3f845d427aa75dacda36c60",
+    "equal": true,
+    "otp": "2c07f760e6b0707116868590252c7ee62d9b915db3f845d427aa75dacda36c60",
+    "parent": "2c07f760e6b0707116868590252c7ee62d9b915db3f845d427aa75dacda36c60",
+    "priorEqual": true
+  },
+  "diameter_sync": {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_sync.beam",
+    "candidate": "83b003f74b16253edf2c8f71067ea8e399e286acaf6466a613d65b4f921f44cf",
+    "equal": true,
+    "otp": "83b003f74b16253edf2c8f71067ea8e399e286acaf6466a613d65b4f921f44cf",
+    "parent": "83b003f74b16253edf2c8f71067ea8e399e286acaf6466a613d65b4f921f44cf",
+    "priorEqual": true
+  },
+  "dtls_packet_demux": {
+    "beam": "lib/ssl-11.7.7/ebin/dtls_packet_demux.beam",
+    "candidate": "fa07decb9001e8ea0899ca91961583e7c11d93a711aaf2ed4df9f17e6d22a56f",
+    "chunks": {
+      "AtU8": [
+        1318,
+        1316,
+        false
+      ],
+      "Attr": [
+        70,
+        70,
+        false
+      ],
+      "CInf": [
+        363,
+        363,
+        true
+      ],
+      "Code": [
+        5606,
+        6132,
+        false
+      ],
+      "Dbgi": [
+        19799,
+        19799,
+        true
+      ],
+      "Docs": [
+        711,
+        711,
+        true
+      ],
+      "ExpT": [
+        268,
+        268,
+        false
+      ],
+      "FunT": [
+        52,
+        52,
+        false
+      ],
+      "ImpT": [
+        496,
+        496,
+        false
+      ],
+      "Line": [
+        294,
+        306,
+        false
+      ],
+      "LitT": [
+        407,
+        384,
+        false
+      ],
+      "LocT": [
+        280,
+        280,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        14,
+        14,
+        true
+      ]
+    },
+    "equal": false,
+    "otp": "1a55b103aa5bdffd6513d264a17779079aab7bd7fb275068eb6beb0c276f6c95",
+    "parent": "fa07decb9001e8ea0899ca91961583e7c11d93a711aaf2ed4df9f17e6d22a56f",
+    "priorEqual": false
+  },
+  "erl_compile_server": {
+    "beam": "lib/kernel-11.0.4/ebin/erl_compile_server.beam",
+    "candidate": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "equal": true,
+    "otp": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "parent": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "priorEqual": true
+  },
+  "erl_lint": {
+    "beam": "lib/stdlib-8.1/ebin/erl_lint.beam",
+    "candidate": "67205a7d1177601a7b90dfa15e1e0e5f828d889139a141f9ecc7813aa2d2685f",
+    "chunks": {
+      "AtU8": [
+        18420,
+        15825,
+        false
+      ],
+      "Attr": [
+        314,
+        314,
+        false
+      ],
+      "CInf": [
+        365,
+        365,
+        true
+      ],
+      "Code": [
+        86603,
+        105889,
+        false
+      ],
+      "Dbgi": [
+        151124,
+        151124,
+        true
+      ],
+      "Docs": [
+        1939,
+        1939,
+        true
+      ],
+      "ExpT": [
+        232,
+        232,
+        false
+      ],
+      "FunT": [
+        3028,
+        3028,
+        false
+      ],
+      "ImpT": [
+        1564,
+        1564,
+        false
+      ],
+      "Line": [
+        4535,
+        4616,
+        false
+      ],
+      "LitT": [
+        13769,
+        13635,
+        false
+      ],
+      "LocT": [
+        7120,
+        6184,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        190,
+        92,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "parent": "49d623770f0b6e94847c3d950f63289e228fccfa6d49cd3a157a6beccb459919",
+    "priorEqual": false
+  },
+  "erl_types": {
+    "beam": "lib/dialyzer-6.0.3/ebin/erl_types.beam",
+    "candidate": "6e04023660f1fa48b39773aa528c870c83c0914a40c32e6fb7e8dd7669e8b07b",
+    "chunks": {
+      "AtU8": [
+        10858,
+        8669,
+        false
+      ],
+      "Attr": [
+        243,
+        243,
+        false
+      ],
+      "CInf": [
+        284,
+        284,
+        true
+      ],
+      "Code": [
+        83799,
+        110535,
+        false
+      ],
+      "Dbgi": [
+        153635,
+        153635,
+        true
+      ],
+      "Docs": [
+        4066,
+        4066,
+        true
+      ],
+      "ExpT": [
+        2164,
+        2164,
+        false
+      ],
+      "FunT": [
+        1996,
+        2044,
+        false
+      ],
+      "ImpT": [
+        916,
+        928,
+        false
+      ],
+      "Line": [
+        3803,
+        3918,
+        false
+      ],
+      "LitT": [
+        3195,
+        2959,
+        false
+      ],
+      "LocT": [
+        4324,
+        3388,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        234,
+        36,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "59dbf2725cd64937b5cd74bf2098fab8d8d7111b483319da9c4b51def2a7f411",
+    "parent": "a17391b11daaa07675e02b158c22d8582b502dc62b2f347b961af2846f958ab1",
+    "priorEqual": false
+  },
+  "ex_frame_utils": {
+    "beam": "lib/wx-2.7/doc/examples/demo/ex_frame_utils.beam",
+    "candidate": "62245e21b70506460be0beb7bff820f40b6fe66783c564e3247cea565e76f6a7",
+    "equal": true,
+    "otp": "62245e21b70506460be0beb7bff820f40b6fe66783c564e3247cea565e76f6a7",
+    "parent": "62245e21b70506460be0beb7bff820f40b6fe66783c564e3247cea565e76f6a7",
+    "priorEqual": true
+  },
+  "ex_sashWindow": {
+    "beam": "lib/wx-2.7/doc/examples/demo/ex_sashWindow.beam",
+    "candidate": "f9201a1a80ac465e4e2697f6ebb7947930cbe21b058912f67ca9a597922876d6",
+    "equal": true,
+    "otp": "f9201a1a80ac465e4e2697f6ebb7947930cbe21b058912f67ca9a597922876d6",
+    "parent": "f9201a1a80ac465e4e2697f6ebb7947930cbe21b058912f67ca9a597922876d6",
+    "priorEqual": true
+  },
+  "ex_webview": {
+    "beam": "lib/wx-2.7/doc/examples/demo/ex_webview.beam",
+    "candidate": "75aec0c7c26475162ea7d92e8ed4ad89a308c02b57f187216b57dcf331667dc9",
+    "chunks": {
+      "AtU8": [
+        1352,
+        1357,
+        false
+      ],
+      "Attr": [
+        69,
+        69,
+        false
+      ],
+      "CInf": [
+        318,
+        318,
+        true
+      ],
+      "Code": [
+        4517,
+        3955,
+        false
+      ],
+      "Dbgi": [
+        17454,
+        17454,
+        true
+      ],
+      "ExpT": [
+        124,
+        124,
+        false
+      ],
+      "FunT": [
+        100,
+        100,
+        false
+      ],
+      "ImpT": [
+        832,
+        844,
+        false
+      ],
+      "Line": [
+        288,
+        288,
+        false
+      ],
+      "LitT": [
+        2205,
+        2280,
+        false
+      ],
+      "LocT": [
+        232,
+        232,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        56,
+        32,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "da33f2ba77d225a8e1d808046175a6ef8ad36b50624d1ad3a909f8ac98b419f5",
+    "parent": "75aec0c7c26475162ea7d92e8ed4ad89a308c02b57f187216b57dcf331667dc9",
+    "priorEqual": false
+  },
+  "http_chunk": {
+    "beam": "lib/inets-9.8/ebin/http_chunk.beam",
+    "candidate": "8421408319a009ceecf8f835807fdec45b3588d08db7cc6150013a1222eab57f",
+    "equal": true,
+    "otp": "8421408319a009ceecf8f835807fdec45b3588d08db7cc6150013a1222eab57f",
+    "parent": "8421408319a009ceecf8f835807fdec45b3588d08db7cc6150013a1222eab57f",
+    "priorEqual": true
+  },
+  "httpd": {
+    "beam": "lib/inets-9.8/ebin/httpd.beam",
+    "candidate": "9df782db07cb3818016baf55e733b7ee420a0bb4fdb1586b5c2ce2b6e45b8f80",
+    "equal": true,
+    "otp": "9df782db07cb3818016baf55e733b7ee420a0bb4fdb1586b5c2ce2b6e45b8f80",
+    "parent": "9df782db07cb3818016baf55e733b7ee420a0bb4fdb1586b5c2ce2b6e45b8f80",
+    "priorEqual": true
+  },
+  "httpd_esi": {
+    "beam": "lib/inets-9.8/ebin/httpd_esi.beam",
+    "candidate": "daa501e2fe940b94dab8b7ec304b52ca26608dcc20ad22fab53ed8c002db846a",
+    "equal": true,
+    "otp": "daa501e2fe940b94dab8b7ec304b52ca26608dcc20ad22fab53ed8c002db846a",
+    "parent": "daa501e2fe940b94dab8b7ec304b52ca26608dcc20ad22fab53ed8c002db846a",
+    "priorEqual": true
+  },
+  "httpd_response": {
+    "beam": "lib/inets-9.8/ebin/httpd_response.beam",
+    "candidate": "3869a6a3c32fd971515a3bda6b29077a148d82d33e317f5d9d0334043c55351b",
+    "chunks": {
+      "AtU8": [
+        1354,
+        1354,
+        false
+      ],
+      "Attr": [
+        62,
+        62,
+        false
+      ],
+      "CInf": [
+        514,
+        514,
+        true
+      ],
+      "Code": [
+        3968,
+        4242,
+        false
+      ],
+      "Dbgi": [
+        11060,
+        11060,
+        true
+      ],
+      "Docs": [
+        510,
+        510,
+        true
+      ],
+      "ExpT": [
+        184,
+        184,
+        false
+      ],
+      "FunT": [
+        52,
+        52,
+        false
+      ],
+      "ImpT": [
+        436,
+        448,
+        false
+      ],
+      "Line": [
+        226,
+        230,
+        false
+      ],
+      "LitT": [
+        1185,
+        1168,
+        false
+      ],
+      "LocT": [
+        160,
+        160,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        18,
+        12,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "374ba10c258245287997318c02dcf7cb6bfcbf9cb2787deb6b09476c6d2363fa",
+    "parent": "3869a6a3c32fd971515a3bda6b29077a148d82d33e317f5d9d0334043c55351b",
+    "priorEqual": false
+  },
+  "inet_dns_tsig": {
+    "beam": "lib/kernel-11.0.4/ebin/inet_dns_tsig.beam",
+    "candidate": "aa55de7cc469fce076bcc5120be1998c25b1728b481923affb298f0dabbf3562",
+    "equal": true,
+    "otp": "aa55de7cc469fce076bcc5120be1998c25b1728b481923affb298f0dabbf3562",
+    "parent": "aa55de7cc469fce076bcc5120be1998c25b1728b481923affb298f0dabbf3562",
+    "priorEqual": true
+  },
+  "inets": {
+    "beam": "lib/inets-9.8/ebin/inets.beam",
+    "candidate": "e75c6a34073586a549c940e763b95c027425e2faf4b1c2ea1f22fb4d39cc4663",
+    "equal": true,
+    "otp": "e75c6a34073586a549c940e763b95c027425e2faf4b1c2ea1f22fb4d39cc4663",
+    "parent": "e75c6a34073586a549c940e763b95c027425e2faf4b1c2ea1f22fb4d39cc4663",
+    "priorEqual": true
+  },
+  "megaco_erl_dist_encoder_mc": {
+    "beam": "lib/megaco-4.9.2/ebin/megaco_erl_dist_encoder_mc.beam",
+    "candidate": "97dd642b96a5057f7f2d37d9f57269c8e5222eb69a21018a541eeceb1ebc53a6",
+    "chunks": {
+      "AtU8": [
+        2528,
+        2528,
+        false
+      ],
+      "Attr": [
+        107,
+        107,
+        false
+      ],
+      "CInf": [
+        449,
+        449,
+        true
+      ],
+      "Code": [
+        39593,
+        44375,
+        false
+      ],
+      "Dbgi": [
+        54990,
+        54990,
+        true
+      ],
+      "Docs": [
+        282,
+        282,
+        true
+      ],
+      "ExpT": [
+        76,
+        76,
+        false
+      ],
+      "ImpT": [
+        40,
+        40,
+        true
+      ],
+      "Line": [
+        1002,
+        1002,
+        false
+      ],
+      "LitT": [
+        2145,
+        2288,
+        false
+      ],
+      "LocT": [
+        124,
+        124,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        12,
+        12,
+        true
+      ]
+    },
+    "equal": false,
+    "otp": "15f658faba697bc902b20b9f82bc73a49bfe66e10d891e0ee3c2592735a6578b",
+    "parent": "97dd642b96a5057f7f2d37d9f57269c8e5222eb69a21018a541eeceb1ebc53a6",
+    "priorEqual": false
+  },
+  "megaco_filter": {
+    "beam": "lib/megaco-4.9.2/ebin/megaco_filter.beam",
+    "candidate": "e83eb6fd42be2bba18e13fbbcc66fa22982eda37c57f6c69543009efe01e24dc",
+    "chunks": {
+      "AtU8": [
+        1321,
+        1321,
+        false
+      ],
+      "Attr": [
+        65,
+        65,
+        false
+      ],
+      "CInf": [
+        436,
+        436,
+        true
+      ],
+      "Code": [
+        5422,
+        5823,
+        false
+      ],
+      "Dbgi": [
+        14724,
+        14724,
+        true
+      ],
+      "Docs": [
+        325,
+        325,
+        true
+      ],
+      "ExpT": [
+        100,
+        100,
+        false
+      ],
+      "FunT": [
+        28,
+        28,
+        false
+      ],
+      "ImpT": [
+        292,
+        292,
+        false
+      ],
+      "Line": [
+        242,
+        268,
+        false
+      ],
+      "LitT": [
+        770,
+        770,
+        false
+      ],
+      "LocT": [
+        160,
+        160,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        35,
+        32,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "4310e6c2e28d1a070ce185065997947d03130db2d6162f5684dd0a7d490058c7",
+    "parent": "e83eb6fd42be2bba18e13fbbcc66fa22982eda37c57f6c69543009efe01e24dc",
+    "priorEqual": false
+  },
+  "mod_dir": {
+    "beam": "lib/inets-9.8/ebin/mod_dir.beam",
+    "candidate": "db6a1a72db8f64fa60fbee8e4cbd04cf29d0eb29b18a6eb6745b6790e9c29cb9",
+    "chunks": {
+      "AtU8": [
+        797,
+        799,
+        false
+      ],
+      "Attr": [
+        62,
+        62,
+        false
+      ],
+      "CInf": [
+        507,
+        507,
+        true
+      ],
+      "Code": [
+        4627,
+        4595,
+        false
+      ],
+      "Dbgi": [
+        8432,
+        8432,
+        true
+      ],
+      "Docs": [
+        207,
+        207,
+        true
+      ],
+      "ExpT": [
+        40,
+        40,
+        false
+      ],
+      "FunT": [
+        28,
+        28,
+        false
+      ],
+      "ImpT": [
+        424,
+        436,
+        false
+      ],
+      "Line": [
+        196,
+        202,
+        false
+      ],
+      "LitT": [
+        1673,
+        1982,
+        false
+      ],
+      "LocT": [
+        196,
+        196,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        24,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "050244d99eee0e47f76436c4bab27e6e94b466e03979e6c2065768e40e5574d1",
+    "parent": "1479458759c1e8bf5099c13c11faba86c16adb24eb86539b3ac059385efe651a",
+    "priorEqual": false
+  },
+  "orddict": {
+    "beam": "lib/stdlib-8.1/ebin/orddict.beam",
+    "candidate": "596efa8ed50c9344d9d6a169d96b0312b49301dc409f264a5c956472b6bd2825",
+    "equal": true,
+    "otp": "596efa8ed50c9344d9d6a169d96b0312b49301dc409f264a5c956472b6bd2825",
+    "parent": "596efa8ed50c9344d9d6a169d96b0312b49301dc409f264a5c956472b6bd2825",
+    "priorEqual": true
+  },
+  "ordsets": {
+    "beam": "lib/stdlib-8.1/ebin/ordsets.beam",
+    "candidate": "417595cfd47ff9dc43673cee03083776cbacd3abb61166bf58c61dc6a13cce1d",
+    "equal": true,
+    "otp": "417595cfd47ff9dc43673cee03083776cbacd3abb61166bf58c61dc6a13cce1d",
+    "parent": "417595cfd47ff9dc43673cee03083776cbacd3abb61166bf58c61dc6a13cce1d",
+    "priorEqual": true
+  },
+  "os_mon": {
+    "beam": "lib/os_mon-2.12/ebin/os_mon.beam",
+    "candidate": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1",
+    "equal": true,
+    "otp": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1",
+    "parent": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1",
+    "priorEqual": true
+  },
+  "proplists": {
+    "beam": "lib/stdlib-8.1/ebin/proplists.beam",
+    "candidate": "e77939a89b0ecab0986ca46dfedd04deb4c1fb8ed406bb0568f83523e3a9b5d1",
+    "equal": true,
+    "otp": "e77939a89b0ecab0986ca46dfedd04deb4c1fb8ed406bb0568f83523e3a9b5d1",
+    "parent": "e77939a89b0ecab0986ca46dfedd04deb4c1fb8ed406bb0568f83523e3a9b5d1",
+    "priorEqual": true
+  },
+  "ram_file": {
+    "beam": "lib/kernel-11.0.4/ebin/ram_file.beam",
+    "candidate": "3edfd3fbbffc0c41bce1115ba584234525158266dcc70f8c9ca97b75613bc351",
+    "equal": true,
+    "otp": "3edfd3fbbffc0c41bce1115ba584234525158266dcc70f8c9ca97b75613bc351",
+    "parent": "3edfd3fbbffc0c41bce1115ba584234525158266dcc70f8c9ca97b75613bc351",
+    "priorEqual": true
+  },
+  "random": {
+    "beam": "lib/stdlib-8.1/ebin/random.beam",
+    "candidate": "033ba27792df4c94acdd4a079da3d358fcca45e529e36cfa1eb0d4b041141bc9",
+    "equal": true,
+    "otp": "033ba27792df4c94acdd4a079da3d358fcca45e529e36cfa1eb0d4b041141bc9",
+    "parent": "033ba27792df4c94acdd4a079da3d358fcca45e529e36cfa1eb0d4b041141bc9",
+    "priorEqual": true
+  },
+  "snmpa_acm": {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_acm.beam",
+    "candidate": "5e6f91e96ad0a954fbbe6bb844ffb12fb9faa8c3e932c34d1208fb7d7ece75a1",
+    "equal": true,
+    "otp": "5e6f91e96ad0a954fbbe6bb844ffb12fb9faa8c3e932c34d1208fb7d7ece75a1",
+    "parent": "5e6f91e96ad0a954fbbe6bb844ffb12fb9faa8c3e932c34d1208fb7d7ece75a1",
+    "priorEqual": true
+  },
+  "snmpa_conf": {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_conf.beam",
+    "candidate": "0d57e9252c57193d3f6828149da7c00df8180feab85d5da5b16746333876833f",
+    "equal": true,
+    "otp": "0d57e9252c57193d3f6828149da7c00df8180feab85d5da5b16746333876833f",
+    "parent": "0d57e9252c57193d3f6828149da7c00df8180feab85d5da5b16746333876833f",
+    "priorEqual": true
+  },
+  "snmpa_mib_storage_dets": {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_mib_storage_dets.beam",
+    "candidate": "6e0fc3a7ee80e155becfd075b4d2cbe5e1ac011e8868f310a732ebd120b8d3b7",
+    "equal": true,
+    "otp": "6e0fc3a7ee80e155becfd075b4d2cbe5e1ac011e8868f310a732ebd120b8d3b7",
+    "parent": "6e0fc3a7ee80e155becfd075b4d2cbe5e1ac011e8868f310a732ebd120b8d3b7",
+    "priorEqual": true
+  },
+  "snmpc_mib_to_hrl": {
+    "beam": "lib/snmp-5.20.5/ebin/snmpc_mib_to_hrl.beam",
+    "candidate": "edf1980e97eb72462052522e64535fd6b1ab15d097602b5084af9da59097db3b",
+    "chunks": {
+      "AtU8": [
+        779,
+        779,
+        false
+      ],
+      "Attr": [
+        64,
+        64,
+        false
+      ],
+      "CInf": [
+        466,
+        466,
+        true
+      ],
+      "Code": [
+        4090,
+        4538,
+        false
+      ],
+      "Dbgi": [
+        10630,
+        10630,
+        true
+      ],
+      "Docs": [
+        282,
+        282,
+        true
+      ],
+      "ExpT": [
+        64,
+        64,
+        false
+      ],
+      "ImpT": [
+        256,
+        256,
+        false
+      ],
+      "Line": [
+        270,
+        266,
+        false
+      ],
+      "LitT": [
+        1112,
+        1112,
+        false
+      ],
+      "LocT": [
+        256,
+        256,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        16,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "30869ae6c8723c195b8f7f85c8ece5ce9be9a8f93f5fb29058d5a22fd65a326d",
+    "parent": "edf1980e97eb72462052522e64535fd6b1ab15d097602b5084af9da59097db3b",
+    "priorEqual": false
+  },
+  "snmpm_usm": {
+    "beam": "lib/snmp-5.20.5/ebin/snmpm_usm.beam",
+    "candidate": "5f26168c2f9e1e9b546d7b62e685155d49ee292d7cd7c4a71aa2f7a39ac975ed",
+    "chunks": {
+      "AtU8": [
+        1537,
+        1535,
+        false
+      ],
+      "Attr": [
+        64,
+        64,
+        false
+      ],
+      "CInf": [
+        549,
+        549,
+        true
+      ],
+      "Code": [
+        5176,
+        5798,
+        false
+      ],
+      "Dbgi": [
+        13567,
+        13567,
+        true
+      ],
+      "Docs": [
+        337,
+        337,
+        true
+      ],
+      "ExpT": [
+        76,
+        76,
+        false
+      ],
+      "FunT": [
+        100,
+        100,
+        false
+      ],
+      "ImpT": [
+        508,
+        496,
+        false
+      ],
+      "Line": [
+        332,
+        376,
+        false
+      ],
+      "LitT": [
+        3078,
+        3089,
+        false
+      ],
+      "LocT": [
+        424,
+        424,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        20,
+        16,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "90ffd373fb95c9bf92d70fe8cbe765178b3fa19a9b4dc78431dd6b5f0b930303",
+    "parent": "7f61a3a85e50540021e0e446d07d9a9ef66393d9ef0b2f7e3ba1b773bf39ccae",
+    "priorEqual": false
+  },
+  "ssh_fsm_kexinit": {
+    "beam": "lib/ssh-6.0.6/ebin/ssh_fsm_kexinit.beam",
+    "candidate": "e11d21c2ca54bb46f83d6a3d36adb355c2a3b7c78bb724c8391786c6154d1c8b",
+    "chunks": {
+      "AtU8": [
+        1849,
+        1857,
+        false
+      ],
+      "Attr": [
+        67,
+        67,
+        false
+      ],
+      "CInf": [
+        342,
+        342,
+        true
+      ],
+      "Code": [
+        5243,
+        5836,
+        false
+      ],
+      "Dbgi": [
+        19742,
+        19742,
+        true
+      ],
+      "Docs": [
+        460,
+        460,
+        true
+      ],
+      "ExpT": [
+        148,
+        148,
+        false
+      ],
+      "ImpT": [
+        376,
+        388,
+        false
+      ],
+      "Line": [
+        228,
+        228,
+        false
+      ],
+      "LitT": [
+        987,
+        923,
+        false
+      ],
+      "LocT": [
+        52,
+        52,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        16,
+        16,
+        true
+      ]
+    },
+    "equal": false,
+    "otp": "e4d9139423fb6016ccfd17815cc840561ac165b27b1cb1c0db5092ef18b3668e",
+    "parent": "e11d21c2ca54bb46f83d6a3d36adb355c2a3b7c78bb724c8391786c6154d1c8b",
+    "priorEqual": false
+  },
+  "ssl_pem_cache": {
+    "beam": "lib/ssl-11.7.7/ebin/ssl_pem_cache.beam",
+    "candidate": "95b61dd3ad6d9a4f5f0301dd0dfb4931f32a7d7dc3f26592e78c56c62d7ec95e",
+    "equal": true,
+    "otp": "95b61dd3ad6d9a4f5f0301dd0dfb4931f32a7d7dc3f26592e78c56c62d7ec95e",
+    "parent": "95b61dd3ad6d9a4f5f0301dd0dfb4931f32a7d7dc3f26592e78c56c62d7ec95e",
+    "priorEqual": true
+  },
+  "sudoku_gui": {
+    "beam": "lib/wx-2.7/doc/examples/sudoku/sudoku_gui.beam",
+    "candidate": "08c60e0cfb59ed8df2d9c940c577d2a90839913a76402e4be49b472374b0e12b",
+    "chunks": {
+      "AtU8": [
+        1590,
+        1589,
+        false
+      ],
+      "Attr": [
+        69,
+        69,
+        false
+      ],
+      "CInf": [
+        320,
+        320,
+        true
+      ],
+      "Code": [
+        4739,
+        5018,
+        false
+      ],
+      "Dbgi": [
+        19388,
+        19388,
+        true
+      ],
+      "ExpT": [
+        124,
+        124,
+        false
+      ],
+      "FunT": [
+        124,
+        124,
+        false
+      ],
+      "ImpT": [
+        1276,
+        1276,
+        false
+      ],
+      "Line": [
+        398,
+        398,
+        false
+      ],
+      "LitT": [
+        1301,
+        1301,
+        false
+      ],
+      "LocT": [
+        148,
+        148,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        56,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "38e046604f1e2f8e542e1d4ed21704cb6610f9f95e653430ad80ef047e0f84ab",
+    "parent": "08c60e0cfb59ed8df2d9c940c577d2a90839913a76402e4be49b472374b0e12b",
+    "priorEqual": false
+  },
+  "tls_handshake": {
+    "beam": "lib/ssl-11.7.7/ebin/tls_handshake.beam",
+    "candidate": "322b030e1a6ead6332afe1b1b24fb39e1f2d8ac80234408982a01f9fdc8f9a10",
+    "chunks": {
+      "AtU8": [
+        1583,
+        1588,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        359,
+        359,
+        true
+      ],
+      "Code": [
+        4039,
+        4824,
+        false
+      ],
+      "Dbgi": [
+        23792,
+        23792,
+        true
+      ],
+      "Docs": [
+        515,
+        515,
+        true
+      ],
+      "ExpT": [
+        124,
+        124,
+        false
+      ],
+      "ImpT": [
+        508,
+        544,
+        false
+      ],
+      "Line": [
+        198,
+        210,
+        false
+      ],
+      "LitT": [
+        1901,
+        1900,
+        false
+      ],
+      "LocT": [
+        76,
+        76,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        2,
+        0,
+        false
+      ],
+      "Type": [
+        113,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "ba7470035ad2876fd3ca881bbfa3bf4714bd2f6d10a064a5be374bd8c0e46115",
+    "parent": "322b030e1a6ead6332afe1b1b24fb39e1f2d8ac80234408982a01f9fdc8f9a10",
+    "priorEqual": false
+  },
+  "tls_server_connection": {
+    "beam": "lib/ssl-11.7.7/ebin/tls_server_connection.beam",
+    "candidate": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "equal": true,
+    "otp": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "parent": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "priorEqual": true
+  },
+  "versions": {
+    "beam": "lib/runtime_tools-2.5/ebin/versions.beam",
+    "candidate": "bb5e3f4761b875996e9cf55888305c9f7a2674cf8ec1f6d854c81c9412079d6c",
+    "equal": true,
+    "otp": "bb5e3f4761b875996e9cf55888305c9f7a2674cf8ec1f6d854c81c9412079d6c",
+    "parent": "bb5e3f4761b875996e9cf55888305c9f7a2674cf8ec1f6d854c81c9412079d6c",
+    "priorEqual": true
+  },
+  "xmerl_uri": {
+    "beam": "lib/xmerl-2.2/ebin/xmerl_uri.beam",
+    "candidate": "f5476549f364883188856fa0b664165e849ae4b888fbfaa6ca0e247cdf7f6eae",
+    "equal": true,
+    "otp": "f5476549f364883188856fa0b664165e849ae4b888fbfaa6ca0e247cdf7f6eae",
+    "parent": "f5476549f364883188856fa0b664165e849ae4b888fbfaa6ca0e247cdf7f6eae",
+    "priorEqual": true
+  },
+  "xmerl_xsd_re_parse": {
+    "beam": "lib/xmerl-2.2/ebin/xmerl_xsd_re_parse.beam",
+    "candidate": "8e272424190c0dd728068615a39cbb3a86f1ad17ea280c40fb43bc9c2f2eb854",
+    "equal": true,
+    "otp": "8e272424190c0dd728068615a39cbb3a86f1ad17ea280c40fb43bc9c2f2eb854",
+    "parent": "8e272424190c0dd728068615a39cbb3a86f1ad17ea280c40fb43bc9c2f2eb854",
+    "priorEqual": true
+  },
+  "xref_reader": {
+    "beam": "lib/tools-4.2.3/ebin/xref_reader.beam",
+    "candidate": "fb9b97684bd7520c3c047626fc475a7b05d0e662099ff2cfb947639b2cb89042",
+    "chunks": {
+      "AtU8": [
+        720,
+        708,
+        false
+      ],
+      "Attr": [
+        39,
+        39,
+        false
+      ],
+      "CInf": [
+        228,
+        228,
+        true
+      ],
+      "Code": [
+        4659,
+        5966,
+        false
+      ],
+      "Dbgi": [
+        10475,
+        10475,
+        true
+      ],
+      "Docs": [
+        251,
+        251,
+        true
+      ],
+      "ExpT": [
+        40,
+        40,
+        false
+      ],
+      "ImpT": [
+        232,
+        220,
+        false
+      ],
+      "Line": [
+        162,
+        196,
+        false
+      ],
+      "LitT": [
+        40,
+        40,
+        true
+      ],
+      "LocT": [
+        232,
+        232,
+        false
+      ],
+      "Meta": [
+        45,
+        45,
+        true
+      ],
+      "StrT": [
+        0,
+        0,
+        true
+      ],
+      "Type": [
+        42,
+        14,
+        false
+      ]
+    },
+    "equal": false,
+    "otp": "32cff47ab5651b9112a0844d762635ff3ed8e6cb5d7fb13ac1b40325fe8d508b",
+    "parent": "fb9b97684bd7520c3c047626fc475a7b05d0e662099ff2cfb947639b2cb89042",
+    "priorEqual": false
+  }
+}

@@ -1,0 +1,662 @@
+[
+  {
+    "function": "check/2",
+    "generatedHeapChecks": 14,
+    "module": "asn1ct_check",
+    "otpHeapChecks": 6,
+    "pairs": [
+      [
+        15,
+        18
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        24,
+        27
+      ],
+      [
+        27,
+        30
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        33,
+        36
+      ]
+    ]
+  },
+  {
+    "function": "normalize_s_of/5",
+    "generatedHeapChecks": 7,
+    "module": "asn1ct_check",
+    "otpHeapChecks": 5,
+    "pairs": [
+      [
+        86,
+        88
+      ]
+    ]
+  },
+  {
+    "function": "normalize_seq_or_set/6",
+    "generatedHeapChecks": 17,
+    "module": "asn1ct_check",
+    "otpHeapChecks": 15,
+    "pairs": [
+      [
+        217,
+        225
+      ]
+    ]
+  },
+  {
+    "function": "atomic_list/3",
+    "generatedHeapChecks": 1,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "letrec_goto/4",
+    "generatedHeapChecks": 6,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 4,
+    "pairs": [
+      [
+        46,
+        48
+      ]
+    ]
+  },
+  {
+    "function": "letrec_local_function/5",
+    "generatedHeapChecks": 3,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 2,
+    "pairs": [
+      [
+        4,
+        11
+      ]
+    ]
+  },
+  {
+    "function": "map_split_pairs/5",
+    "generatedHeapChecks": 1,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 0,
+    "pairs": [
+      [
+        4,
+        10
+      ]
+    ]
+  },
+  {
+    "function": "match/4",
+    "generatedHeapChecks": 2,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        14,
+        16
+      ]
+    ]
+  },
+  {
+    "function": "match_pre/3",
+    "generatedHeapChecks": 1,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "match_vars/2",
+    "generatedHeapChecks": 3,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 2,
+    "pairs": [
+      [
+        9,
+        11
+      ]
+    ]
+  },
+  {
+    "function": "pattern_list/3",
+    "generatedHeapChecks": 1,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        9
+      ]
+    ]
+  },
+  {
+    "function": "pattern_map_pairs/3",
+    "generatedHeapChecks": 3,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 2,
+    "pairs": [
+      [
+        4,
+        9
+      ]
+    ]
+  },
+  {
+    "function": "pattern_record_pairs/3",
+    "generatedHeapChecks": 2,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        9
+      ]
+    ]
+  },
+  {
+    "function": "record_split_pairs/6",
+    "generatedHeapChecks": 1,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 0,
+    "pairs": [
+      [
+        4,
+        11
+      ]
+    ]
+  },
+  {
+    "function": "select_assert_match_possible/3",
+    "generatedHeapChecks": 2,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        19,
+        21
+      ]
+    ]
+  },
+  {
+    "function": "umatch_list/3",
+    "generatedHeapChecks": 1,
+    "module": "beam_core_to_ssa",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "create_menu_item/5",
+    "generatedHeapChecks": 7,
+    "module": "dbg_wx_win",
+    "otpHeapChecks": 5,
+    "pairs": [
+      [
+        50,
+        53
+      ],
+      [
+        53,
+        55
+      ]
+    ]
+  },
+  {
+    "function": "init/1",
+    "generatedHeapChecks": 9,
+    "module": "demo",
+    "otpHeapChecks": 6,
+    "pairs": [
+      [
+        152,
+        154
+      ],
+      [
+        181,
+        183
+      ],
+      [
+        224,
+        226
+      ]
+    ]
+  },
+  {
+    "function": "canonicalize_string/1",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        9,
+        11
+      ]
+    ]
+  },
+  {
+    "function": "check_fields/8",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "check_nn_fields/4",
+    "generatedHeapChecks": 3,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        12
+      ],
+      [
+        12,
+        14
+      ]
+    ]
+  },
+  {
+    "function": "check_type_2/3",
+    "generatedHeapChecks": 35,
+    "module": "erl_lint",
+    "otpHeapChecks": 25,
+    "pairs": [
+      [
+        56,
+        58
+      ],
+      [
+        254,
+        256
+      ],
+      [
+        429,
+        431
+      ],
+      [
+        445,
+        447
+      ],
+      [
+        572,
+        574
+      ]
+    ]
+  },
+  {
+    "function": "check_unexported_functions/1",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        25,
+        28
+      ]
+    ]
+  },
+  {
+    "function": "comprehension_exprs/3",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        5,
+        9
+      ]
+    ]
+  },
+  {
+    "function": "def_fields/4",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "export/3",
+    "generatedHeapChecks": 3,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        12,
+        14
+      ]
+    ]
+  },
+  {
+    "function": "export_type/3",
+    "generatedHeapChecks": 4,
+    "module": "erl_lint",
+    "otpHeapChecks": 2,
+    "pairs": [
+      [
+        12,
+        14
+      ]
+    ]
+  },
+  {
+    "function": "expr_bin/4",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "expr_list/3",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "fun_clauses1/3",
+    "generatedHeapChecks": 3,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        12,
+        15
+      ]
+    ]
+  },
+  {
+    "function": "gexpr_list/3",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "icrt_export/5",
+    "generatedHeapChecks": 7,
+    "module": "erl_lint",
+    "otpHeapChecks": 6,
+    "pairs": [
+      [
+        144,
+        146
+      ]
+    ]
+  },
+  {
+    "function": "import/3",
+    "generatedHeapChecks": 4,
+    "module": "erl_lint",
+    "otpHeapChecks": 3,
+    "pairs": [
+      [
+        41,
+        43
+      ]
+    ]
+  },
+  {
+    "function": "is_guard_expr/1",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "function": "is_guard_test/1",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "function": "is_guard_test/3",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        12,
+        14
+      ]
+    ]
+  },
+  {
+    "function": "is_guard_test2_info/1",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        9,
+        11
+      ]
+    ]
+  },
+  {
+    "function": "is_pattern_expr_1/1",
+    "generatedHeapChecks": 6,
+    "module": "erl_lint",
+    "otpHeapChecks": 4,
+    "pairs": [
+      [
+        20,
+        22
+      ]
+    ]
+  },
+  {
+    "function": "pattern_bin/4",
+    "generatedHeapChecks": 2,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "pattern_fields/6",
+    "generatedHeapChecks": 3,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        13
+      ],
+      [
+        13,
+        15
+      ]
+    ]
+  },
+  {
+    "function": "pattern_list/4",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "pattern_map/4",
+    "generatedHeapChecks": 1,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "pattern_native_record_fields/5",
+    "generatedHeapChecks": 3,
+    "module": "erl_lint",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        12
+      ],
+      [
+        12,
+        14
+      ]
+    ]
+  },
+  {
+    "function": "t_limit_k/2",
+    "generatedHeapChecks": 26,
+    "module": "erl_types",
+    "otpHeapChecks": 10,
+    "pairs": [
+      [
+        340,
+        342
+      ]
+    ]
+  },
+  {
+    "function": "t_unify_table_only/3",
+    "generatedHeapChecks": 21,
+    "module": "erl_types",
+    "otpHeapChecks": 9,
+    "pairs": [
+      [
+        642,
+        644
+      ]
+    ]
+  },
+  {
+    "function": "create_buttons/2",
+    "generatedHeapChecks": 5,
+    "module": "ex_webview",
+    "otpHeapChecks": 4,
+    "pairs": [
+      [
+        42,
+        45
+      ]
+    ]
+  },
+  {
+    "function": "start/1",
+    "generatedHeapChecks": 1,
+    "module": "megaco_filter",
+    "otpHeapChecks": 1,
+    "pairs": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "function": "dialog/2",
+    "generatedHeapChecks": 19,
+    "module": "sudoku_gui",
+    "otpHeapChecks": 12,
+    "pairs": [
+      [
+        216,
+        219
+      ],
+      [
+        219,
+        221
+      ],
+      [
+        229,
+        232
+      ],
+      [
+        232,
+        234
+      ],
+      [
+        305,
+        308
+      ],
+      [
+        308,
+        310
+      ]
+    ]
+  }
+]

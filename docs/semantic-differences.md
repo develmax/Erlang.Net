@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2584 removed duplicate tag tests in four matching_paths functions and duplicate field reads in two. Result register selection and heap-root changes still prevent the other reads from being shared. The general constructor matrix remains limited to eligible entry clauses. Six pattern_matrix functions still differ after source-path normalization. [Validation](validation/part-2584-match-retries/README.md).
+Part 2585 reaches OTP frame sizes for demo:init/1, snmpm_usm:authenticate_incoming/4 and dets_server:do_internal_open/3. Register lifetimes, heap reservations and tuple dispatch still differ. The selected 24 differing releases retain 958/2549 normalized OTP function matches. [Validation](validation/part-2585-frame-values/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

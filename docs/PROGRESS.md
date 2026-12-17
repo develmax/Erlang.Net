@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2584 replaced fixed retry layouts with shared failure tests, available tuple fields and live-range checks on post-call results. The release sample retained 41/58 matches and the four additional cases remain different. The 855/1,366 historical total combines earlier checkpoints. [Validation](validation/part-2584-match-retries/README.md).
+Part 2585 allocates individual definitions across ordinary forward branches and clears dead homes at calls. The Windows release selection retained 41 of 65 whole files. The historical 855/1,366 combines separate checkpoints and has no new full measurement. [Validation](validation/part-2585-frame-values/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 
