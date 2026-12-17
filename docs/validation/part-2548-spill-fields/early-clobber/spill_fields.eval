@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=spill_fields,{module,M}=code:load_abs(filename:rootname(File)),
+{state,[{c,b,a,1},{c,b,a,2}],i,j,b,c,k,a}=M:run({state,[1,2],i,j,b,c,k,a}),
+{state,[],i,j,b,c,k,a}=M:run({state,[],i,j,b,c,k,a}),
+try M:run({state,[1|bad],i,j,b,c,k,a}) of U->error(U) catch error:{bad_generator,bad}->ok end,
+try M:run(bad) of V->error(V) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

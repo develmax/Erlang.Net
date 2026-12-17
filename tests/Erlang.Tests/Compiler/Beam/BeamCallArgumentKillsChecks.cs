@@ -24406,6 +24406,39 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSpillFields = "Use the live tuple in X until the projection that overwrites it.";
+
+    private static void VerifySpillFields()
+    {
+        const string source = """
+            -module(spill_fields).
+            -export([run/1]).
+            -record(state,{b,unused,extra,c,batch,pad,a}).
+            run(S) when is_record(S,state) -> update(S).
+            update(#state{batch=Batch,b=B,c=C,a=A}=S) ->
+                Rows = [row(C,B,A,Item) || Item <- Batch],
+                S#state{batch=Rows}.
+            row(A,B,C,X) -> {A,B,C,X}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "spill_fields.erl"));
+        var sources = Body("update").Where(op => Opcode(op) == GetTupleElement)
+            .Select(op => (string)Property(Items(op, "Operands").First(), "Kind"));
+        if (!sources.SequenceEqual(["x", "x", "x", "y"]))
+        {
+            throw new InvalidOperationException(WrongSpillFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSpillFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32353,6 +32386,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedSelect();
         VerifyCaptureFields();
         VerifyMapArguments();
+        VerifySpillFields();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

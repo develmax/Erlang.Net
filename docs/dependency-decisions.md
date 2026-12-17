@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2547 reuses the C# recursive mapper and call scheduling following Apache-2.0 OTP beam_core_to_ssa:get_match/2, new_vars/3 and atomic_list_vars/1. No new dependency. [Validation](validation/part-2547-capture-fields/README.md).
+Part 2548 reuses the C# stack operand decoder following Apache-2.0 OTP beam_ssa_codegen:prefer_xregs_is/4 and prefer_xregs_prune/3. No new dependency. [Validation](validation/part-2548-spill-fields/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -37,8 +37,38 @@ internal sealed partial class BeamModuleCompiler
         using var output = new MemoryStream();
         int copied = 0;
         int position = 0;
+        var copies = new Dictionary<BeamOperand, BeamOperand>();
+        var overwritten = new HashSet<BeamOperand>();
         for (int index = 0; index + 1 < body.Count; index++)
         {
+            // beam_ssa_codegen:prefer_xregs_is reads operands before pruning
+            // the destination. Keep copies only across straight-line spills
+            // and tuple projections. A new spill can reuse a clobbered X.
+            if (body[index] is
+                {
+                    Definition.Opcode: GetTupleElement,
+                    Operands: [var input, { Kind: BeamOperandParameters.Unsigned },
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } result]
+                })
+            {
+                if (copies.TryGetValue(input, out var alias) && !overwritten.Contains(alias))
+                {
+                    RewriteCopiedInputs(
+                        body[index],
+                        1,
+                        input,
+                        alias
+                    );
+                }
+
+                if (copies.Count != 0)
+                {
+                    overwritten.Add(result);
+                }
+
+                continue;
+            }
+
             if (body[index] is not
                 {
                     Definition.Opcode: Move,
@@ -48,9 +78,22 @@ internal sealed partial class BeamModuleCompiler
                     ]
                 })
             {
+                copies.Clear();
+                overwritten.Clear();
                 continue;
             }
 
+            if (overwritten.Count != 0)
+            {
+                foreach (var expired in copies.Where(pair => overwritten.Contains(pair.Value)).Select(pair => pair.Key).ToArray())
+                {
+                    copies.Remove(expired);
+                }
+
+                overwritten.Clear();
+            }
+
+            copies[saved] = live;
             BeamInstruction instruction = body[index + 1];
             if (live.Value.IsZero && index > 0 && index + 3 < body.Count
                 && body[index - 1].Definition.Opcode is (LocalCall or ExternalCall)
@@ -109,10 +152,6 @@ internal sealed partial class BeamModuleCompiler
 
             int inputs = instruction switch
             {
-                {
-                    Definition.Opcode: GetTupleElement,
-                    Operands: [_, { Kind: BeamOperandParameters.Unsigned }, { Kind: BeamOperandParameters.X, TypeIndex: null }]
-                } => 1,
                 {
                     Definition.Opcode: PutList,
                     Operands: [_, _, { Kind: BeamOperandParameters.X, TypeIndex: null }]
