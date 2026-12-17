@@ -25842,6 +25842,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCapturedTypes = "Keep captured operand types only on proven paths.";
+
+    private static void VerifyCapturedTypes()
+    {
+        const string source = """
+            -module(captured_types).
+            -export([filter/2,open/2,pred/1,both/2,conditional/2]).
+            filter(K,L) when is_atom(K) -> lists:filter(fun({X,_}) -> X =:= K end,L).
+            open(K,L) -> lists:filter(fun({X,_}) -> X =:= K end,L).
+            pred(K) when is_integer(K) -> fun(X)-> X > K end.
+            both(K,L) when is_atom(K) -> lists:filter(fun({X,_})-> X =/= K end,L).
+            conditional(K,L) -> V=case K of {known,A} when is_atom(A)-> A; _ -> K end, lists:filter(fun({X,_})-> X =:= V end,L).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "captured_types.erl"));
+
+        bool Typed(string name, int argument)
+        {
+            var bif = Body(name).Single(op => Opcode(op) == BifTwo);
+            var input = Items(bif, "Operands").ElementAt(argument);
+
+            return input.GetType().GetProperty("TypeIndex")!.GetValue(input) is int;
+        }
+
+        if (!Typed("-filter/2-fun-0-", 3)
+            || !Typed("-both/2-fun-0-", 3)
+            || !Typed("-pred/1-fun-0-", 2)
+            || Typed("-open/2-fun-0-", 3)
+            || Typed("-conditional/2-fun-0-", 3))
+        {
+            throw new InvalidOperationException(WrongCapturedTypes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCapturedTypes);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33823,6 +33866,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyForwardedMoves();
         VerifyOutgoingPairs();
         VerifyOrderedRelations();
+        VerifyCapturedTypes();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

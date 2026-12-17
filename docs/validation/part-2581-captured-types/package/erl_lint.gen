@@ -1,0 +1,36 @@
+~ '-depr_fa/4-fun-0-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1590}]}
+{func_info,{atom,erl_lint},{atom,'-depr_fa/4-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{tr,{x,1},{t_atom,any}}],{x,0}}
+return
+{label,3}
+{call_only,1,{erl_lint,'-depr_fa/4-inlined-0-',1}}
+~ '-removed_fa/4-fun-0-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1647}]}
+{func_info,{atom,erl_lint},{atom,'-removed_fa/4-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{tr,{x,1},{t_atom,any}}],{x,0}}
+return
+{label,3}
+{call_only,1,{erl_lint,'-removed_fa/4-inlined-0-',1}}
+~ '-unsafe_fa/4-fun-0-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1697}]}
+{func_info,{atom,erl_lint},{atom,'-unsafe_fa/4-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{tr,{x,1},{t_atom,any}}],{x,0}}
+return
+{label,3}
+{call_only,1,{erl_lint,'-unsafe_fa/4-inlined-0-',1}}

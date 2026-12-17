@@ -1,0 +1,22 @@
+{
+  "same": [
+    "'-both/2-fun-0-'/2",
+    "'-both/2-inlined-0-'/1",
+    "'-conditional/2-fun-0-'/2",
+    "'-conditional/2-inlined-0-'/1",
+    "'-filter/2-fun-0-'/2",
+    "'-filter/2-inlined-0-'/1",
+    "'-open/2-fun-0-'/2",
+    "'-open/2-inlined-0-'/1",
+    "'-pred/1-fun-0-'/2",
+    "both/2",
+    "filter/2",
+    "module_info/0",
+    "module_info/1",
+    "open/2"
+  ],
+  "different": [
+    "conditional/2",
+    "pred/1"
+  ]
+}

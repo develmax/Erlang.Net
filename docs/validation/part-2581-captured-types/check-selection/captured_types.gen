@@ -1,0 +1,147 @@
+~ '-both/2-fun-0-'/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,captured_types},{atom,'-both/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=/=',{f,0},[{x,0},{tr,{x,1},{t_atom,any}}],{x,0}}
+return
+{label,3}
+{call_only,1,{captured_types,'-both/2-inlined-0-',1}}
+~ '-both/2-inlined-0-'/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,captured_types},{atom,'-both/2-inlined-0-'},1}
+{label,2}
+{jump,{f,1}}
+~ '-conditional/2-fun-0-'/2
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,captured_types},{atom,'-conditional/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{x,1}],{x,0}}
+return
+{label,3}
+{call_only,1,{captured_types,'-conditional/2-inlined-0-',1}}
+~ '-conditional/2-inlined-0-'/1
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,captured_types},{atom,'-conditional/2-inlined-0-'},1}
+{label,2}
+{jump,{f,1}}
+~ '-filter/2-fun-0-'/2
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,captured_types},{atom,'-filter/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{tr,{x,1},{t_atom,any}}],{x,0}}
+return
+{label,3}
+{call_only,1,{captured_types,'-filter/2-inlined-0-',1}}
+~ '-filter/2-inlined-0-'/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,captured_types},{atom,'-filter/2-inlined-0-'},1}
+{label,2}
+{jump,{f,1}}
+~ '-open/2-fun-0-'/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,captured_types},{atom,'-open/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{x,1}],{x,0}}
+return
+{label,3}
+{call_only,1,{captured_types,'-open/2-inlined-0-',1}}
+~ '-open/2-inlined-0-'/1
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,captured_types},{atom,'-open/2-inlined-0-'},1}
+{label,2}
+{jump,{f,1}}
+~ '-pred/1-fun-0-'/2
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,captured_types},{atom,'-pred/1-fun-0-'},2}
+{label,2}
+{bif,'<',{f,0},[{tr,{x,1},{t_integer,any}},{x,0}],{x,0}}
+return
+~ both/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,captured_types},{atom,both},2}
+{label,2}
+{test,is_atom,{f,1},[{x,0}]}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{captured_types,'-both/2-fun-0-',2},3,uniq,{x,0},{list,[{x,0}]}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ conditional/2
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,captured_types},{atom,conditional},2}
+{label,2}
+{allocate,2,2}
+{move,{x,1},{y,1}}
+{test,is_tagged_tuple,{f,3},[{x,0},2,{atom,known}]}
+{get_tuple_element,{x,0},1,{y,0}}
+{test,is_atom,{f,3},[{y,0}]}
+{move,{y,0},{x,0}}
+{label,3}
+{move,{x,0},{y,0}}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},0}
+{make_fun3,{captured_types,'-conditional/2-fun-0-',2},4,uniq,{x,0},{list,[{y,0}]}}
+{move,{y,1},{x,1}}
+{call_ext_last,2,{extfunc,lists,filter,2},2}
+~ filter/2
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,captured_types},{atom,filter},2}
+{label,2}
+{test,is_atom,{f,1},[{x,0}]}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{captured_types,'-filter/2-fun-0-',2},0,uniq,{x,0},{list,[{x,0}]}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,captured_types},{atom,module_info},0}
+{label,2}
+{move,{atom,captured_types},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,captured_types},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,captured_types},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ open/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,captured_types},{atom,open},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{captured_types,'-open/2-fun-0-',2},1,uniq,{x,0},{list,[{x,0}]}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ pred/1
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,captured_types},{atom,pred},1}
+{label,2}
+{test,is_integer,{f,1},[{x,0}]}
+{allocate_heap,0,{alloc,[{words,1},{floats,0},{funs,1}]},1}
+{make_fun3,{captured_types,'-pred/1-fun-0-',2},2,uniq,{x,0},{list,[{x,0}]}}
+{deallocate,0}
+return

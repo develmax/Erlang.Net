@@ -1231,6 +1231,102 @@ internal sealed partial class BeamModuleCompiler(
         }
     }
 
+    // beam_ssa_type:opt_make_fun appends free variable types after the
+    // explicit parameters. Require a proof at every construction site.
+    private Dictionary<(int Entry, int Register), int> ReadCapturedComparisonTypes(IReadOnlyList<BeamInstruction> body)
+    {
+        var types = new Dictionary<(int Entry, int Register), int>();
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || closures.Count == 0)
+        {
+            return types;
+        }
+
+        var otherCalls = exports.Select(export => MapEmittedLabel(export.Entry)).ToHashSet();
+        for (int index = 0; index < body.Count; index++)
+        {
+            if (body[index].Definition.Opcode is LocalCall or TailLocalCall or TailLocalCallWithFrame)
+            {
+                otherCalls.Add((int)body[index].Operands[1].Value);
+                continue;
+            }
+
+            if (body[index] is not { Definition.Opcode: MakeFun, Operands: [var lambda, _, var count, ..] }
+                || lambda.Value >= closures.Count || count.Value.IsZero)
+            {
+                continue;
+            }
+
+            var closure = closures[(int)lambda.Value];
+            int entry = MapClosureEntryLabel(closure.Entry);
+            if (count.Value != closure.CaptureCount || body[index].Operands.Count != closure.CaptureCount + 3)
+            {
+                otherCalls.Add(entry);
+                continue;
+            }
+
+            for (int slot = 0; slot < closure.CaptureCount; slot++)
+            {
+                int bits = GuardedType(index, body[index].Operands[slot + 3]);
+                var key = (entry, closure.Arity - closure.CaptureCount + slot);
+                types[key] = types.TryGetValue(key, out int prior) && prior != bits ? AnyTypeBits : bits;
+            }
+        }
+
+        foreach (var key in types.Keys.Where(key => otherCalls.Contains(key.Entry)).ToArray())
+        {
+            types.Remove(key);
+        }
+
+        return types;
+
+        int GuardedType(int make, BeamOperand register)
+        {
+            if (register.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
+            {
+                return AnyTypeBits;
+            }
+
+            for (int index = make - 1; index >= 0; index--)
+            {
+                var instruction = body[index];
+                switch (instruction.Definition.Opcode)
+                {
+                    case Line:
+                    case TestHeap:
+                        continue;
+                    case AllocateHeap:
+                    case Allocate:
+                        if (register.Kind == BeamOperandParameters.Y)
+                        {
+                            return AnyTypeBits;
+                        }
+
+                        continue;
+                    case Move:
+                    case Swap:
+                        if (!TraceCallbackCopy(instruction, ref register))
+                        {
+                            return AnyTypeBits;
+                        }
+
+                        continue;
+                    case IsAtom:
+                    case IsInteger:
+                        if (instruction.Operands[1] == register)
+                        {
+                            return instruction.Definition.Opcode == IsAtom ? AtomTypeBits : IntegerTypeBits;
+                        }
+
+                        continue;
+                    default:
+                        return AnyTypeBits;
+                }
+            }
+
+            return AnyTypeBits;
+        }
+    }
+
     // beam_a:rename_instr operates on evaluated operands. Leave the
     // computations that produced them, the failure edge and the result intact.
     private byte[]? NormalizeComparisonBifs(ReadOnlyMemory<byte> code, int labelCount)
@@ -1243,50 +1339,61 @@ internal sealed partial class BeamModuleCompiler(
         int greater = Find(ErlangOperators.Greater);
         int inclusive = Find(ErlangOperators.LessOrEqual);
         int less = Find(ErlangOperators.Less);
-        if (greater < 0 && inclusive < 0 && less < 0
+        int atLeastImport = Find(ErlangOperators.GreaterOrEqual);
+        int equal = Find(ErlangOperators.ExactEqual);
+        int different = Find(ErlangOperators.ExactNotEqual);
+        if (greater < 0 && inclusive < 0 && less < 0 && atLeastImport < 0 && equal < 0 && different < 0
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
             return null;
         }
 
+        var captures = ReadCapturedComparisonTypes(body);
         using var output = new MemoryStream();
         int copied = 0;
         for (int index = 0; index + 1 < body.Count; index++)
         {
             if (body[index] is not
                 { Definition.Opcode: BifTwo, Operands: [var failure, var operation, var left, var right, var result] }
-                || operation.Value != greater && operation.Value != inclusive && operation.Value != less)
+                || operation.Value != greater && operation.Value != inclusive && operation.Value != less
+                    && operation.Value != atLeastImport && operation.Value != equal && operation.Value != different)
             {
                 continue;
             }
 
-            bool reverse = operation.Value != less;
+            var originalLeft = left;
+            var originalRight = right;
+            left = WithCaptureType(left, index);
+            right = WithCaptureType(right, index);
+            bool reverse = operation.Value == greater || operation.Value == inclusive;
             if (reverse)
             {
                 (left, right) = (right, left);
             }
 
+            bool strict = operation.Value == greater || operation.Value == less;
             bool atLeast = operation.Value == inclusive;
-            if (!atLeast && left.Kind == BeamOperandParameters.Integer && IsIntegerRegister(right, index))
+            if (strict && left.Kind == BeamOperandParameters.Integer && IsIntegerRegister(right, index))
             {
                 (left, right) = (WithIntegerType(right), left with { Value = left.Value + 1 });
                 atLeast = true;
             }
-            else if (!atLeast && right.Kind == BeamOperandParameters.Integer && IsIntegerRegister(left, index))
+            else if (strict && right.Kind == BeamOperandParameters.Integer && IsIntegerRegister(left, index))
             {
                 (left, right) = (right with { Value = right.Value - 1 }, WithIntegerType(left));
                 atLeast = true;
             }
-            else if (!reverse)
+            else if (!reverse && originalLeft == left && originalRight == right)
             {
                 continue;
             }
 
-            string comparison = atLeast ? ErlangOperators.GreaterOrEqual : ErlangOperators.Less;
+            int comparison = atLeast ? Import(ErlangModuleNames.Module, ErlangOperators.GreaterOrEqual, 2)
+                : reverse ? Import(ErlangModuleNames.Module, ErlangOperators.Less, 2) : (int)operation.Value;
             output.Write(code.Span[copied..body[index].Offset]);
             output.WriteByte(BifTwo);
             BeamCompactWriter.Write(output, LabelTag, failure.Value);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, Import(ErlangModuleNames.Module, comparison, 2));
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, comparison);
             WriteSource(left);
             WriteSource(right);
             WriteRegister(output, result);
@@ -1304,6 +1411,56 @@ internal sealed partial class BeamModuleCompiler(
 
         int Find(string op) => atoms.TryGetValue(op, out int atom)
             && imports.TryGetValue((erlang, atom, 2), out int position) ? position : -1;
+
+        BeamOperand WithCaptureType(BeamOperand value, int use)
+        {
+            if (captures.Count == 0 || value.TypeIndex is not null || value.Kind != BeamOperandParameters.X)
+            {
+                return value;
+            }
+
+            for (int index = use - 1; index > 0; index--)
+            {
+                var instruction = body[index];
+                switch (instruction.Definition.Opcode)
+                {
+                    case Label:
+                        if (body[index - 1].Definition.Opcode == FunctionInfo
+                            && captures.TryGetValue(((int)instruction.Operands[0].Value, (int)value.Value), out int bits)
+                            && bits != AnyTypeBits)
+                        {
+                            return value with { TypeIndex = GetOperandTypeIndex((bits, null, null, null)) };
+                        }
+
+                        return value;
+                    case Allocate:
+                    case AllocateHeap:
+                        if (value.Value >= instruction.Operands[^1].Value)
+                        {
+                            return value;
+                        }
+
+                        continue;
+                    case Line:
+                    case IsTuple:
+                    case IsTaggedTuple:
+                    case TestArity:
+                        continue;
+                    case GetTupleElement:
+                    case Move:
+                        if (instruction.Operands[^1] == value)
+                        {
+                            return value;
+                        }
+
+                        continue;
+                    default:
+                        return value;
+                }
+            }
+
+            return value;
+        }
 
         bool IsIntegerRegister(BeamOperand value, int index)
         {

@@ -1,6 +1,6 @@
 # Next steps
 
-Propagate actual operand types into remaining comparison sites. [Validation](validation/part-2580-comparison-bifs/README.md).
+Inspect list result proofs on comparisons with the empty list. [Validation](validation/part-2581-captured-types/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
