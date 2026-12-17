@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/canonicalizes-proven-integer-order-comparisons"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/canonicalizes-proven-integer-order-comparisons",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Share constructor fields only on matching paths and keep the distinct guard and pattern continuations.\r\n   at Erlang.Tests.BeamCheckedIntegerOrderChecks.VerifyMatchColumns() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedIntegerOrderChecks.cs:line 157\r\n   at Erlang.Tests.BeamCheckedIntegerOrderChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedIntegerOrderChecks.cs:line 98\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 4234
+    }
+  ]
+}

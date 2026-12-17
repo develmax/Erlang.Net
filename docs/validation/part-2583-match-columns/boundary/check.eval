@@ -1,0 +1,7 @@
+M=column_boundaries,
+{module,M}=code:ensure_loaded(M),
+V=[-10,-8,0,3,7,13,17,125,126,(1 bsl 63)-1,1 bsl 63,1 bsl 100,1.0,x,{},[],<<1>>,#{}, {a,2},{a,1.5},{b,ok}],
+Ts= V ++ [{K,E} || K<-[slot,key,other], E<-V] ++ [{key,{key,E}}||E<-V] ++ [{key,F,E}||F<-[1,1.0,2],E<-V] ++ [[E]||E<-V] ++ [[E|T]||E<-V,T<-[[],a,[2],[x,1]]] ++ [[x,E|T]||E<-V,T<-[[],a,[2],[x,1]]],
+Norm=fun(F,Args) -> try apply(M,F,Args) of Val -> {ok,Val} catch Class:Reason -> {Class,Reason} end end,
+Results=[Norm(F,[T]) || F<-[rows,head,outer,divide,edge,alias,exact], T<-Ts] ++ [Norm(guarded,[{slot,X},Y])||X<-V,Y<-V] ++ [Norm(match,[X,{a,Y}])||X<-V,Y<-V],
+[File]=init:get_plain_arguments(), ok=file:write_file(File,term_to_binary(Results)),io:format("~w~n",[length(Results)]),halt().

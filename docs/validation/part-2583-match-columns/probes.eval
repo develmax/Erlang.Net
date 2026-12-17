@@ -1,0 +1,19 @@
+M=pattern_matrix,
+{module,M}=code:ensure_loaded(M),
+V=[-10,-8,0,3,7,13,17,125,126,1 bsl 100,1.0,x,{},[],<<1>>,#{}, {a,2},{a,1.5},{b,ok}],
+Norm=fun(F,Args) -> try apply(M,F,Args) of Val -> {ok,Val} catch Class:Reason:Stack -> {Class,Reason,case Stack of [{M,F,As,_}|_] when is_list(As) -> As; _ -> none end} end end,
+MatrixResults=[Norm(F,[T]) || F<-[choose,limit,split,owner,nested,overlap,reject,free,tuple,tag,same,exception], T<- V++[ {K,E} || K<-[route,row,a,b,box,left,right,data], E<-V]++[{box,skip,E}||E<-V]++[{item,E,E}||E<-V]++[{item,0,E}||E<-V]] ++ [Norm(both,[key,T]) || T<-V++[{row,E}||E<-V]],
+io:format("~w ~w~n",[length(MatrixResults),erlang:md5(term_to_binary(MatrixResults))]),
+Results = [begin
+  {module,M}=code:ensure_loaded(M),
+  L=[M:calc(X) || X <- [{go,13},{go,17},{go,29},{go,30},{go,1.5},{go,no},zz]],
+  [{a,2}]=M:keep(a,[{b,1},{a,2}]),
+  {'EXIT',{function_clause,_}} = (catch M:keep(1,[])),
+  L
+end || M <- [alder_6713,rowan_9041,hazel_4186]],
+[First,First,Last]=Results,
+[{no,13},{yes,54},{yes,66},{yes,67},{no,1.5},{no,no},other]=First,
+[{no,13},{no,17},{no,29},{yes,103},{no,1.5},{no,no},other]=Last,
+io:format("~w~n",[Results]),halt().
+
+

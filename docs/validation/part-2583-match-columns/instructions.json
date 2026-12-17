@@ -1,0 +1,198 @@
+{
+  "beam_core_to_ssa": {
+    "after": 47,
+    "before": 47,
+    "candidate": 337,
+    "changed": [
+      "arg_val/2",
+      "build_bin_seg/6",
+      "combine_bin_segs/1",
+      "is_guard_bif/3",
+      "select_extract_int/4"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 343,
+    "parent": 337
+  },
+  "beam_types": {
+    "after": 26,
+    "before": 26,
+    "candidate": 128,
+    "changed": [
+      "verified_normal_type/1"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 126,
+    "parent": 128
+  },
+  "ct_ssh": {
+    "after": 91,
+    "before": 91,
+    "candidate": 95,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 95,
+    "parent": 95
+  },
+  "dbg_wx_win": {
+    "after": 12,
+    "before": 12,
+    "candidate": 22,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 22,
+    "parent": 22
+  },
+  "demo": {
+    "after": 30,
+    "before": 30,
+    "candidate": 32,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 32,
+    "parent": 32
+  },
+  "erl_lint": {
+    "after": 146,
+    "before": 146,
+    "candidate": 534,
+    "changed": [
+      "'-any_control_characters/1-fun-0-'/1",
+      "depr_fa/4",
+      "extract_sequence/4",
+      "removed_fa/4",
+      "unsafe_fa/4"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 612,
+    "parent": 534
+  },
+  "ex_webview": {
+    "after": 23,
+    "before": 23,
+    "candidate": 29,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 29,
+    "parent": 29
+  },
+  "megaco_erl_dist_encoder_mc": {
+    "after": 14,
+    "before": 14,
+    "candidate": 16,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 16,
+    "parent": 16
+  },
+  "megaco_filter": {
+    "after": 11,
+    "before": 11,
+    "candidate": 21,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 21,
+    "parent": 21
+  },
+  "mnesia_index": {
+    "after": 25,
+    "before": 25,
+    "candidate": 77,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 79,
+    "parent": 77
+  },
+  "mod_dir": {
+    "after": 12,
+    "before": 12,
+    "candidate": 19,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 19,
+    "parent": 19
+  },
+  "snmpa": {
+    "after": 116,
+    "before": 116,
+    "candidate": 148,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 150,
+    "parent": 148
+  },
+  "snmpm_usm": {
+    "after": 35,
+    "before": 35,
+    "candidate": 41,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 41,
+    "parent": 41
+  },
+  "ssh_fsm_kexinit": {
+    "after": 12,
+    "before": 12,
+    "candidate": 16,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 16,
+    "parent": 16
+  },
+  "sudoku_gui": {
+    "after": 15,
+    "before": 15,
+    "candidate": 22,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 22,
+    "parent": 22
+  },
+  "v3_core": {
+    "after": 37,
+    "before": 37,
+    "candidate": 315,
+    "changed": [
+      "bitstr/2",
+      "function/3",
+      "new_var_name/1",
+      "split_bin_unit_1/2"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 313,
+    "parent": 315
+  },
+  "xref_base": {
+    "after": 72,
+    "before": 71,
+    "candidate": 215,
+    "changed": [
+      "current_default/2",
+      "depr_fa/5",
+      "set_def/3",
+      "unsafe_fa/5"
+    ],
+    "gained": [
+      "current_default/2"
+    ],
+    "lost": [],
+    "otp": 215,
+    "parent": 215
+  }
+}

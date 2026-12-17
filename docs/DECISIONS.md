@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Share values before register allocation — 2026-12-17
+
+Keep a separate continuation for each constructor partition and guard retry. Use the original row emitter for repeated bindings and results. Carry successful integer bounds to arithmetic only within their proven block. Preserve independent call-frame planning until ownership is established. [Validation](validation/part-2583-match-columns/README.md).
+
 ## Lower checked paths using branch ownership and existing operand identities — 2026-11-19
 
 Keep a checked tuple argument in its original register when all crossed effects leave it available. Place a checked record frame in its owning call path and retain distinct cold paths. Propagate source-derived binary constraints through checked decoder continuations. Preserve separate raw, normalized and native evidence. [Full evidence](validation/part-1904/README.md).

@@ -1,6 +1,6 @@
 # Next steps
 
-Trace the first extra tuple test on a failed guard in the Part 2582 calc/1 probes. Compare clause sharing, operand liveness and integer bounds against the pinned compiler before changing frame placement. [Validation](validation/part-2582-compiler-layout/README.md).
+Carry shared constructor fields through the call-frame planner. Start with the two preserved entry-frame failures, then compare both/2 and tuple/1 in pattern_matrix for projection sinking and result register preference. Preserve the original arguments on a function_clause exit. [Validation](validation/part-2583-match-columns/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

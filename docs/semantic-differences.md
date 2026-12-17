@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2582 found repeated tuple matching and missing integer bounds in three independent calc/1 probes. The directory moves preserved all measured outputs. [Validation](validation/part-2582-compiler-layout/README.md).
+Part 2583 closed the repeated tuple test and arithmetic-bound gap in the three calc/1 probes. Seven pattern_matrix functions still differ after path normalization. Calls and protected regions still use the previous entry frame planner. [Validation](validation/part-2583-match-columns/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

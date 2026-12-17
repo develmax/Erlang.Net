@@ -4,73 +4,10 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
-    private byte[]? CanonicalizeCheckedIntegerOrderTests(ReadOnlyMemory<byte> code, int labelCount)
-    {
-        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsLess)
-            || !code.Span.Contains(IsInteger)
-            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
-        {
-            return null;
-        }
-
-        using var output = new MemoryStream(code.Length);
-        int copied = 0;
-        for (int index = 1; index + 1 < decoded.Body.Count; index++)
-        {
-            BeamInstruction test = decoded.Body[index];
-            if (test is not { Definition.Opcode: IsLess, Operands: [var failure, var left, var right] }
-                || decoded.Body[index - 1] is not { Definition.Opcode: IsInteger, Operands: [_, var checkedRegister] })
-            {
-                continue;
-            }
-
-            bool literalFirst = left.Kind == BeamOperandParameters.Integer && SameProjectionRegister(right, checkedRegister);
-            bool literalLast = right.Kind == BeamOperandParameters.Integer && SameProjectionRegister(left, checkedRegister);
-            if (!literalFirst && !literalLast)
-            {
-                continue;
-            }
-
-            // The adjacent fallthrough proves the integer even when
-            // is_integer and the comparison reject to different guard arms.
-            // beam_jump preserves the comparison's own failure label.
-            var value = literalFirst ? right : left;
-            var bound = (literalFirst ? left.Value + 1 : right.Value - 1);
-            int type = value.TypeIndex ?? GetOperandTypeIndex((IntegerTypeBits, null, null, null));
-            output.Write(code.Span[copied..test.Offset]);
-            output.WriteByte(IsGreaterOrEqual);
-            BeamCompactWriter.Write(output, LabelTag, failure.Value);
-            if (literalLast)
-            {
-                BeamCompactWriter.Write(output, BeamWire.IntegerTag, bound);
-            }
-
-            output.WriteByte(ExtendedTypedRegisterOperand);
-            WriteRegister(output, value);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, type);
-            if (literalFirst)
-            {
-                BeamCompactWriter.Write(output, BeamWire.IntegerTag, bound);
-            }
-
-            copied = decoded.Body[index + 1].Offset;
-        }
-
-        if (copied == 0)
-        {
-            return null;
-        }
-
-        highestOpcode = Math.Max(highestOpcode, IsGreaterOrEqual);
-        output.Write(code.Span[copied..]);
-
-        return output.ToArray();
-    }
-
     private byte[]? AnnotateCheckedIntegerOrderInputs(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsInteger)
-            || !code.Span.Contains(IsGreaterOrEqual)
+            || !code.Span.Contains(IsGreaterOrEqual) && !code.Span.Contains(IsLess) && !code.Span.Contains(GcBifTwo)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
             return null;
@@ -78,42 +15,98 @@ internal sealed partial class BeamModuleCompiler
 
         using var output = new MemoryStream(code.Length);
         var bounds = new Dictionary<BeamOperand, (long? Lower, long? Upper)>();
+        HashSet<int>? consumers = null;
         int copied = 0;
-        foreach (BeamInstruction instruction in body)
+        for (int index = 0; index < body.Count; index++)
         {
+            var instruction = body[index];
+            if (instruction is { Definition.Opcode: Line })
+            {
+                continue;
+            }
+
             if (instruction is
                 {
                     Definition.Opcode: IsInteger,
-                    Operands:
-                    [
-                    { Kind: BeamOperandParameters.Label, Value.Sign: > 0 },
-                    { Kind: BeamOperandParameters.X } tested
-                    ]
-                })
+                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 }, var tested]
+                } && IsRegister(tested))
             {
                 bounds.TryAdd(tested with { TypeIndex = null }, (null, null));
                 continue;
             }
 
-            if (instruction is
-                {
-                    Definition.Opcode: IsGreaterOrEqual,
-                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 }, var left, var right]
-                })
+            if (bounds.Count == 0)
             {
-                // The original value is integer only on the guard's fallthrough.
-                // Emit the incoming type, then meet it with the comparison bound.
-                Annotate(instruction, 1, left);
-                Annotate(instruction, 2, right);
-                Refine(left, right, lower: true);
-                Refine(right, left, lower: false);
                 continue;
             }
 
-            if (instruction.Definition.Opcode != Line)
+            if (instruction is
+                {
+                    Definition.Opcode: IsGreaterOrEqual or IsLess,
+                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 } failure, var left, var right]
+                })
             {
-                bounds.Clear();
+                // beam_jump:is_lt_to_is_ge requires proof that both operands
+                // are integers. Keep the comparison's own failure edge.
+                if (instruction.Definition.Opcode == IsLess)
+                {
+                    bool first = left.Kind == BeamOperandParameters.Integer;
+                    var register = first ? right : left;
+                    var literal = first ? left : right;
+                    if (literal.Kind == BeamOperandParameters.Integer && index + 1 < body.Count
+                        && bounds.TryGetValue(register with { TypeIndex = null }, out var incoming))
+                    {
+                        var inclusive = literal with { Value = first ? literal.Value + 1 : literal.Value - 1 };
+                        output.Write(code.Span[copied..instruction.Offset]);
+                        output.WriteByte(IsGreaterOrEqual);
+                        highestOpcode = Math.Max(highestOpcode, IsGreaterOrEqual);
+                        BeamCompactWriter.Write(output, LabelTag, failure.Value);
+                        if (!first)
+                        {
+                            BeamCompactWriter.Write(output, BeamWire.IntegerTag, inclusive.Value);
+                        }
+
+                        output.WriteByte(ExtendedTypedRegisterOperand);
+                        WriteRegister(output, register);
+                        int type = register.TypeIndex ?? GetOperandTypeIndex((IntegerTypeBits, incoming.Lower, incoming.Upper, null));
+                        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, type);
+                        if (first)
+                        {
+                            BeamCompactWriter.Write(output, BeamWire.IntegerTag, inclusive.Value);
+                        }
+
+                        copied = body[index + 1].Offset;
+                        Refine(register, inclusive, lower: first);
+                        continue;
+                    }
+                }
+
+                // beam_ssa_type:infer_relop and beam_bounds:infer_relop_types.
+                // Annotate from the incoming interval and meet only on success.
+                Annotate(instruction, 1);
+                Annotate(instruction, 2);
+                if (instruction.Definition.Opcode == IsGreaterOrEqual)
+                {
+                    Refine(left, right, lower: true);
+                    Refine(right, left, lower: false);
+                }
+
+                continue;
             }
+
+            if (instruction is { Definition.Opcode: GcBifTwo, Operands: [_, _, var operation, _, _, _] })
+            {
+                consumers ??= IntegerConsumers();
+                if (consumers.Contains((int)operation.Value))
+                {
+                    Annotate(instruction, 3);
+                    Annotate(instruction, 4);
+                }
+            }
+
+            // A label can join an untested edge. Do not carry facts across
+            // writes, calls, exceptional edges or unmodelled instructions.
+            bounds.Clear();
         }
 
         if (copied == 0)
@@ -125,9 +118,23 @@ internal sealed partial class BeamModuleCompiler
 
         return output.ToArray();
 
-        void Annotate(BeamInstruction instruction, int position, BeamOperand operand)
+        HashSet<int> IntegerConsumers()
         {
-            if (IsBareX(operand) && bounds.TryGetValue(operand, out var range))
+            var names = atoms.Where(pair => GeneralEmitter.IsRegisterArithmeticOperator(pair.Key)).Select(pair => pair.Value).ToHashSet();
+
+            return atoms.TryGetValue(ErlangModuleNames.Module, out int erlang)
+                ? imports.Where(pair => pair.Key.Module == erlang && pair.Key.Arity == 2 && names.Contains(pair.Key.Function))
+                    .Select(pair => pair.Value).ToHashSet()
+                : [];
+        }
+
+        static bool IsRegister(BeamOperand operand) =>
+            operand.Kind is BeamOperandParameters.X or BeamOperandParameters.Y;
+
+        void Annotate(BeamInstruction instruction, int position)
+        {
+            var operand = instruction.Operands[position];
+            if (operand.TypeIndex is null && IsRegister(operand) && bounds.TryGetValue(operand, out var range))
             {
                 copied = AnnotateRegisterInput(
                     code,
@@ -145,7 +152,7 @@ internal sealed partial class BeamModuleCompiler
         void Refine(BeamOperand operand, BeamOperand literal, bool lower)
         {
             if (literal.Kind != BeamOperandParameters.Integer || literal.Value < long.MinValue
-                || literal.Value > long.MaxValue || operand.Kind != BeamOperandParameters.X)
+                || literal.Value > long.MaxValue || !IsRegister(operand))
             {
                 return;
             }

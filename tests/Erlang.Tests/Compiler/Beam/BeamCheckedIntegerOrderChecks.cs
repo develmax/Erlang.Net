@@ -95,6 +95,8 @@ internal static class BeamCheckedIntegerOrderChecks
             throw new InvalidOperationException(IncorrectBound);
         }
 
+        VerifyMatchColumns();
+
         return Task.CompletedTask;
 
         byte[]? Rewrite(ReadOnlyMemory<byte> fixture) =>
@@ -105,6 +107,67 @@ internal static class BeamCheckedIntegerOrderChecks
                 5
             );
 
+    }
+
+    private static void VerifyMatchColumns()
+    {
+        const string fixture = "beam_match_columns.erl";
+        const string source = """
+            -module(beam_match_columns).
+            -export([measure/1, interval/1, nested/1, separate/1, repeat/1, open/1]).
+            measure({adjust,A}) when is_integer(A), A > 13 -> {yes,A + 37};
+            measure({adjust,Other}) -> {no,Other};
+            measure(_) -> other.
+            interval({box,_,A}) when is_integer(A), A >= -8, A < 126 -> A + 2;
+            interval({box,_,B}) -> B;
+            interval(_) -> other.
+            nested({outer,{inner,A}}) when is_float(A) -> A;
+            nested({outer,{inner,B}}) -> {rest,B};
+            nested(_) -> other.
+            separate({one,A}) when is_integer(A) -> {yes,A};
+            separate({two,B}) -> {no,B};
+            separate(_) -> other.
+            repeat({item,X,X}) when is_integer(X) -> X;
+            repeat({item,_,Y}) -> {other,Y};
+            repeat(_) -> other.
+            open({item,X}) when X > 13 -> X + 1;
+            open({item,Y}) -> Y;
+            open(_) -> other.
+            """;
+        const string wrongMatch = "Share constructor fields only on matching paths and keep the distinct guard and pattern continuations.";
+        object code = Code(CodeGeneration.CompileBeamModule(source, fixture));
+        object[] body = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
+        int[] entries = Enumerable.Range(0, body.Length).Where(index => Op(body[index]) == FunctionInfo).ToArray();
+        var measure = Function(0);
+        var interval = Function(1);
+        var nested = Function(2);
+        var separate = Function(3);
+        var repeat = Function(4);
+        var open = Function(5);
+        if (Count(measure, IsTaggedTuple) != 1 || Count(measure, GetTupleElement) != 1
+            || Value(measure, IsTaggedTuple, 0) == Value(measure, IsInteger, 0)
+            || Value(measure, IsInteger, 0) != Value(measure, IsGreaterOrEqual, 0)
+            || Value(measure, GetTupleElement, 2) != 0 || Value(measure, GcBifTwo, 1) != 1
+            || Property(Operand(measure, GcBifTwo, 3), "TypeIndex") is not int
+            || Count(interval, IsGreaterOrEqual) != 2 || Count(interval, IsLess) != 0
+            || Count(nested, IsTaggedTuple) != 2 || Count(nested, GetTupleElement) != 2
+            || Count(separate, SelectValue) == 0 && Count(separate, IsTaggedTuple) + Count(separate, ExactEqualTest) < 2
+            || Count(repeat, ExactEqualTest) != 1 || Count(open, IsLess) != 1)
+        {
+            throw new InvalidOperationException(wrongMatch);
+        }
+
+        object[] Function(int index) => body[entries[index]..entries[index + 1]];
+
+        static byte Op(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
+
+        static int Count(object[] function, byte opcode) => function.Count(item => Op(item) == opcode);
+
+        static BigInteger Value(object[] function, byte opcode, int position) =>
+            (BigInteger)Property(Operand(function, opcode, position), "Value");
+
+        static object Operand(object[] function, byte opcode, int position) =>
+            ((IEnumerable)Property(function.Single(item => Op(item) == opcode), "Operands")).Cast<object>().ElementAt(position);
     }
 
     private static byte[] CheckedInterval(bool annotated = false, bool interveningWrite = false)
