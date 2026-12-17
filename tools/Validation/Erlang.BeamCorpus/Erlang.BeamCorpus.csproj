@@ -5,4 +5,8 @@
   <ItemGroup>
     <ProjectReference Include="../../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Inputs/public_key/*.set.asn" LogicalName="OtpReleaseInputs.public_key.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Inputs/prebuild/*.skip" LogicalName="OtpReleaseInputs.prebuild.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

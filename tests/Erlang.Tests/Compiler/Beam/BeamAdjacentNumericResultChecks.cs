@@ -211,18 +211,11 @@ internal static class BeamAdjacentNumericResultChecks
         if (disabled)
         {
             var module = new Parser(source).ParseModule();
-            var locations = Enumerable.Range(4, module.DeclaredFunctions.Count)
-                .Select(line => new BeamSourceLocation(null, line)).ToArray();
-            beam = new BeamModuleCompiler(module.Name, sourceModule: module).Emit(
-                module.DeclaredFunctions,
-                locations,
-                module.DeclaredExports.ToHashSet(),
-                new BeamModuleMetadata(module.Attributes, null)
-            );
+            beam = BeamCompilerOracle.CompileAndCompare(source, module.Name + ".erl");
         }
         else
         {
-            beam = CodeGeneration.CompileBeamModule(source, Module + ".erl");
+            beam = BeamCompilerOracle.CompileAndCompare(source, Module + ".erl");
         }
 
         _ = BeamModule.Prepare(beam);

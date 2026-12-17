@@ -61,6 +61,36 @@ internal static class BeamWxReleaseIncludeChecks
                 "gen/wx/include/wx.hrl"
             );
             Verify(generated, "gen/" + SourceName, "gen/wx/include/wx.hrl");
+
+            string example = Path.Combine(wx, "doc/examples/demo", SourceName);
+            // Installation inserts doc/. The compiler must resolve ".."
+            // in the original build tree, even with a decoy in that directory.
+            Write(Path.Combine(wx, "doc/include/wx.hrl"), "-error(installed_directory_won).");
+            VerifyExample(
+                temporary.FullName,
+                library,
+                example,
+                libraryInclude: false,
+                "../../include/wx.hrl"
+            );
+            VerifyExample(
+                temporary.FullName,
+                library,
+                example,
+                libraryInclude: true,
+                InTreeHeader
+            );
+            Write(
+                Path.Combine(Path.GetDirectoryName(example)!, "wx/include/wx.hrl"),
+                "-define(PUBLIC, local).\n-type exported_type() :: atom()."
+            );
+            VerifyExample(
+                temporary.FullName,
+                library,
+                example,
+                libraryInclude: true,
+                "wx/include/wx.hrl"
+            );
         }
         finally
         {
@@ -68,6 +98,42 @@ internal static class BeamWxReleaseIncludeChecks
         }
 
         return Task.CompletedTask;
+    }
+
+    private static void VerifyExample(
+        string release,
+        string library,
+        string source,
+        bool libraryInclude,
+        string expectedHeader
+    )
+    {
+        string directive = libraryInclude
+            ? """-include_lib("wx/include/wx.hrl")."""
+            : """-include("../../include/wx.hrl").""";
+        Write(
+            source,
+            $$"""
+            -module(beam_wx_include_profile).
+            -moduledoc false.
+            -export_type([exported_type/0]).
+            {{directive}}
+            -export([value/0]).
+            value() -> ?PUBLIC.
+            """
+        );
+
+        var paths = ReadPaths(
+            release,
+            library,
+            source,
+            expectedHeader
+        );
+        Term[] expected = [Term.String(SourceName), Term.String(expectedHeader), Term.String(SourceName)];
+        if (!paths.SequenceEqual(expected))
+        {
+            throw new InvalidOperationException(Mismatch);
+        }
     }
 
     private static IEnumerable<Term> ReadPaths(
@@ -79,7 +145,7 @@ internal static class BeamWxReleaseIncludeChecks
     {
         var profile = OtpWindowsReleaseProfiles.FindForSource(Application, Path.GetRelativePath(release, source))
             ?? throw new InvalidOperationException(Mismatch);
-        var map = OtpWindowsInTreeLibraryIncludePaths.Find(
+        var map = OtpWindowsReleaseIncludePaths.Find(
             library,
             Application,
             source,

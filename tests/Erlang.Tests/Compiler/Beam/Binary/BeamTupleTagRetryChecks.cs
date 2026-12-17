@@ -1,6 +1,5 @@
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -18,14 +17,36 @@ internal static class BeamTupleTagRetryChecks
 
     internal static async Task Run()
     {
-        byte[] original = Fixture();
-        byte[] expected = Fixture(shared: true);
-        if (Rewrite(original) is not { } shared || !shared.SequenceEqual(expected)
-            || Rewrite(Fixture(clobberCarrier: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
+        const string source = """
+            -module(beam_tuple_tag_retry).
+            -export([probe/0, retry/2, replaced/2]).
 
+            retry({accepted,_},[]) -> accepted;
+            retry({accepted,V},_) -> V;
+            retry(_,_) -> rejected.
+            replaced({accepted,_},[]) -> accepted;
+            replaced(T,N) -> {T,retry(id(N),other)}.
+            id(X) -> X.
+
+            probe() ->
+                T = {accepted,42}, accepted = retry(T,[]), 42 = retry(T,nonempty),
+                rejected = retry({rejected,42},nonempty), rejected = retry(invalid,[]),
+                {T,99} = replaced(T,{accepted,99}), {T,rejected} = replaced(T,bad),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_tuple_tag_retry",
+            source,
+            "3d2703ceca7e6de683a1e22acf5be3db072edfb093d7baa368d93cbfae5a0068"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
+        byte[] original = Fixture();
+        byte[] shared = Fixture(shared: true);
         var before = BeamModule.Prepare(Image(original[..^1], labels: LabelCount, arity: Arity));
         var after = BeamModule.Prepare(Image(shared[..^1], labels: LabelCount, arity: Arity));
         await using var runtime = new ProcessRuntime();
@@ -86,37 +107,5 @@ internal static class BeamTupleTagRetryChecks
             Label, U(RetryLabel), .. tested, GetTupleElement, X(0), U(1), X(1), Move, X(1), X(0), Return,
             Label, U(RejectedLabel), Move, A(2), X(0), Return, EndCode
         ];
-    }
-
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code)
-    {
-        var labels = new List<(int Start, int End, int Label)>();
-        Action<int, int, int> label = (start, end, key) => labels.Add((start, end, key));
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            LabelCount,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            8,
-            0,
-            label,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RemoveRepeatedFailureProjections",
-            code,
-            body,
-            labels,
-            true
-        );
     }
 }

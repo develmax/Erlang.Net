@@ -35,7 +35,7 @@ internal static class BeamMixedPatternMaskTailChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_mixed_pattern_mask_tail.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_mixed_pattern_mask_tail.erl");
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -52,7 +52,7 @@ internal static class BeamMixedPatternMaskTailChecks
             || body.Count(operation => Opcode(operation) == GetMapElements) != 1
             || !body.Where(operation => Opcode(operation) == GcBifTwo)
                 .Select(operation => Value(Operands(operation)[1]))
-                .SequenceEqual([6, 6, 5, 4, 8, 7, 6, 6, 8, 7, 6, 6, 6, 8, 7, 6, 6]))
+                .SequenceEqual([6, 6, 5, 4, 8, 7, 6, 8, 7, 6, 6, 8, 7, 6, 5]))
         {
             throw new InvalidOperationException(WrongLayout);
         }

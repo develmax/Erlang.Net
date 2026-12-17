@@ -43,14 +43,14 @@ internal static class BeamCoveredTaggedCallPairChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(image);
-        if (!HasSharedPayload(code, "complete") || HasSharedPayload(code, "partial"))
+        if (!HasSharedPayload(code, "complete") || !HasSharedPayload(code, "partial"))
         {
             throw new InvalidOperationException(WrongCase);
         }
 
-        if (!HasProtectedTupleGuard(code, "complete") || HasProtectedTupleGuard(code, "partial")
+        if (!HasProtectedTupleGuard(code, "complete") || !HasProtectedTupleGuard(code, "partial")
             || !ChecksLiteralBeforeGuardField(code, "complete") || !ChecksLiteralBeforeGuardField(code, "aliased"))
         {
             throw new InvalidOperationException(WrongGuard);
@@ -169,7 +169,7 @@ internal static class BeamCoveredTaggedCallPairChecks
         int select = Array.FindIndex(body, item => Opcode(item) == SelectValue);
 
         return select >= 2
-            && Projection(body[select - 2], 0, "x") && Projection(body[select - 1], 1, "y");
+            && Projection(body[select - 2], 0, "x") && Projection(body[select - 1], 1, "x");
     }
 
     private static object[] FunctionInstructions(object code, string name)

@@ -38,14 +38,14 @@ internal static class BeamRecordListSiblingHelperChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (Name: (string)Property(function, "Name"), Arity: (int)Property(function, "Arity")))
             .ToArray();
         if (!Helpers("permuted").SequenceEqual([("-permuted/2-lc$^0/1-1-", 1), ("-permuted/2-lc$^1/1-0-", 1)])
             || !Helpers("bound_then_record").SequenceEqual([("-bound_then_record/2-lc$^1/1-1-", 1), ("-bound_then_record/2-lc$^0/1-0-", 1)])
-            || Helpers("wildcard").Any())
+            || !Helpers("wildcard").Any())
         {
             throw new InvalidOperationException(WrongOrder);
         }

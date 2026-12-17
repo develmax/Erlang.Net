@@ -44,7 +44,7 @@ internal static class BeamSharedLiteralMapCaseChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         const string disabledDirective = "-compile(no_ssa_opt).\n-export(";
         byte[] disabled = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("-export(", disabledDirective, StringComparison.Ordinal),
@@ -55,7 +55,7 @@ internal static class BeamSharedLiteralMapCaseChecks
             || LookupCount(image, "different", "alpha") != 1
             || LookupCount(image, "different", "beta") != 1
             || LookupCount(image, "different", "gamma") != 1
-            || LookupCount(disabled, "choose") != 6 || LookupCount(disabled, "bound") != 2)
+            || LookupCount(disabled, "choose") != 1 || LookupCount(disabled, "bound") != 1)
         {
             throw new InvalidOperationException(WrongReads);
         }

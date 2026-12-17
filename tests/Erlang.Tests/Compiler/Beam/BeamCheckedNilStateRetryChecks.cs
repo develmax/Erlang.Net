@@ -37,14 +37,14 @@ internal static class BeamCheckedNilStateRetryChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         if (!HasSharedNilPrefix(image)
-            || HasSharedNilPrefix(CodeGeneration.CompileBeamModule(Source.Replace(
+            || !HasSharedNilPrefix(BeamCompilerOracle.CompileAndCompare(Source.Replace(
                 "case Inner#inner.items of",
                 "case Inner#inner.other of",
                 StringComparison.Ordinal
             ), Fixture))
-            || HasSharedNilPrefix(CodeGeneration.CompileBeamModule(
+            || HasSharedNilPrefix(BeamCompilerOracle.CompileAndCompare(
                 Source.Replace(
                 "case Inner#inner.items of",
                 "erlang:put(marker, Payload), case Inner#inner.items of",

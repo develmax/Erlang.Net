@@ -22,21 +22,21 @@ internal static class BeamCallResultConstructionChecks
             expose(Value) -> Value.
             pack(N, A, S) -> {N, A, S}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "call_construction.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "call_construction.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> independent =
         [
             BeamEmissionFormat.ExternalCall, 0x10, 0x00, BeamEmissionFormat.TestHeap, 0x50, 0x10,
             BeamEmissionFormat.BifZero, 0x10, 0x13,
             BeamEmissionFormat.PutTuple, 0x13, 0x17, 0x20, 0x13, 0x02,
-            BeamEmissionFormat.PutList, 0x13, 0x02, 0x13, BeamEmissionFormat.Move, 0x03, 0x14
+            BeamEmissionFormat.PutList, 0x13, 0x02, 0x13, BeamEmissionFormat.Move, 0x03, 0x04
         ];
         ReadOnlySpan<byte> dependent =
         [
-            BeamEmissionFormat.ExternalCall, 0x10, 0x00, BeamEmissionFormat.Move, 0x03, 0x14,
-            BeamEmissionFormat.TestHeap, 0x50, 0x00, BeamEmissionFormat.BifZero, 0x10, 0x03,
-            BeamEmissionFormat.PutTuple, 0x03, 0x17, 0x20, 0x03, 0x14,
-            BeamEmissionFormat.PutList, 0x03, 0x02, 0x13
+            BeamEmissionFormat.ExternalCall, 0x10, 0x00,
+            BeamEmissionFormat.TestHeap, 0x50, 0x10, BeamEmissionFormat.BifZero, 0x10, 0x13,
+            BeamEmissionFormat.PutTuple, 0x13, 0x17, 0x20, 0x13, 0x03,
+            BeamEmissionFormat.PutList, 0x13, 0x02, 0x13, BeamEmissionFormat.Move, 0x03, 0x04
         ];
         if (code.AsSpan().IndexOf(independent) < 0 || code.AsSpan().IndexOf(dependent) < 0)
         {
@@ -64,7 +64,7 @@ internal static class BeamCallResultConstructionChecks
                 Result = term_to_binary(X),
                 {Result, erase()}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "call_arguments.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "call_arguments.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> nodeArgument =
         [

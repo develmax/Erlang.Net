@@ -37,9 +37,9 @@ internal static class BeamNamedCallCaptureChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        CheckLiftedOrder(image, "-run/4-fun-0-", sorted: true);
-        CheckLiftedOrder(image, "-unknown/4-fun-0-", sorted: false);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        CheckLiftedOrder(image, "-run/4-fun-0-");
+        CheckLiftedOrder(image, "-unknown/4-fun-0-");
 
         BeamModule module = BeamModule.Prepare(image, new BeamDependencySelection(["lists"]));
         var selection = new RuntimeLibrarySelection(
@@ -88,7 +88,7 @@ internal static class BeamNamedCallCaptureChecks
         });
     }
 
-    private static void CheckLiftedOrder(byte[] image, string name, bool sorted)
+    private static void CheckLiftedOrder(byte[] image, string name)
     {
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
@@ -106,7 +106,7 @@ internal static class BeamNamedCallCaptureChecks
 
         object[] body = instructions.Skip(info + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo)
             .Where(instruction => Opcode(instruction) is Move or Swap).ToArray();
-        if (sorted ? body is not [var swap] || !ReordersNamedResults(swap) : body.Length != 0)
+        if (body is not [var swap] || !ReordersNamedResults(swap))
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

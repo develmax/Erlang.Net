@@ -69,7 +69,7 @@ internal static class BeamConstructorComprehensionOrderChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_constructor_comprehension_order.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_constructor_comprehension_order.erl"));
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .Select(function => ((string)Property(function, "Name"), (int)Property(function, "Arity"))).ToArray();
 
@@ -86,7 +86,7 @@ internal static class BeamConstructorComprehensionOrderChecks
             ]
         );
         Check("shadow", [("-shadow/2-lc$^1/1-0-", 1), ("-shadow/2-lc$^0/1-1-", 2)]);
-        Check("mixed_map", []);
+        Check("mixed_map", [("-mixed_map/2-lc$^2/1-0-", 1), ("-mixed_map/2-lc$^0/1-2-", 1), ("-mixed_map/2-lc$^1/1-1-", 1)]);
 
         void Check(string owner, (string, int)[] expected)
         {

@@ -36,7 +36,7 @@ internal static class BeamConstructorColumnComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (Name: (string)Property(function, "Name"), Arity: (int)Property(function, "Arity")))
@@ -55,7 +55,7 @@ internal static class BeamConstructorColumnComprehensionChecks
                 ("-tuple_shapes/3-lc$^2/1-2-", 3),
                 ("-tuple_shapes/3-lc$^1/1-3-", 4)
             ])
-            || Helpers("promoted_literal", 2).Any())
+            || !Helpers("promoted_literal", 2).Any())
         {
             throw new InvalidOperationException(WrongOrder);
         }

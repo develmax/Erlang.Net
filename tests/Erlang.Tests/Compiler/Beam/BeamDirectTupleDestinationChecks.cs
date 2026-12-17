@@ -26,11 +26,41 @@ internal static class BeamDirectTupleDestinationChecks
         deliver(Name,Request) -> {Name,Request}.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task Run()
     {
-        CheckConsBeforeIndependentTuple();
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_direct_tuple_destination).
+            -export([probe/0, direct/3, shared/3, fresh/2]).
+
+            direct(K,X,Y) -> call(K,{tag,X,Y}).
+            shared(K,X,Y) -> Pair = {tag,X,Y}, {call(K,Pair),Pair}.
+            fresh(V,T) -> Head = [V|T], call(Head,{tag,V,Head}).
+            call(K,Pair) -> {K,Pair}.
+
+            probe() ->
+                {key,{tag,x,y}} = direct(key,x,y),
+                {{key,{tag,x,y}},{tag,x,y}} = shared(key,x,y),
+                {[a,b],{tag,a,[a,b]}} = fresh(a,[b]),
+                {[a|x],{tag,a,[a|x]}} = fresh(a,x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_direct_tuple_destination",
+            source,
+            "c994c9938e7bf8a23047bb1ad91b6615481e128dcca94ea0415e2ca18e6e9e20"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CompileFixture();
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -46,9 +76,9 @@ internal static class BeamDirectTupleDestinationChecks
 
         object[] negative = Body("negative");
         construction = Array.FindIndex(negative, instruction => Opcode(instruction) == PutTuple);
-        if (construction < 0 || Value(Operands(negative[construction])[0]) != 0
+        if (construction < 0 || Value(Operands(negative[construction])[0]) != 1
             || Opcode(negative[construction + 1]) != Move
-            || !Operands(negative[construction + 1]).Select(Value).SequenceEqual([0, 1]))
+            || !Operands(negative[construction + 1]).Select(Value).SequenceEqual([1, 0]))
         {
             throw new InvalidOperationException(IncorrectLiveCopy);
         }
@@ -104,79 +134,6 @@ internal static class BeamDirectTupleDestinationChecks
 
             return instructions.Skip(info + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
         }
-    }
-
-    private static void CheckConsBeforeIndependentTuple()
-    {
-        byte[] positive = ConsFixture();
-        if (Rewrite(positive) is not { } result || !result.AsSpan().SequenceEqual(ConsFixture(rewritten: true))
-            || Rewrite(ConsFixture(readsOldCons: true)) is not null
-            || Rewrite(ConsFixture(replacesOtherRegister: true)) is not null)
-        {
-            throw new InvalidOperationException(IncorrectDestination);
-        }
-
-        static byte[]? Rewrite(byte[] bytes)
-        {
-            ReadOnlyMemory<byte> code = bytes;
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                MinimumHighestOpcode,
-                3,
-                1,
-                code
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                3,
-                0,
-                null,
-                null
-            );
-            System.Type edit = typeof(BeamModuleCompiler).GetNestedType("CodeEdit", System.Reflection.BindingFlags.NonPublic)!;
-            object edits = Activator.CreateInstance(typeof(List<>).MakeGenericType(edit))!;
-            _ = Call(
-                typeof(BeamModuleCompiler),
-                "CollectDirectConstructionDestinationEdits",
-                code,
-                body,
-                edits
-            );
-
-            return (byte[]?)Call(
-                typeof(BeamModuleCompiler),
-                "ApplyDuplicatedFrameReadEdits",
-                code,
-                edits
-            );
-        }
-    }
-
-    private static byte[] ConsFixture(
-        bool rewritten = false,
-        bool readsOldCons = false,
-        bool replacesOtherRegister = false
-    )
-    {
-        byte[] save = rewritten ? [] : [Move, X(0), X(3)];
-        byte[] tupleInput = readsOldCons ? [ExtendedTypedRegisterOperand, X(0), U(0)] : [A(2)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ),
-            TestHeap, U(5), U(3), PutList, X(1), X(2), rewritten ? X(3) : X(0),
-            .. save,
-            PutTuple, replacesOtherRegister ? X(4) : X(0), ExtendedListOperand, U(2), X(3), .. tupleInput,
-            Return, EndCode
-        ];
     }
 
     private static object[] Operands(object instruction) => Items(instruction, "Operands").ToArray();

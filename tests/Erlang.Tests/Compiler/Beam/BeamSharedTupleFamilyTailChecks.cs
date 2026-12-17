@@ -38,7 +38,7 @@ internal static class BeamSharedTupleFamilyTailChecks
             StringComparison.Ordinal
         ));
         if (!body.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
-            || guard.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
+            || !guard.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
             || body.Count(instruction => Opcode(instruction) == TailLocalCall) != 1
             || body.Count(instruction => Opcode(instruction) is Allocate or AllocateHeap) != 2)
         {
@@ -60,7 +60,7 @@ internal static class BeamSharedTupleFamilyTailChecks
 
     private static object[] Body(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         int entry = Array.FindIndex(

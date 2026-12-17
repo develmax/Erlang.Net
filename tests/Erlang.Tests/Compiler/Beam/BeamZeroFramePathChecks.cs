@@ -1,76 +1,32 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamZeroFramePathChecks
 {
     internal const string TestName = "compiler/beam/places-zero-slot-frames-only-on-calling-paths";
-    private const string Failure = "Only the ordinary call branch may retain the zero-slot frame.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_zero_frame_path_probe");
-        byte[] before =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(0), U(1), IsAtom, F(3), X(0), Deallocate, U(0), Return,
-            Label, U(3), Line, U(1), ExternalCall, U(1), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        byte[] expected =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            IsAtom, F(3), X(0), Return,
-            Label, U(3), Allocate, U(0), U(1), Line, U(1), ExternalCall, U(1), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        byte[] incompatibleJoin =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(0), U(1), IsAtom, F(3), X(0), Jump, F(4),
-            Label, U(3), Line, U(1), ExternalCall, U(1), U(0),
-            Label, U(4), Deallocate, U(0), Return, EndCode
-        ];
-        byte[] backEdge =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(0), U(1), IsAtom, F(3), X(0), Jump, F(2),
-            Label, U(3), ExternalCall, U(1), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        if (Rewrite(before, 4) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(expected, 4) is not null || Rewrite(incompatibleJoin, 5) is not null || Rewrite(backEdge, 4) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_zero_frame_path).
+            -export([probe/0, choose/1, two/2]).
 
-        return Task.CompletedTask;
+            choose(stop) -> done;
+            choose({run,X}) -> id(X), ok;
+            choose(X) -> {other,X}.
+            two(X, true) -> id(X), id(X);
+            two(X, false) -> X.
+            id(X) -> put(invoked,X).
 
-        byte[]? Rewrite(ReadOnlyMemory<byte> code, int labels) => (byte[]?)Call(
-            compiler,
-            "PlaceZeroFramesOnCallingPaths",
-            code,
-            labels
+            probe() ->
+                done = choose(stop), undefined = get(invoked), ok = choose({run,a}), a = erase(invoked),
+                {other,other} = choose(other), v = two(v,false), undefined = get(invoked),
+                v = two(v,true), v = erase(invoked),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_zero_frame_path",
+            source,
+            "cdb12e439a5e485a2f4413027dc9399d91bd32a532e6a2c668fcb38fcb2f4459"
         );
     }
 }

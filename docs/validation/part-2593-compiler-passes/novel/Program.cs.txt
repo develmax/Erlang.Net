@@ -1,0 +1,32 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Erlang.Compiler;
+
+if (Directory.Exists("reference"))
+{
+    throw new InvalidOperationException("Generate the oracle after the C# outputs.");
+}
+
+string[] directories = ["first", "second"];
+foreach (string source in Directory.GetFiles("sources", "*.erl").Order(StringComparer.Ordinal))
+{
+    string fileName = Path.GetFileName(source);
+    string name = Path.GetFileNameWithoutExtension(source);
+    string input = File.ReadAllText(source, Encoding.UTF8);
+    byte[] fromFile = CodeGeneration.CompileBeamFile(
+        source,
+        null,
+        directories,
+        null
+    );
+    File.WriteAllBytes(Path.Combine("by-file", name + ".beam"), fromFile);
+    Console.WriteLine($"file\t{name}\t{fromFile.Length}");
+    if (!input.Contains("-include(", StringComparison.Ordinal))
+    {
+        byte[] fromText = CodeGeneration.CompileBeamModule(input, fileName);
+        File.WriteAllBytes(Path.Combine("by-text", name + ".beam"), fromText);
+        Console.WriteLine($"text\t{name}\t{fromText.Length}");
+    }
+}

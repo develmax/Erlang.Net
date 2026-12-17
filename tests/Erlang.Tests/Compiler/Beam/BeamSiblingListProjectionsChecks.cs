@@ -1,83 +1,33 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamSiblingListProjectionsChecks
 {
     internal const string TestName = "compiler/beam/schedules-checked-tuple-list-projections";
-    private const string WrongLayout = "Only independent field and list projections on the same successful test edge can exchange placement.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        foreach (bool headNeeded in new[] { false, true })
-        {
-            if (Rewrite(Layout(headNeeded, scheduled: false)) is not { } result
-                || !result.SequenceEqual(Layout(headNeeded, scheduled: true))
-                || Rewrite(Layout(headNeeded, scheduled: false, aliased: true)) is not null
-                || Rewrite(Layout(headNeeded, scheduled: false, differentFailure: true)) is not null
-                || Rewrite(result) is not null)
-            {
-                throw new InvalidOperationException(WrongLayout);
-            }
-        }
+        const string source = """
+            -module(beam_sibling_list_projections).
+            -export([probe/0, siblings/2, alias/1, separate/2]).
 
-        return Task.CompletedTask;
-    }
+            siblings({tag,A,B},[H|T]) -> {B,H,A,T};
+            siblings(T,L) -> {bad,T,L}.
+            alias({tag,A,[H|T]}) -> {H,A,T};
+            alias(X) -> {other,X}.
+            separate({tag,A,B},L) -> case L of [H|_] -> {H,B}; [] -> {nil,A} end;
+            separate(_,L) -> {miss,L}.
 
-    private static byte[] Layout(
-        bool headNeeded,
-        bool scheduled,
-        bool aliased = false,
-        bool differentFailure = false
-    )
-    {
-        byte[] split = headNeeded ? [GetList, X(1), X(3), X(1)] : [GetTail, X(1), X(1)];
-        byte field = aliased ? X(1) : X(2);
-        byte[] projection = [GetTupleElement, X(0), U(1), field];
-        byte[] middle = scheduled ? [.. projection, .. split] : [.. split, .. projection];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            GetTupleElement, X(0), U(0), X(1), IsNonemptyList, F(1), X(1),
-            .. middle, IsNonemptyList, differentFailure ? F(2) : F(1), field, Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteSiblingListProjections",
-            image,
-            body
+            probe() ->
+                {b,h,a,t} = siblings({tag,a,b},[h|t]), {bad,x,[]} = siblings(x,[]),
+                {h,a,t} = alias({tag,a,[h|t]}), {other,{tag,a,[]}} = alias({tag,a,[]}),
+                {h,b} = separate({tag,a,b},[h]), {nil,a} = separate({tag,a,b},[]),
+                {miss,x} = separate(no,x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_sibling_list_projections",
+            source,
+            "04a61d8e248807769749f4b8702a25b3c64f657dd295df80e764b8017a0242e0"
         );
     }
 }

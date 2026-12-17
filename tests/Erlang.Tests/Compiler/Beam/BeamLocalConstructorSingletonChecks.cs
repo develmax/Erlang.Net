@@ -38,14 +38,9 @@ internal static class BeamLocalConstructorSingletonChecks
 
     private static byte[] CompileWithoutSsa(string source)
     {
-        var module = new Parser(source.Insert(source.IndexOf('\n') + 1, "-compile(no_ssa_opt).\n")).ParseModule();
-        var lines = Enumerable.Range(3, module.DeclaredFunctions.Count).Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] beam = new BeamModuleCompiler(module.Name, sourceModule: module).Emit(
-            module.DeclaredFunctions,
-            lines,
-            module.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(module.Attributes, null)
-        );
+        var optionsInput = source.Insert(source.IndexOf('\n') + 1, "-compile(no_ssa_opt).\n");
+        var module = new Parser(optionsInput).ParseModule();
+        byte[] beam = CodeGeneration.CompileBeamModule(optionsInput, module.Name + ".erl");
 
         return BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
     }

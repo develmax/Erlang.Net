@@ -41,7 +41,7 @@ internal static class BeamPositionedRecursiveBitSegmentsChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_positioned_recursive_bit_segments.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_positioned_recursive_bit_segments.erl");
         CheckLayout(image);
         var module = BeamModule.Prepare(image, new BeamDependencySelection([]));
         var selection = new RuntimeLibrarySelection([RuntimeModuleSelection.Managed(ErlangModuleNames.Module)]);
@@ -88,7 +88,7 @@ internal static class BeamPositionedRecursiveBitSegmentsChecks
             || loop.Count(operation => operation == GetBinaryTail) != 1
             || loop.Count(operation => operation == LocalCall) != 1
             || loop.Count(operation => operation == Allocate) != 1
-            || escaped.Contains(StartBinaryMatchKnown))
+            || !escaped.Contains(StartBinaryMatchKnown))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

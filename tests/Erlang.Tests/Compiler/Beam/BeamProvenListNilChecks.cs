@@ -10,8 +10,10 @@ namespace Erlang.Tests;
 internal static class BeamProvenListNilChecks
 {
     internal const string TestName = "compiler/beam/types-nil-tests-on-proven-list-operands";
+    private const int ListType = 0x0084;
+    private const int AtomOrNilType = 0x0081;
     private const string Fixture = "beam_proven_list_nil_probe.erl";
-    private const string WrongType = "The nil test should have a typed operand only where a proper list is proven.";
+    private const string WrongType = "A list test did not preserve the type proven at its control-flow entry.";
     private const string WrongResult = "The nil test changed the accepted value or the rejected source.";
     private const string Source = """
         -module(beam_proven_list_nil_probe).
@@ -45,11 +47,12 @@ internal static class BeamProvenListNilChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        if (!TypedNil("closed") || !TypedNil("after_call") || TypedNil("open_entry") || TypedNil("after_unknown"))
+        if (OperandType("closed", IsNil) != ListType || OperandType("after_call", IsNonemptyList) is not null
+            || OperandType("open_entry", IsNil) is not null || OperandType("after_unknown", IsNil) != AtomOrNilType)
         {
             throw new InvalidOperationException(WrongType);
         }
@@ -87,7 +90,7 @@ internal static class BeamProvenListNilChecks
             throw new InvalidOperationException(WrongResult);
         });
 
-        bool TypedNil(string function)
+        int? OperandType(string function, byte test)
         {
             int entry = Array.FindIndex(
                 instructions,
@@ -101,10 +104,12 @@ internal static class BeamProvenListNilChecks
 
             object instruction = instructions.Skip(entry + 1)
                 .TakeWhile(operation => Opcode(operation) != FunctionInfo)
-                .First(operation => Opcode(operation) == IsNil);
+                .Single(operation => Opcode(operation) == test);
             object tested = Items(instruction, "Operands").ElementAt(1);
 
-            return tested.GetType().GetProperty("TypeIndex")!.GetValue(tested) is int;
+            return Property(tested, "TypeIndex") is int index
+                ? BeamAdjacentNumericResultChecks.ReadOperandTypeBits(image, index)
+                : null;
         }
     }
 

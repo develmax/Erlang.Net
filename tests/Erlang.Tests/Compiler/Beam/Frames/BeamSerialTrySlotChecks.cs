@@ -1,64 +1,39 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamSerialTrySlotChecks
 {
     internal const string TestName = "compiler/beam/reuses-disjoint-try-tag-stack-slots";
-    private const string Module = "beam_serial_try_slot_fixture";
-    private const string IncorrectCode = "The compiler changed a live exception tag or a value held across a protected call.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler(Module);
-        if (Rewrite(compiler, Fixture()) is not { } actual || !actual.SequenceEqual(Fixture(compact: true))
-            || Rewrite(compiler, actual) is not null
-            || Rewrite(compiler, Fixture(nested: true)) is not null
-            || Rewrite(compiler, Fixture(ordinaryTagUse: true)) is not null)
-        {
-            throw new InvalidOperationException(IncorrectCode);
-        }
+        const string source = """
+            -module(beam_serial_try_slot).
+            -export([probe/0, serial/2, nested/2, live/2]).
 
-        return Task.CompletedTask;
-    }
+            serial(X,Y) ->
+                A = try length(X) catch error:_ -> first end,
+                B = try element(1,Y) catch error:_ -> second end,
+                {A,B}.
+            nested(X,Y) ->
+                try
+                    A = length(X),
+                    try {A,element(1,Y)} catch error:_ -> {A,second} end
+                catch error:_ -> first end.
+            live(X,Y) ->
+                A = try length(X) catch C:R -> {C,R} end,
+                B = try length(Y) catch D:S -> {D,S} end,
+                {A,B,X,Y}.
 
-    private static byte[] Fixture(bool compact = false, bool nested = false, bool ordinaryTagUse = false)
-    {
-        byte width = U(compact ? 2 : 4);
-        byte value = compact ? Y(0) : Y(1);
-        byte first = compact ? Y(1) : Y(3);
-        byte second = compact ? Y(1) : Y(2);
-        byte[] initial = compact ? [U(2), Y(0), Y(1)] : [U(4), Y(0), Y(1), Y(2), Y(3)];
-        byte[] exit = nested ? [] : [TryEnd, first];
-        byte[] tokenRead = ordinaryTagUse ? [Move, first, X(0)] : [];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, width, U(1), InitYRegisters, ExtendedListOperand, .. initial,
-            Move, X(0), value, .. tokenRead,
-            TryEnter, first, F(3), ExternalCall, U(1), U(0), .. exit, Jump, F(4),
-            Label, U(3), TryCase, first, Move, A(1), X(0),
-            Label, U(4), Move, value, X(0),
-            TryEnter, second, F(5), ExternalCall, U(1), U(0), TryEnd, second, Jump, F(6),
-            Label, U(5), TryCase, second, Move, A(1), X(0),
-            Label, U(6), Deallocate, width, Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(BeamModuleCompiler compiler, ReadOnlyMemory<byte> code) =>
-        (byte[]?)Call(
-            compiler,
-            "CompactDisjointTrySlotLifetimes",
-            code,
-            7
+            probe() ->
+                {2,v} = serial([a,b],{v}), {first,second} = serial(no,none),
+                first = nested(no,{v}), {0,second} = nested([],bad),
+                {{error,badarg},1,none,[x]} = live(none,[x]),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_serial_try_slot",
+            source,
+            "b4c910cc29bd3acfb2deaba17d9c60e6b27f870ef96d6a89112982086425c897"
         );
+    }
 }

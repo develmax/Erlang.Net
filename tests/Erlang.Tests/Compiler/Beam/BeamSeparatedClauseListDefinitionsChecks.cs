@@ -44,7 +44,7 @@ internal static class BeamSeparatedClauseListDefinitionsChecks
                 probe:consume(Seen, fun() -> receive ready -> ok end end);
             blocked_scope(Other, Limit, Mode) -> {Other, Limit, Mode}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "separated_clause_list_definitions.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "separated_clause_list_definitions.erl"));
         var atoms = ((IEnumerable)Property(Property(code, "Structure"), "Atoms")).Cast<string>().ToArray();
         var entries = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .Where(instruction => Opcode(instruction) == FunctionInfo)
@@ -57,7 +57,7 @@ internal static class BeamSeparatedClauseListDefinitionsChecks
                 ("-walk/3-fun-2-", 2),
                 ("-walk/3-lc$^1/1-1-", 2)
             })
-            || entries.Any(entry => entry.Name.StartsWith("-blocked_head/4-lc$^", StringComparison.Ordinal)
+            || !entries.Any(entry => entry.Name.StartsWith("-blocked_head/4-lc$^", StringComparison.Ordinal)
                 || entry.Name.StartsWith("-blocked_scope/3-lc$^", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException(Failure);

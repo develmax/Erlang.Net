@@ -34,7 +34,7 @@ internal static class BeamCallArithmeticCorridorChecks
             opaque(X) ->
                 put(arithmetic_probe, X).
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_call_arithmetic_corridors.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_call_arithmetic_corridors.erl");
         ReadOnlySpan<byte> code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> single =
         [
@@ -49,8 +49,8 @@ internal static class BeamCallArithmeticCorridorChecks
             GcBifTwo, 0x05, 0x20, 0x30, ExtendedTypedRegisterOperand, 0x13, 0x10, 0x09, 0xff, 0x14,
             Move, 0x03, 0x04
         ];
-        ReadOnlySpan<byte> guard = [GcBifTwo, 0x75, 0x00, 0x10, 0x04, 0x31, 0x03];
-        ReadOnlySpan<byte> protectedOperation = [GcBifTwo, 0x05, 0x00, 0x10, 0x14, 0x31, 0x03];
+        ReadOnlySpan<byte> guard = [GcBifTwo, 0x75, 0x10, 0x10, 0x03, 0x31, 0x13];
+        ReadOnlySpan<byte> protectedOperation = [GcBifTwo, 0x05, 0x10, 0x10, 0x03, 0x31, 0x03];
         if (code.IndexOf(single) < 0 || code.IndexOf(chain) < 0)
         {
             throw new InvalidOperationException("Arithmetic before a call lost the original result, GC roots or typed register.");

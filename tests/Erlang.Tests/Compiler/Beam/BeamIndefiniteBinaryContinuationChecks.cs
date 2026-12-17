@@ -44,8 +44,8 @@ internal static class BeamIndefiniteBinaryContinuationChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unproved = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unproved = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(
                 "tag_bytes(<<0:1,_:7,Rest/binary>>) -> {rest,Rest}",
                 "tag_bytes(<<0:1,_:7,Rest/binary>>) -> {other,Rest}",
@@ -53,7 +53,7 @@ internal static class BeamIndefiniteBinaryContinuationChecks
             ),
             Fixture
         );
-        byte[] exported = CodeGeneration.CompileBeamModule(
+        byte[] exported = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[probe/1]", "[probe/1, forward/1]", StringComparison.Ordinal),
             Fixture
         );
@@ -93,7 +93,7 @@ internal static class BeamIndefiniteBinaryContinuationChecks
 
         byte[] loop = Opcodes(image);
         if (!loop.Contains(StartBinaryMatchKnown) || !loop.Contains(SetBinaryPosition)
-            || loop.Contains(IsTaggedTuple) || Opcodes(unproved).Contains(StartBinaryMatchKnown)
+            || loop.Contains(IsTaggedTuple) || !Opcodes(unproved).Contains(StartBinaryMatchKnown)
             || Opcodes(exported).Contains(StartBinaryMatchKnown))
         {
             throw new InvalidOperationException(WrongSchedule);

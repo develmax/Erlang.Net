@@ -1,0 +1,23 @@
+[Index,Images,Report]=init:get_plain_arguments(),
+{ok,Data}=file:read_file(Index),
+{ok,Output}=file:open(Report,[write,exclusive,raw,binary]),
+lists:foreach(fun(Line)->
+    Path=filename:join(Images,Line),
+    {ok,Image}=file:read_file(Path),
+    Name=list_to_atom(filename:basename(Path,".beam")),
+    LoadedRef=erlang:prepare_loading(Name,Image),
+    true=is_reference(LoadedRef),
+    Loaded=prepared,
+    {beam_file,Name,Exports,_,_,Functions}=beam_disasm:file(Image),
+    Counts=lists:foldl(fun({function,_,_,_,Instructions},{N,F})->
+        {N+length(Instructions),F+1}
+    end,{0,0},Functions),
+    {Ops,Size}=Counts,
+    OnLoad=erlang:has_prepared_code_on_load(LoadedRef),
+    {ok,{Name,[{imports,Imports}]}}=beam_lib:chunks(Image,[imports]),
+    Modules=lists:usort([atom_to_list(M) || {M,_,_} <- Imports]),
+    true=lists:all(fun(S)->not lists:any(fun(C)->lists:member(C,[9,10,13,44]) end,S) end,Modules),
+    ok=file:write(Output,io_lib:format("~ts\t~w\t~w\t~w\t~w\t~w\t~ts~n",[Line,Loaded,Size,Ops,length(Exports),OnLoad,string:join(Modules,",")]))
+end,[binary_to_list(S) || S <- binary:split(Data,[<<13>>,<<10>>],[global,trim_all])]),
+ok=file:close(Output),
+halt().

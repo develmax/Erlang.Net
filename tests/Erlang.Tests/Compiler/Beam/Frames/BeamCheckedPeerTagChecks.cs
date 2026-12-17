@@ -40,7 +40,7 @@ internal static class BeamCheckedPeerTagChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckEntry(beam, "dispatch", carriesPayload: false);
         CheckEntry(beam, "drop_event", carriesPayload: true);
 
@@ -175,8 +175,8 @@ internal static class BeamCheckedPeerTagChecks
         var fields = body.Skip(arity + 1).Take(select - arity - 1)
             .Where(instruction => Opcode(instruction) == GetTupleElement)
             .Select(Operands).ToArray();
-        if (!fields.Select(operands => Value(operands[1])).SequenceEqual(carriesPayload ? [0, 1] : [0])
-            || carriesPayload && (Property(fields[1][2], "Kind") is not "x" || Value(fields[1][2]) != 0))
+        if (!fields.Select(operands => Value(operands[1])).SequenceEqual([0, 1])
+            || Property(fields[1][2], "Kind") is not "x" || Value(fields[1][2]) != (carriesPayload ? 0 : 3))
         {
             throw new InvalidOperationException(WrongDispatch);
         }

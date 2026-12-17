@@ -10,7 +10,7 @@ internal static class BeamReleaseZipInliningChecks
     private const string Zip = "zip";
     private const string RunFunction = "run";
     private const string WrongBinding = "The release ZIP call changed the caller bindings, row operands, or mismatch payload.";
-    private const string WrongProfile = "The release ZIP mapper lost its call boundary before inline helper lowering was available.";
+    private const string WrongProfile = "The effective inline options did not preserve the OTP ZIP helper and generator boundaries.";
     private const string Source = """
         -module(beam_release_zip_inline).
         %% options
@@ -48,8 +48,11 @@ internal static class BeamReleaseZipInliningChecks
                 Source.Replace("zip(A, B)", "zip(hd(A), B)", StringComparison.Ordinal),
                 profile
             );
-            if (!HasLocalZip(inline) || !HasLocalZip(separate) || !HasLocalZip(disabled)
-                || !HasLocalZip(sourceInline) || !HasLocalZip(deferredArgument))
+            // cerl_inline substitutes zip/2. The lifted generator is then owned by
+            // the caller. A computed argument does not disable substitution.
+            if (!HasGenerator(inline, RunFunction) || !HasGenerator(sourceInline, RunFunction)
+                || !HasGenerator(deferredArgument, RunFunction)
+                || !HasGenerator(separate, Zip) || !HasGenerator(disabled, Zip))
             {
                 throw new InvalidOperationException(WrongProfile);
             }
@@ -113,5 +116,11 @@ internal static class BeamReleaseZipInliningChecks
         }
     }
 
-    private static bool HasLocalZip(BeamModule module) => module.Functions.Any(function => function.Name == Zip);
+    private static bool HasGenerator(BeamModule module, string owner)
+    {
+        string generator = $"-{owner}/2-zlc$^0/2-0-";
+
+        return module.Functions.Any(function => function.Name == Zip) == (owner == Zip)
+            && module.Functions.Count(function => function.Name == generator) == 1;
+    }
 }

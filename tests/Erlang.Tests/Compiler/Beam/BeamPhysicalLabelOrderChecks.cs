@@ -51,7 +51,41 @@ internal static class BeamPhysicalLabelOrderChecks
         produce(Other) -> Other.
         """;
 
-    internal static void Run()
+    internal static async Task Run()
+    {
+        CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_physical_label_order).
+            -export([probe/0, create/2, consume/2, protect/1, run/2]).
+
+            create(left,X) -> fun(A) -> {left,A,X} end;
+            create(right,X) -> fun() -> X end;
+            create(other,_) -> fun run/2.
+            consume(F,X) -> F(X).
+            protect(F) -> try F() catch error:badarg -> rejected end.
+            run(A,B) -> {B,A}.
+
+            probe() ->
+                {left,1,k} = consume(create(left,k),1),
+                value = protect(create(right,value)),
+                F = create(other,ignore), {y,x} = F(x,y),
+                rejected = protect(fun() -> error(badarg) end),
+                {'EXIT',{{badarity,_},_}} = catch consume(create(right,z),x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_physical_label_order",
+            source,
+            "99a7a0082f0c9359ecf3a7e16657fcf2cc38267f5637079550b5b287cac48680"
+        );
+    }
+
+    private static void CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         int[] labels = Items(code, "Instructions")
@@ -63,36 +97,6 @@ internal static class BeamPhysicalLabelOrderChecks
             throw new InvalidOperationException(NonphysicalLabels);
         }
 
-        CheckDeferredClosureEntry();
-    }
-
-    private static void CheckDeferredClosureEntry()
-    {
-        const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
-        var compiler = new BeamModuleCompiler("beam_deferred_label_probe");
-        System.Type compilerType = compiler.GetType();
-        var deferred = (Dictionary<int, int>)compilerType.GetField("deferredEntries", PrivateInstance)!
-            .GetValue(compiler)!;
-        deferred.Add(-1, 1);
-        compilerType.GetField("emittedLabels", PrivateInstance)!.SetValue(compiler, new[] { 0, 3, 2, 1 });
-        FieldInfo closureField = compilerType.GetField("closures", PrivateInstance)!;
-        var closures = (IList)closureField.GetValue(compiler)!;
-        object closure = RuntimeHelpers.GetUninitializedObject(closureField.FieldType.GetGenericArguments()[0]);
-        closure.GetType().GetProperty("Entry", PrivateInstance)!.SetValue(closure, -1);
-        closures.Add(closure);
-
-        // Compact one-byte unsigned operands carry the label value in the high nibble.
-        ReadOnlyMemory<byte> instructions = new byte[] { Label, 3 << 4, Return, Label, 1 << 4, Return, EndCode };
-        object result = Call(
-            compiler,
-            "OrderFinalPhysicalLabels",
-            instructions,
-            4
-        );
-        if (result is null || (int)Call(compiler, "MapClosureEntryLabel", -1) != 1)
-        {
-            throw new InvalidOperationException(NonphysicalLabels);
-        }
     }
 
     private static byte Opcode(object instruction) =>

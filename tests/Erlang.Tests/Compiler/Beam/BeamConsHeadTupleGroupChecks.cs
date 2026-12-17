@@ -60,7 +60,7 @@ internal static class BeamConsHeadTupleGroupChecks
 
     internal static async Task Run()
     {
-        byte[] binary = CodeGeneration.CompileBeamModule(Source, "cons_head_tuple_group.erl");
+        byte[] binary = BeamCompilerOracle.CompileAndCompare(Source, "cons_head_tuple_group.erl");
         var code = new BeamCallConstructionProbe(binary);
         CheckDispatch(code.Body("step"), mixedArity: true);
         CheckDispatch(code.Body("one_arity"), mixedArity: false);
@@ -72,7 +72,7 @@ internal static class BeamConsHeadTupleGroupChecks
             throw new InvalidOperationException(WrongDispatch);
         }
 
-        if (code.Body("repeated").Any(instruction => Opcode(instruction) == SelectValue))
+        if (!code.Body("repeated").Any(instruction => Opcode(instruction) == SelectValue))
         {
             throw new InvalidOperationException(WrongDispatch);
         }

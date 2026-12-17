@@ -10,11 +10,9 @@
     <EmbeddedResource Include="Resources\BeamOnLoad\**\*" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsInetsIncludePaths.cs" Link="Compiler/Beam/OtpWindowsInetsIncludePaths.cs" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsPrebuild.cs" Link="Compiler/Beam/OtpWindowsPrebuild.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsPublicKeyIncludePaths.cs" Link="Compiler/Beam/OtpWindowsPublicKeyIncludePaths.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsBootstrapLibraryIncludePaths.cs" Link="Compiler/Beam/OtpWindowsBootstrapLibraryIncludePaths.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsCoreIncludePaths.cs" Link="Compiler/Beam/OtpWindowsCoreIncludePaths.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsInTreeLibraryIncludePaths.cs" Link="Compiler/Beam/OtpWindowsInTreeLibraryIncludePaths.cs" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsReleaseIncludePaths.cs" Link="Compiler/Beam/OtpWindowsReleaseIncludePaths.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerSchema.cs" Link="Compiler/Beam/Asn1BerSchema.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerErlangWriter.cs" Link="Compiler/Beam/Asn1BerErlangWriter.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerCodecOrdering.cs" Link="Compiler/Beam/Asn1BerCodecOrdering.cs" />
@@ -361,6 +359,8 @@
       LogicalName="Erlang.Tests.Resources.Beam.inet6_tcp_dist.erl" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/inet6_tcp_dist.beam"
       LogicalName="Erlang.Tests.Resources.Beam.inet6_tcp_dist.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Security/Erlang.Otp.PublicKey.Beam/Otp/asn1/KEMAlgorithmInformation-2023.asn1"
+      LogicalName="Erlang.Tests.Resources.Beam.KEMAlgorithmInformation-2023.asn1" />
     <EmbeddedResource Include="../../src/Otp/Original/Security/Erlang.Otp.PublicKey.Beam/Otp/src/KEMAlgorithmInformation-2023.erl"
       LogicalName="Erlang.Tests.Resources.Beam.KEMAlgorithmInformation-2023.erl" />
     <EmbeddedResource Include="../../src/Otp/Original/Security/Erlang.Otp.PublicKey.Beam/Otp/ebin/KEMAlgorithmInformation-2023.beam"
@@ -805,5 +805,18 @@
   <ItemGroup>
     <EmbeddedResource Include="Fixtures/CommentScanOtp2911/erl_comment_scan_expected.etf"
       LogicalName="Erlang.Tests.CommentScanOtp2911.Expected" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/public_key/*.set.asn" LogicalName="OtpReleaseInputs.public_key.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/prebuild/*.skip" LogicalName="OtpReleaseInputs.prebuild.%(Filename)%(Extension)" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpAsn1Source.cs" Link="Compiler/Beam/OtpAsn1Source.cs" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/BeamCorpusDiagnostics.cs" Link="Compiler/Beam/BeamCorpusDiagnostics.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/Compiler/otp-29.1.1-compiler.tsv" LogicalName="Erlang.Tests.Compiler.PinnedOtp2911" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tools/Compiler/Erlang.CompilerPasses/PassClosure.cs" Link="Compiler/Beam/PassClosure.cs" />
+    <Compile Include="../../tools/Compiler/Erlang.CompilerPasses/PassGenerationDiagnostics.cs" Link="Compiler/Beam/PassGenerationDiagnostics.cs" />
   </ItemGroup>
 </Project>

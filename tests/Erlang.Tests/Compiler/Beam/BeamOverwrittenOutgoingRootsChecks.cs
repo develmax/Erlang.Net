@@ -30,7 +30,44 @@ internal static class BeamOverwrittenOutgoingRootsChecks
         produce(N, Y) -> {N,{next,Y}}.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_overwritten_outgoing_roots).
+            -export([probe/0, step/1, retained/1, check/1]).
+
+            step(N) ->
+                {Value,Next} = produce(N,seed()),
+                put(seed,Next), Value.
+            retained(N) ->
+                {Value,Next} = produce(N,seed()),
+                put(seed,Next), {Value,N}.
+            check(N) ->
+                try produce(N,seed()) of {Value,N} -> Value; _ -> mismatch catch error:badarg -> N end.
+            produce(X,Y) when is_atom(X) -> {{Y,X},X};
+            produce(_,_) -> error(badarg).
+            seed() -> get(seed).
+
+            probe() ->
+                {undefined,a} = step(a), a = get(seed),
+                {{a,b},b} = retained(b), b = get(seed),
+                {b,c} = check(c), 7 = check(7), b = erase(seed),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_overwritten_outgoing_roots",
+            source,
+            "f3e6c288a328f59290f560a4956962a38033e447b0ad5f7268cc2f64da0846c3"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -45,7 +82,6 @@ internal static class BeamOverwrittenOutgoingRootsChecks
             throw new InvalidOperationException(LiveRootCleared);
         }
 
-        AssertDefiniteReturnRoots();
 
         return Task.CompletedTask;
 
@@ -66,77 +102,6 @@ internal static class BeamOverwrittenOutgoingRootsChecks
             }
 
             return false;
-        }
-    }
-
-    private static void AssertDefiniteReturnRoots()
-    {
-        const byte zero = 0x00;
-        const byte one = 0x10;
-        const byte two = 0x20;
-        const byte three = 0x30;
-        const byte failed = 0x35;
-        const byte x0 = 0x03;
-        const byte y0 = 0x04;
-        const byte nil = 0x02;
-        const byte atom = 0x12;
-
-        byte[] original = MakeImage(cleared: false);
-        byte[] expected = MakeImage(cleared: true);
-        if (Rewrite(original) is not { } actual || !actual.AsSpan().SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(OldRootRetained);
-        }
-
-        if (Rewrite(MakeImage(cleared: false, readsAfterCall: true)) is not null
-            || Rewrite(MakeImage(cleared: false, readsOnFailure: true)) is not null || Rewrite(expected) is not null)
-        {
-            throw new InvalidOperationException(LiveRootCleared);
-        }
-
-        static byte[] MakeImage(bool cleared, bool readsAfterCall = false, bool readsOnFailure = false)
-        {
-            byte[] initialization = cleared ? [InitYRegisters, ExtendedListOperand, one, y0] : [];
-            byte[] fallback = readsOnFailure ? [Move, y0, x0] : [];
-
-            return
-            [
-                Label, one, FunctionInfo, atom, atom, one, Label, two,
-                Allocate, one, one, Move, x0, y0, ExternalCall, one, zero,
-                Move, y0, x0, .. initialization, Line, one, ExternalCall, one, zero,
-                ExactEqualTest, failed, x0, atom, Move, readsAfterCall ? y0 : nil, x0,
-                Deallocate, one, Return, Label, three, .. fallback, Deallocate, one, Return, EndCode
-            ];
-        }
-
-        static byte[]? Rewrite(byte[] code)
-        {
-            var image = new ReadOnlyMemory<byte>(code);
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)InitYRegisters,
-                4,
-                1,
-                image
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                2,
-                0,
-                null,
-                null
-            );
-            var compiler = new BeamModuleCompiler("beam_terminal_outgoing_root");
-
-            return (byte[]?)Call(
-                compiler,
-                "ClearOverwrittenOutgoingRoots",
-                image,
-                body
-            );
         }
     }
 

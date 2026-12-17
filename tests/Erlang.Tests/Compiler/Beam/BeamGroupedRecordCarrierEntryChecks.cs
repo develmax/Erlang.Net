@@ -26,7 +26,7 @@ internal static class BeamGroupedRecordCarrierEntryChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         RequireChecksBeforeAllocate(Code(image));
         BeamModule module = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -95,20 +95,10 @@ internal static class BeamGroupedRecordCarrierEntryChecks
         int start = (int)Property(function, "FirstInstructionIndex");
         int end = (int)Property(function, "EndInstructionIndex");
         object[] body = Items(code, "Instructions").Skip(start).Take(end - start).ToArray();
-        object dispatch = body.Single(item => Opcode(item) == SelectTupleArity);
-        object[] operands = Items(dispatch, "Operands").ToArray();
-        int target = 0;
-        for (int index = 3; index + 1 < operands.Length; index += 2)
-        {
-            if (Value(operands[index]) == 5)
-            {
-                target = Value(operands[index + 1]);
-            }
-        }
-
-        int first = Array.FindIndex(body, item =>
-            Opcode(item) == Label && Items(item, "Operands").Select(Value).Single() == target) + 1;
-        if (target == 0 || first == 0 || first + 3 >= body.Length
+        int arity = Array.FindIndex(body, item => Opcode(item) == TestArity);
+        int first = arity + 1;
+        if (arity < 1 || Opcode(body[arity - 1]) != IsTuple || Value(Items(body[arity], "Operands").Last()) != 5
+            || body.Any(item => Opcode(item) == SelectTupleArity) || first + 3 >= body.Length
             || Opcode(body[first]) != GetTupleElement || Opcode(body[first + 1]) != ExactEqualTest
             || Opcode(body[first + 2]) != IsTaggedTuple || Opcode(body[first + 3]) is not (Allocate or AllocateHeap)
             || Items(body[first + 2], "Operands").ToArray() is not [_, var record, _, _]

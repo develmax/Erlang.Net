@@ -82,8 +82,8 @@ internal static class BeamCmpRecordWitnessChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] dynamicTags = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] dynamicTags = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("pair(element(2,Input),[2])", "pair(element(2,Input),Tags)", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Peer]));
@@ -147,7 +147,7 @@ internal static class BeamCmpRecordWitnessChecks
 
         if (Frame(image, "encode") != 1 || Frame(image, "decode") != 1 || Frame(image, "choice") != 1
             || Frame(image, "required_head") != 4 || Frame(image, "required_tail") != 4
-            || Frame(dynamicTags, "choice") <= 1)
+            || Frame(dynamicTags, "choice") != 1)
         {
             throw new InvalidOperationException(WrongLayout);
         }

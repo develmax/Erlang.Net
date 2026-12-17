@@ -31,11 +31,11 @@ internal static class BeamTupleHeadListAccumulatorChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] reordered = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] reordered = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(Projection, "[First, Second | Acc]", StringComparison.Ordinal), Fixture
         );
-        byte[] aliased = CodeGeneration.CompileBeamModule(
+        byte[] aliased = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(Pattern, "{0, First, First, Second}", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection(["lists"]));
@@ -78,7 +78,7 @@ internal static class BeamTupleHeadListAccumulatorChecks
             return Nil.Value;
         });
 
-        if (!HasProjectedLayout(image) || HasProjectedLayout(reordered) || HasProjectedLayout(aliased))
+        if (!HasProjectedLayout(image) || !HasProjectedLayout(reordered) || HasProjectedLayout(aliased))
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

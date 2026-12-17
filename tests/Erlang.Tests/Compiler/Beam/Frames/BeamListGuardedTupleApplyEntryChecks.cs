@@ -36,7 +36,7 @@ internal static class BeamListGuardedTupleApplyEntryChecks
     internal static async Task Run()
     {
         const string path = "beam_list_tuple_apply_probe.erl";
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, path);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, path);
         CheckSchedule(beam);
         var image = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -158,7 +158,7 @@ internal static class BeamListGuardedTupleApplyEntryChecks
             || Operand(route[0], 1) != 2 || Operand(route[4], 0) != 2
             || Operand(route[7], 0) != 2 || Operand(route[7], 1) != 3
             || Operand(route[14], 0) != 1 || Operand(route[19], 2) != 2
-            || negative.Any(instruction => Opcode(instruction) == SelectTupleArity))
+            || !negative.Any(instruction => Opcode(instruction) == SelectTupleArity))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

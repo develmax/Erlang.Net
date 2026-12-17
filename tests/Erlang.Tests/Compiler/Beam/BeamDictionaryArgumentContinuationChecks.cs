@@ -35,9 +35,43 @@ internal static class BeamDictionaryArgumentContinuationChecks
         consume(Id, Key) -> {Id,Key,get(observed)}.
         """;
 
-    internal static void Run()
+    internal static async Task Run()
     {
-        CheckLateCorridor();
+        CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_dictionary_argument_continuation).
+            -export([probe/0, pure/2, changed/2, branch/3, order/2]).
+
+            pure(K,V) -> see(get(K),[V]).
+            changed(K,V) -> see(get(K),[put(K,V)]).
+            branch(K,B,V) -> see(get(K),case B of yes -> [V]; no -> [put(K,V)] end).
+            order(K,V) -> see(put(K,V),[get(K)]).
+            see(A,B) -> {A,B}.
+
+            probe() ->
+                undefined = put(k,old),
+                {old,[new]} = pure(k,new),
+                {old,[old]} = changed(k,new),
+                {new,[test]} = branch(k,yes,test),
+                {new,[new]} = branch(k,no,test),
+                {test,[next]} = order(k,next),
+                next = erase(k),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_dictionary_argument_continuation",
+            source,
+            "1c86332cab91483ba48e88f56225eecd747843df6aa24a9ef045f101c34ae960"
+        );
+    }
+
+    private static void CheckExistingCases()
+    {
         object code = Code(CodeGeneration.CompileBeamModule(Source, "snmp_call_root_probe.erl"));
         object[] instructions = Items(code, "Instructions");
         object[] functions = Items(code, "Functions");
@@ -96,166 +130,6 @@ internal static class BeamDictionaryArgumentContinuationChecks
             return instructions[start..end];
         }
     }
-
-    private static void CheckLateCorridor()
-    {
-        byte[] prefix =
-        [
-            Label, U(1), FunctionInfo, A(1), A(2), U(2), Label, U(2),
-            Allocate, U(2), U(2), Move, X(1), Y(1),
-            InitYRegisters, ExtendedListOperand, U(1), Y(0)
-        ];
-        byte[] lookup = [BifOne, F(0), U(0), A(3), X(0)];
-        byte[] oldConstruction =
-        [
-            Move, X(0), Y(0), TestHeap, U(4), U(0),
-            PutList, Y(1), A(0), X(0), PutList, Y(1), X(0), X(4),
-            Move, A(4), X(1), Move, A(5), X(2), Move, A(6), X(3), Move, Y(0), X(0)
-        ];
-        byte[] newConstruction =
-        [
-            InitYRegisters, ExtendedListOperand, U(1), Y(0), TestHeap, U(4), U(1),
-            PutList, Y(1), A(0), X(1), PutList, Y(1), X(1), X(4),
-            Move, A(5), X(2), Move, A(6), X(3), Move, A(4), X(1)
-        ];
-        byte[] call = [Line, U(1), ExternalCall, U(5), U(1)];
-        byte[] tail = [Deallocate, U(2), Return, EndCode];
-        byte[] expected = [.. prefix, .. lookup, .. newConstruction, .. call, .. tail];
-        if (Rewrite([.. prefix, .. lookup, .. oldConstruction, .. call, .. tail]) is not { } rewritten
-            || !expected.AsSpan().SequenceEqual(rewritten)
-            || Rewrite([.. prefix, .. lookup, .. oldConstruction, .. call, Move, Y(0), X(0), .. tail]) is not null
-            || Rewrite([.. prefix, .. lookup, .. oldConstruction, Label, U(3), .. call, .. tail]) is not null
-            || Rewrite([.. prefix, BifOne, F(0), U(2), A(3), X(0), .. oldConstruction, .. call, .. tail]) is not null
-            || Rewrite([.. prefix, .. lookup, Move, X(0), Y(0), TestHeap, U(2), U(0),
-                PutList, Y(0), A(0), X(2), Move, A(4), X(1), Move, Y(0), X(0),
-                ExternalCall, U(3), U(1), .. tail]) is not null)
-        {
-            throw new InvalidOperationException(Spill);
-        }
-
-        var compiler = new BeamModuleCompiler("dictionary_frame_probe");
-        _ = Call(
-            compiler,
-            "Import",
-            "erlang",
-            "get",
-            1
-        );
-        foreach (string atom in new[] { "tag", "label", "detail" })
-        {
-            _ = Call(compiler, "Intern", atom);
-        }
-
-        byte[] corridor = [.. prefix, .. lookup, .. oldConstruction, .. call, .. tail];
-        ReadOnlyMemory<byte> ownedCode = corridor;
-        byte[] compacted =
-        [
-            Label, U(1), FunctionInfo, A(1), A(2), U(2), Label, U(2),
-            Allocate, U(1), U(2), Move, X(1), Y(0),
-            .. lookup, TestHeap, U(4), U(1),
-            PutList, Y(0), A(0), X(1), PutList, Y(0), X(1), X(4),
-            Move, A(5), X(2), Move, A(6), X(3), Move, A(4), X(1),
-            .. call, Deallocate, U(1), Return, EndCode
-        ];
-        if (Call(
-            compiler,
-            "RetainDictionaryResultThroughCons",
-            ownedCode,
-            4
-        ) is not byte[] compactedCode
-            || !compacted.AsSpan().SequenceEqual(compactedCode))
-        {
-            throw new InvalidOperationException(Spill);
-        }
-
-        CheckOccupiedFrame();
-
-        void CheckOccupiedFrame()
-        {
-            byte[] initialized =
-            [
-                Label, U(1), FunctionInfo, A(1), A(2), U(2), Label, U(2),
-                Allocate, U(2), U(2), InitYRegisters, ExtendedListOperand, U(1), Y(0), Move, X(1), Y(1)
-            ];
-            byte[] successor = [Move, X(0), Y(0), Move, Y(0), X(0), .. tail];
-            byte[] reused =
-            [
-                Label, U(1), FunctionInfo, A(1), A(2), U(2), Label, U(2),
-                Allocate, U(1), U(2), InitYRegisters, ExtendedListOperand, U(1), Y(0), Move, X(1), Y(0),
-                .. lookup, TestHeap, U(4), U(1),
-                PutList, Y(0), A(0), X(1), PutList, Y(0), X(1), X(4),
-                Move, A(5), X(2), Move, A(6), X(3), Move, A(4), X(1), .. call,
-                Move, X(0), Y(0), Move, Y(0), X(0), Deallocate, U(1), Return, EndCode
-            ];
-            if (Compact([.. initialized, .. lookup, .. oldConstruction, .. call, .. successor]) is not { } shrunk
-                || !shrunk.AsSpan().SequenceEqual(reused))
-            {
-                throw new InvalidOperationException(Spill);
-            }
-
-            byte[] assigned = [.. initialized, Move, X(0), Y(0)];
-            byte[] assignedInput = [.. assigned, .. lookup, .. oldConstruction, .. call, .. successor];
-            byte[] assignedExpected = [.. assigned, .. lookup, .. newConstruction, .. call, .. successor];
-            byte[] split = [.. initialized, Jump, F(3), Label, U(3)];
-            byte[] splitInput = [.. split, .. lookup, .. oldConstruction, .. call, .. successor];
-            byte[] splitExpected = [.. split, .. lookup, .. newConstruction, .. call, .. successor];
-            if (Compact(assignedInput) is not { } assignedCode || !assignedCode.AsSpan().SequenceEqual(assignedExpected)
-                || Compact(splitInput) is not { } splitCode || !splitCode.AsSpan().SequenceEqual(splitExpected))
-            {
-                throw new InvalidOperationException(Spill);
-            }
-
-            byte[]? Compact(byte[] bytes) => Call(
-                compiler,
-                "RetainDictionaryResultThroughCons",
-                (ReadOnlyMemory<byte>)bytes,
-                4
-            ) as byte[];
-        }
-
-        static byte[]? Rewrite(byte[] source)
-        {
-            ReadOnlyMemory<byte> bytes = source;
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)InitYRegisters,
-                4,
-                1,
-                bytes
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                7,
-                0,
-                null,
-                null
-            );
-
-            return Call(
-                typeof(BeamModuleCompiler),
-                "RewriteDictionaryResultThroughCons",
-                bytes,
-                body,
-                0,
-                null
-            ) as byte[];
-        }
-    }
-
-    private static byte U(int value) => Compact(value, 0);
-
-    private static byte X(int value) => Compact(value, XRegisterTag);
-
-    private static byte Y(int value) => Compact(value, YRegisterTag);
-
-    private static byte A(int value) => Compact(value, AtomTag);
-
-    private static byte F(int value) => Compact(value, LabelTag);
-
-    private static byte Compact(int value, int tag) => (byte)((value << 4) | tag);
 
     private static bool SavesX0(object instruction) => Opcode(instruction) == Move
         && Items(instruction, "Operands") is [var source, var destination]

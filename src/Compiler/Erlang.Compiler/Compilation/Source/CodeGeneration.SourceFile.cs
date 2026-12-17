@@ -11,20 +11,34 @@ public static partial class CodeGeneration
     )
     {
         string path = Path.GetFullPath(sourcePath);
-        var preprocessor = OpenBeamSource(
+        var module = ReadModuleFile(
             path,
             otpLibraryDirectory,
             includeDirectories,
             buildProfile
         );
-        var tokens = preprocessor.Run();
-        var parser = new Parser(preprocessor.CombinedSource, tokens, allowBeamOnLoad: false);
-        var module = parser.ParseModule() with { SourceFilePath = path };
         if (!string.Equals(Path.GetFileNameWithoutExtension(path), module.Name, StringComparison.Ordinal))
         {
             throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
         }
 
         return ModuleCode(module, path);
+    }
+
+    internal static ModuleDefinition ReadModuleFile(
+        string path,
+        string? otpLibraryDirectory = null,
+        IReadOnlyList<string>? includeDirectories = null,
+        BeamReleaseBuildProfile? buildProfile = null
+    )
+    {
+        var resolver = IncludeResolver(
+            path,
+            otpLibraryDirectory,
+            includeDirectories,
+            buildProfile
+        );
+
+        return Passes.BeamPassCompiler.ReadManagedModule(path, resolver, buildProfile) with { SourceFilePath = path };
     }
 }

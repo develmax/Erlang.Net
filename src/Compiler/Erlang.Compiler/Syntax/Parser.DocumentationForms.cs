@@ -64,6 +64,6 @@ public sealed partial class Parser
             values[key] = AttributeLiteral.Normalize(field.Value, offset);
         }
 
-        return new(name, new MapTerm(values), equivalent);
+        return new(name, new MapTerm(values), equivalent) { Expression = map };
     }
 }

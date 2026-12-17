@@ -34,7 +34,7 @@ internal static class BeamSizeResultRangeChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "size_result_probe.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "size_result_probe.erl");
         CheckTypes(image);
         var module = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -101,7 +101,7 @@ internal static class BeamSizeResultRangeChecks
                 && (int)Property(types[type], "TypeUnion") == IntegerType
                 && (long)Property(types[type], "Minimum") == 0
                 && (long)Property(types[type], "Maximum") == KnownSizeUpperBound;
-            if (matched != (index < 5))
+            if (matched != (index < 5 || index == 6))
             {
                 throw new InvalidOperationException(ScheduleMismatch);
             }

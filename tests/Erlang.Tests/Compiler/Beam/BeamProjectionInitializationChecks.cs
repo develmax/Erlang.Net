@@ -1,68 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamProjectionInitializationChecks
 {
     internal const string TestName = "compiler/beam/skips-a-projection-slot-initialized-before-the-first-root-scan";
-    private const string CandidateRewrite = "RewriteProjectionInitializations";
-    private const string InvalidInitialization = "Unexpected change to a stack clear before a projection or a frame scan.";
 
-    internal static void Run()
+    internal static async Task Run()
     {
-        byte[] projection = [GetTupleElement, X(0), U(0), Y(1)];
-        byte[] clearTwo = [InitYRegisters, ExtendedListOperand, U(2), Y(0), Y(1)];
-        byte[] clearOne = [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
-        byte[] start = [.. Start(
-            1,
-            2,
-            1,
-            1
-        ), Allocate, U(2), U(1)];
-        byte[] exit = [Deallocate, U(2), Return, EndCode];
-        byte[] positive = [.. start, .. clearTwo, .. projection, .. exit];
-        byte[] expected = [.. start, .. clearOne, .. projection, .. exit];
-        byte[] scanFirst = [.. start, .. clearTwo, TestHeap, U(3), U(1), .. projection, .. exit];
-        byte[] readFirst = [.. start, .. clearTwo, Move, Y(1), X(1), .. projection, .. exit];
-        byte[] readOnProjection = [.. start, .. clearTwo, GetTupleElement, Y(1), U(0), Y(1), .. exit];
+        const string source = """
+            -module(beam_projection_initialization).
+            -export([probe/0, project/2, first_scan/2, sibling/2]).
 
-        if (Rewrite(positive) is not { } rewritten || !rewritten.SequenceEqual(expected)
-            || Rewrite(expected) is not null || Rewrite(scanFirst) is not null
-            || Rewrite(readFirst) is not null || Rewrite(readOnProjection) is not null)
-        {
-            throw new InvalidOperationException(InvalidInitialization);
-        }
-    }
+            project({A,B}, X) -> {id(X),A,B}.
+            first_scan(T, X) -> V = id(X), {element(2,T),V,T}.
+            sibling(T, X) -> case T of {A,B} -> {id(A),B,X}; _ -> {id(X),T} end.
+            id(X) -> X.
 
-    private static byte[]? Rewrite(byte[] bytes)
-    {
-        ReadOnlyMemory<byte> code = bytes;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            2,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            CandidateRewrite,
-            code,
-            body
+            probe() ->
+                {x,a,b} = project({a,b},x), {b,x,{a,b}} = first_scan({a,b},x),
+                {'EXIT',{badarg,_}} = (catch first_scan(bad,x)),
+                {a,b,x} = sibling({a,b},x), {x,other} = sibling(other,x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_projection_initialization",
+            source,
+            "4209358257b8dc52beae5133a9d9c5c7e91d0bb996c79ea78c9358c6946f0e71"
         );
     }
 }

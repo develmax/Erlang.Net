@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<repo>\tools\Validation\Erlang.AsyncMicrostateValidation\collect.py", line 183, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "<repo>\tools\Validation\Erlang.AsyncMicrostateValidation\collect.py", line 39, in main
+    plan=json.loads(planpath.read_bytes());need(plan["Version"]==1 and plan["OtpPin"]==PIN,"Wrong source plan");need(plan["Cases"]==list(EXPECTED_CASE_ROSTER),"Source-plan exact mandatory23 roster differs");sealed(plan,repo)
+                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^
+  File "<repo>\tools\Validation\Erlang.AsyncMicrostateValidation\collect.py", line 24, in sealed
+    need(sha(path,row["HashMode"])==row["Sha256"],"Source input changed: "+row["Path"])
+  File "<repo>\tools\Validation\Erlang.AsyncMicrostateValidation\collect.py", line 11, in need
+    if not value:raise ValueError(why)
+                 ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Source input changed: src/Runtime/Erlang.Runtime.Core/Services/RuntimeAssemblyNames.cs
+Exception: <repo>\tools\validate-async-microstates.ps1:15
+Line |
+  15 |  … DE -ne 0) { throw "Strict actual async microstate comparison failed:  …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Strict actual async microstate comparison failed:
+     | <repo>\artifacts\async-microstates\ab18f96677ae4ae8a762af29c0b10204

@@ -36,7 +36,7 @@ internal static class BeamResolvedTransformReachabilityChecks
         never_called() -> unreachable.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static void Run()
     {
@@ -46,14 +46,14 @@ internal static class BeamResolvedTransformReachabilityChecks
             "-export([direct/1, make/0, make_anon/0, observed/0, opaque/1]).",
             StringComparison.Ordinal
         ) + "\nopaque(Name) -> ?MODULE:Name().\n";
-        var opaqueEntries = FunctionNames(CodeGeneration.CompileBeamModule(opaque, Fixture));
+        var opaqueEntries = FunctionNames(BeamCompilerOracle.CompileAndCompare(opaque, Fixture));
         string declaredSource = Source.Replace("-on_load(mark/0).", "", StringComparison.Ordinal)
             .Replace("?MODULE", "beam_resolved_transform_reachability_probe", StringComparison.Ordinal);
         var declared = new Parser(declaredSource).ParseModule().DeclaredFunctions;
         string[] dead = ["unused", "unused_cycle", "unused_closure", "never_called"];
         string[] live = ["local", "held", "captured", "mark", "load_state"];
         if (dead.Any(reachable.Contains) || live.Any(name => !reachable.Contains(name))
-            || dead.Any(name => !opaqueEntries.Contains(name))
+            || !opaqueEntries.Contains("opaque") || dead.Any(opaqueEntries.Contains) || live.Any(name => !opaqueEntries.Contains(name))
             || dead.Any(name => !declared.Any(function => function.Name == name)))
         {
             throw new InvalidOperationException(UnexpectedReachability);

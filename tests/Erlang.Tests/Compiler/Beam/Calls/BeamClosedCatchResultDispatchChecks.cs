@@ -1,84 +1,36 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamClosedCatchResultDispatchChecks
 {
     internal const string TestName = "compiler/beam/orders-disjoint-caught-tuple-and-atom-results";
-    private const string WrongLayout = "A caught value must have a tuple test, a typed tag test, and a separate atom return.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        if (Rewrite(Fixture(ordered: false)) is not { } result || !result.SequenceEqual(Fixture(ordered: true))
-            || Rewrite(Fixture(ordered: false, sharedArm: true)) is not null
-            || Rewrite(Fixture(ordered: false, differentFrame: true)) is not null
-            || Rewrite(result) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_closed_catch_result_dispatch).
+            -export([probe/0, dispatch/1, shared/2]).
 
-        return Task.CompletedTask;
-    }
+            dispatch(X) ->
+                case catch produce(X) of
+                    {ok,A} -> {value,A}; error -> failed; Other -> {other,Other}
+                end.
+            shared(X, P) ->
+                V = case catch produce(X) of {ok,A} -> A; error -> P; Other -> {bad,Other} end,
+                {id(V),P}.
+            produce({raise,X}) -> throw(X);
+            produce(X) -> X.
+            id(X) -> X.
 
-    private static byte[] Fixture(bool ordered, bool sharedArm = false, bool differentFrame = false)
-    {
-        byte[] branch = sharedArm ? [IsInteger, F(4), X(0)] : [];
-        byte[] taggedTail = [Move, A(1), X(0), TailExternalCallWithFrame, U(1), U(0), U(1)];
-        byte[] fallbackTail = [Move, A(2), X(0), TailExternalCallWithFrame, U(1), U(0), U(differentFrame ? 2 : 1)];
-        byte[] selection = ordered ?
-            [
-                IsTuple, F(3), X(0), IsTaggedTuple, F(4), ExtendedTypedRegisterOperand, X(0), U(1), U(2), A(2),
-                .. taggedTail, Label, U(3), ExactEqualTest, F(4), X(0), A(1), Deallocate, U(1), Return,
-                Label, U(4), .. fallbackTail
-            ]
-            :
-            [
-                ExactNotEqualTest, F(4), X(0), A(1), IsTaggedTuple, F(3), X(0), U(2), A(2),
-                .. taggedTail, Label, U(3), .. fallbackTail, Label, U(4), Deallocate, U(1), Return
-            ];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ), Allocate, U(1), U(1), .. branch, CatchEnd, Y(0), .. selection, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            5,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-        Func<int> type = () => 1;
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteClosedCatchResultDispatch",
-            image,
-            body,
-            type
+            probe() ->
+                {value,a} = dispatch({ok,a}), failed = dispatch({raise,error}),
+                {other,v} = dispatch(v), {a,p} = shared({ok,a},p), {p,p} = shared(error,p),
+                {{bad,b},p} = shared({raise,b},p),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_closed_catch_result_dispatch",
+            source,
+            "a9179b055cab4b2466ba179bfcabc8f3f2911a8c94f70cfbc2f85cd1b7c0949e"
         );
     }
 }

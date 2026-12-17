@@ -59,7 +59,7 @@ internal static class BeamNonterminalCaseCarrierChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         byte[] opcodes = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode"))
             .ToArray();
@@ -80,7 +80,7 @@ internal static class BeamNonterminalCaseCarrierChecks
 
     private static void CheckSavedSelectorPayloadScratch()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(ScratchSource, ScratchFixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(ScratchSource, ScratchFixture));
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         int first = Array.FindIndex(instructions, instruction => Opcode(instruction) == FunctionInfo);
         int end = Array.FindIndex(instructions, first + 1, instruction => Opcode(instruction) == FunctionInfo);
@@ -117,7 +117,7 @@ internal static class BeamNonterminalCaseCarrierChecks
                     "x",
                     0
                 ))
-            || !run.Any(instruction => Opcode(instruction) == GetList && RegisterKind(instruction, 1) == "y"))
+            || run.Any(instruction => Opcode(instruction) == GetList && RegisterKind(instruction, 1) == "y"))
         {
             throw new InvalidOperationException(ScratchMessage);
         }

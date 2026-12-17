@@ -11,7 +11,7 @@ internal static class BeamMapTailArgumentChecks
     internal const string TestName = "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments";
     internal const string Fixture = "beam_map_tail_argument.erl";
     private const string MissingInPlaceMap = "Forwarded map update did not retain its argument register in a frameless tail call.";
-    private const string UnexpectedFramelessUpdate = "An effectful or reordered map update used the in-place tail path.";
+    private const string UnexpectedFramelessUpdate = "An effectful map update used the in-place tail path.";
 
     internal const string Source = """
         -module(beam_map_tail_argument).
@@ -25,7 +25,7 @@ internal static class BeamMapTailArgumentChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         byte[] opcodes = instructions.Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int[] entries = Enumerable.Range(0, opcodes.Length).Where(index => opcodes[index] == FunctionInfo).ToArray();
@@ -57,7 +57,7 @@ internal static class BeamMapTailArgumentChecks
                     first,
                     length
                 ) < 0;
-            if (function < 2)
+            if (function < 3)
             {
                 if (update < first || tail <= update || !frameless)
                 {
@@ -65,8 +65,8 @@ internal static class BeamMapTailArgumentChecks
                 }
 
                 object[] operands = ((IEnumerable)Property(instructions[update], "Operands")).Cast<object>().ToArray();
-                BigInteger register = function == 0 ? 2 : 0;
-                if ((BigInteger)Property(operands[1], "Value") != register || (BigInteger)Property(operands[2], "Value") != register)
+                BigInteger register = function == 1 ? 0 : 2;
+                if ((function == 2 && opcodes[update + 1] != Swap) || (BigInteger)Property(operands[1], "Value") != register || (BigInteger)Property(operands[2], "Value") != register)
                 {
                     throw new InvalidOperationException(MissingInPlaceMap);
                 }

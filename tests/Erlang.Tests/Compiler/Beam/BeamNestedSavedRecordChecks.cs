@@ -47,16 +47,48 @@ internal static class BeamNestedSavedRecordChecks
 
     internal static async Task Run()
     {
-        byte[] expected = PhysicalProgram(includeSecondCheck: false);
-        byte[] actual = PhysicalProgram();
-        if (Rewrite(actual) is not { } rewritten || !rewritten.AsSpan().SequenceEqual(expected)
-            || Rewrite(PhysicalProgram(allowUncheckedEntry: true)) is not null
-            || Rewrite(PhysicalProgram(overwriteRecord: true)) is not null
-            || Rewrite(PhysicalProgram(otherTag: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongShape);
-        }
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_nested_saved_record).
+            -export([probe/0, known/2, other/2]).
+            -record(item,{payload}).
+
+            known(Input,Flag) ->
+                case keep(Input) of
+                    {ok,#item{}=V} -> touch(Flag), V#item.payload;
+                    _ -> unknown
+                end.
+            other({ok,X},Flag) ->
+                Value = case Flag of true -> #item{payload=ok}; false -> X end,
+                touch(Flag), Value#item.payload.
+            keep(X) -> X.
+            touch(X) -> put(seen,X).
+
+            probe() ->
+                a = known({ok,{item,a}},true),
+                true = get(seen),
+                unknown = known({ok,{other,a}},false),
+                true = get(seen),
+                ok = other({ok,invalid},true),
+                x = other({ok,{item,x}},false),
+                {'EXIT',{{badrecord,invalid},_}} = catch other({ok,invalid},false),
+                false = erase(seen),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_nested_saved_record",
+            source,
+            "57571b7314756282f201db8ec79116ba82e5b8450f331c1828b4d2ec0a171368"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
         if (CountTagTests(image, "read") != 1 || CountTagTests(image, "read_siblings") < 2)
         {
@@ -120,70 +152,6 @@ internal static class BeamNestedSavedRecordChecks
 
             throw new InvalidOperationException(WrongValue);
         });
-    }
-
-    private static byte[] PhysicalProgram(
-        bool includeSecondCheck = true,
-        bool allowUncheckedEntry = false,
-        bool overwriteRecord = false,
-        bool otherTag = false
-    )
-    {
-        const int join = 3;
-        const int firstFailure = 4;
-        const int secondFailure = 5;
-        const int atomTag = 3;
-        const int otherAtomTag = 4;
-        byte[] entry = Start(
-            1,
-            2,
-            2,
-            2
-        );
-        byte[] write = overwriteRecord ? [Move, X(0), Y(0)] : [];
-        byte[] laterCheck = includeSecondCheck
-            ? [IsTaggedTuple, F(secondFailure), Y(0), U(2), A(otherTag ? otherAtomTag : atomTag)]
-            : [];
-
-        return
-        [
-            .. entry,
-            Allocate, U(1), U(2), Move, X(0), Y(0),
-            IsTaggedTuple, F(allowUncheckedEntry ? join : firstFailure), Y(0), U(2), A(atomTag),
-            BifOne, F(join), U(0), X(1), X(1), Jump, F(join),
-            Label, U(join), ExternalCall, U(1), U(0), .. write, .. laterCheck,
-            GetTupleElement, Y(0), U(1), X(0), Deallocate, U(1), Return,
-            Label, U(firstFailure), BadRecord, Y(0), Label, U(secondFailure), BadRecord, Y(0), EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] instructions)
-    {
-        ReadOnlyMemory<byte> code = instructions;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)BadRecord,
-            6,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            5,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RemoveRepeatedSavedRecordChecks",
-            code,
-            body
-        );
     }
 
     private static int CountTagTests(byte[] image, string function)

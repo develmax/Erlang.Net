@@ -4,11 +4,26 @@ namespace Erlang;
 
 internal static class BeamLinkedCodeReader
 {
+    // A prepared image has no runtime yet. Intern external fun identities
+    // in this image and resolve their exports via the invoking process.
+    internal static BeamLinkedCode ReadUnbound(ReadOnlyMemory<byte> owned)
+    {
+        var exports = new RuntimeFunctionEntries();
+        var decoding = new EtfDecodeOptions
+        {
+            ExternalFunctionFactory = (identity, safe) => safe
+                ? throw new InvalidOperationException(BeamArtifactInspectionNames.UnexpectedSafeMode)
+                : exports.ExternalWithDeferredResolution(identity)
+        };
+
+        return Read(BeamStructureReader.Read(owned, decoding));
+    }
+
     internal static BeamLinkedCode Read(BeamStructure structure)
     {
         BeamTypeTable types = BeamTypeTableReader.Read(structure);
         IReadOnlyList<BeamLambdaEntry> lambdas = BeamLambdaReader.Read(structure);
-        IReadOnlyList<BeamInstruction> instructions = BeamInstructionReader.Read(structure);
+        IReadOnlyList<BeamInstruction> instructions = RemoveDebugMarkers(BeamInstructionReader.Read(structure), structure);
         Require(structure.Atoms.Count > 1 && structure.Atoms[1] is not null, BeamLinkDiagnostics.ModuleIdentity);
         string module = structure.Atoms[1]!;
         var labels = new Dictionary<int, int>();
@@ -125,6 +140,39 @@ internal static class BeamLinkedCodeReader
         {
             SourceLocations = BeamLineTableReader.Read(structure)
         };
+    }
+
+    // emu/ops.tab and jit/x86/ops.tab discard debug_line in a non-instrumented
+    // session. Validate its wire roles before dropping it. Do this before the
+    // label pass so every branch and function keeps the correct instruction index.
+    private static IReadOnlyList<BeamInstruction> RemoveDebugMarkers(
+        IReadOnlyList<BeamInstruction> instructions,
+        BeamStructure structure
+    )
+    {
+        List<BeamInstruction>? filtered = null;
+        for (int index = 0; index < instructions.Count; index++)
+        {
+            var instruction = instructions[index];
+            if (instruction.Definition.Name != BeamLinkNames.DebugLine)
+            {
+                filtered?.Add(instruction);
+                continue;
+            }
+
+            var operands = instruction.Operands;
+            Require(
+                operands[0].Kind == BeamOperandParameters.Atom
+                && structure.Atoms[(int)operands[0].Value] is BeamLinkNames.DebugEntry or BeamLinkNames.DebugLocation,
+                BeamLinkDiagnostics.OperandRole
+            );
+            _ = Unsigned(operands[1]);
+            _ = Unsigned(operands[2]);
+            _ = Unsigned(operands[3]);
+            filtered ??= instructions.Take(index).ToList();
+        }
+
+        return filtered ?? instructions;
     }
 
     private static void ValidateRoles(
@@ -339,6 +387,7 @@ internal static class BeamLinkedCodeReader
             case BeamBinaryNames.ExtractTail:
             case BeamBinaryNames.SavePosition:
             case BeamBinaryNames.RestorePosition:
+            case BeamBinaryNames.TestTail:
             case BeamFloatStringNames.MatchString:
             case BeamBinaryNames.Match:
                 BeamBinaryInstructionValidation.Validate(instruction, structure);

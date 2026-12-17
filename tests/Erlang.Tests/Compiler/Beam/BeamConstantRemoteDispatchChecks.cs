@@ -43,7 +43,7 @@ internal static class BeamConstantRemoteDispatchChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Peer, "erlang"]));
         await using var runtime = new ProcessRuntime();
         runtime.Modules.Register(
@@ -123,7 +123,7 @@ internal static class BeamConstantRemoteDispatchChecks
             }
         });
 
-        if (!HasSelector(image, Direct) || !HasSelector(image, Prepared) || HasSelector(image, Guarded))
+        if (!HasSelector(image, Direct) || !HasSelector(image, Prepared) || !HasSelector(image, Guarded))
         {
             throw new InvalidOperationException(WrongLayout);
         }

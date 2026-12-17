@@ -27,11 +27,11 @@ internal static class BeamWritableBinaryListHelperChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         BeamModule module = BeamModule.Prepare(image);
         if (!module.Functions.Any(function => function.Name == PackHelper)
             || !module.Functions.Any(function => function.Name == RawHelper)
-            || module.Functions.Any(function => function.Name == "-wide/1-lbc$^0/2-0-"))
+            || !module.Functions.Any(function => function.Name == "-wide/1-lbc$^0/2-0-"))
         {
             throw new InvalidOperationException(WrongLayout);
         }

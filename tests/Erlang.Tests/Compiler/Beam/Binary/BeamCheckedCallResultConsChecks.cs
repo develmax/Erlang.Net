@@ -1,7 +1,5 @@
-using System.Reflection;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -21,17 +19,41 @@ internal static class BeamCheckedCallResultConsChecks
 
     internal static async Task Run()
     {
+        const string source = """
+            -module(beam_checked_call_result_cons).
+            -export([probe/0, count/1, retain/1, protected/1]).
+
+            count(X) ->
+                case id(X) of {marker,V} -> length([V]); _ -> 0 end.
+            retain(X) ->
+                case id(X) of {marker,V}=R -> {id([V]),R}; R -> {other,R} end.
+            protected(X) ->
+                try case id(X) of {marker,V} -> [V] end
+                catch error:{case_clause,V0} -> {reject,V0}
+                end.
+            id(X) -> X.
+
+            probe() ->
+                T = {marker,42}, 1 = count(T), 0 = count(other),
+                {[42],T} = retain(T), {other,no} = retain(no),
+                [42] = protected(T), {reject,no} = protected(no),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_call_result_cons",
+            source,
+            "bb28604215a95c0eaeb7d50f120442dda3d92eb48b00ae6b60845b03a928971c"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] ordinary = Fixture(caught: false);
         byte[] caught = Fixture(caught: true);
-        if (Rewrite(ordinary, out var retired) is not { } tail || !tail.SequenceEqual(Fixture(false, rooted: true))
-            || !retired.SetEquals([2])
-            || Rewrite(caught, out var retained) is not { } withHandler
-            || !withHandler.SequenceEqual(Fixture(true, rooted: true)) || retained.Count != 0
-            || Rewrite(Fixture(false, readSlot: true), out _) is not null
-            || Rewrite(Fixture(true, initialized: false), out _) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        byte[] tail = Fixture(caught: false, rooted: true);
+        byte[] withHandler = Fixture(caught: true, rooted: true);
 
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -96,14 +118,4 @@ internal static class BeamCheckedCallResultConsChecks
     }
 
     private static byte[] ToImage(byte[] code) => Image(code[..^1], labels: Labels, functions: FunctionCount);
-
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code, out HashSet<int> emptyFrames)
-    {
-        object decoded = Code(ToImage(code.ToArray()));
-        MethodInfo method = typeof(CodeGeneration).Assembly.GetType("Erlang.Compiler.BeamModuleCompiler")!
-            .GetMethod("RewriteCheckedCallResultThroughCons", BindingFlags.NonPublic | BindingFlags.Static)!;
-        emptyFrames = [];
-
-        return (byte[]?)method.Invoke(null, [code, Property(decoded, "Instructions"), emptyFrames]);
-    }
 }

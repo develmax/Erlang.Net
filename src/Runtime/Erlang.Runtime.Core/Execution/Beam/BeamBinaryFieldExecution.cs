@@ -25,6 +25,15 @@ internal static class BeamBinaryFieldExecution
         return true;
     }
 
+    // OTP bs_test_tail2 compares the remaining bit count. Neither
+    // successor consumes the field or changes a saved match position.
+    internal static bool TestTail(BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
+    {
+        BeamBinaryMatchContext match = registers.ReadBinaryMatchContext(operands[1]);
+
+        return match.Source.BitLength - match.Position == operands[2].Value;
+    }
+
     internal static bool Skip(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
         BeamBinaryMatchContext match = registers.ReadBinaryMatchContext(operands[1]);

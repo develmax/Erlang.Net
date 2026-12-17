@@ -36,7 +36,7 @@ internal static class BeamSharedTupleArithmeticCallChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         object[] instructions = Children(code, "Instructions").ToArray();
         string[] atoms = Children(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -57,8 +57,9 @@ internal static class BeamSharedTupleArithmeticCallChecks
         }
 
         object[] control = Body("control");
-        if (Array.FindIndex(control, instruction => Opcode(instruction) == Allocate)
-            >= Array.FindIndex(control, instruction => Opcode(instruction) == GcBifTwo))
+        if (Array.FindIndex(control, instruction => Opcode(instruction) == GcBifTwo) < 0
+            || Array.FindIndex(control, instruction => Opcode(instruction) == Allocate)
+                != Array.FindIndex(control, instruction => Opcode(instruction) == GcBifTwo) + 1)
         {
             throw new InvalidOperationException(WrongControl);
         }

@@ -109,6 +109,20 @@ internal static class BeamBootstrapLibraryIncludeChecks
                 sourceDirectory: "engine"
             );
             Verify(
+                Path.Combine(temporary.FullName, "megaco-library-root"),
+                "megaco-4.9.2",
+                ["megaco/include/megaco.hrl", "/daily_build/otp_src/lib/megaco/include/megaco.hrl"],
+                library: true,
+                sourceDirectory: "tcp"
+            );
+            Verify(
+                Path.Combine(temporary.FullName, "megaco-relative-header"),
+                "megaco-4.9.2",
+                ["megaco.hrl", "/daily_build/otp_src/lib/megaco/src/binary/../../include/megaco.hrl"],
+                library: false,
+                sourceDirectory: "binary"
+            );
+            Verify(
                 Path.Combine(temporary.FullName, "diameter-transport"),
                 "diameter-2.7.2",
                 ["kernel/include/inet_sctp.hrl", Bootstrap + "kernel/include/inet_sctp.hrl"],
@@ -244,7 +258,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
             ), "-define(EXTRA, merl).");
         }
 
-        if (sourceDirectory == "engine")
+        if (application == "megaco-4.9.2")
         {
             Write(Path.Combine(
                 releaseLib,
@@ -274,7 +288,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
         string relative = Path.GetRelativePath(root, source);
         var profile = OtpWindowsReleaseProfiles.FindForSource(application, relative)
             ?? throw new InvalidOperationException("The release profile was unavailable for the bootstrap include fixture.");
-        var paths = OtpWindowsBootstrapLibraryIncludePaths.Find(
+        var paths = OtpWindowsReleaseIncludePaths.Find(
             releaseLib,
             application,
             source,
@@ -419,7 +433,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
     {
         var profile = OtpWindowsReleaseProfiles.FindForSource(application, Path.GetRelativePath(root, source))
             ?? throw new InvalidOperationException("The fixture build profile was unavailable.");
-        var paths = OtpWindowsBootstrapLibraryIncludePaths.Find(
+        var paths = OtpWindowsReleaseIncludePaths.Find(
             library,
             application,
             source,

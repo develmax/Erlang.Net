@@ -9,7 +9,7 @@ namespace Erlang.Tests;
 internal static class BeamCheckedSelectorProjectionChecks
 {
     internal const string TestName = "compiler/beam/checked-selector-projects-after-outgoing-list";
-    private const string ShapeError = "The selector call did not retain the checked tuple and reuse the consumed argument slot.";
+    private const string ShapeError = "The selector should project from the saved tuple only on the branch returning its field.";
     private const string Source = """
         -module(beam_checked_selector_projection).
         -export([pick/2]).
@@ -42,26 +42,27 @@ internal static class BeamCheckedSelectorProjectionChecks
 
     private static bool HasDeferredProjection(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_checked_selector_projection.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_checked_selector_projection.erl"));
         object[] operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(operation => Opcode(operation) != FunctionInfo).Skip(1)
             .TakeWhile(operation => Opcode(operation) != FunctionInfo).ToArray();
         int selector = Array.FindIndex(operations, operation =>
             Opcode(operation) == ExternalCall && Value(Operands(operation)[0]) == 2);
-        if (selector < 1 || selector + 2 >= operations.Length
-            || Opcode(operations[selector + 1]) != GetTupleElement || Opcode(operations[selector + 2]) != SelectValue)
+        if (selector < 1 || selector + 9 >= operations.Length
+            || !operations.Skip(selector + 1).Take(9).Select(Opcode).SequenceEqual(
+                [SelectValue, Label, Move, Deallocate, Return, Label, GetTupleElement, Deallocate, Return]))
         {
             return false;
         }
 
         object? cons = operations.Take(selector).LastOrDefault(operation => Opcode(operation) == PutList);
-        object[] tupleRead = Operands(operations[selector + 1]);
+        object[] tupleRead = Operands(operations[selector + 7]);
         object? kill = operations.Take(selector).LastOrDefault(operation => Opcode(operation) == InitYRegisters);
-        int projection = Value(tupleRead[2]);
 
         return cons is not null && Kind(Operands(cons)[2]) == "x" && Value(Operands(cons)[2]) == 1
-            && Kind(tupleRead[0]) == "y" && Kind(tupleRead[2]) == "y"
-            && kill is not null && Operands(kill).Skip(1).Any(slot => Value(slot) == projection);
+            && Kind(tupleRead[0]) == "y" && Value(tupleRead[0]) == 0 && Value(tupleRead[1]) == 1
+            && Kind(tupleRead[2]) == "x" && Value(tupleRead[2]) == 0
+            && kill is not null && Operands(kill).Skip(1).Any(slot => Value(slot) == 2);
     }
 
     private static string Kind(object operand) => (string)Property(operand, "Kind");

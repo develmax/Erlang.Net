@@ -35,12 +35,12 @@ internal static class BeamTaggedStateEntryChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         byte[] disabled = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal),
             disabled: true
         );
-        byte[] overlapping = CodeGeneration.CompileBeamModule(
+        byte[] overlapping = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("{wait, client}", "{read, client}", StringComparison.Ordinal),
             Fixture
         );
@@ -178,12 +178,12 @@ internal static class BeamTaggedStateEntryChecks
                     {second, State};
             """;
         string mixed = Source.Replace(single, other.TrimStart() + "\n" + single, StringComparison.Ordinal);
-        byte[] image = CodeGeneration.CompileBeamModule(mixed, Fixture);
-        byte[] rejected = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(mixed, Fixture);
+        byte[] rejected = BeamCompilerOracle.CompileAndCompare(
             mixed.Replace("{wait, client}", "{read, client}", StringComparison.Ordinal),
             Fixture
         );
-        if (!HasOwnedStateBranches(image) || !HasMessagePartition(image) || HasMessagePartition(rejected))
+        if (!HasOwnedStateBranches(image) || !HasMessagePartition(image) || !HasMessagePartition(rejected))
         {
             throw new InvalidOperationException(WrongLayout);
         }

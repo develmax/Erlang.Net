@@ -42,7 +42,7 @@ internal static class BeamProtectedTupleGuardAlternativesChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_protected_tuple_guard_alternatives.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_protected_tuple_guard_alternatives.erl");
         CheckLayout(image);
         var module = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -149,8 +149,8 @@ internal static class BeamProtectedTupleGuardAlternativesChecks
         object structure = Property(code, "Structure");
         string[] atoms = Items(structure, "Atoms").Cast<string>().ToArray();
         object[] imports = Items(structure, "Imports");
-        Check("scalar_first", firstBif: "band", gcRoots: [0, 3, 3, 2, 1]);
-        Check("tuple_first", firstBif: "bor", gcRoots: [2, 2, 1, 1, 2]);
+        Check("scalar_first", firstBif: "band", gcRoots: [2, 5, 5, 4, 3]);
+        Check("tuple_first", firstBif: "bor", gcRoots: [4, 4, 3, 3, 3]);
 
         void Check(string function, string firstBif, int[] gcRoots)
         {

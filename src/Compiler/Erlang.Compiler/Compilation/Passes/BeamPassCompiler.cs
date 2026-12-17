@@ -1,0 +1,543 @@
+using static Erlang.Compiler.Passes.PassPrimitives;
+
+namespace Erlang.Compiler.Passes;
+
+/// <summary>
+/// The C# pipeline for source, transformed forms, and BEAM assembly. The generated methods
+/// implement the pass bodies. The ordering and option gates follow OTP-29.1.1 compile.erl.
+/// </summary>
+internal sealed partial class BeamPassCompiler
+{
+    // Recursive SSA walks (including mutually recursive functions and tail modulo
+    // cons) need more stack than the default Windows worker thread provides.
+    internal const int CompilerStackBytes = 64 * 1024 * 1024;
+    private object options;
+    private object code;
+
+    private BeamPassCompiler(object forms, object compilerOptions)
+    {
+        code = forms;
+        options = compilerOptions;
+    }
+
+    private static BeamReleaseBuildProfile DefaultProfile(string sourcePath) =>
+        new BeamReleaseBuildProfile(
+            BeamEmissionFormat.CompilerVersion,
+            Path.GetFileName(sourcePath),
+            ".",
+            [],
+            [],
+            RecordedCompileOptions: [Term.A("deterministic")],
+            EmitAbstractCode: false
+        );
+
+    internal static byte[] Compile(
+        string sourcePath,
+        string? source,
+        BeamIncludeResolver? resolver,
+        BeamReleaseBuildProfile? buildProfile
+    ) => OnWorker(() =>
+    {
+        // The default source API implements deterministic output without abstract debug code.
+        var profile = buildProfile ?? DefaultProfile(sourcePath);
+        var (metadata, maybeEnabled) = ReadSource(
+            sourcePath,
+            source,
+            resolver,
+            profile
+        );
+        if (buildProfile is null)
+        {
+            metadata = metadata with { CompileInfo = null };
+        }
+
+        return CompileForms(
+            metadata,
+            profile,
+            maybeEnabled,
+            null,
+            null
+        );
+    });
+
+    internal static Task<byte[]> CompileHosted(
+        string sourcePath,
+        BeamIncludeResolver resolver,
+        BeamReleaseBuildProfile profile,
+        string? singleTransform,
+        Func<string, Term, Term, Task<Term>?> invoke,
+        CancellationToken cancellation
+    ) => OnWorkerAsync(() =>
+    {
+        cancellation.ThrowIfCancellationRequested();
+        var (metadata, maybeEnabled) = ReadSource(
+            sourcePath,
+            null,
+            resolver,
+            profile
+        );
+        cancellation.ThrowIfCancellationRequested();
+
+        return CompileForms(
+            metadata,
+            profile,
+            maybeEnabled,
+            singleTransform,
+            invoke
+        );
+    });
+
+    private static byte[] CompileForms(
+        BeamModuleMetadata metadata,
+        BeamReleaseBuildProfile profile,
+        bool maybeEnabled,
+        string? singleTransform,
+        Func<string, Term, Term, Task<Term>?>? invoke
+    )
+    {
+        var forms = metadata.AbstractForms ?? throw new NotSupportedException(PassDiagnostics.MissingForms);
+        var pipeline = new BeamPassCompiler(ToValue(forms), ExpandOptions(profile));
+        pipeline.Transform(singleTransform, invoke);
+        pipeline.Lint(profile, invoke is not null);
+        metadata = pipeline.SaveForms(metadata, profile);
+        pipeline.Directives(metadata);
+        pipeline.LowerToCore();
+        pipeline.OptimizeCore();
+        pipeline.OptimizeSsa();
+        pipeline.AssembleInstructions();
+
+        // save_binary checks the intended output name for file builds.
+        if (metadata.CompileInfo is not null && !pipeline.Has("no_error_module_mismatch")
+            && pipeline.code is object[] { Length: > 0 } assembly && assembly[0] is string module
+            && module != Path.GetFileNameWithoutExtension(profile.SourcePath))
+        {
+            throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
+        }
+
+        return pipeline.Write(maybeEnabled, metadata, profile.CompilerVersion);
+    }
+
+    private void Lint(BeamReleaseBuildProfile profile, bool transformed)
+    {
+        // compile:standard_passes always lints source after transformations.
+        // Only the separate non-verified abstract-form API accepts no_lint.
+        object check;
+        try
+        {
+            check = Pass_erl_lint.Run_module_3(code, Text(profile.SourcePath), options);
+        }
+        catch (Fault error)
+        {
+            // compile:run_sub_passes/2 and the compiler driver report a
+            // failed lint pass for malformed options (e.g. improper lists).
+            throw PassDiagnostics.LintCrash(Show(error.Reason));
+        }
+
+        if (check is not object[] { Length: 2 } result || result[0] is not "ok")
+        {
+            string detail = Show(check, 14);
+            if (transformed)
+            {
+                throw new NotSupportedException(PassDiagnostics.TransformFailed(detail));
+            }
+
+            if (check is object[] { Length: 3 } failure && failure[0] is "error"
+                && failure[1] is Link { Head: object[] { Length: 2 } file }
+                && file[1] is Link { Head: object[] { Length: 3 } diagnostic })
+            {
+                string diagnosticCode = diagnostic[1] is "erl_lint"
+                    && (diagnostic[2] is "multiple_on_loads"
+                        || diagnostic[2] is object[] { Length: 2 } reason && reason[0] is "undefined_on_load" or "bad_on_load_arity")
+                    ? CompilerDiagnosticCodes.FunctionDefinition
+                    : CompilerDiagnosticCodes.Syntax;
+                int offset = Current?.Files?.Offset(diagnostic[0]) ?? 0;
+
+                throw PassDiagnostics.LintFailed(detail, offset, diagnosticCode);
+            }
+
+            throw PassDiagnostics.LintFailed(detail);
+        }
+    }
+
+    private static byte[] OnWorker(Func<byte[]> compile) => OnWorkerAsync(compile).GetAwaiter().GetResult();
+
+    private static Task<T> OnWorkerAsync<T>(Func<T> compile)
+    {
+        var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        void CompileOnWorker()
+        {
+            Current = new Session();
+            try
+            {
+                T result;
+                try
+                {
+                    result = compile();
+                }
+                finally
+                {
+                    JoinChildren(Current);
+                    Current = null;
+                }
+
+                completion.SetResult(result);
+            }
+            catch (OperationCanceledException cancellation)
+            {
+                completion.SetCanceled(cancellation.CancellationToken);
+            }
+            catch (Exception error)
+            {
+                completion.SetException(error);
+            }
+        }
+
+        var worker = new Thread(CompileOnWorker, CompilerStackBytes) { IsBackground = true };
+        worker.Start();
+
+        return completion.Task;
+    }
+
+    private static object ExpandOptions(BeamReleaseBuildProfile profile)
+    {
+        // compile:forms/2 adds binary when entering the driver. The release
+        // options themselves are preserved separately in CInf and Dbgi.
+        var arguments = Cons.From([
+            Term.A("binary"),
+            .. BeamReleaseMetadataWriter.ReadCompileOptions(profile),
+            Term.Tuple(Term.A("source"), Term.String(profile.SourcePath)),
+            Term.A("binary"),
+            Term.A("no_spawn_compiler_process"),
+            Term.A("return_errors"),
+            Term.A("return_warnings")
+        ]);
+
+        return Pass_compile.Run_expand_opts_1(ToValue(arguments));
+    }
+
+    // compile:transform_module and foldl_transform. The compiler generator
+    // discovers parse_transform/2 exports in the complete pinned input set.
+    private void Transform(string? singleTransform, Func<string, Term, Term, Task<Term>?>? invoke)
+    {
+        object directives = Pass_compile.Run_compile_options_1(code);
+        object transforms = Pass_compile.Run_transforms_1(Append(options, directives));
+        if (singleTransform is not null && !Same(transforms, From([singleTransform])))
+        {
+            throw new NotSupportedException(BeamSourcePassDiagnostics.OneTransform);
+        }
+
+        if (transforms == Empty)
+        {
+            return;
+        }
+
+        code = Pass_compile.Run_clean_parse_transforms_1(code);
+        bool linesOnly = !Truth(Pass_compile.Run_with_columns_1(options));
+        foreach (object transform in Each(transforms))
+        {
+            if (transform is not string name)
+            {
+                throw PassDiagnostics.UnsupportedTransform(Show(transform));
+            }
+
+            if (linesOnly)
+            {
+                code = Pass_compile.Run_strip_columns_1(code);
+            }
+
+            // A selected provider can transform forms, never return an image.
+            // Compile on this worker after the external Erlang process replies.
+            Task<Term>? external = invoke?.Invoke(name, ToTerm(code), ToTerm(options));
+            object result;
+            if (external is not null)
+            {
+                result = ToValue(external.GetAwaiter().GetResult());
+            }
+            else if (PassExports.IsExported(name, CompilerOptionNames.ParseTransform, 2))
+            {
+                try
+                {
+                    if (PassExports.IsExported(name, CompilerOptionNames.ParseTransformInfo, 0))
+                    {
+                        object info = PassExports.Call(name, CompilerOptionNames.ParseTransformInfo, []);
+                        if (WantsLines(info) && !linesOnly)
+                        {
+                            code = Pass_compile.Run_strip_columns_1(code);
+                        }
+                    }
+
+                    result = PassExports.Call(name, CompilerOptionNames.ParseTransform, [code, options]);
+                }
+                catch (Fault error)
+                {
+                    throw new NotSupportedException(PassDiagnostics.TransformFailed(Show(error.Reason)), error);
+                }
+            }
+            else
+            {
+                throw PassDiagnostics.UnsupportedTransform(name);
+            }
+
+            code = result switch
+            {
+                object[] { Length: 3 } error when error[0] is "error" =>
+                    throw new NotSupportedException(PassDiagnostics.TransformFailed(Show(error))),
+                object[] { Length: 3 } warning when warning[0] is "warning" => warning[1],
+                _ => result
+            };
+        }
+
+        // foldl_transform/3 also removes columns introduced by the last
+        // transform when the caller requested line-only locations.
+        if (linesOnly)
+        {
+            code = Pass_compile.Run_strip_columns_1(code);
+        }
+    }
+
+    private static bool WantsLines(object info) =>
+        ExpectMap(info).Find(CompilerOptionNames.ErrorLocation, out var location) && location is "line";
+
+    internal static Task<Term> PrepareTransformInputAsync(Term forms, Term info) =>
+        OnWorkerAsync(() => WantsLines(ToValue(info))
+            ? ToTerm(Pass_compile.Run_strip_columns_1(ToValue(forms)))
+            : forms);
+
+    private BeamModuleMetadata SaveForms(BeamModuleMetadata metadata, BeamReleaseBuildProfile profile)
+    {
+        byte[]? documentation = null;
+        if (profile.EmitDocumentation && !Has("no_docs"))
+        {
+            // Match epp's file annotation spelling. beam_doc:set_file_anno/2
+            // adds a file property only on a transition into another file.
+            object filename = Text(BeamReleaseMetadataWriter.SourceName(profile));
+
+            // compile:internal_comp/5 takes the directory of the input file. It is
+            // distinct from both the build working directory and the source option.
+            object directory = Pass_filename.Run_dirname_1(Text(profile.RecordedSourceFile ?? profile.SourcePath));
+            object result = Pass_beam_doc.Run_main_4(
+                directory,
+                filename,
+                code,
+                options
+            );
+            documentation = result switch
+            {
+                object[] { Length: 3 } ok when ok[0] is "ok" => BeamOtpEtfCompression.Encode(ToTerm(ok[1])),
+                object[] { Length: 2 } none when none[0] is "error" && none[1] is "no_docs" => null,
+                _ => throw new NotSupportedException(PassDiagnostics.PassFailed(Show(result)))
+            };
+        }
+
+        code = From(Each(code).Where(form => form is not object[] { Length: 4 } attribute
+            || attribute[0] is not "attribute" || attribute[2] is not ("doc" or "moduledoc" or "docformat")));
+        metadata = metadata with { Documentation = documentation };
+
+        return metadata.TransformedDebugOptions is { } debug
+            ? BeamReleaseMetadataWriter.WithTransformedForms(metadata, ToTerm(code), debug)
+            : metadata;
+    }
+
+    private bool Has(string name) => Each(options).Contains(name);
+
+    private void Directives(BeamModuleMetadata metadata)
+    {
+        // Keep the debug forms unchanged. Use the recorded executable filename
+        // for each transition, including generated accessors in that file.
+        if (metadata.ExecutableFileForms is { } files)
+        {
+            code = From(Each(code).Select(form => form is object[] { Length: 4 } attribute
+                && attribute[0] is "attribute" && attribute[2] is "file"
+                && files.TryGetValue(ToTerm(form), out Term? replacement)
+                ? ToValue(replacement)
+                : form));
+        }
+
+        object directives = Pass_compile.Run_compile_options_1(code);
+        options = Append(Pass_compile.Run_expand_opts_1(Builtin("lists", "flatten", [directives])), options);
+        if (Pass_compile.Run_any_obsolete_option_1(options) is object[] { Length: 2 } obsolete)
+        {
+            throw new NotSupportedException(PassDiagnostics.ObsoleteOption(Show(obsolete[1])));
+        }
+    }
+
+    private void LowerToCore()
+    {
+        if (Has("line_coverage"))
+        {
+            Run(Pass_sys_coverage.Run_module_2);
+        }
+        if (Has("beam_debug_info"))
+        {
+            code = Unwrap(Pass_sys_coverage.Run_beam_debug_info_1(code));
+        }
+
+        code = Pass_erl_expand_records.Run_module_2(code, options);
+        Run(Pass_v3_core.Run_module_2);
+    }
+
+    private void OptimizeCore()
+    {
+        if (Has("no_copt"))
+        {
+            return;
+        }
+
+        bool oldInliner = Each(options).Any(item => item is object[] { Length: 2 } option && option[0] is "inline");
+        bool inliner = Has("inline") && !Has("no_inline");
+        if (oldInliner)
+        {
+            Run(Pass_sys_core_inline.Run_module_2);
+        }
+
+        Unless("no_fold", Pass_sys_core_fold.Run_module_2);
+        if (inliner)
+        {
+            code = Pass_cerl_inline.Run_core_transform_2(code, options);
+        }
+
+        // The second fold runs even with no_fold if either inliner ran.
+        if (inliner || oldInliner)
+        {
+            Run(Pass_sys_core_fold.Run_module_2);
+        }
+
+        Unless("no_alias", Pass_sys_core_alias.Run_module_2);
+        // compile:foldl_core_transforms/3 runs in option order, including
+        // repeated entries. Each pass receives the preceding Core tree.
+        foreach (object transform in Each(Pass_compile.Run_get_core_transforms_1(options)))
+        {
+            if (transform is not string name || !PassExports.IsExported(name, CompilerOptionNames.CoreTransform, 2))
+            {
+                throw new NotSupportedException(PassDiagnostics.ExternalCoreTransform(Show(transform)));
+            }
+
+            try
+            {
+                code = PassExports.Call(name, CompilerOptionNames.CoreTransform, [code, options]);
+            }
+            catch (Fault error)
+            {
+                throw new NotSupportedException(PassDiagnostics.TransformFailed(Show(error.Reason)), error);
+            }
+        }
+    }
+
+    private void OptimizeSsa()
+    {
+        // Bit-syntax matching is mandatory, including with no_copt.
+        Run(Pass_sys_core_bsm.Run_module_2);
+        Run(Pass_beam_core_to_ssa.Run_module_2);
+        Unless("no_bool_opt", Pass_beam_ssa_bool.Run_module_2);
+        Unless("no_share_opt", Pass_beam_ssa_share.Run_module_2);
+        Unless("no_recv_opt", Pass_beam_ssa_recv.Run_module_2);
+        Unless("no_bsm_opt", Pass_beam_ssa_bsm.Run_module_2);
+        Unless("no_ssa_opt", Pass_beam_ssa_opt.Run_module_2);
+        Unless("no_throw_opt", Pass_beam_ssa_throw.Run_module_2);
+        Run(Pass_beam_ssa_pre_codegen.Run_module_2);
+        Run(Pass_beam_ssa_codegen.Run_module_2);
+        Validate("strong");
+    }
+
+    private void AssembleInstructions()
+    {
+        Run(Pass_beam_a.Run_module_2);
+        if (Has("no_postopt"))
+        {
+            Run(Pass_beam_clean.Run_module_2);
+        }
+        else
+        {
+            Run(Pass_beam_block.Run_module_2);
+            Unless("no_jopt", Pass_beam_jump.Run_module_2);
+            Run(Pass_beam_clean.Run_module_2);
+            Unless("no_stack_trimming", Pass_beam_trim.Run_module_2);
+            Run(Pass_beam_flatten.Run_module_2);
+        }
+
+        Run(Pass_beam_z.Run_module_2);
+        Validate("weak");
+    }
+
+    private byte[] Write(bool maybeEnabled, BeamModuleMetadata metadata, string compilerVersion)
+    {
+        // Supply the chunks to beam_asm before it hashes the essential
+        // chunks and finalizes FunT. Attributes are the ones that survived
+        // transforms, Core, SSA, and on_load processing.
+        var extra = new List<object>();
+
+        void Add(string key, byte[] bytes) => extra.Add(new object[]
+        {
+            new BitString(System.Text.Encoding.ASCII.GetBytes(key)),
+            new BitString(bytes)
+        });
+
+        Add("Dbgi", metadata.DebugInfo ?? BeamContainerWriter.DefaultDebugInfo());
+        if (metadata.Documentation is { } docs)
+        {
+            Add("Docs", docs);
+        }
+
+        if (maybeEnabled)
+        {
+            var (key, bytes) = BeamContainerWriter.MaybeFeatureMetadata();
+            Add(key, bytes);
+        }
+
+        object info = Empty;
+        if (metadata.CompileInfo is { } encoded && ExternalTermFormat.Decode(encoded) is Cons recorded)
+        {
+            info = ToValue(recorded.Tail);
+        }
+
+        // COMPILER_VSN belongs to the build of beam_asm. Supply it before
+        // assembly, so CInf is written exactly once by the translated pass.
+        Current!.BuildVersion = compilerVersion;
+        object module = Unwrap(Pass_beam_asm.Run_module_4(
+            code,
+            From(extra),
+            info,
+            options
+        ));
+        byte[] image = Bits(module).ToArray();
+        if (!Has("strip_types"))
+        {
+            return image;
+        }
+
+        // compile:beam_strip_types/2 runs after assembly and removes only Type.
+        return BeamContainerWriter.Write(BeamStructureReader.ReadChunks(new BeamCursor(image))
+            .Where(chunk => chunk.Id != "Type")
+            .Select(chunk => (chunk.Id, chunk.Payload.ToArray())));
+    }
+
+    private void Unless(string flag, Func<object, object, object> pass)
+    {
+        if (!Has(flag))
+        {
+            Run(pass);
+        }
+    }
+
+    private void Run(Func<object, object, object> pass) => code = Unwrap(pass(code, options));
+
+    private static object Unwrap(object response)
+    {
+        if (response is object[] { Length: >= 2 } tuple && tuple[0] is "ok")
+        {
+            return tuple[1];
+        }
+
+        throw new NotSupportedException(PassDiagnostics.PassFailed(Show(response)));
+    }
+
+    private void Validate(string level)
+    {
+        object check = Pass_beam_validator.Run_validate_2(code, level);
+        if (check is not "ok")
+        {
+            throw new InvalidOperationException(PassDiagnostics.ValidationFailed(level, Show(check, 14)));
+        }
+    }
+}

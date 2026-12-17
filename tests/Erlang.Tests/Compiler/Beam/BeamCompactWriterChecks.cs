@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Numerics;
-using Erlang.Compiler;
+using Erlang.Compiler.Passes;
 
 namespace Erlang.Tests;
 
@@ -41,9 +41,8 @@ internal static class BeamCompactWriterChecks
             string[] fields = row.TrimEnd('\r').Split(' ');
             int tag = int.Parse(fields[0], CultureInfo.InvariantCulture);
             BigInteger value = BigInteger.Parse(fields[1], CultureInfo.InvariantCulture);
-            using var output = new MemoryStream();
-            BeamCompactWriter.Write(output, tag, value);
-            string actual = Convert.ToHexString(output.ToArray());
+            object operand = Pass_beam_asm.Run_encode_2((long)tag, PassPrimitives.Narrow(value));
+            string actual = Convert.ToHexString(PassPrimitives.Io(PassPrimitives.From([operand])));
             if (actual != fields[2])
             {
                 throw new InvalidOperationException(FormattableString.Invariant($"BEAM operand {tag}/{value}: expected {fields[2]}, got {actual}."));

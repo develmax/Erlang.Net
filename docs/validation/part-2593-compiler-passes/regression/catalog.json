@@ -1,0 +1,44 @@
+{
+  "BaselineFile": "docs/validation/part-2592-pr150-validation/regression/full-managed.json",
+  "BaselineSha256": "36cf3f48ed879a93f1d39c56b3407c69875f8543277e06ccbba46b248d48acbe",
+  "BaselineCount": 10718,
+  "CurrentListing": "fe9d5a3c6eb30ae15869ef02a2f41c31353933bba0a9c642c05a0a716e24dfef",
+  "Total": 10734,
+  "Blocks": {
+    "otp": 1295,
+    "terms": 1695,
+    "tooling": 1178,
+    "compiler": 4823,
+    "processes": 1366,
+    "native": 183,
+    "ports-distribution": 194
+  },
+  "PartitionSource": "tools/Validation/Erlang.CiReuse/runtime-shards.py",
+  "PartitionSHA256": "ef9d4f5ddd5c391ba721ad5f7f793101e9b540e3d37ed86d01d400da4c0996bb",
+  "PartitionCounts": {
+    "runtime-terms": 1695,
+    "runtime-tooling": 1178,
+    "runtime-platform": 7861
+  },
+  "Added": [
+    "compiler/beam/compiled-otp-passes",
+    "compiler/beam/epp-replaces-only-the-current-directory",
+    "compiler/beam/epp-source-encoding-and-filedoc-path",
+    "compiler/beam/folds-pure-calls-with-runtime-error-boundaries",
+    "compiler/beam/generator-follows-apply-and-make-fun-exports",
+    "compiler/beam/otp-epp-lint-errors-and-valid-joins",
+    "compiler/beam/otp-exprs-carries-bindings-and-preserves-errors",
+    "compiler/beam/parse-transform-info-selects-annotation-locations",
+    "compiler/beam/pins-opened-inputs-and-folds-closed-literal-bits",
+    "compiler/beam/prepared-exports-defer-to-the-invoking-runtime",
+    "compiler/beam/preserve-source-argument-for-unmapped-header-search",
+    "compiler/beam/propagates-closed-list-and-closure-types",
+    "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+    "compiler/beam/relocated-filedoc-uses-the-mapped-source-directory",
+    "compiler/beam/transform-export-dispatch-and-order",
+    "compiler/beam/transformed-forms-drive-both-backends"
+  ],
+  "Removed": [],
+  "Duplicates": 0,
+  "Status": "Listing only. Actual executions are checked against the complete ordered catalog separately."
+}

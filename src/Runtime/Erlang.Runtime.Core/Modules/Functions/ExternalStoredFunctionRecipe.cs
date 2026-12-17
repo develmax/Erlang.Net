@@ -6,6 +6,6 @@ internal sealed record ExternalStoredFunctionRecipe(RuntimeFunctionEntries Owner
     {
         if (environment.Count != 0) throw new InvalidOperationException(RuntimeEtsFoundationNames.UnsupportedFunction);
 
-        return Owner.ExternalForArtifactInspection(Identity);
+        return Owner.ExternalWithDeferredResolution(Identity);
     }
 }

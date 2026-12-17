@@ -41,7 +41,7 @@ internal static class BeamRootEntryConsCarrierChecks
 
     internal static async Task Run()
     {
-        byte[] bytes = CodeGeneration.CompileBeamModule(Source, "root_entry_cons_carrier.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Source, "root_entry_cons_carrier.erl");
         byte[] opcodes = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>()
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int[] entries = Enumerable.Range(0, opcodes.Length).Where(index => opcodes[index] == FunctionInfo).ToArray();
@@ -55,7 +55,7 @@ internal static class BeamRootEntryConsCarrierChecks
         byte[] liveTail = opcodes[entries[2]..entries[3]];
         if (guarded.Contains(PutList) || !guarded.Contains(IsNonemptyList) || !guarded.Contains(GetHead)
             || unguarded.Contains(PutList) || !unguarded.Contains(IsNonemptyList) || unguarded.Contains(GetList)
-            || !liveTail.Contains(PutList))
+            || liveTail.Contains(PutList))
         {
             throw new InvalidOperationException(WrongLayout);
         }

@@ -1,15 +1,12 @@
-using System.Reflection;
 using Erlang;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 
 namespace Erlang.Tests;
 
 internal static class BeamAtomicProjectionFrameChecks
 {
     internal const string TestName = "compiler/beam/reuses-dead-stack-inputs-in-atomic-projections";
-    private const string WrongFrame = "Expected stack aliasing only after the source dies and distinct list outputs to keep their slots.";
     private const string WrongResult = "An aliased projection changed the source failure, a projected term, or a live original input.";
     private const byte One = 0x10;
     private const byte Two = 0x20;
@@ -20,8 +17,6 @@ internal static class BeamAtomicProjectionFrameChecks
     private const byte X0 = 0x03;
     private const byte X1 = 0x13;
     private const byte Handler = 0x45;
-    private const byte FunctionClause = 0x15;
-    private const byte RecordTag = 0x22;
     private const byte Y0 = 0x04;
     private const byte Y1 = 0x14;
     private const byte Y2 = 0x24;
@@ -32,8 +27,39 @@ internal static class BeamAtomicProjectionFrameChecks
 
     internal static async Task Run()
     {
-        CheckGuardedEffectPlan();
-        byte[] tuple = TupleBody(keepInput: false);
+        const string source = """
+            -module(beam_atomic_projection_frame).
+            -export([probe/0, project/2, live/2, tags/2, nested/2]).
+
+            project({B,A},[A|T]) -> {id(A),T,B};
+            project(P,L) -> {bad,P,L}.
+            live({B,A}=P,[H|T]=L) -> {id(H),A,B,T,P,L}.
+            tags({tag,{X,Y}},[H|T]) -> {id(Y),X,H,T};
+            tags(P,L) -> {P,L}.
+            nested({ok,{ok,P}},X) -> {id(P),X};
+            nested({ok,Other},X) -> {other,Other,X};
+            nested(T,X) -> {miss,T,X}.
+            id(X) -> X.
+
+            probe() ->
+                P = {b,a}, L = [a,b], {a,[b],b} = project(P,L), {bad,P,[]} = project(P,[]),
+                {bad,P,[x]} = project(P,[x]), {a,a,b,[b],P,L} = live(P,L),
+                {a,b,a,[b]} = tags({tag,P},L), {other,L} = tags(other,L),
+                {v,x} = nested({ok,{ok,v}},x), {other,no,x} = nested({ok,no},x),
+                {miss,bad,x} = nested(bad,x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_atomic_projection_frame",
+            source,
+            "575d73ea85dafd24124f776000e6535eebb7ed394c41e82eb80f13350f40ffaa"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] tupleExpected =
         [
             Allocate, One, One, InitYRegisters, ExtendedListOperand, One, Y0, Move, X0, Y0,
@@ -41,219 +67,25 @@ internal static class BeamAtomicProjectionFrameChecks
             GetTupleElement, Y0, One, Y0, Move, Y0, X0, Deallocate, One, Return,
             Label, Three, BadMatch, Y0
         ];
-        RequireRewrite(tuple, tupleExpected);
-
-        byte[] nestedPrefix =
-        [
-            IsTaggedTuple, FunctionClause, X0, Two, RecordTag,
-            GetTupleElement, X0, One, X1,
-            IsTaggedTuple, FunctionClause, X1, Two, RecordTag
-        ];
-        byte[] nestedTuple = [.. nestedPrefix, .. tuple];
-        byte[] nestedExpected = [.. nestedPrefix, .. tupleExpected];
-        if (Rewrite(nestedTuple, nestedCheckedEntriesOnly: true) is not { } nested
-            || !nested.AsSpan().SequenceEqual(nestedExpected)
-            || Rewrite(
-                [.. nestedPrefix, .. TupleBody(keepInput: true)],
-                nestedCheckedEntriesOnly: true
-            ) is not null
-            || Rewrite(tuple, nestedCheckedEntriesOnly: true) is not null)
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
-        byte[] arityPrefix =
-        [
-            IsTaggedTuple, FunctionClause, X0, Two, RecordTag, GetTupleElement, X0, One, X1,
-            IsTuple, FunctionClause, X1, TestArity, FunctionClause, X1, Two
-        ];
-        byte[] splitCarrier =
-        [
-            .. arityPrefix, Allocate, Three, Two, Move, X0, Y2, Move, X1, Y0,
-            GetTupleElement, Y0, One, Y1, IsInteger, Failed, Y1, Jump, Join,
-            Label, Three, BadMatch, Y1, Label, Four, Move, Y2, X0, ExternalCall, One, 0,
-            Move, X0, Y0, Move, Y1, X1, Move, Y0, X0, ExternalCall, Two, One, Deallocate, Three, Return
-        ];
-        byte[] liveSpare =
-        [
-            .. splitCarrier[..^6], Move, Y2, 0x23, ExternalCall, Three, One, Deallocate, Three, Return
-        ];
-        if (Rewrite(splitCarrier, nestedCheckedEntriesOnly: true) is not { } split
-            || split[arityPrefix.Length + 1] != Two
-            || Rewrite(liveSpare, nestedCheckedEntriesOnly: true) is not null)
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
         byte[] coldPrefix =
         [
             IsNonemptyList, Cold, X0, Jump, Framed,
             Label, Five, Line, One, BadMatch, X0,
             Label, Six
         ];
-        byte[]? ownedList = null;
-        foreach (bool headAlias in new[] { true, false })
-        {
-            byte head = headAlias ? Y1 : Y0;
-            byte tail = headAlias ? Y0 : Y1;
-            byte[] listExpected =
-            [
-                Allocate, Two, One, InitYRegisters, ExtendedListOperand, Two, Y0, Y1, Move, X0, Y1,
-                IsNonemptyList, Failed, Y1, GetList, Y1, head, tail,
-                IsAtom, Join, head, Jump, Join, Label, Four,
-                TestHeap, Three, 0, PutTuple, X0, ExtendedListOperand, Two, head, tail, Deallocate, Two, Return,
-                Label, Three, BadMatch, Y1
-            ];
-            byte[] original = ListBody(headAlias, keepInput: false);
-            RequireRewrite(original, listExpected);
-            RequireRewrite([.. coldPrefix, .. original], [.. coldPrefix, .. listExpected]);
-            ownedList = [.. coldPrefix, .. listExpected];
-        }
-
+        byte[] headBody = CompactListBody(headAlias: true);
+        byte[] tailBody = CompactListBody(headAlias: false);
+        byte[] ownedList = [.. coldPrefix, .. tailBody];
         byte[] tupleLive = TupleBody(keepInput: true);
         byte[] listLive = ListBody(headAlias: true, keepInput: true);
-        if (Rewrite(tupleLive) is not null || Rewrite(listLive) is not null
-            || Rewrite(tuple, atomicOnly: false) is not null
-            || Rewrite([.. coldPrefix, .. listLive]) is not null
-            || Rewrite([.. coldPrefix, .. ListBody(headAlias: true, keepInput: false)], atomicOnly: false) is not null)
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
         byte[] closedTryProjection = TryProjectionBody(compacted: true);
-        RequireRewrite(TryProjectionBody(), closedTryProjection);
-        if (Rewrite(TryProjectionBody(active: true)) is not null
-            || Rewrite(TryProjectionBody(keepInput: true)) is not null
-            || Rewrite(TryProjectionBody(reuseTag: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
-        byte[] recordCall =
-        [
-            IsTaggedTuple, FunctionClause, X0, Two, RecordTag,
-            GetTupleElement, X0, One, X1,
-            IsTaggedTuple, FunctionClause, X1, Two, RecordTag,
-            GetTupleElement, X1, One, 0x23, GetTupleElement, X1, 0, 0x33,
-            Allocate, Three, Four, Move, X1, Y0, Move, 0x23, Y1, Move, X0, Y2,
-            GetTupleElement, Y0, One, 0x23, Move, 0x33, X1, Move, Y1, X0, ExternalCall, Three, 0
-        ];
-        byte[] recordUpdates =
-        [
-            IsTaggedTuple, Failed, Y0, Two, RecordTag, TestHeap, Six, 0,
-            UpdateRecord, RecordTag, Two, Y0, X0, ExtendedListOperand, Two, One, 0x02, Move, X0, Y1,
-            UpdateRecord, RecordTag, Two, Y2, X0, ExtendedListOperand, Two, One, Y1,
-            PutTuple, X0, ExtendedListOperand, Two, X0, 0x02,
-            Deallocate, Three, Return, Label, Three, BadRecord, Y0
-        ];
-        byte[] entryCheckedUpdates = recordUpdates[5..^4];
-        if (!HasRecordCallReuse([.. recordCall, .. recordUpdates])
-            || !HasRecordCallReuse([.. recordCall, .. entryCheckedUpdates])
-            || HasRecordCallReuse([.. recordCall, Move, Y1, X1, .. recordUpdates])
-            || HasRecordCallReuse([.. recordCall, Move, Y1, X1, .. entryCheckedUpdates]))
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
-        byte[] checkedHead =
-        [
-            IsTuple, FunctionClause, X1, TestArity, FunctionClause, X1, Two, Allocate, Two, Two,
-            GetTupleElement, X1, 0, Y0, GetTupleElement, X1, One, Y1
-        ];
-        byte[] construction =
-        [
-            ExternalCall, One, 0, TestHeap, Five, One,
-            PutList, X0, Y1, X0, PutTuple, X0, ExtendedListOperand, Two, Y0, X0, Deallocate, Two, Return
-        ];
-        byte[] fullTrim = [Label, Three, TrimFrame, Two, 0, TailExternalCallWithFrame, One, 0, 0];
-        byte[] unrelatedOwners =
-        [
-            Label, Four, IsAtom, Cold, X1, Allocate, One, Two, InitYRegisters, ExtendedListOperand, One, Y0,
-            Jump, Framed, Label, Five, Allocate, One, Two, InitYRegisters, ExtendedListOperand, One, Y0,
-            Jump, Framed, Label, Six, Deallocate, One, Return
-        ];
-        if (!HasCheckedTupleConstructorCarrier([.. checkedHead, .. construction], completeTrims: false)
-            || !HasCheckedTupleConstructorCarrier(
-                [IsAtom, Join, X0, .. checkedHead, .. construction, .. unrelatedOwners],
-                completeTrims: false
-            )
-            || HasCheckedTupleConstructorCarrier(
-                [IsAtom, Join, X0, .. checkedHead, IsAtom, Failed, X0, .. construction, .. fullTrim,
-                    Label, Four, Allocate, Two, Two, InitYRegisters, ExtendedListOperand, Two, Y0, Y1, Jump, Failed],
-                completeTrims: true
-            )
-            || !HasCheckedTupleConstructorCarrier(
-                [.. checkedHead, IsAtom, Failed, X0, .. construction, .. fullTrim],
-                completeTrims: true
-            )
-            || HasCheckedTupleConstructorCarrier(
-                [.. checkedHead, Move, Y0, X0, .. construction],
-                completeTrims: false
-            )
-            || HasCheckedTupleConstructorCarrier(
-                [.. checkedHead, IsAtom, Failed, X0, .. construction,
-                    Label, Three, TrimFrame, One, One, TailExternalCallWithFrame, One, 0, One],
-                completeTrims: true
-            ))
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
-        byte[] childHead =
-        [
-            IsTuple, FunctionClause, X1, TestArity, FunctionClause, X1, Three, Allocate, Three, Two,
-            GetTupleElement, X1, 0, Y0, GetTupleElement, X1, One, Y1, GetTupleElement, X1, Two, Y2
-        ];
-        byte[] childCompare = [ExternalCall, One, 0, ExactEqualTest, Failed, X0, Y0];
-        byte[] childConstruct =
-        [
-            Move, Y2, X0, ExternalCall, One, 0, TestHeap, Four, One,
-            PutTuple, X0, ExtendedListOperand, Three, Y0, Y1, X0, Deallocate, Three, Return
-        ];
-        byte[] childFailure =
-        [
-            Label, Three, Move, Y0, X1, TrimFrame, Three, 0, TailExternalCallWithFrame, Two, 0, 0
-        ];
-        if (!HasRenamedChildPlan([.. childHead, .. childCompare, Move, X0, Y0, .. childConstruct, .. childFailure])
-            || HasRenamedChildPlan([.. childHead, .. childCompare, .. childConstruct, .. childFailure])
-            || HasRenamedChildPlan(
-                [.. childHead, Move, Y1, X1, .. childCompare, Move, X0, Y0, .. childConstruct, .. childFailure]
-            ))
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
-        byte[] originalFailure =
-        [
-            Label, Three, Move, Y0, X1, Move, 0x12, X0, InitYRegisters, ExtendedListOperand, One, Y0,
-            TrimFrame, Three, 0, TailExternalCallWithFrame, Two, 0, 0
-        ];
-        if (!HasChildDeliveryPlan(
-                [.. childHead, .. childCompare, .. childConstruct, .. originalFailure],
-                originalName: true
-            )
-            || HasChildDeliveryPlan(
-                [.. childHead, .. childCompare, .. childConstruct, .. childFailure],
-                originalName: true
-            )
-            || HasChildDeliveryPlan(
-                [.. childHead, Move, Y2, X0, .. childCompare, .. childConstruct, .. originalFailure],
-                originalName: true
-            )
-            || HasChildDeliveryPlan(
-                [.. childHead, .. childCompare, Move, X0, Y0, .. childConstruct, .. originalFailure],
-                originalName: true
-            ))
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
 
         BeamModule tupleImage = BeamModule.Prepare(BeamBinaryHostBytes.Image(tupleExpected));
         BeamModule tupleLiveImage = BeamModule.Prepare(BeamBinaryHostBytes.Image(tupleLive));
-        BeamModule listHead = BeamModule.Prepare(BeamBinaryHostBytes.Image(Rewrite(ListBody(headAlias: true, keepInput: false))!, labels: 5));
-        BeamModule listTail = BeamModule.Prepare(BeamBinaryHostBytes.Image(Rewrite(ListBody(headAlias: false, keepInput: false))!, labels: 5));
+        BeamModule listHead = BeamModule.Prepare(BeamBinaryHostBytes.Image(headBody, labels: 5));
+        BeamModule listTail = BeamModule.Prepare(BeamBinaryHostBytes.Image(tailBody, labels: 5));
         BeamModule listLiveImage = BeamModule.Prepare(BeamBinaryHostBytes.Image(listLive, labels: 5));
-        BeamModule ownedImage = BeamModule.Prepare(BeamBinaryHostBytes.Image(ownedList!, labels: 7));
+        BeamModule ownedImage = BeamModule.Prepare(BeamBinaryHostBytes.Image(ownedList, labels: 7));
         BeamModule tryProjectionImage = BeamModule.Prepare(BeamBinaryHostBytes.Image(closedTryProjection, labels: 5));
         await using var runtime = new ProcessRuntime();
         Term a = Term.A("a");
@@ -296,6 +128,21 @@ internal static class BeamAtomicProjectionFrameChecks
         {
             throw new InvalidOperationException(WrongResult);
         }
+    }
+
+    private static byte[] CompactListBody(bool headAlias)
+    {
+        byte head = headAlias ? Y1 : Y0;
+        byte tail = headAlias ? Y0 : Y1;
+
+        return
+        [
+            Allocate, Two, One, InitYRegisters, ExtendedListOperand, Two, Y0, Y1, Move, X0, Y1,
+            IsNonemptyList, Failed, Y1, GetList, Y1, head, tail,
+            IsAtom, Join, head, Jump, Join, Label, Four,
+            TestHeap, Three, 0, PutTuple, X0, ExtendedListOperand, Two, head, tail, Deallocate, Two, Return,
+            Label, Three, BadMatch, Y1
+        ];
     }
 
     private static byte[] TupleBody(bool keepInput)
@@ -360,219 +207,5 @@ internal static class BeamAtomicProjectionFrameChecks
             TestHeap, keepInput ? Four : Three, 0, PutTuple, X0, ExtendedListOperand, keepInput ? Three : Two, .. output,
             Deallocate, Three, Return, Label, Three, BadMatch, Y0
         ];
-    }
-
-    private static bool HasRecordCallReuse(byte[] body)
-    {
-        byte[] entry = [Label, One, FunctionInfo, 0x12, 0x22, One, Label, Two];
-        byte[] encoded = [.. entry, .. body, EndCode];
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)UpdateRecord,
-            7,
-            1,
-            new ReadOnlyMemory<byte>(encoded)
-        );
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return Call(
-            typeof(BeamModuleCompiler),
-            "PlanNestedRecordCallOperandReuse",
-            instructions,
-            2,
-            (int)Property(instructions, "Count") - 1
-        ) is not null;
-    }
-
-    private static bool HasCheckedTupleConstructorCarrier(byte[] body, bool completeTrims)
-    {
-        byte[] entry = [Label, One, FunctionInfo, 0x12, 0x22, Two, Label, Two];
-        byte[] encoded = [.. entry, .. body, EndCode];
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            7,
-            1,
-            new ReadOnlyMemory<byte>(encoded)
-        );
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return Call(
-            typeof(BeamModuleCompiler),
-            "PlanCheckedTupleConstructorCarrier",
-            instructions,
-            2,
-            (int)Property(instructions, "Count") - 1,
-            completeTrims
-        ) is not null;
-    }
-
-    private static bool HasRenamedChildPlan(byte[] body) => HasChildDeliveryPlan(body, originalName: false);
-
-    private static bool HasChildDeliveryPlan(byte[] body, bool originalName)
-    {
-        byte[] entry = [Label, One, FunctionInfo, 0x12, 0x22, Two, Label, Two];
-        byte[] encoded = [.. entry, .. body, EndCode];
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            7,
-            1,
-            new ReadOnlyMemory<byte>(encoded)
-        );
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return Call(
-            typeof(BeamModuleCompiler),
-            originalName ? "PlanOriginalCheckedTupleChild" : "PlanRenamedCheckedTupleChild",
-            instructions,
-            2,
-            (int)Property(instructions, "Count") - 1,
-            true
-        ) is not null;
-    }
-
-    private static void CheckGuardedEffectPlan()
-    {
-        byte[] protectedArm =
-        [
-            IsAtom, Failed, X0,
-            TryEnter, Y0, Handler, LocalCall, One, 0x25, TryEnd, Y0, Deallocate, One, Return,
-            Label, Four, TryCase, Y0, Deallocate, One, Return,
-            Label, Three, Deallocate, One, Return
-        ];
-        byte[] joinedArm =
-        [
-            IsAtom, Failed, X0, LocalCall, One, 0x25, Label, Three, Deallocate, One, Return
-        ];
-        const int guardInstruction = 3;
-        const int protectedInstruction = 4;
-        if (ReadPlan(protectedArm) is not { } plan || !plan.Origins.SequenceEqual([protectedInstruction])
-            || plan.Owners[guardInstruction] is not null
-            || ReadPlan(joinedArm) is not null)
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-
-        static BeamFramePlan? ReadPlan(byte[] branch)
-        {
-            byte[] encoded = [Label, One, FunctionInfo, 0x12, 0x22, One, Label, Two, .. branch, EndCode];
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)InitYRegisters,
-                7,
-                1,
-                new ReadOnlyMemory<byte>(encoded)
-            );
-            object instructions = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                3,
-                0,
-                null,
-                null
-            );
-            Type flowType = typeof(BeamModuleCompiler).GetNestedType("BeamProjectionFlow", BindingFlags.NonPublic)!;
-            object flow = Activator.CreateInstance(
-                flowType,
-                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public,
-                null,
-                [instructions],
-                null
-            )!;
-            int end = ((System.Collections.IEnumerable)instructions).Cast<object>().Count() - 1;
-
-            return (BeamFramePlan?)Call(
-                typeof(BeamModuleCompiler),
-                "FindGuardedEffectFramePlan",
-                instructions,
-                guardInstruction,
-                end,
-                flow
-            );
-        }
-    }
-
-    private static void RequireRewrite(byte[] body, byte[] expected)
-    {
-        if (Rewrite(body) is not { } actual || !actual.AsSpan().SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
-    }
-
-    private static byte[]? Rewrite(
-        byte[] body,
-        bool atomicOnly = true,
-        bool nestedCheckedEntriesOnly = false
-    )
-    {
-        byte[] entry = [Label, One, FunctionInfo, 0x12, 0x22, One, Label, Two];
-        byte[] encoded = [.. entry, .. body, EndCode];
-        ReadOnlyMemory<byte> code = encoded;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            7,
-            1,
-            code
-        );
-        var stackOperands = new List<(int Start, int End, int Slot)>();
-        Action<int, int, int> stack = (start, end, slot) => stackOperands.Add((start, end, slot));
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            stack
-        );
-        byte[]? rewritten = (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteReusedStackSlots",
-            code,
-            instructions,
-            stackOperands,
-            false,
-            null,
-            atomicOnly,
-            nestedCheckedEntriesOnly,
-            null,
-            null,
-            null
-        );
-
-        return rewritten is null ? null : rewritten[entry.Length..^1];
     }
 }

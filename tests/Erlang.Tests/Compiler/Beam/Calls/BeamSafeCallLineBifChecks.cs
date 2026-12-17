@@ -1,71 +1,40 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamBinaryHostNames;
-
 namespace Erlang.Tests;
 
 internal static class BeamSafeCallLineBifChecks
 {
     internal const string TestName = "compiler/beam/keeps-safe-call-line-analysis-through-safe-bif0";
-    private const string Failure = "A recognized safe BIF may carry a fresh line to the next throwing operation.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_safe_call_line_bif");
-        var safeImports = new HashSet<int> { 0, 1 };
-        object external = CreateInstruction(ExternalCall, Op(Unsigned, 0), Op(Unsigned, 0));
-        object nofail = CreateInstruction(BifZero, Op(Unsigned, 1), Op(X, 0));
-        object unknown = CreateInstruction(BifZero, Op(Unsigned, 2), Op(X, 0));
-        object line = CreateInstruction(Line, Op(Unsigned, 1));
+        const string source = """
+            -module(beam_safe_call_line_bif).
+            -export([probe/0, safe/1, unknown/2, changed/1]).
 
-        if (!CanDrop(external, nofail, line)
-            || CanDrop(external, unknown, line)
-            || CanDrop(
-                external,
-                nofail,
-                unknown,
-                line
-            ))
-        {
-            throw new InvalidOperationException(Failure);
-        }
+            safe(X) ->
+                P = id(X),
+                N = self(),
+                {N,element(1,P)}.
+            unknown(X, Fun) ->
+                P = id(X),
+                N = Fun(),
+                {N,element(1,P)}.
+            changed(X) ->
+                P = id(X),
+                N = length(P),
+                {N,hd(P)}.
+            id(X) -> X.
 
-        return Task.CompletedTask;
-
-        bool CanDrop(params object[] instructions)
-        {
-            Array body = Array.CreateInstance(BeamBinaryHostAccess.Type(Instruction), instructions.Length);
-            for (int index = 0; index < instructions.Length; index++)
-            {
-                body.SetValue(instructions[index], index);
-            }
-
-            return (bool)Call(
-                compiler,
-                "CanDropSafeCallLine",
-                body,
-                0,
-                safeImports
-            );
-        }
-    }
-
-    private static object CreateInstruction(byte opcode, params object[] operands)
-    {
-        object definition = New(
-            Definition,
-            opcode,
-            string.Empty,
-            operands.Length,
-            false
-        );
-
-        return New(
-            Instruction,
-            0,
-            definition,
-            Ops(operands)
+            probe() ->
+                Me = self(), {Me,a} = safe({a}), {'EXIT',{badarg,_}} = (catch safe(no)),
+                {marker,v} = unknown({v},fun() -> marker end),
+                early = (catch unknown(no,fun() -> throw(early) end)),
+                {1,x} = changed([x]), {'EXIT',{badarg,_}} = (catch changed([])),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_safe_call_line_bif",
+            source,
+            "92de3f7c5d28caeceedcde676545c6a1c4883c0c76f14d0822cd50632ca54269"
         );
     }
 }

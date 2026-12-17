@@ -1,0 +1,72 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/adjacent-arithmetic-number-result",
+    "compiler/beam/dispatches-exhaustive-list-predicate-cases",
+    "compiler/beam/generated-list-result-types-its-local-consumer",
+    "compiler/beam/generic-map-patterns-annotate-proven-inputs",
+    "compiler/beam/inferred-local-proper-list-result",
+    "compiler/beam/local-success-integer-result",
+    "compiler/beam/math-success-numeric-results",
+    "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+    "compiler/beam/repeated-numeric-operand",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards"
+  ],
+  "Passed": 10,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/adjacent-arithmetic-number-result",
+      "Status": "Passed",
+      "Milliseconds": 1087
+    },
+    {
+      "Name": "compiler/beam/generic-map-patterns-annotate-proven-inputs",
+      "Status": "Passed",
+      "Milliseconds": 854
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 222
+    },
+    {
+      "Name": "compiler/beam/generated-list-result-types-its-local-consumer",
+      "Status": "Passed",
+      "Milliseconds": 291
+    },
+    {
+      "Name": "compiler/beam/local-success-integer-result",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "compiler/beam/repeated-numeric-operand",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/inferred-local-proper-list-result",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/math-success-numeric-results",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/dispatches-exhaustive-list-predicate-cases",
+      "Status": "Passed",
+      "Milliseconds": 138
+    }
+  ]
+}

@@ -48,12 +48,12 @@ internal static class BeamStrictListGeneratorHelperChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(beam), "Functions")).Cast<object>()
             .Select(function => (string)Property(function, "Name")).ToHashSet(StringComparer.Ordinal);
         if (!functions.Contains(StrictHelper) || !functions.Contains(FilteredHelper) || !functions.Contains(SplitHelper)
             || !functions.Contains("-variable/1-lc$^0/1-0-")
-            || functions.Any(function => function.StartsWith("-nested/1-lc$^", StringComparison.Ordinal)))
+            || !functions.Any(function => function.StartsWith("-nested/1-lc$^", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException(WrongHelpers);
         }

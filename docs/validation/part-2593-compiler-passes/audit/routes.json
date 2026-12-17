@@ -1,0 +1,99 @@
+{
+  "StartingHead": "137bf47d72e34a2ac76e11bd81a67e02fb7f6636",
+  "PinnedOtp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Before": 2434,
+  "After": 377,
+  "Removed": 2211,
+  "New": 154,
+  "Kept": 223,
+  "RemovedPartialFiles": 2176,
+  "RemovedCompilationByDirectory": {
+    "Optimization": 404,
+    "Emission": 1762,
+    "Assembly": 8,
+    "Transforms": 6,
+    "Analysis": 13,
+    ".": 1,
+    "Source": 2,
+    "Metadata": 7
+  },
+  "RemovedOutsideCompilation": [
+    "src/Compiler/Erlang.Compiler/Syntax/Attributes/EunitAutoExport.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/BeamConditionalExpression.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/BeamFileTransition.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/BeamMacroArguments.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/BeamMacroDiagnostics.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/BeamMacroPreprocessor.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/BeamMacroStringification.cs",
+    "src/Compiler/Erlang.Compiler/Syntax/Parser.Assembly.cs"
+  ],
+  "CheckedInTranslation": 136,
+  "OtherCompilationFiles": 70,
+  "CheckedTerms": {
+    "BeamModuleCompiler": [],
+    "WritePassModule": [],
+    "BeamReleasePassCompiler": [],
+    "--pass-provider": [],
+    "cte_track": [],
+    "ct_event.hrl": []
+  },
+  "Callers": {
+    "BeamPassCompiler.Compile(": [
+      {
+        "File": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+        "Line": 159
+      },
+      {
+        "File": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+        "Line": 175
+      }
+    ],
+    "BeamPassCompiler.CompileAssembly(": [
+      {
+        "File": "src/Compiler/Erlang.Compiler/Compilation/Assembly/CodeGeneration.Assembly.cs",
+        "Line": 16
+      }
+    ],
+    "BeamPassCompiler.CompileHosted(": [
+      {
+        "File": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+        "Line": 215
+      }
+    ]
+  },
+  "Scan": "All compiler project C# sources outside bin/obj plus top-level validation corpus C# files. Lexical inventory, supplemented by route inspection and execution tests.",
+  "WorkflowIdentitiesOnly": {
+    ".github/workflows/nif-pending-native.yml": [
+      {
+        "Previous": "DBAD1B9004DB7F484667D0A8F26FABD2D339A20DF3E04374D558C138BB012B27",
+        "Updated": "BC14633D729C4A746969A521A4FC4D1821EC695916C98BD7697AAF40182FEFDE"
+      }
+    ],
+    ".github/workflows/nif-reallocation-native.yml": [
+      {
+        "Previous": "4CC575317CE313E3BF9363A66D217B0CF0BA7DD0E567DDE443C7570B715BE301",
+        "Updated": "1EBFD4278867F68F233B5CE3762F9CA737A8BDF272C1A26016ADE13978E1C0A9"
+      }
+    ],
+    ".github/workflows/nif-upgrade-integrated.yml": [
+      {
+        "Previous": "E180B73C0176517E4D205BD9FA6CA97B380ABB04DBC5740CD8EE554B387A98FF",
+        "Updated": "48ACEA7E96B2AFE6FFE312C1E306F999808F7D877008CF9B2AFF515D65EB49F8"
+      }
+    ],
+    ".github/workflows/validate.yml": [
+      {
+        "Previous": "DDE7775E2E92C6A8A04083A085CC02B19A08161AA3E6BF2D7F8798B246E74CA4",
+        "Updated": "F0A541CDAFF91E9DFC5EB16CE107A27DFF9F28980ED6F9D4418A3ECCFAE8D899"
+      },
+      {
+        "Previous": "D16DB1991567225EB0E7A3C22FD9F75F604FD77CC54CF360C34791E927EBC840",
+        "Updated": "41F24E974F5ADC8B78F89B3FC811B8D6B12372046D1BE8C26FEEA52853FB1259"
+      },
+      {
+        "Previous": "2263B930CC381C82A1FD3905D87372B1B21BCEE419E14CB1BC7C7FB77034B029",
+        "Updated": "F8700787F2E265ED9BFB75B24557B3748BF4BB6B8EFB655EA25C61BA236005FB"
+      }
+    ]
+  }
+}

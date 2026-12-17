@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 7,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/library441/ets-compressed-read-lease-and-canceled-capture",
+    "runtime/library441/ets-compressed-real-storage-and-mutations",
+    "runtime/library442/ets-compressed-authentic-fun-key-value-owned-census",
+    "runtime/library442/ets-compressed-foreign-owner-atomic-refusal",
+    "runtime/library442/ets-compressed-mid-decode-cancellation",
+    "runtime/library442/ets-compressed-mid-encode-cancellation",
+    "runtime/library442/ets-compressed-source-roots-and-owner-resource-release"
+  ],
+  "Passed": 7,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/library441/ets-compressed-real-storage-and-mutations",
+      "Status": "Passed",
+      "Milliseconds": 676
+    },
+    {
+      "Name": "runtime/library441/ets-compressed-read-lease-and-canceled-capture",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/library442/ets-compressed-authentic-fun-key-value-owned-census",
+      "Status": "Passed",
+      "Milliseconds": 460
+    },
+    {
+      "Name": "runtime/library442/ets-compressed-source-roots-and-owner-resource-release",
+      "Status": "Passed",
+      "Milliseconds": 170
+    },
+    {
+      "Name": "runtime/library442/ets-compressed-mid-encode-cancellation",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "runtime/library442/ets-compressed-mid-decode-cancellation",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "runtime/library442/ets-compressed-foreign-owner-atomic-refusal",
+      "Status": "Passed",
+      "Milliseconds": 48
+    }
+  ]
+}

@@ -36,14 +36,14 @@ internal static class BeamClosedIntegerGuardChoicesChecks
 
     private static bool HasIntegerGuardTable(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_closed_integer_guard_choices.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_closed_integer_guard_choices.erl"));
         var atoms = ((IEnumerable)Property(Property(code, "Structure"), "Atoms")).Cast<string?>().ToArray();
         var operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(operation => Opcode(operation) != FunctionInfo || atoms[Value(Operands(operation)[1])] != "classify")
             .Skip(1).TakeWhile(operation => Opcode(operation) != FunctionInfo).ToArray();
 
         return operations.Any(operation => Opcode(operation) == SelectValue)
-            && operations.Any(operation => Opcode(operation) == AllocateHeap && Value(Operands(operation)[0]) == 1)
+            && operations.Any(operation => Opcode(operation) == AllocateHeap && Operands(operation).Select(Value).SequenceEqual([0, 2, 1]))
             && operations.Count(operation => Opcode(operation) == IsGreaterOrEqual) == 2;
     }
 

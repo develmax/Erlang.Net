@@ -15,14 +15,14 @@ internal static class BeamFramelessHeadBifChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         object[] run = Read("run");
         int head = Array.FindIndex(run, instruction => Opcode(instruction) == BifOne);
         if (HasFrame(run) || head < 1 || Opcode(run[head - 1]) != Line
             || !run.Any(instruction => Opcode(instruction) == TailLocalCall)
-            || !run.Any(instruction => Opcode(instruction) == TestHeap))
+            || run.Any(instruction => Opcode(instruction) == TestHeap))
         {
             throw new InvalidOperationException(WrongFrame);
         }
@@ -35,7 +35,7 @@ internal static class BeamFramelessHeadBifChecks
             throw new InvalidOperationException(WrongElement);
         }
 
-        if (!HasFrame(Read("dynamic_element")) || !HasFrame(Read("preceded")) || !HasFrame(Read("protected")))
+        if (HasFrame(Read("dynamic_element")) || !HasFrame(Read("preceded")) || !HasFrame(Read("protected")))
         {
             throw new InvalidOperationException(WrongControl);
         }

@@ -1,0 +1,133 @@
+{
+  "Autocrlf": {
+    "false": 7,
+    "true": 7
+  },
+  "EntryPoint": "focused-source-admission from .github/workflows/validate.yml",
+  "Fix": "8588dc526402fcae7d97533affd1928d37896a99",
+  "Jobs": [
+    {
+      "error": "2026-12-17T22:48:49.2158398Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287060,
+      "job": "local-regressions (runtime-platform)"
+    },
+    {
+      "error": "2026-12-17T22:49:24.8889105Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287086,
+      "job": "local-regressions (libraries)"
+    },
+    {
+      "error": "2026-12-17T22:48:50.8279368Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287098,
+      "job": "local-regressions (owned)"
+    },
+    {
+      "error": "2026-12-17T22:48:55.6124144Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287099,
+      "job": "local-regressions (runtime-tooling)"
+    },
+    {
+      "error": "2026-12-17T22:48:54.3659795Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287216,
+      "job": "local-regressions (runtime-terms)"
+    },
+    {
+      "error": "2026-12-17T22:49:06.8469934Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287229,
+      "job": "local-regressions (native)"
+    },
+    {
+      "error": "2026-12-17T22:48:24.2806508Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287268,
+      "job": "local-regressions (bif)"
+    },
+    {
+      "error": "2026-12-17T22:48:54.6066162Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287287,
+      "job": "local-regressions (tooling)"
+    },
+    {
+      "error": "2026-12-17T22:48:55.9542238Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287291,
+      "job": "local-regressions (catalog)"
+    },
+    {
+      "error": "2026-12-17T22:48:27.0612369Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287323,
+      "job": "local-regressions (packages)"
+    },
+    {
+      "error": "2026-12-17T22:49:01.6564492Z ValueError: Source-plan consistency failed; all independent results retained",
+      "failedSteps": [
+        "Require all independent passive source admissions before SDK work",
+        "Require every assigned source and comparison stage"
+      ],
+      "focused13": true,
+      "id": 154737287535,
+      "job": "local-regressions (observers)"
+    },
+    {
+      "error": "Aggregate failed",
+      "failedSteps": [
+        "Require every Windows validation group"
+      ],
+      "focused13": false,
+      "id": 154739032028,
+      "job": "local-regressions"
+    }
+  ],
+  "PreflightSha256": "d355d2c65ec127e5cf3b1c50423def38d04d8228a66a1bbf5a78588b072867db",
+  "ReadinessInput": "4260f33eec6de42363f38082143bba86cdab79858e751451a9fc36b05ccce366",
+  "Run": 50176328013,
+  "Source": "2e3cc811402c95a2bdc3b31f61c5b4f9d8b98aba"
+}

@@ -229,7 +229,7 @@ internal static class LibraryDependencyOriginalHostChecks
                         Require(image.NativePrimitiveExports.Count == count);
                         if (image.Name == Unicode)
                             Require(image.NativePrimitiveExports.Select(export => export.Name + "/" + export.Arity).Order(StringComparer.Ordinal)
-                                .SequenceEqual(UnicodeNative.Order(StringComparer.Ordinal)));
+                                .SequenceEqual(LibraryDependencyOriginalNames.UnicodeNative.Order(StringComparer.Ordinal)));
                     }
                 }
             );

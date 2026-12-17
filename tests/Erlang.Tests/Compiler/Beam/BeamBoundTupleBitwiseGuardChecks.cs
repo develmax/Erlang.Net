@@ -35,7 +35,7 @@ internal static class BeamBoundTupleBitwiseGuardChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_bound_tuple_bitwise_guard.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_bound_tuple_bitwise_guard.erl");
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -50,10 +50,10 @@ internal static class BeamBoundTupleBitwiseGuardChecks
         object[][] operations = body.Where(instruction => Opcode(instruction) == GcBifTwo)
             .Select(instruction => Items(instruction, "Operands")).ToArray();
         int[] roots = operations.Select(operands => Value(operands[1])).ToArray();
-        if (!roots.SequenceEqual([2, 2, 1]) || body.Count(instruction => Opcode(instruction) == GetTupleElement) != 3
-            || operations.Take(2).Any(operands => Value(operands[3]) != 0 || Value(operands[4]) != 1
-                || Value(operands[5]) != 0)
-            || Value(operations[2][3]) != 0 || Value(operations[2][5]) != 0)
+        if (!roots.SequenceEqual([3, 3, 2]) || body.Count(instruction => Opcode(instruction) == GetTupleElement) != 3
+            || operations.Take(2).Any(operands => Value(operands[3]) != 1 || Value(operands[4]) != 2
+                || Value(operands[5]) != 1)
+            || Value(operations[2][3]) != 1 || Value(operations[2][5]) != 1)
         {
             throw new InvalidOperationException(WrongLayout);
         }

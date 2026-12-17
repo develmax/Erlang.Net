@@ -66,7 +66,7 @@ internal static class BeamKernelIncludeProfileChecks
 
         var profile = OtpWindowsReleaseProfiles.FindForSource(Kernel, relativeSource)
             ?? throw new InvalidOperationException("The Windows kernel build profile was unavailable.");
-        var paths = OtpWindowsCoreIncludePaths.Find(
+        var paths = OtpWindowsReleaseIncludePaths.Find(
             library,
             Kernel,
             source,

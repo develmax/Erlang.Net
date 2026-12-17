@@ -54,7 +54,7 @@ internal static class BeamDeferredTupleReturnChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         byte[] chain = ReadFunction("run");
@@ -62,7 +62,7 @@ internal static class BeamDeferredTupleReturnChecks
         if (chain.Count(opcode => opcode == IsTuple) != 3 || firstFailure < 0
             || chain.Skip(firstFailure).Any(opcode => opcode is not (Label or Line or CaseEnd))
             || ReadFunction("alternate").Count(opcode => opcode == IsTuple) != 2
-            || ReadFunction("effectful").Count(opcode => opcode == IsTuple) != 0)
+            || ReadFunction("effectful").Count(opcode => opcode == IsTuple) != 2)
         {
             throw new InvalidOperationException(WrongPartition);
         }

@@ -1,0 +1,46 @@
+{
+  "Passed": false,
+  "Scope": "EARLY_CURRENT_MFA_AND_NATIVE_RAW_BINDINGS_ONLY",
+  "Mfa": {
+    "Passed": true,
+    "Scope": "EARLY_RAW_SOURCE_AND_EVIDENCE_BINDINGS_ONLY",
+    "VerifiedSourceFiles": 2270,
+    "AllSourceEvidenceRows": 5059,
+    "UniqueRawFiles": 2458,
+    "Failures": [],
+    "RawBytesOnly": true,
+    "TextNormalizationPerformed": false,
+    "ClassificationOrRegistryValidationPerformed": false,
+    "FullReadinessReplaced": false,
+    "BuildSdkOrProductVmExecuted": false
+  },
+  "Native": {
+    "Passed": false,
+    "AllSourceEvidenceRows": 342,
+    "UniqueRawFiles": 313,
+    "CurrentBoundSourceFiles": 295,
+    "Failures": [
+      {
+        "Label": "Entries[21].SourceBindings[173]",
+        "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
+        "Expected": "DDE7775E2E92C6A8A04083A085CC02B19A08161AA3E6BF2D7F8798B246E74CA4",
+        "Actual": "F0A541CDAFF91E9DFC5EB16CE107A27DFF9F28980ED6F9D4418A3ECCFAE8D899"
+      }
+    ],
+    "HistoricalSourceEquivalenceValidatedAsCurrent": false
+  },
+  "AllSourceEvidenceRows": 5401,
+  "Failures": [
+    {
+      "Label": "Entries[21].SourceBindings[173]",
+      "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
+      "Expected": "DDE7775E2E92C6A8A04083A085CC02B19A08161AA3E6BF2D7F8798B246E74CA4",
+      "Actual": "F0A541CDAFF91E9DFC5EB16CE107A27DFF9F28980ED6F9D4418A3ECCFAE8D899"
+    }
+  ],
+  "RawBytesOnly": true,
+  "TextNormalizationPerformed": false,
+  "ClassificationOrRegistryValidationPerformed": false,
+  "FullReadinessReplaced": false,
+  "BuildSdkOrProductVmExecuted": false
+}

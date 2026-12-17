@@ -12,7 +12,6 @@ internal static class BeamDeferredTupleListArgumentChecks
     internal const string TestName = "compiler/beam/plans-deferred-tuple-list-arguments";
     private const string Construction = "Keep the allocating result in a register and reserve one heap window for the list.";
     private const string Evaluation = "Preserve the operand order and keep shadowed BIFs on the ordinary call path.";
-    private const string SelectedField = "Defer a tuple field only into its owned result arm while the original carrier remains live.";
 
     private const string Source = """
         -module(beam_deferred_tuple_list_argument).
@@ -68,14 +67,52 @@ internal static class BeamDeferredTupleListArgumentChecks
         self() -> fixture_sink:mark(local_self).
         """;
 
-    internal static void Run()
+    internal static async Task Run()
+    {
+        CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_deferred_tuple_list_argument).
+            -export([probe/0, delayed/1, ordered/1, effects/1, fail_first/1, shadow/1]).
+            -compile({no_auto_import,[make_ref/0,self/0]}).
+
+            delayed(T) -> V = erlang:make_ref(), sink(V,[element(2,T),element(1,T)]).
+            ordered(T) -> sink(element(2,T),[erlang:self(),element(1,T)]).
+            effects(T) -> sink(put(seen,changed),[element(2,T),get(seen)]).
+            fail_first(T) -> sink(element(2,T),[put(seen,wrong)]).
+            shadow(T) -> sink(make_ref(),[self(),element(1,T)]).
+            make_ref() -> local_ref.
+            self() -> local_pid.
+            sink(A,B) -> {A,B}.
+
+            probe() ->
+                {Ref,[b,a]} = delayed({a,b}), true = is_reference(Ref),
+                {b,[Pid,a]} = ordered({a,b}), Pid = erlang:self(),
+                {local_ref,[local_pid,a]} = shadow({a,b}),
+                undefined = put(seen,old), {old,[b,changed]} = effects({a,b}),
+                changed = erase(seen),
+                {'EXIT',{badarg,_}} = catch fail_first({a}), undefined = get(seen),
+                {'EXIT',{badarg,_}} = catch effects({a}), changed = erase(seen),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_deferred_tuple_list_argument",
+            source,
+            "9e8fd43374b8f7d7465e9788aaa9d92c28b8984332f11a56df002d10f53161a1"
+        );
+    }
+
+    private static void CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_deferred_tuple_list_argument.erl"));
         object[] instructions = Values(code, "Instructions");
         object[] functions = Values(code, "Functions");
         Check("ordered", 17);
         Check("leading_field", 19);
-        VerifySelectedTupleRead();
 
         CheckDelayed(Body("delayed"), ExternalCall);
         CheckDelayed(Body("guarded"), LocalCall);
@@ -135,74 +172,6 @@ internal static class BeamDeferredTupleListArgumentChecks
             int end = (int)Property(function, "EndInstructionIndex");
 
             return instructions[start..end];
-        }
-    }
-
-    private static void VerifySelectedTupleRead()
-    {
-        if (Rewrite(Fixture()) is not { } actual || !actual.AsSpan().SequenceEqual(Fixture(deferred: true))
-            || Rewrite(Fixture(shared: true)) is not null
-            || Rewrite(Fixture(retainsCarrier: false)) is not null)
-        {
-            throw new InvalidOperationException(SelectedField);
-        }
-
-        static byte[] Fixture(bool deferred = false, bool shared = false, bool retainsCarrier = true)
-        {
-            byte[] field = deferred ? [] : [GetTupleElement, Y(1), U(0), Y(0)];
-            byte[] consumption = deferred ? [GetTupleElement, Y(1), U(0), X(0)] : [Move, Y(0), X(0)];
-            byte[] incoming = shared ? [IsAtom, F(3), Y(1)] : [];
-
-            return
-            [
-                .. Start(
-                    1,
-                    2,
-                    1,
-                    1
-                ),
-                IsTaggedTuple, F(1), X(0), U(2), A(1),
-                Allocate, U(2), U(1), InitYRegisters, ExtendedListOperand, U(1), Y(0),
-                Move, X(0), Y(1), .. field,
-                ExternalCall, U(0), U(0),
-                SelectValue, X(0), F(5), ExtendedListOperand, U(4), A(1), F(3), A(2), F(4),
-                Label, U(3), .. consumption, Deallocate, U(2), Return,
-                Label, U(4), .. incoming, Move, retainsCarrier ? Y(1) : A(2), X(0), Deallocate, U(2), Return,
-                Label, U(5), CaseEnd, X(0), EndCode
-            ];
-        }
-
-        static byte[]? Rewrite(byte[] source)
-        {
-            var code = new ReadOnlyMemory<byte>(source);
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)InitYRegisters,
-                6,
-                1,
-                code
-            );
-            var slots = new List<(int Start, int End, int Slot)>();
-            Action<int, int, int> record = (start, end, slot) => slots.Add((start, end, slot));
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                3,
-                1,
-                null,
-                record
-            );
-
-            return (byte[]?)Call(
-                typeof(BeamModuleCompiler),
-                "SinkTupleReadsAcrossCalls",
-                code,
-                body,
-                slots,
-                new Func<object, bool>(_ => false)
-            );
         }
     }
 

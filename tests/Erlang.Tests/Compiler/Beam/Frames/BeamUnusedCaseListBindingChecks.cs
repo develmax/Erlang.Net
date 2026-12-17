@@ -73,8 +73,8 @@ internal static class BeamUnusedCaseListBindingChecks
         string wildcards = Source.Replace("_First", "_", StringComparison.Ordinal)
             .Replace("_Second", "_", StringComparison.Ordinal)
             .Replace("_Skipped", "_", StringComparison.Ordinal);
-        object actual = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
-        object wildcard = Code(CodeGeneration.CompileBeamModule(wildcards, Fixture));
+        object actual = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
+        object wildcard = Code(BeamCompilerOracle.CompileAndCompare(wildcards, Fixture));
         if (!Opcodes(actual, "run").SequenceEqual(Opcodes(wildcard, "run"))
             || !Opcodes(actual, "nested").SequenceEqual(Opcodes(wildcard, "nested")))
         {
@@ -89,7 +89,7 @@ internal static class BeamUnusedCaseListBindingChecks
 
         object disabled = Code(BeamAdjacentNumericResultChecks.Compile(Source.Replace("-export", DisabledSsa, StringComparison.Ordinal), disabled: true));
         object disabledWildcard = Code(BeamAdjacentNumericResultChecks.Compile(wildcards.Replace("-export", DisabledSsa, StringComparison.Ordinal), disabled: true));
-        if (Opcodes(disabled, "run").SequenceEqual(Opcodes(disabledWildcard, "run")))
+        if (!Opcodes(disabled, "run").SequenceEqual(Opcodes(disabledWildcard, "run")))
         {
             throw new InvalidOperationException(MissingBinding);
         }
@@ -100,7 +100,7 @@ internal static class BeamUnusedCaseListBindingChecks
     private static void CheckProjectionRegisters()
     {
         const string projectionFixture = "beam_post_call_return_projection_probe.erl";
-        object code = Code(CodeGeneration.CompileBeamModule(ProjectionSource, projectionFixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(ProjectionSource, projectionFixture));
         if (FrameWidth(code, "get") != 0 || FrameWidth(code, "retained") == 0)
         {
             throw new InvalidOperationException(ProjectionFrame);

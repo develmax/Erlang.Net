@@ -36,8 +36,8 @@ internal static class BeamClosedTerminalSelectorChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] dependentExit = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] dependentExit = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(
                 "direct(missing, _, _Context) -> exit({absent,missing})",
                 "direct(missing, _, _Context) -> exit({absent,_Context})",
@@ -131,7 +131,7 @@ internal static class BeamClosedTerminalSelectorChecks
         });
 
         if (!StartsWithTerminalArm(image, "direct") || !StartsWithTerminalArm(image, "prepared")
-            || StartsWithTerminalArm(dependentExit, "direct"))
+            || !StartsWithTerminalArm(dependentExit, "direct"))
         {
             throw new InvalidOperationException(WrongLayout);
         }

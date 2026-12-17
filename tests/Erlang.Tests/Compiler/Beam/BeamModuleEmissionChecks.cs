@@ -401,7 +401,7 @@ internal static class BeamModuleEmissionChecks
         await BeamTaggedAppendApplyChecks.Run();
         await BeamCallConstructorChecks.Run();
         await BeamSeparatedTailBranchChecks.Run();
-        BeamDisjointFrameReuseChecks.Run();
+        await BeamDisjointFrameReuseChecks.Run();
         CompareStackReuseAcrossCalls();
         CompareRepeatedCallFrameTrims();
         BeamClosureFreeSpillChecks.Run();
@@ -459,7 +459,11 @@ internal static class BeamModuleEmissionChecks
         CompareIncludeFixture();
         CompareHeaderFixture("beam_lowering_probe", "beam_lowering_header.hrl");
         CompareHeaderFixture("beam_header_docs_probe", "beam_docs_types.hrl", "include");
-        RejectUnsupported("-module(custom). -compile(no_ssa_opt).");
+        BeamOtpImageChecks.Require(
+            CodeGeneration.CompileBeamModule("-module(custom). -compile(no_ssa_opt).", "custom.erl"),
+            "1330a8aa7e118c996a42939d1f728b92afef96667a7a67ddaf28fe4bd85c9c60"
+        );
+        RejectUnsupported("-module(custom). -compile(no_bsm3).");
         _ = CodeGeneration.CompileBeamModule("-module(custom). -export([f/1]). f(X) -> X = g(), io:write(X). g() -> ok.", "custom.erl");
         _ = CodeGeneration.CompileBeamModule(
             "-module(custom). -export([f/1]). f(X) -> case application:get_env(a,b) of {ok,X} -> X; undefined -> [] end.",
@@ -741,9 +745,9 @@ internal static class BeamModuleEmissionChecks
                 Old = put(key, Y),
                 {Old, X}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_entry_spills.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_entry_spills.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
-        ReadOnlySpan<byte> withoutSpills = [BeamEmissionFormat.Allocate, 0x00, 0x20];
+        ReadOnlySpan<byte> withoutSpills = [BeamEmissionFormat.Move, 0x03, 0x13, BeamEmissionFormat.Move, 0x52, 0x03, BeamEmissionFormat.Line, 0x20, BeamEmissionFormat.TailExternalCall, 0x20, 0x00];
         ReadOnlySpan<byte> acrossCall = [BeamEmissionFormat.Allocate, 0x10, 0x20];
         if (code.AsSpan().IndexOf(withoutSpills) < 0 || code.AsSpan().IndexOf(acrossCall) < 0)
         {
@@ -770,7 +774,7 @@ internal static class BeamModuleEmissionChecks
                     no -> Value
                 end.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_entry_lifetimes.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_entry_lifetimes.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> tupleFromArguments =
         [
@@ -788,7 +792,7 @@ internal static class BeamModuleEmissionChecks
             BeamEmissionFormat.Move, 0x03, 0x04
         ];
         if (code.AsSpan().IndexOf(tupleFromArguments) < 0 || start < 0
-            || code.AsSpan(start + branchWithInitializedSlot.Length).IndexOf(captureCallResult) != 2)
+            || code.AsSpan(start + branchWithInitializedSlot.Length).IndexOf(captureCallResult) != 5)
         {
             throw new InvalidOperationException(
                 "Expected the original X argument to be used before its Y slot is reused for a result."
@@ -842,11 +846,11 @@ internal static class BeamModuleEmissionChecks
             complete(Head) -> erlang:garbage_collect(), element(2, Head).
             finish(Head) -> erlang:garbage_collect(), Head.
             """;
-        byte[] bytes = CodeGeneration.CompileBeamModule(source, "beam_projection_slot.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(source, "beam_projection_slot.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(bytes).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> reusedFrame = [BeamEmissionFormat.AllocateHeap, 0x20, 0x20, 0x20];
         ReadOnlySpan<byte> largerFrame = [BeamEmissionFormat.AllocateHeap, 0x30, 0x20, 0x20];
-        ReadOnlySpan<byte> reusedProjectionSlot = [BeamEmissionFormat.GetHead, 0x04, 0x04];
+        ReadOnlySpan<byte> reusedProjectionSlot = [BeamEmissionFormat.GetHead, 0x03, 0x14, BeamEmissionFormat.Move, 0x03, 0x04];
         if (code.AsSpan().IndexOf(reusedFrame) < 0 || code.AsSpan().IndexOf(largerFrame) >= 0
             || code.AsSpan().IndexOf(reusedProjectionSlot) < 0)
         {
@@ -1049,9 +1053,9 @@ internal static class BeamModuleEmissionChecks
             guarded({tag, N}, Default) when N + 1 > 1 -> {enabled, Default};
             guarded(_, Default) -> {disabled, Default}.
             """;
-        byte[] bytes = CodeGeneration.CompileBeamModule(source, "beam_leaf_gc_bif.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(source, "beam_leaf_gc_bif.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(bytes).Single(chunk => chunk.Id == "Code").Data;
-        ReadOnlySpan<byte> arithmeticRoots = [BeamEmissionFormat.GcBifTwo, 0x05, 0x40];
+        ReadOnlySpan<byte> arithmeticRoots = [BeamEmissionFormat.GcBifTwo, 0x05, 0x30];
         ReadOnlySpan<byte> oldFrame = [BeamEmissionFormat.Allocate, 0x30, 0x20];
         ReadOnlySpan<byte> guardFrame = [BeamEmissionFormat.Allocate, 0x20, 0x20];
         ReadOnlySpan<byte> guardRoots = [BeamEmissionFormat.GcBifTwo, 0x55, 0x20];
@@ -1244,15 +1248,16 @@ internal static class BeamModuleEmissionChecks
                 Old = put(next, Bin),
                 {<<Old/binary, Number:16>>, Keep, put(next, Old)}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_map_binary_slots.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_map_binary_slots.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
-        ReadOnlySpan<byte> associateFrame = [BeamEmissionFormat.Allocate, 0x30, 0x40];
+        ReadOnlySpan<byte> associateFrame = [BeamEmissionFormat.Allocate, 0x20, 0x40];
+        ReadOnlySpan<byte> exactFrame = [BeamEmissionFormat.Allocate, 0x30, 0x40];
         ReadOnlySpan<byte> lookupFrame = [BeamEmissionFormat.Allocate, 0x40, 0x40];
-        ReadOnlySpan<byte> binaryFrame = [BeamEmissionFormat.Allocate, 0x30, 0x30];
+        ReadOnlySpan<byte> binaryFrame = [BeamEmissionFormat.Allocate, 0x20, 0x30];
         ReadOnlySpan<byte> largerMapFrame = [BeamEmissionFormat.Allocate, 0x50, 0x40];
         ReadOnlySpan<byte> largerLookupFrame = [BeamEmissionFormat.Allocate, 0x60, 0x40];
         ReadOnlySpan<byte> largerBinaryFrame = [BeamEmissionFormat.Allocate, 0x40, 0x30];
-        if (code.AsSpan().IndexOf(associateFrame) < 0 || code.AsSpan().IndexOf(lookupFrame) < 0
+        if (code.AsSpan().IndexOf(associateFrame) < 0 || code.AsSpan().IndexOf(exactFrame) < 0 || code.AsSpan().IndexOf(lookupFrame) < 0
             || code.AsSpan().IndexOf(binaryFrame) < 0 || code.AsSpan().IndexOf(largerMapFrame) >= 0
             || code.AsSpan().IndexOf(largerLookupFrame) >= 0 || code.AsSpan().IndexOf(largerBinaryFrame) >= 0)
         {
@@ -1289,11 +1294,11 @@ internal static class BeamModuleEmissionChecks
                     _ -> {missing, Keep, put(next, Bin)}
                 end.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_bit_match_slots.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_bit_match_slots.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> fixedFrame = [BeamEmissionFormat.Allocate, 0x40, 0x20];
-        ReadOnlySpan<byte> splitFrame = [BeamEmissionFormat.Allocate, 0x50, 0x30];
-        ReadOnlySpan<byte> signedFrame = [BeamEmissionFormat.Allocate, 0x60, 0x30];
+        ReadOnlySpan<byte> splitFrame = [BeamEmissionFormat.Allocate, 0x30, 0x30];
+        ReadOnlySpan<byte> signedFrame = [BeamEmissionFormat.Allocate, 0x40, 0x30];
         ReadOnlySpan<byte> largerFixedFrame = [BeamEmissionFormat.Allocate, 0x50, 0x20];
         if (code.AsSpan().IndexOf(fixedFrame) < 0 || code.AsSpan().IndexOf(splitFrame) < 0
             || code.AsSpan().IndexOf(signedFrame) < 0 || code.AsSpan().IndexOf(largerFixedFrame) >= 0)
@@ -1340,14 +1345,14 @@ internal static class BeamModuleEmissionChecks
             checked({ok, Value}) -> Value;
             checked(Other) -> erlang:error({bad, Other}).
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_try_stack_slots.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_try_stack_slots.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
-        ReadOnlySpan<byte> runFrame = [BeamEmissionFormat.Allocate, 0x40, 0x20];
-        ReadOnlySpan<byte> twiceFrame = [BeamEmissionFormat.Allocate, 0x60, 0x30];
-        ReadOnlySpan<byte> afterFrame = [BeamEmissionFormat.Allocate, 0x40, 0x30];
-        ReadOnlySpan<byte> tag = [BeamEmissionFormat.TryEnter, 0x54];
-        ReadOnlySpan<byte> removeTag = [BeamEmissionFormat.TryEnd, 0x54];
-        ReadOnlySpan<byte> enterHandler = [BeamEmissionFormat.TryCase, 0x54];
+        ReadOnlySpan<byte> runFrame = [BeamEmissionFormat.Allocate, 0x30, 0x20];
+        ReadOnlySpan<byte> twiceFrame = [BeamEmissionFormat.Allocate, 0x50, 0x30];
+        ReadOnlySpan<byte> afterFrame = [BeamEmissionFormat.Allocate, 0x30, 0x30];
+        ReadOnlySpan<byte> tag = [BeamEmissionFormat.TryEnter, 0x44];
+        ReadOnlySpan<byte> removeTag = [BeamEmissionFormat.TryEnd, 0x44];
+        ReadOnlySpan<byte> enterHandler = [BeamEmissionFormat.TryCase, 0x44];
         if (code.AsSpan().IndexOf(runFrame) < 0 || code.AsSpan().IndexOf(twiceFrame) < 0
             || code.AsSpan().IndexOf(afterFrame) < 0 || code.AsSpan().IndexOf(tag) < 0
             || code.AsSpan().IndexOf(removeTag) < 0 || code.AsSpan().IndexOf(enterHandler) < 0)
@@ -1394,13 +1399,13 @@ internal static class BeamModuleEmissionChecks
             checked({exit, Value}) -> exit(Value);
             checked(Other) -> erlang:error({bad, Other}).
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_catch_stack_slots.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_catch_stack_slots.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
-        ReadOnlySpan<byte> runFrame = [BeamEmissionFormat.Allocate, 0x40, 0x20];
-        ReadOnlySpan<byte> twiceFrame = [BeamEmissionFormat.Allocate, 0x60, 0x30];
-        ReadOnlySpan<byte> afterFrame = [BeamEmissionFormat.Allocate, 0x30, 0x20];
-        ReadOnlySpan<byte> tag = [BeamEmissionFormat.CatchEnter, 0x54];
-        ReadOnlySpan<byte> removeTag = [BeamEmissionFormat.CatchEnd, 0x54];
+        ReadOnlySpan<byte> runFrame = [BeamEmissionFormat.Allocate, 0x30, 0x20];
+        ReadOnlySpan<byte> twiceFrame = [BeamEmissionFormat.Allocate, 0x50, 0x30];
+        ReadOnlySpan<byte> afterFrame = [BeamEmissionFormat.Allocate, 0x20, 0x20];
+        ReadOnlySpan<byte> tag = [BeamEmissionFormat.CatchEnter, 0x44];
+        ReadOnlySpan<byte> removeTag = [BeamEmissionFormat.CatchEnd, 0x44];
         if (code.AsSpan().IndexOf(runFrame) < 0 || code.AsSpan().IndexOf(twiceFrame) < 0
             || code.AsSpan().IndexOf(afterFrame) < 0 || code.AsSpan().IndexOf(tag) < 0
             || code.AsSpan().IndexOf(removeTag) < 0)
@@ -1580,7 +1585,7 @@ internal static class BeamModuleEmissionChecks
     internal static Task CompareProperListTailType()
     {
         const string fixture = "beam_proper_list_tail.erl";
-        byte[] image = CodeGeneration.CompileBeamModule(Encoding.UTF8.GetString(Read(fixture)), fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Encoding.UTF8.GetString(Read(fixture)), fixture);
         var chunks = BeamDocumentationEmissionChecks.Chunks(image);
         byte[] code = chunks.Single(chunk => chunk.Id == "Code").Data;
         byte[] types = chunks.Single(chunk => chunk.Id == "Type").Data;
@@ -1594,8 +1599,8 @@ internal static class BeamModuleEmissionChecks
             }
         }
 
-        ReadOnlySpan<byte> expectedTypes = [0, 0, 0, 4, 0, 0, 0, 2, 0x1f, 0xff, 0x00, 0x84];
-        bool[] expected = [true, true, false, false, false, true, true, true, false, false, true, true, true, false, false];
+        ReadOnlySpan<byte> expectedTypes = [0, 0, 0, 4, 0, 0, 0, 3, 0x1f, 0xff, 0x00, 0x84, 0x00, 0x85];
+        bool[] expected = [true, true, false, false, true, true, true, false, true, true, true, true, false];
         if (!typed.SequenceEqual(expected)
             || !types.AsSpan().SequenceEqual(expectedTypes))
         {
@@ -1633,7 +1638,7 @@ internal static class BeamModuleEmissionChecks
         if (uses != 3 || !types.AsSpan().SequenceEqual(expected)
             || !CompileWithoutSsa(source).AsSpan().SequenceEqual(anyOnly)
             || !Compile(Encoding.UTF8.GetString(Read(shadowed)), shadowed).Single(chunk => chunk.Id == "Type").Data.AsSpan().SequenceEqual(anyOnly)
-            || !Compile(Encoding.UTF8.GetString(Read(knownCons)), knownCons).Single(chunk => chunk.Id == "Type").Data.AsSpan().SequenceEqual(anyOnly))
+            || !Compile(Encoding.UTF8.GetString(Read(knownCons)), knownCons).Single(chunk => chunk.Id == "Type").Data.AsSpan().SequenceEqual(expected))
         {
             throw new InvalidOperationException(BeamSizeResultTypeDiagnostics.ExpectedProvenRange);
         }
@@ -1642,21 +1647,15 @@ internal static class BeamModuleEmissionChecks
 
         static byte[] CompileWithoutSsa(string source)
         {
-            var module = new Parser(source.Insert(source.IndexOf('\n') + 1, "-compile(no_ssa_opt).\n")).ParseModule();
-            var lines = Enumerable.Range(3, module.DeclaredFunctions.Count).Select(line => new BeamSourceLocation(null, line)).ToArray();
-            // The public source mapper separately rejects this option. Test the emitter's proof gate directly.
-            byte[] beam = new BeamModuleCompiler(module.Name, sourceModule: module).Emit(
-                module.DeclaredFunctions,
-                lines,
-                module.DeclaredExports.ToHashSet(),
-                new BeamModuleMetadata(module.Attributes, null)
-            );
+            var optionsInput = source.Insert(source.IndexOf('\n') + 1, "-compile(no_ssa_opt).\n");
+            var module = new Parser(optionsInput).ParseModule();
+            byte[] beam = BeamCompilerOracle.CompileAndCompare(optionsInput, module.Name + ".erl");
 
             return BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Type").Data;
         }
 
         static List<(string Id, byte[] Data)> Compile(string source, string name) =>
-            BeamDocumentationEmissionChecks.Chunks(CodeGeneration.CompileBeamModule(source, name));
+            BeamDocumentationEmissionChecks.Chunks(BeamCompilerOracle.CompileAndCompare(source, name));
     }
 
     internal static Task CompareNonnegativeCallResultType()
@@ -1809,16 +1808,17 @@ internal static class BeamModuleEmissionChecks
     internal static Task CompareSplitTaggedCase()
     {
         const string fixture = "beam_split_tagged_case.erl";
-        byte[] beam = CodeGeneration.CompileBeamModule(Encoding.UTF8.GetString(Read(fixture)), fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Encoding.UTF8.GetString(Read(fixture)), fixture);
         var chunks = BeamDocumentationEmissionChecks.Chunks(beam);
         byte[] code = chunks.Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> wildcardBranch =
         [
-            BeamEmissionFormat.IsTaggedTuple, 0xf5, 0x03, 0x20, 0x62,
-            BeamEmissionFormat.GetTupleElement, 0x03, 0x10, 0x13,
-            BeamEmissionFormat.IsTuple, 0xf5, 0x13,
-            BeamEmissionFormat.TestArity, 0xf5, 0x13, 0x40
+            BeamEmissionFormat.IsTuple, 0xf5, 0x03, BeamEmissionFormat.IsTaggedTuple, 0x0d, 0x10,
+            BeamEmissionFormat.ExtendedTypedRegisterOperand, 0x03, 0x10, 0x20, 0x62,
+            BeamEmissionFormat.GetTupleElement, 0x03, 0x10, 0x03, BeamEmissionFormat.IsTuple, 0x0d, 0x10, 0x03,
+            BeamEmissionFormat.TestArity, 0x0d, 0x10, 0x03, 0x40
         ];
+
         if (!HasSplit(0x35, 0x45) || !HasSplit(0x75, 0x85) || !HasSplit(0xb5, 0xc5)
             || code.AsSpan().IndexOf(wildcardBranch) < 0)
         {
@@ -2008,7 +2008,7 @@ internal static class BeamModuleEmissionChecks
                 put(Name, true),
                 1.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_trims_between_calls.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_trims_between_calls.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> toThree = [BeamEmissionFormat.TrimFrame, 0x10, 0x30];
         ReadOnlySpan<byte> toTwo = [BeamEmissionFormat.TrimFrame, 0x10, 0x20];
@@ -2021,9 +2021,9 @@ internal static class BeamModuleEmissionChecks
             throw new InvalidOperationException("Expected two call boundaries to shrink the frame before return.");
         }
 
-        ReadOnlySpan<byte> listConstruction = [BeamEmissionFormat.TestHeap, 0x50, 0x10, BeamEmissionFormat.PutTuple];
+        ReadOnlySpan<byte> leafConstruction = [BeamEmissionFormat.TestHeap, 0x60, 0x50, BeamEmissionFormat.PutTuple];
         ReadOnlySpan<byte> recordConstruction = [BeamEmissionFormat.TestHeap, 0x70, 0x00, BeamEmissionFormat.PutTuple];
-        if (code.AsSpan().IndexOf(listConstruction) < 0 || code.AsSpan().IndexOf(recordConstruction) < 0)
+        if (code.AsSpan().IndexOf(leafConstruction) < 0 || code.AsSpan().IndexOf(recordConstruction) < 0)
         {
             throw new InvalidOperationException("Expected adjacent constructors to share a heap check with the initial live roots.");
         }
@@ -2450,19 +2450,26 @@ internal static class BeamModuleEmissionChecks
             seed(X) -> erlang:garbage_collect(), X.
             step(X) -> erlang:garbage_collect(), {step, X}.
             """;
-        byte[] bytes = CodeGeneration.CompileBeamModule(source, "beam_branch_stack_slots.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(source, "beam_branch_stack_slots.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(bytes).Single(chunk => chunk.Id == "Code").Data;
-        ReadOnlySpan<byte> reusedFrame = [BeamEmissionFormat.Allocate, 0x10, 0x20];
-        ReadOnlySpan<byte> originalFrame = [BeamEmissionFormat.Allocate, 0x20, 0x20];
-        if (code.AsSpan().IndexOf(reusedFrame) < 0 || code.AsSpan().IndexOf(originalFrame) >= 0)
+        // The selector survives the seed call in Y1. Its result occupies
+        // Y0 until each arm transfers the joined value back into Y1.
+        ReadOnlySpan<byte> frame =
+        [
+            BeamEmissionFormat.Allocate, 0x20, 0x20, BeamEmissionFormat.InitYRegisters, 0x17, 0x10, 0x04,
+            BeamEmissionFormat.Move, 0x13, 0x14
+        ];
+        ReadOnlySpan<byte> savedSelector =
+        [
+            BeamEmissionFormat.Move, 0x03, 0x04, BeamEmissionFormat.SelectValue, 0x14
+        ];
+        ReadOnlySpan<byte> join =
+        [
+            BeamEmissionFormat.Move, 0x04, 0x14, BeamEmissionFormat.Label, 0x60, BeamEmissionFormat.Move, 0x14, 0x03
+        ];
+        if (code.AsSpan().IndexOf(frame) < 0 || code.AsSpan().IndexOf(savedSelector) < 0 || code.AsSpan().IndexOf(join) < 0)
         {
-            throw new InvalidOperationException("Expected a one-slot frame for the branching function.");
-        }
-
-        ReadOnlySpan<byte> savedSelector = [BeamEmissionFormat.SelectValue, 0x04];
-        if (code.AsSpan().IndexOf(savedSelector) < 0)
-        {
-            throw new InvalidOperationException("Expected branching to read its selector directly from the stack.");
+            throw new InvalidOperationException("Expected the selector, seed result and joined value in their OTP stack slots.");
         }
 
         BeamModule image = BeamModule.Prepare(bytes);
@@ -2758,15 +2765,15 @@ internal static class BeamModuleEmissionChecks
                 put(last_note, Value),
                 {note, Value}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_leading_projection.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_leading_projection.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> projection =
         [
-            BeamEmissionFormat.GetTupleElement, 0x03, 0x20, 0x13, BeamEmissionFormat.IsTuple
+            BeamEmissionFormat.GetTupleElement, 0x03, 0x20, 0x03, BeamEmissionFormat.IsTuple, 0x95, 0x03
         ];
         if (code.AsSpan().IndexOf(projection) < 0)
         {
-            throw new InvalidOperationException("Expected the leading tuple field to feed the entry test in X1.");
+            throw new InvalidOperationException("Expected the leading tuple field to replace the dead tuple in X0 and feed the entry test.");
         }
     }
 
@@ -3001,13 +3008,15 @@ internal static class BeamModuleEmissionChecks
     private static void CompareGuardedFramePrefix()
     {
         const string file = "beam_guarded_frame_prefix.erl";
-        byte[] bytes = CodeGeneration.CompileBeamModule(Encoding.UTF8.GetString(Read(file)), file);
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Encoding.UTF8.GetString(Read(file)), file);
         byte[] code = BeamDocumentationEmissionChecks.Chunks(bytes).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> guardedPrefix =
         [
             BeamEmissionFormat.IsInteger, 0x15, 0x03,
             BeamEmissionFormat.ExactEqualTest, 0x35, 0x13, 0x32,
-            BeamEmissionFormat.Allocate, 0x20, 0x20
+            BeamEmissionFormat.Line, 0x20, BeamEmissionFormat.GcBifTwo, 0x05, 0x10, 0x00,
+            BeamEmissionFormat.ExtendedTypedRegisterOperand, 0x03, 0x10, 0x11, 0x03,
+            BeamEmissionFormat.Allocate, 0x10, 0x10
         ];
         if (code.AsSpan().IndexOf(guardedPrefix) < 0)
         {
@@ -3088,25 +3097,23 @@ internal static class BeamModuleEmissionChecks
     private static void CompareBifResultStores()
     {
         const string file = "beam_bif_result_store.erl";
-        byte[] bytes = CodeGeneration.CompileBeamModule(Encoding.UTF8.GetString(Read(file)), file);
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Encoding.UTF8.GetString(Read(file)), file);
         byte[] code = BeamDocumentationEmissionChecks.Chunks(bytes).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> directStorePrefix =
         [
-            BeamEmissionFormat.GcBifTwo, 0x05, 0x00, 0x00
+            BeamEmissionFormat.GcBifTwo, 0x05, 0x10, 0x00
         ];
         ReadOnlySpan<byte> usedArgument =
         [
             BeamEmissionFormat.GcBifTwo, 0x05, 0x10, 0x00, 0x03, 0x11, 0x13,
-            BeamEmissionFormat.Allocate, 0x20, 0x20,
-            BeamEmissionFormat.Move, 0x03, 0x04,
-            BeamEmissionFormat.Move, 0x13, 0x03,
-            BeamEmissionFormat.Move, 0x03, 0x14
+            BeamEmissionFormat.Allocate, 0x20, 0x20, BeamEmissionFormat.Move, 0x13, 0x04,
+            BeamEmissionFormat.Move, 0x03, 0x14, BeamEmissionFormat.Move, 0x13, 0x03
         ];
         int store = code.AsSpan().IndexOf(directStorePrefix);
         const byte compactOperandMask = 0x0f;
         int source = store + directStorePrefix.Length;
         bool directStore = store >= 0 && source + 2 < code.Length
-            && (code[source] & compactOperandMask) == BeamEmissionFormat.YRegisterTag
+            && (code[source] & compactOperandMask) == BeamEmissionFormat.XRegisterTag
             && code[source + 1] == 0x11
             && (code[source + 2] & compactOperandMask) == BeamEmissionFormat.YRegisterTag;
         if (!directStore || code.AsSpan().IndexOf(usedArgument) < 0)
@@ -3178,14 +3185,15 @@ internal static class BeamModuleEmissionChecks
                 Result = erlang:put(Previous, Value),
                 {T, Result}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_projection_reuse.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_projection_reuse.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> deferred =
         [
             BeamEmissionFormat.ExternalCall, 0x20, 0x00,
-            BeamEmissionFormat.GetTupleElement, 0x04, 0x10, 0x13
+            BeamEmissionFormat.TestHeap, 0x30, 0x00,
+            BeamEmissionFormat.GetTupleElement, 0x04, 0x10, 0x03
         ];
-        ReadOnlySpan<byte> reuse = [BeamEmissionFormat.Move, 0x03, 0x24];
+        ReadOnlySpan<byte> reuse = [BeamEmissionFormat.PutTuple, 0x04, BeamEmissionFormat.ExtendedListOperand, 0x20, 0x04, 0x03];
         ReadOnlySpan<byte> afterTwoCalls =
         [
             BeamEmissionFormat.ExternalCall, 0x20, 0x00,
@@ -3294,10 +3302,10 @@ internal static class BeamModuleEmissionChecks
             run(X, Y) ->
                 other:read(X) orelse other:read(Y).
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_unused_labels.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_unused_labels.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         int labelCount = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(code.AsSpan(12));
-        if (labelCount != 9)
+        if (labelCount != 10)
         {
             throw new InvalidOperationException("Expected only the function entry, failure and referenced branch labels.");
         }
@@ -4751,12 +4759,14 @@ internal static class BeamModuleEmissionChecks
         const string file = "beam_throw_stack_guard_probe.erl";
         string source = Encoding.UTF8.GetString(Read(file));
         BeamModule image = BeamModule.Prepare(
-            CodeGeneration.CompileBeamModule(source, file),
+            BeamCompilerOracle.CompileAndCompare(source, file),
             new BeamDependencySelection([ListBeamHostNames.Module])
         );
         const string computedFile = "beam_computed_throw_probe.erl";
         string computedSource = Encoding.UTF8.GetString(Read(computedFile));
-        BeamModule computed = BeamModule.Prepare(CodeGeneration.CompileBeamModule(computedSource, computedFile));
+        byte[] compiled = BeamCompilerOracle.CompileAndCompare(computedSource, computedFile);
+        BeamClosedFailureProofChecks.CheckTailRaise(compiled);
+        BeamModule computed = BeamModule.Prepare(compiled);
         await using var runtime = new ProcessRuntime();
         Term? actual = null;
         Exception? invocationError = null;
@@ -11082,7 +11092,7 @@ internal static class BeamModuleEmissionChecks
                 end.
             next() -> receive X -> X after 0 -> empty end.
             """;
-        BeamModule image = BeamModule.Prepare(CodeGeneration.CompileBeamModule(source, "beam_receive_more_guards.erl"));
+        BeamModule image = BeamModule.Prepare(BeamCompilerOracle.CompileAndCompare(source, "beam_receive_more_guards.erl"));
         await using var runtime = new ProcessRuntime();
         Term a = Term.A("a");
         Term b = Term.A("b");
@@ -11546,23 +11556,36 @@ internal static class BeamModuleEmissionChecks
             "-compile([no_native, no_auto_import_types, nowarn_deprecated_callback, {nowarn_deprecated_function,[{erlang,now,0}]}, {nowarn_hidden_doc,[answer/0]}, {nowarn_unused_function,answer/0}]).",
             StringComparison.Ordinal
         );
-        if (!CodeGeneration.CompileBeamModule(source, file).AsSpan().SequenceEqual(Read("beam_compile_probe.beam")))
-        {
-            throw new InvalidOperationException(Mismatch + file);
-        }
-
-        RejectCompileOption("{nowarn_hidden_doc,[answer/256]}");
-        RejectCompileOption("{nowarn_deprecated_function,[{erlang,now,0}|invalid]}");
-        RejectCompileOption("{parse_transform,requires_transform}");
+        // compile:expand_opts/1 accepts warning options that affect
+        // documentation. Compare both complete deterministic images.
+        BeamOtpImageChecks.Require(
+            CodeGeneration.CompileBeamModule(Encoding.UTF8.GetString(Read(file)), file),
+            "80ac4a5a2d5006ca62af039eb92274c9bc3fb7f513c0fad5cd9ff62877704e28"
+        );
+        BeamOtpImageChecks.Require(
+            CodeGeneration.CompileBeamModule(source, file),
+            "b519baf7a20ac31df6755215593dd1560e677e06156b3408bbaa5e8888073bb1"
+        );
+        BeamOtpImageChecks.Require(
+            CodeGeneration.CompileBeamModule("-module(custom). -compile({nowarn_hidden_doc,[answer/256]}).", "custom.erl"),
+            "f398464c5027adff7ec2ca02f1968ff3997dbcb5d38b6c22e5a9668386338243"
+        );
+        RejectCompileOption("{nowarn_hidden_doc,[answer/-1]}", CompilerDiagnosticCodes.Syntax, "erl_parse");
+        RejectCompileOption(
+            "{nowarn_deprecated_function,[{erlang,now,0}|invalid]}",
+            CompilerDiagnosticCodes.Syntax,
+            "lint_module"
+        );
+        RejectCompileOption("{parse_transform,requires_transform}", CompilerDiagnosticCodes.UnsupportedSyntax, "requires_transform");
     }
 
-    private static void RejectCompileOption(string option)
+    private static void RejectCompileOption(string option, string code, string expected)
     {
         try
         {
             CodeGeneration.CompileBeamModule($"-module(custom). -compile({option}).", "custom.erl");
         }
-        catch (CompileException error) when (error.Message.StartsWith("Unsupported -compile option:", StringComparison.Ordinal))
+        catch (CompileException error) when (error.Code == code && error.Message.Contains(expected, StringComparison.Ordinal))
         {
             return;
         }

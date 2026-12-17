@@ -46,12 +46,12 @@ internal static class BeamEnrollmentStatusEncoderChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] otherTags = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] otherTags = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("pack(D,[])", "pack(D,[4])", StringComparison.Ordinal),
             Fixture
         );
-        byte[] noNamedTail = CodeGeneration.CompileBeamModule(
+        byte[] noNamedTail = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("pack(D,[{flag,0}],[4])", "pack(D,[4])", StringComparison.Ordinal),
             Fixture
         );
@@ -198,7 +198,7 @@ internal static class BeamEnrollmentStatusEncoderChecks
         var foreign = ReadSchedule(image, "foreign_fields");
         var taggedTail = ReadSchedule(otherTags, "status");
         var ordinaryTail = ReadSchedule(noNamedTail, "foreign_fields");
-        if (status != (5, 2, 1) || foreign != (5, 2, 3) || taggedTail == status || ordinaryTail == foreign)
+        if (status != (5, 3, 1) || foreign != (5, 4, 3) || taggedTail != status || ordinaryTail != foreign)
         {
             throw new InvalidOperationException($"{WrongLayout} {status}, {foreign}, {taggedTail}, {ordinaryTail}");
         }

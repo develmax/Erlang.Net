@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2129-connected-windows-gate/regression/full-managed.json",
+  "ComparisonTestReport": "validation/part-2593-compiler-passes/regression/full-managed.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -92,7 +92,8 @@
         "Hibernate BEAM per-process heap shrinking/GC and physical scheduling/resource contracts.",
         "GC global CLR heap differs from BEAM per-process heap,physical roots/reductions/dirty-task/max-heap/resource/scheduler parity;CPU hardware topology assignment and full system flags/info unfinished.",
         "Physical BEAM heap/scheduler/resources,complete lint/spec/warnings/source stacks/code staging,connected distribution and full native/upstream/performance parity;native numeric record hashes independently matched in230, while general resource/lifecycle scope remains partial.",
-        "Part378: same-function receive+try and mixed Term/raw joins remain conservative refusals; raw manual/Nil, native-entry-specific, full depth/deeper recursion/cross-image lifecycle and stale-fun dispatch profiles need separate proof."
+        "Part378: same-function receive+try and mixed Term/raw joins remain conservative refusals; raw manual/Nil, native-entry-specific, full depth/deeper recursion/cross-image lifecycle and stale-fun dispatch profiles need separate proof.",
+        "Direct loading of erl_ddll needs driver primitives. The six modules with on_load need their code, OS, library and native service dependencies before the isolated managed run can exercise them."
       ],
       "Implemented": [
         "Part 2591 checks projected list lifetimes, X0 reload order and heap reservation after frame scheduling with the Part 2590 frontend. The comparison snapshot remains Part 2129. Full release acceptance for this branch is pending.",
@@ -259,7 +260,8 @@
         "Part376: two bounded public startup cancellation schedules verify physical dispatcher/initializer/worker cleanup, no returned runtime and restored purger permit, including one-lane child execution; no universal scheduling claim.",
         "Part378: seven measured BEAM try/re-raise roles with private typed handlers/raw traces, source capture before coherent unwind and pinned tail-FUN dispatch. Actual original17wholeETF and exact previous377guest match;24 new permanent controls include async/CLR/cancellation physical cleanup. Final8080tests/11integration outcomes/two local packages;569guards. API/full-contract delta0/0. Source27partitions16FULL/9PARTIAL/2NOTEXECUTED are bounded layers, not whole role/module compatibility.",
         "Part379: source-backed first-terminal halt election latch fixes a latent initializer race while preserving immediate takeover of pending flush and physical completion timing. Deterministic old-runtime witness fails; final focused lifecycle/port checks and fresh8081full pass. Source guards570; no API/full-contract promotion.",
-        "Part457: actual native port distribution owner through shared codec/queue, original net_kernel cookie authentication, two-way data and same-peer reconnect; finite Windows proof, not full module acceptance"
+        "Part457: actual native port distribution owner through shared codec/queue, original net_kernel cookie authentication, two-way data and same-peer reconnect; finite Windows proof, not full module acceptance",
+        "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359."
       ],
       "Id": "Runtime",
       "TestPrefixes": [
@@ -291,12 +293,14 @@
       "Status": "Partially compatible",
       "Project": "src/Compiler/Erlang.Compiler",
       "Remaining": [
-        "Typed/native/imported records, macros/includes and remaining grammar; full iterator/resource contracts, full zip input/iterator/Core contracts and ordinary match/filter qualifiers; full maybe pattern/lint/resource contracts; full try lint/stack/resource contracts",
+        "Separate managed source and hybrid modes still have bounded syntax, record, iterator, zip, maybe, try, lint, stack and resource contracts.",
         "complete source spans/debug mappings",
-        "full binary generator literal-string grouping/size/resource contracts; empty patterns unsupported and zero-progress local system_limit policy",
-        "Physical BEAM heap/scheduler/resources,complete lint/spec/warnings/source stacks/code staging,connected distribution and full native/upstream/performance parity;native numeric record hashes independently matched in230, while general resource/lifecycle scope remains partial."
+        "The managed execution path still has bounded binary generator size, grouping, empty pattern and zero-progress handling.",
+        "Physical BEAM heap/scheduler/resources,complete lint/spec/warnings/source stacks/code staging,connected distribution and full native/upstream/performance parity;native numeric record hashes independently matched in230, while general resource/lifecycle scope remains partial.",
+        "The Windows corpus exercises a finite set of inputs. Independent source programs, unselected external transforms, build options outside this set and other targets need further comparison."
       ],
       "Implemented": [
+        "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
         "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",
         "Part 1989 passed all 10,410 managed cases and the complete linked gate. The release has 513 byte-exact files and 48 new normalized bodies with zero losses.",
         "Part 1988 passed all 10,397 linked managed cases. The uncached Windows release records 513 exact images and 17 normalized gains with zero losses.",
@@ -473,7 +477,9 @@
         "Part 2066: qlc_pt retake makes all eight string and transform witness files exact. The scalar trial preserves three controls and remains isolated. Whole release acceptance continues through four exact path partitions.",
         "Part 2067: the ranked historical worklist has 155 verified source witnesses and 670 pending paths. The active acceptance snapshot has 17 actual equal files and native preparation, plus selected Diameter and Merl outcomes.",
         "Part 2068: large-root observation reuse preserves two exact trial outputs and native loading. The trial changes remain isolated and the original compiler continues the full acceptance.",
-        "Part 2069: sixteen additional persisted files are exact and prepare in pinned Windows ERTS. Record expansion and graph outcomes agree. The historical worklist now records 170 exact source witnesses."
+        "Part 2069: sixteen additional persisted files are exact and prepare in pinned Windows ERTS. Record expansion and graph outcomes agree. The historical worklist now records 170 exact source witnesses.",
+        "Part 2594. Refreshed Windows source admissions. The compiler and runtime are unchanged. The previous 10,734-test snapshot remains the readiness input.",
+        "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module)."
       ],
       "Id": "Compiler",
       "TestPrefixes": [

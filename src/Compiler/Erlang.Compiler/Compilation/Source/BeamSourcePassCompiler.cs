@@ -1,6 +1,7 @@
 namespace Erlang.Compiler;
 
-/// <summary>Build-time session for compiler passes generated as managed module definitions.</summary>
+/// <summary>Build-time host for explicitly selected managed parse transforms.
+/// Only transformed forms cross the host boundary. The compiler emits every chunk.</summary>
 public sealed class BeamSourcePassCompiler : IAsyncDisposable
 {
     private readonly ProcessRuntime runtime;
@@ -42,45 +43,46 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
         }
     }
 
-    public async Task<byte[]> CompileFileAsync(
+    public Task<byte[]> CompileFileAsync(
         string sourcePath,
         string? otpLibraryDirectory,
         IReadOnlyList<string>? includeDirectories,
         BeamReleaseBuildProfile profile,
         CancellationToken cancellation = default
+    ) => CodeGeneration.CompileWithTransformsAsync(
+        sourcePath,
+        otpLibraryDirectory,
+        includeDirectories,
+        profile,
+        null,
+        (module, forms, options) => runtime.Modules.HasExport(module, CompilerOptionNames.ParseTransform, 2)
+            ? InvokeAsync(
+                module,
+                forms,
+                options,
+                cancellation
+            )
+            : null,
+        cancellation
+    );
+
+    private async Task<Term> InvokeAsync(
+        string module,
+        Term forms,
+        Term options,
+        CancellationToken cancellation
     )
     {
-        cancellation.ThrowIfCancellationRequested();
-        var (metadata, maybeEnabled) = CodeGeneration.PrepareReleasePassSource(
-            sourcePath,
-            otpLibraryDirectory,
-            includeDirectories,
-            profile,
-            module => runtime.Modules.HasExport(module, CompilerOptionNames.ParseTransform, 2)
-        );
-        if (metadata.AbstractForms is not { } forms)
-        {
-            throw new NotSupportedException(BeamSourcePassDiagnostics.MissingForms);
-        }
-
-        Term options = Cons.From([
-            .. BeamReleaseMetadataWriter.ReadCompileOptions(profile),
-            Term.Tuple(Term.A("source"), Term.String(profile.SourcePath)),
-            Term.A("binary"),
-            Term.A("no_spawn_compiler_process"),
-            Term.A("return_errors"),
-            Term.A("return_warnings")
-        ]);
-        Term? compiled = null;
+        Term? transformed = null;
         System.Runtime.ExceptionServices.ExceptionDispatchInfo? failure = null;
         var process = runtime.Spawn(async context =>
         {
             try
             {
-                compiled = await runtime.Modules.Call(
+                transformed = await BeamParseTransformRunner.InvokeInContextAsync(
+                    runtime,
                     context,
-                    "compile",
-                    "noenv_forms",
+                    module,
                     forms,
                     options
                 );
@@ -99,12 +101,8 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
         }
 
         failure?.Throw();
-        if (compiled is not TupleTerm { Items: [Atom { Name: "ok" }, Atom, BitString { IsBinary: true } output, ..] })
-        {
-            throw new NotSupportedException(BeamSourcePassDiagnostics.Failed(compiled));
-        }
 
-        return BeamContainerWriter.WritePassModule(output.ToArray(), maybeEnabled, metadata);
+        return transformed ?? throw new InvalidOperationException(CodeGenerationDiagnostics.ParseTransformDidNotReturn(module));
     }
 
     private void RegisterModule(ModuleDefinition module)

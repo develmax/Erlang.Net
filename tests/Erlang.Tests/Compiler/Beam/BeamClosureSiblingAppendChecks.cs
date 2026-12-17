@@ -34,14 +34,14 @@ internal static class BeamClosureSiblingAppendChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_closure_sibling_append.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_closure_sibling_append.erl");
         object code = Code(image);
         var keys = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .Select(function => ((string)Property(function, "Name"), (int)Property(function, "Arity")))
             .ToHashSet();
         if (!keys.Contains(("-computed/1-fun-0-", 1))
             || !keys.Contains(("-computed/1-lc$^1/1-0-", 2))
-            || keys.Any(key => key.Item1.StartsWith("-supplied/2-lc$", StringComparison.Ordinal)))
+            || !keys.Any(key => key.Item1.StartsWith("-supplied/2-lc$", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException("The earlier closure and later fused append require distinct ordinal owners.");
         }

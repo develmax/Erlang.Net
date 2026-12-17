@@ -1,0 +1,29 @@
+Original ERTS/SASL packaging: 104 checks passed; 19 complete outcomes/stacks match OTP; cleanup passed
+Original syntax_tools/parsetools packaging: 53 checks passed; 19 complete outcomes/stacks match OTP
+Original compiler packaging: 138 checks passed; 20 complete outcomes/stacks match OTP
+Original tools/runtime_tools packaging: 86 checks passed; 24 complete outcomes/stacks match OTP
+Original eunit/edoc/xmerl packaging: 182 checks passed; 30 complete outcomes/stacks match OTP
+Original Mnesia packaging: 82 checks passed; 24 complete outcomes/stacks match OTP
+Original Asn1 packaging: 65 checks passed; 26 complete outcomes/stacks match OTP
+Original crypto/public_key packaging: 115 checks passed; 213 complete outcomes/stacks match OTP
+Original ssl/ssh packaging: 272 checks passed; 1107 complete outcomes/stacks match OTP
+Original SSL frame481: 96 complete outcomes/stacks match OTP
+Original inets/ftp/tftp/eldap packaging: 207 checks passed; 1337 complete outcomes/stacks match OTP
+Original diameter/snmp packaging: 439 checks passed; 768 complete outcomes/stacks match OTP
+Original megaco packaging: 150 checks passed; 2003 complete outcomes/stacks match OTP
+Original receive484: 576 complete selections and unmatched mailbox queues match OTP
+Original common_test/dialyzer packaging: 235 checks passed; 2463 complete outcomes/stacks match OTP
+Original os_mon/odbc packaging: 65 checks passed; 875 complete outcomes/stacks match OTP
+Original os_mon/odbc packagingLegacy.: 65 checks passed; 875 complete outcomes/stacks match OTP
+Original debugger/et/observer/reltool/wx packaging: 975 checks passed; 1415 complete outcomes/stacks match OTP
+Original GUI float store479: 66 complete outcomes/stacks match OTP
+Original GUI closed wait480: 12 complete outcomes/stacks match OTP
+Original GUI comparison482: 180 complete comparison/crashdump outcomes and stacks match OTP
+Original receive483: 54 complete selections and unmatched mailbox queues match OTP
+PASS HOST debug dirty3 actual scheduler kinds and original error arguments
+PASS compiler/beam/complements-total-inequality-at-a-two-arm-if
+10718/10718 passed
+Configured catalog: 1321/1321; native outcomes: 9/9; own-state map protocol: True; cleanup: True
+Configured catalog: 1321/1321; native outcomes: 9/9; own-state map protocol: True; cleanup: True
+Original ERTS/SASL packaging: 104 checks passed; 19 complete outcomes/stacks match OTP; cleanup passed
+[artifacts]\parity-inputs-20261118\sdk\sdk\10.0.400\NuGet.targets(198,5): error : Недостаточно места на диске. [[checkout]\src\Otp\Original\Development\Erlang.Otp.SyntaxTools.Beam\Erlang.Otp.SyntaxTools.Beam.csproj]

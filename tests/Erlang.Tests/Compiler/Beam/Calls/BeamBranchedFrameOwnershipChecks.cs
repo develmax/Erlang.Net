@@ -42,7 +42,7 @@ internal static class BeamBranchedFrameOwnershipChecks
                     error:_ -> Keep
                 end.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "frame_branch_owner.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "frame_branch_owner.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> oneLiveSave =
         [
@@ -63,10 +63,8 @@ internal static class BeamBranchedFrameOwnershipChecks
         // Try initializes its own tag before the first collection point.
         ReadOnlySpan<byte> protectedSaves =
         [
-            BeamEmissionFormat.Label, 0x08, 0x13, BeamEmissionFormat.Allocate, 0x40, 0x20,
-            BeamEmissionFormat.InitYRegisters, BeamEmissionFormat.ExtendedListOperand, 0x10, 0x34,
-            BeamEmissionFormat.Move, 0x03, 0x04, BeamEmissionFormat.Move, 0x13, 0x14,
-            BeamEmissionFormat.TryEnter, 0x24
+            BeamEmissionFormat.Label, 0x08, 0x13, BeamEmissionFormat.Allocate, 0x20, 0x20,
+            BeamEmissionFormat.Move, 0x13, 0x04, BeamEmissionFormat.TryEnter, 0x14
         ];
         if (code.AsSpan().IndexOf(oneLiveSave) < 0 || code.AsSpan().IndexOf(noLiveSaves) < 0
             || code.AsSpan().IndexOf(bothLiveSaves) < 0 || code.AsSpan().IndexOf(protectedSaves) < 0)

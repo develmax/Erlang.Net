@@ -25,7 +25,7 @@ public sealed partial class RuntimeFunctionEntries
         }
     }
 
-    internal FunctionTerm ExternalForArtifactInspection(ExternalFunctionIdentity identity)
+    internal FunctionTerm ExternalWithDeferredResolution(ExternalFunctionIdentity identity)
     {
         lock (gate)
         {

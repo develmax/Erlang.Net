@@ -62,7 +62,7 @@ public static partial class CodeGeneration
         );
     }
 
-    private static async Task<byte[]> CompileBeamFileWithParseTransformCoreAsync(
+    private static Task<byte[]> CompileBeamFileWithParseTransformCoreAsync(
         string sourcePath,
         BeamReleaseBuildProfile buildProfile,
         string transformModule,
@@ -73,76 +73,15 @@ public static partial class CodeGeneration
     )
     {
         ArgumentNullException.ThrowIfNull(buildProfile);
-        sourcePath = Path.GetFullPath(sourcePath);
-        var preprocessor = OpenBeamSource(
+
+        return CompileWithTransformsAsync(
             sourcePath,
             otpLibraryDirectory,
             includeDirectories,
-            buildProfile
-        );
-        var tokens = preprocessor.Run();
-        string source = preprocessor.CombinedSource;
-        int transformCount = 0;
-        var parser = new Parser(source, tokens, allowBeamOnLoad: true)
-        {
-            AdmitParseTransform = name =>
-            {
-                if (name != transformModule)
-                {
-                    return false;
-                }
-
-                transformCount++;
-
-                return true;
-            }
-        };
-        ModuleDefinition module = parser.ParseModule();
-        if (transformCount != 1)
-        {
-            throw new NotSupportedException("Exactly one explicitly selected deferred parse transform is required.");
-        }
-
-        var expressionForms = new Dictionary<Term, Expr>(ReferenceEqualityComparer.Instance);
-        var metadata = BuildBeamMetadata(
-            module,
-            tokens,
-            source,
-            module.DeclaredExports.ToHashSet(),
-            preprocessor,
-            parser,
             buildProfile,
-            prepareForms: true,
-            expressionForms: expressionForms
-        );
-        Term input = metadata.AbstractForms
-            ?? throw new NotSupportedException(BeamSourcePassDiagnostics.MissingForms);
-        input = BeamParseTransformForms.RemoveDeclarations(input);
-        Term output = await invokeTransform(input, cancellation).ConfigureAwait(false);
-        var functions = BeamLiteralFormTransform.Import(
-            module,
-            input,
-            output,
-            expressionForms
-        );
-        if (metadata.TransformedDebugOptions is { } debugOptions)
-        {
-            var debug = Term.Tuple(Term.A("debug_info_v1"), Term.A("erl_abstract_code"),
-                Term.Tuple(output, debugOptions));
-            metadata = metadata with { DebugInfo = BeamOtpEtfCompression.Encode(debug, debugInfo: true) };
-        }
-
-        module = module with { DeclaredFunctions = functions, Functions = PredefinedModuleFunctions.Add(module.Name, functions) };
-
-        return EmitParsedBeam(
-            sourcePath,
-            preprocessor,
-            buildProfile,
-            tokens,
-            source,
-            parser,
-            module,
-            metadata with { AbstractForms = output }
+            transformModule,
+            (_, forms, _) => invokeTransform(forms, cancellation),
+            cancellation
         );
     }
 }

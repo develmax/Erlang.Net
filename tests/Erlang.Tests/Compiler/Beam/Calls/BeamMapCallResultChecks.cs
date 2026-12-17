@@ -28,7 +28,7 @@ internal static class BeamMapCallResultChecks
                 probe:effect(),
                 #{payload => Value}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "map_root_result.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "map_root_result.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> directValue =
         [
@@ -40,9 +40,10 @@ internal static class BeamMapCallResultChecks
         ];
         ReadOnlySpan<byte> reusedValue =
         [
-            BeamEmissionFormat.ExternalCall, 0x10, 0x00, BeamEmissionFormat.Move, 0x03, 0x04,
-            BeamEmissionFormat.PutMapAssoc, 0x05, 0x47, 0x00, 0x03, 0x00,
-            BeamEmissionFormat.ExtendedListOperand, 0x40, 0x52, 0x04, 0x62, 0x72
+            BeamEmissionFormat.ExternalCall, 0x10, 0x00,
+            BeamEmissionFormat.PutMapAssoc, 0x05, 0x47, 0x00, 0x13, 0x10, BeamEmissionFormat.ExtendedListOperand, 0x40,
+            0x52, 0x03, 0x62, 0x72, BeamEmissionFormat.TestHeap, 0x30, 0x20,
+            BeamEmissionFormat.PutTuple, 0x03, BeamEmissionFormat.ExtendedListOperand, 0x20, 0x13, 0x03
         ];
         ReadOnlySpan<byte> directKey =
         [

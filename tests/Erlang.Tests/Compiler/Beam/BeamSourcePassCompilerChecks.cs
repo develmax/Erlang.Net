@@ -31,32 +31,18 @@ internal static class BeamSourcePassCompilerChecks
                 [],
                 RecordedCompileOptions: [Term.A("debug_info")]
             );
-            byte[] initial = CodeGeneration.CompileBeamFile(
-                path,
-                null,
-                null,
-                profile
+            CheckExternalFunctionLiteral();
+            // A provider cannot supply BEAM bytes, even when it defines a
+            // function with the old compiler-entry MFA and returns a valid image.
+            byte[] unrelated = CodeGeneration.CompileBeamModule(
+                Source.Replace("source_value", "wrong_value", StringComparison.Ordinal),
+                Module + ".erl"
             );
-            CheckExternalFunctionLiteral(initial);
             string passSource = $$"""
-                -module(compile).
-                -export([noenv_forms/2]).
-                noenv_forms([{attribute, _, file, _}, {attribute, _, module, {{Module}}} | _], Options) ->
-                    Parent = self(),
-                    Worker = spawn_link(fun () ->
-                        Flags = ets:new(inline_flags, [set, private]),
-                        true = ets:insert(Flags, {pending, 2}),
-                        Count = ets:update_counter(Flags, pending, {2, -1}),
-                        true = ets:delete(Flags),
-                        Parent ! {self(), Count}
-                    end),
-                    receive {Worker, 1} -> ok end,
-                    case lists:member({source, "{{LogicalSource}}"}, Options) of
-                        true -> {ok, {{Module}}, <<{{string.Join(",", initial)}}>>};
-                        false -> {error, wrong_profile, []}
-                    end;
-                noenv_forms(_, _) -> {error, missing_forms, []}.
-                """;
+            -module(compile).
+            -export([noenv_forms/2]).
+            noenv_forms(_, _) -> {ok, {{Module}}, <<{{string.Join(",", unrelated)}}>>}.
+            """;
 
             await using var compiler = await BeamSourcePassCompiler.CreateAsync([new Parser(passSource).ParseModule()]);
             foreach (BeamReleaseBuildProfile options in new[]
@@ -111,7 +97,7 @@ internal static class BeamSourcePassCompilerChecks
         }
     }
 
-    private static void CheckExternalFunctionLiteral(byte[] image)
+    private static void CheckExternalFunctionLiteral()
     {
         var function = new FunctionTerm(
             new ExternalFunctionIdentity(Term.A("erlang"), Term.A("abs"), 1),
@@ -124,9 +110,8 @@ internal static class BeamSourcePassCompilerChecks
         BeamContainerWriter.Word(table, external.Length);
         table.Write(external);
         byte[] literals = table.ToArray();
-        var chunks = Chunks(Read(image, null)).Where(chunk => chunk.Id != BeamEmissionFormat.LiteralsChunk);
-        byte[] assembled = BeamContainerWriter.Write([.. chunks, (BeamEmissionFormat.LiteralsChunk, literals)]);
-        byte[] result = BeamContainerWriter.WritePassModule(assembled, false, new BeamModuleMetadata([], null));
+        const string source = "-module(export_literal). -export([get/0]). get() -> fun erlang:abs/1.";
+        byte[] result = CodeGeneration.CompileBeamModule(source, "export_literal.erl");
         object structure = Read(
             result,
             new EtfDecodeOptions
@@ -185,43 +170,39 @@ internal static class BeamSourcePassCompilerChecks
 
     private static async Task CheckDeferredTransform(string path, BeamReleaseBuildProfile profile)
     {
-        const string transformSource = """
-            -module(beam_pass_transform_fixture).
-            -export([parse_transform/2]).
-            parse_transform([{attribute, _, file, _}, {attribute, _, module, _},
-                             {attribute, _, compile, {parse_transform, beam_pass_transform_fixture}} | Tail], _) ->
-                [] = init:get_arguments(),
-                Tail.
-            """;
+        const string transformSource = $$"""
+        -module(beam_pass_transform_fixture).
+        -export([parse_transform/2]).
+        parse_transform([File,{attribute,_,module,{{Module}}}=Mod,Export,
+                         {function,F,run,0,[{clause,C,[],[],[{atom,A,source_value}]}]},End], Options) ->
+            [] = init:get_arguments(),
+            true = lists:member({source, "{{LogicalSource}}"}, Options),
+            Parent = self(),
+            Worker = spawn_link(fun () ->
+                Flags = ets:new(inline_flags, [set, private]),
+                true = ets:insert(Flags, {pending, 2}),
+                Count = ets:update_counter(Flags, pending, {2, -1}),
+                true = ets:delete(Flags),
+                Parent ! {self(), Count}
+            end),
+            receive {Worker, 1} -> ok end,
+            [File,Mod,Export,{function,F,run,0,[{clause,C,[],[],[{atom,A,target_value}]}]},End].
+        """;
         const string declaration = "-compile({parse_transform, beam_pass_transform_fixture}).";
-        const string replacement = "transformed_value";
-        var rawProfile = profile with { RecordedDebugOptions = [Term.A("deterministic")] };
-        await File.WriteAllTextAsync(path, Source.Replace("source_value", replacement, StringComparison.Ordinal));
-        byte[] raw = CodeGeneration.CompileBeamFile(
-            path,
-            null,
-            null,
-            rawProfile
-        );
+        string baseline = Source.Replace("-export", "\n-export", StringComparison.Ordinal)
+            .Replace("source_value", "target_value", StringComparison.Ordinal);
+        await File.WriteAllTextAsync(path, baseline);
         byte[] expected = CodeGeneration.CompileBeamFile(
             path,
             null,
             null,
             profile
         );
-        string compilerSource = $$"""
-            -module(compile).
-            -export([noenv_forms/2]).
-            noenv_forms(Forms, Options) ->
-                [_ | _] = beam_pass_transform_fixture:parse_transform(Forms, Options),
-                {ok, {{Module}}, <<{{string.Join(",", raw)}}>>}.
-            """;
-        var pass = new Parser(compilerSource).ParseModule();
         var transform = new Parser(transformSource).ParseModule();
         await File.WriteAllTextAsync(path, Source.Replace("-export", declaration + "\n-export", StringComparison.Ordinal));
         try
         {
-            await using var compiler = await BeamSourcePassCompiler.CreateAsync([pass, transform]);
+            await using var compiler = await BeamSourcePassCompiler.CreateAsync([transform]);
             byte[] candidate = await compiler.CompileFileAsync(
                 path,
                 null,
@@ -233,7 +214,7 @@ internal static class BeamSourcePassCompilerChecks
                 throw new InvalidOperationException("The compiler must retain transformed debug forms and release debug options.");
             }
 
-            await using var missingTransform = await BeamSourcePassCompiler.CreateAsync([pass]);
+            await using var missingTransform = await BeamSourcePassCompiler.CreateAsync([]);
             try
             {
                 await missingTransform.CompileFileAsync(
@@ -259,13 +240,18 @@ internal static class BeamSourcePassCompilerChecks
     private static async Task CheckLinkedWorkerFailure(string path, BeamReleaseBuildProfile profile)
     {
         const string passSource = """
-            -module(compile).
-            -export([noenv_forms/2]).
-            noenv_forms(_, _) ->
+            -module(failing_transform).
+            -export([parse_transform/2]).
+            parse_transform(_, _) ->
                 spawn_link(fun () -> exit(source_pass_worker_failed) end),
                 receive finished -> {error, unexpected_reply, []} end.
             """;
         await using var compiler = await BeamSourcePassCompiler.CreateAsync([new Parser(passSource).ParseModule()]);
+        await File.WriteAllTextAsync(path, Source.Replace(
+            "-export",
+            "-compile({parse_transform, failing_transform}).\n-export",
+            StringComparison.Ordinal
+        ));
         using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         try
         {
@@ -280,6 +266,10 @@ internal static class BeamSourcePassCompilerChecks
         catch (InvalidOperationException error) when (error.Message.Contains("source_pass_worker_failed", StringComparison.Ordinal))
         {
             return;
+        }
+        finally
+        {
+            await File.WriteAllTextAsync(path, Source);
         }
 
         throw new InvalidOperationException("The pass compiler lost the linked worker exit reason.");

@@ -1,5 +1,13 @@
 # Architecture decisions
 
+## Use the pinned Erlang compiler passes for every BEAM entry point — 2026-12-18
+
+Part 2593 translates a source-verified closure into checked-in C# at development time. The driver orders passes and applies the option gates in `compile.erl`. The build profile supplies source identity, macros and flags. The code generator derives instructions and the assembler builds chunks from the result. A missing provider yields a diagnostic. The separate managed output API keeps its own purpose. Test complete images with an independent oracle and verify execution separately. [Routes and limitations](validation/part-2593-compiler-passes/audit/README.md).
+
+## Keep validation of the merged frame repair separate — 2026-12-17
+
+Part 2592 records the unchanged tree shared by 12d2a9a72 and 023f3a16c. Rank first instruction differences separately from whole files. Count exclusive blockers only after proving that every other observed difference in a file is resolved.
+
 ## Keep folded list reads live until scheduling is final — 2026-12-17
 
 Part 2591 treats both destinations of a fused list read as consumers of one input interval. Preserve the post-kill X0 reload and combine heap reservations across non-collecting projections after register assignment. [Validation](validation/part-2591-frame-repair/README.md).

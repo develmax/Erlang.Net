@@ -39,7 +39,7 @@ internal static class BeamTaggedListPayloadRecursionChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] instructions = Items(code, "Instructions").ToArray();
         object[] matched = Body("build");
@@ -50,7 +50,8 @@ internal static class BeamTaggedListPayloadRecursionChecks
         if (frameSizes is not [2, 3] || trims is not [var trim]
             || Operands(trim) is not [var expired, var retained] || Value(expired) != 1 || Value(retained) != 2
             || matched.Count(instruction => Opcode(instruction) == IsTaggedTuple) != 1
-            || differentTag.Count(instruction => Opcode(instruction) == IsTaggedTuple) != 2)
+            || differentTag.Any(instruction => Opcode(instruction) == IsTaggedTuple)
+            || differentTag.Count(instruction => Opcode(instruction) == TestArity) != 2)
         {
             throw new InvalidOperationException(WrongFrames);
         }

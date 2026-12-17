@@ -1,5 +1,15 @@
 # Dependency and compatibility decisions
 
+## Part 2593 — 2026-12-18 — Translate the compiler closure at development time
+
+Reviewed the existing C# emitter, managed parser, source translator, BEAM runtime, ETF and zlib integration, and the installed Windows OTP compiler as a development oracle. The handwritten emitter duplicated lowering decisions and differed on branch joins, guard facts, closure lifetimes and stack allocation. Reused the project parser and term infrastructure for the source translator, the existing host/runtime and pinned compression implementation. The release and ordinary BEAM entry points use translated OTP preprocessing, parsing, lint, optimization, allocation, validation and assembly. The generator needs the pinned source inputs during regeneration. Compiling an ordinary Erlang file from the checked-in implementation requires no external OTP compiler.
+
+The [104 input identities](validation/part-2593-compiler-passes/translation/origins.json) trace to OTP-29.1.1 at `ad05823719d77c8faee87348ea39513d4e2f99c5` and six corresponding Windows distribution inputs. Retained upstream copyright and attribution under the [Apache-2.0 option](../licenses/OTP-LICENSE.txt). The BER helpers also carry the source attribution. SDK Roslyn, the in-project style checker and the existing OTP development oracle suffice. No new package, external compiler service or library backend registration was introduced. [Regeneration](../tools/Compiler/Erlang.CompilerPasses/README.md) and [scope](validation/part-2593-compiler-passes/README.md).
+
+## Part 2592 — 2026-12-17 — Reproduce the merged compact compiler
+
+Reused the in-tree C# BeamCorpus, readiness and runtime harnesses. Pinned OTP 29.1.1 compiler sources and ERTS provide comparison evidence under the existing upstream notices. No additional .NET package or runtime dependency was needed.
+
 Part 2591 checked OTP 29.1.1 beam_ssa_pre_codegen and beam_ssa_codegen at ad05823719d77c8faee87348ea39513d4e2f99c5 under Apache-2.0. Reuse the C# projection interval scan, post-kill move scheduling and construction heap combination. No external allocator, compiler package or new runtime dependency. [Validation](validation/part-2591-frame-repair/README.md).
 
 Part 2590 inspected pinned erl_comment_scan and the relevant epp encoding reader. The managed scanner elects Apache-2.0 and retains upstream notices. It reuses the OTP-compatible string and file/logging boundaries rather than introducing a dependency or copying a BEAM. The compiler reuses the BEAM interpreter and direct emitter. [Scoped validation](validation/part-2590-merl-transform/README.md).

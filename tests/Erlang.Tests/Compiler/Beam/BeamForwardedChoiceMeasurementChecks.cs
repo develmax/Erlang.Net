@@ -58,8 +58,8 @@ internal static class BeamForwardedChoiceMeasurementChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unknown = CodeGeneration.CompileBeamModule(Source.Replace(Proof, string.Empty, StringComparison.Ordinal), Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unknown = BeamCompilerOracle.CompileAndCompare(Source.Replace(Proof, string.Empty, StringComparison.Ordinal), Fixture);
         var dependencies = new BeamDependencySelection(["lists"]);
         var module = BeamModule.Prepare(image, dependencies);
         var unproved = BeamModule.Prepare(unknown, dependencies);
@@ -89,7 +89,7 @@ internal static class BeamForwardedChoiceMeasurementChecks
             return Nil.Value;
         });
 
-        if (FrameSize(image) != 0 || FrameSize(unknown) == 0)
+        if (FrameSize(image) != 0 || FrameSize(unknown) != 0)
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

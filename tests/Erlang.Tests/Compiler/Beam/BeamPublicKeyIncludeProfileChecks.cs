@@ -42,7 +42,10 @@ internal static class BeamPublicKeyIncludeProfileChecks
             );
             var profile = OtpWindowsReleaseProfiles.FindForSource(Application, Path.GetRelativePath(temporary.FullName, source))
                 ?? throw new InvalidOperationException("The public_key release profile was unavailable.");
+            Write(Path.Combine(generated, "neighbor.hrl"), "-define(SELECTED, generated).");
+            Write(Path.Combine(app, "asn1", "neighbor.hrl"), "-error(working_directory_must_follow_source).");
             using var overlay = OtpWindowsPublicKeyIncludePaths.Create(library, generated);
+            CheckGeneratedSource(app, profile, overlay);
             var paths = overlay.Find(
                 Application,
                 source,
@@ -72,6 +75,58 @@ internal static class BeamPublicKeyIncludeProfileChecks
         }
 
         return Task.CompletedTask;
+    }
+
+    private static void CheckGeneratedSource(string app, BeamReleaseBuildProfile profile, OtpWindowsPublicKeyIncludePaths overlay)
+    {
+        const string directory = "/daily_build/otp_src/lib/public_key/asn1";
+        const string argument = "../src/renamed_input.erl";
+        string source = Path.Combine(app, "src", "renamed_input.erl");
+        Write(
+            source,
+            """
+            -module(renamed_input).
+            -export([value/0]).
+            -include("neighbor.hrl").
+            value() -> ?SELECTED.
+            """
+        );
+        var generated = profile with
+        {
+            SourcePath = directory + "/" + argument,
+            RecordedSourceFile = argument,
+            WorkingDirectory = directory,
+            IncludeDirectories = []
+        };
+        var paths = overlay.Find(
+            Application,
+            source,
+            generated,
+            sourceHeaders: null
+        ) ?? throw new InvalidOperationException("Missing generated header search path.");
+        byte[] image = CodeGeneration.CompileBeamFile(source, buildProfile: generated with { IncludePathMap = paths });
+        byte[] debug = Chunks(image).Single(chunk => chunk.Id == "Dbgi").Data;
+        if (ExternalTermFormat.Decode(RawEtf(debug)) is not TupleTerm
+            {
+                Items: [_, _, TupleTerm { Items: [var forms, _] }]
+            })
+        {
+            throw new InvalidOperationException("Missing generated debug forms.");
+        }
+
+        var files = Cons.Items(forms).OfType<TupleTerm>()
+            .Where(form => form.Items is [Atom { Name: "attribute" }, _, Atom { Name: "file" }, _])
+            .Select(form => ((TupleTerm)form.Items[3]).Items[0]);
+        if (!files.SequenceEqual(new Term[] { Term.String(argument), Term.String("../src/neighbor.hrl"), Term.String(argument) })
+            || overlay.Find(
+                Application,
+                source,
+                generated with { RecordedSourceFile = "renamed_input.erl" },
+                sourceHeaders: null
+            ) is not null)
+        {
+            throw new InvalidOperationException("Generated header lookup lost its input directory.");
+        }
     }
 
     private static void Check(string source, BeamReleaseBuildProfile profile, string kernel)

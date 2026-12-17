@@ -7,14 +7,7 @@ public static class BeamArtifactInspector
     public static BeamArtifactInfo Inspect(ReadOnlyMemory<byte> bytes)
     {
         byte[] owned = bytes.ToArray();
-        var exports = new RuntimeFunctionEntries();
-        var decoding = new EtfDecodeOptions
-        {
-            ExternalFunctionFactory = (identity, safe) => safe
-                ? throw new InvalidOperationException(BeamArtifactInspectionNames.UnexpectedSafeMode)
-                : exports.ExternalForArtifactInspection(identity)
-        };
-        BeamLinkedCode linked = BeamLinkedCodeReader.Read(BeamStructureReader.Read(owned, decoding));
+        BeamLinkedCode linked = BeamLinkedCodeReader.ReadUnbound(owned);
 
         return new(
             linked.Structure.Atoms[1]!,

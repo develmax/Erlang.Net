@@ -39,7 +39,7 @@ internal static class BeamProtectedEntryAliasChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string?>().ToArray();
         object[] lookup = Body("lookup");
@@ -47,7 +47,7 @@ internal static class BeamProtectedEntryAliasChecks
         int handler = Array.FindIndex(lookup, instruction => Opcode(instruction) == TryEnter);
         if (handler < 0 || Opcode(lookup.Skip(handler + 1).First(instruction => Opcode(instruction) != Line)) != IsTuple
             || !lookup.Any(instruction => Opcode(instruction) == TryCase)
-            || !retain.Any(instruction => IsStackProjection(instruction, "y")))
+            || retain.Any(instruction => IsStackProjection(instruction, "y")))
         {
             throw new InvalidOperationException(IncorrectCapture);
         }

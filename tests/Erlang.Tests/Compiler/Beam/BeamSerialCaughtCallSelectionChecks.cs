@@ -40,7 +40,7 @@ internal static class BeamSerialCaughtCallSelectionChecks
         int join = Array.FindIndex(body, instruction => Opcode(instruction) == IsTuple);
         if (!body.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
             || effect.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
-            || reordered.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
+            || !reordered.Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
             || join < 0 || !body.Skip(join).Take(guard.Length).Select(Opcode).SequenceEqual(guard)
             || tags.Length != 6 || tags.Any(instruction => Value(Operands(instruction)[0]) != 4)
             || Value(Operands(body[0])[0]) != 5
@@ -56,7 +56,7 @@ internal static class BeamSerialCaughtCallSelectionChecks
 
     private static object[] Body(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         int entry = Array.FindIndex(

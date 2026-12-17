@@ -6,5 +6,6 @@ internal sealed record BeamModuleMetadata(
     byte[]? CompileInfo = null,
     byte[]? DebugInfo = null,
     Term? AbstractForms = null,
-    Term? TransformedDebugOptions = null
+    Term? TransformedDebugOptions = null,
+    IReadOnlyDictionary<Term, Term>? ExecutableFileForms = null
 );

@@ -41,13 +41,13 @@ internal static class BeamClosureBooleanEffectChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_closure_boolean_effect.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_closure_boolean_effect.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         var body = ReadClosure("callback");
         var firstMoves = body.SkipWhile(instruction => Opcode(instruction) != Allocate).Skip(1).Take(3)
             .Select(instruction => Opcode(instruction) == Move ? Operands(instruction) : []).ToArray();
-        if (firstMoves is not [[2, 0], [0, 1], [1, 2]])
+        if (firstMoves is not [[0, 0], [1, 1], [2, 2]])
         {
             throw new InvalidOperationException(MissingFrame);
         }

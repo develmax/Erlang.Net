@@ -50,41 +50,43 @@ internal static class BeamExclusiveCheckedFallbackChecks
 
     internal static async Task Run()
     {
-        byte[] original = Fixture(Variant.Ordinary);
-        byte[] expected = Fixture(Variant.Ordinary, compact: true);
-        if (Rewrite(original) is not { } rewritten || !rewritten.AsSpan().SequenceEqual(expected)
-            || Rewrite(expected) is not null || Rewrite(original, allowSharing: false) is not null)
-        {
-            throw new InvalidOperationException(BeamExclusiveCheckedFallbackDiagnostics.Exclusive);
-        }
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
-        foreach (Variant variant in Enum.GetValues<Variant>().Where(variant => variant != Variant.Ordinary))
-        {
-            if (Rewrite(Fixture(variant)) is not null)
-            {
-                throw new InvalidOperationException(BeamExclusiveCheckedFallbackDiagnostics.Shared);
-            }
-        }
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_exclusive_checked_fallback).
+            -export([probe/0, chosen/1, share/2]).
 
-        byte[] arity = ArityFallback(Variant.Ordinary);
-        byte[] compactArity = ArityFallback(Variant.Ordinary, compact: true);
-        if (Rewrite(arity) is not { } arityRewrite || !arityRewrite.AsSpan().SequenceEqual(compactArity)
-            || Rewrite(compactArity) is not null || Rewrite(arity, allowSharing: false) is not null)
-        {
-            throw new InvalidOperationException(BeamExclusiveCheckedFallbackDiagnostics.Exclusive);
-        }
+            chosen({ok,{tag,A},Saved}) when is_atom(A) -> {atom,A,Saved};
+            chosen({ok,{tag,A},Saved}) -> {other,A,Saved};
+            chosen({ok,{tag,A,B},Saved}) -> {pair,A,B,Saved};
+            chosen(X) -> {bad,X}.
+            share({ok,{tag,A},_},A) -> same;
+            share({ok,T,S},_) -> {T,S};
+            share(X,_) -> X.
 
-        foreach (Variant variant in new[]
-        {
-            Variant.ThirdEdge, Variant.Fallthrough, Variant.Aliased, Variant.DifferentField, Variant.DifferentInput
-        })
-        {
-            if (Rewrite(ArityFallback(variant)) is not null)
-            {
-                throw new InvalidOperationException(BeamExclusiveCheckedFallbackDiagnostics.Shared);
-            }
-        }
+            probe() ->
+                {atom,a,t} = chosen({ok,{tag,a},t}),
+                {other,1,t} = chosen({ok,{tag,1},t}),
+                {pair,a,b,t} = chosen({ok,{tag,a,b},t}),
+                {bad,error} = chosen(error),
+                same = share({ok,{tag,a},t},a),
+                {{tag,a},t} = share({ok,{tag,a},t},b),
+                {bad,t} = share({ok,bad,t},a),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_exclusive_checked_fallback",
+            source,
+            "8a39fab18b2dcb369c8ff00c4fd5cdb14db5cd09f7087837b41c63ecb85426fd"
+        );
+    }
 
+    private static async Task CheckExistingCases()
+    {
         byte[] sourceImage = CodeGeneration.CompileBeamModule(Source, Name + ".erl");
         var module = BeamModule.Prepare(sourceImage, new BeamDependencySelection([]));
         await using var runtime = new ProcessRuntime();
@@ -100,136 +102,4 @@ internal static class BeamExclusiveCheckedFallbackChecks
         });
     }
 
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code, bool allowSharing = true)
-    {
-        var labels = new List<(int Start, int End, int Label)>();
-        Action<int, int, int> recordLabel = (start, end, label) => labels.Add((start, end, label));
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            8,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            4,
-            0,
-            recordLabel,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RemoveRepeatedFailureProjections",
-            code,
-            body,
-            labels,
-            allowSharing
-        );
-    }
-
-    private static byte[] ArityFallback(Variant variant, bool compact = false)
-    {
-        byte destination = variant == Variant.Aliased ? X(0) : X(2);
-        byte[] extra = variant == Variant.ThirdEdge ? [ExactEqualTest, F(3), X(1), A(2)] : [];
-        byte[] success = variant == Variant.Fallthrough ? [] : [Return];
-        byte[] repeated = compact ? [] :
-        [
-            IsTuple, F(4), X(0),
-            TestArity, F(4), X(0), U(2),
-            GetTupleElement, X(0), U(variant == Variant.DifferentField ? 0 : 1), destination
-        ];
-        byte failure = F(compact ? 4 : 3);
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            .. extra,
-            IsTuple, failure, X(0),
-            TestArity, failure, X(0), U(2),
-            GetTupleElement, X(0), U(1), destination,
-            IsLess, F(3), variant == Variant.DifferentInput ? X(0) : destination, X(1),
-            Move, destination, X(0),
-            .. success,
-            Label, U(3),
-            .. repeated,
-            Move, destination, X(0),
-            Return,
-            Label, U(4),
-            Move, X(1), X(0),
-            Return,
-            EndCode
-        ];
-    }
-
-    private static byte[] Fixture(Variant variant, bool compact = false)
-    {
-        byte destination = variant == Variant.Aliased ? Y(0) : X(0);
-        byte[] prefix = variant switch
-        {
-            Variant.ThirdEdge => [ExactEqualTest, F(3), X(0), A(2)],
-            Variant.Protected => [TryEnter, Y(1), F(6)],
-            Variant.Receive => [LoopReceive, F(6), X(0)],
-            Variant.Debug => [DebugLine, A(1), U(1), U(1), U(1)],
-            _ => []
-        };
-        byte[] heapTest = variant == Variant.Heap ? [TestHeap, U(0), U(1)] : [];
-        byte[] successJump = variant == Variant.Fallthrough ? [] : [Jump, F(5)];
-        byte[] duplicate = compact ? [] :
-        [
-            IsTaggedTuple, F(4), Y(0), U(3), A(1),
-            GetTupleElement, Y(0), U(variant == Variant.DifferentField ? 2 : 1), destination
-        ];
-        byte[] finishProtected = variant == Variant.Protected ? [TryEnd, Y(1)] : [];
-        byte[] sideExit = variant switch
-        {
-            Variant.Protected => [Label, U(6), TryCase, Y(1), Deallocate, U(2), Return],
-            Variant.Receive => [Label, U(6), Wait, F(2)],
-            _ => []
-        };
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(2), U(1),
-            Move, X(0), Y(0),
-            InitYRegisters, ExtendedListOperand, U(1), Y(1),
-            .. prefix,
-            IsTaggedTuple, F(compact ? 4 : 3), Y(0), U(3), A(1),
-            .. heapTest,
-            GetTupleElement, Y(0), U(1), destination,
-            ExactEqualTest, F(3), variant == Variant.DifferentInput ? Y(1) : destination, A(2),
-            Move, A(2), X(0),
-            .. successJump,
-            Label, U(3),
-            .. duplicate,
-            IsNonemptyList, F(4), destination,
-            Line, U(3),
-            Move, A(3), X(0),
-            Jump, F(5),
-            Label, U(4),
-            Line, U(4),
-            Move, Y(0), X(0),
-            Label, U(5),
-            .. finishProtected,
-            Deallocate, U(2),
-            Return,
-            .. sideExit,
-            EndCode
-        ];
-    }
 }

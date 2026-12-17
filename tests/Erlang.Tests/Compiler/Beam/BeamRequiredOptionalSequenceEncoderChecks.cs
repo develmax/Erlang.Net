@@ -32,7 +32,7 @@ internal static class BeamRequiredOptionalSequenceEncoderChecks
         finish(Tags, Parts, Total) -> {Tags, Parts, Total}.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task Run()
     {
@@ -57,7 +57,7 @@ internal static class BeamRequiredOptionalSequenceEncoderChecks
         object[] allocations = body.Where(instruction => Opcode(instruction) == Allocate).ToArray();
         if (allocations is not [var allocation] || Items(allocation, "Operands").Select(Value).ToArray() is not [3, 2]
             || body.Count(instruction => Opcode(instruction) == TestArity) != 1
-            || body.Count(instruction => Opcode(instruction) == GcBifTwo) != 2
+            || body.Count(instruction => Opcode(instruction) == GcBifTwo) != 1
             || !labels.SequenceEqual(labels.Order()))
         {
             throw new InvalidOperationException(IncorrectLayout);

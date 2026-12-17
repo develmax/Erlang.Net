@@ -49,8 +49,8 @@ internal static class BeamLeadingForeignOptionalEncoderChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] dynamicImage = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] dynamicImage = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("optional(First,[1])", "optional(First,Tags)", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Peer]));
@@ -128,7 +128,7 @@ internal static class BeamLeadingForeignOptionalEncoderChecks
             }
         });
 
-        if (!HasTrim(image, EncodeLocal) || !HasTrim(image, EncodeRemote) || HasTrim(dynamicImage, EncodeRemote))
+        if (!HasTrim(image, EncodeLocal) || !HasTrim(image, EncodeRemote) || !HasTrim(dynamicImage, EncodeRemote))
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

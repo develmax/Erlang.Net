@@ -96,7 +96,7 @@ internal static class BeamValueMapDefaultChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_value_map_default.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_value_map_default.erl");
         await CheckComputedKey(image);
         CheckLayout(image);
         var module = BeamModule.Prepare(image, new BeamDependencySelection(["lists"]));
@@ -343,7 +343,7 @@ internal static class BeamValueMapDefaultChecks
                 "error",
                 1
             ));
-            if (test < 0 || projection <= test || error <= projection || Opcode(body[error - 1]) != Line
+            if (test < 0 || (function == "same_line" ? projection >= 0 : projection <= test) || error <= Math.Max(test, projection) || Opcode(body[error - 1]) != Line
                 || Value(Operands(body[error - 1])[0]) != 0
                 || body.Any(item => IsRemote(
                     item,
@@ -375,7 +375,7 @@ internal static class BeamValueMapDefaultChecks
                 "get",
                 3
             ))
-            || !Body("old_catch").Any(item => IsRemote(
+            || Body("old_catch").Any(item => IsRemote(
                 item,
                 "maps",
                 "get",

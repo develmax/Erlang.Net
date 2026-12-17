@@ -171,7 +171,7 @@ internal static class BeamListOrTaggedResultChecks
             throw new InvalidOperationException(WrongDomain);
         }
 
-        static object Compile(string text) => Code(CodeGeneration.CompileBeamModule(text, "pair_domain.erl"));
+        static object Compile(string text) => Code(BeamCompilerOracle.CompileAndCompare(text, "pair_domain.erl"));
 
         static bool HasReport(object module) => Items(module, "Functions").Any(item => (string)Property(item, "Name") == "report");
 
@@ -188,7 +188,7 @@ internal static class BeamListOrTaggedResultChecks
     internal static Task Run()
     {
         VerifyPairDomains();
-        object code = Code(CodeGeneration.CompileBeamModule(Source, SourceName));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, SourceName));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] decode = Body("decode");
@@ -212,7 +212,7 @@ internal static class BeamListOrTaggedResultChecks
         }
 
         if (!HasTaggedTupleOperand("decode_pair", typed: true)
-            || !HasTaggedTupleOperand("control_pair_arity", typed: false))
+            || Body("control_pair_arity").Any(instruction => Opcode(instruction) == IsTaggedTuple) || !Body("control_pair_arity").Any(instruction => Opcode(instruction) == PutTuple))
         {
             throw new InvalidOperationException(WrongTag);
         }

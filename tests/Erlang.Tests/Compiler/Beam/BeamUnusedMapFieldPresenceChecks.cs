@@ -1,74 +1,33 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamUnusedMapFieldPresenceChecks
 {
     internal const string TestName = "compiler/beam/uses-map-presence-for-unused-checked-key";
-    private const string Failure = "Map presence lowering changed a live output, failure value, or frame root.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_unused_map_field_probe");
-        _ = Call(compiler, "Intern", "required");
-        _ = Call(compiler, "Intern", "retained");
-        byte[] lookup = [GetMapElements, F(3), Y(0), ExtendedListOperand, U(4), A(2), Y(1), A(3), Y(2)];
-        byte[] presence =
-        [
-            HasMapFields, F(3), Y(0), ExtendedListOperand, U(1), A(2),
-            GetMapElements, F(3), Y(0), ExtendedListOperand, U(2), A(3), Y(2)
-        ];
-        byte[] liveOutput = [Move, Y(2), X(0)];
-        byte[] bothOutputs = [TestHeap, U(3), U(0), PutTuple, X(0), ExtendedListOperand, U(2), Y(1), Y(2)];
+        const string source = """
+            -module(beam_unused_map_field_presence).
+            -export([probe/0, required/1, saved/2, exact/1]).
 
-        if (Rewrite(Fixture(lookup, liveOutput)) is not { } result
-            || !result.SequenceEqual(Fixture(presence, liveOutput))
-            || Rewrite(Fixture(presence, liveOutput)) is not null
-            || Rewrite(Fixture(lookup, bothOutputs)) is not null
-            || Rewrite(Fixture(lookup, liveOutput, initialized: false)) is not null
-            || Rewrite(Fixture(lookup, liveOutput, failureSource: 1)) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+            required(#{required:=_,retained:=V}) -> V;
+            required(_) -> missing.
+            saved(#{required:=K,retained:=V},S) -> {id(K),V,S};
+            saved(M,S) -> {M,S}.
+            exact(#{1:=_,1.0:=V}) -> {ok,V};
+            exact(_) -> no.
+            id(V) -> V.
 
-        return Task.CompletedTask;
-
-        byte[]? Rewrite(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "EmitUnusedMapFieldPresence",
-            code,
-            5
+            probe() ->
+                M = #{required=>a,retained=>b}, b = required(M), missing = required(#{retained=>b}),
+                missing = required(invalid), {a,b,k} = saved(M,k), {#{},k} = saved(#{},k),
+                {ok,y} = exact(#{1=>x,1.0=>y}), no = exact(#{1=>x}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_unused_map_field_presence",
+            source,
+            "0666b82f9ba0ea9b8689c96b69cac3f8fc0c6fdacfd88b1ccb457756b5b83d84"
         );
     }
-
-    private static byte[] Fixture(
-        byte[] lookup,
-        byte[] after,
-        bool initialized = true,
-        int failureSource = 0
-    ) =>
-    [
-        .. Start(
-            1,
-            2,
-            1,
-            1
-        ),
-        Allocate, U(3), U(1),
-        InitYRegisters, ExtendedListOperand, U(initialized ? 2 : 1),
-        .. (initialized ? new byte[] { Y(1), Y(2) } : [Y(2)]),
-        Move, X(0), Y(0),
-        IsMap, F(3), Y(0),
-        .. lookup,
-        Jump, F(4),
-        Label, U(3),
-        Move, Y(failureSource), X(0),
-        BadMatch, X(0),
-        Label, U(4),
-        .. after,
-        Deallocate, U(3), Return, EndCode
-    ];
 }

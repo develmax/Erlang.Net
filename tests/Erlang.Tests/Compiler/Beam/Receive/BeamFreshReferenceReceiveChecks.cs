@@ -80,7 +80,10 @@ internal static class BeamFreshReferenceReceiveChecks
 
         CheckRecordedOptions(optOutSource);
 
-        foreach (byte[] negative in new[] { disabled, moduleDisabled, shadowed, unrelated, parameterMatch, repeatedMatch })
+        RequireMarkerSequence(parameterMatch, tupleBeforeBinding: false);
+        RequireMarkerSequence(repeatedMatch, tupleBeforeBinding: false);
+
+        foreach (byte[] negative in new[] { disabled, moduleDisabled, shadowed, unrelated })
         {
             if (Instructions(negative).Any(opcode => opcode is
                 ReceiveMarkerReserve or ReceiveMarkerBind or ReceiveMarkerUse or ReceiveMarkerClear))
@@ -247,7 +250,7 @@ internal static class BeamFreshReferenceReceiveChecks
         }
     }
 
-    private static void RequireMarkerSequence(byte[] beam)
+    private static void RequireMarkerSequence(byte[] beam, bool tupleBeforeBinding = true)
     {
         byte[] opcodes = Instructions(beam);
         int reserve = Array.IndexOf(opcodes, ReceiveMarkerReserve);
@@ -258,7 +261,9 @@ internal static class BeamFreshReferenceReceiveChecks
         int receive = Array.IndexOf(opcodes, LoopReceive);
         int remove = Array.IndexOf(opcodes, RemoveMessage);
         if (reserve < 0 || !(reserve < bind && bind < send && send < use && use < receive && receive < clear
-            && clear + 1 == remove) || !opcodes.AsSpan(reserve + 1, bind - reserve - 1).Contains(PutTuple))
+            && clear + 2 == remove && opcodes[clear + 1] == GetTupleElement)
+            || opcodes.AsSpan(reserve + 1, bind - reserve - 1).Contains(PutTuple) != tupleBeforeBinding
+            || opcodes.AsSpan(bind + 1, send - bind - 1).Contains(PutTuple) == tupleBeforeBinding)
         {
             throw new InvalidOperationException(BadMarkerSequence);
         }
@@ -285,7 +290,7 @@ internal static class BeamFreshReferenceReceiveChecks
         return (int)(System.Numerics.BigInteger)operand.GetType().GetProperty("Value")!.GetValue(operand)!;
     }
 
-    private static byte[] Compile(string source) => CodeGeneration.CompileBeamModule(source, Module + ".erl");
+    private static byte[] Compile(string source) => BeamCompilerOracle.CompileAndCompare(source, Module + ".erl");
 
     private static byte[] Instructions(byte[] beam) => DecodeInstructions(beam).Select(Opcode).ToArray();
 

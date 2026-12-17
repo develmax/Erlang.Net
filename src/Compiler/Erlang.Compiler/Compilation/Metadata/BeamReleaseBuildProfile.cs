@@ -17,7 +17,6 @@ public sealed record BeamReleaseBuildProfile(
     string? RecordedSourceFile = null,
     IReadOnlyDictionary<string, string>? RecordedIncludeFiles = null,
     IReadOnlyDictionary<string, Term>? PreprocessorDefinitions = null,
-    bool AllowIncompleteAbstractCode = false,
     bool EmitDocumentation = true
 )
 {

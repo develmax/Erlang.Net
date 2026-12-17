@@ -1,66 +1,31 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamRetiredConsClearChecks
 {
     internal const string TestName = "compiler/beam/clears-a-retired-cons-field-on-its-own-path";
-    private const string WrongLayout = "Only the path that wrote the retired slot needs its clear before the call.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_retired_cons_clear");
-        _ = Call(compiler, "Intern", "keep");
-        if (Apply(Fixture()) is not { } ordered || !ordered.SequenceEqual(Fixture(early: true))
-            || Apply(Fixture(duplicate: true)) is not { } once || !once.SequenceEqual(ordered)
-            || Apply(Fixture(incompletePath: true, duplicate: true)) is not null
-            || Apply(Fixture(laterRead: true, duplicate: true)) is not null
-            || Apply(ordered) is not null || Apply(Fixture(laterRead: true)) is not null
-            || Apply(Fixture(incompletePath: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_retired_cons_clear).
+            -export([probe/0, consume/2, keep/2, duplicate/2]).
 
-        return Task.CompletedTask;
+            consume([H|T],X) -> V = id(H), {id(T),V,X};
+            consume(T,X) -> {T,id(X)}.
+            keep([H|T],X) -> V = id(H), {id(T),V,X,H}.
+            duplicate([H|T],X) -> V = id(H), {id(T),V,X,T}.
+            id(X) -> X.
 
-        byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "ClearRetiredConsSlotBeforeCall",
-            code,
-            5
+            probe() ->
+                {[b],a,x} = consume([a,b],x), {[],x} = consume([],x),
+                {other,x} = consume(other,x), {t,h,x,h} = keep([h|t],x),
+                {t,h,x,t} = duplicate([h|t],x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_retired_cons_clear",
+            source,
+            "0699aa37a6b70cb949a452e83410d2264b3e35910d59f2f5dbac7869e54ff8da"
         );
-    }
-
-    private static byte[] Fixture(
-        bool early = false,
-        bool laterRead = false,
-        bool incompletePath = false,
-        bool duplicate = false
-    )
-    {
-        byte[] clear = [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
-        byte[] more = laterRead ? [Move, Y(0), X(0)] : [];
-        byte[] bypass = incompletePath ? [IsNil, F(4), X(0)] : [];
-        byte[] onCall = early || duplicate ? clear : [];
-        byte[] atJoin = early ? [] : clear;
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(1), U(1), .. clear,
-            ExactEqualTest, F(3), X(0), A(2), Move, X(0), Y(0), .. bypass,
-            TestHeap, U(4), U(0), PutList, A(2), A(0), X(0), PutList, Y(0), X(0), X(0),
-            .. onCall, Line, U(1), ExternalCall, U(1), U(0), .. more, Jump, F(4),
-            Label, U(3), Move, A(2), X(0), Label, U(4), .. atJoin,
-            Deallocate, U(1), Return, EndCode
-        ];
     }
 }

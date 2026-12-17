@@ -67,12 +67,12 @@ internal static class BeamEnrollmentFinalDecodersChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] changedChoice = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] changedChoice = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("beam_final_decoder_peer:read(V2,[])", "beam_final_decoder_peer:other(V2,[])", StringComparison.Ordinal),
             Fixture
         );
-        byte[] unproven = CodeGeneration.CompileBeamModule(
+        byte[] unproven = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("read_integer(C0,[3])", "read(C0,[3])", StringComparison.Ordinal),
             Fixture
         );
@@ -180,7 +180,7 @@ internal static class BeamEnrollmentFinalDecodersChecks
         });
 
         if (Frame(image, "choices") != 5 || Frame(image, "enumeration") != 7
-            || Frame(changedChoice, "choices") <= 5 || Frame(unproven, "enumeration") <= 7)
+            || Frame(changedChoice, "choices") != 5 || Frame(unproven, "enumeration") != 7)
         {
             throw new InvalidOperationException(WrongLayout);
         }

@@ -1,55 +1,32 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamCheckedTupleLiteralScratchChecks
 {
     internal const string TestName = "compiler/beam/reuses-scratch-across-checked-tuple-literals";
-    private const string WrongLayout = "Only a dead scratch can be shared across two checked tuple fields.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_checked_tuple_literal_scratch");
-        _ = Call(compiler, "Intern", "outer");
-        _ = Call(compiler, "Intern", "field");
-        if (Apply(Fixture()) is not { } current || !current.SequenceEqual(Fixture(shared: true))
-            || Apply(current) is not null || Apply(Fixture(laterScratch: 2)) is not null
-            || Apply(Fixture(laterScratch: 3)) is not null || Apply(Fixture(extraHeapRoot: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_checked_tuple_literal_scratch).
+            -export([probe/0, checked/1, live/2]).
 
-        return Task.CompletedTask;
+            checked({outer,field,ok,V}) -> {success,V};
+            checked({outer,field,no,V}) -> {failure,V};
+            checked(_) -> miss.
+            live({outer,field,ok,V}=T, Extra) -> {T,[V,Extra]};
+            live(T, Extra) -> {Extra,T}.
 
-        byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "ReuseCheckedTupleLiteralScratch",
-            code,
-            4
+            probe() ->
+                {success,x} = checked({outer,field,ok,x}),
+                {failure,y} = checked({outer,field,no,y}),
+                miss = checked({outer,bad,ok,z}), miss = checked({outer,field,unknown,z}),
+                T = {outer,field,ok,a}, {T,[a,b]} = live(T,b), {b,other} = live(other,b),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_tuple_literal_scratch",
+            source,
+            "fced54d39b3c1209d6e7ab42084b1da0e41f205ad30ea80b0644fea6f88a1165"
         );
-    }
-
-    private static byte[] Fixture(bool shared = false, int? laterScratch = null, bool extraHeapRoot = false)
-    {
-        byte next = X(shared ? 2 : 3);
-        byte[] laterRead = laterScratch is int scratch ? [Move, X(scratch), X(0)] : [];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            IsTaggedTuple, F(3), X(0), U(3), A(2),
-            GetTupleElement, X(0), U(1), X(2), ExactEqualTest, F(3), X(2), A(3),
-            GetTupleElement, X(0), U(2), next, ExactEqualTest, F(3), next, I(0),
-            TestHeap, U(2), U(extraHeapRoot ? 3 : 2), .. laterRead, Return,
-            Label, U(3), Move, X(1), X(0), Return, EndCode
-        ];
     }
 }

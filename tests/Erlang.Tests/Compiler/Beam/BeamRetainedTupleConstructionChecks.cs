@@ -17,7 +17,7 @@ internal static class BeamRetainedTupleConstructionChecks
     internal static async Task Run()
     {
         string source = Encoding.UTF8.GetString(BeamModuleEmissionChecks.Read(Fixture));
-        byte[] image = CodeGeneration.CompileBeamModule(source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(source, Fixture);
         object code = Code(image);
         AssertDeferredProjection(Body(code, "pack"), 8, [0, 1, 3]);
         AssertDeferredProjection(Body(code, "packed_change"), 5, [0, 2]);
@@ -25,7 +25,7 @@ internal static class BeamRetainedTupleConstructionChecks
         AssertEarlyProjection(Body(code, "direct_second"), receiver: 0, destination: 1);
         AssertEarlyProjection(Body(code, "direct_third"), receiver: 1, destination: 2);
         AssertEarlyProjection(Body(code, "pack"), receiver: 0, destination: 0);
-        AssertEarlyProjection(Body(code, "repeated_producer_input"), receiver: 0, destination: 0);
+        AssertEarlyProjection(Body(code, "repeated_producer_input"), receiver: 0, destination: 1);
 
         object[] callback = Body(code, "-echo_field/1-fun-0-");
         int call = Array.FindIndex(callback, instruction => IsOpcode(instruction, BeamEmissionFormat.LocalCall));
@@ -45,14 +45,7 @@ internal static class BeamRetainedTupleConstructionChecks
 
         string disabledSource = source.Replace("-export(", "-compile(no_ssa_opt).\n-export(", StringComparison.Ordinal);
         var disabledModule = new Parser(disabledSource).ParseModule();
-        var locations = Enumerable.Range(3, disabledModule.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        object disabled = Code(new BeamModuleCompiler(disabledModule.Name, sourceModule: disabledModule).Emit(
-            disabledModule.DeclaredFunctions,
-            locations,
-            disabledModule.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(disabledModule.Attributes, null)
-        ));
+        object disabled = Code(BeamCompilerOracle.CompileAndCompare(disabledSource, disabledModule.Name + ".erl"));
         object allocation = Body(disabled, "pack").First(instruction => IsOpcode(instruction, BeamEmissionFormat.Allocate));
         if (OperandValue(allocation, 0) <= BigInteger.One)
         {

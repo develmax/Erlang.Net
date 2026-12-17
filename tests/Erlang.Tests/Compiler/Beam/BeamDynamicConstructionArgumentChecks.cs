@@ -22,12 +22,12 @@ internal static class BeamDynamicConstructionArgumentChecks
                 Result = (probe:choose(Source)):read(Database, {alias, Key}),
                 {done, Result}.
             """;
-        var code = new BeamCallConstructionProbe(CodeGeneration.CompileBeamModule(source, "beam_dynamic_construction_argument_probe.erl"));
+        var code = new BeamCallConstructionProbe(BeamCompilerOracle.CompileAndCompare(source, "beam_dynamic_construction_argument_probe.erl"));
         object[] prepared = code.Body("prepared");
         int transfer = Array.FindIndex(prepared, instruction => Opcode(instruction) == DynamicApply);
         int construction = Array.FindIndex(prepared, instruction => Opcode(instruction) == PutTuple);
         if (construction < 0 || transfer <= construction
-            || !IsX(Operand(prepared[construction], 0), 1)
+            || !IsX(Operand(prepared[construction], 0), 2)
             || prepared.Skip(construction + 1).Take(transfer - construction - 1)
                 .Any(instruction => Opcode(instruction) == Move && Kind(Operand(instruction, 1)) == "y"))
         {

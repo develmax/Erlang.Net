@@ -1,88 +1,31 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-
 namespace Erlang.Tests;
 
 internal static class BeamCheckedTupleAfterFieldEffectChecks
 {
     internal const string TestName = "compiler/beam/reuses-a-checked-tuple-after-its-field-is-passed-to-an-effect";
-    private const string WrongLayout = "Tuple retention changed the checked tag, field argument, or return.";
-    private const byte X0 = 0x03;
-    private const byte X1 = 0x13;
-    private const byte Y0 = 0x04;
-    private const byte Y1 = 0x14;
-    private const byte Zero = 0;
-    private const byte One = 0x10;
-    private const byte Two = 0x20;
-    private const byte Three = 0x30;
-    private const byte AtomOne = 0x12;
-    private const byte AtomTwo = 0x22;
-    private const byte AtomThree = 0x32;
-    private const byte Failure = 0x35;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] source = Image(retained: false);
-        byte[] expected = Image(retained: true);
-        if (Rewrite(source) is not { } actual || !actual.AsSpan().SequenceEqual(expected)
-            || Rewrite(Image(retained: false, changedTag: true)) is not null
-            || Rewrite(Image(retained: false, changedFallback: true)) is not null
-            || Rewrite(expected) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_checked_tuple_after_field_effect).
+            -export([probe/0, checked/1, replace/2]).
 
-        return Task.CompletedTask;
-    }
+            checked({tag,A,B}=T) -> effect(A), {B,T};
+            checked(T) -> {reject,T}.
+            replace({tag,A,_}=T, X) ->
+                effect(A), case X of {tag,_,B} -> {B,T}; _ -> {other,T,X} end.
+            effect(V) -> put(field,V).
 
-    private static byte[] Image(bool retained, bool changedTag = false, bool changedFallback = false)
-    {
-        byte[] capture = retained ? [Move, X0, Y1] : [];
-        byte[] payload = retained
-            ? [GetTupleElement, X0, One, X0, Move, AtomTwo, X1]
-            : [GetTupleElement, X0, One, Y1, Move, AtomTwo, X1, Move, Y1, X0];
-        byte[] success = retained
-            ? [Move, Y1, X0, Deallocate, Two, Return]
-            : [TestHeap, Three, Zero, PutTuple, X0, ExtendedListOperand, Two, changedTag ? AtomThree : AtomOne, Y1];
-        byte[] fallback = changedFallback ? [Move, Y0, X0] : [];
-
-        return
-        [
-            Label, One, FunctionInfo, AtomOne, AtomTwo, One, Label, Two,
-            Allocate, Two, One, InitYRegisters, ExtendedListOperand, Two, Y0, Y1,
-            ExternalCall, One, Zero, .. capture, IsTaggedTuple, Failure, X0, Two, AtomOne,
-            .. payload, Line, One, ExternalCall, Two, One, .. success,
-            Label, Three, .. fallback, Deallocate, Two, Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            4,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            4,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteCheckedTupleAfterFieldEffect",
-            image,
-            body
+            probe() ->
+                T = {tag,a,b}, {b,T} = checked(T), a = erase(field), {reject,no} = checked(no),
+                undefined = get(field), {d,T} = replace(T,{tag,c,d}), a = get(field),
+                {other,T,{wrong,c,d}} = replace(T,{wrong,c,d}), a = erase(field),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_tuple_after_field_effect",
+            source,
+            "b8b9258a3967f7ca0ca3b151b5288b472147d725ff8f888b328a993dea5052fd"
         );
     }
 }

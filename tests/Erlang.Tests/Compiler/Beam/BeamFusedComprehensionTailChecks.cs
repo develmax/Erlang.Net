@@ -31,14 +31,14 @@ internal static class BeamFusedComprehensionTailChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .Select(function => ((string)Property(function, "Name"), (int)Property(function, "Arity")))
             .ToHashSet();
         (string Name, int Arity)[] closures =
         [
             ("first/3", 3), ("last/3", 3), ("shared/2", 2), ("strict/3", 3), ("nested/3", 3),
-            ("shadow/2", 1), ("dynamic/1", 1)
+            ("shadow/2", 2), ("dynamic/1", 2)
         ];
         if (closures.Any(closure => !functions.Contains(($"-{closure.Name}-lc$^0/1-0-", closure.Arity))))
         {

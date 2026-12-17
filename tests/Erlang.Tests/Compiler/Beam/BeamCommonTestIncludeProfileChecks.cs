@@ -12,6 +12,8 @@ internal static class BeamCommonTestIncludeProfileChecks
     private const string Mismatch = "Common Test headers did not retain their winning source paths.";
     private const string Source = """
         -module(beam_common_test_includes).
+        -include("ct_event.hrl").
+        -include_lib("common_test/include/ct_event.hrl").
         -include("snmp_types.hrl").
         -include("inet.hrl").
         -include("../../kernel/src/logger_internal.hrl").
@@ -41,6 +43,7 @@ internal static class BeamCommonTestIncludeProfileChecks
                 "src"
             ));
             Write(source, Source);
+            WriteHeader(library, Application + "/include/ct_event.hrl", "% shared header");
             WriteHeader(library, "snmp-5.20.5/include/snmp_types.hrl", "-define(SNMP, snmp).");
             WriteHeader(library, "kernel-11.0.4/include/inet.hrl", "-define(INET, inet).");
             WriteHeader(library, "kernel-11.0.4/include/logger.hrl", "-define(LOG, logger).");
@@ -50,7 +53,7 @@ internal static class BeamCommonTestIncludeProfileChecks
 
             var profile = OtpWindowsReleaseProfiles.FindForSource(Application, Path.GetRelativePath(release, source))
                 ?? throw new InvalidOperationException(Mismatch);
-            var map = OtpWindowsBootstrapLibraryIncludePaths.Find(
+            var map = OtpWindowsReleaseIncludePaths.Find(
                 library,
                 Application,
                 source,
@@ -70,6 +73,8 @@ internal static class BeamCommonTestIncludeProfileChecks
             string[] expected =
             [
                 FileName,
+                Build + "lib/common_test/src/../include/ct_event.hrl", FileName,
+                Build + "bootstrap/lib/common_test/include/ct_event.hrl", FileName,
                 Build + "lib/snmp/include/snmp_types.hrl", FileName,
                 Build + "lib/kernel/include/inet.hrl", FileName,
                 "../../kernel/src/logger_internal.hrl",

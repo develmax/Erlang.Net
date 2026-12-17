@@ -22,9 +22,7 @@ internal static class BeamEldapEmissionChecks
                 throw new InvalidOperationException("The generated ELDAPv3 header differs from the OTP release.");
             }
             string source = Path.Combine(directory.FullName, name + ".erl");
-            var preprocessor = new BeamMacroPreprocessor(File.ReadAllText(source), source, new BeamIncludeResolver(null, []));
-            var tokens = preprocessor.Run();
-            var module = new Parser(preprocessor.CombinedSource, tokens).ParseModule();
+            var module = CodeGeneration.ReadModuleFile(source);
             if (!module.DeclaredExports.Contains(("dialyzer-suppressions", 1)))
             {
                 throw new InvalidOperationException("The generated ELDAPv3 source lacks the OTP Dialyzer export.");
@@ -46,7 +44,7 @@ internal static class BeamEldapEmissionChecks
             {
                 throw new InvalidOperationException("The generated LDAP helpers differ from the OTP source order.");
             }
-            var profile = OtpWindowsReleaseProfiles.Find("eldap-1.3.1", name);
+            var profile = OtpWindowsReleaseProfiles.LegacyBer(name);
             byte[] actual = CodeGeneration.CompileBeamFile(source, buildProfile: profile);
             var chunks = BeamDocumentationEmissionChecks.Chunks(actual);
             byte[] debug = chunks.Single(chunk => chunk.Id == "Dbgi").Data;

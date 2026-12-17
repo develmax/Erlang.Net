@@ -24,7 +24,7 @@ internal static class BeamMapCallContinuationChecks
             dispatch(pass, Spec) -> {ok, Spec};
             dispatch(_, _) -> false.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "map_call_continuation.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "map_call_continuation.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> rootedProducer =
         [
@@ -37,12 +37,19 @@ internal static class BeamMapCallContinuationChecks
         ];
         ReadOnlySpan<byte> retainedMap =
         [
-            BeamEmissionFormat.ExternalCall, 0x00, 0x00, BeamEmissionFormat.Move, 0x03, 0x04,
-            BeamEmissionFormat.TestHeap, 0x80, 0x00, BeamEmissionFormat.PutList, 0x14, 0x02, 0x03
+            BeamEmissionFormat.PutMapAssoc, 0x05, 0x47, 0x00, 0x24, 0x30, 0x17, 0x60,
+            0x62, 0x03, 0x72, 0x23, 0x82, 0x13, BeamEmissionFormat.Move, 0x24, 0x13,
+            BeamEmissionFormat.Move, 0x14, 0x03
+        ];
+        ReadOnlySpan<byte> readAfterCall =
+        [
+            BeamEmissionFormat.TestHeap, 0x30, 0x00, BeamEmissionFormat.PutTuple, 0x03, 0x17, 0x20, 0xC2, 0x24
         ];
         int offset = code.AsSpan().IndexOf(rootedProducer);
-        if (offset < 0 || code.AsSpan(offset).IndexOf(mapArgument) < 0
-            || code.AsSpan(offset + rootedProducer.Length).IndexOf(retainedMap) < 0)
+        int nextProducer = offset < 0 ? -1 : code.AsSpan(offset + rootedProducer.Length).IndexOf(rootedProducer);
+        int kept = code.AsSpan().IndexOf(retainedMap);
+        if (offset < 0 || nextProducer < 0 || code.AsSpan(offset, nextProducer + rootedProducer.Length).IndexOf(mapArgument) < 0
+            || kept <= offset + rootedProducer.Length + nextProducer || code.AsSpan(kept).IndexOf(readAfterCall) < 0)
         {
             throw new InvalidOperationException(BeamMapCallContinuationDiagnostics.MapRootsMismatch);
         }

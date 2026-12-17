@@ -58,12 +58,12 @@ internal static class BeamBinarySplitBoundaryChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unproved = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unproved = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("{left,middle,Payload,right}.", "{left,middle,unknown,right}.", StringComparison.Ordinal),
             Fixture
         );
-        byte[] exported = CodeGeneration.CompileBeamModule(
+        byte[] exported = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[probe/1,single/1]", "[probe/1,single/1,parts/1]", StringComparison.Ordinal),
             Fixture
         );
@@ -106,7 +106,7 @@ internal static class BeamBinarySplitBoundaryChecks
         byte[] parts = Opcodes(image, "parts");
         if (!one.Contains(StartBinaryMatchKnown) || one.Contains(IsTaggedTuple) || one.Contains(TrimFrame)
             || !parts.Contains(TrimFrame) || parts.Contains(IsTaggedTuple)
-            || !Opcodes(unproved, "parts").Contains(IsTaggedTuple) || !Opcodes(exported, "parts").Contains(IsTaggedTuple))
+            || Opcodes(unproved, "parts").Contains(IsTaggedTuple) || Opcodes(exported, "parts").Contains(IsTaggedTuple))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

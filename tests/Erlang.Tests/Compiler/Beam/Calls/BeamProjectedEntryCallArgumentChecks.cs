@@ -1,77 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamProjectedEntryCallArgumentChecks
 {
     internal const string TestName = "compiler/beam/keeps-a-projected-call-argument-in-its-original-register";
-    private const string RewriteMethod = "RewriteProjectedEntryCallArgument";
-    private const string InvalidCopy = "The call argument no longer denotes the saved projection.";
 
-    internal static void Run()
+    internal static async Task Run()
     {
-        byte[] original = Code([Y(0)], []);
-        byte[] expected = Code([X(2)], []);
-        byte[] overwritten = Code([Y(0)], [Move, X(1), X(2)]);
-        byte[] cleared = Code([Y(0)], [InitYRegisters, ExtendedListOperand, U(1), Y(0)]);
-        if (Rewrite(original) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(expected) is not null || Rewrite(overwritten) is not null || Rewrite(cleared) is not null)
-        {
-            throw new InvalidOperationException(InvalidCopy);
-        }
-    }
+        const string source = """
+            -module(beam_projected_entry_call_argument).
+            -export([probe/0, call/3, alternate/3]).
 
-    private static byte[] Code(byte[] callArgument, byte[] intervening) =>
-    [
-        .. Start(
-            1,
-            2,
-            1,
-            2
-        ),
-        GetTupleElement, X(0), U(0), X(2),
-        Allocate, U(2), U(3),
-        Move, X(1), Y(1),
-        Move, X(2), Y(0),
-        .. intervening,
-        Move, .. callArgument, X(0),
-        Line, U(1),
-        ExternalCall, U(1), U(0),
-        Move, Y(0), X(0),
-        Deallocate, U(2),
-        Return,
-        EndCode
-    ];
+            call(A,{ok,V},B) -> use(A,V,B);
+            call(A,T,B) -> {bad,A,T,B}.
+            alternate(A,{ok,V}=T,B) -> {use(A,V,B),T};
+            alternate(A,T,B) -> use(A,B,T).
+            use(A,B,C) -> {A,B,C}.
 
-    private static byte[]? Rewrite(byte[] bytes)
-    {
-        ReadOnlyMemory<byte> code = bytes;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            2,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            RewriteMethod,
-            code,
-            body
+            probe() ->
+                {a,v,b} = call(a,{ok,v},b), {bad,a,bad,b} = call(a,bad,b),
+                {{a,v,b},{ok,v}} = alternate(a,{ok,v},b), {a,b,bad} = alternate(a,bad,b),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_projected_entry_call_argument",
+            source,
+            "2f87c788dff228860d44f5b1013567125ff5516e8868e1b2303cdb5c19657f17"
         );
     }
 }

@@ -27,21 +27,13 @@ internal static class BeamPinnedListPredicateChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        var unoptimized = new Parser(
-            Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal)
-        ).ParseModule();
-        var locations = Enumerable.Range(5, unoptimized.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] disabled = new BeamModuleCompiler(unoptimized.Name, sourceModule: unoptimized).Emit(
-            unoptimized.DeclaredFunctions,
-            locations,
-            unoptimized.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(unoptimized.Attributes, null)
-        );
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        var optionsInput = Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal);
+        var unoptimized = new Parser(optionsInput).ParseModule();
+        byte[] disabled = BeamCompilerOracle.CompileAndCompare(optionsInput, unoptimized.Name + ".erl");
         if (!unoptimized.HasOtherCompileOptions
             || HasInvalidBooleanTest(image, "known") || HasInvalidBooleanTest(image, "prefix")
-            || !HasInvalidBooleanTest(image, "shadowed") || !HasInvalidBooleanTest(disabled, "known"))
+            || HasInvalidBooleanTest(image, "shadowed") || HasInvalidBooleanTest(disabled, "known"))
         {
             throw new InvalidOperationException(WrongLayout);
         }

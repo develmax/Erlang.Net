@@ -2,13 +2,6 @@ namespace Erlang.Compiler;
 
 public sealed partial class Parser
 {
-    internal sealed record ReleaseSpec(
-        (string Name, int Arity) Function,
-        Term Form,
-        string? Signature,
-        int SourceIndex
-    );
-
     internal static bool IsTypeDefinition(string name) => name is "type" or "opaque" or "nominal";
 
     private Term ReadTypeDefinition(string name)
@@ -21,7 +14,7 @@ public sealed partial class Parser
                 int line = Array.BinarySearch(sourceLineStarts, token.Start);
                 token = token with { PreprocessorLine = line >= 0 ? line + 1 : ~line };
             }
-            Term annotation = BeamDocumentationWriter.Annotation(token, source);
+            Term annotation = SourceAnnotations.Annotation(token, source);
 
             return Term.Tuple(Term.A("var"), annotation, ReadTypeVariable());
         });
@@ -29,97 +22,6 @@ public sealed partial class Parser
         Term body = ReadType();
 
         return Term.Tuple(Term.A(name), body, variables);
-    }
-
-    internal static ReleaseSpec ReadReleaseSpec(string source, IReadOnlyList<Token> tokens, int start)
-    {
-        var parser = new Parser(source, tokens as List<Token> ?? [.. tokens]) { position = start };
-        bool parenthesized = parser.Take(ErlangSyntaxTokens.OpenParenthesis);
-        string name = parser.Name();
-        string? module = null;
-        if (parser.Take(ErlangSyntaxTokens.ModuleQualifier))
-        {
-            module = name;
-            name = parser.Name();
-        }
-        var clauses = new List<Term>();
-        int? arity = null;
-        string? signature = null;
-        do
-        {
-            Term location = BeamDocumentationWriter.Annotation(parser.Current, source);
-            Term arguments = parser.ReadTypeFormArguments(parser.ReadType);
-            Term[] items = Cons.Items(arguments).ToArray();
-            arity ??= items.Length;
-            if (arity != items.Length)
-            {
-                throw new NotSupportedException(BeamEmissionFormat.Unsupported);
-            }
-            parser.Expect(ErlangSyntaxTokens.FunctionArrow);
-            Term result = parser.ReadType();
-            Term product = SpecType(location, "product", arguments);
-            Term function = SpecType(location, "fun", Cons.From([product, result]));
-            if (parser.Take(ErlangKeywords.When))
-            {
-                var constraints = new List<Term>();
-                do
-                {
-                    Term annotation = BeamDocumentationWriter.Annotation(parser.Current, source);
-                    Term variable = Term.Tuple(Term.A("var"), annotation, parser.ReadTypeVariable());
-                    parser.Expect(NativeRecordTypeTokens.Annotation);
-                    Term type = parser.ReadType();
-                    Term subtype = Term.Tuple(Term.A("atom"), annotation, Term.A("is_subtype"));
-                    constraints.Add(SpecType(annotation, "constraint", Cons.From([subtype, Cons.From([variable, type])])));
-                }
-                while (parser.Take(ErlangSyntaxTokens.Comma));
-                function = SpecType(location, "bounded_fun", Cons.From([function, Cons.From(constraints)]));
-            }
-
-            string?[] names = items.Select(SpecArgumentName).ToArray();
-            signature = clauses.Count == 0 && names.All(argument => argument is not null)
-                ? name + "(" + string.Join(", ", names) + ")"
-                : null;
-            clauses.Add(function);
-        }
-        while (parser.Take(ErlangSyntaxTokens.Semicolon));
-        if (parenthesized)
-        {
-            parser.Expect(ErlangSyntaxTokens.CloseParenthesis);
-        }
-        if (parser.Current.Kind != LexerTokenKinds.FormTerminator)
-        {
-            throw new NotSupportedException(BeamEmissionFormat.Unsupported);
-        }
-
-        Term key = module is null
-            ? Term.Tuple(Term.A(name), Term.I(arity!.Value))
-            : Term.Tuple(Term.A(module), Term.A(name), Term.I(arity!.Value));
-        Term form = Term.Tuple(key, Cons.From(clauses));
-
-        return new(
-            (name, arity.Value),
-            form,
-            signature,
-            start
-        );
-    }
-
-    private static Term SpecType(Term annotation, string name, Term arguments) =>
-        Term.Tuple(
-            Term.A("type"),
-            annotation,
-            Term.A(name),
-            arguments
-        );
-
-    private static string? SpecArgumentName(Term argument)
-    {
-        if (argument is TupleTerm { Items: [Atom { Name: "ann_type" }, _, Cons annotated] })
-        {
-            argument = annotated.Head;
-        }
-
-        return argument is TupleTerm { Items: [Atom { Name: "var" }, _, Atom variable] } ? variable.Name : null;
     }
 
     private Term ReadTypeForm(string attribute)

@@ -1,57 +1,32 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamTransientArgumentFrameChecks
 {
     internal const string TestName = "compiler/beam/folds-transient-call-argument-slot";
-    private const string WrongLayout = "A call argument may bypass its temporary frame slot only when the register copy still precedes the overwrite.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_transient_argument_frame");
-        if (Apply(Fixture()) is not byte[] folded || !folded.AsSpan().SequenceEqual(Fixture(folded: true))
-            || Apply(folded) is not null || Apply(Fixture(cycle: true)) is not null
-            || Apply(Fixture(collects: true)) is not null || Apply(Fixture(unusedArgument: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_transient_argument_frame).
+            -export([probe/0, move/3, cycle/3, heap/3, unused/3]).
 
-        return Task.CompletedTask;
+            move(A,B,C) -> V = id(A), finish(V,B,C).
+            cycle(A,B,C) -> V = id(A), finish(B,C,V).
+            heap(A,B,C) -> V = id(A), finish([V,B],C,V).
+            unused(A,B,C) -> _ = touch(A), finish(C,B,C).
+            touch(X) -> put(value,X).
+            finish(A,B,C) -> {A,B,C}.
+            id(X) -> X.
 
-        object? Apply(ReadOnlyMemory<byte> code) => Call(
-            compiler,
-            "FoldTransientArgumentFrameTrims",
-            code,
-            3
+            probe() ->
+                {a,b,c} = move(a,b,c), {b,c,a} = cycle(a,b,c),
+                {[a,b],c,a} = heap(a,b,c), {c,b,c} = unused(a,b,c), a = erase(value),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_transient_argument_frame",
+            source,
+            "c7f989337e1aa349ecd395034cc4660dd6f162f69e97929baa00d063535a8ada"
         );
-    }
-
-    private static byte[] Fixture(
-        bool folded = false,
-        bool cycle = false,
-        bool collects = false,
-        bool unusedArgument = false
-    )
-    {
-        byte[] barrier = collects ? [TestHeap, U(2), U(4)] : [];
-        byte[] prefix = folded
-            ? [Allocate, U(0), U(4), Move, X(1), X(0), Move, X(3), X(1)]
-            : [Allocate, U(1), U(4), Move, X(1), Y(0), .. barrier, Move, X(cycle ? 0 : 3), X(1),
-                Move, Y(0), X(0), TrimFrame, U(1), U(0)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                4
-            ), .. prefix, Line, U(1), ExternalCall, U(unusedArgument ? 1 : 2), U(0),
-            Deallocate, U(0), Return, EndCode
-        ];
     }
 }

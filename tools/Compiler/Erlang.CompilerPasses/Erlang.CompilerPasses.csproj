@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+    <None Update="bootstrap.defines" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="inputs.sha256" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

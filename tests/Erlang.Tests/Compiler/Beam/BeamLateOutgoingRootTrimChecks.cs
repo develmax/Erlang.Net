@@ -10,13 +10,6 @@ namespace Erlang.Tests;
 internal static class BeamLateOutgoingRootTrimChecks
 {
     internal const string TestName = "compiler/beam/trim-consumed-outgoing-root-before-terminal-call";
-    private const string Kills = "ReadOutgoingStackValueKills";
-    private const string Trim = "PlanCallFrameTrim";
-    private const string PairShapeError = "A consumed binary-call list argument must allow the retained Y root to move before trimming.";
-    private const string PairPreservationError = "An outgoing value used after the call must remain rooted.";
-    private const int StackWidth = 7;
-    private const int RetainedSlot = 5;
-    private const int ArgumentSlot = 6;
     private const string ShapeError = "The consumed high Y slot did not receive the retained value before the call.";
     private const string Source = """
         -module(beam_late_outgoing_root_trim).
@@ -29,7 +22,43 @@ internal static class BeamLateOutgoingRootTrimChecks
             service:cast(Found, Class).
         """;
 
-    internal static void Run()
+    internal static async Task Run()
+    {
+        CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_late_outgoing_root_trim).
+            -export([probe/0, consumed/3, kept/3, failed/3]).
+
+            consumed(A,B,C) ->
+                Bin = list_to_binary([A,B]),
+                V = id(Bin), {V,C}.
+            kept(A,B,C) ->
+                Bin = list_to_binary([A,B]),
+                V = id(Bin), {V,A,B,C}.
+            failed(A,B,C) ->
+                try list_to_binary([A,B]) of Bin -> {Bin,C} catch error:badarg -> {A,B,C} end.
+            id(X) -> X.
+
+            probe() ->
+                {<<1,2>>,c} = consumed(1,2,c),
+                {<<1,2>>,1,[2],c} = kept(1,[2],c),
+                {<<1,2>>,c} = failed([1],2,c),
+                {1,not_byte,c} = failed(1,not_byte,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_late_outgoing_root_trim",
+            source,
+            "c82dcf98e0fafd60be03df1287641d66e6009413b504f140eac7ec3eea5d46c4"
+        );
+    }
+
+    private static void CheckExistingCases()
     {
         string retainedWindow = Source.Replace("service:cast(Found, Class)", "service:cast(Found, Class, Window)", StringComparison.Ordinal);
         if (!HasConsumedRootTrim(Source) || HasConsumedRootTrim(retainedWindow))
@@ -37,116 +66,6 @@ internal static class BeamLateOutgoingRootTrimChecks
             throw new InvalidOperationException(ShapeError);
         }
 
-        VerifyBinaryCallListArgument();
-    }
-
-    private static void VerifyBinaryCallListArgument()
-    {
-        var compiler = typeof(BeamModuleCompiler);
-        var method = compiler.GetMethod(
-            Kills,
-            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic
-        )!;
-
-        var (instructions, body, previous, call, release) = DecodeBinaryCall(retainArgument: false);
-        var outgoing = (int[])method.Invoke(
-            null,
-            [instructions, previous, call, release, body[call], true]
-        )!;
-        if (!outgoing.SequenceEqual([ArgumentSlot]))
-        {
-            throw new InvalidOperationException(PairShapeError);
-        }
-
-        int[] slots = Enumerable.Range(0, StackWidth).ToArray();
-        int[] lastUse = [.. Enumerable.Repeat(previous + 1, RetainedSlot), call + 2, call - 1];
-        bool[] initialized = Enumerable.Repeat(true, StackWidth).ToArray();
-        if (Call(
-            compiler,
-            Trim,
-            slots,
-            lastUse,
-            initialized,
-            previous,
-            call - 1,
-            true,
-            Array.Empty<int>(),
-            null
-        ) is not ValueTuple<int, int[], (int, int)[]> oldPlan
-            || oldPlan.Item1 != StackWidth - 2
-            || Call(
-                compiler,
-                Trim,
-                slots,
-                lastUse,
-                initialized,
-                previous,
-                call,
-                true,
-                outgoing,
-                null
-            ) is not ValueTuple<int, int[], (int, int)[]> newPlan
-            || newPlan.Item1 != StackWidth - 1
-            || !newPlan.Item3.SequenceEqual([(RetainedSlot, ArgumentSlot)]))
-        {
-            throw new InvalidOperationException(PairShapeError);
-        }
-
-        var (liveInstructions, liveBody, livePrevious, liveCall, liveRelease) = DecodeBinaryCall(retainArgument: true);
-        var needed = (int[])method.Invoke(
-            null,
-            [liveInstructions, livePrevious, liveCall, liveRelease, liveBody[liveCall], true]
-        )!;
-        if (needed.Length != 0)
-        {
-            throw new InvalidOperationException(PairPreservationError);
-        }
-    }
-
-    private static (object Instructions, object[] Body, int Previous, int Call, int Release) DecodeBinaryCall(bool retainArgument)
-    {
-        byte[] entry = Start(
-            1,
-            2,
-            1,
-            1
-        );
-        byte[] later = retainArgument ? [Move, Y(ArgumentSlot), X(2)] : [];
-        byte[] bytes =
-        [
-            .. entry, Allocate, U(StackWidth), U(1),
-            InitYRegisters, ExtendedListOperand, U(StackWidth), .. Enumerable.Range(0, StackWidth).Select(Y),
-            ExternalCall, U(0), U(0),
-            TestHeap, U(8), U(1), PutTuple, X(1), ExtendedListOperand, U(5), Y(0), Y(1), Y(2), Y(3), Y(4),
-            PutList, X(1), A(NilAtomIndex), X(1), Move, Y(ArgumentSlot), X(0),
-            ExternalCall, U(2), U(1), .. later,
-            TestHeap, U(3), U(1), PutTuple, X(0), ExtendedListOperand, U(2), Y(RetainedSlot), X(0),
-            Deallocate, U(StackWidth), Return, EndCode
-        ];
-        ReadOnlyMemory<byte> code = bytes;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            code
-        );
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            2,
-            0,
-            null,
-            null
-        );
-        object[] body = ((IEnumerable)instructions).Cast<object>().ToArray();
-        int firstCall = Array.FindIndex(body, item => Opcode(item) == ExternalCall);
-        int lastCall = Array.FindLastIndex(body, item => Opcode(item) == ExternalCall);
-        int release = Array.FindLastIndex(body, item => Opcode(item) == Deallocate);
-
-        return (instructions, body, firstCall, lastCall, release);
     }
 
     private static bool HasConsumedRootTrim(string source)

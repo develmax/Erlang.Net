@@ -25,7 +25,43 @@ internal static class BeamDeferredTaggedConsHeadChecks
             [].
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_deferred_tagged_cons_head).
+            -export([probe/0, walk/1, effects/1, retain/1]).
+
+            walk([{tag,N,V}|T]) -> P = {packed,V}, [{frame,N,P}|walk(T)];
+            walk([]) -> [].
+            effects([{tag,N,V}|T]) -> P = put(last,V), [{frame,N,P}|effects(T)];
+            effects([]) -> [].
+            retain([{tag,N,V}|T]) -> P = {packed,V}, put(current,P), [{frame,N,P}|retain(T)];
+            retain([]) -> [].
+
+            probe() ->
+                L = [{tag,a,1},{tag,b,2}],
+                R = [{frame,a,{packed,1}},{frame,b,{packed,2}}],
+                R = walk(L), [] = walk([]), R = retain(L),
+                {packed,2} = erase(current),
+                [{frame,a,undefined},{frame,b,1}] = effects(L), 2 = erase(last),
+                {'EXIT',{function_clause,_}} = catch effects([{tag,a,kept},invalid]),
+                kept = erase(last),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_deferred_tagged_cons_head",
+            source,
+            "b6bfe5ac266f4812f60e9adbcce82a4146d833dad1a1730e0db32a46e23e6607"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_deferred_tagged_cons.erl"));
         object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "entry");
@@ -39,56 +75,8 @@ internal static class BeamDeferredTaggedConsHeadChecks
             throw new InvalidOperationException(WrongCode);
         }
 
-        var compiler = new BeamModuleCompiler("beam_deferred_saved_tagged_cons");
-        _ = Call(compiler, "Intern", "run");
-        _ = Call(compiler, "Intern", "tag");
-        foreach (bool nested in new[] { false, true })
-        {
-            if (Rewrite(SavedFixture(nested)) is not { } rewritten
-                || !rewritten.SequenceEqual(SavedFixture(nested, deferred: true))
-                || Rewrite(SavedFixture(nested, between: true)) is not null)
-            {
-                throw new InvalidOperationException(WrongCode);
-            }
-        }
-
         return Task.CompletedTask;
 
-        byte[]? Rewrite(ReadOnlyMemory<byte> instructions) => (byte[]?)Call(
-            compiler,
-            "DeferSavedTaggedRecursiveConsHeads",
-            instructions,
-            4
-        );
-    }
-
-    private static byte[] SavedFixture(bool nested, bool deferred = false, bool between = false)
-    {
-        int heap = nested ? 11 : 7;
-        byte[] first = nested ? [PutTuple, X(0), ExtendedListOperand, U(3), A(3), X(2), X(3)] : [];
-        byte[] middle = between ? [TestHeap, U(0), U(4)] : [];
-        byte[] init = between ? [U(2), Y(0), Y(1)] : [U(1), Y(0)];
-        byte[] frameHead = deferred
-            ? [Move, X(1), Y(1)]
-            : [Move, X(0), Y(1), PutTuple, X(0), ExtendedListOperand, U(3), A(3), X(1), Y(1), Move, X(0), Y(0)];
-        byte[] postHead = deferred ? [PutTuple, X(1), ExtendedListOperand, U(3), A(3), Y(1), Y(0)] : [];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            Move, X(0), X(1), Move, X(0), X(2), Move, X(0), X(3),
-            AllocateHeap, U(2), U(deferred ? heap - 4 : heap), U(4),
-            InitYRegisters, ExtendedListOperand, .. init, .. first, .. middle,
-            PutTuple, deferred ? Y(0) : X(0), ExtendedListOperand, U(2), A(3), nested ? X(0) : X(2),
-            .. frameHead, Move, X(3), X(0), Line, U(1), LocalCall, U(1), F(2),
-            TestHeap, U(deferred ? 6 : 2), U(1), .. postHead,
-            PutList, deferred ? X(1) : Y(0), X(0), X(0), Deallocate, U(2), Return, EndCode
-        ];
     }
 
     private static object[] Items(object owner, string property) =>

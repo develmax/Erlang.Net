@@ -37,7 +37,7 @@ internal static class BeamTryResultPartitionChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(image);
         var probe = Opcodes(code, "probe");
         int normal = Array.IndexOf(probe, TryEnd);
@@ -48,7 +48,7 @@ internal static class BeamTryResultPartitionChecks
         if (normal < 0 || handler < normal || mismatch <= handler
             || probe[(normal + 1)..handler] is not [IsTuple, IsTaggedTuple, ..]
             || !probe[(normal + 1)..handler].Contains(SelectValue)
-            || guardedEnd < 0 || guarded[guardedEnd + 1] == IsTuple)
+            || guardedEnd < 0 || guarded[guardedEnd + 1] != IsTuple)
         {
             throw new InvalidOperationException(WrongDispatch);
         }

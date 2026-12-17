@@ -45,12 +45,12 @@ internal static class BeamPrimitiveBinaryProjectionChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unknown = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unknown = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("{2,indefinite,Bytes,<<>>}", "{3,indefinite,Bytes,<<>>}", StringComparison.Ordinal),
             Fixture
         );
-        byte[] open = CodeGeneration.CompileBeamModule(
+        byte[] open = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[run/1]", "[run/1, definite/1]", StringComparison.Ordinal),
             Fixture
         );
@@ -107,7 +107,7 @@ internal static class BeamPrimitiveBinaryProjectionChecks
         byte[] primitive = Opcodes(image, "primitive");
         if (!primitive.Contains(SelectValue) || !primitive.Contains(TrimFrame) || primitive.Contains(CaseEnd)
             || !Opcodes(unknown, "primitive").Contains(CaseEnd)
-            || !AllocatesAfterSize(image) || AllocatesAfterSize(open))
+            || !AllocatesAfterSize(image) || !AllocatesAfterSize(open))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

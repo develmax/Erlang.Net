@@ -16,7 +16,8 @@ internal static class BeamReceivePureBifs
         {
             BeamLinkNames.Bif => import.Function == ErlangModuleNames.Self && import.Arity == 0,
             BeamLinkNames.GuardBif => import.Function == ErlangOperators.Plus && import.Arity == 2,
-            BeamGeneralOpcodeNames.BinaryBif => import.Function is ErlangModuleNames.Element or ErlangModuleNames.IsMapKey && import.Arity == 2,
+            BeamGeneralOpcodeNames.BinaryBif => import.Arity == 2
+                && (import.Function is ErlangModuleNames.Element or ErlangModuleNames.IsMapKey || IsGuardOperator(import.Function)),
             _ => (import.Function is ErlangProcessQueryNames.Node or ErlangModuleNames.ByteSize or ErlangModuleNames.TupleSize or ErlangModuleNames.Length
                 or ErlangModuleNames.IsTuple or ErlangModuleNames.IsList or ErlangBasicBifNames.IsPort or ErlangOperators.Not) && import.Arity == 1
         });
@@ -46,18 +47,40 @@ internal static class BeamReceivePureBifs
         _ => throw new NotSupportedException(BeamReceiveNames.UnsupportedMatcher)
     };
 
-    internal static Term Binary(string function, Term first, Term second) => function switch
+    // Guard alternatives can materialize their comparisons before branching.
+    // Only side-effect-free operators may run speculatively on a candidate.
+    private static bool IsGuardOperator(string function) =>
+        BeamInfallibleBifContract.IsComparison(function)
+            || function is ErlangOperators.And or ErlangOperators.Or or ErlangOperators.Xor;
+
+    internal static Term Binary(
+        string function,
+        Term first,
+        Term second,
+        ProcessContext? context
+    ) => function switch
     {
+        _ when IsGuardOperator(function) => ErlangOperatorValues.Binary(
+            function,
+            first,
+            second,
+            context
+        ),
         ErlangModuleNames.Element => Element(first, second),
         ErlangModuleNames.IsMapKey when second is MapTerm map => CoreModules.Boolean(map.TryGet(first, out _)),
         ErlangModuleNames.IsMapKey => throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMap), second)),
         _ => throw new NotSupportedException(BeamReceiveNames.UnsupportedMatcher)
     };
 
-    private static Term Element(Term index, Term value)
+    private static Term Element(Term index, Term value) =>
+        TryElement(index, value) ?? throw new ErlangException(ErlangErrorReasons.BadArgument);
+
+    internal static Term? TryElement(Term index, Term value)
     {
         if (index is not Integer integer || value is not TupleTerm tuple || integer.Value <= 0 || integer.Value > tuple.Items.Count)
-            throw new ErlangException(ErlangErrorReasons.BadArgument);
+        {
+            return null;
+        }
 
         return tuple.Items[(int)integer.Value - 1];
     }

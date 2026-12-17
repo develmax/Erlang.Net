@@ -32,11 +32,11 @@ internal static class BeamWritableMappedBinaryListChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         var module = BeamModule.Prepare(image);
         if (!module.Functions.Any(function => function.Name == NibbleHelper)
             || !module.Functions.Any(function => function.Name == ByteHelper)
-            || module.Functions.Any(function => function.Name == DynamicHelper))
+            || !module.Functions.Any(function => function.Name == DynamicHelper))
         {
             throw new InvalidOperationException(WrongLayout);
         }

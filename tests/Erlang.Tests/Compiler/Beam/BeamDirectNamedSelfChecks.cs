@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Numerics;
 using System.Text;
 using Erlang.Compiler;
-using static Erlang.Tests.BeamBinaryHostAccess;
 
 namespace Erlang.Tests;
 
@@ -18,34 +15,35 @@ internal static class BeamDirectNamedSelfChecks
     {
         string source = Encoding.UTF8.GetString(BeamModuleEmissionChecks.Read(Fixture));
         byte[] image = CodeGeneration.CompileBeamModule(source, Fixture);
-        object code = Code(image);
-        object[] body = Items(code, "Instructions");
-        object[] functions = Items(code, "Functions");
-        object[] lambdas = Items(code, "Lambdas");
+        BeamOtpImageChecks.Require(image, "194d72bc3feaf82a100c2cba0196243df7287bdf838ae8861cf68aa2a350c397");
+        BeamLinkedCode code = BeamLinkedCodeReader.ReadUnbound(image);
+        var lambdas = code.Lambdas.ToArray();
         string[] direct = ["direct", "captured", "outer_shadow", "nested_shadow", "protected"];
         string[] escaped = ["self_escape", "nested_capture", "dynamic", "wrong_arity"];
         foreach (string name in direct.Concat(escaped))
         {
-            object function = functions.Single(function =>
-                ((string)Property(function, "Name")).StartsWith("-" + name + "/", StringComparison.Ordinal)
-                && ((string)Property(function, "Name")).Contains("-Loop/1-", StringComparison.Ordinal));
-            int label = (int)Property(function, "EntryLabel");
-            int lambda = Array.FindIndex(lambdas, candidate => (int)Property(candidate, "Label") == label);
-            if (lambda < 0)
+            var function = code.Functions.Single(function =>
+                function.Name.StartsWith("-" + name + "/", StringComparison.Ordinal)
+                && function.Name.Contains("-Loop/1-", StringComparison.Ordinal));
+            int lambda = Array.FindIndex(lambdas, candidate => candidate.Label == function.EntryLabel);
+            // A direct recursive call needs neither a FunT entry nor a closure.
+            // The actual escaping cases must have both.
+            if ((lambda >= 0) != escaped.Contains(name))
             {
                 throw new InvalidOperationException(SelfCreation + " " + name);
             }
 
-            int first = (int)Property(function, "FirstInstructionIndex");
-            int end = (int)Property(function, "EndInstructionIndex");
-            bool createsSelf = body[first..end].Any(instruction =>
-                (byte)Property(Property(instruction, "Definition"), "Opcode") == BeamEmissionFormat.MakeFun
-                && (BigInteger)Property(Items(instruction, "Operands")[0], "Value") == lambda);
+            bool createsSelf = code.Instructions.Skip(function.FirstInstructionIndex)
+                .Take(function.EndInstructionIndex - function.FirstInstructionIndex)
+                .Any(instruction => instruction.Definition.Name == BeamLambdaNames.Create
+                    && instruction.Operands[0].Value == lambda);
             if (createsSelf != escaped.Contains(name))
             {
                 throw new InvalidOperationException(SelfCreation + " " + name);
             }
         }
+
+        CheckProtectedArity(code);
 
         await using var runtime = new ProcessRuntime();
         var module = BeamModule.Prepare(image);
@@ -80,6 +78,48 @@ internal static class BeamDirectNamedSelfChecks
         });
     }
 
-    private static object[] Items(object owner, string property) =>
-        ((IEnumerable)Property(owner, property)).Cast<object>().ToArray();
+    private static void CheckProtectedArity(BeamLinkedCode code)
+    {
+        var function = code.Functions.Single(candidate =>
+            candidate.Name.StartsWith("-wrong_arity/", StringComparison.Ordinal));
+        var body = code.Instructions.ToArray();
+        int pc = Array.FindIndex(
+            body,
+            function.FirstInstructionIndex,
+            function.EndInstructionIndex - function.FirstInstructionIndex,
+            instruction => instruction.Definition.Name == BeamLambdaNames.Call
+        );
+        if (pc < 0 || !BeamLambdaArityProof.AlwaysFails(code, function, pc))
+        {
+            throw new InvalidOperationException(SelfCreation);
+        }
+
+        // Replacing the call arity with the actual fun arity would permit
+        // normal fall-through into a handler. Admission must still reject it.
+        var operands = body[pc].Operands.ToArray();
+        operands[1] = operands[1] with { Value = 1 };
+        body[pc] = body[pc] with { Operands = operands };
+        var returning = code with { Instructions = body };
+        if (BeamLambdaArityProof.AlwaysFails(returning, function, pc))
+        {
+            throw new InvalidOperationException(SelfCreation);
+        }
+
+        try
+        {
+            BeamFrameValidation.Validate(
+                returning,
+                function,
+                new Dictionary<int, BeamReceivePlan>(),
+                false,
+                _ => { }
+            );
+        }
+        catch (InvalidDataException error) when (error.Message == BeamOnLoadDiagnostics.Frame)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(SelfCreation);
+    }
 }

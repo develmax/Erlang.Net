@@ -1,0 +1,15 @@
+[Index]=init:get_plain_arguments(),
+{ok,Data}=file:read_file(Index),
+{ok,In}=file:read_file("pattern_matrix.erl"),
+lists:foreach(fun({Id,Row})->
+  File=binary_to_list(Row),
+  case file:read_file(File) of
+    {ok,In}->
+        {ok,Forms}=epp:parse_file(File,[],[]),
+        {ok,pattern_matrix,Image,_}=compile:forms(Forms,[binary,deterministic,return_errors,return_warnings]),
+        ok=file:write_file(integer_to_list(Id)++".beam",Image),
+        io:format("~p ~p ~p~n",[Id,binary:encode_hex(erlang:md5(Image)),hd(Forms)]);
+    _ -> ok
+  end
+end,lists:enumerate(binary:split(Data,[<<13>>,<<10>>],[global,trim_all]))),
+halt().

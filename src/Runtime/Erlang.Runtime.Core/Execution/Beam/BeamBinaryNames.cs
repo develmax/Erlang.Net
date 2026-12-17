@@ -22,6 +22,7 @@ internal static class BeamBinaryNames
     internal const string SkipUtf16 = "bs_skip_utf16";
     internal const string SkipUtf32 = "bs_skip_utf32";
     internal const string SkipUtf8 = "bs_skip_utf8";
+    internal const string TestTail = "bs_test_tail2";
     internal const string SkipBits = "bs_skip_bits2";
     internal const string InitializeWritable = "bs_init_writable";
     internal const string ExtractTail = "bs_get_tail";

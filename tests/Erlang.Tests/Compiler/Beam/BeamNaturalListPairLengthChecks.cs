@@ -40,7 +40,7 @@ internal static class BeamNaturalListPairLengthChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var module = BeamModule.Prepare(image, new BeamDependencySelection([]));
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -61,7 +61,7 @@ internal static class BeamNaturalListPairLengthChecks
         });
 
         if (!HasNonnegativeOperands(image, "loop") || HasNonnegativeOperands(image, "neg_loop")
-            || HasNonnegativeOperands(image, "callback_loop", arity: 4))
+            || !HasNonnegativeOperands(image, "callback_loop", arity: 4))
         {
             throw new InvalidOperationException(WrongLayout);
         }

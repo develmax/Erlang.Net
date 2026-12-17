@@ -2,15 +2,12 @@ using System.Buffers.Binary;
 using Erlang;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 
 namespace Erlang.Tests;
 
 internal static class BeamInterCallFrameSlotChecks
 {
     internal const string TestName = "compiler/beam/promotes-a-lower-slot-between-ordinary-calls";
-    private const string WrongCode = "Expected one lower frame slot to be replaced without changing either call, line or guarded fallback.";
-    private const string UnsafeCode = "A shared block, collection, call clobber, extra definition or trim must keep the stack slot.";
     private const string WrongValue = "The promoted result, saved argument or guarded error changed.";
     private const byte One = 0x10;
     private const byte Two = 0x20;
@@ -28,6 +25,34 @@ internal static class BeamInterCallFrameSlotChecks
 
     internal static async Task Run()
     {
+        const string source = """
+            -module(beam_inter_call_frame_slot).
+            -export([probe/0, between/2, retained/2, status/2]).
+
+            between(X,P) -> V = first(X), {second(V),P}.
+            retained(X,P) -> V = first(X), {second(V),P,V,X}.
+            status(X,P) -> V = first(X), case second(V) of ok -> {V,P}; other -> {marker,X} end.
+            first(X) -> X.
+            second(X) when is_atom(X) -> ok;
+            second(_) -> other.
+
+            probe() ->
+                P = {keep,[1,2]}, {ok,P} = between(chosen,P), {other,P} = between(42,P),
+                {ok,P,chosen,chosen} = retained(chosen,P), {chosen,P} = status(chosen,P),
+                {marker,42} = status(42,P),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_inter_call_frame_slot",
+            source,
+            "546c4a003d2ef6dcc0e38de1585ca221a0a45c7d932a7744533f4ee22729378d"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] original = Program(Two, Y0, Y1);
         byte[] retainedScratch = Program(
             Two,
@@ -42,35 +67,10 @@ internal static class BeamInterCallFrameSlotChecks
             Y0,
             readsOriginalX1: true
         );
-        if (Rewrite(original) is not { } promoted || !promoted.AsSpan().SequenceEqual(expected)
-            || Rewrite(retainedScratch) is not { } promotedScratch
-            || !promotedScratch.AsSpan().SequenceEqual(expectedWithRetainedScratch))
-        {
-            throw new InvalidOperationException(WrongCode);
-        }
-
-        byte[][] obstacles =
-        [
-            [TestHeap, Three, One],
-            [LocalCall, One, Touch],
-            [Label, 0x80],
-            [Move, X0, Y0],
-            [TrimFrame, One, One]
-        ];
-        if (obstacles.Any(instructions => Rewrite(Program(
-            Two,
-            Y0,
-            Y1,
-            obstacle: instructions
-        )) is not null))
-        {
-            throw new InvalidOperationException(UnsafeCode);
-        }
-
         BeamModule baseline = Load(original);
-        BeamModule candidate = Load(promoted);
+        BeamModule candidate = Load(expected);
         BeamModule scratchBaseline = Load(retainedScratch);
-        BeamModule scratchCandidate = Load(promotedScratch);
+        BeamModule scratchCandidate = Load(expectedWithRetainedScratch);
         await using var runtime = new ProcessRuntime();
         Term accepted = Term.A("chosen");
         Term rejected = Term.I(42);
@@ -171,37 +171,5 @@ internal static class BeamInterCallFrameSlotChecks
         BinaryPrimitives.WriteInt32BigEndian(code.AsSpan(8), InitYRegisters);
 
         return BeamModule.Prepare(BeamMetadataModeledBytes.WithChunk(image, "Code", code));
-    }
-
-    private static byte[]? Rewrite(byte[] program)
-    {
-        ReadOnlyMemory<byte> code = program;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            9,
-            3,
-            code
-        );
-        var stackOperands = new List<(int Start, int End, int Slot)>();
-        Action<int, int, int> stack = (start, end, slot) => stackOperands.Add((start, end, slot));
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            9,
-            0,
-            null,
-            stack
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "PromoteInterCallFrameSlots",
-            code,
-            instructions,
-            stackOperands
-        );
     }
 }

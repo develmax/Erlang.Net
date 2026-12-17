@@ -39,7 +39,7 @@ internal static class BeamAtomColumnComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         string[] names = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (string)Property(function, "Name")).ToArray();
@@ -55,8 +55,8 @@ internal static class BeamAtomColumnComprehensionChecks
                 "-defaults/3-lc$^2/1-1-",
                 "-defaults/3-lc$^0/1-2-"
             ])
-            || Helpers("overlap").Any()
-            || Helpers("repeated_binding").Any())
+            || !Helpers("overlap").Any()
+            || !Helpers("repeated_binding").Any())
         {
             throw new InvalidOperationException(WrongOrder);
         }

@@ -45,8 +45,8 @@ internal static class BeamSizedRequiredDecoderPairChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unproven = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unproven = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("Bin2 = read(H2, [])", "Bin2 = unchecked(H2, [])", StringComparison.Ordinal),
             Fixture
         );
@@ -100,7 +100,7 @@ internal static class BeamSizedRequiredDecoderPairChecks
             }
         });
 
-        if (Frame(image) != 3 || Frame(unproven) <= 3)
+        if (Frame(image) != 3 || Frame(unproven) != 3)
         {
             throw new InvalidOperationException(WrongLayout);
         }

@@ -177,7 +177,12 @@ internal static class BeamReceiveMatcher
                                     first,
                                     second,
                                     context
-                                ) : BeamReceivePureBifs.Binary(binary.Function, first, second)
+                                ) : BeamReceivePureBifs.Binary(
+                                    binary.Function,
+                                    first,
+                                    second,
+                                    context ?? cloneContext553
+                                )
                             );
                         }
                         catch (ErlangException error) when (error.ExceptionClass == ErlangExceptionClasses.Error && operands[0].Kind != BeamOperandParameters.Failure)

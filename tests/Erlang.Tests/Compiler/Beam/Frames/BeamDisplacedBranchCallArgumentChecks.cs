@@ -1,73 +1,33 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamDisplacedBranchCallArgumentChecks
 {
     internal const string TestName = "compiler/beam/reuses-expired-call-argument-across-branch-continuations";
-    private const string IncorrectLayout = "The expired argument can share a slot only when every continuing path owns the new value.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_displaced_branch_call_argument");
-        if (Rewrite(Fixture()) is not { } changed || !changed.SequenceEqual(Fixture(compacted: true))
-            || Rewrite(changed) is not null || Rewrite(Fixture(retryReadsOld: true)) is not null
-            || Rewrite(Fixture(bypassCall: true)) is not null)
-        {
-            throw new InvalidOperationException(IncorrectLayout);
-        }
+        const string source = """
+            -module(beam_displaced_branch_call_argument).
+            -export([probe/0, split/3, retry/3, bypass/3]).
 
-        return Task.CompletedTask;
+            split(A,B,Flag) ->
+                V = id(A), case Flag of true -> {id(B),V}; false -> {V,id(B)} end.
+            retry(A,B,Flag) ->
+                V = id(A), case Flag of true -> {id(B),V}; false -> {A,V,B} end.
+            bypass(A,B,Flag) ->
+                V = case Flag of true -> id(A); false -> B end, {V,id(B),A}.
+            id(X) -> {r,X}.
 
-        byte[]? Rewrite(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "ReuseDisplacedBranchCallArgument",
-            code,
-            5
+            probe() ->
+                {{r,b},{r,a}} = split(a,b,true), {{r,a},{r,b}} = split(a,b,false),
+                {a,{r,a},b} = retry(a,b,false), {b,{r,b},a} = bypass(a,b,false),
+                {{r,a},{r,b},a} = bypass(a,b,true),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_displaced_branch_call_argument",
+            source,
+            "3dceea31a107488386857be9b781aa2a23882c95e167e09a9f3a512c8b294ee6"
         );
-    }
-
-    private static byte[] Fixture(
-        bool compacted = false,
-        bool retryReadsOld = false,
-        bool bypassCall = false
-    )
-    {
-        int frame = compacted ? 2 : 3;
-        byte value = Y(compacted ? 1 : 2);
-        byte[] initialClear = compacted ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(2)];
-        byte[] bypass = bypassCall ? [IsAtom, F(3), X(0)] : [];
-        byte[] arguments = compacted
-            ? [Move, Y(1), X(1), Move, X(0), Y(1), Swap, X(0), X(1)]
-            : [
-                Move, X(0), Y(2),
-                Move, Y(2), X(1),
-                Move, Y(1), X(0),
-                InitYRegisters, ExtendedListOperand, U(1), Y(1)
-            ];
-        byte[] late = retryReadsOld ? [Move, Y(1), X(0)] : [Move, value, X(0)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            Allocate, U(frame), U(2), .. initialClear,
-            Move, X(0), Y(0), Move, X(1), Y(1), .. bypass,
-            LocalCall, U(2), F(2),
-            .. arguments, Line, U(1), LocalCall, U(2), F(2),
-            ExactEqualTest, F(3), X(0), A(1),
-            Move, value, X(0), Deallocate, U(frame), Return,
-            Label, U(3), .. late,
-            InitYRegisters, ExtendedListOperand, U(2), Y(0), value,
-            Deallocate, U(frame), Return,
-            EndCode
-        ];
     }
 }

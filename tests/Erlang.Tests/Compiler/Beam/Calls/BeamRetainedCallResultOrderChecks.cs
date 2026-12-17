@@ -1,67 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamRetainedCallResultOrderChecks
 {
     internal const string TestName = "compiler/beam/orders-independent-arguments-around-a-retained-call-result";
-    private const string Failure = "The result save must follow the last read of its retained Y slot.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_retained_call_result_order");
-        byte[] entry =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                4
-            ),
-            Allocate, U(4), U(4), Move, X(0), Y(0), Move, X(1), Y(1), Move, X(2), Y(2), Move, X(3), Y(3),
-            ExternalCall, U(1), U(0)
-        ];
-        byte[] after =
-        [
-            TrimFrame, U(3), U(1), Move, X(4), X(0), Line, U(1),
-            ExternalCall, U(4), U(0), Move, Y(0), X(0), Deallocate, U(1), Return, EndCode
-        ];
-        byte[] current =
-        [
-            .. entry, Move, Y(3), X(4), Move, Y(2), X(1), Move, Y(1), X(2), Move, Y(0), X(3), Move, X(0), Y(3),
-            .. after
-        ];
-        byte[] expected =
-        [
-            .. entry, Move, Y(1), X(2), Move, Y(2), X(1), Move, Y(3), X(4), Move, X(0), Y(3), Move, Y(0), X(3),
-            .. after
-        ];
-        byte[] overwritten =
-        [
-            .. entry, Move, Y(2), X(1), Move, Y(1), X(2), Move, Y(0), X(3), Move, X(0), Y(3), Move, Y(3), X(4),
-            .. after
-        ];
-        byte[] duplicate =
-        [
-            .. entry, Move, Y(3), X(4), Move, Y(2), X(1), Move, Y(2), X(2), Move, Y(0), X(3), Move, X(0), Y(3),
-            .. after
-        ];
-        if (Rewrite(current) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(expected) is not null || Rewrite(overwritten) is not null || Rewrite(duplicate) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_retained_call_result_order).
+            -export([probe/0, order/3, keep/3, reverse/3]).
 
-        return Task.CompletedTask;
+            order(A,B,C) -> V = produce(A), {consume(B,V,C),V}.
+            keep(A,B,C) -> V = produce(A), {consume(B,V,C),V,B,A}.
+            reverse(A,B,C) -> V = produce(A), {consume(C,B,V),V,B}.
+            produce(A) -> {result,A}.
+            consume(A,B,C) -> {A,B,C}.
 
-        byte[]? Rewrite(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "OrderArgumentsWithRetainedCallResult",
-            code,
-            3
+            probe() ->
+                R = {result,a}, {{b,R,c},R} = order(a,b,c),
+                {{b,R,c},R,b,a} = keep(a,b,c), {{c,b,R},R,b} = reverse(a,b,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_retained_call_result_order",
+            source,
+            "7f4a54d8aa20e0b23f55567838aec6a1108e4b7695babcd9b911655953155c41"
         );
     }
 }

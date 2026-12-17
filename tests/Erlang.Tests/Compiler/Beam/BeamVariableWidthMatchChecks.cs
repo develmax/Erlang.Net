@@ -26,7 +26,7 @@ internal static class BeamVariableWidthMatchChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         int first = Array.FindIndex(
@@ -38,7 +38,7 @@ internal static class BeamVariableWidthMatchChecks
         int start = Array.FindIndex(unpack, instruction => Opcode(instruction) == StartBinaryMatchKnown);
         if (start < 0 || start + 2 >= unpack.Length
             || Opcode(unpack[start + 1]) != GetBinaryInteger || Opcode(unpack[start + 2]) != BinaryMatch
-            || Value(unpack[start], 3) != 1 || Value(unpack[start + 1], 1) != 1 || Value(unpack[start + 2], 1) != 1)
+            || Value(unpack[start], 3) != 2 || Value(unpack[start + 1], 1) != 2 || Value(unpack[start + 2], 1) != 2)
         {
             throw new InvalidOperationException(SpilledContext);
         }

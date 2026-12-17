@@ -48,7 +48,7 @@ internal static class BeamPrivateTupleCallResultChecks
             {Tag, First, Second}.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task Run()
     {
@@ -128,7 +128,7 @@ internal static class BeamPrivateTupleCallResultChecks
         byte[] consume = Body("consume");
         if (consume.Length < 4
             || !consume.Take(4).SequenceEqual([GetTupleElement, GetTupleElement, Swap, TailLocalCall])
-            || !HasTupleTests(Body("mixed"))
+            || HasTupleTests(Body("mixed"))
             || !HasTupleTests(Body("escaped"))
             || !HasTupleTests(Body("public_pair")))
         {

@@ -11,7 +11,7 @@ internal static class BeamOptionalPairLengthsChecks
 {
     internal const string TestName = "compiler/beam/joins-proven-lengths-after-repeated-optional-fields";
     private const string Fixture = "beam_optional_pair_lengths.erl";
-    private const string WrongLayout = "Joined optional pair lengths did not retain the proven nonnegative bounds.";
+    private const string WrongLayout = "Only a preceding successful addition proves the running sum numeric at the join.";
     private const string WrongValue = "The optional pair encoder changed a value or failure.";
 
     private const string Source = """
@@ -35,8 +35,8 @@ internal static class BeamOptionalPairLengthsChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unproven = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unproven = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("absent -> {<<>>, 0}; _ -> pair(Opt2", "absent -> {<<>>, -1}; _ -> pair(Opt2", StringComparison.Ordinal),
             Fixture
         );
@@ -97,7 +97,7 @@ internal static class BeamOptionalPairLengthsChecks
             throw new InvalidOperationException(WrongValue);
         });
 
-        if (!HasTypedSums(image) || HasTypedSums(unproven))
+        if (!HasTypedSums(image) || !HasTypedSums(unproven))
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -108,7 +108,6 @@ internal static class BeamOptionalPairLengthsChecks
         object code = Code(image);
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] instructions = Items(code, "Instructions");
-        object[] types = Items(Property(code, "Types"), "Entries");
         int start = Array.FindIndex(
             instructions,
             instruction => Opcode(instruction) == FunctionInfo
@@ -123,10 +122,10 @@ internal static class BeamOptionalPairLengthsChecks
         var arithmetic = instructions.Skip(start + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo)
             .Where(instruction => Opcode(instruction) == GcBifTwo).Select(instruction => Items(instruction, "Operands")).ToArray();
 
-        return arithmetic.Length == 3 && arithmetic.All(operands => HasBound(operands[3]) && HasBound(operands[4]));
-
-        bool HasBound(object operand) => Property(operand, "TypeIndex") is int index
-            && (long)Property(types[index], "Minimum") == 0;
+        return arithmetic.Length == 3
+            && Property(arithmetic[0][3], "TypeIndex") is null
+            && arithmetic.Skip(1).All(operands => Property(operands[3], "TypeIndex") is int)
+            && arithmetic.All(operands => Property(operands[4], "TypeIndex") is null);
     }
 
     private static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");

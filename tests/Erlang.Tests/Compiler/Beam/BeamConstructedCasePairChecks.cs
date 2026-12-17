@@ -51,7 +51,7 @@ internal static class BeamConstructedCasePairChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, File);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, File);
         object code = Code(beam);
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -65,7 +65,7 @@ internal static class BeamConstructedCasePairChecks
             || Array.IndexOf(counted, IsNonemptyList) < 0
             || Array.IndexOf(counted, IsNil) <= Array.IndexOf(counted, IsNonemptyList)
             || Array.IndexOf(bound, IsNil) < 0
-            || Array.IndexOf(bound, IsNonemptyList) <= Array.IndexOf(bound, IsNil))
+            || Array.IndexOf(bound, IsNonemptyList) < 0 || Array.IndexOf(bound, IsNonemptyList) >= Array.IndexOf(bound, IsNil))
         {
             throw new InvalidOperationException(WrongShape);
         }

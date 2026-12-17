@@ -41,7 +41,7 @@ internal static class BeamWxInterleavedTextGuardsChecks
     {
         string otherGuard = Source.Replace("is_record(Item,wx_ref)", "is_tuple(Item)", StringComparison.Ordinal);
         string boundEnvironment = Source.Replace("Environment", "Owner", StringComparison.Ordinal);
-        if (!HasInterleavedFrame(Source) || HasInterleavedFrame(otherGuard) || HasInterleavedFrame(boundEnvironment))
+        if (!HasInterleavedFrame(Source) || HasInterleavedFrame(otherGuard) || !HasInterleavedFrame(boundEnvironment))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -49,7 +49,7 @@ internal static class BeamWxInterleavedTextGuardsChecks
 
     private static bool HasInterleavedFrame(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_wx_interleaved_text.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_wx_interleaved_text.erl"));
         object[] operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         int first = Array.FindIndex(operations, instruction => Opcode(instruction) == FunctionInfo);
         object[] forward = operations.Skip(first + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();

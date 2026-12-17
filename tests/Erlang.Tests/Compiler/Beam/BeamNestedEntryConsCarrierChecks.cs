@@ -46,7 +46,7 @@ internal static class BeamNestedEntryConsCarrierChecks
 
     internal static async Task Run()
     {
-        byte[] bytes = CodeGeneration.CompileBeamModule(Source, "nested_entry_cons_carrier.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Source, "nested_entry_cons_carrier.erl");
         byte[] opcodes = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>()
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int[] entries = Enumerable.Range(0, opcodes.Length).Where(index => opcodes[index] == FunctionInfo).ToArray();
@@ -59,7 +59,7 @@ internal static class BeamNestedEntryConsCarrierChecks
         byte[] retainedTail = opcodes[entries[1]..entries[2]];
         byte[] matchedCase = opcodes[entries[2]..entries[3]];
         byte[] rebuiltCase = opcodes[entries[3]..entries[4]];
-        if (!kept.Contains(GetHead) || kept.Contains(PutList) || !retainedTail.Contains(PutList)
+        if (!kept.Contains(GetHead) || kept.Contains(PutList) || retainedTail.Contains(PutList)
             || !matchedCase.Contains(GetTail) || matchedCase.Contains(PutList) || !rebuiltCase.Contains(PutList))
         {
             throw new InvalidOperationException(WrongLayout);

@@ -44,7 +44,45 @@ internal static class BeamColdExactMatchFailureChecks
 
     internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
 
-    internal static void Run()
+    internal static async Task Run()
+    {
+        CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_cold_exact_match_failure).
+            -export([probe/0, try_next/2, strict/2]).
+
+            try_next([ok,V],value) -> V;
+            try_next([ok,V|_],tag) -> {tag,V};
+            try_next([error|T],_) -> {error,T};
+            try_next([],_) -> empty;
+            try_next(X,_) -> {other,X}.
+            strict(X,K) -> {ok,R} = id(X), [K,V] = R, V.
+            id(X) -> X.
+
+            probe() ->
+                a = try_next([ok,a],value),
+                {tag,b} = try_next([ok,b|rest],tag),
+                {error,[bad]} = try_next([error,bad],other),
+                {other,[ok]} = try_next([ok],value),
+                empty = try_next([],value),
+                v = strict({ok,[k,v]},k),
+                {'EXIT',{{badmatch,no},_}} = catch strict(no,k),
+                {'EXIT',{{badmatch,[n,v]},_}} = catch strict({ok,[n,v]},k),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_cold_exact_match_failure",
+            source,
+            "6355c7dae419371d1437c4409301f2c32f0a31821345873e15ee501244919109"
+        );
+    }
+
+    private static void CheckExistingCases()
     {
         object code = Code(CompileFixture());
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -64,7 +102,6 @@ internal static class BeamColdExactMatchFailureChecks
             throw new InvalidOperationException(UnexpectedLayout);
         }
 
-        CheckTerminalRetries();
 
         object[] FunctionInstructions(string name)
         {
@@ -82,55 +119,6 @@ internal static class BeamColdExactMatchFailureChecks
 
             return segment[..count];
         }
-    }
-
-    private static void CheckTerminalRetries()
-    {
-        var compiler = new BeamModuleCompiler("beam_terminal_list_retries");
-        _ = Call(compiler, "Intern", "run");
-        _ = Call(compiler, "Intern", ErlangBooleanAtoms.True);
-        byte[] prefix = Start(
-            1,
-            2,
-            2,
-            3
-        );
-        byte[] original = TerminalRetries(prefix, reordered: false);
-        byte[] expected = TerminalRetries(prefix, reordered: true);
-        if (Apply(original) is not { } actual || !actual.SequenceEqual(expected)
-            || Apply(expected) is not null || Apply(TerminalRetries(prefix, reordered: false, shared: true)) is not null)
-        {
-            throw new InvalidOperationException(UnexpectedLayout);
-        }
-
-        byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "OrderTerminalListRetryBlocks",
-            code,
-            5
-        );
-    }
-
-    private static byte[] TerminalRetries(byte[] prefix, bool reordered, bool shared = false)
-    {
-        int empty = reordered ? 4 : 3;
-        int retry = reordered ? 3 : 4;
-        byte[] extraEdge = shared ? [IsAtom, F(3), X(0)] : [];
-        byte[] initial =
-        [
-            .. prefix, IsNonemptyList, F(empty), X(0), .. extraEdge, Allocate, U(2), U(3),
-            Move, X(0), Y(0), Move, X(2), Y(1), Move, X(1), X(0),
-            Line, U(1), ExternalCall, U(1), U(0), ExactEqualTest, F(retry), X(0), A(3),
-            Move, Y(0), X(0), TailLocalCallWithFrame, U(3), F(2), U(2)
-        ];
-        byte[] unframed = [Label, U(empty), IsNil, F(1), X(0), Move, X(2), X(0), Return];
-        byte[] framed =
-        [
-            Label, U(retry), TestHeap, U(2), U(0), PutList, Y(0), Y(1), X(2),
-            Move, Y(0), X(0), TailLocalCallWithFrame, U(3), F(2), U(2)
-        ];
-
-        return reordered ? [.. initial, .. framed, .. unframed, EndCode] : [.. initial, .. unframed, .. framed, EndCode];
     }
 
     private static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");

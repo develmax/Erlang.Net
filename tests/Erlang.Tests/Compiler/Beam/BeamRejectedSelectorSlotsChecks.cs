@@ -31,7 +31,7 @@ internal static class BeamRejectedSelectorSlotsChecks
     {
         string liveOriginal = Source.Replace("false -> Input", "false -> {Existing, Input}", StringComparison.Ordinal);
         string differentProbe = Source.Replace("service:exists(Alternative)", "service:available(Alternative)", StringComparison.Ordinal);
-        if (!ReusesCandidateRoot(Source) || ReusesCandidateRoot(liveOriginal) || ReusesCandidateRoot(differentProbe))
+        if (!ReusesCandidateRoot(Source) || ReusesCandidateRoot(liveOriginal) || !ReusesCandidateRoot(differentProbe))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -39,7 +39,7 @@ internal static class BeamRejectedSelectorSlotsChecks
 
     private static bool ReusesCandidateRoot(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_rejected_selector_slot.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_rejected_selector_slot.erl"));
         object[] operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(operation => Opcode(operation) != FunctionInfo).Skip(1)
             .TakeWhile(operation => Opcode(operation) != FunctionInfo).ToArray();

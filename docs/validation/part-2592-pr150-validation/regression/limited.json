@@ -1,0 +1,18 @@
+{
+  "Exit": 1,
+  "Seconds": 262.8900000001304,
+  "command": [
+    "dotnet",
+    "build",
+    "src/Compiler/Erlang.Compiler",
+    "-m:1",
+    "--no-restore",
+    "--no-dependencies",
+    "--nologo"
+  ],
+  "commitMB": 2465,
+  "env": "DOTNET_PROCESSOR_COUNT=1;DOTNET_GCConserveMemory=9;DOTNET_GCHeapHardLimit=7C000000;DOTNET_gcServer=0",
+  "guard": true,
+  "head": "12d2a9a72b567fab427b90bc9a034a775e9eeab7",
+  "start": "2026-12-17 16:31:41.221353+00:00"
+}

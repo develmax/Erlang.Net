@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Text;
 using Erlang.Compiler;
 using static Erlang.Tests.BeamBinaryHostAccess;
@@ -51,33 +50,53 @@ internal static class BeamClosedBindingChecks
 
     internal static async Task Run()
     {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_closed_binding).
+            -export([probe/0, guarded/1, replace/1, shadow/1, effect/1]).
+
+            guarded(X) ->
+                V = {tag,7},
+                case id(X) of V -> match; {tag,Other} when Other == 7 -> numeric; _ -> other end.
+            replace(X) ->
+                V = [a,b],
+                case id(X) of take -> V; _ -> X = V end.
+            shadow(X) ->
+                V = {tag,7}, F = fun(V) -> {local,V} end, {F(X),V}.
+            effect(X) ->
+                V = {tag,put(key,X)}, {get(key),V}.
+            id(X) -> X.
+
+            probe() ->
+                match = guarded({tag,7}),
+                numeric = guarded({tag,7.0}),
+                other = guarded(other),
+                [a,b] = replace(take),
+                [a,b] = replace([a,b]),
+                {'EXIT',{{badmatch,[a,b]},_}} = catch replace(fail),
+                {{local,passed},{tag,7}} = shadow(passed),
+                {new,{tag,undefined}} = effect(new),
+                {next,{tag,new}} = effect(next),
+                erase(key),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_closed_binding",
+            source,
+            "d9ecdee3785be3123200ea97359098ad5f44c5aef583a76556a65d8e48727849"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         CheckTailArgumentOrder();
 
-        ModuleDefinition module = new Parser(Source).ParseModule();
-        FunctionDefinition straight = Find("straight");
-        FunctionDefinition choose = Find("choose");
-        if (Fold(straight).Clauses[0].Body is not Expr.Sequence
-            {
-                Items: [Expr.Match, Expr.Tuple { Items: [Expr.Literal { Value: TupleTerm }, Expr.Variable] }]
-            }
-            || Fold(choose).Clauses[0].Body is not Expr.Case
-            {
-                Value: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Variable, Expr.Literal { Value: Cons }] }] }
-            })
-        {
-            throw new InvalidOperationException(BeamClosedBindingDiagnostics.MissingFold);
-        }
-
-        foreach (string name in new[] { "pattern", "guard", "shadow" })
-        {
-            FunctionDefinition function = Find(name);
-            if (!ReferenceEquals(function, Fold(function)))
-            {
-                throw new InvalidOperationException(BeamClosedBindingDiagnostics.BindingChanged);
-            }
-        }
-
-        var image = BeamModule.Prepare(CodeGeneration.CompileBeamModule(Source, Module + ".erl"));
+        var image = BeamModule.Prepare(BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl"));
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         await actor.InvokeAsync(async context =>
@@ -101,7 +120,6 @@ internal static class BeamClosedBindingChecks
             return Nil.Value;
         });
 
-        FunctionDefinition Find(string name) => module.Functions.Single(function => function.Name == name);
     }
 
     private static void CheckTailArgumentOrder()
@@ -119,11 +137,4 @@ internal static class BeamClosedBindingChecks
         _ = BeamModule.Prepare(compiled);
     }
 
-    private static FunctionDefinition Fold(FunctionDefinition function)
-    {
-        System.Type compiler = typeof(CodeGeneration).Assembly.GetType(BeamClosedBindingDiagnostics.Compiler, throwOnError: true)!;
-        System.Type emitter = compiler.GetNestedType(BeamClosedBindingDiagnostics.Emitter, BindingFlags.NonPublic)!;
-
-        return (FunctionDefinition)Call(emitter, BeamClosedBindingDiagnostics.Fold, function);
-    }
 }

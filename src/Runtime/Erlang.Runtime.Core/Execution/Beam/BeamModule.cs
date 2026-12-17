@@ -52,6 +52,18 @@ public sealed partial class BeamModule
         return new(linked, Convert.ToHexString(SHA256.HashData(owned)));
     }
 
+    /// <summary>
+    /// Prepare an executable image with external fun literals resolved by the invoking runtime.
+    /// Ordinary preparation retains the standalone ETF decoder's strict policy.
+    /// </summary>
+    public static BeamModule PrepareWithDeferredExports(ReadOnlyMemory<byte> bytes)
+    {
+        byte[] owned = bytes.ToArray();
+        BeamLinkedCode linked = BeamLinkedCodeReader.ReadUnbound(owned);
+
+        return new(linked, Convert.ToHexString(SHA256.HashData(owned)));
+    }
+
     public bool Supports(string function, int arity)
     {
         if (HasOnLoad || code.Functions.Any(function => BeamNativePrimitives.IsStub(code, function)))

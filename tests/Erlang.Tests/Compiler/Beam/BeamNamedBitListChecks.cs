@@ -77,7 +77,7 @@ internal static class BeamNamedBitListChecks
             lists:sort(Positions).
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task RunPack()
     {
@@ -207,7 +207,7 @@ internal static class BeamNamedBitListChecks
             mark(N, [P|T], I) -> [0 | mark(N - 1, [P|T], I + 1)];
             mark(N, [], I) -> [0 | mark(N - 1, [], I + 1)].
             """;
-        byte[] indexed = CodeGeneration.CompileBeamModule(positions, "position_steps.erl");
+        byte[] indexed = BeamCompilerOracle.CompileAndCompare(positions, "position_steps.erl");
         object zero = Body(
             indexed,
             "mark",
@@ -233,7 +233,7 @@ internal static class BeamNamedBitListChecks
         CheckPackedInputTypes(closedImage);
         const string closedExports = "-export([encode/1, positions/1]).";
         const string openExports = "-export([encode/1, positions/1, pack/3]).";
-        byte[] openImage = CodeGeneration.CompileBeamModule(Source.Replace(closedExports, openExports), Fixture);
+        byte[] openImage = BeamCompilerOracle.CompileAndCompare(Source.Replace(closedExports, openExports), Fixture);
         var closed = BeamModule.Prepare(closedImage);
         var open = BeamModule.Prepare(openImage);
         await using var runtime = new ProcessRuntime();
@@ -291,8 +291,8 @@ internal static class BeamNamedBitListChecks
         int firstRecursiveCall = Array.IndexOf(closedBody, TailLocalCall);
         int firstFrame = Array.IndexOf(closedBody, Allocate);
         if (firstRecursiveCall < 0 || firstFrame < firstRecursiveCall
-            || openBody.Contains(TailLocalCall)
-            || !openBody.Contains(TailLocalCallWithFrame))
+            || !openBody.Contains(TailLocalCall)
+            || openBody.Contains(TailLocalCallWithFrame))
         {
             throw new InvalidOperationException(ContinuationLayout);
         }

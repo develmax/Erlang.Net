@@ -53,7 +53,7 @@ internal static class BeamNestedListSiblingGeneratorChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         var helpers = ((IEnumerable)Property(Code(beam), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (Name: (string)Property(function, "Name"), Arity: (int)Property(function, "Arity")))
@@ -71,6 +71,8 @@ internal static class BeamNestedListSiblingGeneratorChecks
                 ("-tagged/2-lc$^0/1-0-", 1),
                 ("-tagged/2-lc$^1/1-1-", 3),
                 ("-partial/2-lc$^4/1-4-", 1),
+                ("-partial/2-lc$^2/1-2-", 1),
+                ("-partial/2-lc$^3/1-3-", 3),
                 ("-partial/2-lc$^0/1-0-", 1),
                 ("-partial/2-lc$^1/1-1-", 3),
                 ("-sequential/1-lc$^2/1-2-", 1),

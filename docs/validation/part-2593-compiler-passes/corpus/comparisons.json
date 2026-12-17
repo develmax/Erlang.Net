@@ -1,0 +1,98 @@
+{
+  "release": {
+    "Count": 1366,
+    "Bytes": 52525792,
+    "CodeEqual": 1366,
+    "Equal": 1366,
+    "Different": 0,
+    "Unsupported": 0,
+    "SourceRejected": 0,
+    "CompilerError": 0,
+    "Comparisons": [
+      {
+        "Baseline": "Part 2507 stored with Part 2509",
+        "PriorEqual": 854,
+        "Gained": 512,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Local pre-integration diagnostic",
+        "PriorEqual": 1366,
+        "Gained": 0,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Complete comparison before source layout adjustments",
+        "PriorEqual": 1366,
+        "Gained": 0,
+        "Lost": 0
+      }
+    ]
+  },
+  "pr150": {
+    "Count": 78,
+    "Bytes": 2681292,
+    "CodeEqual": 78,
+    "Equal": 78,
+    "Different": 0,
+    "Unsupported": 0,
+    "SourceRejected": 0,
+    "CompilerError": 0,
+    "Comparisons": [
+      {
+        "Baseline": "Part 2507 stored with Part 2509",
+        "PriorEqual": 49,
+        "Gained": 29,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Local pre-integration diagnostic",
+        "PriorEqual": 78,
+        "Gained": 0,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Part 2592 merged code",
+        "PriorEqual": 50,
+        "Gained": 28,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Complete comparison before source layout adjustments",
+        "PriorEqual": 78,
+        "Gained": 0,
+        "Lost": 0
+      }
+    ]
+  },
+  "original12": {
+    "Count": 12,
+    "Bytes": 113304,
+    "CodeEqual": 12,
+    "Equal": 12,
+    "Different": 0,
+    "Unsupported": 0,
+    "SourceRejected": 0,
+    "CompilerError": 0,
+    "Comparisons": [
+      {
+        "Baseline": "Part 2507 stored with Part 2509",
+        "PriorEqual": 12,
+        "Gained": 0,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Local pre-integration diagnostic",
+        "PriorEqual": 12,
+        "Gained": 0,
+        "Lost": 0
+      },
+      {
+        "Baseline": "Complete comparison before source layout adjustments",
+        "PriorEqual": 12,
+        "Gained": 0,
+        "Lost": 0
+      }
+    ]
+  }
+}

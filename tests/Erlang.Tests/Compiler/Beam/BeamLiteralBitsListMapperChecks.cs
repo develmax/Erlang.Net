@@ -27,13 +27,13 @@ internal static class BeamLiteralBitsListMapperChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_literal_bits_list_mapper.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_literal_bits_list_mapper.erl");
         object code = Code(image);
         var generated = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .Select(item => ((string)Property(item, "Name"), (int)Property(item, "Arity"))).ToHashSet();
         if (!generated.Contains(("-calls/1-lc$^0/1-0-", 1))
             || !generated.Contains(("-tuples/1-lc$^0/1-0-", 1))
-            || generated.Contains(("-dynamic/1-lc$^0/1-0-", 1)))
+            || !generated.Contains(("-dynamic/1-lc$^0/1-0-", 1)))
         {
             throw new InvalidOperationException("Only the closed bitstrings qualify for ordinary helper lowering.");
         }

@@ -25,7 +25,7 @@ internal static class BeamZeroBifArgumentOrderChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_zero_bif_argument_order.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_zero_bif_argument_order.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] suffix = FromBif("schedule");
@@ -38,7 +38,7 @@ internal static class BeamZeroBifArgumentOrderChecks
             throw new InvalidOperationException(KeptTemporary);
         }
 
-        if (Operands(FromBif("keep")[0])[^1] is not ("x", 0))
+        if (Operands(FromBif("keep")[0])[^1] is not ("x", 1))
         {
             throw new InvalidOperationException(MovedLiveResult);
         }

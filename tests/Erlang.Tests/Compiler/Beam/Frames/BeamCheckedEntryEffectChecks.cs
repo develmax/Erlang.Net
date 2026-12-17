@@ -37,7 +37,7 @@ internal static class BeamCheckedEntryEffectChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_checked_entry_effect.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_checked_entry_effect.erl"));
         object[] instructions = Items(code, "Instructions");
         object[] functions = Items(code, "Functions");
         object[] normal = Body("route");
@@ -51,7 +51,7 @@ internal static class BeamCheckedEntryEffectChecks
 
         object[] retained = Body("retain_input");
         int use = Array.FindIndex(retained, instruction => Opcode(instruction) == PutList);
-        if (use < 1 || !IsX(Items(retained[use], "Operands")[0], 2)
+        if (use < 1 || !IsX(Items(retained[use], "Operands")[0], 1)
             || !retained[(use + 1)..].Any(instruction =>
                 Opcode(instruction) == GetTupleElement && IsX(Items(instruction, "Operands")[0], 0)))
         {

@@ -42,7 +42,7 @@ internal static class BeamFiniteIntegerBoundsChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, "bitwise_range_probe.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, "bitwise_range_probe.erl");
         CheckRanges(beam);
         var image = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -156,8 +156,8 @@ internal static class BeamFiniteIntegerBoundsChecks
         Expect(
             Find("checked", IsLess).Single(),
             2,
-            null,
-            null
+            0,
+            63
         );
 
         object[] Find(string name, byte opcode)

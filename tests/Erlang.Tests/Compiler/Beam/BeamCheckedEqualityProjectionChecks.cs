@@ -1,84 +1,31 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamCheckedEqualityProjectionChecks
 {
     internal const string TestName = "compiler/beam/reuses-the-checked-payload-across-an-equality-test";
-    private const string WrongLayout = "The reused record projection changed an observed carrier, scratch, or branch owner.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        if (Rewrite(Image(shortened: false)) is not { } result || !result.SequenceEqual(Image(shortened: true))
-            || Rewrite(Image(shortened: false, successReadsCarrier: true)) is not null
-            || Rewrite(Image(shortened: false, failureReadsScratch: true)) is not null
-            || Rewrite(Image(shortened: false, sharedFailure: true)) is not null
-            || Rewrite(result) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_checked_equality_projection).
+            -export([probe/0, match/2, original/2]).
 
-        return Task.CompletedTask;
-    }
+            match({tag,A,B}, P) when A =:= P -> {A,B};
+            match({tag,_,B}, B) -> fallback;
+            match(_,_) -> no.
+            original({tag,A,B}=T, A) -> {T,B};
+            original(T, P) -> {P,T}.
 
-    private static byte[] Image(
-        bool shortened,
-        bool successReadsCarrier = false,
-        bool failureReadsScratch = false,
-        bool sharedFailure = false
-    )
-    {
-        byte[] otherEdge = sharedFailure ? [IsTuple, F(3), X(0)] : [];
-        byte[] accepted = successReadsCarrier ? [Move, X(0), X(2)] : [];
-        byte[] repeated = shortened ? [] : [GetTupleElement, X(0), U(1), X(0)];
-        byte[] observe = failureReadsScratch ? [Move, X(1), X(0)] : [Move, A(4), X(1)];
-        byte result = shortened ? X(0) : X(1);
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            .. otherEdge, IsTaggedTuple, F(4), X(0), U(2), A(2),
-            GetTupleElement, X(0), U(1), result, ExactEqualTest, F(3), result, A(3),
-            .. accepted, Move, A(4), X(0), Return,
-            Label, U(3), .. repeated, .. observe, Return,
-            Label, U(4), Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            5,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            5,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteCheckedEqualityProjection",
-            image,
-            body
+            probe() ->
+                {1,b} = match({tag,1,b},1), fallback = match({tag,1,b},b),
+                no = match({tag,1,b},1.0), no = match(no,b),
+                {{tag,1,b},b} = original({tag,1,b},1), {a,{tag,1,b}} = original({tag,1,b},a),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_equality_projection",
+            source,
+            "2910ea425d3d3adbbd4355b63a149d0505521106d967f8857ad7700d914bfb06"
         );
     }
 }

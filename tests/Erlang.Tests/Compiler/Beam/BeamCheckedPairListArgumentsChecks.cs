@@ -36,10 +36,48 @@ internal static class BeamCheckedPairListArgumentsChecks
         report(Key, Values) -> erlang:put(Key, Values).
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        VerifyTrimmedCall();
-        object image = Code(CodeGeneration.CompileBeamModule(Source, Module + ".erl"));
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_checked_pair_list_arguments).
+            -export([probe/0, project/1, saved/1, report/2]).
+
+            project(Key) ->
+                Pair = get(Key), report(before,[]),
+                case Pair of {ok,{A,B}} -> report(result,[B,A]); _ -> absent end.
+            saved(Key) ->
+                Pair = get(Key), report(before,[]),
+                case Pair of {ok,{A,B}} -> {report(result,[B,A]),Pair,A}; _ -> absent end.
+            report(Tag,List) -> put(last,{Tag,List}).
+
+            probe() ->
+                absent = project(unset),
+                put(pair,{ok,{a,b}}),
+                {before,[]} = project(pair),
+                {result,[b,a]} = get(last),
+                {{before,[]},{ok,{a,b}},a} = saved(pair),
+                put(pair,{ok,bad}),
+                absent = saved(pair),
+                erase(pair),
+                erase(last),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_pair_list_arguments",
+            source,
+            "77b8d52d52fb411731a376b66a738e0498521de7fb122e0d4b19adc4b820ce89"
+        );
+    }
+
+    private static Task CheckExistingCases()
+    {
+        object image = Code(BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl"));
         object[] instructions = Items(image, "Instructions").ToArray();
         string[] atoms = Items(Property(image, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] reused = Body("run");
@@ -53,8 +91,8 @@ internal static class BeamCheckedPairListArgumentsChecks
 
         object[] retained = Body("retained");
         int retainedHeap = Array.FindIndex(retained, instruction => Opcode(instruction) == TestHeap);
-        if (retainedHeap < 2 || Opcode(retained[retainedHeap - 1]) != GetTupleElement
-            || Operands(retained[retainedHeap - 1]) is not [_, _, var saved] || !Equals(Property(saved, "Kind"), "y"))
+        if (retainedHeap < 2 || Opcode(retained[retainedHeap - 1]) != TestArity || Opcode(retained[retainedHeap + 1]) != GetTupleElement
+            || Operands(retained[retainedHeap + 1]) is not [_, _, var saved] || !Equals(Property(saved, "Kind"), "y"))
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -70,55 +108,6 @@ internal static class BeamCheckedPairListArgumentsChecks
 
             return instructions.Skip(entry + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
         }
-    }
-
-    private static void VerifyTrimmedCall()
-    {
-        var compiler = new BeamModuleCompiler(Module);
-        _ = Call(compiler, "Intern", "run");
-        _ = Call(compiler, "Intern", "error");
-        if (Rewrite(TrimmedCall()) is not { } packed || !packed.SequenceEqual(TrimmedCall(inRegisters: true))
-            || Rewrite(packed) is not null || Rewrite(TrimmedCall(retainField: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
-
-        byte[]? Rewrite(ReadOnlyMemory<byte> instructions) => (byte[]?)Call(
-            compiler,
-            "ScheduleCheckedPairListArguments",
-            instructions,
-            4
-        );
-    }
-
-    private static byte[] TrimmedCall(bool inRegisters = false, bool retainField = false)
-    {
-        byte pair = X(inRegisters ? 0 : 1);
-        byte[] arguments = inRegisters
-            ? [
-                TestHeap, U(4), U(1), GetTupleElement, pair, U(0), X(1), GetTupleElement, pair, U(1), X(0),
-                PutList, X(0), A(0), X(0), PutList, X(1), X(0), X(1)
-            ]
-            : [
-                GetTupleElement, pair, U(0), Y(1), GetTupleElement, pair, U(1), Y(2), TestHeap, U(4), U(0),
-                PutList, Y(2), A(0), X(0), PutList, Y(1), X(0), X(1)
-            ];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            Allocate, U(3), U(1), Move, X(0), Y(0), InitYRegisters, ExtendedListOperand, U(2), Y(1), Y(2),
-            IsTaggedTuple, F(3), Y(0), U(2), A(3), GetTupleElement, Y(0), U(1), pair,
-            IsTuple, F(3), pair, TestArity, F(3), pair, U(2), .. arguments,
-            Move, A(3), X(0), Move, Y(retainField ? 1 : 0), Y(2), TrimFrame, U(2), U(1),
-            ExternalCall, U(2), U(0), Move, Y(0), X(0), Deallocate, U(1), Return,
-            Label, U(3), Move, Y(0), X(0), CaseEnd, X(0), EndCode
-        ];
     }
 
     private static bool Projects(object instruction, int field, int destination) =>

@@ -1,85 +1,32 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamSavedEqualityRetryProjectionChecks
 {
     internal const string TestName = "compiler/beam/shares-a-saved-field-on-an-exclusive-equality-retry";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        if (Rewrite(Fixture()) is not { } result || !result.AsSpan().SequenceEqual(Fixture(shared: true))
-            || Rewrite(Fixture(shared: true)) is not null
-            || Rewrite(Fixture(otherEdge: true)) is not null
-            || Rewrite(Fixture(wrongField: true)) is not null
-            || Rewrite(Fixture(insufficientRoots: true)) is not null)
-        {
-            throw new InvalidOperationException("Only the same rooted field can be shared with the exclusive retry.");
-        }
+        const string source = """
+            -module(beam_saved_equality_retry_projection).
+            -export([probe/0, retry/2, kept/2]).
 
-        return Task.CompletedTask;
-    }
+            retry({tag,A,B}, X) ->
+                case id(X) of A -> {first,A}; B -> {second,A}; _ -> no end;
+            retry(_, _) -> invalid.
+            kept({tag,A,B}=T, X) ->
+                case id(X) of A -> {T,B}; B -> {T,A}; V -> {V,T} end.
+            id(X) -> X.
 
-    private static byte[] Fixture(
-        bool shared = false,
-        bool otherEdge = false,
-        bool wrongField = false,
-        bool insufficientRoots = false
-    )
-    {
-        byte[] extra = otherEdge ? [IsTuple, F(3), X(0)] : [];
-        byte[] heap = insufficientRoots ? [TestHeap, U(0), U(1)] : [];
-        byte[] repeated = shared ? [] : [GetTupleElement, Y(0), U(wrongField ? 1 : 0), X(1)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            Allocate, U(1), U(2), Move, X(1), Y(0),
-            .. extra,
-            GetTupleElement, Y(0), U(0), X(1), ExactEqualTest, F(3), X(0), X(1),
-            Deallocate, U(1), Return,
-            Label, U(3), .. heap, .. repeated, Move, X(1), X(0), Deallocate, U(1), Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] bytes)
-    {
-        ReadOnlyMemory<byte> code = bytes;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            4,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteFailureProjectionJoinsCore",
-            code,
-            body,
-            Array.Empty<(int, int, int)>(),
-            false,
-            false,
-            true
+            probe() ->
+                T = {tag,a,b}, {first,a} = retry(T,a), {second,a} = retry(T,b),
+                no = retry(T,x), invalid = retry(bad,x), {first,1} = retry({tag,1,1.0},1),
+                {second,1} = retry({tag,1,1.0},1.0), {T,a} = kept(T,b), {x,T} = kept(T,x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_saved_equality_retry_projection",
+            source,
+            "aae92cd030bba716710db96cd0cedcfe91a8a66860d7f3b6a64da256b54e97b1"
         );
     }
 }

@@ -28,22 +28,16 @@ internal static class BeamOrderedListPayloadChecks
 
     internal static async Task Run()
     {
-        byte[] optimized = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
-        var unoptimized = new Parser(Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal)).ParseModule();
-        var locations = Enumerable.Range(4, unoptimized.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] disabled = new BeamModuleCompiler(unoptimized.Name, sourceModule: unoptimized).Emit(
-            unoptimized.DeclaredFunctions,
-            locations,
-            unoptimized.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(unoptimized.Attributes, null)
-        );
+        byte[] optimized = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
+        var optionsInput = Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal);
+        var unoptimized = new Parser(optionsInput).ParseModule();
+        byte[] disabled = BeamCompilerOracle.CompileAndCompare(optionsInput, unoptimized.Name + ".erl");
         string guardSource = Source.Replace(
             "{close, _} | Tail]) ->",
             "{close, _} | Tail]) when Payload =:= value ->",
             StringComparison.Ordinal
         );
-        byte[] guarded = CodeGeneration.CompileBeamModule(guardSource, Module + ".erl");
+        byte[] guarded = BeamCompilerOracle.CompileAndCompare(guardSource, Module + ".erl");
         if (!HasClosingPayload(optimized) || HasClosingPayload(disabled) || HasClosingPayload(guarded))
         {
             throw new InvalidOperationException(WrongSchedule);
@@ -111,20 +105,21 @@ internal static class BeamOrderedListPayloadChecks
     private static bool HasClosingPayload(byte[] beam)
     {
         object[] instructions = Items(Code(beam), "Instructions");
-        for (int index = 1; index + 1 < instructions.Length; index++)
+        for (int index = 1; index + 3 < instructions.Length; index++)
         {
             if (Opcode(instructions[index - 1]) != GetList
                 || Opcode(instructions[index]) != IsTaggedTuple
-                || Opcode(instructions[index + 1]) != GetTupleElement
+                || Opcode(instructions[index + 1]) != AllocateHeap || Opcode(instructions[index + 2]) != Move
+                || Opcode(instructions[index + 3]) != GetTupleElement
                 || Items(instructions[index - 1], "Operands") is not [_, var checkedHead, _]
                 || Items(instructions[index], "Operands") is not [_, var tested, _, _]
-                || Items(instructions[index + 1], "Operands") is not [var carrier, _, var result])
+                || Items(instructions[index + 3], "Operands") is not [var carrier, var field, var result])
             {
                 continue;
             }
 
-            if (Value(checkedHead) == Value(tested) && Value(tested) == Value(result)
-                && Value(carrier) != Value(result))
+            if (Value(checkedHead) == Value(tested) && Value(tested) == 4
+                && Value(carrier) == 2 && Value(field) == 1 && Value(result) == 0)
             {
                 return true;
             }

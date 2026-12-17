@@ -65,7 +65,7 @@ internal static class BeamOwnedRecordFrameSlotsChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckLayout(beam);
         var module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -147,7 +147,7 @@ internal static class BeamOwnedRecordFrameSlotsChecks
         string[] atoms = Children(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         Check("run", 0, [(1, 1), (0, 2)]);
         Check("preserve", 0, [(1, 1), (0, 2)]);
-        Check("reordered", 3, [(1, 0), (2, 1), (3, 2)]);
+        Check("reordered", 0, [(3, 1), (2, 2), (1, 3)]);
 
         void Check(string name, int initializedSlot, (int Arg, int Slot)[] expected)
         {

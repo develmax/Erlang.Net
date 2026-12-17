@@ -44,7 +44,7 @@ internal static class BeamNestedCaughtAtomSelectionChecks
             StringComparison.Ordinal
         ));
         object[] keyEffect = Body(Source.Replace("{Key, kind}", "{Key, scoped_probe:kind()}", StringComparison.Ordinal));
-        if (!HasNestedLayout(body) || HasNestedLayout(defaultAccepted) || HasNestedLayout(keyEffect))
+        if (!HasNestedLayout(body) || !HasNestedLayout(defaultAccepted) || HasNestedLayout(keyEffect))
         {
             throw new InvalidOperationException(UnexpectedLayout);
         }
@@ -83,7 +83,7 @@ internal static class BeamNestedCaughtAtomSelectionChecks
 
     private static object[] Body(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         int entry = Array.FindIndex(

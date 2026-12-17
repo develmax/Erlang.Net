@@ -1,0 +1,15 @@
+[In,Out]=init:get_plain_arguments(),
+Keys=filelib:wildcard(filename:join([In,"*","*.erl"])),
+lists:foreach(fun(File) ->
+    case compile:file(File,[binary,deterministic,return_errors,return_warnings]) of
+        {ok,Mod,Bytes,Ws} ->
+            Name=atom_to_list(Mod)++".beam",
+            Sub=filename:basename(filename:dirname(File)),
+            ok=file:write_file(filename:join([Out, Sub, Name]),Bytes),
+            {beam_file,_,_,_,_,Fs}=beam_disasm:file(Bytes),
+            ok=file:write_file(filename:join([Out,Sub,Name++".asm"]),[ [io_lib:format("~tp/~p~n",[N,A]),[io_lib:format("~4B ~0tp~n",[I,Inst]) || {I,Inst} <- lists:enumerate(0,Is)]] || {function,N,A,_,Is} <- Fs]),
+            io:format("~ts ~B ~B~n",[Sub,byte_size(Bytes),length(Ws)]);
+        Error -> io:format("FAIL ~ts ~0tp~n",[filename:basename(filename:dirname(File)),Error])
+    end
+end,Keys),halt().
+

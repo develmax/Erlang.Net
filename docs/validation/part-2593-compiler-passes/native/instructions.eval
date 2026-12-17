@@ -1,0 +1,15 @@
+[Index,Root,Report]=init:get_plain_arguments(),
+{ok,Data}=file:read_file(Index),
+{ok,Output}=file:open(Report,[write,exclusive,raw,binary]),
+lists:foreach(fun(Line)->
+    Path=filename:join(Root,Line),
+    {ok,Beam}=file:read_file(Path),
+    Name=list_to_atom(filename:basename(Path,".beam")),
+    {beam_file,Name,_,_,_,Functions}=beam_disasm:file(Beam),
+    Digest=fun(Term)->binary:encode_hex(crypto:hash(sha256,term_to_binary(Term,[deterministic])),lowercase) end,
+    Entries=[[base64:encode(atom_to_binary(F,utf8)),9,integer_to_binary(A),9,integer_to_binary(Entry),9,
+              integer_to_binary(length(Ins)),9,Digest(Ins),10] || {function,F,A,Entry,Ins}<-Functions],
+    ok=file:write(Output,[[Line,9,E] || E<-Entries])
+end,[binary_to_list(S) || S <- binary:split(Data,[<<13>>,<<10>>],[global,trim_all])]),
+ok=file:close(Output),
+halt().

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Numerics;
+using System.Security.Cryptography;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
 using static Erlang.Tests.BeamBinaryHostAccess;
@@ -84,6 +85,11 @@ internal static class BeamEntryTupleCarrierChecks
                     path,
                     buildProfile: profile with { RecordedCompileOptions = [Term.A(flag)] }
                 );
+                if (flag == "beam_debug_info")
+                {
+                    CheckDebugMarkers(unoptimized);
+                }
+
                 if (TupleConstructors(unoptimized, "observe") == 0)
                 {
                     throw new InvalidOperationException(BeamEntryTupleCarrierDiagnostics.DisabledOption(flag));
@@ -96,6 +102,44 @@ internal static class BeamEntryTupleCarrierChecks
         }
 
         return Task.CompletedTask;
+    }
+
+    private static void CheckDebugMarkers(byte[] image)
+    {
+        const string expected = "1DB61D84A59B7CFF629E8C32D3E606FDA47EA53BA3EE161E402E7CE119D30204";
+        var chunks = BeamDocumentationEmissionChecks.Chunks(image);
+        byte[] debug = chunks.Single(chunk => chunk.Id == "DbgB").Data;
+        string actual = Convert.ToHexString(SHA256.HashData(debug));
+        if (actual != expected)
+        {
+            throw new InvalidOperationException(BeamCompiledPassDiagnostics.Digest(Fixture, actual, expected));
+        }
+
+        _ = BeamModule.Prepare(image);
+
+        // The first debug_line is {entry,1,1,3}. Change its kind to the
+        // module atom. Dropping the marker must still validate this operand.
+        ReadOnlySpan<byte> entry = [0xB8, 0x32, 0x10, 0x10, 0x30];
+        const byte moduleAtom = 0x12;
+        byte[] code = chunks.Single(chunk => chunk.Id == "Code").Data;
+        int marker = code.AsSpan().IndexOf(entry);
+        if (marker < 0)
+        {
+            throw new InvalidOperationException(BeamEntryTupleCarrierDiagnostics.InvalidMarker);
+        }
+
+        byte[] malformed = image.ToArray();
+        malformed[image.AsSpan().IndexOf(code) + marker + 1] = moduleAtom;
+        try
+        {
+            _ = BeamModule.Prepare(malformed);
+        }
+        catch (InvalidDataException)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(BeamEntryTupleCarrierDiagnostics.InvalidMarker);
     }
 
     private static int TupleConstructors(byte[] beam, string name) =>

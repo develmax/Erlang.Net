@@ -25,7 +25,7 @@ internal static class BeamBinaryExtractRangeChecks
             overwrite(<<N:8, _/binary>>, Other) -> {N, if Other >= 17 -> high; true -> low end};
             overwrite(_, _) -> invalid.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "binary_extract_range_probe.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "binary_extract_range_probe.erl");
         var chunks = BeamDocumentationEmissionChecks.Chunks(beam);
         byte[] types = chunks.Single(chunk => chunk.Id == "Type").Data;
         ReadOnlySpan<byte> code = chunks.Single(chunk => chunk.Id == "Code").Data;
@@ -37,15 +37,25 @@ internal static class BeamBinaryExtractRangeChecks
         [
             0x60, 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63
         ];
+        ReadOnlySpan<byte> signedRange =
+        [
+            0x60, 0x20, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x80, 0, 0, 0, 0, 0, 0, 0, 0x7f, 0xff
+        ];
         ReadOnlySpan<byte> unicodeRange =
         [
             0x60, 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10, 0xff, 0xff
         ];
-        if (types.Length != 64 || !types.AsSpan(10, 18).SequenceEqual(byteRange)
-            || !types.AsSpan(28, 18).SequenceEqual(sixBitRange) || !types.AsSpan(46, 18).SequenceEqual(unicodeRange)
-            || Count(code, [ExtendedTypedRegisterOperand, 0x04, 0x10]) != 1
-            || Count(code, [ExtendedTypedRegisterOperand, 0x04, 0x20]) != 1
-            || Count(code, [ExtendedTypedRegisterOperand, 0x04, 0x30]) != 1
+        if (types.Length != 94 || !types.AsSpan(10, 18).SequenceEqual(byteRange)
+            || !types.AsSpan(28, 18).SequenceEqual(sixBitRange)
+            || !types.AsSpan(46, 18).SequenceEqual(signedRange)
+            || !types.AsSpan(64, 2).SequenceEqual((ReadOnlySpan<byte>)[0x00, 0x02])
+            || !types.AsSpan(66, 18).SequenceEqual(unicodeRange)
+            || Count(code, [ExtendedTypedRegisterOperand, 0x13, 0x10]) != 1
+            || Count(code, [ExtendedTypedRegisterOperand, 0x03, 0x20]) != 1
+            || Count(code, [ExtendedTypedRegisterOperand, 0x13, 0x30]) != 1
+            || Count(code, [ExtendedTypedRegisterOperand, 0x03, 0x40]) != 2
+            || Count(code, [ExtendedTypedRegisterOperand, 0x13, 0x50]) != 1
+            || Count(code, [ExtendedTypedRegisterOperand, 0x03, 0x60]) != 1
             || CompileWithoutSsa(source).Length != 10)
         {
             throw new InvalidOperationException(ExpectedRanges);
@@ -70,14 +80,9 @@ internal static class BeamBinaryExtractRangeChecks
 
     private static byte[] CompileWithoutSsa(string source)
     {
-        var module = new Parser(source.Insert(source.IndexOf('\n') + 1, "-compile(no_ssa_opt).\n")).ParseModule();
-        var lines = Enumerable.Range(3, module.DeclaredFunctions.Count).Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] beam = new BeamModuleCompiler(module.Name, sourceModule: module).Emit(
-            module.DeclaredFunctions,
-            lines,
-            module.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(module.Attributes, null)
-        );
+        var optionsInput = source.Insert(source.IndexOf('\n') + 1, "-compile(no_ssa_opt).\n");
+        var module = new Parser(optionsInput).ParseModule();
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(optionsInput, module.Name + ".erl");
 
         return BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Type").Data;
     }

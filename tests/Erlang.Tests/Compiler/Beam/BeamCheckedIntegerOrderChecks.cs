@@ -30,7 +30,72 @@ internal static class BeamCheckedIntegerOrderChecks
         numeric(_) -> no.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckChangedOperand();
+        await CheckIntegerBounds();
+    }
+
+    private static async Task CheckChangedOperand()
+    {
+        const string source = """
+            -module(beam_checked_integer_order).
+            -export([probe/0, bound/1, changed/2, mixed/1]).
+
+            bound(X) when is_integer(X), 6 < X, X < 20 -> X;
+            bound(_) -> out.
+            changed(X, Y) when is_integer(X), X >= 7, 6 < Y -> Y;
+            changed(_, _) -> out.
+            mixed(X) when is_number(X), 6 < X, X < 20 -> X;
+            mixed(_) -> out.
+
+            probe() ->
+                7 = bound(7), 19 = bound(19), out = bound(6), out = bound(20), out = bound(7.0),
+                6.5 = changed(7,6.5), out = changed(6,7), out = changed(7,6),
+                6.5 = mixed(6.5), out = mixed(20.0), out = mixed(no),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_integer_order",
+            source,
+            "2192a237dacc28aca25a4f53bb1b06ee5deab636e0255e77072f039300fb0afa"
+        );
+    }
+
+    private static async Task CheckIntegerBounds()
+    {
+        const string source = """
+            -module(beam_checked_integer_order).
+            -export([probe/0, closed/1, open/1, numeric/1, upper/1, split/1]).
+
+            closed([H|_]) when is_integer(H), H > 90, H /= 215 -> yes;
+            closed(_) -> no.
+            open(H) when H > 90, H /= 215 -> yes;
+            open(_) -> no.
+            numeric(H) when is_number(H), H > 90, H /= 215 -> yes;
+            numeric(_) -> no.
+            upper(H) when is_integer(H), H < -90 -> yes;
+            upper(_) -> no.
+            split({A,B}) when is_integer(B), is_integer(A), B > 0, A < 0 -> {A,B};
+            split(_) -> no.
+
+            probe() ->
+                no = closed([90]), yes = closed([91]), no = closed([90.5]),
+                no = closed([215]), no = open(215.0), yes = open(90.5),
+                yes = numeric(90.5), no = numeric(215.0),
+                no = upper(-90), yes = upper(-91), no = upper(-90.5),
+                {-1,1} = split({-1,1}), no = split({-1,0.5}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_integer_order",
+            source,
+            "45d93d14445997ff728b6a2091711c3bd142c68f18f55e48a24327267884e8a3"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
@@ -76,36 +141,9 @@ internal static class BeamCheckedIntegerOrderChecks
             }
         }
 
-        var compiler = new BeamModuleCompiler("beam_checked_interval_fixture");
-        _ = Call(compiler, "Intern", "run");
-        if (Rewrite(CheckedInterval()) is not { } annotated || !annotated.SequenceEqual(CheckedInterval(annotated: true))
-            || Rewrite(annotated) is not null
-            || Rewrite(CheckedInterval(interveningWrite: true)) is not null)
-        {
-            throw new InvalidOperationException(IncorrectBound);
-        }
-
-        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-        var emittedTypes = ((IEnumerable)typeof(BeamModuleCompiler).GetField("typeBits", flags)!.GetValue(compiler)!)
-            .Cast<(int Bits, long? Lower, long? Upper, int? Unit)>().ToArray();
-        if (emittedTypes.Length != 3 || emittedTypes[1].Lower is not null || emittedTypes[1].Upper is not null
-            || emittedTypes[2].Lower != 7L || emittedTypes[2].Upper is not null
-            || emittedTypes[1].Bits != emittedTypes[2].Bits)
-        {
-            throw new InvalidOperationException(IncorrectBound);
-        }
-
         VerifyMatchColumns();
 
         return Task.CompletedTask;
-
-        byte[]? Rewrite(ReadOnlyMemory<byte> fixture) =>
-            (byte[]?)Call(
-                compiler,
-                "AnnotateCheckedIntegerOrderInputs",
-                fixture,
-                5
-            );
 
     }
 
@@ -170,27 +208,4 @@ internal static class BeamCheckedIntegerOrderChecks
             ((IEnumerable)Property(function.Single(item => Op(item) == opcode), "Operands")).Cast<object>().ElementAt(position);
     }
 
-    private static byte[] CheckedInterval(bool annotated = false, bool interveningWrite = false)
-    {
-        byte[] first = annotated ? [ExtendedTypedRegisterOperand, X(0), U(1)] : [X(0)];
-        byte[] second = annotated ? [ExtendedTypedRegisterOperand, X(1), U(1)] : [X(1)];
-        byte[] lower = annotated ? [ExtendedTypedRegisterOperand, X(0), U(2)] : [X(0)];
-        byte[] overwrite = interveningWrite ? [Move, A(2), X(0)] : [];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                2
-            ),
-            IsInteger, F(4), X(0), IsInteger, F(3), X(1), .. overwrite,
-            IsGreaterOrEqual, F(3), .. first, I(7),
-            IsGreaterOrEqual, F(3), .. second, .. lower,
-            Return,
-            Label, U(3), IsGreaterOrEqual, F(4), X(0), I(7), Return,
-            Label, U(4), Return, EndCode
-        ];
-    }
 }

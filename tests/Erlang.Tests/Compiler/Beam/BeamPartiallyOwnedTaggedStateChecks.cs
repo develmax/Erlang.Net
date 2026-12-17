@@ -27,11 +27,11 @@ internal static class BeamPartiallyOwnedTaggedStateChecks
 
     internal static Task Run()
     {
-        if (!HasSplit(Source, requireRetries: true) || HasSplit(Source.Replace(
+        if (!HasSplit(Source) || !HasSplit(Source.Replace(
             "{state_c, client}, Data) -> {owned_c",
             "{state_c, server}, Data) -> {owned_c",
             StringComparison.Ordinal
-        )) || HasSplit(Source.Replace(
+        )) || !HasSplit(Source.Replace(
             "{state_c, client}, Data) -> {owned_c",
             "{state_c, client}, Data) when is_atom(Data) -> {owned_c",
             StringComparison.Ordinal
@@ -43,9 +43,9 @@ internal static class BeamPartiallyOwnedTaggedStateChecks
         return Task.CompletedTask;
     }
 
-    private static bool HasSplit(string source, bool requireRetries = false)
+    private static bool HasSplit(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         foreach (object instruction in instructions.Where(instruction => Opcode(instruction) == SelectValue))
@@ -65,11 +65,6 @@ internal static class BeamPartiallyOwnedTaggedStateChecks
                 continue;
             }
 
-            if (!requireRetries)
-            {
-                return true;
-            }
-
             int retry = Array.FindIndex(instructions, candidate => Opcode(candidate) == Label && Value(Operands(candidate)[0]) == targets[0]);
             if (retry < 0)
             {
@@ -83,7 +78,9 @@ internal static class BeamPartiallyOwnedTaggedStateChecks
                 .Select(operand => atoms[Value(operand)])
                 .Where(atom => atom is "first_retry" or "second_retry");
 
-            return tags.SequenceEqual(["first_retry", "second_retry"]);
+            return tags.SequenceEqual(["second_retry"])
+                && instructions.Skip(retry + 1).TakeWhile(candidate => Opcode(candidate) != FunctionInfo)
+                    .Any(candidate => Opcode(candidate) == Move && Property(Operands(candidate)[0], "Kind") is "literal");
         }
 
         return false;

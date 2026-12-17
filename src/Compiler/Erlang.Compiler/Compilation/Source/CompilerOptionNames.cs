@@ -15,5 +15,9 @@ internal static class CompilerOptionNames
     internal const string DisableCoreFolding = "no_fold";
     internal const string DisableCoreAliases = "no_alias";
     internal const string ParseTransform = "parse_transform";
+    internal const string ParseTransformInfo = "parse_transform_info";
+    internal const string ErrorLocation = "error_location";
+    internal const string CoreTransform = "core_transform";
+    internal const string MaybeExpressionFeature = "maybe_expr";
     internal const string BeamDebugInfo = "beam_debug_info";
 }

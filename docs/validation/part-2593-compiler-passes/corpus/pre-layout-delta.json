@@ -1,0 +1,56 @@
+{
+  "Inputs": {
+    "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Processes.cs": {
+      "Earlier": "51781d44a83fc1f594516c13e0d7ffaef183fd8c955d8885c2f8f10bbd8b0851",
+      "Current": "83534b44f74f15df497901a191dd804afac17d9b06c5f81fed98df7c7884182e"
+    },
+    "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Sequences.cs": {
+      "Earlier": "86df9104d014bd32d29de3ef5d61f8cfa17a23f2caf31319428ba1b644d27dff",
+      "Current": "6c2e22f58b62900c237e5479514d2cc8a90236344575ef91fa2b833fd55ad816"
+    },
+    "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Session.cs": {
+      "Earlier": "977dbf45ef4b9a9515caf39223a16e1faf1b2c5d649159d38a6dc5002de3bb3b",
+      "Current": "43d6935e1fda32984a8277c1a47ae3963521f9b41546cfcf3ffc6f733b8a1d4c"
+    },
+    "src/Compiler/Erlang.Compiler/Compilation/Transforms/CodeGeneration.ParseTransform.cs": {
+      "Earlier": "752a8d291efaae72f02eb8ad4a2e7552ad91efa3d32eee19745627236757d1c4",
+      "Current": "1efee34855046b1d8352d0aea4cdc05941af8bc2504cae41500536d39e80da79"
+    },
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFrameValidation.cs": {
+      "Earlier": "bf5d0507d88849bf87abd2e272d96c59b56b40570c48c047ee9582af10513ccf",
+      "Current": "9b5b02e29fc807b65b545d4a8091bba9d51dea772f91da390c9f04959391cf40"
+    },
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLiteralCallFailureProof.cs": {
+      "Earlier": "a65f042ee5bab16d6c3cc23b00f7584472f010aec21d3575dac20fa389464272",
+      "Current": "d3ecd0ec2dabfa9dd5d8db84881741461859805f20bc429d903a0706c0bfbd77"
+    },
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs": {
+      "Earlier": "f450a927af5cb2f85b795c4e4eb2642cc892df6668fe429ada1939b972f67b99",
+      "Current": "80da3a3f7fd2e5bf08581c124a1d53638ff74ddc0e05d84833955e8ec5bb52f0"
+    },
+    "tools/Validation/Erlang.BeamCorpus/Asn1BerErlangRuntime.cs": {
+      "Earlier": "1396a76009bf7a7f0f0216f4e9e2a28df311760c755f68f20333164144e423df",
+      "Current": "1b104753db7a777469144376fdfce6f4592b47c578947480149886f5b0fc5dd4"
+    }
+  },
+  "Paths": 1366,
+  "IdenticalWholeImageManifest": "b7e2be8cae586306f0d8a71ca7bce2a10bfa48a9e51589493003c02236238958",
+  "LaterGeneratorLineEndings": [
+    {
+      "After": "a68826fe0dcc6185b5cfc4dfab519d063741abef31d81c56232baebec48c3430",
+      "Before": "3928d7c6433e4e6e4b56748221f99ba721e111493b4b270a24333a9b5e2f04d9",
+      "Change": "Remove single final CR before LF",
+      "Path": "tools/Compiler/Erlang.CompilerPasses/Erlang.CompilerPasses.csproj",
+      "SameLines": true
+    },
+    {
+      "After": "e2ecc1a1e5297f310f0fbf2476c378cfc5002151e15c76b8cdb2eec58d22b36d",
+      "Before": "f24a14ff6832299a5e0067b2785c1d47e6524659e380791d49ba428a2d802f45",
+      "Change": "Remove single final CR before LF",
+      "Path": "tools/Compiler/Erlang.CompilerPasses/bootstrap.defines",
+      "SameLines": true
+    }
+  ],
+  "OrderedScope": "c870929c95454ffeb01a87070115ac40093d372ad562ef6923b1aff5ca6dc911",
+  "Status": "Recompiled all paths from source. No previously compiled candidate was used as input."
+}

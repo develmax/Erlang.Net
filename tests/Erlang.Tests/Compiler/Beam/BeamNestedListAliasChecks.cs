@@ -23,11 +23,11 @@ internal static class BeamNestedListAliasChecks
             filtered(Rows) ->
                 [{Name, Info, Key} || {Key, Info = {_, {Name, _}}} <- Rows, Key =/= skip].
             """;
-        byte[] image = CodeGeneration.CompileBeamModule(source, "beam_nested_list_alias_probe.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(source, "beam_nested_list_alias_probe.erl");
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        if (!CallsHelper("collect") || !CallsHelper("select") || FindFunction(Helper("filtered")) >= 0)
+        if (!CallsHelper("collect") || !CallsHelper("select") || !CallsHelper("filtered"))
         {
             throw new InvalidOperationException("Expected helpers for the two unfiltered nested alias generators.");
         }

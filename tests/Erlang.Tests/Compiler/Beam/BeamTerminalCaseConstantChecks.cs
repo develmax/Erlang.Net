@@ -54,11 +54,11 @@ internal static class BeamTerminalCaseConstantChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] instructions = Items(code, "Instructions").ToArray();
         if (Operations("fold").Contains(PutTuple) || Operations("nested").Contains(PutTuple)
-            || !Operations("bound").Contains(BadMatch) || !Operations("exported").Contains(PutTuple))
+            || !Operations("bound").Contains(BadMatch) || Operations("exported").Contains(PutTuple))
         {
             throw new InvalidOperationException(WrongStructure);
         }

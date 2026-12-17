@@ -2,7 +2,7 @@ namespace Erlang.Compiler;
 
 internal static class BeamParseTransformRunner
 {
-    private const string EntryPoint = "parse_transform";
+    private const string EntryPoint = CompilerOptionNames.ParseTransform;
 
     internal static async Task<Term> InvokeAsync(
         RuntimeLibrarySelection selection,
@@ -65,12 +65,13 @@ internal static class BeamParseTransformRunner
             try
             {
                 RequireExpectedImage();
-                Term value = await runtime.Modules.Call(
+                Term value = await InvokeInContextAsync(
+                    runtime,
                     context,
                     module,
-                    EntryPoint,
                     forms,
-                    options
+                    options,
+                    RequireExpectedImage
                 );
                 RequireExpectedImage();
                 result.TrySetResult(value);
@@ -96,5 +97,33 @@ internal static class BeamParseTransformRunner
         }
 
         return await result.Task.ConfigureAwait(false);
+    }
+
+    // Run the optional callback and the transform in the same Erlang process.
+    // An explicitly selected image retains ownership across both callbacks.
+    internal static async Task<Term> InvokeInContextAsync(
+        ProcessRuntime runtime,
+        ProcessContext context,
+        string module,
+        Term forms,
+        Term options,
+        Action? verify = null
+    )
+    {
+        if (runtime.Modules.HasExport(module, CompilerOptionNames.ParseTransformInfo, 0))
+        {
+            Term info = await runtime.Modules.Call(context, module, CompilerOptionNames.ParseTransformInfo);
+            verify?.Invoke();
+            forms = await Passes.BeamPassCompiler.PrepareTransformInputAsync(forms, info);
+            verify?.Invoke();
+        }
+
+        return await runtime.Modules.Call(
+            context,
+            module,
+            EntryPoint,
+            forms,
+            options
+        );
     }
 }

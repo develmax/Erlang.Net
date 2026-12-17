@@ -1,81 +1,35 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamProjectedListAfterCallChecks
 {
     internal const string TestName = "compiler/beam/schedules-an-independent-list-projection-before-saving-a-call-result";
-    private const string WrongLayout = "Moving the projection must preserve the nil continuation and the original case error.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        if (Rewrite(Layout(scheduled: false)) is not { } result
-            || !result.SequenceEqual(Layout(scheduled: true))
-            || Rewrite(Layout(scheduled: false, readsOriginalOnNil: true)) is not null
-            || Rewrite(result) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_projected_list_after_call).
+            -export([probe/0, project/2, keep/2, changed/2]).
 
-        return Task.CompletedTask;
-    }
+            project(L,X) ->
+                V = id(X),
+                case L of [H|T] -> {H,id(T),V}; [] -> empty end.
+            keep(L,X) ->
+                V = id(X),
+                case L of [H|T] -> {H,V,T}; [] -> {X,V,L} end.
+            changed(L,X) -> V = id(L), [H|T] = V, {X,T,H,V}.
+            id(X) -> X.
 
-    private static byte[] Layout(bool scheduled, bool readsOriginalOnNil = false)
-    {
-        int list = scheduled ? 1 : 0;
-        byte[] save = [Move, X(0), Y(0)];
-        byte[] projection = [GetTupleElement, Y(1), U(0), X(list)];
-        byte[] setup = scheduled ? [.. projection, .. save] : [.. save, .. projection];
-        byte[] empty = readsOriginalOnNil ? [] : [Move, Y(0), X(0)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            Allocate, U(2), U(1), InitYRegisters, ExtendedListOperand, U(1), Y(0),
-            Move, X(0), Y(1),
-            ExternalCall, U(1), U(0), .. setup,
-            IsNonemptyList, F(3), X(list), GetList, X(list), X(0), X(1),
-            Deallocate, U(2), Return,
-            Label, U(3), IsNil, F(4), X(list), .. empty, Deallocate, U(2), Return,
-            Label, U(4), CaseEnd, X(list),
-            EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            5,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            1,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteProjectedListAfterCall",
-            image,
-            body
+            probe() ->
+                {h,t,x} = project([h|t],x), empty = project([],x),
+                {x,x,[]} = keep([],x), {h,x,t} = keep([h|t],x),
+                {x,t,h,[h|t]} = changed([h|t],x),
+                {'EXIT',{{badmatch,[]},_}} = (catch changed([],x)),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_projected_list_after_call",
+            source,
+            "3cf9f77d33e6b68a07cd0b3a44d85a3160d75423b81ca8f138095e87bf5e696d"
         );
     }
 }

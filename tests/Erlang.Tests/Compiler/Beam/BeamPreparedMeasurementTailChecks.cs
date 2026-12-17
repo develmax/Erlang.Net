@@ -39,8 +39,8 @@ internal static class BeamPreparedMeasurementTailChecks
 
     internal static async Task Run()
     {
-        byte[] known = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unknown = CodeGeneration.CompileBeamModule(
+        byte[] known = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unknown = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(Guard, string.Empty, StringComparison.Ordinal), Fixture
         );
         var knownModule = BeamModule.Prepare(known);
@@ -119,7 +119,7 @@ internal static class BeamPreparedMeasurementTailChecks
 
         var proved = MeasureLayout(known);
         var unproved = MeasureLayout(unknown);
-        if (proved != (0, MatchableType) || unproved.Frame <= 0 || unproved.OperandType is not null)
+        if (proved != (0, MatchableType) || unproved.Frame != 0 || unproved.OperandType is not null)
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

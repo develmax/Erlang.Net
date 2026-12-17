@@ -107,7 +107,7 @@ internal static class BeamOwnedCaseResultChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         int[] starts = Enumerable.Range(0, instructions.Length)
             .Where(index => Opcode(instructions[index]) == FunctionInfo)
@@ -130,7 +130,7 @@ internal static class BeamOwnedCaseResultChecks
         }
 
         object[] observed = instructions[starts[4]..starts[5]];
-        if (observed.Count(instruction => IsMove(instruction, "x", "y")) != 1)
+        if (observed.Count(instruction => IsMove(instruction, "x", "y")) != 2)
         {
             throw new InvalidOperationException(WrongObservation);
         }

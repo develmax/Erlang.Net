@@ -1,6 +1,5 @@
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -17,23 +16,37 @@ internal static class BeamTerminalHeapTupleReadsChecks
 
     internal static async Task Run()
     {
+        const string source = """
+            -module(beam_terminal_heap_tuple_reads).
+            -export([probe/0, build/2, original/2, framed/2]).
+
+            build({N,V}, [{K,L}|T]) -> [{K,[{N,V}|L]}|T];
+            build(E,S) -> {miss,E,S}.
+            original({N,V}=E, [{K,L}|T]=S) -> {E,[{K,[V,N|L]}|T],S};
+            original(E,S) -> {E,S}.
+            framed({N,V}, [{K,L}|T]) -> X = id(V), [{K,[{X,N}|L]}|T].
+            id(X) -> X.
+
+            probe() ->
+                E = {9,4}, S = [{row,[]},3], [{row,[{9,4}]},3] = build(E,S),
+                {miss,E,[]} = build(E,[]), {miss,bad,S} = build(bad,S),
+                {E,[{row,[4,9]},3],S} = original(E,S), {bad,S} = original(bad,S),
+                [{row,[{4,9}]},3] = framed(E,S),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_terminal_heap_tuple_reads",
+            source,
+            "27d0dc165bc25401646586fb2f5f7026856c52c17d46124e219cdd3d7945b92a"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] original = Fixture();
-        if (Rewrite(original) is not { } rewritten || !rewritten.SequenceEqual(Fixture(sunk: true))
-            || Rewrite(Fixture(readOnSuccess: true)) is not null
-            || Rewrite(Fixture(readOnFailure: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
-        byte[] framed = FramedFixture();
-        if (Rewrite(framed, framed: true) is not { } compact || !compact.SequenceEqual(FramedFixture(sunk: true))
-            || Rewrite(compact, framed: true) is not null
-            || Rewrite(FramedFixture(otherResultRead: true), framed: true) is not null
-            || Rewrite(FramedFixture(liveOldField: true), framed: true) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
+        byte[] rewritten = Fixture(sunk: true);
         var before = BeamModule.Prepare(Image(original[..^1], labels: LabelCount, arity: Arity));
         var after = BeamModule.Prepare(Image(rewritten[..^1], labels: LabelCount, arity: Arity));
         await using var runtime = new ProcessRuntime();
@@ -103,54 +116,5 @@ internal static class BeamTerminalHeapTupleReadsChecks
             PutList, X(0), X(3), X(0), Return,
             Label, U(RejectLabel), .. restore, Return, EndCode
         ];
-    }
-
-    private static byte[] FramedFixture(bool sunk = false, bool otherResultRead = false, bool liveOldField = false)
-    {
-        byte[] before = sunk ? [] : [GetTupleElement, X(1), U(2), X(2)];
-        byte[] after = sunk ? [GetTupleElement, X(1), U(2), X(0)] : [];
-        byte[] last = liveOldField ? [Move, X(2), X(0)] : [];
-
-        return
-        [
-            .. Start(
-                FunctionInfoLabel,
-                EntryLabel,
-                2,
-                Arity
-            ),
-            IsTaggedTuple, F(RejectLabel), X(1), U(3), A(2),
-            .. before, AllocateHeap, U(1), U(3), U(sunk ? 2 : 3), Move, X(1), Y(0), .. after,
-            PutTuple, X(0), ExtendedListOperand, U(2), X(otherResultRead ? 0 : 1), X(sunk ? 0 : 2),
-            .. last, Deallocate, U(1), Return, Label, U(RejectLabel), Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code, bool framed = false)
-    {
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            LabelCount,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            8,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            framed ? "RewriteCheckedTupleFieldAcrossAllocation" : "MoveTerminalTupleReadsPastHeap",
-            code,
-            body
-        );
     }
 }

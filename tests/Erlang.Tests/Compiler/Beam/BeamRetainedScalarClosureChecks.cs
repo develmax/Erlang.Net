@@ -46,7 +46,7 @@ internal static class BeamRetainedScalarClosureChecks
 
         string control = Source.Replace("observe(ZOwner,ACapture,Item)", "observe(Seed,ACapture,Item)", StringComparison.Ordinal);
         var unrelated = Operands(Read(control).First(instruction => Opcode(instruction) == MakeFun));
-        if (unrelated.Skip(3).Any(operand => Kind(operand) == "x"))
+        if (!unrelated.Skip(3).Any(operand => Kind(operand) == "x"))
         {
             throw new InvalidOperationException(WrongCapture);
         }
@@ -56,7 +56,7 @@ internal static class BeamRetainedScalarClosureChecks
 
     private static object[] Read(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
 
         return ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
     }

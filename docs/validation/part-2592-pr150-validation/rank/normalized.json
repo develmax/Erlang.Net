@@ -1,0 +1,541 @@
+{
+  "lib/asn1-5.5.2/ebin/asn1ct_check.beam": {
+    "candidate": 439,
+    "delta": 308,
+    "earlierEqual": 144,
+    "equal": 144,
+    "reference": 451
+  },
+  "lib/asn1-5.5.2/ebin/asn1ct_func.beam": {
+    "candidate": 21,
+    "delta": 0,
+    "earlierEqual": 21,
+    "equal": 21,
+    "reference": 21
+  },
+  "lib/asn1-5.5.2/ebin/asn1ct_name.beam": {
+    "candidate": 21,
+    "delta": 0,
+    "earlierEqual": 21,
+    "equal": 21,
+    "reference": 21
+  },
+  "lib/asn1-5.5.2/ebin/asn1ct_partial_decode.beam": {
+    "candidate": 27,
+    "delta": 14,
+    "earlierEqual": 13,
+    "equal": 13,
+    "reference": 27
+  },
+  "lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam": {
+    "candidate": 17,
+    "delta": 0,
+    "earlierEqual": 17,
+    "equal": 17,
+    "reference": 17
+  },
+  "lib/asn1-5.5.2/ebin/asn1ct_table.beam": {
+    "candidate": 12,
+    "delta": 0,
+    "earlierEqual": 12,
+    "equal": 12,
+    "reference": 12
+  },
+  "lib/common_test-1.31.2/ebin/ct_config_plain.beam": {
+    "candidate": 6,
+    "delta": 0,
+    "earlierEqual": 6,
+    "equal": 6,
+    "reference": 6
+  },
+  "lib/common_test-1.31.2/ebin/ct_conn_log_h.beam": {
+    "candidate": 36,
+    "delta": 0,
+    "earlierEqual": 36,
+    "equal": 36,
+    "reference": 36
+  },
+  "lib/common_test-1.31.2/ebin/ct_cover.beam": {
+    "candidate": 22,
+    "delta": 15,
+    "earlierEqual": 7,
+    "equal": 7,
+    "reference": 22
+  },
+  "lib/common_test-1.31.2/ebin/ct_ftp.beam": {
+    "candidate": 28,
+    "delta": 0,
+    "earlierEqual": 28,
+    "equal": 28,
+    "reference": 28
+  },
+  "lib/common_test-1.31.2/ebin/ct_repeat.beam": {
+    "candidate": 16,
+    "delta": 0,
+    "earlierEqual": 16,
+    "equal": 16,
+    "reference": 16
+  },
+  "lib/common_test-1.31.2/ebin/ct_slave.beam": {
+    "candidate": 31,
+    "delta": 0,
+    "earlierEqual": 31,
+    "equal": 31,
+    "reference": 31
+  },
+  "lib/common_test-1.31.2/ebin/ct_ssh.beam": {
+    "candidate": 95,
+    "delta": 4,
+    "earlierEqual": 91,
+    "equal": 91,
+    "reference": 95
+  },
+  "lib/common_test-1.31.2/ebin/cth_conn_log.beam": {
+    "candidate": 15,
+    "delta": 0,
+    "earlierEqual": 15,
+    "equal": 15,
+    "reference": 15
+  },
+  "lib/compiler-10.0.6/ebin/beam_a.beam": {
+    "candidate": 9,
+    "delta": 0,
+    "earlierEqual": 9,
+    "equal": 9,
+    "reference": 9
+  },
+  "lib/compiler-10.0.6/ebin/beam_core_to_ssa.beam": {
+    "candidate": 337,
+    "delta": 354,
+    "earlierEqual": 47,
+    "equal": 47,
+    "reference": 343
+  },
+  "lib/compiler-10.0.6/ebin/sys_messages.beam": {
+    "candidate": 19,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 19,
+    "reference": 19
+  },
+  "lib/debugger-7.0/ebin/dbg_iserver.beam": {
+    "candidate": 37,
+    "delta": 15,
+    "earlierEqual": 24,
+    "equal": 24,
+    "reference": 39
+  },
+  "lib/debugger-7.0/ebin/dbg_wx_win.beam": {
+    "candidate": 22,
+    "delta": 10,
+    "earlierEqual": 12,
+    "equal": 12,
+    "reference": 22
+  },
+  "lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam": {
+    "candidate": 12,
+    "delta": 0,
+    "earlierEqual": 12,
+    "equal": 12,
+    "reference": 12
+  },
+  "lib/dialyzer-6.0.3/ebin/erl_types.beam": {
+    "candidate": 462,
+    "delta": 339,
+    "earlierEqual": 205,
+    "equal": 205,
+    "reference": 540
+  },
+  "lib/diameter-2.7.2/ebin/diameter.beam": {
+    "candidate": 28,
+    "delta": 0,
+    "earlierEqual": 28,
+    "equal": 28,
+    "reference": 28
+  },
+  "lib/diameter-2.7.2/ebin/diameter_dict_scanner.beam": {
+    "candidate": 22,
+    "delta": 0,
+    "earlierEqual": 22,
+    "equal": 22,
+    "reference": 22
+  },
+  "lib/diameter-2.7.2/ebin/diameter_etcp.beam": {
+    "candidate": 32,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 32,
+    "reference": 32
+  },
+  "lib/diameter-2.7.2/ebin/diameter_lib.beam": {
+    "candidate": 36,
+    "delta": 0,
+    "earlierEqual": 36,
+    "equal": 36,
+    "reference": 36
+  },
+  "lib/diameter-2.7.2/ebin/diameter_session.beam": {
+    "candidate": 8,
+    "delta": 0,
+    "earlierEqual": 8,
+    "equal": 8,
+    "reference": 8
+  },
+  "lib/diameter-2.7.2/ebin/diameter_sync.beam": {
+    "candidate": 61,
+    "delta": 0,
+    "earlierEqual": 61,
+    "equal": 61,
+    "reference": 61
+  },
+  "lib/eldap-1.3.1/ebin/ELDAPv3.beam": {
+    "candidate": 274,
+    "delta": 0,
+    "earlierEqual": 274,
+    "equal": 274,
+    "reference": 274
+  },
+  "lib/eunit-2.11/ebin/eunit.beam": {
+    "candidate": 35,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 35,
+    "reference": 35
+  },
+  "lib/inets-9.8/ebin/http_chunk.beam": {
+    "candidate": 19,
+    "delta": 0,
+    "earlierEqual": 19,
+    "equal": 19,
+    "reference": 19
+  },
+  "lib/inets-9.8/ebin/httpd.beam": {
+    "candidate": 33,
+    "delta": 0,
+    "earlierEqual": 33,
+    "equal": 33,
+    "reference": 33
+  },
+  "lib/inets-9.8/ebin/httpd_esi.beam": {
+    "candidate": 6,
+    "delta": 0,
+    "earlierEqual": 6,
+    "equal": 6,
+    "reference": 6
+  },
+  "lib/inets-9.8/ebin/httpd_response.beam": {
+    "candidate": 28,
+    "delta": 11,
+    "earlierEqual": 17,
+    "equal": 17,
+    "reference": 28
+  },
+  "lib/inets-9.8/ebin/httpd_script_env.beam": {
+    "candidate": 22,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 22,
+    "reference": 22
+  },
+  "lib/inets-9.8/ebin/inets.beam": {
+    "candidate": 36,
+    "delta": 0,
+    "earlierEqual": 36,
+    "equal": 36,
+    "reference": 36
+  },
+  "lib/inets-9.8/ebin/mod_dir.beam": {
+    "candidate": 19,
+    "delta": 7,
+    "earlierEqual": 12,
+    "equal": 12,
+    "reference": 19
+  },
+  "lib/kernel-11.0.4/ebin/erl_compile_server.beam": {
+    "candidate": 33,
+    "delta": 0,
+    "earlierEqual": 33,
+    "equal": 33,
+    "reference": 33
+  },
+  "lib/kernel-11.0.4/ebin/inet_dns_tsig.beam": {
+    "candidate": 16,
+    "delta": 0,
+    "earlierEqual": 16,
+    "equal": 16,
+    "reference": 16
+  },
+  "lib/kernel-11.0.4/ebin/net_adm.beam": {
+    "candidate": 23,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 23,
+    "reference": 23
+  },
+  "lib/kernel-11.0.4/ebin/ram_file.beam": {
+    "candidate": 33,
+    "delta": 0,
+    "earlierEqual": 33,
+    "equal": 33,
+    "reference": 33
+  },
+  "lib/megaco-4.9.2/ebin/megaco_erl_dist_encoder_mc.beam": {
+    "candidate": 16,
+    "delta": 2,
+    "earlierEqual": 14,
+    "equal": 14,
+    "reference": 16
+  },
+  "lib/megaco-4.9.2/ebin/megaco_filter.beam": {
+    "candidate": 21,
+    "delta": 10,
+    "earlierEqual": 11,
+    "equal": 11,
+    "reference": 21
+  },
+  "lib/observer-2.19/ebin/cdv_wx.beam": {
+    "candidate": 29,
+    "delta": 12,
+    "earlierEqual": 17,
+    "equal": 17,
+    "reference": 29
+  },
+  "lib/os_mon-2.12/ebin/os_mon.beam": {
+    "candidate": 14,
+    "delta": 0,
+    "earlierEqual": 14,
+    "equal": 14,
+    "reference": 14
+  },
+  "lib/runtime_tools-2.5/ebin/scheduler.beam": {
+    "candidate": 20,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 20,
+    "reference": 20
+  },
+  "lib/runtime_tools-2.5/ebin/versions.beam": {
+    "candidate": 25,
+    "delta": 0,
+    "earlierEqual": 25,
+    "equal": 25,
+    "reference": 25
+  },
+  "lib/snmp-5.20.5/ebin/snmp_app.beam": {
+    "candidate": 17,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 17,
+    "reference": 17
+  },
+  "lib/snmp-5.20.5/ebin/snmpa_acm.beam": {
+    "candidate": 18,
+    "delta": 0,
+    "earlierEqual": 18,
+    "equal": 18,
+    "reference": 18
+  },
+  "lib/snmp-5.20.5/ebin/snmpa_conf.beam": {
+    "candidate": 117,
+    "delta": 0,
+    "earlierEqual": 117,
+    "equal": 117,
+    "reference": 117
+  },
+  "lib/snmp-5.20.5/ebin/snmpa_mib_storage_dets.beam": {
+    "candidate": 21,
+    "delta": 0,
+    "earlierEqual": 21,
+    "equal": 21,
+    "reference": 21
+  },
+  "lib/snmp-5.20.5/ebin/snmpc_mib_to_hrl.beam": {
+    "candidate": 26,
+    "delta": 12,
+    "earlierEqual": 14,
+    "equal": 14,
+    "reference": 26
+  },
+  "lib/snmp-5.20.5/ebin/snmpm_usm.beam": {
+    "candidate": 41,
+    "delta": 6,
+    "earlierEqual": 35,
+    "equal": 35,
+    "reference": 41
+  },
+  "lib/ssh-6.0.6/ebin/ssh_fsm_kexinit.beam": {
+    "candidate": 16,
+    "delta": 4,
+    "earlierEqual": 12,
+    "equal": 12,
+    "reference": 16
+  },
+  "lib/ssl-11.7.7/ebin/dtls_packet_demux.beam": {
+    "candidate": 45,
+    "delta": 11,
+    "earlierEqual": 34,
+    "equal": 34,
+    "reference": 45
+  },
+  "lib/ssl-11.7.7/ebin/ssl_pem_cache.beam": {
+    "candidate": 24,
+    "delta": 0,
+    "earlierEqual": 24,
+    "equal": 24,
+    "reference": 24
+  },
+  "lib/ssl-11.7.7/ebin/tls_handshake.beam": {
+    "candidate": 16,
+    "delta": 13,
+    "earlierEqual": 3,
+    "equal": 3,
+    "reference": 16
+  },
+  "lib/ssl-11.7.7/ebin/tls_handshake_1_3.beam": {
+    "candidate": 140,
+    "delta": 106,
+    "earlierEqual": null,
+    "equal": 34,
+    "reference": 140
+  },
+  "lib/ssl-11.7.7/ebin/tls_server_connection.beam": {
+    "candidate": 22,
+    "delta": 0,
+    "earlierEqual": 22,
+    "equal": 22,
+    "reference": 22
+  },
+  "lib/ssl-11.7.7/ebin/tls_server_session_ticket.beam": {
+    "candidate": 37,
+    "delta": 23,
+    "earlierEqual": null,
+    "equal": 14,
+    "reference": 37
+  },
+  "lib/stdlib-8.1/ebin/dets_server.beam": {
+    "candidate": 36,
+    "delta": 12,
+    "earlierEqual": 24,
+    "equal": 24,
+    "reference": 36
+  },
+  "lib/stdlib-8.1/ebin/erl_lint.beam": {
+    "candidate": 534,
+    "delta": 474,
+    "earlierEqual": 146,
+    "equal": 146,
+    "reference": 612
+  },
+  "lib/stdlib-8.1/ebin/log_mf_h.beam": {
+    "candidate": 17,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 17,
+    "reference": 17
+  },
+  "lib/stdlib-8.1/ebin/orddict.beam": {
+    "candidate": 25,
+    "delta": 0,
+    "earlierEqual": 25,
+    "equal": 25,
+    "reference": 25
+  },
+  "lib/stdlib-8.1/ebin/ordsets.beam": {
+    "candidate": 25,
+    "delta": 0,
+    "earlierEqual": 25,
+    "equal": 25,
+    "reference": 25
+  },
+  "lib/stdlib-8.1/ebin/proplists.beam": {
+    "candidate": 44,
+    "delta": 0,
+    "earlierEqual": 44,
+    "equal": 44,
+    "reference": 44
+  },
+  "lib/stdlib-8.1/ebin/rand.beam": {
+    "candidate": 113,
+    "delta": 87,
+    "earlierEqual": null,
+    "equal": 27,
+    "reference": 114
+  },
+  "lib/stdlib-8.1/ebin/random.beam": {
+    "candidate": 11,
+    "delta": 0,
+    "earlierEqual": 11,
+    "equal": 11,
+    "reference": 11
+  },
+  "lib/tools-4.2.3/ebin/cprof.beam": {
+    "candidate": 34,
+    "delta": 0,
+    "earlierEqual": 34,
+    "equal": 34,
+    "reference": 34
+  },
+  "lib/tools-4.2.3/ebin/xref_reader.beam": {
+    "candidate": 22,
+    "delta": 14,
+    "earlierEqual": 8,
+    "equal": 8,
+    "reference": 22
+  },
+  "lib/wx-2.7/doc/examples/demo/demo.beam": {
+    "candidate": 32,
+    "delta": 2,
+    "earlierEqual": 30,
+    "equal": 30,
+    "reference": 32
+  },
+  "lib/wx-2.7/doc/examples/demo/ex_frame_utils.beam": {
+    "candidate": 16,
+    "delta": 0,
+    "earlierEqual": 16,
+    "equal": 16,
+    "reference": 16
+  },
+  "lib/wx-2.7/doc/examples/demo/ex_sashWindow.beam": {
+    "candidate": 12,
+    "delta": 0,
+    "earlierEqual": 12,
+    "equal": 12,
+    "reference": 12
+  },
+  "lib/wx-2.7/doc/examples/demo/ex_webview.beam": {
+    "candidate": 29,
+    "delta": 6,
+    "earlierEqual": 23,
+    "equal": 23,
+    "reference": 29
+  },
+  "lib/wx-2.7/doc/examples/sudoku/sudoku_gui.beam": {
+    "candidate": 22,
+    "delta": 7,
+    "earlierEqual": 15,
+    "equal": 15,
+    "reference": 22
+  },
+  "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam": {
+    "candidate": 12,
+    "delta": 0,
+    "earlierEqual": null,
+    "equal": 12,
+    "reference": 12
+  },
+  "lib/xmerl-2.2/ebin/xmerl_uri.beam": {
+    "candidate": 31,
+    "delta": 0,
+    "earlierEqual": 31,
+    "equal": 31,
+    "reference": 31
+  },
+  "lib/xmerl-2.2/ebin/xmerl_xsd_re_parse.beam": {
+    "candidate": 145,
+    "delta": 0,
+    "earlierEqual": 145,
+    "equal": 145,
+    "reference": 145
+  }
+}

@@ -59,7 +59,7 @@ internal static class BeamClosedCompoundPatternChecks
         select(Value) -> Value.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static void Run()
     {
@@ -73,7 +73,7 @@ internal static class BeamClosedCompoundPatternChecks
         object[] disjointHeads = Body("disjoint_heads");
         object[] overlappingHeads = Body("overlapping_heads");
         var literals = Items(Property(code, "Structure"), "Literals").Cast<Term>().ToArray();
-        if (!nested.Zip(nested.Skip(1)).Any(pair => IsNestedExactTest(pair.First, pair.Second))
+        if (nested.Zip(nested.Skip(1)).Any(pair => IsNestedExactTest(pair.First, pair.Second))
             || !nested.Any(instruction => Opcode(instruction) == IsNonemptyList)
             || !list.Any(instruction => Opcode(instruction) == ExactEqualTest)
             || list.Any(instruction => Opcode(instruction) == IsNonemptyList)

@@ -44,28 +44,51 @@ internal static class BeamReleaseLibraryIncludeChecks
             {
                 RecordedIncludeLibraryRoots = new Dictionary<string, string> { ["beam_library"] = LibraryRoot }
             };
-            byte[] image = CodeGeneration.CompileBeamFile(source, directory, buildProfile: profile);
-            byte[] debug = Chunks(image).Single(chunk => chunk.Id == "Dbgi").Data;
-            Term decoded = ExternalTermFormat.Decode(RawEtf(debug));
-            Term[] expected =
-            [
-                Term.String(FileName),
-                Term.String("local.hrl"),
-                Term.String(FileName),
-                Term.String(LibraryRoot + "/include/remote.hrl"),
-                Term.String(FileName),
-                Term.String(OverridePath),
-                Term.String(FileName),
-                Term.String("other.hrl"),
-                Term.String(FileName)
-            ];
-            if (decoded is not TupleTerm { Items: [_, _, TupleTerm { Items: [var forms, _] }] }
-                || !Cons.Items(forms).OfType<TupleTerm>()
-                    .Select(form => form.Items is [Atom { Name: "attribute" }, _, Atom { Name: "file" },
-                        TupleTerm { Items: [var path, _] }] ? path : null)
-                    .OfType<Term>().SequenceEqual(expected))
+            // EPP keeps the successful path_open name unless the build
+            // requested deterministic file attributes.
+            Check(
+                profile,
+                LibraryRoot + "/include/remote.hrl",
+                OverridePath,
+                "other_library/include/other.hrl"
+            );
+            Check(
+                profile with { RecordedCompileOptions = [Term.A("debug_info"), Term.A("deterministic")] },
+                "remote.hrl",
+                "special.hrl",
+                "other.hrl"
+            );
+
+            void Check(
+                BeamReleaseBuildProfile options,
+                string remote,
+                string special,
+                string other
+            )
             {
-                throw new InvalidOperationException(Failure);
+                byte[] image = CodeGeneration.CompileBeamFile(source, directory, buildProfile: options);
+                byte[] debug = Chunks(image).Single(chunk => chunk.Id == "Dbgi").Data;
+                Term decoded = ExternalTermFormat.Decode(RawEtf(debug));
+                Term[] expected =
+                [
+                    Term.String(FileName),
+                    Term.String("local.hrl"),
+                    Term.String(FileName),
+                    Term.String(remote),
+                    Term.String(FileName),
+                    Term.String(special),
+                    Term.String(FileName),
+                    Term.String(other),
+                    Term.String(FileName)
+                ];
+                if (decoded is not TupleTerm { Items: [_, _, TupleTerm { Items: [var forms, _] }] }
+                    || !Cons.Items(forms).OfType<TupleTerm>()
+                        .Select(form => form.Items is [Atom { Name: "attribute" }, _, Atom { Name: "file" },
+                            TupleTerm { Items: [var path, _] }] ? path : null)
+                        .OfType<Term>().SequenceEqual(expected))
+                {
+                    throw new InvalidOperationException(Failure);
+                }
             }
 
             void WriteHeader(string application, string header)

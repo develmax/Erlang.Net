@@ -11,11 +11,8 @@ internal static class BeamSingleReturningCallFrameChecks
 {
     internal const string TestName = "compiler/beam/uses-zero-slot-frame-for-single-returning-call";
     private const string Fixture = "single_returning_call_frame_probe.erl";
-    private const string WrongSharedReturn = "A grouped leaf rewrite must keep the original shared return value.";
-    private const string WrongOwnedLeaf = "An isolated constructing branch must preserve its guard choices and initialize its heap roots.";
     private const string WrongCallFrame = "Pre-call closure preparation must keep its heap roots and only the return frame.";
     private const string LostSavedValue = "The value read after the call must retain a stack slot.";
-    private const string WrongConstructedResult = "The call continuation must keep only its initialized result roots and frame.";
 
     internal const string Source = """
         -module(single_returning_call_frame_probe).
@@ -57,7 +54,45 @@ internal static class BeamSingleReturningCallFrameChecks
         map_local(Fun, Bytes) -> lists:map(Fun, Bytes).
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_single_returning_call_frame).
+            -export([probe/0, leaf/1, called/1, capture/2, guarded/2, effect/1]).
+
+            leaf({ok,X}) -> {ok,[X]};
+            leaf(X) -> X.
+            called({ok,X}) -> {ok,atom_to_list(X)};
+            called({use,X}) -> {used,local(X)};
+            called(X) -> X.
+            capture(X,T) -> F = fun(Y) -> {X,Y} end, {local(F),T}.
+            guarded(X,Y) when is_atom(X) -> {atom_to_list(X),Y};
+            guarded(_,Y) -> {other,Y}.
+            effect(X) -> put(value,X), ok.
+            local(X) -> X.
+
+            probe() ->
+                {ok,[x]} = leaf({ok,x}), absent = leaf(absent),
+                {ok,"a"} = called({ok,a}), {used,y} = called({use,y}),
+                42 = called(42), {F,y} = capture(x,y), {x,z} = F(z),
+                {"ok",saved} = guarded(ok,saved), {other,saved} = guarded(1,saved),
+                ok = effect(v), v = erase(value),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_single_returning_call_frame",
+            source,
+            "ebce28fc27c29e332c44ce0691892367515e242265a2a753aed24abf26947fc8"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
@@ -94,321 +129,8 @@ internal static class BeamSingleReturningCallFrameChecks
             throw new InvalidOperationException(LostSavedValue);
         }
 
-        CheckConstructedReturnFrames();
-        CheckReturnedBranchFrames();
-        CheckOwnedConstructingBranches();
-        CheckOwnedProjectionReturn();
-        CheckSharedLeafReturn();
 
         return Task.CompletedTask;
-    }
-
-    private static void CheckReturnedBranchFrames()
-    {
-        if (RewriteConstructorFrame(BranchResultFrame(readsSavedOnFailure: false)) is not { } reduced
-            || RewriteConstructorFrame(BranchResultFrame(readsSavedOnFailure: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongCallFrame);
-        }
-
-        var image = new ReadOnlyMemory<byte>(reduced);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            6,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            2,
-            0,
-            null,
-            null
-        );
-        object[] instructions = ((IEnumerable)body).Cast<object>().ToArray();
-        if (Value(Operands(instructions.Single(instruction => Opcode(instruction) == Allocate))[0]) != 0
-            || instructions.Count(instruction => Opcode(instruction) == ExternalCall) != 1
-            || instructions.Count(instruction => Opcode(instruction) == Return) != 2
-            || instructions.Any(instruction => Opcode(instruction) == Deallocate && Value(Operands(instruction)[0]) != 0))
-        {
-            throw new InvalidOperationException(WrongCallFrame);
-        }
-    }
-
-    private static byte[] BranchResultFrame(bool readsSavedOnFailure)
-    {
-        byte[] failure = readsSavedOnFailure ? [Move, Y(0), X(0)] : [Move, A(1), X(0)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(1), U(1), Move, X(0), Y(0), Move, Y(0), X(0), ExternalCall, U(1), U(0),
-            IsAtom, F(3), X(0), Deallocate, U(1), Return,
-            Label, U(3), .. failure, Deallocate, U(1), Return,
-            EndCode
-        ];
-    }
-
-    private static void CheckConstructedReturnFrames()
-    {
-        byte[] tuple = [TestHeap, U(3), U(1), PutTuple, X(0), ExtendedListOperand, U(2), A(1), X(0)];
-        byte[] tupleAndList =
-        [
-            TestHeap, U(5), U(1), PutTuple, X(0), ExtendedListOperand, U(2), A(1), X(0),
-            PutList, X(0), A(0), X(0)
-        ];
-        byte[] returned = ConstructorFrame(tuple);
-        byte[] passed = ConstructorFrame(tupleAndList, tail: true);
-        if (RewriteConstructorFrame(returned) is not { } tupleResult
-            || !tupleResult.SequenceEqual(ConstructorFrame(tuple, compact: true))
-            || RewriteConstructorFrame(passed) is not { } listResult
-            || !listResult.SequenceEqual(ConstructorFrame(tupleAndList, compact: true, tail: true)))
-        {
-            throw new InvalidOperationException(WrongConstructedResult);
-        }
-
-        byte[] withSavedValue =
-            [TestHeap, U(3), U(1), PutTuple, X(0), ExtendedListOperand, U(2), Y(0), X(0)];
-        if (RewriteConstructorFrame(ConstructorFrame(withSavedValue)) is not null)
-        {
-            throw new InvalidOperationException(LostSavedValue);
-        }
-
-        byte[] withColdEdge =
-        [
-            .. ConstructorFrame([IsAtom, F(3), X(0), .. tuple]).SkipLast(1),
-            Label, U(3), Move, Y(0), X(0), Deallocate, U(1), Return, EndCode
-        ];
-        if (RewriteConstructorFrame(withColdEdge) is not null)
-        {
-            throw new InvalidOperationException(WrongConstructedResult);
-        }
-    }
-
-    private static void CheckOwnedConstructingBranches()
-    {
-        byte[] entry = [.. Start(
-            1,
-            2,
-            1,
-            1
-        ), IsNil, F(3), X(0)];
-        byte[] bypass = [Move, A(1), X(0), Return];
-        byte[] arm = [Label, U(3)];
-        byte[] frame = [Allocate, U(1), U(1), Move, X(0), Y(0)];
-        byte[] guard = [IsAtom, F(4), Y(0)];
-        byte[] tuple = [TestHeap, U(3), U(0), PutTuple, X(0), ExtendedListOperand, U(2), A(1), Y(0)];
-        byte[] list = [TestHeap, U(2), U(0), PutList, Y(0), A(0), X(0)];
-        byte[] release = [Deallocate, U(1), Return];
-        byte[] alternate = [Label, U(4)];
-        byte[] original =
-        [
-            .. entry, .. bypass, .. arm, .. frame, .. guard, .. tuple, .. release,
-            .. alternate, .. list, .. release, EndCode
-        ];
-        byte[] expected =
-        [
-            .. entry, .. bypass, .. arm, Move, X(0), X(0),
-            IsAtom, F(4), X(0),
-            TestHeap, U(3), U(1), PutTuple, X(0), ExtendedListOperand, U(2), A(1), X(0), Return,
-            .. alternate, TestHeap, U(2), U(1), PutList, X(0), A(0), X(0), Return,
-            EndCode
-        ];
-        if (RewriteConstructorFrame(original, ownedBranches: true) is not { } actual
-            || !actual.SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(WrongOwnedLeaf);
-        }
-
-        byte[] shared =
-        [
-            .. entry, .. frame, Jump, F(4), .. arm, .. frame, .. guard, .. tuple, .. release,
-            .. alternate, .. list, .. release, EndCode
-        ];
-        byte[] withCall =
-        [
-            .. entry, .. bypass, .. arm, .. frame, .. guard,
-            ExternalCall, U(0), U(0), .. tuple, .. release, .. alternate, .. list, .. release, EndCode
-        ];
-        if (RewriteConstructorFrame(shared, ownedBranches: true) is not null
-            || RewriteConstructorFrame(withCall, ownedBranches: true) is not null)
-        {
-            throw new InvalidOperationException(WrongOwnedLeaf);
-        }
-    }
-
-    private static void CheckOwnedProjectionReturn()
-    {
-        byte[] entry =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            IsTaggedTuple, F(3), X(0), U(2), A(1)
-        ];
-        byte[] frame = [Allocate, U(0), U(1)];
-        byte[] projection = [GetTupleElement, X(0), U(1), X(0)];
-        byte[] release = [Deallocate, U(0)];
-        byte[] fallback = [Label, U(3), TailExternalCall, U(1), U(0), EndCode];
-        byte[] original = [.. entry, .. frame, .. projection, .. release, Return, .. fallback];
-        byte[] expected = [.. entry, .. projection, Return, .. fallback];
-        if (RewriteConstructorFrame(original, ownedBranches: true) is not { } actual
-            || !actual.SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(WrongOwnedLeaf);
-        }
-
-        byte[] ordinaryCall =
-        [
-            .. entry, .. frame, .. projection, ExternalCall, U(1), U(0), .. release, Return, .. fallback
-        ];
-        byte[] sharedExit =
-        [
-            .. entry, .. frame, .. projection, .. release, Jump, F(4),
-            Label, U(3), Move, A(1), X(0), Label, U(4), Return, EndCode
-        ];
-        if (RewriteConstructorFrame(ordinaryCall, ownedBranches: true) is not null
-            || RewriteConstructorFrame(sharedExit, ownedBranches: true) is not null)
-        {
-            throw new InvalidOperationException(WrongOwnedLeaf);
-        }
-    }
-
-    private static void CheckSharedLeafReturn()
-    {
-        byte[] entry =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            IsTuple, F(5), X(0), TestArity, F(3), X(0), U(2)
-        ];
-        byte[] frame = [Allocate, U(1), U(2), Move, X(1), Y(0)];
-        byte[] branch =
-        [
-            TestHeap, U(3), U(1), IsNil, F(4), Y(0),
-            PutTuple, X(0), ExtendedListOperand, U(2), X(0), Y(0),
-            Deallocate, U(1), Return
-        ];
-        byte[] lowered =
-        [
-            Move, X(1), X(1),
-            TestHeap, U(3), U(2), IsNil, F(4), X(1),
-            PutTuple, X(0), ExtendedListOperand, U(2), X(0), X(1), Return
-        ];
-        byte[] other = [Label, U(3)];
-        byte[] relay = [Label, U(4), Move, Y(0), X(1), Deallocate, U(1), Jump, F(5)];
-        byte[] exit = [Label, U(5), Move, X(1), X(0), Return, EndCode];
-        byte[] original = [.. entry, .. frame, .. branch, .. other, .. frame, .. branch, .. relay, .. exit];
-        byte[] expected = [.. entry, .. lowered, .. other, .. lowered, Label, U(4), Jump, F(5), .. exit];
-        if (RewriteConstructorFrame(original, ownedBranches: true) is not { } actual
-            || !actual.SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(WrongSharedReturn);
-        }
-
-        byte[] overwrittenInput =
-        [
-            .. entry, .. frame, .. branch, .. other, .. frame, Move, A(1), X(1),
-            .. branch, .. relay, .. exit
-        ];
-        byte[] overwrittenSlot =
-        [
-            .. entry, .. frame, .. branch, .. other, .. frame, Move, A(1), Y(0),
-            .. branch, .. relay, .. exit
-        ];
-        byte[] otherReturn =
-        [
-            .. entry, .. frame, .. branch, .. other, .. frame, .. branch,
-            .. relay, Label, U(5), Return, EndCode
-        ];
-        if (RewriteConstructorFrame(overwrittenInput, ownedBranches: true) is not null
-            || RewriteConstructorFrame(overwrittenSlot, ownedBranches: true) is not null
-            || RewriteConstructorFrame(otherReturn, ownedBranches: true) is not null)
-        {
-            throw new InvalidOperationException(WrongSharedReturn);
-        }
-    }
-
-    private static byte[] ConstructorFrame(byte[] result, bool compact = false, bool tail = false)
-    {
-        int width = compact ? 0 : 1;
-        byte temporary = compact ? X(0) : Y(0);
-        byte[] exit = tail
-            ? [TailExternalCallWithFrame, U(1), U(1), U(width)]
-            : [Deallocate, U(width), Return];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            IsList, F(1), X(0),
-            Allocate, U(width), U(1),
-            Move, X(0), temporary,
-            Move, temporary, X(0),
-            Line, U(1),
-            ExternalCall, U(1), U(0),
-            .. result,
-            .. exit,
-            EndCode
-        ];
-    }
-
-    private static byte[]? RewriteConstructorFrame(ReadOnlyMemory<byte> code, bool ownedBranches = false)
-    {
-        var stackOperands = new List<(int Start, int End, int Slot)>();
-        Action<int, int, int> recordStack = (start, end, slot) => stackOperands.Add((start, end, slot));
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            6,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            2,
-            0,
-            null,
-            recordStack
-        );
-
-        return (byte[]?)Call(
-            new BeamModuleCompiler(Fixture),
-            "ReallocateLeafFrameRegisters",
-            code,
-            body,
-            stackOperands,
-            true,
-            null,
-            null,
-            ownedBranches,
-            null,
-            null,
-            false
-        );
     }
 
     private static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");

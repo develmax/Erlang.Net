@@ -1,0 +1,22 @@
+{
+  "ComparisonTestReport": "validation/part-2592-pr150-validation/regression/full-managed.json",
+  "ConfirmedBy": [
+    "Validation CLI",
+    "Packaged CLI",
+    "Fresh readiness regeneration"
+  ],
+  "Files": {
+    "MODULE_READINESS.md": "dc1dbedce091e72b86be593a97c4a370a5f4a0d7cbf639bde1e9519f2fac8190",
+    "module-readiness.json": "18bc041e3fa6a7dd8a2ad88476bbcb4c366e5bc5745d03c0c59edf57f427c36a"
+  },
+  "KnownDifferenceMfas": 39,
+  "LocalPassedTests": 10734,
+  "NeedsVerificationMfas": 514,
+  "RegisteredMfaDelta": 0,
+  "RegisteredMfas": 733,
+  "RepositoryFilesLF": {
+    "MODULE_READINESS.md": "dc1dbedce091e72b86be593a97c4a370a5f4a0d7cbf639bde1e9519f2fac8190",
+    "module-readiness.json": "449576e5b054a5ca5a3f59996de286e1a5a77134f4e0ecfd1900528633111218"
+  },
+  "VerifiedCompatibleMfas": 180
+}
