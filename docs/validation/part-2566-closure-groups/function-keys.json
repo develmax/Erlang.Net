@@ -1,0 +1,182 @@
+{
+  "asn1ct_parser2": {
+    "parent": {
+      "missing": [
+        "'-resolve_module/3-lc$^0/1-0-'/2",
+        "'-resolve_module/3-lc$^1/1-1-'/4"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-resolve_module/3-lc$^0/1-0-'/2",
+        "'-resolve_module/3-lc$^1/1-1-'/4"
+      ],
+      "extra": []
+    }
+  },
+  "ct_property_test": {
+    "parent": {
+      "missing": [
+        "'-do_present_result/7-inlined-1-'/2",
+        "'-do_present_result/7-lc$^0/1-0-'/2",
+        "'-do_print_frequency_ranges/2-lc$^0/1-0-'/2",
+        "'-do_print_frequency_ranges/2-lc$^1/1-1-'/2",
+        "'-do_print_frequency_ranges/2-lc$^2/1-2-'/1",
+        "'-do_print_frequency_ranges/2-lc$^3/1-3-'/1",
+        "'-do_print_frequency_ranges/2-lc$^4/1-4-'/4",
+        "'-print_frequency/0-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-do_present_result/7-inlined-0-'/2"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-do_present_result/7-inlined-1-'/2",
+        "'-do_present_result/7-lc$^0/1-0-'/2",
+        "'-do_print_frequency_ranges/2-lc$^0/1-0-'/2",
+        "'-do_print_frequency_ranges/2-lc$^1/1-1-'/2",
+        "'-do_print_frequency_ranges/2-lc$^2/1-2-'/1",
+        "'-do_print_frequency_ranges/2-lc$^3/1-3-'/1",
+        "'-do_print_frequency_ranges/2-lc$^4/1-4-'/4",
+        "'-print_frequency/0-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-do_present_result/7-inlined-0-'/2"
+      ]
+    }
+  },
+  "dialyzer_callgraph": {
+    "parent": {
+      "missing": [
+        "'-condensation/1-lc$^0/1-0-'/1",
+        "'-condensation/1-lc$^1/1-1-'/3",
+        "'-condensation/1-lc$^3/1-2-'/2",
+        "'-get_edges_from_deps/1-lc$^0/1-0-'/2",
+        "'-mod_deps_to_dot/2-lc$^0/1-0-'/1",
+        "'-mod_deps_to_dot/2-lc$^1/1-1-'/2",
+        "'-scan_core_tree/2-lc$^0/1-0-'/1",
+        "'-scan_core_tree/2-lc$^2/1-1-'/1",
+        "'-scan_core_tree/2-lc$^3/1-2-'/1",
+        "'-scan_core_tree/2-lc$^4/1-3-'/1",
+        "'-scan_core_tree/2-lc$^5/1-4-'/1",
+        "'-to_dot/2-lc$^1/1-1-'/1",
+        "'-to_dot/2-lc$^2/1-0-'/2"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-condensation/1-lc$^0/1-0-'/1",
+        "'-condensation/1-lc$^1/1-1-'/3",
+        "'-condensation/1-lc$^3/1-2-'/2",
+        "'-get_edges_from_deps/1-lc$^0/1-0-'/2",
+        "'-mod_deps_to_dot/2-lc$^0/1-0-'/1",
+        "'-mod_deps_to_dot/2-lc$^1/1-1-'/2",
+        "'-scan_core_tree/2-lc$^0/1-0-'/1",
+        "'-scan_core_tree/2-lc$^2/1-1-'/1",
+        "'-scan_core_tree/2-lc$^3/1-2-'/1",
+        "'-scan_core_tree/2-lc$^4/1-3-'/1",
+        "'-scan_core_tree/2-lc$^5/1-4-'/1",
+        "'-to_dot/2-lc$^1/1-1-'/1",
+        "'-to_dot/2-lc$^2/1-0-'/2"
+      ],
+      "extra": []
+    }
+  },
+  "inet": {
+    "parent": {
+      "missing": [
+        "'-net_getiflist/1-lc$^0/1-0-'/1"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-net_getiflist/1-lc$^0/1-0-'/1"
+      ],
+      "extra": []
+    }
+  },
+  "snmp_conf": {
+    "parent": {
+      "missing": [],
+      "extra": []
+    },
+    "package": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "snmpm_config": {
+    "parent": {
+      "missing": [],
+      "extra": []
+    },
+    "package": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "snmpm_net_if_mt": {
+    "parent": {
+      "missing": [
+        "'-get_info/1-lc$^0/1-0-'/1"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-get_info/1-lc$^0/1-0-'/1"
+      ],
+      "extra": []
+    }
+  },
+  "ssh": {
+    "parent": {
+      "missing": [
+        "'-bad_args/1-inlined-1-'/1",
+        "'-fp_fmt/2-lc$^0/1-0-'/1",
+        "'-fp_fmt/2-lc$^1/1-1-'/1"
+      ],
+      "extra": [
+        "'-bad_args/1-inlined-0-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-bad_args/1-inlined-1-'/1",
+        "'-fp_fmt/2-lc$^0/1-0-'/1",
+        "'-fp_fmt/2-lc$^1/1-1-'/1"
+      ],
+      "extra": [
+        "'-bad_args/1-inlined-0-'/1"
+      ]
+    }
+  },
+  "sudoku_game": {
+    "parent": {
+      "missing": [
+        "'-loop/1-lc$^2/1-2-'/2"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-loop/1-lc$^2/1-2-'/2"
+      ],
+      "extra": []
+    }
+  },
+  "zip": {
+    "parent": {
+      "missing": [],
+      "extra": []
+    },
+    "package": {
+      "missing": [],
+      "extra": []
+    }
+  }
+}

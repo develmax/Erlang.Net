@@ -34,6 +34,21 @@ internal sealed partial class BeamModuleCompiler
         for (int index = 2; index + 3 < body.Count; index++)
         {
             BeamInstruction allocate = body[index];
+            if (!retiredCaptureOnly && allocate.Definition.Opcode == AllocateHeap
+                && PlanTerminalClosureGroup(
+                    code,
+                    body,
+                    index,
+                    out int end
+                ) is { } group)
+            {
+                output.Write(code.Span[copied..allocate.Offset]);
+                output.Write(group);
+                copied = body[end + 1].Offset;
+                index = end;
+                continue;
+            }
+
             if (allocate is not { Definition.Opcode: AllocateHeap, Operands: [var frame, _, var live] }
                 || frame.Value > 1)
             {
@@ -227,6 +242,250 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    // Consecutive constructors form one heap reservation in beam_ssa_codegen.
+    // Recover the individual value versions before allocating their X registers.
+    private byte[]? PlanTerminalClosureGroup(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        out int end
+    )
+    {
+        end = start;
+        if (body[start].Operands is not [var frame, _, var live] || live.Value >= FirstReservedXRegister
+            || !SsaTypeInferenceEnabled)
+        {
+            return null;
+        }
+
+        int first = start + 1;
+        while (first < body.Count && body[first].Definition.Opcode is InitYRegisters or Move)
+        {
+            first++;
+        }
+
+        if (first >= body.Count || body[first].Definition.Opcode != MakeFun)
+        {
+            return null;
+        }
+
+        var values = new Dictionary<BeamOperand, int>();
+        var lastUse = new List<int>();
+        for (int x = 0; x < live.Value; x++)
+        {
+            values.Add(new BeamOperand(BeamOperandParameters.X, x), x);
+            lastUse.Add(-1);
+        }
+
+        int words = 0;
+        int functions = 0;
+        var operations = new List<(BeamInstruction Op, int[] Inputs)>();
+        int cursor = start + 1;
+        for (; cursor < body.Count; cursor++)
+        {
+            var op = body[cursor];
+            if (op.Definition.Opcode is Line or TailLocalCallWithFrame or TailExternalCallWithFrame)
+            {
+                break;
+            }
+
+            if (op.Definition.Opcode == TestHeap)
+            {
+                continue;
+            }
+
+            if (op.Definition.Opcode == InitYRegisters)
+            {
+                foreach (var operand in op.Operands)
+                {
+                    values.Remove(operand);
+                }
+                continue;
+            }
+
+            if (op is { Definition.Opcode: Move, Operands: [var from, var to] })
+            {
+                if (from.Kind is BeamOperandParameters.Atom or BeamOperandParameters.Integer
+                    or BeamOperandParameters.LiteralValue or BeamOperandParameters.Nil)
+                {
+                    // Preserve the original encoding of a final literal move.
+                    values[to] = -cursor;
+                }
+                else if (values.TryGetValue(from, out int source))
+                {
+                    values[to] = source;
+                }
+                else
+                {
+                    return null;
+                }
+
+                continue;
+            }
+
+            BeamOperand destination;
+            BeamOperand[] operands;
+            if (op.Definition.Opcode == MakeFun)
+            {
+                destination = op.Operands[1];
+                operands = op.Operands.Skip(3).ToArray();
+                words += operands.Length;
+                functions++;
+            }
+            else if (op is { Definition.Opcode: PutList, Operands: [var head, var tail, var list] })
+            {
+                destination = list;
+                operands = tail.Kind == BeamOperandParameters.Nil ? [head] : [head, tail];
+                words += ConsHeapWords;
+            }
+            else
+            {
+                // A call, handler, branch, label or other effect ends this proof.
+                return null;
+            }
+
+            var reads = new int[operands.Length];
+            for (int i = 0; i < operands.Length; i++)
+            {
+                if (!values.TryGetValue(operands[i], out int input) || input < 0)
+                {
+                    return null;
+                }
+
+                reads[i] = input;
+                lastUse[input] = operations.Count;
+            }
+
+            values[destination] = lastUse.Count;
+            lastUse.Add(-1);
+            operations.Add((op, reads));
+        }
+
+        int lines = cursor;
+        while (cursor < body.Count && body[cursor].Definition.Opcode == Line)
+        {
+            cursor++;
+        }
+
+        if (functions < 2 || cursor + 1 >= body.Count || body[cursor] is not
+            {
+                Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
+                Operands: [var count, var target, var released]
+            }
+            || frame != released || count.Value > BeamWire.MaximumArity
+            || body[cursor].Definition.Opcode == TailExternalCallWithFrame && !AllowsUnframedTerminalClosureCall((int)target.Value))
+        {
+            return null;
+        }
+
+        var arguments = new int[(int)count.Value];
+        for (int i = 0; i < arguments.Length; i++)
+        {
+            var register = new BeamOperand(BeamOperandParameters.X, i);
+            if (!values.TryGetValue(register, out int value) || value < 0 && body[-value].Operands[1] != register)
+            {
+                return null;
+            }
+
+            arguments[i] = value;
+            if (value >= 0)
+            {
+                lastUse[value] = operations.Count;
+            }
+        }
+
+        // Each source is read before the constructor writes its result.
+        // Retire last uses at that point, then choose the lowest free X.
+        var plan = CreateLayoutProbe();
+        using var buffer = plan.instructions;
+        plan.EmitClosureAllocation(words, (int)live.Value, functions);
+        var registers = Enumerable.Range(0, (int)live.Value).ToList();
+        var occupied = registers.Where(input => lastUse[input] >= 0).ToHashSet();
+        for (int index = 0; index < operations.Count; index++)
+        {
+            var (op, inputs) = operations[index];
+            if (lastUse[registers.Count] < 0)
+            {
+                return null;
+            }
+
+            foreach (int input in inputs)
+            {
+                if (lastUse[input] == index)
+                {
+                    occupied.Remove(registers[input]);
+                }
+            }
+
+            int x = 0;
+            while (occupied.Contains(x))
+            {
+                x++;
+            }
+
+            if (x >= FirstReservedXRegister)
+            {
+                return null;
+            }
+
+            occupied.Add(x);
+            registers.Add(x);
+            if (op.Definition.Opcode == MakeFun)
+            {
+                plan.Op(MakeFun, BeamWire.UnsignedTag, (int)op.Operands[0].Value);
+                plan.Operand(XRegisterTag, x);
+                buffer.WriteByte(ExtendedListOperand);
+                plan.Operand(BeamWire.UnsignedTag, inputs.Length);
+                foreach (int input in inputs)
+                {
+                    plan.Operand(XRegisterTag, registers[input]);
+                }
+            }
+            else
+            {
+                plan.Op(PutList, XRegisterTag, registers[inputs[0]]);
+                if (inputs.Length == 1)
+                {
+                    plan.Operand(AtomTag, NilAtomIndex);
+                }
+                else
+                {
+                    plan.Operand(XRegisterTag, registers[inputs[1]]);
+                }
+
+                plan.Operand(XRegisterTag, x);
+            }
+        }
+
+        var moves = new List<(int Destination, int Source)>();
+        for (int i = 0; i < arguments.Length; i++)
+        {
+            if (arguments[i] >= 0 && registers[arguments[i]] != i)
+            {
+                moves.Add((i, registers[arguments[i]]));
+            }
+        }
+
+        plan.EmitArgumentMoves(moves, []);
+        for (int i = arguments.Length - 1; i >= 0; i--)
+        {
+            if (arguments[i] < 0)
+            {
+                int move = -arguments[i];
+                buffer.Write(code.Span[body[move].Offset..body[move + 1].Offset]);
+            }
+        }
+
+        buffer.Write(code.Span[body[lines].Offset..body[cursor].Offset]);
+        bool local = body[cursor].Definition.Opcode == TailLocalCallWithFrame;
+        plan.Op(local ? TailLocalCall : TailExternalCall, BeamWire.UnsignedTag, arguments.Length);
+        plan.Operand(local ? LabelTag : BeamWire.UnsignedTag, (int)target.Value);
+        highestOpcode = Math.Max(highestOpcode, plan.highestOpcode);
+        end = cursor;
+
+        return buffer.ToArray();
     }
 
     private bool AllowsUnframedTerminalClosureCall(int import)

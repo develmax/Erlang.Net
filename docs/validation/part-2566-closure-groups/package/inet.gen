@@ -1,0 +1,20 @@
+~ inet_getif/1
+{label,1}
+{line,[{location,[105,110,101,116,46,101,114,108],2338}]}
+{func_info,{atom,inet},{atom,inet_getif},1}
+{label,2}
+{test_heap,{alloc,[{words,2},{floats,0},{funs,2}]},1}
+{make_fun3,{inet,'-inet_getif/1-fun-0-',1},12,uniq,{x,1},{list,[{x,0}]}}
+{make_fun3,{inet,'-inet_getif/1-fun-1-',2},13,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{inet,do_getif,2}}
+~ net_getif/1
+{label,1}
+{line,[{location,[105,110,101,116,46,101,114,108],2330}]}
+{func_info,{atom,inet},{atom,net_getif},1}
+{label,2}
+{test_heap,{alloc,[{words,2},{floats,0},{funs,2}]},1}
+{make_fun3,{inet,'-net_getif/1-fun-0-',1},10,uniq,{x,1},{list,[{x,0}]}}
+{make_fun3,{inet,'-net_getif/1-fun-1-',2},11,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{inet,do_getif,2}}

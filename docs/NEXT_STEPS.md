@@ -1,6 +1,6 @@
 # Next steps
 
-Follow construction and lifetime of a callback captured inside another closure. [Validation](validation/part-2565-known-targets/README.md).
+Check lambda table ordering for repeated named function references in lists. [Validation](validation/part-2566-closure-groups/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

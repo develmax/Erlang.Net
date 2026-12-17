@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2565. The rank diagnostic retains absolute call_fun2 entry labels. All four changed functions use the same target module, name and arity as OTP, with different label numbers. No whole file gains or losses. [Validation](validation/part-2565-known-targets/README.md).
+Part 2566. 8 more normalized functions matched across 5 modules. No whole file gains or losses. [Validation](validation/part-2566-closure-groups/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 
