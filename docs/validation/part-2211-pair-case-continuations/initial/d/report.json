@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_uri.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_uri.erl",
+      "Detail": "Original length 15672, generated length 15672. Code 4505->4508, Attr 39->39",
+      "FirstDifferentByte": 595
+    }
+  ]
+}

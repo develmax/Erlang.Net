@@ -1,0 +1,90 @@
+{
+  "beam_call_types": {
+    "total": 41,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 21
+  },
+  "edoc_layout": {
+    "total": 164,
+    "equal": 80,
+    "old": 77,
+    "gained": [
+      "'-ot_abstype/1-lc$^0/1-0-'/1",
+      "'-ot_map/1-lc$^0/1-0-'/1",
+      "'-ot_record/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-ot_abstype/1-lc$^0/1-0-'/1",
+      "'-ot_map/1-lc$^0/1-0-'/1",
+      "'-ot_record/1-lc$^0/1-0-'/1"
+    ],
+    "extra": 0
+  },
+  "erl_types": {
+    "total": 540,
+    "equal": 202,
+    "old": 202,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 4
+  },
+  "leex": {
+    "total": 198,
+    "equal": 69,
+    "old": 69,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "mnesia_frag": {
+    "total": 133,
+    "equal": 47,
+    "old": 43,
+    "gained": [
+      "'-make_multi_add_frag/2-lc$^0/1-0-'/2",
+      "'-make_multi_add_node/2-lc$^0/1-0-'/2",
+      "'-make_multi_del_frag/1-lc$^0/1-0-'/1",
+      "'-make_multi_del_node/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-make_multi_add_frag/2-lc$^0/1-0-'/2",
+      "'-make_multi_add_node/2-lc$^0/1-0-'/2",
+      "'-make_multi_del_frag/1-lc$^0/1-0-'/1",
+      "'-make_multi_del_node/2-lc$^0/1-0-'/2"
+    ],
+    "extra": 0
+  },
+  "net": {
+    "total": 78,
+    "equal": 43,
+    "old": 43,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "qlc": {
+    "total": 398,
+    "equal": 141,
+    "old": 139,
+    "gained": [
+      "'-pref_lookup_join/4-lc$^2/1-0-'/4",
+      "'-pref_merge_join/4-lc$^0/1-0-'/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-pref_lookup_join/4-lc$^2/1-0-'/4",
+      "'-pref_merge_join/4-lc$^0/1-0-'/4",
+      "prep_gen/5"
+    ],
+    "extra": 0
+  }
+}

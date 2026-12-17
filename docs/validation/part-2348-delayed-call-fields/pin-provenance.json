@@ -1,0 +1,86 @@
+{
+  "base": "2652a63647497dd7ef6f518a2d2ee1abaf5ea485",
+  "sources": [
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AdjacentTupleProjectionOrder.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedEntryFrames.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs"
+  ],
+  "changes": {
+    ".github/workflows/nif-pending-native.yml": {
+      "before": "A8FC7447277BE906881AF119746EB97A9EBF54F5D60991AF1711064F60F9118E",
+      "after": "D7E68AF6613FFEF80FAF5F3ABC4EC7074B75AC994AF78264CD9FB0BD52B694AD",
+      "dependencies": [
+        "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json"
+      ]
+    },
+    ".github/workflows/nif-reallocation-native.yml": {
+      "before": "7F8275E6B4E556075EE6322E200B6CCA14F994258FF9B14336D7B1E0F0179F4B",
+      "after": "D4655B55262E464C1B1DDF8BAC40B83F2A46751657A3B96F6FD798E8B46154DA",
+      "dependencies": [
+        "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json"
+      ]
+    },
+    ".github/workflows/nif-upgrade-integrated.yml": {
+      "before": "BE0DE98D4EAF471DE89A2BE82C9879FF130B87D17121B24CF61DDBFD39019397",
+      "after": "9F669FF486B8E8AF8E568E0586D5B9A86869D48CDA885CE9A53D201597F54361",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+      ]
+    },
+    "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+      "before": "FB5429F24FD079EC43200E1BFE26F53527190C31C1ABBCECD7545BDB7E56AA49",
+      "after": "77228BCE3227ED284EC81DC300AC7060F6A0645C839DF509CFC07392219A2CC5",
+      "dependencies": [
+        "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+      ]
+    },
+    "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+      "before": "11CA93054C65CA2E2291511D8D1797672835ABDE450F110B9A83146AD2834564",
+      "after": "5463B94A9A6EB683CE69388B39C327B634D8E11B4E9A71AD0BC8F55D9304C61D",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+        "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+        "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AdjacentTupleProjectionOrder.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedEntryFrames.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+      "before": "A0016259A7448952E3D0E5B19C5DA63D26BAA1B795CF4BE9B0F3FA2E24D15211",
+      "after": "D1BA63DB589E6C851B9505352B68A3CD369DFE61975EA66D6020BE70B5CF5EEA",
+      "dependencies": [
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AdjacentTupleProjectionOrder.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedEntryFrames.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+      "before": "56A21BFBED7AD2B81625CC3BD4C6AF9433BA534A5F7B1F99DC1C941FBEDA72CC",
+      "after": "0D96DEA0ADDD31035E3BCFE999336DA3B2B4294098B50A73E74D11A6C96B0F82",
+      "dependencies": [
+        ".github/workflows/nif-pending-native.yml",
+        "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AdjacentTupleProjectionOrder.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedEntryFrames.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+      "before": "D091439C2023B465F3D9C24401DE6D41C12153F41659362F9DF5434EC2D4C746",
+      "after": "01B7D02B48057650B7C150F0F9639BE10A9447DC4B63483F41B9A3F28C8A5BB8",
+      "dependencies": [
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AdjacentTupleProjectionOrder.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedEntryFrames.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs"
+      ]
+    },
+    "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+      "before": "CBDB49BA41D3C9EFF5121432A7545522AE82EDD0CD270689B23CF3039B81434F",
+      "after": "0A4D1754840D3D41687D42051BA64D87A8DFE62D33C6A60D47C926D362E4565C",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+      ]
+    }
+  }
+}

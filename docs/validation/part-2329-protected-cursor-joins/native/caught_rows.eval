@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=caught_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[b,a]=M:split(1,[b,a,7],[normal,normal],[]),
+{'EXIT',{outer,{unused,x,[]}}}=(catch M:split(1,[x],[],[])),
+{'EXIT',{outer,{unused,[x,y],[]}}}=(catch M:split(1,[x,y],[],[])),
+{'EXIT',{detail,{1,a,[x],b,stop,[n],c,[],d}}}=(catch M:split(1,[x],[stop,n],[])),
+{'EXIT',{{case_clause,unknown},_}}=(catch M:split(1,[x],[other],[])),
+{'EXIT',{function_clause,_}}=(catch M:split(1,[],bad,[])),io:format("ok~n"),halt().

@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_tcp.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\tcp\\megaco_tcp.erl",
+      "Detail": "Original length 27456, generated length 27988. AtU8 1601->1592, Code 5445->6031, ImpT 568->580, ExpT 304->304, LitT 1641->1595, LocT 292->292, Attr 96->96, Line 300->318, Type 79->54",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+~ '-init_backends/0-fun-0-'/2
+{label,1}
+{line,[{location,[109,110,101,115,105,97,95,115,99,104,101,109,97,46,101,114,108],168}]}
+{func_info,{atom,mnesia_schema},{atom,'-init_backends/0-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{move,{x,1},{x,2}}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{line,[{location,[109,110,101,115,105,97,95,115,99,104,101,109,97,46,101,114,108],169}]}
+{call_ext_only,3,{extfunc,orddict,append,3}}

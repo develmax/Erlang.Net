@@ -1,0 +1,7 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=sudoku_gui,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{ok,unchanged}=M:code_change(v1,unchanged,[]),
+{'EXIT',{function_clause,_}}=(catch M:handle_info({init,[]},bad)),io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badmatch,{stop,not_yet_implemented,[]}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2482/filtered-probe/gui-oracle.dump...done

@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=megaco_filter,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{true,{event,1,2,3,_,_,_,_}}=M:filter({event,1,2,3,from,to,"probe",[]}),io:format("ok~n"),halt().

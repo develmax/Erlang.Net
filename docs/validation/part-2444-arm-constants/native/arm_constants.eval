@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=arm_constants,{module,M}=code:load_abs(filename:rootname(File)),
+put(events,[]),done=M:run(),X={first,[item]},[{second,{last,X}},{first,X}]=get(events),
+put(events,[]),{'EXIT',{{badmatch,X},_}}=(catch M:bound(bad)),[]=get(events),
+{'EXIT',{{badmatch,{different,[]}},_}}=(catch M:repeated()),[{first,X}]=get(events),
+true=register(arm_constants_unused,self()),skip=M:run(),true=unregister(arm_constants_unused),
+io:format("ok~n"),halt().

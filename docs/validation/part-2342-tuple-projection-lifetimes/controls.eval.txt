@@ -1,0 +1,14 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Multiple=fun Next([{get_tuple_element,{x,0},_,{y,_}},{get_tuple_element,{x,0},_,{y,_}},{get_tuple_element,{x,0},_,{y,_}}|_])->true;Next([_|T])->Next(T);Next([])->false end,
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    O=[Opcode(I)||I<-Ins],
+    lists:any(fun(I)->lists:member(I,[call,call_ext]) end,O) andalso
+    ((Multiple(Ins) andalso lists:member(make_fun3,O)) orelse
+     (lists:member({test_heap,3,1},Ins) andalso lists:member({deallocate,1},Ins) andalso
+      lists:any(fun(I)->case I of {get_tuple_element,{x,0},_,{y,0}} -> true;{get_tuple_element,{y,0},_,{x,1}} -> true;_->false end end,Ins)))
+  end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

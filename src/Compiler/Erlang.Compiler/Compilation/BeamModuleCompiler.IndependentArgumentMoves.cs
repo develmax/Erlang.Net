@@ -199,7 +199,8 @@ internal sealed partial class BeamModuleCompiler
 
     private byte[]? OrderFinalSplitStackArguments(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(InitYRegisters)
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            || !(code.Span.Contains(InitYRegisters) || code.Span.Contains(Send) || code.Span.Contains(PutTuple))
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
         {
             return null;
@@ -314,6 +315,7 @@ internal sealed partial class BeamModuleCompiler
         int dictionaryLookupImport = -1
     )
     {
+        bool onlyFinalCopies = splitStackOnly && !code.Span.Contains(InitYRegisters);
         using var output = new MemoryStream();
         int copied = 0;
         for (int call = 0; call < body.Count; call++)
@@ -354,6 +356,19 @@ internal sealed partial class BeamModuleCompiler
             }
 
 
+            if (splitStackOnly && body[call].Definition.Opcode is (TailLocalCall or TailExternalCall
+                or TailLocalCallWithFrame or TailExternalCallWithFrame)
+                && ReadFinalIndependentCopies(body, end, arity) is { } finalOrder)
+            {
+                WriteMoves(end - finalOrder.Length, end, finalOrder);
+                continue;
+            }
+
+            if (onlyFinalCopies)
+            {
+                continue;
+            }
+
             if (!completeTrimsOnly && extraArguments == 0 && arity == 3
                 && end >= 3 && IsIndependentArithmeticResultSetup(body, end))
             {
@@ -377,6 +392,46 @@ internal sealed partial class BeamModuleCompiler
 
             if (splitStackOnly)
             {
+                continue;
+            }
+
+            if (!completeTrimsOnly && extraArguments == 0 && ReadForwardedResultOrder(body, end, arity) is { } forwarded)
+            {
+                WriteMoves(end - forwarded.Length, end, forwarded);
+                continue;
+            }
+
+            // The Y-to-Y moves are relocations inserted by beam_trim.
+            // Preceding Y-to-X argument loads still use the original frame.
+            if (completeTrimsOnly && extraArguments == 0 && arity >= 3 && end > arity
+                && body[call].Definition.Opcode is (LocalCall or ExternalCall)
+                && body[end - 1] is { Definition.Opcode: TrimFrame, Operands: [_, var survivingSlots] }
+                && survivingSlots.Value > 0)
+            {
+                int boundary = end - 1;
+                while (boundary > 0 && body[boundary - 1] is
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [{ Kind: BeamOperandParameters.Y }, { Kind: BeamOperandParameters.Y }]
+                    })
+                {
+                    boundary--;
+                }
+
+                if (ReadForwardedResultOrder(body, boundary, arity) is { } partialTrim)
+                {
+                    WriteMoves(boundary - partialTrim.Length, boundary, partialTrim);
+                    continue;
+                }
+
+                int first = boundary - arity;
+                if (boundary < end - 1 && first >= 0 && IsCompleteStackSetup(body, first, boundary))
+                {
+                    int[] stackOrder = Enumerable.Range(first, arity).ToArray();
+                    SortOutgoingStackLoads(body, stackOrder);
+                    WriteMoves(first, boundary, stackOrder);
+                }
+
                 continue;
             }
 
@@ -419,6 +474,43 @@ internal sealed partial class BeamModuleCompiler
 
             if (discardedSlots > 0)
             {
+                if (ReadForwardedResultOrder(body, end, arity) is { } fullTrim)
+                {
+                    WriteMoves(end - fullTrim.Length, end, fullTrim);
+                    continue;
+                }
+
+                // A literal used only by the following call needs no stack
+                // slot. Finish the list and trim before materializing X0.
+                if (count == 1 && start >= 2 && body[end].Definition.Opcode == TrimFrame
+                    && body[start - 2] is { Definition.Opcode: PutList, Operands: [{ Kind: BeamOperandParameters.Y }, _, var cell] }
+                    && body[start - 1] is { Definition.Opcode: PutList, Operands: [_, var tail, _] }
+                    && cell == tail && body[start].Operands is [{ TypeIndex: null } literal, var literalDestination]
+                    && IsBareX0(literalDestination) && IsNonRegisterValue(literal))
+                {
+                    WriteMoves(start, end + 1, [end, start]);
+                    continue;
+                }
+
+                // A full trim can renumber Y slots after beam_block has
+                // ordered them. Only replay order_moves for independent
+                // arguments with a single stack source. A second stack
+                // load requires the pre-trim order, as does an X chain.
+                if (count >= 2 && count < arity && start > 0
+                    && body[start - 1].Definition.Opcode == GetTupleElement
+                    && HasSingleStackInput(body, start, end)
+                    && ReadPartialCallCopies(
+                        body,
+                        start,
+                        end,
+                        arity,
+                        includeStack: true
+                    ) is { } partial)
+                {
+                    WriteMoves(start, end, partial);
+                    continue;
+                }
+
                 if (count >= 3 && count == arity
                     && ReadCallResultArgumentMoveOrder(
                         body,
@@ -435,7 +527,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (count == 2 && body[call].Definition.Opcode is (LocalCall or ExternalCall)
-                && WriteProjectedCopies(start, end, arity))
+                && (WriteProjectedCopies(start, end, arity) || WriteSavedProjectionInputs(start, end, arity)))
             {
                 continue;
             }
@@ -507,12 +599,31 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            if (count >= 2 && count < arity && start >= 2
+            if (count >= 2 && count < arity && extraArguments == 0 && start > 0
+                && body[start - 1].Definition.Opcode is GetTupleElement or Allocate or PutList or PutTuple
+                && ReadPartialCallCopies(
+                    body,
+                    start,
+                    end,
+                    arity
+                ) is { } copies)
+            {
+                WriteMoves(start, end, copies);
+                continue;
+            }
+
+            // setup_args omits the identity assignment to X0 when the
+            // previous call supplies the first argument. Only literal
+            // sources can enter this path, so no chain can read a clobbered X.
+            bool forwardedResult = extraArguments == 0 && count == arity - 1 && start > 0
+                && body[start - 1].Definition.Opcode is (LocalCall or ExternalCall);
+            bool forwardedParameters = start >= 2
                 && body[call].Definition.Opcode is (TailLocalCall or TailExternalCall)
                 && body[start - 1].Definition.Opcode == Label
                 && body[start - 2] is { Definition.Opcode: FunctionInfo, Operands: [_, _, var incoming] }
-                && incoming.Value == arity - count
-                && TryReadLiteralTailMoveOrder(
+                && incoming.Value == arity - count;
+            if (count >= 2 && count < arity && (forwardedResult || forwardedParameters)
+                && TryReadForwardedLiteralOrder(
                     body,
                     start,
                     end,
@@ -549,9 +660,7 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            bool retainedResult = extraArguments == 0 && count == arity - 1 && start > 0
-                && body[start - 1].Definition.Opcode is (LocalCall or ExternalCall)
-                && !CallFollowsFrameTrim(body, start - 1);
+            bool retainedResult = forwardedResult && !CallFollowsFrameTrim(body, start - 1);
             BeamOperand? constructed = null;
             if (count != arity && !retainedResult)
             {
@@ -615,7 +724,7 @@ internal sealed partial class BeamModuleCompiler
                     order[index] = present[order[index]];
                 }
 
-                SortOutgoingStackLoads(body, order);
+                SortOutgoingStackLoads(body, order, originalSlots: ReadStackOrderBeforeSend(body, start - 1));
             }
 
             WriteMoves(start, end, order);
@@ -697,6 +806,66 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        bool WriteSavedProjectionInputs(int start, int end, int arity)
+        {
+            // The projection already defines one argument. Recover an
+            // incoming X alias only through consecutive saves to Y. A call,
+            // branch or intervening write ends the proof.
+            if (start < 2 || body[start - 1] is not
+                {
+                    Definition.Opcode: GetTupleElement,
+                    Operands: [_, _, { Kind: BeamOperandParameters.X, TypeIndex: null } projected]
+                } || projected.Value >= arity)
+            {
+                return false;
+            }
+
+            int load = body[start].Operands[0].Kind == BeamOperandParameters.Y ? start : start + 1;
+            int literal = load == start ? start + 1 : start;
+            if (body[load].Operands is not [{ Kind: BeamOperandParameters.Y, TypeIndex: null } slot, { TypeIndex: null } outgoing]
+                || body[literal].Operands is not [{ TypeIndex: null } constant, { TypeIndex: null } input]
+                || !IsNonRegisterValue(constant) || input.Value >= arity || outgoing.Value >= arity
+                || input == outgoing || projected == input || projected == outgoing)
+            {
+                return false;
+            }
+
+            for (int save = start - 2; save >= 0; save--)
+            {
+                if (body[save] is not
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } source,
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } target]
+                    })
+                {
+                    return false;
+                }
+
+                if (target != slot)
+                {
+                    continue;
+                }
+
+                if (source != input)
+                {
+                    return false;
+                }
+
+                output.Write(code.Span[copied..body[start].Offset]);
+                output.WriteByte(Move);
+                WriteRegister(output, input);
+                WriteRegister(output, outgoing);
+                output.Write(code.Span[body[literal].Offset..body[literal + 1].Offset]);
+                copied = body[end].Offset;
+
+                return true;
+            }
+
+            return false;
+        }
+
         bool WriteProjectedCopies(int start, int end, int arity)
         {
             if (start < 2 || body[start - 2] is not
@@ -755,7 +924,228 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
-    private static bool TryReadLiteralTailMoveOrder(
+    private static int[]? ReadFinalIndependentCopies(IReadOnlyList<BeamInstruction> body, int end, int arity)
+    {
+        // Late scheduling can expose the entire argument vector after a
+        // send, or all but the argument just built by put_tuple2.
+        if (arity < 2 || end < arity)
+        {
+            return null;
+        }
+
+        int first = end - arity;
+        bool saved = first > 0 && body[first - 1].Definition.Opcode == Send;
+        int ready = -1;
+        if (!saved)
+        {
+            if (arity < 3 || body[first] is not
+                { Definition.Opcode: PutTuple, Operands: [{ Kind: BeamOperandParameters.X } tuple, ..] }
+                || tuple.Value >= arity)
+            {
+                return null;
+            }
+
+            ready = (int)tuple.Value;
+            first++;
+        }
+
+        var destinations = new SortedDictionary<int, int>();
+        for (int index = first; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ TypeIndex: null } source, { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+                }
+                || target.Value >= arity || target.Value == ready
+                || !destinations.TryAdd((int)target.Value, index))
+            {
+                return null;
+            }
+
+            // A send invalidates X. For a built tuple, restrict every
+            // source to the suffix beyond the whole outgoing X prefix.
+            if (saved ? source.Kind != BeamOperandParameters.Y
+                : source.Kind != BeamOperandParameters.X || source.Value < arity)
+            {
+                return null;
+            }
+        }
+
+        var byArgument = destinations.Values.ToArray();
+        var order = IndependentCallMoveOrder(byArgument.Length).Select(index => byArgument[index]).ToArray();
+        if (saved)
+        {
+            SortOutgoingStackLoads(body, order, originalSlots: ReadStackOrderBeforeSend(body, first - 1));
+        }
+
+        return order;
+    }
+
+    private static int[]? ReadForwardedResultOrder(IReadOnlyList<BeamInstruction> body, int end, int arity)
+    {
+        // setup_args omits X0 when a returning call supplies it. Recover
+        // the other assignments before beam_trim relocates any Y slots.
+        int count = arity - 1;
+        int first = end - count;
+        if (count < 2 || first < 1 || body[first - 1].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return null;
+        }
+
+        var byArgument = new int[arity];
+        bool stack = false;
+        bool literal = false;
+        for (int index = first; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ TypeIndex: null } source, { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+                }
+                || target.Value <= 0 || target.Value >= arity || byArgument[(int)target.Value] != 0)
+            {
+                return null;
+            }
+
+            if (source.Kind == BeamOperandParameters.Y)
+            {
+                stack = true;
+            }
+            else if (IsNonRegisterValue(source))
+            {
+                literal = true;
+            }
+            else
+            {
+                return null;
+            }
+
+            byArgument[(int)target.Value] = index;
+        }
+
+        if (!stack || !literal)
+        {
+            return null;
+        }
+
+        // Without X dependencies each move is a separate chain. There
+        // is no final X0 assignment to exempt from beam_block:sort_moves.
+        int[] order = IndependentCallMoveOrder(count);
+        for (int index = 0; index < order.Length; index++)
+        {
+            order[index] = byArgument[order[index] + 1];
+        }
+
+        SortOutgoingStackLoads(body, order, preserveReceiver: false);
+
+        return order;
+    }
+
+    private static bool IsCompleteStackSetup(IReadOnlyList<BeamInstruction> body, int first, int end)
+    {
+        var destinations = new HashSet<int>();
+        var loads = new HashSet<int>();
+        for (int index = first; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } source,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+                }
+                || target.Value >= end - first || !destinations.Add((int)target.Value)
+                || !loads.Add((int)source.Value))
+            {
+                return false;
+            }
+        }
+
+        return IsBareX0(body[end - 1].Operands[1]);
+    }
+
+    private static bool HasSingleStackInput(IReadOnlyList<BeamInstruction> body, int start, int end)
+    {
+        bool found = false;
+        for (int index = start; index < end; index++)
+        {
+            var source = body[index].Operands[0];
+            if (IsNonRegisterValue(source))
+            {
+                continue;
+            }
+
+            if (found || source.Kind != BeamOperandParameters.Y)
+            {
+                return false;
+            }
+
+            found = true;
+        }
+
+        return found;
+    }
+
+    // A projection, constructor or incoming argument has already supplied
+    // part of the call. Only reschedule the remaining simultaneous copies.
+    // A move reading an earlier destination is sequential, not a copy of
+    // the value at block entry. A repeated source can also cross a chain.
+    private static int[]? ReadPartialCallCopies(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int end,
+        int arity,
+        bool includeStack = false
+    )
+    {
+        var moves = new List<(int Destination, int? Source, int Tag, int Value)>();
+        var written = new HashSet<int>();
+        var read = new HashSet<int>();
+        for (int index = start; index < end; index++)
+        {
+            var source = body[index].Operands[0];
+            var destination = body[index].Operands[1];
+            if (destination.TypeIndex is not null || destination.Value >= arity
+                || source.TypeIndex is not null || !written.Add((int)destination.Value))
+            {
+                return null;
+            }
+
+            int? register = null;
+            if (source.Kind == BeamOperandParameters.X)
+            {
+                int input = (int)source.Value;
+                if (written.Contains(input) || !read.Add(input))
+                {
+                    return null;
+                }
+
+                register = input;
+            }
+            else if (!(includeStack && source.Kind == BeamOperandParameters.Y)
+                && source.Kind is not (BeamOperandParameters.LiteralValue or BeamOperandParameters.Integer
+                or BeamOperandParameters.Atom or BeamOperandParameters.Nil))
+            {
+                return null;
+            }
+
+            moves.Add(((int)destination.Value, register, XRegisterTag, index));
+        }
+
+        if (read.Count == moves.Count)
+        {
+            return null;
+        }
+
+        moves.Sort((left, right) => left.Destination.CompareTo(right.Destination));
+        var chains = CollectMoveChains(moves);
+        chains.Reverse();
+
+        return chains.SelectMany(chain => chain).Select(copy => copy.Value).ToArray();
+    }
+
+    private static bool TryReadForwardedLiteralOrder(
         IReadOnlyList<BeamInstruction> body,
         int start,
         int end,
@@ -1025,7 +1415,120 @@ internal sealed partial class BeamModuleCompiler
             && outgoing.Value == 3 - produced.Value && IsNonRegisterValue(constant) && constant.TypeIndex is null;
     }
 
-    private static void SortOutgoingStackLoads(IReadOnlyList<BeamInstruction> body, int[] order, bool preserveReceiver = true)
+    internal static int[] StackSlotsBeforeTrim(
+        int removed,
+        int remaining,
+        IReadOnlyList<(int Source, int Destination)> relocations
+    )
+    {
+        var original = Enumerable.Range(0, removed + remaining).ToArray();
+        foreach (var (source, destination) in relocations)
+        {
+            original[destination] = original[source];
+        }
+
+        return original[removed..];
+    }
+
+    // beam_block orders the stack reads before beam_trim moves live values.
+    // A discarded send can separate several such relocations from the tail.
+    private static int[]? ReadStackOrderBeforeSend(IReadOnlyList<BeamInstruction> body, int producer)
+    {
+        if (producer < 0 || body[producer].Definition.Opcode != Send)
+        {
+            return null;
+        }
+
+        int[]? slots = null;
+        for (int i = producer - 1; i >= 0; i--)
+        {
+            if (body[i].Definition.Opcode is Line or TestHeap or BifZero or PutTuple or LocalCall or ExternalCall or Move)
+            {
+                continue;
+            }
+            if (body[i] is not { Definition.Opcode: TrimFrame, Operands: [var removed, var remaining] }
+                || remaining.Value <= 0 || removed.Value <= 0 || remaining.Value + removed.Value > BeamOperandParameters.MaximumRegister)
+            {
+                break;
+            }
+
+            var prior = ReadStackOrderBeforeCall(body, i + 1)
+                ?? Enumerable.Range((int)removed.Value, (int)remaining.Value).ToArray();
+            if (slots is null)
+            {
+                slots = prior;
+            }
+            else
+            {
+                if (slots.Any(slot => slot >= prior.Length))
+                {
+                    return null;
+                }
+
+                slots = slots.Select(slot => prior[slot]).ToArray();
+            }
+        }
+
+        return slots;
+    }
+
+    private static int[]? ReadStackOrderBeforeCall(IReadOnlyList<BeamInstruction> body, int producer)
+    {
+        // beam_block sorted the argument loads before beam_trim compacted
+        // the frame. Replay the immediately preceding relocations as a map
+        // to the original Y numbers. Only order keys change, never operands.
+        int trim = producer - 1;
+        while (trim >= 0 && body[trim].Definition.Opcode == Line)
+        {
+            trim--;
+        }
+
+        if (trim < 1 || body[trim] is not
+            { Definition.Opcode: TrimFrame, Operands: [var removed, var remaining] }
+            || removed.Value <= 0 || remaining.Value <= 0
+            || removed.Value + remaining.Value > BeamOperandParameters.MaximumRegister)
+        {
+            return null;
+        }
+
+        var relocations = new List<(int Source, int Destination)>();
+        for (int index = trim - 1; index >= 0; index--)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } from,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } to]
+                })
+            {
+                break;
+            }
+
+            if (from.Value >= removed.Value + remaining.Value || to.Value >= removed.Value + remaining.Value)
+            {
+                return null;
+            }
+
+            relocations.Add(((int)from.Value, (int)to.Value));
+        }
+
+        if (relocations.Count == 0)
+        {
+            return null;
+        }
+
+        relocations.Reverse();
+
+        return StackSlotsBeforeTrim((int)removed.Value, (int)remaining.Value, relocations);
+    }
+
+    private static void SortOutgoingStackLoads(
+        IReadOnlyList<BeamInstruction> body,
+        int[] order,
+        bool preserveReceiver = true,
+        int[]? originalSlots = null
+    )
     {
         // OTP beam_block sorts contiguous Y-to-X loads before the final X0 move.
         int limit = preserveReceiver ? order.Length - 1 : order.Length;
@@ -1041,7 +1544,12 @@ internal sealed partial class BeamModuleCompiler
             if (last - first > 1)
             {
                 int[] sorted = order[first..last].Reverse()
-                    .OrderBy(index => body[index].Operands[0].Value)
+                    .OrderBy(index =>
+                    {
+                        int slot = (int)body[index].Operands[0].Value;
+
+                        return originalSlots is not null && slot < originalSlots.Length ? originalSlots[slot] : slot;
+                    })
                     .ToArray();
                 sorted.CopyTo(order, first);
             }
@@ -1097,6 +1605,17 @@ internal sealed partial class BeamModuleCompiler
         // A call consuming a freshly constructed zero-environment closure
         // leaves its result in X0. Other outgoing arguments can use the frame.
         bool closureInput = framedTail && CallConsumesFreshClosure(body, start - 1);
+        // A direct call kills the previous X registers. When all inputs
+        // except its single result come from Y, every reload is independent
+        // of the result until X0 itself is assigned. Repeated Y reads are safe.
+        bool stackInputs = framedTail;
+        for (int index = start; stackInputs && index < start + arity; index++)
+        {
+            var source = body[index].Operands[0];
+            stackInputs = IsBareX0(source) || source is { Kind: BeamOperandParameters.Y, TypeIndex: null };
+        }
+
+
         var byDestination = new int[arity];
         Array.Fill(byDestination, -1);
         bool copiedResult = false;
@@ -1128,7 +1647,7 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
             else if (!IsNonRegisterValue(source)
-                && !((destination.Value.IsZero || closureInput) && source is { Kind: BeamOperandParameters.Y, TypeIndex: null }))
+                && !((destination.Value.IsZero || closureInput || stackInputs) && source is { Kind: BeamOperandParameters.Y, TypeIndex: null }))
             {
                 return null;
             }
@@ -1150,9 +1669,12 @@ internal sealed partial class BeamModuleCompiler
             order[index] = byDestination[order[index]];
         }
 
-        if (discardedSlots > 0)
+        if (discardedSlots > 0 || stackInputs)
         {
-            SortOutgoingStackLoads(body, order);
+            // At least two non-result, non-receiver arguments are
+            // required for a contiguous group to change its order.
+            var originalSlots = stackInputs && arity > 3 ? ReadStackOrderBeforeCall(body, start - 1) : null;
+            SortOutgoingStackLoads(body, order, originalSlots: originalSlots);
         }
 
         return order;

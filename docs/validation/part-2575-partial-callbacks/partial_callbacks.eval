@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=partial_callbacks,{module,M}=code:load_abs(filename:rootname(File)),
+[{b,a,k}]=M:pair([{a,b}],k),[{b,a,k}]=M:fold([{a,b}],k),
+[{x,x,k}]=M:open([x],k),[{b,a,k,k}]=M:same([{a,b}],k),
+{'EXIT',{function_clause,_}}=(catch M:fold([oops],k)),
+io:format("ok~n"),halt().

@@ -1,5 +1,699 @@
 # Project progress
 
+Part 2581 matched 468/1838 normalized functions, 0/7 candidate files and 41/41 controls. The last full inventory was 854/1366 at Part 2507. Part 2538 gained snmpa_conf and this control remains equal. The cumulative 855 is provisional. [Validation](validation/part-2581-captured-types/README.md).
+
+Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
+
+Part 2528 matched 924/1656 normalized functions, 0/3 files plus 165/165 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
+
+Part 2527 matched 883/1656 normalized functions, 0/3 files plus 4/4 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2527-cursor-inputs/README.md).
+
+Part 2526 matched 802/1656 normalized functions, 0/3 files plus 4/4 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
+Part 2525 matched 773/1656 normalized functions, 0/3 files plus 29/29 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2525-field-sequence/README.md).
+
+Part 2524 matched 990/2280 normalized functions, 0/16 files plus 142/142 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2524-producer-spines/README.md).
+
+Part 2523 matched 985/2280 normalized functions, 0/16 files plus 135/135 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
+
+Part 2522 matched 976/2280 normalized functions, 0/16 files plus 142/142 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2522-generator-exits/README.md).
+
+Part 2521 matched 615/1248 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2521-nested-mapper/README.md).
+
+Part 2520 matched 610/1248 normalized functions, 0/8 files plus 20/20 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
+Part 2519 matched 593/1248 normalized functions, 0/8 files plus 18/18 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2519-mapper-calls/README.md).
+
+Part 2518 matched 506/1377 normalized functions, 0/6 files plus 7/7 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2518-mapped-spine/README.md).
+
+Part 2517 matched 758/1656 normalized functions, 0/3 files plus 1/1 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2517-byte-arms/README.md).
+
+Part 2516 matched 737/1656 normalized functions, 0/3 files plus 41/41 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2516-length-arms/README.md).
+
+Part 2515 matched 622/1656 normalized functions, 0/3 files plus 143/143 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2515-length-paths/README.md).
+
+Part 2514 matched 478/1377 normalized functions, 0/6 files plus 269/269 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2514-cons-arms/README.md).
+
+Part 2513 matched 463/1377 normalized functions, 0/6 files plus 117/117 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2513-projected-arms/README.md).
+
+Part 2512 matched 352/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2512-projection-captures/README.md).
+
+Part 2511 matched 348/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
+Part 2510 matched 418/1656 normalized functions, 0/3 files plus 20/20 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2510-pair-lifetimes/README.md).
+
+Part 2509 matched 488/679 normalized functions, 4/24 files plus 595/595 controls. Part 2507 inventory verified 854/1366 files, with 510 differences, a rejection and a process crash. Part 2509 compiled json separately. [Validation](validation/part-2509-guard-chains/README.md).
+
+Part 2508 matched 488/679 normalized functions, 4/24 files plus 41/41 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2508-projected-list/README.md).
+
+Part 2507 matched 486/679 normalized functions, 4/24 files plus 230/230 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2507-discarded-protection/README.md).
+
+Part 2506 matched 485/679 normalized functions, 4/24 files plus 25/25 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2506-call-result-join/README.md).
+
+Part 2505 matched 484/679 normalized functions, 4/24 files plus 143/143 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2505-shared-fields/README.md).
+
+Part 2504 matched 482/679 normalized functions, 4/24 files plus 20/20 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2504-keyed-field/README.md).
+
+Part 2503 matched 481/679 normalized functions, 4/24 files plus 364/364 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2503-alternative-kills/README.md).
+
+Part 2502 matched 480/679 normalized functions, 4/24 files plus 635/635 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2502-branch-reader/README.md).
+
+Part 2501 matched 479/679 normalized functions, 4/24 files plus 273/273 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2501-lifted-bindings/README.md).
+
+Part 2500 matched 478/679 normalized functions, 4/24 files plus 850/850 controls. The 850 controls from Part 2438 were recompiled on the same compiler as these 24 candidates. [Validation](validation/part-2500-prefix-result/README.md).
+
+Part 2499 matched 477/679 normalized functions, 4/24 files plus 226/226 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2499-nested-predicate/README.md).
+
+Part 2498 matched 476/679 normalized functions, 4/24 files plus 11/11 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2498-nested-reference/README.md).
+
+Part 2497 matched 475/679 normalized functions, 4/24 files plus 66/66 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2497-projected-prefix/README.md).
+
+Part 2496 matched 474/679 normalized functions, 4/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2496-caught-payload/README.md).
+
+Part 2495 matched 473/679 normalized functions, 4/24 files plus 165/165 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2495-mapped-suffix/README.md).
+
+Part 2494 matched 471/679 normalized functions, 4/24 files plus 109/109 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2494-checked-generator/README.md).
+
+Part 2493 matched 470/679 normalized functions, 4/24 files plus 208/208 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2493-retained-apply/README.md).
+
+Part 2492 matched 469/679 normalized functions, 4/24 files plus 174/174 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2492-retained-builder/README.md).
+
+Part 2491 matched 467/679 normalized functions, 4/24 files plus 145/145 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2491-branch-effects/README.md).
+
+Part 2490 matched 465/679 normalized functions, 4/24 files plus 10/10 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2490-guarded-conversion/README.md).
+
+Part 2489 matched 464/679 normalized functions, 4/24 files plus 45/45 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2489-retired-messages/README.md).
+
+Part 2488 matched 463/679 normalized functions, 4/24 files plus 81/81 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2488-length-choice/README.md).
+
+Part 2487 matched 461/679 normalized functions, 4/24 files plus 213/213 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2487-projected-calls/README.md).
+
+Part 2486 matched 460/679 normalized functions, 4/24 files plus 192/192 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2486-dead-spills/README.md).
+
+Part 2485 matched 459/679 normalized functions, 4/24 files plus 152/152 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2485-branch-lists/README.md).
+
+Part 2484 matched 458/679 normalized functions, 4/24 files plus 51/51 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2484-projected-reads/README.md).
+
+Part 2483 matched 457/679 normalized functions, 4/24 files plus 370/370 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2483-saved-list-tests/README.md).
+
+Part 2482 matched 456/679 normalized functions, 4/24 files plus 222/222 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2482-filtered-rows/README.md).
+
+Part 2481 matched 455/679 normalized functions, 4/24 files plus 36/36 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2481-joined-choices/README.md).
+
+Part 2480 matched 454/679 normalized functions, 4/24 files plus 165/165 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2480-carried-mapping/README.md).
+
+Part 2479 matched 452/679 normalized functions, 4/24 files plus 87/87 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2479-projected-trim/README.md).
+
+Part 2478 matched 451/679 normalized functions, 4/24 files plus 125/125 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2478-branch-results/README.md).
+
+Part 2477 matched 450/679 normalized functions, 4/24 files plus 73/73 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2477-bif-products/README.md).
+
+Part 2476 matched 448/679 normalized functions, 4/24 files plus 67/67 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
+Part 2475 matched 445/679 normalized functions, 4/24 files plus 23/23 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2475-keyed-modules/README.md).
+
+Part 2474 matched 444/679 normalized functions, 3/24 files plus 14/14 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2474-inherited-errors/README.md).
+
+Part 2473 matched 435/679 normalized functions, 3/24 files plus 52/52 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2473-record-options/README.md).
+
+Part 2472 matched 434/679 normalized functions, 2/24 files plus 6/6 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2472-binary-columns/README.md).
+
+Part 2471 matched 433/679 normalized functions, 2/24 files plus 1/1 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2471-tagged-bits/README.md).
+
+Part 2470 matched 432/679 normalized functions, 2/24 files plus 33/33 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2470-mode-scans/README.md).
+
+Part 2469 matched 430/679 normalized functions, 2/24 files plus 126/126 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2469-projected-series/README.md).
+
+Part 2468 matched 429/679 normalized functions, 2/24 files plus 61/61 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2468-shared-key-guards/README.md).
+
+Part 2467 matched 427/679 normalized functions, 2/24 files plus 139/139 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2467-terminal-fields/README.md).
+
+Part 2466 matched 424/679 normalized functions, 2/24 files plus 4/4 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2466-divided-ranges/README.md).
+
+Part 2465 matched 422/679 normalized functions, 2/24 files plus 9/9 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2465-guarded-codes/README.md).
+
+Part 2464 matched 420/679 normalized functions, 2/24 files plus 20/20 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2464-offset-argument/README.md).
+
+Part 2463 matched 419/679 normalized functions, 2/24 files plus 19/19 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2463-outgoing-values/README.md).
+
+Part 2462 matched 415/679 normalized functions, 2/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2462-branch-products/README.md).
+
+Part 2461 matched 414/679 normalized functions, 1/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2461-mapped-sequences/README.md).
+
+Part 2460 matched 414/679 normalized functions, 1/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2460-projected-products/README.md).
+
+Part 2459 matched 414/679 normalized functions, 1/24 files plus 31/31 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2459-column-tails/README.md).
+
+Part 2458 matched 413/679 normalized functions, 1/24 files plus 172/172 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2458-saved-products/README.md).
+
+Part 2457 matched 412/679 normalized functions, 1/24 files plus 15/15 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2457-record-replacements/README.md).
+
+Part 2456 matched 410/679 normalized functions, 1/24 files plus 108/108 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2456-predicate-scans/README.md).
+
+Part 2455 matched 408/679 normalized functions, 1/24 files plus 165/165 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2455-mapped-captures/README.md).
+
+Part 2454 matched 406/679 normalized functions, 1/24 files plus 131/131 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2454-projected-calls/README.md).
+
+Part 2453 matched 404/679 normalized functions, 1/24 files plus 8/8 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2453-excluded-keys/README.md).
+
+Part 2452 matched 403/679 normalized functions, 1/24 files plus 31/31 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2452-tuple-list-omission/README.md).
+
+Part 2451 matched 402/679 normalized functions, 1/24 files plus 127/127 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2451-list-products/README.md).
+
+Part 2450 matched 401/679 normalized functions, 0/24 files plus 38/38 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2450-arity-products/README.md).
+
+Part 2449 matched 400/679 normalized functions, 0/24 files plus 6/6 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2449-tail-success/README.md).
+
+Part 2448 matched 399/679 normalized functions, 0/24 files plus 95/95 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2448-tagged-products/README.md).
+
+Part 2447 matched 398/679 normalized functions, 0/24 files plus 2/2 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2447-constructor-runs/README.md).
+
+Part 2446 matched 397/679 normalized functions, 0/24 files plus 3/3 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2446-tuple-inputs/README.md).
+
+Part 2445 matched 394/679 normalized functions, 0/24 files plus 48/48 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2445-proven-tail-guards/README.md).
+
+Part 2444 matched 392/679 normalized functions, 0/24 files plus 29/29 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2444-arm-constants/README.md).
+
+Part 2443 matched 391/679 normalized functions, 0/24 files plus 20/20 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2443-predicate-references/README.md).
+
+Part 2442 matched 385/679 normalized functions, 0/24 files plus 4/4 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2442-shared-columns/README.md).
+
+Part 2441 matched 383/679 normalized functions, 0/24 files plus 10/10 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2441-apply-frames/README.md).
+
+Part 2440 matched 381/679 normalized functions, 0/24 files plus 5/5 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
+Part 2439 matched 380/679 normalized functions, 0/24 files plus 13/13 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2439-local-selector/README.md).
+
+Part 2438 matched 1649/1649 normalized functions, 48/48 files plus 802/802 controls. A separate probe of 25 more found 24 different and one source rejection. The other 491 were not measured. [Validation](validation/part-2438-setup-delivery/README.md).
+
+Part 2437 matched 1648/1649 normalized functions, 47/48 files plus 16/16 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2437-watched-exit/README.md).
+
+Part 2436 matched 1647/1649 normalized functions, 47/48 files plus 19/19 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2436-callback-replies/README.md).
+
+Part 2435 matched 1646/1649 normalized functions, 47/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2435-wrapped-options/README.md).
+
+Part 2434 matched 1645/1649 normalized functions, 47/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2434-typed-mail/README.md).
+
+Part 2433 matched 1644/1649 normalized functions, 47/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2433-pending-answers/README.md).
+
+Part 2432 matched 1643/1649 normalized functions, 47/48 files plus 12/12 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2432-visit-counters/README.md).
+
+Part 2431 matched 1642/1649 normalized functions, 47/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2431-retained-routes/README.md).
+
+Part 2430 matched 1639/1649 normalized functions, 47/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2430-caught-groups/README.md).
+
+Part 2429 matched 1636/1649 normalized functions, 47/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2429-dual-marker/README.md).
+
+Part 2428 matched 1635/1649 normalized functions, 47/48 files plus 21/21 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2428-mail-columns/README.md).
+
+Part 2427 matched 1632/1649 normalized functions, 47/48 files plus 9/9 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2427-fold-columns/README.md).
+
+Part 2426 matched 1629/1649 normalized functions, 46/48 files plus 18/18 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2426-joined-columns/README.md).
+
+Part 2425 matched 1626/1649 normalized functions, 46/48 files plus 23/23 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2425-guarded-callbacks/README.md).
+
+Part 2424 matched 1623/1649 normalized functions, 46/48 files plus 34/34 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2424-remote-columns/README.md).
+
+Part 2423 matched 1618/1649 normalized functions, 46/48 files plus 9/9 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2423-singleton-alternatives/README.md).
+
+Part 2422 matched 1616/1649 normalized functions, 46/48 files plus 43/43 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2422-projected-order/README.md).
+
+Part 2421 matched 1616/1649 normalized functions, 45/48 files plus 14/14 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2421-nested-envelopes/README.md).
+
+Part 2420 matched 1615/1649 normalized functions, 45/48 files plus 12/12 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
+Part 2419 matched 1614/1649 normalized functions, 45/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2419-retained-columns/README.md).
+
+Part 2418 matched 1613/1649 normalized functions, 45/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2418-excluded-columns/README.md).
+
+Part 2417 matched 1612/1649 normalized functions, 45/48 files plus 13/13 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2417-finite-projection/README.md).
+
+Part 2416 matched 1611/1649 normalized functions, 45/48 files plus 10/10 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2416-grouped-record-fold/README.md).
+
+Part 2415 matched 1610/1649 normalized functions, 45/48 files plus 40/40 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2415-pair-accumulator/README.md).
+
+Part 2414 matched 1609/1649 normalized functions, 45/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2414-nested-lookups/README.md).
+
+Part 2413 matched 1608/1649 normalized functions, 45/48 files plus 8/8 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2413-mapped-pairs/README.md).
+
+Part 2412 matched 1607/1649 normalized functions, 45/48 files plus 75/75 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2412-projected-fields/README.md).
+
+Part 2411 matched 1605/1649 normalized functions, 45/48 files plus 206/206 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2411-record-aliases/README.md).
+
+Part 2410 matched 1603/1649 normalized functions, 45/48 files plus 183/183 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2410-captured-difference/README.md).
+
+Part 2409 matched 1601/1649 normalized functions, 44/48 files plus 12/12 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2409-guarded-rows/README.md).
+
+Part 2408 matched 1600/1649 normalized functions, 44/48 files plus 42/42 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2408-pair-flow/README.md).
+
+Part 2407 matched 1599/1649 normalized functions, 44/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2407-saved-closure/README.md).
+
+Part 2406 matched 1598/1649 normalized functions, 44/48 files plus 34/34 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2406-nested-cells/README.md).
+
+Part 2405 matched 1597/1649 normalized functions, 44/48 files plus 68/68 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2405-membership-projection/README.md).
+
+Part 2404 matched 1596/1649 normalized functions, 44/48 files plus 22/22 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2404-difference-dispatch/README.md).
+
+Part 2403 matched 1595/1649 normalized functions, 44/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2403-key-append/README.md).
+
+Part 2402 matched 1593/1649 normalized functions, 44/48 files plus 11/11 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2402-singleton-traversals/README.md).
+
+Part 2401 matched 1586/1649 normalized functions, 44/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2401-timed-monitor/README.md).
+
+Part 2400 matched 1585/1649 normalized functions, 43/48 files plus 17/17 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2400-protected-pairs/README.md).
+
+Part 2399 matched 1584/1649 normalized functions, 43/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2399-collection-dispatch/README.md).
+
+Part 2398 matched 1583/1649 normalized functions, 43/48 files plus 83/83 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2398-tuple-append/README.md).
+
+Part 2397 matched 1582/1649 normalized functions, 43/48 files plus 23/23 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2397-recursive-map-fields/README.md).
+
+Part 2396 matched 1581/1649 normalized functions, 43/48 files plus 27/27 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2396-nested-map-defaults/README.md).
+
+Part 2395 matched 1580/1649 normalized functions, 43/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2395-receive-map-guards/README.md).
+
+Part 2394 matched 1579/1649 normalized functions, 43/48 files plus 25/25 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2394-map-value-joins/README.md).
+
+Part 2393 matched 1577/1649 normalized functions, 43/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2393-nested-map-paths/README.md).
+
+Part 2392 matched 1575/1649 normalized functions, 43/48 files plus 29/29 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
+Part 2391 matched 1574/1649 normalized functions, 42/48 files plus 13/13 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2391-tagged-effects/README.md).
+
+Part 2390 matched 1573/1649 normalized functions, 42/48 files plus 17/17 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2390-monitor-joins/README.md).
+
+Part 2389 matched 1572/1649 normalized functions, 42/48 files plus 25/25 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2389-guarded-cursor/README.md).
+
+Part 2388 matched 1570/1649 normalized functions, 42/48 files plus 23/23 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2388-counted-queue/README.md).
+
+Part 2387 matched 1567/1649 normalized functions, 42/48 files plus 48/48 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2387-field-proofs/README.md).
+
+Part 2386 matched 1565/1649 normalized functions, 42/48 files plus 64/64 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2386-notified-products/README.md).
+
+Part 2385 matched 1563/1649 normalized functions, 42/48 files plus 27/27 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
+Part 2384 matched 1560/1649 normalized functions, 41/48 files plus 22/22 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2384-projected-map/README.md).
+
+Part 2383 matched 1559/1649 normalized functions, 41/48 files plus 30/30 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2383-finite-retry/README.md).
+
+Part 2382 matched 1558/1649 normalized functions, 41/48 files plus 24/24 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2382-length-continuations/README.md).
+
+Part 2381 matched 1555/1649 normalized functions, 41/48 files plus 43/43 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2381-disjoint-payloads/README.md).
+
+Part 2380 matched 1553/1649 normalized functions, 41/48 files plus 46/46 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2380-protected-append/README.md).
+
+Part 2379 matched 1548/1649 normalized functions, 41/48 files plus 19/19 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2379-protected-sources/README.md).
+
+Part 2378 matched 1546/1649 normalized functions, 41/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2378-protected-calls/README.md).
+
+Part 2377 matched 1544/1649 normalized functions, 41/48 files plus 10/10 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2377-projected-return/README.md).
+
+Part 2376 matched 1543/1649 normalized functions, 41/48 files plus 56/56 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2376-nested-rows/README.md).
+
+Part 2375 matched 1540/1649 normalized functions, 41/48 files plus 15/15 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2375-map-watch/README.md).
+
+Part 2374 matched 1538/1649 normalized functions, 41/48 files plus 21/21 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2374-send-continuations/README.md).
+
+Part 2373 matched 1536/1649 normalized functions, 41/48 files plus 28/28 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2373-product-sends/README.md).
+
+Part 2372 matched 1535/1649 normalized functions, 41/48 files plus 52/52 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2372-receive-product-returns/README.md).
+
+Part 2371 matched 1533/1649 normalized functions, 41/48 files plus 2/2 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2371-projected-replies/README.md).
+
+Part 2370 matched 1530/1649 normalized functions, 41/48 files plus 13/13 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2370-measured-arguments/README.md).
+
+Part 2369 matched 1529/1649 normalized functions, 41/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2369-dominating-literals/README.md).
+
+Part 2368 matched 1529/1649 normalized functions, 41/48 files plus 32/32 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2368-protected-resources/README.md).
+
+Part 2367 matched 1526/1649 normalized functions, 40/48 files plus 4/4 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2367-indexed-conversion/README.md).
+
+Part 2366 matched 1524/1649 normalized functions, 40/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2366-reversed-pairs/README.md).
+
+Part 2365 matched 1522/1649 normalized functions, 40/48 files plus 17/17 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2365-prefix-columns/README.md).
+
+Part 2364 matched 1521/1649 normalized functions, 40/48 files plus 22/22 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2364-mailbox-paths/README.md).
+
+Part 2363 matched 1519/1649 normalized functions, 40/48 files plus 14/14 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2363-paired-masks/README.md).
+
+Part 2362 matched 1517/1649 normalized functions, 40/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2362-normalized-fields/README.md).
+
+Part 2361 matched 1515/1649 normalized functions, 40/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2361-reply-retries/README.md).
+
+Part 2360 matched 1513/1649 normalized functions, 40/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2360-bounded-requests/README.md).
+
+Part 2359 matched 1510/1649 normalized functions, 40/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2359-projected-binaries/README.md).
+
+Part 2358 matched 1508/1649 normalized functions, 40/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2358-receive-accumulator/README.md).
+
+Part 2357 matched 1506/1649 normalized functions, 40/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2357-protected-values/README.md).
+
+Part 2356 matched 1505/1649 normalized functions, 40/48 files plus 8/8 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2356-guarded-inputs/README.md).
+
+Part 2355 matched 1503/1649 normalized functions, 40/48 files plus 104/104 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2355-column-branches/README.md).
+
+Part 2354 matched 1502/1649 normalized functions, 40/48 files plus 104/104 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2354-record-selector/README.md).
+
+Part 2353 matched 1500/1649 normalized functions, 40/48 files plus 142/142 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2353-tag-returns/README.md).
+
+Part 2352 matched 1499/1649 normalized functions, 40/48 files plus 87/87 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2352-live-projections/README.md).
+
+Part 2351 matched 1497/1649 normalized functions, 40/48 files plus 121/121 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2351-cons-branches/README.md).
+
+Part 2350 matched 1494/1649 normalized functions, 40/48 files plus 121/121 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2350-field-destinations/README.md).
+
+Part 2349 matched 1493/1649 normalized functions, 40/48 files plus 136/136 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
+Part 2348 matched 1492/1649 normalized functions, 40/48 files plus 54/54 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
+Part 2347 matched 1490/1649 normalized functions, 40/48 files plus 30/30 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
+Part 2346 matched 1487/1649 normalized functions, 40/48 files plus 42/42 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2346-bitwise-result-registers/README.md).
+
+Part 2345 matched 1486/1649 normalized functions, 40/48 files plus 16/16 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2345-guard-entry-order/README.md).
+
+Part 2344 matched 1484/1649 normalized functions, 40/48 files plus 40/40 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
+
+Part 2343 matched 1483/1649 normalized functions, 40/48 files plus 51/51 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2343-list-send-effects/README.md).
+
+Part 2342 matched 1482/1649 normalized functions, 40/48 files plus 76/76 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
+
+Part 2341 matched 1480/1649 normalized functions, 40/48 files plus 69/69 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
+Part 2340 matched 1479/1649 normalized functions, 40/48 files plus 64/64 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
+Part 2339 matched 1478/1649 normalized functions. Files remain 40/48 plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2339-independent-tail-fields/README.md).
+
+Part 2338 matched 1477/1649 normalized functions. Files remain 40/48 plus 518/518 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2338-record-callers/README.md).
+
+Part 2337 matched binary.beam in full, 40/48 candidates and 802/802 controls. This measures 842/850 files. The remaining 516 files await remeasurement. [Validation](validation/part-2337-selected-closures/README.md).
+
+Part 2336 reached 45/46 matching functions in binary. Files remain 39/48 plus 162/162 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2336-signed-slice-options/README.md).
+
+Part 2335 reached 43/46 matching functions in binary. Files remain 39/48 plus 22/22 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2335-slice-producers/README.md).
+
+Part 2334 reached 41/46 matching functions in binary. Files remain 39/48 plus 6/6 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
+Part 2333 reached 39/46 matching functions in binary. Files remain 39/48 plus 70/70 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2333-protected-arguments/README.md).
+
+Part 2332 reached 34/46 matching functions in binary. Files remain 39/48 plus 8/8 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
+Part 2331 eliminated 16 residual calls in binary. Matching files remain 39/48 plus 29/29 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2331-inline-generators/README.md).
+
+Part 2330 reached 1458/1649 normalized functions. Whole files reached 39/48 and 802/802 controls, 841/850. Another 516 paths were outside this measurement. Part 2319 measured 840/850 separately. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
+Part 2329 reached 1456/1649 normalized functions. Whole files remain 38/48 and 108/108 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
+Part 2328 reached 1455/1649 normalized functions. Whole files remain 38/48 and 146/146 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2328-retained-tuple-appends/README.md).
+
+Part 2327 reached 1454/1649 normalized functions. Whole files remain 38/48 and 113/113 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2327-partitioned-cons-rows/README.md).
+
+Part 2326 reached 1453/1649 normalized functions. Whole files remain 38/48 and 104/104 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2326-masked-list-cursors/README.md).
+
+Part 2325 reached 1452/1649 normalized functions. Whole files remain 38/48 and 99/99 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2325-tagged-list-continuations/README.md).
+
+Part 2324 reached 1451/1649 normalized functions. Whole files remain 38/48 and 75/75 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2324-caught-reason-selection/README.md).
+
+Part 2323 reached 1450/1649 normalized functions. Whole files remain 38/48 and 30/30 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2323-counted-head-selection/README.md).
+
+Part 2322 reached 1448/1649 normalized functions. Whole files remain 38/48 and 30/30 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2322-measured-call-arguments/README.md).
+
+Part 2321 reached 1446/1649 normalized functions. Whole files remain 38/48 and 56/56 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
+
+Part 2320 reached 1444/1649 normalized functions. Whole files remain 38/48 and 72/72 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2320-measured-list-offsets/README.md).
+
+Part 2319 reached 1440/1649 normalized functions. Whole files reached 38/48 plus 802/802 controls, 840/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
+Part 2318 reached 1439/1649 normalized functions. Whole files remain 37/48 and 132/132 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
+
+Part 2317 reached 1438/1649 normalized functions. Whole files remain 37/48 and 121/121 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
+Part 2316 reached 1437/1649 normalized functions. Whole files remain 37/48 and 120/120 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2316-maybe-list-continuations/README.md).
+
+Part 2315 reached 1435/1649 normalized functions. Whole files remain 37/48 and 32/32 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
+Part 2314 reached 1433/1649 normalized functions. Whole files remain 37/48 and 50/50 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2314-delayed-record-reads/README.md).
+
+Part 2313 reached 1430/1649 normalized functions. Whole files remain 37/48 and 225/225 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
+Part 2312 reached 1427/1649 normalized functions. Whole files remain 37/48 and 147/147 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2312-literal-record-fields/README.md).
+
+Part 2311 reached 1422/1649 normalized functions. Whole files reached 37/48 plus 802/802 controls, 839/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2311-record-stack-joins/README.md).
+
+Part 2310 reached 1421/1649 normalized functions. Whole files remain 36/48 and 19/19 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2310-record-callback-dispatch/README.md).
+
+Part 2309 reached 1420/1649 normalized functions. Whole files remain 36/48 and 27/27 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2309-captured-receive-tails/README.md).
+
+Part 2308 reached 1418/1649 normalized functions. Whole files remain 36/48 and 32/32 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
+Part 2307 reached 1416/1649 normalized functions. Whole files remain 36/48 and 48/48 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
+
+Part 2306 reached 1414/1649 normalized functions. Whole files remain 36/48 and 158/158 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2306-tuple-result-flow/README.md).
+
+Part 2305 reached 1411/1649 normalized functions. Whole files remain 36/48 and 173/173 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2305-trimmed-arguments/README.md).
+
+Part 2304 reached 1408/1649 normalized functions. Whole files remain 36/48 and 23/23 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2304-tuple-field-lists/README.md).
+
+Part 2303 reached 1404/1649 normalized functions. Whole files reached 36/48 plus 802/802 controls, 838/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
+Part 2302 reached 1403/1649 normalized functions. Whole files remain 35/48 and 24/24 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2302-reported-callbacks/README.md).
+
+Part 2301 reached 1402/1649 normalized functions. Whole files remain 35/48 and 34/34 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2301-depth-walk/README.md).
+
+Part 2300 reached 1401/1649 normalized functions. Whole files remain 35/48 and 65/65 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2300-nested-state-fallback/README.md).
+
+Part 2299 reached 1400/1649 normalized functions. Whole files remain 35/48 and 22/22 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
+Part 2298 reached 1398/1649 normalized functions. Whole files remain 35/48 and 23/23 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2298-record-map-lifetimes/README.md).
+
+Part 2297 reached 1396/1649 normalized functions. Whole files remain 35/48 and 30/30 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2297-fold-remainder/README.md).
+
+Part 2296 reached 1395/1649 normalized functions. Whole files remain 35/48 and 16/16 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2296-map-fold-edges/README.md).
+
+Part 2295 reached 1393/1649 normalized functions. Whole files remain 35/48 and 98/98 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2295-record-products/README.md).
+
+Part 2294 reached 1391/1649 normalized functions. Whole files remain 35/48 and 75/75 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2294-take-edges/README.md).
+
+Part 2293 removed 5 extra local functions. Normalized functions reached 1388/1649. Whole files remain 35/48 and 16/16 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2293-release-inlining/README.md).
+
+Part 2292 reached 1387/1649 normalized functions. Whole files reached 35/48 plus 802/802 controls, 837/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2292-joined-projections/README.md).
+
+Part 2291 reached 1385/1649 normalized functions. Whole files remain 34/48 and 341/341 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2291-callback-tables/README.md).
+
+Part 2290 reached 1383/1649 normalized functions. Whole files remain 34/48 and 289/289 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2290-tagged-streams/README.md).
+
+Part 2289 reached 1380/1649 normalized functions. Whole files remain 34/48 and 543/543 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2289-retained-call-arguments/README.md).
+
+Part 2288 reached 1376/1649 normalized functions. Whole files remain 34/48 and 260/260 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2288-nested-character-scans/README.md).
+
+Part 2287 reached 1374/1649 normalized functions. Whole files remain 34/48 and 260/260 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2287-guarded-character-scans/README.md).
+
+Part 2286 reached 1371/1649 normalized functions. Whole files reached 34/48 plus 802/802 controls, 836/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2286-state-dispatch/README.md).
+
+Part 2285 reached 1369/1649 normalized functions. Whole files remain 33/48 and 190/190 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2285-protected-record-updates/README.md).
+
+Part 2284 reached 1368/1649 normalized functions. Whole files remain 33/48 and 429/429 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2284-guarded-replies/README.md).
+
+Part 2283 reached 1367/1649 normalized functions. Whole files remain 33/48 and 27/27 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2283-record-exits/README.md).
+
+Part 2282 reached 1365/1649 normalized functions. Whole files remain 33/48 and 135/135 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2282-protected-choices/README.md).
+
+Part 2281 reached 1362/1649 normalized functions. Whole files remain 33/48 and 64/64 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2281-signal-choices/README.md).
+
+Part 2280 reached 1358/1649 normalized functions. Whole files remain 33/48 and 342/342 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2280-monitored-return/README.md).
+
+Part 2279 reached 1357/1649 normalized functions. Whole files remain 33/48 and 315/315 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2279-option-rows/README.md).
+
+Part 2278 reached 1355/1649 normalized functions. Whole files reached 33/48 plus 802/802 controls, 835/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2278-tagged-effects/README.md).
+
+Part 2277 reached 1353/1649 normalized functions. Whole files remain 32/48 and 195/195 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2277-counted-tails/README.md).
+
+Part 2276 reached 1351/1649 normalized functions. Whole files remain 32/48 and 49/49 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2276-checked-carriers/README.md).
+
+Part 2275 reached 1349/1649 normalized functions. Whole files remain 32/48 and 162/162 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2275-delayed-input-products/README.md).
+
+Part 2274 reached 1347/1649 normalized functions. Whole files remain 32/48 and 64/64 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
+Part 2273 reached 1345/1649 normalized functions. Whole files remain 32/48 and 378/378 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2273-captured-reductions/README.md).
+
+Part 2272 reached 1341/1649 normalized functions. Whole files reached 32/48 and 276/276 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2272-variant-continuations/README.md).
+
+Part 2271 reached 1340/1649 normalized functions. Whole files remain 31/48 and 49/49 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2271-receive-route-columns/README.md).
+
+Part 2270 reached 1339/1649 normalized functions. Whole files remain 31/48 and 135/135 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
+Part 2269 reached 1338/1649 normalized functions. Whole files remain 31/48 and 42/42 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
+
+Part 2268 reached 1336/1649 normalized functions. Whole files remain 31/48 and 110/110 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2268-record-use-order/README.md).
+
+Part 2267 reached 1334/1649 normalized functions. Whole files remain 31/48 and 57/57 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2267-nested-variant-rows/README.md).
+
+Part 2266 reached 1331/1649 normalized functions. Whole files remain 31/48 and 138/138 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2266-guarded-effect-joins/README.md).
+
+Part 2265 reached 1330/1649 normalized functions. Whole files remain 31/48 and 55/55 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2265-receive-columns/README.md).
+
+Part 2264 reached 1329/1649 normalized functions. Whole files remain 31/48 and 228/228 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
+Part 2263 reached 1328/1649 normalized functions. Whole files remain 31/48 and 310/310 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2263-list-column-lifetimes/README.md).
+
+Part 2262 reached 1325/1649 normalized functions. Whole files remain 31/48 and 76/76 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
+Part 2261 reached 1323/1649 normalized functions. Whole files remain 31/48 and 80/80 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
+Part 2260 reached 1321/1649 normalized functions. Whole files remain 31/48 and 50/50 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
+Part 2259 reached 1319/1649 normalized functions. Whole files remain 31/48 and 7/7 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
+Part 2258 reached 1318/1649 normalized functions. Whole files remain 31/48 and 250/250 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2258-terminal-lookups/README.md).
+
+Part 2257 measured 833/850 whole files, including 31/48 candidates and 802/802 controls. New match xmerl_eventp. Normalized functions 1315/1649. 516 files outside this run. [Validation](validation/part-2257-offset-scans/README.md).
+
+Part 2256 reached 1311/1649 normalized functions. Whole files remain 30/48 and 309/309 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2256-callback-options/README.md).
+
+Part 2255 reached 1309/1649 normalized functions. Whole files remain 30/48 and 296/296 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2255-continuation-rows/README.md).
+
+Part 2254 reached 1304/1649 normalized functions. Whole files remain 30/48 and 359/359 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2254-guarded-streams/README.md).
+
+Part 2253 measured 832/850 whole files, including 30/48 candidates and 802/802 controls. New match diameter_sync. Normalized functions 1297/1649. 516 files outside this run. [Validation](validation/part-2253-correlated-dispatch/README.md).
+
+Part 2252 reached 1290/1649 normalized functions. Whole files remain 29/48 and 271/271 controls. Part 2249 measured 831/850 independently. [Validation](validation/part-2252-counted-transfers/README.md).
+
+Part 2251 reached 1286/1649 normalized functions. Whole files remain 29/48 and 324/324 controls. Part 2249 measured 831/850 independently. [Validation](validation/part-2251-deferred-transfers/README.md).
+
+Part 2250 reached 1280/1649 normalized functions. Whole files remain 29/48 and 601/601 controls. Part 2249 measured 831/850 independently. [Validation](validation/part-2250-closed-result-edges/README.md).
+
+Part 2249 reached 1269/1649 normalized functions. Whole files reached 29/48 and 802/802 controls, 831/850 overall. The other 516 remain outside this run. [Validation](validation/part-2249-binary-state-choices/README.md).
+
+Part 2248 reached 1268/1649 normalized functions. Whole files remain 28/48 and 56/56 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2248-shared-state-writes/README.md).
+
+Part 2247 reached 1267/1649 normalized functions. Whole files remain 28/48 and 347/347 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2247-protected-effects/README.md).
+
+Part 2246 reached 1266/1649 normalized functions. Whole files remain 28/48 and 44/44 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
+Part 2245 reached 1265/1649 normalized functions. Whole files remain 28/48 and 47/47 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2245-nested-map-transfers/README.md).
+
+Part 2244 reached 1264/1649 normalized functions. Whole files remain 28/48 and 311/311 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2244-private-bindings/README.md).
+
+Part 2243 reached 1264/1649 normalized functions. Whole files remain 28/48 and 28/28 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2243-shared-prefix/README.md).
+
+Part 2242 reached 1263/1649 normalized functions. Whole files remain 28/48 and 19/19 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
+Part 2241 reached 1262/1649 normalized functions. Whole files remain 28/48 and 82/82 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2241-measured-list-folds/README.md).
+
+Part 2240 reached 1260/1649 normalized functions. Whole files remain 28/48 and 66/66 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2240-map-continuations/README.md).
+
+Part 2239 reached 1257/1649 normalized functions. Whole files remain 28/48 and 31/31 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2239-clamped-sizes/README.md).
+
+Part 2238 reached 1255/1649 normalized functions. Whole files remain 28/48 and 27/27 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2238-guarded-sizes/README.md).
+
+Part 2237 reached 1253/1649 normalized functions, 28/48 whole candidates and 802/802 controls, 830/850 distinct files. Gained megaco_messenger_misc.beam. [Validation](validation/part-2237-measured-products/README.md).
+
+Part 2236 reached 1251/1649 normalized functions, 27/48 whole candidates and 102/102 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2236-caught-list-folds/README.md).
+
+Part 2235 reached 1250/1649 normalized functions, 27/48 whole candidates and 234/234 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
+
+Part 2234 reached 1249/1649 normalized functions, 27/48 whole candidates and 140/140 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2234-forwarded-record-updates/README.md).
+
+Part 2233 reached 1248/1649 normalized functions, 27/48 whole candidates and 219/219 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2233-numbered-list-branches/README.md).
+
+Part 2232 reached 1247/1649 normalized functions, 27/48 whole candidates and 229/229 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2232-caught-pairs/README.md).
+
+Part 2231 reached 1244/1649 normalized functions, 27/48 whole candidates and 199/199 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2231-tagged-transfers/README.md).
+
+Part 2230 reached 1242/1649 matching normalized functions, 27/48 whole candidates and 341/341 selected controls. [Validation](validation/part-2230-record-carriers/README.md).
+
+Part 2229 reached 1239/1649 matching normalized functions, 27/48 whole candidates and 51/51 controls. [Validation](validation/part-2229-outgoing-tuples/README.md).
+
+Part 2228 reached 1235/1649 matching normalized functions, 27/48 whole candidates and 46/46 selected controls. [Validation](validation/part-2228-live-entry-copies/README.md).
+
+Part 2227 added diameter_reg.beam. 1233/1649 matching normalized functions, 27/48 whole candidates and 159/159 selected controls. [Validation](validation/part-2227-partitioned-replies/README.md).
+
+Part 2226 reached 1232/1649 matching normalized functions, 26/48 whole candidates and 101/101 selected controls. [Validation](validation/part-2226-protected-record-folds/README.md).
+
+Part 2225 reached 1231/1649 matching normalized functions, 26/48 whole candidates and 251/251 selected controls. [Validation](validation/part-2225-projected-callbacks/README.md).
+
+Part 2224 reached 1230/1649 matching normalized functions, 26/48 whole candidates and 75/75 selected controls. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
+Part 2223 reached 1229/1649 matching normalized functions, 26/48 whole candidates and 85/85 selected controls. [Validation](validation/part-2223-comparison-effects/README.md).
+
+Part 2222 raises normalized function matches to 1228/1649. Whole files remain at 26/48 with 40/40 selected controls. [Validation](validation/part-2222-record-transfers/README.md).
+
+Part 2221 raises normalized function matches to 1227/1649. Whole files remain at 26/48 with 4/4 selected controls. [Validation](validation/part-2221-short-lived-call-results/README.md).
+
+Part 2220 raises normalized function matches to 1222/1649. Whole files remain at 26/48 with 123/123 selected controls. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
+Part 2219 raises normalized function matches to 1221/1649. Whole files remain at 26/48 with 242/242 selected controls. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
+Part 2218 raises normalized function matches to 1217/1649. Whole files remain at 26/48 with 37/37 selected controls. [Validation](validation/part-2218-record-map-folds/README.md).
+
+Part 2217 raises normalized function matches to 1215/1649. Whole files remain at 26/48 with 32/32 selected controls. [Validation](validation/part-2217-record-fold-branches/README.md).
+
+Part 2216 raises normalized function matches to 1213/1649. Whole files remain at 26/48 with 802/802 selected controls. [Validation](validation/part-2216-tail-copy-cycles/README.md).
+
+Part 2215 raises normalized function matches to 1208/1649. Whole files remain at 26/48 with 49/49 selected controls. [Validation](validation/part-2215-captured-filter-frames/README.md).
+
+Part 2214 raises normalized function matches to 1205/1649. Whole files remain at 26/48 with 49/49 selected controls. [Validation](validation/part-2214-nested-map-generators/README.md).
+
+Part 2213 raises normalized function matches to 1199/1649. Whole files remain at 26/48 with 164/164 selected controls. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
+Part 2212 raises normalized function matches to 1197/1649. Whole files remain at 26/48 with 202/202 selected controls. [Validation](validation/part-2212-last-stack-argument/README.md).
+
+Part 2211 raises normalized function matches to 1194/1649. Whole files rise to 26/48 with 802/802 controls. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
+Part 2210 raises normalized function matches to 1189/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2210-private-state-scans/README.md).
+
+Part 2209 raises normalized function matches to 1185/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
+Part 2208 raises normalized function matches to 1180/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2208-ordered-scan-guards/README.md).
+
+Part 2207 matches 827 of 856 whole files. Normalized function matches rose by 11 on 48 candidates and 14 on six additional modules. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
+Part 2206 adds diameter_types. Whole files match on 25/48 candidates and 287/287 controls. Normalized reference functions match on 1163/1649. [Validation](validation/part-2206-dynamic-segments/README.md).
+
+Part 2205 raises normalized function matches to 1158/1649. Whole files remain at 24/48 and 287/287 controls. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
+Part 2204 raises normalized function matches to 1147/1649. Whole files remain at 24/48 with 287/287 controls after the correction. [Validation](validation/part-2204-fixed-codec-positions/README.md).
+
+Part 2203 raises normalized function matches to 1136/1649. Whole files reached 24/48 and 286/286 controls. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
+Part 2202 raises normalized function matches to 1124/1649. Whole files remain at 23/48 and 286/286 controls. [Validation](validation/part-2202-guarded-type-proofs/README.md).
+
+Part 2201 adds edoc_doclet, bringing the same candidates to 23/48. All 286 selected controls remain identical. A further 1,032 paths are outside this run. [Validation](validation/part-2201-checked-list-producers/README.md).
+
+Part 2200 adds megaco_udp and restores asn1rt_nif. The current build matches 824/851 whole files. Another 515 paths are outside this run. [Validation](validation/part-2200-record-guard-forwarding/README.md).
+
+Part 2199 adds ssh_fsm_userauth_server. The same build matches 306 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2199-protected-callback-selection/README.md).
+
+Part 2198 adds dbg_wx_break_win. The same build matches 305 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
+
+Part 2197 adds group_history. The same build matches 304 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2197-guarded-effect-ranges/README.md).
+
+Part 2196 adds slave. The same build matches 303 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2196-list-entry-lifetimes/README.md).
+
+Part 2195 adds ct_slave. The same build matches 302 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2195-filtered-call-frames/README.md).
+
+Part 2194 adds dialyzer_plt. The same build matches 301 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2194-checked-list-producers/README.md).
+
+Part 2193 adds ssh_system_sup. The same build matches 300 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2193-protected-receive-edges/README.md).
+
+Part 2192 adds proplists. The same build matches 299 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2192-keyed-list-guards/README.md).
+
+Part 2191 adds rec_env. The same build matches 298 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2191-cons-arity-dispatch/README.md).
+
+Part 2190 matches 297 of 345 Windows files with no file changes and 23 more matching functions. Another 1,021 paths remain outside the sample. [Validation](validation/part-2190-residual-closure-names/README.md).
+
+Part 2189 matches 297 of 345 Windows files with no file changes and 22 more matching functions. Another 1,021 paths remain outside the sample. [Validation](validation/part-2189-protected-entry-values/README.md).
+
+Part 2188 adds application. The same build matches 297 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2188-guarded-application-calls/README.md).
+
+Part 2187 adds snmp_generic_mnesia. The same build matches 342 of 379 checked Windows images with no loss. Another 987 paths remain outside the sample. [Validation](validation/part-2187-checked-pair-projections/README.md).
+
+Part 2186 improves partial call setup and atom predicates in the direct emitter. The same build matches 812 of 858 checked Windows images with no loss. Another 508 paths remain outside the sample. [Validation](validation/part-2186-independent-call-inputs/README.md).
+
+Part 2185 improves exact predicates in the direct emitter. The same build matches 295 of 341 checked Windows images with no loss. Another 1,025 paths remain outside the sample. [Validation](validation/part-2185-redundant-branches/README.md).
+
+Part 2184 adds http_transport. The same build matches 295 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2184-tagged-call-columns/README.md).
+
 Part 2183 adds httpd. The same build matches 294 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2183-guarded-service-calls/README.md).
 
 Part 2182 adds zstd. The same build matches 293 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2182-stateful-callbacks/README.md).

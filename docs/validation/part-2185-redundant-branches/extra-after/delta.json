@@ -1,0 +1,86 @@
+{
+  "cover": {
+    "total": 278,
+    "equal": 124,
+    "old": 124,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_logs": {
+    "total": 244,
+    "equal": 101,
+    "old": 100,
+    "gained": [
+      "basic_html/0"
+    ],
+    "lost": [],
+    "changed": [
+      "basic_html/0"
+    ]
+  },
+  "ct_master_logs": {
+    "total": 76,
+    "equal": 46,
+    "old": 45,
+    "gained": [
+      "basic_html/0"
+    ],
+    "lost": [],
+    "changed": [
+      "basic_html/0"
+    ]
+  },
+  "edoc_layout": {
+    "total": 164,
+    "equal": 71,
+    "old": 70,
+    "gained": [
+      "is_exported/1"
+    ],
+    "lost": [],
+    "changed": [
+      "is_exported/1"
+    ]
+  },
+  "erl_lint": {
+    "total": 612,
+    "equal": 123,
+    "old": 123,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "is_imported_from_erlang/2"
+    ]
+  },
+  "logger_formatter": {
+    "total": 45,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "offset_to_utc/1"
+    ]
+  },
+  "snmp_framework_mib": {
+    "total": 64,
+    "equal": 39,
+    "old": 38,
+    "gained": [
+      "check_status/3"
+    ],
+    "lost": [],
+    "changed": [
+      "check_status/3"
+    ]
+  },
+  "test_server": {
+    "total": 212,
+    "equal": 81,
+    "old": 81,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

@@ -417,14 +417,23 @@ internal sealed partial class BeamModuleCompiler
         int entry,
         int arity,
         Term?[]? tupleFields = null,
-        int singletonWrappers = 0
+        int singletonWrappers = 0,
+        Term? suffix = null
     )
     {
         EmitFieldCall(arity, entry);
-        int heapWords = ConsHeapWords * (1 + singletonWrappers) + (tupleFields is null ? 0 : tupleFields.Length + 1);
+        int cells = 1 + singletonWrappers + (suffix is null ? 0 : 1);
+        int heapWords = ConsHeapWords * cells + (tupleFields is null ? 0 : tupleFields.Length + 1);
         Op(TestHeap, BeamWire.UnsignedTag, heapWords);
         Operand(BeamWire.UnsignedTag, 1);
-        if (tupleFields is null)
+        if (suffix is not null)
+        {
+            Op(PutList, YRegisterTag, 0);
+            LiteralOperand(suffix);
+            Operand(XRegisterTag, 1);
+            Op(PutList, XRegisterTag, 1);
+        }
+        else if (tupleFields is null)
         {
             Op(PutList, YRegisterTag, 0);
         }

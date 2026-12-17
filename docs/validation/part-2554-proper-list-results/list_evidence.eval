@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=list_evidence,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,b}=M:one([{k,b}]), error=M:one([{no,b}]),error=M:one([{k,a},{k,b}]),b=M:pair([{k,b}]),
+missing=M:pair([]),empty=M:filtered([1]),[a,b]=M:filtered([a,1,b]),
+missing=M:improper([{k,a}],not_a_list),a=M:improper([{k,a}],[]),
+try M:one([a|bad]) of V->error(V) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

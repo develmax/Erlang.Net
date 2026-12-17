@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=deferred_payload,{module,M}=code:load_abs(filename:rootname(File)),
+key=M:run(key,{ready,<<"abc">>}),"yek"=get(key),{key,<<"a">>}=M:keep(key,{ready,<<"a">>}),<<97,7>>=get(key),
+{'EXIT',{function_clause,_}}=catch M:run(key,{no,12}),<<97,7>>=get(key),
+{'EXIT',{badarg,_}}=catch M:run(key,{ready,42}),before=get(key),io:format("ok~n"),halt().

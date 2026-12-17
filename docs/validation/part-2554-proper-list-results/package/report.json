@@ -1,0 +1,65 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 8,
+  "Counts": {
+    "Different": 8
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_layout.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_layout.erl",
+      "Detail": "Original length 58752, generated length 60568. AtU8 3127-\u003E2992, Code 16851-\u003E18845, ImpT 520-\u003E544, ExpT 160-\u003E160, FunT 364-\u003E364, LitT 2931-\u003E2972, LocT 1816-\u003E1744, Attr 39-\u003E39, Line 890-\u003E912, Type 70-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_lib.beam",
+      "Status": "Different",
+      "Source": "lib\\eunit-2.11\\src\\eunit_lib.erl",
+      "Detail": "Original length 49412, generated length 52500. AtU8 3393-\u003E3524, Code 13183-\u003E16047, ImpT 460-\u003E448, ExpT 340-\u003E340, FunT 2044-\u003E2164, LitT 5110-\u003E5057, LocT 1240-\u003E1300, Attr 218-\u003E218, Line 452-\u003E452, Type 48-\u003E28",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\observer_tv_table.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\observer_tv_table.erl",
+      "Detail": "Original length 53112, generated length 55032. AtU8 2366-\u003E2386, Code 11536-\u003E13572, ImpT 1336-\u003E1408, ExpT 148-\u003E148, FunT 172-\u003E172, LitT 1285-\u003E1243, LocT 520-\u003E508, Attr 120-\u003E120, Line 690-\u003E708, Type 181-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\leex.beam",
+      "Status": "Different",
+      "Source": "lib\\parsetools-2.8\\src\\leex.erl",
+      "Detail": "Original length 92148, generated length 95872. AtU8 4140-\u003E3938, Code 24767-\u003E28904, ImpT 1096-\u003E1156, ExpT 148-\u003E148, FunT 556-\u003E556, LitT 4560-\u003E4590, LocT 2236-\u003E2140, Attr 39-\u003E39, Line 1355-\u003E1347, Type 220-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\reltool-1.1\\ebin\\reltool_target.beam",
+      "Status": "Different",
+      "Source": "lib\\reltool-1.1\\src\\reltool_target.erl",
+      "Detail": "Original length 66948, generated length 68240. AtU8 3876-\u003E3373, Code 18586-\u003E20597, ImpT 844-\u003E856, ExpT 148-\u003E148, FunT 364-\u003E388, LitT 1950-\u003E1926, LocT 1420-\u003E1204, Attr 64-\u003E64, Line 916-\u003E918, Type 80-\u003E58",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\runtime_tools-2.5\\ebin\\dbg.beam",
+      "Status": "Different",
+      "Source": "lib\\runtime_tools-2.5\\src\\dbg.erl",
+      "Detail": "Original length 105064, generated length 106680. AtU8 4026-\u003E4016, Code 23886-\u003E25596, ImpT 1312-\u003E1348, ExpT 856-\u003E856, FunT 892-\u003E892, LitT 7215-\u003E7165, LocT 1396-\u003E1396, Attr 213-\u003E213, Line 1577-\u003E1623, Type 193-\u003E84",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\sasl-4.4\\ebin\\systools_make.beam",
+      "Status": "Different",
+      "Source": "lib\\sasl-4.4\\src\\systools_make.erl",
+      "Detail": "Original length 97820, generated length 101348. AtU8 5581-\u003E5390, Code 28073-\u003E31969, ImpT 1024-\u003E1024, ExpT 196-\u003E196, FunT 868-\u003E868, LitT 4652-\u003E4581, LocT 2416-\u003E2308, Attr 39-\u003E39, Line 1578-\u003E1606, Type 58-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_certificate.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\ssl_certificate.erl",
+      "Detail": "Original length 48352, generated length 50372. AtU8 3219-\u003E3107, Code 9794-\u003E12012, ImpT 628-\u003E688, ExpT 208-\u003E208, FunT 172-\u003E196, LitT 1093-\u003E1004, LocT 760-\u003E700, Attr 39-\u003E39, Line 410-\u003E422, Type 44-\u003E16",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

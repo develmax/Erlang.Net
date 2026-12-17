@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=ct_ssh,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ok=logger:set_primary_config(level,none),
+{Dead,Ref}=spawn_monitor(fun()->ok end),receive {'DOWN',Ref,process,Dead,_}->ok end,
+{error,already_closed}=M:disconnect(Dead),
+{'EXIT',{{badrecord,wrong},_}}=(catch M:terminate(Dead,wrong)),
+{'EXIT',{{case_clause,unknown},_}}=(catch M:terminate(Dead,{state,Dead,unknown,target})),
+io:format("ok~n"),halt().

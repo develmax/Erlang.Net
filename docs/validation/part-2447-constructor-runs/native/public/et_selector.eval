@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=et_selector,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{undefined,undefined}=M:make_pattern(undefined),{x,[]}=M:make_pattern({x,min}),
+{x,undefined}=M:make_pattern({x,undefined}),Head=['$1','_','_','_','_'],
+{x,[{Head,[],[]}]}=M:make_pattern({x,max}),{y,[{Head,[{'<','$1',17}],[]}]}=M:make_pattern({y,17}),
+{'EXIT',{bad_pattern,wrong}}=(catch M:make_pattern({bad,wrong})),
+{'EXIT',{function_clause,_}}=(catch M:make_pattern({3,max})),io:format("ok~n"),halt().

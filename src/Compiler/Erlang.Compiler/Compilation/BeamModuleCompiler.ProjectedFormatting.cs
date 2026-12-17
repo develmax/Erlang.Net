@@ -6,8 +6,245 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // Match the list and project the property only after the head tuple
+        // guard succeeds. Keep the original argument in the one slot reused
+        // for the first map value once the second argument list is built.
+        private bool TryEmitProjectedMapValues(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 2 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || !owner.CoreMapCallsEnabled || function.IsInlineFailure || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable input, Pattern.List
+                        {
+                            Items: [Pattern.Tuple { Items: var fields }], Tail: Pattern.Variable rest
+                        }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match { Pattern: Pattern.Variable map, Value: Expr.Call { Arguments: [var property, Expr.Variable info, var initial] } fetch },
+                        Expr.Match
+                            {
+                                Pattern: Pattern.Variable value, Value: Expr.Call
+                                {
+                                    Module: MapModuleNames.Module, Function: MapModuleNames.Get, DynamicRemote: false,
+                                    Arguments: [Expr.Literal { Value: Atom key }, Expr.Variable source, var fallback]
+                                }
+                            },
+                        Expr.Match { Pattern: Pattern.Variable output, Value: Expr.Case { Value: Expr.Variable selected } choice },
+                        Expr.Map
+                            {
+                                Base: null, Fields: [
+                                { Exact: false, Key: Expr.Literal { Value: Atom first }, Value: Expr.Call firstCall },
+                                { Exact: false, Key: Expr.Literal { Value: Atom second }, Value: Expr.Call secondCall }]
+                            }]
+                        }
+                    }]
+                || !DistinctBindings(
+                    input,
+                    map,
+                    value,
+                    output
+                )
+                || !IndependentVariables(
+                    fields.Append(rest),
+                    input,
+                    map,
+                    value,
+                    output
+                )
+                || source.Name != map.Name || selected.Name != value.Name
+                || !TryResolveOrdinaryCallTarget(fetch, out _) || !TryFoldSourceConstant(property, out var name)
+                || !TryFoldSourceConstant(initial, out var seed) || !TryFoldSourceConstant(fallback, out var missingValue)
+                || AtomDispatchOrder.Compare(first, second) >= 0
+                || !ReadFormat(firstCall, output, out var firstFormat)
+                || secondCall.Arguments is not [var text, Expr.List { Items: [var prefix, Expr.Variable arg], Tail: null }]
+                || arg.Name != input.Name || !TryResolveOrdinaryCallTarget(secondCall, out _)
+                || !TryFoldSourceConstant(text, out var secondFormat) || !TryFoldSourceConstant(prefix, out var heading))
+            {
+                return false;
+            }
+
+            int field = Array.FindIndex(fields.ToArray(), p => p is Pattern.Variable v && !IsWildcard(v) && v.Name == info.Name);
+            if (field < 0)
+            {
+                return false;
+            }
+
+            var bound = fields.Cast<Pattern.Variable>().Concat([rest, input, map, value, output]).ToArray();
+            var constants = new SortedDictionary<Atom, Term>(AtomDispatchOrder);
+            var products = new SortedDictionary<int, SortedDictionary<Atom, (Expr.Call Call, Term Format)>>();
+            foreach (var row in choice.Clauses)
+            {
+                if (row is { Guard: null, Patterns: [Pattern.Literal { Value: Atom atom }] }
+                    && TryFoldSourceConstant(row.Body, out var literal) && constants.TryAdd(atom, literal))
+                {
+                    continue;
+                }
+
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple
+                        {
+                            Items: [Pattern.Literal { Value: Atom tag },
+                        Pattern.Variable part, ..] elements
+                        }], Body: Expr.Call call
+                    }
+                    || IsWildcard(part) || !IndependentVariables(elements.Skip(1), bound)
+                    || !ReadFormat(call, part, out var format))
+                {
+                    return false;
+                }
+
+                if (!products.TryGetValue(elements.Count, out var group))
+                {
+                    products.Add(elements.Count, group = new(AtomDispatchOrder));
+                }
+
+                if (!group.TryAdd(tag, (call, format)))
+                {
+                    return false;
+                }
+            }
+
+            if (constants.Count < 2 || products.Count < 2)
+            {
+                return false;
+            }
+
+            int badMap = Label();
+            int missing = Label();
+            int dispatch = Label();
+            int badCase = Label();
+            int atoms = Label();
+            int join = Label();
+            var entriesByArity = products.Keys.Select(arity => (Arity: arity, Label: Label())).ToArray();
+            owner.EmitNonemptyList(1, failure);
+            owner.Op(GetHead, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            EmitTupleArityGuard(2, fields.Count, failure);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitTuplePart(2, field, 1);
+            owner.EmitConstant(seed, 2);
+            owner.EmitConstant(name, 0);
+            var at = EmitBranchCall(fetch, location);
+            EmitMapTypeTest(0, badMap);
+            EmitSelectedMapLookup([(key, 0)], missing);
+            JumpTo(dispatch);
+            Mark(missing);
+            owner.EmitConstant(missingValue, 0);
+            Mark(dispatch);
+            owner.EmitTupleArityDispatch(badCase, entriesByArity, typeFailure: atoms);
+            foreach (var (arity, label) in entriesByArity.Reverse())
+            {
+                Mark(label);
+                owner.EmitTuplePart(0, 0, 1);
+                var group = products[arity];
+                if (group.Count == 1)
+                {
+                    var pair = group.Single();
+                    EmitColumnComparison(1, pair.Key, badCase);
+                    EmitOwnedRecordHeap(ConsHeapWords, 1);
+                    owner.EmitTuplePart(0, 1, 0);
+                    FormatValue(0, pair.Value);
+                    continue;
+                }
+
+                owner.EmitTuplePart(0, 1, 2);
+                foreach (var (tag, target) in SelectTags(group.Keys, 1))
+                {
+                    Mark(target);
+                    EmitOwnedRecordHeap(ConsHeapWords, 3);
+                    FormatValue(2, group[tag]);
+                }
+            }
+
+            Mark(atoms);
+            foreach (var (atom, target) in SelectTags(constants.Keys, 0))
+            {
+                Mark(target);
+                owner.EmitConstant(constants[atom], 0);
+                if (!atom.Equals(constants.First().Key))
+                {
+                    JumpTo(join);
+                }
+            }
+
+            Mark(join);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            Singleton(XRegisterTag, 0);
+            owner.EmitConstant(firstFormat, 0);
+            var next = EmitBranchCall(firstCall, at);
+            EmitOwnedRecordHeap(2 * ConsHeapWords, 1);
+            Singleton(YRegisterTag, 0);
+            owner.instructions.WriteByte(PutList);
+            owner.LiteralOperand(heading);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitConstant(secondFormat, 0);
+            EmitBranchCall(secondCall, next);
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                1,
+                2
+            );
+            owner.LiteralOperand(first);
+            owner.Operand(YRegisterTag, 0);
+            owner.LiteralOperand(second);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            Mark(badMap);
+            EmitIndexedBadMap(0, 1, default);
+            EmitBooleanCaseFailure(badCase, CaseSourceLocation(choice));
+
+            return true;
+
+            bool ReadFormat(Expr.Call call, Pattern.Variable variable, out Term format)
+            {
+                format = null!;
+
+                return call.Arguments is [var template, Expr.List { Items: [Expr.Variable item], Tail: null }]
+                    && item.Name == variable.Name && TryResolveOrdinaryCallTarget(call, out _)
+                    && TryFoldSourceConstant(template, out format);
+            }
+
+            IEnumerable<(Atom, int)> SelectTags(IEnumerable<Atom> tags, int register)
+            {
+                var labels = tags.Select(tag => (tag, Label())).ToArray();
+                owner.Op(SelectValue, XRegisterTag, register);
+                owner.EmitMembershipSelectTable(badCase, labels.Select(pair => ((Term)pair.tag, pair.Item2)).ToArray());
+
+                return labels.Reverse();
+            }
+
+            void Singleton(int tag, int register)
+            {
+                owner.Op(PutList, tag, register);
+                owner.LiteralOperand(Nil.Value);
+                owner.Operand(XRegisterTag, 1);
+            }
+
+            void FormatValue(int register, (Expr.Call Call, Term Format) branch)
+            {
+                Singleton(XRegisterTag, register);
+                owner.EmitConstant(branch.Format, 0);
+                EmitBranchCall(branch.Call, at);
+                JumpTo(join);
+            }
+        }
+
         private bool TryEmitProjectedFormatting(FunctionDefinition function, int failure)
         {
+            if (TryEmitProjectedMapValues(function, failure))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity)))
                 return false;

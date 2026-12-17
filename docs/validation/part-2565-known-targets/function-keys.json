@@ -1,0 +1,198 @@
+{
+  "asn1ct_check": {
+    "parent": {
+      "missing": [
+        "'-check_bitstring/2-lc$^0/1-0-'/2",
+        "'-check_choice/3-lc$^0/1-0-'/1",
+        "'-check_exports/2-lc$^1/1-0-'/3",
+        "'-check_imports_1/3-lc$^0/1-0-'/2",
+        "'-check_imports_1/3-lc$^2/1-1-'/2",
+        "'-check_unique_sequence_tags/2-lc$^0/1-0-'/2",
+        "'-check_unique_sequence_tags/2-lc$^1/1-1-'/1",
+        "'-check_unique_tags/3-lc$^1/1-1-'/1",
+        "'-create_map_value/2-zlc$^0/2-0-'/2",
+        "'-extension/1-lc$^1/1-0-'/2",
+        "'-extension/1-lc$^3/1-1-'/2",
+        "'-sort_value/2-lc$^1/1-1-'/2",
+        "'-sort_value/2-lc$^2/1-2-'/1"
+      ],
+      "extra": [
+        "'-check_class_fields/3-fun-0-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-check_bitstring/2-lc$^0/1-0-'/2",
+        "'-check_choice/3-lc$^0/1-0-'/1",
+        "'-check_exports/2-lc$^1/1-0-'/3",
+        "'-check_imports_1/3-lc$^0/1-0-'/2",
+        "'-check_imports_1/3-lc$^2/1-1-'/2",
+        "'-check_unique_sequence_tags/2-lc$^0/1-0-'/2",
+        "'-check_unique_sequence_tags/2-lc$^1/1-1-'/1",
+        "'-check_unique_tags/3-lc$^1/1-1-'/1",
+        "'-create_map_value/2-zlc$^0/2-0-'/2",
+        "'-extension/1-lc$^1/1-0-'/2",
+        "'-extension/1-lc$^3/1-1-'/2",
+        "'-sort_value/2-lc$^1/1-1-'/2",
+        "'-sort_value/2-lc$^2/1-2-'/1"
+      ],
+      "extra": [
+        "'-check_class_fields/3-fun-0-'/1"
+      ]
+    }
+  },
+  "cover": {
+    "parent": {
+      "missing": [
+        "'-delete_all_counters/0-lc$^0/1-0-'/1",
+        "'-main_process_loop/1-inlined-1-'/1",
+        "'-native_move/1-fun-1-'/2",
+        "'-native_move/1-inlined-1-'/1",
+        "'-native_move/1-lc$^0/1-0-'/1",
+        "'-remote_process_loop/1-lc$^0/1-0-'/1",
+        "'-sync_compiled/2-lc$^0/1-0-'/2"
+      ],
+      "extra": [
+        "'-main_process_loop/1-inlined-0-'/1",
+        "'-native_move/1-fun-0-'/2",
+        "'-native_move/1-inlined-0-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-delete_all_counters/0-lc$^0/1-0-'/1",
+        "'-main_process_loop/1-inlined-1-'/1",
+        "'-native_move/1-fun-1-'/2",
+        "'-native_move/1-inlined-1-'/1",
+        "'-native_move/1-lc$^0/1-0-'/1",
+        "'-remote_process_loop/1-lc$^0/1-0-'/1",
+        "'-sync_compiled/2-lc$^0/1-0-'/2"
+      ],
+      "extra": [
+        "'-main_process_loop/1-inlined-0-'/1",
+        "'-native_move/1-fun-0-'/2",
+        "'-native_move/1-inlined-0-'/1"
+      ]
+    }
+  },
+  "dialyzer_utils": {
+    "parent": {
+      "missing": [
+        "'-check_fa_list1/3-inlined-4-'/1",
+        "'-check_fa_list1/3-lc$^0/1-0-'/4",
+        "'-check_fa_list1/3-lc$^1/1-1-'/6",
+        "'-check_fa_list1/3-lc$^2/1-2-'/8",
+        "'-format_errors/1-lc$^0/1-0-'/2",
+        "'-get_all_locations/1-lc$^0/1-0-'/1",
+        "'-get_fun_meta_info/3-lc$^0/1-0-'/2",
+        "'-get_func_suppressions/3-lc$^1/1-1-'/2",
+        "'-get_func_suppressions/3-lc$^2/1-2-'/5",
+        "'-get_optional_callbacks/2-lc$^0/1-0-'/2",
+        "'-get_optional_callbacks/2-lc$^1/1-1-'/3",
+        "'-get_options_with_tag/2-lc$^0/1-0-'/2",
+        "'-get_options_with_tag/2-lc$^1/1-1-'/3",
+        "'-p_map/2-lc$^0/1-0-'/3",
+        "'-p_map/2-lc$^2/1-1-'/1",
+        "'-refold_concrete_pat/1-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-check_fa_list1/3-inlined-0-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-check_fa_list1/3-inlined-4-'/1",
+        "'-check_fa_list1/3-lc$^0/1-0-'/4",
+        "'-check_fa_list1/3-lc$^1/1-1-'/6",
+        "'-check_fa_list1/3-lc$^2/1-2-'/8",
+        "'-format_errors/1-lc$^0/1-0-'/2",
+        "'-get_all_locations/1-lc$^0/1-0-'/1",
+        "'-get_fun_meta_info/3-lc$^0/1-0-'/2",
+        "'-get_func_suppressions/3-lc$^1/1-1-'/2",
+        "'-get_func_suppressions/3-lc$^2/1-2-'/5",
+        "'-get_optional_callbacks/2-lc$^0/1-0-'/2",
+        "'-get_optional_callbacks/2-lc$^1/1-1-'/3",
+        "'-get_options_with_tag/2-lc$^0/1-0-'/2",
+        "'-get_options_with_tag/2-lc$^1/1-1-'/3",
+        "'-p_map/2-lc$^0/1-0-'/3",
+        "'-p_map/2-lc$^2/1-1-'/1",
+        "'-refold_concrete_pat/1-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-check_fa_list1/3-inlined-0-'/1"
+      ]
+    }
+  },
+  "erl_features": {
+    "parent": {
+      "missing": [
+        "'-init_features/0-inlined-2-'/1",
+        "'-init_features/0-inlined-3-'/2",
+        "'-long/1-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-init_features/0-inlined-0-'/1",
+        "'-init_features/0-inlined-1-'/2",
+        "'-long/1-lc$^0/1-0-'/2"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-init_features/0-inlined-2-'/1",
+        "'-init_features/0-inlined-3-'/2",
+        "'-long/1-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-init_features/0-inlined-0-'/1",
+        "'-init_features/0-inlined-1-'/2",
+        "'-long/1-lc$^0/1-0-'/2"
+      ]
+    }
+  },
+  "mnesia_frag": {
+    "parent": {
+      "missing": [
+        "'-do_select/5-lc$^1/1-0-'/2",
+        "'-do_select/5-lc$^3/1-1-'/1",
+        "'-do_select/5-lc$^4/1-2-'/2"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-do_select/5-lc$^1/1-0-'/2",
+        "'-do_select/5-lc$^3/1-1-'/1",
+        "'-do_select/5-lc$^4/1-2-'/2"
+      ],
+      "extra": []
+    }
+  },
+  "reltool_mod_win": {
+    "parent": {
+      "missing": [
+        "'-find_escript_bin/2-fun-1-'/6"
+      ],
+      "extra": [
+        "'-find_escript_bin/2-fun-1-'/7"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-find_escript_bin/2-fun-1-'/6"
+      ],
+      "extra": [
+        "'-find_escript_bin/2-fun-1-'/7"
+      ]
+    }
+  },
+  "supervisor": {
+    "parent": {
+      "missing": [],
+      "extra": []
+    },
+    "package": {
+      "missing": [],
+      "extra": []
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "Partial": true,
+  "SelectedCount": 48,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/builds-nested-terminal-closure-tuples-in-dead-input-registers",
+    "compiler/beam/closure-boolean-effect-arithmetic-continuation",
+    "compiler/beam/compacts-unused-slots-in-owned-closure-frames",
+    "compiler/beam/compares-the-whole-literal-before-returning-a-closure",
+    "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+    "compiler/beam/delays-a-counted-fold-frame-until-after-arithmetic",
+    "compiler/beam/delays-a-zero-slot-frame-after-a-checked-tag-fallback",
+    "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+    "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+    "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+    "compiler/beam/folds-transient-call-argument-slot",
+    "compiler/beam/forwards-a-closure-call-result-to-checked-arguments",
+    "compiler/beam/forwards-closure-to-outgoing-register",
+    "compiler/beam/forwards-terminal-closures-without-a-frame",
+    "compiler/beam/inlines-isolated-immediate-effect-closures",
+    "compiler/beam/keeps-callback-fold-state-in-two-constructor-slots",
+    "compiler/beam/keeps-closure-and-fused-append-helper-ordinals",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-only-live-values-in-a-counted-pair-fold-frame",
+    "compiler/beam/keeps-saved-call-result-in-x0-through-literal-arguments",
+    "compiler/beam/keeps-source-order-for-guarded-closure-definitions",
+    "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/orders-clause-separated-list-helpers-and-closures",
+    "compiler/beam/orders-guarded-closure-definitions-across-declared-references",
+    "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+    "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+    "compiler/beam/orders-named-call-captures-in-lifted-callback",
+    "compiler/beam/orders-saved-call-results-and-list-construction",
+    "compiler/beam/orders-straight-call-closure-captures-by-core-name",
+    "compiler/beam/owned-atom-entry-retains-lifted-capture-order",
+    "compiler/beam/places-zero-slot-frames-only-on-calling-paths",
+    "compiler/beam/preserves-the-selector-between-literal-closure-and-reference-runs",
+    "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+    "compiler/beam/records-lifted-function-at-lexical-fun-location",
+    "compiler/beam/replaces-only-proven-constant-closure-captures",
+    "compiler/beam/reserves-a-closed-closure-s-failure-ordinal",
+    "compiler/beam/retains-a-lifted-empty-generator-and-its-record-continuation",
+    "compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture",
+    "compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call",
+    "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+    "compiler/beam/selects-single-arity-closures-and-checks-decoded-size-in-registers",
+    "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+    "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+    "compiler/beam/uses-zero-slot-frame-for-single-returning-call"
+  ],
+  "Passed": 48,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/places-zero-slot-frames-only-on-calling-paths",
+      "Status": "Passed",
+      "Milliseconds": 243
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 4817
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+      "Status": "Passed",
+      "Milliseconds": 1177
+    },
+    {
+      "Name": "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "compiler/beam/delays-a-zero-slot-frame-after-a-checked-tag-fallback",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/orders-clause-separated-list-helpers-and-closures",
+      "Status": "Passed",
+      "Milliseconds": 244
+    },
+    {
+      "Name": "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "compiler/beam/delays-a-counted-fold-frame-until-after-arithmetic",
+      "Status": "Passed",
+      "Milliseconds": 237
+    },
+    {
+      "Name": "compiler/beam/replaces-only-proven-constant-closure-captures",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/keeps-source-order-for-guarded-closure-definitions",
+      "Status": "Passed",
+      "Milliseconds": 163
+    },
+    {
+      "Name": "compiler/beam/reserves-a-closed-closure-s-failure-ordinal",
+      "Status": "Passed",
+      "Milliseconds": 303
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "compiler/beam/compares-the-whole-literal-before-returning-a-closure",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/beam/builds-nested-terminal-closure-tuples-in-dead-input-registers",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/keeps-callback-fold-state-in-two-constructor-slots",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/keeps-only-live-values-in-a-counted-pair-fold-frame",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-for-single-returning-call",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/forwards-a-closure-call-result-to-checked-arguments",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/folds-transient-call-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/orders-named-call-captures-in-lifted-callback",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/records-lifted-function-at-lexical-fun-location",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/keeps-saved-call-result-in-x0-through-literal-arguments",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/keeps-closure-and-fused-append-helper-ordinals",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "compiler/beam/inlines-isolated-immediate-effect-closures",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/compacts-unused-slots-in-owned-closure-frames",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-straight-call-closure-captures-by-core-name",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/forwards-closure-to-outgoing-register",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/owned-atom-entry-retains-lifted-capture-order",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+      "Status": "Passed",
+      "Milliseconds": 502
+    },
+    {
+      "Name": "compiler/beam/closure-boolean-effect-arithmetic-continuation",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/forwards-terminal-closures-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 33246
+    },
+    {
+      "Name": "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-closure-definitions-across-declared-references",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/beam/selects-single-arity-closures-and-checks-decoded-size-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/retains-a-lifted-empty-generator-and-its-record-continuation",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/orders-saved-call-results-and-list-construction",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/preserves-the-selector-between-literal-closure-and-reference-runs",
+      "Status": "Passed",
+      "Milliseconds": 91
+    }
+  ]
+}

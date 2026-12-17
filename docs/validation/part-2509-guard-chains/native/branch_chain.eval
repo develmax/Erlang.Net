@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=branch_chain,{module,M}=code:load_abs(filename:rootname(File)),
+yes=M:run(1),yes=M:run(223),no=M:run(222),no=M:run(1.0),no=M:run(224),
+put(fallback,tail),tail=M:step(false,bad),true=M:step(true,true),tail=M:step(true,false),
+{'EXIT',{{badarg,bad},_}}=catch M:step(true,bad),
+missing=M:lookup(42),42=M:lookup(#{k=>42}),io:format("ok~n"),halt().

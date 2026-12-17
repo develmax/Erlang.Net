@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Prefer the immediate register for an empty list test but respect intervening calls.\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifySavedListTests() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\beam-local\\part-2484\\preview\\BeamCallArgumentKillsChecks.cs:line 21738\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\beam-local\\part-2484\\preview\\BeamCallArgumentKillsChecks.cs:line 29471\r\n   at Program.<Main>$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 33247
+    }
+  ]
+}

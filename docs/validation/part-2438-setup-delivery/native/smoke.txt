@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),M=M:module_info(module),Exports=lists:sort(M:module_info(exports)),true=lists:member({module_info,1},Exports),io:format("~p ~p~n",[M,Exports]),halt().

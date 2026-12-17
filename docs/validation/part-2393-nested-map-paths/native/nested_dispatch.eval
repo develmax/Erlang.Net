@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=nested_dispatch,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Obj=#{outer=>#{inner=>#{kind=>item,mode=>plain}}},sent=M:filter(Obj,a),Obj=get(last),
+ignored=M:filter(#{outer=>#{inner=>#{kind=>item,mode=>skip}}},a),ignored=M:filter(no,a),no=get(last),
+{a,2}=M:show(#{value=>{entry,2},data=>#{id=>1,extra=>#{code=>a}}}),1=get(id),
+{raw,{entry,2}}=M:show(#{value=>{entry,2},data=>#{id=>4,extra=>other}}),4=get(id),
+{raw,3}=M:show(#{value=>3,data=>#{id=>5,extra=>#{code=>x}}}),5=get(id),
+{'EXIT',{function_clause,_}}=(catch M:show(#{value=>1,data=>#{}})),5=get(id),
+io:format("ok~n"),halt().

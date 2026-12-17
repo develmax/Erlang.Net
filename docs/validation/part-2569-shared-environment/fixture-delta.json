@@ -1,0 +1,21 @@
+{
+  "same": [
+    "'-frame/3-fun-0-'/3",
+    "'-leak/2-fun-0-'/2",
+    "'-nested/2-fun-0-'/2",
+    "'-prefix/2-fun-0-'/2",
+    "'-twice/2-fun-0-'/2",
+    "'-wrong/1-fun-0-'/2",
+    "module_info/0",
+    "module_info/1",
+    "nested/2",
+    "twice/2"
+  ],
+  "different": [
+    "'-nested/2-fun-1-'/2",
+    "frame/3",
+    "leak/2",
+    "prefix/2",
+    "wrong/1"
+  ]
+}

@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: A checked dynamic suffix must keep the original match value and avoid a frame.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifySizedSuffix() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 14740
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 16120
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed

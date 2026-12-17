@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=tuple_mapper,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[[[a,b],[a,b]],[[c,d],[c,d]]]=M:run([{a,b},skip,{c,d}]),
+[[[b,a],[b,a]]]=M:reverse([{a,b}]),[]=M:run([wrong,{}]),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run([skip|tail])),
+io:format("ok~n"),halt().

@@ -40,6 +40,44 @@ internal sealed partial class BeamModuleCompiler
 
         private sealed record RequiredMap(ShapeDemand Value) : ShapeDemand;
 
+        private sealed record MapShape : ShapeDemand;
+
+        // beam_ssa_type:argument_type limits the concrete type before
+        // passing it to another function. At depth zero the tuple has no
+        // exact width, the map has unknown values and the list has unknown
+        // elements. Do not hash a growing recursive demand before this test.
+        private const int MaximumArgumentTypeDepth = 4;
+
+        private static bool FitsArgumentType(ShapeDemand need)
+        {
+            for (int remaining = MaximumArgumentTypeDepth; ; remaining--)
+            {
+                if (need is AnyProjection or MapShape)
+                {
+                    return true;
+                }
+
+                if (remaining == 0)
+                {
+                    return need is RequiredList { Item: null or AnyProjection } or RequiredMap { Value: AnyProjection };
+                }
+
+                ShapeDemand? inner = need switch
+                {
+                    RequiredTuple tuple => tuple.Nested,
+                    RequiredList list => list.Item,
+                    RequiredMap map => map.Value,
+                    _ => null
+                };
+                if (inner is null)
+                {
+                    return true;
+                }
+
+                need = inner;
+            }
+        }
+
         private bool ProvesStructuralValue(FunctionDefinition root, int argument, ShapeDemand demand)
         {
             var proved = new HashSet<(string Name, int Arity, int Argument, ShapeDemand Demand)>();
@@ -59,7 +97,8 @@ internal sealed partial class BeamModuleCompiler
                 int depth
             )
             {
-                if (depth > localFunctions.Count * 4 + 4 || owner.IsDeclaredNative((target.Name, target.Arity)))
+                if (depth > localFunctions.Count * 4 + 4 || owner.IsDeclaredNative((target.Name, target.Arity))
+                    || slot >= 0 && !FitsArgumentType(need))
                 {
                     return false;
                 }
@@ -121,6 +160,27 @@ internal sealed partial class BeamModuleCompiler
                 if (need is AnyProjection)
                 {
                     return Witness();
+                }
+
+                // A successful update establishes map shape without saying
+                // anything about the keys or their associated value types.
+                if (need is MapShape && value is Expr.Map or Expr.MapComprehension
+                    or Expr.Literal { Value: MapTerm }
+                    or Expr.Call { Module: MapModuleNames.Module, DynamicRemote: false, Function: MapModuleNames.FromKeys, Arguments.Count: 2 }
+                    or Expr.Call { Module: MapModuleNames.Module, DynamicRemote: false, Function: MapModuleNames.FromList, Arguments.Count: 1 })
+                {
+                    return Witness();
+                }
+
+                if (need is MapShape or RequiredTuple { Nested: MapShape } && value is Expr.If branch)
+                {
+                    return branch.Clauses.Count != 0 && branch.Clauses.All(arm => Check(
+                        current,
+                        clause,
+                        arm.Body,
+                        need,
+                        depth
+                    ));
                 }
                 if (value is Expr.Sequence { Items: [.., var final] })
                 {

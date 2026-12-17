@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(), M=logger_simple_h,
+undefined=whereis(M),code:unstick_mod(M),{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Send=fun(Msg)->ok=M:log(#{msg=>Msg,meta=>#{time=>1000000012345678,internal_log_event=>true}},#{}) end,
+Send({"format",[first,{second,2}]}),
+Send({report,[{key,{value,1}},{other,42}]}),
+Send({report,[{bad,ok},other]}),
+Send({string,"end"}),
+ok=M:log(#{msg=>{report,[{app,ok}]},meta=>#{time=>1000000012345678,internal_log_event=>true,error_logger=>#{type=>progress}}},#{}),
+ok=M:log(#{msg=>{report,[{app,ok}]},meta=>#{time=>1000000012345678,internal_log_event=>true,error_logger=>#{type=>42}}},#{}),
+ok=M:log(#{},#{}),halt().

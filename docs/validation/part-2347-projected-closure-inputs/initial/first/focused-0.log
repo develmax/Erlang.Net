@@ -1,0 +1,39 @@
+{"Partial":true,"SelectedCount":34,"TotalCount":10718}
+PASS compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture
+PASS compiler/beam/dispatches-two-atom-alternatives-with-branch-owned-frames
+PASS compiler/beam/keeps-terminal-closure-captures-in-call-result-register
+PASS compiler/beam/prepared-boolean-case-orders-clause-and-failure-labels
+PASS compiler/beam/replaces-only-proven-constant-closure-captures
+PASS compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch
+PASS compiler/beam/preserves-exact-catch-inputs-and-boolean-defaults
+PASS compiler/beam/keeps-typed-float-rounding-operands-and-captures
+PASS compiler/beam/lifts-list-generators-with-immediate-and-captured-values
+PASS compiler/beam/keeps-private-singleton-nested-capture-arity
+PASS compiler/beam/keeps-guarded-record-boolean-effects-in-registers
+PASS compiler/beam/shares-a-received-message-element-and-captures-the-current-message
+PASS compiler/beam/orders-named-call-captures-in-lifted-callback
+PASS compiler/beam/shares-uncaptured-closure-heap-with-retained-list
+PASS compiler/beam/coalesces-adjacent-exhaustive-boolean-guards
+PASS compiler/beam/keeps-call-result-in-x-for-closed-boolean-list-return
+PASS compiler/beam/selects-terminal-negated-boolean-case-with-badarg
+PASS compiler/beam/protects-paired-comma-guard-boolean-values
+PASS compiler/beam/short-circuits-proven-operator-results
+PASS compiler/beam/orders-straight-call-closure-captures-by-core-name
+PASS compiler/beam/short-circuits-proven-list-predicate-results
+PASS compiler/beam/captures-a-cold-call-status-before-the-predicate
+PASS compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line
+PASS compiler/beam/types-a-private-product-of-a-captured-list-length
+PASS compiler/beam/captures-a-returned-tuple-before-its-forward-check
+PASS compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames
+PASS compiler/beam/owned-atom-entry-retains-lifted-capture-order
+PASS compiler/beam/closure-boolean-effect-arithmetic-continuation
+PASS compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame
+PASS compiler/beam/known-local-boolean-dispatch-enters-true-tail-first
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: Lifted arguments must follow Core free variable order and only proven boolean branches can omit failure.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyCaptureOrder() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 16390
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 22318
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+PASS compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture
+PASS compiler/beam/folds-pure-boolean-dispatch-after-effectful-local-call
+PASS compiler/beam/preserves-the-subject-for-a-captured-closure-fallback
+33/34 passed

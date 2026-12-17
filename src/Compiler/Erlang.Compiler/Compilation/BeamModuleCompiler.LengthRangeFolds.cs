@@ -243,23 +243,162 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private bool TryEmitLengthDifference(FunctionDefinition function)
+        private bool TryEmitGuardedLengthResult(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
-                || function.Clauses is not [
+                || !CanUseEntryTypeFacts() || function.Clauses is not
+                [
                     {
-                        Guard: null, Patterns: [Erlang.Pattern.Variable item, Erlang.Pattern.Variable maximum],
-                        Body: Expr.Call
+                        Guard: null, Patterns: [Pattern.Variable input],
+                        Body: Expr.Sequence
                         {
-                            Arguments: [Expr.Binary
+                            Items: [
+                            Expr.Match { Pattern: Pattern.Variable result, Value: var producer },
+                            Expr.If
                             {
-                                Operator: ErlangOperators.Plus, Left: Expr.Binary
+                                Clauses: [
                                 {
-                                    Operator: ErlangOperators.Minus, Left: Expr.Variable value, Right: var length
-                                } difference, Right: var shift
-                            } sum, var pad]
-                        } tail
+                                    Guard: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Greater,
+                                        Left: Expr.Call { Function: AutoImportNames.Length, Arguments: [Expr.Variable measured] } length,
+                                        Right: Expr.Literal { Value: Integer threshold }
+                                    },
+                                    Body: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Append,
+                                        Left: Expr.Call { Arguments: [Expr.Variable source, ..] } transform,
+                                        Right: var suffix
+                                    }
+                                },
+                                {
+                                    Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                                    Body: Expr.Variable fallback
+                                }
+                                ]
+                            }
+                        ]
+                        }
                     }]
+                || !DistinctBindings(input, result) || measured.Name != result.Name
+                || source.Name != result.Name || fallback.Name != result.Name
+                || threshold.Value < 0 || threshold.Value >= ListLengthTypeMaximum
+                || !owner.ResolvesErlangBif(length) || !TryResolveOrdinaryCallTarget(transform, out _)
+                || transform.Arguments.Count >= FirstReservedXRegister || !TryFoldSourceConstant(suffix, out var end))
+            {
+                return false;
+            }
+
+            Term? appended = null;
+            if (producer is Expr.Binary { Operator: ErlangOperators.Append } append)
+            {
+                if (!TryFoldSourceConstant(append.Right, out var literal) || literal is not Cons)
+                {
+                    return false;
+                }
+
+                Term tail = literal;
+                while (tail is Cons cell)
+                {
+                    tail = cell.Tail;
+                }
+
+                if (tail is not Nil)
+                {
+                    return false;
+                }
+
+                appended = literal;
+                producer = append.Left;
+            }
+
+            if (producer is not Expr.Call call || !MatchesVariables(call.Arguments, input)
+                || !TryResolveOrdinaryCallTarget(call, out _))
+            {
+                return false;
+            }
+
+            var arguments = new List<Term>();
+            foreach (Expr argument in transform.Arguments.Skip(1))
+            {
+                if (!TryFoldSourceConstant(argument, out var value))
+                {
+                    return false;
+                }
+
+                arguments.Add(value);
+            }
+
+            int retain = Label();
+            EmitFrameAllocation(arity: 1, size: 0);
+            var at = EmitBranchCall(call, location);
+            if (appended is not null)
+            {
+                owner.EmitConstant(appended, 1);
+                Call(ErlangModuleNames.Module, ErlangOperators.Append, 2);
+                owner.EmitCallLine(length, at);
+                at = CallLocation(length, at);
+            }
+
+            // Successful append to a proper literal proves the complete
+            // list. Otherwise a failed length guard returns the input.
+            owner.Op(GcBifOne, LabelTag, appended is null ? retain : 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, length.Function, 1));
+            if (appended is null)
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                owner.EmitTypedRegister(0, ProperListTypeBits);
+            }
+
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, retain);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                0,
+                ListLengthTypeMaximum
+            );
+            owner.LiteralOperand(new Integer(threshold.Value + 1));
+            for (int i = arguments.Count; i > 0; i--)
+            {
+                owner.EmitConstant(arguments[i - 1], i);
+            }
+
+            EmitBranchCall(transform, at);
+            owner.EmitConstant(end, 1);
+            EmitAppendTail(0);
+            Mark(retain);
+            owner.EmitFrameReturn(0);
+
+            return true;
+        }
+
+        private bool TryEmitLengthDifference(FunctionDefinition function)
+        {
+            if (TryEmitGuardedLengthResult(function))
+            {
+                return true;
+            }
+
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable item, Erlang.Pattern.Variable maximum],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Binary
+                        {
+                            Operator: ErlangOperators.Plus, Left: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Minus, Left: Expr.Variable value, Right: var length
+                            } difference, Right: var shift
+                        } sum, var pad]
+                    } tail
+                }]
                 || !DistinctBindings(item, maximum) || value.Name != maximum.Name || ReadAtomListLength(length, item) is not { } convert
                 || !TryFoldSourceConstant(shift, out var offset) || !TryFoldSourceConstant(pad, out var literal)
                 || !TryResolveOrdinaryCallTarget(tail, out _) || !HasListLengthRangeInput(function, 1))

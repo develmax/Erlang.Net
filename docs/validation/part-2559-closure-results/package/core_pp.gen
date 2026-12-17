@@ -1,0 +1,18 @@
+~ format/2
+{label,1}
+{line,[{location,[99,111,114,101,95,112,112,46,101,114,108],136}]}
+{func_info,{atom,core_pp},{atom,format},2}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},2}
+{move,{x,1},{x,2}}
+{make_fun3,{core_pp,format_1,2},0,uniq,{x,1},{list,[]}}
+{call_only,3,{core_pp,maybe_anno,3}}
+~ format_guard/2
+{label,1}
+{line,[{location,[99,111,114,101,95,112,112,46,101,114,108],456}]}
+{func_info,{atom,core_pp},{atom,format_guard},2}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},2}
+{move,{x,1},{x,2}}
+{make_fun3,{core_pp,format_guard_1,2},7,uniq,{x,1},{list,[]}}
+{call_only,3,{core_pp,maybe_anno,3}}

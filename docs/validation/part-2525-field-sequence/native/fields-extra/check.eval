@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=field_order,{module,M}=code:load_abs(filename:rootname(File)),
+[{x,a},{x,c},{x,b}|{x,d}]=M:many({t,a,b,c,d}),[{x,a},{x,c},{x,b}]=M:tail({t,a,b,c}),
+{'EXIT',{badarg,_}}=catch M:many({t,a,b,c}),{'EXIT',{badarg,_}}=catch M:tail({t,a,b}),
+io:format("ok~n"),halt().

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=binary_columns,{module,M}=code:load_abs(filename:rootname(File)),
+put(seen,[]),{row,left,3,{noted,4},{noted,[5]},done}=M:run(<<4,3,4,5>>),[4,[5]]=get(seen),
+{trailing,513,<<8>>}=M:run(<<7,2,1,8>>),{exact,513}=M:run(<<9,2,1>>),
+{single,{noted,6},1,done}=M:run(<<13,6,1>>),{all,{noted,[4]}}=M:run(<<21,4>>),
+{rejected,short}=M:run(<<4,3>>),{rejected,empty}=M:run(<<4>>),
+{rejected,wrong_size}=M:run(<<13,2,3,4>>),
+lists:foreach(fun(V)->{rejected,invalid}=M:run(V) end,[<<>>,<<10>>,<<7,1>>,<<9,2,1,8>>,<<13>>]),
+invalid=(catch M:open(other)),invalid=(catch M:open(<<1:1>>)),{exact,7}=M:open(<<1,7>>),
+io:format("ok~n"),halt().

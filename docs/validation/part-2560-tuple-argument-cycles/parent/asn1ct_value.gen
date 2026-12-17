@@ -1,0 +1,12 @@
+~ check_external/1
+{label,1}
+{line,[{location,[97,115,110,49,99,116,95,118,97,108,117,101,46,101,114,108],421}]}
+{func_info,{atom,asn1ct_value},{atom,check_external},1}
+{label,2}
+{test,is_tagged_tuple,{f,3},[{x,0},4,{atom,'Externalvaluereference'}]}
+{get_tuple_element,{x,0},2,{x,2}}
+{get_tuple_element,{x,0},3,{x,1}}
+{move,{x,2},{x,0}}
+{call_only,2,{asn1ct_value,from_type,2}}
+{label,3}
+return

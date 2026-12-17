@@ -1,0 +1,37 @@
+{
+  "lib\\asn1-5.5.2\\ebin\\asn1ct_parser2.beam": {
+    "status": "Different",
+    "expected": "ae05e0d42e8dfe078f0a226e5d7a353df64d9897f160839ffc0dce8cd7ebfe37",
+    "actual": "ca1f6c0ce36351d20271620216cbb4234fedec789717f66995cddbd7f05b6e15"
+  },
+  "lib\\common_test-1.31.2\\ebin\\test_server.beam": {
+    "status": "Different",
+    "expected": "729d8df32ecc5b2590e35b7cda7e1a1225d86584d886725cf8c6011b7726036d",
+    "actual": "b76f6b457e0dc38c4fadcb1e4b4d34e8ae3136c8a7102b7ac7be2ab12e31b506"
+  },
+  "lib\\observer-2.19\\ebin\\ttb.beam": {
+    "status": "Different",
+    "expected": "0ce539d32dac8bd1c301d7cfaeb6621bf6687262fb252a77a6eec9d2ae652ffa",
+    "actual": "79c0c045b3bd6c93ba1645b706140054b1d0cd2da5ad570067a431be8d9e343b"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam": {
+    "status": "Different",
+    "expected": "f43ed4d92f54aad2ef714c4756474e1f9a09856799280afeced53ae01e09acff",
+    "actual": "cbb48f0f9f434b6d6116c22084df637c20f76fd39d5bc1ded16982614c5525c8"
+  },
+  "lib\\ssl-11.7.7\\ebin\\ssl_config.beam": {
+    "status": "Different",
+    "expected": "96287c7d15e5e3ef17bdd5dc01ae6e7ff7d39831bd569b6fed89c22095e455e2",
+    "actual": "5e1ba10ae04c6a919cb9a19bda986c5c7d48ffc2b10382226732c779303ba3e2"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_lint.beam": {
+    "status": "Different",
+    "expected": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "actual": "d867c9e8cf9f1c6bb3f3f696045606ccf87c335baf18069b69ec31bc832c8a59"
+  },
+  "lib\\stdlib-8.1\\ebin\\qlc.beam": {
+    "status": "Different",
+    "expected": "5e8f17859686f6546299a31cc5305a13381a5ed0e0d4e96bc6e7cb40a949d17c",
+    "actual": "4e9cf7a853bef888626dadd9ddf756d7bc7801fb7edb3217102440e71aef1183"
+  }
+}

@@ -28,6 +28,17 @@ internal sealed partial class BeamModuleCompiler
         bool emittedAtomIndices = false
     )
     {
+        var proof = ReadLocalTupleResultProof(functions, body, emittedAtomIndices);
+
+        return label => proof(label, -1, 2);
+    }
+
+    private Func<int, int, int, bool> ReadLocalTupleResultProof(
+        IEnumerable<FunctionDefinition> functions,
+        IReadOnlyList<BeamInstruction> body,
+        bool emittedAtomIndices = false
+    )
+    {
         var declarations = functions.ToDictionary(item => (item.Name, item.Arity));
         var entries = new Dictionary<int, FunctionDefinition>();
         var names = atoms.Select(atom => (atom.Key, Index: emittedAtomIndices ? MapEmittedAtom(atom.Value) : atom.Value))
@@ -50,20 +61,107 @@ internal sealed partial class BeamModuleCompiler
             default,
             frameSize: 0
         );
-        var results = new Dictionary<int, bool>();
+        var results = new Dictionary<(int Label, int Argument, int Width), bool>();
 
-        return HasPair;
+        return HasTuple;
 
-        bool HasPair(int label)
+        bool HasTuple(int label, int argument, int width)
         {
-            if (!results.TryGetValue(label, out bool pair))
+            if (!results.TryGetValue((label, argument, width), out bool proven))
             {
-                pair = entries.TryGetValue(label, out var definition) && analyzer.HasFixedTupleResult(definition, 2);
-                results.Add(label, pair);
+                proven = entries.TryGetValue(label, out var definition) && (argument < 0
+                    ? analyzer.HasFixedTupleResult(definition, width)
+                    : analyzer.HasPrivateTupleInput(definition, argument, width));
+                results.Add((label, argument, width), proven);
             }
 
-            return pair;
+            return proven;
         }
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        internal bool HasPrivateTupleInput(FunctionDefinition function, int argument, int width) =>
+            argument < function.Arity && ProvesStructuralValue(function, argument, new RequiredTuple(width));
+    }
+
+    private byte[]? RemoveProvenLocalTupleChecks(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || OnLoadFunction is not null
+            || sourceModule is not { DeclaredFunctions: var functions } || !code.Span.Contains(TestArity))
+        {
+            return null;
+        }
+
+        Func<int, int, int, bool>? proof = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int test = 1; test + 2 < body.Count; test++)
+        {
+            if (body[test] is not { Definition.Opcode: IsTuple, Operands: [var miss, var input] }
+                || body[test + 1] is not { Definition.Opcode: TestArity, Operands: [var failure, var tuple, var width] }
+                || !SameProjectionRegister(input, tuple) || miss != failure || width.Value < 0 || width.Value > int.MaxValue)
+            {
+                continue;
+            }
+
+            // Entry arguments need a witness from every caller, including
+            // recursive edges. Exported functions and escaped funs stay open.
+            if (test >= 2 && body[test - 2].Definition.Opcode == FunctionInfo
+                && body[test - 1] is { Definition.Opcode: Label, Operands: [var function] }
+                && input.Kind == BeamOperandParameters.X)
+            {
+                proof ??= ReadLocalTupleResultProof(functions, body);
+                if (proof((int)function.Value, (int)input.Value, (int)width.Value))
+                {
+                    output.Write(code.Span[copied..body[test].Offset]);
+                    copied = body[test + 2].Offset;
+                }
+
+                continue;
+            }
+
+            // A local call defines X0 only on success. Stack initialization
+            // preserves X0. Follow one direct copy, never a label or a join.
+            int producer = test - 1;
+            if (body[producer] is { Definition.Opcode: Move, Operands: [var result, var saved] }
+                && SameProjectionRegister(saved, input))
+            {
+                input = result;
+                producer--;
+            }
+
+            while (producer >= 0 && body[producer].Definition.Opcode is Line or InitYRegisters)
+            {
+                producer--;
+            }
+
+            if (producer < 0 || input is not { Kind: BeamOperandParameters.X, Value.IsZero: true }
+                || body[producer] is not { Definition.Opcode: LocalCall, Operands: [_, var entry] })
+            {
+                continue;
+            }
+
+            // Require every normal exit to have the tested width. Keep
+            // all field and tag checks, including their original badmatch.
+            proof ??= ReadLocalTupleResultProof(functions, body);
+            if (!proof((int)entry.Value, -1, (int)width.Value))
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..body[test].Offset]);
+            copied = body[test + 2].Offset;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
     }
 
     private static byte[]? RewriteTerminalPairConstruction(

@@ -12,6 +12,7 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        Dictionary<int, string>? names = null;
         BeamProjectionFlow? flow = null;
         using var output = new MemoryStream();
         int copied = 0;
@@ -36,7 +37,8 @@ internal sealed partial class BeamModuleCompiler
             }
 
             flow ??= new BeamProjectionFlow(body);
-            if (!flow.HasDominatingMapCheck(index, register, allowStack: register.Kind == BeamOperandParameters.Y))
+            if (!flow.HasDominatingMapCheck(index, register, allowStack: register.Kind == BeamOperandParameters.Y)
+                && !HasPrivateMapInput(index, register))
             {
                 continue;
             }
@@ -53,6 +55,25 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+
+        // beam_ssa_type joins the arguments of all calls to a private
+        // function, including recursive calls. Its entry proof discharges
+        // the type test only. Missing keys must still take the failure edge.
+        bool HasPrivateMapInput(int index, BeamOperand register)
+        {
+            if (index < 2 || register.Kind != BeamOperandParameters.X
+                || body[index - 1].Definition.Opcode != Label
+                || body[index - 2] is not { Definition.Opcode: FunctionInfo, Operands: [_, var atom, var arity] })
+            {
+                return false;
+            }
+
+            names ??= atoms.Where(pair => MapEmittedAtom(pair.Value) > 0)
+                .ToDictionary(pair => MapEmittedAtom(pair.Value), pair => pair.Key);
+
+            return names.TryGetValue((int)atom.Value, out string? name)
+                && HasMapEntryFact((name, (int)arity.Value), (int)register.Value);
+        }
     }
 
     private sealed partial class BeamProjectionFlow

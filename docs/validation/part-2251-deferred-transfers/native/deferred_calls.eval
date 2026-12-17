@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=deferred_calls,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+off=M:issue(a,off),off=M:revoke(a,off),
+ok=M:revoke(a,60000),
+{T,{b,wake}}=M:issue(b,0),true=is_reference(T),
+receive {b,wake} -> ok after 1000 -> error(no_message) end,
+done=M:dispatch(async,v),
+{'EXIT',{function_clause,_}}=(catch M:dispatch({async,p},v)),
+Queue=queue:from_list([{1,a},{2,b},{3,c}]),
+[{1,a},{3,c}]=queue:to_list(M:remove(2,Queue)),
+{'EXIT',{{badmatch,{empty,_}},_}}=(catch M:remove(4,Queue)),
+io:format("ok~n"),halt().

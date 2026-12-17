@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=diameter_capx,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+C=erlang:make_tuple(14,undefined,[{1,diameter_caps},{2,"host"},{6,"name"}]),
+R=M:binary_caps(C),<<"host">>=element(2,R),undefined=element(3,R),<<"name">>=element(6,R),io:format("ok~n"),halt().

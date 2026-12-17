@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=projected_calls,{module,M}=code:load_abs(filename:rootname(File)),
+undefined=M:lookup(unknown),undefined=get(latest),put(item,{found,1}),put(1,{bad,{closed,1,absent}}),
+{bad,removed}=M:lookup(item),{{open,item},"opened",[1],8}=erase(latest),
+lists:foreach(fun(T)->put(1,T),T=M:lookup(item) end,[ok,{bad,foo},{bad,{closed,1.0,absent}},{bad,{closed,1,other}}]),
+put(x,kept),kept=M:finish(x,{ctx,id,right,name}),{{b,name},"right",[x],7}=erase(latest),
+kept=M:finish(x,{ctx,id,left,name}),undefined=get(x),{{a,name},"left",[x],5}=erase(latest),
+{'EXIT',{{badrecord,bad},_}}=(catch M:finish(x,bad)),
+{'EXIT',{{case_clause,unexpected},_}}=(catch M:finish(x,{ctx,id,unexpected,tag})),
+io:format("ok~n"),halt().

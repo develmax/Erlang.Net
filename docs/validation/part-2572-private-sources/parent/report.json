@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_asm.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_asm.erl",
+      "Detail": "Original length 42296, generated length 43116. AtU8 2693-\u003E2450, Code 11856-\u003E13406, ImpT 880-\u003E892, ExpT 52-\u003E52, FunT 172-\u003E148, LitT 571-\u003E529, LocT 736-\u003E688, Attr 39-\u003E39, Line 540-\u003E572, Type 494-\u003E74",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_call_types.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_call_types.erl",
+      "Detail": "Original length 66832, generated length 67520. AtU8 2556-\u003E2676, Code 18380-\u003E20516, ImpT 400-\u003E412, ExpT 64-\u003E64, FunT 100-\u003E100, LitT 6044-\u003E4245, LocT 436-\u003E616, Attr 39-\u003E39, Line 382-\u003E496, Type 90-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_core_to_ssa.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_core_to_ssa.erl",
+      "Detail": "Original length 185056, generated length 194436. AtU8 9665-\u003E8946, Code 55510-\u003E65804, ImpT 1180-\u003E1180, ExpT 52-\u003E52, FunT 1396-\u003E1396, LitT 2098-\u003E1857, LocT 4072-\u003E4000, Attr 39-\u003E39, Line 2677-\u003E2972, Type 234-\u003E64",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\erts_debug.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\erts_debug.erl",
+      "Detail": "Original length 27620, generated length 27764. AtU8 1969-\u003E1795, Code 6867-\u003E7275, ImpT 604-\u003E628, ExpT 424-\u003E424, FunT 172-\u003E172, LitT 336-\u003E325, LocT 580-\u003E520, Attr 39-\u003E39, Line 404-\u003E414, Type 90-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\leex.beam",
+      "Status": "Different",
+      "Source": "lib\\parsetools-2.8\\src\\leex.erl",
+      "Detail": "Original length 92148, generated length 95640. AtU8 4140-\u003E3938, Code 24767-\u003E28670, ImpT 1096-\u003E1156, ExpT 148-\u003E148, FunT 556-\u003E556, LitT 4560-\u003E4590, LocT 2236-\u003E2140, Attr 39-\u003E39, Line 1355-\u003E1347, Type 220-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\edlin_type_suggestion.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\edlin_type_suggestion.erl",
+      "Detail": "Original length 36836, generated length 37584. AtU8 2246-\u003E1634, Code 12992-\u003E14665, ImpT 292-\u003E316, ExpT 112-\u003E112, FunT 52-\u003E52, LitT 540-\u003E540, LocT 676-\u003E412, Attr 39-\u003E39, Line 354-\u003E348, Type 108-\u003E38",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xsd_type.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_xsd_type.erl",
+      "Detail": "Original length 73176, generated length 75916. AtU8 5461-\u003E5361, Code 21130-\u003E24270, ImpT 616-\u003E652, ExpT 220-\u003E220, FunT 1324-\u003E1324, LitT 887-\u003E881, LocT 1780-\u003E1744, Attr 39-\u003E39, Line 938-\u003E954, Type 372-\u003E60",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

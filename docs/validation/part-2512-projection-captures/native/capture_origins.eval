@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=capture_origins,{module,M}=code:load_abs(filename:rootname(File)),
+F=M:run(2,{[a,b],lists,replace_nth}),error=M:run(0,no),
+G=M:run(2,{2,erlang,make_tuple}),{2,2}=G([]),
+{H,[]}=M:route(lists,pair,data,first),[data,pair]=H(),
+{I,[[1],[2],[3]]}=M:route(lists,{[1],[2]},[3],second),
+{'EXIT',{undef,_}}=catch I(),[a,b]=(M:plain(lists,[a],[b]))(),
+true=is_function(F,1),io:format("ok~n"),halt().

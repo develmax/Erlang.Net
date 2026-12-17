@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=diameter_dist,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+false=M:hash(k,[]),v=M:hash(k,[v]),N=node(),N=M:hash(false,absent,[]),N=M:hash(sid,absent,[]),
+Xs=[M:hash(K,[a,b,c,d,e]) || K<-lists:seq(1,120)],true=length(lists:usort(Xs))>1,
+io:format("~p~n",[Xs]),halt().

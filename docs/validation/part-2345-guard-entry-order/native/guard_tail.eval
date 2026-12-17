@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=guard_tail,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{true,0}=M:entries(),true=is_pid(M:fallible()),S={fd,m,1},D={fd,m,2},
+lists:foreach(fun(N)->[{S,D,N}]=M:copy(S,D,N) end,[0,1,infinity,1 bsl 100]),
+lists:foreach(fun(N)->try M:copy(S,D,N) of _->error(accepted) catch error:function_clause->ok end end,[-1,-0.5,0.0,[]]),
+negative=M:unchecked(-0.1),other=M:unchecked(0),io:format("ok~n"),halt().

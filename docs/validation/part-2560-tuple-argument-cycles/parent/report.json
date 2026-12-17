@@ -1,0 +1,122 @@
+{
+  "Partial": true,
+  "Source": "Combined progress records before zip stack overflow",
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_check.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_check.erl",
+      "Detail": "Original length 257528, generated length 269300. AtU8 13186->12814, Code 73621->87735, ImpT 1168->1180, ExpT 64->64, FunT 964->1012, LitT 9789->7787, LocT 5356->5212, Attr 39->39, Line 4315->4681, Type 338->89",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_value.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_value.erl",
+      "Detail": "Original length 23456, generated length 23512. AtU8 1885->1684, Code 5851->6208, ImpT 376->376, ExpT 40->40, FunT 52->76, LitT 587->587, LocT 424->352, Attr 39->39, Line 284->282, Type 99->52",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\test_server.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\test_server.erl",
+      "Detail": "Original length 114636, generated length 118836. AtU8 6594->6468, Code 31758->36120, ImpT 1816->1840, ExpT 760->760, FunT 1084->1084, LitT 4181->4190, LocT 1792->1744, Attr 39->39, Line 1957->2020, Type 115->38",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_dataflow.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_dataflow.erl",
+      "Detail": "Original length 175448, generated length 180796. AtU8 8953->8373, Code 55718->61779, ImpT 3028->3052, ExpT 64->64, FunT 532->532, LitT 806->758, LocT 2836->2632, Attr 39->39, Line 3814->4011, Type 124->22",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\auth.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\auth.erl",
+      "Detail": "Original length 20740, generated length 21532. AtU8 1090->1097, Code 4552->5422, ImpT 556->556, ExpT 244->244, LitT 761->761, LocT 208->208, Attr 295->295, Line 278->282, Type 126->36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\observer_port_wx.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\observer_port_wx.erl",
+      "Detail": "Original length 40544, generated length 40904. AtU8 2555->2477, Code 6978->7509, ImpT 1000->1012, ExpT 136->136, FunT 148->148, LitT 2396->2379, LocT 436->400, Attr 69->69, Line 422->420, Type 68->16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\observer_sock_wx.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\observer_sock_wx.erl",
+      "Detail": "Original length 40832, generated length 41604. AtU8 2451->2491, Code 6595->7448, ImpT 1000->1012, ExpT 136->136, FunT 124->124, LitT 2840->2743, LocT 436->436, Attr 69->69, Line 394->412, Type 70->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\ttb.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\ttb.erl",
+      "Detail": "Original length 79828, generated length 82084. AtU8 4542->4498, Code 18630->21041, ImpT 1780->1780, ExpT 520->520, FunT 772->772, LitT 1415->1382, LocT 1576->1552, Attr 133->133, Line 1136->1160, Type 110->32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\leex.beam",
+      "Status": "Different",
+      "Source": "lib\\parsetools-2.8\\src\\leex.erl",
+      "Detail": "Original length 92148, generated length 95640. AtU8 4140->3938, Code 24767->28670, ImpT 1096->1156, ExpT 148->148, FunT 556->556, LitT 4560->4590, LocT 2236->2140, Attr 39->39, Line 1355->1347, Type 220->20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\sasl-4.4\\ebin\\rb.beam",
+      "Status": "Different",
+      "Source": "lib\\sasl-4.4\\src\\rb.erl",
+      "Detail": "Original length 47544, generated length 48852. AtU8 1814->1834, Code 10466->11805, ImpT 628->664, ExpT 328->328, FunT 28->28, LitT 5331->5271, LocT 652->652, Attr 70->70, Line 722->756, Type 116->54",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_agent.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa_agent.erl",
+      "Detail": "Original length 122668, generated length 125728. AtU8 6680->6603, Code 31079->34175, ImpT 1384->1420, ExpT 916->916, FunT 196->196, LitT 10865->10865, LocT 1648->1612, Attr 64->64, Line 1917->1964, Type 24->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\dets_v9.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\dets_v9.erl",
+      "Detail": "Original length 129668, generated length 140748. AtU8 4086->4075, Code 38617->47008, ImpT 1432->1444, ExpT 328->328, FunT 556->556, LitT 703->4014, LocT 1888->1888, Attr 76->76, Line 2029->2094, Type 778->94",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_lint.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_lint.erl",
+      "Detail": "Original length 289396, generated length 305036. AtU8 18420->15822, Code 86603->105917, ImpT 1564->1552, ExpT 232->232, FunT 3028->3052, LitT 13769->13635, LocT 7120->6184, Attr 314->314, Line 4535->4622, Type 190->82",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_scan.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_scan.erl",
+      "Detail": "Original length 112124, generated length 130180. AtU8 2523->2552, Code 35154->53941, ImpT 508->592, ExpT 220->220, FunT 796->796, LitT 2170->2201, LocT 1372->1384, Attr 424->424, Line 818->1030, Type 1158->58",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\xref_base.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\xref_base.erl",
+      "Detail": "Original length 101996, generated length 105052. AtU8 5592->5596, Code 30035->33578, ImpT 1348->1360, ExpT 580->580, FunT 1300->1300, LitT 3173->2779, LocT 2008->2008, Attr 39->39, Line 1638->1676, Type 166->22",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\xref_compiler.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\xref_compiler.erl",
+      "Detail": "Original length 46596, generated length 48280. AtU8 2379->2379, Code 13371->15036, ImpT 616->616, ExpT 64->64, FunT 532->532, LitT 1222->1269, LocT 940->940, Attr 39->39, Line 528->540, Type 54->14",
+      "FirstDifferentByte": 6
+    }
+  ],
+  "Counts": {
+    "Different": 16,
+    "Crash": 1
+  }
+}

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(), code:unstick_mod(zip), {module,zip}=code:load_abs(filename:rootname(File)),
+Payload = <<0,1,2,3,255>>,
+{ok,{_,Bytes}}=zip:create("archive.zip",[{"entry.bin",Payload}],[memory]),
+{ok,[{"entry.bin",Payload}]}=zip:extract(Bytes,[memory]),
+{error,{'EXIT',{{badmatch,<<0,1,2,3>>},[{zip,binary_io,2,_},{zip,get_end_of_central_dir,4,_},{zip,get_central_dir,4,_},{zip,do_unzip,2,_},{zip,unzip,2,_}|_]}}}=zip:extract(<<0,1,2,3>>,[memory]),
+io:format("roundtrip ~p and truncated archive badmatch~n",[Payload]),halt().

@@ -1,0 +1,396 @@
+{
+  "Partial": true,
+  "SelectedCount": 64,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/branch-owned-nested-records-after-atom-selection",
+    "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+    "compiler/beam/builds-nested-terminal-closure-tuples-in-dead-input-registers",
+    "compiler/beam/call-result-case-keeps-register",
+    "compiler/beam/checked-nested-list-payload-feeds-cons-in-registers",
+    "compiler/beam/checks-nested-record-before-allocating-branch",
+    "compiler/beam/constructs-counted-bit-positions-and-forwards-the-proven-payload",
+    "compiler/beam/defers-checked-list-body-payload",
+    "compiler/beam/defers-nested-producer-payload-to-the-owning-arm",
+    "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+    "compiler/beam/disjoint-nil-integer-entries",
+    "compiler/beam/disjoint-terminal-atom-and-tagged-tuple",
+    "compiler/beam/disjoint-tuple-atom-entry-partitions",
+    "compiler/beam/documentation-payload-matches-otp",
+    "compiler/beam/forwards-a-checked-payload-before-an-owned-catch",
+    "compiler/beam/forwards-nested-record-update-between-owned-registers",
+    "compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback",
+    "compiler/beam/guarded-tagged-alias-dispatch-retains-original-tuple",
+    "compiler/beam/joins-private-atom-and-tuple-selector-entry-types",
+    "compiler/beam/keeps-a-dead-guarded-call-payload-in-x",
+    "compiler/beam/keeps-checked-payload-carrier-rooted-at-call-entry",
+    "compiler/beam/keeps-closed-tuple-match-outside-protected-dispatch",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+    "compiler/beam/keeps-raw-checked-call-payload-before-destructive-projections",
+    "compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic",
+    "compiler/beam/keeps-tagged-guard-payload-inside-its-owning-tail",
+    "compiler/beam/keeps-tagged-list-payload-through-recursion",
+    "compiler/beam/lifts-nested-tuple-alias-list-generators",
+    "compiler/beam/nested-record-effect-dispatch",
+    "compiler/beam/orders-checked-payload-stack-loads-before-the-clear",
+    "compiler/beam/orders-closed-nested-record-case-failures",
+    "compiler/beam/orders-disjoint-caught-tuple-and-atom-results",
+    "compiler/beam/partitions-atom-leading-tagged-tuple-case",
+    "compiler/beam/partitions-disjoint-message-tags-before-checked-state",
+    "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+    "compiler/beam/places-nested-case-failures-after-normal-branches",
+    "compiler/beam/proves-matching-local-tagged-payload-shapes",
+    "compiler/beam/removes-failure-for-an-exhaustive-local-tagged-case",
+    "compiler/beam/retains-checked-nested-tuple-in-result-register",
+    "compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call",
+    "compiler/beam/reuses-a-shared-arity-payload-on-list-retry",
+    "compiler/beam/reuses-case-payloads-across-call-boundaries",
+    "compiler/beam/reuses-disjoint-try-tag-stack-slots",
+    "compiler/beam/reuses-tagged-case-carrier-in-nested-results",
+    "compiler/beam/reuses-terminal-case-tuple-across-effect",
+    "compiler/beam/reuses-the-checked-payload-across-an-equality-test",
+    "compiler/beam/selects-disjoint-integer-tags-and-preserves-whole-tuples",
+    "compiler/beam/selects-disjoint-tags-before-checked-peer-records",
+    "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+    "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+    "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+    "compiler/beam/shares-checked-nested-tuple-terminal-fields",
+    "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+    "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+    "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+    "compiler/beam/shares-protected-tag-payload-before-calls",
+    "compiler/beam/shares-terminal-returns-in-mixed-tuple-dispatch",
+    "compiler/beam/shares-the-checked-call-result-payload",
+    "compiler/beam/skips-proven-binary-length-payload",
+    "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+    "compiler/beam/tagged-case-reuses-the-matched-tuple",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments"
+  ],
+  "Passed": 64,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/joins-private-atom-and-tuple-selector-entry-types",
+      "Status": "Passed",
+      "Milliseconds": 6467
+    },
+    {
+      "Name": "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call",
+      "Status": "Passed",
+      "Milliseconds": 306
+    },
+    {
+      "Name": "compiler/beam/removes-failure-for-an-exhaustive-local-tagged-case",
+      "Status": "Passed",
+      "Milliseconds": 820
+    },
+    {
+      "Name": "compiler/beam/disjoint-terminal-atom-and-tagged-tuple",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "compiler/beam/keeps-a-dead-guarded-call-payload-in-x",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/forwards-nested-record-update-between-owned-registers",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/tagged-case-reuses-the-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/orders-closed-nested-record-case-failures",
+      "Status": "Passed",
+      "Milliseconds": 295
+    },
+    {
+      "Name": "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "compiler/beam/builds-nested-terminal-closure-tuples-in-dead-input-registers",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "compiler/beam/keeps-tagged-list-payload-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "compiler/beam/reuses-case-payloads-across-call-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "compiler/beam/places-nested-case-failures-after-normal-branches",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/reuses-terminal-case-tuple-across-effect",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/partitions-atom-leading-tagged-tuple-case",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/reuses-tagged-case-carrier-in-nested-results",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/disjoint-tuple-atom-entry-partitions",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "compiler/beam/defers-checked-list-body-payload",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/beam/checks-nested-record-before-allocating-branch",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/disjoint-nil-integer-entries",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/reuses-disjoint-try-tag-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "compiler/beam/orders-checked-payload-stack-loads-before-the-clear",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/retains-checked-nested-tuple-in-result-register",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/orders-disjoint-caught-tuple-and-atom-results",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/reuses-a-shared-arity-payload-on-list-retry",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/forwards-a-checked-payload-before-an-owned-catch",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "compiler/beam/reuses-the-checked-payload-across-an-equality-test",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/defers-nested-producer-payload-to-the-owning-arm",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-message-tags-before-checked-state",
+      "Status": "Passed",
+      "Milliseconds": 200
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-payload-carrier-rooted-at-call-entry",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/proves-matching-local-tagged-payload-shapes",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/keeps-tagged-guard-payload-inside-its-owning-tail",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+      "Status": "Passed",
+      "Milliseconds": 309
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tags-before-checked-peer-records",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "compiler/beam/keeps-closed-tuple-match-outside-protected-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 405
+    },
+    {
+      "Name": "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/skips-proven-binary-length-payload",
+      "Status": "Passed",
+      "Milliseconds": 260
+    },
+    {
+      "Name": "compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/branch-owned-nested-records-after-atom-selection",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-integer-tags-and-preserves-whole-tuples",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/nested-record-effect-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/beam/checked-nested-list-payload-feeds-cons-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/guarded-tagged-alias-dispatch-retains-original-tuple",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/shares-checked-nested-tuple-terminal-fields",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/shares-the-checked-call-result-payload",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/shares-terminal-returns-in-mixed-tuple-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "compiler/beam/constructs-counted-bit-positions-and-forwards-the-proven-payload",
+      "Status": "Passed",
+      "Milliseconds": 236
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 33966
+    },
+    {
+      "Name": "compiler/beam/shares-protected-tag-payload-before-calls",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/keeps-raw-checked-call-payload-before-destructive-projections",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/call-result-case-keeps-register",
+      "Status": "Passed",
+      "Milliseconds": 393
+    },
+    {
+      "Name": "compiler/beam/documentation-payload-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 81
+    }
+  ]
+}

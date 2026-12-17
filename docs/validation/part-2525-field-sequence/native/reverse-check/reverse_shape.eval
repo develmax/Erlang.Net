@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=reverse_shape,{module,M}=code:load_abs(filename:rootname(File)),
+key=M:input(pair,key),{'EXIT',{function_clause,_}}=catch M:input(atom,ignored),{'EXIT',{function_clause,_}}=catch M:input(list,key),io:format("ok~n"),halt().

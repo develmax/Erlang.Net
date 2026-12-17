@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=mapped_call,{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(X)-> put(order,[X|get(order)]),{item,X} end,
+put(order,[]),[{item,a},{item,b}]=M:run([a,b],F),[b,a]=erase(order),
+[{tag,a},{tag,b}]=M:closed([a,b],tag),
+put(order,[]),[{item,c},{item,c}]=M:reverse([F,F],c),[c,c]=erase(order),
+put(order,[]),{'EXIT',{{bad_generator,tail},_}}=catch M:run([a|tail],F),[a]=erase(order),
+{'EXIT',{{badfun,no_fun},_}}=catch M:run([a],no_fun),
+{'EXIT',{{badarity,_},_}}=catch M:reverse([fun()->ok end],x),
+[]=M:run([],bad),io:format("ok~n"),halt().

@@ -4,6 +4,18 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // For call_fun the applicand follows its arguments. The exchange
+    // completes the argument cycle without extending the stack load.
+    private static bool IsCallbackExchange(IReadOnlyList<BeamInstruction> body, int next)
+    {
+        while (next < body.Count && body[next].Definition.Opcode == Line)
+        {
+            next++;
+        }
+
+        return next < body.Count && body[next].Definition.Opcode is CallFun or CallFunTyped;
+    }
+
     private static byte[]? FoldListHeadSwap(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
     {
         using var output = new MemoryStream();
@@ -24,7 +36,7 @@ internal sealed partial class BeamModuleCompiler
                 }
                 || body[index + 1] is not
                 { Definition.Opcode: Swap, Operands: [var left, var right] }
-                || argument == head || saved == tail
+                || argument == head || saved == tail || IsCallbackExchange(body, index + 2)
                 || !(left == head && right == argument || right == head && left == argument))
             {
                 continue;

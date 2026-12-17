@@ -1,0 +1,5535 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 198,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "'-info_pid/2-fun-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_transport/2-fun-0-'/4"
+      ],
+      [
+        "diameter_service",
+        "accepted/3"
+      ],
+      [
+        "diameter_service",
+        "all_peers/2"
+      ],
+      [
+        "diameter_service",
+        "caps/2"
+      ],
+      [
+        "diameter_service",
+        "connection_info/2"
+      ],
+      [
+        "diameter_service",
+        "connection_info3/3"
+      ],
+      [
+        "diameter_service",
+        "connections_info/2"
+      ],
+      [
+        "diameter_service",
+        "find_incoming_app/4"
+      ],
+      [
+        "diameter_service",
+        "fltr_all/3"
+      ],
+      [
+        "diameter_service",
+        "fltr_any/3"
+      ],
+      [
+        "diameter_service",
+        "i/1"
+      ],
+      [
+        "diameter_service",
+        "info_connections/1"
+      ],
+      [
+        "diameter_service",
+        "info_peer/3"
+      ],
+      [
+        "diameter_service",
+        "info_pid/2"
+      ],
+      [
+        "diameter_service",
+        "info_port/1"
+      ],
+      [
+        "diameter_service",
+        "keyfind/3"
+      ],
+      [
+        "diameter_service",
+        "map_info/3"
+      ],
+      [
+        "diameter_service",
+        "merge_opts/2"
+      ],
+      [
+        "diameter_service",
+        "notify/2"
+      ],
+      [
+        "diameter_service",
+        "notify/3"
+      ],
+      [
+        "diameter_service",
+        "peer_acc/2"
+      ],
+      [
+        "diameter_service",
+        "peer_cb/3"
+      ],
+      [
+        "diameter_service",
+        "peer_info/1"
+      ],
+      [
+        "diameter_service",
+        "reconnect/2"
+      ],
+      [
+        "diameter_service",
+        "service_opts/1"
+      ],
+      [
+        "diameter_service",
+        "ss/3"
+      ],
+      [
+        "diameter_service",
+        "st/3"
+      ],
+      [
+        "diameter_service",
+        "stop/2"
+      ],
+      [
+        "diameter_service",
+        "watchdog_down/2"
+      ],
+      [
+        "diameter_service",
+        "wd/5"
+      ],
+      [
+        "diameter_service",
+        "which_connections1/2"
+      ],
+      [
+        "diameter_service",
+        "which_watchdogs/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_fields/8-fun-0-'/8"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_nn_fields/4-fun-0-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_exprs/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-expr_list/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-format_fa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-format_mfa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-fun_clauses1/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr_list/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_fields/6-fun-1-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_list/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_native_record_fields/5-fun-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-type_def/6-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge_pat/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-vtupdate/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "add_usage_warning/6"
+      ],
+      [
+        "erl_lint",
+        "behaviour_check/2"
+      ],
+      [
+        "erl_lint",
+        "bin_element/4"
+      ],
+      [
+        "erl_lint",
+        "check_deprecated/2"
+      ],
+      [
+        "erl_lint",
+        "check_dialyzer_attribute/2"
+      ],
+      [
+        "erl_lint",
+        "check_field_default_1/1"
+      ],
+      [
+        "erl_lint",
+        "check_imports/2"
+      ],
+      [
+        "erl_lint",
+        "check_modifiers/2"
+      ],
+      [
+        "erl_lint",
+        "check_modifiers_1/4"
+      ],
+      [
+        "erl_lint",
+        "check_multi_field_init/4"
+      ],
+      [
+        "erl_lint",
+        "check_nifs/2"
+      ],
+      [
+        "erl_lint",
+        "check_option_functions/4"
+      ],
+      [
+        "erl_lint",
+        "check_removed/2"
+      ],
+      [
+        "erl_lint",
+        "check_type/2"
+      ],
+      [
+        "erl_lint",
+        "check_unexported_functions/1"
+      ],
+      [
+        "erl_lint",
+        "check_unsafe/2"
+      ],
+      [
+        "erl_lint",
+        "check_untyped_records/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_functions/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_records/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_types_1/2"
+      ],
+      [
+        "erl_lint",
+        "clause/2"
+      ],
+      [
+        "erl_lint",
+        "define_function/4"
+      ],
+      [
+        "erl_lint",
+        "disallowed_compile_flags/2"
+      ],
+      [
+        "erl_lint",
+        "do_expr_var/4"
+      ],
+      [
+        "erl_lint",
+        "exports/1"
+      ],
+      [
+        "erl_lint",
+        "extract_sequences/3"
+      ],
+      [
+        "erl_lint",
+        "format_error/1"
+      ],
+      [
+        "erl_lint",
+        "format_function/5"
+      ],
+      [
+        "erl_lint",
+        "format_mna/1"
+      ],
+      [
+        "erl_lint",
+        "forms/2"
+      ],
+      [
+        "erl_lint",
+        "fun_clause/3"
+      ],
+      [
+        "erl_lint",
+        "head/4"
+      ],
+      [
+        "erl_lint",
+        "icrt_clause/3"
+      ],
+      [
+        "erl_lint",
+        "icrt_export/4"
+      ],
+      [
+        "erl_lint",
+        "import/3"
+      ],
+      [
+        "erl_lint",
+        "includes_qlc_hrl/2"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/3"
+      ],
+      [
+        "erl_lint",
+        "keyword_warning/3"
+      ],
+      [
+        "erl_lint",
+        "loc/2"
+      ],
+      [
+        "erl_lint",
+        "not_deprecated/2"
+      ],
+      [
+        "erl_lint",
+        "not_removed/2"
+      ],
+      [
+        "erl_lint",
+        "not_unsafe/2"
+      ],
+      [
+        "erl_lint",
+        "nowarn_function/2"
+      ],
+      [
+        "erl_lint",
+        "optional_callbacks/3"
+      ],
+      [
+        "erl_lint",
+        "pack_warnings/1"
+      ],
+      [
+        "erl_lint",
+        "record_def_1/5"
+      ],
+      [
+        "erl_lint",
+        "shadow_vars/4"
+      ],
+      [
+        "erl_lint",
+        "spec_decl/4"
+      ],
+      [
+        "erl_lint",
+        "start/2"
+      ],
+      [
+        "erl_lint",
+        "suggest_field_name/6"
+      ],
+      [
+        "erl_lint",
+        "test_overriden_by_local/4"
+      ],
+      [
+        "erl_lint",
+        "try_clauses/6"
+      ],
+      [
+        "erl_lint",
+        "warn_redefined_builtin_type/3"
+      ],
+      [
+        "mnesia_lib",
+        "copy_file/2"
+      ],
+      [
+        "mnesia_lib",
+        "copy_file_loop/3"
+      ],
+      [
+        "mnesia_lib",
+        "core_file/0"
+      ],
+      [
+        "mnesia_lib",
+        "cs_to_nodes/1"
+      ],
+      [
+        "mnesia_lib",
+        "cs_to_storage_type/2"
+      ],
+      [
+        "mnesia_lib",
+        "db_foldl/6"
+      ],
+      [
+        "mnesia_lib",
+        "db_match_object/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_select/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_select_rev/3"
+      ],
+      [
+        "mnesia_lib",
+        "deactivate_debug_fun/3"
+      ],
+      [
+        "mnesia_lib",
+        "dets_to_ets/6"
+      ],
+      [
+        "mnesia_lib",
+        "dir_info/0"
+      ],
+      [
+        "mnesia_lib",
+        "eval_debug_fun/4"
+      ],
+      [
+        "mnesia_lib",
+        "fatal/2"
+      ],
+      [
+        "mnesia_lib",
+        "fix_error/1"
+      ],
+      [
+        "mnesia_lib",
+        "have_majority/3"
+      ],
+      [
+        "mnesia_lib",
+        "is_running_remote/0"
+      ],
+      [
+        "mnesia_lib",
+        "mkcore/1"
+      ],
+      [
+        "mnesia_lib",
+        "pr_other/2"
+      ],
+      [
+        "mnesia_lib",
+        "read_log_files/0"
+      ],
+      [
+        "mnesia_lib",
+        "remote_copy_holders/1"
+      ],
+      [
+        "mnesia_lib",
+        "schema_cs_to_storage_type/2"
+      ],
+      [
+        "mnesia_lib",
+        "set_local_content_whereabouts/1"
+      ],
+      [
+        "mnesia_lib",
+        "val/1"
+      ],
+      [
+        "observer_lib",
+        "'-add_scroll_entries/2-fun-2-'/4"
+      ],
+      [
+        "observer_lib",
+        "calc_last/2"
+      ],
+      [
+        "observer_lib",
+        "colors/1"
+      ],
+      [
+        "observer_lib",
+        "create_status_bar/1"
+      ],
+      [
+        "observer_lib",
+        "display_progress_dialog/3"
+      ],
+      [
+        "observer_lib",
+        "display_yes_no_dialog/1"
+      ],
+      [
+        "observer_lib",
+        "ensure_last_is_dot/1"
+      ],
+      [
+        "observer_lib",
+        "finish_progress/1"
+      ],
+      [
+        "observer_lib",
+        "link_entry/2"
+      ],
+      [
+        "observer_lib",
+        "make_obsbin/2"
+      ],
+      [
+        "observer_lib",
+        "parse_string/1"
+      ],
+      [
+        "observer_lib",
+        "progress_dialog_new/3"
+      ],
+      [
+        "observer_lib",
+        "progress_loop/4"
+      ],
+      [
+        "observer_lib",
+        "report_progress/1"
+      ],
+      [
+        "observer_lib",
+        "user_term_multiline/3"
+      ],
+      [
+        "shell_docs",
+        "'-get_callback_doc/3-fun-0-'/2"
+      ],
+      [
+        "shell_docs",
+        "'-get_doc/3-fun-0-'/2"
+      ],
+      [
+        "shell_docs",
+        "'-get_type_doc/3-fun-0-'/2"
+      ],
+      [
+        "shell_docs",
+        "extract_type_specs/1"
+      ],
+      [
+        "shell_docs",
+        "get_callback_doc/3"
+      ],
+      [
+        "shell_docs",
+        "get_columns/0"
+      ],
+      [
+        "shell_docs",
+        "get_doc/3"
+      ],
+      [
+        "shell_docs",
+        "get_type_doc/3"
+      ],
+      [
+        "shell_docs",
+        "render_meta/1"
+      ],
+      [
+        "shell_docs",
+        "renderer/3"
+      ],
+      [
+        "ssl_config",
+        "'-opt_certs/3-fun-0-'/4"
+      ],
+      [
+        "ssl_config",
+        "'-prio_ecdsa/2-fun-2-'/5"
+      ],
+      [
+        "ssl_config",
+        "'-validate_cert_keys_pems/2-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-fun-2-'/2"
+      ],
+      [
+        "ssl_config",
+        "dh_file/2"
+      ],
+      [
+        "ssl_config",
+        "disable_insecure_fallback/2"
+      ],
+      [
+        "ssl_config",
+        "get_opt_bin/4"
+      ],
+      [
+        "ssl_config",
+        "get_opt_bool/4"
+      ],
+      [
+        "ssl_config",
+        "get_opt_fun/5"
+      ],
+      [
+        "ssl_config",
+        "get_opt_int/6"
+      ],
+      [
+        "ssl_config",
+        "get_opt_list/4"
+      ],
+      [
+        "ssl_config",
+        "get_opt_map/4"
+      ],
+      [
+        "ssl_config",
+        "handle_cipher_option/2"
+      ],
+      [
+        "ssl_config",
+        "handle_dh_file/2"
+      ],
+      [
+        "ssl_config",
+        "handle_eccs_option/1"
+      ],
+      [
+        "ssl_config",
+        "handle_hashsigns_option/2"
+      ],
+      [
+        "ssl_config",
+        "handle_legacy_cert_opt/3"
+      ],
+      [
+        "ssl_config",
+        "handle_legacy_key_opt/3"
+      ],
+      [
+        "ssl_config",
+        "handle_options/5"
+      ],
+      [
+        "ssl_config",
+        "handle_possible_legacy_key_password/2"
+      ],
+      [
+        "ssl_config",
+        "handle_signature_algorithms_option/2"
+      ],
+      [
+        "ssl_config",
+        "handle_supported_groups_option/1"
+      ],
+      [
+        "ssl_config",
+        "mldsa_priv_key_dec/3"
+      ],
+      [
+        "ssl_config",
+        "opt_crl/3"
+      ],
+      [
+        "ssl_config",
+        "opt_extend_keyusage/2"
+      ],
+      [
+        "ssl_config",
+        "opt_handshake/3"
+      ],
+      [
+        "ssl_config",
+        "opt_identity/3"
+      ],
+      [
+        "ssl_config",
+        "opt_keep_secrets/2"
+      ],
+      [
+        "ssl_config",
+        "opt_old_certs/4"
+      ],
+      [
+        "ssl_config",
+        "opt_policies/2"
+      ],
+      [
+        "ssl_config",
+        "opt_protocol_versions/3"
+      ],
+      [
+        "ssl_config",
+        "opt_verify_fun/3"
+      ],
+      [
+        "ssl_config",
+        "pre_1_3_session_opts/1"
+      ],
+      [
+        "ssl_config",
+        "prio_ecdsa/2"
+      ],
+      [
+        "ssl_config",
+        "prio_eddsa/1"
+      ],
+      [
+        "ssl_config",
+        "prio_mldsa/1"
+      ],
+      [
+        "ssl_config",
+        "prio_slhdsa/1"
+      ],
+      [
+        "ssl_config",
+        "prioritize_groups/2"
+      ],
+      [
+        "ssl_config",
+        "split_options/2"
+      ],
+      [
+        "ssl_config",
+        "tuple_to_map/1"
+      ],
+      [
+        "ssl_config",
+        "update_options/3"
+      ],
+      [
+        "tls_server_session_ticket",
+        "call/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateful_psk_ticket_id/1"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateful_usable_ticket/5"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateless_living_ticket/5"
+      ],
+      [
+        "tls_server_session_ticket",
+        "ticket_age_add/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 36,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "'-filter/3-fun-2-'/3"
+      ],
+      [
+        "diameter_service",
+        "connection_up/2"
+      ],
+      [
+        "diameter_service",
+        "connection_up/4"
+      ],
+      [
+        "diameter_service",
+        "find_incoming_app/3"
+      ],
+      [
+        "diameter_service",
+        "info_stats/1"
+      ],
+      [
+        "diameter_service",
+        "insert_peer/4"
+      ],
+      [
+        "diameter_service",
+        "peer_down/2"
+      ],
+      [
+        "diameter_service",
+        "pick_peer/4"
+      ],
+      [
+        "diameter_service",
+        "pick_peer/5"
+      ],
+      [
+        "diameter_service",
+        "report_status/5"
+      ],
+      [
+        "diameter_service",
+        "shutdown/2"
+      ],
+      [
+        "diameter_service",
+        "start/3"
+      ],
+      [
+        "diameter_service",
+        "wd_down/2"
+      ],
+      [
+        "erl_lint",
+        "catch_clause/3"
+      ],
+      [
+        "erl_lint",
+        "check_field/9"
+      ],
+      [
+        "erl_lint",
+        "check_field_default/3"
+      ],
+      [
+        "erl_lint",
+        "check_native_record_fields_usage/3"
+      ],
+      [
+        "erl_lint",
+        "check_undefined_types/1"
+      ],
+      [
+        "erl_lint",
+        "expr_var/4"
+      ],
+      [
+        "erl_lint",
+        "format_mfa/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_element_1/4"
+      ],
+      [
+        "erl_lint",
+        "reached_types/1"
+      ],
+      [
+        "erl_lint",
+        "track_doc/2"
+      ],
+      [
+        "erl_lint",
+        "used_record/2"
+      ],
+      [
+        "erl_lint",
+        "used_type/3"
+      ],
+      [
+        "mnesia_lib",
+        "'-locking_procs/1-fun-1-'/1"
+      ],
+      [
+        "observer_lib",
+        "is_darkmode/1"
+      ],
+      [
+        "shell_docs",
+        "'-validate_docs/2-fun-2-'/1"
+      ],
+      [
+        "shell_docs",
+        "filter_mfa/2"
+      ],
+      [
+        "shell_docs",
+        "filtermap_mfa/3"
+      ],
+      [
+        "shell_docs",
+        "normalize_format/2"
+      ],
+      [
+        "shell_docs",
+        "render_signature/2"
+      ],
+      [
+        "ssl_config",
+        "file_error/2"
+      ],
+      [
+        "ssl_config",
+        "handle_trace/3"
+      ],
+      [
+        "tls_server_session_ticket",
+        "generate_stateless_ticket/5"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateless_anti_replay/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 35,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "call_module/4"
+      ],
+      [
+        "diameter_service",
+        "remote_peer_up/4"
+      ],
+      [
+        "diameter_service",
+        "share_peers/2"
+      ],
+      [
+        "diameter_service",
+        "sp/3"
+      ],
+      [
+        "diameter_service",
+        "start/5"
+      ],
+      [
+        "diameter_service",
+        "start_fsm/2"
+      ],
+      [
+        "diameter_service",
+        "tc_timeout/2"
+      ],
+      [
+        "diameter_service",
+        "terminate/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_specs/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_gexpr/2-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-unused_vars/3-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_no_unused/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_unused_vars/3-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-warn_unused_vars/3-fun-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "add_warning/3"
+      ],
+      [
+        "erl_lint",
+        "args_list/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_add_conflicts/2"
+      ],
+      [
+        "erl_lint",
+        "check_export_record_1/4"
+      ],
+      [
+        "erl_lint",
+        "check_nn_field/6"
+      ],
+      [
+        "erl_lint",
+        "exist_field/2"
+      ],
+      [
+        "erl_lint",
+        "find_field/2"
+      ],
+      [
+        "erl_lint",
+        "guard/3"
+      ],
+      [
+        "erl_lint",
+        "has_wildcard_field/1"
+      ],
+      [
+        "erl_lint",
+        "is_bit_size_illegal/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-vcore_elem/1-fun-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "other_val_1/1"
+      ],
+      [
+        "observer_lib",
+        "scroll_size/1"
+      ],
+      [
+        "shell_docs",
+        "'-validate/1-fun-2-'/1"
+      ],
+      [
+        "shell_docs",
+        "get_doc/1"
+      ],
+      [
+        "ssl_config",
+        "'-opt_sni/3-fun-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "application_atom/2"
+      ],
+      [
+        "ssl_config",
+        "application_int/2"
+      ],
+      [
+        "ssl_config",
+        "application_list/2"
+      ],
+      [
+        "ssl_config",
+        "unambiguous_path/1"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateless_usable_ticket/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 33,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "filter/3"
+      ],
+      [
+        "diameter_service",
+        "filter/5"
+      ],
+      [
+        "diameter_service",
+        "ms/2"
+      ],
+      [
+        "diameter_service",
+        "q_restart/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-7-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_specs_without_function/1-fun-0-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_type/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-fun-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-export_type/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-4-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_map/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge_pat/3-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "callback_decl/4"
+      ],
+      [
+        "erl_lint",
+        "check_format_2/2"
+      ],
+      [
+        "erl_lint",
+        "check_record/4"
+      ],
+      [
+        "erl_lint",
+        "check_record_types/5"
+      ],
+      [
+        "erl_lint",
+        "comprehension_expr/3"
+      ],
+      [
+        "erl_lint",
+        "form/2"
+      ],
+      [
+        "erl_lint",
+        "is_valid_call/1"
+      ],
+      [
+        "erl_lint",
+        "on_load/3"
+      ],
+      [
+        "erl_lint",
+        "pat_bit_size/4"
+      ],
+      [
+        "mnesia_lib",
+        "db_chunk/2"
+      ],
+      [
+        "mnesia_lib",
+        "db_init_chunk/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_put/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_select_init/4"
+      ],
+      [
+        "mnesia_lib",
+        "db_select_rev_init/4"
+      ],
+      [
+        "observer_lib",
+        "mix/3"
+      ],
+      [
+        "shell_docs",
+        "'-render_function/3-fun-1-'/3"
+      ],
+      [
+        "shell_docs",
+        "'-render_signature_listing/4-fun-0-'/3"
+      ],
+      [
+        "shell_docs",
+        "render_docs/3"
+      ],
+      [
+        "shell_docs",
+        "render_element/5"
+      ],
+      [
+        "ssl_config",
+        "init_private_key/3"
+      ],
+      [
+        "tls_server_session_ticket",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 122,
+    "modules": 6,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "diameter_service",
+        "'-all_peers/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-caps/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-complete/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^3/1-3-'/4"
+      ],
+      [
+        "diameter_service",
+        "'-insert_peer/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-insert_peer/4-lc$^1/1-1-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-insert_peer/4-lc$^2/1-2-'/5"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^3/1-4-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^4/1-3-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-rpu/4-fun-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-tagged_info/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-which_watchdogs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-which_watchdogs/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-inlined-6-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^0/1-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^1/1-4-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^2/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^3/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^4/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^2/1-2-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-inlined-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-inlined-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_untyped_records/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^2/1-2-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^6/1-5-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-inlined-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-disallowed_compile_flags/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-disallowed_compile_flags/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_error/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_error/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-initially_reached_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^5/1-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^5/1-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-nowarn_function/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-nowarn_function/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^0/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^1/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_record_name/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_record_name/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_no_unsafe/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_redefined_builtin_type/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_redefined_builtin_type/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "mnesia_lib",
+        "'-dir_info/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-read_log_files/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-vcore/1-fun-0-'/1"
+      ],
+      [
+        "observer_lib",
+        "'-add_scroll_entries/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "shell_docs",
+        "'-filter_mfa/2-lc$^0/1-1-'/3"
+      ],
+      [
+        "shell_docs",
+        "'-filter_mfa/2-lc$^1/1-0-'/4"
+      ],
+      [
+        "shell_docs",
+        "'-filtermap_mfa/3-lc$^0/1-1-'/4"
+      ],
+      [
+        "shell_docs",
+        "'-filtermap_mfa/3-lc$^1/1-0-'/5"
+      ],
+      [
+        "shell_docs",
+        "'-get_bullet/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "shell_docs",
+        "'-render_type_signature/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-opt_sni/3-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-prio_ecdsa/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_ecdsa/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_eddsa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_mldsa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_slhdsa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-update_options/3-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 29,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "handle_call/3"
+      ],
+      [
+        "diameter_service",
+        "transition/2"
+      ],
+      [
+        "diameter_service",
+        "whois/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-fun-4-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-export/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "depr_cat/3"
+      ],
+      [
+        "erl_lint",
+        "expr_check_match_zero/2"
+      ],
+      [
+        "erl_lint",
+        "gexpr/3"
+      ],
+      [
+        "erl_lint",
+        "is_autoimport_suppressed/2"
+      ],
+      [
+        "erl_lint",
+        "is_pattern_expr_1/1"
+      ],
+      [
+        "erl_lint",
+        "is_valid_record/1"
+      ],
+      [
+        "erl_lint",
+        "maps_prepend/3"
+      ],
+      [
+        "erl_lint",
+        "maybe_add_warning/3"
+      ],
+      [
+        "erl_lint",
+        "only_vars/1"
+      ],
+      [
+        "erl_lint",
+        "pattern/4"
+      ],
+      [
+        "erl_lint",
+        "removed_cat/3"
+      ],
+      [
+        "erl_lint",
+        "unsafe_cat/3"
+      ],
+      [
+        "mnesia_lib",
+        "etype/1"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-fun-4-'/4"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-lc$^3/1-4-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-get_max_width/2-fun-0-'/3"
+      ],
+      [
+        "observer_lib",
+        "stop_timer/1"
+      ],
+      [
+        "observer_lib",
+        "to_link/1"
+      ],
+      [
+        "shell_docs",
+        "'-render_function/3-fun-3-'/4"
+      ],
+      [
+        "shell_docs",
+        "nl/1"
+      ],
+      [
+        "shell_docs",
+        "normalize_list/1"
+      ],
+      [
+        "shell_docs",
+        "trimnlnl/1"
+      ],
+      [
+        "ssl_config",
+        "handle_cb_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 26,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "'-info_peers/1-fun-1-'/5"
+      ],
+      [
+        "diameter_service",
+        "'-share_peers/2-fun-0-'/4"
+      ],
+      [
+        "diameter_service",
+        "'-start/5-fun-0-'/7"
+      ],
+      [
+        "diameter_service",
+        "conn_list/1"
+      ],
+      [
+        "diameter_service",
+        "eval/3"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_missing_callbacks/2-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-feature_keywords/0-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-most_possible_string/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "bit_type/4"
+      ],
+      [
+        "erl_lint",
+        "check_undefined_functions/1"
+      ],
+      [
+        "erl_lint",
+        "exprs_opt/3"
+      ],
+      [
+        "erl_lint",
+        "handle_generators/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_field/4"
+      ],
+      [
+        "erl_lint",
+        "warn_underscore_match/3"
+      ],
+      [
+        "erl_lint",
+        "warn_underscore_match_pat/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_select_cont/3"
+      ],
+      [
+        "mnesia_lib",
+        "union/2"
+      ],
+      [
+        "observer_lib",
+        "'-add_scroll_entries/2-fun-0-'/4"
+      ],
+      [
+        "observer_lib",
+        "progress_handler/5"
+      ],
+      [
+        "ssl_config",
+        "'-emulated_options/4-fun-0-'/3"
+      ],
+      [
+        "ssl_config",
+        "cert_file_error/1"
+      ],
+      [
+        "ssl_config",
+        "get_opt_pos_int/4"
+      ],
+      [
+        "ssl_config",
+        "handle_key/4"
+      ],
+      [
+        "ssl_config",
+        "handle_options/3"
+      ],
+      [
+        "ssl_config",
+        "validate_anon_ciphers/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "new_session_ticket/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 23,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "delete_peer/2"
+      ],
+      [
+        "diameter_service",
+        "unexpected/3"
+      ],
+      [
+        "erl_lint",
+        "check_fields/8"
+      ],
+      [
+        "erl_lint",
+        "check_nif_inline/2"
+      ],
+      [
+        "erl_lint",
+        "check_nn_fields/4"
+      ],
+      [
+        "erl_lint",
+        "function/5"
+      ],
+      [
+        "erl_lint",
+        "ginit_fields/6"
+      ],
+      [
+        "erl_lint",
+        "pack_errors/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_bin/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_fields/6"
+      ],
+      [
+        "erl_lint",
+        "pattern_native_record_fields/5"
+      ],
+      [
+        "erl_lint",
+        "unused_vars/3"
+      ],
+      [
+        "erl_lint",
+        "vtmerge_pat/3"
+      ],
+      [
+        "mnesia_lib",
+        "'-vcore/1-fun-1-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "active_here/1"
+      ],
+      [
+        "mnesia_lib",
+        "storage_type_at_node/2"
+      ],
+      [
+        "mnesia_lib",
+        "vcore/0"
+      ],
+      [
+        "observer_lib",
+        "user_term/3"
+      ],
+      [
+        "shell_docs",
+        "render_headers_and_docs/3"
+      ],
+      [
+        "ssl_config",
+        "'-make_next_protocol_selector/1-fun-1-'/3"
+      ],
+      [
+        "ssl_config",
+        "'-make_next_protocol_selector/1-fun-3-'/3"
+      ],
+      [
+        "ssl_config",
+        "validate_certs_or_anon_ciphers/3"
+      ],
+      [
+        "ssl_config",
+        "warn_override/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 20,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "caps_filter/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_local_opaque_types/1-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_record_fields_usage/3-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-def_fields/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-import/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "attribute_state/2"
+      ],
+      [
+        "erl_lint",
+        "check_on_load/1"
+      ],
+      [
+        "erl_lint",
+        "check_unexported_functions_1/3"
+      ],
+      [
+        "erl_lint",
+        "fun_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "guard_test2/3"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test2/2"
+      ],
+      [
+        "erl_lint",
+        "no_guard_bif_clash/2"
+      ],
+      [
+        "erl_lint",
+        "pattern_element/4"
+      ],
+      [
+        "erl_lint",
+        "start_state/2"
+      ],
+      [
+        "mnesia_lib",
+        "'-workers/1-fun-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "copy_holders/1"
+      ],
+      [
+        "observer_lib",
+        "'-interval_dialog/4-fun-0-'/3"
+      ],
+      [
+        "observer_lib",
+        "create_box/2"
+      ],
+      [
+        "shell_docs",
+        "filter_exported_types/2"
+      ],
+      [
+        "ssl_config",
+        "private_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 12,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "close/1"
+      ],
+      [
+        "diameter_service",
+        "connection_down/3"
+      ],
+      [
+        "diameter_service",
+        "connection_up/3"
+      ],
+      [
+        "diameter_service",
+        "reopen/3"
+      ],
+      [
+        "diameter_service",
+        "state_cb/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_untyped_records/2-fun-2-'/3"
+      ],
+      [
+        "erl_lint",
+        "call_function/4"
+      ],
+      [
+        "erl_lint",
+        "import_native_record/3"
+      ],
+      [
+        "observer_lib",
+        "create_attrs/1"
+      ],
+      [
+        "shell_docs",
+        "render_type_signature/2"
+      ],
+      [
+        "ssl_config",
+        "prio_params_1/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "handle_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "bins_sum/2"
+      ],
+      [
+        "diameter_service",
+        "share_peer/5"
+      ],
+      [
+        "erl_lint",
+        "check_call/5"
+      ],
+      [
+        "erl_lint",
+        "check_load_nif/5"
+      ],
+      [
+        "erl_lint",
+        "init_fields/7"
+      ],
+      [
+        "erl_lint",
+        "removed_fa/4"
+      ],
+      [
+        "mnesia_lib",
+        "add_lsort/2"
+      ],
+      [
+        "observer_lib",
+        "create_menu/5"
+      ],
+      [
+        "ssl_config",
+        "init_certificate_file/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateless_seed/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 48,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "'-conn_acc/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-ms/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-which_connections/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "cm/4"
+      ],
+      [
+        "diameter_service",
+        "fltr_first/3"
+      ],
+      [
+        "diameter_service",
+        "which_watchdogs/2"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-lc$^1/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_nifs/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-handle_generators/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-handle_generators/4-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-includes_qlc_hrl/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-init_fields/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-remove_non_visible/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_deprecated/5"
+      ],
+      [
+        "erl_lint",
+        "check_assoc_fields/2"
+      ],
+      [
+        "erl_lint",
+        "check_export_record_2/5"
+      ],
+      [
+        "erl_lint",
+        "check_record_types/6"
+      ],
+      [
+        "erl_lint",
+        "check_specs/4"
+      ],
+      [
+        "erl_lint",
+        "deprecated_desc/1"
+      ],
+      [
+        "erl_lint",
+        "exist_native_record_field/2"
+      ],
+      [
+        "erl_lint",
+        "extract_modifiers/4"
+      ],
+      [
+        "erl_lint",
+        "filter_generators/3"
+      ],
+      [
+        "erl_lint",
+        "func_location_error/4"
+      ],
+      [
+        "erl_lint",
+        "icrt_export/5"
+      ],
+      [
+        "erl_lint",
+        "ignore_predefined_funcs/1"
+      ],
+      [
+        "erl_lint",
+        "is_fa_list/1"
+      ],
+      [
+        "erl_lint",
+        "lc_quals/4"
+      ],
+      [
+        "erl_lint",
+        "optional_cbs/3"
+      ],
+      [
+        "erl_lint",
+        "parse_options/2"
+      ],
+      [
+        "erl_lint",
+        "pre_scan/2"
+      ],
+      [
+        "erl_lint",
+        "reached_functions/4"
+      ],
+      [
+        "erl_lint",
+        "removed_desc/1"
+      ],
+      [
+        "erl_lint",
+        "unsafe_desc/1"
+      ],
+      [
+        "observer_lib",
+        "fill_info/3"
+      ],
+      [
+        "observer_lib",
+        "update_info/2"
+      ],
+      [
+        "shell_docs",
+        "lastline/2"
+      ],
+      [
+        "shell_docs",
+        "trim_first/2"
+      ],
+      [
+        "shell_docs",
+        "trim_flat/3"
+      ],
+      [
+        "shell_docs",
+        "trim_last/2"
+      ],
+      [
+        "shell_docs",
+        "validate_docs/2"
+      ],
+      [
+        "ssl_config",
+        "'-binary_cipher_suites/2-lc$^2/1-3-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-ciphers_for_version/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-opt_psk_groups/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "all_suites/1"
+      ],
+      [
+        "ssl_config",
+        "group_pairs/2"
+      ],
+      [
+        "ssl_config",
+        "handle_option_format/2"
+      ],
+      [
+        "ssl_config",
+        "validate_updated_versions/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 21,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "'-call_module/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "fltr_all/5"
+      ],
+      [
+        "diameter_service",
+        "fltr_first/5"
+      ],
+      [
+        "diameter_service",
+        "watchdog/6"
+      ],
+      [
+        "erl_lint",
+        "check_format_1/1"
+      ],
+      [
+        "erl_lint",
+        "check_qlc_hrl/5"
+      ],
+      [
+        "erl_lint",
+        "check_type_2/3"
+      ],
+      [
+        "erl_lint",
+        "comprehension_pattern/3"
+      ],
+      [
+        "erl_lint",
+        "format_fa/1"
+      ],
+      [
+        "erl_lint",
+        "is_map_fields/2"
+      ],
+      [
+        "erl_lint",
+        "map_fields/4"
+      ],
+      [
+        "shell_docs",
+        "normalize_paragraph/1"
+      ],
+      [
+        "shell_docs",
+        "normalize_space/1"
+      ],
+      [
+        "shell_docs",
+        "render_typecb_docs/2"
+      ],
+      [
+        "shell_docs",
+        "render_words/6"
+      ],
+      [
+        "shell_docs",
+        "trim_inline/2"
+      ],
+      [
+        "ssl_config",
+        "group_pairs/1"
+      ],
+      [
+        "ssl_config",
+        "handle_possible_version_change/4"
+      ],
+      [
+        "ssl_config",
+        "using_curve/3"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateful_use/6"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateless_use/6"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 16,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "binary_caps/2"
+      ],
+      [
+        "diameter_service",
+        "complete_info/2"
+      ],
+      [
+        "diameter_service",
+        "remotes/1"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-2-'/7"
+      ],
+      [
+        "erl_lint",
+        "'-good_string_size_type/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pattern/4-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "bit_size_check/4"
+      ],
+      [
+        "erl_lint",
+        "is_format_function/2"
+      ],
+      [
+        "observer_lib",
+        "add_entries/5"
+      ],
+      [
+        "observer_lib",
+        "setup_timer/2"
+      ],
+      [
+        "shell_docs",
+        "get_bullet/2"
+      ],
+      [
+        "ssl_config",
+        "get_internal_active_n/1"
+      ],
+      [
+        "ssl_config",
+        "init_diffie_hellman/3"
+      ],
+      [
+        "ssl_config",
+        "role_error/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 13,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "ipi/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-fun-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-normalise_fields/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-normalise_fields/2-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr_fields/4"
+      ],
+      [
+        "erl_lint",
+        "is_inline_opt/1"
+      ],
+      [
+        "erl_lint",
+        "pat_bit_expr/4"
+      ],
+      [
+        "mnesia_lib",
+        "dirty_rpc_error_tag/1"
+      ],
+      [
+        "mnesia_lib",
+        "proc_info/1"
+      ],
+      [
+        "mnesia_lib",
+        "semantics/2"
+      ],
+      [
+        "observer_lib",
+        "create_menu_item/3"
+      ],
+      [
+        "ssl_config",
+        "'-convert_verify_fun/0-fun-0-'/3"
+      ],
+      [
+        "ssl_config",
+        "'-none_verify_fun/0-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "choose/3"
+      ],
+      [
+        "diameter_service",
+        "default_tc/2"
+      ],
+      [
+        "erl_lint",
+        "get_doc_attr/2"
+      ],
+      [
+        "erl_lint",
+        "is_pattern_expr/1"
+      ],
+      [
+        "erl_lint",
+        "update_doc_attr/4"
+      ],
+      [
+        "mnesia_lib",
+        "view/1"
+      ],
+      [
+        "shell_docs",
+        "dispatch_renderer/1"
+      ],
+      [
+        "ssl_config",
+        "map_log_level/1"
+      ],
+      [
+        "ssl_config",
+        "option_error/3"
+      ],
+      [
+        "ssl_config",
+        "validate_protocols/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "handle_info/2"
+      ],
+      [
+        "erl_lint",
+        "bit_size/4"
+      ],
+      [
+        "erl_lint",
+        "format_error_1/1"
+      ],
+      [
+        "mnesia_lib",
+        "db_erase/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_erase_tab/2"
+      ],
+      [
+        "mnesia_lib",
+        "db_match_erase/3"
+      ],
+      [
+        "mnesia_lib",
+        "error_desc/1"
+      ],
+      [
+        "observer_lib",
+        "update_info2/2"
+      ],
+      [
+        "ssl_config",
+        "make_next_protocol_selector/1"
+      ],
+      [
+        "ssl_config",
+        "opt_psk_groups/4"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 6,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "behaviour_callbacks/3"
+      ],
+      [
+        "mnesia_lib",
+        "'-relatives/0-fun-0-'/1"
+      ],
+      [
+        "observer_lib",
+        "interval_dialog/4"
+      ],
+      [
+        "shell_docs",
+        "pad/2"
+      ],
+      [
+        "ssl_config",
+        "do_handle_cert_file/2"
+      ],
+      [
+        "ssl_config",
+        "get_opt_of/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 26,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "add_imports/3"
+      ],
+      [
+        "erl_lint",
+        "add_lint_error/3"
+      ],
+      [
+        "erl_lint",
+        "anno_set_file/2"
+      ],
+      [
+        "erl_lint",
+        "bool_option/4"
+      ],
+      [
+        "erl_lint",
+        "catch_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "check_imports/3"
+      ],
+      [
+        "erl_lint",
+        "check_nn_imports/4"
+      ],
+      [
+        "erl_lint",
+        "comprehension_exprs/3"
+      ],
+      [
+        "erl_lint",
+        "def_fields/4"
+      ],
+      [
+        "erl_lint",
+        "expr_bin/4"
+      ],
+      [
+        "erl_lint",
+        "expr_list/3"
+      ],
+      [
+        "erl_lint",
+        "func_location_warning/3"
+      ],
+      [
+        "erl_lint",
+        "gexpr_list/3"
+      ],
+      [
+        "erl_lint",
+        "icrt_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "is_guard_expr/1"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_list/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_map/4"
+      ],
+      [
+        "erl_lint",
+        "update_fields/6"
+      ],
+      [
+        "erl_lint",
+        "value_option/7"
+      ],
+      [
+        "erl_lint",
+        "vtmerge/1"
+      ],
+      [
+        "mnesia_lib",
+        "lock_table/1"
+      ],
+      [
+        "mnesia_lib",
+        "suffix/2"
+      ],
+      [
+        "mnesia_lib",
+        "unlock_table/1"
+      ],
+      [
+        "observer_lib",
+        "create_menus/3"
+      ],
+      [
+        "shell_docs",
+        "render_docs/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 17,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "'-info_info/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-info_info/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-transport/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-auto_import_suppressed/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_nifs/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_on_load/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-compiler_options/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-do_expr_var/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pat_binsize_var/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_field_name/6-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-locking_procs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-running_nodes/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "elems/2"
+      ],
+      [
+        "mnesia_lib",
+        "is_string/1"
+      ],
+      [
+        "mnesia_lib",
+        "key_search_all/4"
+      ],
+      [
+        "mnesia_lib",
+        "pad_name/3"
+      ],
+      [
+        "shell_docs",
+        "'-render_type_signature/2-lc$^1/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 16,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "cfg_acc/2"
+      ],
+      [
+        "diameter_service",
+        "peer_dict/2"
+      ],
+      [
+        "erl_lint",
+        "'-exprs_opt/3-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-fun_clauses/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-start/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "check_format_3/3"
+      ],
+      [
+        "erl_lint",
+        "exprs/3"
+      ],
+      [
+        "erl_lint",
+        "guard_tests/3"
+      ],
+      [
+        "erl_lint",
+        "handle_comprehension/4"
+      ],
+      [
+        "erl_lint",
+        "handle_generator/6"
+      ],
+      [
+        "erl_lint",
+        "icrt_clauses/4"
+      ],
+      [
+        "erl_lint",
+        "vtupd_export_expr_list/4"
+      ],
+      [
+        "mnesia_lib",
+        "'-wrap_external/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "vcore_elem/1"
+      ],
+      [
+        "observer_lib",
+        "add_box/6"
+      ],
+      [
+        "observer_lib",
+        "update_scroll_boxes/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "complete/1"
+      ],
+      [
+        "diameter_service",
+        "tc/3"
+      ],
+      [
+        "erl_lint",
+        "extract_sequence/4"
+      ],
+      [
+        "mnesia_lib",
+        "mkfuns/1"
+      ],
+      [
+        "ssl_config",
+        "emulated_options/4"
+      ],
+      [
+        "ssl_config",
+        "session_cb_opts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "tagged_info/2"
+      ],
+      [
+        "erl_lint",
+        "format_record_name/1"
+      ],
+      [
+        "observer_lib",
+        "to_str/1"
+      ],
+      [
+        "shell_docs",
+        "get_local_doc/3"
+      ],
+      [
+        "shell_docs",
+        "is_not_ansi/1"
+      ],
+      [
+        "shell_docs",
+        "validate/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "check_behaviour/1"
+      ],
+      [
+        "erl_lint",
+        "check_format_2a/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_delete_all/2"
+      ],
+      [
+        "ssl_config",
+        "check_key_algo_version_dep/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "validate_binder/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "transport/1"
+      ],
+      [
+        "erl_lint",
+        "check_record_info_call/4"
+      ],
+      [
+        "ssl_config",
+        "filter_for_versions/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "initial_state/1"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 32,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "diameter_service",
+        "'-rpu/4-fun-0-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-transport/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-inlined-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-fun-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-0-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-1-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-10-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-11-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-12-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-13-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-14-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-15-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-16-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-17-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-18-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-19-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-2-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-20-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-3-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-4-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-5-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-6-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-7-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-8-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-mkcore/1-fun-9-'/0"
+      ],
+      [
+        "mnesia_lib",
+        "'-vcore/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 29,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "init_shared/1"
+      ],
+      [
+        "diameter_service",
+        "nodeup/2"
+      ],
+      [
+        "ssl_config",
+        "check_key_legacy_version_dep/2"
+      ],
+      [
+        "ssl_config",
+        "ecdsa_support/1"
+      ],
+      [
+        "ssl_config",
+        "handle_psk/2"
+      ],
+      [
+        "ssl_config",
+        "handle_srp/3"
+      ],
+      [
+        "ssl_config",
+        "handle_user_lookup/2"
+      ],
+      [
+        "ssl_config",
+        "opt_alpn/3"
+      ],
+      [
+        "ssl_config",
+        "opt_cacerts/3"
+      ],
+      [
+        "ssl_config",
+        "opt_certs/3"
+      ],
+      [
+        "ssl_config",
+        "opt_client/3"
+      ],
+      [
+        "ssl_config",
+        "opt_mitigation/3"
+      ],
+      [
+        "ssl_config",
+        "opt_renegotiate/3"
+      ],
+      [
+        "ssl_config",
+        "opt_reuse_sessions/3"
+      ],
+      [
+        "ssl_config",
+        "opt_server/3"
+      ],
+      [
+        "ssl_config",
+        "opt_signature_algs/3"
+      ],
+      [
+        "ssl_config",
+        "opt_signature_algs_not_valid/2"
+      ],
+      [
+        "ssl_config",
+        "opt_supported_groups/3"
+      ],
+      [
+        "ssl_config",
+        "opt_tickets/3"
+      ],
+      [
+        "ssl_config",
+        "opt_use_srtp/3"
+      ],
+      [
+        "ssl_config",
+        "opt_verification/3"
+      ],
+      [
+        "ssl_config",
+        "opt_versions/3"
+      ],
+      [
+        "ssl_config",
+        "valid_signature_algs_cert/3"
+      ],
+      [
+        "ssl_config",
+        "validate_cacerts_pem/2"
+      ],
+      [
+        "ssl_config",
+        "validate_cert_keys_pems/2"
+      ],
+      [
+        "ssl_config",
+        "validate_dh_pem/2"
+      ],
+      [
+        "ssl_config",
+        "validate_present_pem_files/2"
+      ],
+      [
+        "ssl_config",
+        "validate_server_cert_opts/2"
+      ],
+      [
+        "tls_server_session_ticket",
+        "stateful_ticket_store/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 18,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_lib",
+        "start_timer/2"
+      ],
+      [
+        "shell_docs",
+        "config_module/2"
+      ],
+      [
+        "shell_docs",
+        "init_config/2"
+      ],
+      [
+        "shell_docs",
+        "render_function/3"
+      ],
+      [
+        "shell_docs",
+        "render_meta_/1"
+      ],
+      [
+        "shell_docs",
+        "render_signature_listing/4"
+      ],
+      [
+        "ssl_config",
+        "'-prio_rsa_pss/1-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "assert_client_only/2"
+      ],
+      [
+        "ssl_config",
+        "assert_server_only/2"
+      ],
+      [
+        "ssl_config",
+        "format_ocsp_params/1"
+      ],
+      [
+        "ssl_config",
+        "get_opt/4"
+      ],
+      [
+        "ssl_config",
+        "handle_cert_file/2"
+      ],
+      [
+        "ssl_config",
+        "handle_key_file/2"
+      ],
+      [
+        "ssl_config",
+        "init/2"
+      ],
+      [
+        "ssl_config",
+        "init_certificates/2"
+      ],
+      [
+        "ssl_config",
+        "set_opt_int/6"
+      ],
+      [
+        "ssl_config",
+        "set_opt_list/4"
+      ],
+      [
+        "ssl_config",
+        "validate_use_srtp/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 17,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "find_outgoing_app/2"
+      ],
+      [
+        "diameter_service",
+        "info_peer/1"
+      ],
+      [
+        "diameter_service",
+        "rpu/4"
+      ],
+      [
+        "diameter_service",
+        "which_connections/1"
+      ],
+      [
+        "erl_lint",
+        "check_remote_self_call/5"
+      ],
+      [
+        "erl_lint",
+        "check_type_1/3"
+      ],
+      [
+        "erl_lint",
+        "exist_any_record/3"
+      ],
+      [
+        "erl_lint",
+        "fun_clauses1/3"
+      ],
+      [
+        "erl_lint",
+        "handle_bitstring_gen_pat/2"
+      ],
+      [
+        "erl_lint",
+        "lc_quals/3"
+      ],
+      [
+        "erl_lint",
+        "obsolete_guard/2"
+      ],
+      [
+        "erl_lint",
+        "pat_binsize_var/5"
+      ],
+      [
+        "erl_lint",
+        "pat_var/5"
+      ],
+      [
+        "erl_lint",
+        "record_def/5"
+      ],
+      [
+        "erl_lint",
+        "taint_stack_var/3"
+      ],
+      [
+        "mnesia_lib",
+        "ensure_loaded/1"
+      ],
+      [
+        "mnesia_lib",
+        "report_system_event/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "config_dict/1"
+      ],
+      [
+        "diameter_service",
+        "send_event/1"
+      ],
+      [
+        "diameter_service",
+        "watchdog_down/3"
+      ],
+      [
+        "erl_lint",
+        "'-pack_errors/1-fun-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "check_callback_information/1"
+      ],
+      [
+        "erl_lint",
+        "export/3"
+      ],
+      [
+        "erl_lint",
+        "export_type/3"
+      ],
+      [
+        "mnesia_lib",
+        "'-procs/0-fun-0-'/1"
+      ],
+      [
+        "mnesia_lib",
+        "overload_read/1"
+      ],
+      [
+        "mnesia_lib",
+        "validate_key/2"
+      ],
+      [
+        "mnesia_lib",
+        "validate_record/2"
+      ],
+      [
+        "mnesia_lib",
+        "workers/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 11,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "keys/2"
+      ],
+      [
+        "erl_lint",
+        "add_missing_spec_warnings/3"
+      ],
+      [
+        "erl_lint",
+        "arguments/1"
+      ],
+      [
+        "erl_lint",
+        "depr_fa/4"
+      ],
+      [
+        "erl_lint",
+        "elemtype_check/4"
+      ],
+      [
+        "erl_lint",
+        "good_string_size_type/2"
+      ],
+      [
+        "erl_lint",
+        "unsafe_fa/4"
+      ],
+      [
+        "ssl_config",
+        "assert_version_dep/4"
+      ],
+      [
+        "ssl_config",
+        "session_cb_init_args/1"
+      ],
+      [
+        "ssl_config",
+        "set_opt_new/5"
+      ],
+      [
+        "ssl_config",
+        "tls_validate_version_gap/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 11,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "local_peer_up/4"
+      ],
+      [
+        "diameter_service",
+        "restart/1"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-fun-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-6-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-fun-7-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_warning/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-fun-5-'/2"
+      ],
+      [
+        "erl_lint",
+        "obsolete_builtin_type/1"
+      ],
+      [
+        "shell_docs",
+        "translate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "bins_sum2/2"
+      ],
+      [
+        "erl_lint",
+        "'-bif_clashes/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-local_functions/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-vt_mark_new/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "all_behaviour_callbacks/3"
+      ],
+      [
+        "erl_lint",
+        "eval_file_attr/2"
+      ],
+      [
+        "erl_lint",
+        "record_field/5"
+      ],
+      [
+        "shell_docs",
+        "render/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "mod_state/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_callback_information/1-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_nn_imports/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-depr_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-removed_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-unsafe_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "is_obsolete_builtin_type/1"
+      ],
+      [
+        "tls_server_session_ticket",
+        "in_window/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "caps_filter/3"
+      ],
+      [
+        "erl_lint",
+        "add_error/2"
+      ],
+      [
+        "erl_lint",
+        "add_warning/2"
+      ],
+      [
+        "shell_docs",
+        "render_callback/3"
+      ],
+      [
+        "shell_docs",
+        "render_callback/4"
+      ],
+      [
+        "shell_docs",
+        "render_type/3"
+      ],
+      [
+        "shell_docs",
+        "render_type/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "info_apps/1"
+      ],
+      [
+        "diameter_service",
+        "start_tc/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "canonicalize_string/1"
+      ],
+      [
+        "erl_lint",
+        "check_specs_without_function/1"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test2_info/1"
+      ],
+      [
+        "observer_lib",
+        "add_scroll_entries/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "info/2"
+      ],
+      [
+        "erl_lint",
+        "check_format_4/3"
+      ],
+      [
+        "erl_lint",
+        "most_possible_string/2"
+      ],
+      [
+        "shell_docs",
+        "characters_to_binary/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "peer_down/4"
+      ],
+      [
+        "diameter_service",
+        "peer_up/4"
+      ],
+      [
+        "erl_lint",
+        "vtexport/3"
+      ],
+      [
+        "shell_docs",
+        "trimnl/1"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "auto_import_suppressed/1"
+      ],
+      [
+        "mnesia_lib",
+        "all_nodes/0"
+      ],
+      [
+        "mnesia_lib",
+        "valid_overload_type/1"
+      ],
+      [
+        "tls_server_session_ticket",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "expr/3"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr/2"
+      ],
+      [
+        "observer_lib",
+        "get_box_info/1"
+      ],
+      [
+        "ssl_config",
+        "check_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "config_acc/2"
+      ],
+      [
+        "erl_lint",
+        "'-shadow_vars/4-fun-0-'/3"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "error_report/3"
+      ],
+      [
+        "mnesia_lib",
+        "save2/1"
+      ],
+      [
+        "ssl_config",
+        "validate_versions/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "merge_service/2"
+      ],
+      [
+        "erl_lint",
+        "clauses/2"
+      ],
+      [
+        "mnesia_lib",
+        "vcore/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-fun-1-'/3"
+      ],
+      [
+        "mnesia_lib",
+        "report_system_event/1"
+      ],
+      [
+        "tls_server_session_ticket",
+        "new/4"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_lib",
+        "proc_dbg_info/1"
+      ],
+      [
+        "observer_lib",
+        "html_window/2"
+      ],
+      [
+        "ssl_config",
+        "process_options/3"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 13,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "any_control_characters/1"
+      ],
+      [
+        "erl_lint",
+        "copy_expr/2"
+      ],
+      [
+        "erl_lint",
+        "feature_keywords/0"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr_list/2"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/2"
+      ],
+      [
+        "erl_lint",
+        "normalise_fields/2"
+      ],
+      [
+        "erl_lint",
+        "vtmerge/2"
+      ],
+      [
+        "erl_lint",
+        "vtnew/2"
+      ],
+      [
+        "erl_lint",
+        "vtold/2"
+      ],
+      [
+        "erl_lint",
+        "vtupdate/2"
+      ],
+      [
+        "mnesia_lib",
+        "locking_procs/1"
+      ],
+      [
+        "mnesia_lib",
+        "procs/0"
+      ],
+      [
+        "mnesia_lib",
+        "relatives/0"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun2",
+    "functions": 7,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-add_entries/5-lc$^1/1-0-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-lc$^1/1-3-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-create_box/2-lc$^5/1-1-'/2"
+      ],
+      [
+        "observer_lib",
+        "'-display_info/3-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-emulated_options/4-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-lc$^3/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "peer_acc/4"
+      ],
+      [
+        "erl_lint",
+        "add_error/3"
+      ],
+      [
+        "erl_lint",
+        "check_existing_field/11"
+      ],
+      [
+        "erl_lint",
+        "is_imported_from_erlang/2"
+      ],
+      [
+        "erl_lint",
+        "is_imported_function/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "args_length/1"
+      ],
+      [
+        "erl_lint",
+        "deprecated_function/5"
+      ],
+      [
+        "erl_lint",
+        "deprecated_type/5"
+      ],
+      [
+        "mnesia_lib",
+        "random_time/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "pick/3"
+      ],
+      [
+        "ssl_config",
+        "validate_policy_opts/1"
+      ],
+      [
+        "ssl_config",
+        "verify_use_tickets/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "behaviour_deprecated/3"
+      ],
+      [
+        "erl_lint",
+        "behaviour_missing_callbacks/2"
+      ],
+      [
+        "mnesia_lib",
+        "search_key/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "gen_type_paren_1/2"
+      ],
+      [
+        "erl_lint",
+        "warn_obsolete_op/4"
+      ],
+      [
+        "tls_server_session_ticket",
+        "start_link/7"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "shell_docs",
+        "'-normalize_paragraph/1-fun-0-'/1"
+      ],
+      [
+        "shell_docs",
+        "'-normalize_space/1-fun-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-validate_protocols/3-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "shell_docs",
+        "'-render_function/3-fun-0-'/2"
+      ],
+      [
+        "shell_docs",
+        "find_path/1"
+      ],
+      [
+        "ssl_config",
+        "'-is_dtls_configured/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "bins_sum3/3"
+      ],
+      [
+        "erl_lint",
+        "warn_unused_vars/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "is_remote/2"
+      ],
+      [
+        "erl_lint",
+        "type_def/6"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "peers/4"
+      ],
+      [
+        "mnesia_lib",
+        "uniq/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "service_info/2"
+      ],
+      [
+        "erl_lint",
+        "check_module_name/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-check_unexported_functions_1/3-fun-0-'/5"
+      ],
+      [
+        "mnesia_lib",
+        "catch_notify/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_lib",
+        "select_foldl/4"
+      ],
+      [
+        "observer_lib",
+        "timer_config/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "select_val",
+    "functions": 8,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_lib",
+        "db_first/2"
+      ],
+      [
+        "mnesia_lib",
+        "db_fixtable/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_get/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_last/2"
+      ],
+      [
+        "mnesia_lib",
+        "db_next_key/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_prev_key/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_slot/3"
+      ],
+      [
+        "mnesia_lib",
+        "db_update_counter/4"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-expr/3-fun-3-'/7"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-4-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-5-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-behaviour_check/2-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "initially_reached_types/1"
+      ],
+      [
+        "erl_lint",
+        "vt_no_unsafe/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "call_only",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "check_native_records_header/2"
+      ],
+      [
+        "erl_lint",
+        "initially_reached/1"
+      ],
+      [
+        "erl_lint",
+        "suggest_record_name/4"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "jump",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_lib",
+        "dets_sync_close/1"
+      ],
+      [
+        "mnesia_lib",
+        "is_running/0"
+      ],
+      [
+        "mnesia_lib",
+        "scratch_debug_fun/0"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "bif",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "shell_docs",
+        "'-validate/1-fun-0-'/1"
+      ],
+      [
+        "shell_docs",
+        "'-validate/1-fun-1-'/1"
+      ],
+      [
+        "shell_docs",
+        "'-validate_docs/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "move",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-prio_dsa/1-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-prio_rsa/1-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "init_cert_key_pair/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "info_caps/1"
+      ],
+      [
+        "diameter_service",
+        "mk_app/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "add_lint_warning/3"
+      ],
+      [
+        "erl_lint",
+        "imported/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "function_state/2"
+      ],
+      [
+        "erl_lint",
+        "set_form_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "return_status/1"
+      ],
+      [
+        "erl_lint",
+        "used_vars/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "test,is_map",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "init_cacerts/2"
+      ],
+      [
+        "ssl_config",
+        "init_certs_keys/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "opt_sni/3"
+      ],
+      [
+        "ssl_config",
+        "opt_stapling/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "connection_info2/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "cs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "do_await_service_cleanup/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "eq/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "put_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "handle_cast/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "info_peers/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "stop/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "tc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "transport/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-any_control_characters/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-is_guard_test2_info/1-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-pack_errors/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "add_behaviour_warning/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "behaviour_add_conflict/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "bif_clash_specifically_disabled/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "check_local_opaque_types/1"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "is_gexpr_op/2"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "is_literal_update/1"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "merge_state/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "return",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "merge_used/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "rewrite_compr_assign/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "untrack_doc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "warn_if_literal_update/3"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_lib",
+        "'-core_file/0-lc$^1/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_lib",
+        "dets_sync_open/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_lib",
+        "key_search_delete/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_lib",
+        "set_remote_where_to_read/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_lib",
+        "sort_commit2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_lib",
+        "uniq1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "try_end",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_lib",
+        "update_debug_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-add_entries/5-lc$^2/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-display_info/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "call_ext_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "'-to_str/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function",
+    "generated": "test,is_function",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "get_value/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "link_entry2/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "progress_dialog_update/2"
+      ]
+    ]
+  },
+  {
+    "reference": "recv_marker_reserve",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_lib",
+        "sync_destroy_progress_dialog/0"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_create_bin",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "shell_docs",
+        "'-render_signature/2-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "test,is_binary",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "shell_docs",
+        "normalize_trim/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "shell_docs",
+        "render_ast/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "shell_docs",
+        "trim_first_and_last/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "shell_docs",
+        "validate_docs/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-validate_certs_or_anon_ciphers/3-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-validate_use_srtp/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "binary_cipher_suites/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "ciphers_for_version/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "get_ticket_lifetime/0"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "handle_option_cb_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "handle_options/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "opt_signature_algs_valid/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "valid_signature_algs/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "validate_filename/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tls_server_session_ticket",
+        "handle_trace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tls_server_session_ticket",
+        "stateful_living_ticket/2"
+      ]
+    ]
+  }
+]

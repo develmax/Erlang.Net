@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.VariantRecordFold.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.VariantRecordFold.cs" Link="Compilation/BeamModuleCompiler.VariantRecordFold.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.TerminatedBinaryFold.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.TerminatedBinaryFold.cs" Link="Compilation/BeamModuleCompiler.TerminatedBinaryFold.cs" />
+  </ItemGroup>
+</Project>

@@ -40,7 +40,8 @@ internal sealed partial class BeamModuleCompiler
             TerminalConstructionPlan? Constructions,
             TerminalProjection[] Projections,
             int? HeapLiveBeforeProjections,
-            int[]? ClearedArguments = null
+            int[]? ClearedArguments = null,
+            TerminalProjection[]? ArgumentProjections = null
         );
 
         private sealed record VirtualTerminalCaseArm(
@@ -182,7 +183,10 @@ internal sealed partial class BeamModuleCompiler
             failure = owner.nextLabel - 2;
             var ordered = branches.OrderBy(branch => branch.Arm.Key!, Comparer<Atom>.Create(CompareAtoms)).ToArray();
             var arms = remaining is { } fallback ? [.. ordered, fallback] : ordered;
-            if (!arms.Any(branch => branch.Arm.RequiresFrame))
+            // A proven pair of construction arms needs only a test and
+            // a fallthrough. Neither arm has to own a stack frame.
+            if (!arms.Any(branch => branch.Arm.RequiresFrame)
+                && !(closedPair && arms.All(branch => branch.Arm.Calls.Length == 0)))
             {
                 return false;
             }
@@ -444,7 +448,8 @@ internal sealed partial class BeamModuleCompiler
             Term? aliasValue = null,
             bool lowerAppend = false,
             bool pureConstructionOnly = false,
-            bool allowFunctionValueCalls = false
+            bool allowFunctionValueCalls = false,
+            bool expandProjectedRecords = false
         )
         {
             var constructions = new List<TerminalConstruction>();
@@ -629,7 +634,7 @@ internal sealed partial class BeamModuleCompiler
                         ));
 
                         return new(applyResult, null);
-                    case Expr.RecordConstruction record when pureConstructionOnly:
+                    case Expr.RecordConstruction record when pureConstructionOnly || expandProjectedRecords:
                         return Lower(RecordExpressions.Create(record));
                     case Expr.Tuple tuple:
                         if (LowerItems(tuple.Items) is not { } fields)
@@ -879,9 +884,28 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 TerminalProjection[] delayed = [];
+                TerminalField[] trailing = [];
+                var constructionArguments = requested.Arguments;
                 int? heapLiveBeforeProjections = null;
                 if (deferredFields is not null && deferredFields.ByCall.TryGetValue(calls.Count, out TerminalField[]? consumed))
                 {
+                    // beam_ssa_opt sinks a field to its first user. An argument
+                    // not used to build a product can reuse an input that dies
+                    // at the product, including X0 returned by the prior call.
+                    if (requested.Constructions.Length != 0 && consumed.Length > 1)
+                    {
+                        var inputs = requested.Constructions.SelectMany(item => ReadValues(item.Inputs)).ToHashSet();
+                        if (consumed.Any(field => inputs.Contains(field.Value)))
+                        {
+                            trailing = consumed.Where(field => !inputs.Contains(field.Value)).ToArray();
+                            consumed = consumed.Except(trailing).ToArray();
+                            // Keep argument positions for register preferences.
+                            constructionArguments = requested.Arguments.Select(argument =>
+                                trailing.Any(field => field.Value == argument.Value)
+                                    ? new VirtualOperand(null, Nil.Value) : argument).ToArray();
+                        }
+                    }
+
                     var used = requested.Arguments.Concat(requested.Constructions.SelectMany(value => value.Inputs));
                     if (AllocateDeferredTupleFields(
                         consumed,
@@ -913,7 +937,7 @@ internal sealed partial class BeamModuleCompiler
                     int? preserved = pendingResult.HasValue ? arm.Calls[calls.Count - 1].Result : null;
                     if (PlanTerminalConstructions(
                         requested.Constructions,
-                        requested.Arguments,
+                        constructionArguments,
                         values,
                         preferArguments: true,
                         preserved
@@ -923,6 +947,24 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     prefix = prepared with { InitialValues = TrimTerminalLocations(prepared.InitialValues, removed) };
+                }
+
+                TerminalProjection[]? argumentProjections = null;
+                if (trailing.Length != 0)
+                {
+                    argumentProjections = AllocateDeferredTupleFields(
+                        trailing,
+                        requested.Arguments,
+                        requested.Arguments,
+                        values,
+                        carrier,
+                        removed,
+                        pendingResult.HasValue
+                    );
+                    if (argumentProjections is null)
+                    {
+                        return null;
+                    }
                 }
 
                 if (PlanTerminalCall(requested, values) is not { } call
@@ -1051,6 +1093,17 @@ internal sealed partial class BeamModuleCompiler
                         .Select(input => input.Source - removed).Distinct().Order().ToArray();
                 }
 
+                // The final projection can be the last read of a stack
+                // root even when none of the call arguments reads Y directly.
+                // Keep the root until the extraction and outgoing moves finish.
+                if (!tail && trim == 0 && pendingResult is null && delayed.Length != 0
+                    && slots.TryGetValue(carrier, out int tupleSlot) && tupleSlot >= removed
+                    && slotEnd[tupleSlot] < callPositions[calls.Count]
+                    && delayed.Any(projection => projection.InputTag == YRegisterTag && projection.Input == tupleSlot - removed))
+                {
+                    clearedArguments = (clearedArguments ?? []).Append(tupleSlot - removed).Distinct().Order().ToArray();
+                }
+
                 call = call with
                 {
                     SavedInputs = call.SavedInputs!.Select(input => (input.Destination, input.Source - removed)).ToList()
@@ -1066,7 +1119,8 @@ internal sealed partial class BeamModuleCompiler
                     prefix,
                     delayed,
                     heapLiveBeforeProjections,
-                    clearedArguments
+                    clearedArguments,
+                    argumentProjections
                 ));
                 removed += trim;
                 pendingResult = slots.TryGetValue(requested.Result, out int savedSlot) ? savedSlot : null;
@@ -1526,6 +1580,11 @@ internal sealed partial class BeamModuleCompiler
                 {
                     EmitTerminalConstructions(prefix, heapReserved: reservedHeap != 0);
                     reservedHeap = 0;
+                }
+
+                if (call.ArgumentProjections is { } argumentProjections)
+                {
+                    EmitTerminalProjections(argumentProjections);
                 }
 
                 TerminalCallTransfer entry = call.Entry;

@@ -1,0 +1,87 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 4315
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-tuple-fields-through-guards",
+      "Status": "Passed",
+      "Milliseconds": 271
+    },
+    {
+      "Name": "compiler/beam/keyfind-result-typed-tuple-test",
+      "Status": "Passed",
+      "Milliseconds": 271
+    },
+    {
+      "Name": "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+      "Status": "Passed",
+      "Milliseconds": 474
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-tuple-for-its-terminal-field-equality",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+      "Status": "Passed",
+      "Milliseconds": 183
+    },
+    {
+      "Name": "compiler/beam/partitions-keyfind-tuple-before-false-with-bound-key",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 217
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 21221
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 21412
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2544
+    }
+  ],
+  "Passed": 16,
+  "Failed": 0,
+  "Partial": true
+}

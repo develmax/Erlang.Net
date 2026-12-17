@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(), M=checked_bits,{module,M}=code:load_abs(filename:rootname(File)),
+[absent,marker,<<1,2>>]=M:packed({t,[1,<<2>>],none}),
+[present,marker,<<1,2>>|<<31:5>>]=M:packed({t,<<1,2>>,31}),
+[present,marker,<<1,2>>|<<0:5>>]=M:packed({t,[1,2],0}),
+[present,<<1>>|<<7>>]=M:other({t,[1],7}),
+[begin {'EXIT',{problem,{range,X}}}=catch M:packed({t,[1,2],X}) end || X <- [32,-1,invalid]],
+{'EXIT',{badarg,_}}=catch M:packed({t,invalid,none}),
+{'EXIT',{if_clause,_}}=catch M:packed({t,[],bad}),
+io:format("ok~n"),halt().

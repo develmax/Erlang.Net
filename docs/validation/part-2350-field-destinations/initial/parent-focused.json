@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Projection placement must distinguish the first field use from a later use across a call.\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyFirstUse() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCallArgumentKillsChecks.cs:line 16389\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCallArgumentKillsChecks.cs:line 22503\r\n   at Program.<Main>$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 22324
+    }
+  ]
+}

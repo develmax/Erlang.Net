@@ -1,0 +1,86 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 11,
+  "Counts": {
+    "Different": 11
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_conn_log_h.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_conn_log_h.erl",
+      "Detail": "Original length 17088, generated length 17384. AtU8 923->869, Code 4235->4658, ImpT 328->328, ExpT 88->88, FunT 28->28, LitT 715->715, LocT 352->328, Attr 39->39, Line 208->208, Type 64->12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_capx.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_capx.erl",
+      "Detail": "Original length 15836, generated length 16228. AtU8 1093->1103, Code 3361->3738, ImpT 388->400, ExpT 88->88, FunT 244->244, LocT 400->400, Attr 67->67, Line 233->237, Type 26->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_make.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\compiler\\diameter_make.erl",
+      "Detail": "Original length 13036, generated length 13248. AtU8 678->577, Code 2733->3088, ImpT 292->316, ExpT 88->88, FunT 196->196, LocT 328->268, Attr 67->67, Line 185->183, Type 16->16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_reg.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_reg.erl",
+      "Detail": "Original length 14044, generated length 14364. AtU8 894->818, Code 3554->3978, ImpT 424->448, ExpT 256->256, FunT 148->148, LocT 316->268, Attr 98->98, Line 218->218, Type 18->14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_sync.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_sync.erl",
+      "Detail": "Original length 15860, generated length 16180. AtU8 791->791, Code 4111->4429, ImpT 484->484, ExpT 268->268, FunT 100->100, LocT 472->472, Attr 98->98, Line 289->289, Type 20->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_macros.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_macros.erl",
+      "Detail": "Original length 15832, generated length 16412. AtU8 770->763, Code 3292->4018, ImpT 448->448, ExpT 64->64, FunT 148->148, LitT 421->403, LocT 244->244, Attr 39->39, Line 184->190, Type 144->14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\erts_code_purger.beam",
+      "Status": "Different",
+      "Source": "lib\\erts-17.1\\src\\erts_code_purger.erl",
+      "Detail": "Original length 14808, generated length 15292. AtU8 901->893, Code 4068->4601, ImpT 268->268, ExpT 100->100, LitT 62->47, LocT 256->256, Attr 39->39, Line 230->240, Type 54->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\application_master.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\application_master.erl",
+      "Detail": "Original length 15832, generated length 16404. AtU8 962->945, Code 4570->5155, ImpT 388->400, ExpT 100->100, FunT 28->28, LocT 280->268, Attr 39->39, Line 246->268, Type 30->14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\logger_simple_h.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\logger_simple_h.erl",
+      "Detail": "Original length 12812, generated length 13308. AtU8 967->974, Code 3241->3787, ImpT 448->448, ExpT 64->64, FunT 124->124, LitT 431->419, LocT 232->232, Attr 74->74, Line 202->202, Type 58->16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_binary_term_id_gen.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_binary_term_id_gen.erl",
+      "Detail": "Original length 16720, generated length 17256. AtU8 1016->1016, Code 4204->4771, ImpT 208->208, ExpT 76->76, FunT 28->28, LocT 376->376, Attr 65->65, Line 250->256, Type 128->90",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_record_1_3.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\tls_record_1_3.erl",
+      "Detail": "Original length 29184, generated length 30456. AtU8 1126->1184, Code 3570->4854, ImpT 280->304, ExpT 88->88, LitT 1172->1149, LocT 172->196, Attr 39->39, Line 170->172, Type 239->82, FunT added",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

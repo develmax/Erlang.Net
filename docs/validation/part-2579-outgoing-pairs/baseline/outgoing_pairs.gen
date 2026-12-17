@@ -1,0 +1,74 @@
+~ alias/4
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,outgoing_pairs},{atom,alias},4}
+{label,2}
+{allocate,2,4}
+{move,{x,2},{y,0}}
+{move,{x,1},{y,1}}
+{move,{x,1},{x,0}}
+{move,{x,3},{x,1}}
+send
+{move,{y,1},{x,1}}
+{move,{y,0},{x,2}}
+{move,{y,0},{x,0}}
+{call_last,3,{outgoing_pairs,take,3},2}
+~ chain/5
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,outgoing_pairs},{atom,chain},5}
+{label,2}
+{test_heap,5,5}
+{put_tuple2,{x,1},{list,[{x,0},{atom,key},{x,1},{x,3}]}}
+{move,{x,2},{x,0}}
+{move,{x,4},{x,2}}
+{call_only,3,{outgoing_pairs,take,3}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,outgoing_pairs},{atom,module_info},0}
+{label,2}
+{move,{atom,outgoing_pairs},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,outgoing_pairs},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,outgoing_pairs},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ send/4
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,outgoing_pairs},{atom,send},4}
+{label,2}
+{allocate,3,4}
+{move,{x,2},{y,0}}
+{move,{x,1},{y,1}}
+{move,{x,0},{y,2}}
+{move,{x,1},{x,0}}
+{move,{x,3},{x,1}}
+send
+{move,{y,1},{x,1}}
+{move,{y,0},{x,2}}
+{move,{y,2},{x,0}}
+{call_last,3,{outgoing_pairs,take,3},3}
+~ take/3
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,outgoing_pairs},{atom,take},3}
+{label,2}
+{test_heap,4,3}
+{put_tuple2,{x,0},{list,[{x,0},{x,1},{x,2}]}}
+return
+~ wrap/5
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,outgoing_pairs},{atom,wrap},5}
+{label,2}
+{test_heap,5,5}
+{put_tuple2,{x,1},{list,[{x,0},{atom,key},{x,1},{x,2}]}}
+{move,{x,3},{x,2}}
+{move,{x,4},{x,0}}
+{call_only,3,{outgoing_pairs,take,3}}

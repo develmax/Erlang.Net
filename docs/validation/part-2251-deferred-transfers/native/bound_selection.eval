@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=bound_selection,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+self()!{token,1.0},self()!{token,1},
+ready=M:take({token,1},wait),
+receive {token,1.0}->ok after 0->error(lost) end,
+self()!retained,
+bypass=M:take(retained,skip),
+{'EXIT',{{badmatch,empty},[{M,take,2,_}|_]}}=(catch M:take(missing,wait)),
+receive retained->ok after 0->error(consumed) end,
+io:format("ok~n"),halt().

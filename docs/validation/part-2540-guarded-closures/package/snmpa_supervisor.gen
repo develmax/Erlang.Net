@@ -1,0 +1,24 @@
+~ get_option/4
+{label,1}
+{line,[{location,[115,110,109,112,97,95,115,117,112,101,114,118,105,115,111,114,46,101,114,108],794}]}
+{func_info,{atom,snmpa_supervisor},{atom,get_option},4}
+{label,2}
+{test,is_list,{f,1},[{x,3}]}
+{allocate,1,4}
+{init_yregs,{list,[{y,0}]}}
+{move,{integer,1000},{x,2}}
+{move,{x,3},{x,1}}
+{line,[{location,[115,110,109,112,97,95,115,117,112,101,114,118,105,115,111,114,46,101,114,108],796}]}
+{call,3,{snmpa_supervisor,get_opt,3}}
+{move,{x,0},{y,0}}
+{line,[{location,[115,110,109,112,97,95,115,117,112,101,114,118,105,115,111,114,46,101,114,108],797}]}
+{call,1,{snmpa_supervisor,'-get_gb_max_vbs/1-fun-0-',1}}
+{test,is_eq_exact,{f,3},[{x,0},{atom,ok}]}
+{move,{y,0},{x,0}}
+{deallocate,1}
+return
+{label,3}
+{test_heap,4,0}
+{put_tuple2,{x,0},{list,[{atom,bad_option},{atom,gb_max_vbs},{y,0}]}}
+{line,[{location,[115,110,109,112,97,95,115,117,112,101,114,118,105,115,111,114,46,101,114,108],801}]}
+{call_ext_last,1,{extfunc,erlang,exit,1},1}

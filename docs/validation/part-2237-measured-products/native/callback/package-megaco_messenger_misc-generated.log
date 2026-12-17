@@ -1,0 +1,16 @@
+[{report,#{args =>
+               [megaco,megaco_messenger_misc,<0.10.0>,send_message,h,fault],
+           label => {error_logger,error_msg},
+           format =>
+               "[ ~w : ~w : ~p ] ~nfailed (error) sending message [using ~w] (~p):~n~w~n"}},
+ {report,#{args => [megaco,megaco_messenger_misc,<0.10.0>,send_message,h,stop],
+           label => {error_logger,error_msg},
+           format =>
+               "[ ~w : ~w : ~p ] ~nfailed (exit) sending message [using ~w] (~p):~n~w~n"}},
+ {report,#{args =>
+               [megaco,megaco_messenger_misc,<0.10.0>,send_message,h,
+                unexpected],
+           label => {error_logger,error_msg},
+           format =>
+               "[ ~w : ~w : ~p ] ~nfailed sending message [using ~w] on (~p): ~n~w~n"}}]
+ok

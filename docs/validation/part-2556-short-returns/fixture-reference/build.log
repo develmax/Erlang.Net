@@ -1,0 +1,6 @@
+artifacts/beam-local/part-2557/probe-b/return_edges.erl:8:22: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    8| protected(F) -> case catch F() of {'EXIT',_} -> none; V -> V end.
+%     |                      ^
+

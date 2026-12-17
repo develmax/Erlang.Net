@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=branch_constants,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{k,v,forever}=M:run(k,v),missing=M:run(fail,v),{a,b,now}=M:mixed(a,b,false),
+{a,b,forever}=M:mixed(a,b,true),{a,b,later}=M:open(a,b,later),
+F=M:escape(),{a,b,custom}=F(a,b,custom),io:format("ok~n"),halt().

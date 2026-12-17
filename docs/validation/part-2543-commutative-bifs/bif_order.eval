@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=bif_order,{module,M}=code:load_abs(filename:rootname(File)),
+true=M:match("Apple"),false=M:match("orange"),
+30=M:plus("7"),16=M:minus("7"),1=M:mask("1025"),
+try M:order(fun()->error(first) end,fun()->error(second) end) of T->error(T) catch error:first->ok end,
+false=M:order(fun()->1 end,fun()->1.0 end),
+try M:plus("a") of U->error(U) catch error:badarg->ok end,
+io:format("ok~n"),halt().

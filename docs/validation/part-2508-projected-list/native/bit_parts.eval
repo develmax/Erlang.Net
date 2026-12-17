@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=bit_parts,{module,M}=code:load_abs(filename:rootname(File)),
+put(order,[]),put(a,16#1234),put(b,-2),
+[4,17,20]=M:run(),[a]=erase(order),put(order,[]),
+[255,254,3,4]=M:dual(),[b,a]=erase(order),put(order,[]),
+[18,52,16#1234]=M:keep(),[a]=erase(order),put(order,[]),
+put(b,wrong),{'EXIT',{badarith,_}}=catch M:dual(),[b,a]=erase(order),io:format("ok~n"),halt().

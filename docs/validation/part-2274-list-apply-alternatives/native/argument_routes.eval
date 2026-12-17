@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=argument_routes,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+ignored=M:relay(false,x,{}),
+try M:relay(a,b,{missing_dispatch,f,[extra]}) of _->halt(2) catch error:undef:St->[{missing_dispatch,f,[a,service,run,[b],extra],_}|_]=St end,
+false=M:select([],#{}),false=M:select([a,b,c,d|bad],#{}),false=M:select([a,b,c,d],#{allow=>[b]}),
+{ok,d}=M:select([a,b,c,d],#{allow=>[a]}),{ok,d}=M:select([a,b,c,d],foo),io:format("ok~n"),halt().

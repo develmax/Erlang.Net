@@ -1,0 +1,22 @@
+{"Partial":true,"SelectedCount":20,"TotalCount":10718}
+PASS compiler/beam/types-numeric-case-comparisons-across-local-calls
+PASS compiler/beam/validated-call-value-registers
+PASS compiler/beam/trims-an-owned-call-result-branch
+PASS compiler/beam/type-ordinals-follow-final-code-operand-order
+PASS compiler/beam/tagged-list-generator-keeps-matched-tuple
+PASS compiler/beam/tuple-list-generator-checks-before-recursing
+PASS compiler/beam/swaps-checked-projection-into-two-call-arguments
+PASS compiler/beam/threads-two-list-generators-through-owned-recursive-helpers
+PASS compiler/beam/uses-zero-slot-frame-for-single-returning-call
+PASS compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers
+PASS compiler/beam/wraps-tagged-state-call-results-without-saving-inputs
+PASS compiler/beam/trims-the-final-retained-effect-call-slot
+PASS compiler/beam/trimmed-closure-call-arguments
+PASS compiler/beam/swaps-call-arguments-with-a-cleared-stack-temporary
+PASS compiler/beam/types-a-private-product-of-a-captured-list-length
+PASS compiler/beam/uses-recorded-executable-include-filenames
+PASS compiler/beam/uses-ssa-closure-identities-after-automatic-inlining
+PASS compiler/beam/trim-nested-tuple-return-after-call-arguments
+PASS compiler/beam/trim-consumed-outgoing-root-before-terminal-call
+PASS compiler/beam/tuple-tail-switch-shares-identical-external-calls
+20/20 passed

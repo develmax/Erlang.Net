@@ -19,8 +19,7 @@ internal sealed partial class BeamModuleCompiler
         {
             BeamInstruction test = decoded.Body[index];
             if (test is not { Definition.Opcode: IsLess, Operands: [var failure, var left, var right] }
-                || decoded.Body[index - 1] is not { Definition.Opcode: IsInteger, Operands: [var rejected, var checkedRegister] }
-                || failure != rejected)
+                || decoded.Body[index - 1] is not { Definition.Opcode: IsInteger, Operands: [_, var checkedRegister] })
             {
                 continue;
             }
@@ -32,7 +31,9 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            // beam_jump exchanges the operands using the adjacent bound for a proven integer.
+            // The adjacent fallthrough proves the integer even when
+            // is_integer and the comparison reject to different guard arms.
+            // beam_jump preserves the comparison's own failure label.
             var value = literalFirst ? right : left;
             var bound = (literalFirst ? left.Value + 1 : right.Value - 1);
             int type = value.TypeIndex ?? GetOperandTypeIndex((IntegerTypeBits, null, null, null));

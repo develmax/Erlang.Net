@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=late_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{a,b,{config,[],a,normal}}=M:start({a,b,[]}),
+{b,a,{config,[],b,ok}}=M:start({b,a,[{mode,ok}]}),
+{a,b,{config,[],a,normal}}=M:setup({a,b,[]}),
+T={info,[1,2],ignored,other},done=M:close(no,T),done=M:notify(self(),T),done=M:emit(T),done=M:shared(no,T),
+lists:foreach(fun(Expected) -> receive Expected -> ok after 2000 -> error(timeout) end end,[{seen,1},{seen,2},{sent,1},{sent,2},{got,1},{got,2},{same,1,[1,2]},{same,2,[1,2]}]),
+try M:close(no,{other,[],x,y}) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

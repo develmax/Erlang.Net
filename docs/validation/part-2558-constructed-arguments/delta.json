@@ -1,0 +1,183 @@
+{
+  "eprof": {
+    "total": 66,
+    "equal": 37,
+    "old": 34,
+    "gained": [
+      "analyze/2",
+      "profile/6",
+      "start_profiling/3"
+    ],
+    "lost": [],
+    "changed": [
+      "analyze/2",
+      "profile/6",
+      "start_profiling/3"
+    ],
+    "extra": 0
+  },
+  "ftp_internal": {
+    "total": 120,
+    "equal": 58,
+    "old": 44,
+    "gained": [
+      "account/2",
+      "append/3",
+      "append_chunk_start/2",
+      "cd/2",
+      "delete/2",
+      "ls/2",
+      "mkdir/2",
+      "nlist/2",
+      "recv/3",
+      "recv_bin/2",
+      "recv_chunk_start/2",
+      "rmdir/2",
+      "send/3",
+      "send_chunk_start/2"
+    ],
+    "lost": [],
+    "changed": [
+      "accept_data_connection_tls_options/1",
+      "account/2",
+      "append/3",
+      "append_bin/3",
+      "append_chunk_start/2",
+      "cd/2",
+      "delete/2",
+      "handle_ctrl_result/2",
+      "ls/2",
+      "mkdir/2",
+      "nlist/2",
+      "recv/3",
+      "recv_bin/2",
+      "recv_chunk_start/2",
+      "rename/3",
+      "rmdir/2",
+      "send/3",
+      "send_bin/3",
+      "send_chunk_start/2",
+      "user/3",
+      "user/4"
+    ],
+    "extra": 0
+  },
+  "global": {
+    "total": 213,
+    "equal": 73,
+    "old": 71,
+    "gained": [
+      "sync/0",
+      "sync/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-gns_volatile_multicast/5-fun-0-'/6",
+      "'-handle_call/3-fun-1-'/2",
+      "'-register_name/3-fun-0-'/4",
+      "'-register_name_external/3-fun-0-'/4",
+      "handle_call/3",
+      "handle_info/2",
+      "handle_nodedown/3",
+      "init/1",
+      "lock_nodes_safely/3",
+      "re_register_name/3",
+      "register_name/3",
+      "register_name_external/3",
+      "save_lost_connection_info/4",
+      "sync/0",
+      "sync/1",
+      "unregister_name/1"
+    ],
+    "extra": 2
+  },
+  "io_lib": {
+    "total": 126,
+    "equal": 50,
+    "old": 50,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "memsup": {
+    "total": 59,
+    "equal": 29,
+    "old": 26,
+    "gained": [
+      "set_helper_timeout/1",
+      "set_procmem_high_watermark/1",
+      "set_sysmem_high_watermark/1"
+    ],
+    "lost": [],
+    "changed": [
+      "set_helper_timeout/1",
+      "set_procmem_high_watermark/1",
+      "set_sysmem_high_watermark/1"
+    ],
+    "extra": 0
+  },
+  "snmp_config": {
+    "total": 220,
+    "equal": 93,
+    "old": 88,
+    "gained": [
+      "config_manager2/0",
+      "config_manager_snmp_agents/1",
+      "config_manager_snmp_users/1",
+      "config_manager_snmp_usms/1",
+      "snmp_agent2/0"
+    ],
+    "lost": [],
+    "changed": [
+      "ask_auth_key/2",
+      "ask_priv_key/2",
+      "config_agent_snmp/2",
+      "config_agent_sys/0",
+      "config_agent_transport/1",
+      "config_agent_transports/2",
+      "config_manager2/0",
+      "config_manager_snmp/2",
+      "config_manager_snmp_agent/0",
+      "config_manager_snmp_agents/1",
+      "config_manager_snmp_user/0",
+      "config_manager_snmp_users/1",
+      "config_manager_snmp_usm/0",
+      "config_manager_snmp_usms/1",
+      "config_manager_sys/0",
+      "snmp_agent2/0"
+    ],
+    "extra": 1
+  },
+  "sudoku_game": {
+    "total": 62,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "gen_loop/3"
+    ],
+    "extra": 0
+  },
+  "system_information": {
+    "total": 86,
+    "equal": 43,
+    "old": 39,
+    "gained": [
+      "application/2",
+      "applications/1",
+      "environment/1",
+      "module/2"
+    ],
+    "lost": [],
+    "changed": [
+      "application/2",
+      "applications/1",
+      "environment/1",
+      "load_report/2",
+      "module/2"
+    ],
+    "extra": 0
+  }
+}

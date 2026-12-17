@@ -1,0 +1,324 @@
+{
+  "Partial": true,
+  "SelectedCount": 52,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/branch-owned-nested-records-after-atom-selection",
+    "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+    "compiler/beam/checks-a-common-leading-atom-before-tuple-entry-selection",
+    "compiler/beam/checks-list-head-record-before-owned-frame",
+    "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+    "compiler/beam/checks-tuple-and-map-before-entering-owning-frame",
+    "compiler/beam/compacts-atoms-after-binary-instruction-selection",
+    "compiler/beam/compacts-locally-owned-checked-record-pair-frame",
+    "compiler/beam/constructs-with-checked-record-projections-in-x-registers",
+    "compiler/beam/delays-tuple-fallback-frame-until-arithmetic-succeeds",
+    "compiler/beam/dispatches-atom-only-guard-alternatives",
+    "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+    "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+    "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+    "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-outer-handler-through-caught-atom-selection",
+    "compiler/beam/keeps-private-record-choice-unframed-until-the-checked-branch",
+    "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+    "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/lifts-flat-tuple-record-list-results",
+    "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+    "compiler/beam/local-success-atom-or-tuple-result",
+    "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+    "compiler/beam/orders-disjoint-caught-tuple-and-atom-results",
+    "compiler/beam/orders-overlapping-record-call-frame-slots",
+    "compiler/beam/outer-record-literal-entry-before-frame",
+    "compiler/beam/owns-checked-tagged-record-action-frames",
+    "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+    "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+    "compiler/beam/places-leading-catch-token-and-terminal-tuple-results",
+    "compiler/beam/private-tuple-call-result",
+    "compiler/beam/promotes-terminal-tuple-result-scratch",
+    "compiler/beam/proven-tuple-option-and-result-generators",
+    "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+    "compiler/beam/retains-checked-nested-tuple-in-result-register",
+    "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+    "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+    "compiler/beam/schedules-checked-entry-tuple-operands-after-frame-allocation",
+    "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+    "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+    "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+    "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+    "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+    "compiler/beam/sinks-checked-tuple-fields-through-guards",
+    "compiler/beam/stores-post-call-tuple-directly-when-the-result-register-dies",
+    "compiler/beam/stores-proven-entry-tuple-field-in-frame",
+    "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame"
+  ],
+  "Passed": 52,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/local-success-atom-or-tuple-result",
+      "Status": "Passed",
+      "Milliseconds": 5297
+    },
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 1463
+    },
+    {
+      "Name": "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+      "Status": "Passed",
+      "Milliseconds": 553
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 992
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-tuple-fields-through-guards",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "compiler/beam/private-tuple-call-result",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "compiler/beam/lifts-flat-tuple-record-list-results",
+      "Status": "Passed",
+      "Milliseconds": 302
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "compiler/beam/constructs-with-checked-record-projections-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/stores-post-call-tuple-directly-when-the-result-register-dies",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/compacts-locally-owned-checked-record-pair-frame",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/orders-overlapping-record-call-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "compiler/beam/delays-tuple-fallback-frame-until-arithmetic-succeeds",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/keeps-private-record-choice-unframed-until-the-checked-branch",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/places-leading-catch-token-and-terminal-tuple-results",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+      "Status": "Passed",
+      "Milliseconds": 451
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/schedules-checked-entry-tuple-operands-after-frame-allocation",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/promotes-terminal-tuple-result-scratch",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/checks-list-head-record-before-owned-frame",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+      "Status": "Passed",
+      "Milliseconds": 243
+    },
+    {
+      "Name": "compiler/beam/stores-proven-entry-tuple-field-in-frame",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/keeps-outer-handler-through-caught-atom-selection",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/retains-checked-nested-tuple-in-result-register",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/orders-disjoint-caught-tuple-and-atom-results",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/checks-tuple-and-map-before-entering-owning-frame",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/checks-a-common-leading-atom-before-tuple-entry-selection",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/outer-record-literal-entry-before-frame",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "compiler/beam/branch-owned-nested-records-after-atom-selection",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/proven-tuple-option-and-result-generators",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/dispatches-atom-only-guard-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "compiler/beam/owns-checked-tagged-record-action-frames",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16271
+    },
+    {
+      "Name": "compiler/beam/compacts-atoms-after-binary-instruction-selection",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 46
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=callback_ordinals,{module,M}=code:load_abs(filename:rootname(File)),
+[{b,a,k}]=M:chain([{a,b}],k),[{b,a,k}]=M:prefix([{a,b}],k),
+[{b,a,k}]=M:late([{a,b}],k),[{x,x,k}]=M:plain([x],k),
+{'EXIT',{function_clause,_}}=(catch M:chain([oops],k)),
+io:format("ok~n"),halt().

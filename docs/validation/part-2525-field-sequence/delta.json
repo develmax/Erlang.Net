@@ -1,0 +1,62 @@
+{
+  "megaco_per_media_gateway_control_v1": {
+    "total": 493,
+    "equal": 232,
+    "old": 227,
+    "gained": [
+      "enc_AmmRequest/1",
+      "enc_AuditRequest/1",
+      "enc_AuditResult/1",
+      "enc_ServiceChangeReply/1",
+      "enc_ServiceChangeRequest/1"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_AmmRequest/1",
+      "enc_AuditRequest/1",
+      "enc_AuditResult/1",
+      "enc_ServiceChangeReply/1",
+      "enc_ServiceChangeRequest/1"
+    ]
+  },
+  "megaco_per_media_gateway_control_v2": {
+    "total": 564,
+    "equal": 263,
+    "old": 258,
+    "gained": [
+      "enc_AmmRequest/1",
+      "enc_AuditRequest/1",
+      "enc_AuditResult/1",
+      "enc_ServiceChangeReply/1",
+      "enc_ServiceChangeRequest/1"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_AmmRequest/1",
+      "enc_AuditRequest/1",
+      "enc_AuditResult/1",
+      "enc_ServiceChangeReply/1",
+      "enc_ServiceChangeRequest/1"
+    ]
+  },
+  "megaco_per_media_gateway_control_v3": {
+    "total": 599,
+    "equal": 278,
+    "old": 273,
+    "gained": [
+      "enc_AmmRequest/1",
+      "enc_AuditResult/1",
+      "enc_ServiceChangeReply/1",
+      "enc_ServiceChangeRequest/1",
+      "enc_TermListAuditResult/1"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_AmmRequest/1",
+      "enc_AuditResult/1",
+      "enc_ServiceChangeReply/1",
+      "enc_ServiceChangeRequest/1",
+      "enc_TermListAuditResult/1"
+    ]
+  }
+}

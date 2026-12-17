@@ -1,0 +1,34 @@
+{
+  "rec_env": {
+    "total": 33,
+    "equal": 21,
+    "old": 11,
+    "gained": [
+      "'-bind_recursive/4-anonymous-1-'/3",
+      "bind/3",
+      "bind_list/3",
+      "env_size/1",
+      "get/2",
+      "is_empty/1",
+      "keys/2",
+      "lookup/2",
+      "store_list/3",
+      "to_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-bind_recursive/4-anonymous-0-'/4",
+      "'-bind_recursive/4-anonymous-1-'/3",
+      "bind/3",
+      "bind_list/3",
+      "bind_recursive_1/4",
+      "env_size/1",
+      "get/2",
+      "is_empty/1",
+      "keys/2",
+      "lookup/2",
+      "store_list/3",
+      "to_list/2"
+    ]
+  }
+}

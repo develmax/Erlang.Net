@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=joined_choices,{module,M}=code:load_abs(filename:rootname(File)),
+accepted=M:run(k,11),undefined=get(k),rejected=M:run(k,11.0),undefined=get(k),
+accepted=M:live(test,11),test=erase(accepted),11=erase(test),
+rejected=M:live(other,no),other=erase(rejected),no=erase(other),io:format("ok~n"),halt().

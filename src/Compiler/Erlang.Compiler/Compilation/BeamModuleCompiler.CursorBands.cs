@@ -173,6 +173,429 @@ internal sealed partial class BeamModuleCompiler
             Mark(accepted);
         }
 
+        private sealed record ScanRange(CursorBand Band, Integer[] Exclusions, Expr.Call Next);
+
+        private ScanRange? ReadScanRange(Clause row)
+        {
+            if (row is not
+                {
+                    Guard: { } guard, Patterns: [
+                        Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable tail },
+                        Erlang.Pattern.Variable acc, Erlang.Pattern.Variable count],
+                    Body: Expr.Call
+                    {
+                        Arguments: [
+                        Expr.Variable rest, Expr.List { Items: [Expr.Variable value], Tail: Expr.Variable saved }, Expr.Variable line]
+                    } call
+                }
+                || !DistinctBindings(
+                    head,
+                    tail,
+                    acc,
+                    count
+                ) || rest.Name != tail.Name || value.Name != head.Name
+                || acc.Name != saved.Name || count.Name != line.Name || !HasOrdinaryClosedTryTarget(call)
+                || PredicateConjuncts(guard).ToArray() is not [
+                    Expr.Binary { Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable lower, Right: Expr.Literal { Value: Integer low } },
+                    Expr.Binary { Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable upper, Right: Expr.Literal { Value: Integer high } }, ..] tests
+                || lower.Name != head.Name || upper.Name != head.Name || low.Value < long.MinValue || high.Value > long.MaxValue
+                || low.Value >= high.Value)
+            {
+                return null;
+            }
+
+            var excluded = new HashSet<Integer>();
+            foreach (var test in tests.Skip(2))
+            {
+                if (test is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable variable,
+                        Right: Expr.Literal { Value: Integer point }
+                    }
+                    || variable.Name != head.Name || point.Value < low.Value || point.Value > high.Value || !excluded.Add(point))
+                {
+                    return null;
+                }
+            }
+
+            return new(new CursorBand((long)low.Value, (long)high.Value), excluded.OrderBy(x => x.Value).ToArray(), call);
+        }
+
+        private sealed record ScanStep(
+            Integer Key,
+            Expr.Call Call,
+            bool Keep,
+            bool Prepend,
+            Expr.Binary? Advance
+        );
+
+        private ScanStep? ReadScanStep(Clause row)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [var source, Erlang.Pattern.Variable acc, Erlang.Pattern.Variable counter],
+                    Body: Expr.Call call
+                } || !HasOrdinaryClosedTryTarget(call))
+            {
+                return null;
+            }
+
+            if (source is AliasPattern alias && TryReadPatternAlias(alias, out var list, out var pattern)
+                && pattern is Erlang.Pattern.List { Items: [Erlang.Pattern.Literal { Value: Integer held }], Tail: { } ignored }
+                && IsEffectWildcard(ignored) && DistinctBindings(list, acc, counter) && MatchesVariables(
+                    call.Arguments,
+                    list,
+                    acc,
+                    counter
+                ))
+            {
+                return new(
+                    held,
+                    call,
+                    true,
+                    false,
+                    null
+                );
+            }
+
+            if (source is not Erlang.Pattern.List { Items: [Erlang.Pattern.Literal { Value: Integer key }], Tail: Erlang.Pattern.Variable tail }
+                || !IndependentVariables([tail, acc, counter]) || IsWildcard(counter))
+            {
+                return null;
+            }
+
+            if (call.Arguments is [Expr.Variable current, _] && current.Name == counter.Name)
+            {
+                return new(
+                    key,
+                    call,
+                    false,
+                    false,
+                    null
+                );
+            }
+
+            if (call.Arguments is not [Expr.Variable rest, var middle, var end] || rest.Name != tail.Name)
+            {
+                return null;
+            }
+
+            if (middle is Expr.List { Items: [Expr.Literal { Value: Integer item }], Tail: Expr.Variable into }
+                && item.Equals(key) && into.Name == acc.Name && end is Expr.Variable carried && carried.Name == counter.Name)
+            {
+                return new(
+                    key,
+                    call,
+                    false,
+                    true,
+                    null
+                );
+            }
+
+            if (middle is not Expr.Variable saved || saved.Name != acc.Name)
+            {
+                return null;
+            }
+
+            if (end is Expr.Variable same && same.Name == counter.Name)
+            {
+                return new(
+                    key,
+                    call,
+                    false,
+                    false,
+                    null
+                );
+            }
+
+            return end is Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Variable input, Right: Expr.Literal { Value: Integer } } advance
+                && input.Name == counter.Name ? new(
+                    key,
+                    call,
+                    false,
+                    false,
+                    advance
+                ) : null;
+        }
+
+        private bool TryEmitGuardedCharacterScan(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity != 3
+                || function.Clauses is not [_, _, .., { Guard: null, Body: Expr.Call otherwise } fallback,
+                {
+                    Guard: null, Patterns: [var empty, Erlang.Pattern.Variable unused, Erlang.Pattern.Variable line],
+                    Body: Expr.Call { Arguments: [Expr.Variable number, var message] } end
+                }]
+                || !IsEmptyListPattern(empty) || IsWildcard(line) || unused.Name == line.Name || number.Name != line.Name
+                || !TryFoldSourceConstant(message, out var error) || !HasOrdinaryClosedTryTarget(end) || !HasOrdinaryClosedTryTarget(otherwise))
+            {
+                return false;
+            }
+
+            var ranges = new List<ScanRange>();
+            var steps = new SortedDictionary<long, ScanStep>();
+            foreach (var row in function.Clauses.SkipLast(2))
+            {
+                if (steps.Count == 0 && ReadScanRange(row) is { } range)
+                {
+                    ranges.Add(range);
+                }
+                else if (ReadScanStep(row) is not { } step || step.Key.Value < long.MinValue || step.Key.Value > long.MaxValue
+                    || !steps.TryAdd((long)step.Key.Value, step))
+                {
+                    return false;
+                }
+            }
+
+            if (steps.Count < 2 || steps.Values.Any(s => s.Call.Arguments.Count == 2
+                    && (s.Call.Function != end.Function || !TryFoldSourceConstant(s.Call.Arguments[1], out var reason) || !error.Equals(reason))))
+            {
+                return false;
+            }
+
+            Term? prefix = null;
+            bool seeded = false;
+            if (ranges.Count == 0)
+            {
+                if (fallback.Patterns is not [AliasPattern alias, Erlang.Pattern.Variable acc, Erlang.Pattern.Variable at]
+                    || !TryReadPatternAlias(alias, out var whole, out var shape)
+                    || shape is not Erlang.Pattern.List { Items: [var skipped], Tail: { } rest }
+                    || !IsEffectWildcard(skipped) || !IsEffectWildcard(rest) || !DistinctBindings(whole, acc, at)
+                    || !MatchesVariables(
+                        otherwise.Arguments,
+                        whole,
+                        acc,
+                        at
+                    ))
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                if (ranges.Count < 3 || ranges[^1].Exclusions.Length < 2 || ranges[^1].Band.Low <= ranges[0].Band.High
+                    || ranges.Any(r => r.Next.Function != ranges[0].Next.Function)
+                    || ranges.SkipLast(1).Any(r => r.Exclusions.Length != 0)
+                    || ranges.SkipLast(1).Zip(ranges.Skip(1).SkipLast(1)).Any(p => p.First.Band.Low <= p.Second.Band.High)
+                    || steps.Keys.Any(k => k >= ranges[^1].Band.Low || ranges.Any(r => k >= r.Band.Low && k <= r.Band.High))
+                    || fallback.Patterns is not [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable h], Tail: Erlang.Pattern.Variable t },
+                        Erlang.Pattern.Variable saved, Erlang.Pattern.Variable counter]
+                    || !DistinctBindings(h, saved, counter) || !IndependentVariables(
+                        [t],
+                        h,
+                        saved,
+                        counter
+                    )
+                    || otherwise.Arguments is not [Expr.Variable n, Expr.Tuple
+                    {
+                        Items: [var key,
+                        Expr.List { Items: [Expr.Variable value], Tail: Expr.Variable old }]
+                    }]
+                    || n.Name != counter.Name || h.Name != value.Name || old.Name != saved.Name
+                    || !TryFoldSourceConstant(key, out prefix))
+                {
+                    return false;
+                }
+
+                // A closed entry whose accumulator is always [] can overwrite
+                // that argument. A whole-list alias still requires the input.
+                seeded = !steps.Values.Any(s => s.Keep || !s.Prepend && s.Call.Arguments.Count != 2)
+                    && HasNilFoldSeeds(function, [], 1);
+            }
+
+            int head = seeded ? 1 : 3;
+            int tail = seeded ? 0 : 4;
+            int live = seeded ? 3 : 5;
+            var bands = ranges.Select((_, index) => index == 0 ? 0 : Label()).ToArray();
+            int accept = ranges.Count == 0 ? 0 : Label();
+            int select = ranges.Count == 0 ? 0 : Label();
+            // The first interval starts in the entry block, without a label.
+            var actions = new List<(ScanStep Step, int Entry)>();
+            var table = new List<(Term Key, int Label)>();
+            var shared = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var step in steps.Values.Reverse())
+            {
+                if (step.Call.Arguments.Count == 2 || !step.Prepend && !step.Keep && step.Advance is null)
+                {
+                    continue;
+                }
+                int target = Label();
+                actions.Add((step, target));
+                table.Add((step.Key, target));
+            }
+
+            foreach (var step in steps.Values.Reverse().Where(s => s.Call.Arguments.Count == 3 && !s.Prepend && !s.Keep && s.Advance is null))
+            {
+                if (!shared.TryGetValue(step.Call.Function, out int target))
+                {
+                    target = Label();
+                    shared.Add(step.Call.Function, target);
+                    actions.Add((step, target));
+                }
+                table.Add((step.Key, target));
+            }
+
+            int fallbackLabel = Label();
+            int nil = Label();
+            int reject = steps.Values.Any(s => s.Call.Arguments.Count == 2) ? Label() : nil;
+            foreach (var step in steps.Values.Where(s => s.Call.Arguments.Count == 2))
+            {
+                table.Add((step.Key, reject));
+            }
+
+            owner.EmitNonemptyList(0, nil);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                head,
+                XRegisterTag,
+                tail
+            );
+            if (ranges.Count != 0)
+            {
+                // On a lower-bound miss we retain a numeric upper bound.
+                // On an upper-bound miss only the last, higher band can win.
+                for (int i = 0; i < ranges.Count - 1; i++)
+                {
+                    if (i > 0)
+                    {
+                        Mark(bands[i]);
+                    }
+                    long? upper = i == 0 ? null : ranges[i - 1].Band.Low;
+                    bool last = i == ranges.Count - 2;
+                    EmitBandLower(
+                        head,
+                        ranges[i].Band,
+                        last ? select : bands[i + 1],
+                        upper: upper
+                    );
+                    EmitBandUpper(
+                        head,
+                        ranges[i].Band,
+                        last ? accept : bands[^1],
+                        last,
+                        upper
+                    );
+                    if (!last)
+                    {
+                        JumpTo(accept);
+                    }
+                }
+
+                Mark(bands[^1]);
+                var final = ranges[^1];
+                owner.Op(IsGreaterOrEqual, LabelTag, select);
+                // All incoming edges missed a closed upper bound. Joining
+                // them retains the least of those bounds for the numeric
+                // component, even when non-numbers are still possible.
+                owner.EmitTypedRegister(head, AnyTypeBits, lower: ranges[^2].Band.High);
+                owner.LiteralOperand(Term.I(final.Band.Low));
+                EmitBandUpper(
+                    head,
+                    final.Band,
+                    fallbackLabel,
+                    false
+                );
+                owner.EmitMembershipSelect(
+                    head,
+                    accept,
+                    final.Exclusions.Select(point => ((Term)point, fallbackLabel)),
+                    NumberTypeBits,
+                    (final.Band.Low, final.Band.High)
+                );
+                Mark(accept);
+                Prepend(null);
+                Continue(ranges[0].Next, false);
+                Mark(select);
+                owner.instructions.WriteByte(SelectValue);
+                owner.EmitTypedRegister(head, NumberTypeBits, upper: final.Band.Low);
+                owner.EmitMembershipSelectTable(fallbackLabel, table.OrderBy(p => ((Integer)p.Key).Value).ToArray());
+            }
+            else
+            {
+                owner.EmitMembershipSelect(head, fallbackLabel, table.OrderBy(p => ((Integer)p.Key).Value));
+            }
+
+            foreach (var (step, entry) in actions)
+            {
+                Mark(entry);
+                if (step.Prepend)
+                {
+                    Prepend(step.Key);
+                }
+                if (step.Advance is { } increment)
+                {
+                    EmitCounterStep(
+                        increment,
+                        2,
+                        2,
+                        null,
+                        live
+                    );
+                }
+
+                Continue(step.Call, step.Keep);
+            }
+
+            Mark(fallbackLabel);
+            if (prefix is not null)
+            {
+                EmitOwnedRecordHeap(ConsHeapWords + 3, seeded ? 3 : 4);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, head), seeded ? null : 1, 0);
+                owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                owner.LiteralOperand(prefix);
+                owner.Operand(XRegisterTag, 0);
+                owner.MoveToX0(XRegisterTag, 2);
+            }
+            Continue(otherwise, true);
+            Mark(nil);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            if (reject != nil)
+            {
+                Mark(reject);
+            }
+
+            owner.EmitConstant(error, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            Continue(end, true);
+
+            return true;
+
+            void Continue(Expr.Call call, bool keep)
+            {
+                if (!keep && tail != 0)
+                {
+                    owner.MoveToX0(XRegisterTag, tail);
+                }
+
+                int width = call.Arguments.Count;
+                EmitTailLocal(owner.LocalCallTarget(call.Function, width, entries[(call.Function, width)]), width, null);
+            }
+
+            void Prepend(Integer? value)
+            {
+                if (seeded && value is not null)
+                {
+                    owner.EmitConstant(Term.List(value), 1);
+
+                    return;
+                }
+
+                EmitOwnedRecordHeap(ConsHeapWords, live);
+                EmitBranchCons(() =>
+                {
+                    if (value is null)
+                    {
+                        owner.Operand(XRegisterTag, head);
+                    }
+                    else
+                    {
+                        owner.LiteralOperand(value);
+                    }
+                }, seeded ? null : 1, 1);
+            }
+        }
+
         private bool TryEmitPuncturedBands(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [

@@ -177,6 +177,100 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // Test the call result in X0 and keep it there until the tuple
+        // consumes it. A call in a field or before the tail needs a separate
+        // live interval and must use the ordinary call planner.
+        private bool TryEmitForwardedTupleResult(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Patterns: [Erlang.Pattern.Variable a, Erlang.Pattern.Variable b],
+                        Guard: null, Body: Expr.Case
+                        {
+                            Value: Expr.Call { Arguments: [Expr.Variable input] } producer,
+                            Clauses: [
+                            { Patterns: [var empty], Guard: null, Body: var immediate },
+                            {
+                                Patterns: [Erlang.Pattern.Variable binding], Guard: null,
+                                Body: Expr.Call { Arguments: [Expr.Variable context, Expr.Tuple tuple] } tail
+                            }
+                        ]
+                        }
+                    }] || !DistinctBindings(a, b, binding) || !IsEmptyListPattern(empty)
+                || !TryFoldSourceConstant(immediate, out var answer)
+                || !TryResolveOrdinaryCallTarget(producer, out _) || !TryResolveOrdinaryCallTarget(tail, out var module)
+                || tail.Module is null && module is not null
+                || !(input.Name == a.Name && context.Name == b.Name || input.Name == b.Name && context.Name == a.Name))
+            {
+                return false;
+            }
+
+            Expr.Call? primitive = null;
+            var fields = new List<Action>();
+            bool used = false;
+            foreach (var field in tuple.Items)
+            {
+                if (field is Expr.Variable variable && variable.Name == binding.Name)
+                {
+                    fields.Add(() => owner.Operand(XRegisterTag, 0));
+                    used = true;
+                }
+                else if (field is Expr.Variable saved && saved.Name == context.Name)
+                {
+                    fields.Add(() => owner.Operand(YRegisterTag, 0));
+                }
+                else if (field is Expr.Call call && primitive is null && IsImmediateBif(call))
+                {
+                    primitive = call;
+                    fields.Add(() => owner.Operand(XRegisterTag, 1));
+                }
+                else if (TryFoldSourceConstant(field, out var literal))
+                {
+                    fields.Add(() => owner.LiteralOperand(literal));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            if (!used)
+            {
+                return false;
+            }
+
+            int build = Label();
+            EmitFrameAllocation(function.Arity, 1);
+            SaveOutgoingX(context.Name == a.Name ? 0 : 1, 0);
+            if (input.Name == b.Name)
+            {
+                owner.MoveToX0(XRegisterTag, 1);
+            }
+
+            var previous = EmitBranchCall(producer, location);
+            owner.EmitNilTest(XRegisterTag, 0, build);
+            owner.EmitConstant(answer, 0);
+            owner.EmitFrameReturn(1);
+            Mark(build);
+            EmitOwnedRecordHeap(fields.Count + 1, 1);
+            if (primitive is not null)
+            {
+                EmitNullaryValue(primitive, 1);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, fields.Count, 1);
+            foreach (var emit in fields)
+            {
+                emit();
+            }
+
+            owner.MoveToX0(YRegisterTag, 0);
+            EmitClosedAtomTail(tail, 1, previous);
+
+            return true;
+        }
+
         private bool TryEmitExclusiveListResult(FunctionDefinition function, int failure)
         {
             if (recursiveClosure is not null || function.Clauses is not [

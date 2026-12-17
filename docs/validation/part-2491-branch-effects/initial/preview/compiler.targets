@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CallFrameTrims.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CallFrameTrims.cs" Link="Compilation/BeamModuleCompiler.CallFrameTrims.cs" />
+  </ItemGroup>
+</Project>

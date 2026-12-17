@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=retire_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+{result,[c,b,a]}=M:fold([a,b,c]),
+[b,a,0,0]=M:fill([4,4],[a,b]),
+{result,done}=M:signal(self()),
+Self=self(),receive {Self,hello}->ok after 1000->error(timeout) end,
+{[1,2],[2]}=M:keep([1],[2]),
+io:format("ok~n"),halt().

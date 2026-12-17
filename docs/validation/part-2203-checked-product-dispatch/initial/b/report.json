@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\erl_kernel_errors.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\erl_kernel_errors.erl",
+      "Detail": "Original length 16612, generated length 16816. AtU8 1337->1337, Code 3768->4035, ImpT 220->220, ExpT 40->40, FunT 100->100, LitT 1856->1812, LocT 244->244, Attr 39->39, Line 148->148, Type 42->22",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

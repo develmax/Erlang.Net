@@ -1,0 +1,72 @@
+~ '-t_map_get/2-fun-1-'/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1635}]}
+{func_info,{atom,erl_types},{atom,'-t_map_get/2-fun-1-'},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_map_get/2-fun-0-',2},84,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ '-t_map_is_key/2-fun-1-'/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1666}]}
+{func_info,{atom,erl_types},{atom,'-t_map_is_key/2-fun-1-'},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_map_is_key/2-fun-0-',2},83,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ t_is_any_atom/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],594}]}
+{func_info,{atom,erl_types},{atom,t_is_any_atom},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_is_any_atom/2-fun-0-',2},3,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ t_map_get/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1633}]}
+{func_info,{atom,erl_types},{atom,t_map_get},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_map_get/2-fun-1-',2},37,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ t_map_is_key/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1664}]}
+{func_info,{atom,erl_types},{atom,t_map_is_key},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_map_is_key/2-fun-1-',2},39,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ t_map_pairwise_merge/3
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1501}]}
+{func_info,{atom,erl_types},{atom,t_map_pairwise_merge},3}
+{label,2}
+{test_heap,{alloc,[{words,2},{floats,0},{funs,1}]},3}
+{make_fun3,{erl_types,'-t_map_pairwise_merge/3-fun-1-',3},34,uniq,{x,0},{list,[{x,0},{x,2}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ t_map_put/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1577}]}
+{func_info,{atom,erl_types},{atom,t_map_put},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_map_put/2-fun-0-',2},35,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}
+~ t_map_remove/2
+{label,1}
+{line,[{location,[101,114,108,95,116,121,112,101,115,46,101,114,108],1602}]}
+{func_info,{atom,erl_types},{atom,t_map_remove},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{erl_types,'-t_map_remove/2-fun-0-',2},36,uniq,{x,0},{list,[{x,0}]}}
+{swap,{x,0},{x,1}}
+{call_only,2,{erl_types,structural,2}}

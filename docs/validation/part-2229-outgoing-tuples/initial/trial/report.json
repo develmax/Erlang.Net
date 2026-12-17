@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_macros.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_macros.erl",
+      "Detail": "Original length 15832, generated length 16408. AtU8 770->763, Code 3292->4015, ImpT 448->448, ExpT 64->64, FunT 148->148, LitT 421->403, LocT 244->244, Attr 39->39, Line 184->190, Type 144->14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_server.beam",
+      "Status": "Different",
+      "Source": "lib\\eunit-2.11\\src\\eunit_server.erl",
+      "Detail": "Original length 15148, generated length 15472. AtU8 1057->1044, Code 4025->4384, ImpT 532->532, ExpT 124->124, FunT 76->76, LocT 340->340, Attr 39->39, Line 244->248, Type 32->12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_messenger_misc.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\engine\\megaco_messenger_misc.erl",
+      "Detail": "Original length 16672, generated length 16984. AtU8 921->927, Code 3467->3801, ImpT 196->196, ExpT 136->136, LitT 958->958, LocT 136->136, Attr 65->65, Line 182->186, Type 61->32",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(), M=local_rows, {module,M}=code:load_abs(filename:rootname(File)),
+[one,two]=M:keys(),[]=M:run(skip),[1,2,1,2]=M:run([2,1]),[a]=M:mixed(ok),[b]=M:mixed(no),[one]=M:bad([]),
+[1,2]=M:tagged([2,1]), {'EXIT',{{bad_generator,tail},_}}=catch M:bad(tail),
+{'EXIT',{{bad_generator,bad},_}}=catch M:run(bad),
+io:format("ok~n"),halt().

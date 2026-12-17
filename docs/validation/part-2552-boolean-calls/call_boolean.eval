@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=call_boolean,{module,M}=code:load_abs(filename:rootname(File)),
+true=M:member([a],b),false=M:member([a|bad],a),
+false=M:has_key(k,[{k,1}]),true=M:has_key(z,[]),
+[b]=M:filtered([a,b,c],[a,c]),false=M:checked(on),true=M:checked(off),false=M:opaque(on),
+true=M:keep(a,[]),
+try M:keep(a,[{a,1}]) of U->error(U) catch error:badarg->ok end,
+try M:opaque(off) of V->error(V) catch error:badarg->ok end,
+try M:member([b|bad],a) of W->error(W) catch error:badarg->ok end,
+io:format("ok~n"),halt().

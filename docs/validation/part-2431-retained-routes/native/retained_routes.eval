@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=retained_routes,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),msg=M:run(msg,S),receive msg->ok after 0->error(relay) end,
+true=register(fallback,S),tag=M:run(tag,fallback),receive tag->ok after 0->error(missing) end,
+{ctx,S,_,[{R,req,S}]}=M:request(S,req,S),receive {S,ask,R}->ok after 0->error(save) end,
+D=spawn(fun()->ok end),Mon=monitor(process,D),receive {'DOWN',Mon,process,D,_}->ok end,
+{ctx,D,_,[]}=M:request(D,t,S),receive {t,failed}->ok after 0->error(step) end,
+{ok,x}=M:prepare(M,x),x=M:prepare(missing_module,x),fail=M:prepare(M,fail),
+receive [{demo,fail},{M,{step,[fail]}},{reason,broken}]->ok after 0->error(log) end,io:format("ok~n"),halt().

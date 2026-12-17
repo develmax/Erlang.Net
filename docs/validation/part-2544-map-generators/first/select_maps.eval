@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=select_maps,{module,M}=code:load_abs(filename:rootname(File)),
+A=#{k=>1},B=#{flag=>ok,k=>1.0},C=#{flag=>other},D=#{},Xs=[skip,A,B,C,D,[]],
+[1,1.0]=M:field(Xs),[A,B,C,D]=M:maps_only(Xs),[B]=M:marked(Xs),
+[A]=M:filter(Xs,1),[B]=M:filter(Xs,1.0),[1]=M:strict([A]),
+try M:strict([D]) of T->error(T) catch error:{badmatch,D}->ok end,
+try M:field([A|bad]) of U->error(U) catch error:{bad_generator,bad}->ok end,
+io:format("ok~n"),halt().

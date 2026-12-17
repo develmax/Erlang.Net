@@ -1,0 +1,157 @@
+{
+  "c": {
+    "total": 140,
+    "equal": 69,
+    "old": 63,
+    "gained": [
+      "h/1",
+      "h/2",
+      "h/3",
+      "h1/1",
+      "h1/2",
+      "h1/3"
+    ],
+    "lost": [],
+    "changed": [
+      "h/1",
+      "h/2",
+      "h/3",
+      "h1/1",
+      "h1/2",
+      "h1/3"
+    ],
+    "extra": 0
+  },
+  "erl_types": {
+    "total": 540,
+    "equal": 196,
+    "old": 196,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 4
+  },
+  "global": {
+    "total": 213,
+    "equal": 76,
+    "old": 73,
+    "gained": [
+      "re_register_name/2",
+      "register_name/2",
+      "register_name_external/2"
+    ],
+    "lost": [],
+    "changed": [
+      "re_register_name/2",
+      "register_name/2",
+      "register_name_external/2"
+    ],
+    "extra": 2
+  },
+  "init": {
+    "total": 172,
+    "equal": 63,
+    "old": 61,
+    "gained": [
+      "bs2as/1",
+      "bs2ss/1"
+    ],
+    "lost": [],
+    "changed": [
+      "bs2as/1",
+      "bs2ss/1"
+    ],
+    "extra": 0
+  },
+  "lcnt": {
+    "total": 140,
+    "equal": 78,
+    "old": 77,
+    "gained": [
+      "apply/3"
+    ],
+    "lost": [],
+    "changed": [
+      "apply/3"
+    ],
+    "extra": 1
+  },
+  "mnesia_schema": {
+    "total": 344,
+    "equal": 115,
+    "old": 115,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "change_table_majority/2",
+      "dump_tables/1"
+    ],
+    "extra": 4
+  },
+  "ssh_dbg": {
+    "total": 82,
+    "equal": 36,
+    "old": 35,
+    "gained": [
+      "start_tracer/1"
+    ],
+    "lost": [],
+    "changed": [
+      "start_tracer/1"
+    ],
+    "extra": 0
+  },
+  "ssh_xfer": {
+    "total": 75,
+    "equal": 25,
+    "old": 24,
+    "gained": [
+      "encode_attr_flags/2"
+    ],
+    "lost": [],
+    "changed": [
+      "encode_attr_flags/2"
+    ],
+    "extra": 0
+  },
+  "xmerl_ucs": {
+    "total": 52,
+    "equal": 27,
+    "old": 20,
+    "gained": [
+      "to_ucs2be/1",
+      "to_ucs2le/1",
+      "to_ucs4be/1",
+      "to_ucs4le/1",
+      "to_utf16be/1",
+      "to_utf16le/1",
+      "to_utf8/1"
+    ],
+    "lost": [],
+    "changed": [
+      "to_ucs2be/1",
+      "to_ucs2le/1",
+      "to_ucs4be/1",
+      "to_ucs4le/1",
+      "to_utf16be/1",
+      "to_utf16le/1",
+      "to_utf8/1"
+    ],
+    "extra": 0
+  },
+  "zip": {
+    "total": 174,
+    "equal": 55,
+    "old": 53,
+    "gained": [
+      "t/1",
+      "tt/1"
+    ],
+    "lost": [],
+    "changed": [
+      "t/1",
+      "tt/1"
+    ],
+    "extra": 0
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "application_controller": {
+    "total": 165,
+    "equal": 69,
+    "old": 69,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "ct_netconfc": {
+    "total": 164,
+    "equal": 70,
+    "old": 70,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-forward_xmlns_attr/2-fun-0-'/2"
+    ],
+    "extra": 1
+  },
+  "ct_snmp": {
+    "total": 70,
+    "equal": 38,
+    "old": 35,
+    "gained": [
+      "'-unregister_agents/2-fun-0-'/2",
+      "'-unregister_users/2-fun-0-'/2",
+      "'-unregister_usm_users/2-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-unregister_agents/2-fun-0-'/2",
+      "'-unregister_users/2-fun-0-'/2",
+      "'-unregister_usm_users/2-fun-0-'/2"
+    ],
+    "extra": 0
+  },
+  "diameter_codegen": {
+    "total": 184,
+    "equal": 90,
+    "old": 90,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "empty_value/1"
+    ],
+    "extra": 4
+  },
+  "diameter_service": {
+    "total": 242,
+    "equal": 81,
+    "old": 80,
+    "gained": [
+      "'-remove/2-fun-0-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-remove/2-fun-0-'/3",
+      "merge_opts/2"
+    ],
+    "extra": 2
+  },
+  "re": {
+    "total": 68,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "sets": {
+    "total": 73,
+    "equal": 19,
+    "old": 19,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-is_disjoint/2-fun-0-'/3",
+      "'-is_disjoint/2-fun-1-'/3"
+    ],
+    "extra": 0
+  },
+  "systools_make": {
+    "total": 217,
+    "equal": 71,
+    "old": 71,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-check_appl/1-fun-0-'/1",
+      "add_erts_bin/4"
+    ],
+    "extra": 1
+  }
+}

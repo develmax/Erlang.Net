@@ -1,0 +1,42 @@
+{
+  "lib\\asn1-5.5.2\\ebin\\asn1ct_constructed_per.beam": {
+    "status": "Different",
+    "expected": "06afb88a41e933d85390cc910e4c5d84bf7bd3d8234079d620b7e69bb61d6943",
+    "actual": "fb5fc28a141d7991c7f340a0b2429aae43b0d257555f6656b9519a09837595f1"
+  },
+  "lib\\edoc-1.5\\ebin\\edoc_data.beam": {
+    "status": "Different",
+    "expected": "ba1e240a96857054fce2649e74b1609450d6dd7b768351d2ce9fd81e62058bcc",
+    "actual": "5c98c6e41525e805d269f6b20921bc4719e8c0bc0c0ed969c23c9ef2e2e5a4cf"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_dumper.beam": {
+    "status": "Different",
+    "expected": "b4dd3a455295de648a2ffc1156fe40d0e77630eee72f283ed6e840800f478bc3",
+    "actual": "1750f23ee6c8cec440242afdd5fd3c232007066b4c40aaca8c30c871f84b1fa9"
+  },
+  "lib\\observer-2.19\\ebin\\observer_perf_wx.beam": {
+    "status": "Different",
+    "expected": "8b74e0e18e003c06dadfcdfe50d8395f2b3721feb903eff0a3d2c446faf9d9dd",
+    "actual": "95afbb2c6d17f1903fd2a653d062830510786e7509e6453a226204908c300c8a"
+  },
+  "lib\\reltool-1.1\\ebin\\reltool_target.beam": {
+    "status": "Different",
+    "expected": "5f05da9bf1c31e99c677f4c2635b038c8b757345b760686d379bd3622ee09961",
+    "actual": "bd37c61513153d1f85f6ab8790570aa93227e67c9dadb838f4c44a329d73809b"
+  },
+  "lib\\runtime_tools-2.5\\ebin\\msacc.beam": {
+    "status": "Different",
+    "expected": "2ddc19c18f91ffedd791fa6cffc77559513057470602b1822592035da00e5ae7",
+    "actual": "7d18f81814dceab7f8caac3a3278faf69bf3384b047e3d3eab6662a8ced5bfbf"
+  },
+  "lib\\stdlib-8.1\\ebin\\edlin_type_suggestion.beam": {
+    "status": "Different",
+    "expected": "587b78bd3e68628be2bc3dc3dc60916a3a1287f4c6d34b3d54ec0fa8505381fc",
+    "actual": "0705bb7bce994b0cab0acdfccdf93d26df5aa9c02258b025c4e038c87ab07910"
+  },
+  "lib\\tools-4.2.3\\ebin\\tprof.beam": {
+    "status": "Different",
+    "expected": "62b3f0b51da68795f51b3166db06cb11247de49c2deafe5306cd85382f687e95",
+    "actual": "8f09bc2e5d1366bb1289489ebac93408e844784bd57bbf0662bdfe7c64492460"
+  }
+}

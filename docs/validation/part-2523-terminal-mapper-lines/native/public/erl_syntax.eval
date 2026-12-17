@@ -1,0 +1,18 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),
+A={attribute,22,export,[{foo,0},{bar,2}]},
+Result=case M of
+ erl_syntax -> Tree=M:application(M:atom(target),[M:integer(1),M:atom(argument)]),
+    {call,_,{atom,_,target},[{integer,_,1},{atom,_,argument}]}=M:revert(Tree),
+    application=M:type(M:meta(Tree)),
+    P={ann_type,1,[left,right]},left=M:annotated_type_name(P),right=M:annotated_type_body(P),
+    V=M:annotated_type(a,b),a=M:annotated_type_name(V),b=M:annotated_type_body(V),
+    Q={type,1,range,[lo,hi]},lo=M:integer_range_type_low(Q),hi=M:integer_range_type_high(Q),
+    [Entries]=M:attribute_arguments(A),[_,_]=M:list_elements(Entries),Entries;
+ beam_validator -> ok=M:validate({sample,[],[],#{},[],1},strong);
+ edoc_data -> []=M:get_all_tags([]);
+ mnesia -> no=M:system_info(is_running);
+ beam_lib -> {lists,B,_}=code:get_object_code(lists),{ok,{lists,H}}=M:md5(B),16=byte_size(H),H;
+ _ -> M
+end,
+io:format("~w~n",[Result]),halt().

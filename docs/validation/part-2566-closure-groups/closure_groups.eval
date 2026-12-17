@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=closure_groups,{module,M}=code:load_abs(filename:rootname(File)),
+{A,B,ok}=M:pair(ok),{a,v}=A(v),{b,v}=B(v),
+{X,Y}=M:alias(t),{t,z}=X(z),{z,t}=Y(z),
+{j,P,Q}=M:second(j,k),{one,v}=P(v),{k,v}=Q(v),
+{r,[L,H]}=M:group(r),{one,t}=L(t),{two,t}=H(t),
+[{a,1},{a,2}]=M:wrap(a),{F,G}=M:keep([a,b]),{[a,b],v}=F(v),{b,v}=G(v),
+io:format("ok~n"),halt().

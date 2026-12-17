@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=tuple_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{read,[a,d]}=M:read({a,b,c},{x,d}),
+{project,[{a,b,c},d,e]}=M:project({a,b,c},{d,e}),{alias,[a,d]}=M:alias({a,b},{a,d}),
+F=M:callback(),{callback,[a,b,c]}=F({x,a},{b,x,c}),
+try M:alias({a,b},{x,d}) of _->halt(1) catch error:function_clause->ok end,
+try M:project({a,b,c},{d,e,f}) of _->halt(2) catch error:function_clause->ok end,
+try F({a},{b,x,c}) of _->halt(3) catch error:function_clause->ok end,io:format("ok~n"),halt().

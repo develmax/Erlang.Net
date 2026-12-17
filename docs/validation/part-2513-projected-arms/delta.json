@@ -1,0 +1,92 @@
+{
+  "megaco_compact_text_encoder_v1": {
+    "total": 200,
+    "equal": 64,
+    "old": 62,
+    "gained": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ]
+  },
+  "megaco_compact_text_encoder_v2": {
+    "total": 224,
+    "equal": 79,
+    "old": 77,
+    "gained": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ]
+  },
+  "megaco_compact_text_encoder_v3": {
+    "total": 264,
+    "equal": 98,
+    "old": 93,
+    "gained": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2",
+      "enc_IndAudSeqSigList/2",
+      "enc_NotifyReply/2",
+      "enc_SubtractRequest/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2",
+      "enc_IndAudSeqSigList/2",
+      "enc_NotifyReply/2",
+      "enc_SubtractRequest/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v1": {
+    "total": 200,
+    "equal": 60,
+    "old": 58,
+    "gained": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v2": {
+    "total": 225,
+    "equal": 72,
+    "old": 70,
+    "gained": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v3": {
+    "total": 264,
+    "equal": 90,
+    "old": 88,
+    "gained": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_DomainName/2",
+      "enc_ErrorDescriptor/2"
+    ]
+  }
+}

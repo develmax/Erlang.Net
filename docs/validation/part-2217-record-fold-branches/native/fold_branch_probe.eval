@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=fold_branch_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+D=#{key=>item},S={state,ok,D,sets:new()},
+S=M:update(ignore,false,S),Pair={one,two},
+{state,ok,#{key:={op,Pair,item}},_}=M:update(op,Pair,S),
+S2={state,ok,D,Seen}=M:check(abc,S), true=sets:is_element(abc,Seen),
+abc=erase(observed),S2=M:check(abc,S2),undefined=get(observed),
+try M:update(op,foo,S) of _ -> error(accepted) catch error:function_clause->ok end,
+try M:check(abc,{state,ok}) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

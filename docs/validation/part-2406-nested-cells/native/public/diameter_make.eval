@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=diameter_make,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+[V|_]=D=diameter_gen_base_rfc3588:dict(),{ok,[D]}=M:codec(D,[return,parse]),
+[V|F]=M:flatten(D),[]=orddict:fetch(import_avps,F),[]=orddict:fetch(inherits,F),
+[V|Old]=D,[V|Flat]=M:flatten([V|orddict:store(import_avps,[{diameter_gen_base_rfc3588,[]}],Old)]),
+[]=orddict:fetch(import_avps,Flat),
+try M:flatten([bad]) of _->error(accepted) catch error:function_clause->ok end,
+io:format("~p~n",[erlang:md5(term_to_binary({F,Flat}))]),halt().

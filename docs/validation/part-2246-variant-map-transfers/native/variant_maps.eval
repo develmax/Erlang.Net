@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=variant_maps,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+CS=#{state=>#{early=>#{}}},
+{{packet,5,<<42>>,false},#{state:=#{seq:=4}}}=M:run(CS,1,3,<<42,5>>,key),
+{{packet,7,<<10>>,true},#{state:=#{early:=#{remaining:=0},seq:=4,handle:=key}}}=M:run(CS,1,3,<<10,7>>,key),
+{error,{limit,-1}}=M:run(CS,1,3,<<1,2,7>>,key),
+{error,{other,9}}=M:run(CS,1,3,<<9>>,key),
+{error,{other,5}}=M:run(CS,1,3,<<3,5>>,key),
+{'EXIT',{{case_clause,{failed,empty}},_}}=(catch M:run(CS,1,3,<<>>,key)),
+{'EXIT',{{badmap,bad},_}}=(catch M:run(#{state=>#{early=>bad}},1,3,<<7>>,key)),
+io:format("ok~n"),halt().

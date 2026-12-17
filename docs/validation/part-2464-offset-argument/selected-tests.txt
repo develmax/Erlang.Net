@@ -1,0 +1,12 @@
+compiler/beam/joins-private-atom-and-tuple-selector-entry-types
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic
+compiler/beam/keeps-typed-float-rounding-operands-and-captures
+compiler/beam/moves-positional-arithmetic-before-checked-call-frame
+compiler/beam/places-bound-function-value-calls-on-their-own-terminal-edges
+compiler/beam/retains-proven-recursive-integer-entry-kind
+compiler/beam/size-result-propagates-range-through-argument-copies
+compiler/beam/types-private-entry-from-integer-stack-elements
+compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

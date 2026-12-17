@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=projected_fields,{ok,Beam}=file:read_file(File),{module,M}=code:load_binary(M,File,Beam),
+X={{{1,2,3},{4,5,6}},7},R=[{v,3},{v,2},1,{v,4},{v,5},{v,6},{v,7}],
+{row,R}=M:run(X),{row,R}=M:open(X),{row,["cba"|R]}=M:run(X,ab,"c"),
+{'EXIT',{function_clause,_}}=(catch M:open(wrong)),
+{'EXIT',{function_clause,_}}=(catch M:run({{bad,{4,5,6}},7})),
+{'EXIT',{selected,_}}=(catch M:run({{{a,b,fail},{d,e,f}},g})),
+io:format("ok~n"),halt().

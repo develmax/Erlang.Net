@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=projected_calls,{module,M}=code:load_abs(filename:rootname(File)),
+[{step,a},{step,b}]=M:run([{a,1},bad,{b,2}]),3=erase(size),
+["test"]=M:other([skip,{k,test,tmp}]),2=erase(size),
+[{{step,one},two}]=M:keep([{one,two}]),1=erase(size),
+{'EXIT',{badarg,_}}=(catch M:run([a|bad])),undefined=get(size),io:format("ok~n"),halt().

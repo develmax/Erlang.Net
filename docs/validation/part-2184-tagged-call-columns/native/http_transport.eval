@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=http_transport,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:start(ip_comm),ok=M:start({ip_comm,yes}),
+[]=M:getstat({ssl,[]},unused),
+{error,function_clause}=Reason(fun()->M:accept({bad,x},unused,0) end),
+{error,function_clause}=Reason(fun()->M:close({ip_comm,[bad]},unused) end),
+{error,function_clause}=Reason(fun()->M:listen({bad,x},none,none,none) end),
+{error,function_clause}=Reason(fun()->M:connect(bad,invalid,[],0) end),
+io:format("ok ~p~n",[M]),halt().

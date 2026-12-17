@@ -7,7 +7,7 @@ internal sealed partial class BeamModuleCompiler
     private sealed partial class GeneralEmitter
     {
 
-        private Term[]? ReadConstantArguments(IEnumerable<Expr> expressions)
+        private static Term[]? ReadConstantArguments(IEnumerable<Expr> expressions)
         {
             var items = new List<Term>();
             foreach (var expression in expressions)
@@ -554,6 +554,145 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitRetainedArgumentCalls(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [
+                    Erlang.Pattern.Variable first, Erlang.Pattern.Variable middle, Erlang.Pattern.Variable last], Body: var body
+                    }]
+                || !DistinctBindings(first, middle, last))
+            {
+                return false;
+            }
+
+            // A second call consuming the same arguments can release the
+            // entire input frame. Preserve the first result in the highest
+            // slot as soon as the corresponding input has been reloaded.
+            if (body is Expr.Binary
+                {
+                    Operator: ErlangOperators.Append, Left: Expr.Call left,
+                    Right: Expr.Binary { Operator: ErlangOperators.Append, Left: var separator, Right: Expr.Call right }
+                }
+                && MatchesVariables(
+                    left.Arguments,
+                    first,
+                    middle,
+                    last
+                ) && MatchesVariables(
+                    right.Arguments,
+                    first,
+                    middle,
+                    last
+                )
+                && TryResolveOrdinaryCallTarget(left, out _) && TryResolveOrdinaryCallTarget(right, out _)
+                && ReadRetainedAppendPrefix(separator) is { Length: > 0 } prefix)
+            {
+                SaveAll();
+                var at = EmitBranchCall(left, location);
+                ReloadOutgoingY(1, 1);
+                ReloadOutgoingY(2, 3);
+                SaveOutgoingX(0, 2);
+                ReloadOutgoingY(0, 2);
+                EmitRangeTrim(2, 1);
+                owner.MoveToX0(XRegisterTag, 3);
+                EmitBranchCall(right, at);
+                EmitAppendPrefixInX1(prefix);
+                ReloadOutgoingY(0, 0);
+                EmitAppendTail(1);
+
+                return true;
+            }
+
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match { Pattern: Erlang.Pattern.Variable result, Value: var source }, Expr.Call tail]
+                }
+                || !DistinctBindings(
+                    first,
+                    middle,
+                    last,
+                    result
+                )
+                || !MatchesVariables(
+                    tail.Arguments,
+                    first,
+                    result,
+                    middle,
+                    last
+                )
+                || !TryResolveOrdinaryCallTarget(tail, out var target))
+            {
+                return false;
+            }
+
+            var calls = new Stack<Expr.Call>();
+            while (source is Expr.Call { Arguments: [var argument] } call && TryResolveOrdinaryCallTarget(call, out _))
+            {
+                calls.Push(call);
+                source = argument;
+            }
+
+            if (source is not Expr.RecordAccess { Value: Expr.Variable variable } access || variable.Name != middle.Name
+                || calls.Count == 0 || access.Index < 1 || access.Index >= access.Arity)
+            {
+                return false;
+            }
+
+            // The local record failure precedes the first effect. All three
+            // inputs survive every call, so only the inserted value lives in X0.
+            int bad = Label();
+            owner.EmitRecordTest(
+                bad,
+                XRegisterTag,
+                1,
+                Term.A(access.Name),
+                access.Arity
+            );
+            SaveAll();
+            owner.EmitTuplePart(1, access.Index, 0);
+            var previous = location;
+            foreach (var stage in calls)
+            {
+                previous = EmitBranchCall(stage, previous);
+            }
+
+            ReloadOutgoingY(1, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 3);
+            ReloadOutgoingY(2, 0);
+            if (target is not null)
+            {
+                owner.EmitCallLine(tail, previous);
+            }
+            EmitTerminalCallTail(
+                tail,
+                target,
+                true,
+                3
+            );
+            Mark(bad);
+            owner.Op(BadRecord, XRegisterTag, 1);
+
+            return true;
+
+            void SaveAll()
+            {
+                EmitFrameAllocation(function.Arity, function.Arity);
+                for (int i = function.Arity - 1; i >= 0; i--)
+                {
+                    SaveOutgoingX(i, function.Arity - i - 1);
+                }
+            }
+        }
+
         private void EmitAppendTail(int size)
         {
             owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 2);
@@ -681,8 +820,307 @@ internal sealed partial class BeamModuleCompiler
                     && shape is Pattern.List { Items.Count: > 0 });
         }
 
+        private sealed record TupleAppendStep(
+            int Group,
+            int Field,
+            Expr.Call Format,
+            Term[] Constants,
+            Expr.Binary Join,
+            Term? Separator
+        );
+
+        private bool TryEmitTupleAppendFrames(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Patterns: [Pattern.Variable input], Guard: var guard, Body: Expr.Sequence
+                        {
+                            Items: [
+                    Expr.Match
+                            {
+                                Pattern: Pattern.Variable rest, Value: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Remainder,
+                                    Left: Expr.Variable original, Right: Expr.Literal { Value: Integer modulus }
+                                } rem
+                            },
+                    Expr.Match
+                            {
+                                Pattern: Pattern.Variable quotient, Value: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.IntegerDivide,
+                                    Left: Expr.Variable same, Right: Expr.Literal { Value: Integer divisor }
+                                } div
+                            },
+                    Expr.Match
+                            {
+                                Pattern: Pattern.Tuple pattern, Value: Expr.Call
+                                {
+                                    Arguments: [
+                        Expr.Call { Arguments: [Expr.Variable argument] } load]
+                                } convert
+                            } match,
+                    Expr.Call { Module: { } module, DynamicRemote: false, Arguments: [var prefix, var chain] } consume]
+                        }
+                    }]
+                || !IsUnaryEntryTest(guard, AutoImportNames.IsInteger, input) || original.Name != input.Name || same.Name != input.Name
+                || quotient.Name != argument.Name || !TryFoldSourceConstant(prefix, out var receiver)
+                || !Static(load) || !Static(convert) || pattern.Items.Count < 1)
+            {
+                return false;
+            }
+
+            var columns = new List<(Pattern.Variable Value, int Group, int Field)>();
+            for (int i = 0; i < pattern.Items.Count; i++)
+            {
+                if (pattern.Items[i] is not Pattern.Tuple group || group.Items.Count < 2)
+                {
+                    return false;
+                }
+
+                for (int j = 0; j < group.Items.Count; j++)
+                {
+                    if (group.Items[j] is not Pattern.Variable field)
+                    {
+                        return false;
+                    }
+
+                    columns.Add((field, i, j));
+                }
+            }
+
+            int size = columns.Count;
+            columns.Add((rest, -1, 0));
+            if (!DistinctBindings([input, quotient, .. columns.Select(c => c.Value)]) || size >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            var plan = new List<TupleAppendStep>();
+            Term? suffix = null;
+            foreach (var column in columns)
+            {
+                if (chain is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append, Left: Expr.Call
+                        {
+                            Arguments: [Expr.Variable name, ..]
+                        } format
+                    } join
+                    || name.Name != column.Value.Name || !Static(format)
+                    || ReadConstantArguments(format.Arguments.Skip(1)) is not { } constants
+                    || constants.Length >= FirstReservedXRegister - 1)
+                {
+                    return false;
+                }
+
+                Term? separator = null;
+                if (column.Group < 0)
+                {
+                    if (!TryFoldSourceConstant(join.Right, out suffix))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (join.Right is not Expr.Binary { Operator: ErlangOperators.Append, Left: var literal, Right: var tail }
+                        || AppendPrefix(literal) is not [var single] || !TryFoldSourceConstant(single, out separator))
+                    {
+                        return false;
+                    }
+
+                    chain = tail;
+                }
+
+                plan.Add(new(
+                    column.Group,
+                    column.Field,
+                    format,
+                    constants,
+                    join,
+                    separator
+                ));
+            }
+
+            int failure = owner.nextLabel - 2;
+            int invalid = Label();
+            EmitProjectionTest(IsInteger, 0, failure);
+            var at = location;
+            Arithmetic(
+                rem,
+                modulus,
+                1,
+                1
+            );
+            Arithmetic(
+                div,
+                divisor,
+                2,
+                0
+            );
+            EmitFrameAllocation(2, size);
+            EmitFrameInitialization(0, size - 1);
+            SaveOutgoingX(1, size - 1);
+            at = EmitBranchCall(load, at);
+            at = EmitBranchCall(convert, at);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                pattern.Items.Count,
+                invalid
+            );
+            for (int i = 0; i < pattern.Items.Count; i++)
+            {
+                int slot = size - 2 - i;
+                owner.EmitTuplePart(
+                    0,
+                    i,
+                    slot,
+                    outputTag: YRegisterTag
+                );
+                EmitTupleShapeTest(
+                    YRegisterTag,
+                    slot,
+                    ((Pattern.Tuple)pattern.Items[i]).Items.Count,
+                    invalid
+                );
+            }
+
+            var saved = EmitAppendProjections(
+                plan,
+                size,
+                pattern,
+                ref at
+            );
+            owner.EmitConstant(suffix!, 1);
+            Append(plan[^1].Join);
+            int removed = 0;
+            for (int i = size - 1; i >= 0; i--)
+            {
+                EmitOwnedRecordHeap(ConsHeapWords, 1);
+                EmitBranchCons(() => owner.LiteralOperand(plan[i].Separator!), 0, 1);
+                int slot = saved[i] - removed;
+                ReloadOutgoingY(slot, 0);
+                if (i == 0 || slot == 0)
+                {
+                    int count = i == 0 ? size - removed : 1;
+                    removed += count;
+                    EmitRangeTrim(count, size - removed);
+                }
+                else
+                {
+                    owner.InitStackSlot(slot);
+                }
+
+                Append(plan[i].Join);
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(receiver, 0);
+            owner.EmitCallLine(consume, at);
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(module, consume.Function, 2));
+            owner.Operand(BeamWire.UnsignedTag, 0);
+            Mark(invalid);
+            owner.EmitLine(match.SourceLine == 0 ? location : new BeamSourceLocation(match.PreprocessorFile ?? location.File, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+
+            bool Static(Expr.Call call) => !call.DynamicRemote && (call.Module is not null || TryResolveOrdinaryCallTarget(call, out _));
+
+            void Arithmetic(
+                Expr.Binary expression,
+                Integer value,
+                int live,
+                int destination
+            )
+            {
+                owner.EmitArithmeticLine(expression.SourceLine, ref at);
+                EmitCheckedArithmetic(expression.Operator, live);
+                owner.EmitTypedRegister(0, IntegerTypeBits);
+                owner.LiteralOperand(value);
+                owner.Operand(XRegisterTag, destination);
+            }
+
+            void Append(Expr.Binary join)
+            {
+                owner.EmitArithmeticLine(join.SourceLine, ref at);
+                Call(ErlangModuleNames.Module, ErlangOperators.Append, 2);
+            }
+        }
+
+        // The remainder survives all projections. Outer tuple fields stay
+        // on the stack until their last use, then that slot can hold the
+        // previous call result. Assign the lowest available logical slot
+        // before reversing the stack indices as in pre-codegen.
+        private int[] EmitAppendProjections(
+            List<TupleAppendStep> plan,
+            int size,
+            Pattern.Tuple pattern,
+            ref BeamSourceLocation at
+        )
+        {
+            var saved = new int[size];
+            var free = new SortedSet<int>(Enumerable.Range(pattern.Items.Count + 1, size - pattern.Items.Count - 1));
+            for (int i = 0; i < plan.Count; i++)
+            {
+                var part = plan[i];
+                if (part.Group < 0)
+                {
+                    saved[i - 1] = size - 1;
+                    owner.Op(Swap, YRegisterTag, size - 1);
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    int source = part.Group + 1;
+                    EmitSavedTuplePart(
+                        size - 1 - source,
+                        part.Field,
+                        XRegisterTag,
+                        i == 0 ? 0 : 1
+                    );
+                    if (part.Field + 1 == ((Pattern.Tuple)pattern.Items[part.Group]).Items.Count)
+                    {
+                        free.Add(source);
+                    }
+
+                    if (i != 0)
+                    {
+                        int next = free.Min;
+                        free.Remove(next);
+                        saved[i - 1] = size - 1 - next;
+                        SaveOutgoingX(0, saved[i - 1]);
+                        owner.MoveToX0(XRegisterTag, 1);
+                    }
+                }
+
+                for (int j = part.Constants.Length - 1; j >= 0; j--)
+                {
+                    owner.EmitConstant(part.Constants[j], j + 1);
+                }
+
+                at = EmitBranchCall(part.Format, at);
+            }
+
+            return saved;
+        }
+
         private bool TryEmitAppendChainFrame(FunctionDefinition function)
         {
+            if (TryEmitTupleAppendFrames(function))
+            {
+                return true;
+            }
+
             if (function.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause))
             {
                 return false;

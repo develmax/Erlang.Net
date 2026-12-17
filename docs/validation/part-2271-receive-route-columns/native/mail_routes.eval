@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=mail_routes,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),S={ctx,false,other},P!bad,P!{sent,quick,1},{finished,{fast,S}}=M:loop(S),P!{sent,key,a},{finished,{key,S}}=M:loop(S),P!{ask,P,req},{P,req,S}=M:loop(S),
+P!{ask,P,req},{P,closed}=M:loop(setelement(2,S,true)),receive {P,closed}->ok after 0 ->halt(2) end,
+P!{notice,{ready,hit,other}},{finished,{P,hit,S}}=M:loop(S),hit=get(checked),P!{notice,{ready,miss,x}},{finished,S}=M:loop(S),receive bad ->ok after 0 ->halt(3) end,io:format("ok~n"),halt().

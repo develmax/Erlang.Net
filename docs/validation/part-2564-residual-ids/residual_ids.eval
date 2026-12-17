@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=residual_ids,{module,M}=code:load_abs(filename:rootname(File)),
+[a]=M:field([{a,b}]),[{tag,a}]=M:pair([{a,b}],tag),[x,y]=M:key([{a,x},{b,y}]),
+[x,a]=M:joined([{a,x},a]),[{ok,a}]=M:plain([a]),{[a],[b]}=M:two([{a,b}]),
+{'EXIT',{function_clause,_}}=(catch M:key([bad])),
+{'EXIT',{function_clause,_}}=(catch M:pair([bad],tag)),
+io:format("ok~n"),halt().

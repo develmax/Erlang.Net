@@ -1,0 +1,56 @@
+~ '-check_type_2/3-fun-0-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],4024}]}
+{func_info,{atom,erl_lint},{atom,'-check_type_2/3-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,check_type_1,3}}
+~ '-check_type_2/3-fun-1-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],4060}]}
+{func_info,{atom,erl_lint},{atom,'-check_type_2/3-fun-1-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,check_type_2,3}}
+~ '-check_type_2/3-fun-2-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],4093}]}
+{func_info,{atom,erl_lint},{atom,'-check_type_2/3-fun-2-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,check_type_1,3}}
+~ '-check_type_2/3-fun-5-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],4150}]}
+{func_info,{atom,erl_lint},{atom,'-check_type_2/3-fun-5-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,check_type_1,3}}
+~ is_default_type/1
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],4225}]}
+{func_info,{atom,erl_lint},{atom,is_default_type},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],4226}]}
+{call_ext_only,2,{extfunc,erl_internal,is_type,2}}

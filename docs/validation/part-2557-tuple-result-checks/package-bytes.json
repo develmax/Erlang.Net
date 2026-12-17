@@ -1,0 +1,42 @@
+{
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_contracts.beam": {
+    "status": "Different",
+    "expected": "0271ff65ebfc384c1ce0e8d3d74d1bd6ae64b93df01349a361e79484fbf9dbff",
+    "actual": "b7ad4bc8d0182cbb083a987010a8e87eb623fe1f4a3825d0e1b18e0cb652d3fd"
+  },
+  "lib\\inets-9.8\\ebin\\mod_dir.beam": {
+    "status": "Different",
+    "expected": "050244d99eee0e47f76436c4bab27e6e94b466e03979e6c2065768e40e5574d1",
+    "actual": "1479458759c1e8bf5099c13c11faba86c16adb24eb86539b3ac059385efe651a"
+  },
+  "lib\\observer-2.19\\ebin\\observer_lib.beam": {
+    "status": "Different",
+    "expected": "35cfce54ddc1469a7ec3cbc64595110f637bcafe498235edcbade9a2ab68c92c",
+    "actual": "7b20c5db1df0ba9f23a28fd1365eed8217545ae90b64bbe100420fd4ceff89a8"
+  },
+  "lib\\stdlib-8.1\\ebin\\io_lib_pretty.beam": {
+    "status": "Different",
+    "expected": "9cb44f50f59e62e3d7995fc0696bc4121ac34e0163a98cb2a4af7d039e10c836",
+    "actual": "893b28d444e88b173e134503c5eb8c2b97586492d0961f4402edd7ee3d292908"
+  },
+  "lib\\syntax_tools-4.1.1\\ebin\\epp_dodger.beam": {
+    "status": "Different",
+    "expected": "d2b949c6b5c2759c1297caa0ada7f23b1f936fbaa68b11082d28beacc4e8496d",
+    "actual": "47a203deb1396378d32a62120bdcbedf0a2e3fae03164cc0454719015928a3c0"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\demo.beam": {
+    "status": "Different",
+    "expected": "72865efc5fc1688a98b9945c89cef0d2532430fc5362a35107217a17fb06fffc",
+    "actual": "753c2183736a38ee5e466b8e08b4b6c835b5e39cc4c08958562bc36aa745f0cf"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\demo_html_tagger.beam": {
+    "status": "Different",
+    "expected": "7d9bf05d80325bdf7d6efd5cd8e5a19c4b398b475e1f060dc0655f7ebf04390d",
+    "actual": "552cc5c8ca6d8b5a2fef3266b33af7edd83b3425eeedd5c158523fe8fd0667cb"
+  },
+  "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.beam": {
+    "status": "Different",
+    "expected": "3c2581d8d335d6d4966ad6fb6b4378d4fa242997a3a72df5056b632d819dba0b",
+    "actual": "402934b6702119b494b1a8c87b31896f252b5dda646110af768443f4c8850f70"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "lib\\diameter-2.7.2\\ebin\\diameter_codegen.beam": {
+    "status": "Different",
+    "expected": "afecb6bc42661d2509a339f7665f1497252df8ffee2d455a533b71162225ad0a",
+    "actual": "ac180d471f29191deab032710a6eb94de76e0c7bdd531bb36c703599aeebf66c"
+  },
+  "lib\\eunit-2.11\\ebin\\eunit_data.beam": {
+    "status": "Different",
+    "expected": "171014e5b7b322da5903a14730676585358ff817610fa6b704a25fd150f447b2",
+    "actual": "572b4dd78b2e7aad5e77effbc82127c81e3e96a2e6346d6dbfe7a12c2c1d14d8"
+  },
+  "lib\\eunit-2.11\\ebin\\eunit_test.beam": {
+    "status": "Different",
+    "expected": "e82af2735f699f8247835bd44949a1b3cdc1d5a67ceb15b3916b6f6d0c50674d",
+    "actual": "e5eabaa23aa05ccfd4016d8319c9a273bb46e4355d056543171f2ad7c8be530a"
+  },
+  "lib\\kernel-11.0.4\\ebin\\group.beam": {
+    "status": "Different",
+    "expected": "b2395573d6355b1e68d5fcf3f270e3f87bf65808bdbeefa5379d69b1eb78aaf0",
+    "actual": "a1599082aa3ff9469bf1eb426d42240f3eab4721c3f6104e9c74f8b43824210b"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_index.beam": {
+    "status": "Different",
+    "expected": "f4248424a0462cd7e66528e92ea70a5f9c81ae9ad2bc092a50c7075c541070b6",
+    "actual": "e8fbe1e9083068e676618515dde62242ddc0c03674610936a800859236d53fdf"
+  },
+  "lib\\ssh-6.0.6\\ebin\\ssh_cli.beam": {
+    "status": "Different",
+    "expected": "da6640b00e329341eee771f4c3d27b75aa3b18ae78b8bbf93589a1efd55110ed",
+    "actual": "6e66a0b0c5bc2d5565aa39d5425802816656c6f5a4fd5f5109f733896d9668fa"
+  },
+  "lib\\ssl-11.7.7\\ebin\\ssl_trace.beam": {
+    "status": "Different",
+    "expected": "e30246663c62804e89b463048c6eee51208bb80735ee44aed4f4219256d86905",
+    "actual": "e5df266529d448192b703918edeb9d89ee9cafd79855dcc8cb08bc7559d11d0a"
+  },
+  "lib\\stdlib-8.1\\ebin\\array.beam": {
+    "status": "Different",
+    "expected": "85a41e7b7e8248f9ceceb28ccda0bb9bfc0d87c9e9b565dbe3368dc7d6ae22a7",
+    "actual": "f1477359e86db388f1a160937a6d62fb3e115432425acc6892c1ccd2cb65b571"
+  }
+}

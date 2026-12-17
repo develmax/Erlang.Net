@@ -1,0 +1,252 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/compacts-the-frame-after-a-terminal-list-match-relay",
+      "Status": "Passed",
+      "Milliseconds": 363
+    },
+    {
+      "Name": "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 7748
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+      "Status": "Passed",
+      "Milliseconds": 2047
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-list-guard-frame",
+      "Status": "Passed",
+      "Milliseconds": 1158
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+      "Status": "Passed",
+      "Milliseconds": 368
+    },
+    {
+      "Name": "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/keeps-original-suffix-for-positioned-strict-match-failure",
+      "Status": "Passed",
+      "Milliseconds": 535
+    },
+    {
+      "Name": "compiler/beam/delays-the-frame-past-a-terminal-list-match-failure",
+      "Status": "Passed",
+      "Milliseconds": 185
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 276
+    },
+    {
+      "Name": "compiler/beam/joins-decoded-integer-prefixes-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 291
+    },
+    {
+      "Name": "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 239
+    },
+    {
+      "Name": "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+      "Status": "Passed",
+      "Milliseconds": 233
+    },
+    {
+      "Name": "compiler/beam/keeps-supervisor-call-results-and-badmatch-frames",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/keeps-a-closed-list-callback-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-tests-in-closed-integer-list-cases",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "compiler/beam/shares-checked-nil-state-retry-prefix",
+      "Status": "Passed",
+      "Milliseconds": 303
+    },
+    {
+      "Name": "compiler/beam/advances-trim-over-a-cleared-prefix",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+      "Status": "Passed",
+      "Milliseconds": 228
+    },
+    {
+      "Name": "compiler/beam/badmatch-uses-the-first-pattern-annotation",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/outlines-owned-projection-badmatches-in-otp-order",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/compares-a-closed-list-head-pattern-as-one-literal",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/schedules-an-independent-list-projection-before-saving-a-call-result",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/compacts-unused-slots-in-owned-closure-frames",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/shares-ordered-merge-pair-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 211
+    },
+    {
+      "Name": "compiler/beam/places-owned-list-retries-after-checked-calls",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/shares-position-in-counted-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "compiler/beam/positions-prefix-retries-in-delimiter-scanner",
+      "Status": "Passed",
+      "Milliseconds": 294
+    },
+    {
+      "Name": "compiler/beam/checks-a-grouped-record-list-prefix-before-allocating",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "compiler/beam/resumes-private-binary-prefix-context",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/shares-private-binary-length-prefix",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "compiler/beam/empty-list-fast-arm-precedes-terminal-call-list-frame",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "compiler/beam/forwards-terminal-closures-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 201
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/beam/keeps-list-suffixes-across-nested-pattern-failure",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 31080
+    },
+    {
+      "Name": "compiler/beam/types-both-operands-after-list-guards",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/schedules-ground-list-call-choices-and-retains-the-owner",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 32280
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 3083
+    }
+  ],
+  "Passed": 49,
+  "Failed": 0,
+  "Partial": true
+}

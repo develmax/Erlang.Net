@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=finite_projection,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R={row,k,42},
+[]=M:run(target,brief,R),
+"42 k 42"=lists:flatten(M:run(target,long,R)),
+"{6,{row,k,42},63}"=lists:flatten(M:run(other,brief,R)),
+"{6,{row,k,42},63}"=lists:flatten(M:open(target,unknown,R)),
+"{6,bad,63}"=lists:flatten(M:open(target,long,bad)),
+{'EXIT',{function_clause,_}}=(catch M:run(target,brief,bad)),
+io:format("ok~n"),halt().

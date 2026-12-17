@@ -1,0 +1,622 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/in-place-tuple-projection-keeps-heap-roots",
+      "Status": "Passed",
+      "Milliseconds": 4903
+    },
+    {
+      "Name": "compiler/beam/record-field-carries-successful-number",
+      "Status": "Passed",
+      "Milliseconds": 323
+    },
+    {
+      "Name": "compiler/beam/record-epp-include-search-provenance",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/keeps-the-original-map-register-across-constructor-joins",
+      "Status": "Passed",
+      "Milliseconds": 207
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-record-leaf-and-badrecord-in-x",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 1082
+    },
+    {
+      "Name": "compiler/beam/refines-guarded-number-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "compiler/beam/reallocates-owned-record-update-branches",
+      "Status": "Passed",
+      "Milliseconds": 142
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+      "Status": "Passed",
+      "Milliseconds": 339
+    },
+    {
+      "Name": "compiler/beam/localizes-the-call-frame-before-a-record-join",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 696
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/beam/shares-record-fields-across-an-exclusive-literal-retry",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "compiler/beam/retains-checked-saved-records-through-local-flow",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "compiler/beam/orders-shared-record-roots-by-ssa-field-identity",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/guarded-call-tuple-projection",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/lifts-flat-tuple-record-list-results",
+      "Status": "Passed",
+      "Milliseconds": 240
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-through-mixed-constructors",
+      "Status": "Passed",
+      "Milliseconds": 394
+    },
+    {
+      "Name": "compiler/beam/forwards-record-update-into-outgoing-call-argument",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "compiler/beam/documentation-follows-typed-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/constructs-with-checked-record-projections-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/removes-overwritten-tuple-projections",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/release-inline-bounded-leaf",
+      "Status": "Passed",
+      "Milliseconds": 200
+    },
+    {
+      "Name": "compiler/beam/uses-available-x-in-constructor-with-retained-spill",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-tuple-fields-into-constructor-continuations",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/forwards-checked-call-pair-across-record-update",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/compacts-locally-owned-checked-record-pair-frame",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/forwards-nested-record-update-between-owned-registers",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/local-constructor-keeps-singleton-arguments",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/sibling-constructors-preserve-core-order",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/orders-closed-nested-record-case-failures",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/orders-overlapping-record-call-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/beam/clears-dead-record-arguments-after-call-setup",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/isolates-a-discarded-record-list-check-before-queueing",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/keeps-private-record-choice-unframed-until-the-checked-branch",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "compiler/beam/schedules-paired-record-geometry-and-delayed-arguments",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/groups-record-report-dispatch-and-empty-option-arguments",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/keeps-callback-fold-state-in-two-constructor-slots",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/shares-sparse-wx-record-tests-before-default-option-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "compiler/beam/shares-checked-tuple-projection-on-exclusive-fallback",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/shares-entry-record-checks-with-a-field-rejection",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/stages-nested-append-constructors-after-prerequisites",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/checks-list-head-record-before-owned-frame",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/checks-nested-record-before-allocating-branch",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/retains-updated-record-for-terminal-tuple",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/types-compacted-list-helper-record-operand",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/proves-atom-selectors-from-pair-members-and-record-arguments",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/retains-only-checked-record-across-nil-reply-calls",
+      "Status": "Passed",
+      "Milliseconds": 210
+    },
+    {
+      "Name": "compiler/beam/keeps-guarded-record-boolean-effects-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/frames-literal-and-general-dictionary-record-tails",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/beam/names-opaque-inline-callback-after-core",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/records-lifted-function-at-lexical-fun-location",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "compiler/beam/coalesces-heap-reservations-across-pure-constructor-spill",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/forwards-a-terminal-cons-to-its-record-update",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/inlines-isolated-immediate-effect-closures",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/constructor-comprehension-order",
+      "Status": "Passed",
+      "Milliseconds": 252
+    },
+    {
+      "Name": "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tags-before-checked-peer-records",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/omits-unused-tuple-projections-in-mixed-entry-patterns",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/project-record-field-only-on-owning-edge",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/checks-a-grouped-entry-record-before-allocating",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/checks-a-grouped-record-list-prefix-before-allocating",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/defers-a-checked-record-case-selector-across-a-call",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/beam/admits-variable-list-heads-in-mixed-atom-record-entries",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "compiler/beam/fresh-record-replacement-copy-hint",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/terminal-record-update-exact-x-roots",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/empty-record-update-preserves-check",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/outer-record-literal-entry-before-frame",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "compiler/beam/uses-recorded-executable-include-filenames",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/branch-owned-nested-records-after-atom-selection",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/keeps-enumerated-pairs-in-the-required-record-schedule",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/nested-record-effect-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/keeps-constructor-results-and-catch-entry-arguments-in-x",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/lower-wx-chardata-between-two-record-arguments",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-record-callback-protection",
+      "Status": "Passed",
+      "Milliseconds": 441
+    },
+    {
+      "Name": "compiler/beam/partitions-wx-forwarding-pairs-from-tagged-records",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/retains-record-fields-across-object-selected-encoding",
+      "Status": "Passed",
+      "Milliseconds": 283
+    },
+    {
+      "Name": "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "compiler/beam/keeps-sized-iolist-results-in-owned-record-slots",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/clears-dead-record-root-after-final-projected-argument",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/owns-checked-tagged-record-action-frames",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-from-checked-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/retains-input-and-proved-pairs-in-conditional-record-encoding",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/keeps-a-required-record-field-across-optional-joins",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-arguments-in-optional-record-calls",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/keeps-bounded-optional-record-results-in-the-field-join",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/plans-terminal-constructors-in-checked-list-arms",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/substitutes-closed-arguments-through-constructor-bindings",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/reuses-straight-line-record-proof",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/reuses-a-terminal-tuple-projection-without-losing-fallback",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16057
+    },
+    {
+      "Name": "compiler/beam/orders-independent-tuple-projections",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "compiler/beam/keeps-inline-table-callbacks-framed-and-protected",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/retains-owned-constructor-lists-and-selects-record-events",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-effects-at-the-point-of-use",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/keeps-named-and-bounded-record-fields-live-until-optional-encoding",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/retains-a-lifted-empty-generator-and-its-record-continuation",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/beam/keeps-named-number-conversions-in-default-only-records",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/frames-the-continuing-record-branch",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/prunes-unreachable-record-failure-between-live-blocks",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/beam/preserves-the-leading-named-default-and-later-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/beam/keeps-a-bounded-record-remainder-and-forwarded-choice-in-live-registers",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "compiler/beam/dispatches-wx-tuple-constructor-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 142
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/shares-one-tuple-projection-in-list-filter",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/release-debug-records-library-include-root",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/release-debug-records-selected-include-directory",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 29956
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2724
+    }
+  ],
+  "Passed": 123,
+  "Failed": 0,
+  "Partial": true
+}

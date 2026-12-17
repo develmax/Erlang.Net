@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=swap_trim,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+"key:value17"=M:render(key,value,17),{"a","b-2",-2}=M:keep(a,b,-2),
+try M:render([],b,3) of _->halt(1) catch error:badarg->ok end,
+try M:render(a,b,[]) of _->halt(2) catch error:badarg->ok end,"akey:value2"=M:route(one,{key,value,2}),"abcdekey:value2"=M:route(two,{key,value,2}),"abcdkey:value2"=M:route(three,{key,value,2}),
+{fallback,[one,{}]}=M:route(one,{}),try M:route(bad,{a,b,1}) of _->halt(4) catch error:function_clause->ok end,io:format("ok~n"),halt().

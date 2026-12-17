@@ -18,9 +18,344 @@ internal sealed partial class BeamModuleCompiler
             {
                 1 => TryEmitConsRows(function, failure),
                 2 => TryEmitConsRows(function, failure) || TryEmitSelectedMapCells(function, failure) || TryEmitInterpolatedTerm(function),
-                3 or 4 => TryEmitSavedProductFormat(function, failure),
+                3 or 4 => TryEmitNestedListDispatch(function, failure) || TryEmitSavedProductFormat(function, failure),
                 _ => false
             };
+        }
+
+        // Select disjoint tuple widths before selecting the inner tag.
+        // Every arm must be planned before emitting any label. An overlap
+        // or a repeated binder needs the ordinary ordered matcher.
+        private bool TryEmitNestedListDispatch(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 3 || function.Clauses.Count < 3)
+            {
+                return false;
+            }
+
+            var arms = new SortedDictionary<Atom, Action>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            Atom? common = null;
+            Atom? kind = null;
+            Atom? group = null;
+            Action? triple = null;
+            foreach (var clause in function.Clauses)
+            {
+                if (clause is not
+                    {
+                        Guard: null,
+                        Patterns: [Erlang.Pattern.Literal { Value: Atom selector }, Erlang.Pattern.Tuple tuple, Erlang.Pattern.Variable saved],
+                        Body: Expr.Tuple
+                        {
+                            Items: [Expr.Call { Arguments: [Expr.Literal prefix, Expr.List { Tail: null } args] } call, Expr.Variable result]
+                        }
+                    }
+                    || IsWildcard(saved) || saved.Name != result.Name || !TryResolveOrdinaryCallTarget(call, out _)
+                    || !(common ??= selector).Equals(selector))
+                {
+                    return false;
+                }
+
+                void Finish()
+                {
+                    owner.EmitConstant(prefix.Value, 0);
+                    EmitBranchCall(call, location);
+                    EmitPairedFormatResult(0, 1);
+                }
+
+                if (tuple.Items is [Erlang.Pattern.Literal { Value: Atom tag }, var pattern, Erlang.Pattern.Variable value]
+                    && triple is null && !IsWildcard(value) && saved.Name != value.Name
+                    && ReadClosedPattern(pattern) is { } literal
+                    && args.Items is [Expr.Variable source] && source.Name == value.Name)
+                {
+                    triple = () =>
+                    {
+                        EmitTag(tag);
+                        owner.Op(ExactEqualTest, LabelTag, failure);
+                        owner.Operand(XRegisterTag, 3);
+                        owner.LiteralOperand(literal);
+                        EmitFrameAllocation(3, 1, 2);
+                        SaveOutgoingX(2, 0);
+                        owner.EmitTuplePart(1, 2, 0);
+                        EmitFormatCons(
+                            XRegisterTag,
+                            0,
+                            null,
+                            0,
+                            1
+                        );
+                        Finish();
+                    };
+                }
+                else if (tuple.Items is not [Erlang.Pattern.Literal { Value: Atom pair },
+                    Erlang.Pattern.Tuple
+                {
+                    Items: [Erlang.Pattern.Literal { Value: Atom family },
+                        Erlang.Pattern.Literal { Value: Atom key }, Erlang.Pattern.List list]
+                }]
+                    || !(kind ??= pair).Equals(pair) || !(group ??= family).Equals(family)
+                    || PlanListProjection(
+                        list,
+                        args,
+                        saved.Name,
+                        failure,
+                        Finish
+                    ) is not { } emit
+                    || !arms.TryAdd(key, emit))
+                {
+                    return false;
+                }
+            }
+
+            if (common is null || triple is null || group is null || kind is null)
+            {
+                return false;
+            }
+
+            int pairLabel = Label();
+            int tripleLabel = Label();
+            owner.EmitAtomTest(0, common.Name, failure);
+            EmitProjectionTest(IsTuple, 1, failure);
+            owner.instructions.WriteByte(SelectTupleArity);
+            owner.EmitTypedRegister(1, TupleTypeBits);
+            owner.Operand(LabelTag, failure);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 4);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(LabelTag, pairLabel);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.Operand(LabelTag, tripleLabel);
+            Mark(tripleLabel);
+            triple();
+            Mark(pairLabel);
+            EmitTag(kind);
+            EmitDetailRecordTest(
+                3,
+                3,
+                group,
+                failure
+            );
+            owner.EmitTuplePart(3, 1, 4);
+            owner.EmitTuplePart(3, 2, 3);
+            var labels = arms.Keys.Select(key => (Key: key, Target: Label())).ToArray();
+            EmitAtomMatrixSelection(4, failure, labels);
+            foreach (var branch in labels.Reverse())
+            {
+                Mark(branch.Target);
+                arms[branch.Key]();
+            }
+
+            return true;
+
+            void EmitTag(Atom tag)
+            {
+                owner.EmitTuplePart(1, 0, 3);
+                owner.EmitAtomTest(3, tag.Name, failure);
+                owner.EmitTuplePart(1, 1, 3);
+            }
+        }
+
+        private Action? PlanListProjection(
+            Erlang.Pattern.List list,
+            Expr.List arguments,
+            string saved,
+            int failure,
+            Action finish
+        )
+        {
+            if (list.Items.Count == 0 || list.Items.Count + 4 >= FirstReservedXRegister
+                || list.Tail is not null && (list.Tail is not Erlang.Pattern.Variable tail || !IsWildcard(tail)))
+            {
+                return null;
+            }
+
+            var used = arguments.Items.OfType<Expr.Variable>().Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
+            var seen = new HashSet<string>(StringComparer.Ordinal) { saved };
+            var heads = new Dictionary<string, int>(StringComparer.Ordinal);
+            var split = new List<int>();
+            int live = 4;
+            bool deferHead = false;
+            EventRecord? record = null;
+            foreach (var pattern in list.Items)
+            {
+                if (pattern is Erlang.Pattern.Variable variable)
+                {
+                    if (!IsWildcard(variable) && !seen.Add(variable.Name))
+                    {
+                        return null;
+                    }
+
+                    if (IsWildcard(variable) || !used.Contains(variable.Name))
+                    {
+                        split.Add(-1);
+                    }
+                    else if (list.Tail is not null && split.Count == list.Items.Count - 1)
+                    {
+                        heads.Add(variable.Name, 0);
+                        deferHead = true;
+                        split.Add(0);
+                    }
+                    else
+                    {
+                        heads.Add(variable.Name, live);
+                        split.Add(live++);
+                    }
+                }
+                else if (pattern is Erlang.Pattern.List { Items: [var first], Tail: Erlang.Pattern.Variable rest }
+                    && IsWildcard(rest) && split.Count == list.Items.Count - 1 && list.Tail is null && live == 4
+                    && ReadEventRecord(first) is { Alias: null } shape && shape.Fields.Keys.All(seen.Add))
+                {
+                    record = shape;
+                    split.Add(live++);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            // Move projections after the heap check when none is needed
+            // by a pattern test. Do not move the record test past is_nil.
+            if (record is not null)
+            {
+                if (arguments.Items is not [Expr.Variable left, Expr.Variable right]
+                    || !record.Fields.TryGetValue(left.Name, out int a) || !record.Fields.TryGetValue(right.Name, out int b))
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    Split();
+                    EmitProjectionTest(IsNonemptyList, 4, failure);
+                    owner.Op(GetHead, XRegisterTag, 4);
+                    owner.Operand(XRegisterTag, 4);
+                    EmitDetailRecordTest(
+                        4,
+                        record.Count,
+                        record.Tag,
+                        failure
+                    );
+                    EmitProjectionTest(IsNil, 3, failure);
+                    EmitFrameAllocation(live, 1, 4);
+                    SaveOutgoingX(2, 0);
+                    owner.EmitTuplePart(4, a, 0);
+                    owner.EmitTuplePart(4, b, 1);
+                    EmitFormatCons(
+                        XRegisterTag,
+                        1,
+                        null,
+                        0,
+                        1
+                    );
+                    EmitFormatCons(
+                        XRegisterTag,
+                        0,
+                        XRegisterTag,
+                        1,
+                        1
+                    );
+                    finish();
+                };
+            }
+
+            int length = arguments.Items.Count;
+            var suffix = new Stack<Term>();
+            while (length > 0 && AttributeLiteral.TryNormalizeConstant(arguments.Items[length - 1], out var literal))
+            {
+                suffix.Push(literal);
+                length--;
+            }
+
+            if (length == 0 || !used.IsSubsetOf(heads.Keys))
+            {
+                return null;
+            }
+
+            var constants = new Dictionary<int, Term>();
+            for (int i = 0; i < length; i++)
+            {
+                if (arguments.Items[i] is Expr.Variable argument)
+                {
+                    if (heads[argument.Name] == 0 && i != length - 1)
+                    {
+                        return null;
+                    }
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(arguments.Items[i], out var item))
+                {
+                    constants.Add(i, item);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            return () =>
+            {
+                Split();
+                if (list.Tail is null)
+                {
+                    EmitProjectionTest(IsNil, 3, failure);
+                }
+
+                EmitFrameAllocation(live, 1, 2 * length);
+                SaveOutgoingX(2, 0);
+                if (deferHead)
+                {
+                    owner.Op(GetHead, XRegisterTag, 3);
+                    owner.Operand(XRegisterTag, 0);
+                }
+
+                for (int i = length - 1; i >= 0; i--)
+                {
+                    owner.instructions.WriteByte(PutList);
+                    if (arguments.Items[i] is Expr.Variable argument)
+                    {
+                        owner.Operand(XRegisterTag, heads[argument.Name]);
+                    }
+                    else
+                    {
+                        owner.LiteralOperand(constants[i]);
+                    }
+
+                    if (i == length - 1)
+                    {
+                        owner.LiteralOperand(Cons.From(suffix.ToArray(), Nil.Value));
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, 0);
+                    }
+
+                    owner.Operand(XRegisterTag, i == 0 ? 1 : 0);
+                }
+
+                finish();
+            };
+
+            void Split()
+            {
+                foreach (int destination in split)
+                {
+                    EmitProjectionTest(IsNonemptyList, 3, failure);
+                    if (destination < 0)
+                    {
+                        owner.Op(GetTail, XRegisterTag, 3);
+                        owner.Operand(XRegisterTag, 3);
+                    }
+                    else if (destination > 0)
+                    {
+                        owner.EmitListParts(
+                            3,
+                            XRegisterTag,
+                            destination,
+                            XRegisterTag,
+                            3
+                        );
+                    }
+                }
+            }
         }
 
         private bool TryEmitSelectedMapCells(FunctionDefinition function, int failure)

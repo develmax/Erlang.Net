@@ -1,0 +1,20 @@
+[File]=init:get_plain_arguments(),M=ct_conn_log_h,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ct_connections=ets:new(ct_connections,[named_table,{keypos,2}]),
+P=self(),S={state,[{P,[{down,{silent,[]}},{undefined,{silent,[]}}]}],none,none},
+I={conn_log,false,undefined,undefined,undefined,undefined,undefined,undefined},
+Run=fun(X)->M:handle_event({info_report,P,{P,X,[]}},S) end,
+{ok,S}=Run(I),true=ets:insert(ct_connections,{conn,P,id,addr,down}),{ok,S}=Run(I),
+true=ets:insert(ct_connections,{wrong,P,id,addr,down}),
+{'EXIT',{{case_clause,[{wrong,P,id,addr,down}]},_}}=(catch Run(I)),
+{ok,S}=Run(setelement(8,I,down)),{ok,S}=Run(bad),Sink=spawn(fun Loop() -> receive
+ {io_request,From,Ref,{put_chars,_,Mod,Fun,Args}} -> P!{output,unicode:characters_to_binary(apply(Mod,Fun,Args))},From!{io_reply,Ref,ok},Loop();
+ {io_request,From,Ref,{put_chars,_,Chars}} -> P!{output,unicode:characters_to_binary(Chars)},From!{io_reply,Ref,ok},Loop()
+end end),
+lists:foreach(fun({Type,Prefix}) ->
+ State={state,[{P,[{down,{Type,[{default,Sink}]}}]}],none,Prefix},
+ {ok,State}=M:handle_event({info_report,P,{P,setelement(8,I,down),[]}},State),
+ receive {output,Text} when byte_size(Text)>15 ->
+  case Type of raw -> true=is_tuple(binary:match(Text,<<":">>));
+   pretty -> true=is_tuple(binary:match(Text,<<"DOWN">>)),true=is_tuple(binary:match(Text,<<"Client">>)) end
+ after 2000 -> error(missing_output) end
+end,[{raw,short},{pretty,full}]),io:format("ok~n"),halt().

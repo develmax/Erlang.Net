@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=protected_record,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[{output,2,[item,item]},{output,0,[]}]=M:pairs([{a,0},{b,-1},{c,2}]),
+{'EXIT',{function_clause,_}}=(catch M:pairs([bad])),
+[{output,1,[item]}]=M:rows([{row,1,ready},{row,-3,ready},{row,8,other},{skip,true}]),
+skip=get(last),{'EXIT',{badarg,_}}=(catch M:rows([bad])),
+io:format("ok~n"),halt().

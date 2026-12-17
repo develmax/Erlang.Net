@@ -1,0 +1,12 @@
+[Path]=init:get_plain_arguments(),M=routed_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+F=fun(T,D)->M:apply_row({row,l,r,T,D}) end,
+A=[{alpha,{a,b}},{key,{1,2}}],{yes,{row,{a,b,l},{1,2,r},{a,{1,2}},A}}=F(a,A),
+D=[{beta,{3,4}},{key,{1,2}}],{yes,{row,{1,2,l},{3,4,r},{b,{1,2}},D}}=F(b,D),
+{yes,{row,{1,2,l},{1,2,r},_,_}}=F(a,[{alpha,none},{key,{1,2}}]),
+{yes,{row,{a,b,l},{a,b,r},"unknown",_}}=F(c,[{gamma,{a,b}}]),
+{yes,{row,{a,b,l},{1,2,r},_,_}}=F(c,[{gamma,{a,b}},{key,{1,2}}]),
+{yes,{row,{l,b,a},{r,2,1},_,_}}=M:alternate({row,l,r,a,A}),no=F(other,[]),
+try F(a,[]) of _->halt(2) catch error:{case_clause,false}->ok end,
+try F(c,[{gamma,bad}]) of _->halt(3) catch error:{badmatch,{value,{gamma,bad}}}->ok end,
+try F(c,[{gamma,{a,b}},{key,{3}}]) of _->halt(4) catch error:{case_clause,{3}}->ok end,
+io:format("ok~n"),halt().

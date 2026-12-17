@@ -1,0 +1,18 @@
+{
+  "same": [
+    "'-bound/1-fun-0-'/1",
+    "'-create/2-fun-0-'/2",
+    "'-escape/1-fun-0-'/1",
+    "'-wrong/0-fun-0-'/1",
+    "bound/1",
+    "create/2",
+    "module_info/0",
+    "module_info/1"
+  ],
+  "different": [
+    "'-create/2-fun-1-'/1",
+    "captured/2",
+    "escape/1",
+    "wrong/0"
+  ]
+}

@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=result_flows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+"ba"=M:outer(fun()->"ab" end,b,c,d,e),{b,c,d,e}=get(args),
+{'EXIT',failure}=(catch M:outer(fun()->throw({err,4,msg}) end,b,c,d,e)),{4,e,msg}=get(note),
+{'EXIT',closed}=(catch M:inner(fun()->exit(closed) end,4)),{error,3,eof}=M:inner(fun()->throw(short) end,3),
+try M:inner(fun()->throw(other) end,3) of _->halt(3) catch throw:other->ok end,
+[a,b,c,32,c,b,a]=M:combine(a,b,c),C={ctx,key,[{x,1},{x,2}]},{s,D,C,w}=M:prepare(s,C,w),1=dict:fetch(x,D),
+try M:prepare(s,bad,w) of _->halt(4) catch error:{badrecord,bad}->ok end,io:format("ok~n"),halt().

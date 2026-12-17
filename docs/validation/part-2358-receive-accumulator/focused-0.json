@@ -1,0 +1,186 @@
+{
+  "Partial": true,
+  "SelectedCount": 29,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+    "compiler/beam/folds-exhaustive-terminal-reconstruction",
+    "compiler/beam/forwards-reused-terminal-construction-scratch",
+    "compiler/beam/fresh-reference-receive-marker",
+    "compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+    "compiler/beam/keeps-owned-writable-roots-across-an-element-call",
+    "compiler/beam/keeps-received-message-across-one-owned-try",
+    "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+    "compiler/beam/keeps-terminal-construction-intermediates-in-x",
+    "compiler/beam/localizes-guarded-receive-recurrence-frames",
+    "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+    "compiler/beam/places-terminal-tuple-constructions-on-case-edges",
+    "compiler/beam/plans-terminal-constructors-in-checked-list-arms",
+    "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+    "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+    "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+    "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+    "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+    "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+    "compiler/beam/shares-owned-terminal-construction-returns-after-layout",
+    "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+    "compiler/beam/stage-binary-call-receiver-while-saving-result",
+    "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+    "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+    "compiler/beam/trims-owned-terminal-construction-frames",
+    "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+    "compiler/beam/uses-binary-append-unit-floor"
+  ],
+  "Passed": 29,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/fresh-reference-receive-marker",
+      "Status": "Passed",
+      "Milliseconds": 7266
+    },
+    {
+      "Name": "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 938
+    },
+    {
+      "Name": "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-writable-roots-across-an-element-call",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+      "Status": "Passed",
+      "Milliseconds": 196
+    },
+    {
+      "Name": "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+      "Status": "Passed",
+      "Milliseconds": 142
+    },
+    {
+      "Name": "compiler/beam/places-terminal-tuple-constructions-on-case-edges",
+      "Status": "Passed",
+      "Milliseconds": 202
+    },
+    {
+      "Name": "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/beam/forwards-reused-terminal-construction-scratch",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-construction-intermediates-in-x",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/keeps-received-message-across-one-owned-try",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/stage-binary-call-receiver-while-saving-result",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/folds-exhaustive-terminal-reconstruction",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/shares-owned-terminal-construction-returns-after-layout",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/plans-terminal-constructors-in-checked-list-arms",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 23215
+    },
+    {
+      "Name": "compiler/beam/uses-binary-append-unit-floor",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/beam/localizes-guarded-receive-recurrence-frames",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 88
+    }
+  ]
+}

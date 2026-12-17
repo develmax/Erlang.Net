@@ -1,0 +1,24 @@
+~ validity_format/3
+{label,1}
+{line,[{location,[112,117,98,107,101,121,95,99,101,114,116,46,101,114,108],2007}]}
+{func_info,{atom,pubkey_cert},{atom,validity_format},3}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},3]}
+{get_tuple_element,{x,0},0,{x,1}}
+{test,is_ge,{f,3},[{x,1},{integer,2049}]}
+{allocate,0,1}
+{line,[{location,[112,117,98,107,101,121,95,99,101,114,116,46,101,114,108],2008}]}
+{call,1,{pubkey_cert,'-validity/1-fun-0-',1}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,generalTime},{x,0}]}}
+{deallocate,0}
+return
+{label,3}
+{allocate,0,1}
+{line,[{location,[112,117,98,107,101,121,95,99,101,114,116,46,101,114,108],2010}]}
+{call,1,{pubkey_cert,'-validity/1-fun-1-',1}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,utcTime},{x,0}]}}
+{deallocate,0}
+return

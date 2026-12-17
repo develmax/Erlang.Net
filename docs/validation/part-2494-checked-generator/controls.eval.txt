@@ -1,0 +1,10 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    Ops=[Opcode(I)||I<-Ins,Opcode(I)=/=line],
+    lists:member(get_list,Ops) andalso lists:member({test,is_tagged_tuple},Ops) andalso lists:member(get_tuple_element,Ops) andalso lists:member(call,Ops) andalso lists:member(put_list,Ops)
+    end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

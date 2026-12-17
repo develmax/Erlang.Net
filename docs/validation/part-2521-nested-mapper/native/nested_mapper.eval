@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=nested_mapper,{module,M}=code:load_abs(filename:rootname(File)),
+put(seen,[]),[[{item,a}],[],[{item,b},{item,c}]]=M:run([[a],[],[b,c]]),[c,b,a]=erase(seen),
+put(seen,[]),{packed,[{packed,[{item,a}]},{packed,[]}]}=M:wrapped([[a],[]]),[a]=erase(seen),
+put(seen,[]),{{a,[x]},[[{item,x}]]}=M:produce({a,[x]}),[x]=erase(seen),
+put(seen,[]),{'EXIT',{{bad_generator,tail},_}}=catch M:run([[a],[b|tail],[c]]),[b,a]=erase(seen),
+put(seen,[]),{'EXIT',{{bad_generator,outer},_}}=catch M:wrapped([[a]|outer]),[a]=erase(seen),
+{'EXIT',{{bad_generator,bad},_}}=catch M:produce({a,bad}),io:format("ok~n"),halt().

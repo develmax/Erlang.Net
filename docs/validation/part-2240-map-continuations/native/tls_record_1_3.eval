@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=tls_record_1_3,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{{ssl_tls,21,{3,4},<<2,47>>,false},#{}}=M:decode_cipher_text({ssl_tls,21,{3,3},<<2,47>>,false},#{}),
+{'EXIT',{{badmap,broken},_}}=(catch M:encode_data([],broken)),
+{'EXIT',{{badmap,broken},_}}=(catch M:encode_handshake([],broken)),
+{[],#{}}=M:encode_data([],#{}),
+{'EXIT',{badarg,_}}=(catch M:encode_handshake([bad],#{})),
+io:format("ok~n"),halt().

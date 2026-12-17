@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_layout.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_layout.erl",
+      "Detail": "Original length 58752, generated length 60452. AtU8 3127-\u003E2992, Code 16851-\u003E18732, ImpT 520-\u003E544, ExpT 160-\u003E160, FunT 364-\u003E364, LitT 2931-\u003E2972, LocT 1816-\u003E1744, Attr 39-\u003E39, Line 890-\u003E912, Type 70-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\gen_tcp_socket.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\gen_tcp_socket.erl",
+      "Detail": "Original length 102280, generated length 110172. AtU8 4091-\u003E4023, Code 31509-\u003E39559, ImpT 1048-\u003E1132, ExpT 376-\u003E376, FunT 28-\u003E28, LitT 2793-\u003E2727, LocT 1528-\u003E1492, Attr 70-\u003E70, Line 1368-\u003E1410, Type 149-\u003E38",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\gen_udp_socket.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\gen_udp_socket.erl",
+      "Detail": "Original length 73304, generated length 79064. AtU8 3160-\u003E3192, Code 21601-\u003E27342, ImpT 832-\u003E892, ExpT 328-\u003E328, FunT 28-\u003E28, LitT 2054-\u003E2022, LocT 1132-\u003E1132, Attr 70-\u003E70, Line 968-\u003E986, Type 73-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_lib.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_lib.erl",
+      "Detail": "Original length 69432, generated length 72264. AtU8 4764-\u003E5105, Code 17856-\u003E19652, ImpT 1756-\u003E1780, ExpT 1732-\u003E1732, FunT 436-\u003E964, LitT 2222-\u003E2194, LocT 748-\u003E976, Line 1126-\u003E1146, Type 114-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\shell_docs.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\shell_docs.erl",
+      "Detail": "Original length 61916, generated length 65156. AtU8 3259-\u003E3112, Code 15120-\u003E18776, StrT 93-\u003E72, ImpT 1000-\u003E1048, ExpT 268-\u003E268, FunT 652-\u003E652, LitT 1579-\u003E1449, LocT 1216-\u003E1144, Attr 39-\u003E39, Line 682-\u003E688, Type 152-\u003E56",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\sofs.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\sofs.erl",
+      "Detail": "Original length 123692, generated length 132396. AtU8 2781-\u003E2800, Code 30210-\u003E38763, ImpT 532-\u003E544, ExpT 1024-\u003E1024, FunT 388-\u003E388, LocT 2044-\u003E2056, Attr 39-\u003E39, Line 1978-\u003E2181, Type 126-\u003E34",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.beam",
+      "Status": "Different",
+      "Source": "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.erl",
+      "Detail": "Original length 38444, generated length 39096. AtU8 1210-\u003E1185, Code 9172-\u003E10206, ImpT 448-\u003E460, ExpT 88-\u003E88, FunT 220-\u003E220, LitT 680-\u003E680, LocT 664-\u003E652, Attr 39-\u003E39, Line 458-\u003E460, Type 374-\u003E16",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

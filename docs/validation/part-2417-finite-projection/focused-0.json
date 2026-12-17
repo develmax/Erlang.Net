@@ -1,0 +1,144 @@
+{
+  "Partial": true,
+  "SelectedCount": 22,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-list-head-record-before-owned-frame",
+    "compiler/beam/closed-atom-dispatch-preserves-alias",
+    "compiler/beam/compacts-locally-owned-checked-record-pair-frame",
+    "compiler/beam/constructs-with-checked-record-projections-in-x-registers",
+    "compiler/beam/dispatches-atom-only-guard-alternatives",
+    "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+    "compiler/beam/dispatches-two-atom-alternatives-with-branch-owned-frames",
+    "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+    "compiler/beam/groups-terminal-atom-to-literal-mappings",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-private-record-choice-unframed-until-the-checked-branch",
+    "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+    "compiler/beam/orders-overlapping-record-call-frame-slots",
+    "compiler/beam/outer-record-literal-entry-before-frame",
+    "compiler/beam/owns-checked-tagged-record-action-frames",
+    "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+    "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+    "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+    "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame"
+  ],
+  "Passed": 22,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+      "Status": "Passed",
+      "Milliseconds": 413
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+      "Status": "Passed",
+      "Milliseconds": 7086
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 1416
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/beam/dispatches-two-atom-alternatives-with-branch-owned-frames",
+      "Status": "Passed",
+      "Milliseconds": 185
+    },
+    {
+      "Name": "compiler/beam/constructs-with-checked-record-projections-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/compacts-locally-owned-checked-record-pair-frame",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/orders-overlapping-record-call-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 295
+    },
+    {
+      "Name": "compiler/beam/keeps-private-record-choice-unframed-until-the-checked-branch",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/groups-terminal-atom-to-literal-mappings",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "compiler/beam/checks-list-head-record-before-owned-frame",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "compiler/beam/outer-record-literal-entry-before-frame",
+      "Status": "Passed",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/dispatches-atom-only-guard-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "compiler/beam/owns-checked-tagged-record-action-frames",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16897
+    },
+    {
+      "Name": "compiler/beam/closed-atom-dispatch-preserves-alias",
+      "Status": "Passed",
+      "Milliseconds": 7
+    }
+  ]
+}

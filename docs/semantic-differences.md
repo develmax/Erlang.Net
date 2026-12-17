@@ -1,5 +1,667 @@
 # Semantic differences
 
+Part 2581. 5 more normalized functions matched across 2 modules. No whole file gains or losses. [Validation](validation/part-2581-captured-types/README.md).
+
+Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
+
+Part 2528. 36 tagged selections and the five remaining binary prefix loops now agree across the three modules. The negative open/1 fixture still differs in instructions. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
+
+Part 2527. 81 more functions now agree across all three modules. Five loops still require proof through the first member of a pair. [Validation](validation/part-2527-cursor-inputs/README.md).
+
+Part 2526. Across the three modules 115 functions changed. The 29 open inputs now agree. The other 86 still need a bitstring proof before bit_size. The negative open/2 fixture retains the match error and still differs in instructions. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
+Part 2525. 15 complete functions now agree across all three modules. [Validation](validation/part-2525-field-sequence/README.md).
+
+Part 2524. 5 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2524-producer-spines/README.md).
+
+Part 2523. 9 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
+
+Part 2522. 14 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2522-generator-exits/README.md).
+
+Part 2521. 5 complete functions now agree in the eight-module scope. Four generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2521-nested-mapper/README.md).
+
+Part 2520. 17 complete functions now agree in the eight-module scope. Four generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
+Part 2519. 1 complete function now agree in the eight-module scope. Four generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2519-mapper-calls/README.md).
+
+Part 2518. 28 complete functions now agree in the six-module scope. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2518-mapped-spine/README.md).
+
+Part 2517. 21 complete functions now agree across all three modules. [Validation](validation/part-2517-byte-arms/README.md).
+
+Part 2516. 115 complete functions now agree across all three modules. [Validation](validation/part-2516-length-arms/README.md).
+
+Part 2515. 204 complete functions now agree across all three modules. [Validation](validation/part-2515-length-paths/README.md).
+
+Part 2514. 15 complete functions now agree across all six modules. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2514-cons-arms/README.md).
+
+Part 2513. 15 complete functions now agree across all six modules. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2513-projected-arms/README.md).
+
+Part 2512. Four lifted functions now match their reference instructions. The four enclosing functions still differ. The diagnostic includes 37 generated-only keys outside the reference denominator. [Validation](validation/part-2512-projection-captures/README.md).
+
+Part 2511. route/3 now matches in the normalized comparison. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
+Part 2510. The three versions gained 30, 35 and 37 normalized functions. [Validation](validation/part-2510-pair-lifetimes/README.md).
+
+Part 2509. The previous json worker crash is fixed. The 112-way run/1 selection table matches OTP. An initial report assertion compared all selections in the fixture and failed. The separate step/2 behavior control still lacks two boolean selections. See the retained disassemblies. json still differs as a whole file. [Validation](validation/part-2509-guard-chains/README.md).
+
+Part 2508. get_aes_salt/0 get_des_salt/0 now match in the normalized comparison. [Validation](validation/part-2508-projected-list/README.md).
+
+Part 2507. terminate/2 now matches in the normalized comparison. [Validation](validation/part-2507-discarded-protection/README.md).
+
+Part 2506. authenticate_outgoing/5 now matches in the normalized comparison. [Validation](validation/part-2506-call-result-join/README.md).
+
+Part 2505. send_final_chunk/3 send_chunk/3 now match in the normalized comparison. [Validation](validation/part-2505-shared-fields/README.md).
+
+Part 2504. transform/1 now matches in the normalized comparison. [Validation](validation/part-2504-keyed-field/README.md).
+
+Part 2503. find_icon/1 now matches in the normalized comparison. [Validation](validation/part-2503-alternative-kills/README.md).
+
+Part 2502. do_close/1 now matches in the normalized comparison. [Validation](validation/part-2502-branch-reader/README.md).
+
+Part 2501. '-create_buttons/2-fun-5-'/3 now matches in the normalized comparison. [Validation](validation/part-2501-lifted-bindings/README.md).
+
+Part 2500. '-init/1-fun-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2500-prefix-result/README.md).
+
+Part 2499. '-handle_cast/2-fun-1-'/2 now matches in the normalized comparison. [Validation](validation/part-2499-nested-predicate/README.md).
+
+Part 2498. get_referenced_type/2 now matches in the normalized comparison. [Validation](validation/part-2498-nested-reference/README.md).
+
+Part 2497. prepend_error/1 now matches in the normalized comparison. [Validation](validation/part-2497-projected-prefix/README.md).
+
+Part 2496. term_to_string/1 now matches in the normalized comparison. [Validation](validation/part-2496-caught-payload/README.md).
+
+Part 2495. '-do_filter_contents/4-lc$^0/1-0-'/2 '-do_filter_contents/4-lc$^1/1-1-'/2 now match in the normalized comparison. [Validation](validation/part-2495-mapped-suffix/README.md).
+
+Part 2494. '-send_all/3-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2494-checked-generator/README.md).
+
+Part 2493. add_page/4 now matches in the normalized comparison. [Validation](validation/part-2493-retained-apply/README.md).
+
+Part 2492. create_button/2 create_passive_checkbox/2 now match in the normalized comparison. [Validation](validation/part-2492-retained-builder/README.md).
+
+Part 2491. find/1 format/3 now match in the normalized comparison. [Validation](validation/part-2491-branch-effects/README.md).
+
+Part 2490. to_string/1 now matches in the normalized comparison. [Validation](validation/part-2490-guarded-conversion/README.md).
+
+Part 2489. set_val/4 now matches in the normalized comparison. [Validation](validation/part-2489-retired-messages/README.md).
+
+Part 2488. filter_actor/1 filter_user_actor/1 now match in the normalized comparison. [Validation](validation/part-2488-length-choice/README.md).
+
+Part 2487. '-handle_info/2-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2487-projected-calls/README.md).
+
+Part 2486. try_encrypt/5 now matches in the normalized comparison. [Validation](validation/part-2486-dead-spills/README.md).
+
+Part 2485. '-do_init/1-lc$^0/1-0-'/2 now matches in the normalized comparison. [Validation](validation/part-2485-branch-lists/README.md).
+
+Part 2484. '-create_menu_item/5-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2484-projected-reads/README.md).
+
+Part 2483. insert_notifs/2 now matches in the normalized comparison. [Validation](validation/part-2483-saved-list-tests/README.md).
+
+Part 2482. '-insert_notifs/2-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2482-filtered-rows/README.md).
+
+Part 2481. confirm/2 now matches in the normalized comparison. [Validation](validation/part-2481-joined-choices/README.md).
+
+Part 2480. body/4 selective_decode1/2 now match in the normalized comparison. [Validation](validation/part-2480-carried-mapping/README.md).
+
+Part 2479. footer/2 now matches in the normalized comparison. [Validation](validation/part-2479-projected-trim/README.md).
+
+Part 2478. get_internal_help_doc/1 now matches in the normalized comparison. [Validation](validation/part-2478-branch-results/README.md).
+
+Part 2477. '-handle_call/3-fun-0-'/2 handle_call/3 now match in the normalized comparison. [Validation](validation/part-2477-bif-products/README.md).
+
+Part 2476. handle_call/3 handle_info/2 '-init/1-fun-4-'/1 now match in the normalized comparison. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
+Part 2475. ensure_tracer_module_loaded/2 now matches in the normalized comparison. [Validation](validation/part-2475-keyed-modules/README.md).
+
+Part 2474. session_info/1 session_create/3 session_destroy/1 info/3 process/4 port/4 send/3 recv/3 function/4 now match in the normalized comparison. [Validation](validation/part-2474-inherited-errors/README.md).
+
+Part 2473. do_parse_config/2 now matches in the normalized comparison. [Validation](validation/part-2473-record-options/README.md).
+
+Part 2472. do_decode_msg/1 now matches in the normalized comparison. [Validation](validation/part-2472-binary-columns/README.md).
+
+Part 2471. encode_msg/1 now matches in the normalized comparison. [Validation](validation/part-2471-tagged-bits/README.md).
+
+Part 2470. decode_string/3 do_decode_strings/3 now match in the normalized comparison. [Validation](validation/part-2470-mode-scans/README.md).
+
+Part 2469. host_to_string/1 now matches in the normalized comparison. [Validation](validation/part-2469-projected-series/README.md).
+
+Part 2468. replace_val/3 '-do_parse_config/2-fun-0-'/2 now match in the normalized comparison. [Validation](validation/part-2468-shared-key-guards/README.md).
+
+Part 2467. add_default_callbacks/1, decode_msg/1 and decode_options/1 now match in the normalized comparison. [Validation](validation/part-2467-terminal-fields/README.md).
+
+Part 2466. code_character/1 and int16_to_hex/1 now match in the normalized comparison. [Validation](validation/part-2466-divided-ranges/README.md).
+
+Part 2465. decode_error_code/1, encode_error_code/1 now match in the normalized comparison. [Validation](validation/part-2465-guarded-codes/README.md).
+
+Part 2464. create_flex_panel/2 now matches in the normalized comparison. [Validation](validation/part-2464-offset-argument/README.md).
+
+Part 2463. aes_decrypt/3, aes_encrypt/4, parse_config/1, clauses/2 now match in the normalized comparison. [Validation](validation/part-2463-outgoing-values/README.md).
+
+Part 2462. to_xml/3 now matches in the normalized comparison. [Validation](validation/part-2462-branch-products/README.md).
+
+Part 2461. The five-element tuple partition in to_xml/3 matches after rebasing its internal labels. The complete function still differs. [Validation](validation/part-2461-mapped-sequences/README.md).
+
+Part 2460. The three-element tuple partition in to_xml/3 matches after rebasing its internal labels. The complete function still differs. [Validation](validation/part-2460-projected-products/README.md).
+
+Part 2459. to_ref/1 now matches in the normalized comparison. [Validation](validation/part-2459-column-tails/README.md).
+
+Part 2458. wrap_utype/3 now matches in the normalized comparison. [Validation](validation/part-2458-saved-products/README.md).
+
+Part 2457. infer_module_app/1 set_arg_anns/3 now match in the normalized comparison. [Validation](validation/part-2457-record-replacements/README.md).
+
+Part 2456. find/3 update/3 now match in the normalized comparison. [Validation](validation/part-2456-predicate-scans/README.md).
+
+Part 2455. '-arg_anns/3-lc$^0/1-0-'/3 '-map/4-lc$^0/1-0-'/4 now match in the normalized comparison. [Validation](validation/part-2455-mapped-captures/README.md).
+
+Part 2454. disconnect/1 terminate/2 now match in the normalized comparison. [Validation](validation/part-2454-projected-calls/README.md).
+
+Part 2453. '-init/3-fun-0-'/2 now matches in the normalized comparison. [Validation](validation/part-2453-excluded-keys/README.md).
+
+Part 2452. mod/1 now matches in the normalized comparison. [Validation](validation/part-2452-tuple-list-omission/README.md).
+
+Part 2451. parse_event/7 now matches in the normalized comparison. [Validation](validation/part-2451-list-products/README.md).
+
+Part 2450. parse_event/2 now matches in the normalized comparison. [Validation](validation/part-2450-arity-products/README.md).
+
+Part 2449. change_pattern/1 now matches in the normalized comparison. [Validation](validation/part-2449-tail-success/README.md).
+
+Part 2448. parse_seq_event/5 now matches in the normalized comparison. [Validation](validation/part-2448-tagged-products/README.md).
+
+Part 2447. make_pattern/1 now matches in the normalized comparison. [Validation](validation/part-2447-constructor-runs/README.md).
+
+Part 2446. old_ctp/1 old_tp/2 error_to_exit/1 now match in the normalized comparison. [Validation](validation/part-2446-tuple-inputs/README.md).
+
+Part 2445. concat_tags/2 decode_strings/2 now match in the normalized comparison. [Validation](validation/part-2445-proven-tail-guards/README.md).
+
+Part 2444. ensure_started/0 now matches in the normalized comparison. [Validation](validation/part-2444-arm-constants/README.md).
+
+Part 2443. arg_descs/1 arg_name/1 arg_names/1 is_desc/1 is_name/1 range_desc/1 now match in the normalized comparison. [Validation](validation/part-2443-predicate-references/README.md).
+
+Part 2442. get_connection/2 is_predefined/2 now match in the normalized comparison. [Validation](validation/part-2442-shared-columns/README.md).
+
+Part 2441. get_socket_opts/3 set_socket_opts/3 now match in the normalized comparison. [Validation](validation/part-2441-apply-frames/README.md).
+
+Part 2440. handle_headers/2 now matches in the normalized comparison. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
+Part 2439. call/3 now matches in the normalized comparison. [Validation](validation/part-2439-local-selector/README.md).
+
+Part 2438. init/3 now matches in the normalized comparison. [Validation](validation/part-2438-setup-delivery/README.md).
+
+Part 2437. loop_it/4 now matches in the normalized comparison. [Validation](validation/part-2437-watched-exit/README.md).
+
+Part 2436. start_it_old/4 now matches in the normalized comparison. [Validation](validation/part-2436-callback-replies/README.md).
+
+Part 2435. start_it/4 now matches in the normalized comparison. [Validation](validation/part-2435-wrapped-options/README.md).
+
+Part 2434. main_loop/2 now matches in the normalized comparison. [Validation](validation/part-2434-typed-mail/README.md).
+
+Part 2433. handle_msg/2 now matches in the normalized comparison. [Validation](validation/part-2433-pending-answers/README.md).
+
+Part 2432. kill_all_procs_1/3 now matches in the normalized comparison. [Validation](validation/part-2432-visit-counters/README.md).
+
+Part 2431. get_child_i/3 prep_stop/2 relay_to_group_leader/2 now match in the normalized comparison. The initial preview missed prep_stop because staged nested lists rejected variable heads. Use the existing guarded self and variable operand reader. [Validation](validation/part-2431-retained-routes/README.md).
+
+Part 2430. start_it_new/7 start_supervisor/3 start_the_app/5 now matches in the normalized comparison. [Validation](validation/part-2430-caught-groups/README.md).
+
+Part 2429. call/2 now matches in the normalized comparison. [Validation](validation/part-2429-dual-marker/README.md).
+
+Part 2428. init_loop/4 start_it/2 terminate_loop/2 now matches in the normalized comparison. [Validation](validation/part-2428-mail-columns/README.md).
+
+Part 2427. ca/4 mk_caps/2 set_cap/2 now matches in the normalized comparison. [Validation](validation/part-2427-fold-columns/README.md).
+
+Part 2426. build_CEA/5 rCEA/3 rCER/3 now matches in the normalized comparison. [Validation](validation/part-2426-joined-columns/README.md).
+
+Part 2425. cap/2 ipaddr/1 vsa_apps/1 now matches in the normalized comparison. [Validation](validation/part-2425-guarded-callbacks/README.md).
+
+Part 2424. '-bCER/2-lc$^0/1-0-'/2 bCER/2 capx_to_caps/2 cea_from_cer/2 map/3 now matches in the normalized comparison. [Validation](validation/part-2424-remote-columns/README.md).
+
+Part 2423. vid/2 vsa/2 now matches in the normalized comparison. [Validation](validation/part-2423-singleton-alternatives/README.md).
+
+Part 2422. The order change is only visible before normalization. Both original and generated function orders are in initial/order-diagnostic.log. [Validation](validation/part-2422-projected-order/README.md).
+
+Part 2421. All 36 functions of ct_conn_log_h agree after normalization. The two nested generators precede their owning closure instead of following it. This changes AtU8, Code, FunT, LocT, Attr and Line. [Validation](validation/part-2421-nested-envelopes/README.md).
+
+Part 2420. write_report/5 now matches in the normalized comparison. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
+Part 2419. write_report_with_header/6 now matches in the normalized comparison. [Validation](validation/part-2419-retained-columns/README.md).
+
+Part 2418. write_error/5 now matches in the normalized comparison. [Validation](validation/part-2418-excluded-columns/README.md).
+
+Part 2417. format_title/3 now matches in the normalized comparison. [Validation](validation/part-2417-finite-projection/README.md).
+
+Part 2416. open_files/3 now matches in the normalized comparison. [Validation](validation/part-2416-grouped-record-fold/README.md).
+
+Part 2415. do_open_files/2 now matches in the normalized comparison. [Validation](validation/part-2415-pair-accumulator/README.md).
+
+Part 2414. The nested lookup now agrees. [Validation](validation/part-2414-nested-lookups/README.md).
+
+Part 2413. The recursive formatting helper now agrees. [Validation](validation/part-2413-mapped-pairs/README.md).
+
+Part 2412. Both aggregate consumers now agree. [Validation](validation/part-2412-projected-fields/README.md).
+
+Part 2411. Both record enrichment functions now agree. [Validation](validation/part-2411-record-aliases/README.md).
+
+Part 2410. The lifted fold callback and its parent now agree. [Validation](validation/part-2410-captured-difference/README.md).
+
+Part 2409. identify/1 now agrees. [Validation](validation/part-2409-guarded-rows/README.md).
+
+Part 2408. codec/2 now agrees. [Validation](validation/part-2408-pair-flow/README.md).
+
+Part 2407. make/3 now agrees. [Validation](validation/part-2407-saved-closure/README.md).
+
+Part 2406. is_path/1 now agrees. [Validation](validation/part-2406-nested-cells/README.md).
+
+Part 2405. The imports/2 generator now agrees. [Validation](validation/part-2405-membership-projection/README.md).
+
+Part 2404. vid/4 now agrees. [Validation](validation/part-2404-difference-dispatch/README.md).
+
+Part 2403. merge/3 and v/4 agree. [Validation](validation/part-2403-key-append/README.md).
+
+Part 2402. The helper names and call sites in diameter_make were compared independently of the file result. [Validation](validation/part-2402-singleton-traversals/README.md).
+
+Part 2401. log_internal/2 now agrees. All 24 functions of logger_simple_h agree. [Validation](validation/part-2401-timed-monitor/README.md).
+
+Part 2400. display/1 now agrees. [Validation](validation/part-2400-protected-pairs/README.md).
+
+Part 2399. display_report/1 now agrees. [Validation](validation/part-2399-collection-dispatch/README.md).
+
+Part 2398. display_date/1 now agrees. [Validation](validation/part-2398-tuple-append/README.md).
+
+Part 2397. The recursive closure in replay_buffer/1 now agrees. [Validation](validation/part-2397-recursive-map-fields/README.md).
+
+Part 2396. do_log/1 now agrees. [Validation](validation/part-2396-nested-map-defaults/README.md).
+
+Part 2395. loop/2 now agrees. [Validation](validation/part-2395-receive-map-guards/README.md).
+
+Part 2394. drop_msg/1 and update_buffer/2 now agree. [Validation](validation/part-2394-map-value-joins/README.md).
+
+Part 2393. log/2 and display_log/1 now agree. [Validation](validation/part-2393-nested-map-paths/README.md).
+
+Part 2392. cpc_receive/4 now agrees. All 29 normalized functions in erts_code_purger match. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
+Part 2391. handle_request/2 now agrees. [Validation](validation/part-2391-tagged-effects/README.md).
+
+Part 2390. test_progress/4 now agrees. [Validation](validation/part-2390-monitor-joins/README.md).
+
+Part 2389. do_finish_after_on_load/3 and cpc_make_requests/4 now agree. [Validation](validation/part-2389-guarded-cursor/README.md).
+
+Part 2388. check_proc_code/4, cpc_sched_kill/2 and cpc_sched_kill_waiting/1 now agree. [Validation](validation/part-2388-counted-queue/README.md).
+
+Part 2387. Both cpc_list_rm/2 and cpc_handle_down/2 agree. [Validation](validation/part-2387-field-proofs/README.md).
+
+Part 2386. Both do_test_hard_purge/4 and do_test_soft_purge/4 agree. [Validation](validation/part-2386-notified-products/README.md).
+
+Part 2385. All 29 normalized functions of pubkey_os_cacerts now agree. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
+Part 2384. pubkey_os_cacerts:format_error/2 now agrees. [Validation](validation/part-2384-projected-map/README.md).
+
+Part 2383. pubkey_os_cacerts:load/2 now agrees. [Validation](validation/part-2383-finite-retry/README.md).
+
+Part 2382. ct_conn_log_h:pad0/2, pad_char_end/3 and logger_simple_h:pad/2 now agree. [Validation](validation/part-2382-length-continuations/README.md).
+
+Part 2381. pubkey_os_cacerts:dir_or_file/1 and load/0 now agree. [Validation](validation/part-2381-disjoint-payloads/README.md).
+
+Part 2380. pubkey_os_cacerts:load_from_files/1, its callback and its lifted comprehension now agree. The callbacks in decode_result/1 and load_win32/0 also agree. [Validation](validation/part-2380-protected-append/README.md).
+
+Part 2379. pubkey_os_cacerts:load_from_file/1 and decode_result/1 now agree. [Validation](validation/part-2379-protected-sources/README.md).
+
+Part 2378. diameter_capx:try_it/1 and diameter_make:make/4 now agree. [Validation](validation/part-2378-protected-calls/README.md).
+
+Part 2377. diameter_capx:bcaps/2 now returns directly on the unchanged path and preserves the two saved values only on conversion. [Validation](validation/part-2377-projected-return/README.md).
+
+Part 2376. Both traversal functions and the callback of ct_conn_log_h:terminate/2 now agree. [Validation](validation/part-2376-nested-rows/README.md).
+
+Part 2375 requires the fresh reference on every successful receive path before skipping earlier messages. [Validation](validation/part-2375-map-watch/README.md).
+
+Part 2374 preserves the ordinary matcher when the reply field is already bound. [Validation](validation/part-2374-send-continuations/README.md).
+
+Part 2373 requires distinct message and result fields and an exhaustive proof of the pair returned by each producer. [Validation](validation/part-2373-product-sends/README.md).
+
+Part 2372 joins all normal receive exits, including timeout results. Mixed returns retain the checked match. [Validation](validation/part-2372-receive-product-returns/README.md).
+
+Part 2371 sinks only a fresh result projection. Repeated bindings, additional clauses or timeouts use existing paths. [Validation](validation/part-2371-projected-replies/README.md).
+
+Part 2370 requires a single entry, no intervening branch and a dead length after the operation. [Validation](validation/part-2370-measured-arguments/README.md).
+
+Part 2369 leaves guard and pattern reads of bound literals intact. A managed diagnostic on two earlier matching kernel images reported invalid literal terms. [Validation](validation/part-2369-dominating-literals/README.md).
+
+Part 2368 retains the acquired value across request construction and reuses the expired try token for the failure result. [Validation](validation/part-2368-protected-resources/README.md).
+
+Part 2367 limits the protected region to conversion and preserves the counter across that call. [Validation](validation/part-2367-indexed-conversion/README.md).
+
+Part 2366 carries tuple shape and bounded integer fields through reverse only with closed callers and proven seeds. [Validation](validation/part-2366-reversed-pairs/README.md).
+
+Part 2365 preserves fallback arguments across list reads and schedules suffix handling after the last failing test. [Validation](validation/part-2365-prefix-columns/README.md).
+
+Part 2364 keeps the bound sender through the scan and shares a receive loop between successful and caught exits. [Validation](validation/part-2364-mailbox-paths/README.md).
+
+Part 2363 retains pair checks for exported folds and propagates mask bounds through known state pairs. [Validation](validation/part-2363-paired-masks/README.md).
+
+Part 2362 partitions tuple and atom keys and bounds normalized integer fields from the producer. [Validation](validation/part-2362-normalized-fields/README.md).
+
+Part 2361 narrows tuple projections after tag tests and releases dead retry operands. [Validation](validation/part-2361-reply-retries/README.md).
+
+Part 2360 intersects guard bounds and retains a length only across calls followed by a dependent test. [Validation](validation/part-2360-bounded-requests/README.md).
+
+Part 2359 keeps the carrier live across binary construction and consumes it after the GC point. [Validation](validation/part-2359-projected-binaries/README.md).
+
+Part 2358 requires a fresh writable seed on every nonrecursive edge. [Validation](validation/part-2358-receive-accumulator/README.md).
+
+Part 2357 removes identity tests only with an exhaustive final clause. [Validation](validation/part-2357-protected-values/README.md).
+
+Part 2356 propagates atom guards through record aliases and updates. [Validation](validation/part-2356-guarded-inputs/README.md).
+
+Part 2355 splits ordered literal prefixes before planning terminal calls. [Validation](validation/part-2355-column-branches/README.md).
+
+Part 2354 reuses the dead carrier register for a checked field. [Validation](validation/part-2354-record-selector/README.md).
+
+Part 2353 shares matching return blocks after an arity dispatch. [Validation](validation/part-2353-tag-returns/README.md).
+
+Part 2352 delays tuple projection and assigns simultaneous list spills in definition order. [Validation](validation/part-2352-live-projections/README.md).
+
+Part 2351 shares tail projections across literal and wildcard singleton heads. [Validation](validation/part-2351-cons-branches/README.md).
+
+Part 2350 separates early fields from fields whose first use follows an ordinary call. [Validation](validation/part-2350-field-destinations/README.md).
+
+Part 2349 retains early reads for independent arguments without an existing stack home. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
+Part 2348 keeps a field before closure creation when it is captured. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
+Part 2347 retains the failure edge for an unknown short-circuit right operand. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
+Part 2346 does not apply straight-line bitwise scheduling across guard exits. [Validation](validation/part-2346-bitwise-result-registers/README.md).
+
+Part 2345 keeps unknown numeric operands and fallible line information intact. [Validation](validation/part-2345-guard-entry-order/README.md).
+
+Part 2344 preserves the stack source beyond the first call and stops at any unrelated instruction. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
+
+Part 2343 distinguishes consumed and discarded sends. Strict patterns use their original mismatch path. [Validation](validation/part-2343-list-send-effects/README.md).
+
+Part 2342 handles linear tuple argument chains and returned pairs. Branches and protected regions are excluded from this rewrite. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
+
+Part 2341 retains key failures and unknown map checks. The managed test decoder rejected an external fun literal accepted by ERTS. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
+Part 2340 preserves failure for partial guards and unknown selectors. The failed nil test leaves hd fallible. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
+Part 2339 keeps existing checks and excludes dependent reads, intervening labels and live temporaries. [Validation](validation/part-2339-independent-tail-fields/README.md).
+
+Part 2338 retains checks for a changed record tag, a conflicting handler return or an escaped target. [Validation](validation/part-2338-record-callers/README.md).
+
+Part 2337 emits only the chosen closure, after the checks and calls supplying its environment. The public parser variant retains its dynamic checks. [Validation](validation/part-2337-selected-closures/README.md).
+
+Part 2336 keeps tuple shape checks at exported entries and only discards throw stacks when caller handlers cover the throw. [Validation](validation/part-2336-signed-slice-options/README.md).
+
+Part 2335 delays tuple projection until after callbacks and keeps the checked call when function arity is uncertain. [Validation](validation/part-2335-slice-producers/README.md).
+
+Part 2334 uses ordinary append for an externally reachable accumulator. A closed call graph with fresh seeds permits destructive update. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
+Part 2333 keeps the exception reason live across list allocation until the error call. Nonmatching exceptions retain the original trace. [Validation](validation/part-2333-protected-arguments/README.md).
+
+Part 2332 distinguishes proven binary input from a successful byte_size guard. The latter requires suffix alignment and restoration on failure. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
+Part 2331 preserves ordinary calls inside generators when an explicit inline target is absent. [Validation](validation/part-2331-inline-generators/README.md).
+
+Part 2330 tests the paired cons pattern before the residual length guards. Catch arguments include the checked subtraction and the length call. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
+Part 2329 retains the catch result in X0 until the last payload check so case_clause receives the full result. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
+Part 2328 retains the tuple across append only when every producer returns the required width. The original input is available to the failure clause. [Validation](validation/part-2328-retained-tuple-appends/README.md).
+
+Part 2327 retains the original list until the partition is selected. Only known boolean inputs allow the second mode to be implicit. [Validation](validation/part-2327-partitioned-cons-rows/README.md).
+
+Part 2326 checks the mask before allocating. A conflicting tag invalidates its own size proof only. [Validation](validation/part-2326-masked-list-cursors/README.md).
+
+Part 2325 retains tag checks when any successful producer can return a different tag of the same arity. [Validation](validation/part-2325-tagged-list-continuations/README.md).
+
+Part 2324 projects the caught reason after the tag test. The normal arm keeps X0 intact. [Validation](validation/part-2324-caught-reason-selection/README.md).
+
+Part 2323 retains the original head on failed singleton tests. Ordered producers use exact equality before arithmetic ordering. [Validation](validation/part-2323-counted-head-selection/README.md).
+
+Part 2322 keeps errors on the first bitwise operation and only annotates later uses of its input as integers. [Validation](validation/part-2322-measured-call-arguments/README.md).
+
+Part 2321 only narrows a positive length to an inclusive integer lower bound. Other numeric inputs retain strict comparisons and integer zero patterns. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
+
+Part 2320 restricts position bounds to closed entry paths with a nonnegative seed. Open calls still accept arbitrary terms. [Validation](validation/part-2320-measured-list-offsets/README.md).
+
+Part 2319 retains eager side effects even if the first boolean is false. Failed head patterns skip a row, while a checked field access can throw. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
+Part 2318 does not reorder overlapping tuple arms and retains the distinction between a closed list and an unused tail. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
+
+Part 2317 only folds a failed match into a literal when all failing returns agree. An effectful argument precedes any subsequent record exception. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
+Part 2316 retains invariant arguments and the list tail across failing maybe matches. Only a proven binary return justifies strengthening numeric equality. [Validation](validation/part-2316-maybe-list-continuations/README.md).
+
+Part 2315 retains badarg for an unknown left operand. Only a proven boolean return can skip that edge. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
+Part 2314 retains the producer on a failed pair match and the unmodified selector on a case failure. [Validation](validation/part-2314-delayed-record-reads/README.md).
+
+Part 2313 requires all callers to constrain the guard column. A reconstructed pair can reuse its original register when the tag and payload agree. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
+Part 2312 tests a single complex literal as a unit and keeps selector projections available for the failure path. [Validation](validation/part-2312-literal-record-fields/README.md).
+
+Part 2311 keeps the original tail for a failed second match and stages both record updates before either side effect. The OTP identifier join includes reference in the encoded mask. [Validation](validation/part-2311-record-stack-joins/README.md).
+
+Part 2310 preserves the whole lookup result on failed matches. Safe function calls depend on all incoming edges. [Validation](validation/part-2310-record-callback-dispatch/README.md).
+
+Part 2309 keeps the accepted payload after remove_message and validates the captured owner and the bound receive field. [Validation](validation/part-2309-captured-receive-tails/README.md).
+
+Part 2308 uses the union of pid and port at the common node call. Paired projections require a proven record return and two nested pairs. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
+Part 2307 keeps the original selector in X0 for wrong tags, while a default payload and a failed lookup can share a return. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
+
+Part 2306 uses a returned whole-value alias only on the matched edge. Unknown external results still require the original match. [Validation](validation/part-2306-tuple-result-flow/README.md).
+
+Part 2305 replaces a temporary with a swap only with a proven dead slot. Longer proper prefixes still call append. [Validation](validation/part-2305-trimmed-arguments/README.md).
+
+Part 2304 retains the second tuple across calls and keeps repeated bindings in the general matcher. [Validation](validation/part-2304-tuple-field-lists/README.md).
+
+Part 2303 specializes a lookup only after proving both the sentinel and arity of all returning tuples. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
+Part 2302 keeps the raw exception across the reporting call and checks the result before cleanup inside the protected region. [Validation](validation/part-2302-reported-callbacks/README.md).
+
+Part 2301 keeps depth as a separate live value across independent visits. A local boolean proof removes only the unreachable case failure. [Validation](validation/part-2301-depth-walk/README.md).
+
+Part 2300 keeps the same-tag retry until both state and payload match. A shared predecessor prevents destructive transfer. [Validation](validation/part-2300-nested-state-fallback/README.md).
+
+Part 2299 projects a common child only after the arity test and preserves original children until reconstruction completes. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
+Part 2298 preserves the case_clause value for non-maps and the process dictionary side effect before a failing map update. [Validation](validation/part-2298-record-map-lifetimes/README.md).
+
+Part 2297 requires a concrete proper list producer and checks each returning edge before typing a projected caller input. [Validation](validation/part-2297-fold-remainder/README.md).
+
+Part 2296 retains unknown initial values for a possibly empty fold. The map proof applies only to the tested operand. [Validation](validation/part-2296-map-fold-edges/README.md).
+
+Part 2295 keeps evaluated arguments before default calls. The tuple carrier can only be overwritten on its final read. [Validation](validation/part-2295-record-products/README.md).
+
+Part 2294 uses the exact pair or error result of maps:take/2 only for direct calls. Invalid maps still raise. [Validation](validation/part-2294-take-edges/README.md).
+
+Part 2293 expands bounded linear call templates and constructors with nullary default calls. Unknown tuple producers retain their checks. [Validation](validation/part-2293-release-inlining/README.md).
+
+Part 2292 retains the second pair across effects and eliminates accumulator slots only with a closed empty-input proof. [Validation](validation/part-2292-joined-projections/README.md).
+
+Part 2291 removes the final atom comparison only after checking all calls including recursive paths and rejecting exported or captured targets. [Validation](validation/part-2291-callback-tables/README.md).
+
+Part 2290 retains a tuple across a call when its trailing fields survive together. Unknown producer arity still requires a match. [Validation](validation/part-2290-tagged-streams/README.md).
+
+Part 2289 retains the failure context across catch and projects a shared pair only after arity validation. Stack-free throw requires the caller proof. [Validation](validation/part-2289-retained-call-arguments/README.md).
+
+Part 2288 consumes the second list element only on success. Integer depth annotations require a closed set of integer seeds and arithmetic updates. [Validation](validation/part-2288-nested-character-scans/README.md).
+
+Part 2287 joins equivalent guard outcomes and uses exact exclusions only for exact inequality. A retained cursor alias keeps the original list live. [Validation](validation/part-2287-guarded-character-scans/README.md).
+
+Part 2286 schedules projections and state updates by reply shape. Only proven product paths may use the typed receiver. Distinct match errors preserve the triggering expression. [Validation](validation/part-2286-state-dispatch/README.md).
+
+Part 2285 ends protection before validating the reply and reuses the expired handler slot. Only the successful PID guard supplies a typed update. [Validation](validation/part-2285-protected-record-updates/README.md).
+
+Part 2284 preserves the failed case value when a record field is neither true nor false. Record fold proofs require the empty path and every successful reducer. [Validation](validation/part-2284-guarded-replies/README.md).
+
+Part 2283 sinks tuple projections to their first use and reuses the dead input for the last projection. Exported entries retain shape checks. [Validation](validation/part-2283-record-exits/README.md).
+
+Part 2282 allocates for values live across try and trims dead inputs on the caught edge. Unmatched replies produce try_clause after try_end. [Validation](validation/part-2282-protected-choices/README.md).
+
+Part 2281 tracks the reference over a closed relay and clears it after the independent PID arm. The receive loop may not skip older PID messages. [Validation](validation/part-2281-signal-choices/README.md).
+
+Part 2280 uses the newly created monitor reference to skip stale messages only when the sole successful receive arm checks that reference. [Validation](validation/part-2280-monitored-return/README.md).
+
+Part 2279 selects command tags before testing the record. Missing tags still hit function_clause and invalid records keep per-arm failure locations. [Validation](validation/part-2279-option-rows/README.md).
+
+Part 2278 reuses a dying tuple register when every fallback ignores the carrier. An effect chain may have only one ordinary nested call per step. Multiple simultaneous results remain on the general path. [Validation](validation/part-2278-tagged-effects/README.md).
+
+Part 2277 retains the original tail for case_clause and the exact chunk for badmatch. Cursor restoration precedes each variable length read. [Validation](validation/part-2277-counted-tails/README.md).
+
+Part 2276 removes tuple tests in closed consumers only when all incoming paths check the same alias. Escaped targets retain failure paths. [Validation](validation/part-2276-checked-carriers/README.md).
+
+Part 2275 delays the product until after recursion while preserving conversion order. A direct badmatch needs no temporary slot if the normal successor overwrites it immediately. [Validation](validation/part-2275-delayed-input-products/README.md).
+
+Part 2274 projects only the required heads along a common list prefix and keeps the final element alive across the membership predicate. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
+Part 2273 keeps the key and list across the producer call, discards both after constructing the callback and requires closed caller evidence before removing a cons test. [Validation](validation/part-2273-captured-reductions/README.md).
+
+Part 2272 partitions tuple arities before frame allocation, preserving the original selector for the catch-all. A protected read and the later update each retain their own badrecord location. [Validation](validation/part-2272-variant-continuations/README.md).
+
+Part 2271 keeps the message available until a row commits, including failure of a guard on a saved record. A proven boolean predicate permits a two-way branch. [Validation](validation/part-2271-receive-route-columns/README.md).
+
+Part 2270 keeps the handler active only for the protected call. A failed result test outside the handler preserves try_clause. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
+Part 2269 reuses a dead capture slot for the spawned PID, retains the recipient across both exits and applies integer guard refinement only with proven seeds and a decrement back edge. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
+
+Part 2268 places record checks after earlier effects, preserves badarg for nonboolean results and drops the last saved field only after projection. [Validation](validation/part-2268-record-use-order/README.md).
+
+Part 2267 checks the entire nested shape before overwriting a case selector. Only a proven fresh producer on every emitted edge allows a destructive update. [Validation](validation/part-2267-nested-variant-rows/README.md).
+
+Part 2266 shares a continuation for a discarded guarded local call and atom fallback. Entry registers are used only before any prior effects. [Validation](validation/part-2266-guarded-effect-joins/README.md).
+
+Part 2265 keeps literal tests ahead of implicit equality guards, delays result extraction and releases dead Y slots only on the timeout continuation. [Validation](validation/part-2265-receive-columns/README.md).
+
+Part 2264 reuses the consumed carrier for nested tuple construction only when the projected register dies and the pair is no longer needed. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
+Part 2263 retains the original list on rejection, substitutes a proven literal after the head test and saves the recursive tail directly. [Validation](validation/part-2263-list-column-lifetimes/README.md).
+
+Part 2262 keeps a record proof across calls when the binding is unchanged. The final queue update retains a single Y slot. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
+Part 2261 preserves function_clause before selecting a record and badrecord after a matching tag. Only a proven source projection uses the shared record update plan. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
+Part 2260 distinguishes incoming arguments from call results in Y assignment. A call between the nil test and tuple construction still needs a saved result. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
+Part 2259 moves a shared line past a safe call to the throwing operation and limits Y reordering to straight-line regions ending in full trim or exit. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
+Part 2258 keeps dictionary hits outside the miss frame and preserves the original map across failed projection guards. A missing maps:get/3 key uses the proven constant default. [Validation](validation/part-2258-terminal-lookups/README.md).
+
+Part 2257 requires binary producers on all private entry edges and integer-preserving offset recursion. Exported inputs retain guards. [Validation](validation/part-2257-offset-scans/README.md).
+
+Part 2256 preserves the list tail through tuple allocation and rejects unproven captures. [Validation](validation/part-2256-callback-options/README.md).
+
+Part 2255 retains the entire case selector until all list and tuple checks succeed and compares atom names by value. [Validation](validation/part-2255-continuation-rows/README.md).
+
+Part 2254 retains the incoming cons if a fallback can observe it and uses an untyped comparison only for two proven return atoms. [Validation](validation/part-2254-guarded-streams/README.md).
+
+Part 2253 keeps replies sent before monitor creation eligible for selective receive. Require closed argument proofs to specialize private calls. [Validation](validation/part-2253-correlated-dispatch/README.md).
+
+Part 2252 requires numeric proof through private callers before adding a type to the counter. [Validation](validation/part-2252-counted-transfers/README.md).
+
+Part 2251 requires a closed incoming pair proof before removing timer tuple checks. [Validation](validation/part-2251-deferred-transfers/README.md).
+
+Part 2250 retains checks for exported consumers and producers with another tuple tag. [Validation](validation/part-2250-closed-result-edges/README.md).
+
+Part 2249 requires a binary or a single proven tuple shape for simplifying guarded result tests. [Validation](validation/part-2249-binary-state-choices/README.md).
+
+Part 2248 retains the discriminator test for an exported function and respects map failure order. [Validation](validation/part-2248-shared-state-writes/README.md).
+
+Part 2247 keeps the process query inside the effect branch and consumes the raw stack trace before retrieving the handler setting. [Validation](validation/part-2247-protected-effects/README.md).
+
+Part 2246 requires different tuple arities for the failure alternatives before removing a tag test. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
+Part 2245 uses closed caller map evidence. The child map is checked after evaluating the local call. [Validation](validation/part-2245-nested-map-transfers/README.md).
+
+Part 2244 separates repeated local names in immediate effects. Outer bindings still require equality. [Validation](validation/part-2244-private-bindings/README.md).
+
+Part 2243 proves a binary remainder after earlier alternatives consume all competing tags. [Validation](validation/part-2243-shared-prefix/README.md).
+
+Part 2242 uses the bit_size success edge for a known match context. The input stays live for badmatch. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
+Part 2241 keeps the original tuple check for an exposed parameter and the badmatch edge for unknown callback results. [Validation](validation/part-2241-measured-list-folds/README.md).
+
+Part 2240 tests the map before allocation and reads every projected field before replacing the source. [Validation](validation/part-2240-map-continuations/README.md).
+
+Part 2239 tracks binary result fields across matching branches. Union operands that cannot be proven binary retain the generic check. [Validation](validation/part-2239-clamped-sizes/README.md).
+
+Part 2238 retains the original arguments through size guard failures, including nonbinary inputs. [Validation](validation/part-2238-guarded-sizes/README.md).
+
+Part 2237 retains the original callback value through diagnostics and handles failed arithmetic guards on the second pair edge. [Validation](validation/part-2237-measured-products/README.md).
+
+Part 2236 uses a successful length guard to establish proper list input. A binary guard dominates byte_size and the index addition. [Validation](validation/part-2236-caught-list-folds/README.md).
+
+Part 2235 preserves field demand and fallthrough order on guard failure before allocating branch frames. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
+
+Part 2234 uses a dominating successful match as a record proof on local calls and retains badrecord for unproven inputs. [Validation](validation/part-2234-forwarded-record-updates/README.md).
+
+Part 2233 retains a function-clause failure on empty or improper input and requires a proven positive counter before specializing numbered list branches. [Validation](validation/part-2233-numbered-list-branches/README.md).
+
+Part 2232 reuses a released handler slot for the whole caught value and preserves it on failed guards. Nested handlers remain outside this trim proof. [Validation](validation/part-2232-caught-pairs/README.md).
+
+Part 2231 elides the final tag comparison only when all successful local returns are covered by the two tags. [Validation](validation/part-2231-tagged-transfers/README.md).
+
+Part 2230 can retire the carrier at its final projection on guarded and unguarded exits. A repeated binding keeps the exact test. [Validation](validation/part-2230-record-carriers/README.md).
+
+Part 2229 preserves an independent field read when the old outgoing register is still live. [Validation](validation/part-2229-outgoing-tuples/README.md).
+
+Part 2228 forwards copies only while the original register is live after frame scheduling. The producer and consumer may still differ in other functions. [Validation](validation/part-2228-live-entry-copies/README.md).
+
+Part 2227 partitions disjoint request heads before frame allocation and checks the short-circuit input independently of the pair proof. [Validation](validation/part-2227-partitioned-replies/README.md).
+
+Part 2226 keeps failing preparation outside the handler and preserves the original reason and trace after successful cleanup. [Validation](validation/part-2226-protected-record-folds/README.md).
+
+Part 2225 retains tuple checks on open inputs and releases projected fields only after their last read. [Validation](validation/part-2225-projected-callbacks/README.md).
+
+Part 2224 keeps unproven exports untyped and drops outer facts for shadowed generator names. The private probe still differs in constant argument propagation. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
+Part 2223 preserves the badarg path for unknown predicates and numeric equality for numeric literals. [Validation](validation/part-2223-comparison-effects/README.md).
+
+Part 2222 keeps ordinary updates for public, escaped or shared arguments. Record aliases captured by callbacks do not qualify. [Validation](validation/part-2222-record-transfers/README.md).
+
+Part 2221 preserves the length error edge for improper lists and the original stack save across a register exchange. [Validation](validation/part-2221-short-lived-call-results/README.md).
+
+Part 2220 preserves entry checks on shadowed or unknown arguments and orders loads before stack relocation. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
+Part 2219 keeps X0 live until the result has been copied, then sorts contiguous stack loads. Projected arguments can reuse unmodified incoming values. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
+Part 2218 keeps badmap separate from a missing key and retains the record guard on open inputs. [Validation](validation/part-2218-record-map-folds/README.md).
+
+Part 2217 keeps a case failure for an unknown predicate result and separates disjoint atom and tuple branches before allocation. [Validation](validation/part-2217-record-fold-branches/README.md).
+
+Part 2216 moves a zero-argument BIF result to X0 only when the complete rotation is proven and the next instruction is a tail call. [Validation](validation/part-2216-tail-copy-cycles/README.md).
+
+Part 2215 requires a full local boolean proof to remove bad_filter for direct predicate calls. Comparisons preserve numeric equality. [Validation](validation/part-2215-captured-filter-frames/README.md).
+
+Part 2214 only removes outer pair and nil tests for a direct maps:to_list/1 result. Arbitrary outer sources retain the original checks. [Validation](validation/part-2214-nested-map-generators/README.md).
+
+Part 2213 orders saved inputs and closures in two-root straight-line frames. Partial trims, branch joins and sequential argument copies are excluded. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
+Part 2212 removes a slot after its last outgoing load only if the continuation has no more Y accesses. Chains with joins or later reads retain the old path. [Validation](validation/part-2212-last-stack-argument/README.md).
+
+Part 2211 limits projection to proven terminal tuple shapes. Prefix slots used only on sibling paths no longer trigger a synthetic trim. Other modules still differ. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
+Part 2210 tracks private mask updates and preserves the public fallback. Scheme selection and nested query and error returns still differ. [Validation](validation/part-2210-private-state-scans/README.md).
+
+Part 2209 retains checks for unknown return shapes and falls back on prefix overlaps. Nested host and credential branches still differ. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
+Part 2208 limits omitted tests to proven local inputs. The original cursor stays available on unmatched scan input. Nested pair dispatch and prefix sharing still differ. [Validation](validation/part-2208-ordered-scan-guards/README.md).
+
+Part 2207 retains untyped operands for exported and mixed callers. The FTP reader still differs in control flow. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
+Part 2206 proves the captured integer width and byte alignment for unfiltered generators on a known proper list. Open inputs keep generator validation. [Validation](validation/part-2206-dynamic-segments/README.md).
+
+Part 2205 limits omitted tests to proven local inputs. Address comprehension helpers are still missing in the direct output. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
+Part 2204 restores binary arguments on error. Other binary patterns still materialize a frame and preserve more values than OTP. [Validation](validation/part-2204-fixed-codec-positions/README.md).
+
+Part 2203 limits tuple tag elimination to proven local producers. Unknown inputs keep the tag and map checks. General SSA allocation is incomplete. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
+Part 2202 preserves exceptions from length on an improper list. The code purger request handler still places its frame earlier than OTP. [Validation](validation/part-2202-guarded-type-proofs/README.md).
+
+Part 2201 preserves the pre-sort order during swap selection and combines callback and closure failure stubs. Observations cover only selected doclet rejection and independent programs. [Validation](validation/part-2201-checked-list-producers/README.md).
+
+Part 2200 removes a redundant join clear for an already retired list root. Transport checks cover invalid inputs and leave network operations untested. [Validation](validation/part-2200-record-guard-forwarding/README.md).
+
 Part 2021 preserves the typed register annotation during protected list result compaction. The regenerated scanner matches the entire reference file and its selected execution results. [Validation](validation/part-2021-typed-catch-results/README.md).
 
 Part 2020 matches the pinned complete choose/2 instruction sequence in the projected terminal case fixture. Whole-file and native execution evidence is measured separately. [Validation](validation/part-2020-terminal-case-projections/README.md).

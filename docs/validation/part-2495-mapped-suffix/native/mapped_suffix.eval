@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=mapped_suffix,{module,M}=code:load_abs(filename:rootname(File)),
+[[{c,a},done,42],[{c,b},done,42]]=M:run(c,[a,b]),b=erase(last),
+[[{d,e},ok]]=M:live(d,[e],ok),e=erase(last),[]=M:run(c,[]),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run(c,[bad|tail])),bad=erase(last),io:format("ok~n"),halt().

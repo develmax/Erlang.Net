@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=closure_exchange,{module,M}=code:load_abs(filename:rootname(File)),
+[a,b]=M:plain([{1,a},{2,b}]),
+[17]=M:tagged([{item,17,any}]),
+[{ok,a}]=M:typed([{1,a}]),
+[ok,fault]=M:protected([fun() -> ok end,fun() -> throw(fault) end]),
+try M:tagged([{bad,17,any}]) of U->error(U) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

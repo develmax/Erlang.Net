@@ -1,0 +1,17 @@
+~ is_fa/1
+{label,1}
+{line,[{location,[100,105,97,108,121,122,101,114,95,117,116,105,108,115,46,101,114,108],910}]}
+{func_info,{atom,dialyzer_utils},{atom,is_fa},1}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{test,is_atom,{f,3},[{x,1}]}
+{get_tuple_element,{x,0},1,{x,0}}
+{test,is_integer,{f,3},[{x,0}]}
+{test,is_ge,{f,3},[{tr,{x,0},{t_integer,any}},{integer,0}]}
+{move,{atom,true},{x,0}}
+return
+{label,3}
+{move,{atom,false},{x,0}}
+return

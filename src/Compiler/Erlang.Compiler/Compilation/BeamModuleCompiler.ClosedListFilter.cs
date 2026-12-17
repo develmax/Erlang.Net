@@ -8,6 +8,160 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCapturedFilterCall(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || !function.HasProperListResult || function.Arity >= FirstReservedXRegister
+                || function.RecursiveGenerator is not { Qualifiers: [ComprehensionQualifier.Generator, ComprehensionQualifier.Filter] }
+                || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable tail }, ..] patterns,
+                    Body: Expr.Case
+                    {
+                        Value: var test,
+                        Clauses: [{ Body: Expr.List { Items: [Expr.Variable value], Tail: Expr.Call keep } },
+                        { Body: Expr.Call skip }, _]
+                    }
+                }
+                || value.Name != item.Name || !IsThreadEdge(keep, function) || !IsThreadEdge(skip, function)
+                || patterns.Skip(1).Any(pattern => pattern is not Erlang.Pattern.Variable))
+            {
+                return false;
+            }
+
+            var captures = patterns.Skip(1).Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings([item, tail, .. captures])
+                || !MatchesVariables(keep.Arguments, [tail, .. captures])
+                || !MatchesVariables(skip.Arguments, [tail, .. captures]))
+            {
+                return false;
+            }
+
+            if (captures.Length == 0 && test is Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Call operand })
+            {
+                var stages = new List<ListMapperCall>();
+                if (AppendListMapperCalls(operand, item.Name, stages)
+                    && stages.All(stage => stage.Call.Module is not null || owner.ResolvesErlangBif(stage.Call)))
+                {
+                    EmitClosedListFilter([], new(test, stages, Negate: true), (function, null));
+
+                    return true;
+                }
+            }
+
+            // A comparison always produces a boolean. For a direct predicate
+            // prove the result on every normal return before removing bad_filter.
+            Expr.Call predicate;
+            bool compare;
+            if (captures.Length == 1 && test is Expr.Binary
+                {
+                    Operator: ErlangOperators.NumericNotEqual,
+                    Left: Expr.Variable key,
+                    Right: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable head] } project
+                } && key.Name == captures[0].Name && head.Name == item.Name
+                && localFunctions.ContainsKey((project.Function, 1)) && !owner.ResolvesErlangBif(project))
+            {
+                predicate = project;
+                compare = true;
+            }
+            else if (captures.Length != 0 && test is Expr.Call call && IsExhaustiveLocalBooleanSelector(call)
+                && MatchesVariables(call.Arguments, [item, .. captures]))
+            {
+                predicate = call;
+                compare = false;
+            }
+            else
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int width = arity + 1;
+            int entry = owner.nextLabel - 1;
+            int empty = Label();
+            int alternate = Label();
+            owner.EmitNonemptyList(0, empty);
+            EmitFrameAllocation(arity, width);
+            for (int register = arity - 1; register > 0; register--)
+            {
+                SaveOutgoingX(register, width - register);
+            }
+
+            owner.EmitListParts(
+                0,
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            ReloadOutgoingY(1, 0);
+            var at = CallLocation(predicate, location);
+            if (at != location)
+            {
+                owner.EmitLine(at);
+            }
+
+            Call(null, predicate.Function, predicate.Arguments.Count);
+            if (compare)
+            {
+                owner.Op(NumericEqualTest, LabelTag, alternate);
+                owner.Operand(YRegisterTag, width - 1);
+                owner.Operand(XRegisterTag, 0);
+                EmitContinuation(false);
+                Mark(alternate);
+                EmitContinuation(true);
+            }
+            else
+            {
+                owner.EmitAtomTest(0, ErlangBooleanAtoms.True, alternate);
+                EmitContinuation(true);
+                Mark(alternate);
+                EmitContinuation(false);
+            }
+
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+
+            void EmitContinuation(bool retain)
+            {
+                for (int register = arity - 1; register > 0; register--)
+                {
+                    ReloadOutgoingY(width - register, register);
+                }
+
+                ReloadOutgoingY(0, 0);
+                if (!retain)
+                {
+                    owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, arity);
+                    owner.Operand(LabelTag, entry);
+                    owner.Operand(BeamWire.UnsignedTag, width);
+
+                    return;
+                }
+
+                // Once the invariants have been restored to X, the head
+                // is the only root needed to cons the recursive result.
+                owner.MoveRegister(
+                    YRegisterTag,
+                    1,
+                    YRegisterTag,
+                    width - 1
+                );
+                EmitRangeTrim(width - 1, 1);
+                if (at != location)
+                {
+                    owner.EmitLine(location);
+                }
+
+                owner.EmitFieldCall(arity, entry);
+                EmitOwnedRecordHeap(ConsHeapWords, 1);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                owner.EmitFrameReturn(1);
+            }
+        }
+
         private bool TryEmitRecursiveListBooleanFilter(FunctionDefinition function)
         {
             if (!function.IsRecursiveListMapper || function.Clauses[0] is not
@@ -138,6 +292,10 @@ internal sealed partial class BeamModuleCompiler
                 if (filter.Negate)
                 {
                     owner.EmitConstant(Term.A(ErlangErrorReasons.BadArgument), 0);
+                    if (current != location)
+                    {
+                        owner.EmitLine(current);
+                    }
                 }
                 else
                 {
@@ -234,7 +392,8 @@ internal sealed partial class BeamModuleCompiler
 
             return localFunctions.TryGetValue(target, out var function)
                 && !owner.IsDeclaredNative(target)
-                && function.Clauses.All(clause => IsBooleanResult(clause.Body, allowNegation));
+                && function.Clauses.All(clause => IsBooleanResult(clause.Body, allowNegation)
+                    || HasBooleanOperatorResult(clause.Body));
         }
 
         private bool IsExhaustiveBoundLocalBooleanSelector(Expr.Case decision)

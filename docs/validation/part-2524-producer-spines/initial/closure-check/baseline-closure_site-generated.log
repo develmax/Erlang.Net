@@ -1,0 +1,5 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=closure_site,{module,M}=code:load_abs(filename:rootname(File)),[2,3]=(M:delayed(k))(2),[]=(M:loose(k))(2),[3]=(M:loose({2,b}))(1),{'EXIT',{{bad_generator,bad},_}}=catch (M:bad(bad))(1),io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badmatch,[3,2]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2525-b/closure-check/baseline-closure_site-generated.log.dump...done

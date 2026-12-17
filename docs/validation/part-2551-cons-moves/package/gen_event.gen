@@ -1,0 +1,66 @@
+~ start/2
+{label,1}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],674}]}
+{func_info,{atom,gen_event},{atom,start},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,is_list,{f,3},[{x,1}]}
+{move,{atom,'no callback module'},{x,3}}
+{move,nil,{x,4}}
+{move,{x,0},{x,2}}
+{move,{x,1},{x,5}}
+{move,{atom,nolink},{x,1}}
+{move,{atom,gen_event},{x,0}}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],675}]}
+{call_ext_only,6,{extfunc,gen,start,6}}
+{label,3}
+{test_heap,4,2}
+{put_list,{x,1},nil,{x,1}}
+{put_list,{x,0},{x,1},{x,1}}
+{move,{atom,badarg},{x,0}}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],677}]}
+{call_ext_only,2,{extfunc,erlang,error,2}}
+~ start_link/2
+{label,1}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],757}]}
+{func_info,{atom,gen_event},{atom,start_link},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,is_list,{f,3},[{x,1}]}
+{move,{atom,'no callback module'},{x,3}}
+{move,nil,{x,4}}
+{move,{x,0},{x,2}}
+{move,{x,1},{x,5}}
+{move,{atom,link},{x,1}}
+{move,{atom,gen_event},{x,0}}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],758}]}
+{call_ext_only,6,{extfunc,gen,start,6}}
+{label,3}
+{test_heap,4,2}
+{put_list,{x,1},nil,{x,1}}
+{put_list,{x,0},{x,1},{x,1}}
+{move,{atom,badarg},{x,0}}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],760}]}
+{call_ext_only,2,{extfunc,erlang,error,2}}
+~ start_monitor/2
+{label,1}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],809}]}
+{func_info,{atom,gen_event},{atom,start_monitor},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,is_list,{f,3},[{x,1}]}
+{move,{atom,'no callback module'},{x,3}}
+{move,nil,{x,4}}
+{move,{x,0},{x,2}}
+{move,{x,1},{x,5}}
+{move,{atom,monitor},{x,1}}
+{move,{atom,gen_event},{x,0}}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],810}]}
+{call_ext_only,6,{extfunc,gen,start,6}}
+{label,3}
+{test_heap,4,2}
+{put_list,{x,1},nil,{x,1}}
+{put_list,{x,0},{x,1},{x,1}}
+{move,{atom,badarg},{x,0}}
+{line,[{location,[103,101,110,95,101,118,101,110,116,46,101,114,108],812}]}
+{call_ext_only,2,{extfunc,erlang,error,2}}

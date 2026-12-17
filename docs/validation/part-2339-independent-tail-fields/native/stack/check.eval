@@ -1,0 +1,14 @@
+[File,Stack]=init:get_plain_arguments(), M=diameter_capx, S=beam_single_trim_slots,
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{ok,T}=file:read_file(Stack),{module,S}=code:load_binary(S,Stack,T),
+{a,b}=S:pair({box,a},{box,b}),
+lists:foreach(fun({A,C})->try S:pair(A,C) of _->error(accepted) catch error:function_clause->ok end end,[{bad,{box,y}},{{box,x},bad}]),
+D=diameter_gen_base_rfc3588,
+F=fun(L,R,Expected)->
+  Caps={diameter_caps,<<"a">>,<<"b">>,[],1,<<"prod">>,[],[],[],L,[],[],[],[]},
+  Cea=D:'#new-'(diameter_base_CEA),
+  Resp=D:'#set-'([{'Inband-Security-Id',R}],Cea),
+  {ok,{[],Expected,Remote}}=M:recv_CEA(Resp,{diameter_service,self(),Caps,[]},D),
+  R=element(10,Remote),
+  io:format("~w~n",[{L,R,Expected}]) end,
+F([],[],[0]),F([0],[1],[]),F([0,1],[1,0],[1]),F([2,3],[3,2],[2]),halt().

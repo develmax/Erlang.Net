@@ -1,0 +1,620 @@
+Functions	Files	CandidatePasses	Expected	Actual	Allocation
+5724	497	beam_ssa_pre_codegen / beam_ssa_codegen	allocate	allocate	{allocate,{frame,excess},{live,equal}}
+2379	271	v3_core / sys_core_fold / beam_ssa_opt	label	absent	same
+2035	391	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	{test,is_nonempty_list}	same
+1247	389	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	move	same
+1214	291	beam_ssa_pre_codegen	get_tuple_element	allocate	same
+1159	313	beam_ssa_pre_codegen	{test,is_nonempty_list}	allocate	same
+1128	185	v3_core / sys_core_fold / beam_ssa_opt	absent	label	same
+927	310	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	get_tuple_element	same
+828	76	beam_ssa_pre_codegen	test	allocate	same
+783	318	beam_ssa_pre_codegen	{test,is_tuple}	allocate	same
+717	236	beam_ssa_pre_codegen	{test,is_tagged_tuple}	allocate	same
+716	282	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_tuple}	same
+672	271	beam_ssa_codegen / beam_asm	get_list	get_list	same
+638	250	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,excess},{heap,equal},{live,equal}}
+551	240	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_tagged_tuple}	same
+505	239	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_eq_exact}	same
+504	225	beam_ssa_pre_codegen	{test,is_eq_exact}	allocate	same
+458	186	beam_ssa_pre_codegen	test_heap	allocate_heap	same
+411	188	beam_ssa_pre_codegen	allocate_heap	allocate	same
+409	236	beam_ssa_pre_codegen	init_yregs	init_yregs	same
+381	189	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_eq_exact}	same
+366	174	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_tagged_tuple}	same
+327	187	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	select_val	same
+327	144	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_tagged_tuple}	same
+324	174	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_tuple}	same
+321	162	beam_ssa_pre_codegen	get_list	allocate	same
+321	71	beam_ssa_type / beam_ssa_opt / beam_jump	return	{test,is_nil}	same
+311	157	beam_ssa_pre_codegen	select_val	allocate	same
+307	167	beam_ssa_pre_codegen	allocate	get_tuple_element	same
+296	150	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	{test,is_nil}	same
+285	162	beam_ssa_pre_codegen	allocate	get_list	same
+284	158	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{test,is_eq_exact}	same
+276	101	beam_ssa_pre_codegen	{test,is_map}	allocate	same
+270	88	beam_ssa_pre_codegen	line	allocate	same
+214	85	beam_ssa_codegen / beam_asm	make_fun3	make_fun3	same
+206	121	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	move	same
+184	51	beam_ssa_pre_codegen	bs_start_match4	allocate	same
+161	32	beam_ssa_pre_codegen	{test,is_ge}	allocate	same
+145	51	beam_ssa_pre_codegen	get_map_elements	allocate	same
+143	93	beam_ssa_pre_codegen	test_heap	allocate	same
+140	85	beam_ssa_type / beam_ssa_opt / beam_jump	select_tuple_arity	select_tuple_arity	same
+137	75	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	move	same
+133	71	beam_ssa_pre_codegen	allocate	{test,is_tagged_tuple}	same
+125	80	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{test,is_ge}	same
+122	36	beam_ssa_pre_codegen	allocate	line	same
+117	66	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	move	same
+116	87	beam_ssa_pre_codegen / beam_ssa_codegen	allocate	allocate	{allocate,{frame,insufficient},{live,equal}}
+114	76	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	line	move	same
+113	78	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	{test,is_nil}	same
+108	58	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	{test,is_eq_exact}	same
+106	86	beam_ssa_pre_codegen	init_yregs	move	same
+104	77	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	move	same
+101	74	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{test,is_eq_exact}	same
+98	68	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	move	same
+96	48	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,excess},{heap,different},{live,equal}}
+95	65	beam_ssa_pre_codegen	{test,is_nil}	allocate	same
+90	62	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	select_val	same
+89	64	beam_ssa_pre_codegen	{test,is_list}	allocate	same
+87	60	beam_ssa_pre_codegen	allocate	allocate_heap	same
+86	64	beam_ssa_pre_codegen	allocate	{test,is_tuple}	same
+85	54	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	put_list	move	same
+85	53	beam_ssa_pre_codegen	{test,is_atom}	allocate	same
+82	64	beam_ssa_pre_codegen	allocate_heap	get_list	same
+80	55	beam_ssa_codegen / beam_asm	put_tuple2	put_tuple2	same
+79	53	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_ne_exact}	same
+77	61	beam_ssa_pre_codegen	move	init_yregs	same
+75	59	beam_ssa_pre_codegen / beam_ssa_codegen	allocate	allocate	{allocate,{frame,excess},{live,excess}}
+73	59	beam_ssa_type / beam_ssa_opt / beam_jump	get_list	{test,is_nonempty_list}	same
+72	53	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_list}	{test,is_list}	same
+71	42	beam_ssa_codegen / beam_asm	{gc_bif,'+'}	{gc_bif,'+'}	same
+70	49	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	put_tuple2	move	same
+70	47	beam_ssa_codegen / beam_asm	{gc_bif,'-'}	{gc_bif,'-'}	same
+69	47	beam_ssa_type / beam_ssa_opt / beam_jump	select_tuple_arity	{test,is_tuple}	same
+68	54	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	move	same
+62	51	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	make_fun3	same
+59	49	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	move	same
+59	48	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_eq_exact}	same
+59	31	beam_ssa_codegen / beam_asm	line	line	same
+58	44	beam_ssa_pre_codegen	allocate_heap	get_tuple_element	same
+58	8	beam_ssa_type / beam_ssa_opt / beam_jump	get_tl	{test,is_nonempty_list}	same
+56	43	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{test,is_lt}	same
+54	35	beam_ssa_codegen / beam_asm	swap	swap	same
+52	33	beam_ssa_pre_codegen	{test,is_integer}	allocate	same
+50	43	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_eq_exact}	same
+49	38	beam_ssa_pre_codegen	trim	init_yregs	same
+47	38	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_integer}	{test,is_integer}	same
+47	33	beam_ssa_codegen / beam_asm	call_fun2	call_fun	same
+46	19	beam_ssa_pre_codegen	{test,is_pid}	allocate	same
+45	35	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_atom}	same
+45	34	beam_ssa_opt / beam_ssa_pre_codegen	move	get_tuple_element	same
+45	28	beam_ssa_pre_codegen	{bif,element}	allocate	same
+45	28	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	swap	move	same
+44	36	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_tagged_tuple}	same
+43	30	beam_ssa_type / beam_ssa_opt / beam_jump	{test,test_arity}	{test,test_arity}	same
+43	7	beam_ssa_pre_codegen	{gc_bif,'band'}	allocate	same
+42	29	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{test,is_ne_exact}	same
+42	22	beam_ssa_pre_codegen	{test,is_binary}	allocate	same
+41	32	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	test_heap	same
+41	31	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	get_list	move	same
+41	29	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	{test,is_tagged_tuple}	same
+41	27	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	move	same
+40	32	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_lt}	{test,is_lt}	same
+40	17	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	swap	same
+40	17	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_nonempty_list}	same
+39	26	beam_ssa_codegen / beam_asm	'try'	'try'	same
+38	33	beam_ssa_opt / beam_ssa_pre_codegen	test_heap	get_tuple_element	same
+37	27	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	make_fun3	move	same
+36	3	beam_ssa_pre_codegen	{gc_bif,'bsr'}	allocate	same
+35	31	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_tagged_tuple}	same
+35	29	beam_ssa_pre_codegen	deallocate	label	same
+35	23	beam_ssa_codegen / beam_asm	{gc_bif,'*'}	{gc_bif,'*'}	same
+34	32	beam_ssa_pre_codegen	init_yregs	line	same
+32	26	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	trim	move	same
+32	23	beam_ssa_type / beam_ssa_opt / beam_jump	move	test_heap	same
+32	23	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_binary}	{test,is_binary}	same
+32	22	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,equal},{heap,different},{live,equal}}
+31	23	beam_ssa_pre_codegen	{gc_bif,length}	allocate	same
+31	20	beam_ssa_codegen / beam_asm	put_list	put_list	same
+30	22	beam_ssa_pre_codegen	move	allocate	same
+29	24	beam_ssa_pre_codegen	call_only	allocate	same
+29	23	beam_ssa_pre_codegen	{bif,get}	allocate	same
+28	27	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	select_val	same
+28	23	beam_ssa_codegen / beam_asm	{gc_bif,length}	{gc_bif,length}	same
+28	23	beam_ssa_pre_codegen	{test,is_ne_exact}	allocate	same
+28	22	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_ne_exact}	same
+28	16	beam_ssa_codegen / beam_asm	{bif,map_get}	{bif,map_get}	same
+27	25	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	line	same
+27	25	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_nil}	same
+27	24	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_tuple}	same
+27	22	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{test,is_ne_exact}	same
+26	24	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_tuple}	same
+26	23	beam_ssa_pre_codegen	allocate_heap	{test,is_tagged_tuple}	same
+26	21	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_tagged_tuple}	same
+26	18	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_tuple}	same
+25	15	beam_ssa_pre_codegen	get_tl	allocate	same
+24	18	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	get_list	same
+23	21	beam_ssa_codegen / beam_asm	get_hd	get_hd	same
+23	18	beam_ssa_codegen / beam_asm	update_record	update_record	same
+23	18	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'>='}	{test,is_ge}	same
+22	18	beam_ssa_codegen / beam_asm	{bif,'=:='}	{bif,'not'}	same
+22	18	beam_ssa_pre_codegen	{test,is_lt}	allocate	same
+22	16	beam_ssa_codegen / beam_asm	loop_rec	loop_rec	same
+21	19	beam_ssa_pre_codegen	allocate	{test,is_list}	same
+21	12	beam_ssa_pre_codegen	{gc_bif,map_size}	allocate	same
+20	11	beam_ssa_codegen / beam_asm	{bif,'=:='}	{bif,'=:='}	same
+19	18	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_eq_exact}	get_tuple_element	same
+19	18	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_tuple}	same
+19	17	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,insufficient},{heap,equal},{live,equal}}
+19	16	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	{test,is_tuple}	same
+19	14	beam_ssa_type / beam_ssa_opt / beam_jump	{test,test_arity}	{test,is_tagged_tuple}	same
+19	12	beam_ssa_pre_codegen	allocate	move	same
+18	18	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	move	same
+18	16	beam_ssa_codegen / beam_asm	trim	line	same
+18	16	beam_ssa_codegen / beam_asm	{bif,element}	{bif,element}	same
+18	16	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	{test,is_map}	same
+18	16	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{test,is_nil}	same
+18	13	beam_ssa_pre_codegen	{bif,node}	allocate	same
+18	12	beam_ssa_codegen / beam_asm	line	call	same
+18	11	beam_ssa_pre_codegen	{bif,tuple_size}	allocate	same
+17	14	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_integer}	move	same
+16	16	beam_ssa_codegen / beam_asm	{gc_bif,'rem'}	{gc_bif,'rem'}	same
+16	13	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_nonempty_list}	same
+15	13	beam_ssa_pre_codegen / beam_ssa_codegen	allocate	allocate	{allocate,{frame,equal},{live,excess}}
+15	10	beam_ssa_pre_codegen	deallocate	move	same
+15	8	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_pid}	{test,is_pid}	same
+15	7	beam_ssa_pre_codegen	get_tuple_element	allocate_heap	same
+15	5	beam_ssa_codegen / beam_asm	put_list	put_tuple2	same
+15	2	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	line	same
+14	14	beam_ssa_pre_codegen	allocate	{test,is_nonempty_list}	same
+14	14	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	move	same
+14	13	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{test,is_nonempty_list}	same
+14	13	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{test,is_tuple}	same
+14	12	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_eq_exact}	same
+14	11	beam_ssa_codegen / beam_asm	{gc_bif,'band'}	{gc_bif,'band'}	same
+14	11	beam_ssa_codegen / beam_asm	{gc_bif,byte_size}	{gc_bif,byte_size}	same
+13	13	beam_ssa_pre_codegen	allocate	jump	same
+13	13	beam_ssa_pre_codegen	allocate_heap	{test,is_tuple}	same
+13	12	beam_ssa_pre_codegen	{test,is_function}	allocate	same
+13	12	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	jump	same
+13	12	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_nonempty_list}	same
+13	10	beam_ssa_pre_codegen	get_hd	allocate	same
+13	8	beam_ssa_codegen / beam_asm	jump	jump	same
+13	8	beam_ssa_pre_codegen	{gc_bif,byte_size}	allocate	same
+13	7	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_nil}	same
+13	1	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_reference}	same
+12	12	beam_ssa_opt / beam_ssa_pre_codegen	line	get_tuple_element	same
+12	11	beam_ssa_codegen / beam_asm	get_hd	get_list	same
+12	10	beam_ssa_pre_codegen	{test,is_function2}	allocate	same
+12	9	beam_ssa_codegen / beam_asm	call_ext	line	same
+12	9	beam_ssa_codegen / beam_asm	{bif,get}	{bif,get}	same
+12	9	beam_ssa_type / beam_ssa_opt / beam_jump	{test,test_arity}	{test,is_tuple}	same
+12	8	beam_ssa_opt / beam_ssa_pre_codegen	put_tuple2	get_tuple_element	same
+12	6	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_boolean}	move	same
+12	5	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	select_val	same
+11	11	beam_ssa_pre_codegen	init_yregs	call_ext	same
+11	11	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	trim	same
+11	11	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	update_record	move	same
+11	10	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_nonempty_list}	same
+11	8	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_list}	move	same
+11	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_port}	{test,is_port}	same
+10	10	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	get_map_elements	move	same
+10	9	beam_ssa_codegen / beam_asm	get_tl	get_list	same
+10	9	beam_ssa_codegen / beam_asm	{bif,'=/='}	{bif,'=/='}	same
+10	9	beam_ssa_pre_codegen	allocate	{test,is_pid}	same
+10	9	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,excess},{heap,equal},{live,excess}}
+10	8	beam_ssa_pre_codegen	select_tuple_arity	allocate	same
+10	8	beam_ssa_pre_codegen	{bif,self}	allocate	same
+10	7	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	move	same
+9	9	beam_ssa_opt / beam_ssa_pre_codegen	make_fun3	get_tuple_element	same
+9	9	beam_ssa_type / beam_ssa_opt / beam_jump	get_hd	{test,is_nonempty_list}	same
+9	8	beam_ssa_codegen / beam_asm	get_tl	get_tl	same
+9	8	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{bif,'=:='}	same
+9	7	beam_ssa_codegen / beam_asm	swap	call_only	same
+9	6	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,element}	move	same
+9	3	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_integer}	get_tuple_element	same
+8	8	beam_ssa_opt / beam_ssa_pre_codegen	put_list	get_tuple_element	same
+8	8	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{test,is_integer}	same
+8	8	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_nil}	same
+8	7	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_eq_exact}	same
+8	6	beam_ssa_codegen / beam_asm	call_only	call_only	same
+8	6	beam_ssa_pre_codegen	{test,is_tagged_tuple}	allocate_heap	same
+8	5	beam_ssa_codegen / beam_asm	recv_marker_use	label	same
+8	3	beam_ssa_pre_codegen	{gc_bif,'-'}	allocate	same
+8	2	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_list}	same
+7	7	beam_ssa_pre_codegen	allocate	{bif,get}	same
+7	7	beam_ssa_pre_codegen	allocate	{test,is_eq_exact}	same
+7	7	beam_ssa_pre_codegen	allocate	{test,is_integer}	same
+7	6	beam_ssa_codegen / beam_asm	get_tl	{bif,tl}	same
+7	6	beam_ssa_pre_codegen	allocate_heap	jump	same
+7	6	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	jump	move	same
+7	6	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	{test,is_ne_exact}	same
+7	5	beam_ssa_codegen / beam_asm	{gc_bif,map_size}	{gc_bif,map_size}	same
+7	5	beam_ssa_pre_codegen	allocate	{test,is_map}	same
+7	5	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_list}	same
+7	4	beam_ssa_codegen / beam_asm	call_last	line	same
+7	3	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	{bif,self}	same
+7	1	beam_ssa_codegen / beam_asm	{bif,is_boolean}	call_ext_only	same
+6	6	beam_ssa_codegen / beam_asm	call_last	trim	same
+6	6	beam_ssa_codegen / beam_asm	trim	call_ext	same
+6	6	beam_ssa_codegen / beam_asm	{gc_bif,'bsr'}	{gc_bif,'bsr'}	same
+6	6	beam_ssa_pre_codegen	allocate	get_hd	same
+6	6	beam_ssa_type / beam_ssa_opt / beam_jump	line	test_heap	same
+6	6	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_lt}	{test,is_ge}	same
+6	6	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	{test,is_nonempty_list}	same
+6	5	beam_ssa_codegen / beam_asm	{bif,'>='}	{bif,'=<'}	same
+6	5	beam_ssa_codegen / beam_asm	{bif,self}	{bif,self}	same
+6	5	beam_ssa_codegen / beam_asm	{gc_bif,'div'}	{gc_bif,'div'}	same
+6	5	beam_ssa_pre_codegen	allocate	get_tl	same
+6	5	beam_ssa_type / beam_ssa_opt / beam_jump	get_map_elements	{test,is_map}	same
+6	5	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_function}	{test,is_function}	same
+6	4	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	move	same
+6	3	beam_ssa_codegen / beam_asm	{bif,is_atom}	call_ext_only	same
+6	3	beam_ssa_pre_codegen	init_yregs	call	same
+6	2	beam_ssa_type / beam_ssa_opt / beam_jump	test	line	same
+5	5	beam_ssa_codegen / beam_asm	'try'	'catch'	same
+5	5	beam_ssa_codegen / beam_asm	{bif,'<'}	{bif,'>'}	same
+5	5	beam_ssa_pre_codegen	allocate	{test,is_binary}	same
+5	5	beam_ssa_pre_codegen	swap	allocate	same
+5	5	beam_ssa_pre_codegen	{gc_bif,'+'}	allocate	same
+5	5	beam_ssa_pre_codegen	{test,test_arity}	allocate	same
+5	5	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	return	same
+5	5	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{test,is_tagged_tuple}	same
+5	5	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'<'}	{test,is_lt}	same
+5	5	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq}	{test,is_eq}	same
+5	5	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_lt}	move	same
+5	5	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	{test,is_tagged_tuple}	same
+5	4	beam_ssa_codegen / beam_asm	{bif,is_map_key}	{bif,is_map_key}	same
+5	4	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_nil}	same
+5	4	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_tagged_tuple}	get_tuple_element	same
+5	4	beam_ssa_pre_codegen	allocate	{test,is_atom}	same
+5	4	beam_ssa_pre_codegen	init_yregs	get_tuple_element	same
+5	4	beam_ssa_pre_codegen	{test,is_ne}	allocate	same
+5	4	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	put_tuple2	same
+5	4	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_tuple}	same
+5	4	beam_ssa_type / beam_ssa_opt / beam_jump	put_map_assoc	{test,is_map}	same
+5	4	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	select_val	same
+5	4	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq}	{test,is_ne}	same
+5	4	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	{test,is_tuple}	same
+5	3	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_atom}	get_tuple_element	same
+5	3	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_binary}	same
+5	3	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_function2}	{test,is_function2}	same
+5	2	beam_ssa_codegen / beam_asm	badmatch	badmatch	same
+5	2	beam_ssa_pre_codegen	{test,is_float}	allocate	same
+5	2	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_nonempty_list}	same
+5	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	{test,is_map}	same
+4	4	beam_ssa_codegen / beam_asm	label	jump	same
+4	4	beam_ssa_codegen / beam_asm	return	label	same
+4	4	beam_ssa_codegen / beam_asm	swap	call_ext_only	same
+4	4	beam_ssa_codegen / beam_asm	{bif,hd}	{bif,hd}	same
+4	4	beam_ssa_codegen / beam_asm	{gc_bif,bit_size}	{gc_bif,bit_size}	same
+4	4	beam_ssa_opt / beam_ssa_pre_codegen	select_val	get_tuple_element	same
+4	4	beam_ssa_pre_codegen	init_yregs	trim	same
+4	4	beam_ssa_pre_codegen	{gc_bif,'rem'}	allocate	same
+4	4	beam_ssa_pre_codegen	{test,is_boolean}	allocate	same
+4	4	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	recv_marker_reserve	move	same
+4	4	beam_ssa_type / beam_ssa_opt / beam_jump	select_tuple_arity	{test,test_arity}	same
+4	4	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_eq_exact}	same
+4	4	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_nil}	same
+4	4	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'=:='}	{test,is_tuple}	same
+4	4	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,get}	test_heap	same
+4	4	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{bif,'=/='}	same
+4	3	beam_ssa_codegen / beam_asm	{bif,'>='}	{bif,'>='}	same
+4	3	beam_ssa_codegen / beam_asm	{bif,node}	{bif,node}	same
+4	3	beam_ssa_codegen / beam_asm	{gc_bif,'bor'}	{gc_bif,'bor'}	same
+4	3	beam_ssa_codegen / beam_asm	{gc_bif,'bsl'}	{gc_bif,'bsl'}	same
+4	3	beam_ssa_pre_codegen	allocate	test_heap	same
+4	3	beam_ssa_pre_codegen	{bif,hd}	allocate	same
+4	3	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,insufficient},{heap,different},{live,equal}}
+4	3	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{bif,self}	same
+4	3	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,is_integer}	{test,is_integer}	same
+4	3	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	select_val	same
+4	2	beam_ssa_opt / beam_ssa_pre_codegen	get_list	get_tuple_element	same
+4	2	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	put_list	same
+4	2	beam_ssa_pre_codegen	allocate	{test,is_nil}	same
+4	2	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{bif,'=:='}	same
+4	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	test_heap	same
+4	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	select_val	same
+4	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,is_function}	move	same
+3	3	beam_ssa_codegen / beam_asm	bs_create_bin	bs_create_bin	same
+3	3	beam_ssa_codegen / beam_asm	call_only	swap	same
+3	3	beam_ssa_codegen / beam_asm	get_map_elements	get_map_elements	same
+3	3	beam_ssa_codegen / beam_asm	trim	call	same
+3	3	beam_ssa_codegen / beam_asm	{gc_bif,'bxor'}	{gc_bif,'bxor'}	same
+3	3	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	test_heap	same
+3	3	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_atom}	same
+3	3	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_pid}	same
+3	3	beam_ssa_opt / beam_ssa_pre_codegen	{gc_bif,'+'}	get_tuple_element	same
+3	3	beam_ssa_pre_codegen	allocate	{bif,'>'}	same
+3	3	beam_ssa_pre_codegen	allocate_heap	{test,is_eq_exact}	same
+3	3	beam_ssa_pre_codegen	allocate_heap	{test,is_nonempty_list}	same
+3	3	beam_ssa_pre_codegen	bs_create_bin	allocate	same
+3	3	beam_ssa_pre_codegen	recv_marker_reserve	init_yregs	same
+3	3	beam_ssa_pre_codegen	{test,is_eq}	allocate	same
+3	3	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,equal},{heap,equal},{live,excess}}
+3	3	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	call_last	move	same
+3	3	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,tuple_size}	move	same
+3	3	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,'-'}	move	same
+3	3	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,'band'}	move	same
+3	3	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,'rem'}	move	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	get_map_elements	{test,is_tuple}	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_bitstr}	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	swap	test_heap	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	test	move	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'=:='}	{test,is_eq_exact}	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,tuple_size}	{test,test_arity}	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	test_heap	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_list}	line	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nonempty_list}	{test,is_list}	same
+3	3	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_reference}	{test,is_reference}	same
+3	2	beam_ssa_codegen / beam_asm	{bif,'=:='}	{bif,'=='}	same
+3	2	beam_ssa_codegen / beam_asm	{bif,max}	{bif,max}	same
+3	2	beam_ssa_pre_codegen	select_val	allocate_heap	same
+3	2	beam_ssa_pre_codegen	{bif,map_get}	allocate	same
+3	2	beam_ssa_pre_codegen	{gc_bif,length}	allocate_heap	same
+3	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	call	same
+3	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	put_list	same
+3	2	beam_ssa_type / beam_ssa_opt / beam_jump	return	test_heap	same
+3	2	beam_ssa_type / beam_ssa_opt / beam_jump	test	{test,is_eq_exact}	same
+3	2	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,is_boolean}	{test,is_boolean}	same
+3	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_lt}	{bif,'>'}	same
+3	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	{test,is_tuple}	same
+3	1	beam_ssa_type / beam_ssa_opt / beam_jump	swap	{test,is_map}	same
+3	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_reference}	{test,is_map}	same
+2	2	beam_ssa_codegen / beam_asm	call_ext_last	call_ext	same
+2	2	beam_ssa_codegen / beam_asm	fconv	{gc_bif,'*'}	same
+2	2	beam_ssa_codegen / beam_asm	line	call_ext_only	same
+2	2	beam_ssa_codegen / beam_asm	line	call_only	same
+2	2	beam_ssa_codegen / beam_asm	line	swap	same
+2	2	beam_ssa_codegen / beam_asm	{bif,max}	line	same
+2	2	beam_ssa_codegen / beam_asm	{bif,tuple_size}	line	same
+2	2	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_list}	same
+2	2	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,test_arity}	same
+2	2	beam_ssa_opt / beam_ssa_pre_codegen	{gc_bif,'*'}	get_tuple_element	same
+2	2	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_map}	get_tuple_element	same
+2	2	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_ne_exact}	get_tuple_element	same
+2	2	beam_ssa_pre_codegen	allocate	{bif,'=:='}	same
+2	2	beam_ssa_pre_codegen	allocate	{test,is_port}	same
+2	2	beam_ssa_pre_codegen	allocate_heap	{test,is_function2}	same
+2	2	beam_ssa_pre_codegen	allocate_heap	{test,is_list}	same
+2	2	beam_ssa_pre_codegen	allocate_heap	{test,is_nil}	same
+2	2	beam_ssa_pre_codegen	init_yregs	make_fun3	same
+2	2	beam_ssa_pre_codegen	line	allocate_heap	same
+2	2	beam_ssa_pre_codegen	line	init_yregs	same
+2	2	beam_ssa_pre_codegen	put_map_assoc	allocate	same
+2	2	beam_ssa_pre_codegen	put_tuple2	init_yregs	same
+2	2	beam_ssa_pre_codegen	{bif,'=:='}	allocate	same
+2	2	beam_ssa_pre_codegen	{test,is_nonempty_list}	allocate_heap	same
+2	2	beam_ssa_pre_codegen	{test,is_port}	allocate	same
+2	2	beam_ssa_pre_codegen	{test,is_reference}	allocate	same
+2	2	beam_ssa_pre_codegen	{test,is_tuple}	allocate_heap	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen	allocate	allocate	{allocate,{frame,equal},{live,insufficient}}
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen	allocate_heap	allocate_heap	{allocate_heap,{frame,excess},{heap,different},{live,excess}}
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	get_tl	move	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	label	move	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	{bif,get}	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	try_end	move	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,is_map_key}	move	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,node}	move	same
+2	2	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,self}	move	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	call_only	{test,is_nonempty_list}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	get_hd	{test,is_eq_exact}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	get_list	test_heap	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	get_list	{test,is_tuple}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_eq_exact}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_integer}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_ne_exact}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_pid}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	call_only	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	test	{test,is_nil}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	line	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_ne_exact}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_pid}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'=:='}	{test,is_tagged_tuple}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'=='}	{test,is_eq}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,is_tuple}	{test,is_tuple}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{gc_bif,'+'}	test_heap	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_nil}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{bif,'not'}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_eq}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_float}	{test,is_float}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_function2}	{bif,is_function}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{bif,'=<'}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{bif,'>='}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	{test,is_eq_exact}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne}	move	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne}	{test,is_ne}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	{test,is_eq_exact}	same
+2	2	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	call_only	same
+2	1	beam_ssa_codegen / beam_asm	put_tuple2	put_list	same
+2	1	beam_ssa_codegen / beam_asm	{bif,get}	'catch'	same
+2	1	beam_ssa_opt / beam_ssa_pre_codegen	{gc_bif,'bor'}	get_tuple_element	same
+2	1	beam_ssa_pre_codegen	allocate_heap	line	same
+2	1	beam_ssa_pre_codegen	deallocate	get_tuple_element	same
+2	1	beam_ssa_pre_codegen	move	allocate_heap	same
+2	1	beam_ssa_pre_codegen	{gc_bif,'bsl'}	allocate	same
+2	1	beam_ssa_pre_codegen	{test,is_bitstr}	allocate	same
+2	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	call	move	same
+2	1	beam_ssa_type / beam_ssa_opt / beam_jump	call_only	{test,is_map}	same
+2	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{bif,'<'}	same
+2	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{bif,'=/='}	same
+2	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_integer}	same
+1	1	beam_ssa_codegen / beam_asm	call_last	call	same
+1	1	beam_ssa_codegen / beam_asm	call_only	get_list	same
+1	1	beam_ssa_codegen / beam_asm	case_end	case_end	same
+1	1	beam_ssa_codegen / beam_asm	fconv	fconv	same
+1	1	beam_ssa_codegen / beam_asm	fconv	{gc_bif,'+'}	same
+1	1	beam_ssa_codegen / beam_asm	fmove	line	same
+1	1	beam_ssa_codegen / beam_asm	fmove	{gc_bif,'*'}	same
+1	1	beam_ssa_codegen / beam_asm	fmove	{gc_bif,'-'}	same
+1	1	beam_ssa_codegen / beam_asm	get_list	get_hd	same
+1	1	beam_ssa_codegen / beam_asm	jump	label	same
+1	1	beam_ssa_codegen / beam_asm	label	return	same
+1	1	beam_ssa_codegen / beam_asm	line	badmatch	same
+1	1	beam_ssa_codegen / beam_asm	line	call_ext_last	same
+1	1	beam_ssa_codegen / beam_asm	line	trim	same
+1	1	beam_ssa_codegen / beam_asm	line	{bif,hd}	same
+1	1	beam_ssa_codegen / beam_asm	line	{gc_bif,'+'}	same
+1	1	beam_ssa_codegen / beam_asm	put_map_assoc	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	recv_marker_clear	put_tuple2	same
+1	1	beam_ssa_codegen / beam_asm	trim	trim	same
+1	1	beam_ssa_codegen / beam_asm	{bif,'<'}	{bif,'<'}	same
+1	1	beam_ssa_codegen / beam_asm	{bif,'=/='}	{bif,'/='}	same
+1	1	beam_ssa_codegen / beam_asm	{bif,'=='}	{bif,'=='}	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_binary}	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_integer}	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_list}	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_list}	line	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_pid}	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_port}	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	{bif,is_reference}	call_ext_only	same
+1	1	beam_ssa_codegen / beam_asm	{bif,min}	line	same
+1	1	beam_ssa_codegen / beam_asm	{bif,self}	'try'	same
+1	1	beam_ssa_codegen / beam_asm	{bif,tl}	{bif,tl}	same
+1	1	beam_ssa_codegen / beam_asm	{gc_bif,abs}	{gc_bif,abs}	same
+1	1	beam_ssa_codegen / beam_asm	{gc_bif,float}	{gc_bif,float}	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	jump	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_boolean}	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_function2}	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_integer}	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	get_tuple_element	{test,is_ne_exact}	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	jump	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	remove_message	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	swap	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	update_record	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	{bif,get}	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	{gc_bif,'-'}	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	{gc_bif,round}	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_function}	get_tuple_element	same
+1	1	beam_ssa_opt / beam_ssa_pre_codegen	{test,is_nil}	get_tuple_element	same
+1	1	beam_ssa_pre_codegen	allocate	{bif,'=/='}	same
+1	1	beam_ssa_pre_codegen	allocate	{bif,'=='}	same
+1	1	beam_ssa_pre_codegen	allocate	{bif,self}	same
+1	1	beam_ssa_pre_codegen	allocate	{test,is_function}	same
+1	1	beam_ssa_pre_codegen	allocate	{test,is_lt}	same
+1	1	beam_ssa_pre_codegen	allocate	{test,is_ne_exact}	same
+1	1	beam_ssa_pre_codegen	allocate_heap	test_heap	same
+1	1	beam_ssa_pre_codegen	allocate_heap	{bif,'=/='}	same
+1	1	beam_ssa_pre_codegen	allocate_heap	{test,is_integer}	same
+1	1	beam_ssa_pre_codegen	bs_start_match4	allocate_heap	same
+1	1	beam_ssa_pre_codegen	deallocate	test_heap	same
+1	1	beam_ssa_pre_codegen	get_list	init_yregs	same
+1	1	beam_ssa_pre_codegen	get_map_elements	allocate_heap	same
+1	1	beam_ssa_pre_codegen	init_yregs	test_heap	same
+1	1	beam_ssa_pre_codegen	init_yregs	{bif,get}	same
+1	1	beam_ssa_pre_codegen	init_yregs	{bif,self}	same
+1	1	beam_ssa_pre_codegen	make_fun3	init_yregs	same
+1	1	beam_ssa_pre_codegen	return	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,'=/='}	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,is_function}	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,is_integer}	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,is_map_key}	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,is_port}	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,max}	allocate	same
+1	1	beam_ssa_pre_codegen	{bif,min}	allocate	same
+1	1	beam_ssa_pre_codegen	{gc_bif,'bxor'}	init_yregs	same
+1	1	beam_ssa_pre_codegen	{test,is_map}	allocate_heap	same
+1	1	beam_ssa_pre_codegen	{test,is_number}	allocate	same
+1	1	beam_ssa_pre_codegen	{test,is_tuple}	init_yregs	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	fconv	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	call_last	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	remove_message	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	move	try_end	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	put_map_assoc	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	return	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	send	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,'=/='}	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,get}	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{bif,max}	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,'+'}	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,'bxor'}	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,'div'}	move	same
+1	1	beam_ssa_pre_codegen / beam_ssa_codegen / beam_block	{gc_bif,binary_part}	move	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	call_only	{test,is_integer}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	call_only	{test,is_lt}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	call_only	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	fmove	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_hd	{test,is_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_hd	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_list	{test,is_nil}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_list	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_map_elements	{test,is_integer}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_map_elements	{test,is_nonempty_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	get_map_elements	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	jump	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_integer}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_map}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	line	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_lt}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	move	{test,is_ne}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	put_map_exact	{test,is_map}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	return	{test,is_eq_exact}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	return	{test,is_ne_exact}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	return	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	return	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	select_tuple_arity	{test,is_nonempty_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	select_tuple_arity	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	select_val	{test,is_boolean}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	swap	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test	test	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test	{test,is_nonempty_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	get_hd	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	get_tl	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	select_val	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{bif,'=:='}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_binary}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_boolean}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_function2}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_function}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	test_heap	{test,is_nonempty_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,'=:='}	{test,is_nil}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,get}	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,is_pid}	{test,is_pid}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,node}	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{bif,self}	{test,is_function2}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{gc_bif,'-'}	test_heap	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{gc_bif,byte_size}	{test,is_binary}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{gc_bif,round}	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_integer}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_nonempty_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_reference}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_atom}	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_binary}	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_bitstr}	{test,is_bitstr}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_boolean}	select_val	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_boolean}	{test,is_boolean}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_boolean}	{test,is_ne_exact}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	call_only	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{bif,'=='}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_atom}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_map}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq_exact}	{test,is_ne}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq}	move	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_eq}	{bif,'=='}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ge}	{test,is_eq_exact}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_integer}	line	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_integer}	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_integer}	{test,is_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_list}	{test,is_map}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_map}	{test,is_boolean}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	test_heap	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{bif,'=:='}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{bif,'not'}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne_exact}	{test,is_nonempty_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_ne}	{bif,'=='}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_nil}	{test,is_tagged_tuple}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_number}	move	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_pid}	move	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_pid}	{test,is_eq_exact}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_pid}	{test,is_map}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_reference}	move	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	line	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	test_heap	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_list}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,is_nil}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tagged_tuple}	{test,test_arity}	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,is_tuple}	call_only	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,test_arity}	move	same
+1	1	beam_ssa_type / beam_ssa_opt / beam_jump	{test,test_arity}	{test,is_nonempty_list}	same

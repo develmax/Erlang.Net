@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=routed_maps,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+ignored=M:handle(1),ignored=M:handle(#{body=>hello,info=>#{}}),
+I=#{body=>x,info=>#{stamp=>1}},S=I#{info=>#{skip=>true,stamp=>2}},
+{local,I}=M:handle(I),T=os:type(),receive {local,#{kind:=absent,body:={missing,receiver},info:=#{stamp:=T}}}->ok after 0->error(fallback) end,
+receive {local,I}->ok after 0->error(ordinary) end,{local,S}=M:handle(S),receive {local,S}->ok after 0->error(skipped) end,
+{'EXIT',{{case_clause,other},_}}=(catch M:handle(I#{info=>#{skip=>other,stamp=>3}})),
+true=register(routed_maps_target,self()),{event,I}=M:handle(I),receive {event,I}->ok after 0->error(registered) end,
+receive _->error(extra) after 0->ok end,io:format("ok~n"),halt().

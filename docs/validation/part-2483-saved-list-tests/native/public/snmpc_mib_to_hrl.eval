@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=snmpc_mib_to_hrl,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+In=filename:join([code:priv_dir(snmp),"mibs","SNMPv2-MIB.bin"]),
+Out=os:getenv("PARITY_HRL"),false=filelib:is_file(Out),
+ok=M:convert(In,Out,"SNMPv2-MIB"),{ok,B}=file:read_file(Out),true=byte_size(B)>100,
+{_,_}=binary:match(B,<<"Notifications">>),io:format("ok~n"),halt().

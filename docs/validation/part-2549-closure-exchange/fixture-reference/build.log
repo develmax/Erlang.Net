@@ -1,0 +1,6 @@
+artifacts/beam-local/part-2550/closure_exchange.erl:6:38: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    6| protected(Fs) -> lists:map(fun(F) -> catch F() end,Fs).
+%     |                                      ^
+

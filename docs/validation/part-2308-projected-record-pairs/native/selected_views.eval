@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=selected_views,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{a,z}=M:part({x,a,z}),{x,z}=M:part({x,123,z}),P=self(),N=node(),{P,N}=M:part(P),bad=M:part(bad),
+{ready,{row,L,R,true}}=M:format({row,{x,a,z},b,none}),"a:z"=lists:flatten(L),"b:z"=lists:flatten(R),
+try M:format(other) of _->halt(2) catch error:function_clause->ok end,io:format("ok~n"),halt().

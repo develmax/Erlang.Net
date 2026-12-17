@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=diameter_sync,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+timeout=M:call(test,foo,1,100), timeout=M:cast(test,foo,1,100),io:format("ok~n"),halt().

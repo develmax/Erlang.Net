@@ -1,0 +1,34 @@
+{
+  "edoc_doclet": {
+    "total": 36,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "group_history": {
+    "total": 39,
+    "equal": 23,
+    "old": 22,
+    "gained": [
+      "is_user/0"
+    ],
+    "lost": [],
+    "changed": [
+      "is_user/0"
+    ]
+  },
+  "snmp_generic_mnesia": {
+    "total": 28,
+    "equal": 10,
+    "old": 9,
+    "gained": [
+      "table_set_elements/3"
+    ],
+    "lost": [],
+    "changed": [
+      "table_set_elements/3"
+    ]
+  }
+}

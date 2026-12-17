@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=diameter_capx,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+C={diameter_caps,"host","realm",[{127,0,0,1}],7,"app",[],[],[4],[],[],[],[],[]},
+K='Vendor-Id',V='Vendor-Specific-Application-Id',
+lists:foreach(fun({Dict,In,Out})->
+ Tag=Dict:name2rec(V),Rec={Tag,In,[4],[]},
+ Args=setelement(12,C,[Rec,[{K,In},{other,unchanged}]]),
+ {ok,R}=M:build_CER(Args,Dict),
+ [{Tag,Out,[4],[]},[{K,Out},{other,unchanged}]]=Dict:'#get-'(V,R)
+end,[{diameter_gen_base_rfc3588,7,[7]},{diameter_gen_base_rfc6733,[7],7}]),
+io:format("ok~n"),halt().

@@ -4,6 +4,124 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // A raising BIF with failure label zero either produces its value or
+    // leaves the function. It has no local failure edge into the frame.
+    // If the first test can return an original argument, only its single
+    // remaining successor needs the frame and the argument shuffle.
+    private static byte[]? DelayProjectedReturnFrame(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body
+    )
+    {
+        BeamProjectionFlow? flow = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int info = 0; info + 2 < body.Count; info++)
+        {
+            if (body[info].Definition.Opcode != FunctionInfo || body[info + 1].Definition.Opcode != Label)
+            {
+                continue;
+            }
+
+            int bif = info + 2;
+            while (bif < body.Count && body[bif].Definition.Opcode == Line)
+            {
+                bif++;
+            }
+
+            int frame = bif + 1;
+            if (frame >= body.Count || body[bif] is not
+                {
+                    Definition.Opcode: BifTwo,
+                    Operands: [{ Value.IsZero: true }, _, _, _, { Kind: BeamOperandParameters.X, TypeIndex: null } result]
+                }
+                || body[frame] is not
+                {
+                    Definition.Opcode: Allocate,
+                    Operands: [{ Value.Sign: > 0 } width, var live]
+                }
+                || live.Value <= result.Value || live.Value >= FirstReservedXRegister)
+            {
+                continue;
+            }
+
+            var saved = new Dictionary<int, BeamOperand>();
+            int move = frame + 1;
+            while (move < body.Count && body[move] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } from,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } to]
+                } && from.Value < live.Value && to.Value < width.Value)
+            {
+                saved[(int)to.Value] = from;
+                move++;
+            }
+
+            int guard = move + 1;
+            int exit = guard + 1;
+            if (exit + 4 >= body.Count || body[move] is not { Definition.Opcode: Move, Operands: [var value, var input] }
+                || value != result || !IsBareX0(input)
+                || body[guard] is not
+                {
+                    Definition.Opcode: ExactEqualTest or IsNil,
+                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 } failure, var tested, ..]
+                }
+                || input != tested
+                || body[guard].Definition.Opcode == ExactEqualTest && !IsNonRegisterValue(body[guard].Operands[2])
+                || body[exit] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } slot, var destination]
+                }
+                || destination != input || !saved.TryGetValue((int)slot.Value, out var original)
+                || body[exit + 1] is not { Definition.Opcode: Deallocate, Operands: [var size] }
+                || size != width || body[exit + 2].Definition.Opcode != Return
+                || body[exit + 3].Definition.Opcode != Label)
+            {
+                continue;
+            }
+
+            flow ??= new BeamProjectionFlow(body);
+            if (!flow.TryGetSingleForwardTarget(guard, (int)failure.Value, out int continuation)
+                || continuation != exit + 3)
+            {
+                continue;
+            }
+
+            // Preserve the constant operand verbatim, including extended
+            // literal indexes. The predicate now reads the original BIF result.
+            output.Write(code.Span[copied..body[frame].Offset]);
+            int operands = body[guard].Offset + 1;
+            var cursor = new BeamCursor(code[operands..]);
+            _ = BeamCompactReader.Read(cursor);
+            output.Write(code.Span[body[guard].Offset..(operands + cursor.Position)]);
+            _ = BeamCompactReader.Read(cursor);
+            WriteRegister(output, result);
+            output.Write(code.Span[(operands + cursor.Position)..body[exit].Offset]);
+            if (original != destination)
+            {
+                output.WriteByte(Move);
+                WriteRegister(output, original);
+                WriteRegister(output, destination);
+            }
+
+            copied = body[continuation + 1].Offset;
+            output.Write(code.Span[body[exit + 2].Offset..copied]);
+            output.Write(code.Span[body[frame].Offset..body[guard].Offset]);
+            info = continuation;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     private static byte[]? DelayEntryStackFrame(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,
@@ -134,6 +252,18 @@ internal sealed partial class BeamModuleCompiler
                     end,
                     ref flow
                 );
+            }
+
+            if (!closedListMatchesOnly && plan is null
+                && PlanEmptyApplyFrame(
+                    body,
+                    start,
+                    end,
+                    isFramelessExternalTail
+                ) is { } fork)
+            {
+                allocationIndex = fork.Allocation;
+                plan = fork.Placement;
             }
 
             if (plan is { } placement)
@@ -291,6 +421,95 @@ internal sealed partial class BeamModuleCompiler
 
         bool IsTemporaryDead(int index, BeamOperand value) =>
             (flow ??= new BeamProjectionFlow(body)).IsBranchTemporaryDead(index, value);
+    }
+
+    // An empty frame preserves the return address for apply. A sibling
+    // static tail does not need it. Move setup across the read-only test
+    // only if its failure edge owns the dynamic branch.
+    private static (int Allocation, EntryFramePlacement Placement)? PlanEmptyApplyFrame(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int end,
+        Func<BeamInstruction, bool> canDiscard
+    )
+    {
+        for (int allocation = start; allocation + 5 < end; allocation++)
+        {
+            if (body[allocation] is not { Definition.Opcode: Allocate, Operands: [{ Value.IsZero: true }, var live] }
+                || body[allocation + 1] is not
+                {
+                    Definition.Opcode: ExactEqualTest or ExactNotEqualTest,
+                    Operands: [{ Kind: BeamOperandParameters.Label } miss, var left, var right]
+                }
+                || left.Kind == BeamOperandParameters.Y || right.Kind == BeamOperandParameters.Y)
+            {
+                continue;
+            }
+
+            int tail = SkipLines(allocation + 2);
+            if (tail + 2 >= end || body[tail] is not
+                {
+                    Definition.Opcode: TailExternalCallWithFrame or TailLocalCallWithFrame,
+                    Operands: [_, _, { Value.IsZero: true }]
+                } direct
+                || direct.Definition.Opcode == TailExternalCallWithFrame && !canDiscard(direct)
+                || body[tail + 1] is not { Definition.Opcode: Label, Operands: [var label] } || label.Value != miss.Value)
+            {
+                continue;
+            }
+
+            int target = tail + 2;
+            int apply = SkipLines(target);
+            while (apply < end && body[apply] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: not BeamOperandParameters.Y }, { Kind: BeamOperandParameters.X }]
+                })
+            {
+                apply = SkipLines(apply + 1);
+            }
+
+            if (apply >= end || body[apply] is not { Definition.Opcode: TailDynamicApply, Operands: [_, { Value.IsZero: true }] })
+            {
+                continue;
+            }
+
+            bool shared = false;
+            for (int index = start; index < end; index++)
+            {
+                if (index != allocation + 1 && index != tail + 1 && body[index].Operands.Any(operand =>
+                    operand.Kind == BeamOperandParameters.Label && operand.Value == miss.Value))
+                {
+                    shared = true;
+                    break;
+                }
+            }
+            if (shared)
+            {
+                continue;
+            }
+
+            return (allocation, new EntryFramePlacement(
+                allocation + 1,
+                [],
+                [tail],
+                new Dictionary<int, int> { [target] = (int)live.Value },
+                new Dictionary<int, int>(),
+                new Dictionary<int, (int Slot, int Register)[]>()
+            ));
+        }
+
+        return null;
+
+        int SkipLines(int index)
+        {
+            while (index < end && body[index].Definition.Opcode == Line)
+            {
+                index++;
+            }
+
+            return index;
+        }
     }
 
     private static EntryFramePlacement? PlanDiscardedEntryListHead(

@@ -1,0 +1,204 @@
+{
+  "Partial": true,
+  "SelectedCount": 32,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+    "compiler/beam/documentation-follows-typed-record-fields",
+    "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+    "compiler/beam/keeps-a-required-record-field-across-optional-joins",
+    "compiler/beam/keeps-checked-pair-callback-roots-per-list-result",
+    "compiler/beam/keeps-checked-pair-tails-and-lookup-roots-in-pinned-registers",
+    "compiler/beam/keeps-checked-record-callback-protection",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-literal-arguments-in-optional-record-calls",
+    "compiler/beam/keeps-literal-record-leaf-and-badrecord-in-x",
+    "compiler/beam/keeps-named-and-bounded-record-fields-live-until-optional-encoding",
+    "compiler/beam/lifts-list-generators-from-checked-record-fields",
+    "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+    "compiler/beam/local-success-atom-or-tuple-result",
+    "compiler/beam/orders-overlapping-record-call-frame-slots",
+    "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+    "compiler/beam/places-leading-catch-token-and-terminal-tuple-results",
+    "compiler/beam/preserves-the-leading-named-default-and-later-record-fields",
+    "compiler/beam/private-tuple-call-result",
+    "compiler/beam/project-record-field-only-on-owning-edge",
+    "compiler/beam/promotes-terminal-tuple-result-scratch",
+    "compiler/beam/record-field-carries-successful-number",
+    "compiler/beam/refines-guarded-number-record-fields",
+    "compiler/beam/retains-record-fields-across-object-selected-encoding",
+    "compiler/beam/schedules-live-checked-pair-list-arguments",
+    "compiler/beam/shares-a-checked-pair-after-closing-catch",
+    "compiler/beam/shares-checked-pair-head-through-ordered-lookup",
+    "compiler/beam/shares-record-fields-across-an-exclusive-literal-retry",
+    "compiler/beam/sinks-checked-pair-field-into-closed-string-arms",
+    "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+    "compiler/beam/uses-dominating-record-guard-for-field-access",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame"
+  ],
+  "Passed": 32,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/local-success-atom-or-tuple-result",
+      "Status": "Passed",
+      "Milliseconds": 4021
+    },
+    {
+      "Name": "compiler/beam/record-field-carries-successful-number",
+      "Status": "Passed",
+      "Milliseconds": 294
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-record-leaf-and-badrecord-in-x",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/refines-guarded-number-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 899
+    },
+    {
+      "Name": "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/shares-record-fields-across-an-exclusive-literal-retry",
+      "Status": "Passed",
+      "Milliseconds": 239
+    },
+    {
+      "Name": "compiler/beam/private-tuple-call-result",
+      "Status": "Passed",
+      "Milliseconds": 393
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+      "Status": "Passed",
+      "Milliseconds": 306
+    },
+    {
+      "Name": "compiler/beam/documentation-follows-typed-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/orders-overlapping-record-call-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 231
+    },
+    {
+      "Name": "compiler/beam/places-leading-catch-token-and-terminal-tuple-results",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/promotes-terminal-tuple-result-scratch",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-pair-field-into-closed-string-arms",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/schedules-live-checked-pair-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-pair-callback-roots-per-list-result",
+      "Status": "Passed",
+      "Milliseconds": 215
+    },
+    {
+      "Name": "compiler/beam/shares-checked-pair-head-through-ordered-lookup",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/beam/project-record-field-only-on-owning-edge",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-pair-tails-and-lookup-roots-in-pinned-registers",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-record-callback-protection",
+      "Status": "Passed",
+      "Milliseconds": 425
+    },
+    {
+      "Name": "compiler/beam/retains-record-fields-across-object-selected-encoding",
+      "Status": "Passed",
+      "Milliseconds": 264
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-from-checked-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/beam/keeps-a-required-record-field-across-optional-joins",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-arguments-in-optional-record-calls",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/shares-a-checked-pair-after-closing-catch",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16566
+    },
+    {
+      "Name": "compiler/beam/keeps-named-and-bounded-record-fields-live-until-optional-encoding",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/preserves-the-leading-named-default-and-later-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 96
+    }
+  ]
+}

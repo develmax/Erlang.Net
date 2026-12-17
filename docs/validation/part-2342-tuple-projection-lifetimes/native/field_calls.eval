@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=field_calls,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[1,2,3]=M:collect({data,[2],[1],[{item,[3,1]}]}),[]=M:collect({data,[],[],[]}),
+T={one,two,three},{[one,two,three],three}=M:pair(T),{[T],three}=M:forward(T),{[T],three}=M:twice(T),
+try M:collect({bad,[],[],[]}) of _->error(accepted) catch error:function_clause->ok end,
+try M:collect({data,bad,[],[other]}) of _->error(accepted) catch error:function_clause->ok end,
+try M:collect({data,bad,[],[]}) of _->error(accepted) catch error:badarg->ok end,
+io:format("ok~n"),halt().

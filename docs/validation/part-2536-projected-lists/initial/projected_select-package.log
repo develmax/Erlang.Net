@@ -1,0 +1,16 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=projected_select,{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(X,A)->{X,A} end,
+{b,{alpha,one}}=M:pair(F,{alpha,b}),{7,{beta,one}}=M:pair(F,{beta,7}),{z,{delta,two}}=M:pair(F,{delta,z}),
+{bad,other}=M:pair(F,other),{bad,{none,2}}=M:pair(F,{none,2}),{bad,{alpha}}=M:pair(F,{alpha}),
+{b,{beta,one}}=M:plain(F,beta,b),{bad,{wrong,7}}=M:plain(F,wrong,7),
+{2,{1,one}}=M:shape(F,{short,1,2}),{3,{2,{1,two}}}=M:shape(F,{long,1,2,3}),
+{bad,{wrong,1,2}}=M:shape(F,{wrong,1,2}),{bad,{long,1,2}}=M:shape(F,{long,1,2}),
+{bad,{a,b}}=M:same(F,{a,b}),{x,{x,zero}}=M:same(F,{x,x}),
+G=fun(X,zero)->put(key,[X|get(key)]) end,put(key,[]),done=M:step(G,[[a],[b]]),[[b],[a]]=get(key),
+{bad,[3,4]}=M:step(G,[[],3,4]),[[],[b],[a]]=get(key),{bad,tail}=M:step(F,[[]|tail]),
+io:format("ok~n"),halt().
+
+
+Runtime terminating during boot ({{badmatch,["D",":","/","D","i","s","t","r","/","W","o","r","k","/","C","o","d","e","x","/","E","r","l","a","n","g",".","N","e","t","/","E","r","l","a","n","g",".","N","e","t","/","a","r","t","i","f","a","c","t","s","/","b","e","a","m","-","p","a","r","i","t","y","-","l","o","c","a","l","-","2","0","2","6","1","2","1","6","/","p","a","r","t","-","2","5","3","7","/","c","h","e","c","k","-","s","e","l","e","c","t","i","o","n","/","p","r","o","j","e","c","t","e","d","_","s","e","l","e","c","t",".","b","e","a","m"]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2537/native/projected_select-package.log.dump...done

@@ -6,6 +6,319 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record DepthArm(
+            EventRecord Record,
+            int Field,
+            Term? Tag,
+            Expr.Binary Step
+        );
+
+        private bool TryEmitDepthWalk(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 4 || function.IsInlineFailure || !CanEmitClosedTryTuple(function)
+                || function.Clauses.Count < 5 || !entries.TryGetValue((function.Name, function.Arity), out int entry)
+                || function.Clauses[0] is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable a, Erlang.Pattern.Variable b, Erlang.Pattern.Variable c,
+                        Erlang.Pattern.Literal { Value: Integer limit }], Body: Expr.Literal { Value: Atom rejected }
+                } || !IndependentVariables([a, b, c])
+                || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [
+                    var nil, Erlang.Pattern.Variable accumulated, Erlang.Pattern.Variable category, Erlang.Pattern.Variable ignored],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom success },
+                        Expr.List { Items: [Expr.Variable label], Tail: Expr.Variable elements }]
+                    }
+                } || !IsEmptyListPattern(nil) || !IndependentVariables([accumulated, category, ignored])
+                || IsWildcard(accumulated) || IsWildcard(category) || accumulated.Name != elements.Name || label.Name != category.Name
+                || function.Clauses[^2] is not
+                {
+                    Guard: null, Patterns: [
+                    Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable tail },
+                    Erlang.Pattern.Variable acc, Erlang.Pattern.Variable kind, Erlang.Pattern.Variable depth],
+                    Body: Expr.Case { Value: Expr.Call test } decision
+                } || !ReadBooleanBranches(decision, out var yes, out var no)
+                || no is not Expr.Literal negative || !negative.Value.Equals(rejected)
+                || yes is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Call children, var seed, Expr.Call classify, Expr.Binary descend] } inner,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Tuple
+                        {
+                            Items: [Erlang.Pattern.Literal tag,
+                            Erlang.Pattern.Variable key]
+                        }],
+                        Body: Expr.Call
+                        {
+                            Arguments: [Expr.Variable rest, Expr.List
+                            {
+                                Items: [Expr.Variable payload], Tail: Expr.Variable old
+                            }, Expr.Variable outer, Expr.Binary resume]
+                        } next
+                    },
+                    { Guard: null, Patterns: [Erlang.Pattern.Literal missing], Body: Expr.Literal absent }
+                    ]
+                }
+                || !DistinctBindings(
+                    head,
+                    tail,
+                    acc,
+                    kind,
+                    depth,
+                    key
+                )
+                || !tag.Value.Equals(success) || !missing.Value.Equals(rejected) || !absent.Value.Equals(rejected)
+                || !TryFoldSourceConstant(seed, out var initial) || initial is not Nil
+                || !Unary(test) || !Unary(children) || !Unary(classify)
+                || !Self(inner) || !Self(next) || !Decrements(descend, depth) || !Decrements(resume, depth)
+                || rest.Name != tail.Name || payload.Name != key.Name || old.Name != acc.Name || outer.Name != kind.Name)
+            {
+                return false;
+            }
+
+            var arms = new SortedDictionary<int, DepthArm>();
+            foreach (var clause in function.Clauses.Skip(1).SkipLast(2))
+            {
+                if (clause is not
+                    {
+                        Guard: null, Patterns: [
+                    Erlang.Pattern.List { Items: [var pattern], Tail: Erlang.Pattern.Variable remaining },
+                    Erlang.Pattern.Variable prior, Erlang.Pattern.Variable current, Erlang.Pattern.Variable count],
+                        Body: Expr.Call { Arguments: [var list, var state, Expr.Variable forwarded, Expr.Binary step] } call
+                    } || !Self(call) || !Decrements(step, count) || forwarded.Name != current.Name
+                    || ReadEventRecord(pattern) is not { Alias: null, Fields.Count: 1 } record
+                    || !DistinctBindings(
+                        remaining,
+                        prior,
+                        current,
+                        count
+                    )
+                    || new[] { remaining, prior, current, count }.Any(v => record.Fields.ContainsKey(v.Name)))
+                {
+                    return false;
+                }
+
+                var (name, position) = record.Fields.Single();
+                Term? marker;
+                if (list is Expr.List { Items: [Expr.Variable item], Tail: Expr.Variable suffix }
+                    && state is Expr.Variable same && item.Name == name && suffix.Name == remaining.Name && same.Name == prior.Name)
+                {
+                    marker = null;
+                }
+                else if (list is Expr.Variable unchanged && unchanged.Name == remaining.Name
+                    && state is Expr.List
+                    {
+                        Items: [Expr.List { Items: [Expr.Literal literal, Expr.Variable selected], Tail: null }],
+                        Tail: Expr.Variable previous
+                    } && selected.Name == name && previous.Name == prior.Name)
+                {
+                    marker = literal.Value;
+                }
+                else
+                {
+                    return false;
+                }
+                if (!arms.TryAdd(record.Count, new(
+                    record,
+                    position,
+                    marker,
+                    step
+                )))
+                {
+                    return false;
+                }
+            }
+
+            // Every recursive edge above preserves an integer countdown.
+            // A public or indirect entry may pass a float, so retain the
+            // untyped arithmetic and the exact (not numeric) limit test.
+            bool integer = HasOnlyLocalCalls(
+                function,
+                4,
+                (caller, call) =>
+                caller.Name == function.Name && caller.Arity == function.Arity || call.Arguments[3] is Expr.Literal { Value: Integer }
+            );
+            bool boolean = IsExhaustiveLocalBooleanSelector(test);
+            int more = Label();
+            var starts = new Dictionary<int, int>();
+            foreach (int width in arms.Keys.Reverse())
+            {
+                starts.Add(width, Label());
+            }
+            int general = Label();
+            int positive = boolean ? 0 : Label();
+            int reject = Label();
+            int empty = Label();
+            int invalid = boolean ? 0 : Label();
+            owner.Op(ExactEqualTest, LabelTag, more);
+            EmitCount(XRegisterTag, 3);
+            owner.LiteralOperand(limit);
+            owner.EmitConstant(rejected, 0);
+            owner.instructions.WriteByte(Return);
+
+            Mark(more);
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                4,
+                XRegisterTag,
+                0
+            );
+            owner.EmitTupleArityDispatch(general, arms.Keys.Select(width => (width, starts[width])).ToArray(), 4);
+            foreach (var (width, arm) in arms.Reverse())
+            {
+                Mark(starts[width]);
+                owner.EmitTuplePart(4, 0, 5);
+                owner.EmitAtomTest(5, arm.Record.Tag.Name, general);
+                var previous = location;
+                Subtract(
+                    arm.Step,
+                    5,
+                    3,
+                    ref previous
+                );
+                EmitOwnedRecordHeap((arm.Tag is null ? 1 : 3) * ConsHeapWords, 5);
+                owner.EmitTuplePart(4, arm.Field, 4);
+                if (arm.Tag is null)
+                {
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 4), 0, 0);
+                }
+                else
+                {
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 4), null, 4);
+                    EmitBranchCons(() => owner.LiteralOperand(arm.Tag), 4, 4);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 4), 1, 1);
+                }
+                EmitTailLocal(entry, 4, null);
+            }
+
+            Mark(general);
+            EmitFrameAllocation(5, 5);
+            SaveOutgoingX(4, 0);
+            SaveOutgoingX(0, 1);
+            SaveOutgoingX(3, 2);
+            SaveOutgoingX(2, 3);
+            SaveOutgoingX(1, 4);
+            owner.MoveToX0(XRegisterTag, 4);
+            var at = EmitBranchCall(test, location);
+            if (boolean)
+            {
+                owner.EmitAtomTest(0, ErlangBooleanAtoms.True, reject);
+            }
+            else
+            {
+                EmitBooleanSelector(positive, reject, invalid);
+            }
+
+            ReloadOutgoingY(0, 0);
+            at = EmitBranchCall(children, at);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            at = EmitBranchCall(classify, at);
+            Subtract(
+                descend,
+                1,
+                3,
+                ref at
+            );
+            owner.EmitConstant(initial, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 0);
+            EmitFrameInitialization(0, 1);
+            at = EmitBranchCall(inner, at);
+            EmitTakeTest(reject);
+            Subtract(
+                resume,
+                1,
+                1,
+                ref at
+            );
+            EmitOwnedRecordHeap(ConsHeapWords, 2);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(PutList, XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 4);
+            owner.Operand(XRegisterTag, 0);
+            ReloadOutgoingY(3, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                3
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(1, 0);
+            EmitTailLocal(entry, 4, 5);
+
+            Mark(reject);
+            owner.EmitConstant(rejected, 0);
+            owner.EmitFrameReturn(5);
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            EmitOwnedRecordHeap(ConsHeapWords + 3, 3);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 2), 1, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(success);
+            owner.Operand(XRegisterTag, 0);
+            owner.instructions.WriteByte(Return);
+            if (!boolean)
+            {
+                EmitBooleanCaseFailure(invalid, CaseSourceLocation(decision));
+            }
+
+            return true;
+
+            bool Unary(Expr.Call call) => MatchesVariables(call.Arguments, head) && TryResolveOrdinaryCallTarget(call, out _);
+
+            bool Self(Expr.Call call) => call.Function == function.Name && HasOrdinaryClosedTryTarget(call);
+
+            static bool Decrements(Expr.Binary operation, Erlang.Pattern.Variable input) =>
+                operation is
+                {
+                    Operator: ErlangOperators.Minus, Left: Expr.Variable source,
+                    Right: Expr.Literal { Value: Integer }
+                } && input.Name == source.Name;
+
+            void EmitCount(int registerTag, int register)
+            {
+                if (integer)
+                {
+                    owner.EmitTypedRegister(register, IntegerTypeBits, registerTag: registerTag);
+                }
+                else
+                {
+                    owner.Operand(registerTag, register);
+                }
+            }
+
+            void Subtract(
+                Expr.Binary step,
+                int live,
+                int destination,
+                ref BeamSourceLocation previous
+            )
+            {
+                owner.EmitArithmeticLine(step.SourceLine, ref previous);
+                EmitCheckedArithmetic(step.Operator, live);
+                EmitCount(live == 5 ? XRegisterTag : YRegisterTag, live == 5 ? 3 : 2);
+                owner.LiteralOperand(((Expr.Literal)step.Right).Value);
+                owner.Operand(XRegisterTag, destination);
+            }
+        }
+
         private BeamSourceLocation EmitBranchCall(Expr.Call call, BeamSourceLocation previous)
         {
             owner.EmitCallLine(call, previous);

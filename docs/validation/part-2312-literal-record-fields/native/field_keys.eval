@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=field_keys,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+absent=M:make(absent),V=M:make(<<1,2>>),{option,{1,2,3},off,<<1,2>>}=V,absent=M:find([]),absent=M:find(missing),
+<<1,2>>=M:find([other,{option,{1,2,3.0},off,bad},V]),
+{yes,[x,x]}=M:decode({packet,{4,5,6},x}),{no,{unknown,{4,5,6.0}}}=M:decode({packet,{4,5,6.0},x}),
+5=M:variable({packet,{5,5,6},x}),missing=M:variable({packet,{5,4,6},x}),
+try M:make(bad) of _->halt(2) catch error:function_clause->ok end,
+try M:find([bad|bad]) of _->halt(3) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

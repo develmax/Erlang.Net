@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=diameter_reg,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+P=self(),D=#{abc=>[[P|tag],{P,other}]},
+true=register(M,spawn(fun Loop()->receive {'$gen_call',From,state}->gen_server:reply(From,{state,id,D,none}),Loop() end end)),
+[{abc,[{P,tag}]}]=M:subs(),[{abc,[{P,other}]}]=M:waits(),io:format("ok~n"),halt().

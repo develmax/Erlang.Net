@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=tftp_lib,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{tftp_msg_req,read,"Name","octet",[],_}=M:decode_msg(<<1:16,"Name",0,"OCTET",0>>),
+{tftp_msg_req,write,"Path","netascii",[],_}=M:decode_msg(<<2:16,"Path",0,"NETASCII",0>>),
+{tftp_msg_error,_, "Fail",_}=M:decode_msg(<<5:16,1:16,"Fail",0>>),
+{tftp_msg_oack,[{"blksize","512"}]}=M:decode_msg(<<6:16,"BLKSIZE",0,"512",0>>),
+{tftp_decode_error,_}=M:decode_msg(<<1:16,"NoMode",0>>),io:format("ok~n"),halt().

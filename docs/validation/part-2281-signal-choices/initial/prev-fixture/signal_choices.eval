@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=signal_choices,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+process_flag(trap_exit,true),Other={'EXIT',self(),old},self()!Other,
+hello=M:run(hello,3000),receive Other->ok after 0->halt(2) end,io:format("ok~n"),halt().

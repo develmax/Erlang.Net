@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=diameter_reg,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+{ok,S}=M:init([]),P=self(),From={P,make_ref()},
+{reply,[],S1}=M:handle_call({subscribe,key,notice},From,S),
+{reply,true,S2}=M:handle_call({add,true,key},From,S1),
+receive {notice,add,{key,P}} -> ok after 1000 -> error(no_notice) end,
+{ok,S2}=M:code_change(v,S2,"2.1"),{ok,S2}=M:code_change(v,S2,other),
+{noreply,_}=M:handle_info({'DOWN',make_ref(),process,P,normal},S2),io:format("ok~n"),halt().

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=edoc_types,{module,M}=code:load_abs(filename:rootname(File)),
+true=M:is_predefined(cons,2),true=M:is_predefined(deep_string,0),
+false=M:is_predefined(cons,1),false=M:is_predefined(deep_string,1),
+true=M:is_predefined(atom,0),false=M:is_predefined(bogus,2),io:format("ok~n"),halt().

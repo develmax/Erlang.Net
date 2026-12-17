@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=fold_bytes,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+<<>>=M:merge([],<<>>),<<1>>=M:merge([<<1>>],<<0>>),<<1,0,2,0,3>>=M:merge([<<1>>,<<2>>,<<3>>],<<0>>),
+<<1,2,3>>=M:external([<<3>>],<<2>>,<<1>>),
+lists:foreach(fun(A)->try apply(M,merge,A) of V->error({unexpected,V}) catch error:badarg:St -> [{M,merge,A,_}|_]=St end end,
+[[[a],<<>>],[[<<>>,b],<<>>],[[<<1>>|c],<<>>],[[],wrong],[bad,<<>>]]),io:format("ok~n"),halt().

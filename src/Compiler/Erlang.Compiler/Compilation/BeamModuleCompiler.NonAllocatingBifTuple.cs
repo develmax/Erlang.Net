@@ -6,8 +6,72 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitProjectedBifTuple(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable key] },
+                        .., Pattern.Variable state],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal, Expr.Call
+                        {
+                            DynamicRemote: false, Function: AutoImportNames.Get, Arguments: [Expr.Variable argument]
+                        } read, Expr.Variable retained]
+                    } tuple
+                } first,
+                {
+                    Guard: null, Patterns: [.., Pattern.Variable other],
+                    Body: Expr.Tuple { Items: [Expr.Literal left, Expr.Literal right, Expr.Variable returned] }
+                } last]
+                || !IndependentVariables(first.Patterns.Skip(1), key) || !IndependentVariables(last.Patterns)
+                || IsWildcard(key) || IsWildcard(state) || IsWildcard(other)
+                || argument.Name != key.Name || retained.Name != state.Name || returned.Name != other.Name
+                || !owner.ResolvesErlangBif(read))
+            {
+                return false;
+            }
+
+            // get/1 is non-allocating and cannot fail. Place the heap test on the successful edge
+            // while the input tuple is still intact, then reuse X0 for the key and result.
+            int fallback = Label();
+            int live = function.Arity;
+            var parameters = first.Patterns.Skip(1).Cast<Pattern.Variable>().Select(p => p.Name).Prepend(key.Name).ToArray();
+            if (!TryEmitPreparedBifOperands(
+                tuple,
+                parameters,
+                beforeHeap: () => owner.EmitRecordTest(
+                    fallback,
+                    XRegisterTag,
+                    0,
+                    tag,
+                    2
+                ),
+                afterHeap: () => owner.EmitTuplePart(0, 1, 0)
+            ))
+            {
+                return false;
+            }
+
+            Mark(fallback);
+            EmitOwnedRecordHeap(tuple.Items.Count + 1, live);
+            owner.EmitTupleHeader(XRegisterTag, tuple.Items.Count);
+            owner.LiteralOperand(left.Value);
+            owner.LiteralOperand(right.Value);
+            owner.Operand(XRegisterTag, live - 1);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitPreparedBifOperands(FunctionDefinition function)
         {
+            if (function.Clauses.Count == 2 && CanUseEntryTypeFacts() && recursiveClosure is null)
+            {
+                return TryEmitProjectedBifTuple(function);
+            }
+
             if (function.Clauses is not [{ Guard: null } clause]
                 || !HasUnconditionalParameters(clause))
             {
@@ -55,7 +119,9 @@ internal sealed partial class BeamModuleCompiler
             Expr body,
             string[] parameters,
             IReadOnlyList<EntryCall>? prefix = null,
-            int prefixLive = 0
+            int prefixLive = 0,
+            Action? beforeHeap = null,
+            Action? afterHeap = null
         )
         {
             Expr.Call? target = null;
@@ -63,6 +129,11 @@ internal sealed partial class BeamModuleCompiler
             if (body is Expr.Tuple tuple)
             {
                 operands = tuple.Items;
+            }
+            else if (body is Expr.List { Items: [Expr.Call head], Tail: Expr.Variable rest }
+                && prefix is null && CanUseEntryTypeFacts())
+            {
+                operands = [head, rest];
             }
             else if (body is Expr.Call { DynamicRemote: false } call)
             {
@@ -160,6 +231,13 @@ internal sealed partial class BeamModuleCompiler
             }
 
             bool canFail = calls.Any(item => CanFail(item.Call));
+            if (beforeHeap is not null && (canFail || target is not null || prefix is not null))
+            {
+                return false;
+            }
+
+            bool cons = body is Expr.List;
+            int words = cons ? ConsHeapWords : fields.Length + 1;
             var previous = location;
             if (prefix is not null)
             {
@@ -172,8 +250,9 @@ internal sealed partial class BeamModuleCompiler
             }
             else if (target is null && !canFail)
             {
-                owner.Op(TestHeap, BeamWire.UnsignedTag, operands.Count + 1);
-                owner.Operand(BeamWire.UnsignedTag, live);
+                beforeHeap?.Invoke();
+                EmitOwnedRecordHeap(words, live);
+                afterHeap?.Invoke();
             }
 
             foreach (var (field, bif, arguments) in calls)
@@ -271,18 +350,26 @@ internal sealed partial class BeamModuleCompiler
 
             if (canFail)
             {
-                owner.Op(TestHeap, BeamWire.UnsignedTag, fields.Length + 1);
-                owner.Operand(BeamWire.UnsignedTag, occupied.Max() + 1);
+                EmitOwnedRecordHeap(words, occupied.Max() + 1);
             }
 
-            owner.Op(PutTuple, XRegisterTag, 0);
-            owner.instructions.WriteByte(ExtendedListOperand);
-            owner.Operand(BeamWire.UnsignedTag, fields.Length);
+            if (cons)
+            {
+                owner.instructions.WriteByte(PutList);
+            }
+            else
+            {
+                owner.EmitTupleHeader(XRegisterTag, fields.Length);
+            }
             foreach (var (register, literal) in fields)
             {
                 WriteOperand(register, literal);
             }
 
+            if (cons)
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
             owner.instructions.WriteByte(Return);
 
             return true;

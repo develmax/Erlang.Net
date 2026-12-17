@@ -143,6 +143,398 @@ internal sealed partial class BeamModuleCompiler
         private void EmitBooleanChoice(int invalid, int yes, int no) =>
             owner.EmitMembershipSelect(0, invalid, [(Term.A(ErlangBooleanAtoms.False), no), (Term.A(ErlangBooleanAtoms.True), yes)]);
 
+        // A rejected list element has two possible continuations. Pattern
+        // mismatches precede the frame. Later predicate failures must restore
+        // the invariant arguments and the tail from the frame.
+        private bool TryEmitProjectedPredicateLoop(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity + 3 >= FirstReservedXRegister
+                || function.Clauses is not [
+                { Guard: null, Patterns: [.., Erlang.Pattern.List { Items.Count: 0, Tail: null }] } nil,
+                {
+                    Guard: null,
+                    Patterns: [.., Erlang.Pattern.List { Items: [AliasPattern row], Tail: Erlang.Pattern.Variable rest }],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                                Expr.Match { Value: Expr.Variable subject } unpack,
+                                Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable shared,
+                            Value: Expr.Call { Arguments: [Expr.RecordAccess { Value: Expr.Variable operand } access] } prepare
+                        },
+                                Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable condition,
+                            Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual,
+                                Left: Expr.Variable expected,
+                                Right: Expr.RecordAccess comparison
+                            } equal
+                        }, .., Expr.Case decision]
+                    } body
+                } step,
+                {
+                    Guard: null,
+                    Patterns: [.., Erlang.Pattern.List { Items: [Erlang.Pattern.Variable skipped], Tail: Erlang.Pattern.Variable tail }],
+                    Body: Expr.Call skip
+                } fallback]
+                || !AttributeLiteral.TryNormalizeConstant(nil.Body, out var empty)
+                || !TryReadPatternAlias(row, out var element, out var shape) || element.Name != subject.Name
+                || shape is not Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom tag }, ..] } tuple
+                || ReadEventRecord(unpack.Pattern) is not { Alias: null } fields
+                || !fields.Tag.Equals(tag) || fields.Count != tuple.Items.Count
+                || !TryResolveOrdinaryCallTarget(prepare, out _)
+                || !ReadBooleanBranches(decision, out var yes, out var no)
+                || yes is not Expr.Tuple { Items: [Expr.Literal { Value: Atom success }, Expr.Variable found] }
+                || found.Name != element.Name || no is not Expr.Call retry)
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int list = arity - 1;
+            var inputs = new Dictionary<string, int>(StringComparer.Ordinal);
+            var bound = new HashSet<string>(StringComparer.Ordinal);
+            if (!IsRetry(
+                retry,
+                step,
+                rest,
+                bound
+            ) || !IsRetry(
+                skip,
+                fallback,
+                tail,
+                [skipped.Name]
+            )
+                || !Bind(element) || !Bind(shared) || !Bind(condition) || !fields.Fields.Keys.All(bound.Add))
+            {
+                return false;
+            }
+
+            if (!HasUnconditionalParameters(nil with { Patterns = nil.Patterns.Take(list).ToArray() }))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < list; i++)
+            {
+                inputs.Add(((Erlang.Pattern.Variable)step.Patterns[i]).Name, i);
+            }
+
+            int keyField = -1;
+            EventRecord? key = null;
+            for (int i = 1; i < tuple.Items.Count; i++)
+            {
+                if (tuple.Items[i] is Erlang.Pattern.Variable part && (IsWildcard(part) || Bind(part)))
+                {
+                    continue;
+                }
+
+                if (key is not null || ReadEventRecord(tuple.Items[i]) is not { Alias: { } alias } record
+                    || !Bind(alias) || !record.Fields.Keys.All(bound.Add))
+                {
+                    return false;
+                }
+
+                keyField = i;
+                key = record;
+            }
+
+            if (key is null || !key.Fields.TryGetValue(operand.Name, out int checkedField)
+                || !inputs.TryGetValue(expected.Name, out int compared) || !IsKeyField(comparison))
+            {
+                return false;
+            }
+
+            // Calls bound before the decision are eager. The andalso chain
+            // can bypass their tests, but never their side effects.
+            var probes = new List<(Expr.Call Make, Expr.Call Test, int Input, int Field, Expr.Binary Guard)>();
+            if (decision.Value is not Expr.Binary
+                {
+                    Operator: ErlangOperators.AndAlso, Left: Expr.Variable start, Right: var remaining
+                } || start.Name != condition.Name)
+            {
+                return false;
+            }
+
+            for (int i = 3; i < body.Items.Count - 1; i++)
+            {
+                if (body.Items[i] is not Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Variable name,
+                        Value: Expr.Call
+                        {
+                            Arguments: [
+                                Expr.Call { Arguments: [Expr.Variable mode, Expr.Variable value] } make,
+                                Expr.RecordAccess projection]
+                        } test
+                    }
+                    || !Bind(name) || mode.Name != shared.Name || !inputs.TryGetValue(value.Name, out int input)
+                    || !IsKeyField(projection) || !TryResolveOrdinaryCallTarget(make, out _) || !TryResolveOrdinaryCallTarget(test, out _)
+                    || remaining is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.AndAlso, Left: Expr.Variable read
+                    } guard || read.Name != name.Name)
+                {
+                    return false;
+                }
+
+                probes.Add((make, test, input, projection.Index, guard));
+                remaining = guard.Right;
+            }
+
+            var checks = new List<(Expr.Call Call, int Field, Atom Expected)>();
+            while (remaining is Expr.Binary { Operator: ErlangOperators.AndAlso } next)
+            {
+                if (!AddCheck(next.Left))
+                {
+                    return false;
+                }
+
+                remaining = next.Right;
+            }
+
+            if (probes.Count < 2 || !AddCheck(remaining))
+            {
+                return false;
+            }
+
+            // The invariant arguments, tail and two checked records are
+            // live at the first call. Reserve one root for the equality
+            // and reuse the shared input slot for the penultimate result.
+            int frame = arity + 2 + probes.Count;
+            int inner = probes.Count;
+            int outer = inner + 1;
+            int equality = inner - 1;
+            int keyRegister = arity + 1;
+            int checkedRegister = arity + 2;
+            int done = Label();
+            int bypass = Label();
+            int again = Label();
+            int invalid = Label();
+            var errors = probes.Select(_ => Label()).ToArray();
+            EmitProjectionTest(IsNonemptyList, list, done);
+            owner.EmitListParts(
+                list,
+                XRegisterTag,
+                arity,
+                XRegisterTag,
+                list
+            );
+            EmitDetailRecordTest(
+                arity,
+                fields.Count,
+                fields.Tag,
+                bypass
+            );
+            owner.EmitTuplePart(arity, keyField, keyRegister);
+            EmitDetailRecordTest(
+                keyRegister,
+                key.Count,
+                key.Tag,
+                bypass
+            );
+            owner.EmitTuplePart(keyRegister, checkedField, checkedRegister);
+            EmitDetailRecordTest(
+                checkedRegister,
+                access.Arity,
+                Term.A(access.Name),
+                invalid
+            );
+            EmitFrameAllocation(arity + 3, frame);
+            EmitFrameInitialization(0, inner);
+            for (int x = keyRegister; x >= 0; x--)
+            {
+                SaveOutgoingX(x, frame - 1 - x);
+            }
+
+            owner.EmitTuplePart(checkedRegister, access.Index, 0);
+            var at = EmitBranchCall(prepare, location);
+            owner.EmitTuplePart(
+                inner,
+                comparison.Index,
+                1,
+                YRegisterTag
+            );
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, equal.Operator, 2));
+            owner.Operand(YRegisterTag, frame - 1 - compared);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, equality);
+            SaveOutgoingX(0, 0);
+            for (int i = 0; i < probes.Count; i++)
+            {
+                var probe = probes[i];
+                if (i == probes.Count - 1)
+                {
+                    owner.Op(Swap, YRegisterTag, 0);
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else if (i > 0)
+                {
+                    SaveOutgoingX(0, i);
+                    ReloadOutgoingY(0, 0);
+                }
+
+                ReloadOutgoingY(frame - 1 - probe.Input, 1);
+                at = EmitBranchCall(probe.Make, at);
+                owner.EmitTuplePart(
+                    inner,
+                    probe.Field,
+                    1,
+                    YRegisterTag
+                );
+                if (i == probes.Count - 1)
+                {
+                    owner.EmitSlotKills([inner]);
+                }
+
+                at = EmitBranchCall(probe.Test, at);
+            }
+
+            owner.Op(ExactEqualTest, LabelTag, again);
+            owner.Operand(YRegisterTag, equality);
+            owner.Operand(AtomTag, owner.Intern(ErlangBooleanAtoms.True));
+            for (int i = 0; i < probes.Count; i++)
+            {
+                int nextLabel = Label();
+                var (sourceTag, source) = Result(i);
+                owner.Op(SelectValue, sourceTag, source);
+                owner.Operand(LabelTag, errors[i]);
+                owner.instructions.WriteByte(ExtendedListOperand);
+                owner.Operand(BeamWire.UnsignedTag, 4);
+                owner.Operand(AtomTag, owner.Intern(ErlangBooleanAtoms.False));
+                owner.Operand(LabelTag, again);
+                owner.Operand(AtomTag, owner.Intern(ErlangBooleanAtoms.True));
+                owner.Operand(LabelTag, nextLabel);
+                Mark(nextLabel);
+            }
+
+            for (int i = 0; i < checks.Count; i++)
+            {
+                var check = checks[i];
+                owner.EmitTuplePart(
+                    outer,
+                    check.Field,
+                    0,
+                    YRegisterTag
+                );
+                if (i == 0)
+                {
+                    EmitFrameInitialization(0, inner);
+                }
+
+                at = EmitBranchCall(check.Call, at);
+                owner.EmitAtomTest(
+                    0,
+                    check.Expected.Name,
+                    again,
+                    ReadCallResultUnion(check.Call)
+                );
+            }
+
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(success.Name)), (YRegisterTag, outer));
+            owner.EmitFrameReturn(frame);
+            for (int i = probes.Count - 1; i >= 0; i--)
+            {
+                var (sourceTag, source) = Result(i);
+                Mark(errors[i]);
+                EmitOwnedRecordHeap(3, sourceTag == XRegisterTag ? 1 : 0);
+                owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(ErlangErrorReasons.BadArgument)), (sourceTag, source));
+                var guard = probes[i].Guard;
+                owner.EmitLine(new(guard.PreprocessorFile ?? location.File, guard.SourceLine));
+                owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
+                owner.Operand(BeamWire.UnsignedTag, frame);
+            }
+
+            Mark(again);
+            for (int i = list; i >= 0; i--)
+            {
+                ReloadOutgoingY(frame - 1 - i, i);
+            }
+
+            EmitTerminalCallTail(
+                retry,
+                null,
+                true,
+                frame
+            );
+            Mark(bypass);
+            EmitTerminalCallTail(
+                skip,
+                null,
+                false,
+                0
+            );
+            Mark(done);
+            EmitProjectionTest(IsNil, list, failure);
+            owner.EmitLiteralReturn(empty);
+            EmitResultFailure(
+                invalid,
+                new(access.PreprocessorFile ?? location.File, access.SourceLine),
+                BadRecord,
+                checkedRegister
+            );
+
+            return true;
+
+            (int Tag, int Index) Result(int index) => index == probes.Count - 1
+                ? (XRegisterTag, 0)
+                : (YRegisterTag, index == probes.Count - 2 ? 0 : index + 1);
+
+            bool Bind(Erlang.Pattern.Variable variable) => !IsWildcard(variable) && bound.Add(variable.Name);
+
+            bool IsKeyField(Expr.RecordAccess field) => field.Value is Expr.Variable value
+                && value.Name == key.Alias!.Name && field.Arity == key.Count && field.Name == key.Tag.Name;
+
+            bool IsRetry(
+                Expr.Call call,
+                Clause clause,
+                Erlang.Pattern.Variable nextTail,
+                HashSet<string> names
+            )
+            {
+                if (!HasOrdinaryClosedTryTarget(call) || call.Function != function.Name || call.Arguments.Count != arity)
+                {
+                    return false;
+                }
+
+                for (int i = 0; i < arity; i++)
+                {
+                    if ((i == list ? nextTail : clause.Patterns[i]) is not Erlang.Pattern.Variable input
+                        || IsWildcard(input) || !names.Add(input.Name)
+                        || call.Arguments[i] is not Expr.Variable actual || actual.Name != input.Name)
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            bool AddCheck(Expr expression)
+            {
+                if (expression is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual,
+                        Left: Expr.Call { Arguments: [Expr.Variable arg] } call,
+                        Right: Expr.Literal { Value: Atom atom }
+                    }
+                    || !TryResolveOrdinaryCallTarget(call, out _) || !fields.Fields.TryGetValue(arg.Name, out int field))
+                {
+                    return false;
+                }
+
+                checks.Add((call, field, atom));
+
+                return true;
+            }
+        }
+
         private void EmitGuardValueError(int label, int frame, Expr.Call at)
         {
             Mark(label);

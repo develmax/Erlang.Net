@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=known_targets,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,1}=M:apply_value(ok,1),{tag,2}=M:through(tag,2),
+{a,4}=M:split(a,4),{b,5}=M:split(b,5),true=M:dynamic(fun erlang:is_atom/1,tag),
+{'EXIT',{{badfun,x},_}}=(catch M:dynamic(x,1)),
+{'EXIT',{{badarity,_},_}}=(catch M:bad(0)),
+[{w,1},{w,2}]=M:wrap(w),
+io:format("ok~n"),halt().

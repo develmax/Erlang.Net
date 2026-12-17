@@ -1,0 +1,5132 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 124,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "break_out_debug_line/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_pos_bsm3/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "create_fc_stubs/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_match_fail/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_loop_exit/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_rm_blocks/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "function/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "init_free/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "number_is_2/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "passes/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_regs/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "stack_vars/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "turn_yregs_1/3"
+      ],
+      [
+        "edlin_context",
+        "get_context/1"
+      ],
+      [
+        "edlin_context",
+        "over_fun_function/2"
+      ],
+      [
+        "edlin_context",
+        "over_keyword_or_fun/1"
+      ],
+      [
+        "edlin_context",
+        "over_list/1"
+      ],
+      [
+        "edlin_context",
+        "over_map_record_or_tuple/1"
+      ],
+      [
+        "edlin_context",
+        "over_module/2"
+      ],
+      [
+        "edlin_context",
+        "over_number/1"
+      ],
+      [
+        "edlin_context",
+        "over_parenthesis_or_call/1"
+      ],
+      [
+        "edlin_context",
+        "over_pid_port_or_ref/1"
+      ],
+      [
+        "epp",
+        "'-ftr_macro/1-fun-1-'/4"
+      ],
+      [
+        "epp",
+        "enter_file2/5"
+      ],
+      [
+        "epp",
+        "enter_file_reply/6"
+      ],
+      [
+        "epp",
+        "epp_request/1"
+      ],
+      [
+        "epp",
+        "eval_if/2"
+      ],
+      [
+        "epp",
+        "expand_lib_dir/1"
+      ],
+      [
+        "epp",
+        "expand_macro1/4"
+      ],
+      [
+        "epp",
+        "expand_macros/4"
+      ],
+      [
+        "epp",
+        "expand_var/1"
+      ],
+      [
+        "epp",
+        "expand_var1/1"
+      ],
+      [
+        "epp",
+        "format_error/1"
+      ],
+      [
+        "epp",
+        "ftr_macro/1"
+      ],
+      [
+        "epp",
+        "init_server/4"
+      ],
+      [
+        "epp",
+        "keep_ftr_keywords/0"
+      ],
+      [
+        "epp",
+        "open/1"
+      ],
+      [
+        "epp",
+        "predef_macros/2"
+      ],
+      [
+        "epp",
+        "read_encoding_from_file/2"
+      ],
+      [
+        "epp",
+        "scan_toks/2"
+      ],
+      [
+        "epp",
+        "server/3"
+      ],
+      [
+        "epp",
+        "stringify/2"
+      ],
+      [
+        "epp",
+        "update_features/4"
+      ],
+      [
+        "epp",
+        "wait_request/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-116-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-118-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-133-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-135-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-147-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-70-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "always_smaller/2"
+      ],
+      [
+        "erl_bif_types",
+        "arith_band/2"
+      ],
+      [
+        "erl_bif_types",
+        "arith_bnot/1"
+      ],
+      [
+        "erl_bif_types",
+        "arith_bor/2"
+      ],
+      [
+        "erl_bif_types",
+        "arith_mult/4"
+      ],
+      [
+        "erl_bif_types",
+        "arith_rem/4"
+      ],
+      [
+        "erl_bif_types",
+        "check_fun_application/2"
+      ],
+      [
+        "erl_bif_types",
+        "check_record_tag/2"
+      ],
+      [
+        "erl_syntax",
+        "'-attribute_arguments/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_syntax",
+        "'-concrete/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_syntax",
+        "'-unfold_function_names/2-fun-0-'/2"
+      ],
+      [
+        "erl_syntax",
+        "'-unfold_variable_names/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_syntax",
+        "attribute_arguments/1"
+      ],
+      [
+        "erl_syntax",
+        "binary_field_body/1"
+      ],
+      [
+        "erl_syntax",
+        "binary_field_types/1"
+      ],
+      [
+        "erl_syntax",
+        "clause_guard/1"
+      ],
+      [
+        "erl_syntax",
+        "cons/2"
+      ],
+      [
+        "erl_syntax",
+        "fold_binary_field_type/1"
+      ],
+      [
+        "erl_syntax",
+        "fold_function_name/1"
+      ],
+      [
+        "erl_syntax",
+        "fun_expr_clauses/1"
+      ],
+      [
+        "erl_syntax",
+        "function_type_arguments/1"
+      ],
+      [
+        "erl_syntax",
+        "implicit_fun_name/1"
+      ],
+      [
+        "erl_syntax",
+        "is_leaf/1"
+      ],
+      [
+        "erl_syntax",
+        "is_literal_binary_field_type/1"
+      ],
+      [
+        "erl_syntax",
+        "list_tail/1"
+      ],
+      [
+        "erl_syntax",
+        "map_type_fields/1"
+      ],
+      [
+        "erl_syntax",
+        "record_access_type/1"
+      ],
+      [
+        "erl_syntax",
+        "record_expr_type/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_forms/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_function_type/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_list/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_record_access/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_record_expr/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_type_application/1"
+      ],
+      [
+        "erl_syntax",
+        "subtrees/1"
+      ],
+      [
+        "erl_syntax",
+        "tuple_type_elements/1"
+      ],
+      [
+        "erl_syntax",
+        "type_application_arguments/1"
+      ],
+      [
+        "erl_syntax",
+        "type_application_name/1"
+      ],
+      [
+        "erl_syntax",
+        "type_union_types/1"
+      ],
+      [
+        "msacc",
+        "available/0"
+      ],
+      [
+        "msacc",
+        "keyfind/3"
+      ],
+      [
+        "msacc",
+        "keyreplace/4"
+      ],
+      [
+        "snmpa_usm",
+        "get_aes_salt/0"
+      ],
+      [
+        "snmpa_usm",
+        "get_counter/1"
+      ],
+      [
+        "snmpa_usm",
+        "get_des_salt/0"
+      ],
+      [
+        "snmpa_usm",
+        "process_incoming_msg/5"
+      ],
+      [
+        "xmerl_scan",
+        "'-vc_Entity_Name/2-fun-0-'/4"
+      ],
+      [
+        "xmerl_scan",
+        "check_elements/2"
+      ],
+      [
+        "xmerl_scan",
+        "check_entity_recursion/2"
+      ],
+      [
+        "xmerl_scan",
+        "check_notations/2"
+      ],
+      [
+        "xmerl_scan",
+        "check_referenced_ids/2"
+      ],
+      [
+        "xmerl_scan",
+        "expand_pe_reference/3"
+      ],
+      [
+        "xmerl_scan",
+        "fetch_URI/2"
+      ],
+      [
+        "xmerl_scan",
+        "fetch_and_parse/3"
+      ],
+      [
+        "xmerl_scan",
+        "fetch_not_parse/2"
+      ],
+      [
+        "xmerl_scan",
+        "file/2"
+      ],
+      [
+        "xmerl_scan",
+        "get_att_type/3"
+      ],
+      [
+        "xmerl_scan",
+        "initial_state0/2"
+      ],
+      [
+        "xmerl_scan",
+        "int_string/3"
+      ],
+      [
+        "xmerl_scan",
+        "int_string/4"
+      ],
+      [
+        "xmerl_scan",
+        "int_string_decl/4"
+      ],
+      [
+        "xmerl_scan",
+        "notation_exists/2"
+      ],
+      [
+        "xmerl_scan",
+        "processed_whole_element/8"
+      ],
+      [
+        "xmerl_scan",
+        "scan_element/7"
+      ],
+      [
+        "xmerl_scan",
+        "scan_eq/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_nmtoken/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_notation_decl/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_pe_reference/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_text_decl/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_xml_decl/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_xml_decl2/3"
+      ],
+      [
+        "xmerl_scan",
+        "string/2"
+      ],
+      [
+        "xmerl_scan",
+        "wfc_whitespace_betw_attrs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 96,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-copy_sub_args/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-frame_size_1/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "add_ranges/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "are_overlapping/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_insert_1/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_insert_is/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_instrs_is/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_invalidate_pos/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_restore_args/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_rewrite_skip/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "check_inactive/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "collect_available/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_func_args_1/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_retval_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_retval_2/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_retval_is/6"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_mf_bs/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_mf_is/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_update_tuple_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_update_tuple_is/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expire_active/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_defs_1/6"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_loop_exit_1/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_rm_act/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_rm_blocks_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_update_succ/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_yregs_1/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_yregs_2/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_yregs_is/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "fix_receive/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "fix_receives_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "frame_deallocate/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "init_free_1/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "is_enabled/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "join_positions/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "join_positions_2/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_in_phis/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_in_successors/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_interval_blk/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_interval_blk_is/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "need_frame_1/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "number_is_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "opt_get_list_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "phi_all_same_1/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "place_frames_1/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "recv_fix_common/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "recv_fix_common_1/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "res_place_gc_instrs/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "res_place_gc_instrs_rev/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "res_xregs_from_phi/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_call_args/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_freg/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_try_tags_1/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_try_tags_is/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_xregs/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_xregs_is/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_zreg/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_alias_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "split_rm_blocks/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "stack_vars/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "update_act_map/3"
+      ],
+      [
+        "edlin_context",
+        "extract_argument2/1"
+      ],
+      [
+        "epp",
+        "'-predef_macros/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "epp",
+        "'-predef_macros/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "epp",
+        "assert_guard_expr/1"
+      ],
+      [
+        "epp",
+        "check_uses/4"
+      ],
+      [
+        "epp",
+        "count_args/4"
+      ],
+      [
+        "epp",
+        "expand_macro/4"
+      ],
+      [
+        "epp",
+        "expand_macros/2"
+      ],
+      [
+        "epp",
+        "find_mismatch/3"
+      ],
+      [
+        "epp",
+        "macro_arg/3"
+      ],
+      [
+        "epp",
+        "macro_args/5"
+      ],
+      [
+        "epp",
+        "macro_pars/3"
+      ],
+      [
+        "epp",
+        "macro_pars_cont/3"
+      ],
+      [
+        "epp",
+        "macro_ref/1"
+      ],
+      [
+        "epp",
+        "restore_typed_record_fields/1"
+      ],
+      [
+        "epp",
+        "scan_define_1/5"
+      ],
+      [
+        "epp",
+        "scan_else/4"
+      ],
+      [
+        "epp",
+        "scan_endif/4"
+      ],
+      [
+        "epp",
+        "scan_err_warn/4"
+      ],
+      [
+        "epp",
+        "scan_module/2"
+      ],
+      [
+        "epp",
+        "skip_toks/3"
+      ],
+      [
+        "epp",
+        "update_fun_name_1/4"
+      ],
+      [
+        "epp",
+        "user_predef/2"
+      ],
+      [
+        "erl_bif_types",
+        "type_ranks/5"
+      ],
+      [
+        "erl_syntax",
+        "'-concrete/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "msacc",
+        "'-map/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "xmerl_scan",
+        "'-vc_No_Duplicate_Types/3-fun-0-'/3"
+      ],
+      [
+        "xmerl_scan",
+        "check_attributes/2"
+      ],
+      [
+        "xmerl_scan",
+        "fast_accumulate_whitespace/3"
+      ],
+      [
+        "xmerl_scan",
+        "mandatory_delimeter_wfc/2"
+      ],
+      [
+        "xmerl_scan",
+        "markup_delimeter/1"
+      ],
+      [
+        "xmerl_scan",
+        "normalize/3"
+      ],
+      [
+        "xmerl_scan",
+        "resolve_relative_uri/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_attdef2/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 53,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_zregs/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_restores_is/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_update_tuple_list_1/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "opt_get_list_is/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_is/8"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sort_update_tuple/2"
+      ],
+      [
+        "edlin_context",
+        "get_context/2"
+      ],
+      [
+        "edlin_context",
+        "odd_quotes/3"
+      ],
+      [
+        "edlin_context",
+        "over_keyword_expression/2"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening_quote/3"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening_return/2"
+      ],
+      [
+        "edlin_context",
+        "read_char/1"
+      ],
+      [
+        "edlin_context",
+        "read_opening_char/1"
+      ],
+      [
+        "edlin_context",
+        "read_operator1/1"
+      ],
+      [
+        "epp",
+        "bind_args/5"
+      ],
+      [
+        "epp",
+        "count_args/3"
+      ],
+      [
+        "epp",
+        "evaluate_builtins/2"
+      ],
+      [
+        "epp",
+        "file_name/1"
+      ],
+      [
+        "epp",
+        "macro_expansion/2"
+      ],
+      [
+        "epp",
+        "scan_define/4"
+      ],
+      [
+        "epp",
+        "scan_extends/2"
+      ],
+      [
+        "epp",
+        "scan_feature/4"
+      ],
+      [
+        "epp",
+        "scan_file1/4"
+      ],
+      [
+        "epp",
+        "scan_if/4"
+      ],
+      [
+        "epp",
+        "scan_ifdef/4"
+      ],
+      [
+        "epp",
+        "scan_ifndef/4"
+      ],
+      [
+        "epp",
+        "scan_include1/4"
+      ],
+      [
+        "epp",
+        "scan_include_lib1/4"
+      ],
+      [
+        "epp",
+        "scan_module_1/2"
+      ],
+      [
+        "epp",
+        "scan_toks/3"
+      ],
+      [
+        "epp",
+        "scan_undef/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-132-'/2"
+      ],
+      [
+        "erl_syntax",
+        "abstract/1"
+      ],
+      [
+        "erl_syntax",
+        "record_expr/3"
+      ],
+      [
+        "msacc",
+        "merge_threads/2"
+      ],
+      [
+        "xmerl_scan",
+        "accumulate_whitespace/5"
+      ],
+      [
+        "xmerl_scan",
+        "fast_acc_tabs/3"
+      ],
+      [
+        "xmerl_scan",
+        "initial_state/2"
+      ],
+      [
+        "xmerl_scan",
+        "keyreplaceadd/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_char_data/5"
+      ],
+      [
+        "xmerl_scan",
+        "scan_content_markup/9"
+      ],
+      [
+        "xmerl_scan",
+        "scan_enc_name/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_entity_value/7"
+      ],
+      [
+        "xmerl_scan",
+        "scan_ext_subset/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_ignore/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_include/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_markup_completion_gt/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_ndata_decl/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_occurrence/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_optional_version/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_reference/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_wellknown_pi/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_xml_vsn/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 135,
+    "modules": 6,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-add_extra_annos/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-assert_no_ces/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-bs_update_successors/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-create_fc_stubs/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-create_fc_stubs/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-create_fc_stubs/2-lc$^2/1-2-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-do_sanitize_is/9-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-fix_exit_phi_args/4-lc$^1/1-1-'/6"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-fix_exit_phi_args/4-zlc$^0/2-0-'/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-fix_receive/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-init_free/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-inlined-acc_copy/2-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-inlined-is_yreg/1-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-intersect_used/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-intersect_used/2-lc$^0/1-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-linear_scan/1-anonymous-2-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-live_in_phis/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-live_interval_blk/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-live_interval_blk/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-phi_predecessors/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-phi_predecessors/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-rce_reroute_terminator/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-rename_vars/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-res_xregs_from_phi/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-res_xregs_prune/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-res_xregs_prune/3-anonymous-2-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-res_xregs_prune/3-lc$^2/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_fregs/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_yregs_1/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_yregs_1/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_zregs/4-anonymous-2-'/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-sanitize_instr/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-split_rm_blocks/4-anonymous-1-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-update_defined/4-anonymous-1-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-update_defined/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-vars_to_stack/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-vars_to_stack/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_insert_bsm3/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_in_successors/4"
+      ],
+      [
+        "epp",
+        "'-wait_request/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^10/1-10-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^11/1-11-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^12/1-12-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^13/1-13-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^14/1-14-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^15/1-15-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^16/1-16-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^17/1-17-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^18/1-18-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^19/1-19-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^5/1-5-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^6/1-6-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^7/1-7-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^8/1-8-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith/3-lc$^9/1-9-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-inlined-75-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^0/1-1-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^1/1-2-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^117/1-62-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^119/1-63-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^142/1-84-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^150/1-92-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^151/1-93-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^3/1-3-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^35/1-24-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^4/1-4-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^68/1-28-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^85/1-37-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^87/1-36-'/3"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-lc$^94/1-41-'/1"
+      ],
+      [
+        "erl_syntax",
+        "'-abstract/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_syntax",
+        "'-abstract/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_syntax",
+        "'-abstract/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/0-inlined-1-'/1"
+      ],
+      [
+        "msacc",
+        "'-stats/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/2-lc$^3/1-3-'/2"
+      ],
+      [
+        "xmerl_scan",
+        "'-processed_whole_element/8-lc$^0/1-0-'/8"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_att_chars/7-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_att_type/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_att_value/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_attdef/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_attdef/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_cdata/5-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_char_data/5-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_char_ref_dec/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_char_ref_hex/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_comment1/5-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_conditional_sect/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_content/11-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_content/11-anonymous-1-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_content_markup/9-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_contentspec/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_default_decl/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype1/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype2/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype3/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_elem_content/5-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_element/12-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_element/12-anonymous-1-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_element/12-anonymous-2-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enc_name/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enc_name/4-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enc_name2/4-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity_def/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity_ref/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity_value/7-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enumeration/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_external_id/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_ignore/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_include/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_name/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_ndata_decl/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_nmtoken/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_notation_decl1/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_notation_type/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_occurrence/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pe_def/3-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pi/4-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pi/8-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pi2/8-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pubid_literal/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pubid_literal/4-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_reference/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_system_literal/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_system_literal/4-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_xml_vsn/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-wfc_whitespace_betw_attrs/2-anonymous-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-xml_vsn/4-anonymous-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 19,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "number_instructions/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "vars_to_stack/2"
+      ],
+      [
+        "epp",
+        "'-interpret_file_attr/3-fun-0-'/2"
+      ],
+      [
+        "epp",
+        "normalize_typed_record_fields/1"
+      ],
+      [
+        "epp",
+        "read_encoding_from_binary/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-107-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-109-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-112-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-86-'/4"
+      ],
+      [
+        "erl_bif_types",
+        "arith_bsl/4"
+      ],
+      [
+        "erl_bif_types",
+        "t_internal_cpu_topology/0"
+      ],
+      [
+        "erl_bif_types",
+        "t_system_cpu_topology_level_entry/0"
+      ],
+      [
+        "erl_syntax",
+        "'-revert_list/1-fun-0-'/2"
+      ],
+      [
+        "snmpa_usm",
+        "encrypt/6"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_nmtoken/7-fun-0-'/4"
+      ],
+      [
+        "xmerl_scan",
+        "'-vc_Entity_Name/2-fun-1-'/3"
+      ],
+      [
+        "xmerl_scan",
+        "rules_write/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_content/8"
+      ],
+      [
+        "xmerl_scan",
+        "scan_entity_value/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 15,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "free_reg/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "intersect_used/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "overlap_status/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_reg/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_arg/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "select_register/2"
+      ],
+      [
+        "edlin_context",
+        "extract_argument/1"
+      ],
+      [
+        "epp",
+        "parse_file/2"
+      ],
+      [
+        "erl_syntax",
+        "get_pos/1"
+      ],
+      [
+        "erl_syntax",
+        "has_comments/1"
+      ],
+      [
+        "erl_syntax",
+        "maybe_expr_body/1"
+      ],
+      [
+        "erl_syntax",
+        "receive_expr_clauses/1"
+      ],
+      [
+        "erl_syntax",
+        "type/1"
+      ],
+      [
+        "msacc",
+        "'-get_thread_perc/3-F/2-0-'/4"
+      ],
+      [
+        "xmerl_scan",
+        "vc_Element_valid/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 14,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "do_place_frame/5"
+      ],
+      [
+        "edlin_context",
+        "matching_paren/2"
+      ],
+      [
+        "erl_bif_types",
+        "arith_abs/1"
+      ],
+      [
+        "erl_bif_types",
+        "compare/3"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_abs/1"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_band/2"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_bor/2"
+      ],
+      [
+        "erl_syntax",
+        "is_literal/1"
+      ],
+      [
+        "erl_syntax",
+        "is_literal_map_field/1"
+      ],
+      [
+        "erl_syntax",
+        "is_proper_list/1"
+      ],
+      [
+        "erl_syntax",
+        "list_length/2"
+      ],
+      [
+        "erl_syntax",
+        "revert_implicit_fun/1"
+      ],
+      [
+        "msacc",
+        "stats/2"
+      ],
+      [
+        "xmerl_scan",
+        "validation_value/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 6,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "opt_get_list/1"
+      ],
+      [
+        "erl_bif_types",
+        "arith/3"
+      ],
+      [
+        "erl_syntax",
+        "revert_function/1"
+      ],
+      [
+        "msacc",
+        "print/3"
+      ],
+      [
+        "snmpa_usm",
+        "do_decrypt/3"
+      ],
+      [
+        "xmerl_scan",
+        "get_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 55,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "bs_rewrite_skip_is/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "init_xregs/1"
+      ],
+      [
+        "epp",
+        "skip_elif/5"
+      ],
+      [
+        "epp",
+        "skip_else/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-10-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-100-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-101-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-102-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-103-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-104-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-105-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-108-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-115-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-12-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-120-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-123-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-127-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-13-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-134-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-136-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-137-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-138-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-139-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-14-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-140-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-141-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-143-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-15-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-152-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-20-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-21-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-22-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-23-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-24-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-25-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-27-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-36-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-53-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-6-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-69-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-78-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-79-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-8-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-88-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-9-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-90-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-96-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-97-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-98-'/1"
+      ],
+      [
+        "snmpa_usm",
+        "try_decrypt/5"
+      ],
+      [
+        "xmerl_scan",
+        "pe_pop/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_ndata_decl2/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_standalone_value/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_text_decl/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_xml_decl3/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 23,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-live_intervals/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_try_tags/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-sort_update_tuple/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-turn_yregs_1/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_landingpad/5"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "exit_predecessors/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "make_bs_getpos_map/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "make_bs_pos_dict_1/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "phi_all_same/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "rce_insert_edges/4"
+      ],
+      [
+        "epp",
+        "'-keep_ftr_keywords/0-fun-1-'/3"
+      ],
+      [
+        "epp",
+        "expand_arg/5"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-144-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-145-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-148-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-149-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-153-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-76-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-80-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_max/1"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_min/1"
+      ],
+      [
+        "snmpa_usm",
+        "get_engine_time/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-get_default_attrs/2-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 21,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "collect_available/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "do_sanitize_is/9"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "expand_mf_instr/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_yregs/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "need_split/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "rce_reroute_terminator/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_yregs_1/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "set_next_current/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "update_pool/3"
+      ],
+      [
+        "epp",
+        "enter_file/4"
+      ],
+      [
+        "epp",
+        "get_macro_uses/2"
+      ],
+      [
+        "epp",
+        "leave_file/2"
+      ],
+      [
+        "epp",
+        "scan_elif/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-2-'/1"
+      ],
+      [
+        "erl_syntax",
+        "add_postcomments_1/2"
+      ],
+      [
+        "erl_syntax",
+        "add_precomments_1/2"
+      ],
+      [
+        "erl_syntax",
+        "set_postcomments_1/2"
+      ],
+      [
+        "erl_syntax",
+        "set_precomments_1/2"
+      ],
+      [
+        "xmerl_scan",
+        "expand_reference/2"
+      ],
+      [
+        "xmerl_scan",
+        "handle_schema_result/2"
+      ],
+      [
+        "xmerl_scan",
+        "vc_ID_Attribute_Default/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 13,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "frame_size_1/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "recv_common/3"
+      ],
+      [
+        "epp",
+        "epp_request/2"
+      ],
+      [
+        "epp",
+        "scan_define_cont/6"
+      ],
+      [
+        "epp",
+        "scan_file/2"
+      ],
+      [
+        "msacc",
+        "stats/0"
+      ],
+      [
+        "snmpa_usm",
+        "authoritative/4"
+      ],
+      [
+        "snmpa_usm",
+        "generate_discovery_msg/5"
+      ],
+      [
+        "snmpa_usm",
+        "non_authoritative/4"
+      ],
+      [
+        "xmerl_scan",
+        "rules_read/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_comment/5"
+      ],
+      [
+        "xmerl_scan",
+        "scan_decl/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_document/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "do_linear/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "is_trap_bif/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_instr/4"
+      ],
+      [
+        "epp",
+        "com_nl/4"
+      ],
+      [
+        "epp",
+        "set_encoding/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-infinity_min/1-fun-0-'/2"
+      ],
+      [
+        "erl_syntax",
+        "compact_list/1"
+      ],
+      [
+        "erl_syntax",
+        "meta/1"
+      ],
+      [
+        "xmerl_scan",
+        "check_entities/2"
+      ],
+      [
+        "xmerl_scan",
+        "isLatin1/2"
+      ],
+      [
+        "xmerl_scan",
+        "vc_No_Duplicate_Types/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "place_retval_copy/5"
+      ],
+      [
+        "epp",
+        "'-fake_reader/1-fun-0-'/1"
+      ],
+      [
+        "epp",
+        "'-reader/2-fun-0-'/2"
+      ],
+      [
+        "msacc",
+        "'-print_stats_header/2-fun-0-'/3"
+      ],
+      [
+        "snmpa_usm",
+        "is_auth/9"
+      ],
+      [
+        "xmerl_scan",
+        "check_namespace/4"
+      ],
+      [
+        "xmerl_scan",
+        "fetch_DTD/2"
+      ],
+      [
+        "xmerl_scan",
+        "valid_Char/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "module/2"
+      ],
+      [
+        "epp",
+        "is_macro_defined/2"
+      ],
+      [
+        "erl_syntax",
+        "get_postcomments_1/1"
+      ],
+      [
+        "erl_syntax",
+        "get_precomments_1/1"
+      ],
+      [
+        "erl_syntax",
+        "unfold_record_field/1"
+      ],
+      [
+        "msacc",
+        "'-stats/0-F/2-0-'/2"
+      ],
+      [
+        "xmerl_scan",
+        "check_decl2/1"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 84,
+    "modules": 4,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-add_extra_annos/2-fun-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-assert_no_ces/3-fun-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-bs_update_successors/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-intersect_used_keep/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-linear_scan/1-fun-1-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-res_xregs_prune/3-fun-0-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-res_xregs_prune/3-fun-1-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_fregs/3-fun-0-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-reserve_zregs/4-fun-1-'/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-split_rm_blocks/4-fun-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-update_defined/4-fun-1-'/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "'-vars_to_stack/2-fun-1-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "acc_copy/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_func_args/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_defs/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "get_active/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "get_live/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "get_pool/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "get_savepoint/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "intersect_used_keep/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "intersect_used_keep_singleton/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "is_dominated_by/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "is_skip_all/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "join_positions_1/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_interval_last/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "overlaps/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "rel2fam/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "res_place_test_heap/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_call_args/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_alias/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sub_arg/3"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-inlined-0-'/1"
+      ],
+      [
+        "msacc",
+        "'-stats/0-inlined-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-fetch_URI/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_att_chars/7-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_att_type/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_att_value/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_attdef/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_attdef/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_cdata/5-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_char_data/5-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_char_ref_dec/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_char_ref_hex/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_comment1/5-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_conditional_sect/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_content/11-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_content_markup/9-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_contentspec/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_default_decl/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype1/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype2/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_doctype3/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_elem_content/5-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_element/12-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enc_name/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enc_name/4-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enc_name2/4-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity_def/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity_ref/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_entity_value/7-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_enumeration/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_external_id/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_ignore/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_include/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_name/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_ndata_decl/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_nmtoken/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_notation_decl1/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_notation_type/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_occurrence/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pe_def/3-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pi/4-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pi/8-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pi2/8-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pubid_literal/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_pubid_literal/4-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_reference/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_system_literal/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_system_literal/4-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_xml_vsn/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-wfc_whitespace_betw_attrs/2-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "'-xml_vsn/4-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 25,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "bs_restores/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "copy_retval/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "fix_receives/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "init_interval/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "live_intervals/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "need_frame/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "place_frames/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "strip_before_current/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "used_args/1"
+      ],
+      [
+        "epp",
+        "coalesce_strings/1"
+      ],
+      [
+        "epp",
+        "coalesce_strings/3"
+      ],
+      [
+        "epp",
+        "interpret_file_attr/3"
+      ],
+      [
+        "epp",
+        "normalize_typed_record_fields/3"
+      ],
+      [
+        "erl_syntax",
+        "fold_try_clause/1"
+      ],
+      [
+        "erl_syntax",
+        "is_atom/2"
+      ],
+      [
+        "erl_syntax",
+        "is_char/2"
+      ],
+      [
+        "erl_syntax",
+        "is_integer/2"
+      ],
+      [
+        "erl_syntax",
+        "is_string/2"
+      ],
+      [
+        "erl_syntax",
+        "unfold_binary_field_type/2"
+      ],
+      [
+        "erl_syntax",
+        "unfold_try_clause/1"
+      ],
+      [
+        "xmerl_scan",
+        "cleanup/1"
+      ],
+      [
+        "xmerl_scan",
+        "get_default_attrs/2"
+      ],
+      [
+        "xmerl_scan",
+        "save_refed_entity_name1/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_decl_sep/2"
+      ],
+      [
+        "xmerl_scan",
+        "schemaLocations/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 16,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_instr/3"
+      ],
+      [
+        "erl_syntax",
+        "add_ann/2"
+      ],
+      [
+        "erl_syntax",
+        "add_postcomments/2"
+      ],
+      [
+        "erl_syntax",
+        "add_precomments/2"
+      ],
+      [
+        "erl_syntax",
+        "get_attrs/1"
+      ],
+      [
+        "erl_syntax",
+        "remove_comments/1"
+      ],
+      [
+        "erl_syntax",
+        "revert/1"
+      ],
+      [
+        "erl_syntax",
+        "set_ann/2"
+      ],
+      [
+        "erl_syntax",
+        "set_attrs/2"
+      ],
+      [
+        "erl_syntax",
+        "set_com/2"
+      ],
+      [
+        "erl_syntax",
+        "set_pos/2"
+      ],
+      [
+        "erl_syntax",
+        "set_postcomments/2"
+      ],
+      [
+        "erl_syntax",
+        "set_precomments/2"
+      ],
+      [
+        "msacc",
+        "'-add_counters/2-fun-0-'/3"
+      ],
+      [
+        "xmerl_scan",
+        "'-check_elements/2-fun-2-'/3"
+      ],
+      [
+        "xmerl_scan",
+        "expanded_name/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "assert_no_critical_edges/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "fix_bs/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "frame_size/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "linear_scan/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "turn_yregs/1"
+      ],
+      [
+        "epp",
+        "scan_filedoc_content/5"
+      ],
+      [
+        "snmpa_usm",
+        "authenticate_incoming/5"
+      ],
+      [
+        "snmpa_usm",
+        "generate_outgoing_msg/6"
+      ],
+      [
+        "xmerl_scan",
+        "schemaLocations/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "rename_vars/5"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening1/2"
+      ],
+      [
+        "edlin_context",
+        "over_to_opening_paren/3"
+      ],
+      [
+        "epp",
+        "store_arg/5"
+      ],
+      [
+        "xmerl_scan",
+        "mandatory_strip/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_attdef/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "place_frame_here/4"
+      ],
+      [
+        "epp",
+        "close/1"
+      ],
+      [
+        "erl_syntax",
+        "clause/3"
+      ],
+      [
+        "snmpa_usm",
+        "authenticate_outgoing/5"
+      ],
+      [
+        "snmpa_usm",
+        "process_discovery_msg/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 11,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-fix_bs/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_subst_ctx/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "collect_yregs/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_defs_is/2"
+      ],
+      [
+        "erl_syntax",
+        "binary_field_size/1"
+      ],
+      [
+        "erl_syntax",
+        "list_suffix/1"
+      ],
+      [
+        "erl_syntax",
+        "revert_forms_1/1"
+      ],
+      [
+        "xmerl_scan",
+        "check_att_default_val/3"
+      ],
+      [
+        "xmerl_scan",
+        "format_elem_content/1"
+      ],
+      [
+        "xmerl_scan",
+        "scan_name_no_colons/2"
+      ],
+      [
+        "xmerl_scan",
+        "wfc_Entity_Declared/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_arg_regs/3"
+      ],
+      [
+        "epp",
+        "add_line/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith_band_range_set/2-fun-0-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "'-arith_bor_range_set/2-fun-0-'/2"
+      ],
+      [
+        "erl_bif_types",
+        "negwidth/2"
+      ],
+      [
+        "erl_bif_types",
+        "poswidth/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-turn_yregs_1/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "snmpa_usm",
+        "aes_decrypt/3"
+      ],
+      [
+        "snmpa_usm",
+        "des_decrypt/3"
+      ],
+      [
+        "xmerl_scan",
+        "check_language/2"
+      ],
+      [
+        "xmerl_scan",
+        "vc_Valid_Char/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "make_cur_active/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_fregs/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "save_live_intervals/1"
+      ],
+      [
+        "epp",
+        "leave_prefix/1"
+      ],
+      [
+        "msacc",
+        "get_thread_perc/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "scan_define_2/5"
+      ],
+      [
+        "erl_bif_types",
+        "arith_band_range_set/2"
+      ],
+      [
+        "erl_bif_types",
+        "arith_bor_range_set/2"
+      ],
+      [
+        "xmerl_scan",
+        "vc_Entity_Name/2"
+      ],
+      [
+        "xmerl_scan",
+        "vc_Enumeration/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 16,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_zregs/4"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-41-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-43-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-45-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-47-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-49-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-51-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-55-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-57-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-59-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-61-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-63-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-65-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-67-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-72-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-74-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 10,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_syntax",
+        "attribute_name/1"
+      ],
+      [
+        "erl_syntax",
+        "concrete/1"
+      ],
+      [
+        "erl_syntax",
+        "function_name/1"
+      ],
+      [
+        "erl_syntax",
+        "infix_expr_operator/1"
+      ],
+      [
+        "erl_syntax",
+        "list_prefix/1"
+      ],
+      [
+        "erl_syntax",
+        "named_fun_expr_name/1"
+      ],
+      [
+        "erl_syntax",
+        "prefix_expr_operator/1"
+      ],
+      [
+        "erl_syntax",
+        "record_index_expr_type/1"
+      ],
+      [
+        "erl_syntax",
+        "user_type_application_name/1"
+      ],
+      [
+        "xmerl_scan",
+        "fast_acc_spaces/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "def_intersection/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "res_place_allocate/2"
+      ],
+      [
+        "msacc",
+        "'-merge_threads/2-fun-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-print_thread_info/2-fun-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-stats/0-fun-1-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/2-fun-1-'/2"
+      ],
+      [
+        "msacc",
+        "'-statssort/1-fun-0-'/2"
+      ],
+      [
+        "msacc",
+        "get_thread_perc/2"
+      ],
+      [
+        "msacc",
+        "print_thread_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-turn_yregs/1-anonymous-0-'/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "is_loop_header/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "phi_predecessors/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "rce_insert_edge/4"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "update_defined/4"
+      ],
+      [
+        "erl_bif_types",
+        "is_known/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "arg_types/3"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_add/2"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_div/2"
+      ],
+      [
+        "erl_bif_types",
+        "infinity_mult/2"
+      ],
+      [
+        "erl_bif_types",
+        "type/4"
+      ],
+      [
+        "xmerl_scan",
+        "accumulate_whitespace/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "get_ann/1"
+      ],
+      [
+        "erl_syntax",
+        "get_com/1"
+      ],
+      [
+        "erl_syntax",
+        "get_postcomments/1"
+      ],
+      [
+        "erl_syntax",
+        "get_precomments/1"
+      ],
+      [
+        "xmerl_scan",
+        "path_locate/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-find_fc_errors/2-anonymous-0-'/2"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "use_zreg/2"
+      ],
+      [
+        "xmerl_scan",
+        "accumulate_whitespace/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_element/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-new_vars/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_combine/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "bs_instrs/3"
+      ],
+      [
+        "xmerl_scan",
+        "'-processed_whole_element/8-lc$^1/1-1-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "expire_active/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "find_yregs_terminator/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "sanitize_last/2"
+      ],
+      [
+        "xmerl_scan",
+        "return_xml_decl/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_context",
+        "look_for_non_operator_separator/1"
+      ],
+      [
+        "epp",
+        "com_encoding/1"
+      ],
+      [
+        "epp",
+        "fname_join/1"
+      ],
+      [
+        "epp",
+        "scan_filedoc/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "infinity_geq/2"
+      ],
+      [
+        "xmerl_scan",
+        "'-schemaLocations/1-fun-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "scan_mandatory/5"
+      ],
+      [
+        "xmerl_scan",
+        "vc_Element_valid/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "strict/2"
+      ],
+      [
+        "erl_bif_types",
+        "strict/5"
+      ],
+      [
+        "erl_bif_types",
+        "strict2/2"
+      ],
+      [
+        "erl_syntax",
+        "is_literal_binary_field/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "assert_no_ces/3"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_terminator/6"
+      ],
+      [
+        "xmerl_scan",
+        "fast_acc_end/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_yregs/1"
+      ],
+      [
+        "xmerl_scan",
+        "fatal/2"
+      ],
+      [
+        "xmerl_scan",
+        "wfc_Internal_parsed_entity/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "arith_band_ranges/4"
+      ],
+      [
+        "erl_bif_types",
+        "arith_bor_ranges/4"
+      ],
+      [
+        "snmpa_usm",
+        "set_engine_time/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-passes/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "xmerl_scan",
+        "check_decl/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "bs_update_successors/4"
+      ],
+      [
+        "epp",
+        "token_src/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "copy_sub_args/2"
+      ],
+      [
+        "epp",
+        "format_error_1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "make_bs_setpos_map/4"
+      ],
+      [
+        "xmerl_scan",
+        "to_ucs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_context",
+        "over_to_opening_paren/2"
+      ],
+      [
+        "erl_syntax",
+        "meta_1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "'-type/4-fun-146-'/5"
+      ],
+      [
+        "erl_syntax",
+        "revert_attribute_1/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "list/2"
+      ],
+      [
+        "xmerl_scan",
+        "namespace_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "print_stats_overview/2"
+      ],
+      [
+        "xmerl_scan",
+        "expand_tab/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_usm",
+        "error/2"
+      ],
+      [
+        "xmerl_scan",
+        "'-scan_prolog/4-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_usm",
+        "try_encrypt/5"
+      ],
+      [
+        "xmerl_scan",
+        "utf8_2_ucs/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 38,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "'-schemaLocations/1-fun-1-'/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_att_chars/7"
+      ],
+      [
+        "xmerl_scan",
+        "scan_att_type/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_att_value/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_attdef/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_cdata/5"
+      ],
+      [
+        "xmerl_scan",
+        "scan_char_ref_dec/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_char_ref_hex/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_comment1/5"
+      ],
+      [
+        "xmerl_scan",
+        "scan_conditional_sect/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_default_decl/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_doctype1/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_doctype3/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_elem_content/5"
+      ],
+      [
+        "xmerl_scan",
+        "scan_enc_name/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_enc_name2/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_entity/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_entity_def/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_entity_ref/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_enumeration/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_external_id/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_misc/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_name/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_nmtoken/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_nmtoken/7"
+      ],
+      [
+        "xmerl_scan",
+        "scan_notation_decl1/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_notation_type/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_pe_def/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_pi/8"
+      ],
+      [
+        "xmerl_scan",
+        "scan_pi2/8"
+      ],
+      [
+        "xmerl_scan",
+        "scan_prolog2/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_pubid_literal/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_pubid_literal/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_system_literal/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_system_literal/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_xml_decl/3"
+      ],
+      [
+        "xmerl_scan",
+        "strip/3"
+      ],
+      [
+        "xmerl_scan",
+        "wfc_unique_att_spec/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "com/4"
+      ],
+      [
+        "epp",
+        "com_c/4"
+      ],
+      [
+        "epp",
+        "com_enc/5"
+      ],
+      [
+        "epp",
+        "com_sep/4"
+      ],
+      [
+        "epp",
+        "com_space/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "'-type/4-fun-111-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-126-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-131-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-77-'/1"
+      ],
+      [
+        "erl_bif_types",
+        "'-type/4-fun-99-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "scan_content/11"
+      ],
+      [
+        "xmerl_scan",
+        "scan_elem_content2/5"
+      ],
+      [
+        "xmerl_scan",
+        "scan_element/12"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nil",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "scan_contentspec/2"
+      ],
+      [
+        "xmerl_scan",
+        "scan_doctype2/3"
+      ],
+      [
+        "xmerl_scan",
+        "scan_markup_decl/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "scan_pi/4"
+      ],
+      [
+        "xmerl_scan",
+        "scan_prolog/4"
+      ],
+      [
+        "xmerl_scan",
+        "xml_vsn/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "check_inactive/1"
+      ],
+      [
+        "beam_ssa_pre_codegen",
+        "make_bs_pos_dict/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "open/3"
+      ],
+      [
+        "epp",
+        "parse_file/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "parse_file/1"
+      ],
+      [
+        "epp",
+        "scan_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_syntax",
+        "list_elements/2"
+      ],
+      [
+        "erl_syntax",
+        "revert_binary_field/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-place_frame_here/4-anonymous-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-place_frame_here/4-anonymous-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "'-sanitize_reachable/2-anonymous-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "add_extra_annos/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "are_overlapping_1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "expand_update_tuple/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "find_fc_errors/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "fix_exit_phi_args/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "get_next_free/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "new_vars/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "res_xregs_prune/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_terminator_1/6"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_test_zreg/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "trim",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_try_tags/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "reserve_xreg/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "update_def/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_pre_codegen",
+        "use_zreg/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_context",
+        "over_to_opening_quote/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "'-ftr_macro/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "close_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "com_oding/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "macro_uses/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "epp",
+        "new_location/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "read_encoding/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_boolean",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "source_name/2"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "stringify1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "update_fun_name/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "epp",
+        "wait_epp_reply/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "'-infinity_max/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "'-type/4-fun-110-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "'-type/4-fun-52-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "any_list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "arith_div/4"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "check_guard_single/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "infinity_bsl/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "infinity_inv/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_bif_types",
+        "list_replace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_bif_types",
+        "width/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_syntax",
+        "'-revert_clause_disjunction/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "'-unfold_function_names/2-lc$^1/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "call",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "abstract_tail/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "make_tree/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_syntax",
+        "receive_expr/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "get_tl",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "record_type_fields/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "record_type_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_syntax",
+        "revert_clause/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_syntax",
+        "unfold_record_field_1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq",
+    "generated": "test,is_eq",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "msacc",
+        "percentage/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "print_int/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "msacc",
+        "print_stats_header/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "acc/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "check_att_default_val/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "comdata/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "is_pubid_char/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "pe_nesting_token/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "pe_push/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "preformat/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "rules_delete/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "scan_doctype/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "xmerl_scan",
+        "ucs_2_utf8/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "xmerl_scan",
+        "wfc_legal_char/2"
+      ]
+    ]
+  }
+]

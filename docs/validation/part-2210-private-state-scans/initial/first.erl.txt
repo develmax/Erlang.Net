@@ -1,0 +1,16 @@
+-module(cursor_probe).
+-export([read/2,open/4]).
+read([], A) -> {lists:reverse(A), none};
+read(L=[5|_], A) -> {lists:reverse(A)++L, aside};
+read([8|T], A) -> {T, split(lists:reverse(A), 2, [], [])};
+read([H|T], A) -> read(T,[H|A]).
+split([], 2, A, []) -> {lists:reverse(A), missing};
+split([], 4, A, X) -> {X,lists:reverse(A)};
+split([1|_], 2, [], []) -> bad;
+split([1|T], 2, A, []) -> split(T,4,[],lists:reverse(A));
+split([H|T], S, A, X) -> split(T,S,[H|A],X).
+open([], 2, A, []) -> {lists:reverse(A), missing};
+open([], 4, A, X) -> {X,lists:reverse(A)};
+open([1|_], 2, [], []) -> bad;
+open([1|T], 2, A, []) -> open(T,4,[],lists:reverse(A));
+open([H|T], S, A, X) -> open(T,S,[H|A],X).

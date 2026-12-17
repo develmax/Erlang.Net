@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=divided_ranges,{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(V) when V<4 -> 40+V; (V) -> 86+V end,
+G=fun(V) when V<3 -> 10+V; (V) -> 29+V end,
+lists:foreach(fun(I)->X=(I bsr 6) band 63,Y=I band 63,
+Expected=[F(X div 8),F(X rem 8),F(Y div 8),F(Y rem 8)],Expected=M:run(I),
+Other=[G((I band 31) div 4),G((I band 15) rem 5)],Other=M:direct(I) end,lists:seq(-1,4096)),
+E=M:capture(),39=M:unknown(-1),39=E(-1),90.5=E(4.5),
+{'EXIT',{badarith,_}}=(catch M:run(bad)),io:format("ok~n"),halt().

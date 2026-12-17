@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=mod_dir,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(Method,D)->M:do({mod,[],D,ip_comm,none,none,Method,[],[],[],[],[],[],false}) end,
+{proceed,[kept]}=F("POST",[kept]),D=[{status,{403,[],[]}}],{proceed,D}=F("GET",D),
+{'EXIT',{{badrecord,wrong},_}}=(catch M:do(wrong)),io:format("ok~n"),halt().

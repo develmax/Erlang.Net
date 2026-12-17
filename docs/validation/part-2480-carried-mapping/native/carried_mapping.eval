@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=carried_mapping,{module,M}=code:load_abs(filename:rootname(File)),
+[{k,1},{k,2}]=M:run(k,[1,2]),2=erase(last),
+{'EXIT',{{invalid,bad},_}}=(catch M:run(k,[3|bad])),3=erase(last),
+[{1,2,3,item}]=M:init([item]),[{a,b,x}]=M:three(a,b,[x]),[{a,b,c,x}]=M:four(a,b,c,[x]),[{a,b,c,d,x}]=M:five(a,b,c,d,[x]),
+{'EXIT',{function_clause,_}}=(catch M:four(a,b,c,bad)),io:format("ok~n"),halt().

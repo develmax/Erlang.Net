@@ -1,0 +1,10 @@
+~ '-normalize_expand_fun/2-fun-0-'/3
+{label,1}
+{line,[{location,[103,114,111,117,112,46,101,114,108],777}]}
+{func_info,{atom,group},{atom,'-normalize_expand_fun/2-fun-0-'},3}
+{label,2}
+{allocate,0,3}
+{move,{x,2},{x,1}}
+{call_fun2,{atom,safe},1,{tr,{x,1},{t_fun,any,any,any}}}
+{deallocate,0}
+return

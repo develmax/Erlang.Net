@@ -1,0 +1,216 @@
+{
+  "Partial": true,
+  "SelectedCount": 34,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+    "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+    "compiler/beam/coalesces-tuple-shape-and-dead-tag-checks",
+    "compiler/beam/empty-record-update-preserves-check",
+    "compiler/beam/forwards-a-terminal-cons-to-its-record-update",
+    "compiler/beam/forwards-checked-call-pair-across-record-update",
+    "compiler/beam/forwards-nested-record-update-between-owned-registers",
+    "compiler/beam/forwards-record-update-into-outgoing-call-argument",
+    "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+    "compiler/beam/groups-tuple-family-aliases-before-local-tail",
+    "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+    "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+    "compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+    "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+    "compiler/beam/lifts-nested-tuple-alias-list-generators",
+    "compiler/beam/lifts-relaxed-tuple-generator-aliases",
+    "compiler/beam/lifts-strict-tuple-aliases-and-independent-list-siblings",
+    "compiler/beam/reallocates-owned-record-update-branches",
+    "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+    "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+    "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+    "compiler/beam/shares-a-repeated-tuple-tag-at-an-owned-retry",
+    "compiler/beam/shares-a-tuple-field-across-tag-arms",
+    "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+    "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+    "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+    "compiler/beam/sinks-checked-tuple-fields-through-guards",
+    "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+    "compiler/beam/terminal-record-update-exact-x-roots",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/uses-tuple-record-update-field-failure-location"
+  ],
+  "Passed": 34,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 4081
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 369
+    },
+    {
+      "Name": "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/reallocates-owned-record-update-branches",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-tuple-fields-through-guards",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "compiler/beam/forwards-record-update-into-outgoing-call-argument",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/lifts-relaxed-tuple-generator-aliases",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "compiler/beam/forwards-checked-call-pair-across-record-update",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/forwards-nested-record-update-between-owned-registers",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+      "Status": "Passed",
+      "Milliseconds": 508
+    },
+    {
+      "Name": "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+      "Status": "Passed",
+      "Milliseconds": 284
+    },
+    {
+      "Name": "compiler/beam/groups-tuple-family-aliases-before-local-tail",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/coalesces-tuple-shape-and-dead-tag-checks",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "compiler/beam/shares-a-tuple-field-across-tag-arms",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/forwards-a-terminal-cons-to-its-record-update",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/terminal-record-update-exact-x-roots",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/empty-record-update-preserves-check",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/lifts-strict-tuple-aliases-and-independent-list-siblings",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16444
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/shares-a-repeated-tuple-tag-at-an-owned-retry",
+      "Status": "Passed",
+      "Milliseconds": 24
+    }
+  ]
+}

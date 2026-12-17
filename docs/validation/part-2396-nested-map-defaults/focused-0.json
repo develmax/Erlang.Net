@@ -1,0 +1,66 @@
+{
+  "Partial": true,
+  "SelectedCount": 9,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/coalesces-map-fields-through-a-checked-tuple-pattern",
+    "compiler/beam/forwards-identity-errors-and-checked-map-fields",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/lowers-prepared-map-defaults-in-value-positions",
+    "compiler/beam/lowers-prepared-terminal-map-default-lookups",
+    "compiler/beam/lowers-static-map-aliases",
+    "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+    "compiler/beam/uses-map-presence-for-unused-checked-key"
+  ],
+  "Passed": 9,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/uses-map-presence-for-unused-checked-key",
+      "Status": "Passed",
+      "Milliseconds": 211
+    },
+    {
+      "Name": "compiler/beam/lowers-prepared-map-defaults-in-value-positions",
+      "Status": "Passed",
+      "Milliseconds": 4568
+    },
+    {
+      "Name": "compiler/beam/lowers-prepared-terminal-map-default-lookups",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "compiler/beam/lowers-static-map-aliases",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/beam/coalesces-map-fields-through-a-checked-tuple-pattern",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/forwards-identity-errors-and-checked-map-fields",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 25810
+    }
+  ]
+}

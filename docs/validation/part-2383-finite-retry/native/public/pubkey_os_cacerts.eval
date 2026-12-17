@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),{error,enoent}=M:load([]),{error,enoent}=M:load([File++".absent"]),{error,enoent}=M:load([File]),{error,enoent}=M:load([list_to_binary(File)]),{error,no_cacerts_found}=M:load([filename:dirname(File)]),io:format("ok~n"),halt().

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=sibling_lists,{module,M}=code:load_abs(filename:rootname(File)),
+[{{a,true},[2,1]}]=M:read([a],[[1,2]]),
+length_mismatch=M:read([a],[]),
+try M:read([a],[bad]) of U->error(U) catch error:function_clause->ok end,
+{8,0,[{3,8},{5,8}]}=M:nested({values,[#{a=>3},#{b=>9},#{a=>5}]},a),
+none=M:nested(bad,k),bad=M:inside([bad]),
+io:format("ok~n"),halt().

@@ -1,0 +1,192 @@
+{
+  "Partial": true,
+  "SelectedCount": 30,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-a-grouped-record-list-prefix-before-allocating",
+    "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+    "compiler/beam/compacts-the-frame-after-a-terminal-list-match-relay",
+    "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+    "compiler/beam/delays-the-frame-past-a-terminal-list-match-failure",
+    "compiler/beam/isolates-a-discarded-record-list-check-before-queueing",
+    "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+    "compiler/beam/lifts-flat-tuple-record-list-results",
+    "compiler/beam/lifts-list-generators-from-checked-record-fields",
+    "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+    "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+    "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+    "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+    "compiler/beam/list-result-keeps-proper-list-type",
+    "compiler/beam/localizes-a-checked-list-guard-frame",
+    "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+    "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+    "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+    "compiler/beam/projects-retained-record-list-tails-after-the-call",
+    "compiler/beam/roots-terminal-list-tail-before-returned-pair-fields",
+    "compiler/beam/shares-closed-cons-guard-and-exact-equality-fallback",
+    "compiler/beam/shares-tagged-list-tests-and-terminal-tuple-values",
+    "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+    "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+    "compiler/beam/types-a-private-product-of-a-captured-list-length",
+    "compiler/beam/types-both-operands-after-list-guards",
+    "compiler/beam/uses-dominating-record-guard-for-field-access",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame"
+  ],
+  "Passed": 30,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/compacts-the-frame-after-a-terminal-list-match-relay",
+      "Status": "Passed",
+      "Milliseconds": 300
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+      "Status": "Passed",
+      "Milliseconds": 6342
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-list-guard-frame",
+      "Status": "Passed",
+      "Milliseconds": 773
+    },
+    {
+      "Name": "compiler/beam/lifts-flat-tuple-record-list-results",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+      "Status": "Passed",
+      "Milliseconds": 170
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+      "Status": "Passed",
+      "Milliseconds": 158
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/delays-the-frame-past-a-terminal-list-match-failure",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/list-result-keeps-proper-list-type",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/beam/isolates-a-discarded-record-list-check-before-queueing",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+      "Status": "Passed",
+      "Milliseconds": 373
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/roots-terminal-list-tail-before-returned-pair-fields",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/shares-closed-cons-guard-and-exact-equality-fallback",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "compiler/beam/checks-a-grouped-record-list-prefix-before-allocating",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-from-checked-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/shares-tagged-list-tests-and-terminal-tuple-values",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 31047
+    },
+    {
+      "Name": "compiler/beam/types-both-operands-after-list-guards",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 62
+    }
+  ]
+}

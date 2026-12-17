@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=et_selector,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ok=M:change_pattern({et,undefined}),{ok,_}=dbg:tracer(process,{fun(_,S)->S end,[]}),
+try
+ lists:foreach(fun(Mod)->
+ ok=M:change_pattern({Mod,[{'_',[],[]}]}),
+ ok=M:change_pattern({Mod,[]}),ok=M:change_pattern({Mod,max}),ok=M:change_pattern({Mod,min})
+ end,[et,et_selector])
+after dbg:stop() end,
+{'EXIT',{bad_pattern,wrong}}=(catch M:change_pattern({et,wrong})),{'EXIT',{function_clause,_}}=(catch M:change_pattern({7,[]})),io:format("ok~n"),halt().

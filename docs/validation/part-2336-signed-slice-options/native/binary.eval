@@ -1,0 +1,1 @@
+[Path]=init:get_plain_arguments(),M=binary,{ok,B}=file:read_file(Path),code:unstick_mod(M),{module,M}=code:load_binary(M,Path,B),<<"AB01">>=M:encode_hex(<<171,1>>),<<1,2>>=M:decode_hex(<<"0102">>),io:format("ok~n"),halt().

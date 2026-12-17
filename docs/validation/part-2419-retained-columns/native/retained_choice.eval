@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=retained_choice,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R={entry,n,left},C={config,[f],mode},
+ok=M:run(R,key,C,a,[],b),ok=M:run(setelement(3,R,right),key,C,a,[],b),
+ok=M:run(R,ignore,C,a,t,b),ok=M:run(R,key,{config,[],x},a,t,b),
+{f,"first",[{a,key,mode,b},{key,mode,R},t]}=M:run(R,key,C,a,t,b),
+{f,"second",_}=M:run(R,key,{config,[f,g],mode},a,t,b),
+{f,"second",_}=M:run(R,another,C,a,t,b),
+{f,"first",[_,_,[]]}=M:run(setelement(3,R,other),key,C,a,[],b),
+{'EXIT',{function_clause,_}}=(catch M:run(R,key,invalid,a,t,b)),io:format("ok~n"),halt().

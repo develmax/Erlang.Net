@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=asn1rt_nif,false=code:is_loaded(M),{module,M}=code:load_abs(filename:rootname(File)),{{2,<<1>>},<<>>}=M:decode_ber_tlv(<<2,1,1>>),io:format("ok~n"),halt().

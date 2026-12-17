@@ -1,0 +1,14 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"all.txt")),
+Class=fun({x,_})->reg;({y,_})->reg;({tr,_,_})->reg;(_)->lit end,
+Check=fun({bif,B,_,[A,D],_})->{B,Class(A),Class(D)};
+         ({gc_bif,B,_,_,[A,D],_})->{B,Class(A),Class(D)};
+         (_)->skip end,
+Commutative=['and','or','xor','band','bor','bxor','+','*','=:=','==','=/=','/='],
+lists:foreach(fun(Rel)->
+ {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+ lists:foreach(fun({{F,Ar},{_,Ins}})->
+   lists:foreach(fun({B,R,S})->io:format("~s\t~w/~w\t~w\t~w\t~w~n",[Rel,F,Ar,B,R,S]) end,
+    [X || I<-Ins,X={B,R,S}<-[Check(I)],R=/=S,lists:member(B,Commutative)])
+ end,maps:to_list(Fn))
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

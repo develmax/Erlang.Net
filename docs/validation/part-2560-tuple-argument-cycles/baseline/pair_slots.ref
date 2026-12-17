@@ -1,0 +1,155 @@
+~ '-funpair/1-fun-0-'/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],7}]}
+{func_info,{atom,pair_slots},{atom,'-funpair/1-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{pair_slots,join,2}}
+~ funpair/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],7}]}
+{func_info,{atom,pair_slots},{atom,funpair},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{pair_slots,'-funpair/1-fun-0-',1},0,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,map,2}}
+~ join/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],15}]}
+{func_info,{atom,pair_slots},{atom,join},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,0},{x,1}]}}
+return
+~ join/3
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],16}]}
+{func_info,{atom,pair_slots},{atom,join},3}
+{label,2}
+{test_heap,4,3}
+{put_tuple2,{x,0},{list,[{x,0},{x,1},{x,2}]}}
+return
+~ join/4
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],17}]}
+{func_info,{atom,pair_slots},{atom,join},4}
+{label,2}
+{test_heap,5,4}
+{put_tuple2,{x,0},{list,[{x,0},{x,1},{x,2},{x,3}]}}
+return
+~ keep/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],5}]}
+{func_info,{atom,pair_slots},{atom,keep},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,3}}
+{swap,{x,3},{x,2}}
+{swap,{x,1},{x,3}}
+{call_only,4,{pair_slots,join,4}}
+~ mixed/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],8}]}
+{func_info,{atom,pair_slots},{atom,mixed},1}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{pair_slots,join,2}}
+{label,3}
+{move,{atom,no},{x,0}}
+return
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,pair_slots},{atom,module_info},0}
+{label,2}
+{move,{atom,pair_slots},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,pair_slots},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,pair_slots},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ pair/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],3}]}
+{func_info,{atom,pair_slots},{atom,pair},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{pair_slots,join,2}}
+~ plain/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],12}]}
+{func_info,{atom,pair_slots},{atom,plain},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,zip,2}}
+~ shift/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],4}]}
+{func_info,{atom,pair_slots},{atom,shift},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{pair_slots,join,3}}
+~ split/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],10}]}
+{func_info,{atom,pair_slots},{atom,split},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,1}]}
+{test,test_arity,{f,3},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{pair_slots,join,3}}
+{label,3}
+{move,{atom,no},{x,0}}
+return
+~ wide/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],6}]}
+{func_info,{atom,pair_slots},{atom,wide},1}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,0},4,{atom,rec}]}
+{get_tuple_element,{x,0},1,{x,1}}
+{get_tuple_element,{x,0},3,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{pair_slots,join,2}}
+~ wide2/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,53,54,49,47,112,114,111,98,101,45,100,47,112,97,105,114,95,115,108,111,116,115,46,101,114,108],13}]}
+{func_info,{atom,pair_slots},{atom,wide2},1}
+{label,2}
+{test,is_tagged_tuple,{f,3},[{x,0},4,{atom,rec}]}
+{get_tuple_element,{x,0},1,{x,1}}
+{get_tuple_element,{x,0},3,{x,0}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,zip,2}}
+{label,3}
+{move,{atom,no},{x,0}}
+return

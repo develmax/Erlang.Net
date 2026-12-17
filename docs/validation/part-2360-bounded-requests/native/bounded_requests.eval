@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=bounded_requests,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+A={req,key,a}, B1={req,key,b},C={req,key,c},D={req,key,d},E={req,key,e},
+stored=M:store(A,-128,[]),stored=M:store(A,127,[x]),range=M:store(A,128,[]),range=M:store(A,-129,[]),
+invalid=M:store(A,foo,[]),{error,bad}=M:store(D,2,[]),miss=M:store(E,0,[]),
+empty=M:fetch(A,0,1),{data,ts}=M:fetch(A,-128,0),{data,y}=M:fetch(B1,127,127),
+{ok,[]}=M:fetch(C,1,1),miss=M:fetch(E,1,1),invalid=M:fetch(A,1,-1),range=M:fetch(A,1,128),
+unsupported=M:get({req,other,a}),{data,y}=M:get(B1),{ok,[]}=M:get(C),
+try M:store({req,other,a},bad,[]) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

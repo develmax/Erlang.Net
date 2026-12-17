@@ -1,0 +1,28 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(Bytes)->M:dec_StatisticsDescriptor(Bytes) end,
+{[],<<99>>}=F(<<0,99>>),
+A={'StatisticsParameter',[1,2,3,4],asn1_NOVALUE},
+B={'StatisticsParameter',[9,8,7,6],asn1_NOVALUE},
+{[A],<<>>}=F(<<1,0,1,2,3,4>>),
+{[A,B],<<55>>}=F(<<2,0,1,2,3,4,0,9,8,7,6,55>>),
+{'EXIT',{{badmatch,_},_}}=catch F(<<1,0,1>>),
+{[A],<<42>>}=F(<<7:3,1,0,1,2,3,4,42>>),
+{[B],<<>>}=F(<<2:2,1:14,0,9,8,7,6>>),
+Payload=binary:copy(<<0,1,2,3,4>>,16384),
+{Items,<<42>>}=F(<<3:2,1:6,Payload/binary,0,42>>),
+16384=length(Items),A=hd(Items),A=lists:last(Items),
+{[],<<>>}=F(<<3:2,0:6>>),
+{'EXIT',{{case_clause,<<128>>},_}}=catch F(<<128>>),
+{'EXIT',{{case_clause,<<>>},_}}=catch F(<<>>),
+{'EXIT',{badarg,_}}=catch F(bad),
+{[],<<67>>}=M:dec_TerminationIDList(<<0,67>>),
+{[],<<68>>}=M:dec_Value(<<0,68>>),
+{{'AmmRequest',[],[]},<<42>>}=M:dec_AmmRequest(<<0,0,0,42>>),
+{{'TerminationID',[],[7]},<<42>>}=M:dec_TerminationID(<<0,0,0,7,42>>),
+{'EXIT',{{case_clause,<<>>},_}}=catch M:dec_AmmRequest(<<0,0>>),
+{'EXIT',{{case_clause,<<128>>},_}}=catch M:dec_TerminationID(<<0,128>>),
+io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badmatch,{'EXIT',{{case_clause,<<1,0:7>>},[{megaco_per_media_gateway_control_v3,dec_components24,2,[{file,"megaco_per_media_gateway_control_v3.erl"},{line,13258}]},{megaco_per_media_gateway_control_v3,dec_TerminationID,1,[{file,"megaco_per_media_gateway_control_v3.erl"},{line,6347}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,780}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]}]}}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2528/baseline/public/megaco_per_media_gateway_control_v3-generated.log.dump...done

@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=retry_rows,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+prev=M:scan([{none,x}],prev),
+done=M:scan([{b,{ok,done}},bad],prev),
+{fail,wrong}=M:scan([{a,other},{b,{ok,not_done}},{none,a}],prev),
+42=M:scan([{b,bad},{a,42}],prev),
+{'EXIT',{{case_clause,unknown},_}}=(catch M:scan([{unknown,none}],prev)),
+{'EXIT',{function_clause,_}}=(catch M:scan([ {none,a}|bad],prev)),
+io:format("ok~n"),halt().

@@ -72,7 +72,19 @@ internal sealed partial class BeamModuleCompiler
             entry = end + 1;
             if (independentArms)
             {
-                TrimIndependentArms(start, end);
+                // Send lowering can collapse a two-slot entry frame after
+                // the first trim pass. Revisit just its final message send.
+                if (start + 1 < end && body[start + 1] is
+                    { Definition.Opcode: Allocate or AllocateHeap, Operands: [{ Value.IsOne: true }, ..] })
+                {
+                    TrimDeadBranchFrames(start, end);
+                }
+                else
+                {
+                    TrimSelectedContinuations(start, end);
+                    TrimIndependentArms(start, end);
+                }
+
                 continue;
             }
 
@@ -109,18 +121,169 @@ internal sealed partial class BeamModuleCompiler
 
         if (copied == 0)
         {
-            return null;
+            return independentArms ? FoldRetiredCopies(code, body) : null;
         }
 
         output.Write(code.Span[copied..]);
+        var trimmed = output.ToArray();
+        if (independentArms && DecodeLateAtomicProjectionSlots(trimmed, labelCount) is { Body: var updated })
+        {
+            return FoldRetiredCopies(trimmed, updated) ?? trimmed;
+        }
 
-        return output.ToArray();
+        return trimmed;
+
+        byte[]? FoldRetiredCopies(ReadOnlyMemory<byte> bytes, IReadOnlyList<BeamInstruction> instructions)
+        {
+            using var folded = new MemoryStream();
+            int written = 0;
+            // After stack allocation the temporary in a parallel move
+            // cycle can be a Y slot. The following trim proves that it is
+            // dead. A surviving slot must never be treated as scratch.
+            for (int i = 0; i + 4 < instructions.Count; i++)
+            {
+                if (instructions[i] is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } temporary,
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } argument]
+                    }
+                    || instructions[i + 1] is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } result, var spill]
+                    }
+                    || spill != temporary || argument == result
+                    || instructions[i + 2] is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } saved, var target]
+                    } || target != result
+                    || instructions[i + 3] is not { Definition.Opcode: Move, Operands: [var copy, var destination] }
+                    || copy != temporary || destination != saved
+                    || instructions[i + 4] is not { Definition.Opcode: TrimFrame, Operands: [var removed, var kept] }
+                    || temporary.Value >= removed.Value || saved.Value < removed.Value || saved.Value >= removed.Value + kept.Value)
+                {
+                    continue;
+                }
+
+                folded.Write(bytes.Span[written..instructions[i].Offset]);
+                folded.WriteByte(Swap);
+                WriteRegister(folded, saved);
+                WriteRegister(folded, result);
+                folded.Write(bytes.Span[instructions[i].Offset..instructions[i + 1].Offset]);
+                highestOpcode = Math.Max(highestOpcode, Swap);
+                written = instructions[i + 4].Offset;
+                i += 3;
+            }
+
+            if (written == 0)
+            {
+                return null;
+            }
+            folded.Write(bytes.Span[written..]);
+
+            return folded.ToArray();
+        }
+
+        void TrimSelectedContinuations(int start, int end)
+        {
+            if (start + 2 >= end || body[start + 1].Definition.Opcode is not (Allocate or AllocateHeap)
+                || body[start + 1].Operands[0].Value < 2)
+            {
+                return;
+            }
+
+            var safeFailures = new HashSet<int>();
+            for (int label = end - 2; label > start; label--)
+            {
+                if (body[label].Definition.Opcode != Label)
+                {
+                    continue;
+                }
+
+                int next = label + 1;
+                while (next < end && body[next].Definition.Opcode == Line)
+                {
+                    next++;
+                }
+
+                if (next < end && body[next].Definition.Opcode is (BadMatch or CaseEnd or BadRecord or IfEnd)
+                    && body[next].Operands.All(value => value.Kind != BeamOperandParameters.Y))
+                {
+                    safeFailures.Add((int)body[label].Operands[0].Value);
+                }
+            }
+
+            for (int exit = start + 1; exit + 1 < end; exit++)
+            {
+                if (body[exit] is not { Definition.Opcode: Deallocate, Operands: [var width] }
+                    || width.Value < 2 || width.Value != body[start + 1].Operands[0].Value
+                    || body[exit + 1].Definition.Opcode != Return)
+                {
+                    continue;
+                }
+
+                // Recheck the final suffix after the slot compactor and
+                // failure-block layout have removed temporary saves.
+                int entryLabel = exit - 1;
+                var live = new HashSet<int>();
+                while (entryLabel > start)
+                {
+                    BeamInstruction op = body[entryLabel];
+                    if (op.Operands.Any(value => value is { Kind: BeamOperandParameters.Y, Value.IsZero: true })
+                        || op.Definition.Opcode is not (Move or LocalCall or ExternalCall or Line or InitYRegisters)
+                            && !IsSafeTrimTest(op, safeFailures))
+                    {
+                        break;
+                    }
+
+                    TrackTrimLiveness(op, live);
+                    entryLabel--;
+                }
+
+                if (live.Count == 0 || !IsAlternativeCallEntry(
+                    body,
+                    entryLabel,
+                    exit,
+                    width
+                ) || ReadDisjointFrameOwnership(body, start, end) is not { } frames
+                    || frames.Owners[entryLabel - start] != start + 1 || frames.Owners[exit - start] != start + 1)
+                {
+                    continue;
+                }
+
+                int boundary = body[entryLabel + 1].Offset;
+                output.Write(code.Span[copied..boundary]);
+                output.WriteByte(TrimFrame);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, width.Value - 1);
+                copied = boundary;
+                int index = FirstStackOperandAtOrAfter(stackOperands, boundary);
+                while (index < stackOperands.Count && stackOperands[index].Start < body[exit].Offset)
+                {
+                    var (from, to, slot) = stackOperands[index++];
+                    output.Write(code.Span[copied..from]);
+                    BeamCompactWriter.Write(output, YRegisterTag, slot - 1);
+                    copied = to;
+                }
+
+                output.Write(code.Span[copied..(body[exit].Offset + 1)]);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, width.Value - 1);
+                copied = body[exit + 1].Offset;
+            }
+        }
 
         void TrimIndependentArms(int start, int end)
         {
             if (start + 2 >= end || body[start].Definition.Opcode != Label
                 || body[start + 1].Definition.Opcode is Allocate or AllocateHeap
-                || ReadDisjointFrameOwnership(body, start, end) is not { } ownership)
+                || ReadDisjointFrameOwnership(
+                    body,
+                    start,
+                    end,
+                    allowCompleteTrims: true
+                ) is not { } ownership)
             {
                 return;
             }
@@ -128,13 +291,14 @@ internal sealed partial class BeamModuleCompiler
             foreach (int allocation in ownership.Uses.Keys.Order())
             {
                 int width = (int)body[allocation].Operands[0].Value;
-                if (width is < 2 or > BeamOperandParameters.MaximumRegister || !ReadCallFrame(
+                if (body[allocation].Definition.Opcode == TrimFrame || width is < 2 or > BeamOperandParameters.MaximumRegister || !ReadCallFrame(
                     body,
                     allocation + 1,
                     end,
                     width,
                     out var lastUse,
-                    out int release
+                    out int release,
+                    allowCompleteRelease: true
                 ) || !Enumerable.Range(allocation + 1, release - allocation)
                     .All(index => ownership.Owners[index - start] == allocation))
                 {
@@ -223,6 +387,29 @@ internal sealed partial class BeamModuleCompiler
                     release,
                     instruction
                 );
+                // setup_args cannot sink an X0 load past the kill of its
+                // source. A forwarded result and the last read of a stack
+                // argument form a complete parallel copy for a binary call.
+                if (instruction.Definition.Opcode is LocalCall or ExternalCall
+                    && instruction.Operands[0].Value == 2 && site == previousCall + 3
+                    && IsTrimRegisterMove(
+                        body[site - 2],
+                        BeamOperandParameters.X,
+                        0,
+                        BeamOperandParameters.X,
+                        1
+                    )
+                    && body[site - 1] is
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } loadedSlot,
+                        { Kind: BeamOperandParameters.X, Value.IsZero: true }]
+                    }
+                    && lastUse[(int)loadedSlot.Value] == site - 1)
+                {
+                    outgoingKills = [(int)loadedSlot.Value];
+                }
+
                 if (outgoingKills.Length == 0 && site > previousCall + 1 && body[site - 1] is
                     { Definition.Opcode: Move, Operands: [_, { Kind: BeamOperandParameters.X, Value.IsZero: true }] })
                 {
@@ -279,7 +466,22 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
 
-                    if (endsWithCompleteTrim)
+                    // An exchange puts the producer in the retained root.
+                    // If the other slot only supplied this call, split the
+                    // later full trim and remap uses through its saved suffix.
+                    bool splitExchange = endsWithCompleteTrim && slots.Count == 2 && frame == 2
+                        && site == previousCall + 3 && trim.Removed == 1
+                        && trim.Kills.Length == 0 && trim.Moves.Length == 0
+                        && body[previousCall + 1] is
+                        {
+                            Definition.Opcode: Swap,
+                            Operands: [{ Kind: BeamOperandParameters.Y, Value.IsOne: true }, var result]
+                        } && IsBareX0(result) && body[site - 1] is
+                        {
+                            Definition.Opcode: Move,
+                            Operands: [{ Kind: BeamOperandParameters.Y, Value.IsZero: true }, { Kind: BeamOperandParameters.X }]
+                        } && lastUse[0] == site - 1 && lastUse[1] > call;
+                    if (endsWithCompleteTrim && !splitExchange)
                     {
                         if (consumedClear >= 0 || site <= previousCall + 2
                             || body[site - 1] is not
@@ -395,6 +597,85 @@ internal sealed partial class BeamModuleCompiler
             copied = operandStart + cursor.Position;
         }
 
+        int FindTerminalBranchEffect(int start, int exit, ref BeamProjectionFlow? flow)
+        {
+            // setup_args sinks an independent X0 move past the kill. The
+            // direct argument read must precede it when Y0 supplies X0.
+            int call = exit - 2;
+            if (call <= start + 2 || body[call] is not
+                { Definition.Opcode: LocalCall or ExternalCall, Operands: [var arity, _] }
+                || arity.Value < 1 || CallsPureBif(body[call])
+                || body[call + 1] is not { Definition.Opcode: Move, Operands: [var returned, var result] }
+                || !IsFrameCopyLiteral(returned) || !IsBareX0(result))
+            {
+                return -1;
+            }
+
+            int setup = call - 1;
+            while (setup > start && body[setup].Definition.Opcode == Line)
+            {
+                setup--;
+            }
+
+            if (setup <= start || body[setup] is not { Definition.Opcode: Move, Operands: [var input, var target] }
+                || !IsBareX0(target))
+            {
+                return -1;
+            }
+
+            if (input is { Kind: BeamOperandParameters.Y, Value.IsZero: true, TypeIndex: null })
+            {
+                if (body[setup - 1] is not
+                    { Definition.Opcode: GcBifOne or GcBifTwo or GcBifThree, Operands: [{ Value.IsZero: true }, ..] })
+                {
+                    return -1;
+                }
+
+                return setup + 1;
+            }
+
+            if (!IsFrameCopyLiteral(input))
+            {
+                return -1;
+            }
+
+            int landing = setup - 1;
+            while (landing > start && body[landing] is
+                { Definition.Opcode: Move, Operands: [var value, { Kind: BeamOperandParameters.X } argument] }
+                && IsFrameCopyLiteral(value) && argument.Value > 0 && argument.Value < arity.Value)
+            {
+                landing--;
+            }
+
+            if (landing <= start || body[landing] is not { Definition.Opcode: Label, Operands: [var entry] }
+                || body[landing - 1].Definition.Opcode != Return)
+            {
+                return -1;
+            }
+
+            for (int guard = landing - 2; guard > start; guard--)
+            {
+                if (body[guard].Definition.Opcode == Label)
+                {
+                    break;
+                }
+
+                if (body[guard] is
+                    { Definition.Opcode: IsLess or IsGreaterOrEqual, Operands: [var failure, _, _] }
+                    && failure.Value == entry.Value
+                    && (flow ??= new BeamProjectionFlow(body)).TryGetSingleForwardTarget(
+                        guard,
+                        (int)failure.Value,
+                        out int only
+                    ) && only == landing)
+                {
+                    return setup;
+                }
+            }
+
+            return -1;
+        }
+
         void TrimDeadBranchFrames(int start, int end)
         {
             for (int index = start; index < end; index++)
@@ -421,6 +702,11 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 var width = body[exit].Operands[size].Value;
+                if (independentArms && (size != 2 || !width.IsOne))
+                {
+                    continue;
+                }
+
                 int retained = size == 0 && width >= 2 && width <= BeamOperandParameters.MaximumRegister
                     ? width == 2 ? 0 : (int)width - 1
                     : -1;
@@ -438,7 +724,7 @@ internal sealed partial class BeamModuleCompiler
                     || slots.Length != width)
                 {
                     retained = -1;
-                    site = FindDeadBranchTrimSite(body, start, exit);
+                    site = independentArms ? -1 : FindDeadBranchTrimSite(body, start, exit);
                     if (site < 0 && size == 0 && width >= 3 && body[start].Definition.Opcode == Label
                         && registerSelectorEntries.Contains((int)body[start].Operands[0].Value))
                     {
@@ -446,7 +732,12 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                int loaded = site < 0 ? FindFinalLoadedCallTrimSite(body, start, exit) : -1;
+                int loaded = site < 0 ? FindFinalLoadedCallTrimSite(
+                    body,
+                    start,
+                    exit,
+                    onlySend: independentArms
+                ) : -1;
                 if (loaded >= 0
                     && (ownership ??= ReadDisjointFrameOwnership(body, start, end)) is { } joined
                     && joined.Owners[loaded - start] == joined.Owners[exit - start]
@@ -454,6 +745,14 @@ internal sealed partial class BeamModuleCompiler
                     && roots.Length == width)
                 {
                     site = loaded;
+                }
+
+                if (site < 0 && !independentArms && !ModuleOptimizationDisabled && SsaTypeInferenceEnabled
+                    && size == 0 && width.IsOne && body[start + 1].Definition.Opcode is Allocate or AllocateHeap
+                    && (ownership ??= ReadDisjointFrameOwnership(body, start, end)) is { } branches
+                    && branches.Uses.Count == 1 && branches.Owners[exit - start] == start + 1)
+                {
+                    site = FindTerminalBranchEffect(start, exit, ref flow);
                 }
 
                 if (site < 0 || body[site].Offset < copied)
@@ -511,6 +810,56 @@ internal sealed partial class BeamModuleCompiler
 
             return BeamTrimBifs.IsPure(atomNames[target.Module - 1], atomNames[target.Function - 1], target.Arity);
         }
+    }
+
+    private static bool IsAlternativeCallEntry(
+        IReadOnlyList<BeamInstruction> body,
+        int entry,
+        int end,
+        BeamOperand width
+    )
+    {
+        if (entry < 4 || entry + 2 >= end
+            || body[entry] is not { Definition.Opcode: Label, Operands: [var label] }
+            || body[entry - 1].Definition.Opcode != Return
+            || body[entry - 2] is not { Definition.Opcode: Deallocate, Operands: [var released] }
+            || released != width || !IsTrimRegisterMove(
+                body[entry - 3],
+                BeamOperandParameters.Y,
+                0,
+                BeamOperandParameters.X,
+                0
+            ) || body[entry + 1] is not { Definition.Opcode: Move, Operands: [var literal, var target] }
+            || !IsFrameCopyLiteral(literal) || !IsBareX0(target))
+        {
+            return false;
+        }
+
+        int call = entry + 2;
+        while (call < end && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        if (call >= end || body[call].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return false;
+        }
+
+        int branch = entry - 4;
+        if (body[branch].Definition.Opcode == Label)
+        {
+            branch--;
+        }
+
+        if (branch < 0 || body[branch].Definition.Opcode is not (SelectValue or ExactEqualTest or ExactNotEqualTest))
+        {
+            return false;
+        }
+
+        var flow = new BeamProjectionFlow(body);
+
+        return flow.TryGetSingleForwardTarget(branch, (int)label.Value, out int only) && only == entry;
     }
 
     private static int FindSingleLiveBranchTrimSite(
@@ -689,8 +1038,62 @@ internal sealed partial class BeamModuleCompiler
         return landing > start && body[landing].Definition.Opcode == Label ? site : -1;
     }
 
-    private static int FindFinalLoadedCallTrimSite(IReadOnlyList<BeamInstruction> body, int start, int exit)
+    private int FindFinalLoadedCallTrimSite(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int exit,
+        bool onlySend
+    )
     {
+        // After the final Y0 read, the returning call owns its argument
+        // in X. If its continuation only prepares a tail call, the frame
+        // has no remaining roots. Replacing the one kill by one trim costs
+        // no more even for a pure BIF. The caller checks frame ownership.
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled
+            && body[exit] is
+            {
+                Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
+                Operands: [_, _, { Value.IsOne: true }]
+            })
+        {
+            int invoke = exit - 1;
+            while (invoke > start && body[invoke].Definition.Opcode is Line or Move)
+            {
+                if (body[invoke].Operands.Any(operand => operand.Kind == BeamOperandParameters.Y))
+                {
+                    return -1;
+                }
+
+                invoke--;
+            }
+
+            if (invoke > start && (body[invoke].Definition.Opcode == Send
+                || !onlySend && body[invoke].Definition.Opcode is LocalCall or ExternalCall))
+            {
+                int setup = invoke;
+                while (setup > start && body[setup - 1].Definition.Opcode == Line)
+                {
+                    setup--;
+                }
+
+                if (setup > start && body[setup - 1] is
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null, Value.IsZero: true },
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } argument]
+                    }
+                    && argument.Value < (body[invoke].Definition.Opcode == Send ? 2 : body[invoke].Operands[0].Value))
+                {
+                    return setup;
+                }
+            }
+        }
+
+        if (onlySend)
+        {
+            return -1;
+        }
+
         if (body[exit] is
             {
                 Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,

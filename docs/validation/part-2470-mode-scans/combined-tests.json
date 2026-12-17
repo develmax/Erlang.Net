@@ -1,0 +1,82 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-live-binary-context-across-adjacent-field-reads",
+      "Status": "Passed",
+      "Milliseconds": 246
+    },
+    {
+      "Name": "compiler/beam/joins-private-atom-and-tuple-selector-entry-types",
+      "Status": "Passed",
+      "Milliseconds": 4262
+    },
+    {
+      "Name": "compiler/beam/private-atom-selector-moves-only-when-needed",
+      "Status": "Passed",
+      "Milliseconds": 621
+    },
+    {
+      "Name": "compiler/beam/private-atom-tail-relay-keeps-register-order",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 281
+    },
+    {
+      "Name": "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 292
+    },
+    {
+      "Name": "compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/resumes-private-binary-prefix-context",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/guarded-byte-groups-reuse-context-and-restore-on-error",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 23219
+    },
+    {
+      "Name": "compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 30160
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2299
+    }
+  ],
+  "Passed": 15,
+  "Failed": 0,
+  "Partial": true
+}

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=dispatch_cycles,{module,M}=code:load_abs(filename:rootname(File)),
+3=M:run(erlang,-3),4=M:run(internal,-4),[a,b]=M:route(lists,[a],[b]),
+[a,b]=M:route(internal,[a],[b]),7=M:dynamic(erlang,abs,-7),
+5=M:delayed(erlang,[-5]),6=(M:closure(erlang,-6))(),
+{'EXIT',{badarg,_}}=catch M:delayed(erlang,[]),
+{'EXIT',{undef,_}}=catch M:run(unavailable_module,0),
+io:format("ok~n"),halt().

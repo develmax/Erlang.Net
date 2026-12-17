@@ -1,0 +1,14 @@
+~ check_elements2/2
+{label,1}
+{line,[{location,[120,109,101,114,108,95,115,99,97,110,46,101,114,108],1494}]}
+{func_info,{atom,xmerl_scan},{atom,check_elements2},2}
+{label,2}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{get_list,{x,0},{x,2},{x,3}}
+{test,is_tagged_tuple,{f,3},[{x,2},12,{atom,xmlElement}]}
+{test,is_nil,{f,3},[{x,3}]}
+{get_tuple_element,{x,2},7,{x,0}}
+{call_only,2,{xmerl_scan,check_attributes,2}}
+{label,3}
+{move,{atom,ok},{x,0}}
+return

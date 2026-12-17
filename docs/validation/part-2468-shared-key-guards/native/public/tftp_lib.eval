@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=tftp_lib,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+L=[{k,1},{k,2}], L=M:replace_val(k,1,L),[{k,1.0},{k,2}]=M:replace_val(k,1.0,L),[{k,1},{k,2},{a,3}]=M:replace_val(a,3,L),
+{'EXIT',{{case_clause,{value,{k,1,2}}},_}}=(catch M:replace_val(k,0,[{k,1,2}])),
+Opts=fun(V)->M:parse_config([{host,{127,0,0,1}},{udp,V}]) end,
+C=Opts([{reuseaddr,false},{recbuf,4096},inet]),
+true=lists:member({recbuf,4096},element(4,C)),true=lists:member({reuseaddr,false},element(4,C)),true=lists:member(inet,element(4,C)),
+lists:foreach(fun(V)->{'EXIT',{badarg,{udp,[V]}}}=(catch Opts([V])) end,[binary,list]),
+io:format("ok~n"),halt().

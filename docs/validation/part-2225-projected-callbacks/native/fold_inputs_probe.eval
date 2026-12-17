@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=fold_inputs_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+[{a,{b,k},{c,v}},old]=M:run(go,{k,v},[old]),
+[{a,{b,k},{c,v}},old]=M:open(go,{k,v},[old]),
+ignored=M:open(stop,not_tuple,ignored),old=M:run(stop,{x,y},old),
+lists:foreach(fun(F)->try F() of _ -> error(accepted) catch error:function_clause->ok end end,
+    [fun()->M:open(go,bad,[]) end,fun()->M:run(other,{x,y},[]) end]),
+io:format("ok~n"),halt().

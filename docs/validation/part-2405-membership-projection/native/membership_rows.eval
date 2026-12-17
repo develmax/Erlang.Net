@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=membership_rows,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[a,d]=M:keys([{a,1,[enabled]},bad,{c,0,[]},{d,2,[enabled,other]}]),
+[]=M:keys([]),{'EXIT',{badarg,_}}=(catch M:keys([{x,0,broken}])),
+{'EXIT',{{bad_generator,invalid},_}}=(catch M:keys(invalid)),
+put(flag,other),{'EXIT',{{bad_filter,other},_}}=(catch M:unknown([{a,0,flag}])),
+io:format("ok~n"),halt().

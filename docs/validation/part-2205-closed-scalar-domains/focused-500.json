@@ -1,0 +1,150 @@
+{
+  "Partial": true,
+  "SelectedCount": 23,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/types-only-closed-integer-recurrence-operands",
+    "compiler/beam/types-private-entry-from-integer-stack-elements",
+    "compiler/beam/types-private-selectors-from-unsigned-octet-matches",
+    "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+    "compiler/beam/uses-a-closed-integer-default-with-a-single-exception-slot",
+    "compiler/beam/uses-binary-append-unit-floor",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+    "compiler/beam/uses-dominating-literal-bit-operands",
+    "compiler/beam/uses-dominating-record-guard-for-field-access",
+    "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+    "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+    "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+    "compiler/beam/uses-map-presence-for-unused-checked-key",
+    "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+    "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/uses-tuple-record-update-field-failure-location",
+    "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+    "compiler/beam/uses-zero-slot-frame-for-single-returning-call",
+    "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+    "compiler/beam/validated-call-value-registers",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+    "compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers"
+  ],
+  "Passed": 23,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/uses-map-presence-for-unused-checked-key",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 3646
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 373
+    },
+    {
+      "Name": "compiler/beam/validated-call-value-registers",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-literal-bit-operands",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-for-single-returning-call",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/types-private-selectors-from-unsigned-octet-matches",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/types-only-closed-integer-recurrence-operands",
+      "Status": "Passed",
+      "Milliseconds": 267
+    },
+    {
+      "Name": "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+      "Status": "Passed",
+      "Milliseconds": 367
+    },
+    {
+      "Name": "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/types-private-entry-from-integer-stack-elements",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/uses-binary-append-unit-floor",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/uses-a-closed-integer-default-with-a-single-exception-slot",
+      "Status": "Passed",
+      "Milliseconds": 139
+    }
+  ]
+}

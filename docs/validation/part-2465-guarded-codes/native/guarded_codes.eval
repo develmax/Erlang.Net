@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=guarded_codes,{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun(I)->I=M:run(I),V=M:parse(<<9,I>>),V=M:open(I),V=M:short(<<I:12>>),I=M:run(V) end,lists:seq(0,255)),
+invalid=(catch M:short(<<256:12>>)),invalid=(catch M:open(-1)),invalid=(catch M:open(3.0)),
+lists:foreach(fun(X)->{'EXIT',{{case_clause,X},_}}=(catch M:run(X)) end,[wrong,0.0,256,-1]),
+{'EXIT',{trailing,_}}=(catch M:parse(<<9,1,1>>)),
+io:format("ok~n"),halt().

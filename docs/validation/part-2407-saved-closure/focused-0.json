@@ -1,0 +1,90 @@
+{
+  "Partial": true,
+  "SelectedCount": 13,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/captures-a-cold-call-status-before-the-predicate",
+    "compiler/beam/folds-closed-call-argument-cycles",
+    "compiler/beam/folds-fresh-literal-bindings-in-terminal-case-arms",
+    "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+    "compiler/beam/folds-staged-literals-into-independent-cons-arguments",
+    "compiler/beam/folds-transient-call-argument-slot",
+    "compiler/beam/forwards-a-closure-call-result-to-checked-arguments",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/orders-named-call-captures-in-lifted-callback",
+    "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+    "compiler/beam/trimmed-closure-call-arguments"
+  ],
+  "Passed": 13,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/folds-fresh-literal-bindings-in-terminal-case-arms",
+      "Status": "Passed",
+      "Milliseconds": 5297
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/forwards-a-closure-call-result-to-checked-arguments",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/folds-transient-call-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/orders-named-call-captures-in-lifted-callback",
+      "Status": "Passed",
+      "Milliseconds": 415
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/captures-a-cold-call-status-before-the-predicate",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/folds-staged-literals-into-independent-cons-arguments",
+      "Status": "Passed",
+      "Milliseconds": 1071
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 22361
+    },
+    {
+      "Name": "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/folds-closed-call-argument-cycles",
+      "Status": "Passed",
+      "Milliseconds": 3
+    }
+  ]
+}

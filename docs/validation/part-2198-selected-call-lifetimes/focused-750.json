@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/wraps-tagged-state-call-results-without-saving-inputs",
+    "compiler/beam/writes-lists-directly-to-dead-copy-destinations",
+    "compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers",
+      "Status": "Passed",
+      "Milliseconds": 2980
+    },
+    {
+      "Name": "compiler/beam/wraps-tagged-state-call-results-without-saving-inputs",
+      "Status": "Passed",
+      "Milliseconds": 863
+    },
+    {
+      "Name": "compiler/beam/writes-lists-directly-to-dead-copy-destinations",
+      "Status": "Passed",
+      "Milliseconds": 330
+    }
+  ]
+}

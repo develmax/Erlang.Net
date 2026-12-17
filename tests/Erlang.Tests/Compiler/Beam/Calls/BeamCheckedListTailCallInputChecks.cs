@@ -18,7 +18,10 @@ internal static class BeamCheckedListTailCallInputChecks
         byte[] original = Body(compact: false, rejectedValue: A(2));
         byte[] expected = Body(compact: true, rejectedValue: A(2));
         byte[] observedOnFailure = Body(compact: false, rejectedValue: X(3));
-        if (Rewrite(original) is not { } actual || !expected.SequenceEqual(actual)
+        byte[] framed = Body(compact: false, rejectedValue: A(2), framedCopy: true);
+        if (Rewrite(framed) is not { } relocated || !expected.SequenceEqual(relocated)
+            || Rewrite(Body(compact: false, rejectedValue: X(3), framedCopy: true)) is not null
+            || Rewrite(original) is not { } actual || !expected.SequenceEqual(actual)
             || Rewrite(expected) is not null || Rewrite(observedOnFailure) is not null)
         {
             throw new InvalidOperationException(LayoutError);
@@ -111,11 +114,12 @@ internal static class BeamCheckedListTailCallInputChecks
         }
     }
 
-    private static byte[] Body(bool compact, byte rejectedValue)
+    private static byte[] Body(bool compact, byte rejectedValue, bool framedCopy = false)
     {
         byte tail = compact ? X(3) : X(5);
         byte field = compact ? X(5) : X(6);
         byte[] copy = compact ? [] : [Move, X(5), X(3)];
+        byte[] setup = framedCopy ? [Allocate, U(0), U(6), .. copy] : [.. copy, Allocate, U(0), U(5)];
 
         return
         [
@@ -128,7 +132,7 @@ internal static class BeamCheckedListTailCallInputChecks
             GetList, X(3), X(4), tail, IsTuple, F(4), X(4), TestArity, F(4), X(4), U(2),
             GetTupleElement, X(4), U(0), field, IsLess, F(3), field, X(0),
             .. copy, TailLocalCall, U(4), F(2), Label, U(3), IsGreaterOrEqual, F(4), X(2), field,
-            .. copy, Allocate, U(0), U(5), Line, U(1), LocalCall, U(5), F(2),
+            .. setup, Line, U(1), LocalCall, U(5), F(2),
             Deallocate, U(0), Return, Label, U(4), Move, rejectedValue, X(0), Return, EndCode
         ];
     }

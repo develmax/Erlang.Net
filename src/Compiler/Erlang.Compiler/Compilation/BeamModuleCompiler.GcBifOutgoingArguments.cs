@@ -26,6 +26,56 @@ internal sealed partial class BeamModuleCompiler
                 unprotected = null;
             }
 
+            if (start >= 0 && index + 3 < body.Count
+                && instruction.Definition.Opcode is GcBifOne or GcBifTwo or GcBifThree
+                && instruction.Operands[0].Value.IsZero
+                && instruction.Operands[^1] is { Kind: BeamOperandParameters.X, TypeIndex: null } produced
+                && produced.Value > 0 && (unprotected ??= HasUnprotectedCallKillSchedule(body, start)))
+            {
+                // An empty frame consumes no X operands. A unary call sees
+                // only X0, so the old temporary can die before allocation.
+                if (body[index + 1] is { Definition.Opcode: Allocate, Operands: [{ Value.IsZero: true }, var live] }
+                    && produced.Value < live.Value
+                    && body[index + 2] is { Definition.Opcode: Move, Operands: [var read, var result] }
+                    && read == produced && IsBareX0(result)
+                    && body[index + 3] is { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value.IsOne: true }, _] })
+                {
+                    int write = body[index + 1].Offset - CompactRegisterCountWidth((int)produced.Value);
+                    output.Write(code.Span[copied..write]);
+                    WriteRegister(output, result);
+                    output.WriteByte(Allocate);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                    copied = body[index + 3].Offset;
+                    index += 2;
+                    continue;
+                }
+
+                // is_list/1 admits improper lists as well. Keep the failure
+                // operand on length/1 even though the list type is known.
+                if (index > start && instruction.Definition.Opcode == GcBifOne
+                    && instruction.Operands is [_, _, var operation, var list, _] && IsBareX0(list)
+                    && body[index - 1] is { Definition.Opcode: IsList, Operands: [_, var checkedList] }
+                    && checkedList == list && IsMove(body[index + 1], produced, list)
+                    && body[index + 2].Definition.Opcode == Return
+                    && atoms.TryGetValue(ErlangModuleNames.Module, out int erlang)
+                    && atoms.TryGetValue(AutoImportNames.Length, out int length)
+                    && imports.TryGetValue((erlang, length, 1), out int import)
+                    && operation.Value == (emittedImports?[import] ?? import))
+                {
+                    int input = body[index + 1].Offset - CompactRegisterCountWidth((int)produced.Value)
+                        - CompactRegisterCountWidth((int)list.Value);
+                    output.Write(code.Span[copied..input]);
+                    output.WriteByte(ExtendedTypedRegisterOperand);
+                    WriteRegister(output, list);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, GetOperandTypeIndex((ProperListTypeBits, null, null, null)));
+                    WriteRegister(output, list);
+                    copied = body[index + 2].Offset;
+                    index++;
+                    continue;
+                }
+            }
+
             if (start < 0 || instruction.Definition.Opcode is not (GcBifOne or GcBifTwo or GcBifThree)
                 || instruction.Operands[0] is not { Kind: BeamOperandParameters.Failure, Value.IsZero: true }
                 || instruction.Operands[^1] is not { Kind: BeamOperandParameters.X, TypeIndex: null } temporary

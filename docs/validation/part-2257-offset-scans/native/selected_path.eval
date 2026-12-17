@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=selected_path,
+{module,M}=code:load_abs(filename:rootname(File)),S={box,"base",dirs,x},
+Check=fun(X,N,Full)->{result,{parts,[]},{[{<<>>,{dirs,N,Full},good}],S}}=M:resolve(X,S) end,
+Check("one","x","one"),Check("two","tail","base/tail"),Check("three","three","base/three"),
+{result,missing,S}=M:resolve("missing",S),
+lists:foreach(fun(Key)->{'EXIT',{{badrecord,bad},_}}=(catch M:resolve(Key,bad)) end,["one","two","three"]),
+io:format("ok~n"),halt().

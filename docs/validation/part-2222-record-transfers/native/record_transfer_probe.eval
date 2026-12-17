@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=record_transfer_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+S={row,#{k=>a},3},R={row,#{k=>{tag,a}},3},
+{S,R}=M:run(tag,-3,S),{S,{row,_,7}}=M:run(tag,-7,S),
+R=M:fresh(tag,-3,S),R=M:open(tag,S),{S,R}=M:mixed(false,tag,S),
+F=M:escape(),R=F(tag,S),
+{row,#{k:={tag,a,S}},3}=M:alias(tag,S),
+{row,#{k:=a},3}=S,
+lists:foreach(fun({Fun,Why}) -> try Fun() of _ -> error(accepted) catch error:Why -> ok end end,
+    [{fun()->M:open(x,bad) end,function_clause},{fun()->M:run(tag,3,bad) end,{badrecord,bad}},
+     {fun()->M:run(tag,3,{row,invalid,3}) end,{badmap,invalid}}]),
+io:format("ok~n"),halt().

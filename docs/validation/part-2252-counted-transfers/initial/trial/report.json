@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_sync.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_sync.erl",
+      "Detail": "Original length 15860, generated length 15924. AtU8 791->791, Code 4111->4174, ImpT 484->484, ExpT 268->268, FunT 100->100, LocT 472->472, Attr 98->98, Line 289->289, Type 20->18",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

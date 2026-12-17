@@ -1,0 +1,37 @@
+{
+  "lib\\edoc-1.5\\ebin\\edoc_layout.beam": {
+    "status": "Different",
+    "expected": "715271911ab8f29e9d1e7eb5c2df04be5d5201a9de55216aee4e6c99baffd626",
+    "actual": "0a8d6b3252794a4a0afef82979bce4d4c0bff24339206c1482e1ae3c12a6eb89"
+  },
+  "lib\\kernel-11.0.4\\ebin\\gen_tcp_socket.beam": {
+    "status": "Different",
+    "expected": "26aa6598b47f9331cf7a7f2f561ba3b23d6fd3c97d21cb5e2b77185ecae96541",
+    "actual": "87c64184b2d68a842b253201d1e6f300c0243a512d7051fe0a6c666c5cfb3be3"
+  },
+  "lib\\kernel-11.0.4\\ebin\\gen_udp_socket.beam": {
+    "status": "Different",
+    "expected": "b47a9fefc7e224fd980646f45ca4f4e24dada6d331524688fff2d257a49fb847",
+    "actual": "6c255655e836f890db0341dcebac1ba8e7166f95f1b6c4666400ccda947acfb2"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_lib.beam": {
+    "status": "Different",
+    "expected": "b6fea37d64a9ac624926398436c8824f0750f9113da1394047f0bcbd4526743a",
+    "actual": "61e6110f53699fdf811025a9133889720d90fb8dc8ace1d35b8c86e02a5a6198"
+  },
+  "lib\\stdlib-8.1\\ebin\\shell_docs.beam": {
+    "status": "Different",
+    "expected": "197162c292c54bf67cc365c602f8bbb1fc241ce837bef1b9121bfc51e6d10839",
+    "actual": "cc458741713a4d16c4fc338993843cbbde28c7df3a75cded5309f8017b98b02f"
+  },
+  "lib\\stdlib-8.1\\ebin\\sofs.beam": {
+    "status": "Different",
+    "expected": "8af8174f52b7c5fe951bed82495331f9189c261bebbaa970307f49ac7c3b66c8",
+    "actual": "f12eca98b6a0df8a85cc7435a3548a02fa77840ca9e4bdb72e956dca0b64fa14"
+  },
+  "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.beam": {
+    "status": "Different",
+    "expected": "3c2581d8d335d6d4966ad6fb6b4378d4fa242997a3a72df5056b632d819dba0b",
+    "actual": "b659168c873b3cf78b07aa67ee38a9a37f411dc25822a2df80d27b24e0ea3683"
+  }
+}

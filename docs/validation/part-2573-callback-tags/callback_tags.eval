@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=callback_tags,{module,M}=code:load_abs(filename:rootname(File)),
+[{v,c}]=M:choose(a,[v],c),[{c,v}]=M:choose(b,[v],c),[[a,a]]=M:remote([2],a),
+true=M:invoke(x,fun erlang:is_atom/1),wrong=M:invoke(a,b),wrong=M:any(x,b),
+{'EXIT',{{badarity,_},_}}=(catch M:any(a,fun()->bad end)),
+{'EXIT',{{badfun,wrong},_}}=(catch M:open([a],wrong,b)),
+[{v,x}]=M:hidden([v],x),{ok,[true,false]}=M:forward([a,1]),
+ok=M:copied(fun()->ok end),
+{'EXIT',{{badfun,wrong},_}}=(catch M:unrelated(fun erlang:is_atom/1,wrong)),
+{'EXIT',{{badarity,_},_}}=(catch M:arity(v,fun erlang:element/2)),
+io:format("ok~n"),halt().

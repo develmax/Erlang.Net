@@ -1,0 +1,15 @@
+~ '-smart_collapse/1-fun-0-'/2
+{label,1}
+{line,[{location,[97,115,110,49,99,116,95,99,104,101,99,107,46,101,114,108],3642}]}
+{func_info,{atom,asn1ct_check},{atom,'-smart_collapse/1-fun-0-'},2}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,0},3,{atom,range}]}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{get_tuple_element,{x,0},1,{x,1}}
+{get_tuple_element,{x,0},2,{x,0}}
+{swap,{x,0},{x,1}}
+{line,[{location,[97,115,110,49,99,116,95,99,104,101,99,107,46,101,114,108],3643}]}
+{call,2,{asn1ct_check,seq,2}}
+{move,{y,0},{x,1}}
+{call_ext_last,2,{extfunc,erlang,'++',2},1}

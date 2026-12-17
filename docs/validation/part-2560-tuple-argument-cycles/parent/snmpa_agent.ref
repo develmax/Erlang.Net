@@ -1,0 +1,33 @@
+~ '-do_send_trap/8-fun-0-'/1
+{label,1}
+{line,[{location,[115,110,109,112,97,95,97,103,101,110,116,46,101,114,108],1604}]}
+{func_info,{atom,snmpa_agent},{atom,'-do_send_trap/8-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,erlang,put,2}}
+~ '-handle_pdu/8-fun-0-'/1
+{label,1}
+{line,[{location,[115,110,109,112,97,95,97,103,101,110,116,46,101,114,108],1739}]}
+{func_info,{atom,snmpa_agent},{atom,'-handle_pdu/8-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,erlang,put,2}}
+~ '-worker/4-fun-0-'/1
+{label,1}
+{line,[{location,[115,110,109,112,97,95,97,103,101,110,116,46,101,114,108],1611}]}
+{func_info,{atom,snmpa_agent},{atom,'-worker/4-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,erlang,put,2}}

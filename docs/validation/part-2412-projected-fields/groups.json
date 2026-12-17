@@ -1,0 +1,96 @@
+[
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 14,
+    "modules": 3,
+    "entries": {
+      "application_master": [
+        "init_loop/4",
+        "loop_it/4",
+        "main_loop/2",
+        "start_it/2",
+        "start_it/4",
+        "start_it_new/7",
+        "terminate_loop/2"
+      ],
+      "ct_conn_log_h": [
+        "write_report_with_header/6"
+      ],
+      "diameter_capx": [
+        "capx_to_caps/2",
+        "cea_from_cer/2",
+        "ipaddr/1",
+        "mk_caps/2",
+        "rCEA/3",
+        "rCER/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_core_to_ssa guard order and failure labels",
+    "functions": 11,
+    "modules": 3,
+    "entries": {
+      "application_master": [
+        "handle_msg/2",
+        "init/3",
+        "start_supervisor/3",
+        "start_the_app/5"
+      ],
+      "ct_conn_log_h": [
+        "do_open_files/2",
+        "format_title/3",
+        "write_report/5"
+      ],
+      "diameter_capx": [
+        "'-bCER/2-lc$^0/1-0-'/2",
+        "cap/2",
+        "vid/2",
+        "vsa/2"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 10,
+    "modules": 3,
+    "entries": {
+      "application_master": [
+        "call/2",
+        "kill_all_procs_1/3",
+        "prep_stop/2",
+        "start_it_old/4"
+      ],
+      "ct_conn_log_h": [
+        "'-format_error/2-lc$^0/1-0-'/1",
+        "get_log/3",
+        "open_files/3"
+      ],
+      "diameter_capx": [
+        "bCER/2",
+        "ca/4",
+        "map/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame position",
+    "functions": 7,
+    "modules": 3,
+    "entries": {
+      "application_master": [
+        "get_child_i/3",
+        "relay_to_group_leader/2"
+      ],
+      "ct_conn_log_h": [
+        "handle_event/2",
+        "write_error/5"
+      ],
+      "diameter_capx": [
+        "build_CEA/5",
+        "set_cap/2",
+        "vsa_apps/1"
+      ]
+    }
+  }
+]

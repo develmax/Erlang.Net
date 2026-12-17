@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=tree_fold,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+T={branch,root,{wrap,x,path,{box,l,[x]}},{group,g,1,[{leaf,s,o,{box,r,[y,z]},2}],none}},
+[{box,2},{box,1},{branch,2}]=M:walk(T,[]),{T,[{branch,2,root},{box,2,r},{box,1,l}]}=M:rebuild(T,[]),
+[{V,untouched}=M:rebuild(V,untouched)||V<-[x,{}, {branch,wrong}, {other,meta,1,2}]],io:format("ok~n"),halt().

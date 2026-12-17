@@ -1,0 +1,17 @@
+{
+  "same": [
+    "'-inside/1-lc$^0/1-0-'/1",
+    "'-nested/2-lc$^0/1-0-'/2",
+    "'-nested/2-lc$^2/1-1-'/2",
+    "'-read/2-lc$^0/1-0-'/1",
+    "'-read/2-lc$^1/1-1-'/1",
+    "inside/1",
+    "module_info/0",
+    "module_info/1"
+  ],
+  "different": [
+    "'-nested/2-fun-1-'/2",
+    "nested/2",
+    "read/2"
+  ]
+}

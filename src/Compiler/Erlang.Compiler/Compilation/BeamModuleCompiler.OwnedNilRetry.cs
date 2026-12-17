@@ -47,8 +47,13 @@ internal sealed partial class BeamModuleCompiler
                 }
                 || tail != x0 || argument != x0 || first == second || first == original || second == original
                 || body[index + 7] is not
-                { Definition.Opcode: InitYRegisters, Operands: [{ Value.IsOne: true }, var cleared] }
-                || cleared != second || !IsLocatedOrdinaryCall(index + 8, arity: 1)
+                { Definition.Opcode: InitYRegisters, Operands: var cleared }
+                // The preceding liveness walk may have followed the full
+                // cons chain. Accept only the roots consumed by this list.
+                || !(cleared is [{ Value.IsOne: true }, var last] && last == second
+                    || cleared is [var count, var a, var b] && count.Value == 2
+                        && (a == first && b == second || a == second && b == first))
+                || !IsLocatedOrdinaryCall(index + 8, arity: 1)
                 || body[index + 10] is not { Definition.Opcode: Move, Operands: [var constant, var nextArgument] }
                 || !IsNonRegisterValue(constant) || nextArgument != x1 || !IsLocatedOrdinaryCall(index + 11, arity: 2)
                 || body[index + 13] is not { Definition.Opcode: Jump, Operands: [var completed] } || completed != joined

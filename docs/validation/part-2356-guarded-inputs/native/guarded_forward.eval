@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=guarded_forward,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+lists:foreach(fun({F,C,X,Y})->R={meta,0,F},A=io_lib:format("~p",[{status,X}]),A=M:send(R,C),D=io_lib:format("~p",[{status,Y}]),D=M:choose(R,C) end,
+ [{start,raw,1,4},{stop,raw,2,5},{42,raw,2,5},{foo,other,3,6}]),
+[]=M:dispatch(missing,x,[]),[]=M:dispatch(missing,x,<<>>),{x,42}=M:dispatch(M,x,42),
+{x,[a]}=M:dispatch(M,x,[a]),{x,<<1>>}=M:dispatch(M,x,<<1>>),
+try M:dispatch(42,x,data) of _->error(accepted) catch error:badarg->ok end,
+io:format("ok~n"),halt().

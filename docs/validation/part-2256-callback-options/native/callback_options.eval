@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=callback_options,
+{module,M}=code:load_abs(filename:rootname(File)),
+failed=M:start(failed,[]),failed=M:start(failed,a,b,[]),
+[extra,{next,N,Items},{collect,A},{lookup,L},{table,R,W,[]},{finish,F}]=M:start(doc,[extra]),
+[{<<>>,doc,{file,doc}}]=Items,
+{a,b,c}=N(a,b,c),{[first],state}=A(first,[],state),{a,b}=L(a,b),
+{a,b,c}=R(a,b,c),{a,b,c,d}=W(a,b,c,d),ok=F(ok),
+[{collect,A2},{finish,F},{next,N,Items},{lookup,L},{hook,H},{table,R,W,[]},{pair,{a,b}}]=M:start(doc,a,b,[]),
+{[first],state}=A2(first,[],state),{b,a}=H(a,b),
+io:format("ok~n"),halt().

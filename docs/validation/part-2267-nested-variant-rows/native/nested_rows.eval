@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=nested_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{a,b,c,{data,_,_,_,next,_}}=M:take([{{found,{a,b,c}},next}]),{data,_,_,_,[{none,7}],_}=M:take([{none,7}]),
+D=fun(V)->{data,x,x,x,V,x} end,Next=[{{found,{mark,b}},7}],Expected=D(Next),Expected=M:peek(D([{1,Next}])),b=get(mark),
+try M:take([{{found,{x}},b}]) of _->halt(1) catch error:{case_clause,{{found,{x}},b}} ->ok end,
+try M:peek(other) of _->halt(2) catch error:{badrecord,other}->ok end,
+other=M:inspect({{found,{a,b}},7}),io:format("ok~n"),halt().

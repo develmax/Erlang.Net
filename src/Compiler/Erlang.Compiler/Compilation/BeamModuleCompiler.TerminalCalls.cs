@@ -23,6 +23,17 @@ internal sealed partial class BeamModuleCompiler
                 returnBlocks,
                 allowSharedFallthrough: true
             );
+            if (continuation < 0 && body[index + 1].Definition.Opcode == Label
+                && body[index + 2].Definition.Opcode == Deallocate && index + 3 < body.Count
+                && body[index + 3].Definition.Opcode == Return)
+            {
+                // A handler elsewhere in this function does not protect a
+                // direct fallthrough into deallocate/return. A live handler
+                // would require try_end or catch_end before deallocation.
+                // Keep the label and both instructions for all other edges.
+                continuation = index + 2;
+            }
+
             if (continuation < 0)
             {
                 continue;

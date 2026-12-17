@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=slice_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[<<"a">>,<<>>,<<"bc">>,<<>>]=M:split(<<"abc">>,[1,1,3]),
+[<<"ab">>,<<"c">>]=M:open(<<"abc">>,0,[2]),
+[<<"a">>,<<"B">>,<<"c">>]=M:transform(<<"abc">>,[{1,1}],fun(<<"b">>)-> <<"B">> end),
+{'EXIT',{badarg,_}}=(catch M:split(<<>>, [1])),
+{'EXIT',{badarith,_}}=(catch M:open(<<>>,bad,[])),
+{'EXIT',{function_clause,_}}=(catch M:transform(<<"abc">>,[bad],fun(X)->X end)),
+{'EXIT',{callback,_}}=(catch M:transform(<<"abc">>,[{0,1}],fun(_)->error(callback) end)),
+io:format("ok~n"),halt().

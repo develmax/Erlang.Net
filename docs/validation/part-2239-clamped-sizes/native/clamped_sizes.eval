@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=clamped_sizes,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+7=M:cost(10,<<1:1>>),-2=M:cost(2,<<1,2,3,4>>),
+7=M:adjust(10,second,<<>>),-3=M:adjust(10,first,<<0:160>>),
+8=M:run(10,<<0,1,2>>),7=M:run(10,<<1,2,3,4>>),
+{reject,other}=M:run(10,<<>>),
+{'EXIT',{badarg,_}}=(catch M:mixed(10,<<>>)),
+{'EXIT',{badarg,_}}=(catch M:adjust(bad,first,bad)),
+{'EXIT',{badarith,_}}=(catch M:adjust(bad,first,<<>>)),
+io:format("ok~n"),halt().

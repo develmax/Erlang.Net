@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\group_history.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\group_history.erl",
+      "Detail": "Original length 18068, generated length 18188. AtU8 1890-\u003E1896, Code 3579-\u003E3681, ImpT 424-\u003E424, ExpT 52-\u003E52, LocT 424-\u003E424, Attr 39-\u003E39, Line 262-\u003E276",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

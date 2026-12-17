@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=packet_fields,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P={packet,ready,tag},{tag,<<42,255,255,0,0,0,2>>}=M:write(P,-1,2),
+{error,closed}=M:write({packet,closed,tag},bad,bad),
+unknown=M:open(foo,1,2),unknown=M:pick(P,10,20,no),
+lists:foreach(fun({Choice,I})->{tag,<<9,10:16,20:16,I:16>>}=M:pick(P,10,20,Choice) end,[{small,1},{medium,3},{large,2}]),
+try M:write(foo,1,2) of _->error(accepted) catch error:function_clause->ok end,
+try M:pick(P,bad,2,no) of _->error(accepted) catch error:badarg->ok end,
+io:format("ok~n"),halt().

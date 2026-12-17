@@ -1,0 +1,144 @@
+{
+  "Partial": true,
+  "SelectedCount": 22,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/cons-tuple-head-follows-call-tail",
+    "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+    "compiler/beam/forwards-caught-value-to-shared-tail-arguments",
+    "compiler/beam/frames-literal-and-general-dictionary-record-tails",
+    "compiler/beam/groups-record-report-dispatch-and-empty-option-arguments",
+    "compiler/beam/groups-tuple-family-aliases-before-local-tail",
+    "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+    "compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/nested-record-effect-dispatch",
+    "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+    "compiler/beam/preserves-projection-order-and-shared-caught-call-tails",
+    "compiler/beam/projects-retained-record-list-tails-after-the-call",
+    "compiler/beam/reuses-dead-entry-tuple-register-across-arity-retry",
+    "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+    "compiler/beam/shares-projected-tuple-construction-tails",
+    "compiler/beam/shortens-isolated-tuple-arity-failures",
+    "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+    "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+    "compiler/beam/tuple-tail-switch-shares-identical-external-calls",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame"
+  ],
+  "Passed": 22,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/cons-tuple-head-follows-call-tail",
+      "Status": "Passed",
+      "Milliseconds": 6927
+    },
+    {
+      "Name": "compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch",
+      "Status": "Passed",
+      "Milliseconds": 360
+    },
+    {
+      "Name": "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+      "Status": "Passed",
+      "Milliseconds": 223
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "compiler/beam/groups-record-report-dispatch-and-empty-option-arguments",
+      "Status": "Passed",
+      "Milliseconds": 227
+    },
+    {
+      "Name": "compiler/beam/shares-projected-tuple-construction-tails",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "compiler/beam/frames-literal-and-general-dictionary-record-tails",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "compiler/beam/groups-tuple-family-aliases-before-local-tail",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/forwards-caught-value-to-shared-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/reuses-dead-entry-tuple-register-across-arity-retry",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 576
+    },
+    {
+      "Name": "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/nested-record-effect-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/preserves-projection-order-and-shared-caught-call-tails",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 22598
+    },
+    {
+      "Name": "compiler/beam/shortens-isolated-tuple-arity-failures",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/tuple-tail-switch-shares-identical-external-calls",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 36
+    }
+  ]
+}

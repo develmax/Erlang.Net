@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=branch_trim,{module,M}=code:load_abs(filename:rootname(File)),
+[a,b]=M:run([b]),[b,a]=M:run([]),[b,a,c]=M:run([c]),
+[a,b]=M:keep([b]),[c,a,c]=M:keep([c]),
+io:format("ok~n"),halt().

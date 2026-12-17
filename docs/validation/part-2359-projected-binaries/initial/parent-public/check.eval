@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=ram_file,code:unstick_mod(M),
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{ok,D}=M:open(<<1,2,3>>,[binary,write,read]),
+Other={file_descriptor,other,any},
+{error,enotsup}=M:allocate(Other,bad,bad),{error,enotsup}=M:advise(Other,bad,bad,unknown),
+{error,einval}=M:advise(D,0,1,other),
+try M:allocate(bad,1,2) of _->error(accepted) catch error:function_clause->ok end,
+try M:advise(D,bad,1,other) of _->error(accepted) catch error:badarg->ok end,
+io:format("~p~n",[[M:advise(D,0,2,A)||A<-[normal,random,sequential,will_need,dont_need,no_reuse]]]),
+io:format("~p~n",[[M:allocate(D,O,L)||{O,L}<-[{0,2},{-1,3},{0,0}]]]),
+ok=M:close(D),halt().

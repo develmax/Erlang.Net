@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=record_map_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+S={row,ok,#{a=>tail}},R={row,ok,#{a=>[b|tail]}}=M:start(a,b,S),
+R=M:open(a,b,S),{row,ok,#{b:=[v]}}=M:start(b,v,S),
+{row,ok,#{a:=[b]}}=M:other(a,b,S),
+try M:open(k,b,{row,x}) of _->error(accepted) catch error:function_clause -> ok end,
+try M:start(a,b,{row,x,abc}) of _->error(accepted) catch error:{badmap,abc} -> ok end,
+{value,[3,2,1]}=M:select(a,[],"go"), {value,none}=M:select(a,none,"skip"),io:format("ok~n"),halt().

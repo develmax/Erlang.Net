@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(Bytes)->M:dec_StatisticsDescriptor(Bytes) end,
+{[],<<99>>}=F(<<0,99>>),
+A={'StatisticsParameter',[1,2,3,4],asn1_NOVALUE},
+B={'StatisticsParameter',[9,8,7,6],asn1_NOVALUE},
+{[A],<<>>}=F(<<1,0,1,2,3,4>>),
+{[A,B],<<55>>}=F(<<2,0,1,2,3,4,0,9,8,7,6,55>>),
+{'EXIT',{{badmatch,_},_}}=catch F(<<1,0,1>>),
+io:format("ok~n"),halt().

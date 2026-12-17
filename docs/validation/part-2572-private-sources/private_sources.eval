@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=private_sources,{module,M}=code:load_abs(filename:rootname(File)),
+[{tag,a}]=M:outer([a]),[{tag,b}]=M:loose([b]),{ok,[{item,v}]}=M:bind([v]),
+{v,[{item,v}]}=M:nested([v]),{ok,[{item,x}]}=M:branch([x]),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:branch(bad)),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:open([v|bad])),
+io:format("ok~n"),halt().

@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=entry_probe,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+a=M:bits(0),b=M:bits(-1),a=M:mixed(1,64),b=M:public(32),
+{'EXIT',{function_clause,_}}=(catch M:mixed(0,3)),
+true=M:check([{x,1}]),false=M:check([wrong]),false=M:check([{x,b}]),
+ok=M:send([]),{{right,2,3},{left,1}}=M:build(1,2,3),
+{{right,1,2},{left,1}}=M:share(1,2),{{right,1},{left,2}}=M:cross(1,2),
+[all,1]=M:make([1]),[a]=M:make([a]),other=M:pass(a,other),
+<<3,4,0,7>>=M:known(5),{'EXIT',{badarg,_}}=(catch M:known(1.5)),
+<<3,4,0,6>>=M:unknown(b,6),io:format("~p~n",[{M:bits(32),M:pass(x,[])}]),halt().

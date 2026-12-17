@@ -1,0 +1,81 @@
+{
+  "demo": {
+    "total": 32,
+    "equal": 28,
+    "old": 28,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_prettypr": {
+    "total": 70,
+    "equal": 32,
+    "old": 32,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_syntax": {
+    "total": 464,
+    "equal": 350,
+    "old": 345,
+    "gained": [
+      "'-meta_1/1-lc$^0/1-0-'/1",
+      "'-meta_subtrees/1-lc$^1/1-1-'/1",
+      "'-revert/1-lc$^0/1-0-'/1",
+      "'-revert/1-lc$^1/1-1-'/1",
+      "meta_subtrees/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-meta_1/1-lc$^0/1-0-'/1",
+      "'-meta_subtrees/1-lc$^0/1-0-'/1",
+      "'-meta_subtrees/1-lc$^1/1-1-'/1",
+      "'-revert/1-lc$^0/1-0-'/1",
+      "'-revert/1-lc$^1/1-1-'/1",
+      "'-unfold_function_names/2-lc$^1/1-1-'/2",
+      "meta_subtrees/1",
+      "revert/1"
+    ]
+  },
+  "observer_lib": {
+    "total": 99,
+    "equal": 36,
+    "old": 36,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "observer_traceoptions_wx": {
+    "total": 92,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_view_based_acm_mib": {
+    "total": 92,
+    "equal": 37,
+    "old": 37,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ssl_config": {
+    "total": 225,
+    "equal": 58,
+    "old": 58,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "zip": {
+    "total": 174,
+    "equal": 52,
+    "old": 52,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

@@ -403,6 +403,45 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        // A lifted function may consume a captured value in the first
+        // tuple while all formal parameters cross the call. The frame
+        // already reflects their SSA copy order. Sorting by X register
+        // here would interleave the arguments and the environment again.
+        if (closure && arity > 0 && count > arity && live == count + 1
+            && Enumerable.Range(0, arity).All(inputs.Contains)
+            && body[allocation + count + 1] is { Definition.Opcode: PutTuple } tuple
+            && tuple.Operands.Skip(2).Any(operand => operand.Kind == BeamOperandParameters.X
+                && operand.Value >= arity && operand.Value < live && !inputs.Contains((int)operand.Value)))
+        {
+            return null;
+        }
+
+        // A lifted binary operation consumes a formal argument and one
+        // of two captures. The saved capture and continuation parameters
+        // already have their SSA order. Sorting those roots by incoming X
+        // index would treat the closure environment as ordinary arguments.
+        if (closure && arity > 1 && live == arity + 2 && count == arity
+            && inputs.Count(input => input >= arity) == 1 && firstArgument + 2 < end
+            && body[firstArgument] is
+            {
+                Definition.Opcode: Move, Operands: [
+                { Kind: BeamOperandParameters.X } parameter,
+                { Kind: BeamOperandParameters.X, Value.IsZero: true }]
+            }
+            && body[firstArgument + 1] is
+            {
+                Definition.Opcode: Move, Operands: [
+                { Kind: BeamOperandParameters.X } capture,
+                { Kind: BeamOperandParameters.X, Value.IsOne: true }]
+            }
+            && parameter.Value < arity && capture.Value >= arity && capture.Value < live
+            && !inputs.Contains((int)parameter.Value) && !inputs.Contains((int)capture.Value)
+            && body[firstArgument + 2] is { Definition.Opcode: ExternalCall, Operands: [var args, _] }
+            && args.Value == 2)
+        {
+            return null;
+        }
+
         // A lifted environment is defined before the function parameters.
         // With one captured value and the first X argument left unspilled,
         // reserve_yregs numbers the captured root first. turn_yregs reverses

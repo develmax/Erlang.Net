@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=pair_slots,{module,M}=code:load_abs(filename:rootname(File)),
+{a,b}=M:pair({a,b}),{p,a,b}=M:shift(p,{a,b}),
+{p,a,b,{a,b}}=M:keep(p,{a,b}),{a,b}=M:wide({rec,a,c,b}),
+[{a,b}]=M:funpair([{a,b}]),{a,b}=M:mixed({a,b}),no=M:mixed(false),
+{p,a,b}=M:split(p,{a,b}),no=M:split(p,no),
+[{a,b}]=M:plain({[a],[b]}),[{a,b}]=M:wide2({rec,[a],0,[b]}),no=M:wide2(no),
+done=M:recursive({next,{next,done}}),plain=M:recursive(plain),
+io:format("ok~n"),halt().

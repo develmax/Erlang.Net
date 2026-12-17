@@ -365,8 +365,134 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(BeamWire.UnsignedTag, remaining);
         }
 
+        private bool TryEmitCountedPairFold(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || !CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || owner.receiveScratchRegisters is not null
+                || function.Clauses is not
+                [
+                {
+                    Patterns: [Pattern.Literal { Value: Integer stop }, Pattern.Variable rest, Pattern.Variable result],
+                    Guard: null,
+                    Body: Expr.Tuple { Items: [Expr.Variable output, Expr.Variable suffix] }
+                },
+                {
+                    Patterns: [Pattern.Variable count, Pattern.Variable input, Pattern.Variable acc],
+                    Guard: null,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                                Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable item, Pattern.Variable tail] },
+                            Value: Expr.Call { Arguments: [Expr.Variable source] } producer
+                        },
+                                Expr.Call
+                        {
+                            Arguments: [
+                                        Expr.Binary
+                            {
+                                Operator: ErlangOperators.Minus, Left: Expr.Variable previousCount,
+                                Right: Expr.Literal { Value: Integer step }
+                            } decrement,
+                                        Expr.Variable next,
+                                        Expr.List { Items: [Expr.Variable value], Tail: Expr.Variable prior }
+                                    ]
+                        } loop
+                            ]
+                    }
+                }
+                ]
+                || !DistinctBindings(rest, result) || output.Name != result.Name || suffix.Name != rest.Name
+                || !DistinctBindings(
+                    count,
+                    input,
+                    acc,
+                    item,
+                    tail
+                )
+                || previousCount.Name != count.Name || source.Name != input.Name || next.Name != tail.Name
+                || value.Name != item.Name || prior.Name != acc.Name || !HasOrdinaryClosedTryTarget(loop)
+                || loop.Function != function.Name || !HasOrdinaryClosedTryTarget(producer)
+                || !HasFixedTupleCallResult(producer, 2) && !ReturnsTuple(
+                    producer,
+                    2,
+                    [],
+                    exact: true
+                ))
+            {
+                return false;
+            }
+
+            // The producer has a pair on every normal return. Both projections
+            // are total, so neither needs a stack home across the subtraction.
+            bool integer = owner.HasIntegerEntryFact((function.Name, function.Arity), 0)
+                || stop.Value.IsZero && step.Value.IsOne && owner.HasIntegerPairCounterEntry(function);
+            int more = Label();
+            owner.Op(ExactEqualTest, LabelTag, more);
+            if (integer)
+            {
+                owner.EmitTypedRegister(0, IntegerTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.LiteralOperand(stop);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, 3);
+            owner.Operand(BeamWire.UnsignedTag, function.Arity);
+            owner.EmitTagMatchTuple(0, (XRegisterTag, 2), (XRegisterTag, 1));
+            owner.instructions.WriteByte(Return);
+            Mark(more);
+
+            const int liveAcrossCall = 2;
+            EmitFrameAllocation(function.Arity, liveAcrossCall);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(0, 1);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.EmitCallLine(producer, location);
+            owner.EmitFieldCall(1, entries[(producer.Function, 1)]);
+
+            var previous = CallLocation(producer, location);
+            owner.EmitArithmeticLine(decrement.SourceLine, ref previous);
+            owner.Op(GcBifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, decrement.Operator, 2));
+            if (integer)
+            {
+                owner.EmitTypedRegister(1, IntegerTypeBits, registerTag: YRegisterTag);
+            }
+            else
+            {
+                owner.Operand(YRegisterTag, 1);
+            }
+
+            owner.LiteralOperand(step);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.Op(PutList, XRegisterTag, 2);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, function.Arity);
+            owner.Operand(LabelTag, entries[(function.Name, function.Arity)]);
+            owner.Operand(BeamWire.UnsignedTag, liveAcrossCall);
+
+            return true;
+        }
+
         private bool TryEmitCountedListPairAccumulator(FunctionDefinition function)
         {
+            if (TryEmitCountedPairFold(function))
+            {
+                return true;
+            }
+
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null
                 || function.Clauses is not
                 [

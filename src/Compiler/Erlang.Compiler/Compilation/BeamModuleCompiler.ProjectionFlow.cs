@@ -56,6 +56,8 @@ internal sealed partial class BeamModuleCompiler
 
         internal IReadOnlyList<int> SuccessorsOf(int instruction) => successors[instruction];
 
+        internal IReadOnlyList<int> PredecessorsOf(int instruction) => predecessors[instruction];
+
         internal bool HasOnlyPredecessors(int target, IReadOnlyCollection<int> expected) =>
             predecessors[target].Count == expected.Count && expected.All(predecessors[target].Contains);
 
@@ -173,6 +175,23 @@ internal sealed partial class BeamModuleCompiler
         internal bool CanEliminate(int projection, int continuation, BeamOperand slot) =>
             IsDead(continuation, slot) && IsInitialized(projection, slot);
 
+        internal bool FollowsGuardedEffect(int setup)
+        {
+            if (setup < 1 || body[setup - 1].Definition.Opcode != Label)
+            {
+                return false;
+            }
+
+            // The guard on the shared continuation has a distinct
+            // failure block. The original argument may die in that
+            // block even though it remains live on the other branch.
+            return predecessors[setup - 1].Any(test => test >= 2
+                && IsEntryFramePredicate(body[test].Definition.Opcode)
+                && body[test - 1].Definition.Opcode == Label
+                && predecessors[test - 1].Count > 1
+                && body[test - 2].Definition.Opcode is LocalCall or ExternalCall);
+        }
+
         internal bool IsInitialized(
             int projection,
             BeamOperand slot,
@@ -182,7 +201,8 @@ internal sealed partial class BeamModuleCompiler
             bool requireClearedSlot = false,
             bool allowOwnedCollectingWrite = false,
             bool allowUnchangedTryEntry = false,
-            bool allowRegisterRecordUpdates = false
+            bool allowRegisterRecordUpdates = false,
+            bool allowNullaryBifs = false
         )
         {
             var work = new Stack<(int Index, bool Initialized)>();
@@ -219,6 +239,7 @@ internal sealed partial class BeamModuleCompiler
                         case InitYRegisters:
                             initialized |= instruction.Operands.Any(operand => SameProjectionRegister(operand, slot));
                             break;
+                        case BifZero when allowNullaryBifs:
                         case Move:
                         case GetTupleElement:
                         case GetHead:
@@ -297,7 +318,8 @@ internal sealed partial class BeamModuleCompiler
             bool afterCall = false,
             int dictionaryLookupImport = -1,
             bool allowEntryFramePredicates = false,
-            bool endsAtCatchSlotWrite = false
+            bool endsAtCatchSlotWrite = false,
+            bool allowNullaryBifs = false
         )
         {
             var work = new Stack<(int Index, BeamOperand Slot, bool PassedCall)>();
@@ -386,6 +408,7 @@ internal sealed partial class BeamModuleCompiler
                         && SameProjectionRegister(instruction.Operands[0], current):
                         foundEnd = true;
                         continue;
+                    case BifZero when allowNullaryBifs && instruction.Operands[^1].Kind == BeamOperandParameters.X:
                     case BifOne when IsInfallibleDictionaryLookup(instruction, dictionaryLookupImport):
                         break;
                     case Jump:

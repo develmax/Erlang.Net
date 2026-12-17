@@ -8,7 +8,8 @@ internal sealed partial class BeamModuleCompiler
         Expr.Call root,
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions,
         int arity,
-        Atom? tag
+        Atom? tag,
+        bool allowNonReturning = false
     )
     {
         if (OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 })
@@ -27,6 +28,8 @@ internal sealed partial class BeamModuleCompiler
         {
             switch (value)
             {
+                case Expr.Call exit when allowNonReturning && IsKnownNonreturningLocalResult(exit):
+                    break;
                 case Expr.Call { Module: null, DynamicRemote: false } call:
                     var key = (call.Function, call.Arguments.Count);
                     if (!functions.TryGetValue(key, out var producer) || IsDeclaredNative(key)
@@ -41,6 +44,28 @@ internal sealed partial class BeamModuleCompiler
                             work.Push(clause.Body);
                         }
                     }
+                    break;
+                case Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
+                    DynamicRemote: false, Arguments: [var input]
+                }:
+                    work.Push(input);
+                    break;
+                // beam_call_types joins the copied left list with the entire
+                // right operand. In particular [] ++ Right can be improper.
+                // Require both branches to prove the same tuple shape.
+                case Expr.Binary { Operator: ErlangOperators.Append } append:
+                    work.Push(append.Right);
+                    work.Push(append.Left);
+                    break;
+                case Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.Append,
+                    DynamicRemote: false, Arguments: [var left, var right]
+                }:
+                    work.Push(right);
+                    work.Push(left);
                     break;
                 case Expr.Sequence { Items: [.., var last] }:
                     work.Push(last);

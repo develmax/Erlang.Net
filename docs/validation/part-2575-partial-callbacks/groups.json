@@ -1,0 +1,5360 @@
+[
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 118,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-anonymous-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-lc$^2/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-call_cg/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-anonymous-8-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-2-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-5-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-6-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-7-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^1/1-3-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-expr/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-expr/3-lc$^2/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-expr/3-zlc$^1/2-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-zlc$^0/2-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-zlc$^2/2-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-anonymous-2-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-lc$^2/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_value/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-anonymous-4-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-inlined-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-atomic_vars/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-build_select/2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-clause_arg/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-drop_upto_label/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-ensure_fixed_size/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-internal_cg/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-anonymous-4-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-inlined-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-anonymous-2-'/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-inlined-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-module/2-anonymous-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-anonymous-4-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-anonymous-5-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-inlined-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-lc$^0/1-2-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-partition_intersection/3-anonymous-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pat_mark_unused/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-record_defaults/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-record_defaults/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-reorder_bin_ints/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-reorder_bin_ints/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-inlined-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-strip_bs_construct_flags/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-test_cg/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-uexpr/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-uexpr/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-avp/4-inlined-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_arities/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_record_forms/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-inlined-2-'/1"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-inlined-3-'/2"
+      ],
+      [
+        "erl_features",
+        "'-long/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "sofs",
+        "'-a_function/2-anonymous-1-'/1"
+      ],
+      [
+        "sofs",
+        "'-family/2-anonymous-1-'/1"
+      ],
+      [
+        "sofs",
+        "'-join/4-inlined-1-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-certs_from_list/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_extensions/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_extensions/4-lc$^2/1-1-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_extensions/4-lc$^3/1-2-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_extensions/4-lc$^5/1-3-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_extensions/4-lc$^7/1-4-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_sign_alg/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_sign_alg/2-lc$^3/1-1-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-dps_and_crls/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-dps_and_crls/5-lc$^1/1-1-'/4"
+      ],
+      [
+        "ssl_handshake",
+        "'-dps_and_crls/5-lc$^3/1-2-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_client_shares/1-lbc$^0/2-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_extensions/2-lbc$^0/2-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_extensions/2-lbc$^1/2-1-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_extensions/2-lbc$^2/2-2-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_extensions/2-lbc$^3/2-3-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_extensions/2-lbc$^4/2-4-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_handshake/2-lbc$^0/2-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_psk_binders/1-lbc$^0/2-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_psk_identities/1-lbc$^0/2-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-hello_extensions_list/1-lc$^0/1-1-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-hello_extensions_list/1-lc$^1/1-0-'/1"
+      ],
+      [
+        "tprof",
+        "'-children/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-collect/3-fun-1-'/5"
+      ],
+      [
+        "tprof",
+        "'-collect/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "tprof",
+        "'-disable_pattern/6-lc$^1/1-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-lc$^1/1-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-lc$^2/1-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-foreach/4-lc$^0/1-0-'/5"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-lc$^0/1-2-'/1"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-lc$^3/1-3-'/3"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-zlc$^1/2-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-lc$^0/1-2-'/1"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-lc$^3/1-3-'/3"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-zlc$^1/2-1-'/2"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-lc$^2/1-2-'/2"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-lc$^3/1-3-'/2"
+      ],
+      [
+        "tprof",
+        "'-inspect_processes/2-lc$^0/1-2-'/2"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-inlined-1-'/1"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-lc$^1/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 114,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-atomic_list/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-do_combine_lit_pat/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_goto/4-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_vars/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pattern_list/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_cg/6-anonymous-0-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_literal/5-anonymous-0-'/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-umatch_list/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "add_warning/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "atomic/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "catch_cg/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "cg_fun/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "combine_lit_pat/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expr_binary/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expr_record/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "group_keeping_order/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "internal_anno/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_exception_block/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_group_pairs/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_guard/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_value/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "partition/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record_defaults/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_cons/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_bin/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "squeeze_clauses/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_arg/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_map/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "translate_fc_args/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "translate_match_fail/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "try_cg/7"
+      ],
+      [
+        "beam_core_to_ssa",
+        "try_cg_guard/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "try_handler/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "variable/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "abstract_code/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "avp_arities/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_arity/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_arities/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_name/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_enumerated_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_imported_avp_header/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_rec2msg/2"
+      ],
+      [
+        "diameter_codegen",
+        "enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_dict/1"
+      ],
+      [
+        "diameter_codegen",
+        "from_dict/4"
+      ],
+      [
+        "diameter_codegen",
+        "gen_hrl/2"
+      ],
+      [
+        "diameter_codegen",
+        "make_hrl_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "make_record_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_header/2"
+      ],
+      [
+        "diameter_codegen",
+        "write/3"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-4-'/2"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-5-'/3"
+      ],
+      [
+        "erl_features",
+        "all/0"
+      ],
+      [
+        "erl_features",
+        "features_in/1"
+      ],
+      [
+        "erl_features",
+        "format_error/1"
+      ],
+      [
+        "erl_features",
+        "init_features/0"
+      ],
+      [
+        "erl_features",
+        "long/1"
+      ],
+      [
+        "erl_features",
+        "short/1"
+      ],
+      [
+        "sofs",
+        "'-fam2digraph/2-fun-1-'/2"
+      ],
+      [
+        "sofs",
+        "'-join/4-fun-1-'/2"
+      ],
+      [
+        "sofs",
+        "'-relprod_n/4-fun-0-'/2"
+      ],
+      [
+        "sofs",
+        "a_function/1"
+      ],
+      [
+        "sofs",
+        "a_function/2"
+      ],
+      [
+        "sofs",
+        "create/4"
+      ],
+      [
+        "sofs",
+        "digraph_to_family/2"
+      ],
+      [
+        "sofs",
+        "family/1"
+      ],
+      [
+        "sofs",
+        "family/2"
+      ],
+      [
+        "sofs",
+        "from_term/1"
+      ],
+      [
+        "sofs",
+        "func_type/4"
+      ],
+      [
+        "sofs",
+        "relation/2"
+      ],
+      [
+        "sofs",
+        "setfun/4"
+      ],
+      [
+        "sofs",
+        "specification/2"
+      ],
+      [
+        "sofs",
+        "subst/5"
+      ],
+      [
+        "ssl_handshake",
+        "'-decode_sign_alg/2-fun-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-do_select_hashsign/3-fun-0-'/3"
+      ],
+      [
+        "ssl_handshake",
+        "'-encode_cert_auths/1-fun-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-filter_hashsigns/4-fun-1-'/3"
+      ],
+      [
+        "ssl_handshake",
+        "'-is_supported_sign/2-fun-0-'/3"
+      ],
+      [
+        "ssl_handshake",
+        "add_tls12_extensions/4"
+      ],
+      [
+        "ssl_handshake",
+        "cert_curve/3"
+      ],
+      [
+        "ssl_handshake",
+        "certificate_types/1"
+      ],
+      [
+        "ssl_handshake",
+        "certify/9"
+      ],
+      [
+        "ssl_handshake",
+        "certs_from_list/1"
+      ],
+      [
+        "ssl_handshake",
+        "digitally_signed/5"
+      ],
+      [
+        "ssl_handshake",
+        "encode_cert_status_req/2"
+      ],
+      [
+        "ssl_handshake",
+        "encode_client_shares/1"
+      ],
+      [
+        "ssl_handshake",
+        "encode_psk_binders/1"
+      ],
+      [
+        "ssl_handshake",
+        "encode_psk_identities/1"
+      ],
+      [
+        "ssl_handshake",
+        "get_cert_params/1"
+      ],
+      [
+        "ssl_handshake",
+        "handle_server_hello_extensions/9"
+      ],
+      [
+        "ssl_handshake",
+        "hello_extensions_list/1"
+      ],
+      [
+        "ssl_handshake",
+        "master_secret/5"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_add_pre_shared_key/2"
+      ],
+      [
+        "ssl_handshake",
+        "new_session_parameters/7"
+      ],
+      [
+        "ssl_handshake",
+        "psk_secret/2"
+      ],
+      [
+        "ssl_handshake",
+        "psk_secret/3"
+      ],
+      [
+        "ssl_handshake",
+        "select_session/8"
+      ],
+      [
+        "ssl_handshake",
+        "server_hello/4"
+      ],
+      [
+        "ssl_handshake",
+        "server_key_exchange_hash/2"
+      ],
+      [
+        "tprof",
+        "'-ad_hoc_run/5-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-0-'/2"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-3-'/3"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-4-'/3"
+      ],
+      [
+        "tprof",
+        "'-inspect/3-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "'-inspect_processes/2-fun-1-'/2"
+      ],
+      [
+        "tprof",
+        "start_timer/3"
+      ],
+      [
+        "wxe_server",
+        "attach_fun/2"
+      ],
+      [
+        "wxe_server",
+        "cleanup/2"
+      ],
+      [
+        "wxe_server",
+        "handle_disconnect/4"
+      ],
+      [
+        "wxe_server",
+        "match_handler/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 45,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-partition_keys/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "add_local_function/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ensure_fixed_size/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "format_error/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "function/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "internal_returns/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_suitable_bin_seg/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_label/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_var_name/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "partition_keys/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_int/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_val/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_hrl_forms/1-fun-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-name2rec/1-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_base_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "pp/2"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "canonical_relation/1"
+      ],
+      [
+        "sofs",
+        "converse/1"
+      ],
+      [
+        "sofs",
+        "domain/1"
+      ],
+      [
+        "sofs",
+        "family_domain/1"
+      ],
+      [
+        "sofs",
+        "family_intersection/1"
+      ],
+      [
+        "sofs",
+        "family_projection/2"
+      ],
+      [
+        "sofs",
+        "family_range/1"
+      ],
+      [
+        "sofs",
+        "family_specification/2"
+      ],
+      [
+        "sofs",
+        "family_to_digraph/1"
+      ],
+      [
+        "sofs",
+        "family_to_relation/1"
+      ],
+      [
+        "sofs",
+        "family_union/1"
+      ],
+      [
+        "sofs",
+        "intersection/1"
+      ],
+      [
+        "sofs",
+        "intersection_of_family/1"
+      ],
+      [
+        "sofs",
+        "inverse/1"
+      ],
+      [
+        "sofs",
+        "product/2"
+      ],
+      [
+        "sofs",
+        "range/1"
+      ],
+      [
+        "sofs",
+        "relation_to_family/1"
+      ],
+      [
+        "sofs",
+        "strict_relation/1"
+      ],
+      [
+        "sofs",
+        "union/1"
+      ],
+      [
+        "sofs",
+        "union_of_family/1"
+      ],
+      [
+        "ssl_handshake",
+        "encode_key_share_entry/1"
+      ],
+      [
+        "ssl_handshake",
+        "kse_remove_private_key/1"
+      ],
+      [
+        "ssl_handshake",
+        "select_hashsign/4"
+      ],
+      [
+        "ssl_handshake",
+        "subject_altnames/1"
+      ],
+      [
+        "tprof",
+        "'-format_impl/2-fun-1-'/4"
+      ],
+      [
+        "tprof",
+        "inspect/3"
+      ],
+      [
+        "wxe_server",
+        "handle_connect/4"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 70,
+    "modules": 6,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-fun-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-0-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-fun-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-fun-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-inlined-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-fun-2-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-make_vars/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-fun-0-'/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-fun-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-fun-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_fun/1-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_fun/1-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-fun-0-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-module/2-fun-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-fun-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-fun-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-inlined-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-partition_intersection/3-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-inlined-0-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-ssa_args/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_alias/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_arg/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "atomic_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "break_rets/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "bs_need_size/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_alt/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg_integer/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg_integer_recur/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_guard/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_map/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_select/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "clause_arg/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "clause_con/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "fix_count/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "flat_reverse/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "force_atomic/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_fsub/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_vsub/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_guard_cg_safe_list/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_true_guard/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "line_anno_1/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_fun/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_sub/0"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_var/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "opt_single_valued/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "primop_succeeded/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "squeeze_segments/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_args/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-avp/4-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-1-'/1"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-inlined-0-'/1"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-inlined-1-'/2"
+      ],
+      [
+        "erl_features",
+        "'-long/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "sofs",
+        "'-a_function/2-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "'-family/2-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "'-join/4-inlined-0-'/1"
+      ],
+      [
+        "sofs",
+        "unify_types/2"
+      ],
+      [
+        "tprof",
+        "'-collect/3-fun-0-'/5"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 34,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "collect_predecessors/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "fix_phis_1/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record/5"
+      ],
+      [
+        "diameter_codegen",
+        "avp_info/1"
+      ],
+      [
+        "erl_features",
+        "'-format_error/1-F/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "add_ftr/2"
+      ],
+      [
+        "sofs",
+        "diff_restrict_n/6"
+      ],
+      [
+        "sofs",
+        "fam_partition_n/5"
+      ],
+      [
+        "sofs",
+        "has_hole/2"
+      ],
+      [
+        "sofs",
+        "lintersection/2"
+      ],
+      [
+        "sofs",
+        "lunion/4"
+      ],
+      [
+        "sofs",
+        "make_oset/4"
+      ],
+      [
+        "sofs",
+        "make_tuple/3"
+      ],
+      [
+        "sofs",
+        "make_tuple/5"
+      ],
+      [
+        "sofs",
+        "partition3_n/7"
+      ],
+      [
+        "sofs",
+        "partition_n/5"
+      ],
+      [
+        "sofs",
+        "prod/3"
+      ],
+      [
+        "sofs",
+        "projection_n/3"
+      ],
+      [
+        "sofs",
+        "rel_type/3"
+      ],
+      [
+        "sofs",
+        "replace/3"
+      ],
+      [
+        "sofs",
+        "set/2"
+      ],
+      [
+        "sofs",
+        "setify/2"
+      ],
+      [
+        "sofs",
+        "subset/2"
+      ],
+      [
+        "sofs",
+        "substitute/3"
+      ],
+      [
+        "sofs",
+        "substitute_element/3"
+      ],
+      [
+        "sofs",
+        "sympart/6"
+      ],
+      [
+        "sofs",
+        "sympart1/7"
+      ],
+      [
+        "sofs",
+        "sympart2/7"
+      ],
+      [
+        "sofs",
+        "tuple_of_sets/3"
+      ],
+      [
+        "sofs",
+        "types/2"
+      ],
+      [
+        "sofs",
+        "unify_types1/2"
+      ],
+      [
+        "ssl_handshake",
+        "encode_extensions/2"
+      ],
+      [
+        "ssl_handshake",
+        "encode_request_extensions/1"
+      ],
+      [
+        "tprof",
+        "'-collect_ad_hoc/3-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 31,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-atomic_list_vars/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs_gen/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "bimap_rename/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "call_type/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_val_cg/7"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ubody/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "uexpr/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_id/1"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_name/1"
+      ],
+      [
+        "sofs",
+        "is_equal/2"
+      ],
+      [
+        "sofs",
+        "no_elements/1"
+      ],
+      [
+        "sofs",
+        "number_tuples/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-advertises_ec_ciphers/1-fun-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-do_select_hashsign/3-fun-1-'/4"
+      ],
+      [
+        "ssl_handshake",
+        "available_signature_algs/3"
+      ],
+      [
+        "ssl_handshake",
+        "do_digitally_signed/5"
+      ],
+      [
+        "ssl_handshake",
+        "empty_extensions/2"
+      ],
+      [
+        "ssl_handshake",
+        "enc_sign/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_psk_identity/2"
+      ],
+      [
+        "ssl_handshake",
+        "premaster_secret/2"
+      ],
+      [
+        "ssl_handshake",
+        "premaster_secret/3"
+      ],
+      [
+        "ssl_handshake",
+        "select_hashsign/5"
+      ],
+      [
+        "ssl_handshake",
+        "validation_fun_and_state/4"
+      ],
+      [
+        "tprof",
+        "'-collect_trace/5-fun-0-'/5"
+      ],
+      [
+        "tprof",
+        "handle_call/3"
+      ],
+      [
+        "tprof",
+        "return_profile/4"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup_evt_listener/3-fun-0-'/3"
+      ],
+      [
+        "wxe_server",
+        "handle_call/3"
+      ],
+      [
+        "wxe_server",
+        "handle_cast/2"
+      ],
+      [
+        "wxe_server",
+        "start/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 18,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "atomic_list/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "atomic_list_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_pre/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pat_list_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_list/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_segs/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_literal/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "umatch_list/3"
+      ],
+      [
+        "diameter_codegen",
+        "encode_avp_flags/1"
+      ],
+      [
+        "diameter_codegen",
+        "encode_msg_flags/1"
+      ],
+      [
+        "erl_features",
+        "'-nqTeX/1-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "family_difference/2"
+      ],
+      [
+        "sofs",
+        "family_intersection/2"
+      ],
+      [
+        "sofs",
+        "family_union/2"
+      ],
+      [
+        "ssl_handshake",
+        "advertises_ec_ciphers/1"
+      ],
+      [
+        "tprof",
+        "'-disable_pattern/6-fun-5-'/4"
+      ],
+      [
+        "tprof",
+        "'-enable_pattern/6-fun-6-'/4"
+      ],
+      [
+        "tprof",
+        "disable_patterns/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 18,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "combine_bin_segs/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "find_loc/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_anno/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_match/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "gexpr_test/2"
+      ],
+      [
+        "diameter_codegen",
+        "filter/1"
+      ],
+      [
+        "sofs",
+        "extc/5"
+      ],
+      [
+        "sofs",
+        "fam_int/2"
+      ],
+      [
+        "sofs",
+        "fam_partition/5"
+      ],
+      [
+        "sofs",
+        "product/1"
+      ],
+      [
+        "sofs",
+        "rel2fam/4"
+      ],
+      [
+        "sofs",
+        "weak1/4"
+      ],
+      [
+        "ssl_handshake",
+        "extension_value/1"
+      ],
+      [
+        "ssl_handshake",
+        "select_shared_curve/2"
+      ],
+      [
+        "ssl_handshake",
+        "verify_signature/5"
+      ],
+      [
+        "tprof",
+        "combine_trace/1"
+      ],
+      [
+        "tprof",
+        "inspect_processes/2"
+      ],
+      [
+        "wxe_server",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 15,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "expr_map/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "find_key_intersection/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-cs_custom_avp/2-fun-0-'/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-m_enum/3-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-history/2-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-remove_feature_fun/2-fun-0-'/3"
+      ],
+      [
+        "sofs",
+        "'-fam2digraph/2-fun-0-'/3"
+      ],
+      [
+        "sofs",
+        "join_element/3"
+      ],
+      [
+        "sofs",
+        "mul_relprod/3"
+      ],
+      [
+        "ssl_handshake",
+        "decode_extensions/3"
+      ],
+      [
+        "ssl_handshake",
+        "hello_pending_connection_states/6"
+      ],
+      [
+        "ssl_handshake",
+        "verify_connection/6"
+      ],
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-0-'/3"
+      ],
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-1-'/5"
+      ],
+      [
+        "tprof",
+        "foreach/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 37,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-handle_bin_con/1-anonymous-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-handle_bin_con_not_possible/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-map_split_pairs/5-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_pre/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-record_split_pairs/6-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-anonymous-3-'/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_con/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_val/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "c_apply/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "clause_val/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expand_pat_lit_clause/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "iletrec_funs_gen/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_var_clause/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record_pairs_val/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_native_record/5"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-1-'/2"
+      ],
+      [
+        "sofs",
+        "difference/2"
+      ],
+      [
+        "sofs",
+        "drestriction/3"
+      ],
+      [
+        "sofs",
+        "fam2rel/1"
+      ],
+      [
+        "sofs",
+        "family_to_digraph/2"
+      ],
+      [
+        "sofs",
+        "intersection/2"
+      ],
+      [
+        "sofs",
+        "partition/3"
+      ],
+      [
+        "sofs",
+        "partition_family/2"
+      ],
+      [
+        "sofs",
+        "rel2fam/1"
+      ],
+      [
+        "sofs",
+        "relative_product/2"
+      ],
+      [
+        "sofs",
+        "restriction/3"
+      ],
+      [
+        "sofs",
+        "substitution/2"
+      ],
+      [
+        "sofs",
+        "symdiff/2"
+      ],
+      [
+        "sofs",
+        "symmetric_partition/2"
+      ],
+      [
+        "sofs",
+        "union/2"
+      ],
+      [
+        "sofs",
+        "weak_relation/1"
+      ],
+      [
+        "ssl_handshake",
+        "'-validation_fun_and_state/4-fun-0-'/7"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_add_key_share/2"
+      ],
+      [
+        "ssl_handshake",
+        "path_validation_alert/3"
+      ],
+      [
+        "wxe_server",
+        "invoke_cb/2"
+      ],
+      [
+        "wxe_server",
+        "terminate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 30,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-pattern_map_pairs/3-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-records/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-records/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_location/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_seg/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_binary/5"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-2-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_custom_avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "field/1"
+      ],
+      [
+        "diameter_codegen",
+        "imported_avp/3"
+      ],
+      [
+        "sofs",
+        "'-relprod_n/2-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "check_function/3"
+      ],
+      [
+        "sofs",
+        "converse/2"
+      ],
+      [
+        "sofs",
+        "dom/3"
+      ],
+      [
+        "sofs",
+        "fam2/4"
+      ],
+      [
+        "sofs",
+        "fam_partition/2"
+      ],
+      [
+        "sofs",
+        "family2rel/2"
+      ],
+      [
+        "sofs",
+        "func/4"
+      ],
+      [
+        "sofs",
+        "int_of_fam/1"
+      ],
+      [
+        "sofs",
+        "int_of_fam/2"
+      ],
+      [
+        "sofs",
+        "inverse/3"
+      ],
+      [
+        "sofs",
+        "inverse1/1"
+      ],
+      [
+        "sofs",
+        "is_a_func/2"
+      ],
+      [
+        "sofs",
+        "rel2family/1"
+      ],
+      [
+        "sofs",
+        "un_of_fam/2"
+      ],
+      [
+        "ssl_handshake",
+        "handle_log/2"
+      ],
+      [
+        "ssl_handshake",
+        "update_handshake_history/2"
+      ],
+      [
+        "tprof",
+        "'-combine_trace/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "tprof",
+        "'-inspect_total/5-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 20,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "letrec_local_function/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_split_pairs/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_map_pairs/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_record_pairs/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record_split_pairs/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_map/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ubody_used_vars/2"
+      ],
+      [
+        "diameter_codegen",
+        "empty_value/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "vendor_id_map/1"
+      ],
+      [
+        "erl_features",
+        "feature_error/1"
+      ],
+      [
+        "ssl_handshake",
+        "add_alpn/2"
+      ],
+      [
+        "ssl_handshake",
+        "do_select_hashsign/3"
+      ],
+      [
+        "ssl_handshake",
+        "encode_alpn/2"
+      ],
+      [
+        "ssl_handshake",
+        "encode_protocols_advertised_on_server/1"
+      ],
+      [
+        "ssl_handshake",
+        "filter_hashsigns/4"
+      ],
+      [
+        "ssl_handshake",
+        "filter_unavailable_ecc_suites/2"
+      ],
+      [
+        "ssl_handshake",
+        "select_cipher_suite/2"
+      ],
+      [
+        "ssl_handshake",
+        "select_supported_version/2"
+      ],
+      [
+        "tprof",
+        "collect_trace/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 18,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "atomic_bin/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "attributes/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_graph_1/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "finish_bs_matching/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_ssa_function/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_guard_1/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pat_mark_unused/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "remove_unreachable/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "restore_vars/2"
+      ],
+      [
+        "diameter_codegen",
+        "files/2"
+      ],
+      [
+        "diameter_codegen",
+        "include/2"
+      ],
+      [
+        "erl_features",
+        "collect_features/4"
+      ],
+      [
+        "ssl_handshake",
+        "get_identities_binders/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_mfl_extension/1"
+      ],
+      [
+        "ssl_handshake",
+        "master_secret/4"
+      ],
+      [
+        "ssl_handshake",
+        "subject_altnames_value/1"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-fun-2-'/2"
+      ],
+      [
+        "wxe_server",
+        "stop/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "primop/4"
+      ],
+      [
+        "diameter_codegen",
+        "v/4"
+      ],
+      [
+        "sofs",
+        "flat/3"
+      ],
+      [
+        "sofs",
+        "is_no_lists/4"
+      ],
+      [
+        "sofs",
+        "is_types/2"
+      ],
+      [
+        "sofs",
+        "match_typesl/3"
+      ],
+      [
+        "sofs",
+        "unify_typesl/4"
+      ],
+      [
+        "ssl_handshake",
+        "assert_max_frag_length/3"
+      ],
+      [
+        "ssl_handshake",
+        "dps_and_crls/5"
+      ],
+      [
+        "ssl_handshake",
+        "renegotiation_info/4"
+      ],
+      [
+        "ssl_handshake",
+        "tls_verify_fun/4"
+      ],
+      [
+        "tprof",
+        "disable_pattern/6"
+      ],
+      [
+        "tprof",
+        "enable_pattern/6"
+      ],
+      [
+        "tprof",
+        "spawn_profiled/5"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bm_update_inv_lookup/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "module/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_fun_name/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_types/11"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_header/3"
+      ],
+      [
+        "erl_features",
+        "init_parse_state/2"
+      ],
+      [
+        "ssl_handshake",
+        "enc_server_key_exchange/6"
+      ],
+      [
+        "ssl_handshake",
+        "encrypted_premaster_secret/2"
+      ],
+      [
+        "tprof",
+        "select_pids/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "ssa_bin_segment/6"
+      ],
+      [
+        "diameter_codegen",
+        "mod/2"
+      ],
+      [
+        "ssl_handshake",
+        "certificate_verify/6"
+      ],
+      [
+        "ssl_handshake",
+        "client_signature_schemes/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_alpn/1"
+      ],
+      [
+        "ssl_handshake",
+        "handle_next_protocol/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_srp_extension/2"
+      ],
+      [
+        "tprof",
+        "inspect_sort/2"
+      ],
+      [
+        "wxe_server",
+        "match_cb/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_vars/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_clauses/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_imported_avp_name/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_custom_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_enumerated_avp/1"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-3-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "is_supported_sign/2"
+      ],
+      [
+        "wxe_server",
+        "'-handle_call/3-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 36,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-do_squeeze_clauses/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "handle_debug_line/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "same_args/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_int_1/4"
+      ],
+      [
+        "erl_features",
+        "adjust/3"
+      ],
+      [
+        "sofs",
+        "can_rel/2"
+      ],
+      [
+        "sofs",
+        "comp1/5"
+      ],
+      [
+        "sofs",
+        "comp2/6"
+      ],
+      [
+        "sofs",
+        "diff/4"
+      ],
+      [
+        "sofs",
+        "diff2/4"
+      ],
+      [
+        "sofs",
+        "diff_restrict/4"
+      ],
+      [
+        "sofs",
+        "diff_restrict/5"
+      ],
+      [
+        "sofs",
+        "diff_restrict_n/5"
+      ],
+      [
+        "sofs",
+        "diff_restrict_tail/2"
+      ],
+      [
+        "sofs",
+        "disjoint/3"
+      ],
+      [
+        "sofs",
+        "extc/4"
+      ],
+      [
+        "sofs",
+        "fam_partition_n/2"
+      ],
+      [
+        "sofs",
+        "intersection1/4"
+      ],
+      [
+        "sofs",
+        "intersection2/4"
+      ],
+      [
+        "sofs",
+        "join_element2/3"
+      ],
+      [
+        "sofs",
+        "partition3/5"
+      ],
+      [
+        "sofs",
+        "partition3/6"
+      ],
+      [
+        "sofs",
+        "partition3_n/6"
+      ],
+      [
+        "sofs",
+        "partition3_tail/3"
+      ],
+      [
+        "sofs",
+        "partition_n/2"
+      ],
+      [
+        "sofs",
+        "rearr/3"
+      ],
+      [
+        "sofs",
+        "relprod/8"
+      ],
+      [
+        "sofs",
+        "relprod1/2"
+      ],
+      [
+        "sofs",
+        "relprod1/5"
+      ],
+      [
+        "sofs",
+        "relprod2/5"
+      ],
+      [
+        "sofs",
+        "restrict/4"
+      ],
+      [
+        "sofs",
+        "restrict/5"
+      ],
+      [
+        "sofs",
+        "restrict_n/5"
+      ],
+      [
+        "sofs",
+        "restrict_n/6"
+      ],
+      [
+        "sofs",
+        "subset/3"
+      ],
+      [
+        "tprof",
+        "'-combine_trace/1-lc$^1/1-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 36,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bimap_update_lookup/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "combine/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "gen_phis/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "group_native_records/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "handle_bin_con_not_possible/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_defined/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "line_anno/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_remove_dup_keys/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_split_pairs_1/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "opt_single_valued/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_bin/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_int/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_map/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_record/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_tuple/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "squeeze_clauses/5"
+      ],
+      [
+        "erl_features",
+        "'-approved/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "'-configurable/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "'-long/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "sofs",
+        "difference/3"
+      ],
+      [
+        "sofs",
+        "domain_type/2"
+      ],
+      [
+        "sofs",
+        "fam_difference/3"
+      ],
+      [
+        "sofs",
+        "fam_intersect/3"
+      ],
+      [
+        "sofs",
+        "fam_union/3"
+      ],
+      [
+        "sofs",
+        "intersection/3"
+      ],
+      [
+        "sofs",
+        "ordset_of_sets/3"
+      ],
+      [
+        "sofs",
+        "range_type/2"
+      ],
+      [
+        "sofs",
+        "set_of_sets/3"
+      ],
+      [
+        "sofs",
+        "symdiff1/4"
+      ],
+      [
+        "sofs",
+        "symdiff2/4"
+      ],
+      [
+        "sofs",
+        "test_oset_args/3"
+      ],
+      [
+        "sofs",
+        "weak/3"
+      ],
+      [
+        "ssl_handshake",
+        "'-select_curve/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "do_select_version/4"
+      ],
+      [
+        "ssl_handshake",
+        "extkey_oids_to_names/2"
+      ],
+      [
+        "ssl_handshake",
+        "path_validate/11"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "is_guard_bif/3"
+      ],
+      [
+        "sofs",
+        "check_for_sort/2"
+      ],
+      [
+        "sofs",
+        "make_element/3"
+      ],
+      [
+        "ssl_handshake",
+        "add_common_extensions/4"
+      ],
+      [
+        "ssl_handshake",
+        "dec_server_key/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_next_protocol_on_server/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_renegotiation_info/7"
+      ],
+      [
+        "ssl_handshake",
+        "hello_security_parameters/5"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_add_tls13_extensions/7"
+      ],
+      [
+        "ssl_handshake",
+        "sign_algo/2"
+      ],
+      [
+        "tprof",
+        "collect/3"
+      ],
+      [
+        "tprof",
+        "format_impl/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 11,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-map_group_pairs/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-map_group_pairs/5-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pattern_map_pairs/3-anonymous-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pattern_record_pairs/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "kmatch/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "validate_bin_element_size/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-include/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_sign_alg/2"
+      ],
+      [
+        "ssl_handshake",
+        "verify_server_key/5"
+      ],
+      [
+        "tprof",
+        "'-format_each/4-fun-2-'/2"
+      ],
+      [
+        "tprof",
+        "'-format_labelled/4-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 11,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-record_group_pairs/6-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "flatten_alias/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "flatten_seq/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pre_seq/2"
+      ],
+      [
+        "sofs",
+        "fam_dom/2"
+      ],
+      [
+        "sofs",
+        "fam_proj/5"
+      ],
+      [
+        "sofs",
+        "fam_ran/2"
+      ],
+      [
+        "sofs",
+        "fam_specification/3"
+      ],
+      [
+        "sofs",
+        "fam_un/2"
+      ],
+      [
+        "ssl_handshake",
+        "'-certificate_authorities/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "wxe_server",
+        "find_handler/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg_integer_recur_1/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "call_cg/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "letrec_goto/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_fmf/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record_id/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record_pairs/4"
+      ],
+      [
+        "sofs",
+        "lunion/1"
+      ],
+      [
+        "ssl_handshake",
+        "certificate/4"
+      ],
+      [
+        "ssl_handshake",
+        "server_select_cert_key_pair_and_params/6"
+      ],
+      [
+        "wxe_server",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "clause_count_segments/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "reorder_bin_int_sort_key/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_end/4"
+      ],
+      [
+        "sofs",
+        "image/2"
+      ],
+      [
+        "sofs",
+        "inverse_image/2"
+      ],
+      [
+        "sofs",
+        "join/4"
+      ],
+      [
+        "ssl_handshake",
+        "handle_renegotiation_extension/9"
+      ],
+      [
+        "ssl_handshake",
+        "premaster_secret/4"
+      ],
+      [
+        "tprof",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "group_keeping_order_fun/1"
+      ],
+      [
+        "diameter_codegen",
+        "wrap/3"
+      ],
+      [
+        "erl_features",
+        "update_parse_state/4"
+      ],
+      [
+        "sofs",
+        "from_term/2"
+      ],
+      [
+        "sofs",
+        "sort/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "squeeze_segments/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "utf8_fits/1"
+      ],
+      [
+        "sofs",
+        "projection1/3"
+      ],
+      [
+        "ssl_handshake",
+        "encode_protocol/2"
+      ],
+      [
+        "tprof",
+        "divide/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "comp/2"
+      ],
+      [
+        "sofs",
+        "relation/1"
+      ],
+      [
+        "ssl_handshake",
+        "do_encode_responderID_list/2"
+      ],
+      [
+        "tprof",
+        "toggle_trace/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_id/1"
+      ],
+      [
+        "sofs",
+        "constant_function/2"
+      ],
+      [
+        "sofs",
+        "is_empty_set/1"
+      ],
+      [
+        "sofs",
+        "is_set/1"
+      ],
+      [
+        "sofs",
+        "is_sofs_set/1"
+      ],
+      [
+        "sofs",
+        "to_external/1"
+      ],
+      [
+        "sofs",
+        "to_sets/1"
+      ],
+      [
+        "sofs",
+        "type/1"
+      ],
+      [
+        "ssl_handshake",
+        "handle_alpn_extension/2"
+      ],
+      [
+        "ssl_handshake",
+        "select_curve/3"
+      ],
+      [
+        "ssl_handshake",
+        "select_next_protocol/2"
+      ],
+      [
+        "ssl_handshake",
+        "trusted_unwrap/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "group_value/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "primop/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_cg/6"
+      ],
+      [
+        "ssl_handshake",
+        "'-validation_fun_and_state/4-fun-1-'/6"
+      ],
+      [
+        "ssl_handshake",
+        "add_server_share/3"
+      ],
+      [
+        "ssl_handshake",
+        "apply_user_fun/8"
+      ],
+      [
+        "ssl_handshake",
+        "enc_hashsign/2"
+      ],
+      [
+        "ssl_handshake",
+        "filter_hashsigns_helper/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_max_fragment_length/5"
+      ],
+      [
+        "tprof",
+        "disable_session_trace/3"
+      ],
+      [
+        "tprof",
+        "enable_session_trace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-expand_pat_lit/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_blocks/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_labels/4"
+      ],
+      [
+        "sofs",
+        "fun_rearr/3"
+      ],
+      [
+        "sofs",
+        "spec/4"
+      ],
+      [
+        "sofs",
+        "specification/3"
+      ],
+      [
+        "ssl_handshake",
+        "distpoints_lookup/5"
+      ],
+      [
+        "ssl_handshake",
+        "do_select_version/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "m_enum/3"
+      ],
+      [
+        "diameter_codegen",
+        "msg2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "name2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "rec2msg/1"
+      ],
+      [
+        "sofs",
+        "digraph_to_family/1"
+      ],
+      [
+        "sofs",
+        "set/1"
+      ],
+      [
+        "ssl_handshake",
+        "client_ecc_extensions/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-select_map/5-anonymous-1-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_pairs/4-anonymous-1-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "count_segments/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record_split_pairs_1/6"
+      ],
+      [
+        "sofs",
+        "is_a_function/1"
+      ],
+      [
+        "ssl_handshake",
+        "get_ec_curve/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "test_cg/5"
+      ],
+      [
+        "sofs",
+        "projection1/1"
+      ],
+      [
+        "ssl_handshake",
+        "calc_certificate_verify/4"
+      ],
+      [
+        "ssl_handshake",
+        "calc_finished/5"
+      ],
+      [
+        "ssl_handshake",
+        "is_acceptable_cert/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "handle_bin_con/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "iletrec_funs/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_imported_avp/3"
+      ],
+      [
+        "wxe_server",
+        "cleanup_evt_listener/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_features",
+        "history/2"
+      ],
+      [
+        "sofs",
+        "check_fun/3"
+      ],
+      [
+        "sofs",
+        "relprod_n/2"
+      ],
+      [
+        "tprof",
+        "'-start_timer/3-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-partition/1-anonymous-0-'/2"
+      ],
+      [
+        "erl_features",
+        "keywords/2"
+      ],
+      [
+        "sofs",
+        "raise_element/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "guard_clause_cg/3"
+      ],
+      [
+        "ssl_handshake",
+        "'-dps_and_crls/5-fun-2-'/4"
+      ],
+      [
+        "tprof",
+        "inspect_total/5"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "eaf/2"
+      ],
+      [
+        "ssl_handshake",
+        "cipher_suites/2"
+      ],
+      [
+        "tprof",
+        "format_each/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "match_types1/2"
+      ],
+      [
+        "ssl_handshake",
+        "certificate_verify_signature_algorithm/3"
+      ],
+      [
+        "wxe_server",
+        "delete_fun/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 9,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "build_match/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "cg/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expr/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "guard_cg/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_guard_cg_safe/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_cg/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pat_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "umatch/3"
+      ],
+      [
+        "ssl_handshake",
+        "encode_handshake/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "cert_status_check/5"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_add_certificate_status_request/4"
+      ],
+      [
+        "ssl_handshake",
+        "path_validation/10"
+      ],
+      [
+        "ssl_handshake",
+        "path_validation_options/2"
+      ],
+      [
+        "tprof",
+        "ad_hoc_run/5"
+      ],
+      [
+        "tprof",
+        "do_profile/2"
+      ],
+      [
+        "tprof",
+        "init/1"
+      ],
+      [
+        "tprof",
+        "start/1"
+      ],
+      [
+        "tprof",
+        "start_link/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "'-filter_unavailable_ecc_suites/2-fun-0-'/1"
+      ],
+      [
+        "ssl_handshake",
+        "cipher_suites/3"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_add_certificate_auths/4"
+      ],
+      [
+        "ssl_handshake",
+        "server_name/3"
+      ],
+      [
+        "tprof",
+        "trace_flags/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "do_squeeze_clauses/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_vars/3"
+      ],
+      [
+        "wxe_server",
+        "get_wx_object_state/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-2-'/2"
+      ],
+      [
+        "erl_features",
+        "add_features_fun/2"
+      ],
+      [
+        "erl_features",
+        "remove_features_fun/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "remod/2"
+      ],
+      [
+        "sofs",
+        "make_element/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "do_write/3"
+      ],
+      [
+        "ssl_handshake",
+        "certificate_request/5"
+      ],
+      [
+        "ssl_handshake",
+        "decode_hello_extensions/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "'-add_feature_fun/2-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-feature_error/1-fun-1-'/1"
+      ],
+      [
+        "tprof",
+        "collect_ad_hoc/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "partition/1"
+      ],
+      [
+        "tprof",
+        "'-disable_patterns/4-fun-0-'/4"
+      ],
+      [
+        "tprof",
+        "start_result/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-pat_list_vars/1-anonymous-1-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bm_cleanup_inv_lookup/3"
+      ],
+      [
+        "ssl_handshake",
+        "handle_cert_status_extension/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "do_combine_lit_pat/1"
+      ],
+      [
+        "ssl_handshake",
+        "encode_client_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "make_fun/4"
+      ],
+      [
+        "ssl_handshake",
+        "'-certificate_authorities_from_db/2-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_clause/4"
+      ],
+      [
+        "sofs",
+        "relprod_n/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "select_map_val/5"
+      ],
+      [
+        "wxe_server",
+        "invoke_callback_fun/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "set_ssa_var/3"
+      ],
+      [
+        "tprof",
+        "children/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "set_vsub/3"
+      ],
+      [
+        "ssl_handshake",
+        "next_protocol_extension_allowed/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "strip_bs_construct_flags/1"
+      ],
+      [
+        "tprof",
+        "'-disable_pattern/6-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-a_record/3-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-history/2-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_empty_value/1"
+      ],
+      [
+        "ssl_handshake",
+        "encode_server_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "tu/1"
+      ],
+      [
+        "ssl_handshake",
+        "available_signature_algs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "atoms_only/2"
+      ],
+      [
+        "ssl_handshake",
+        "setup_keys/8"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "fam2digraph/2"
+      ],
+      [
+        "ssl_handshake",
+        "encode_cert_auths/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "test_oset/3"
+      ],
+      [
+        "ssl_handshake",
+        "bad_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "certs_to_list/2"
+      ],
+      [
+        "ssl_handshake",
+        "dec_server_key_params/3"
+      ],
+      [
+        "ssl_handshake",
+        "dec_server_key_signature/3"
+      ],
+      [
+        "ssl_handshake",
+        "dec_sni/1"
+      ],
+      [
+        "ssl_handshake",
+        "decode_cert_auths/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_client_shares/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_psk_binders/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_psk_identities/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_psk_key_exchange_modes/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_versions/2"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_dec_client_hybrid_share/2"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_dec_server_hybrid_share/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 7,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_name2rec/2"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_arity_1/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_header/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_msg_header/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "curve_to_atom/4"
+      ],
+      [
+        "ssl_handshake",
+        "dec_client_key/3"
+      ],
+      [
+        "ssl_handshake",
+        "decode_extensions/4"
+      ],
+      [
+        "ssl_handshake",
+        "decode_handshake/3"
+      ],
+      [
+        "ssl_handshake",
+        "decode_protocols/2"
+      ],
+      [
+        "ssl_handshake",
+        "decode_vector/1"
+      ],
+      [
+        "ssl_handshake",
+        "process_supported_versions_extension/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "composite/2"
+      ],
+      [
+        "sofs",
+        "extension/3"
+      ],
+      [
+        "sofs",
+        "is_disjoint/2"
+      ],
+      [
+        "sofs",
+        "is_subset/2"
+      ],
+      [
+        "sofs",
+        "relative_product1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate_heap",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "new_bool_value/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_ssa_var/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_succeeded_value/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "store_free/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "diff_restrict/2"
+      ],
+      [
+        "sofs",
+        "partition3/2"
+      ],
+      [
+        "sofs",
+        "rel/4"
+      ],
+      [
+        "sofs",
+        "restrict/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "expand_pat_lit/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "extract_vars/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "set_unused/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "assert_unique_extension/2"
+      ],
+      [
+        "ssl_handshake",
+        "maybe_check_crl/5"
+      ],
+      [
+        "ssl_handshake",
+        "sni/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "signature_algs_cert/1"
+      ],
+      [
+        "ssl_handshake",
+        "supported_cert_signs/1"
+      ],
+      [
+        "ssl_handshake",
+        "supported_hashsigns/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-anonymous-3-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "force_variable/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_map",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bimap_get/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_free/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bin_seg_val/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "partition_intersection/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "body/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_succeeded/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_varcon/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "maybe_add_warning/3"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "call_only",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp_name/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_header/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "info/1"
+      ],
+      [
+        "erl_features",
+        "keywords/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "from_sets/1"
+      ],
+      [
+        "sofs",
+        "relative_product/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_integer",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "partition/2"
+      ],
+      [
+        "sofs",
+        "projection/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "'-filter_hashsigns/4-fun-0-'/2"
+      ],
+      [
+        "ssl_handshake",
+        "add_selected_version/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "error_to_propagate/2"
+      ],
+      [
+        "ssl_handshake",
+        "handle_trace/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-2-'/5"
+      ],
+      [
+        "tprof",
+        "'-spawn_profiled/5-fun-3-'/7"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-partition_intersection/3-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-anonymous-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-select_types/11-anonymous-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "add_vls/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bimap_set/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "drop_upto_label/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "fail_context/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "get_con/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "gexpr_test_add/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "integer_fits_and_is_expandable/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "internal_cg/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_con/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_var/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "new_vars/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "op_vars/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "record_field/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "reorder_bin_ints/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "select_assert_match_possible/3"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp/4-fun-4-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-c_imported_avp_name/2-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-cs_imported_avp/3-fun-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "a_record/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "arity/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_msg_header/4"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "getr/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "to_upper/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "format_error/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_features",
+        "init_specs/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "used/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne",
+    "generated": "test,is_ne",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "digraph_fam/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "fam2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "fam_spec/4"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "is_no_lists/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "is_type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "badmatch",
+    "generated": "badmatch",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "join_element/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "multiple_relative_product/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "relprod_n/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "'-maybe_check_crl/5-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function2",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "apply_fun/5"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "available_suites/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_reference",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "certificate_authorities_from_db/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "client_certificate_verify/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "encode_responderID_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "handle_client_hello_extensions/10"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "key_exchange/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "max_frag_enum/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "path_validation_cb/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "select_hashsign_algs/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "call_ext",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_handshake",
+        "supported_cert_type_or_empty/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_handshake",
+        "use_srtp_ext/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "'-children/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "'-disable_pattern/6-fun-4-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "'-foreach/4-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "'-inspect_processes/2-fun-2-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "tprof",
+        "format_labelled/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "make_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "tprof",
+        "toggle_process_trace/4"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "wxe_server",
+        "'-invoke_callback_obj/4-fun-0-'/5"
+      ]
+    ]
+  }
+]

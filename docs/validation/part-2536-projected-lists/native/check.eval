@@ -1,0 +1,12 @@
+[File,Dir]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+case M of
+ snmpa_conf ->
+  ok=M:write_context_config(Dir,[],["test","other"]),
+  ok=M:write_community_config(Dir,[],[M:community_entry("public")]),
+  ok=M:write_standard_config(Dir,[],[{sysDescr,"hello"},{sysServices,12}]),
+  ok=M:write_agent_config(Dir,[],[{snmpEngineID,"example"},{snmpEngineMaxMessageSize,1024}]),
+  ok=M:write_vacm_config(Dir,[],[{vacmSecurityToGroup,v2c,"public","group"}]),
+  io:format("~w~n",[[begin {ok,B}=file:read_file(filename:join(Dir,F)),{F,B} end || F <- ["context.conf","community.conf","standard.conf","agent.conf","vacm.conf"]]]);
+ _ -> io:format("~w~n",[M])
+end,halt().

@@ -180,7 +180,12 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private int ReadForwardedKeyShape(FunctionDefinition function, int position, bool requireTaggedPair = false)
+        private int ReadForwardedKeyShape(
+            FunctionDefinition function,
+            int position,
+            bool requireTaggedPair = false,
+            bool allowKeyGuards = false
+        )
         {
             if (owner.SourceModule?.DeclaredNifs is { Count: > 0 })
             {
@@ -247,6 +252,32 @@ internal sealed partial class BeamModuleCompiler
                     if (next < 0 || owner.IsDeclaredNative((caller.Name, caller.Arity)))
                     {
                         return false;
+                    }
+
+                    if (allowKeyGuards && !requireTaggedPair)
+                    {
+                        // A tail edge forwarding the same entry value adds
+                        // no type. A non-recursive seed must still establish it.
+                        if (caller.Name == target.Name && caller.Arity == target.Arity && next == index)
+                        {
+                            return true;
+                        }
+                        if (source.Body is Expr.If choice && choice.Clauses.FirstOrDefault(
+                            arm => ReferenceEquals(arm.Body, call)) is { Guard: { } guard })
+                        {
+                            if (IsUnaryBif(guard, AutoImportNames.IsAtom, new Erlang.Pattern.Variable(arg.Name)))
+                            {
+                                combined |= AtomTypeBits;
+
+                                return true;
+                            }
+                            if (IsTupleKeySize(guard, arg.Name))
+                            {
+                                combined |= TupleTypeBits;
+
+                                return true;
+                            }
+                        }
                     }
 
                     int shape = Shape(caller, next);

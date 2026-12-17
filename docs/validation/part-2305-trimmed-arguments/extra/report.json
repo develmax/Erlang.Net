@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_type.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_ssa_type.erl",
+      "Detail": "Original length 130200, generated length 139560. AtU8 4904->4679, Code 38272->47867, ImpT 1024->1096, ExpT 76->76, FunT 52->52, LitT 1250->1122, LocT 1900->1924, Attr 39->39, Line 1744->2011, Type 320->72",
+      "FirstDifferentByte": 5
+    }
+  ]
+}

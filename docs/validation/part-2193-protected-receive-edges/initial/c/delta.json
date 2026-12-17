@@ -1,0 +1,43 @@
+{
+  "ssh_system_sup": {
+    "total": 30,
+    "equal": 29,
+    "old": 14,
+    "gained": [
+      "addresses/1",
+      "do_start_connection/5",
+      "find_system_sup/1",
+      "get_acceptor_options/1",
+      "get_daemon_listen_address/1",
+      "get_options/2",
+      "get_system_sup/2",
+      "init/1",
+      "is_socket_server/1",
+      "refresh_lsocket/1",
+      "restart_acceptor/2",
+      "start_acceptor/3",
+      "start_connection/4",
+      "start_system/2",
+      "stop_listener/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-addresses/1-lc$^0/1-0-'/4",
+      "addresses/1",
+      "do_start_connection/5",
+      "find_system_sup/1",
+      "get_acceptor_options/1",
+      "get_daemon_listen_address/1",
+      "get_options/2",
+      "get_system_sup/2",
+      "init/1",
+      "is_socket_server/1",
+      "refresh_lsocket/1",
+      "restart_acceptor/2",
+      "start_acceptor/3",
+      "start_connection/4",
+      "start_system/2",
+      "stop_listener/1"
+    ]
+  }
+}

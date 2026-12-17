@@ -1,0 +1,322 @@
+[
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_telnet_client.beam",
+    "Status": "Equal",
+    "Reference": "7c269ec68fc7f4125540dccedce79378d19c2b590f64ce27bd8fab3c01ede0ea",
+    "Generated": "7c269ec68fc7f4125540dccedce79378d19c2b590f64ce27bd8fab3c01ede0ea",
+    "OriginalBytes": 14240,
+    "GeneratedBytes": 14240
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_clean.beam",
+    "Status": "Equal",
+    "Reference": "09e65456aba47ee50bf59e0fbe548e7a7ab4145bf6985b820056863aeed1e153",
+    "Generated": "09e65456aba47ee50bf59e0fbe548e7a7ab4145bf6985b820056863aeed1e153",
+    "OriginalBytes": 10576,
+    "GeneratedBytes": 10576
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_opcodes.beam",
+    "Status": "Equal",
+    "Reference": "2c68c15406a2cb6c2e1060a9f43a3dddd174183a060cc164826a75809910bbbd",
+    "Generated": "2c68c15406a2cb6c2e1060a9f43a3dddd174183a060cc164826a75809910bbbd",
+    "OriginalBytes": 19492,
+    "GeneratedBytes": 19492
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\sys_core_bsm.beam",
+    "Status": "Equal",
+    "Reference": "4f9c206973fce6b275f56feb91fc49be012298ff665930d71c7498d4c76f2280",
+    "Generated": "4f9c206973fce6b275f56feb91fc49be012298ff665930d71c7498d4c76f2280",
+    "OriginalBytes": 7040,
+    "GeneratedBytes": 7040
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\sys_core_inline.beam",
+    "Status": "Equal",
+    "Reference": "49f5464d24a26a5d075fcb444fd8f2c7bd7b39882fce6a661b5275e667b493a7",
+    "Generated": "49f5464d24a26a5d075fcb444fd8f2c7bd7b39882fce6a661b5275e667b493a7",
+    "OriginalBytes": 11364,
+    "GeneratedBytes": 11364
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\sys_core_prepare.beam",
+    "Status": "Equal",
+    "Reference": "0f7a0d39afb54e8530395d2d0b9ed2d5f7d74e16ab55468e210133fc827c7d80",
+    "Generated": "0f7a0d39afb54e8530395d2d0b9ed2d5f7d74e16ab55468e210133fc827c7d80",
+    "OriginalBytes": 8572,
+    "GeneratedBytes": 8572
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_istk.beam",
+    "Status": "Equal",
+    "Reference": "3c7b8b5cc2b5c1e19cdb2ab4d6249d47e00f7b320ace95bcb112eb85295c6ca3",
+    "Generated": "3c7b8b5cc2b5c1e19cdb2ab4d6249d47e00f7b320ace95bcb112eb85295c6ca3",
+    "OriginalBytes": 10280,
+    "GeneratedBytes": 10280
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_view.beam",
+    "Status": "Equal",
+    "Reference": "2c3390e5ae656149c5714bbca9f1685a70dfa96fef572fdba1604f338a9a7e82",
+    "Generated": "2c3390e5ae656149c5714bbca9f1685a70dfa96fef572fdba1604f338a9a7e82",
+    "OriginalBytes": 11796,
+    "GeneratedBytes": 11796
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_winman.beam",
+    "Status": "Equal",
+    "Reference": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "Generated": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "OriginalBytes": 7564,
+    "GeneratedBytes": 7564
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_coordinator.beam",
+    "Status": "Equal",
+    "Reference": "db12c9cbd8afec6530bc77a86f31e0dff6b80431b649c01bae776cc6c1c3a909",
+    "Generated": "db12c9cbd8afec6530bc77a86f31e0dff6b80431b649c01bae776cc6c1c3a909",
+    "OriginalBytes": 16392,
+    "GeneratedBytes": 16392
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_etcp.beam",
+    "Status": "Equal",
+    "Reference": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+    "Generated": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+    "OriginalBytes": 9700,
+    "GeneratedBytes": 9700
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_acct_rfc6733.beam",
+    "Status": "Equal",
+    "Reference": "3c65cfe691d95ecbf189f6459f0963dfa6914a8f1a1dc96bf9e9215b3906ca08",
+    "Generated": "3c65cfe691d95ecbf189f6459f0963dfa6914a8f1a1dc96bf9e9215b3906ca08",
+    "OriginalBytes": 46184,
+    "GeneratedBytes": 46184
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_base_accounting.beam",
+    "Status": "Equal",
+    "Reference": "237ea20e574a953693973603679cf8374fdbc9b368f893ea2c46cb26376f13e7",
+    "Generated": "237ea20e574a953693973603679cf8374fdbc9b368f893ea2c46cb26376f13e7",
+    "OriginalBytes": 47312,
+    "GeneratedBytes": 47312
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_base_rfc3588.beam",
+    "Status": "Equal",
+    "Reference": "1037dcfc8443cd9784e004f32d52f95bf71a797db119c5013a3f558de602a908",
+    "Generated": "1037dcfc8443cd9784e004f32d52f95bf71a797db119c5013a3f558de602a908",
+    "OriginalBytes": 101952,
+    "GeneratedBytes": 101952
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_base_rfc6733.beam",
+    "Status": "Equal",
+    "Reference": "49cb7f1dd0eb79bd690dc95efc711eb659a5efb5e0023d7d27f847e9ebfc8d9d",
+    "Generated": "49cb7f1dd0eb79bd690dc95efc711eb659a5efb5e0023d7d27f847e9ebfc8d9d",
+    "OriginalBytes": 99880,
+    "GeneratedBytes": 99880
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_doic_rfc7683.beam",
+    "Status": "Equal",
+    "Reference": "28e07946261d5adc50311889cb33b70d0ae3f026049388dd3b1976cac290edb6",
+    "Generated": "28e07946261d5adc50311889cb33b70d0ae3f026049388dd3b1976cac290edb6",
+    "OriginalBytes": 15536,
+    "GeneratedBytes": 15536
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_listener.beam",
+    "Status": "Equal",
+    "Reference": "2ce6c7620659b8ca35156dea007e57b86160ebe4bf0fee7abaf95128c0f33386",
+    "Generated": "2ce6c7620659b8ca35156dea007e57b86160ebe4bf0fee7abaf95128c0f33386",
+    "OriginalBytes": 8372,
+    "GeneratedBytes": 8372
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_serial.beam",
+    "Status": "Equal",
+    "Reference": "bab078ce622efb097629b27615827ab30450b7d58429fb007a7713373db150ec",
+    "Generated": "bab078ce622efb097629b27615827ab30450b7d58429fb007a7713373db150ec",
+    "OriginalBytes": 6976,
+    "GeneratedBytes": 6976
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\http_request.beam",
+    "Status": "Equal",
+    "Reference": "6a9a4b4b6a32c9800106738329195024276f62d1bcae6ad932be386d74f26e41",
+    "Generated": "6a9a4b4b6a32c9800106738329195024276f62d1bcae6ad932be386d74f26e41",
+    "OriginalBytes": 13552,
+    "GeneratedBytes": 13552
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\http_response.beam",
+    "Status": "Equal",
+    "Reference": "44c9439da5af73b83cb6a10677609176c6278cef5f6546917c8525df2021e364",
+    "Generated": "44c9439da5af73b83cb6a10677609176c6278cef5f6546917c8525df2021e364",
+    "OriginalBytes": 12356,
+    "GeneratedBytes": 12356
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\mod_auth_mnesia.beam",
+    "Status": "Equal",
+    "Reference": "a3651c992782123a4851ad73a6fca798388f55fd8fdd845c20e30a12bf511542",
+    "Generated": "a3651c992782123a4851ad73a6fca798388f55fd8fdd845c20e30a12bf511542",
+    "OriginalBytes": 12248,
+    "GeneratedBytes": 12248
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\disk_log_server.beam",
+    "Status": "Equal",
+    "Reference": "f1faf1bb3b5b2820783d0d3ba06a9b0b1bd7281b9534774133a12efd3ca502e4",
+    "Generated": "f1faf1bb3b5b2820783d0d3ba06a9b0b1bd7281b9534774133a12efd3ca502e4",
+    "OriginalBytes": 13340,
+    "GeneratedBytes": 13340
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\erl_compile_server.beam",
+    "Status": "Equal",
+    "Reference": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "Generated": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "OriginalBytes": 13824,
+    "GeneratedBytes": 13824
+  },
+  {
+    "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_event.beam",
+    "Status": "Equal",
+    "Reference": "7918b1837ba9772638080e82fc6b3198a1b6c053160cb678f60ffb212bb724de",
+    "Generated": "7918b1837ba9772638080e82fc6b3198a1b6c053160cb678f60ffb212bb724de",
+    "OriginalBytes": 11724,
+    "GeneratedBytes": 11724
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\cdv_info_wx.beam",
+    "Status": "Equal",
+    "Reference": "9d3d1fbb05f7603a7182462d60f6c7c0e2e86f21fd3c676a8c90f6335e5920c5",
+    "Generated": "9d3d1fbb05f7603a7182462d60f6c7c0e2e86f21fd3c676a8c90f6335e5920c5",
+    "OriginalBytes": 15548,
+    "GeneratedBytes": 15548
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\cdv_multi_wx.beam",
+    "Status": "Equal",
+    "Reference": "ddba426add086da89e3f666ae4aa1f2d0dff8a9a4258b5a377c530a913f93216",
+    "Generated": "ddba426add086da89e3f666ae4aa1f2d0dff8a9a4258b5a377c530a913f93216",
+    "OriginalBytes": 18304,
+    "GeneratedBytes": 18304
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\etop_tr.beam",
+    "Status": "Equal",
+    "Reference": "454dc6de72aa990245a19bf0dcfd1c961820deeed9121c5e02777bfd1d12b02b",
+    "Generated": "454dc6de72aa990245a19bf0dcfd1c961820deeed9121c5e02777bfd1d12b02b",
+    "OriginalBytes": 7420,
+    "GeneratedBytes": 7420
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\observer_sys_wx.beam",
+    "Status": "Equal",
+    "Reference": "16b8b16d7ea557dbf4018f5d196c026371ca5ad8c344690a9222547cb9cb00ad",
+    "Generated": "16b8b16d7ea557dbf4018f5d196c026371ca5ad8c344690a9222547cb9cb00ad",
+    "OriginalBytes": 22216,
+    "GeneratedBytes": 22216
+  },
+  {
+    "Beam": "lib\\reltool-1.1\\ebin\\reltool_fgraph.beam",
+    "Status": "Equal",
+    "Reference": "19fa2cc7fa7f9b7aaeca2f3d48a9cd9569b154759281d31bd0c8dd2047eb7b2f",
+    "Generated": "19fa2cc7fa7f9b7aaeca2f3d48a9cd9569b154759281d31bd0c8dd2047eb7b2f",
+    "OriginalBytes": 9588,
+    "GeneratedBytes": 9588
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_pem_cache.beam",
+    "Status": "Equal",
+    "Reference": "95b61dd3ad6d9a4f5f0301dd0dfb4931f32a7d7dc3f26592e78c56c62d7ec95e",
+    "Generated": "95b61dd3ad6d9a4f5f0301dd0dfb4931f32a7d7dc3f26592e78c56c62d7ec95e",
+    "OriginalBytes": 19184,
+    "GeneratedBytes": 19184
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_server_session_cache.beam",
+    "Status": "Equal",
+    "Reference": "50056d01eccf9fed26865410f782802f6230fc1cedee8f56e893371bd5757bb8",
+    "Generated": "50056d01eccf9fed26865410f782802f6230fc1cedee8f56e893371bd5757bb8",
+    "OriginalBytes": 20888,
+    "GeneratedBytes": 20888
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_session.beam",
+    "Status": "Equal",
+    "Reference": "656da68f8bf14411c71bdc0b91639a2f4343ab058ada3fe8a44a200b3a3d0fce",
+    "Generated": "656da68f8bf14411c71bdc0b91639a2f4343ab058ada3fe8a44a200b3a3d0fce",
+    "OriginalBytes": 19704,
+    "GeneratedBytes": 19704
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\log_mf_h.beam",
+    "Status": "Equal",
+    "Reference": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349",
+    "Generated": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349",
+    "OriginalBytes": 8592,
+    "GeneratedBytes": 8592
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_canvas.beam",
+    "Status": "Equal",
+    "Reference": "dbf0e68627496f32b278fcd0efe661f465a91a85e2be4706f44ad7040955ddd1",
+    "Generated": "dbf0e68627496f32b278fcd0efe661f465a91a85e2be4706f44ad7040955ddd1",
+    "OriginalBytes": 20840,
+    "GeneratedBytes": 20840
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_canvas_paint.beam",
+    "Status": "Equal",
+    "Reference": "9df17c5a6ac28f4894e822c021bd5e9807ccc33827c7b1496f24850c21cf4105",
+    "Generated": "9df17c5a6ac28f4894e822c021bd5e9807ccc33827c7b1496f24850c21cf4105",
+    "OriginalBytes": 21984,
+    "GeneratedBytes": 21984
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_gauge.beam",
+    "Status": "Equal",
+    "Reference": "a963f6959522f9e29ddd43aad457b5753bd9ada5a4844d292db017fb6f510aec",
+    "Generated": "a963f6959522f9e29ddd43aad457b5753bd9ada5a4844d292db017fb6f510aec",
+    "OriginalBytes": 17008,
+    "GeneratedBytes": 17008
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxe_master.beam",
+    "Status": "Equal",
+    "Reference": "adbf058560df8c3f2f03a38919a920b8cb85018221ae2e9b2c9c8a885f44b7c9",
+    "Generated": "adbf058560df8c3f2f03a38919a920b8cb85018221ae2e9b2c9c8a885f44b7c9",
+    "OriginalBytes": 9160,
+    "GeneratedBytes": 9160
+  },
+  {
+    "Beam": "lib\\wx-2.7\\ebin\\wxe_util.beam",
+    "Status": "Equal",
+    "Reference": "ff1b622d64ff40f7035bfb1a037150d866be7b429589e88ab2370fa6102bfbe3",
+    "Generated": "ff1b622d64ff40f7035bfb1a037150d866be7b429589e88ab2370fa6102bfbe3",
+    "OriginalBytes": 13948,
+    "GeneratedBytes": 13948
+  },
+  {
+    "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_old_dom.beam",
+    "Status": "Equal",
+    "Reference": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401",
+    "Generated": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401",
+    "OriginalBytes": 10512,
+    "GeneratedBytes": 10512
+  },
+  {
+    "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_simple.beam",
+    "Status": "Equal",
+    "Reference": "15f93c1cf5f1d7b8a47e8e09d91def0e6ef3dfb6db229046e3bfe2a1e6686f2f",
+    "Generated": "15f93c1cf5f1d7b8a47e8e09d91def0e6ef3dfb6db229046e3bfe2a1e6686f2f",
+    "OriginalBytes": 6584,
+    "GeneratedBytes": 6584
+  }
+]

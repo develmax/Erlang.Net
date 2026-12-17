@@ -1,0 +1,7 @@
+compiler/beam/closed-literal-bindings-cross-calls-as-literals
+compiler/beam/folds-fresh-literal-bindings-in-terminal-case-arms
+compiler/beam/forwards-joined-literal-through-exclusive-call-arms
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/shares-a-literal-fallback-across-a-shortcut-case
+compiler/beam/shares-literal-map-case-projections
+compiler/beam/whole-module-matches-otp

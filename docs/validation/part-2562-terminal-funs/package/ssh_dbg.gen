@@ -1,0 +1,13 @@
+~ start_tracer/1
+{label,1}
+{line,[{location,[115,115,104,95,100,98,103,46,101,114,108],131}]}
+{func_info,{atom,ssh_dbg},{atom,start_tracer},1}
+{label,2}
+{test,is_function2,{f,3},[{x,0},{integer,2}]}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},1}
+{make_fun3,{ssh_dbg,'-start_tracer/1-fun-0-',4},0,uniq,{x,0},{list,[{x,0}]}}
+{call_only,1,{ssh_dbg,start_tracer,1}}
+{label,3}
+{test,is_function2,{f,1},[{x,0},{integer,3}]}
+{move,{atom,undefined},{x,1}}
+{call_only,2,{ssh_dbg,start_tracer,2}}

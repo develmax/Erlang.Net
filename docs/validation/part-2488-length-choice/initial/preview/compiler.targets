@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.LengthRangeFolds.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.LengthRangeFolds.cs" Link="Compilation/BeamModuleCompiler.LengthRangeFolds.cs" />
+  </ItemGroup>
+</Project>

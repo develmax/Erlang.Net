@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=event_matrix,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P=self(),R={ctx,true,k,undefined,send,m},
+Take=fun()->receive X->X after 1000->error(missing) end end,
+{changed,P,v,s}=M:run({note,g,{P,change,{P,v}}},s),{changed,P}=Take(),
+{done,s}=M:run({a,P,{x,{binding,m,send,k},d}},s),prepared=Take(),stamp=Take(),{emitted,stamp,{x,R},d,P,s}=Take(),
+{done,s}=M:run({a,invalid,{x,R,d}},s),stamp=Take(),prepared=Take(),{emitted,stamp,{x,R},d,invalid,s}=Take(),
+{done,s}=M:run({fault,P,{x,y,[{binding,k},z]}},s),stamp=Take(),prepared=Take(),
+{reported,stamp,{x,{ctx,true,k,undefined,undefined,undefined}},[z],P,s}=Take(),
+{done,s}=M:run({fault,P,{x,bad,[]}},s),{done,s}=M:run({note,g,{P,change,{not_pid,v}}},s),
+{done,s}=M:run({a,b,{c,d}},s),{done,s}=M:run(bad,s),
+receive _ -> error(extra) after 0->ok end,io:format("ok~n"),halt().

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=httpd_response,{module,M}=code:load_abs(filename:rootname(File)),
+{"accept","value"}=M:split_header("Accept: value\r\n",[]),
+{"x-id","a:b"}=M:split_header("X-Id: a:b",[]),
+{'EXIT',{function_clause,_}}=(catch M:split_header("broken",[])),io:format("ok~n"),halt().

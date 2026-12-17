@@ -1,0 +1,12 @@
+~ '-check_time/1-fun-0-'/1
+{label,1}
+{line,[{location,[120,109,101,114,108,95,120,115,100,95,116,121,112,101,46,101,114,108],424}]}
+{func_info,{atom,xmerl_xsd_type},{atom,'-check_time/1-fun-0-'},1}
+{label,2}
+{test,is_ge,{f,3},[{x,0},{integer,48}]}
+{test,is_ge,{f,3},[{integer,57},{x,0}]}
+{move,{atom,true},{x,0}}
+return
+{label,3}
+{move,{atom,false},{x,0}}
+return

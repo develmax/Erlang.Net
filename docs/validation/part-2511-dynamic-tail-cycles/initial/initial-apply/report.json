@@ -1,0 +1,65 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 8,
+  "Counts": {
+    "Different": 8
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\compile.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\compile.erl",
+      "Detail": "Original length 122400, generated length 126716. AtU8 7784->7633, Code 28323->32705, ImpT 1900->1936, ExpT 220->220, FunT 1948->1948, LitT 5624->5546, LocT 2308->2332, Attr 39->39, Line 1674->1823, Type 90->40",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_tcp.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\transport\\diameter_tcp.erl",
+      "Detail": "Original length 35004, generated length 36768. AtU8 1389->1480, Code 8688->10334, ImpT 664->736, ExpT 172->172, FunT 124->124, LitT 445->419, LocT 748->772, Attr 135->135, Line 489->501, Type 65->14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_data.beam",
+      "Status": "Different",
+      "Source": "lib\\eunit-2.11\\src\\eunit_data.erl",
+      "Detail": "Original length 45728, generated length 47632. AtU8 2933->2968, Code 11412->13240, ImpT 832->856, ExpT 184->184, FunT 1204->1252, LitT 1914->1914, LocT 964->976, Attr 92->92, Line 490->528, Type 112->36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\app\\megaco.erl",
+      "Detail": "Original length 55228, generated length 55840. AtU8 2243->2251, Code 7397->7991, ImpT 952->964, ExpT 832->832, FunT 100->100, LitT 1381->1374, LocT 460->460, Attr 65->65, Line 790->798, Type 20->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_index.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_index.erl",
+      "Detail": "Original length 32052, generated length 32548. AtU8 2382->2328, Code 9225->9838, ImpT 832->844, ExpT 304->304, FunT 388->388, LitT 244->224, LocT 652->628, Line 538->538, Type 61->36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpm_server.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\manager\\snmpm_server.erl",
+      "Detail": "Original length 127920, generated length 130004. AtU8 5203->5198, Code 33942->36055, ImpT 1228->1228, ExpT 520->520, FunT 388->388, LitT 14462->14447, LocT 1684->1684, Attr 115->115, Line 2379->2494, Type 142->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_socket.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\tls_socket.erl",
+      "Detail": "Original length 36472, generated length 37204. AtU8 1874->1888, Code 6762->7508, ImpT 628->652, ExpT 424->424, FunT 52->52, LitT 588->571, LocT 244->244, Attr 70->70, Line 428->436, Type 54->16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\filelib.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\filelib.erl",
+      "Detail": "Original length 36164, generated length 37392. AtU8 1866->1887, Code 8447->9682, ImpT 520->532, ExpT 316->316, FunT 28->28, LitT 563->503, LocT 784->784, Attr 39->39, Line 480->484, Type 36->50",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

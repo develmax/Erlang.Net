@@ -1,0 +1,1092 @@
+{
+  "Partial": true,
+  "SelectedCount": 180,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+    "compiler/beam/keeps-sized-iolist-results-in-owned-record-slots",
+    "compiler/beam/keeps-source-order-for-guarded-closure-definitions",
+    "compiler/beam/keeps-supervisor-call-results-and-badmatch-frames",
+    "compiler/beam/keeps-tagged-guard-payload-inside-its-owning-tail",
+    "compiler/beam/keeps-tagged-list-payload-through-recursion",
+    "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count",
+    "compiler/beam/keeps-the-original-map-register-across-constructor-joins",
+    "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+    "compiler/beam/keeps-typed-float-rounding-operands-and-captures",
+    "compiler/beam/keeps-unconditional-leaf-head-bif-frameless",
+    "compiler/beam/keyfind-result-typed-tuple-test",
+    "compiler/beam/lays-out-independent-field-selector-arms-in-reverse-postorder",
+    "compiler/beam/leaf-external-tail-removes-unused-frame",
+    "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer",
+    "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper",
+    "compiler/beam/lifts-case-list-elements-from-proven-lexical-scope",
+    "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+    "compiler/beam/lifts-computed-sources-for-discarded-list-effects",
+    "compiler/beam/lifts-constructed-list-generator-inputs",
+    "compiler/beam/lifts-flat-tuple-record-list-results",
+    "compiler/beam/lifts-list-generators-from-checked-record-fields",
+    "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+    "compiler/beam/lifts-list-generators-with-immediate-and-captured-values",
+    "compiler/beam/lifts-list-helpers-through-grouped-atom-columns",
+    "compiler/beam/lifts-list-helpers-through-mixed-constructors",
+    "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+    "compiler/beam/lifts-list-mappers-with-closed-bitstring-operands",
+    "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+    "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+    "compiler/beam/lifts-map-generators-that-project-list-values",
+    "compiler/beam/lifts-nested-tuple-alias-list-generators",
+    "compiler/beam/lifts-ordinary-second-list-generators-with-owned-continuations",
+    "compiler/beam/lifts-relaxed-list-pattern-generators",
+    "compiler/beam/lifts-sequential-list-comprehension-elements-with-lexical-bindings",
+    "compiler/beam/lifts-single-strict-list-generators",
+    "compiler/beam/lifts-strict-list-generators-with-ordered-siblings",
+    "compiler/beam/lifts-strict-tuple-aliases-and-independent-list-siblings",
+    "compiler/beam/list-conversion-types-its-successful-bif-consumer",
+    "compiler/beam/list-converted-measured-tail",
+    "compiler/beam/list-generator-error-line",
+    "compiler/beam/list-result-keeps-proper-list-type",
+    "compiler/beam/list-tail-keeps-first-source-annotation",
+    "compiler/beam/load-surviving-x0-argument-after-frame-trim",
+    "compiler/beam/loads-checked-single-use-fields-into-call-registers",
+    "compiler/beam/localizes-a-checked-list-guard-frame",
+    "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+    "compiler/beam/localizes-a-closed-signal-counter-entry-frame",
+    "compiler/beam/localizes-guarded-receive-recurrence-frames",
+    "compiler/beam/localizes-the-call-frame-before-a-record-join",
+    "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+    "compiler/beam/map-root-preserves-earlier-frame-compaction",
+    "compiler/beam/matches-tuple-outer-list-generators",
+    "compiler/beam/merges-adjacent-initializations-of-one-frame",
+    "compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line",
+    "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+    "compiler/beam/moves-positional-arithmetic-before-checked-call-frame",
+    "compiler/beam/names-opaque-inline-callback-after-core",
+    "compiler/beam/nested-guard-tests-before-other-projections",
+    "compiler/beam/numbers-final-labels-in-physical-order",
+    "compiler/beam/omits-unused-bindings-under-case-list-patterns",
+    "compiler/beam/orders-an-exact-call-comparison-before-its-literal",
+    "compiler/beam/orders-an-inner-checked-return-before-outer-exits",
+    "compiler/beam/orders-appended-literal-tail-arguments",
+    "compiler/beam/orders-checked-entry-frame-roots-and-delays-call-result-copies",
+    "compiler/beam/orders-checked-payload-stack-loads-before-the-clear",
+    "compiler/beam/orders-checked-projections-before-tail-argument-cycles",
+    "compiler/beam/orders-clause-separated-list-helpers-and-closures",
+    "compiler/beam/orders-closed-nested-record-case-failures",
+    "compiler/beam/orders-closed-selector-arms-with-a-literal-exit",
+    "compiler/beam/orders-constant-arguments-after-dictionary-list-producers",
+    "compiler/beam/orders-disjoint-caught-tuple-and-atom-results",
+    "compiler/beam/orders-existing-retired-y-roots-at-ordinary-calls",
+    "compiler/beam/orders-guarded-closure-definitions-across-declared-references",
+    "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+    "compiler/beam/orders-independent-arguments-around-a-retained-call-result",
+    "compiler/beam/orders-independent-literal-copies-by-the-join-peer",
+    "compiler/beam/orders-independent-tuple-projections",
+    "compiler/beam/orders-late-argument-zero-after-independent-frame-kills",
+    "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+    "compiler/beam/orders-literal-and-preceding-result-arguments",
+    "compiler/beam/orders-local-remote-and-return-atom-branches",
+    "compiler/beam/orders-named-call-captures-in-lifted-callback",
+    "compiler/beam/orders-nested-list-generator-siblings",
+    "compiler/beam/orders-nonempty-list-before-empty-at-entry",
+    "compiler/beam/orders-one-register-and-constant-tail-arguments",
+    "compiler/beam/orders-ordinary-lines-by-final-instruction-use",
+    "compiler/beam/orders-overlapping-record-call-frame-slots",
+    "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+    "compiler/beam/orders-relocated-line-entries-by-first-use",
+    "compiler/beam/orders-retained-checked-entry-frame-slots",
+    "compiler/beam/orders-saved-call-results-and-list-construction",
+    "compiler/beam/orders-shared-record-roots-by-ssa-field-identity",
+    "compiler/beam/orders-straight-call-closure-captures-by-core-name",
+    "compiler/beam/orders-tables-from-final-physical-instructions",
+    "compiler/beam/orders-trimmed-call-result-arguments",
+    "compiler/beam/outer-record-literal-entry-before-frame",
+    "compiler/beam/outgoing-call-removes-dead-roundtrip",
+    "compiler/beam/outlines-discarded-list-item-blocks-with-lexical-bindings",
+    "compiler/beam/outlines-owned-projection-badmatches-in-otp-order",
+    "compiler/beam/owned-atom-entry-retains-lifted-capture-order",
+    "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+    "compiler/beam/owns-checked-tagged-record-action-frames",
+    "compiler/beam/owns-map-iterator-fallback-frame",
+    "compiler/beam/owns-ordered-pair-update-frames-by-branch",
+    "compiler/beam/packs-the-terminal-header-list-heap",
+    "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+    "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+    "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+    "compiler/beam/places-bound-function-value-calls-on-their-own-terminal-edges",
+    "compiler/beam/places-checked-entry-tail-before-try-frame",
+    "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+    "compiler/beam/places-frames-on-owned-virtual-control-flow",
+    "compiler/beam/places-heap-before-frameless-list-head-return",
+    "compiler/beam/places-independent-protected-frames-after-literal-entry-guard",
+    "compiler/beam/places-owned-list-retries-after-checked-calls",
+    "compiler/beam/places-repeated-arithmetic-before-its-effect-frame",
+    "compiler/beam/places-singleton-check-before-frame",
+    "compiler/beam/places-zero-slot-frames-only-on-calling-paths",
+    "compiler/beam/plans-deferred-tuple-list-arguments",
+    "compiler/beam/plans-nested-result-in-inherited-frame",
+    "compiler/beam/plans-terminal-constructors-in-checked-list-arms",
+    "compiler/beam/prefers-copied-list-inputs-in-x",
+    "compiler/beam/prepared-boolean-case-orders-clause-and-failure-labels",
+    "compiler/beam/preserves-computed-list-roots-across-catch",
+    "compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result",
+    "compiler/beam/preserves-projection-order-and-shared-caught-call-tails",
+    "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+    "compiler/beam/preserves-the-selector-between-literal-closure-and-reference-runs",
+    "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+    "compiler/beam/private-atom-selector-moves-only-when-needed",
+    "compiler/beam/private-atom-tail-relay-keeps-register-order",
+    "compiler/beam/private-branch-trims-dead-stack-slots",
+    "compiler/beam/projected-exact-comparison-has-no-frame",
+    "compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear",
+    "compiler/beam/projects-checked-entry-fields-before-their-frame",
+    "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+    "compiler/beam/projects-checked-fields-directly-into-terminal-registers",
+    "compiler/beam/projects-elements-from-the-checked-guard-carrier",
+    "compiler/beam/projects-pairs-after-sorting-a-proven-list",
+    "compiler/beam/projects-retained-record-list-tails-after-the-call",
+    "compiler/beam/promotes-a-lower-slot-between-ordinary-calls",
+    "compiler/beam/promotes-guarded-tail-arguments-after-one-returning-call",
+    "compiler/beam/promotes-only-an-expired-pre-call-frame-slot",
+    "compiler/beam/propagates-pair-and-list-types-through-private-membership-entries",
+    "compiler/beam/proper-list-proof-follows-only-tail",
+    "compiler/beam/protects-callback-option-calls-with-branch-local-frames",
+    "compiler/beam/protects-paired-comma-guard-boolean-values",
+    "compiler/beam/proves-bound-list-inputs-before-effect-mappers",
+    "compiler/beam/recomputes-collector-roots-for-frameless-map-construction",
+    "compiler/beam/records-lifted-function-at-lexical-fun-location",
+    "compiler/beam/redirects-empty-function-clause-relays",
+    "compiler/beam/refines-guarded-number-record-fields",
+    "compiler/beam/registers-lambdas-in-first-use-order",
+    "compiler/beam/relocates-live-roots-before-a-complete-frame-release",
+    "compiler/beam/rematerializes-closed-entry-frame-reads",
+    "compiler/beam/removes-a-call-projection-slot-before-owned-trims",
+    "compiler/beam/removes-a-construction-clear-only-for-initialized-slots",
+    "compiler/beam/removes-cleared-call-projection-copy-pairs",
+    "compiler/beam/removes-covered-adjacent-case-arms",
+    "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+    "compiler/beam/removes-dead-terminal-try-copies-in-sibling-handlers",
+    "compiler/beam/removes-empty-frames-across-proven-tail-dispatch",
+    "compiler/beam/removes-exact-guards-reading-one-register-twice",
+    "compiler/beam/removes-failure-for-an-exhaustive-local-tagged-case",
+    "compiler/beam/removes-init-only-slots-from-an-owned-nonzero-frame",
+    "compiler/beam/removes-isolated-check-of-proven-nonempty-value-stack",
+    "compiler/beam/removes-literal-moves-proven-by-a-guard",
+    "compiler/beam/removes-only-frame-writes-overwritten-before-a-root-scan",
+    "compiler/beam/removes-overwritten-tuple-projections",
+    "compiler/beam/removes-precall-frame-aliases-without-crossing-gc",
+    "compiler/beam/removes-projections-without-a-live-successor",
+    "compiler/beam/removes-repeated-lines-with-rewritten-label-count",
+    "compiler/beam/removes-trailing-duplicate-call-slot",
+    "compiler/beam/removes-unchanged-register-spills-before-calls",
+    "compiler/beam/replaces-only-proven-constant-closure-captures",
+    "compiler/beam/reserves-a-closed-closure-s-failure-ordinal",
+    "compiler/beam/reserves-a-map-generator-before-a-list-helper"
+  ],
+  "Passed": 180,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/map-root-preserves-earlier-frame-compaction",
+      "Status": "Passed",
+      "Milliseconds": 3539
+    },
+    {
+      "Name": "compiler/beam/promotes-only-an-expired-pre-call-frame-slot",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "compiler/beam/orders-literal-and-preceding-result-arguments",
+      "Status": "Passed",
+      "Milliseconds": 207
+    },
+    {
+      "Name": "compiler/beam/recomputes-collector-roots-for-frameless-map-construction",
+      "Status": "Passed",
+      "Milliseconds": 806
+    },
+    {
+      "Name": "compiler/beam/orders-ordinary-lines-by-final-instruction-use",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/keeps-the-original-map-register-across-constructor-joins",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/places-zero-slot-frames-only-on-calling-paths",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/removes-literal-moves-proven-by-a-guard",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-independent-arguments-around-a-retained-call-result",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/merges-adjacent-initializations-of-one-frame",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/beam/removes-init-only-slots-from-an-owned-nonzero-frame",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/places-frames-on-owned-virtual-control-flow",
+      "Status": "Passed",
+      "Milliseconds": 518
+    },
+    {
+      "Name": "compiler/beam/removes-unchanged-register-spills-before-calls",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/owns-map-iterator-fallback-frame",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/places-checked-entry-tail-before-try-frame",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/list-conversion-types-its-successful-bif-consumer",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+      "Status": "Passed",
+      "Milliseconds": 223
+    },
+    {
+      "Name": "compiler/beam/refines-guarded-number-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "compiler/beam/localizes-the-call-frame-before-a-record-join",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-list-guard-frame",
+      "Status": "Passed",
+      "Milliseconds": 207
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/beam/orders-shared-record-roots-by-ssa-field-identity",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/projects-checked-fields-directly-into-terminal-registers",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/projects-checked-entry-fields-before-their-frame",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/lifts-flat-tuple-record-list-results",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-through-mixed-constructors",
+      "Status": "Passed",
+      "Milliseconds": 255
+    },
+    {
+      "Name": "compiler/beam/lifts-relaxed-list-pattern-generators",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "compiler/beam/removes-empty-frames-across-proven-tail-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-through-grouped-atom-columns",
+      "Status": "Passed",
+      "Milliseconds": 178
+    },
+    {
+      "Name": "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/promotes-a-lower-slot-between-ordinary-calls",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/removes-failure-for-an-exhaustive-local-tagged-case",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/list-tail-keeps-first-source-annotation",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/beam/removes-overwritten-tuple-projections",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/loads-checked-single-use-fields-into-call-registers",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "compiler/beam/lifts-constructed-list-generator-inputs",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "compiler/beam/lifts-strict-list-generators-with-ordered-siblings",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/orders-nonempty-list-before-empty-at-entry",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/keyfind-result-typed-tuple-test",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/beam/lifts-single-strict-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "compiler/beam/leaf-external-tail-removes-unused-frame",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/projected-exact-comparison-has-no-frame",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/private-branch-trims-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/prepared-boolean-case-orders-clause-and-failure-labels",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/outgoing-call-removes-dead-roundtrip",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/private-atom-selector-moves-only-when-needed",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "compiler/beam/private-atom-tail-relay-keeps-register-order",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/proper-list-proof-follows-only-tail",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/list-result-keeps-proper-list-type",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/orders-closed-nested-record-case-failures",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/list-converted-measured-tail",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/orders-overlapping-record-call-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/outlines-discarded-list-item-blocks-with-lexical-bindings",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/orders-clause-separated-list-helpers-and-closures",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/replaces-only-proven-constant-closure-captures",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/keeps-source-order-for-guarded-closure-definitions",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper",
+      "Status": "Passed",
+      "Milliseconds": 219
+    },
+    {
+      "Name": "compiler/beam/reserves-a-closed-closure-s-failure-ordinal",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "compiler/beam/keeps-supervisor-call-results-and-badmatch-frames",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/keeps-tagged-list-payload-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/beam/orders-local-remote-and-return-atom-branches",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/propagates-pair-and-list-types-through-private-membership-entries",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/beam/proves-bound-list-inputs-before-effect-mappers",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/keeps-typed-float-rounding-operands-and-captures",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/protects-callback-option-calls-with-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-immediate-and-captured-values",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/keeps-unconditional-leaf-head-bif-frameless",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/removes-repeated-lines-with-rewritten-label-count",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/orders-late-argument-zero-after-independent-frame-kills",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/removes-precall-frame-aliases-without-crossing-gc",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/removes-cleared-call-projection-copy-pairs",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/orders-checked-entry-frame-roots-and-delays-call-result-copies",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/orders-nested-list-generator-siblings",
+      "Status": "Passed",
+      "Milliseconds": 255
+    },
+    {
+      "Name": "compiler/beam/matches-tuple-outer-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/removes-trailing-duplicate-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/removes-covered-adjacent-case-arms",
+      "Status": "Passed",
+      "Milliseconds": 871
+    },
+    {
+      "Name": "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/plans-nested-result-in-inherited-frame",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/orders-existing-retired-y-roots-at-ordinary-calls",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/places-bound-function-value-calls-on-their-own-terminal-edges",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/places-repeated-arithmetic-before-its-effect-frame",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/orders-constant-arguments-after-dictionary-list-producers",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/removes-a-call-projection-slot-before-owned-trims",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/orders-named-call-captures-in-lifted-callback",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/rematerializes-closed-entry-frame-reads",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer",
+      "Status": "Passed",
+      "Milliseconds": 244
+    },
+    {
+      "Name": "compiler/beam/names-opaque-inline-callback-after-core",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/orders-independent-literal-copies-by-the-join-peer",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/orders-checked-projections-before-tail-argument-cycles",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/outlines-owned-projection-badmatches-in-otp-order",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/records-lifted-function-at-lexical-fun-location",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/places-independent-protected-frames-after-literal-entry-guard",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/removes-dead-terminal-try-copies-in-sibling-handlers",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/localizes-a-closed-signal-counter-entry-frame",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/registers-lambdas-in-first-use-order",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/lifts-list-mappers-with-closed-bitstring-operands",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/lifts-map-generators-that-project-list-values",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/moves-positional-arithmetic-before-checked-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/removes-a-construction-clear-only-for-initialized-slots",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-checked-payload-stack-loads-before-the-clear",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-disjoint-caught-tuple-and-atom-results",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/orders-retained-checked-entry-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/relocates-live-roots-before-a-complete-frame-release",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/protects-paired-comma-guard-boolean-values",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/orders-straight-call-closure-captures-by-core-name",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/promotes-guarded-tail-arguments-after-one-returning-call",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/places-owned-list-retries-after-checked-calls",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/beam/removes-only-frame-writes-overwritten-before-a-root-scan",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/projects-elements-from-the-checked-guard-carrier",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/owns-ordered-pair-update-frames-by-branch",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-an-inner-checked-return-before-outer-exits",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/keeps-tagged-guard-payload-inside-its-owning-tail",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/prefers-copied-list-inputs-in-x",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/reserves-a-map-generator-before-a-list-helper",
+      "Status": "Passed",
+      "Milliseconds": 210
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/orders-trimmed-call-result-arguments",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/plans-deferred-tuple-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/omits-unused-bindings-under-case-list-patterns",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/orders-relocated-line-entries-by-first-use",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/list-generator-error-line",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/outer-record-literal-entry-before-frame",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/owned-atom-entry-retains-lifted-capture-order",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/projects-pairs-after-sorting-a-proven-list",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "compiler/beam/places-singleton-check-before-frame",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/load-surviving-x0-argument-after-frame-trim",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/orders-closed-selector-arms-with-a-literal-exit",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/orders-an-exact-call-comparison-before-its-literal",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/preserves-projection-order-and-shared-caught-call-tails",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/lifts-ordinary-second-list-generators-with-owned-continuations",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/preserves-computed-list-roots-across-catch",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/beam/lifts-strict-tuple-aliases-and-independent-list-siblings",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/lifts-case-list-elements-from-proven-lexical-scope",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/lifts-computed-sources-for-discarded-list-effects",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/keeps-sized-iolist-results-in-owned-record-slots",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/lifts-sequential-list-comprehension-elements-with-lexical-bindings",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/owns-checked-tagged-record-action-frames",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/places-heap-before-frameless-list-head-return",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-from-checked-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/orders-one-register-and-constant-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/plans-terminal-constructors-in-checked-list-arms",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/packs-the-terminal-header-list-heap",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/removes-isolated-check-of-proven-nonempty-value-stack",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/removes-exact-guards-reading-one-register-twice",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/orders-independent-tuple-projections",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "compiler/beam/redirects-empty-function-clause-relays",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-closure-definitions-across-declared-references",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/orders-appended-literal-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/localizes-guarded-receive-recurrence-frames",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/orders-saved-call-results-and-list-construction",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/preserves-the-selector-between-literal-closure-and-reference-runs",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/numbers-final-labels-in-physical-order",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/orders-tables-from-final-physical-instructions",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/lays-out-independent-field-selector-arms-in-reverse-postorder",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/removes-projections-without-a-live-successor",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/nested-guard-tests-before-other-projections",
+      "Status": "Passed",
+      "Milliseconds": 11
+    }
+  ]
+}

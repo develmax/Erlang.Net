@@ -1,0 +1,15 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.SharedReturns.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.SharedReturns.cs" Link="Compilation/BeamModuleCompiler.SharedReturns.cs" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+

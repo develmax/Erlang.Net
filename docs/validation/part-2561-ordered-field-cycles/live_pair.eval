@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=live_pair,{module,M}=code:load_abs(filename:rootname(File)),
+{a,b}=M:gap({2,b,c,d},{a,d}),{{a,b},k}=M:saved({a,b},k),
+{{a,b},k}=M:with_tag({row,a,b},k),{error,k}=M:reject(bad,k),{{a,b},k}=M:reject({row,a,b},k),
+io:format("ok~n"),halt().

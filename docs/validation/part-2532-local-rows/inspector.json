@@ -1,0 +1,26 @@
+[
+  {
+    "Source": "fixture-reference",
+    "Result": {
+      "Name": "local_rows",
+      "HasOnLoad": false,
+      "InputSha256": "E656106028A8676A4F6B0284427688ED9CBBEDF872B48670F6A3AE89BFDFF18D"
+    }
+  },
+  {
+    "Source": "baseline",
+    "Result": {
+      "Name": "local_rows",
+      "HasOnLoad": false,
+      "InputSha256": "BBA474F87DC3A5B36EE57666D8624F579350FF77F27552EC0FB6BF3FE106DD0D"
+    }
+  },
+  {
+    "Source": "check-selection",
+    "Result": {
+      "Name": "local_rows",
+      "HasOnLoad": false,
+      "InputSha256": "36FC13F1DC04C568058A28446A822C8285388D2B765E8F817446FFEFD1AD8040"
+    }
+  }
+]

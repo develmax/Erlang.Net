@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_core_to_ssa.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_core_to_ssa.erl",
+      "Detail": "Original length 185056, generated length 194396. AtU8 9665-\u003E8946, Code 55510-\u003E65762, ImpT 1180-\u003E1180, ExpT 52-\u003E52, FunT 1396-\u003E1396, LitT 2098-\u003E1857, LocT 4072-\u003E4000, Attr 39-\u003E39, Line 2677-\u003E2972, Type 234-\u003E64",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_types.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_types.erl",
+      "Detail": "Original length 78792, generated length 83356. AtU8 2712-\u003E2682, Code 23207-\u003E27831, ImpT 532-\u003E580, ExpT 364-\u003E364, FunT 244-\u003E244, LitT 1126-\u003E1131, LocT 1156-\u003E1180, Attr 39-\u003E39, Line 772-\u003E874, Type 300-\u003E86",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\v3_core.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\v3_core.erl",
+      "Detail": "Original length 226996, generated length 240984. AtU8 7786-\u003E7614, Code 66426-\u003E80743, ImpT 1480-\u003E1516, ExpT 52-\u003E52, FunT 1396-\u003E1204, LitT 3052-\u003E2703, LocT 3712-\u003E3736, Attr 39-\u003E39, Line 3456-\u003E3875, Type 138-\u003E44",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_index.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_index.erl",
+      "Detail": "Original length 32052, generated length 32524. AtU8 2382-\u003E2333, Code 9225-\u003E9802, ImpT 832-\u003E844, ExpT 304-\u003E304, FunT 388-\u003E388, LitT 244-\u003E224, LocT 652-\u003E628, Line 538-\u003E538, Type 61-\u003E38",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa.erl",
+      "Detail": "Original length 62688, generated length 63164. AtU8 2209-\u003E2173, Code 5660-\u003E6166, ImpT 1024-\u003E1072, ExpT 1624-\u003E1624, LitT 1900-\u003E1900, LocT 184-\u003E160, Attr 113-\u003E113, Line 632-\u003E636, Type 34-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_lint.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_lint.erl",
+      "Detail": "Original length 289396, generated length 305008. AtU8 18420-\u003E15825, Code 86603-\u003E105908, ImpT 1564-\u003E1564, ExpT 232-\u003E232, FunT 3028-\u003E3028, LitT 13769-\u003E13635, LocT 7120-\u003E6184, Attr 314-\u003E314, Line 4535-\u003E4616, Type 190-\u003E82",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\xref_base.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\xref_base.erl",
+      "Detail": "Original length 101996, generated length 105052. AtU8 5592-\u003E5596, Code 30035-\u003E33578, ImpT 1348-\u003E1360, ExpT 580-\u003E580, FunT 1300-\u003E1300, LitT 3173-\u003E2779, LocT 2008-\u003E2008, Attr 39-\u003E39, Line 1638-\u003E1676, Type 166-\u003E22",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

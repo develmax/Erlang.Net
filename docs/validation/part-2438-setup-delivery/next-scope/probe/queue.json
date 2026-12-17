@@ -1,0 +1,2090 @@
+[
+  {
+    "module": "megaco_erl_dist_encoder_mc",
+    "ref": "15f658faba697bc902b20b9f82bc73a49bfe66e10d891e0ee3c2592735a6578b",
+    "generated": "3ef3d05e11bc3796d8a2716865a70f107ed54d83464c43ef856003d69b1a1978",
+    "total": 16,
+    "equal": 14,
+    "prior": 2,
+    "different": 2,
+    "extra": [],
+    "functions": {
+      "d/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,378},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,377},[{x,0}]}",
+        "lines": 4752
+      },
+      "e/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,379},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,352},[{x,0}]}",
+        "lines": 5661
+      }
+    }
+  },
+  {
+    "module": "ssh_fsm_kexinit",
+    "ref": "e4d9139423fb6016ccfd17815cc840561ac165b27b1cb1c0db5092ef18b3668e",
+    "generated": "1e8bd6913bdf39234626c5e2e5b7def7e3c9527876ec0573da99bcabe287546a",
+    "total": 16,
+    "equal": 12,
+    "prior": 4,
+    "different": 4,
+    "extra": [],
+    "functions": {
+      "check_kex_strict/2": {
+        "index": 10,
+        "expected": "{allocate,3,4}",
+        "generated": "{allocate,4,4}",
+        "lines": 40
+      },
+      "check_msg_group/3": {
+        "index": 5,
+        "expected": "{test,is_ne_exact,{f,10},[{x,2},{atom,false}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,2},{atom,false}]}",
+        "lines": 31
+      },
+      "handle_event/4": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,3},[{x,1}]}",
+        "generated": "{allocate,7,4}",
+        "lines": 1021
+      },
+      "ssh_dbg_format/2": {
+        "index": 9,
+        "expected": "{get_tuple_element,{x,1},0,{x,2}}",
+        "generated": "{allocate,16,2}",
+        "lines": 94
+      }
+    }
+  },
+  {
+    "module": "et_selector",
+    "ref": "07189a5dc5a44eaa75dbb3ae3e694f963a3e5a7bff54d3861823514d46f8be0e",
+    "generated": "f513bcc996756e04d628bb2c14ea0889fd032cb68f7243c99784e0ebf3da2301",
+    "total": 10,
+    "equal": 2,
+    "prior": 8,
+    "different": 8,
+    "extra": [],
+    "functions": {
+      "change_pattern/1": {
+        "index": 9,
+        "expected": "{test_heap,4,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 68
+      },
+      "error_to_exit/1": {
+        "index": 7,
+        "expected": "{get_tuple_element,{x,0},0,{x,1}}",
+        "generated": "{move,{x,0},{x,1}}",
+        "lines": 15
+      },
+      "make_pattern/1": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,8},[{x,0}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,undefined}]}",
+        "lines": 41
+      },
+      "old_ctp/1": {
+        "index": 5,
+        "expected": "{get_tuple_element,{x,0},0,{x,0}}",
+        "generated": "{test,is_tuple,{f,1},[{x,0}]}",
+        "lines": 13
+      },
+      "old_tp/2": {
+        "index": 5,
+        "expected": "{get_tuple_element,{x,0},0,{x,0}}",
+        "generated": "{test,is_tuple,{f,1},[{x,0}]}",
+        "lines": 13
+      },
+      "parse_event/2": {
+        "index": 9,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,4,2}",
+        "lines": 113
+      },
+      "parse_event/7": {
+        "index": 5,
+        "expected": "{select_val,{x,5},{f,27},{list,[{atom,call},{f,23},{atom,exception_from},{f,22},{atom,exit},{f,21},{atom,gc_major_end},{f,20},{atom,gc_major_start},{f,19},{atom,gc_minor_end},{f,18},{atom,gc_minor_start},{f,17},{atom,getting_linked},{f,16},{atom,getting_unlinked},{f,15},{atom,in},{f,14},{atom,link},{f,13},{atom,out},{f,12},{atom,'receive'},{f,11},{atom,register},{f,10},{atom,return_from},{f,9},{atom,return_to},{f,8},{atom,send},{f,7},{atom,send_to_non_existing_process},{f,6},{atom,spawn},{f,5},{atom,unlink},{f,4},{atom,unregister},{f,3}]}}",
+        "generated": "{allocate,14,7}",
+        "lines": 443
+      },
+      "parse_seq_event/5": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,6},[{x,4}]}",
+        "generated": "{allocate,12,5}",
+        "lines": 74
+      }
+    }
+  },
+  {
+    "module": "ct_ssh",
+    "ref": "09ba3473cee3ed5160111ae22dbb1b4961f7a0e321012ff12c2868abf02e059d",
+    "generated": "cde3a1e8592161dfda83ce1963b260914e5284177e56cead56480c0d53409753",
+    "total": 95,
+    "equal": 86,
+    "prior": 9,
+    "different": 9,
+    "extra": [],
+    "functions": {
+      "'-init/3-fun-0-'/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,5},[{x,0}]}",
+        "generated": "{test,is_tagged_tuple,{f,3},[{x,0},2,{atom,ssh}]}",
+        "lines": 29
+      },
+      "call/3": {
+        "index": 5,
+        "expected": "{allocate,1,2}",
+        "generated": "{allocate,2,3}",
+        "lines": 17
+      },
+      "connect/3": {
+        "index": 5,
+        "expected": "{allocate,5,3}",
+        "generated": "{allocate,6,3}",
+        "lines": 206
+      },
+      "disconnect/1": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{init_yregs,{list,[{y,1}]}}",
+        "lines": 39
+      },
+      "do_recv_response/5": {
+        "index": 5,
+        "expected": "{allocate,6,5}",
+        "generated": "{allocate,7,5}",
+        "lines": 204
+      },
+      "handle_msg/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,45},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,59},[{x,0}]}",
+        "lines": 1558
+      },
+      "init/3": {
+        "index": 7,
+        "expected": "{allocate,7,3}",
+        "generated": "{allocate,8,3}",
+        "lines": 108
+      },
+      "mod/1": {
+        "index": 8,
+        "expected": "{get_list,{x,0},{x,1},{x,2}}",
+        "generated": "{test,is_nonempty_list,{f,3},[{x,0}]}",
+        "lines": 17
+      },
+      "terminate/2": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,6},[{x,1},4,{atom,state}]}",
+        "generated": "{test,is_tagged_tuple,{f,5},[{x,1},4,{atom,state}]}",
+        "lines": 42
+      }
+    }
+  },
+  {
+    "module": "mod_dir",
+    "ref": "050244d99eee0e47f76436c4bab27e6e94b466e03979e6c2065768e40e5574d1",
+    "generated": "7ff968b440162f7e4ff742eb08d64be2efcbc606f9829133f109f568db975237",
+    "total": 19,
+    "equal": 10,
+    "prior": 9,
+    "different": 9,
+    "extra": [],
+    "functions": {
+      "body/4": {
+        "index": 13,
+        "expected": "{move,{y,1},{x,2}}",
+        "generated": "{swap,{y,3},{x,0}}",
+        "lines": 28
+      },
+      "dir/3": {
+        "index": 5,
+        "expected": "{allocate,4,3}",
+        "generated": "{allocate,5,3}",
+        "lines": 76
+      },
+      "do_dir/1": {
+        "index": 5,
+        "expected": "{allocate,4,1}",
+        "generated": "{jump,{f,4}}",
+        "lines": 112
+      },
+      "footer/2": {
+        "index": 13,
+        "expected": "{trim,1,0}",
+        "generated": "{init_yregs,{list,[{y,0}]}}",
+        "lines": 32
+      },
+      "format/2": {
+        "index": 5,
+        "expected": "{allocate,4,2}",
+        "generated": "{allocate,7,2}",
+        "lines": 53
+      },
+      "format/4": {
+        "index": 5,
+        "expected": "{allocate,12,4}",
+        "generated": "{allocate,16,4}",
+        "lines": 275
+      },
+      "header/2": {
+        "index": 5,
+        "expected": "{allocate,3,2}",
+        "generated": "{allocate,4,2}",
+        "lines": 67
+      },
+      "icon/1": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,63},[{x,0}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,blank}]}",
+        "lines": 229
+      },
+      "icon/2": {
+        "index": 5,
+        "expected": "{allocate,1,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 92
+      }
+    }
+  },
+  {
+    "module": "sudoku_gui",
+    "ref": "38e046604f1e2f8e542e1d4ed21704cb6610f9f95e653430ad80ef047e0f84ab",
+    "generated": "3f593c93dc4d61ba3b02ca732eebefdbbfd6d76b66c3ae6549163c567273fea5",
+    "total": 22,
+    "equal": 13,
+    "prior": 9,
+    "different": 9,
+    "extra": [],
+    "functions": {
+      "'-handle_info/2-lc$^0/1-0-'/1": {
+        "index": 6,
+        "expected": "{get_list,{x,0},{x,1},{x,0}}",
+        "generated": "{get_list,{x,0},{x,1},{x,2}}",
+        "lines": 22
+      },
+      "create_window/0": {
+        "index": 132,
+        "expected": "{init_yregs,{list,[{y,7}]}}",
+        "generated": "{move,{y,9},{x,0}}",
+        "lines": 317
+      },
+      "dialog/2": {
+        "index": 5,
+        "expected": "{test,is_eq_exact,{f,3},[{tr,{x,0},any},{integer,136}]}",
+        "generated": "{allocate,7,2}",
+        "lines": 374
+      },
+      "handle_event/2": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,12},[{x,0},5,{atom,wx}]}",
+        "generated": "{allocate,4,2}",
+        "lines": 142
+      },
+      "handle_info/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,17},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,19},[{x,0}]}",
+        "lines": 190
+      },
+      "init/1": {
+        "index": 6,
+        "expected": "{get_list,{x,0},{x,1},{x,2}}",
+        "generated": "{allocate,4,1}",
+        "lines": 37
+      },
+      "init_printer/1": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0},{y,1}]}}",
+        "generated": "{init_yregs,{list,[{y,1},{y,2}]}}",
+        "lines": 24
+      },
+      "printout/4": {
+        "index": 5,
+        "expected": "{allocate,3,4}",
+        "generated": "{allocate,6,4}",
+        "lines": 44
+      },
+      "set_val/4": {
+        "index": 14,
+        "expected": "{put_tuple2,{x,1},{list,[{atom,validate},{y,2},{y,1}]}}",
+        "generated": "{put_tuple2,{x,0},{list,[{atom,validate},{y,2},{y,1}]}}",
+        "lines": 21
+      }
+    }
+  },
+  {
+    "module": "trace",
+    "ref": "19dcebfcbc688afb0c89cb9945549e2980b8bc7100d7fa9993e7c0fa5b1df5ac",
+    "generated": "20ba37838d8b1edf7d522b8990dc5ad2eb02e7753273b59eec843a4ca9962a48",
+    "total": 15,
+    "equal": 5,
+    "prior": 10,
+    "different": 10,
+    "extra": [],
+    "functions": {
+      "ensure_tracer_module_loaded/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,6},[{x,1}]}",
+        "generated": "{test,is_nonempty_list,{f,7},[{x,1}]}",
+        "lines": 41
+      },
+      "function/4": {
+        "index": 5,
+        "expected": "{allocate,5,4}",
+        "generated": "{allocate,8,4}",
+        "lines": 78
+      },
+      "info/3": {
+        "index": 5,
+        "expected": "{allocate,4,3}",
+        "generated": "{allocate,7,3}",
+        "lines": 67
+      },
+      "port/4": {
+        "index": 5,
+        "expected": "{allocate,5,4}",
+        "generated": "{allocate,8,4}",
+        "lines": 97
+      },
+      "process/4": {
+        "index": 5,
+        "expected": "{allocate,5,4}",
+        "generated": "{allocate,8,4}",
+        "lines": 97
+      },
+      "recv/3": {
+        "index": 5,
+        "expected": "{allocate,4,3}",
+        "generated": "{allocate,7,3}",
+        "lines": 76
+      },
+      "send/3": {
+        "index": 5,
+        "expected": "{allocate,4,3}",
+        "generated": "{allocate,7,3}",
+        "lines": 76
+      },
+      "session_create/3": {
+        "index": 5,
+        "expected": "{allocate,4,3}",
+        "generated": "{allocate,7,3}",
+        "lines": 67
+      },
+      "session_destroy/1": {
+        "index": 5,
+        "expected": "{allocate,2,1}",
+        "generated": "{allocate,6,1}",
+        "lines": 62
+      },
+      "session_info/1": {
+        "index": 5,
+        "expected": "{test,is_eq_exact,{f,3},[{x,0},{atom,all}]}",
+        "generated": "{test,is_eq_exact,{f,5},[{x,0},{atom,all}]}",
+        "lines": 90
+      }
+    }
+  },
+  {
+    "module": "demo",
+    "ref": "72865efc5fc1688a98b9945c89cef0d2532430fc5362a35107217a17fb06fffc",
+    "generated": "c8a2ed46916464e9dfc11f8324fa9157262b6f6714175471958fb2e56db40268",
+    "total": 32,
+    "equal": 20,
+    "prior": 12,
+    "different": 12,
+    "extra": [],
+    "functions": {
+      "'-create_subwindow/3-lc$^0/1-0-'/2": {
+        "index": 6,
+        "expected": "{allocate,2,2}",
+        "generated": "{get_list,{x,0},{x,2},{x,3}}",
+        "lines": 22
+      },
+      "'-init/1-fun-0-'/1": {
+        "index": 5,
+        "expected": "{allocate,0,1}",
+        "generated": "{allocate,1,1}",
+        "lines": 21
+      },
+      "'-init/1-fun-4-'/1": {
+        "index": 13,
+        "expected": "{line,[{location,[100,101,109,111,46,101,114,108],149}]}",
+        "generated": "{move,{y,0},{x,0}}",
+        "lines": 17
+      },
+      "find/1": {
+        "index": 21,
+        "expected": "{trim,1,0}",
+        "generated": "{call_ext,2,{extfunc,wxStyledTextCtrl,scrollToLine,2}}",
+        "lines": 34
+      },
+      "format/3": {
+        "index": 29,
+        "expected": "{trim,1,1}",
+        "generated": "{line,[{location,[100,101,109,111,46,101,114,108],57}]}",
+        "lines": 38
+      },
+      "handle_call/3": {
+        "index": 7,
+        "expected": "{put_list,{x,0},nil,{x,2}}",
+        "generated": "{put_list,{x,0},nil,{x,3}}",
+        "lines": 15
+      },
+      "handle_event/2": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,17},[{x,0},5,{atom,wx}]}",
+        "generated": "{allocate,5,2}",
+        "lines": 268
+      },
+      "handle_info/2": {
+        "index": 16,
+        "expected": "{move,{x,1},{x,0}}",
+        "generated": "{move,{literal,[71,111,116,32,73,110,102,111,32,126,112,126,110]},{x,1}}",
+        "lines": 23
+      },
+      "init/1": {
+        "index": 5,
+        "expected": "{allocate,9,1}",
+        "generated": "{allocate,10,1}",
+        "lines": 305
+      },
+      "load_code/2": {
+        "index": 7,
+        "expected": "{move,{x,1},{y,0}}",
+        "generated": "{move,{x,0},{y,1}}",
+        "lines": 43
+      },
+      "load_example/2": {
+        "index": 8,
+        "expected": "{allocate_heap,4,6,3}",
+        "generated": "{allocate,5,3}",
+        "lines": 45
+      },
+      "terminate/2": {
+        "index": 6,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 23
+      }
+    }
+  },
+  {
+    "module": "ex_webview",
+    "ref": "da33f2ba77d225a8e1d808046175a6ef8ad36b50624d1ad3a909f8ac98b419f5",
+    "generated": "a86398cf88b45ed9bd4f05979d6c814bbe728e793d32da90176938b324a180ce",
+    "total": 29,
+    "equal": 17,
+    "prior": 12,
+    "different": 12,
+    "extra": [],
+    "functions": {
+      "'-create_buttons/2-fun-5-'/3": {
+        "index": 6,
+        "expected": "{move,{x,0},{y,0}}",
+        "generated": "{move,{x,1},{y,0}}",
+        "lines": 15
+      },
+      "'-do_init/1-lc$^0/1-0-'/2": {
+        "index": 16,
+        "expected": "missing",
+        "generated": "{label,4}",
+        "lines": 15
+      },
+      "button/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,31},[{x,0}]}",
+        "generated": "{test,is_tagged_tuple,{f,1},[{x,1},7,{atom,state}]}",
+        "lines": 282
+      },
+      "create_button/2": {
+        "index": 13,
+        "expected": "{swap,{y,1},{x,0}}",
+        "generated": "{move,{x,0},{y,0}}",
+        "lines": 26
+      },
+      "create_buttons/2": {
+        "index": 5,
+        "expected": "{allocate,5,2}",
+        "generated": "{allocate,6,2}",
+        "lines": 154
+      },
+      "create_flex_panel/2": {
+        "index": 6,
+        "expected": "{gc_bif,'-',{f,0},2,[{tr,{x,1},{t_integer,{2,3}}},{integer,1}],{x,2}}",
+        "generated": "{gc_bif,'-',{f,0},2,[{tr,{x,1},{t_integer,{1,'+inf'}}},{integer,1}],{x,2}}",
+        "lines": 7
+      },
+      "create_pair/3": {
+        "index": 5,
+        "expected": "{allocate,2,1}",
+        "generated": "{allocate,4,3}",
+        "lines": 34
+      },
+      "create_passive_checkbox/2": {
+        "index": 13,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{line,[{location,[101,120,95,119,101,98,118,105,101,119,46,101,114,108],172}]}",
+        "lines": 28
+      },
+      "do_init/1": {
+        "index": 24,
+        "expected": "{test,is_eq_exact,{f,3},[{x,0},{literal,{win32,nt}}]}",
+        "generated": "{move,{x,0},{y,6}}",
+        "lines": 101
+      },
+      "handle_event/2": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},4,{x,2}}",
+        "generated": "{allocate,5,2}",
+        "lines": 82
+      },
+      "handle_info/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,3},[{x,0}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,update_passive_boxes}]}",
+        "lines": 52
+      },
+      "update_passive_boxes/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "generated": "{test,is_nil,{f,3},[{tr,{x,0},{t_list,any,any}}]}",
+        "lines": 142
+      }
+    }
+  },
+  {
+    "module": "snmpm_usm",
+    "ref": "90ffd373fb95c9bf92d70fe8cbe765178b3fa19a9b4dc78431dd6b5f0b930303",
+    "generated": "917f578cb43c013d2b527d5ea8a2931f8feb3294f8ff68ef5d13ccd90f24dcb1",
+    "total": 41,
+    "equal": 29,
+    "prior": 12,
+    "different": 12,
+    "extra": [],
+    "functions": {
+      "aes_decrypt/3": {
+        "index": 8,
+        "expected": "{line,[{location,[115,110,109,112,109,95,117,115,109,46,101,114,108],493}]}",
+        "generated": "{jump,{f,4}}",
+        "lines": 9
+      },
+      "aes_encrypt/4": {
+        "index": 5,
+        "expected": "{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},4}",
+        "generated": "{allocate_heap,3,{alloc,[{words,0},{floats,0},{funs,1}]},4}",
+        "lines": 10
+      },
+      "authenticate_incoming/4": {
+        "index": 5,
+        "expected": "{allocate_heap,7,2,4}",
+        "generated": "{allocate_heap,8,2,4}",
+        "lines": 92
+      },
+      "authenticate_outgoing/5": {
+        "index": 15,
+        "expected": "{move,{y,1},{x,1}}",
+        "generated": "{move,{y,3},{x,2}}",
+        "lines": 34
+      },
+      "encrypt/6": {
+        "index": 18,
+        "expected": "{move,{literal,[101,110,99,114,121,112,116,32,45,62,32,91,51,46,49,46,52,97,93]},{x,3}}",
+        "generated": "{move,{atom,trace},{x,1}}",
+        "lines": 95
+      },
+      "generate_outgoing_msg/5": {
+        "index": 5,
+        "expected": "{allocate_heap,7,8,5}",
+        "generated": "{allocate_heap,11,8,5}",
+        "lines": 186
+      },
+      "get_aes_salt/0": {
+        "index": 5,
+        "expected": "{allocate,0,0}",
+        "generated": "{allocate,8,0}",
+        "lines": 36
+      },
+      "get_des_salt/0": {
+        "index": 5,
+        "expected": "{allocate,1,0}",
+        "generated": "{allocate,8,0}",
+        "lines": 39
+      },
+      "is_auth/8": {
+        "index": 20,
+        "expected": "{allocate,7,8}",
+        "generated": "{allocate,8,8}",
+        "lines": 263
+      },
+      "process_incoming_msg/4": {
+        "index": 5,
+        "expected": "{allocate,7,4}",
+        "generated": "{allocate,8,4}",
+        "lines": 175
+      },
+      "try_decrypt/5": {
+        "index": 5,
+        "expected": "{select_val,{x,0},{f,1},{list,[{atom,usmAesCfb128Protocol},{f,7},{atom,usmDESPrivProtocol},{f,4},{atom,usmNoPrivProtocol},{f,3}]}}",
+        "generated": "{select_val,{x,0},{f,1},{list,[{atom,usmAesCfb128Protocol},{f,9},{atom,usmDESPrivProtocol},{f,4},{atom,usmNoPrivProtocol},{f,3}]}}",
+        "lines": 79
+      },
+      "try_encrypt/5": {
+        "index": 7,
+        "expected": "{allocate_heap,0,4,5}",
+        "generated": "{allocate_heap,2,4,5}",
+        "lines": 27
+      }
+    }
+  },
+  {
+    "module": "tls_handshake",
+    "ref": "ba7470035ad2876fd3ca881bbfa3bf4714bd2f6d10a064a5be374bd8c0e46115",
+    "generated": "fa3cfc12c9dadee9f263bd07f069268a7756940443b2aeeff594a612328c233b",
+    "total": 16,
+    "equal": 3,
+    "prior": 13,
+    "different": 13,
+    "extra": [],
+    "functions": {
+      "client_hello/11": {
+        "index": 7,
+        "expected": "{allocate,14,14}",
+        "generated": "{allocate,15,14}",
+        "lines": 81
+      },
+      "decode_handshake/3": {
+        "index": 5,
+        "expected": "{test,bs_start_match3,{f,6},3,[{x,2}],{x,3}}",
+        "generated": "{allocate,11,3}",
+        "lines": 69
+      },
+      "do_hello/7": {
+        "index": 20,
+        "expected": "{select_val,{x,0},{f,8},{list,[{atom,false},{f,6},{atom,true},{f,4}]}}",
+        "generated": "{select_val,{x,0},{f,9},{list,[{atom,false},{f,8},{atom,true},{f,4}]}}",
+        "lines": 46
+      },
+      "enc_handshake/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,5},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,7},[{x,0}]}",
+        "lines": 54
+      },
+      "encode_handshake/2": {
+        "index": 5,
+        "expected": "{allocate,0,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 23
+      },
+      "get_signature_ext/3": {
+        "index": 5,
+        "expected": "{test,is_eq_exact,{f,6},[{x,2},{literal,{3,3}}]}",
+        "generated": "{test,is_tuple,{f,9},[{x,2}]}",
+        "lines": 40
+      },
+      "get_tls_handshakes/4": {
+        "index": 5,
+        "expected": "{test,is_eq_exact,{f,3},[{x,2},{literal,<<>>}]}",
+        "generated": "{allocate,4,4}",
+        "lines": 14
+      },
+      "get_tls_handshakes_aux/4": {
+        "index": 5,
+        "expected": "{test,bs_start_match3,{f,9},4,[{x,1}],{x,4}}",
+        "generated": "{allocate,9,4}",
+        "lines": 101
+      },
+      "handle_client_hello/5": {
+        "index": 5,
+        "expected": "{get_map_elements,{f,1},{tr,{x,2},{t_map,any,any}},{list,[{atom,versions},{x,7},{atom,honor_ecc_order},{x,6},{atom,eccs},{x,5}]}}",
+        "generated": "{test,is_tuple,{f,1},[{x,3}]}",
+        "lines": 142
+      },
+      "handle_client_hello_extensions/10": {
+        "index": 5,
+        "expected": "{allocate,3,10}",
+        "generated": "{test,is_tagged_tuple,{f,3},[{x,6},15,{atom,session}]}",
+        "lines": 30
+      },
+      "hello/4": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},5,{x,4}}",
+        "generated": "{allocate,18,4}",
+        "lines": 149
+      },
+      "hello/5": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},1,{x,5}}",
+        "generated": "{allocate,12,5}",
+        "lines": 154
+      },
+      "ocsp_nonce/1": {
+        "index": 5,
+        "expected": "{test,is_map,{f,4},[{x,0}]}",
+        "generated": "{allocate,1,1}",
+        "lines": 24
+      }
+    }
+  },
+  {
+    "module": "dbg_wx_win",
+    "ref": "f5e47ebdd7b3772c4f9877d2b438046d88287fbc9713586a68a7ace93b48ad1d",
+    "generated": "e6211e08cb5e475160314579ab45106875e8a67155719d7edbbaca1c1b8732d8",
+    "total": 22,
+    "equal": 8,
+    "prior": 14,
+    "different": 14,
+    "extra": [],
+    "functions": {
+      "'-create_menu_item/5-fun-2-'/6": {
+        "index": 6,
+        "expected": "{move,{x,5},{y,0}}",
+        "generated": "{move,{x,4},{y,0}}",
+        "lines": 24
+      },
+      "'-create_menu_item/5-lc$^0/1-0-'/1": {
+        "index": 6,
+        "expected": "{get_list,{x,0},{x,1},{x,0}}",
+        "generated": "{get_list,{x,0},{x,1},{x,2}}",
+        "lines": 26
+      },
+      "add_break/3": {
+        "index": 7,
+        "expected": "{allocate_heap,9,4,3}",
+        "generated": "{allocate,10,3}",
+        "lines": 107
+      },
+      "confirm/2": {
+        "index": 20,
+        "expected": "{move,{atom,ok},{y,0}}",
+        "generated": "{move,{atom,ok},{x,0}}",
+        "lines": 32
+      },
+      "create_menu_item/5": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,14},[{x,1}]}",
+        "generated": "{test,is_nonempty_list,{f,13},[{x,1}]}",
+        "lines": 228
+      },
+      "create_menus/4": {
+        "index": 9,
+        "expected": "{allocate,7,6}",
+        "generated": "{get_tuple_element,{x,4},0,{x,6}}",
+        "lines": 54
+      },
+      "delete_break/1": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,4},[{x,0},6,{atom,break}]}",
+        "generated": "{test,is_tagged_tuple,{f,5},[{x,0},6,{atom,break}]}",
+        "lines": 18
+      },
+      "entry/4": {
+        "index": 7,
+        "expected": "{allocate,5,4}",
+        "generated": "{allocate,6,4}",
+        "lines": 61
+      },
+      "find_icon/1": {
+        "index": 23,
+        "expected": "{trim,1,1}",
+        "generated": "{move,{atom,dbg_wx_win},{x,0}}",
+        "lines": 43
+      },
+      "menu_name/2": {
+        "index": 18,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,6,2}",
+        "lines": 48
+      },
+      "motion/2": {
+        "index": 10,
+        "expected": "{test,is_tagged_tuple,{f,4},[{x,0},5,{atom,gs}]}",
+        "generated": "{move,{x,0},{x,1}}",
+        "lines": 30
+      },
+      "to_string/1": {
+        "index": 5,
+        "expected": "{test,is_atom,{f,3},[{x,0}]}",
+        "generated": "{allocate,2,1}",
+        "lines": 37
+      },
+      "update_break/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,13},[{x,1}]}",
+        "generated": "{allocate,3,2}",
+        "lines": 47
+      },
+      "verify/2": {
+        "index": 5,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,4,2}",
+        "lines": 50
+      }
+    }
+  },
+  {
+    "module": "dets_server",
+    "ref": "c0dce09c3f0ea58ec433365f4c481d4fe666ca7f5fd74b9c9d795a36306bc0bb",
+    "generated": "be52ae647fa0f2a6bcb107da824bc690f1a30a15c32bb560ce421049e6221e57",
+    "total": 36,
+    "equal": 22,
+    "prior": 14,
+    "different": 14,
+    "extra": [],
+    "functions": {
+      "'-handle_call/3-fun-0-'/2": {
+        "index": 5,
+        "expected": "{bif,element,{f,0},[{integer,1},{x,0}],{x,0}}",
+        "generated": "{allocate,2,2}",
+        "lines": 8
+      },
+      "'-handle_info/2-fun-1-'/2": {
+        "index": 7,
+        "expected": "{allocate_heap,0,6,2}",
+        "generated": "{allocate_heap,3,6,2}",
+        "lines": 17
+      },
+      "'-pending_call/7-fun-0-'/7": {
+        "index": 5,
+        "expected": "{allocate,2,7}",
+        "generated": "{allocate,3,7}",
+        "lines": 40
+      },
+      "do_internal_open/3": {
+        "index": 5,
+        "expected": "{allocate_heap,6,2,3}",
+        "generated": "{allocate_heap,7,2,3}",
+        "lines": 63
+      },
+      "do_link/2": {
+        "index": 5,
+        "expected": "{allocate_heap,3,3,2}",
+        "generated": "{allocate_heap,5,3,2}",
+        "lines": 57
+      },
+      "do_open/5": {
+        "index": 5,
+        "expected": "{allocate,5,5}",
+        "generated": "{allocate,7,5}",
+        "lines": 52
+      },
+      "do_unlink/2": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{init_yregs,{list,[{y,0},{y,1}]}}",
+        "lines": 56
+      },
+      "ensure_started/0": {
+        "index": 5,
+        "expected": "{allocate,0,0}",
+        "generated": "{allocate,1,0}",
+        "lines": 24
+      },
+      "handle_call/3": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,8},[{x,0}]}",
+        "generated": "{allocate,4,3}",
+        "lines": 65
+      },
+      "handle_close/4": {
+        "index": 7,
+        "expected": "{allocate,7,4}",
+        "generated": "{allocate,9,4}",
+        "lines": 145
+      },
+      "handle_info/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,11},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,18},[{x,0}]}",
+        "lines": 220
+      },
+      "pending_call/7": {
+        "index": 7,
+        "expected": "{allocate_heap,6,{alloc,[{words,7},{floats,0},{funs,1}]},7}",
+        "generated": "{allocate,9,7}",
+        "lines": 31
+      },
+      "pid2name/1": {
+        "index": 5,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 30
+      },
+      "request/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,9},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,12},[{x,0}]}",
+        "lines": 64
+      }
+    }
+  },
+  {
+    "module": "dtls_packet_demux",
+    "ref": "1a55b103aa5bdffd6513d264a17779079aab7bd7fb275068eb6beb0c276f6c95",
+    "generated": "565bbcafa12da2f6c90bfbee4b5566327b20a4deffce52511f1f58fea356601e",
+    "total": 45,
+    "equal": 31,
+    "prior": 14,
+    "different": 14,
+    "extra": [],
+    "functions": {
+      "call/2": {
+        "index": 5,
+        "expected": "{allocate,1,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 31
+      },
+      "dispatch/4": {
+        "index": 8,
+        "expected": "{init_yregs,{list,[{y,0},{y,1}]}}",
+        "generated": "{init_yregs,{list,[{y,0}]}}",
+        "lines": 85
+      },
+      "do_close/1": {
+        "index": 6,
+        "expected": "{allocate,2,1}",
+        "generated": "{allocate,3,1}",
+        "lines": 39
+      },
+      "do_set_emulated_opts/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,5},[{x,0}]}",
+        "lines": 46
+      },
+      "emulated_opts_list/3": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,5},[{x,1}]}",
+        "generated": "{test,is_nil,{f,3},[{x,1}]}",
+        "lines": 33
+      },
+      "get_socket_opts/3": {
+        "index": 9,
+        "expected": "{test,is_eq_exact,{f,4},[{x,2},{atom,gen_udp}]}",
+        "generated": "{allocate,0,3}",
+        "lines": 16
+      },
+      "handle_active_once/3": {
+        "index": 6,
+        "expected": "{allocate,6,3}",
+        "generated": "{allocate,5,3}",
+        "lines": 96
+      },
+      "handle_call/3": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,18},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,21},[{x,0}]}",
+        "lines": 267
+      },
+      "handle_cast/2": {
+        "index": 9,
+        "expected": "{test,is_eq_exact,{f,1},[{x,2},{atom,active_once}]}",
+        "generated": "{get_tuple_element,{x,0},1,{x,3}}",
+        "lines": 56
+      },
+      "handle_datagram/3": {
+        "index": 5,
+        "expected": "{allocate,3,3}",
+        "generated": "{allocate,6,3}",
+        "lines": 49
+      },
+      "handle_info/2": {
+        "index": 6,
+        "expected": "{select_tuple_arity,{tr,{x,0},{t_tuple,0,false,#{}}},{f,1},{list,[2,{f,21},3,{f,15},5,{f,3}]}}",
+        "generated": "{select_tuple_arity,{tr,{x,0},{t_tuple,0,false,#{}}},{f,1},{list,[2,{f,27},3,{f,19},5,{f,3}]}}",
+        "lines": 269
+      },
+      "init/1": {
+        "index": 20,
+        "expected": "{move,{x,7},{y,4}}",
+        "generated": "{move,{x,1},{y,4}}",
+        "lines": 56
+      },
+      "set_socket_opts/3": {
+        "index": 9,
+        "expected": "{test,is_eq_exact,{f,4},[{x,2},{atom,gen_udp}]}",
+        "generated": "{allocate,0,3}",
+        "lines": 16
+      },
+      "setup_new_connection/5": {
+        "index": 5,
+        "expected": "{allocate,9,5}",
+        "generated": "{allocate,13,5}",
+        "lines": 117
+      }
+    }
+  },
+  {
+    "module": "snmpc_mib_to_hrl",
+    "ref": "30869ae6c8723c195b8f7f85c8ece5ce9be9a8f93f5fb29058d5a22fd65a326d",
+    "generated": "7d8f181a6ef54079d4db055a942feb84488e1b5dfb01c95fed315176a3b4ba83",
+    "total": 26,
+    "equal": 12,
+    "prior": 14,
+    "different": 14,
+    "extra": [],
+    "functions": {
+      "'-insert_notifs/2-lc$^0/1-0-'/1": {
+        "index": 6,
+        "expected": "{get_list,{x,0},{x,1},{x,0}}",
+        "generated": "{get_list,{x,0},{x,1},{x,2}}",
+        "lines": 23
+      },
+      "compile/3": {
+        "index": 23,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{move,{atom,trace},{x,0}}",
+        "lines": 52
+      },
+      "convert/1": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0},{y,1}]}}",
+        "generated": "{init_yregs,{list,[{y,1},{y,2}]}}",
+        "lines": 24
+      },
+      "convert/3": {
+        "index": 5,
+        "expected": "{allocate_heap,4,6,3}",
+        "generated": "{allocate_heap,3,6,3}",
+        "lines": 75
+      },
+      "ins_enums/3": {
+        "index": 9,
+        "expected": "{allocate,4,5}",
+        "generated": "{get_tuple_element,{x,3},0,{x,5}}",
+        "lines": 33
+      },
+      "ins_mes/3": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,9},[{x,0}]}",
+        "lines": 68
+      },
+      "ins_types/3": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,5},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 56
+      },
+      "insert_defvals2/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,7},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,11},[{x,0}]}",
+        "lines": 81
+      },
+      "insert_notifs/2": {
+        "index": 21,
+        "expected": "{test,is_nil,{f,3},[{tr,{x,0},{t_list,any,any}}]}",
+        "generated": "{test,is_nil,{f,3},[{tr,{y,1},{t_list,any,any}}]}",
+        "lines": 33
+      },
+      "insert_notifs2/2": {
+        "index": 6,
+        "expected": "{allocate_heap,4,4,2}",
+        "generated": "{get_list,{x,0},{x,2},{x,3}}",
+        "lines": 33
+      },
+      "insert_oids2/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,7},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 119
+      },
+      "insert_range2/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,8},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,10},[{x,0}]}",
+        "lines": 168
+      },
+      "resolve/5": {
+        "index": 5,
+        "expected": "{allocate,7,5}",
+        "generated": "{allocate,6,5}",
+        "lines": 102
+      },
+      "set_verbosity/2": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0},{y,2}]}}",
+        "generated": "{init_yregs,{list,[{y,1},{y,2}]}}",
+        "lines": 58
+      }
+    }
+  },
+  {
+    "module": "cdv_wx",
+    "ref": "5ed8f98aa4603ab54486a55df9a278319ed0ff294ac872bda031c3c8d64ff611",
+    "generated": "56e410990b2f5e954e8c1a8427240e7d328dcdf83ba2f27ff5a605073f10ff52",
+    "total": 29,
+    "equal": 14,
+    "prior": 15,
+    "different": 15,
+    "extra": [],
+    "functions": {
+      "add_page/4": {
+        "index": 12,
+        "expected": "{move,{y,1},{x,1}}",
+        "generated": "{move,{y,0},{x,2}}",
+        "lines": 22
+      },
+      "default_menus/0": {
+        "index": 5,
+        "expected": "{allocate,0,0}",
+        "generated": "{allocate,6,0}",
+        "lines": 15
+      },
+      "do_load_dump/2": {
+        "index": 6,
+        "expected": "{move,{x,1},{y,0}}",
+        "generated": "{move,{x,1},{y,1}}",
+        "lines": 57
+      },
+      "erts_doc_dir/0": {
+        "index": 10,
+        "expected": "{move,{x,0},{y,2}}",
+        "generated": "{move,{x,0},{y,0}}",
+        "lines": 44
+      },
+      "get_active_pid/1": {
+        "index": 24,
+        "expected": "{test,is_nonempty_list,{f,19},[{x,0}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{literal,[71,101,110,101,114,97,108]}]}",
+        "lines": 91
+      },
+      "get_internal_help_doc/1": {
+        "index": 17,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 25
+      },
+      "handle_call/3": {
+        "index": 6,
+        "expected": "{test_heap,4,3}",
+        "generated": "{allocate,1,3}",
+        "lines": 14
+      },
+      "handle_cast/2": {
+        "index": 7,
+        "expected": "{allocate,3,2}",
+        "generated": "{get_tuple_element,{x,0},1,{x,2}}",
+        "lines": 27
+      },
+      "handle_event/2": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,15},[{x,0},5,{atom,wx}]}",
+        "generated": "{allocate,13,2}",
+        "lines": 176
+      },
+      "handle_info/2": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,4},[{x,0},3,{atom,'EXIT'}]}",
+        "generated": "{allocate,4,2}",
+        "lines": 38
+      },
+      "init/1": {
+        "index": 5,
+        "expected": "{allocate,7,1}",
+        "generated": "{allocate,8,1}",
+        "lines": 155
+      },
+      "load_dump/2": {
+        "index": 6,
+        "expected": "{allocate,2,1}",
+        "generated": "{allocate,3,1}",
+        "lines": 48
+      },
+      "maybe_warn_filename/1": {
+        "index": 5,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 38
+      },
+      "pid2panel/2": {
+        "index": 7,
+        "expected": "{test,is_eq_exact,{f,3},[{x,0},{x,2}]}",
+        "generated": "{get_tuple_element,{x,1},10,{x,3}}",
+        "lines": 66
+      },
+      "setup/1": {
+        "index": 5,
+        "expected": "{allocate,17,1}",
+        "generated": "{allocate,18,1}",
+        "lines": 144
+      }
+    }
+  },
+  {
+    "module": "ct_cover",
+    "ref": "424cfd3127d21a3c2a95b0eb75a3be6e325ace1a82f2185d077cb9a13fe8d90b",
+    "generated": "ee979871eccc5ebfca48913cd6113a8fedd3d662d153f30ae46ae70593aa2493",
+    "total": 22,
+    "equal": 7,
+    "prior": 15,
+    "different": 15,
+    "extra": [],
+    "functions": {
+      "'-add_nodes/1-lc$^0/1-0-'/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,4},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 33
+      },
+      "'-remove_excludes_and_dups/1-lc$^0/1-0-'/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,4},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 26
+      },
+      "'-remove_nodes/1-lc$^0/1-0-'/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,4},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 31
+      },
+      "add_nodes/1": {
+        "index": 9,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 58
+      },
+      "analyse_files/5": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,7},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 84
+      },
+      "collect_apps/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,5},[{x,0}]}",
+        "lines": 31
+      },
+      "files2mods/1": {
+        "index": 5,
+        "expected": "{allocate,3,1}",
+        "generated": "{test,is_tagged_tuple,{f,1},[{x,0},8,{atom,cover}]}",
+        "lines": 24
+      },
+      "files2mods1/1": {
+        "index": 18,
+        "expected": "{test,is_list,{f,1},[{x,1}]}",
+        "generated": "{test,is_list,{f,4},[{x,1}]}",
+        "lines": 35
+      },
+      "get_app_info/3": {
+        "index": 5,
+        "expected": "{get_tuple_element,{x,0},1,{x,3}}",
+        "generated": "{test,is_nonempty_list,{f,31},[{x,1}]}",
+        "lines": 345
+      },
+      "get_cover_opts/4": {
+        "index": 7,
+        "expected": "{move,{x,3},{y,1}}",
+        "generated": "{move,{x,1},{y,1}}",
+        "lines": 28
+      },
+      "get_files/5": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,7},[{x,0}]}",
+        "lines": 80
+      },
+      "get_spec_test/1": {
+        "index": 5,
+        "expected": "{allocate,6,1}",
+        "generated": "{allocate,8,1}",
+        "lines": 155
+      },
+      "remove_excludes_and_dups/1": {
+        "index": 5,
+        "expected": "{allocate,1,1}",
+        "generated": "{test,is_tagged_tuple,{f,1},[{x,0},8,{atom,cover}]}",
+        "lines": 22
+      },
+      "remove_nodes/1": {
+        "index": 26,
+        "expected": "{test_heap,2,1}",
+        "generated": "{move,{x,0},{y,0}}",
+        "lines": 57
+      },
+      "test_files/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,5},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 30
+      }
+    }
+  },
+  {
+    "module": "xref_reader",
+    "ref": "32cff47ab5651b9112a0844d762635ff3ed8e6cb5d7fb13ac1b40325fe8d508b",
+    "generated": "ab32d435725472dbb8caf0a4601f22f8ccec9b9f9b7b37e246c15c0116f4982d",
+    "total": 22,
+    "equal": 7,
+    "prior": 15,
+    "different": 15,
+    "extra": [],
+    "functions": {
+      "adjust_arity/2": {
+        "index": 5,
+        "expected": "{get_tuple_element,{x,0},13,{x,2}}",
+        "generated": "{allocate,4,2}",
+        "lines": 36
+      },
+      "check_funarg/4": {
+        "index": 13,
+        "expected": "{get_tuple_element,{x,0},0,{x,1}}",
+        "generated": "{get_tuple_element,{x,0},0,{x,2}}",
+        "lines": 58
+      },
+      "clauses/2": {
+        "index": 5,
+        "expected": "{get_tuple_element,{x,1},14,{x,2}}",
+        "generated": "{move,{x,1},{x,3}}",
+        "lines": 9
+      },
+      "clauses/4": {
+        "index": 7,
+        "expected": "{test,is_tagged_tuple,{f,1},[{x,4},5,{atom,clause}]}",
+        "generated": "{test,is_tagged_tuple,{f,6},[{x,4},5,{atom,clause}]}",
+        "lines": 42
+      },
+      "eval_args/7": {
+        "index": 14,
+        "expected": "{swap,{y,7},{x,0}}",
+        "generated": "{get_tuple_element,{x,0},0,{y,2}}",
+        "lines": 65
+      },
+      "expr/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,34},[{x,0}]}",
+        "generated": "{allocate,9,2}",
+        "lines": 312
+      },
+      "external_call/6": {
+        "index": 7,
+        "expected": "{allocate,8,7}",
+        "generated": "{allocate,20,7}",
+        "lines": 206
+      },
+      "form/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,7},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,10},[{x,0}]}",
+        "lines": 75
+      },
+      "forms/2": {
+        "index": 15,
+        "expected": "{get_tuple_element,{x,1},1,{x,0}}",
+        "generated": "{get_tuple_element,{x,1},1,{x,2}}",
+        "lines": 38
+      },
+      "fun_args/2": {
+        "index": 5,
+        "expected": "{test,is_atom,{f,3},[{tr,{x,0},{t_union,{t_atom,any},none,{t_integer,any},none,none,none}}]}",
+        "generated": "{test,is_nonempty_list,{f,1},[{x,1}]}",
+        "lines": 30
+      },
+      "funarg/2": {
+        "index": 8,
+        "expected": "{get_tuple_element,{x,0},0,{x,0}}",
+        "generated": "{get_tuple_element,{x,0},0,{x,2}}",
+        "lines": 34
+      },
+      "handle_call/5": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{move,{x,4},{y,1}}",
+        "lines": 49
+      },
+      "handle_call/6": {
+        "index": 18,
+        "expected": "{get_tuple_element,{y,0},12,{x,0}}",
+        "generated": "{test,is_tagged_tuple,{f,3},[{y,0},18,{atom,xrefr}]}",
+        "lines": 30
+      },
+      "mod_fun/2": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,4},[{x,0},3,{atom,atom}]}",
+        "generated": "{test,is_tagged_tuple,{f,3},[{x,0},3,{atom,atom}]}",
+        "lines": 24
+      },
+      "term2list/3": {
+        "index": 11,
+        "expected": "{get_tuple_element,{x,0},2,{x,3}}",
+        "generated": "{get_tuple_element,{x,0},2,{x,4}}",
+        "lines": 54
+      }
+    }
+  },
+  {
+    "module": "edoc_types",
+    "ref": "04a8af08874a06f64dcd25457e7063c55b48ed0d4a2b8fdb810d596d0a7c1978",
+    "generated": "860d640d88009ddcf1071346a8be9843837a9a7564df89d3431af7c7b2d322cd",
+    "total": 27,
+    "equal": 11,
+    "prior": 16,
+    "different": 16,
+    "extra": [],
+    "functions": {
+      "'-arg_anns/3-lc$^0/1-0-'/3": {
+        "index": 6,
+        "expected": "{get_list,{x,0},{x,3},{x,0}}",
+        "generated": "{get_list,{x,0},{x,3},{x,4}}",
+        "lines": 31
+      },
+      "'-map/4-lc$^0/1-0-'/4": {
+        "index": 6,
+        "expected": "{allocate,4,4}",
+        "generated": "{get_list,{x,0},{x,4},{x,5}}",
+        "lines": 32
+      },
+      "arg_descs/1": {
+        "index": 5,
+        "expected": "{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}",
+        "generated": "{allocate_heap,1,{alloc,[{words,0},{floats,0},{funs,1}]},1}",
+        "lines": 8
+      },
+      "arg_name/1": {
+        "index": 5,
+        "expected": "{line,[{location,[101,100,111,99,95,116,121,112,101,115,46,101,114,108],305}]}",
+        "generated": "{allocate,1,1}",
+        "lines": 10
+      },
+      "arg_names/1": {
+        "index": 5,
+        "expected": "{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}",
+        "generated": "{allocate_heap,1,{alloc,[{words,0},{floats,0},{funs,1}]},1}",
+        "lines": 8
+      },
+      "find/3": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,4},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 25
+      },
+      "infer_module_app/1": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,4},[{x,0},4,{atom,t_name}]}",
+        "generated": "{test,is_tagged_tuple,{f,5},[{x,0},4,{atom,t_name}]}",
+        "lines": 31
+      },
+      "is_desc/1": {
+        "index": 5,
+        "expected": "{bif,is_list,{f,0},[{x,0}],{x,0}}",
+        "generated": "{test,is_list,{f,3},[{x,0}]}",
+        "lines": 6
+      },
+      "is_name/1": {
+        "index": 5,
+        "expected": "{bif,is_atom,{f,0},[{x,0}],{x,0}}",
+        "generated": "{test,is_atom,{f,3},[{x,0}]}",
+        "lines": 6
+      },
+      "is_predefined/2": {
+        "index": 5,
+        "expected": "{select_val,{x,0},{f,6},{list,[{atom,cons},{f,4},{atom,deep_string},{f,3}]}}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,cons}]}",
+        "lines": 16
+      },
+      "range_desc/1": {
+        "index": 8,
+        "expected": "{get_tuple_element,{x,1},3,{x,0}}",
+        "generated": "{allocate,1,2}",
+        "lines": 14
+      },
+      "set_arg_anns/3": {
+        "index": 8,
+        "expected": "{allocate_heap,2,{alloc,[{words,1},{floats,0},{funs,1}]},4}",
+        "generated": "{allocate,5,4}",
+        "lines": 20
+      },
+      "to_ref/1": {
+        "index": 6,
+        "expected": "{select_tuple_arity,{tr,{x,0},{t_tuple,0,false,#{}}},{f,1},{list,[3,{f,9},4,{f,4},5,{f,3}]}}",
+        "generated": "{select_tuple_arity,{tr,{x,0},{t_tuple,0,false,#{}}},{f,1},{list,[3,{f,8},4,{f,4},5,{f,3}]}}",
+        "lines": 39
+      },
+      "to_xml/3": {
+        "index": 6,
+        "expected": "{select_tuple_arity,{tr,{x,0},{t_tuple,0,false,#{}}},{f,1},{list,[2,{f,42},3,{f,28},4,{f,7},5,{f,3}]}}",
+        "generated": "{select_tuple_arity,{tr,{x,0},{t_tuple,0,false,#{}}},{f,1},{list,[2,{f,43},3,{f,29},4,{f,6},5,{f,3}]}}",
+        "lines": 667
+      },
+      "update/3": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,4},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,6},[{x,0}]}",
+        "lines": 34
+      },
+      "wrap_utype/3": {
+        "index": 5,
+        "expected": "{allocate,1,3}",
+        "generated": "{allocate,2,3}",
+        "lines": 27
+      }
+    }
+  },
+  {
+    "module": "httpd_response",
+    "ref": "374ba10c258245287997318c02dcf7cb6bfcbf9cb2787deb6b09476c6d2363fa",
+    "generated": "16e15720b15f653369fcb98cbce378f3f9fa00322f1528d15f274aa22c3d7d98",
+    "total": 28,
+    "equal": 12,
+    "prior": 16,
+    "different": 16,
+    "extra": [],
+    "functions": {
+      "add_default_headers/2": {
+        "index": 9,
+        "expected": "{allocate,3,4}",
+        "generated": "{get_tuple_element,{x,2},0,{x,4}}",
+        "lines": 30
+      },
+      "create_header/2": {
+        "index": 5,
+        "expected": "{allocate,4,2}",
+        "generated": "{allocate,6,2}",
+        "lines": 51
+      },
+      "generate_and_send_response/1": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},1,{x,1}}",
+        "generated": "{allocate,4,1}",
+        "lines": 106
+      },
+      "get_connection/2": {
+        "index": 5,
+        "expected": "{select_val,{x,0},{f,6},{list,[{atom,false},{f,4},{atom,true},{f,3}]}}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,true}]}",
+        "lines": 16
+      },
+      "handle_headers/2": {
+        "index": 6,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,4,2}",
+        "lines": 20
+      },
+      "map_status_code/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,8},[{x,0}]}",
+        "generated": "{move,{x,0},{x,2}}",
+        "lines": 48
+      },
+      "send_body/3": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},3,{x,3}}",
+        "generated": "{allocate,7,3}",
+        "lines": 102
+      },
+      "send_chunk/3": {
+        "index": 5,
+        "expected": "{test,is_ne_exact,{f,3},[{x,1},{literal,<<>>}]}",
+        "generated": "{allocate,5,3}",
+        "lines": 33
+      },
+      "send_final_chunk/3": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},3,{x,3}}",
+        "generated": "{allocate,3,3}",
+        "lines": 25
+      },
+      "send_header/3": {
+        "index": 6,
+        "expected": "{allocate_heap,4,{alloc,[{words,0},{floats,0},{funs,1}]},3}",
+        "generated": "{allocate,7,3}",
+        "lines": 63
+      },
+      "send_response/3": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{init_yregs,{list,[{y,3}]}}",
+        "lines": 38
+      },
+      "send_response_old/3": {
+        "index": 7,
+        "expected": "{allocate,3,3}",
+        "generated": "{allocate,7,3}",
+        "lines": 133
+      },
+      "send_status/4": {
+        "index": 6,
+        "expected": "{allocate,6,4}",
+        "generated": "{allocate,8,4}",
+        "lines": 81
+      },
+      "split_header/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,1},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,3},[{x,0}]}",
+        "lines": 32
+      },
+      "transform/1": {
+        "index": 7,
+        "expected": "{get_tuple_element,{x,0},0,{x,1}}",
+        "generated": "{allocate,3,1}",
+        "lines": 71
+      },
+      "traverse_modules/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,8},[{x,1}]}",
+        "generated": "{allocate,6,2}",
+        "lines": 78
+      }
+    }
+  },
+  {
+    "module": "megaco_filter",
+    "ref": "4310e6c2e28d1a070ce185065997947d03130db2d6162f5684dd0a7d490058c7",
+    "generated": "5b2b4ccd3ea4892c230f878afe2f2cb44e141421d79d80ae0f45cd8805d5263f",
+    "total": 21,
+    "equal": 5,
+    "prior": 16,
+    "different": 16,
+    "extra": [],
+    "functions": {
+      "'-do_filter_contents/4-lc$^0/1-0-'/2": {
+        "index": 6,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 28
+      },
+      "'-do_filter_contents/4-lc$^1/1-1-'/2": {
+        "index": 6,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 28
+      },
+      "append_serial/2": {
+        "index": 7,
+        "expected": "{move,{x,1},{y,0}}",
+        "generated": "{move,{x,0},{y,0}}",
+        "lines": 27
+      },
+      "do_filter_actor/1": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,11},[{x,0}]}",
+        "generated": "{allocate,6,1}",
+        "lines": 138
+      },
+      "do_filter_contents/4": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,42},[{x,0}]}",
+        "generated": "{allocate,9,4}",
+        "lines": 668
+      },
+      "do_string_to_term/3": {
+        "index": 5,
+        "expected": "{allocate,1,3}",
+        "generated": "{allocate,2,3}",
+        "lines": 41
+      },
+      "filter/1": {
+        "index": 5,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 25
+      },
+      "filter_actor/1": {
+        "index": 5,
+        "expected": "{allocate,0,1}",
+        "generated": "{allocate,1,1}",
+        "lines": 18
+      },
+      "filter_actors/3": {
+        "index": 5,
+        "expected": "{get_tuple_element,{x,2},4,{x,3}}",
+        "generated": "{allocate,4,3}",
+        "lines": 86
+      },
+      "filter_user_actor/1": {
+        "index": 5,
+        "expected": "{allocate,0,1}",
+        "generated": "{allocate,1,1}",
+        "lines": 21
+      },
+      "prepend_error/1": {
+        "index": 5,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 17
+      },
+      "pretty/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,16},[{x,1}]}",
+        "generated": "{test,is_tagged_tuple,{f,7},[{x,1},2,{atom,context_id}]}",
+        "lines": 113
+      },
+      "pretty_error/1": {
+        "index": 9,
+        "expected": "{test,is_eq_exact,{f,7},[{x,1},{atom,'ErrorDescriptor'}]}",
+        "generated": "{get_tuple_element,{x,0},1,{x,2}}",
+        "lines": 71
+      },
+      "raw_filter/1": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,1},[{x,0},8,{atom,event}]}",
+        "generated": "{allocate,2,1}",
+        "lines": 26
+      },
+      "start/1": {
+        "index": 5,
+        "expected": "{test_heap,{alloc,[{words,20},{floats,0},{funs,1}]},1}",
+        "generated": "{allocate_heap,2,{alloc,[{words,0},{floats,0},{funs,1}]},1}",
+        "lines": 17
+      },
+      "term_to_string/1": {
+        "index": 9,
+        "expected": "{allocate_heap,2,2,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 28
+      }
+    }
+  },
+  {
+    "module": "asn1ct_partial_decode",
+    "ref": "aa04d4de4963472b61df30ec2f132110a5014b07c11e3f9192128c5e4165ba8d",
+    "generated": "4b67cc996853f3c2e2687870476d24c01768edab28a38eba8cfd543b31a2fc3f",
+    "total": 27,
+    "equal": 10,
+    "prior": 17,
+    "different": 17,
+    "extra": [],
+    "functions": {
+      "'-get_tag_command/3-lc$^2/1-0-'/4": {
+        "index": 6,
+        "expected": "{allocate_heap,5,9,4}",
+        "generated": "{get_list,{x,0},{x,4},{x,5}}",
+        "lines": 37
+      },
+      "anonymous_dec_command/2": {
+        "index": 5,
+        "expected": "{test,is_eq_exact,{f,4},[{tr,{x,0},{t_atom,any}},{atom,undecoded}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,undecoded}]}",
+        "lines": 15
+      },
+      "concat_tags/2": {
+        "index": 5,
+        "expected": "{line,[{location,[97,115,110,49,99,116,95,112,97,114,116,105,97,108,95,100,101,99,111,100,101,46,101,114,108],366}]}",
+        "generated": "{test,is_list,{f,1},[{x,0}]}",
+        "lines": 6
+      },
+      "exclusive_decode/2": {
+        "index": 7,
+        "expected": "{get_tuple_element,{x,1},1,{x,2}}",
+        "generated": "{get_tuple_element,{x,1},0,{x,2}}",
+        "lines": 20
+      },
+      "exclusive_decode_1/2": {
+        "index": 7,
+        "expected": "{test,is_tuple,{f,4},[{x,2}]}",
+        "generated": "{test,is_tuple,{f,3},[{x,2}]}",
+        "lines": 50
+      },
+      "exclusive_decode_2/3": {
+        "index": 6,
+        "expected": "{init_yregs,{list,[{y,0}]}}",
+        "generated": "{init_yregs,{list,[{y,2}]}}",
+        "lines": 38
+      },
+      "exclusive_decode_choice_cs/3": {
+        "index": 5,
+        "expected": "{gc_bif,map_size,{f,3},3,[{x,1}],{x,3}}",
+        "generated": "{allocate,7,3}",
+        "lines": 112
+      },
+      "exclusive_decode_command/3": {
+        "index": 5,
+        "expected": "{gc_bif,map_size,{f,3},3,[{x,1}],{x,3}}",
+        "generated": "{allocate,8,3}",
+        "lines": 179
+      },
+      "exclusive_decode_map/2": {
+        "index": 7,
+        "expected": "{test,is_tuple,{f,7},[{x,2}]}",
+        "generated": "{allocate,5,3}",
+        "lines": 46
+      },
+      "get_components/1": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,9},[{x,0}]}",
+        "generated": "{test,is_tuple,{f,10},[{x,0}]}",
+        "lines": 46
+      },
+      "get_referenced_type/2": {
+        "index": 5,
+        "expected": "{allocate,0,2}",
+        "generated": "{allocate,1,2}",
+        "lines": 24
+      },
+      "get_tag_command/2": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},1,{x,2}}",
+        "generated": "{allocate,5,2}",
+        "lines": 76
+      },
+      "get_tag_command/3": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},1,{x,3}}",
+        "generated": "{allocate,3,3}",
+        "lines": 97
+      },
+      "prepare_item/2": {
+        "index": 11,
+        "expected": "{allocate,1,4}",
+        "generated": "{move,{x,3},{x,2}}",
+        "lines": 50
+      },
+      "selective_decode1/2": {
+        "index": 6,
+        "expected": "{allocate,2,2}",
+        "generated": "{allocate,3,2}",
+        "lines": 27
+      },
+      "selective_decode2/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,5},[{x,1}]}",
+        "generated": "{allocate,4,2}",
+        "lines": 63
+      },
+      "selective_decode_command/3": {
+        "index": 5,
+        "expected": "{test,is_nil,{f,3},[{x,1}]}",
+        "generated": "{allocate,8,3}",
+        "lines": 217
+      }
+    }
+  },
+  {
+    "module": "dbg_iserver",
+    "ref": "5d12c9ef5e0bebf46d8b7af806a6f549c96069fdf4796a62a64b2718dcd1d50f",
+    "generated": "6c3977fe7f4f3de17ba95e589ba3e29bb2445a0716ecfec4765cece56a259aae",
+    "total": 39,
+    "equal": 22,
+    "prior": 17,
+    "different": 17,
+    "extra": [],
+    "functions": {
+      "'-handle_call/3-fun-2-'/4": {
+        "index": 6,
+        "expected": "{allocate,2,4}",
+        "generated": "{allocate,4,4}",
+        "lines": 38
+      },
+      "'-handle_call/3-fun-3-'/4": {
+        "index": 6,
+        "expected": "{allocate,2,4}",
+        "generated": "{allocate,4,4}",
+        "lines": 38
+      },
+      "'-handle_call/3-lc$^0/1-1-'/1": {
+        "index": 1,
+        "expected": "{label,1}",
+        "generated": "missing",
+        "lines": 29
+      },
+      "'-handle_call/3-lc$^1/1-0-'/2": {
+        "index": 1,
+        "expected": "{label,1}",
+        "generated": "missing",
+        "lines": 29
+      },
+      "'-handle_cast/2-fun-1-'/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,3},[{x,0}]}",
+        "generated": "{allocate,1,2}",
+        "lines": 14
+      },
+      "'-handle_cast/2-fun-2-'/3": {
+        "index": 5,
+        "expected": "{allocate,4,3}",
+        "generated": "{allocate,5,3}",
+        "lines": 37
+      },
+      "'-handle_cast/2-fun-3-'/3": {
+        "index": 5,
+        "expected": "{allocate_heap,1,3,3}",
+        "generated": "{allocate_heap,2,3,3}",
+        "lines": 24
+      },
+      "'-send_all/3-lc$^0/1-0-'/1": {
+        "index": 6,
+        "expected": "{get_list,{x,0},{x,1},{x,0}}",
+        "generated": "{get_list,{x,0},{x,1},{x,2}}",
+        "lines": 24
+      },
+      "auto_attach/3": {
+        "index": 5,
+        "expected": "{test,is_tagged_tuple,{f,4},[{x,2},8,{atom,proc}]}",
+        "generated": "{test,is_tagged_tuple,{f,5},[{x,2},8,{atom,proc}]}",
+        "lines": 48
+      },
+      "get_proc/2": {
+        "index": 5,
+        "expected": "{allocate,0,2}",
+        "generated": "{test,is_tuple,{f,1},[{x,0}]}",
+        "lines": 28
+      },
+      "handle_call/3": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,47},[{x,0}]}",
+        "generated": "{test,is_tagged_tuple,{f,7},[{x,0},3,{atom,attached}]}",
+        "lines": 820
+      },
+      "handle_cast/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,25},[{x,0}]}",
+        "generated": "{allocate,8,2}",
+        "lines": 417
+      },
+      "handle_info/2": {
+        "index": 6,
+        "expected": "{get_tuple_element,{x,0},2,{x,2}}",
+        "generated": "{allocate_heap,8,3,2}",
+        "lines": 134
+      },
+      "keyinsert/3": {
+        "index": 7,
+        "expected": "{bif,element,{f,3},[{integer,1},{x,3}],{x,5}}",
+        "generated": "{allocate,5,5}",
+        "lines": 27
+      },
+      "list_setelement/4": {
+        "index": 6,
+        "expected": "{get_list,{x,2},{x,4},{x,2}}",
+        "generated": "{get_list,{x,2},{x,4},{x,5}}",
+        "lines": 20
+      },
+      "mapfilter/2": {
+        "index": 6,
+        "expected": "{allocate,3,2}",
+        "generated": "{get_list,{x,1},{x,2},{x,1}}",
+        "lines": 31
+      },
+      "send_all/3": {
+        "index": 12,
+        "expected": "{move,{y,1},{x,2}}",
+        "generated": "{move,{y,2},{x,1}}",
+        "lines": 54
+      }
+    }
+  },
+  {
+    "module": "tftp_lib",
+    "ref": "8b4f191e428e45b27d6934a288262677a23de931ec81a23fa830222e988be9c4",
+    "generated": "67da067fa6fe938d6ec9af30264afaa36e16ad4efa13090b932f937b29264ee0",
+    "total": 24,
+    "equal": 7,
+    "prior": 17,
+    "different": 17,
+    "extra": [],
+    "functions": {
+      "'-do_parse_config/2-fun-0-'/2": {
+        "index": 5,
+        "expected": "{test,is_tuple,{f,3},[{x,0}]}",
+        "generated": "{move,{x,1},{x,2}}",
+        "lines": 27
+      },
+      "add_default_callbacks/1": {
+        "index": 5,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 22
+      },
+      "code_character/1": {
+        "index": 5,
+        "expected": "{test,is_ge,{f,3},[{integer,9},{tr,{x,0},{t_integer,{0,15}}}]}",
+        "generated": "{test,is_lt,{f,3},[{x,0},{integer,10}]}",
+        "lines": 12
+      },
+      "decode_error_code/1": {
+        "index": 5,
+        "expected": "{select_val,{tr,{x,0},{t_integer,{0,65535}}},{f,12},{list,[{integer,0},{f,11},{integer,1},{f,10},{integer,2},{f,9},{integer,3},{f,8},{integer,4},{f,7},{integer,5},{f,6},{integer,6},{f,5},{integer,7},{f,4},{integer,8},{f,3}]}}",
+        "generated": "{select_val,{x,0},{f,12},{list,[{integer,0},{f,11},{integer,1},{f,10},{integer,2},{f,9},{integer,3},{f,8},{integer,4},{f,7},{integer,5},{f,6},{integer,6},{f,5},{integer,7},{f,4},{integer,8},{f,3}]}}",
+        "lines": 34
+      },
+      "decode_msg/1": {
+        "index": 6,
+        "expected": "{allocate,1,1}",
+        "generated": "{allocate,2,1}",
+        "lines": 22
+      },
+      "decode_options/1": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,3},[{x,0}]}",
+        "generated": "{test,is_nonempty_list,{f,4},[{x,0}]}",
+        "lines": 21
+      },
+      "decode_string/3": {
+        "index": 5,
+        "expected": "{bs_start_match4,{atom,no_fail},3,{x,0},{x,0}}",
+        "generated": "{allocate,4,3}",
+        "lines": 42
+      },
+      "decode_strings/2": {
+        "index": 5,
+        "expected": "{move,nil,{x,2}}",
+        "generated": "{test,is_binary,{f,1},[{x,0}]}",
+        "lines": 6
+      },
+      "do_decode_msg/1": {
+        "index": 5,
+        "expected": "{bs_start_match4,{atom,no_fail},1,{x,0},{x,0}}",
+        "generated": "{allocate,4,1}",
+        "lines": 126
+      },
+      "do_decode_strings/3": {
+        "index": 5,
+        "expected": "{test,is_eq_exact,{f,3},[{tr,{x,0},{t_bs_matchable,1}},{literal,<<>>}]}",
+        "generated": "{allocate,5,3}",
+        "lines": 29
+      },
+      "do_parse_config/2": {
+        "index": 5,
+        "expected": "{test,is_nonempty_list,{f,57},[{x,0}]}",
+        "generated": "{allocate,9,2}",
+        "lines": 434
+      },
+      "encode_error_code/1": {
+        "index": 36,
+        "expected": "{test,is_ge,{f,13},[{integer,65535},{tr,{x,0},{t_integer,{0,'+inf'}}}]}",
+        "generated": "{test,is_lt,{f,14},[{integer,65535},{x,0}]}",
+        "lines": 40
+      },
+      "encode_msg/1": {
+        "index": 10,
+        "expected": "{get_tuple_element,{x,0},1,{x,1}}",
+        "generated": "{allocate,6,1}",
+        "lines": 84
+      },
+      "host_to_string/1": {
+        "index": 8,
+        "expected": "{test,is_tuple,{f,6},[{x,0}]}",
+        "generated": "{allocate,8,1}",
+        "lines": 87
+      },
+      "int16_to_hex/1": {
+        "index": 9,
+        "expected": "{line,[{location,[116,102,116,112,95,108,105,98,46,101,114,108],293}]}",
+        "generated": "{allocate,4,1}",
+        "lines": 38
+      },
+      "parse_config/1": {
+        "index": 5,
+        "expected": "{test_heap,19,1}",
+        "generated": "{allocate_heap,1,19,1}",
+        "lines": 8
+      },
+      "replace_val/3": {
+        "index": 12,
+        "expected": "{test,is_tuple,{f,4},[{x,0}]}",
+        "generated": "{test,is_eq_exact,{f,3},[{x,0},{atom,false}]}",
+        "lines": 40
+      }
+    }
+  }
+]

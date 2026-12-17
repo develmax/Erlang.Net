@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=field_lifetime,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={store,[a],["bc"],dict:new(),"yx",undefined},P=self(),{store,_,_,D,_,_}=M:run({task,a,b,[]},P,key,S),P=dict:fetch(key,D),{a,default,b,key,[]}=get(saved),receive {started,key}->ok after 0->halt(2) end,
+true=M:check(a,S),true=M:check(cb,S),true=M:check("xy",S),false=M:check("z",S),
+try M:check(a,bad) of _->halt(3) catch error:{badrecord,bad}->ok end,
+try M:run(invalid,P,r,S) of _->halt(4) catch error:{badrecord,invalid}->ok end,
+receive {started,r}->ok after 0->halt(5) end,io:format("ok~n"),halt().

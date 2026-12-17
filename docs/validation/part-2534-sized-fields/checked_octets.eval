@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(), M=checked_octets,{module,M}=code:load_abs(filename:rootname(File)),
+[absent,before,<<1,2>>]=M:simple({t,[1,<<2>>],none}),
+[present,before,<<1,2>>,b,a]=M:simple({t,<<1,2>>,[a,b]}),
+[present,<<1>>,[3,2],a]=M:more({t,[1],[2,3],[a]}),
+[absent,[1]]=M:rejected({t,[1],none}),
+{'EXIT',{badarg,_}}=catch M:simple({t,invalid,none}),
+{'EXIT',{if_clause,_}}=catch M:more({t,[],invalid,none}),
+{'EXIT',{badarg,_}}=catch M:more({t,[],invalid}),
+io:format("ok~n"),halt().

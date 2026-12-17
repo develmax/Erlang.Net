@@ -6,6 +6,321 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCheckedCarrierPipeline(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable request, Erlang.Pattern.Variable options],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Tuple { Items: [var ignored, Erlang.Pattern.Variable payload] },
+                                Value: Expr.Match { Pattern: Erlang.Pattern.Variable carrier, Value: Expr.Call read }
+                            } match,
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable selected,
+                                Value: Expr.Call { Arguments: [Expr.Call first, Expr.Call second] } merge
+                            },
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable resolved,
+                                Value: Expr.Call { Arguments: [Expr.Call find, Expr.Variable key, Expr.Variable parameters, Expr.Variable original] } choose
+                            },
+                        Expr.Call { Arguments: [Expr.Variable result, Expr.Variable packet, Expr.Call extra] } finish
+                    ]
+                        }
+                    }]
+                || !IsEffectWildcard(ignored) || !DistinctBindings(
+                    request,
+                    options,
+                    payload,
+                    carrier,
+                    selected,
+                    resolved
+                )
+                || !MatchesVariables(first.Arguments, payload) || !MatchesVariables(second.Arguments, options)
+                || !MatchesVariables(find.Arguments, selected, options) || !MatchesVariables(extra.Arguments, options)
+                || key.Name != selected.Name || parameters.Name != options.Name || original.Name != carrier.Name
+                || result.Name != resolved.Name || packet.Name != request.Name
+                || !TryResolveOrdinaryCallTarget(read, out _) || !TryResolveOrdinaryCallTarget(first, out _)
+                || !TryResolveOrdinaryCallTarget(second, out _) || !TryResolveOrdinaryCallTarget(merge, out _)
+                || !TryResolveOrdinaryCallTarget(find, out _) || !TryResolveOrdinaryCallTarget(choose, out _)
+                || !TryResolveOrdinaryCallTarget(extra, out _) || !HasOrdinaryClosedTryTarget(finish))
+            {
+                return false;
+            }
+
+            Term? prefix = null;
+            if (read.Arguments is [Expr.Literal literal, Expr.Variable input] && input.Name == request.Name)
+            {
+                prefix = literal.Value;
+            }
+            else if (!MatchesVariables(read.Arguments, request))
+            {
+                return false;
+            }
+
+            int fail = Label();
+            EmitBranchFrame(2, 2);
+            if (prefix is not null)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(prefix, 0);
+            }
+
+            // The alias owns the whole tuple while X0 is destructively projected.
+            var at = EmitBranchCall(read, location);
+            SaveOutgoingX(0, 1);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                fail
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            at = EmitBranchCall(first, at);
+            SaveOutgoingX(0, 0);
+            ReloadOutgoingY(2, 0);
+            at = EmitBranchCall(second, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            owner.EmitSlotKills([0]);
+            at = EmitBranchCall(merge, at);
+            SaveOutgoingX(0, 0);
+            ReloadOutgoingY(2, 1);
+            at = EmitBranchCall(find, at);
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(1, 3);
+            ReloadOutgoingY(2, 2);
+            EmitRangeTrim(2, 2);
+            at = EmitBranchCall(choose, at);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            at = EmitBranchCall(extra, at);
+            ReloadOutgoingY(1, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 0);
+            EmitBranchTail(finish, 2, at);
+            Mark(fail);
+            EmitAccumulatorMatchFailure(
+                match,
+                read,
+                XRegisterTag,
+                0
+            );
+
+            return true;
+        }
+
+        private bool TryEmitCheckedCarrierChoices(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [.., var custom, var standard, var ready]
+                || function.Clauses.Count < 5 || function.Arity != 4 || function.Clauses.Any(row => row.Guard is not null)
+                || custom.Patterns is not [Erlang.Pattern.Literal { Value: Atom sentinel }, Erlang.Pattern.Variable key, MapPattern
+                {
+                    Fields: [
+                        {
+                            Key: Expr.Literal { Value: Atom field }, Value: Erlang.Pattern.Tuple
+                            {
+                                Items: [
+                        Erlang.Pattern.Variable module, Erlang.Pattern.Variable name, Erlang.Pattern.Variable tail]
+                            }
+                        }]
+                }, Erlang.Pattern.Variable info]
+                || custom.Body is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable a, Erlang.Pattern.Variable b] },
+                        Value: Expr.Variable checkedInfo
+                    },
+                    Expr.Call
+                    {
+                        Arguments: [Expr.Variable m, Expr.Variable f, Expr.List
+                        {
+                            Items: [Expr.Variable argument, Expr.Variable first, Expr.Variable second], Tail: Expr.Variable extra
+                        }]
+                    } apply]
+                }
+                || !DistinctBindings(
+                    key,
+                    module,
+                    name,
+                    tail,
+                    info,
+                    a,
+                    b
+                ) || !IsApplyBif(apply)
+                || checkedInfo.Name != info.Name || m.Name != module.Name || f.Name != name.Name || extra.Name != tail.Name
+                || key.Name != argument.Name || a.Name != first.Name || b.Name != second.Name
+                || standard.Patterns is not [Erlang.Pattern.Literal initial, Erlang.Pattern.Variable value, var any, Erlang.Pattern.Variable carrier]
+                || !sentinel.Equals(initial.Value) || !IsEffectWildcard(any)
+                || standard.Body is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable left, Erlang.Pattern.Variable right] },
+                        Value: Expr.Variable original
+                    },
+                    Expr.Call finish]
+                }
+                || !DistinctBindings(
+                    value,
+                    carrier,
+                    left,
+                    right
+                ) || carrier.Name != original.Name
+                || !MatchesVariables(
+                    finish.Arguments,
+                    value,
+                    left,
+                    right
+                ) || !HasOrdinaryClosedTryTarget(finish)
+                || ready.Patterns[0] is not Erlang.Pattern.Variable result || !ready.Patterns.Skip(1).All(IsEffectWildcard)
+                || ready.Body is not Expr.Variable returned || result.Name != returned.Name
+                || !HasOnlyLocalCalls(function, function.Arity, HasPair))
+            {
+                return false;
+            }
+
+            var terminals = new SortedDictionary<Atom, Expr>(MapKeyOrder);
+            foreach (var row in function.Clauses.Take(function.Clauses.Count - 3))
+            {
+                if (row.Patterns is not [Erlang.Pattern.Literal test, var unused, MapPattern
+                    {
+                        Fields: [{ Key: Expr.Literal option, Value: Erlang.Pattern.Literal { Value: Atom tag } }]
+                    }, var discard]
+                    || !IsEffectWildcard(unused) || !IsEffectWildcard(discard)
+                    || !sentinel.Equals(test.Value) || !field.Equals(option.Value)
+                    || row.Body is not Expr.Literal && !IsImmediateBif(row.Body)
+                    || !terminals.TryAdd(tag, row.Body))
+                {
+                    return false;
+                }
+            }
+
+            // The selector is dead on its literal edge. Reuse X0 for the
+            // field and postpone the callback projections until the last cons.
+            int atoms = Label();
+            var alternatives = terminals.Keys.Reverse()
+                .Select(atom => (Key: atom, Target: Label())).ToArray();
+            int fallback = Label();
+            int passthrough = Label();
+            owner.Op(ExactEqualTest, LabelTag, passthrough);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(sentinel);
+            owner.Op(IsMap, LabelTag, fallback);
+            owner.Operand(XRegisterTag, 2);
+            EmitKnownMapFields(
+                XRegisterTag,
+                2,
+                fallback,
+                (field, XRegisterTag, 0)
+            );
+            owner.Op(IsTuple, LabelTag, atoms);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, fallback);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            EmitOwnedRecordHeap(3 * ConsHeapWords, 4);
+            owner.EmitTuplePart(0, 2, 2);
+            owner.EmitTuplePart(3, 0, 4);
+            owner.EmitTuplePart(3, 1, 3);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 3), 2, 2);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 4), 2, 2);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 2, 2);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitPreparedTail(apply, location);
+            Mark(atoms);
+            owner.EmitMembershipSelect(0, fallback, alternatives.Reverse().Select(pair => ((Term)pair.Key, pair.Target)));
+            foreach (var alternative in alternatives)
+            {
+                Mark(alternative.Target);
+                if (terminals[alternative.Key] is Expr.Literal stopped)
+                {
+                    owner.EmitConstant(stopped.Value, 0);
+                }
+                else
+                {
+                    EmitNullaryValue((Expr.Call)terminals[alternative.Key], 0);
+                }
+                owner.instructions.WriteByte(Return);
+            }
+
+            Mark(fallback);
+            owner.EmitTuplePart(3, 0, 0);
+            owner.EmitTuplePart(3, 1, 2);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitPreparedTail(finish, location);
+            Mark(passthrough);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            static bool HasPair(FunctionDefinition caller, Expr.Call call)
+            {
+                // Only a dominating check on the same single-assignment
+                // variable justifies eliminating badmatch in both arms.
+                if (call.Arguments[3] is not Expr.Variable alias)
+                {
+                    return false;
+                }
+
+                foreach (var row in caller.Clauses)
+                {
+                    if (row.Body is not Expr.Sequence sequence)
+                    {
+                        continue;
+                    }
+
+                    bool proven = false;
+                    foreach (var item in sequence.Items)
+                    {
+                        if (ReferenceEquals(item, call) || item is Expr.Match bound && ReferenceEquals(bound.Value, call))
+                        {
+                            return proven;
+                        }
+                        if (item is Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Tuple { Items.Count: 2 },
+                                Value: Expr.Match { Pattern: Erlang.Pattern.Variable saved }
+                            } && saved.Name == alias.Name)
+                        {
+                            proven = true;
+                        }
+                    }
+                }
+
+                return false;
+            }
+        }
+
         private ProductResultPlan? ReadSelectedProductResult(
             ActionShape request,
             ActionShape root,

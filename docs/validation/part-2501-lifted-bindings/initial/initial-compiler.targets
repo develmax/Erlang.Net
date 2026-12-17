@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.NestedArgumentTail.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.NestedArgumentTail.cs" Link="Compilation/BeamModuleCompiler.NestedArgumentTail.cs" />
+  </ItemGroup>
+</Project>

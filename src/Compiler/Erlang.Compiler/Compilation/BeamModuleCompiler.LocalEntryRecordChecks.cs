@@ -66,6 +66,7 @@ internal sealed partial class BeamModuleCompiler
         using var output = new MemoryStream();
         BeamProjectionFlow? flow = null;
         var removedChecks = new HashSet<int>();
+        var sourceProofs = new Dictionary<(int Entry, int Input, int Size, int Tag), bool>();
         int copied = 0;
         bool privateFunctionWithCallers = false;
         for (int check = 1; check + 1 < body.Count; check++)
@@ -151,13 +152,46 @@ internal sealed partial class BeamModuleCompiler
                             return false;
                         }
                     }
-                    else if (!calls.TryGetValue(label, out var sites) || sites.Any(site => !ProveAt(site, register)))
+                    else if (!calls.TryGetValue(label, out var sites)
+                        || !ProveSourceArgument(entry, (int)register.Value) && sites.Any(site => !ProveAt(site, register)))
                     {
                         return false;
                     }
                 }
 
                 return true;
+
+                // Calls and exception joins lose the identity of X0. At a private
+                // entry we can instead prove all incoming values from the same
+                // source graph that produced the function, including back edges.
+                bool ProveSourceArgument(int entry, int input)
+                {
+                    if (!SsaTypeInferenceEnabled || properListSourceFunctions is not { } definitions
+                        || body[entry - 1].Operands is not [_, var name, var arity])
+                    {
+                        return false;
+                    }
+
+                    var key = (entry, input, (int)size.Value, (int)tag.Value);
+                    if (!sourceProofs.TryGetValue(key, out bool result))
+                    {
+                        var signature = (atomNames[(int)name.Value - 1], (int)arity.Value);
+                        result = definitions.TryGetValue(signature, out var function)
+                            && GeneralEmitter.ProveRecordShape(
+                                function,
+                                input,
+                                atomNames[(int)tag.Value - 1],
+                                (int)size.Value,
+                                exportedFunctions,
+                                definitions,
+                                IsDeclaredNative,
+                                ResolvesErlangBif
+                            );
+                        sourceProofs.Add(key, result);
+                    }
+
+                    return result;
+                }
 
                 bool ProveCapture(int site, int register)
                 {

@@ -1,0 +1,25 @@
+~ anchor0/1
+{label,1}
+{line,[{location,[100,101,109,111,95,104,116,109,108,95,116,97,103,103,101,114,46,101,114,108],324}]}
+{func_info,{atom,demo_html_tagger},{atom,anchor0},1}
+{label,2}
+{allocate,0,1}
+{line,[{location,[100,101,109,111,95,104,116,109,108,95,116,97,103,103,101,114,46,101,114,108],325}]}
+{call,1,{demo_html_tagger,anchor,1}}
+{get_tuple_element,{x,0},0,{x,1}}
+{test,is_tuple,{f,5},[{x,1}]}
+{select_tuple_arity,{tr,{x,1},{t_tuple,0,false,#{}}},{f,5},{list,[2,{f,4},4,{f,3}]}}
+{label,3}
+{test_heap,6,2}
+{get_tuple_element,{x,0},1,{x,0}}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{put_tuple2,{x,1},{list,[{x,2},{x,1}]}}
+{put_tuple2,{x,0},{list,[{x,1},{x,0}]}}
+{deallocate,0}
+return
+{label,4}
+{deallocate,0}
+return
+{label,5}
+{case_end,{x,0}}

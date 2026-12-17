@@ -1,0 +1,44 @@
+{
+  "application": {
+    "total": 53,
+    "equal": 53,
+    "old": 37,
+    "gained": [
+      "'-ensure_all_started/3-lc$^0/1-0-'/1",
+      "'-wait_all_enqueued/3-lc$^0/1-0-'/1",
+      "concurrent_dag_start/5",
+      "enqueue_dag_leaves/5",
+      "enqueue_or_start/6",
+      "enqueue_or_start_app/6",
+      "ensure_all_started/3",
+      "ensure_loaded/1",
+      "ensure_started/2",
+      "get_application/1",
+      "get_supervisor/1",
+      "load1/2",
+      "permit/2",
+      "set_env/2",
+      "wait_all_enqueued/3",
+      "wait_one_enqueued/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-ensure_all_started/3-lc$^0/1-0-'/1",
+      "'-wait_all_enqueued/3-lc$^0/1-0-'/1",
+      "concurrent_dag_start/5",
+      "enqueue_dag_leaves/5",
+      "enqueue_or_start/6",
+      "enqueue_or_start_app/6",
+      "ensure_all_started/3",
+      "ensure_loaded/1",
+      "ensure_started/2",
+      "get_application/1",
+      "get_supervisor/1",
+      "load1/2",
+      "permit/2",
+      "set_env/2",
+      "wait_all_enqueued/3",
+      "wait_one_enqueued/2"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=projected_dispatch,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+S={state,[1,2],8,#{k=>[v]}},Call=fun(R)->M:handle(R,origin,S) end,
+{true,[v],{add,origin},k,new,30,S}=Call({job,add,k,new,1,30}),
+{false,[v],{add,origin},k,new,30,S}=Call({job,add,k,new,0,30}),
+{response,1,S}=Call({check,k}),{response,{found,[v]},S}=Call({get,k}),
+{response,S,S}=Call(copy),{response,[2,1],S}=Call(length),
+{response,8,S}=Call(index),{response,[k],S}=Call(keys),
+{response,rejected,S}=Call({unknown,1}),{unhandled,{event,request,[{unknown,1},origin]}}=erase(warning),
+{response,rejected,bad}=M:handle({check,k},other,bad),
+{unhandled,{event,request,[{check,k},other]}}=erase(warning),
+{response,rejected,S}=Call({check,1,2}),
+io:format("ok~n"),halt().

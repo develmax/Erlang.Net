@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=monitored_return,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Ref=make_ref(),Other={'DOWN',Ref,process,self(),stale},self()!Other,
+{a,b,here}=M:deliver(a,b,here),{left,right,away}=M:deliver(left,right,away),
+receive Other -> ok after 0 -> halt(2) end,
+io:format("ok~n"),halt().

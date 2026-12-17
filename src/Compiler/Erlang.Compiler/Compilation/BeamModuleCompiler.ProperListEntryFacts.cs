@@ -8,6 +8,29 @@ internal sealed partial class BeamModuleCompiler
     private ProperListEntryFacts? projectedListEntries;
     private ProperListEntryFacts? projectedArgumentTypes;
 
+    private ProperListEntryFacts? consBranchFacts;
+
+    private ProperListEntryFacts? ReadConsBranchFacts()
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.ReadConsBranchFacts();
+        }
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 })
+        {
+            return null;
+        }
+
+        return consBranchFacts ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: true,
+            trackConsBranches: true
+        );
+    }
+
     private int ReadProjectedArgumentType((string Name, int Arity) signature, int index, bool element = false)
     {
         if (layoutProbeSource is not null)
@@ -35,6 +58,13 @@ internal sealed partial class BeamModuleCompiler
 
     private bool HasProjectedListEntry((string Name, int Arity) signature, int input)
     {
+        // Planning must see the same entry proof as emission. Otherwise the
+        // measured number of branch labels shifts later local call targets.
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasProjectedListEntry(signature, input);
+        }
+
         if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
             || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 }
             || exportedFunctions.Contains(signature) || !properListSourceFunctions.TryGetValue(signature, out var target)
@@ -46,6 +76,23 @@ internal sealed partial class BeamModuleCompiler
         {
             return false;
         }
+
+        return HasProperTailInput(signature, input);
+    }
+
+    private bool HasProperTailInput((string Name, int Arity) signature, int input)
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasProperTailInput(signature, input);
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 } || exportedFunctions.Contains(signature))
+        {
+            return false;
+        }
+
         projectedListEntries ??= new ProperListEntryFacts(
             this,
             properListSourceFunctions,
@@ -206,11 +253,43 @@ internal sealed partial class BeamModuleCompiler
 
     private ProperListEntryFacts? properListEntryFacts;
     private ProperListEntryFacts? listResultEntryFacts;
+    private ProperListEntryFacts? guardedFieldFacts;
+
+    private bool HasGuardedAtomInput((string Name, int Arity) signature, int argument)
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasGuardedAtomInput(signature, argument);
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 } || exportedFunctions.Contains(signature))
+        {
+            return false;
+        }
+
+        guardedFieldFacts ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: false,
+            includeAtomDomains: true,
+            trackGuardedFields: true
+        );
+
+        return guardedFieldFacts.ReadOnlyAtoms(signature, argument) is { Count: > 0 };
+    }
+
     private ProperListEntryFacts? structuralAtomEntryFacts;
     private BeamModuleCompiler? listResultFactSource;
 
     private bool HasProperListEntryFact((string Name, int Arity) signature, int argument) =>
-        HasLocalListEntryFact(signature, argument, nonempty: false);
+        HasLocalListEntryFact(signature, argument, nonempty: false)
+        || argument == 0 && properListSourceFunctions is not null
+            && properListSourceFunctions.TryGetValue(signature, out var function)
+            && function.HasNilTerminatedMapperResult && (function.IsRecursiveListMapper || function.IsClosedListMapper)
+            && !exportedFunctions.Contains(signature)
+            && HasListEntryFactWithCallResults(signature, argument);
 
     private bool HasNonemptyListEntryFact((string Name, int Arity) signature, int argument) =>
         HasLocalListEntryFact(signature, argument, nonempty: true);
@@ -236,6 +315,34 @@ internal sealed partial class BeamModuleCompiler
     private bool HasListEntryFactWithCallResults((string Name, int Arity) signature, int argument) =>
         (listResultFactSource ?? this).ReadPrivateEntryFacts(includeListResults: true)
             ?.Proves(signature, argument, nonempty: false) == true;
+
+    private ProperListEntryFacts? capturedEntryAtoms;
+
+    private bool HasCapturedAtomInput((string Name, int Arity) signature, int index)
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasCapturedAtomInput(signature, index);
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 }
+            || exportedFunctions.Contains(signature) || !properListSourceFunctions.ContainsKey(signature))
+        {
+            return false;
+        }
+
+        capturedEntryAtoms ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: false,
+            includeAtomDomains: true,
+            trackCapturedAtoms: true
+        );
+
+        return capturedEntryAtoms.ReadAtoms(signature, index) is { Count: > 0 };
+    }
 
     private IReadOnlySet<Atom>? ReadStructuralEntryAtoms((string Name, int Arity) signature, int argument) =>
         (layoutProbeSource ?? this).ReadPrivateEntryFacts(includeAtomDomains: true)?.ReadAtoms(signature, argument);
@@ -328,7 +435,8 @@ internal sealed partial class BeamModuleCompiler
             ListMembers ProperFields = ListMembers.None,
             ListMembers ElementFields = ListMembers.None,
             int ProjectedType = 0,
-            int ElementType = 0
+            int ElementType = 0,
+            OutcomeRows? Rows = null
         )
         {
             internal static readonly Fact Unreachable = new(Shape.Unreachable);
@@ -383,9 +491,12 @@ internal sealed partial class BeamModuleCompiler
         private readonly BeamModuleCompiler owner;
         private readonly bool includeListResults;
         private readonly bool includeAtomDomains;
+        private readonly bool trackGuardedFields;
+        private readonly bool trackCapturedAtoms;
         private readonly bool trackAlternatives;
         private readonly bool trackPairSpines;
         private readonly bool trackProjectionTypes;
+        private readonly bool trackConsBranches;
         internal const int MaximumAtomCharacter = 0x10ffff;
         private readonly IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions;
         private readonly HashSet<(string Name, int Arity)> exports;
@@ -404,7 +515,11 @@ internal sealed partial class BeamModuleCompiler
             bool includeAtomDomains = false,
             bool trackAlternatives = false,
             bool trackPairSpines = false,
-            bool trackProjectionTypes = false
+            bool trackProjectionTypes = false,
+            bool trackOutcomeRows = false,
+            bool trackCapturedAtoms = false,
+            bool trackConsBranches = false,
+            bool trackGuardedFields = false
         )
         {
             this.owner = owner;
@@ -413,6 +528,10 @@ internal sealed partial class BeamModuleCompiler
             this.trackAlternatives = trackAlternatives;
             this.trackPairSpines = trackPairSpines;
             this.trackProjectionTypes = trackProjectionTypes;
+            this.trackOutcomeRows = trackOutcomeRows;
+            this.trackCapturedAtoms = trackCapturedAtoms;
+            this.trackConsBranches = trackConsBranches;
+            this.trackGuardedFields = trackGuardedFields;
             this.functions = functions;
             this.exports = exports.ToHashSet();
             var escaped = functions.Values.SelectMany(function => LocalFunctionEntries.ClauseExpressions(function.Clauses))
@@ -452,6 +571,15 @@ internal sealed partial class BeamModuleCompiler
 
         internal int ReadProjectionType((string Name, int Arity) signature, int argument) =>
             ReadEntryArgument(signature, argument)?.ProjectionType ?? 0;
+
+        // After is_nonempty_list succeeds, non-list alternatives (for
+        // example a failed lookup) no longer affect the type of the tail.
+        internal bool ProvesProperConsAlternative((string Name, int Arity) signature, int argument) =>
+            ReadEntryArgument(signature, argument) is { } input
+            && (input.Possible & Shape.Cons) == Shape.ProperCons;
+
+        internal bool OnlyNilOnConsFailure((string Name, int Arity) signature, int argument) =>
+            ReadEntryArgument(signature, argument) is { } fact && (fact.Possible & ~Shape.Cons) == Shape.EmptyList;
 
         internal bool Proves((string Name, int Arity) signature, int argument, bool nonempty) =>
             ReadEntryArgument(signature, argument) is { } input && input != Fact.Unreachable
@@ -568,11 +696,33 @@ internal sealed partial class BeamModuleCompiler
             Fact result = Fact.Unreachable;
             foreach (var clause in clauses)
             {
+                if (trackOutcomeRows && arguments is [{ Rows: { } rows }] &&
+                    clause.Patterns is [Pattern.Tuple patternRow] && !rows.Admits(patternRow))
+                {
+                    continue;
+                }
+
                 var scope = new Dictionary<string, Fact>(outer, StringComparer.Ordinal);
                 for (int index = 0; index < clause.Patterns.Count; index++)
                 {
                     Fact argument = index < arguments.Count ? arguments[index] : Fact.Unknown;
+                    // A checked cons proves a head and a tail. Only the
+                    // producer can also establish how that tail terminates.
+                    if (trackConsBranches && clause.Patterns[index] is AliasPattern alias
+                        && (alias.Left is Pattern.List { Items.Count: > 0 } || alias.Right is Pattern.List { Items.Count: > 0 }))
+                    {
+                        argument = argument.Intersect(Shape.Cons);
+                    }
                     Bind(clause.Patterns[index], argument, scope);
+                }
+
+                // The case variable is also the matched value. On this
+                // edge a returned selector contributes [] to the result
+                // even if the input tail had an unknown termination.
+                if (trackAlternatives && selector is not null && clause.Patterns is [var selected]
+                    && IsEmptyListPattern(selected))
+                {
+                    scope[selector.Name] = Fact.EmptyList;
                 }
 
                 if (selector is not null && clause.Patterns is [var pattern] && MatchesMap(pattern))
@@ -589,7 +739,20 @@ internal sealed partial class BeamModuleCompiler
                 if (clause.Guard is { } guard)
                 {
                     Read(guard, new(scope, StringComparer.Ordinal));
-                    RefineSuccessfulMapGuard(guard, scope);
+                    RefineSuccessfulGuard(guard, scope);
+                }
+
+                if (trackGuardedFields)
+                {
+                    for (int index = 0; index < clause.Patterns.Count && index < arguments.Count; index++)
+                    {
+                        RefineTaggedFields(
+                            clause.Patterns[index],
+                            arguments[index],
+                            clause.Guard,
+                            scope
+                        );
+                    }
                 }
 
                 result = Join(result, Read(clause.Body, scope));
@@ -656,7 +819,28 @@ internal sealed partial class BeamModuleCompiler
 
                     return suffix;
                 case Expr.ListComprehension comprehension:
-                    ObserveUnknownCalls(comprehension);
+                    if (trackCapturedAtoms && comprehension is
+                        {
+                            Items: [Expr.Variable item],
+                            Qualifiers: [
+                                ComprehensionQualifier.Generator { Pattern: Pattern.Variable fresh, Source: Expr.Variable },
+                                ComprehensionQualifier.Filter { Expression: Expr.Call filter }]
+                        }
+                        && item.Name == fresh.Name
+                        && filter.Arguments.All(argument => argument is Expr.Variable or Expr.Literal))
+                    {
+                        // The generator shadows outer variables of the same
+                        // name. The remaining variables are free in the loop.
+                        var loop = new Dictionary<string, Fact>(scope, StringComparer.Ordinal)
+                        {
+                            [fresh.Name] = Fact.Unknown
+                        };
+                        ReadCall(filter, loop);
+                    }
+                    else
+                    {
+                        ObserveUnknownCalls(comprehension);
+                    }
 
                     // Every normal comprehension result is a nil-terminated list.
                     return new Fact(Shape.ProperList);
@@ -669,7 +853,11 @@ internal sealed partial class BeamModuleCompiler
 
                     if (trackProjectionTypes)
                     {
-                        return new Fact(Shape.NonList, ProjectedType: TupleTypeBits);
+                        return new Fact(
+                            Shape.NonList,
+                            ProjectedType: TupleTypeBits,
+                            Rows: trackOutcomeRows ? new OutcomeRows(tuple, fields) : null
+                        );
                     }
                     if (fields is [var first, var second])
                     {
@@ -755,7 +943,30 @@ internal sealed partial class BeamModuleCompiler
 
                     if (binary.Operator is ErlangOperators.AndAlso or ErlangOperators.OrElse)
                     {
-                        Read(binary.Right, new(scope, StringComparer.Ordinal));
+                        // Only the evaluated edge reaches the next operand. Its
+                        // refinements cannot escape to the short edge. Reuse that
+                        // private scope along the right spine of either operator.
+                        var branchScope = new Dictionary<string, Fact>(scope, StringComparer.Ordinal);
+                        Expr right = binary.Right;
+                        while (right is Expr.Binary { Operator: ErlangOperators.OrElse or ErlangOperators.AndAlso } next)
+                        {
+                            if (Read(next.Left, branchScope) == Fact.Unreachable)
+                            {
+                                // The outer operator can still short-circuit.
+                                return Fact.Unknown;
+                            }
+
+                            right = next.Right;
+                        }
+
+                        Fact shortcutResult = Read(right, branchScope);
+                        if (includeAtomDomains && shortcutResult.Atoms is { Values.Length: > 0 } shortcutAtoms
+                            && shortcutAtoms.Values.All(atom => atom.Name is ErlangBooleanAtoms.True or ErlangBooleanAtoms.False))
+                        {
+                            // The short edge yields a boolean. The evaluated edge
+                            // returns its value unchanged, even for andalso/orelse.
+                            return BooleanSuccess;
+                        }
 
                         return Fact.Unknown;
                     }
@@ -774,6 +985,19 @@ internal sealed partial class BeamModuleCompiler
                     if (includeAtomDomains && HasBooleanOperatorResult(binary))
                     {
                         return BooleanSuccess;
+                    }
+
+                    // beam_bounds:bounds/3. On the success edge of band a
+                    // nonnegative mask bounds every possible integer input,
+                    // including negative integers with infinite sign extension.
+                    if (binary.Operator == ErlangOperators.BitwiseAnd)
+                    {
+                        var mask = rightOperand.Integer is { Lower: >= 0 } rightRange ? rightRange
+                            : leftOperand.Integer is { Lower: >= 0 } leftRange ? leftRange : ((long Lower, long Upper)?)null;
+                        if (mask is { } bound)
+                        {
+                            return new Fact(Shape.NonList, (0, bound.Upper), ProvenInteger: true);
+                        }
                     }
 
                     // Successful integer-only operators do not require integer input
@@ -839,7 +1063,7 @@ internal sealed partial class BeamModuleCompiler
 
                     return Fact.Unknown;
                 case Expr.Fun closure:
-                    ReadClauses(closure.Clauses, [], new(StringComparer.Ordinal));
+                    ReadClosureCalls(closure, scope);
 
                     return Fact.Unknown;
                 case Expr.Receive receive:
@@ -856,6 +1080,43 @@ internal sealed partial class BeamModuleCompiler
 
                     return Fact.Unknown;
             }
+        }
+
+        private void ReadClosureCalls(Expr.Fun closure, Dictionary<string, Fact> scope)
+        {
+            // beam_ssa_type:sig_make_fun supplies any for the formal
+            // arguments and the creation-site types for free variables.
+            // Keep only the properties requested by the entry analysis.
+            var captures = new Dictionary<string, Fact>(StringComparer.Ordinal);
+            foreach (var (name, fact) in scope)
+            {
+                if ((fact.IsTuplePair || trackCapturedAtoms && fact.Atoms is not null) && name != closure.SelfName)
+                {
+                    captures.Add(name, Fact.Unknown with
+                    {
+                        IsTuplePair = fact.IsTuplePair,
+                        Atoms = trackCapturedAtoms ? fact.Atoms : null
+                    });
+                }
+            }
+
+            if (captures.Count != 0)
+            {
+                // Each head can introduce a different binding. Discard
+                // the outer fact for all arms if any head shadows it.
+                foreach (var row in closure.Clauses)
+                {
+                    foreach (var pattern in row.Patterns)
+                    {
+                        foreach (string name in Semantics.Variables(pattern))
+                        {
+                            captures.Remove(name);
+                        }
+                    }
+                }
+            }
+
+            ReadClauses(closure.Clauses, [], captures);
         }
 
         private Fact ReadSequence(Expr.Sequence sequence, Dictionary<string, Fact> scope)
@@ -953,6 +1214,13 @@ internal sealed partial class BeamModuleCompiler
                 return results.GetValueOrDefault(signature);
             }
 
+            if (signature is (AutoImportNames.IolistSize, 1) && owner.ResolvesErlangBif(call))
+            {
+                // Repeated sublists can make the result larger than a
+                // machine word. Only the integer kind is needed here.
+                return Fact.UnboundedInteger;
+            }
+
             // beam_call_types preserves the map shape on every normal
             // return of with/2 and without/2. Invalid arguments still fail.
             if (!call.DynamicRemote && call.Module == MapModuleNames.Module && arguments.Length == 2
@@ -967,12 +1235,52 @@ internal sealed partial class BeamModuleCompiler
                 return new Fact(Shape.ProperList, Elements: (0, MaximumAtomCharacter));
             }
 
+            if (trackOutcomeRows && call is
+                {
+                    DynamicRemote: false, Module: MapModuleNames.Module, Function: MapModuleNames.ToList, Arguments.Count: 1
+                })
+            {
+                return new Fact(Shape.ProperList);
+            }
+
+            if (trackConsBranches && call is { Module: ListModuleNames.Module, DynamicRemote: false })
+            {
+                if (IsProperListGeneratorCall(call))
+                {
+                    return new Fact(Shape.ProperList);
+                }
+
+                // beam_call_types:lists_fold_type_1 joins the callback result
+                // with the seed only when the input can be empty. A constructed
+                // cons alone does not prove that its tail is a proper list.
+                if (call.Function is ListModuleNames.FoldLeft or ListModuleNames.FoldRight
+                    && call.Arguments is [Expr.Fun { Clauses.Count: > 0 } callback, _, _]
+                    && arguments is [_, var seed, var foldSource]
+                    && callback.Clauses.All(row => row.Body is Expr.List { Items.Count: > 0 } or Expr.Literal { Value: Cons }))
+                {
+                    var returned = new Fact(Shape.Cons);
+
+                    return foldSource.Possible == Shape.EmptyList ? seed
+                        : (foldSource.Possible & ~Shape.Cons) == 0 ? returned : Join(seed, returned);
+                }
+            }
+
             if (trackProjectionTypes && !call.DynamicRemote && call.Module == ListModuleNames.Module
                 && call.Function == ListModuleNames.Reverse && arguments is [var reversed])
             {
                 // reverse/1 reaches its caller only on a proper list. Its result
                 // preserves the empty/nonempty distinction and the element union.
                 return reversed.Intersect(Shape.ProperList);
+            }
+
+            // Successful conversion constrains the result only. Do not feed
+            // this fact back into the input or into the mapped elements.
+            if (includeListResults && !includeAtomDomains && !call.DynamicRemote && arguments.Length == 1
+                && (IsProperListGeneratorCall(call)
+                    || call.Function is AutoImportNames.TupleToList or AutoImportNames.BinaryToList
+                        && (call.Module ?? owner.ResolveExternalModule(call.Function, 1)) == ErlangModuleNames.Module))
+            {
+                return new Fact(Shape.ProperList);
             }
 
             if (includeAtomDomains && includeListResults && !call.DynamicRemote && call.Module == ListModuleNames.Module)
@@ -1009,7 +1317,7 @@ internal sealed partial class BeamModuleCompiler
                 && (arguments.Length == 1 && (call.Function == ListModuleNames.Flatten
                         || includeListResults && call.Function == ListModuleNames.Reverse)
                     || arguments.Length == 2 && (call.Function == ListModuleNames.Subtract
-                        || includeListResults && call.Function == ListModuleNames.Map)))
+                        || includeListResults && call.Function is ListModuleNames.Map or ListModuleNames.Filter)))
             {
                 // These list producers return a proper list on success. Errors
                 // at their original call cannot enter a subsequent callee.
@@ -1059,7 +1367,60 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private void RefineSuccessfulMapGuard(Expr guard, Dictionary<string, Fact> scope)
+        private static void RefineTaggedFields(
+            Pattern parameter,
+            Fact original,
+            Expr? guard,
+            Dictionary<string, Fact> scope
+        )
+        {
+            // The successful match binds both names to the same immutable
+            // product. An equality on a projection also refines its alias.
+            var (product, carrier) = parameter switch
+            {
+                AliasPattern { Left: Pattern.Tuple left, Right: Pattern.Variable right } => (left, right.Name),
+                AliasPattern { Left: Pattern.Variable left, Right: Pattern.Tuple right } => (right, left.Name),
+                Pattern.Tuple direct => (direct, (string?)null),
+                _ => (null, null)
+            };
+            if (product is not { Items: [Pattern.Literal { Value: Atom tag }, ..] })
+            {
+                return;
+            }
+
+            int arity = product.Items.Count;
+            var fields = original.RecordAtoms is { } source && source.Matches(tag.Name, arity)
+                ? source.Fields.ToArray()
+                : new AtomDomain?[arity];
+            for (int index = 1; index < arity; index++)
+            {
+                if (product.Items[index] is not Pattern.Variable { Name: not VariableScopeNames.Wildcard } field)
+                {
+                    continue;
+                }
+
+                // Require every guard alternative to constrain this same
+                // variable to an atom. A partial match proves nothing.
+                var keys = new List<Atom>();
+                if (guard is not null && GeneralEmitter.ReadAtomGuardKeys(guard, field.Name, keys)
+                    && keys.Count is > 0 and <= MaximumFiniteAtomSetSize)
+                {
+                    fields[index] = new AtomDomain(keys.Distinct().OrderBy(atom => atom.Name, StringComparer.Ordinal).ToArray());
+                }
+
+                if (fields[index] is { } domain)
+                {
+                    scope[field.Name] = new Fact(Shape.NonList, Atoms: domain);
+                }
+            }
+
+            if (carrier is not null && carrier != VariableScopeNames.Wildcard)
+            {
+                scope[carrier] = new Fact(Shape.NonList, RecordAtoms: RecordAtomFields.Create(tag.Name, fields));
+            }
+        }
+
+        private void RefineSuccessfulGuard(Expr guard, Dictionary<string, Fact> scope)
         {
             if (guard is Expr.Call
                 {
@@ -1070,10 +1431,34 @@ internal sealed partial class BeamModuleCompiler
             {
                 RefineToMap(tested, scope);
             }
+            else if (trackConsBranches && guard is Expr.Binary
+            { Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual } equal)
+            {
+                // Nil has no distinct numerically equal representation.
+                if (equal.Left is Expr.Variable left && IsNilExpression(equal.Right))
+                {
+                    scope[left.Name] = Fact.EmptyList;
+                }
+                else if (equal.Right is Expr.Variable right && IsNilExpression(equal.Left))
+                {
+                    scope[right.Name] = Fact.EmptyList;
+                }
+            }
+            else if (trackPairSpines && guard is Expr.Binary
+            {
+                Operator: ErlangOperators.GreaterOrEqual or ErlangOperators.Greater,
+                Left: Expr.Call { DynamicRemote: false, Function: AutoImportNames.Length, Arguments: [Expr.Variable input] } length,
+                Right: Expr.Literal { Value: Integer }
+            } && owner.ResolvesErlangBif(length))
+            {
+                // A successful length/1 proves termination in [], even when
+                // the bound does not prove a nonempty list.
+                scope[input.Name] = scope.GetValueOrDefault(input.Name, Fact.Unknown).Intersect(Shape.ProperList);
+            }
             else if (guard is Expr.Binary { Operator: ErlangOperators.AndAlso or ErlangOperators.And } conjunction)
             {
-                RefineSuccessfulMapGuard(conjunction.Left, scope);
-                RefineSuccessfulMapGuard(conjunction.Right, scope);
+                RefineSuccessfulGuard(conjunction.Left, scope);
+                RefineSuccessfulGuard(conjunction.Right, scope);
             }
         }
 
@@ -1113,6 +1498,13 @@ internal sealed partial class BeamModuleCompiler
                     if (list.Tail is { } tail)
                     {
                         Bind(tail, list.Items.Count == 0 ? fact : ReadTail(fact), scope);
+                    }
+
+                    break;
+                case Pattern.Tuple tuple when fact.Rows is { } results:
+                    for (int i = 0; i < tuple.Items.Count; i++)
+                    {
+                        Bind(tuple.Items[i], results.Field(tuple.Items.Count, i), scope);
                     }
 
                     break;
@@ -1380,7 +1772,8 @@ internal sealed partial class BeamModuleCompiler
                     : !right.MayContainCons ? left.ElementFields : left.ElementFields & right.ElementFields,
                 trackProjectionTypes ? JoinProjectionTypes(left.ProjectionType, right.ProjectionType) : 0,
                 !left.MayContainCons ? right.ElementType
-                    : !right.MayContainCons ? left.ElementType : JoinProjectionTypes(left.ElementType, right.ElementType)
+                    : !right.MayContainCons ? left.ElementType : JoinProjectionTypes(left.ElementType, right.ElementType),
+                trackOutcomeRows ? OutcomeRows.Join(left.Rows, right.Rows) : null
             );
         }
 

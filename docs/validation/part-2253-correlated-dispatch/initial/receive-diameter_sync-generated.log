@@ -1,0 +1,43 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=diameter_sync,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+T=ets:new(pool,[set]),S={state,0,0,none,T},F=fun(A) -> {reply,Value,S}=M:handle_call(A,from,S),Value end,
+0=F({pending,k}),false=F({carp,k}),[]=F({pids,k}),[]=F(queues),
+Self=self(),Q=queue:from_list([{Self,make_ref()}]),true=ets:insert(T,{k,{1,Q}}),
+1=F({pending,k}),{value,Self}=F({carp,k}),[Self]=F({pids,k}),[k]=F(queues),
+{reply,rejected,S}=M:handle_call({request,call,k,ignored,0,0},from,S),
+true=ets:insert(T,{k,malformed}),
+{'EXIT',{function_clause,_}}=(catch F({pending,k})),
+true=ets:insert(T,{k,{1,queue:from_list([bad])}}),
+{'EXIT',{{badmatch,bad},_}}=(catch F({carp,k})),
+true=ets:delete_all_objects(T),
+Check=fun(List,Key,Pending)->
+    Monitor=ets:new(watch,[set]),Ref=make_ref(),
+    true=ets:insert(Monitor,{Ref,{k,cast}}),
+    true=ets:insert(T,{k,{length(List),queue:from_list(List)}}),
+    {noreply,{state,0,Pending,Monitor,T}}=M:handle_info({'DOWN',Ref,process,Key,normal},{state,0,Pending+1,Monitor,T}),
+    []=ets:lookup(Monitor,Ref),ets:lookup(T,k)
+end,
+A=make_ref(),B=make_ref(),
+[]=Check([{Self,A}],Self,0),
+[{k,{1,AfterHead}}]=Check([{Self,A},{Self,B}],Self,1),
+[{Self,B}]=queue:to_list(AfterHead),
+receive {B,ok}->ok after 500 -> error(no_start) end,
+[{k,{1,AfterTail}}]=Check([{Self,A},{elsewhere,B}],elsewhere,1),
+[{Self,A}]=queue:to_list(AfterTail),
+{ok,Server}=gen_server:start_link({local,M},M,[],[]),
+{value,computed}=M:call(job,fun()->computed end,2,infinity),
+ok=M:cast(job,fun()->Self!{started,self()},receive release->done end end,2,infinity),
+Active=receive {started,P}->P after 1000->error(idle) end,
+ok=M:cast(job,fun()->Self!unexpected end,2,infinity),
+rejected=M:call(job,fun()->Self!unexpected end,0,100),
+1=M:flush(job),
+timeout=M:call(job,fun()->Self!unexpected end,4,5),
+Active!release,
+{value,final}=M:call(job,fun()->final end,5,infinity),
+receive unexpected->error(ran_cancelled) after 0->ok end,
+ok=gen_server:stop(Server),
+io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badmatch,computed},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2253/receive-diameter_sync-generated.log.dump...done

@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=eunit_server,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Pid=M:start(sandbox_test_server),true=is_pid(Pid),Pid=whereis(sandbox_test_server),
+Watch=M:watch(Pid,sample,[]),io:format("~p~n",[Watch]),Ref=monitor(process,Pid),Result=M:stop(sandbox_test_server),receive {'DOWN',Ref,process,Pid,normal}->ok after 2000->halt(4) end,io:format("~p~n",[Result]),halt().

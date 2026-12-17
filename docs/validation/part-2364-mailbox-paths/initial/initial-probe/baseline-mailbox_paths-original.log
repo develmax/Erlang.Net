@@ -1,0 +1,15 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=mailbox_paths,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[P|_]=erlang:ports(),Self=self(),
+Self!{gone,unrelated,1},Self!{P,{packet,[]}},Self!{P,{packet,[42|tail]}},Self!{gone,P,reason},
+{item,42,tail}=M:watch(P),{failed,down}=M:watch(P),
+receive {gone,unrelated,1} -> ok after 0 -> error(lost) end,
+receive {P,{packet,[]}} -> ok after 0 -> error(lost) end,
+Self!{k,{packet,[x,y]}},{item,x,[y]}=M:any(k),
+missing=M:finish([]),Self!{gone,[a],stopped},consumed=M:finish([a]),
+Self!{gone,foo,stop},consumed=M:finish(foo),missing=M:finish(foo),
+io:format("ok~n"),halt().
+
+
+Runtime terminating during boot ({{badmatch,[]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2364/baseline-mailbox_paths-original.log.dump...done

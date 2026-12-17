@@ -22,9 +22,23 @@ internal sealed partial class BeamModuleCompiler
     )
     {
         using var output = new MemoryStream();
+        BeamProjectionFlow? flow = null;
         int copied = 0;
         for (int test = 1; test + 3 < body.Count; test++)
         {
+            if (body[test].Definition.Opcode == GetList)
+            {
+                copied = WriteConsumedListCursor(
+                    code,
+                    body,
+                    test,
+                    ref flow,
+                    output,
+                    copied
+                );
+                continue;
+            }
+
             if (body[test - 1] is not
                 {
                     Definition.Opcode: GetTupleElement, Operands: [var firstCarrier, var firstIndex, var firstField]
@@ -69,5 +83,71 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    // get_hd needs a separate register while the original cons is live.
+    // Once get_tl consumes the cons, linear scan can reuse its register.
+    // A guard can still need either version on its failure edge.
+    private static int WriteConsumedListCursor(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int split,
+        ref BeamProjectionFlow? flow,
+        Stream output,
+        int copied
+    )
+    {
+        if (split < 2 || body[split].Offset < copied
+            || body[split] is not
+            {
+                Definition.Opcode: GetList, Operands: [
+                { Kind: BeamOperandParameters.X, TypeIndex: null } source,
+                { Kind: BeamOperandParameters.X, TypeIndex: null } head,
+                { Kind: BeamOperandParameters.X, TypeIndex: null } tail]
+            }
+            || source.Value >= head.Value || head.Value >= tail.Value
+            || body[split - 1] is not { Definition.Opcode: IsNonemptyList, Operands: [_, var input] }
+            || !SameProjectionRegister(input, source)
+            || body[split - 2] is not { Definition.Opcode: GetTupleElement or GetTail, Operands: [.., var field] }
+            || field != source
+            || body[split + 1] is not
+            {
+                Definition.Opcode: IsNil or IsNonemptyList, Operands: [var failure, var checkedTail]
+            } test || checkedTail != tail || failure.Value.IsZero)
+        {
+            return copied;
+        }
+
+        bool advance = test.Definition.Opcode == IsNonemptyList;
+        if (advance && (body[split + 2] is not { Definition.Opcode: GetTail, Operands: [var next, var target] }
+            || next != tail || target != source))
+        {
+            return copied;
+        }
+
+        flow ??= new BeamProjectionFlow(body);
+        if (!flow.IsBranchTemporaryDead(split + 1, source)
+            || !flow.IsGuardTemporaryDeadOnFailure(split + 1, tail, preserveHeapRoots: true)
+            || !flow.IsFallthroughTemporaryDead(split + (advance ? 2 : 1), tail))
+        {
+            return copied;
+        }
+
+        output.Write(code.Span[copied..body[split].Offset]);
+        output.WriteByte(GetList);
+        WriteRegister(output, source);
+        WriteRegister(output, head);
+        WriteRegister(output, source);
+        output.WriteByte(test.Definition.Opcode);
+        BeamCompactWriter.Write(output, LabelTag, failure.Value);
+        WriteRegister(output, source);
+        if (advance)
+        {
+            output.WriteByte(GetTail);
+            WriteRegister(output, source);
+            WriteRegister(output, source);
+        }
+
+        return body[split + (advance ? 3 : 2)].Offset;
     }
 }

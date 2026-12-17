@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=saved_arguments,{module,M}=code:load_abs(filename:rootname(File)),
+{reply,ok,42}=M:run(one,ignored,42),{42,"new ~p",[one]}=erase(last),
+{next,second}=M:event([two],second),{second,"msg ~p",[[two]]}=erase(last),
+{next,42}=M:event({signal,self(),stop},42),undefined=get(last),
+[b,a]=M:init([a,b]), "value"=erase([b,a]),[a,b]=M:other([b,a]),[a,b]=erase("key"),io:format("ok~n"),halt().

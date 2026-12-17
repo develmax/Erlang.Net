@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=diameter_dist,
+{module,M}=code:load_abs(filename:rootname(File)),
+nonode@nohost=node(),[]=nodes(),true=register(diameter_dist,self()),
+ok=M:attach([alpha]),ok=M:detach([alpha]),
+receive {'$gen_cast',{attach,_,[alpha]}} -> ok after 1000 -> error(attach) end,
+receive {'$gen_cast',{detach,_,[alpha]}} -> ok after 1000 -> error(detach) end,
+true=unregister(diameter_dist),false=M:hash(test,[]),ok=M:hash(test,[ok]),
+M=M:module_info(module),io:format("~p~n",[lists:sort(M:module_info(exports))]),halt().

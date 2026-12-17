@@ -158,8 +158,226 @@ internal sealed partial class BeamModuleCompiler
         return (function with { Clauses = [clause with { Body = body }] }, [(helper, at)]);
     }
 
+    private sealed record NestedRowLoop(string? Projection, BeamSourceLocation ProjectionLocation, bool SplitCons);
+
+    private readonly Dictionary<string, NestedRowLoop> nestedRowLoops = new(StringComparer.Ordinal);
+
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)?
+        ExtractNestedMapRows(FunctionDefinition function, BeamSourceLocation location, HashSet<(string Name, int Arity)> declared)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || function.IsInlineFailure
+            || function.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause))
+        {
+            return null;
+        }
+
+        Expr result = clause.Body is Expr.Sequence sequence ? sequence.Items[^1] : clause.Body;
+        if (result is not Expr.ListComprehension
+            {
+                Items: [Expr.Tuple { Items: [Expr.Variable projectedKey, Expr.Variable projectedRows] }],
+                Qualifiers: [
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable rows] } pair,
+                    Source: Expr.Call { Module: "maps", Function: "to_list", DynamicRemote: false, Arguments: [Expr.Variable] } source
+                } outer,
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Variable mapped,
+                    Source: Expr.List
+                    {
+                        Tail: null, Items: [Expr.ListComprehension
+                        {
+                            Items: [var element],
+                            Qualifiers: [ComprehensionQualifier.Generator
+                            {
+                                Strict: false, Source: Expr.Variable input
+                            } inner]
+                        } projection]
+                    }
+                }]
+            } query || !DistinctBindings(key, rows, mapped)
+            || input.Name != rows.Name || projectedKey.Name != key.Name || projectedRows.Name != mapped.Name
+            || LocalFunctionEntries.Walk(clause.Body).Count(expr => expr is Expr.Fun or Expr.ListComprehension
+                or Expr.MapComprehension or Expr.BinaryComprehension) != 2)
+        {
+            return null;
+        }
+
+        bool split = inner.Pattern is Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }
+            && DistinctBindings(head, tail)
+            && element is Expr.Tuple { Items: [Expr.Variable first, Expr.Variable second] }
+            && first.Name == head.Name && second.Name == tail.Name;
+        if (!split && !(inner.Pattern is AliasPattern
+            {
+                Left: Pattern.Tuple
+                {
+                    Items: [Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                    Pattern.Variable { Name: VariableScopeNames.Wildcard }]
+                }, Right: Pattern.Variable alias
+            } && alias.Name != VariableScopeNames.Wildcard && element is Expr.Variable whole && whole.Name == alias.Name))
+        {
+            return null;
+        }
+
+        // The singleton generator always binds once. Its sole element must
+        // be evaluated before the tail recursion, including a bad_generator.
+        // Core names the inner expression first, SSA lifts its caller first.
+        string project = MappingName(
+            function.Name,
+            function.Arity,
+            0,
+            1
+        );
+        string collect = MappingName(
+            function.Name,
+            function.Arity,
+            1,
+            0
+        );
+        if (declared.Contains((project, 1)) || declared.Contains((collect, 1)))
+        {
+            return null;
+        }
+
+        var innerAt = new BeamSourceLocation(inner.GeneratorFile ?? location.File, inner.GeneratorLine);
+        var outerAt = new BeamSourceLocation(outer.GeneratorFile ?? location.File, outer.GeneratorLine);
+        var invoke = new Expr.Call(null, project, [input]) { PreprocessorFile = innerAt.File, SourceLine = innerAt.Line };
+        var transform = BuildRecursiveMapping(
+            project,
+            inner.Pattern,
+            element,
+            []
+        ) with
+        {
+            IsRecursiveListMapper = true,
+            HasProperListResult = true,
+            RecursiveGenerator = projection
+        };
+        var traverse = BuildRecursiveMapping(
+            collect,
+            pair,
+            new Expr.Tuple([projectedKey, invoke]),
+            [],
+            properInput: true
+        ) with
+        {
+            IsRecursiveListMapper = true,
+            HasProperListResult = true,
+            RecursiveGenerator = query
+        };
+
+        declared.Add((project, 1));
+        declared.Add((collect, 1));
+        nestedRowLoops.Add(project, new(null, innerAt, split));
+        nestedRowLoops.Add(collect, new(project, innerAt, split));
+        recursiveDefinitionOrder.Add((function.Name, function.Arity), [(project, 1), (collect, 1)]);
+        var call = new Expr.Call(null, collect, [source]) { PreprocessorFile = outerAt.File, SourceLine = outerAt.Line };
+        Expr body = clause.Body is Expr.Sequence prefix
+            ? prefix with { Items = [.. prefix.Items.SkipLast(1), call] }
+            : call;
+
+        return (function with { Clauses = [clause with { Body = body }] }, [(transform, innerAt), (traverse, outerAt)]);
+    }
+
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitNestedRowLoop(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.Arity != 1
+                || !owner.nestedRowLoops.TryGetValue(function.Name, out var plan)
+                || !entries.TryGetValue((function.Name, 1), out int planned))
+            {
+                return false;
+            }
+
+            // Earlier helpers may consume a different number of labels
+            // from the layout probe. Resolve the actual recursive entry.
+            int entry = owner.LocalCallTarget(function.Name, 1, planned);
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            if (plan.Projection is { } project)
+            {
+                // maps:to_list/1 guarantees a proper list of pairs. Only its
+                // values are untrusted. Save the key across both recursive calls.
+                EmitFrameAllocation(1, 2);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                owner.Op(GetTupleElement, XRegisterTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, 0);
+                owner.Operand(YRegisterTag, 0);
+                owner.EmitTuplePart(0, 1, 0);
+                owner.EmitLine(plan.ProjectionLocation);
+                Call(null, project, 1);
+                owner.Op(Swap, YRegisterTag, 1);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitLine(location);
+                owner.EmitFieldCall(1, entry);
+                EmitPair(0, 1);
+                Mark(empty);
+                owner.instructions.WriteByte(Return);
+
+                return true;
+            }
+
+            int skip = Label();
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            if (plan.SplitCons)
+            {
+                owner.EmitNonemptyList(1, skip);
+                EmitFrameAllocation(2, 2);
+                owner.EmitListParts(
+                    1,
+                    YRegisterTag,
+                    1,
+                    YRegisterTag,
+                    0
+                );
+                owner.EmitFieldCall(1, entry);
+                EmitPair(1, 0);
+            }
+            else
+            {
+                EmitProjectionTest(IsTuple, 1, skip);
+                owner.Op(TestArity, LabelTag, skip);
+                owner.Operand(XRegisterTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(1, 0);
+                owner.EmitFieldCall(1, entry);
+                EmitOwnedRecordHeap(ConsHeapWords, 1);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                owner.EmitFrameReturn(1);
+            }
+
+            Mark(skip);
+            owner.Op(TailLocalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(LabelTag, entry);
+            owner.EmitMappingEnd(empty, Label());
+
+            return true;
+
+            void EmitPair(int first, int second)
+            {
+                const int PairHeapWords = 3;
+                EmitOwnedRecordHeap(ConsHeapWords + PairHeapWords, 1);
+                owner.EmitTagMatchTuple(1, (YRegisterTag, first), (YRegisterTag, second));
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+                owner.EmitFrameReturn(2);
+            }
+        }
+
         private bool TryEmitMappedFieldHelper(FunctionDefinition function)
         {
             if (!function.IsRecursiveListMapper || function.Arity != 2 || function.RecursiveGenerator is not { } query

@@ -6,13 +6,18 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private void EmitTotalBinaryBif(string operation, Action first, Action second)
+        private void EmitTotalBinaryBif(
+            string operation,
+            Action first,
+            Action second,
+            int destination = 0
+        )
         {
             owner.Op(BifTwo, LabelTag, 0);
             owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation, 2));
             first();
             second();
-            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, destination);
         }
 
         private bool TryEmitProjectedClockBounds(FunctionDefinition function, int failure)

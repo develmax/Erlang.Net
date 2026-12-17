@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=key_cache,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+put(sequence,4),K=[tag,b,a],D=#{K=>pending},S={cache,D,[],none},
+{id4,{cache,#{K:=id4},[],none}}=M:run(tag,[a,b],D),5=get(sequence),
+{done,_}=M:run(tag,[a,b],#{K=>done}),error=M:run(tag,[],D),error=M:run(tag,invalid,invalid),5=get(sequence),
+{var5,_}=M:fresh(K,S),6=get(sequence),
+[{case_clause,invalid},function_clause,{badmap,invalid}]=[try F() of _->halt(3) catch error:E->E end || F<-[fun()->M:run(tag,[],invalid) end,fun()->M:fresh(K,invalid) end,fun()->M:fresh(K,{cache,invalid,[],none}) end]],7=get(sequence),erase(sequence),
+try M:fresh(K,S) of _->halt(4) catch error:badarg->ok end,undefined=get(sequence),io:format("ok~n"),halt().

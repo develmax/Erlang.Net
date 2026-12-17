@@ -1,0 +1,42 @@
+{
+  "lib\\compiler-10.0.6\\ebin\\core_pp.beam": {
+    "status": "Different",
+    "expected": "50a5e08261c862d03723c2e4c37269fbf916f7930e4e7a2c544f21c5fa07a8b8",
+    "actual": "e4192d1c766c257530b67c27ad1b42b919cb739582fed0660338f3bee6b27f26"
+  },
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_dep.beam": {
+    "status": "Different",
+    "expected": "8a33a3337a43f944855315180d385b47796c0d2d1fd44c9167c9f43a016bd046",
+    "actual": "17d4856fa789062f9344e2f886f0eb91e0fade8cc4891eb08eba48581cb1733e"
+  },
+  "lib\\kernel-11.0.4\\ebin\\code.beam": {
+    "status": "Different",
+    "expected": "0493e0ba475921396dc6098a0572ce22203af6285ddffa9013819c8a3e88ecd4",
+    "actual": "14a111e39ccc4e9b1ec27eace324794e8fb7ae7cb7372b05caa7d573e0d04cec"
+  },
+  "lib\\public_key-1.21.7\\ebin\\pubkey_cert_records.beam": {
+    "status": "Different",
+    "expected": "28b24f62f35520b7ab3c4af42a1f8609a187016d67490df22851dacfd7f3bf1e",
+    "actual": "37657b3454f749888a9889e17475a9f9653bef81fd914d913ba08e6f0965987c"
+  },
+  "lib\\sasl-4.4\\ebin\\systools_make.beam": {
+    "status": "Different",
+    "expected": "8b59ced67169800ebd77d48fe2eefe048d44047b5115f5f05a2007dc3e490182",
+    "actual": "c78238ca38c7fc87594b8b94e9f29b13ea1936fe493bd758e1606cea6b1951a1"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_pp.beam": {
+    "status": "Different",
+    "expected": "0eb9eae78e6b1fc82b3b163f24116e591f32945fdecb9da6e28755176c413546",
+    "actual": "1aa1257fd37acde532bfa813d426dbd8a46988af391d768e65e434d0a148dbc0"
+  },
+  "lib\\syntax_tools-4.1.1\\ebin\\epp_dodger.beam": {
+    "status": "Different",
+    "expected": "d2b949c6b5c2759c1297caa0ada7f23b1f936fbaa68b11082d28beacc4e8496d",
+    "actual": "0b0762a103e79b445e45f6ad3acce9c800e47ff3a92148b9440b4b5b9b2ad144"
+  },
+  "lib\\syntax_tools-4.1.1\\ebin\\merl.beam": {
+    "status": "Different",
+    "expected": "73c086806cce19f87073861bd599f90cf6dd0a9c4e6c2876ee96beb3f6bf9115",
+    "actual": "4017286ec3c5927644298a30d1a36eeb8e9f6e2cda0145732730bdeaf4c11b3d"
+  }
+}

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=keyed_field,{module,M}=code:load_abs(filename:rootname(File)),
+{"a",1}=M:run({aa,1}),{"c",v}=M:run({cc,v}),{"d",2}=M:run({d,2}),
+{"raw",3}=M:run({"raw",3}),{3,"raw"}=M:keep({"raw",3}),
+lists:foreach(fun(T)->{'EXIT',{function_clause,_}}=(catch M:run(T)) end,[{1,a},a,{a}]),io:format("ok~n"),halt().

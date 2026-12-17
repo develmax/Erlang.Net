@@ -310,7 +310,7 @@ internal sealed partial class BeamModuleCompiler
         Operand(XRegisterTag, 0);
     }
 
-    private void EmitWritableBinaryAccumulator(int tag)
+    private void EmitWritableBinaryAccumulator(int tag, int unit = BitSyntaxDefaults.BitStringUnit)
     {
         EmitBinarySegmentPrefix(
             BinaryPrivateAppendSegment,
@@ -322,7 +322,7 @@ internal sealed partial class BeamModuleCompiler
             1,
             MatchableTypeBits,
             registerTag: tag,
-            unit: BitSyntaxDefaults.BitStringUnit
+            unit: unit
         );
         LiteralOperand(Term.A(BitSizeAtoms.All));
     }

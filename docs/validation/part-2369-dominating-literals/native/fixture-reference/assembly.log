@@ -1,0 +1,3 @@
+artifacts/beam-local/part-2369/bound_literals.erl:33:27: Warning: variable 'C' shadowed in 'fun'
+%   33|     case X of true -> fun(C) -> C end; false -> fun(_) -> C end end.
+%     |                           ^

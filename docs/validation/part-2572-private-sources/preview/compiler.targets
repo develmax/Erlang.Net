@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.MappedProductInputs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.MappedProductInputs.cs" Link="Compilation/BeamModuleCompiler.MappedProductInputs.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.ClosedComprehensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ClosedComprehensions.cs" Link="Compilation/BeamModuleCompiler.ClosedComprehensions.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.TupleProjectionHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.TupleProjectionHelper.cs" Link="Compilation/BeamModuleCompiler.TupleProjectionHelper.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.RecursiveListComprehensions.cs" Link="Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs" />
+  </ItemGroup>
+</Project>

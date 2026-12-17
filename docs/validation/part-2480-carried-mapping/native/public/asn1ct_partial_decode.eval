@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=asn1ct_partial_decode,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ok=M:prepare([],probe),
+{structured_error,{bad_selective_decode,bad}}=(catch M:prepare([{selective_decode,{probe,bad}}],probe)),
+{structured_error,{bad_module_name,different,probe}}=(catch M:prepare([{selective_decode,{different,[]}}],probe)),
+io:format("ok~n"),halt().

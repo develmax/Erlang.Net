@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\rec_env.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\rec_env.erl",
+      "Detail": "Original length 13452, generated length 13572. AtU8 492-\u003E492, Code 2989-\u003E3115, ImpT 244-\u003E244, ExpT 220-\u003E220, FunT 100-\u003E100, LocT 184-\u003E184, Attr 39-\u003E39, Line 182-\u003E178, Type 96-\u003E94",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

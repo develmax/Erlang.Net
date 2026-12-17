@@ -1,0 +1,42 @@
+{
+  "lib\\diameter-2.7.2\\ebin\\diameter_session.beam": {
+    "status": "Equal",
+    "expected": "2c07f760e6b0707116868590252c7ee62d9b915db3f845d427aa75dacda36c60",
+    "actual": "2c07f760e6b0707116868590252c7ee62d9b915db3f845d427aa75dacda36c60"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet6_tcp.beam": {
+    "status": "Equal",
+    "expected": "bb2e64a9c31073d397d074ecbc4c8cd23178bfacaa41479f9181c45f72ae19ab",
+    "actual": "bb2e64a9c31073d397d074ecbc4c8cd23178bfacaa41479f9181c45f72ae19ab"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet6_udp.beam": {
+    "status": "Equal",
+    "expected": "416f3cc89d615db118acd990d8a03c30e4efcffcb4dcd2ac9789011fe2251c10",
+    "actual": "416f3cc89d615db118acd990d8a03c30e4efcffcb4dcd2ac9789011fe2251c10"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet_hosts.beam": {
+    "status": "Equal",
+    "expected": "b7d360cce413ce5b61368c48a6867ef5647094b94434a0beb4595e5ef3c5aa67",
+    "actual": "b7d360cce413ce5b61368c48a6867ef5647094b94434a0beb4595e5ef3c5aa67"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet_tcp.beam": {
+    "status": "Equal",
+    "expected": "36dada69b49c12688c5207a157a149ad6a2a45512c5d4746203cbbd15470abf2",
+    "actual": "36dada69b49c12688c5207a157a149ad6a2a45512c5d4746203cbbd15470abf2"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet_udp.beam": {
+    "status": "Equal",
+    "expected": "6cac4bc477c72a1511cbdb652b3ba2982d4d286d24aa297574f8c77a4c8c30f1",
+    "actual": "6cac4bc477c72a1511cbdb652b3ba2982d4d286d24aa297574f8c77a4c8c30f1"
+  },
+  "lib\\kernel-11.0.4\\ebin\\ram_file.beam": {
+    "status": "Equal",
+    "expected": "3edfd3fbbffc0c41bce1115ba584234525158266dcc70f8c9ca97b75613bc351",
+    "actual": "3edfd3fbbffc0c41bce1115ba584234525158266dcc70f8c9ca97b75613bc351"
+  },
+  "lib\\stdlib-8.1\\ebin\\random.beam": {
+    "status": "Equal",
+    "expected": "033ba27792df4c94acdd4a079da3d358fcca45e529e36cfa1eb0d4b041141bc9",
+    "actual": "033ba27792df4c94acdd4a079da3d358fcca45e529e36cfa1eb0d4b041141bc9"
+  }
+}

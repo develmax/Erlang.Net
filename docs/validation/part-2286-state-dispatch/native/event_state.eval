@@ -1,0 +1,13 @@
+[Path]=init:get_plain_arguments(),M=event_state,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+C={ctx,M,a,true,true,false,id,data,srv},P=self(),
+{reply,id,C}=M:ask(id,from,C),{stop,normal,ok,bad}=M:ask(stop,from,bad),
+{reply,{bad,e},C}=M:ask({again,{e,x,id,msg}},f,C),
+D=setelement(8,C,{msg,data}),{reply,msg,D}=M:ask({again,{e,x,other,msg}},f,C),{retry,run,[]}=get(log),
+{reply,from,_}=M:ask(reply,from,C),{stop,normal,from,_}=M:ask(stop2,from,C),
+try M:ask({again,{e,x,other,broken}},f,C) of _->halt(3) catch error:{badmatch,bad}->ok end,
+try M:notice(unexpected,C) of _->halt(4) catch error:{case_clause,_}->ok end,
+{noreply,_}=M:notice(noreply,C),{stop,normal,_}=M:notice(stop,C),{stop,{shutdown,v},C}=M:notice({lost,srv,v},C),
+put(data,{ok,P,updated}),U=setelement(8,setelement(7,C,P),updated),{noreply,U}=M:notice({lost,id,v},C),P=get(next),
+put(data,err),{stop,normal,C}=M:notice({lost,id,v},C),{fail,reason,[err]}=get(log),
+R=setelement(4,C,false),{stop,normal,R}=M:notice({lost,id,v},R),
+try M:ask(id,f,bad) of _->halt(6) catch error:function_clause->ok end,io:format("ok~n"),halt().

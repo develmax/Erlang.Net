@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=ref_queue,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{st,[A],1}=M:work(hit),true=is_reference(A),{st,[C],1}=M:work(head),true=is_reference(C),
+{st,[_,_],2}=M:work(miss),[b]=M:untrusted(a,[b,a]),missing=(catch M:untrusted(x,[])),
+{'EXIT',{function_clause,_}}=(catch M:untrusted(a,[b|c])),io:format("ok~n"),halt().

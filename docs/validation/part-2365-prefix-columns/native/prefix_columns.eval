@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=prefix_columns,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+done=M:decode(3,[]),{raw,abc}=M:decode(3,abc),{name,hello}=M:decode(5,"hello"),
+{number,{a,b,c}}=M:decode(9,[a,b,c]),{pair,{{a,b,c},tail}}=M:decode(7,[a,b,c|tail]),
+{miss,{unknown,9,[1,2]}}=M:decode(9,[1,2]),{miss,{unknown,9,[1,2,3,4]}}=M:decode(9,[1,2,3,4]),
+{miss,{unknown,7,[a|b]}}=M:decode(7,[a|b]),{miss,{unknown,5,1}}=M:decode(5,1),
+{miss,{unknown,7.0,[1,2,3]}}=M:decode(7.0,[1,2,3]),
+try M:decode(5,[wrong]) of _->error(accepted) catch error:badarg->ok end,io:format("ok~n"),halt().

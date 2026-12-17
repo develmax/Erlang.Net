@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=xmerl_eventp,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{Document,[]}=M:string_sax("<r><!--x--><b>abc</b></r>",xmerl_xml,[],[]),
+true=is_list(Document),
+{error,_}=M:file_sax("absent-directory-example/absent.xml",xmerl_xml,[],[]),
+io:format("ok ~p~n",[iolist_to_binary(Document)]),halt().

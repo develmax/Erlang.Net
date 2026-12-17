@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.AutomaticClosureIdentity.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.AutomaticClosureIdentity.cs" Link="Compilation/BeamModuleCompiler.AutomaticClosureIdentity.cs" />
+  </ItemGroup>
+</Project>

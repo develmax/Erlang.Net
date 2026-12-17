@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=tuple_origin,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,idle}=M:run(special,a),{ok,idle}=M:run(special,b),{k,new,7}=M:run(k,a),{{x,other,7},b}=M:run(x,b),
+{v,new,9}=M:forward(v,9),{19,new,3}=M:mixed({19,any,3}),{v,new,11}=M:public({v,old,11}),
+{'EXIT',{function_clause,_}}=(catch M:mixed({short})),{'EXIT',{function_clause,_}}=(catch M:public(bad)),
+io:format("ok~n"),halt().

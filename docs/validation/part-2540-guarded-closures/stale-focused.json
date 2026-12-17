@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Failed",
+      "Error": "System.IO.InvalidDataException: BEAM local call target or arity is invalid\r\n   at Erlang.BeamLinkedCodeReader.Require(Boolean condition, String message) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamLinkedCodeReader.cs:line 710\r\n   at Erlang.BeamLinkedCodeReader.ValidateRoles(BeamInstruction instruction, BeamStructure structure, IReadOnlyDictionary\u00602 functions, IReadOnlyList\u00601 lambdas) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamLinkedCodeReader.cs:line 604\r\n   at Erlang.BeamLinkedCodeReader.Read(BeamStructure structure) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamLinkedCodeReader.cs:line 92\r\n   at Erlang.BeamModule.Prepare(ReadOnlyMemory\u00601 bytes, BeamDependencySelection dependencies) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamModule.cs:line 47\r\n   at Erlang.BeamModule.Prepare(ReadOnlyMemory\u00601 bytes) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamModule.cs:line 41\r\n   at Erlang.Tests.BeamBinaryHostAccess.Code(Byte[] image) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Binary\\BeamBinaryHostAccess.cs:line 61\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyGuardedFun() in D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\beam-parity-local-20261216\\part-2541-b\\preview\\BeamCallArgumentKillsChecks.cs:line 24108\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\beam-parity-local-20261216\\part-2541-b\\preview\\BeamCallArgumentKillsChecks.cs:line 32077\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 36499
+    }
+  ]
+}

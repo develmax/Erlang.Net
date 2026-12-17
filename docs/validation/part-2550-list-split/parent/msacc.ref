@@ -1,0 +1,18 @@
+~ from_file/1
+{label,1}
+{line,[{location,[109,115,97,99,99,46,101,114,108],209}]}
+{func_info,{atom,msacc},{atom,from_file},1}
+{label,2}
+{allocate,0,1}
+{line,[{location,[109,115,97,99,99,46,101,114,108],210}]}
+{call_ext,1,{extfunc,file,consult,1}}
+{test,is_tagged_tuple,{f,3},[{x,0},2,{atom,ok}]}
+{get_tuple_element,{x,0},1,{x,1}}
+{test,is_nonempty_list,{f,3},[{x,1}]}
+{get_list,{x,1},{x,2},{x,1}}
+{test,is_nil,{f,3},[{x,1}]}
+{move,{x,2},{x,0}}
+{deallocate,0}
+return
+{label,3}
+{badmatch,{x,0}}

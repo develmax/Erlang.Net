@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=retained_apply,{module,M}=code:load_abs(filename:rootname(File)),
+{a,42}=M:run(a,b,M,42),{a,{a,42},b,[]}=erase(last),
+d=M:keep(c,d,M,12),{c,{c,12},d,[]}=erase(last),
+{'EXIT',{undef,_}}=(catch M:run(a,b,missing_probe_module,42)),undefined=erase(last),io:format("ok~n"),halt().

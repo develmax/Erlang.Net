@@ -1,0 +1,65 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 8,
+  "Counts": {
+    "Different": 8
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_logs.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_logs.erl",
+      "Detail": "Original length 144596, generated length 148444. AtU8 6037-\u003E5887, Code 38318-\u003E42348, ImpT 1600-\u003E1612, ExpT 544-\u003E544, FunT 1036-\u003E1084, LitT 14369-\u003E14363, LocT 2392-\u003E2332, Attr 39-\u003E39, Line 2523-\u003E2608, Type 162-\u003E58",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_master_logs.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_master_logs.erl",
+      "Detail": "Original length 30224, generated length 30648. AtU8 1863-\u003E1857, Code 6837-\u003E7275, ImpT 724-\u003E724, ExpT 88-\u003E88, FunT 412-\u003E412, LitT 3717-\u003E3720, LocT 832-\u003E832, Attr 39-\u003E39, Line 460-\u003E468, Type 30-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\test_server.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\test_server.erl",
+      "Detail": "Original length 114636, generated length 118968. AtU8 6594-\u003E6472, Code 31758-\u003E36229, ImpT 1816-\u003E1852, ExpT 760-\u003E760, FunT 1084-\u003E1084, LitT 4181-\u003E4190, LocT 1792-\u003E1744, Attr 39-\u003E39, Line 1957-\u003E2022, Type 115-\u003E38",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_layout.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_layout.erl",
+      "Detail": "Original length 58752, generated length 60680. AtU8 3127-\u003E2992, Code 16851-\u003E18954, ImpT 520-\u003E544, ExpT 160-\u003E160, FunT 364-\u003E364, LitT 2931-\u003E2972, LocT 1816-\u003E1744, Attr 39-\u003E39, Line 890-\u003E914, Type 70-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\logger_formatter.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\logger_formatter.erl",
+      "Detail": "Original length 29696, generated length 31100. AtU8 1538-\u003E1536, Code 6287-\u003E7681, ImpT 580-\u003E592, ExpT 64-\u003E64, FunT 52-\u003E52, LitT 1008-\u003E1008, LocT 484-\u003E484, Attr 39-\u003E39, Line 336-\u003E352, Type 40-\u003E22",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_framework_mib.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmp_framework_mib.erl",
+      "Detail": "Original length 33136, generated length 33608. AtU8 2070-\u003E2051, Code 6511-\u003E7005, ImpT 748-\u003E760, ExpT 400-\u003E400, FunT 148-\u003E148, LitT 3189-\u003E3189, LocT 376-\u003E364, Attr 118-\u003E118, Line 438-\u003E446, Type 30-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_lint.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_lint.erl",
+      "Detail": "Original length 289396, generated length 306096. AtU8 18420-\u003E15817, Code 86603-\u003E106991, ImpT 1564-\u003E1552, ExpT 232-\u003E232, FunT 3028-\u003E3052, LitT 13769-\u003E13635, LocT 7120-\u003E6184, Attr 314-\u003E314, Line 4535-\u003E4625, Type 190-\u003E72",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\cover.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\cover.erl",
+      "Detail": "Original length 111280, generated length 114964. AtU8 6710-\u003E6586, Code 29208-\u003E33130, ImpT 1708-\u003E1720, ExpT 652-\u003E652, FunT 1084-\u003E1084, LitT 2614-\u003E2593, LocT 2692-\u003E2644, Attr 249-\u003E249, Line 1965-\u003E2036, Type 187-\u003E60",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

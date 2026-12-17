@@ -841,6 +841,23 @@ internal sealed partial class BeamModuleCompiler
             changes
         );
 
+        private void EmitStackUpdateHeader(
+            int width,
+            int slot,
+            int destination,
+            bool reuse,
+            int count,
+            int destinationTag = XRegisterTag
+        )
+        {
+            owner.Op(UpdateRecord, AtomTag, owner.Intern(reuse ? "reuse" : "copy"));
+            owner.Operand(BeamWire.UnsignedTag, width);
+            owner.EmitTypedRegister(slot, TupleTypeBits, registerTag: YRegisterTag);
+            owner.Operand(destinationTag, destination);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, count * 2);
+        }
+
         private void EmitStackRecordUpdateTo(
             int width,
             int slot,
@@ -849,12 +866,13 @@ internal sealed partial class BeamModuleCompiler
             params (int Field, int Tag, int Register, int Type)[] changes
         )
         {
-            owner.Op(UpdateRecord, AtomTag, owner.Intern(reuse ? "reuse" : "copy"));
-            owner.Operand(BeamWire.UnsignedTag, width);
-            owner.EmitTypedRegister(slot, TupleTypeBits, registerTag: YRegisterTag);
-            owner.Operand(XRegisterTag, destination);
-            owner.instructions.WriteByte(ExtendedListOperand);
-            owner.Operand(BeamWire.UnsignedTag, changes.Length * 2);
+            EmitStackUpdateHeader(
+                width,
+                slot,
+                destination,
+                reuse,
+                changes.Length
+            );
             foreach (var (field, tag, register, type) in changes)
             {
                 owner.Operand(BeamWire.UnsignedTag, field + 1);

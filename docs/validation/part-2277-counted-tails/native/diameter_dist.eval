@@ -1,0 +1,15 @@
+[Path]=init:get_plain_arguments(),M=diameter_dist,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+false=M:hash(k,[]),v=M:hash(k,[v]),N=node(),N=M:hash(false,absent,[]),N=M:hash(sid,absent,[]),
+Xs=[M:hash(K,[a,b,c,d,e]) || K<-lists:seq(1,120)],true=length(lists:usort(Xs))>1,
+Pkt={diameter_packet,undefined,undefined,undefined,<<0:160>>,[],undefined},
+Req={Pkt,undefined,undefined,self(),undefined,{recvdata,x,svc,[],x,false,#{}}},
+discard=M:route_session(Req,#{default=>discard}),
+try M:route_session(Req,#{default=>local,dispatch=>{missing_dispatch,invoke,[]}}) of _->halt(11) catch error:undef:St->[{missing_dispatch,invoke,[N,diameter_traffic,request,[Req]],_}|_]=St end,
+{ok,S}=M:init([]),true=sets:is_empty(S),true=ets:member(diameter_dist_node,atom_to_binary(N,utf8)),{noreply,S}=M:handle_info(ignore,S),
+Check=fun(Data,Search,Expected)->
+  Q=setelement(1,Req,setelement(5,Pkt,<<0:160,Data/binary>>)),
+  try M:route_session(Q,#{default=>{missing_dispatch,invoke,[]},search=>Search}) of _->halt(12) catch error:undef:Trace->[{missing_dispatch,invoke,[Expected,_,_],_}|_]=Trace end end,
+Found = <<263:32,0:8,15:24,"a;b;c;d">>,Skip = <<5:32,0:8,9:24,"q",0:24>>,Fields=[<<"a">>,<<"b">>,<<"c">>,<<"d">>],
+Check(Found,1,Fields),Check(Found,0,false),Check(<<Skip/binary,Found/binary>>,1,false),Check(<<Skip/binary,Found/binary>>,2,Fields),
+Check(<<263:32,0:8,7:24>>,3,false),Check(<<263:32,0:8,104:24>>,3,false),
+io:format("~p~n",[Xs]),halt().

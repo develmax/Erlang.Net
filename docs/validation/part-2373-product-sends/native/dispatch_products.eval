@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=dispatch_products,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Pid=self(),R=make_ref(),one=M:route(k,Pid,read,R,one),{Pid,R}=erase(observed),
+receive {item,{found,k},R}->ok after 0->error(missing) end,
+{new,two}=M:route(k,Pid,write,R,two),{Pid,R}=erase(observed),
+receive {item,k,R}->ok after 0->error(write) end,
+three=M:route(k,Pid,unknown,R,three),
+try M:guarded(stop,Pid,read,R,four) of _->error(accepted) catch error:{badmatch,stopped}->ok end,
+try M:route(q,42,read,R,five) of _->error(accepted) catch error:badarg->ok end,
+{42,R}=erase(observed),receive _->error(sent) after 0->ok end,io:format("ok~n"),halt().

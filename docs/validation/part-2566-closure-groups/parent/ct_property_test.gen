@@ -1,0 +1,14 @@
+~ sequential_parallel/1
+{label,1}
+{line,[{location,[99,116,95,112,114,111,112,101,114,116,121,95,116,101,115,116,46,101,114,108],424}]}
+{func_info,{atom,ct_property_test},{atom,sequential_parallel},1}
+{label,2}
+{allocate_heap,2,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{y,0}}
+{make_fun3,{ct_property_test,'-sequential_parallel/1-fun-2-',1},9,uniq,{x,0},{list,[]}}
+{move,{x,0},{y,1}}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},0}
+{make_fun3,{ct_property_test,'-sequential_parallel/1-fun-1-',1},10,uniq,{x,1},{list,[]}}
+{move,{y,1},{x,0}}
+{move,{y,0},{x,2}}
+{call_last,3,{ct_property_test,traverse_commands,3},2}

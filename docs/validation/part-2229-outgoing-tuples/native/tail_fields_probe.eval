@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=tail_fields_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+{p,{new,{args,a,b,c}}}=M:submit(p,a,b,c),
+{p,{on,{name,a},b}}=M:listen(p,a,b),
+{p,{on,{name,a},b,a}}=M:repeat(p,a,b),
+try M:listen(p,42,b) of _ -> error(missed) catch error:function_clause -> ok end,
+{a,b,c,{pair,e,d,S},[]}=M:build(a,b,c,d,e),true=sets:is_empty(S),
+io:format("ok~n"),halt().

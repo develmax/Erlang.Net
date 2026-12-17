@@ -124,6 +124,15 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            // A total unary type test already returns the two literal branch results.
+            if (CanUseEntryTypeFacts() && guard is Expr.Call testGuard
+                && ReadEntryTypeGuard(accepted, guard) is (IsAtom or IsList, var argument))
+            {
+                EmitUnaryPredicate(testGuard.Function, argument);
+
+                return true;
+            }
+
             var registers = accepted.Patterns.Cast<Pattern.Variable>()
                 .Select((variable, index) => (variable.Name, index))
                 .Where(parameter => parameter.Name != VariableScopeNames.Wildcard)

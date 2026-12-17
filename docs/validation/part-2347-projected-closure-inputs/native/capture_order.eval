@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=capture_order,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+lists:foreach(fun(F) -> [{1,a,[4,3]},{2,a,[4,3]}]=M:F([1,2],[3,4],{row,a}) end,[merge,reverse]),
+[{a,b}]=M:check(true,a,b,[]),[{a,b},a]=M:check(false,a,b,[a]),[]=M:check(false,a,b,[]),
+[{a,a}]=M:check(false,a,a,[]),[]=M:unknown(false,a,no,[]),
+try M:unknown(true,a,no,[]) of _->error(accepted) catch error:function_clause->ok end,
+try M:check(other,a,a,[]) of _->error(accepted) catch error:{badarg,other}->ok;error:badarg->ok end,
+io:format("ok~n"),halt().

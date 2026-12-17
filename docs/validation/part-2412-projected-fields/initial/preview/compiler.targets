@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.TupleProjectionContinuations.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.TupleProjectionContinuations.cs" Link="Compilation/BeamModuleCompiler.TupleProjectionContinuations.cs" />
+  </ItemGroup>
+</Project>

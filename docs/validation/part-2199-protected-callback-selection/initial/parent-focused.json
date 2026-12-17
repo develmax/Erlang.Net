@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Only checked call edges justify removing the outer and inner guards. Preserve the map check and keep callbacks protected.\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyDeferredNestedUpdates() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCallArgumentKillsChecks.cs:line 12560\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCallArgumentKillsChecks.cs:line 12980\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 15884
+    }
+  ]
+}

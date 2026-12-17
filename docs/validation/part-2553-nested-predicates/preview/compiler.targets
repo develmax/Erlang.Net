@@ -1,0 +1,25 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.GuardElementNot.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.GuardElementNot.cs" Link="Compilation/BeamModuleCompiler.GuardElementNot.cs" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

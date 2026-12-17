@@ -5,6 +5,7 @@ namespace Erlang.Compiler;
 internal sealed partial class BeamModuleCompiler
 {
     private const string CopyFreshRecordUpdateHint = "copy";
+    private const string UniqueRecordUpdateHint = "inplace";
 
     private byte[]? ForwardTerminalConsRecordUpdates(ReadOnlyMemory<byte> code, int labelCount)
     {

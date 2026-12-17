@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CountedListPairAccumulator.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CountedListPairAccumulator.cs" Link="Compilation/BeamModuleCompiler.CountedListPairAccumulator.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,96 @@
+{
+  "code": {
+    "total": 149,
+    "equal": 72,
+    "old": 72,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "core_pp": {
+    "total": 41,
+    "equal": 7,
+    "old": 5,
+    "gained": [
+      "format/2",
+      "format_guard/2"
+    ],
+    "lost": [],
+    "changed": [
+      "format/2",
+      "format_guard/2"
+    ],
+    "extra": 5
+  },
+  "dialyzer_dep": {
+    "total": 63,
+    "equal": 17,
+    "old": 16,
+    "gained": [
+      "map__finalize/1"
+    ],
+    "lost": [],
+    "changed": [
+      "map__finalize/1"
+    ],
+    "extra": 0
+  },
+  "epp_dodger": {
+    "total": 59,
+    "equal": 31,
+    "old": 30,
+    "gained": [
+      "parse_form/3"
+    ],
+    "lost": [],
+    "changed": [
+      "parse_form/3"
+    ],
+    "extra": 0
+  },
+  "erl_pp": {
+    "total": 178,
+    "equal": 85,
+    "old": 85,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "merl": {
+    "total": 92,
+    "equal": 35,
+    "old": 34,
+    "gained": [
+      "'-template_vars_1/2-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-template_vars_1/2-fun-0-'/2"
+    ],
+    "extra": 0
+  },
+  "pubkey_cert_records": {
+    "total": 43,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "systools_make": {
+    "total": 217,
+    "equal": 72,
+    "old": 71,
+    "gained": [
+      "format_errors/1"
+    ],
+    "lost": [],
+    "changed": [
+      "format_errors/1"
+    ],
+    "extra": 1
+  }
+}

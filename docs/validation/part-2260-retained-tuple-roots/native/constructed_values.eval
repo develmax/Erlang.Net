@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=constructed_values,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),P=self(),S=sets:new(),F=sets:from_list([a]),
+{session,test,off,D,Q,S,#{}}=M:state(test),{state,test,Q,D,test,S}=M:copy(test),
+ok=M:send(P,S),{ready,P,[a]}=M:send(P,F),receive {ready,P,[a]}->ok after 1000->error(timeout) end,
+{again,P,[a]}=M:again(P,F),[a]=get(previous),receive {again,P,[a]}->ok after 1000->error(timeout) end,
+try M:send(P,invalid) of _ -> halt(2) catch error:_ -> ok end,io:format("ok~n"),halt().

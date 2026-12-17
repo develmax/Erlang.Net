@@ -1,0 +1,18 @@
+~ '-do_format/4-fun-0-'/2
+{label,1}
+{line,[{location,[116,116,98,46,101,114,108],1742}]}
+{func_info,{atom,ttb},{atom,'-do_format/4-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,1}}
+{move,{x,2},{x,0}}
+{line,[{location,[116,116,98,46,101,114,108],1743}]}
+{call,2,{ttb,start_client,2}}
+{test_heap,2,1}
+{put_list,{x,0},{y,0},{x,0}}
+{deallocate,1}
+return

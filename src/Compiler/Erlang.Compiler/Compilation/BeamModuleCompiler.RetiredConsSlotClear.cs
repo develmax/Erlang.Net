@@ -57,7 +57,11 @@ internal sealed partial class BeamModuleCompiler
                 // The other paths leave the initially nil slot untouched.
                 // This path transfers the old value into its outgoing list.
                 output.Write(code.Span[copied..body[placement.Line].Offset]);
-                output.Write(code.Span[body[clear].Offset..body[clear + 1].Offset]);
+                if (!placement.AlreadyCleared)
+                {
+                    output.Write(code.Span[body[clear].Offset..body[clear + 1].Offset]);
+                }
+
                 output.Write(code.Span[body[placement.Line].Offset..body[clear].Offset]);
                 copied = body[clear + 1].Offset;
                 break;
@@ -74,7 +78,7 @@ internal sealed partial class BeamModuleCompiler
         return output.ToArray();
     }
 
-    private static (int Definition, int Line, int Call)? ReadRetiredConsSlot(
+    private static (int Definition, int Line, int Call, bool AlreadyCleared)? ReadRetiredConsSlot(
         IReadOnlyList<BeamInstruction> body,
         int start,
         int end,
@@ -107,7 +111,7 @@ internal sealed partial class BeamModuleCompiler
         int[] uses = Enumerable.Range(allocation + 2, clear - allocation - 2).Where(index =>
             frame.Owners[index - start] == allocation
             && body[index].Operands.Any(operand => SameProjectionRegister(operand, slot))).ToArray();
-        if (uses is not [var definition, var consumed]
+        if (uses is not [var definition, var consumed, ..] || uses.Length > 3
             || !IsMove(body[definition], result, slot)
             || body[consumed] is not { Definition.Opcode: PutList, Operands: [var head, var tail, var list] }
             || head != slot || tail != result || list != result)
@@ -123,6 +127,19 @@ internal sealed partial class BeamModuleCompiler
             line++;
         }
 
+        // Argument setup can have retired the root together with other
+        // list inputs. Keep that entire kill and remove only the join copy.
+        bool alreadyCleared = uses.Length == 3;
+        if (alreadyCleared)
+        {
+            if (uses[2] != line || body[line].Definition.Opcode != InitYRegisters)
+            {
+                return null;
+            }
+
+            line++;
+        }
+
         if (line + 1 >= clear || body[line] is not { Definition.Opcode: Line, Operands: [{ Value.Sign: > 0 }] }
             || body[line + 1] is not
             { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value.IsOne: true }, _] }
@@ -131,7 +148,7 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        return (definition, line, line + 1);
+        return (definition, line, line + 1, alreadyCleared);
     }
 
     private sealed partial class BeamProjectionFlow

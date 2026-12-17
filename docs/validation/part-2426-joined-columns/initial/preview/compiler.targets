@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.EntryDynamicApplyTail.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.EntryDynamicApplyTail.cs" Link="Compilation/BeamModuleCompiler.EntryDynamicApplyTail.cs" />
+  </ItemGroup>
+</Project>

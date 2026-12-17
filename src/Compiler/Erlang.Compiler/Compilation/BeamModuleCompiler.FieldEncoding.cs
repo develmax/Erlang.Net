@@ -259,12 +259,13 @@ internal sealed partial class BeamModuleCompiler
         int input,
         int position,
         int output,
-        int inputTag = XRegisterTag
+        int inputTag = XRegisterTag,
+        int outputTag = XRegisterTag
     )
     {
         Op(GetTupleElement, inputTag, input);
         Operand(BeamWire.UnsignedTag, position);
-        Operand(XRegisterTag, output);
+        Operand(outputTag, output);
     }
 
     private void EmitAtomSelection(

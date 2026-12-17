@@ -1,0 +1,37 @@
+{
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_dep.beam": {
+    "status": "Different",
+    "expected": "8a33a3337a43f944855315180d385b47796c0d2d1fd44c9167c9f43a016bd046",
+    "actual": "8de8acb9ccc9ba7f355a51287ca3485ee683bf2c1baef0c1d545ac6e6711a259"
+  },
+  "lib\\diameter-2.7.2\\ebin\\diameter_codegen.beam": {
+    "status": "Different",
+    "expected": "afecb6bc42661d2509a339f7665f1497252df8ffee2d455a533b71162225ad0a",
+    "actual": "597020d914939e4bae39d7224381de431df4f6581310ad27b8b9dbbcee932fe8"
+  },
+  "lib\\diameter-2.7.2\\ebin\\diameter_service.beam": {
+    "status": "Different",
+    "expected": "3421571bfc61e325dd3809b048348396c1aac29007c5e0dfa5f65eb8de528571",
+    "actual": "767b896517f71da3e95a100977074973e3adf6d7afb80a35a7ff0a9275a4ad0c"
+  },
+  "lib\\observer-2.19\\ebin\\ttb.beam": {
+    "status": "Different",
+    "expected": "0ce539d32dac8bd1c301d7cfaeb6621bf6687262fb252a77a6eec9d2ae652ffa",
+    "actual": "d91bb16648353e34a9a4319f0b0e8c7aa71e0f1cd6d172d1217ada821eb0939c"
+  },
+  "lib\\public_key-1.21.7\\ebin\\pubkey_cert_records.beam": {
+    "status": "Different",
+    "expected": "28b24f62f35520b7ab3c4af42a1f8609a187016d67490df22851dacfd7f3bf1e",
+    "actual": "184f64ee8ac2a95a77753d4417a7291bacc997d0e812cbbcfed1a76b672b77ab"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpa_target_cache.beam": {
+    "status": "Different",
+    "expected": "027de10cd7e1329803d28edb05613b2584bc06feef39b4675b6c291c3d0bc83b",
+    "actual": "7ddc5b70b8b3607f5532d1bc0f21eec0eb07076d0b330a6b17ee1bf8c567b26e"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_pp.beam": {
+    "status": "Different",
+    "expected": "0eb9eae78e6b1fc82b3b163f24116e591f32945fdecb9da6e28755176c413546",
+    "actual": "449ab650256ba3ba95ee9f90391abf967cef247e34f9aa3b1dbb374e6c461519"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "same": [
+    "'-after_call/1-fun-0-'/0",
+    "'-apply_pair/1-fun-0-'/2",
+    "'-apply_pair/1-fun-1-'/1",
+    "'-apply_pair/1-fun-2-'/1",
+    "'-escape/1-fun-0-'/1",
+    "'-wrong/1-fun-0-'/1",
+    "after_call/1",
+    "module_info/0",
+    "module_info/1"
+  ],
+  "different": [
+    "apply_pair/1",
+    "captured/1",
+    "escape/1",
+    "wrong/1"
+  ]
+}

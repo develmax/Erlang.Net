@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=xmerl_uri,
+{module,M}=code:load_abs(filename:rootname(File)),
+R=M:parse("ftp://user:pw@example.org/a"),
+{'EXIT',{{case_clause,{"?x","/a;param"}},[{M,parse_ftp,2,[{file,"xmerl_uri.erl"},{line,151}]}|_]}}=(catch M:parse("ftp://host/a;param?x")),
+io:format("~p~n",[[ M:parse(U)||U<-["http://a.com/a b?x=%41","http://host/%20","http://host/a%","test+4:abc","https://host/abc;a;b/c?d","sip:usr:pwd@example.org","sip:usr@example.org","sip:host;transport=tcp;ttl=4;lr;user=a;method=m;maddr=u","sip:host;ttx;lrX","http://host/dir/next","1:a"]]]),
+io:format("~p~n",[R]),halt().

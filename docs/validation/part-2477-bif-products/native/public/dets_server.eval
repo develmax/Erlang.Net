@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=dets_server,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+undefined=ets:whereis(dets_registry),dets_registry=ets:new(dets_registry,[named_table,set]),
+{reply,[],kept}=M:handle_call(all,self(),kept),
+true=ets:insert(dets_registry,[{one,1,self()},{two,1,self()}]),
+{reply,Names,kept}=M:handle_call(all,self(),kept),[one,two]=lists:sort(Names),true=ets:delete(dets_registry),
+io:format("ok~n"),halt().

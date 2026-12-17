@@ -1,0 +1,21 @@
+~ info/1
+{label,1}
+{line,[{location,[103,101,110,95,117,100,112,95,115,111,99,107,101,116,46,101,114,108],682}]}
+{func_info,{atom,gen_udp_socket},{atom,info},1}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,0},3,{atom,'$inet'}]}
+{get_tuple_element,{x,0},1,{x,1}}
+{test,is_eq_exact,{f,1},[{x,1},{atom,gen_udp_socket}]}
+{get_tuple_element,{x,0},2,{x,1}}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{allocate,0,2}
+{get_tuple_element,{x,1},0,{x,0}}
+{move,{atom,info},{x,1}}
+{line,[{location,[103,101,110,95,117,100,112,95,115,111,99,107,101,116,46,101,114,108],683}]}
+{call,2,{gen_udp_socket,call,2}}
+{test,is_eq_exact,{f,3},[{x,0},{literal,{error,closed}}]}
+{move,{literal,#{rstates => [closed],wstates => [closed]}},{x,0}}
+{label,3}
+{deallocate,0}
+return

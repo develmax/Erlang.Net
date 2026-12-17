@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=tagged_folds,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+A=[{a,#{x=>2}}],B=[{b,#{y=>fun(V)->{v,V} end},7}|A],
+2=M:count(B),[x,y,z]=M:names(B,[z]),false=M:empty(B),
+true=M:empty([{b,#{},z},{a,#{}}]),false=M:present(z,B),true=M:present(x,B),
+{v,7}=M:fetch(y,B),2=M:fetch(x,B),{throw,{missing,j}}=Reason(fun()->M:fetch(j,B) end),
+{error,function_clause}=Reason(fun()->M:count([{a,#{},0}]) end),
+{error,{badmap,x}}=Reason(fun()->M:empty([{a,x}]) end),
+{error,function_clause}=Reason(fun()->M:present(x,[{b,#{},0}]) end),
+io:format("ok ~p~n",[M]),halt().

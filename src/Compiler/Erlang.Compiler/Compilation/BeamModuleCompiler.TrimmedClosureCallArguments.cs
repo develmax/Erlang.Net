@@ -108,10 +108,145 @@ internal sealed partial class BeamModuleCompiler
         return compacted is null ? null : OrderRetainedClosureFrames(compacted, labelCount, entries) ?? compacted;
     }
 
+    private static bool TryOrderEntryClosureArguments(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        IReadOnlyList<(int Start, int End, int Slot)> operands,
+        int start,
+        int end,
+        MemoryStream output,
+        ref int copied
+    )
+    {
+        // reserve_yregs defines the saved input before the closure. Both
+        // intervals overlap a call, so turn_yregs gives the input high Y
+        // and the closure low Y. Stop at a complete trim or a tail call.
+        if (start + 5 >= end || body[start].Definition.Opcode != Label
+            || body[start + 1] is not
+            { Definition.Opcode: AllocateHeap, Operands: [{ Value: var width }, _, var live] }
+            || width != 2
+            || body[start + 2] is not
+            {
+                Definition.Opcode: Move,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } input,
+                { Kind: BeamOperandParameters.Y, TypeIndex: null } saved]
+            } || input.Value >= live.Value
+            || body[start + 3] is not
+            { Definition.Opcode: MakeFun, Operands: [_, { Kind: BeamOperandParameters.Y, TypeIndex: null } closure, _, ..] }
+            || saved.Value + closure.Value != 1
+            || body[start + 3].Operands.Skip(3).Any(source => source != saved && source != input))
+        {
+            return false;
+        }
+
+        int lastCall = -1;
+        int stop = start + 4;
+        for (; stop < end; stop++)
+        {
+            if (body[stop].Definition.Opcode is LocalCall or ExternalCall)
+            {
+                lastCall = stop;
+            }
+            else if (body[stop].Definition.Opcode is not (Move or Line))
+            {
+                break;
+            }
+        }
+
+        if (stop >= end || lastCall < 0)
+        {
+            return false;
+        }
+
+        int call = stop;
+        if (body[stop] is { Definition.Opcode: TrimFrame, Operands: [var drop, { Value.IsZero: true }] } && drop.Value == width)
+        {
+            call++;
+            while (call < end && body[call].Definition.Opcode == Line)
+            {
+                call++;
+            }
+
+            if (call >= end || body[call].Definition.Opcode is not (LocalCall or ExternalCall))
+            {
+                return false;
+            }
+        }
+        else if (body[stop] is not
+        { Definition.Opcode: TailExternalCallWithFrame or TailLocalCallWithFrame, Operands: [_, _, var frame] }
+            || frame.Value != width)
+        {
+            return false;
+        }
+
+        int first = lastCall + 1;
+        int after = first;
+        while (after < stop && body[after].Definition.Opcode == Move
+            && body[after].Operands[1].Kind == BeamOperandParameters.X)
+        {
+            after++;
+        }
+
+        // A complete argument vector rules out scratch copies. Reject
+        // sequential reads of overwritten X registers in ReadPartialCallCopies.
+        int arity = (int)body[call].Operands[0].Value;
+        if (after - first != arity || arity < 2
+            || Enumerable.Range(after, stop - after).Any(index => body[index].Definition.Opcode != Line)
+            || ReadPartialCallCopies(
+                body,
+                first,
+                after,
+                arity,
+                includeStack: true
+            ) is not { } order
+            || !order.Any(index => body[index].Operands[0] == saved)
+            || !order.Any(index => body[index].Operands[0] == closure))
+        {
+            return false;
+        }
+
+        // Keep the already-live X alias for captures. A call invalidates
+        // that alias, so subsequent uses go through the remapped frame.
+        output.Write(code.Span[copied..body[start + 2].Offset]);
+        int capture = body[start + 3].Offset;
+        int next = body[start + 4].Offset;
+        WriteRange(body[start + 2].Offset, body[first].Offset);
+        foreach (int index in order)
+        {
+            WriteRange(body[index].Offset, body[index + 1].Offset);
+        }
+
+        copied = body[after].Offset;
+
+        return true;
+
+        void WriteRange(int from, int until)
+        {
+            int operand = FirstStackOperandAtOrAfter(operands, from);
+            while (operand < operands.Count && operands[operand].Start < until)
+            {
+                var (at, following, slot) = operands[operand++];
+                output.Write(code.Span[from..at]);
+                if (at > capture && at < next && slot == saved.Value)
+                {
+                    WriteRegister(output, input);
+                }
+                else
+                {
+                    BeamCompactWriter.Write(output, YRegisterTag, slot == saved.Value ? 1 : 0);
+                }
+
+                from = following;
+            }
+
+            output.Write(code.Span[from..until]);
+        }
+    }
+
     private byte[]? OrderSoleRetainedClosureFrame(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(MakeFun)
-            || !code.Span.Contains(TrimFrame) || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
         {
             return null;
         }
@@ -133,6 +268,19 @@ internal sealed partial class BeamModuleCompiler
 
             int start = entry;
             entry = end + 1;
+            if (TryOrderEntryClosureArguments(
+                code,
+                body,
+                operands,
+                start,
+                end,
+                output,
+                ref copied
+            ))
+            {
+                continue;
+            }
+
             int returnAt = end - 1;
             while (returnAt > start && body[returnAt].Definition.Opcode is Label or Line)
             {

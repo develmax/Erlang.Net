@@ -24,6 +24,7 @@ internal sealed partial class BeamModuleCompiler
     {
         internal int Entry { get; set; }
         internal bool ForwardDefinitionOrder { get; init; }
+        internal Expr.Fun? SourceLambda { get; init; }
         internal int Arity => General?.Arity ?? Body?.Patterns.Count ?? DeclaredArity;
     }
 
@@ -78,7 +79,7 @@ internal sealed partial class BeamModuleCompiler
             ClosureTail? tail = tails[index];
             int ordinal = tail is null ? --anonymousOrdinal : recursiveOrdinal++;
             if (ReadReturnedClosure(
-                function,
+                directLambdaOwners.GetValueOrDefault((function.Name, function.Arity)) ?? function,
                 parent,
                 functions[index],
                 location,
@@ -436,18 +437,44 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
-    private void EmitLiftedGuardFailures(Dictionary<string, int> failureOperands)
+    private void EmitLiftedGuardFailures(Dictionary<string, int> failureOperands, bool includeBehaviourInfo)
     {
         if (failureOperands.Count == 0)
         {
+            if (includeBehaviourInfo)
+            {
+                EmitBehaviourInfoFailure();
+            }
+
             return;
         }
 
-        // OTP sorts these stubs by atom name after all lifted functions.
+        // beam_ssa_pre_codegen:create_fc_stubs/2 orders the combined
+        // failure entries after the lifted definitions. The implicit
+        // behaviour_info/1 stub participates in the same atom ordering.
         var atomOrder = Comparer<byte[]>.Create((left, right) => left.AsSpan().SequenceCompareTo(right));
-        foreach (LiftedClosure closure in closures.Where(closure => closure.GuardFailure is not null)
-            .OrderBy(closure => Encoding.UTF8.GetBytes(closure.GuardFailure!), atomOrder))
+        var stubs = new SortedDictionary<byte[], LiftedClosure?>(atomOrder);
+        if (includeBehaviourInfo)
         {
+            stubs.Add(Encoding.UTF8.GetBytes(BehaviourInfoFailureFunction), null);
+        }
+
+        foreach (var closure in closures)
+        {
+            if (closure.GuardFailure is { } name)
+            {
+                stubs.TryAdd(Encoding.UTF8.GetBytes(name), closure);
+            }
+        }
+
+        foreach (var closure in stubs.Values)
+        {
+            if (closure is null)
+            {
+                EmitBehaviourInfoFailure();
+                continue;
+            }
+
             string helper = closure.GuardFailure!;
             int info = nextLabel;
             StartFunction(
@@ -632,7 +659,8 @@ internal sealed partial class BeamModuleCompiler
                 // A generator created at this boundary defines its own nested
                 // callback. Finish that definition before visiting its sibling.
                 if (work.Index >= 0 && closures.Count > nested && closures[nested].LexicalOwner is { } lexical
-                    && delayedChoices.ContainsKey((lexical.Name, lexical.Arity)))
+                    && (delayedChoices.ContainsKey((lexical.Name, lexical.Arity))
+                        || singletonTraversals.Values.Any(plan => ReferenceEquals(plan.Owner, lexical))))
                 {
                     pending.Push((work.Index, null));
                     Schedule(nested, closures.Count, false);

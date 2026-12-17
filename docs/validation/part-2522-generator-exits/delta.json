@@ -1,0 +1,178 @@
+{
+  "asn1ct_constructed_per": {
+    "total": 222,
+    "equal": 76,
+    "old": 76,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-textual_order/1-lc$^0/1-0-'/1"
+    ]
+  },
+  "beam_lib": {
+    "total": 118,
+    "equal": 47,
+    "old": 47,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "beam_validator": {
+    "total": 284,
+    "equal": 40,
+    "old": 35,
+    "gained": [
+      "'-bif_types/3-lc$^0/1-0-'/2",
+      "'-validate_bif_sources/3-lc$^0/1-0-'/2",
+      "'-validate_float_arith_bif/3-lc$^0/1-0-'/2",
+      "'-validate_src/2-lc$^0/1-0-'/2",
+      "'-will_bif_succeed/3-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-bif_types/3-lc$^0/1-0-'/2",
+      "'-validate_bif_sources/3-lc$^0/1-0-'/2",
+      "'-validate_float_arith_bif/3-lc$^0/1-0-'/2",
+      "'-validate_src/2-lc$^0/1-0-'/2",
+      "'-will_bif_succeed/3-lc$^0/1-0-'/2"
+    ]
+  },
+  "ct_release_test": {
+    "total": 64,
+    "equal": 22,
+    "old": 21,
+    "gained": [
+      "'-cleanup/1-lc$^1/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-cleanup/1-lc$^1/1-0-'/1"
+    ]
+  },
+  "dialyzer": {
+    "total": 57,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_contracts": {
+    "total": 112,
+    "equal": 35,
+    "old": 33,
+    "gained": [
+      "'-check_missing/2-lc$^0/1-0-'/1",
+      "'-find_uses/1-lc$^0/1-0-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-check_missing/2-lc$^0/1-0-'/1",
+      "'-find_uses/1-lc$^0/1-0-'/3"
+    ]
+  },
+  "diameter_dbg": {
+    "total": 62,
+    "equal": 37,
+    "old": 37,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_info": {
+    "total": 102,
+    "equal": 48,
+    "old": 48,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_data": {
+    "total": 76,
+    "equal": 25,
+    "old": 25,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-authors/1-lc$^0/1-0-'/1",
+      "'-references/1-lc$^0/1-0-'/1",
+      "'-todos/2-lc$^0/1-0-'/1"
+    ]
+  },
+  "edoc_specs": {
+    "total": 66,
+    "equal": 22,
+    "old": 21,
+    "gained": [
+      "'-add_type_data/4-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-add_type_data/4-lc$^0/1-0-'/2"
+    ]
+  },
+  "erl_syntax": {
+    "total": 464,
+    "equal": 350,
+    "old": 350,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mnesia": {
+    "total": 326,
+    "equal": 135,
+    "old": 134,
+    "gained": [
+      "'-system_info2/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-system_info2/1-lc$^0/1-0-'/1"
+    ]
+  },
+  "observer_port_wx": {
+    "total": 47,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "observer_sock_wx": {
+    "total": 47,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "observer_traceoptions_wx": {
+    "total": 92,
+    "equal": 24,
+    "old": 22,
+    "gained": [
+      "'-enable/2-lc$^0/1-0-'/1",
+      "'-enable/2-lc$^1/1-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enable/2-lc$^0/1-0-'/1",
+      "'-enable/2-lc$^1/1-1-'/1"
+    ]
+  },
+  "snmpc_lib": {
+    "total": 141,
+    "equal": 48,
+    "old": 46,
+    "gained": [
+      "'-check_oid_conflicts/1-lc$^0/1-0-'/1",
+      "'-check_trap_conflicts/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-check_oid_conflicts/1-lc$^0/1-0-'/1",
+      "'-check_trap_conflicts/1-lc$^0/1-0-'/1"
+    ]
+  }
+}

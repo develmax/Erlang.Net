@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=projected_trim,{module,M}=code:load_abs(filename:rootname(File)),
+none=M:run(ignored,[]),[first,42,last]=M:run([a],[read]),[a,last]=erase(last),
+{[42],<<42>>}=M:keep([b],[read]),[b,last]=erase(last),
+{'EXIT',{{badmatch,missing},_}}=(catch M:run([bad],[read])),{'EXIT',{badarg,_}}=(catch M:run(bad,[read])),io:format("ok~n"),halt().

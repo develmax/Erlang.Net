@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\public_key-1.21.7\\ebin\\pubkey_ocsp.beam",
+      "Status": "Different",
+      "Source": "lib\\public_key-1.21.7\\src\\pubkey_ocsp.erl",
+      "Detail": "Original length 21112, generated length 21900. AtU8 1708->1724, Code 3130->3953, ImpT 292->304, ExpT 112->112, FunT 100->100, LitT 585->522, LocT 304->304, Attr 70->70, Line 194->200, Type 37->35",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

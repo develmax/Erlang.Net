@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=map_arguments,{module,M}=code:load_abs(filename:rootname(File)),
+[{a,1,c,b},{a,2,c,b}]=M:middle([1,2],a,b,c),
+[{a,b,1},{a,b,2}]=M:last([1,2],a,b),
+[{1,a,a,b}]=M:twice([1],a,b),
+[]=M:middle([],a,b,c),
+try M:last([a|bad],1,2) of U->error(U) catch error:{bad_generator,bad}->ok end,
+io:format("ok~n"),halt().

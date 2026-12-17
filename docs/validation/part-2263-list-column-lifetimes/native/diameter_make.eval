@@ -1,0 +1,2 @@
+[Path]=init:get_plain_arguments(),M=diameter_make,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+try M:format([wrong]) of _->halt(1) catch error:function_clause->ok end,try M:flatten([]) of _->halt(2) catch error:function_clause->ok end,io:format("ok~n"),halt().

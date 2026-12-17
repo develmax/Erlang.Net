@@ -1,0 +1,37 @@
+{
+  "lib\\compiler-10.0.6\\ebin\\beam_asm.beam": {
+    "status": "Different",
+    "expected": "88871a9c8e47ae6de75c8eaeb05a24150cc83abb62dd47bc2c59b75b7cea5879",
+    "actual": "c74a15f69d6a3b62869e5a46ad33d76173af4d1d20d5ab4c7fb22610a00e675e"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_call_types.beam": {
+    "status": "Different",
+    "expected": "b66852e44f4a53f6635a51635d435f960d971bb345bb8ed75cd0cdad30fdad20",
+    "actual": "41c4876bbb04fe2d87c9008fb5b308a46f0eff792f00f180747ed23bb21b94e0"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_core_to_ssa.beam": {
+    "status": "Different",
+    "expected": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+    "actual": "c509e517a7bbdafea66c791ed557ef7c7f306699f96c4b90260adc51edbf8aad"
+  },
+  "lib\\kernel-11.0.4\\ebin\\erts_debug.beam": {
+    "status": "Different",
+    "expected": "5719e86be4f4d86264bed95d57975c17a003842df471cd92cd7d56aadba51d28",
+    "actual": "9248e160ade92001e555191bad1accb36072cbaea83d10858b40a907dd56efe9"
+  },
+  "lib\\parsetools-2.8\\ebin\\leex.beam": {
+    "status": "Different",
+    "expected": "4d81b4898393f20c826dd8a4c54525984d117bb246744e7dda77f0c139ce367c",
+    "actual": "4c1cd5e0983dd01bb26f4e831c3099e257b5cdba0fc64eac455062e58be7e3f6"
+  },
+  "lib\\stdlib-8.1\\ebin\\edlin_type_suggestion.beam": {
+    "status": "Different",
+    "expected": "587b78bd3e68628be2bc3dc3dc60916a3a1287f4c6d34b3d54ec0fa8505381fc",
+    "actual": "4a745fbd1cf60032067f94210201129625b9f13d87dcc6ad835b95f49eb453ef"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_xsd_type.beam": {
+    "status": "Different",
+    "expected": "b34479746094b4353a2f704f6cad79cabd26734ccc44e1c0d545cfbc04290a91",
+    "actual": "e57431a6d70496ba5e9878d6ba3b04daef2008f73256126b32f784c64f95b222"
+  }
+}

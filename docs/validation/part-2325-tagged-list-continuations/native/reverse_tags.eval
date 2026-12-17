@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=reverse_tags,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{5,[1,d,z]}=M:walk(a,{again,stop},3,[d,z]),{[d,z]}=M:walk(a,done,3,[d,z]),{3,[d]}=M:walk(a,stop,3,[d]),
+{'EXIT',no_choice}=(catch M:walk(a,unknown,3,[d])),
+{'EXIT',{{case_clause,{unexpected,d}},_}}=(catch M:other(a,unknown,3,[d])),io:format("ok~n"),halt().

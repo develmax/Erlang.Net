@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=application_master,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+self() ! {start_type,normal},normal=M:start_type(),io:format("ok~n"),halt().

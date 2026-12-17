@@ -1,0 +1,1418 @@
+[
+  {
+    "module": "megaco_erl_dist_encoder_mc",
+    "remaining": 2,
+    "functions": {
+      "d/2": [
+        4752,
+        5009
+      ],
+      "e/2": [
+        5661,
+        6338
+      ]
+    },
+    "extra": 0,
+    "lines": 10413,
+    "old": 2
+  },
+  {
+    "module": "ssh_fsm_kexinit",
+    "remaining": 4,
+    "functions": {
+      "check_kex_strict/2": [
+        40,
+        42
+      ],
+      "check_msg_group/3": [
+        31,
+        76
+      ],
+      "handle_event/4": [
+        1021,
+        1101
+      ],
+      "ssh_dbg_format/2": [
+        94,
+        121
+      ]
+    },
+    "extra": 0,
+    "lines": 1186,
+    "old": 4
+  },
+  {
+    "module": "et_selector",
+    "remaining": 8,
+    "functions": {
+      "change_pattern/1": [
+        68,
+        71
+      ],
+      "error_to_exit/1": [
+        15,
+        18
+      ],
+      "make_pattern/1": [
+        41,
+        61
+      ],
+      "old_ctp/1": [
+        13,
+        19
+      ],
+      "old_tp/2": [
+        13,
+        21
+      ],
+      "parse_event/2": [
+        113,
+        133
+      ],
+      "parse_event/7": [
+        443,
+        762
+      ],
+      "parse_seq_event/5": [
+        74,
+        122
+      ]
+    },
+    "extra": 0,
+    "lines": 780,
+    "old": 8
+  },
+  {
+    "module": "sudoku_gui",
+    "remaining": 9,
+    "functions": {
+      "'-handle_info/2-lc$^0/1-0-'/1": [
+        22,
+        28
+      ],
+      "create_window/0": [
+        317,
+        315
+      ],
+      "dialog/2": [
+        374,
+        395
+      ],
+      "handle_event/2": [
+        142,
+        174
+      ],
+      "handle_info/2": [
+        190,
+        212
+      ],
+      "init/1": [
+        37,
+        42
+      ],
+      "init_printer/1": [
+        24,
+        29
+      ],
+      "printout/4": [
+        44,
+        52
+      ],
+      "set_val/4": [
+        21,
+        22
+      ]
+    },
+    "extra": 0,
+    "lines": 1171,
+    "old": 9
+  },
+  {
+    "module": "mod_dir",
+    "remaining": 9,
+    "functions": {
+      "body/4": [
+        28,
+        27
+      ],
+      "dir/3": [
+        76,
+        74
+      ],
+      "do_dir/1": [
+        112,
+        140
+      ],
+      "footer/2": [
+        32,
+        34
+      ],
+      "format/2": [
+        53,
+        60
+      ],
+      "format/4": [
+        275,
+        300
+      ],
+      "header/2": [
+        67,
+        69
+      ],
+      "icon/1": [
+        229,
+        214
+      ],
+      "icon/2": [
+        92,
+        98
+      ]
+    },
+    "extra": 0,
+    "lines": 964,
+    "old": 9
+  },
+  {
+    "module": "ct_ssh",
+    "remaining": 9,
+    "functions": {
+      "'-init/3-fun-0-'/2": [
+        29,
+        46
+      ],
+      "call/3": [
+        17,
+        18
+      ],
+      "connect/3": [
+        206,
+        230
+      ],
+      "disconnect/1": [
+        39,
+        36
+      ],
+      "do_recv_response/5": [
+        204,
+        216
+      ],
+      "handle_msg/2": [
+        1558,
+        1545
+      ],
+      "init/3": [
+        108,
+        112
+      ],
+      "mod/1": [
+        17,
+        18
+      ],
+      "terminate/2": [
+        42,
+        40
+      ]
+    },
+    "extra": 0,
+    "lines": 2220,
+    "old": 9
+  },
+  {
+    "module": "trace",
+    "remaining": 10,
+    "functions": {
+      "ensure_tracer_module_loaded/2": [
+        41,
+        44
+      ],
+      "function/4": [
+        78,
+        102
+      ],
+      "info/3": [
+        67,
+        92
+      ],
+      "port/4": [
+        97,
+        134
+      ],
+      "process/4": [
+        97,
+        134
+      ],
+      "recv/3": [
+        76,
+        100
+      ],
+      "send/3": [
+        76,
+        100
+      ],
+      "session_create/3": [
+        67,
+        92
+      ],
+      "session_destroy/1": [
+        62,
+        88
+      ],
+      "session_info/1": [
+        90,
+        122
+      ]
+    },
+    "extra": 0,
+    "lines": 751,
+    "old": 10
+  },
+  {
+    "module": "demo",
+    "remaining": 12,
+    "functions": {
+      "'-create_subwindow/3-lc$^0/1-0-'/2": [
+        22,
+        30
+      ],
+      "'-init/1-fun-0-'/1": [
+        21,
+        23
+      ],
+      "'-init/1-fun-4-'/1": [
+        17,
+        18
+      ],
+      "find/1": [
+        34,
+        32
+      ],
+      "format/3": [
+        38,
+        37
+      ],
+      "handle_call/3": [
+        15,
+        16
+      ],
+      "handle_event/2": [
+        268,
+        264
+      ],
+      "handle_info/2": [
+        23,
+        23
+      ],
+      "init/1": [
+        305,
+        320
+      ],
+      "load_code/2": [
+        43,
+        44
+      ],
+      "load_example/2": [
+        45,
+        50
+      ],
+      "terminate/2": [
+        23,
+        21
+      ]
+    },
+    "extra": 0,
+    "lines": 854,
+    "old": 12
+  },
+  {
+    "module": "ex_webview",
+    "remaining": 12,
+    "functions": {
+      "'-create_buttons/2-fun-5-'/3": [
+        15,
+        15
+      ],
+      "'-do_init/1-lc$^0/1-0-'/2": [
+        15,
+        19
+      ],
+      "button/2": [
+        282,
+        211
+      ],
+      "create_button/2": [
+        26,
+        27
+      ],
+      "create_buttons/2": [
+        154,
+        158
+      ],
+      "create_flex_panel/2": [
+        7,
+        7
+      ],
+      "create_pair/3": [
+        34,
+        40
+      ],
+      "create_passive_checkbox/2": [
+        28,
+        25
+      ],
+      "do_init/1": [
+        101,
+        110
+      ],
+      "handle_event/2": [
+        82,
+        100
+      ],
+      "handle_info/2": [
+        52,
+        65
+      ],
+      "update_passive_boxes/2": [
+        142,
+        102
+      ]
+    },
+    "extra": 0,
+    "lines": 938,
+    "old": 12
+  },
+  {
+    "module": "snmpm_usm",
+    "remaining": 12,
+    "functions": {
+      "aes_decrypt/3": [
+        9,
+        15
+      ],
+      "aes_encrypt/4": [
+        10,
+        14
+      ],
+      "authenticate_incoming/4": [
+        92,
+        104
+      ],
+      "authenticate_outgoing/5": [
+        34,
+        34
+      ],
+      "encrypt/6": [
+        95,
+        96
+      ],
+      "generate_outgoing_msg/5": [
+        186,
+        236
+      ],
+      "get_aes_salt/0": [
+        36,
+        46
+      ],
+      "get_des_salt/0": [
+        39,
+        48
+      ],
+      "is_auth/8": [
+        263,
+        308
+      ],
+      "process_incoming_msg/4": [
+        175,
+        226
+      ],
+      "try_decrypt/5": [
+        79,
+        105
+      ],
+      "try_encrypt/5": [
+        27,
+        29
+      ]
+    },
+    "extra": 0,
+    "lines": 1045,
+    "old": 12
+  },
+  {
+    "module": "tls_handshake",
+    "remaining": 13,
+    "functions": {
+      "client_hello/11": [
+        81,
+        85
+      ],
+      "decode_handshake/3": [
+        69,
+        91
+      ],
+      "do_hello/7": [
+        46,
+        52
+      ],
+      "enc_handshake/2": [
+        54,
+        76
+      ],
+      "encode_handshake/2": [
+        23,
+        27
+      ],
+      "get_signature_ext/3": [
+        40,
+        59
+      ],
+      "get_tls_handshakes/4": [
+        14,
+        25
+      ],
+      "get_tls_handshakes_aux/4": [
+        101,
+        106
+      ],
+      "handle_client_hello/5": [
+        142,
+        175
+      ],
+      "handle_client_hello_extensions/10": [
+        30,
+        35
+      ],
+      "hello/4": [
+        149,
+        173
+      ],
+      "hello/5": [
+        154,
+        202
+      ],
+      "ocsp_nonce/1": [
+        24,
+        36
+      ]
+    },
+    "extra": 0,
+    "lines": 927,
+    "old": 13
+  },
+  {
+    "module": "snmpc_mib_to_hrl",
+    "remaining": 14,
+    "functions": {
+      "'-insert_notifs/2-lc$^0/1-0-'/1": [
+        23,
+        25
+      ],
+      "compile/3": [
+        52,
+        58
+      ],
+      "convert/1": [
+        24,
+        24
+      ],
+      "convert/3": [
+        75,
+        72
+      ],
+      "ins_enums/3": [
+        33,
+        39
+      ],
+      "ins_mes/3": [
+        68,
+        84
+      ],
+      "ins_types/3": [
+        56,
+        62
+      ],
+      "insert_defvals2/2": [
+        81,
+        103
+      ],
+      "insert_notifs/2": [
+        33,
+        33
+      ],
+      "insert_notifs2/2": [
+        33,
+        39
+      ],
+      "insert_oids2/2": [
+        119,
+        128
+      ],
+      "insert_range2/2": [
+        168,
+        205
+      ],
+      "resolve/5": [
+        102,
+        97
+      ],
+      "set_verbosity/2": [
+        58,
+        78
+      ]
+    },
+    "extra": 0,
+    "lines": 925,
+    "old": 14
+  },
+  {
+    "module": "dets_server",
+    "remaining": 14,
+    "functions": {
+      "'-handle_call/3-fun-0-'/2": [
+        8,
+        13
+      ],
+      "'-handle_info/2-fun-1-'/2": [
+        17,
+        27
+      ],
+      "'-pending_call/7-fun-0-'/7": [
+        40,
+        56
+      ],
+      "do_internal_open/3": [
+        63,
+        73
+      ],
+      "do_link/2": [
+        57,
+        58
+      ],
+      "do_open/5": [
+        52,
+        60
+      ],
+      "do_unlink/2": [
+        56,
+        54
+      ],
+      "ensure_started/0": [
+        24,
+        30
+      ],
+      "handle_call/3": [
+        65,
+        87
+      ],
+      "handle_close/4": [
+        145,
+        154
+      ],
+      "handle_info/2": [
+        220,
+        254
+      ],
+      "pending_call/7": [
+        31,
+        43
+      ],
+      "pid2name/1": [
+        30,
+        30
+      ],
+      "request/2": [
+        64,
+        88
+      ]
+    },
+    "extra": 0,
+    "lines": 872,
+    "old": 14
+  },
+  {
+    "module": "dbg_wx_win",
+    "remaining": 14,
+    "functions": {
+      "'-create_menu_item/5-fun-2-'/6": [
+        24,
+        28
+      ],
+      "'-create_menu_item/5-lc$^0/1-0-'/1": [
+        26,
+        33
+      ],
+      "add_break/3": [
+        107,
+        115
+      ],
+      "confirm/2": [
+        32,
+        33
+      ],
+      "create_menu_item/5": [
+        228,
+        248
+      ],
+      "create_menus/4": [
+        54,
+        55
+      ],
+      "delete_break/1": [
+        18,
+        26
+      ],
+      "entry/4": [
+        61,
+        68
+      ],
+      "find_icon/1": [
+        43,
+        42
+      ],
+      "menu_name/2": [
+        48,
+        53
+      ],
+      "motion/2": [
+        30,
+        35
+      ],
+      "to_string/1": [
+        37,
+        43
+      ],
+      "update_break/2": [
+        47,
+        57
+      ],
+      "verify/2": [
+        50,
+        54
+      ]
+    },
+    "extra": 0,
+    "lines": 805,
+    "old": 15
+  },
+  {
+    "module": "cdv_wx",
+    "remaining": 15,
+    "functions": {
+      "add_page/4": [
+        22,
+        21
+      ],
+      "default_menus/0": [
+        15,
+        45
+      ],
+      "do_load_dump/2": [
+        57,
+        54
+      ],
+      "erts_doc_dir/0": [
+        44,
+        45
+      ],
+      "get_active_pid/1": [
+        91,
+        79
+      ],
+      "get_internal_help_doc/1": [
+        25,
+        28
+      ],
+      "handle_call/3": [
+        14,
+        17
+      ],
+      "handle_cast/2": [
+        27,
+        28
+      ],
+      "handle_event/2": [
+        176,
+        210
+      ],
+      "handle_info/2": [
+        38,
+        45
+      ],
+      "init/1": [
+        155,
+        163
+      ],
+      "load_dump/2": [
+        48,
+        51
+      ],
+      "maybe_warn_filename/1": [
+        38,
+        57
+      ],
+      "pid2panel/2": [
+        66,
+        67
+      ],
+      "setup/1": [
+        144,
+        151
+      ]
+    },
+    "extra": 0,
+    "lines": 960,
+    "old": 15
+  },
+  {
+    "module": "ct_cover",
+    "remaining": 15,
+    "functions": {
+      "'-add_nodes/1-lc$^0/1-0-'/2": [
+        33,
+        40
+      ],
+      "'-remove_excludes_and_dups/1-lc$^0/1-0-'/2": [
+        26,
+        38
+      ],
+      "'-remove_nodes/1-lc$^0/1-0-'/2": [
+        31,
+        36
+      ],
+      "add_nodes/1": [
+        58,
+        61
+      ],
+      "analyse_files/5": [
+        84,
+        75
+      ],
+      "collect_apps/2": [
+        31,
+        26
+      ],
+      "files2mods/1": [
+        24,
+        23
+      ],
+      "files2mods1/1": [
+        35,
+        39
+      ],
+      "get_app_info/3": [
+        345,
+        487
+      ],
+      "get_cover_opts/4": [
+        28,
+        28
+      ],
+      "get_files/5": [
+        80,
+        81
+      ],
+      "get_spec_test/1": [
+        155,
+        190
+      ],
+      "remove_excludes_and_dups/1": [
+        22,
+        23
+      ],
+      "remove_nodes/1": [
+        57,
+        56
+      ],
+      "test_files/2": [
+        30,
+        30
+      ]
+    },
+    "extra": 0,
+    "lines": 1039,
+    "old": 15
+  },
+  {
+    "module": "dtls_packet_demux",
+    "remaining": 14,
+    "functions": {
+      "call/2": [
+        31,
+        45
+      ],
+      "dispatch/4": [
+        85,
+        75
+      ],
+      "do_close/1": [
+        39,
+        39
+      ],
+      "do_set_emulated_opts/2": [
+        46,
+        64
+      ],
+      "emulated_opts_list/3": [
+        33,
+        49
+      ],
+      "get_socket_opts/3": [
+        16,
+        16
+      ],
+      "handle_active_once/3": [
+        96,
+        104
+      ],
+      "handle_call/3": [
+        267,
+        297
+      ],
+      "handle_cast/2": [
+        56,
+        60
+      ],
+      "handle_datagram/3": [
+        49,
+        54
+      ],
+      "handle_info/2": [
+        269,
+        325
+      ],
+      "init/1": [
+        56,
+        55
+      ],
+      "set_socket_opts/3": [
+        16,
+        16
+      ],
+      "setup_new_connection/5": [
+        117,
+        123
+      ]
+    },
+    "extra": 0,
+    "lines": 1176,
+    "old": 15
+  },
+  {
+    "module": "xref_reader",
+    "remaining": 15,
+    "functions": {
+      "adjust_arity/2": [
+        36,
+        38
+      ],
+      "check_funarg/4": [
+        58,
+        63
+      ],
+      "clauses/2": [
+        9,
+        14
+      ],
+      "clauses/4": [
+        42,
+        52
+      ],
+      "eval_args/7": [
+        65,
+        69
+      ],
+      "expr/2": [
+        312,
+        476
+      ],
+      "external_call/6": [
+        206,
+        234
+      ],
+      "form/2": [
+        75,
+        146
+      ],
+      "forms/2": [
+        38,
+        45
+      ],
+      "fun_args/2": [
+        30,
+        31
+      ],
+      "funarg/2": [
+        34,
+        53
+      ],
+      "handle_call/5": [
+        49,
+        89
+      ],
+      "handle_call/6": [
+        30,
+        33
+      ],
+      "mod_fun/2": [
+        24,
+        26
+      ],
+      "term2list/3": [
+        54,
+        57
+      ]
+    },
+    "extra": 0,
+    "lines": 1062,
+    "old": 15
+  },
+  {
+    "module": "httpd_response",
+    "remaining": 16,
+    "functions": {
+      "add_default_headers/2": [
+        30,
+        31
+      ],
+      "create_header/2": [
+        51,
+        63
+      ],
+      "generate_and_send_response/1": [
+        106,
+        120
+      ],
+      "get_connection/2": [
+        16,
+        16
+      ],
+      "handle_headers/2": [
+        20,
+        27
+      ],
+      "map_status_code/2": [
+        48,
+        35
+      ],
+      "send_body/3": [
+        102,
+        110
+      ],
+      "send_chunk/3": [
+        33,
+        50
+      ],
+      "send_final_chunk/3": [
+        25,
+        25
+      ],
+      "send_header/3": [
+        63,
+        69
+      ],
+      "send_response/3": [
+        38,
+        38
+      ],
+      "send_response_old/3": [
+        133,
+        156
+      ],
+      "send_status/4": [
+        81,
+        84
+      ],
+      "split_header/2": [
+        32,
+        39
+      ],
+      "transform/1": [
+        71,
+        114
+      ],
+      "traverse_modules/2": [
+        78,
+        115
+      ]
+    },
+    "extra": 0,
+    "lines": 927,
+    "old": 16
+  },
+  {
+    "module": "edoc_types",
+    "remaining": 16,
+    "functions": {
+      "'-arg_anns/3-lc$^0/1-0-'/3": [
+        31,
+        32
+      ],
+      "'-map/4-lc$^0/1-0-'/4": [
+        32,
+        37
+      ],
+      "arg_descs/1": [
+        8,
+        10
+      ],
+      "arg_name/1": [
+        10,
+        14
+      ],
+      "arg_names/1": [
+        8,
+        10
+      ],
+      "find/3": [
+        25,
+        30
+      ],
+      "infer_module_app/1": [
+        31,
+        32
+      ],
+      "is_desc/1": [
+        6,
+        10
+      ],
+      "is_name/1": [
+        6,
+        10
+      ],
+      "is_predefined/2": [
+        16,
+        16
+      ],
+      "range_desc/1": [
+        14,
+        17
+      ],
+      "set_arg_anns/3": [
+        20,
+        26
+      ],
+      "to_ref/1": [
+        39,
+        53
+      ],
+      "to_xml/3": [
+        667,
+        724
+      ],
+      "update/3": [
+        34,
+        46
+      ],
+      "wrap_utype/3": [
+        27,
+        31
+      ]
+    },
+    "extra": 0,
+    "lines": 974,
+    "old": 16
+  },
+  {
+    "module": "megaco_filter",
+    "remaining": 16,
+    "functions": {
+      "'-do_filter_contents/4-lc$^0/1-0-'/2": [
+        28,
+        30
+      ],
+      "'-do_filter_contents/4-lc$^1/1-1-'/2": [
+        28,
+        30
+      ],
+      "append_serial/2": [
+        27,
+        30
+      ],
+      "do_filter_actor/1": [
+        138,
+        176
+      ],
+      "do_filter_contents/4": [
+        668,
+        742
+      ],
+      "do_string_to_term/3": [
+        41,
+        45
+      ],
+      "filter/1": [
+        25,
+        26
+      ],
+      "filter_actor/1": [
+        18,
+        24
+      ],
+      "filter_actors/3": [
+        86,
+        89
+      ],
+      "filter_user_actor/1": [
+        21,
+        24
+      ],
+      "prepend_error/1": [
+        17,
+        20
+      ],
+      "pretty/2": [
+        113,
+        115
+      ],
+      "pretty_error/1": [
+        71,
+        72
+      ],
+      "raw_filter/1": [
+        26,
+        30
+      ],
+      "start/1": [
+        17,
+        22
+      ],
+      "term_to_string/1": [
+        28,
+        29
+      ]
+    },
+    "extra": 0,
+    "lines": 1352,
+    "old": 16
+  },
+  {
+    "module": "asn1ct_partial_decode",
+    "remaining": 17,
+    "functions": {
+      "'-get_tag_command/3-lc$^2/1-0-'/4": [
+        37,
+        43
+      ],
+      "anonymous_dec_command/2": [
+        15,
+        15
+      ],
+      "concat_tags/2": [
+        6,
+        7
+      ],
+      "exclusive_decode/2": [
+        20,
+        20
+      ],
+      "exclusive_decode_1/2": [
+        50,
+        52
+      ],
+      "exclusive_decode_2/3": [
+        38,
+        37
+      ],
+      "exclusive_decode_choice_cs/3": [
+        112,
+        119
+      ],
+      "exclusive_decode_command/3": [
+        179,
+        194
+      ],
+      "exclusive_decode_map/2": [
+        46,
+        50
+      ],
+      "get_components/1": [
+        46,
+        77
+      ],
+      "get_referenced_type/2": [
+        24,
+        28
+      ],
+      "get_tag_command/2": [
+        76,
+        103
+      ],
+      "get_tag_command/3": [
+        97,
+        116
+      ],
+      "prepare_item/2": [
+        50,
+        52
+      ],
+      "selective_decode1/2": [
+        27,
+        30
+      ],
+      "selective_decode2/2": [
+        63,
+        65
+      ],
+      "selective_decode_command/3": [
+        217,
+        215
+      ]
+    },
+    "extra": 0,
+    "lines": 1103,
+    "old": 17
+  },
+  {
+    "module": "tftp_lib",
+    "remaining": 17,
+    "functions": {
+      "'-do_parse_config/2-fun-0-'/2": [
+        27,
+        27
+      ],
+      "add_default_callbacks/1": [
+        22,
+        25
+      ],
+      "code_character/1": [
+        12,
+        13
+      ],
+      "decode_error_code/1": [
+        34,
+        44
+      ],
+      "decode_msg/1": [
+        22,
+        25
+      ],
+      "decode_options/1": [
+        21,
+        30
+      ],
+      "decode_string/3": [
+        42,
+        64
+      ],
+      "decode_strings/2": [
+        6,
+        8
+      ],
+      "do_decode_msg/1": [
+        126,
+        144
+      ],
+      "do_decode_strings/3": [
+        29,
+        46
+      ],
+      "do_parse_config/2": [
+        434,
+        519
+      ],
+      "encode_error_code/1": [
+        40,
+        41
+      ],
+      "encode_msg/1": [
+        84,
+        108
+      ],
+      "host_to_string/1": [
+        87,
+        84
+      ],
+      "int16_to_hex/1": [
+        38,
+        40
+      ],
+      "parse_config/1": [
+        8,
+        10
+      ],
+      "replace_val/3": [
+        40,
+        43
+      ]
+    },
+    "extra": 0,
+    "lines": 1072,
+    "old": 17
+  },
+  {
+    "module": "dbg_iserver",
+    "remaining": 17,
+    "functions": {
+      "'-handle_call/3-fun-2-'/4": [
+        38,
+        40
+      ],
+      "'-handle_call/3-fun-3-'/4": [
+        38,
+        40
+      ],
+      "'-handle_call/3-lc$^0/1-1-'/1": [
+        29,
+        0
+      ],
+      "'-handle_call/3-lc$^1/1-0-'/2": [
+        29,
+        0
+      ],
+      "'-handle_cast/2-fun-1-'/2": [
+        14,
+        17
+      ],
+      "'-handle_cast/2-fun-2-'/3": [
+        37,
+        38
+      ],
+      "'-handle_cast/2-fun-3-'/3": [
+        24,
+        38
+      ],
+      "'-send_all/3-lc$^0/1-0-'/1": [
+        24,
+        25
+      ],
+      "auto_attach/3": [
+        48,
+        61
+      ],
+      "get_proc/2": [
+        28,
+        40
+      ],
+      "handle_call/3": [
+        820,
+        1054
+      ],
+      "handle_cast/2": [
+        417,
+        453
+      ],
+      "handle_info/2": [
+        134,
+        163
+      ],
+      "keyinsert/3": [
+        27,
+        41
+      ],
+      "list_setelement/4": [
+        20,
+        28
+      ],
+      "mapfilter/2": [
+        31,
+        32
+      ],
+      "send_all/3": [
+        54,
+        64
+      ]
+    },
+    "extra": 0,
+    "lines": 1812,
+    "old": 17
+  }
+]

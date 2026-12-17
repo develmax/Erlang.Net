@@ -1,0 +1,13 @@
+compiler/beam/folds-pure-boolean-dispatch-after-effectful-local-call
+compiler/beam/guard-comparison-keeps-proven-integer-type
+compiler/beam/guard-negative-mask-keeps-integer-proof
+compiler/beam/keeps-guarded-record-boolean-effects-in-registers
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic
+compiler/beam/owns-ordered-pair-update-frames-by-branch
+compiler/beam/protects-paired-comma-guard-boolean-values
+compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry
+compiler/beam/reuses-straight-line-record-proof
+compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

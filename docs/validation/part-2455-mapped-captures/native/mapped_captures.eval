@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=mapped_captures,{module,M}=code:load_abs(filename:rootname(File)),
+[{1,a,b},{2,a,b}]=M:run([{x,1},{y,2}],a,b),2=erase(seen),
+[]=M:run([],a,b),[{x,a,b,c}]=M:wide([{x,1}],a,b,c),
+[{z,b,a}]=M:other([{1,z}],a,b),
+{'EXIT',{badarg,_}}=(catch M:run([{ok,before},wrong],a,b)),before=erase(seen),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run([{ok,first}|tail],a,b)),first=erase(seen),
+[{3,a,b},{4,a,b}]=M:via([3,4],a,b),4=erase(seen),[{b,a,3}]=M:via_alt([3],a,b),
+{'EXIT',{{badfun,bad},_}}=(catch M:dynamic(bad,[x],a,b)),
+{'EXIT',{{badarity,_},_}}=(catch M:dynamic(fun()->ok end,[x],a,b)),
+io:format("ok~n"),halt().

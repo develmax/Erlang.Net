@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),P=self(),G=group_leader(),W=spawn(fun()->receive {start_type,Pid} -> Pid!{start_type,normal} end end),true=group_leader(W,P),normal=M:start_type(),true=group_leader(G,P),io:format("ok~n"),halt().

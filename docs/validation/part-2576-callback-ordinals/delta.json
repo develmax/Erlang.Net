@@ -1,0 +1,82 @@
+{
+  "beam_core_to_ssa": {
+    "total": 343,
+    "equal": 47,
+    "old": 47,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 58
+  },
+  "beam_ssa_opt": {
+    "total": 324,
+    "equal": 20,
+    "old": 20,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 28
+  },
+  "dialyzer_contracts": {
+    "total": 112,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "diameter_codegen": {
+    "total": 184,
+    "equal": 94,
+    "old": 92,
+    "gained": [
+      "'-avp/4-fun-4-'/2",
+      "'-avp/4-inlined-2-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-avp/4-fun-4-'/2",
+      "'-avp/4-inlined-0-'/1",
+      "'-avp/4-inlined-2-'/1"
+    ],
+    "extra": 2
+  },
+  "erl_features": {
+    "total": 63,
+    "equal": 27,
+    "old": 25,
+    "gained": [
+      "'-init_features/0-inlined-2-'/1",
+      "'-init_features/0-inlined-3-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init_features/0-fun-4-'/2",
+      "'-init_features/0-fun-5-'/3",
+      "'-init_features/0-inlined-0-'/1",
+      "'-init_features/0-inlined-1-'/2",
+      "'-init_features/0-inlined-2-'/1",
+      "'-init_features/0-inlined-3-'/2"
+    ],
+    "extra": 1
+  },
+  "erl_lint": {
+    "total": 612,
+    "equal": 142,
+    "old": 142,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 8
+  },
+  "sofs": {
+    "total": 255,
+    "equal": 38,
+    "old": 38,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 4
+  }
+}

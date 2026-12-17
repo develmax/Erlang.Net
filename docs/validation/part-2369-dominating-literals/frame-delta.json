@@ -1,0 +1,58 @@
+[
+  {
+    "module": "logger_simple_h",
+    "function": "display_report/2",
+    "reference": {
+      "width": [
+        2
+      ],
+      "instructions": 33,
+      "moves": 9,
+      "stackUses": 5
+    },
+    "parent": {
+      "width": [
+        3
+      ],
+      "instructions": 37,
+      "moves": 13,
+      "stackUses": 12
+    },
+    "current": {
+      "width": [
+        3
+      ],
+      "instructions": 34,
+      "moves": 9,
+      "stackUses": 10
+    }
+  },
+  {
+    "module": "pubkey_os_cacerts",
+    "function": "load_nif/0",
+    "reference": {
+      "width": [
+        2
+      ],
+      "instructions": 65,
+      "moves": 12,
+      "stackUses": 9
+    },
+    "parent": {
+      "width": [
+        4
+      ],
+      "instructions": 73,
+      "moves": 14,
+      "stackUses": 20
+    },
+    "current": {
+      "width": [
+        3
+      ],
+      "instructions": 64,
+      "moves": 10,
+      "stackUses": 14
+    }
+  }
+]

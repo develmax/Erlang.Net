@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=rec_env,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+A=M:empty(),true=M:is_empty(A),B=M:bind(x,1,A),
+C=M:bind_list([a,b],[2,3],B),3=M:size(C),[a,b,x]=M:keys(C),
+[{a,2},{b,3},{x,1}]=M:to_list(C),false=M:is_empty(C),
+D=M:bind_recursive([k],[5],fun(V,E)->V+M:get(x,E) end,C),
+6=M:get(k,D), {ok,1}=M:lookup(x,D),error=M:lookup(z,D),
+{throw,{undefined,z}}=Reason(fun()->M:get(z,D) end),
+true=M:is_defined(k,D),false=M:is_defined(k,M:delete(k,D)),
+false=M:is_defined(M:new_key(C),C),3=length(M:new_keys(3,C)),
+io:format("ok ~p~n",[M]),halt().

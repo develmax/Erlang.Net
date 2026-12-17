@@ -35,6 +35,15 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 1; index + 3 < body.Count; index++)
         {
+            if (ForwardSavedArgument(index))
+            {
+                while (index + 1 < body.Count && body[index + 1].Offset < copied)
+                {
+                    index++;
+                }
+                continue;
+            }
+
             if (body[index - 1].Definition.Opcode is not (LocalCall or ExternalCall)
                 || body[index] is not
                 {
@@ -89,6 +98,90 @@ internal sealed partial class BeamModuleCompiler
 
         return result.ToArray();
 
+        bool ForwardSavedArgument(int save)
+        {
+            if (save + 4 >= body.Count
+                || body[save] is not
+                {
+                    Definition.Opcode: Move, Operands: [
+                    { Kind: BeamOperandParameters.X, Value.Sign: > 0, TypeIndex: null } source,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } slot]
+                }
+                || body[save + 1] is not
+                {
+                    Definition.Opcode: PutList, Operands: [_, _, { Kind: BeamOperandParameters.X, Value.Sign: > 0, TypeIndex: null } list]
+                }
+                || list == source
+                || body[save + 2] is not
+                {
+                    Definition.Opcode: Move, Operands: [var constant, { Kind: BeamOperandParameters.X, Value.Sign: > 0, TypeIndex: null } target]
+                }
+                || !(IsFrameCopyLiteral(constant) || constant.Kind == BeamOperandParameters.Nil)
+                || target == list || body[save + 3] is not
+                {
+                    Definition.Opcode: Move, Operands: [var restored, { Kind: BeamOperandParameters.X, Value.IsZero: true, TypeIndex: null } zero]
+                })
+            {
+                return false;
+            }
+
+            // Resolve the simultaneous argument moves before overwriting a live X alias.
+            if (restored == slot && target == source && CallArity(save + 4) > System.Numerics.BigInteger.Max(list.Value, target.Value))
+            {
+                result.Write(code.Span[copied..body[save + 2].Offset]);
+                result.WriteByte(Move);
+                WriteRegister(result, source);
+                WriteRegister(result, zero);
+                result.Write(code.Span[body[save + 2].Offset..body[save + 3].Offset]);
+                copied = body[save + 4].Offset;
+
+                return true;
+            }
+
+            // A cons may use its final argument register when the displaced value has a frame copy.
+            // No other argument may still need the temporary or the displaced register.
+            if (restored != source || target == source || !IsMove(body[save + 4], list, source))
+            {
+                return false;
+            }
+
+            int arity = CallArity(save + 5);
+            if (arity <= source.Value || arity <= target.Value || list.Value < arity)
+            {
+                return false;
+            }
+
+            using var register = new MemoryStream();
+            WriteRegister(register, list);
+            int end = body[save + 2].Offset;
+            int destination = end - (int)register.Length;
+            if (destination <= body[save + 1].Offset || !code.Span[destination..end].SequenceEqual(register.ToArray()))
+            {
+                return false;
+            }
+
+            result.Write(code.Span[copied..destination]);
+            WriteRegister(result, source);
+            result.Write(code.Span[end..body[save + 3].Offset]);
+            result.WriteByte(Move);
+            WriteRegister(result, slot);
+            WriteRegister(result, zero);
+            copied = body[save + 5].Offset;
+
+            return true;
+        }
+
+        int CallArity(int index)
+        {
+            while (index < body.Count && body[index].Definition.Opcode == Line)
+            {
+                index++;
+            }
+
+            return index < body.Count && body[index].Definition.Opcode is LocalCall or ExternalCall
+                ? (int)body[index].Operands[0].Value : 0;
+        }
+
         int? ReadRetainedX0Reload(int first, BeamOperand saved, BeamOperand resultRegister)
         {
             int highestArgument = 0;
@@ -101,7 +194,7 @@ internal sealed partial class BeamModuleCompiler
                         Operands: [
                         {
                             Kind: BeamOperandParameters.Atom or BeamOperandParameters.Integer
-                        or BeamOperandParameters.Nil
+                        or BeamOperandParameters.LiteralValue or BeamOperandParameters.Nil
                         },
                         { Kind: BeamOperandParameters.X, Value.Sign: > 0, TypeIndex: null } argument]
                     })

@@ -1,0 +1,82 @@
+{
+  "lib\\compiler-10.0.6\\ebin\\beam_asm.beam": {
+    "status": "Different",
+    "expected": "88871a9c8e47ae6de75c8eaeb05a24150cc83abb62dd47bc2c59b75b7cea5879",
+    "actual": "306dbe95a810f5dc24027edfcbb4cdd866058ac52920616edccd8c1675529b0c"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_call_types.beam": {
+    "status": "Different",
+    "expected": "b66852e44f4a53f6635a51635d435f960d971bb345bb8ed75cd0cdad30fdad20",
+    "actual": "41c4876bbb04fe2d87c9008fb5b308a46f0eff792f00f180747ed23bb21b94e0"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_core_to_ssa.beam": {
+    "status": "Different",
+    "expected": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+    "actual": "df3c0aceaa77f26312c21e12c470971dcbfe121665df994feb9715fa818cdf4d"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_doc.beam": {
+    "status": "Different",
+    "expected": "02480eb89f9dba82f6e2877b5a2cc9268a8c11f7a2a9e97ea4a78b4e9285dfc5",
+    "actual": "ccd9a8a7029ace2d023e5798cca1ef45d888854eef37fc4b779e3e218a8c2668"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_ssa_alias.beam": {
+    "status": "Different",
+    "expected": "b3e46feb8eacb45e29ff5e2f6a89042ff6a76115a1886ad1254c5df50aea166f",
+    "actual": "2f10ee273803a5f228aac86e123ae94c80bdce32e6621badbfcf5ab65b56467a"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_ssa_bsm.beam": {
+    "status": "Different",
+    "expected": "3a7b12e0fdc0bf482807846b19eb2dd1cc043fc1ff41260a32d4cd7c5583cf6f",
+    "actual": "935ecd928f255561470ed28a5b045c891b20014b30c85dc7911d9f52ab9f3541"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_ssa_codegen.beam": {
+    "status": "Different",
+    "expected": "d16c48d3bad5275a250b515e7879959fad236d8678c20323deb05727cc7044ac",
+    "actual": "885bcd6e59be8b41e1f813e4a9b8cb0b6dc4c50446d4f563aca0d02032c471b6"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_ssa_opt.beam": {
+    "status": "Different",
+    "expected": "c293abe739a514a78bcd7c904fd4d53e61957099c413cdad04ef013d9d5d3721",
+    "actual": "179f79783d3e04e5f6235140ed03c738fd3412bb0aaafccdc1efd40bebc14671"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_ssa_pre_codegen.beam": {
+    "status": "Different",
+    "expected": "1a9322001212b8fd857ec8c314943460079d6e52f255590346fccb1e770fafb3",
+    "actual": "1da24fbe9132e81780508324cc38528032ca3a539643013d2d081e4008703c82"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_types.beam": {
+    "status": "Different",
+    "expected": "5425632dba60a320b37fb15a1039d692bd267dcaa21b5030250fbd31e2690f19",
+    "actual": "3c1943acf87e03883af5b604f73923d4596b8393270f8876f37963c55de68870"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_validator.beam": {
+    "status": "Different",
+    "expected": "136091b2031857f4ecb5db75eafcb61031178654fe5e3a83eef4e8eb95a46cf1",
+    "actual": "126fd22081db90617529c72522ac307e8370ea18395ed67c6d193576267a726b"
+  },
+  "lib\\compiler-10.0.6\\ebin\\cerl_inline.beam": {
+    "status": "Different",
+    "expected": "fa44036141be73aacf1d4a298d4595e7452c415365689fb0c6978156e6499a6e",
+    "actual": "2c95c73d5b5c5bb91182f6805e55c3221074f26130bcffa855c31bca9451237e"
+  },
+  "lib\\compiler-10.0.6\\ebin\\compile.beam": {
+    "status": "Different",
+    "expected": "142d29bf0a3c0395b432f20f2568aec3c9ed749213d6957fde7ae132f14b3a3b",
+    "actual": "9a237a072b0168323ade87c1f2d1939624dea0c9ab79c36b500b25dc9dc10bd8"
+  },
+  "lib\\compiler-10.0.6\\ebin\\core_lint.beam": {
+    "status": "Different",
+    "expected": "4707d06206ad4c573b1f4caeff9f5d4398fe79ede45f76a542eb75370cc3e42b",
+    "actual": "3cfa47460a1307c2c193d1179fee7b2d3e813c81fc45d21b3b058fde41643a5c"
+  },
+  "lib\\compiler-10.0.6\\ebin\\sys_core_fold.beam": {
+    "status": "Different",
+    "expected": "06768ab2549c709b12ddc9a7d38c688886bafe9f89dcd67591d8a083437b62ba",
+    "actual": "dd93eff46075f4c818678c3421681919fec39eb793dd2d5cf39fb94ff66b90d0"
+  },
+  "lib\\compiler-10.0.6\\ebin\\v3_core.beam": {
+    "status": "Different",
+    "expected": "868defdbed8248054c43cbd1ab213ef8b1b0e6fb7845398e374cb4cf06b837cb",
+    "actual": "4f2a82ad4aafe27cd0fe63601ee7b32adc490ae7f6e5cb92513f9b0b01638cad"
+  }
+}

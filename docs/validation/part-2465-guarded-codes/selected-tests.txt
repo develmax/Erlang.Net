@@ -1,0 +1,17 @@
+compiler/beam/guard-comparison-keeps-proven-integer-type
+compiler/beam/guard-negative-mask-keeps-integer-proof
+compiler/beam/joins-private-atom-and-tuple-selector-entry-types
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-typed-float-rounding-operands-and-captures
+compiler/beam/places-bound-function-value-calls-on-their-own-terminal-edges
+compiler/beam/places-independent-protected-frames-after-literal-entry-guard
+compiler/beam/removes-literal-moves-proven-by-a-guard
+compiler/beam/retains-proven-recursive-integer-entry-kind
+compiler/beam/selects-local-function-references-by-exact-integer-guards
+compiler/beam/size-result-propagates-range-through-argument-copies
+compiler/beam/types-private-entry-from-integer-stack-elements
+compiler/beam/types-private-selectors-from-unsigned-octet-matches
+compiler/beam/uses-successful-tuple-size-bounds-in-guards
+compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=captured_types,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{ok,1},{bad,2}], [{ok,1}]=M:filter(ok,L),[{bad,2}]=M:both(ok,L),
+[{3,ok}]=M:open(3,[{3,ok},{ok,3}]),[{3,ok}]=M:conditional(3,[{3,ok}]),
+P=M:pred(8),true=P(9),false=P(8),true=P(8.5),
+{'EXIT',{function_clause,_}}=(catch M:filter(1,L)),
+io:format("ok~n"),halt().

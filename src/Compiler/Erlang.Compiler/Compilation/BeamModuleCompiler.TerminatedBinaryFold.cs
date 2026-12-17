@@ -6,8 +6,473 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record ModeScan(
+            FunctionDefinition Scan,
+            Expr.Call Finish,
+            Expr.Call Read,
+            FunctionDefinition Reader,
+            BitPatternSegment Field,
+            Expr.Call Collect,
+            Atom Plain,
+            Atom Mapped,
+            Integer Low,
+            Integer High,
+            Integer Offset,
+            Expr.Binary Subtract,
+            Expr.Call Throw,
+            Term Reason
+        );
+
+        private ModeScan? ReadModeScan(FunctionDefinition scan)
+        {
+            if (scan.Arity != 3 || scan.IsInlineFailure || owner.IsDeclaredNative((scan.Name, scan.Arity))
+                || scan.Clauses is not [
+                {
+                    Guard: null, Patterns: [BitPattern { Segments.Count: 0 }, var unused, Pattern.Variable collected],
+                    Body: Expr.Call { Arguments: [Expr.Variable all] } finish
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable bytes, Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest }, Pattern.Variable acc],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable item, Pattern.Variable remaining] },
+                            Value: Expr.Call { Arguments: [Expr.Variable source, Expr.Variable option, var seed] } read
+                        },
+                    Expr.If
+                        {
+                            Clauses: [
+                            { Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable test, Right: var empty }, Body: Expr.Call repeat },
+                            { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: Expr.Call advance }]
+                        }]
+                    }
+                }]
+                || !IndependentOf(unused, collected) || IsWildcard(collected) || all.Name != collected.Name
+                || !BindActionCall(ref finish) || !DistinctBindings(
+                    bytes,
+                    head,
+                    rest,
+                    acc,
+                    item,
+                    remaining
+                )
+                || bytes.Name != source.Name || head.Name != option.Name || !Empty(seed) || !Empty(empty) || test.Name != rest.Name
+                || !Continues(
+                    repeat,
+                    true,
+                    remaining,
+                    head,
+                    rest,
+                    item,
+                    acc
+                ) || !Continues(
+                    advance,
+                    false,
+                    remaining,
+                    head,
+                    rest,
+                    item,
+                    acc
+                )
+                || DirectiveTarget(read) is not { IsInlineFailure: false } reader || reader.Name == scan.Name
+                || reader.Clauses is not [
+                {
+                    Guard: null, Patterns: [BitPattern { Segments: [var field, var tail] }, Pattern.Variable mode, Pattern.Variable buffer],
+                    Body: Expr.If
+                    {
+                        Clauses: [
+                        {
+                            Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable value, Right: Expr.Literal { Value: Integer zero } },
+                            Body: Expr.Tuple { Items: [Expr.Call { Arguments: [Expr.Variable input] } collect, Expr.Variable suffix] }
+                        },
+                        {
+                            Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable keep, Right: Expr.Literal { Value: Atom plain } },
+                            Body: Expr.Call copy
+                        },
+                        {
+                            Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable map, Right: Expr.Literal { Value: Atom mapped } },
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Match
+                                {
+                                    Pattern: Pattern.Variable changed, Value: Expr.If
+                                    {
+                                        Clauses: [
+                                        { Guard: { } range, Body: Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable number, Right: var delta } subtract },
+                                        { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: Expr.Variable unchanged }]
+                                    }
+                                },
+                            Expr.Call convert]
+                            }
+                        }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [BitPattern { Segments.Count: 0 }, var missing, var ignored],
+                    Body: Expr.Call { Function: AutoImportNames.Throw, DynamicRemote: false, Arguments: [var reason] } error
+                }]
+                || ReadCursorBitWidth(field) != BitSyntaxDefaults.BinaryUnit || field.Value is not Pattern.Variable octet
+                || ReadCursorByteTail(tail) is not { } next || !DistinctBindings(
+                    octet,
+                    next,
+                    mode,
+                    buffer,
+                    changed
+                )
+                || value.Name != octet.Name || zero.Value != 0 || input.Name != buffer.Name || suffix.Name != next.Name
+                || !BindActionCall(ref collect) || mode.Name != keep.Name || mode.Name != map.Name || mapped.Name == plain.Name
+                || !Consumes(
+                    copy,
+                    reader,
+                    next,
+                    mode,
+                    octet,
+                    buffer
+                ) || !Consumes(
+                    convert,
+                    reader,
+                    next,
+                    mode,
+                    changed,
+                    buffer
+                )
+                || PredicateConjuncts(range).ToArray() is not [
+                    Expr.Binary { Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable lower, Right: Expr.Literal { Value: Integer low } },
+                    Expr.Binary { Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable upper, Right: Expr.Literal { Value: Integer high } }]
+                || lower.Name != octet.Name || upper.Name != octet.Name || low.Value <= 0 || high.Value > byte.MaxValue || low.Value > high.Value
+                || number.Name != octet.Name || unchanged.Name != octet.Name || !TryFoldSourceConstant(delta, out var offset) || offset is not Integer shift
+                || !IndependentOf(missing, ignored) || !owner.ResolvesErlangBif(error) || !TryFoldSourceConstant(reason, out var message))
+            {
+                return null;
+            }
+
+            // Induct over the two closed loops. Every external seed must
+            // supply a binary and a proper, nonempty list of known atoms.
+            // Advancing removes a head only on the nonempty suffix edge.
+            bool seeded = false;
+            if (!HasOnlyLocalCalls(reader, 3, (_, site) => ReferenceEquals(site, read) || ReferenceEquals(site, copy) || ReferenceEquals(site, convert))
+                || !HasOnlyLocalCalls(scan, 3, IsSeedOrBackEdge) || !seeded)
+            {
+                return null;
+            }
+
+            return new(
+                scan,
+                finish,
+                read,
+                reader,
+                field,
+                collect,
+                plain,
+                mapped,
+                low,
+                high,
+                shift,
+                subtract,
+                error,
+                message
+            );
+
+            bool IsSeedOrBackEdge(FunctionDefinition caller, Expr.Call site)
+            {
+                if (ReferenceEquals(site, repeat) || ReferenceEquals(site, advance))
+                {
+                    return true;
+                }
+
+                if (caller.Arity != 2 || caller.Clauses is not [
+                    {
+                        Patterns: [Pattern.Variable binary, Pattern.Variable options], Guard: { } guard, Body: Expr.Call direct
+                    }]
+                    || !ReferenceEquals(direct, site) || !DistinctBindings(binary, options)
+                    || site.Arguments is not [Expr.Variable first, Expr.Variable second, _]
+                    || first.Name != binary.Name || second.Name != options.Name
+                    || !PredicateConjuncts(guard).Any(g => g is Expr.Call
+                    {
+                        DynamicRemote: false, Function: AutoImportNames.IsBinary,
+                        Arguments: [Expr.Variable tested]
+                    } check && tested.Name == binary.Name && owner.ResolvesErlangBif(check))
+                    || !HasOnlyLocalCalls(caller, caller.Arity, (_, start) => HasModes(start.Arguments[1], plain, mapped)))
+                {
+                    return false;
+                }
+
+                seeded = true;
+
+                return true;
+            }
+
+            static bool HasModes(Expr expression, Atom first, Atom second)
+            {
+                if (!TryFoldSourceConstant(expression, out var list) || list is not Cons)
+                {
+                    return false;
+                }
+
+                while (list is Cons cell)
+                {
+                    if (cell.Head is not Atom atom || atom.Name != first.Name && atom.Name != second.Name)
+                    {
+                        return false;
+                    }
+
+                    list = cell.Tail;
+                }
+
+                return list is Nil;
+            }
+
+            static bool Empty(Expr expression) => TryFoldSourceConstant(expression, out var term) && term is Nil;
+
+            static bool IndependentOf(Pattern a, Pattern b) =>
+                (IsEffectWildcard(a) || a is Pattern.Variable) && (IsEffectWildcard(b) || b is Pattern.Variable)
+                && (IsEffectWildcard(a) || IsEffectWildcard(b) || a is Pattern.Variable x && b is Pattern.Variable y && x.Name != y.Name);
+
+            bool Continues(
+                Expr.Call call,
+                bool reuse,
+                Pattern.Variable bytes,
+                Pattern.Variable head,
+                Pattern.Variable rest,
+                Pattern.Variable value,
+                Pattern.Variable acc
+            ) =>
+                call is
+                {
+                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable data, var options,
+                    Expr.List { Items: [Expr.Variable part], Tail: Expr.Variable tail }]
+                }
+                && call.Function == scan.Name && data.Name == bytes.Name && part.Name == value.Name && tail.Name == acc.Name
+                && (reuse ? options is Expr.List { Items: [Expr.Variable current], Tail: null } && current.Name == head.Name
+                    : options is Expr.Variable other && other.Name == rest.Name);
+
+            static bool Consumes(
+                Expr.Call call,
+                FunctionDefinition target,
+                Pattern.Variable bytes,
+                Pattern.Variable mode,
+                Pattern.Variable item,
+                Pattern.Variable acc
+            ) =>
+                call is
+                {
+                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable data, Expr.Variable option,
+                    Expr.List { Items: [Expr.Variable part], Tail: Expr.Variable tail }]
+                }
+                && call.Function == target.Name && data.Name == bytes.Name && part.Name == item.Name && tail.Name == acc.Name && option.Name == mode.Name;
+        }
+
+        private bool TryEmitModeScan(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || function.Clauses is not [{ Patterns: [BitPattern first, _, _] }, _]
+                || recursiveClosure is not null || !CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null)
+            {
+                return false;
+            }
+
+            if (first.Segments.Count == 0)
+            {
+                if (ReadModeScan(function) is not { } loop)
+                {
+                    return false;
+                }
+
+                EmitModeScan(loop);
+
+                return true;
+            }
+
+            if (first.Segments.Count != 2 || function.Clauses[0].Body is not Expr.If { Clauses.Count: 3 })
+            {
+                return false;
+            }
+
+            foreach (var caller in localFunctions.Values)
+            {
+                if (caller.Clauses is [_, { Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call site }, _] } }]
+                    && site.Function == function.Name && ReadModeScan(caller) is { } plan)
+                {
+                    EmitModeReader(plan);
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void EmitModeScan(ModeScan plan)
+        {
+            int loop = entries[(plan.Scan.Name, 3)];
+            int step = Label();
+            int advance = Label();
+            owner.Op(ExactEqualTest, LabelTag, step);
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            owner.LiteralOperand(new BitString([]));
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitPreparedTail(plan.Finish, location);
+
+            Mark(step);
+            EmitFrameAllocation(3, 3);
+            SaveOutgoingX(2, 2);
+            owner.EmitListParts(
+                1,
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            owner.EmitConstant(Nil.Value, 2);
+            ReloadOutgoingY(1, 1);
+            EmitBranchCall(plan.Read, location);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(IsNil, LabelTag, advance);
+            owner.EmitTypedRegister(0, ProperListTypeBits, registerTag: YRegisterTag);
+            EmitOwnedRecordHeap(2 * ConsHeapWords, 2);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 1), null, 2);
+            AppendItem(1);
+            owner.Op(Swap, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            EmitTailLocal(loop, 3, 3);
+
+            Mark(advance);
+            EmitOwnedRecordHeap(ConsHeapWords, 2);
+            AppendItem(2);
+            ReloadOutgoingY(0, 1);
+            EmitTailLocal(loop, 3, 3);
+
+            void AppendItem(int result)
+            {
+                owner.Op(PutList, XRegisterTag, 1);
+                owner.Operand(YRegisterTag, 2);
+                owner.Operand(XRegisterTag, result);
+            }
+        }
+
+        private void EmitModeReader(ModeScan plan)
+        {
+            int loop = entries[(plan.Reader.Name, 3)];
+            int nonzero = Label();
+            int mapped = Label();
+            int outside = Label();
+            int join = Label();
+            int missing = Label();
+            owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern("no_fail"));
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitCursorExtract(
+                0,
+                missing,
+                plan.Field,
+                BitSyntaxDefaults.BinaryUnit,
+                3,
+                3
+            );
+            owner.Op(ExactEqualTest, LabelTag, nonzero);
+            owner.EmitTypedRegister(
+                3,
+                IntegerTypeBits,
+                0,
+                byte.MaxValue
+            );
+            owner.LiteralOperand(new Integer(0));
+
+            // Keep the cursor across collection. Only the return needs
+            // an actual binary, so all recursive edges reuse the cursor.
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(0, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitBranchCall(plan.Collect, location);
+            owner.Op(GetBinaryTail, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            EmitOwnedRecordHeap(3, 2);
+            owner.EmitTagMatchTuple(0, (XRegisterTag, 0), (XRegisterTag, 1));
+            owner.EmitFrameReturn(1);
+
+            Mark(nonzero);
+            owner.EmitAtomTest(
+                1,
+                plan.Plain.Name,
+                mapped,
+                AtomTypeBits
+            );
+            Continue(3, plan.Plain);
+
+            Mark(mapped);
+            owner.Op(IsGreaterOrEqual, LabelTag, outside);
+            owner.EmitTypedRegister(
+                3,
+                IntegerTypeBits,
+                1,
+                byte.MaxValue
+            );
+            owner.LiteralOperand(plan.Low);
+            owner.Op(IsGreaterOrEqual, LabelTag, outside);
+            owner.LiteralOperand(plan.High);
+            owner.EmitTypedRegister(
+                3,
+                IntegerTypeBits,
+                (long)plan.Low.Value,
+                byte.MaxValue
+            );
+            var at = location;
+            owner.EmitArithmeticLine(plan.Subtract.SourceLine, ref at);
+            owner.Op(GcBifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 4);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Minus, 2));
+            owner.EmitTypedRegister(
+                3,
+                IntegerTypeBits,
+                (long)plan.Low.Value,
+                (long)plan.High.Value
+            );
+            owner.LiteralOperand(plan.Offset);
+            owner.Operand(XRegisterTag, 1);
+            JumpTo(join);
+
+            Mark(outside);
+            owner.MoveRegister(
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                1
+            );
+            Mark(join);
+            Continue(1, plan.Mapped);
+
+            Mark(missing);
+            if (ReadLiteralRaise(plan.Throw) is { } failure)
+            {
+                EmitLiteralRaise(failure, null);
+            }
+            else
+            {
+                owner.EmitConstant(plan.Reason, 0);
+                EmitPreparedTail(plan.Throw with { Module = ErlangModuleNames.Module }, location);
+            }
+
+            void Continue(int register, Atom mode)
+            {
+                EmitOwnedRecordHeap(ConsHeapWords, Math.Max(3, register + 1));
+                EmitBranchCons(() => owner.Operand(XRegisterTag, register), 2, 2);
+                owner.EmitConstant(mode, 1);
+                EmitTailLocal(loop, 3, null);
+            }
+        }
+
         private bool TryEmitTerminatedBinaryFold(FunctionDefinition function, int failure)
         {
+            if (TryEmitModeScan(function))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Arity is not (2 or 3)
                 || function.Clauses is not [{ Guard: null } terminal, { Guard: null } step]
                 || terminal.Patterns[^2] is not BitPattern prefix

@@ -1,0 +1,50 @@
+~ '-flatten_exports/1-anonymous-1-'/1
+{label,1}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],299}]}
+{func_info,{atom,beam_asm},{atom,'-flatten_exports/1-anonymous-1-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},3]}
+{allocate,3,1}
+{get_tuple_element,{x,0},0,{y,2}}
+{get_tuple_element,{x,0},1,{y,1}}
+{get_tuple_element,{x,0},2,{y,0}}
+{bs_create_bin,{f,0},0,0,32,{x,0},{list,[{atom,integer},1,1,nil,{y,2},{integer,32},{atom,integer},2,1,nil,{y,1},{integer,32},{atom,integer},3,1,nil,{y,0},{integer,32}]}}
+{deallocate,3}
+return
+~ '-flatten_imports/1-anonymous-1-'/1
+{label,1}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],302}]}
+{func_info,{atom,beam_asm},{atom,'-flatten_imports/1-anonymous-1-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},3]}
+{allocate,3,1}
+{get_tuple_element,{x,0},0,{y,2}}
+{get_tuple_element,{x,0},1,{y,1}}
+{get_tuple_element,{x,0},2,{y,0}}
+{bs_create_bin,{f,0},0,0,32,{x,0},{list,[{atom,integer},1,1,nil,{y,2},{integer,32},{atom,integer},2,1,nil,{y,1},{integer,32},{atom,integer},3,1,nil,{y,0},{integer,32}]}}
+{deallocate,3}
+return
+~ flatten_exports/1
+{label,1}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],298}]}
+{func_info,{atom,beam_asm},{atom,flatten_exports},1}
+{label,2}
+{allocate_heap,0,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{x,1}}
+{make_fun3,{beam_asm,'-flatten_exports/1-anonymous-1-',1},2,uniq,{x,0},{list,[]}}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],299}]}
+{call_ext,2,{extfunc,lists,map,2}}
+{call_ext_last,1,{extfunc,erlang,list_to_binary,1},0}
+~ flatten_imports/1
+{label,1}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],301}]}
+{func_info,{atom,beam_asm},{atom,flatten_imports},1}
+{label,2}
+{allocate_heap,0,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{x,1}}
+{make_fun3,{beam_asm,'-flatten_imports/1-anonymous-1-',1},3,uniq,{x,0},{list,[]}}
+{line,[{location,[98,101,97,109,95,97,115,109,46,101,114,108],302}]}
+{call_ext,2,{extfunc,lists,map,2}}
+{call_ext_last,1,{extfunc,erlang,list_to_binary,1},0}

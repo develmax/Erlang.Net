@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=pubkey_os_cacerts,{module,M}=code:load_abs(filename:rootname(File)),{error,enoent}=M:load(["no_such_local_path_2194"]),io:format("ok~n"),halt().

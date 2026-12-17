@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ProperListComprehensionBindings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ProperListComprehensionBindings.cs" Link="Compilation/BeamModuleCompiler.ProperListComprehensionBindings.cs" />
+  </ItemGroup>
+</Project>

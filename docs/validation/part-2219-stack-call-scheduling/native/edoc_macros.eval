@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=edoc_macros,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+Env={env,[],[],undefined,undefined,undefined,undefined,[],[]},
+Macros=M:std_macros(Env),Section=proplists:get_value(section,Macros),
+Type=proplists:get_value(type,Macros),
+io:format("~p~n",[{Section(" Chapter ",1,Env),Type("atom()",2,Env)}]),halt().

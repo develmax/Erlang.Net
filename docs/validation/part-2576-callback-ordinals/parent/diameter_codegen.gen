@@ -1,0 +1,18 @@
+~ '-avp/4-fun-4-'/2
+{label,1}
+{line,[{location,[99,111,109,112,105,108,101,114,47,100,105,97,109,101,116,101,114,95,99,111,100,101,103,101,110,46,101,114,108],515}]}
+{func_info,{atom,diameter_codegen},{atom,'-avp/4-fun-4-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{diameter_codegen,not_in,2}}
+{label,3}
+{call_only,1,{diameter_codegen,'-avp/4-inlined-0-',1}}
+~ '-avp/4-inlined-0-'/1
+{label,1}
+{line,[{location,[99,111,109,112,105,108,101,114,47,100,105,97,109,101,116,101,114,95,99,111,100,101,103,101,110,46,101,114,108],515}]}
+{func_info,{atom,diameter_codegen},{atom,'-avp/4-inlined-0-'},1}
+{label,2}
+{jump,{f,1}}

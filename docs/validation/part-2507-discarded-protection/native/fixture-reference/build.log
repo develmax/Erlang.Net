@@ -1,0 +1,17 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2507/record-probe/discard_guard.erl:5:5: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    5|     catch lists:nth(Box#box.source, [a,b]),
+%     |     ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2507/record-probe/discard_guard.erl:10:12: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   10| used(X) -> catch lists:last(X).
+%     |            ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2507/record-probe/discard_guard.erl:11:13: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   11| plain(X) -> catch lists:last(X), done.
+%     |             ^

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=projected_mask,{module,M}=code:load_abs(filename:rootname(File)),
+{a,d,k,b}=M:dispatch(a,d,k,b),
+{a,short,{{0,15},31},b}=M:dispatch(a,{0,15},31,b),
+{a,long,{{255,0,128},0},b}=M:dispatch(a,{255,0,128},0,b),
+{short,{{1,2},11}}=M:open({1,2},11),
+lists:foreach(fun({T,N})->lists:foreach(fun(F)->try F() of X -> error({unexpected,X}) catch error:function_clause->ok end end,
+ [fun()->M:open(T,N) end,fun()->M:dispatch(a,T,N,b) end]) end,
+ [{{0,16},0},{{1,2},32},{{1,2},bad},{{a,0},2},{{0,0,b},2},{{0,256,0},0},{{0,0},-1},{{},0},{42,0}]),
+io:format("ok~n"),halt().

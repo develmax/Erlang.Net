@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=edoc_types,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+As=[{t_atom,[one,"desc"],a},{t_atom,[],b},{t_atom,["another",two],c}],
+Spec={t_spec,none,{t_fun,[],As,unused},[]},
+[one,'_',two]=M:arg_names(Spec),["desc",[],"another"]=M:arg_descs(Spec),
+{'EXIT',{badarg,_}}=(catch M:arg_names({t_spec,none,{t_fun,[],[bad],unused},[]})),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:arg_descs({t_spec,none,{t_fun,[],bad,unused},[]})),
+{tuple,[{type,[{atom,[{value,"a"}],[]}]},{type,[{atom,[{value,"b"}],[]}]}]}=M:to_xml({t_tuple,[],[{t_atom,[],a},{t_atom,[],b}]},none,[]),
+{tuple,[{type,[{name,"one"}],[{atom,[{value,"a"}],[]}]},{type,[{atom,[{value,"b"}],[]}]},{type,[{name,"two"}],[{atom,[{value,"c"}],[]}]}]}=M:to_xml({t_tuple,[],As},none,[]),
+io:format("ok~n"),halt().

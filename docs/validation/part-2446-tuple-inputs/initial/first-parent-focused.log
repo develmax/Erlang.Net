@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: Use the common tuple fields at a private entry and retain the shape test for an open input.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyTupleOrigin() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2447\preview\BeamCallArgumentKillsChecks.cs:line 19860
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2447\preview\BeamCallArgumentKillsChecks.cs:line 27556
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed

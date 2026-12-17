@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=caught_reply,
+{module,M}=code:load_abs(filename:rootname(File)),
+C={ctx,seen,M,opts,2},D=setelement(3,C,absent_backend),
+{done,hi}=M:run(C,{done,hi}),{failure,missing}=M:run(C,{failure,missing}),
+{failure,missing}=M:run(D,abc),undefined=erase(event),
+{failure,{M,invoke,[opts,2,{failure,no}],no}}=M:run(C,{failure,no}),seen=erase(event),
+{failure,{M,invoke,[opts,2,a],a}}=M:run(C,a),seen=erase(event),
+{done,<<1>>}=M:guarded(C,t,{done,<<1>>}),undefined=erase(event),
+{failure,{M,invoke,_,{done,hi}}}=M:guarded(C,t,{done,hi}),seen=erase(event),
+{failure,{absent_backend,invoke,[opts,a],missing}}=M:guarded(D,t,a),seen=erase(event),
+{done,ok}=M:other(C,t,{done,ok}),
+{failure,{M,_,{done,1}}}=M:other(C,t,{done,1}),
+io:format("ok~n"),halt().

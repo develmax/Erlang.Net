@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=caught_groups,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),{ready,S,[]}=M:open(t,M,{ready,S}),{ready,S,s}=M:open(t,M,{ready,S,s}),
+{bad,{r,{M,begin_op,[t,{bad,r}]}}}=M:open(t,M,{bad,r}),
+{bad,{{'EXIT',normal},_}}=M:open(stop,M,x),{bad,{wrong,{_,weird}}}=M:open(t,M,weird),
+fail=M:acquire(t,M,{ready,S,s},fail,[]),
+{S,S,M,s}=M:run(a,S,t,M,{ready,S,s},pass,[]),receive {a,{ready,S}}->ok after 0->error(reply) end,
+{b,failed}=M:run(b,S,t,M,{ready,S,s},failed,[]),receive {b,failed}->ok after 0->error(error) end,
+io:format("ok~n"),halt().

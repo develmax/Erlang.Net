@@ -1,0 +1,10 @@
+~ get_format_args/1
+{label,1}
+{line,[{location,[99,116,95,108,111,103,115,46,101,114,108],285}]}
+{func_info,{atom,ct_logs},{atom,get_format_args},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{x,1}}
+{make_fun3,{ct_logs,'-get_format_args/1-fun-0-',1},1,uniq,{x,0},{list,[]}}
+{line,[{location,[99,116,95,108,111,103,115,46,101,114,108],286}]}
+{call_ext_only,2,{extfunc,lists,map,2}}

@@ -224,8 +224,17 @@ internal sealed partial class BeamModuleCompiler
                         continue;
                     }
 
-                    if (afterCold - cold == 2
-                        && (exceptionSuffix == end || body[end - 1].Definition.Opcode != BadMatch))
+                    if (cold <= start || !EndsBeamBlock(body[cold - 1].Definition.Opcode))
+                    {
+                        continue;
+                    }
+
+                    // An annotated outer failure resets the location. The bare
+                    // inner exit can move up to it without inheriting a new line.
+                    if (afterCold - cold == 2 && (exceptionSuffix == end
+                        || body[end - 1].Definition.Opcode != BadMatch
+                            && !(body[exceptionSuffix + 1].Definition.Opcode == Line
+                                && body[exceptionSuffix + 2].Definition.Opcode == CaseEnd)))
                     {
                         continue;
                     }

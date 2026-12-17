@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=received_chunks,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Key={{k,x},[{item,y},one,two,three]},Self=self(),
+Self!{other,{part,<<0>>}},Self!{Key,{other,1}},Self!{Key,{part,<<1,2>>}},Self!{Key,{part,<<3>>}},Self!{Key,{done,0}},
+{ok,<<1,2,3>>}=M:read(x,y),
+receive {other,{part,<<0>>}}->ok after 0->error(stolen) end,
+receive {Key,{other,1}}->ok after 0->error(missing) end,
+receive {seen,Key}->ok after 0->error(effect) end,
+Self!{Key,{part,<<23>>}}, Self!{Key,{done,7}},{failed,{code,7,<<23>>}}=M:read(x,y),
+Self!{Key,{part,oops}},try M:read(x,y) of _->error(accepted) catch error:badarg->ok end,
+Self!{Key,{part,<<6>>}},Self!{Key,{done,0}},{ok,<<5,6>>}=M:mixed(Key,<<5>>),
+io:format("ok~n"),halt().

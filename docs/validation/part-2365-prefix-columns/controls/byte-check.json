@@ -1,0 +1,138 @@
+[
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_tok.beam",
+    "Status": "Equal",
+    "Reference": "5c4cd49a43e5db57c3fa7417cb38472b8e4aa756d8bbfd0a94f6407e60edd69b",
+    "Generated": "5c4cd49a43e5db57c3fa7417cb38472b8e4aa756d8bbfd0a94f6407e60edd69b",
+    "OriginalBytes": 15076,
+    "GeneratedBytes": 15076
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\core_parse.beam",
+    "Status": "Equal",
+    "Reference": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37",
+    "Generated": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37",
+    "OriginalBytes": 340904,
+    "GeneratedBytes": 340904
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\erl_compile_server.beam",
+    "Status": "Equal",
+    "Reference": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "Generated": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "OriginalBytes": 13824,
+    "GeneratedBytes": 13824
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v1.beam",
+    "Status": "Equal",
+    "Reference": "ba8c64caa4add2bbe9302cc077ddf6670d6ee2e4c013316a6ab8531716393095",
+    "Generated": "ba8c64caa4add2bbe9302cc077ddf6670d6ee2e4c013316a6ab8531716393095",
+    "OriginalBytes": 242360,
+    "GeneratedBytes": 242360
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v2.beam",
+    "Status": "Equal",
+    "Reference": "8a24110e2f4aa520e41c54ee7a63ac705a95f6de247739e895a5bfc71b33f346",
+    "Generated": "8a24110e2f4aa520e41c54ee7a63ac705a95f6de247739e895a5bfc71b33f346",
+    "OriginalBytes": 276424,
+    "GeneratedBytes": 276424
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v3.beam",
+    "Status": "Equal",
+    "Reference": "d68ea968820f57ba8b92ea7e1b2d0bfc8a95cf35c4f4c7843c3d91fdc9f24764",
+    "Generated": "d68ea968820f57ba8b92ea7e1b2d0bfc8a95cf35c4f4c7843c3d91fdc9f24764",
+    "OriginalBytes": 303788,
+    "GeneratedBytes": 303788
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v2.beam",
+    "Status": "Equal",
+    "Reference": "a0d965332ed97531291e4b2af1f3651d3b2d265837bf017b2736102e281523b1",
+    "Generated": "a0d965332ed97531291e4b2af1f3651d3b2d265837bf017b2736102e281523b1",
+    "OriginalBytes": 596600,
+    "GeneratedBytes": 596600
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\EnrollmentMessageSyntax-2009.beam",
+    "Status": "Equal",
+    "Reference": "ad1f67280f2ebddd70be9151de4610c85d70bf10a770489599743d2a36954045",
+    "Generated": "ad1f67280f2ebddd70be9151de4610c85d70bf10a770489599743d2a36954045",
+    "OriginalBytes": 206700,
+    "GeneratedBytes": 206700
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\OCSP-2024-08.beam",
+    "Status": "Equal",
+    "Reference": "9041c27dfefc1e27786e08bec1437afc68946c2cd4bf01cb9830602f2f164497",
+    "Generated": "9041c27dfefc1e27786e08bec1437afc68946c2cd4bf01cb9830602f2f164497",
+    "OriginalBytes": 98604,
+    "GeneratedBytes": 98604
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\OTP-PKIX.beam",
+    "Status": "Equal",
+    "Reference": "16438b4d748dc410f1add3fb043f1769446a2d065c8bd7f61409d31d1168f63c",
+    "Generated": "16438b4d748dc410f1add3fb043f1769446a2d065c8bd7f61409d31d1168f63c",
+    "OriginalBytes": 139332,
+    "GeneratedBytes": 139332
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIX1Implicit-2009.beam",
+    "Status": "Equal",
+    "Reference": "2e67439bd0a525610dc8b4b8b317a83f75e6b33508614dccdb81eae1581ef5cf",
+    "Generated": "2e67439bd0a525610dc8b4b8b317a83f75e6b33508614dccdb81eae1581ef5cf",
+    "OriginalBytes": 119760,
+    "GeneratedBytes": 119760
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIXAttributeCertificate-2009.beam",
+    "Status": "Equal",
+    "Reference": "b05d69f57e8295828e22c36d3fb44d01395d4f3483849b28c5f97569e708b92c",
+    "Generated": "b05d69f57e8295828e22c36d3fb44d01395d4f3483849b28c5f97569e708b92c",
+    "OriginalBytes": 115404,
+    "GeneratedBytes": 115404
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIXCMP-2023.beam",
+    "Status": "Equal",
+    "Reference": "be1e59d5e8a9564963b67de66ad03fb5ad998f61ac5c58fa454a360f4e6c4a9b",
+    "Generated": "be1e59d5e8a9564963b67de66ad03fb5ad998f61ac5c58fa454a360f4e6c4a9b",
+    "OriginalBytes": 159512,
+    "GeneratedBytes": 159512
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\PKIXCRMF-2009.beam",
+    "Status": "Equal",
+    "Reference": "5e65c0e0ef17b4428c9e41d36990d6305d1a99ded05904cb438a478ff2de44fc",
+    "Generated": "5e65c0e0ef17b4428c9e41d36990d6305d1a99ded05904cb438a478ff2de44fc",
+    "OriginalBytes": 141744,
+    "GeneratedBytes": 141744
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmpc_tok.beam",
+    "Status": "Equal",
+    "Reference": "457ef4fedc959cb2318b356129c6c71bc0c0be5fd8b84727284bff328083152b",
+    "Generated": "457ef4fedc959cb2318b356129c6c71bc0c0be5fd8b84727284bff328083152b",
+    "OriginalBytes": 14280,
+    "GeneratedBytes": 14280
+  },
+  {
+    "Beam": "lib\\tftp-1.3\\ebin\\tftp_binary.beam",
+    "Status": "Equal",
+    "Reference": "583e5bbfc8d055cecf0edf1e5be9c571fd0b543c0148cae4640dab83e0f92169",
+    "Generated": "583e5bbfc8d055cecf0edf1e5be9c571fd0b543c0148cae4640dab83e0f92169",
+    "OriginalBytes": 9128,
+    "GeneratedBytes": 9128
+  },
+  {
+    "Beam": "lib\\tftp-1.3\\ebin\\tftp_file.beam",
+    "Status": "Equal",
+    "Reference": "de99259ca9bd1166174a74d99d1104a3c8109c85cb441b8e6c4669f77c10edee",
+    "Generated": "de99259ca9bd1166174a74d99d1104a3c8109c85cb441b8e6c4669f77c10edee",
+    "OriginalBytes": 12876,
+    "GeneratedBytes": 12876
+  }
+]

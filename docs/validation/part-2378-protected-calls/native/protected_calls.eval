@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=protected_calls,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{value,3}=M:route(fun erlang:length/1,[a,b,c]),
+{caught,n}=M:route(fun erlang:throw/1,{{tag},{n}}),
+try M:route(fun erlang:throw/1,{{wrong},{n}}) of _ -> error(accepted) catch throw:{{wrong},{n}}->ok end,
+try M:route(fun erlang:error/1,{{tag},{q}}) of _ -> error(accepted) catch error:{{tag},{q}}->ok end,
+[b,c]=M:call([a,b,c,d],2,2),
+try M:call([],2,-1) of _->error(accepted) catch error:{_,2,[{lists,_,_,_}|_]}->ok end,
+try M:unproved([]) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

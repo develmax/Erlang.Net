@@ -64,18 +64,34 @@ internal sealed partial class BeamModuleCompiler
                     { Owners: var owners, Uses: var frames }
                     || frames.Count != 1 || owners[tuple - start] < 0
                     || owners[send - start] != owners[tuple - start]
-                    || body[owners[tuple - start]].Definition.Opcode != Allocate
-                    || Enumerable.Range(start, end - start)
-                        .Where(index => body[index].Definition.Opcode != InitYRegisters)
-                        .Sum(index => body[index].Operands.Count(value => SameProjectionRegister(value, message))) != 2)
+                    || body[owners[tuple - start]].Definition.Opcode != Allocate)
+                {
+                    continue;
+                }
+
+                bool dedicated = Enumerable.Range(start, end - start)
+                    .Where(index => body[index].Definition.Opcode != InitYRegisters)
+                    .Sum(index => body[index].Operands.Count(value => SameProjectionRegister(value, message))) == 2;
+                int width = frames[owners[tuple - start]].Length;
+                bool retained = send + 1 < end && body[send + 1] is
+                { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } home, _] }
+                    && home != message && home.Value == width - 1;
+                if (!dedicated && (send + 3 >= end
+                    || !body[tuple].Operands.Skip(2).Any(value => SameProjectionRegister(value, message))
+                    || body[send + 1] is not { Definition.Opcode: Move, Operands: [var value, var returned] }
+                    || !retained && value.Kind is not (BeamOperandParameters.Atom or BeamOperandParameters.Nil
+                        or BeamOperandParameters.Integer or BeamOperandParameters.LiteralValue)
+                    || returned != x0
+                    || body[send + 2] is not { Definition.Opcode: Deallocate, Operands: [var release] }
+                    || release.Value != width || body[send + 3].Definition.Opcode != Return))
                 {
                     continue;
                 }
 
                 // The constructor reads its inputs before X1 is overwritten.
                 // The receiver is a different saved value, loaded only after
-                // construction. The old message slot has no other definition
-                // or consumer, including across a receive or collecting call.
+                // construction. A dedicated slot can disappear throughout
+                // the frame. A reused input can only retire after its last read.
                 output.Write(code.Span[copied..body[tuple].Offset]);
                 output.WriteByte(PutTuple);
                 WriteRegister(output, x1);
@@ -85,7 +101,35 @@ internal sealed partial class BeamModuleCompiler
                 output.Write(code.Span[(destinationOffset + cursor.Position)..body[tuple + 1].Offset]);
                 output.Write(code.Span[body[tuple + 2].Offset..body[tuple + 3].Offset]);
                 copied = body[tuple + 4].Offset;
-                entries.Add((int)label.Value);
+                if (dedicated)
+                {
+                    entries.Add((int)label.Value);
+                }
+                else
+                {
+                    // Only the last slot can survive without a relocation.
+                    // Keep the saved continuation even for a constant return.
+                    int kept = retained ? 1 : 0;
+                    output.WriteByte(TrimFrame);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, width - kept);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, kept);
+                    output.Write(code.Span[copied..body[send + 1].Offset]);
+                    if (retained)
+                    {
+                        output.WriteByte(Move);
+                        BeamCompactWriter.Write(output, YRegisterTag, 0);
+                        WriteRegister(output, x0);
+                    }
+                    else
+                    {
+                        output.Write(code.Span[body[send + 1].Offset..body[send + 2].Offset]);
+                    }
+
+                    output.WriteByte(Deallocate);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, kept);
+                    copied = body[send + 3].Offset;
+                }
+
                 break;
             }
         }
@@ -97,6 +141,11 @@ internal sealed partial class BeamModuleCompiler
 
         output.Write(code.Span[copied..]);
         byte[] rewritten = output.ToArray();
+        if (entries.Count == 0)
+        {
+            return rewritten;
+        }
+
         if (DecodeLateAtomicProjectionSlots(rewritten, labelCount) is not { } compacted)
         {
             return null;

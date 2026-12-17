@@ -1,0 +1,73 @@
+{
+  "asn1ct_check": {
+    "total": 451,
+    "equal": 140,
+    "old": 140,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "asn1ct_constructed_per": {
+    "total": 222,
+    "equal": 77,
+    "old": 77,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 3
+  },
+  "asn1ct_parser2": {
+    "total": 206,
+    "equal": 46,
+    "old": 46,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "beam_ssa_share": {
+    "total": 25,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "dialyzer_cl": {
+    "total": 100,
+    "equal": 41,
+    "old": 40,
+    "gained": [
+      "'-unknown_warnings/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-unknown_warnings/1-lc$^0/1-0-'/1"
+    ],
+    "extra": 0
+  },
+  "edoc_tags": {
+    "total": 49,
+    "equal": 19,
+    "old": 18,
+    "gained": [
+      "'-tag_names/0-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-tag_names/0-lc$^0/1-0-'/1"
+    ],
+    "extra": 0
+  },
+  "tls_handshake_1_3": {
+    "total": 140,
+    "equal": 33,
+    "old": 33,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}

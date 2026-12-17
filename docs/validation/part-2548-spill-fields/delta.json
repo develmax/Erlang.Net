@@ -1,0 +1,89 @@
+{
+  "asn1ct_constructed_per": {
+    "total": 222,
+    "equal": 77,
+    "old": 77,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "do_gen_decode_fragmented/4",
+      "do_gen_decode_sof/4",
+      "gen_dec_constructed_imm/3",
+      "gen_encode_sof_imm/4"
+    ],
+    "extra": 3
+  },
+  "edlin_type_suggestion": {
+    "total": 65,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "type_traverser/5"
+    ],
+    "extra": 0
+  },
+  "edoc_data": {
+    "total": 76,
+    "equal": 26,
+    "old": 26,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "overview_1/4"
+    ],
+    "extra": 0
+  },
+  "mnesia_dumper": {
+    "total": 70,
+    "equal": 19,
+    "old": 19,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "do_insert_rec/5"
+    ],
+    "extra": 1
+  },
+  "msacc": {
+    "total": 51,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "observer_perf_wx": {
+    "total": 101,
+    "equal": 26,
+    "old": 25,
+    "gained": [
+      "precalc/1"
+    ],
+    "lost": [],
+    "changed": [
+      "precalc/1"
+    ],
+    "extra": 0
+  },
+  "reltool_target": {
+    "total": 130,
+    "equal": 36,
+    "old": 36,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "tprof": {
+    "total": 133,
+    "equal": 53,
+    "old": 53,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  }
+}

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=branch_consumer,{module,M}=code:load_abs(filename:rootname(File)),
+[b,a,c,d]=M:run(a,b,c,d,[true]),[b,a]=M:run(a,b,c,d,[false]),
+[c,d]=M:flip(a,b,c,d,[first]),[c,d,a,b]=M:flip(a,b,c,d,[second]),
+{'EXIT',{{case_clause,no},[{M,run,5,Info}|_]}}=catch M:run(a,b,c,d,[no]),
+io:format("~p~n",[proplists:get_value(line,Info)]),
+{'EXIT',{{badmatch,[a,b]},_}}=catch M:repeated(a,b,c,d,[false]),
+io:format("ok~n"),halt().

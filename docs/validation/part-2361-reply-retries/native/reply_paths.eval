@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=reply_paths,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+A={req,sample,a},B1={req,sample,b},C={req,sample,c},D={req,sample,d},E={req,sample,e},F={req,sample,f},
+sent=M:push(A,42),none=M:push(F,[]),{failed,permanent}=M:push(E,[]),
+{data,x}=M:pull(A,0),empty=M:pull(A,1),{data,y}=M:pull(B1,511),range=M:pull(B1,512),
+{found,[]}=M:pull(C,1),none=M:pull(F,1),{failed,transient}=M:pull(D,1),{failed,permanent}=M:pull(E,1),
+{data,a}=M:unsafe_pull(A,2),{third,transient}=M:unsafe_pull(B1,1),{found}=M:unsafe_pull(C,1),
+try M:pull(A,-1) of _->error(accepted) catch error:function_clause->ok end,
+try M:push({req,other,a},[]) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

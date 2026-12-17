@@ -1,0 +1,4187 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 137,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "'-do_tp_on_nodes/4-fun-0-'/4"
+      ],
+      [
+        "dbg",
+        "'-session/2-fun-0-'/2"
+      ],
+      [
+        "dbg",
+        "'-trace_port/2-fun-0-'/2"
+      ],
+      [
+        "dbg",
+        "c/4"
+      ],
+      [
+        "dbg",
+        "dhandler_default_out/0"
+      ],
+      [
+        "dbg",
+        "file_read/2"
+      ],
+      [
+        "dbg",
+        "follow_read/3"
+      ],
+      [
+        "dbg",
+        "fun2ms/1"
+      ],
+      [
+        "dbg",
+        "get_tinfo/3"
+      ],
+      [
+        "dbg",
+        "get_trace_session/1"
+      ],
+      [
+        "dbg",
+        "handle_traces/4"
+      ],
+      [
+        "dbg",
+        "ip_read/2"
+      ],
+      [
+        "dbg",
+        "loop/4"
+      ],
+      [
+        "dbg",
+        "ltp/0"
+      ],
+      [
+        "dbg",
+        "pt_doforall/4"
+      ],
+      [
+        "dbg",
+        "save_pattern/2"
+      ],
+      [
+        "dbg",
+        "session/2"
+      ],
+      [
+        "dbg",
+        "session_destroy/1"
+      ],
+      [
+        "dbg",
+        "start/1"
+      ],
+      [
+        "dbg",
+        "trace_port_control/3"
+      ],
+      [
+        "dbg",
+        "wrap_presort/2"
+      ],
+      [
+        "edoc_layout",
+        "app_fix/2"
+      ],
+      [
+        "edoc_layout",
+        "app_fix1/2"
+      ],
+      [
+        "edoc_layout",
+        "author/1"
+      ],
+      [
+        "edoc_layout",
+        "authors/1"
+      ],
+      [
+        "edoc_layout",
+        "behaviours/3"
+      ],
+      [
+        "edoc_layout",
+        "doc_index_rows/3"
+      ],
+      [
+        "edoc_layout",
+        "equiv/2"
+      ],
+      [
+        "edoc_layout",
+        "function/3"
+      ],
+      [
+        "edoc_layout",
+        "layout_module/2"
+      ],
+      [
+        "edoc_layout",
+        "module_params/1"
+      ],
+      [
+        "edoc_layout",
+        "ot_binary/1"
+      ],
+      [
+        "edoc_layout",
+        "ot_name/2"
+      ],
+      [
+        "edoc_layout",
+        "ot_range/1"
+      ],
+      [
+        "edoc_layout",
+        "ot_utype_elem/1"
+      ],
+      [
+        "edoc_layout",
+        "pp_type/3"
+      ],
+      [
+        "edoc_layout",
+        "sees/1"
+      ],
+      [
+        "edoc_layout",
+        "t_map/2"
+      ],
+      [
+        "edoc_layout",
+        "t_utype_elem/2"
+      ],
+      [
+        "edoc_layout",
+        "throws/2"
+      ],
+      [
+        "edoc_layout",
+        "type/3"
+      ],
+      [
+        "edoc_layout",
+        "typespec/2"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-1-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-11-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-13-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-15-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-3-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-5-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-7-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-is_string_test_/0-fun-9-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-31-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-33-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-37-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-39-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-10-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-12-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-14-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-16-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-18-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-20-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-8-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-win32_cmd_tests/0-fun-1-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-win32_cmd_tests/0-fun-3-'/0"
+      ],
+      [
+        "eunit_lib",
+        "command/3"
+      ],
+      [
+        "eunit_lib",
+        "format_stacktrace_location/1"
+      ],
+      [
+        "eunit_lib",
+        "get_data/2"
+      ],
+      [
+        "leex",
+        "'-dfa_edgelabel/2-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "build_combined_nfa/1"
+      ],
+      [
+        "leex",
+        "build_dfa/6"
+      ],
+      [
+        "leex",
+        "build_nfa/3"
+      ],
+      [
+        "leex",
+        "collect_action/4"
+      ],
+      [
+        "leex",
+        "collect_rule/3"
+      ],
+      [
+        "leex",
+        "compile/3"
+      ],
+      [
+        "leex",
+        "file_copy/2"
+      ],
+      [
+        "leex",
+        "filenames/3"
+      ],
+      [
+        "leex",
+        "format_symbol/2"
+      ],
+      [
+        "leex",
+        "minimise_dfa/2"
+      ],
+      [
+        "leex",
+        "nextline/3"
+      ],
+      [
+        "leex",
+        "open_inc_file/1"
+      ],
+      [
+        "leex",
+        "options/1"
+      ],
+      [
+        "leex",
+        "out_dfa/6"
+      ],
+      [
+        "leex",
+        "re_alt/3"
+      ],
+      [
+        "leex",
+        "re_parse/2"
+      ],
+      [
+        "leex",
+        "re_seq/3"
+      ],
+      [
+        "leex",
+        "select_recognized_opts/1"
+      ],
+      [
+        "leex",
+        "shorten_filename/1"
+      ],
+      [
+        "observer_tv_table",
+        "add_columns/3"
+      ],
+      [
+        "observer_tv_table",
+        "delete/2"
+      ],
+      [
+        "observer_tv_table",
+        "delete_row/2"
+      ],
+      [
+        "observer_tv_table",
+        "get_attr/2"
+      ],
+      [
+        "observer_tv_table",
+        "get_row/3"
+      ],
+      [
+        "observer_tv_table",
+        "get_row/4"
+      ],
+      [
+        "observer_tv_table",
+        "handle_new_data_chunk/2"
+      ],
+      [
+        "observer_tv_table",
+        "init/1"
+      ],
+      [
+        "observer_tv_table",
+        "search/5"
+      ],
+      [
+        "observer_tv_table",
+        "table_holder/1"
+      ],
+      [
+        "reltool_target",
+        "do_gen_rel/3"
+      ],
+      [
+        "reltool_target",
+        "do_gen_script/5"
+      ],
+      [
+        "reltool_target",
+        "do_gen_spec/1"
+      ],
+      [
+        "reltool_target",
+        "do_install/2"
+      ],
+      [
+        "reltool_target",
+        "do_spec_rel_files/2"
+      ],
+      [
+        "reltool_target",
+        "eval_spec/3"
+      ],
+      [
+        "reltool_target",
+        "gen_rel/2"
+      ],
+      [
+        "reltool_target",
+        "gen_rel_files/2"
+      ],
+      [
+        "reltool_target",
+        "gen_script/4"
+      ],
+      [
+        "reltool_target",
+        "gen_spec/1"
+      ],
+      [
+        "reltool_target",
+        "gen_target/2"
+      ],
+      [
+        "reltool_target",
+        "spec_app/2"
+      ],
+      [
+        "reltool_target",
+        "spec_app_file/3"
+      ],
+      [
+        "reltool_target",
+        "spec_bin_files/5"
+      ],
+      [
+        "reltool_target",
+        "spec_start_file/1"
+      ],
+      [
+        "reltool_target",
+        "strip_sys_files/4"
+      ],
+      [
+        "ssl_certificate",
+        "'-unorded_or_extraneous/1-fun-6-'/3"
+      ],
+      [
+        "ssl_certificate",
+        "chain_result/3"
+      ],
+      [
+        "ssl_certificate",
+        "do_find_issuer/3"
+      ],
+      [
+        "ssl_certificate",
+        "maybe_shorten_path/3"
+      ],
+      [
+        "ssl_certificate",
+        "unorded_or_extraneous/1"
+      ],
+      [
+        "systools_make",
+        "'-add_subdirs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-create_include_path/2-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "add_apply_upgrade/2"
+      ],
+      [
+        "systools_make",
+        "add_erts_bin/3"
+      ],
+      [
+        "systools_make",
+        "add_erts_bin/4"
+      ],
+      [
+        "systools_make",
+        "add_to/5"
+      ],
+      [
+        "systools_make",
+        "add_to_tar/3"
+      ],
+      [
+        "systools_make",
+        "check_applications/1"
+      ],
+      [
+        "systools_make",
+        "check_mods/4"
+      ],
+      [
+        "systools_make",
+        "check_modules/3"
+      ],
+      [
+        "systools_make",
+        "check_rel/1"
+      ],
+      [
+        "systools_make",
+        "check_relup/1"
+      ],
+      [
+        "systools_make",
+        "check_sys_config/1"
+      ],
+      [
+        "systools_make",
+        "check_xref/3"
+      ],
+      [
+        "systools_make",
+        "dirp/1"
+      ],
+      [
+        "systools_make",
+        "do_make_hybrid_boot/4"
+      ],
+      [
+        "systools_make",
+        "dupl_regs/1"
+      ],
+      [
+        "systools_make",
+        "generate_script/4"
+      ],
+      [
+        "systools_make",
+        "read_file/2"
+      ],
+      [
+        "systools_make",
+        "smart_guess/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 32,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "'-trace_client1/3-fun-0-'/4"
+      ],
+      [
+        "dbg",
+        "'-wrap_presort/2-fun-0-'/4"
+      ],
+      [
+        "dbg",
+        "ctpe/1"
+      ],
+      [
+        "dbg",
+        "init/2"
+      ],
+      [
+        "dbg",
+        "invoke_handler/3"
+      ],
+      [
+        "dbg",
+        "read_term/2"
+      ],
+      [
+        "dbg",
+        "session_cleanup/1"
+      ],
+      [
+        "edoc_layout",
+        "'-layout_module/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "edoc_layout",
+        "'-layout_module/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "edoc_layout",
+        "init_opts/2"
+      ],
+      [
+        "edoc_layout",
+        "t_abstype/3"
+      ],
+      [
+        "edoc_layout",
+        "t_fun/2"
+      ],
+      [
+        "edoc_layout",
+        "t_tuple/2"
+      ],
+      [
+        "edoc_layout",
+        "typedecl/3"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-28-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-35-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-3-'/1"
+      ],
+      [
+        "leex",
+        "'-out_dfa_edges/2-fun-1-'/4"
+      ],
+      [
+        "leex",
+        "build_dfa/2"
+      ],
+      [
+        "leex",
+        "pack_cc/1"
+      ],
+      [
+        "leex",
+        "pp_tokens/4"
+      ],
+      [
+        "observer_tv_table",
+        "'-add_columns/3-fun-0-'/4"
+      ],
+      [
+        "observer_tv_table",
+        "edit/2"
+      ],
+      [
+        "reltool_target",
+        "check_apps/2"
+      ],
+      [
+        "reltool_target",
+        "load_app_mods/4"
+      ],
+      [
+        "ssl_certificate",
+        "paths/2"
+      ],
+      [
+        "ssl_certificate",
+        "verify_cert_extensions/3"
+      ],
+      [
+        "systools_make",
+        "'-add_dirs/4-fun-0-'/4"
+      ],
+      [
+        "systools_make",
+        "'-add_modules/5-fun-0-'/5"
+      ],
+      [
+        "systools_make",
+        "mk_tar/6"
+      ],
+      [
+        "systools_make",
+        "no_dupl/2"
+      ],
+      [
+        "systools_make",
+        "specified/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 56,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "get_info/2"
+      ],
+      [
+        "dbg",
+        "match_0_9/1"
+      ],
+      [
+        "edoc_layout",
+        "'-doc_index/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-get_contents/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-module_params/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-params/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-references/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-todos/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "eunit_lib",
+        "format_stacktrace/3"
+      ],
+      [
+        "eunit_lib",
+        "is_stacktrace/1"
+      ],
+      [
+        "eunit_lib",
+        "is_string/1"
+      ],
+      [
+        "eunit_lib",
+        "trie_store/2"
+      ],
+      [
+        "leex",
+        "'-options/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "accept/2"
+      ],
+      [
+        "leex",
+        "build_dfa/7"
+      ],
+      [
+        "leex",
+        "pack_crs/1"
+      ],
+      [
+        "leex",
+        "pack_errors/1"
+      ],
+      [
+        "leex",
+        "pack_warnings/1"
+      ],
+      [
+        "leex",
+        "parse_rule/6"
+      ],
+      [
+        "leex",
+        "re_char_class/3"
+      ],
+      [
+        "leex",
+        "re_seq1/3"
+      ],
+      [
+        "reltool_target",
+        "'-do_merge_apps/5-lc$^0/1-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-load_app_mods/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_app_file/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "do_merge_apps/5"
+      ],
+      [
+        "reltool_target",
+        "find_all/6"
+      ],
+      [
+        "reltool_target",
+        "is_already_merged/3"
+      ],
+      [
+        "reltool_target",
+        "sort_apps/4"
+      ],
+      [
+        "reltool_target",
+        "sort_used_and_incl_apps/2"
+      ],
+      [
+        "ssl_certificate",
+        "'-decoded_chain/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-decoded_chain/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-encoded_chain/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-encoded_chain/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "ssl_certificate",
+        "cert_key_group_to_list/3"
+      ],
+      [
+        "systools_make",
+        "a_list_p/1"
+      ],
+      [
+        "systools_make",
+        "add_subdirs/1"
+      ],
+      [
+        "systools_make",
+        "cas/2"
+      ],
+      [
+        "systools_make",
+        "check_dirs/1"
+      ],
+      [
+        "systools_make",
+        "check_path/1"
+      ],
+      [
+        "systools_make",
+        "check_vars/1"
+      ],
+      [
+        "systools_make",
+        "create_load_appls/1"
+      ],
+      [
+        "systools_make",
+        "create_start_appls/2"
+      ],
+      [
+        "systools_make",
+        "do_replace_module_load/3"
+      ],
+      [
+        "systools_make",
+        "do_replace_paths1/3"
+      ],
+      [
+        "systools_make",
+        "find_all/6"
+      ],
+      [
+        "systools_make",
+        "get_apps/3"
+      ],
+      [
+        "systools_make",
+        "get_items/2"
+      ],
+      [
+        "systools_make",
+        "get_module_load/2"
+      ],
+      [
+        "systools_make",
+        "get_path/2"
+      ],
+      [
+        "systools_make",
+        "lookup_file/2"
+      ],
+      [
+        "systools_make",
+        "read_application/6"
+      ],
+      [
+        "systools_make",
+        "replace_apps/3"
+      ],
+      [
+        "systools_make",
+        "replace_paths/3"
+      ],
+      [
+        "systools_make",
+        "sort_appls/4"
+      ],
+      [
+        "systools_make",
+        "split_app_incl/3"
+      ],
+      [
+        "systools_make",
+        "t_list_p/1"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 54,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "dbg",
+        "'-remote_tracer/2-fun-2-'/1"
+      ],
+      [
+        "dbg",
+        "'-trace_port1/3-fun-1-'/2"
+      ],
+      [
+        "dbg",
+        "'-tracer/2-F/2-0-'/3"
+      ],
+      [
+        "dbg",
+        "'-tracer/2-fun-2-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-function/3-lc$^0/1-4-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-function/3-lc$^1/1-5-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-function/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-function/3-lc$^3/1-3-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-function/3-lc$^4/1-0-'/2"
+      ],
+      [
+        "edoc_layout",
+        "'-function/3-lc$^5/1-1-'/1"
+      ],
+      [
+        "leex",
+        "'-build_dfa/6-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "'-build_dfa/6-lc$^1/1-1-'/3"
+      ],
+      [
+        "leex",
+        "'-build_dfa/6-lc$^2/1-2-'/4"
+      ],
+      [
+        "leex",
+        "'-eclosure/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "leex",
+        "'-move/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "leex",
+        "'-move/3-lc$^1/1-1-'/4"
+      ],
+      [
+        "leex",
+        "'-prep_out_actions/1-lc$^0/1-1-'/1"
+      ],
+      [
+        "leex",
+        "'-prep_out_actions/1-lc$^1/1-2-'/1"
+      ],
+      [
+        "leex",
+        "'-select_recognized_opts/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_tv_table",
+        "'-merge2/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-create_mandatory_path/3-fun-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^3/1-3-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^4/1-4-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^6/1-5-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_config/2-lc$^7/1-6-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^2/1-4-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^3/1-3-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_gen_script/5-lc$^4/1-2-'/4"
+      ],
+      [
+        "reltool_target",
+        "'-do_spec_rel_files/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_spec_rel_files/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-sort_apps/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-sort_apps/4-lc$^1/1-1-'/4"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-lc$^1/1-1-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-lc$^2/1-2-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-lc$^3/1-3-'/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-unorded_or_extraneous/1-lc$^2/1-1-'/3"
+      ],
+      [
+        "ssl_certificate",
+        "'-unorded_or_extraneous/1-lc$^3/1-2-'/5"
+      ],
+      [
+        "ssl_certificate",
+        "'-unorded_or_extraneous/1-lc$^4/1-3-'/2"
+      ],
+      [
+        "ssl_certificate",
+        "'-unorded_or_extraneous/1-lc$^5/1-4-'/2"
+      ],
+      [
+        "ssl_certificate",
+        "'-verify_cert_extensions/4-inlined-2-'/1"
+      ],
+      [
+        "systools_make",
+        "'-add_erts_bin/4-lc$^1/1-1-'/5"
+      ],
+      [
+        "systools_make",
+        "'-check_applications/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-check_applications/1-lc$^1/1-1-'/5"
+      ],
+      [
+        "systools_make",
+        "'-check_modules/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-check_modules/3-lc$^1/1-1-'/4"
+      ],
+      [
+        "systools_make",
+        "'-create_mandatory_path/3-fun-0-'/3"
+      ],
+      [
+        "systools_make",
+        "'-dupl_regs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-dupl_regs/1-lc$^1/1-1-'/5"
+      ],
+      [
+        "systools_make",
+        "'-sort_appls/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "'-sort_appls/4-lc$^1/1-1-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 21,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "'-trac/3-lc$^0/1-0-'/4"
+      ],
+      [
+        "eunit_lib",
+        "dlist_flatten/1"
+      ],
+      [
+        "leex",
+        "'-min_update_trans/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "eclosure/3"
+      ],
+      [
+        "leex",
+        "pack_dfa/4"
+      ],
+      [
+        "leex",
+        "pack_trans/2"
+      ],
+      [
+        "observer_tv_table",
+        "'-merge2/3-fun-1-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-make_set/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-merge_apps/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "escape_backslash/1"
+      ],
+      [
+        "reltool_target",
+        "find_pos/2"
+      ],
+      [
+        "reltool_target",
+        "make_set/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-file_to_certificats/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-file_to_crls/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-add_additional_files/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "'-make_set/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "systools_make",
+        "check_apps/1"
+      ],
+      [
+        "systools_make",
+        "find_pos/2"
+      ],
+      [
+        "systools_make",
+        "get_flag/2"
+      ],
+      [
+        "systools_make",
+        "make_set/1"
+      ],
+      [
+        "systools_make",
+        "valid_variables/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 21,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "tc_loop/3"
+      ],
+      [
+        "edoc_layout",
+        "'-params/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "edoc_layout",
+        "etypef/5"
+      ],
+      [
+        "eunit_lib",
+        "dlist_next/1"
+      ],
+      [
+        "eunit_lib",
+        "dlist_next/2"
+      ],
+      [
+        "leex",
+        "'-non_white/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "leex",
+        "check_options/3"
+      ],
+      [
+        "leex",
+        "dfa_edgelabel/2"
+      ],
+      [
+        "leex",
+        "re_alt1/3"
+      ],
+      [
+        "leex",
+        "re_hex/2"
+      ],
+      [
+        "observer_tv_table",
+        "'-keysort/2-fun-0-'/3"
+      ],
+      [
+        "observer_tv_table",
+        "'-search/2-fun-0-'/3"
+      ],
+      [
+        "observer_tv_table",
+        "map_printable_list/1"
+      ],
+      [
+        "observer_tv_table",
+        "merge2/3"
+      ],
+      [
+        "observer_tv_table",
+        "parse_ets_data/3"
+      ],
+      [
+        "reltool_target",
+        "'-spec_app/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_app_file/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "reltool_target",
+        "abs_to_rel_path/3"
+      ],
+      [
+        "reltool_target",
+        "subst_var/4"
+      ],
+      [
+        "ssl_certificate",
+        "'-verify_cert_extensions/4-H/1-1-'/2"
+      ],
+      [
+        "ssl_certificate",
+        "trusted_cert_and_paths/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 18,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "lint_tp/1"
+      ],
+      [
+        "dbg",
+        "save_pattern/1"
+      ],
+      [
+        "edoc_layout",
+        "doc_index/3"
+      ],
+      [
+        "edoc_layout",
+        "get_contents/2"
+      ],
+      [
+        "edoc_layout",
+        "local_defs/3"
+      ],
+      [
+        "edoc_layout",
+        "ot_utype/1"
+      ],
+      [
+        "edoc_layout",
+        "references/1"
+      ],
+      [
+        "edoc_layout",
+        "see/2"
+      ],
+      [
+        "edoc_layout",
+        "t_utype/2"
+      ],
+      [
+        "edoc_layout",
+        "todos/1"
+      ],
+      [
+        "edoc_layout",
+        "typedef/2"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-10-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-11-'/0"
+      ],
+      [
+        "eunit_lib",
+        "is_nonempty_string/1"
+      ],
+      [
+        "leex",
+        "warn_ignored_chars/3"
+      ],
+      [
+        "observer_tv_table",
+        "format_list/1"
+      ],
+      [
+        "ssl_certificate",
+        "final_group_list/1"
+      ],
+      [
+        "systools_make",
+        "undef_appls/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 16,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "format_spec/4"
+      ],
+      [
+        "edoc_layout",
+        "format_type/5"
+      ],
+      [
+        "edoc_layout",
+        "t_clause/3"
+      ],
+      [
+        "eunit_lib",
+        "format_error/2"
+      ],
+      [
+        "leex",
+        "out_accept_tran/4"
+      ],
+      [
+        "leex",
+        "out_action_code/4"
+      ],
+      [
+        "leex",
+        "out_noaccept_tran/3"
+      ],
+      [
+        "leex",
+        "out_trans/2"
+      ],
+      [
+        "leex",
+        "output_encoding_comment/2"
+      ],
+      [
+        "leex",
+        "pp_symbol/2"
+      ],
+      [
+        "observer_tv_table",
+        "insert/2"
+      ],
+      [
+        "reltool_target",
+        "cr_path/3"
+      ],
+      [
+        "ssl_certificate",
+        "handle_trace/3"
+      ],
+      [
+        "ssl_certificate",
+        "is_supported_signature_algorithm_1_2/2"
+      ],
+      [
+        "systools_make",
+        "'-undefined_applications/1-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "form_err/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 17,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "'-session_cleanup/1-fun-0-'/1"
+      ],
+      [
+        "dbg",
+        "stop_trace_client/1"
+      ],
+      [
+        "edoc_layout",
+        "index_col/1"
+      ],
+      [
+        "leex",
+        "'-build_nfa_seq/4-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "'-report_errors/1-fun-0-'/1"
+      ],
+      [
+        "observer_tv_table",
+        "terminate/2"
+      ],
+      [
+        "reltool_target",
+        "gen_app/1"
+      ],
+      [
+        "reltool_target",
+        "strip_rel_info/2"
+      ],
+      [
+        "systools_make",
+        "'-format_error/1-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-format_error/1-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "'-format_error/1-fun-2-'/1"
+      ],
+      [
+        "systools_make",
+        "add_top_apps_to_uses/3"
+      ],
+      [
+        "systools_make",
+        "check_module/4"
+      ],
+      [
+        "systools_make",
+        "find_app/2"
+      ],
+      [
+        "systools_make",
+        "find_pos/3"
+      ],
+      [
+        "systools_make",
+        "override_include/3"
+      ],
+      [
+        "systools_make",
+        "read_release/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 17,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "do_relay/3"
+      ],
+      [
+        "edoc_layout",
+        "get_text/2"
+      ],
+      [
+        "edoc_layout",
+        "ot_type/1"
+      ],
+      [
+        "edoc_layout",
+        "t_type/2"
+      ],
+      [
+        "leex",
+        "dfa_state_exist/3"
+      ],
+      [
+        "leex",
+        "var_used/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_escripts/3-fun-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "'-spec_lib_files/1-fun-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "spec_dir/1"
+      ],
+      [
+        "ssl_certificate",
+        "'-verify_cert_extensions/4-fun-0-'/3"
+      ],
+      [
+        "systools_make",
+        "add_appl/7"
+      ],
+      [
+        "systools_make",
+        "add_system_files/4"
+      ],
+      [
+        "systools_make",
+        "get_outdir/1"
+      ],
+      [
+        "systools_make",
+        "get_path/1"
+      ],
+      [
+        "systools_make",
+        "get_script_name/2"
+      ],
+      [
+        "systools_make",
+        "get_variables/1"
+      ],
+      [
+        "systools_make",
+        "parse_application/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 15,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "c/6"
+      ],
+      [
+        "dbg",
+        "trac/5"
+      ],
+      [
+        "edoc_layout",
+        "functions/2"
+      ],
+      [
+        "edoc_layout",
+        "pp_clause/3"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-1-'/1"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-6-'/1"
+      ],
+      [
+        "reltool_target",
+        "create_mandatory_path/3"
+      ],
+      [
+        "reltool_target",
+        "strip_name_ebin/3"
+      ],
+      [
+        "systools_make",
+        "'-kernel_processes/0-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "add_applications/5"
+      ],
+      [
+        "systools_make",
+        "check_appl/1"
+      ],
+      [
+        "systools_make",
+        "create_include_path/2"
+      ],
+      [
+        "systools_make",
+        "create_mandatory_path/3"
+      ],
+      [
+        "systools_make",
+        "strip_name_ebin/3"
+      ],
+      [
+        "systools_make",
+        "undefined_applications/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "ffunc/2"
+      ],
+      [
+        "leex",
+        "'-report_warnings/1-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "build_nfa/4"
+      ],
+      [
+        "leex",
+        "preproc_opt/2"
+      ],
+      [
+        "observer_tv_table",
+        "format/1"
+      ],
+      [
+        "observer_tv_table",
+        "handle_info/2"
+      ],
+      [
+        "ssl_certificate",
+        "validate/4"
+      ],
+      [
+        "systools_make",
+        "'-add_applications/5-fun-0-'/6"
+      ],
+      [
+        "systools_make",
+        "'-check_appl/1-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-collect_applications/2-fun-0-'/4"
+      ],
+      [
+        "systools_make",
+        "'-create_kernel_procs/1-fun-0-'/2"
+      ],
+      [
+        "systools_make",
+        "check_item/2"
+      ],
+      [
+        "systools_make",
+        "form_warn/2"
+      ],
+      [
+        "systools_make",
+        "sort_used_and_incl_appls/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "rtp/1"
+      ],
+      [
+        "dbg",
+        "wtp/1"
+      ],
+      [
+        "eunit_lib",
+        "analyze_exit_term/1"
+      ],
+      [
+        "eunit_lib",
+        "format_exception/2"
+      ],
+      [
+        "leex",
+        "'-options/1-fun-1-'/2"
+      ],
+      [
+        "leex",
+        "comp_crs/2"
+      ],
+      [
+        "ssl_certificate",
+        "'-find_issuer/5-fun-0-'/5"
+      ],
+      [
+        "ssl_certificate",
+        "available_cert_key_pairs/2"
+      ],
+      [
+        "ssl_certificate",
+        "other_issuer/3"
+      ],
+      [
+        "ssl_certificate",
+        "public_key_type/1"
+      ],
+      [
+        "ssl_certificate",
+        "verify_hostname/4"
+      ],
+      [
+        "systools_make",
+        "'-check_src/4-fun-0-'/3"
+      ],
+      [
+        "systools_make",
+        "form_reading/1"
+      ],
+      [
+        "systools_make",
+        "load_appl_mods/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 13,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "atom/2"
+      ],
+      [
+        "edoc_layout",
+        "ot_map_field/1"
+      ],
+      [
+        "leex",
+        "'-report_errors/1-fun-1-'/1"
+      ],
+      [
+        "leex",
+        "'-report_warnings/1-fun-1-'/2"
+      ],
+      [
+        "leex",
+        "min_delete/6"
+      ],
+      [
+        "leex",
+        "werror/1"
+      ],
+      [
+        "observer_tv_table",
+        "sort/3"
+      ],
+      [
+        "observer_tv_table",
+        "table_id/1"
+      ],
+      [
+        "reltool_target",
+        "find_pos/3"
+      ],
+      [
+        "reltool_target",
+        "merge_apps/2"
+      ],
+      [
+        "reltool_target",
+        "spec_create_dir/4"
+      ],
+      [
+        "systools_make",
+        "check_rel1/1"
+      ],
+      [
+        "systools_make",
+        "get_release1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "dbg",
+        "'-remote_tracer/2-fun-2-'/2"
+      ],
+      [
+        "dbg",
+        "'-trace_port1/3-fun-1-'/3"
+      ],
+      [
+        "dbg",
+        "'-tracer/2-F/2-3-'/3"
+      ],
+      [
+        "dbg",
+        "'-tracer/2-fun-2-'/2"
+      ],
+      [
+        "eunit_lib",
+        "'-format_exception_test_/0-fun-0-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-format_exception_test_/0-fun-2-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-6-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-8-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-5-'/1"
+      ],
+      [
+        "leex",
+        "'-eclosure/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "reltool_target",
+        "'-create_mandatory_path/3-fun-0-'/4"
+      ],
+      [
+        "systools_make",
+        "'-create_mandatory_path/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "ot_name/1"
+      ],
+      [
+        "edoc_layout",
+        "seq/4"
+      ],
+      [
+        "edoc_layout",
+        "t_map_field/2"
+      ],
+      [
+        "edoc_layout",
+        "t_name/2"
+      ],
+      [
+        "eunit_lib",
+        "format_arglist/1"
+      ],
+      [
+        "eunit_lib",
+        "uniq/1"
+      ],
+      [
+        "leex",
+        "build_nfa_alt/4"
+      ],
+      [
+        "leex",
+        "disjoint_crs/1"
+      ],
+      [
+        "observer_tv_table",
+        "search/2"
+      ],
+      [
+        "ssl_certificate",
+        "handle_partial_chain/4"
+      ],
+      [
+        "ssl_certificate",
+        "paths/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "fargs/2"
+      ],
+      [
+        "dbg",
+        "format_trace/1"
+      ],
+      [
+        "dbg",
+        "match_front/2"
+      ],
+      [
+        "dbg",
+        "transform_flags/2"
+      ],
+      [
+        "dbg",
+        "wrap_sortfix/2"
+      ],
+      [
+        "eunit_lib",
+        "trie_match/2"
+      ],
+      [
+        "reltool_target",
+        "match/2"
+      ],
+      [
+        "ssl_certificate",
+        "foldl_db/3"
+      ],
+      [
+        "systools_make",
+        "cat/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "behaviour/1"
+      ],
+      [
+        "leex",
+        "'-out_dfa_edges/2-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "add_error/2"
+      ],
+      [
+        "leex",
+        "out_dfa_state/3"
+      ],
+      [
+        "observer_tv_table",
+        "sort/2"
+      ],
+      [
+        "reltool_target",
+        "spec_mod/2"
+      ],
+      [
+        "reltool_target",
+        "spec_rel_files/1"
+      ],
+      [
+        "ssl_certificate",
+        "public_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 6,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "ensure/0"
+      ],
+      [
+        "edoc_layout",
+        "'-get_elem/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "eunit_lib",
+        "is_op/3"
+      ],
+      [
+        "eunit_lib",
+        "normalize/1"
+      ],
+      [
+        "leex",
+        "strip_extension/2"
+      ],
+      [
+        "observer_tv_table",
+        "column_names/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 5,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "function_index_rows/3"
+      ],
+      [
+        "leex",
+        "pp_sep/4"
+      ],
+      [
+        "observer_tv_table",
+        "'-init/1-fun-0-'/6"
+      ],
+      [
+        "reltool_target",
+        "strip_prefix/2"
+      ],
+      [
+        "systools_make",
+        "strip_prefix/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 17,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "start_tracer_process/2"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-18-'/1"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-5-'/1"
+      ],
+      [
+        "eunit_lib",
+        "'-unix_cmd_tests/0-fun-4-'/1"
+      ],
+      [
+        "eunit_lib",
+        "dlist_test_/0"
+      ],
+      [
+        "eunit_lib",
+        "is_string_test_/0"
+      ],
+      [
+        "eunit_lib",
+        "trie_test_/0"
+      ],
+      [
+        "eunit_lib",
+        "uniq_test_/0"
+      ],
+      [
+        "eunit_lib",
+        "unix_cmd_tests/0"
+      ],
+      [
+        "eunit_lib",
+        "win32_cmd_tests/0"
+      ],
+      [
+        "leex",
+        "add_error/3"
+      ],
+      [
+        "leex",
+        "build_nfa_lit/4"
+      ],
+      [
+        "leex",
+        "build_nfa_seq/4"
+      ],
+      [
+        "leex",
+        "preprocess_options/1"
+      ],
+      [
+        "leex",
+        "report_errors/1"
+      ],
+      [
+        "leex",
+        "verbose_print/3"
+      ],
+      [
+        "reltool_target",
+        "subst_src_scripts/5"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 11,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "'-mk_reader/2-fun-0-'/2"
+      ],
+      [
+        "dbg",
+        "'-mk_reader_wrap/2-fun-0-'/3"
+      ],
+      [
+        "dbg",
+        "tracer_loop/2"
+      ],
+      [
+        "eunit_lib",
+        "consult_file/1"
+      ],
+      [
+        "eunit_lib",
+        "list_dir/1"
+      ],
+      [
+        "leex",
+        "leex_ret/1"
+      ],
+      [
+        "leex",
+        "out_erlang_code/4"
+      ],
+      [
+        "leex",
+        "out_file/8"
+      ],
+      [
+        "systools_make",
+        "add_dir/4"
+      ],
+      [
+        "systools_make",
+        "add_priv/3"
+      ],
+      [
+        "systools_make",
+        "make_script/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "ftup/4"
+      ],
+      [
+        "dbg",
+        "n/1"
+      ],
+      [
+        "dbg",
+        "trace_process/2"
+      ],
+      [
+        "dbg",
+        "tracer/3"
+      ],
+      [
+        "leex",
+        "re_char/2"
+      ],
+      [
+        "observer_tv_table",
+        "handle_new_data_chunk2/2"
+      ],
+      [
+        "reltool_target",
+        "'-strip_sys_files/4-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "module/2"
+      ],
+      [
+        "leex",
+        "format_filename/3"
+      ],
+      [
+        "leex",
+        "out_string_1/2"
+      ],
+      [
+        "leex",
+        "out_token_2/3"
+      ],
+      [
+        "observer_tv_table",
+        "edit_row/3"
+      ],
+      [
+        "systools_make",
+        "xref_p/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "check_list/1"
+      ],
+      [
+        "dbg",
+        "session_create/1"
+      ],
+      [
+        "reltool_target",
+        "spec_lib_files/1"
+      ],
+      [
+        "ssl_certificate",
+        "find_issuer/5"
+      ],
+      [
+        "systools_make",
+        "collect_applications/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "format_error/1"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-fun-0-'/2"
+      ],
+      [
+        "ssl_certificate",
+        "decoded_chain/2"
+      ],
+      [
+        "ssl_certificate",
+        "encoded_chain/2"
+      ],
+      [
+        "systools_make",
+        "get_release/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "deliver_and_flush/2"
+      ],
+      [
+        "edoc_layout",
+        "overview/2"
+      ],
+      [
+        "observer_tv_table",
+        "get_attr/3"
+      ],
+      [
+        "systools_make",
+        "form_tar_err/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "suspend/2"
+      ],
+      [
+        "observer_tv_table",
+        "handle_event/2"
+      ],
+      [
+        "reltool_target",
+        "merge_app/4"
+      ],
+      [
+        "ssl_certificate",
+        "'-unorded_or_extraneous/1-fun-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "'-min_update/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "build_nfa_list/4"
+      ],
+      [
+        "leex",
+        "min_dfa/3"
+      ],
+      [
+        "leex",
+        "parse_rule_regexp/3"
+      ],
+      [
+        "observer_tv_table",
+        "'-merge/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "locate_src/2"
+      ],
+      [
+        "systools_make",
+        "var_dir/4"
+      ],
+      [
+        "systools_make",
+        "variable_dir/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "display_info1/2"
+      ],
+      [
+        "edoc_layout",
+        "'-module_params/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-params/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "reltool_target",
+        "'-do_spec_escript/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "reltool_target",
+        "variable_dir/4"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "'-ot_abstype/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-ot_map/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_layout",
+        "'-ot_record/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "leex",
+        "'-epsilon_trans/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-add_erts_bin/4-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "min_use/2"
+      ],
+      [
+        "ssl_certificate",
+        "'-trusted_cert_and_paths/4-fun-0-'/5"
+      ],
+      [
+        "systools_make",
+        "'-check_xref/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "systools_make",
+        "behave/1"
+      ],
+      [
+        "systools_make",
+        "mandatory_applications/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "wrap_sortfix_1/4"
+      ],
+      [
+        "dbg",
+        "wrap_sortfix_2/4"
+      ],
+      [
+        "leex",
+        "re_single/3"
+      ],
+      [
+        "observer_tv_table",
+        "make_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "localdef/3"
+      ],
+      [
+        "edoc_layout",
+        "ot_field/1"
+      ],
+      [
+        "leex",
+        "report_warnings/1"
+      ],
+      [
+        "observer_tv_table",
+        "init_table_holder/6"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "function_name/2"
+      ],
+      [
+        "ssl_certificate",
+        "cert_auth_member/2"
+      ],
+      [
+        "systools_make",
+        "check_src/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "out_tokens_wrapper/3"
+      ],
+      [
+        "reltool_target",
+        "subst_file/4"
+      ],
+      [
+        "ssl_certificate",
+        "issuer/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "pinfo/2"
+      ],
+      [
+        "dbg",
+        "resume/1"
+      ],
+      [
+        "dbg",
+        "tinfo/2"
+      ],
+      [
+        "reltool_target",
+        "'-spec_bin_files/5-fun-4-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "out_dfa_states/3"
+      ],
+      [
+        "reltool_target",
+        "check_sys/2"
+      ],
+      [
+        "reltool_target",
+        "lookup_spec/2"
+      ],
+      [
+        "reltool_target",
+        "sort_appl_list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "gen_reader/2"
+      ],
+      [
+        "dbg",
+        "trace_port_control/2"
+      ],
+      [
+        "systools_make",
+        "cr_path/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "count_lines/3"
+      ],
+      [
+        "systools_make",
+        "format_error/1"
+      ],
+      [
+        "systools_make",
+        "return/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "file/2"
+      ],
+      [
+        "systools_make",
+        "make_script/3"
+      ],
+      [
+        "systools_make",
+        "make_tar/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_tv_table",
+        "merge/3"
+      ],
+      [
+        "ssl_certificate",
+        "handle_cert_auths/4"
+      ],
+      [
+        "ssl_certificate",
+        "verify_cert_extensions/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "'-wtp/1-fun-0-'/3"
+      ],
+      [
+        "systools_make",
+        "'-create_path/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "dhandler/2"
+      ],
+      [
+        "reltool_target",
+        "emit/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "do_ctp/2"
+      ],
+      [
+        "systools_make",
+        "add_variable_tar/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "do_relay_1/2"
+      ],
+      [
+        "systools_make",
+        "check_mod/5"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "erlang_trace/4"
+      ],
+      [
+        "systools_make",
+        "get_regexp_path/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "gen_reader_file/2"
+      ],
+      [
+        "leex",
+        "'-out_dfa_edges/2-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "line",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "ln/0"
+      ],
+      [
+        "edoc_layout",
+        "callback/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "match_rear/2"
+      ],
+      [
+        "reltool_target",
+        "match/3"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "index_row/1"
+      ],
+      [
+        "systools_make",
+        "create_path/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "build_dfa/4"
+      ],
+      [
+        "reltool_target",
+        "'-spec_dir/1-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "default_option/1"
+      ],
+      [
+        "systools_make",
+        "is_app_type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "re_repeat1/4"
+      ],
+      [
+        "systools_make",
+        "duplicates/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "when_bool/2"
+      ],
+      [
+        "ssl_certificate",
+        "verify_extkeyusage/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_nonempty_list",
+    "functions": 18,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-1-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-12-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-13-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-14-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-15-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-17-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-2-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-4-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-5-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-6-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-7-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-8-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-9-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-0-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-1-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-2-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-3-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-4-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "remote_tracer/2"
+      ],
+      [
+        "dbg",
+        "trace_client/2"
+      ],
+      [
+        "dbg",
+        "trace_port/2"
+      ],
+      [
+        "dbg",
+        "tracer/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_lib",
+        "'-format_exception_test_/0-fun-1-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-format_exception_test_/0-fun-3-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-7-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-9-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "badmatch",
+    "generated": "badmatch",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-17-'/1"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-27-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-29-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-trie_test_/0-fun-4-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "parse_code/3"
+      ],
+      [
+        "leex",
+        "parse_defs/3"
+      ],
+      [
+        "leex",
+        "parse_rules/4"
+      ],
+      [
+        "leex",
+        "parse_rules_end/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "reltool_target",
+        "cleanup_spec/2"
+      ],
+      [
+        "reltool_target",
+        "do_eval_spec/4"
+      ],
+      [
+        "reltool_target",
+        "do_filter_spec/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "'-do_make_hybrid_boot/4-fun-0-'/1"
+      ],
+      [
+        "systools_make",
+        "'-do_make_hybrid_boot/4-fun-1-'/1"
+      ],
+      [
+        "systools_make",
+        "'-do_make_hybrid_boot/4-fun-3-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "call_only",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "'-remote_tracer/2-fun-1-'/2"
+      ],
+      [
+        "dbg",
+        "'-tracer/2-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "dhandler1/3"
+      ],
+      [
+        "dbg",
+        "dhandler1/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "do_tp/3"
+      ],
+      [
+        "dbg",
+        "to_pid/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_lib",
+        "'-dlist_test_/0-fun-16-'/0"
+      ],
+      [
+        "eunit_lib",
+        "'-uniq_test_/0-fun-5-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "'-prep_out_actions/1-fun-2-'/1"
+      ],
+      [
+        "leex",
+        "parse_rules/7"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "add_warning/3"
+      ],
+      [
+        "leex",
+        "out_module/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "jump",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "out_dfa_graph/3"
+      ],
+      [
+        "leex",
+        "out_file/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "common_cert_validation/3"
+      ],
+      [
+        "ssl_certificate",
+        "is_valid_extkey_usage/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "close_tar/2"
+      ],
+      [
+        "systools_make",
+        "del_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "error_mandatory_application/2"
+      ],
+      [
+        "systools_make",
+        "open_tar/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "make_script/1"
+      ],
+      [
+        "systools_make",
+        "make_tar/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "'-c/4-fun-0-'/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_binary",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "help_display/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "mk_reader_wrap/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "mk_reader_wrap/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "read_term/3"
+      ]
+    ]
+  },
+  {
+    "reference": "loop_rec",
+    "generated": "loop_rec",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "recv_all_traces/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "relay/3"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "remote_start/1"
+      ]
+    ]
+  },
+  {
+    "reference": "recv_marker_reserve",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "req/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "to_pidspec/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_ext",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "trac/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "trace_client/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg",
+        "trace_client1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg",
+        "trace_port1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "'-href/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "deallocate",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "deprecated/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "get_content/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "href/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_layout",
+        "index_desc/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "put_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_layout",
+        "t_record/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_lib",
+        "'-cmd_test_/0-fun-0-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_lib",
+        "cmd_test_/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_lib",
+        "is_not_test/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "'-build_nfa_lit/4-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "env_default_opts/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "in_crs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "make_dfa/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "move/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "out_action/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "out_head_1/5"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "output_file_directive/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "parse_defs/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "parse_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "quote/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "set_encoding/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_tv_table",
+        "format_tuple/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_tv_table",
+        "key_pos/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_tv_table",
+        "re_search/5"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "'-do_gen_config/2-fun-5-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "do_gen_config/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "reltool_target",
+        "install/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "reltool_target",
+        "spec_escripts/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "build_certificate_chain/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "certificate_chain/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "test,is_binary",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_certificate",
+        "certificate_chain/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_certificate",
+        "do_certificate_chain/7"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "find_alternative_root/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tl",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "find_cross_sign_root_paths/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "handle_incomplete_chain/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_certificate",
+        "verify_sign_support/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "'-add_top_apps_to_uses/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "'-check_sys_config/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "check_xref/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "format_errors/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "systools_make",
+        "kernel_processes/0"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "systools_make",
+        "mk_tar/5"
+      ]
+    ]
+  }
+]

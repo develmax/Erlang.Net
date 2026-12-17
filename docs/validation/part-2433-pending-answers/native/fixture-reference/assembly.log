@@ -1,0 +1,5 @@
+artifacts/beam-local/part-2433/next-probe/pending_answers.erl:7:5: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    7|     catch finish(closed,S),
+%     |     ^

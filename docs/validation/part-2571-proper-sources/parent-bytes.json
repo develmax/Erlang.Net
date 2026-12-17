@@ -1,0 +1,37 @@
+{
+  "lib\\compiler-10.0.6\\ebin\\beam_call_types.beam": {
+    "status": "Different",
+    "expected": "b66852e44f4a53f6635a51635d435f960d971bb345bb8ed75cd0cdad30fdad20",
+    "actual": "41c4876bbb04fe2d87c9008fb5b308a46f0eff792f00f180747ed23bb21b94e0"
+  },
+  "lib\\dialyzer-6.0.3\\ebin\\erl_types.beam": {
+    "status": "Different",
+    "expected": "59dbf2725cd64937b5cd74bf2098fab8d8d7111b483319da9c4b51def2a7f411",
+    "actual": "d64708ddb41f6a4e75fc3a4324e54ce111eeb898e77e92b542de13f4590a980a"
+  },
+  "lib\\edoc-1.5\\ebin\\edoc_layout.beam": {
+    "status": "Different",
+    "expected": "715271911ab8f29e9d1e7eb5c2df04be5d5201a9de55216aee4e6c99baffd626",
+    "actual": "236c267d95b685cb0b4f4b8a0c6074cef0d9bd8068b5834b32d7716a025bbef4"
+  },
+  "lib\\kernel-11.0.4\\ebin\\net.beam": {
+    "status": "Different",
+    "expected": "e41de259ea029d67da4318b4025c30971aee9479e1ff772880c1460682d1fcfb",
+    "actual": "033f9ad4bd6dd64eb3a5771902b30098cc8c50a1f9425098d3b1ec7383603926"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_frag.beam": {
+    "status": "Different",
+    "expected": "eef27a37596b6c30d57af006662b02a0d1d967dda8f08427906dff02a06016ae",
+    "actual": "379813af6b46f4a92325c0fc97b997ccde160a56d4349c486c39969301cad459"
+  },
+  "lib\\parsetools-2.8\\ebin\\leex.beam": {
+    "status": "Different",
+    "expected": "4d81b4898393f20c826dd8a4c54525984d117bb246744e7dda77f0c139ce367c",
+    "actual": "4c1cd5e0983dd01bb26f4e831c3099e257b5cdba0fc64eac455062e58be7e3f6"
+  },
+  "lib\\stdlib-8.1\\ebin\\qlc.beam": {
+    "status": "Different",
+    "expected": "5e8f17859686f6546299a31cc5305a13381a5ed0e0d4e96bc6e7cb40a949d17c",
+    "actual": "ca3fdec0a157a30ac39a0b55bc9e16319dc9d27ae915fbbba897410e9fb44b90"
+  }
+}

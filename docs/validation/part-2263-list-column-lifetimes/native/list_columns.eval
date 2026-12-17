@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=list_columns,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{ok,no}=M:read([9|no]),[tag,b,a,c]=M:make([tag,c]),
+true=M:contains(["z","ab"],"ab"),false=M:contains(["c"],"ab"),false=M:contains([],<<>>),
+try M:read([8]) of _->halt(1) catch error:function_clause->ok end,try M:make([other]) of _->halt(2) catch error:function_clause->ok end,
+try M:contains(["z"|bad],"a") of _->halt(3) catch error:function_clause->ok end,io:format("ok~n"),halt().

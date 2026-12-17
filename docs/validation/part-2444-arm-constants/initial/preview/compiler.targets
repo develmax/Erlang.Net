@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.TerminalCaseConstants.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.TerminalCaseConstants.cs" Link="Compilation/BeamModuleCompiler.TerminalCaseConstants.cs" />
+  </ItemGroup>
+</Project>

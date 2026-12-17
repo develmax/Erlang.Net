@@ -1,0 +1,15 @@
+[File]=init:get_plain_arguments(), M=et_selector,ok=logger:set_primary_config(level,none),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun({Kind,N,L,To,Key})->
+Info={Kind,serial,from,to,data},Trace={seq_trace,lab,Info,reported},
+{true,{event,N,reported,{_,_,_},from,To,{L,lab},[{label,{L,lab}},{detail_level,N},{from,from},{to,To},{serial,serial},{Key,data}]}}=M:parse_event(et,Trace),
+{true,{event,N,Stamp,Stamp,from,To,{L,lab},_}}=M:parse_event(et,{seq_trace,lab,Info})
+end,[{send,15,seq_send,to,msg},{'receive',10,seq_receive,to,msg},{print,5,seq_print,from,user_info}]),
+false=M:parse_event(et,{seq_trace,lab,wrong}),false=M:parse_event(et,{seq_trace,lab,{unknown,a,b,c,d}}),
+true=M:parse_event(et,{event,1,a,b,c,d,e,f}),
+{true,{event,20,D,D,undefined,undefined,drop,[{label,drop},{detail_level,20},{from,undefined},{to,undefined},{drop,7}]}}=M:parse_event(et,{drop,7}),
+{true,{event,35,A,A,source,source,'receive',_}}=M:parse_event(et,{trace,source,'receive',hello}),
+{true,{event,40,B,B,source,dest,send,_}}=M:parse_event(et,{trace,source,send,hello,dest}),
+{true,{event,35,s,{_,_,_},source,source,'receive',_}}=M:parse_event(et,{trace_ts,source,'receive',hello,s}),
+{true,{event,40,s,{_,_,_},source,dest,send,_}}=M:parse_event(et,{trace_ts,source,send,hello,dest,s}),
+lists:foreach(fun(X)->false=M:parse_event(et,X) end,[x,{}, {trace,id}, {drop,a,b},{bad,1,2,3},{bad,1,2,3,4,5}]),
+io:format("ok~n"),halt().

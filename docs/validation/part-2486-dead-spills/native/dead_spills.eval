@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=dead_spills,{module,M}=code:load_abs(filename:rootname(File)),
+put(key,tag),{done,skipped}=M:run(skip,a,b,c,d),[c,d]=erase(tag),
+{done,from}=M:live(skip,1,2,from,to),[from,to]=erase(tag),
+{a,b}=M:run(pair,a,b,c,d),[a,b,c,d]=M:run(rest,a,b,c,d),
+{'EXIT',{function_clause,_}}=(catch M:run(other,a,b,c,d)),io:format("ok~n"),halt().

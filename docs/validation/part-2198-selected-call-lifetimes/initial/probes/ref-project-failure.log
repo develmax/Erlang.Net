@@ -1,0 +1,26 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=project_probe,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+pick = M:choose([{false,skip},{true,pick},bad]),
+{error,function_clause} = Reason(fun() -> M:choose([{false,skip},bad]) end),
+{error,{case_clause,maybe}} = Reason(fun() -> M:choose([{maybe,other}]) end),
+[a,b] = M:collect([{{valid,[{kind,1,a}],o},kind},{{valid,[{kind,2,b}],o},kind}],[]),
+invalid = M:collect([{{valid,[{1.0,1,a}],o},1}],[]),
+invalid = M:collect([{{valid,[{k,1,a},{k,1,b}],o},k}],[]),
+{error,function_clause} = Reason(fun() -> M:collect([{malformed}],[]) end),
+{state,valid,[[a,b]]} = M:update({state,valid,old},[[a,b]]),
+{error,{badrecord,bad}} = Reason(fun() -> M:update(bad,[[a,b]]) end),
+{error,function_clause} = Reason(fun() -> M:update(bad,[[a,b|tail]]) end),
+{throw,unexpected} = Reason(fun() -> M:update({state,invalid,old},[[a,b]]) end),
+{{root,8},{child,host}} = M:build(host,name,v),
+{throw,first} = Reason(fun() -> M:attach(bad,name,wrong,bad) end),
+{throw,second} = Reason(fun() -> M:attach(host,name,wrong,bad) end),
+{throw,third} = Reason(fun() -> M:build(host,name,bad) end),
+{throw,last} = Reason(fun() -> M:build(host,name,wrong) end),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{error,{7,erl_parse,["syntax error before: ","'}'"]}}},[{init,start_it,1,[{file,"init.erl"},{line,1560}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/selected-call-lifetimes-2198/fixture.dump...done

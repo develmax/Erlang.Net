@@ -75,7 +75,17 @@ internal static class BeamTransitiveRecordProofChecks
         BeamModule visible = Check(exported, 2);
         string escaped = Source.Replace("-export([checked/1]).", "-export([checked/1]). " + ClosureExport, StringComparison.Ordinal);
         Check(escaped + "\n" + EscapedRelay, 2);
-        Check(Cycle, 2);
+        // The public entry is checked once. The private cycle preserves
+        // the record unless the relay changes the tag on the back edge.
+        BeamModule cycle = Check(Cycle, 1);
+        string changedCycle = Cycle
+            .Replace("relay(Record) -> inspect(Record, stop).", "relay(Record) -> inspect({other, Record}, stop).", StringComparison.Ordinal)
+            .Replace(
+                "checked(Record = #entry{}) -> inspect(Record, stop).",
+                "checked(Record = #entry{}) -> inspect(Record, again).",
+                StringComparison.Ordinal
+            );
+        BeamModule changed = Check(changedCycle, 2);
         BeamModule interior = Check(Interior, 1);
         BeamModule overwritten = Check(Overwritten, 2);
         // Preserve the caller-free proof check before dead function elimination.
@@ -95,7 +105,8 @@ internal static class BeamTransitiveRecordProofChecks
             Term value = Term.A("value");
             Term record = Term.Tuple(Term.A("entry"), value);
             Term expected = Term.Tuple(Term.A("tag"), value);
-            if (!expected.Equals(await image.Invoke(context, "checked", record))
+            if (!value.Equals(await cycle.Invoke(context, "checked", record))
+                || !expected.Equals(await image.Invoke(context, "checked", record))
                 || !expected.Equals(await visible.Invoke(
                     context,
                     "relay",
@@ -122,6 +133,23 @@ internal static class BeamTransitiveRecordProofChecks
                 )))
             {
                 throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.ForwardedRecordChanged);
+            }
+
+            await Reject(cycle, Term.Tuple(Term.A("wrong"), value));
+            await Reject(changed, record);
+
+            async Task Reject(BeamModule module, Term argument)
+            {
+                try
+                {
+                    await module.Invoke(context, "checked", argument);
+                }
+                catch (ErlangException error) when (error.Reason.Equals(Term.A("function_clause")))
+                {
+                    return;
+                }
+
+                throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.UncheckedRecordAccepted);
             }
 
             try

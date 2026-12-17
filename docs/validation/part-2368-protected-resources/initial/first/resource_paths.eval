@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=resource_paths,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+put(target,active),{ready,{handle,test,active}}=M:start(pass,[]),{ready,{handle,test,active}}=M:start(pass,[a,b]),
+{fail,input}=M:start(pass,[invalid]),{fail,unavailable}=M:start(pass,[x]),undefined=erase(released),
+{fail,bad}=M:start(bad,[]),active=erase(released),
+try M:start(other,[]) of _->error(accepted) catch error:{case_clause,gone}->ok end,undefined=erase(released),
+{got,a}=M:send(a,[1,2]),{fail,invalid}=M:send(b,<<>>),{fail,broken}=M:send(c,[]),{fail,badarg}=M:send(a,500),
+{fail,badarg}=M:unsafe(a,500),{got,a}=M:unsafe(a,<<2>>),
+try M:send(d,[]) of _->error(accepted) catch throw:external->ok end,
+try M:send(e,[]) of _->error(accepted) catch error:{try_clause,no}->ok end,io:format("ok~n"),halt().

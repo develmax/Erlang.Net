@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=tagged_prefix,{module,M}=code:load_abs(filename:rootname(File)),
+[<<0:2>>|{a,y}]=M:run({gamma,y}),[<<1:2>>,yes]=M:run({alpha,yes}),[<<2:2>>|42]=M:run({beta,42}),42=get(last),
+[left|{a,x}]=M:duo({z,x}),[right,x]=M:duo({a,x}),[atom,q]=M:open({boo,q}),
+{'EXIT',{{badmatch,bad},_}}=catch M:run(bad),{'EXIT',{{badmatch,{a,b,c}},_}}=catch M:run({a,b,c}),
+{'EXIT',{if_clause,_}}=catch M:run({other,x}),{'EXIT',{if_clause,_}}=catch M:open({0,x}),io:format("ok~n"),halt().

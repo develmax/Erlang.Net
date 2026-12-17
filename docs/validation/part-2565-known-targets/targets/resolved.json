@@ -1,0 +1,30 @@
+[
+  {
+    "module": "cover",
+    "caller": "'-spawn_job_r/1-fun-0-'/1",
+    "reference": "1040",
+    "candidate": "1133",
+    "target": "'-remote_load_compiled/4-fun-1-'/1"
+  },
+  {
+    "module": "erl_features",
+    "caller": "'-history/2-fun-1-'/2",
+    "reference": "187",
+    "candidate": "213",
+    "target": "'-history/2-fun-0-'/3"
+  },
+  {
+    "module": "reltool_mod_win",
+    "caller": "'-create_editor/1-fun-1-'/2",
+    "reference": "193",
+    "candidate": "217",
+    "target": "'-create_editor/1-fun-0-'/3"
+  },
+  {
+    "module": "supervisor",
+    "caller": "'-dyn_fold/3-fun-0-'/4",
+    "reference": "663",
+    "candidate": "842",
+    "target": "'-terminate_dynamic_children/1-fun-0-'/3"
+  }
+]

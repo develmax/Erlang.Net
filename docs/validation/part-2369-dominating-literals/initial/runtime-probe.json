@@ -1,0 +1,46 @@
+[
+  {
+    "Module": "lib\\kernel-11.0.4\\ebin\\erl_kernel_errors.beam",
+    "Image": "original",
+    "SHA256": "DEC84A01BDCDE27669A783A4F35AB86BD21F74E5BC05B22206BF90948110FFCF",
+    "ERTS": 0,
+    "ManagedReadErrors": [
+      "Exception calling \"Invoke\" with \"2\" argument(s): \"Invalid external term in literal table\"",
+      "Invalid external term in literal table",
+      "badarg"
+    ]
+  },
+  {
+    "Module": "lib\\kernel-11.0.4\\ebin\\erl_kernel_errors.beam",
+    "Image": "generated",
+    "SHA256": "DEC84A01BDCDE27669A783A4F35AB86BD21F74E5BC05B22206BF90948110FFCF",
+    "ERTS": 0,
+    "ManagedReadErrors": [
+      "Exception calling \"Invoke\" with \"2\" argument(s): \"Invalid external term in literal table\"",
+      "Invalid external term in literal table",
+      "badarg"
+    ]
+  },
+  {
+    "Module": "lib\\kernel-11.0.4\\ebin\\error_logger.beam",
+    "Image": "original",
+    "SHA256": "4DC2BB4B327D535BB630EADCF2EDDDC26B5287B702863B41A60B77F635AD6967",
+    "ERTS": 0,
+    "ManagedReadErrors": [
+      "Exception calling \"Invoke\" with \"2\" argument(s): \"Invalid external term in literal table\"",
+      "Invalid external term in literal table",
+      "badarg"
+    ]
+  },
+  {
+    "Module": "lib\\kernel-11.0.4\\ebin\\error_logger.beam",
+    "Image": "generated",
+    "SHA256": "4DC2BB4B327D535BB630EADCF2EDDDC26B5287B702863B41A60B77F635AD6967",
+    "ERTS": 0,
+    "ManagedReadErrors": [
+      "Exception calling \"Invoke\" with \"2\" argument(s): \"Invalid external term in literal table\"",
+      "Invalid external term in literal table",
+      "badarg"
+    ]
+  }
+]

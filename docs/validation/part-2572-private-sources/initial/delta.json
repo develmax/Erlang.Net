@@ -1,0 +1,80 @@
+{
+  "beam_asm": {
+    "total": 65,
+    "equal": 6,
+    "old": 5,
+    "gained": [
+      "'-finalize_fun_table/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-finalize_fun_table/2-lc$^0/1-0-'/2"
+    ],
+    "extra": 10
+  },
+  "beam_call_types": {
+    "total": 41,
+    "equal": 6,
+    "old": 5,
+    "gained": [
+      "'-mixed_arith_types/1-lc$^2/1-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-mixed_arith_types/1-lc$^2/1-1-'/1"
+    ],
+    "extra": 21
+  },
+  "beam_core_to_ssa": {
+    "total": 343,
+    "equal": 47,
+    "old": 46,
+    "gained": [
+      "'-find_key_intersection/1-lc$^0/1-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_squeeze_clauses/3-lc$^0/1-0-'/2",
+      "'-find_key_intersection/1-lc$^0/1-0-'/1"
+    ],
+    "extra": 58
+  },
+  "edlin_type_suggestion": {
+    "total": 65,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "erts_debug": {
+    "total": 83,
+    "equal": 44,
+    "old": 44,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "leex": {
+    "total": 198,
+    "equal": 69,
+    "old": 69,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-options/1-lc$^0/1-0-'/2"
+    ],
+    "extra": 1
+  },
+  "xmerl_xsd_type": {
+    "total": 166,
+    "equal": 67,
+    "old": 67,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}

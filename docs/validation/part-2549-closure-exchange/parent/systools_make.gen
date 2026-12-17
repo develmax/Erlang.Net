@@ -1,0 +1,17 @@
+~ sort_appl_list/2
+{label,1}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],965}]}
+{func_info,{atom,systools_make},{atom,sort_appl_list},2}
+{label,2}
+{allocate,0,2}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],966}]}
+{call,2,{systools_make,find_pos,2}}
+{move,{x,0},{x,1}}
+{move,{integer,1},{x,0}}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],967}]}
+{call_ext,2,{extfunc,lists,keysort,2}}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{systools_make,'-sort_appl_list/2-fun-0-',1},10,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],968}]}
+{call_ext_last,2,{extfunc,lists,map,2},0}

@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_call_types.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_call_types.erl",
+      "Detail": "Original length 66832, generated length 67520. AtU8 2556-\u003E2676, Code 18380-\u003E20516, ImpT 400-\u003E412, ExpT 64-\u003E64, FunT 100-\u003E100, LitT 6044-\u003E4245, LocT 436-\u003E616, Attr 39-\u003E39, Line 382-\u003E496, Type 90-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\erl_types.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\erl_types.erl",
+      "Detail": "Original length 269708, generated length 293416. AtU8 10858-\u003E8672, Code 83799-\u003E110878, ImpT 916-\u003E940, ExpT 2164-\u003E2164, FunT 1996-\u003E2044, LitT 3195-\u003E2959, LocT 4324-\u003E3388, Attr 243-\u003E243, Line 3803-\u003E3918, Type 234-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_layout.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_layout.erl",
+      "Detail": "Original length 58752, generated length 60452. AtU8 3127-\u003E2992, Code 16851-\u003E18732, ImpT 520-\u003E544, ExpT 160-\u003E160, FunT 364-\u003E364, LitT 2931-\u003E2972, LocT 1816-\u003E1744, Attr 39-\u003E39, Line 890-\u003E912, Type 70-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\net.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\net.erl",
+      "Detail": "Original length 37584, generated length 39696. AtU8 1929-\u003E1921, Code 8972-\u003E11191, ImpT 496-\u003E496, ExpT 292-\u003E292, FunT 172-\u003E172, LitT 718-\u003E708, LocT 652-\u003E652, Attr 449-\u003E449, Line 410-\u003E410, Type 142-\u003E56",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_frag.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_frag.erl",
+      "Detail": "Original length 63072, generated length 64968. AtU8 3547-\u003E3456, Code 17848-\u003E19885, ImpT 1072-\u003E1096, ExpT 400-\u003E400, FunT 412-\u003E412, LitT 913-\u003E913, LocT 1204-\u003E1156, Line 1050-\u003E1100, Type 108-\u003E30",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\leex.beam",
+      "Status": "Different",
+      "Source": "lib\\parsetools-2.8\\src\\leex.erl",
+      "Detail": "Original length 92148, generated length 95640. AtU8 4140-\u003E3938, Code 24767-\u003E28670, ImpT 1096-\u003E1156, ExpT 148-\u003E148, FunT 556-\u003E556, LitT 4560-\u003E4590, LocT 2236-\u003E2140, Attr 39-\u003E39, Line 1355-\u003E1347, Type 220-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\qlc.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\qlc.erl",
+      "Detail": "Original length 187120, generated length 193552. AtU8 9286-\u003E8326, Code 48873-\u003E56828, ImpT 1516-\u003E1528, ExpT 460-\u003E460, FunT 2308-\u003E2308, LitT 2264-\u003E2195, LocT 4324-\u003E3904, Attr 76-\u003E76, Line 2973-\u003E3070, Type 241-\u003E62",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=rebuilt_pairs,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{done,[{b,[]},{a,[]},z]}=M:run([a,b],[z]),[{[],a}]=M:swapped([a],[]),[{a,b}]=M:checked([{a,b}],[]),
+{'EXIT',{{badmatch,bad},_}}=(catch M:checked([bad],[])),
+{'EXIT',{{badmatch,{b,[]}},_}}=(catch M:bound(a,b)),io:format("ok~n"),halt().

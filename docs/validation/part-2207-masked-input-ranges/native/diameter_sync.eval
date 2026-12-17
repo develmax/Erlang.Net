@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=diameter_sync,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+P=spawn(fun F()->receive {'$gen_call',From,Req}->gen_server:reply(From,Req),F() end end),
+true=register(M,P),
+{request,call,first,work,5,20}=M:call(node(),first,work,5,20),
+{request,cast,second,go,6,30}=M:cast(node(),second,go,6,30),
+{carp,task}=M:carp(node(),task),io:format("~p~n",[M:carp(task)]),halt().

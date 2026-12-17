@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ContextErrors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ContextErrors.cs" Link="Compilation/BeamModuleCompiler.ContextErrors.cs" />
+  </ItemGroup>
+</Project>

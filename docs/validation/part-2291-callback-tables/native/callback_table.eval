@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=callback_table,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[{one,F},{item,12},{two,G},{three,H}]=M:make({data,[],12}),{a,x}=F(x),{b,y}=G(y),{c,z}=H(z),
+[{name,"foo"}|_]=M:make({data,foo,[]}),try M:make(bad) of _ ->halt(4) catch error:{badrecord,bad}->ok end,
+{2,{"empty",[]}}=M:run(2,zero),{3,{"missing",[]}}=M:run(3,one),{4,{"invalid",["ab"]}}=M:run(4,{bad,"ba"}),
+{5,{"other",[5]}}=M:run(5,other),io:format("ok~n"),halt().

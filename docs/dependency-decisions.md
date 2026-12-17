@@ -1,5 +1,699 @@
 # Dependency and compatibility decisions
 
+Part 2581 reuses the C# closure table, callback copy tracer, typed comparison emitter and decoder following Apache-2.0 OTP beam_ssa_type:opt_make_fun and update_arg_types plus beam_a:rename_instr. No new dependency. [Validation](validation/part-2581-captured-types/README.md).
+
+Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
+
+Part 2528 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_dead (combine_eqs), beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
+
+Part 2527 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_bsm, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2527-cursor-inputs/README.md).
+
+Part 2526 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
+Part 2525 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type (simplify), beam_ssa_pre_codegen (place_frames, find_yregs, reserve_yregs, linear_scan) and beam_ssa_codegen (setup_args). No new dependency. [Validation](validation/part-2525-field-sequence/README.md).
+
+Part 2524 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types (types, copy_list), beam_ssa_type (simplify), beam_jump. No new dependency. [Validation](validation/part-2524-producer-spines/README.md).
+
+Part 2523 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen, beam_jump (remove_unused_labels), beam_clean. No new dependency. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
+
+Part 2522 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type (simplify), beam_jump (remove_unused_labels), beam_clean. No new dependency. [Validation](validation/part-2522-generator-exits/README.md).
+
+Part 2521 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core (lc_tq1), beam_core_to_ssa (letrec_local_function, new_fun_name), beam_ssa_type. No new dependency. [Validation](validation/part-2521-nested-mapper/README.md).
+
+Part 2520 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen (live_intervals, reserve_regs, linear_scan, expire_active), beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
+Part 2519 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen (place_frames and find_yregs), beam_ssa_codegen (setup_args), beam_trim and beam_asm. No new dependency. [Validation](validation/part-2519-mapper-calls/README.md).
+
+Part 2518 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt (ssa_opt_sink), beam_ssa_pre_codegen (place_frames and find_yregs), beam_ssa_codegen (setup_args), beam_trim. No new dependency. [Validation](validation/part-2518-mapped-spine/README.md).
+
+Part 2517 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen (place_frames and find_yregs), beam_ssa_codegen (setup_args), beam_trim. No new dependency. [Validation](validation/part-2517-byte-arms/README.md).
+
+Part 2516 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen (place_frames and find_yregs), beam_ssa_codegen (setup_args), beam_trim. No new dependency. [Validation](validation/part-2516-length-arms/README.md).
+
+Part 2515 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types (types for length), beam_ssa_type (infer_success_type and infer_type), beam_ssa_opt and beam_jump. No new dependency. [Validation](validation/part-2515-length-paths/README.md).
+
+Part 2514 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa (select_cons), beam_ssa_pre_codegen (place_frames, find_yregs), beam_ssa_codegen (setup_args), beam_trim and beam_ssa_type. No new dependency. [Validation](validation/part-2514-cons-arms/README.md).
+
+Part 2513 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen (place_frames, find_yregs), beam_ssa_codegen (setup_args), beam_trim and beam_ssa_opt. No new dependency. [Validation](validation/part-2513-projected-arms/README.md).
+
+Part 2512 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa (get_match, new_vars, uexpr and atomic_list_vars) and beam_ssa_codegen. No new dependency. [Validation](validation/part-2512-projection-captures/README.md).
+
+Part 2511 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen (setup_args, order_moves), beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
+Part 2510 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt (ssa_opt_sink), beam_ssa_pre_codegen (find_yregs and linear_scan), beam_ssa_codegen. No new dependency. [Validation](validation/part-2510-pair-lifetimes/README.md).
+
+Part 2509 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core (right_assoc), beam_ssa_dead (combine_eqs), beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2509-guard-chains/README.md).
+
+Part 2508 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen (find_yregs, turn_yregs, linear_scan), beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2508-projected-list/README.md).
+
+Part 2507 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_ssa_type, beam_ssa_opt, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2507-discarded-protection/README.md).
+
+Part 2506 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and v3_core. No new dependency. [Validation](validation/part-2506-call-result-join/README.md).
+
+Part 2505 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2505-shared-fields/README.md).
+
+Part 2504 reuses the C# register and control flow planners following Apache-2.0 OTP v3_kernel, beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2504-keyed-field/README.md).
+
+Part 2503 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen, beam_trim and beam_block. No new dependency. [Validation](validation/part-2503-alternative-kills/README.md).
+
+Part 2502 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2502-branch-reader/README.md).
+
+Part 2501 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2501-lifted-bindings/README.md).
+
+Part 2500 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_jump. No new dependency. [Validation](validation/part-2500-prefix-result/README.md).
+
+Part 2499 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_jump. No new dependency. [Validation](validation/part-2499-nested-predicate/README.md).
+
+Part 2498 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_pre_codegen and beam_jump. No new dependency. [Validation](validation/part-2498-nested-reference/README.md).
+
+Part 2497 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt (ssa_opt_no_reuse), beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2497-projected-prefix/README.md).
+
+Part 2496 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2496-caught-payload/README.md).
+
+Part 2495 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2495-mapped-suffix/README.md).
+
+Part 2494 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_ssa_opt (ssa_opt_sink), beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2494-checked-generator/README.md).
+
+Part 2493 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2493-retained-apply/README.md).
+
+Part 2492 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2492-retained-builder/README.md).
+
+Part 2491 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen (setup_args and opt_move_to_x0), beam_block and beam_trim. No new dependency. [Validation](validation/part-2491-branch-effects/README.md).
+
+Part 2490 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen (place_frames), beam_ssa_type, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2490-guarded-conversion/README.md).
+
+Part 2489 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2489-retired-messages/README.md).
+
+Part 2488 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2488-length-choice/README.md).
+
+Part 2487 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2487-projected-calls/README.md).
+
+Part 2486 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen place_frames, find_yregs, live_intervals and beam_ssa_codegen. No new dependency. [Validation](validation/part-2486-dead-spills/README.md).
+
+Part 2485 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt and beam_ssa_codegen. No new dependency. [Validation](validation/part-2485-branch-lists/README.md).
+
+Part 2484 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2484-projected-reads/README.md).
+
+Part 2483 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen prefer_xregs, beam_block and beam_trim. No new dependency. [Validation](validation/part-2483-saved-list-tests/README.md).
+
+Part 2482 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2482-filtered-rows/README.md).
+
+Part 2481 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2481-joined-choices/README.md).
+
+Part 2480 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2480-carried-mapping/README.md).
+
+Part 2479 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2479-projected-trim/README.md).
+
+Part 2478 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2478-branch-results/README.md).
+
+Part 2477 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2477-bif-products/README.md).
+
+Part 2476 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
+Part 2475 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2475-keyed-modules/README.md).
+
+Part 2474 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_trim. No new dependency. [Validation](validation/part-2474-inherited-errors/README.md).
+
+Part 2473 reuses the C# register and control flow planners following Apache-2.0 OTP beam_types, beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_trim. No new dependency. [Validation](validation/part-2473-record-options/README.md).
+
+Part 2472 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_throw. No new dependency. [Validation](validation/part-2472-binary-columns/README.md).
+
+Part 2471 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2471-tagged-bits/README.md).
+
+Part 2470 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_bsm, beam_ssa_pre_codegen, beam_ssa_codegen and beam_ssa_throw. No new dependency. [Validation](validation/part-2470-mode-scans/README.md).
+
+Part 2469 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2469-projected-series/README.md).
+
+Part 2468 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2468-shared-key-guards/README.md).
+
+Part 2467 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2467-terminal-fields/README.md).
+
+Part 2466 reuses the C# register and control flow planners following Apache-2.0 OTP beam_bounds, beam_ssa_type, beam_types and beam_ssa_codegen. No new dependency. [Validation](validation/part-2466-divided-ranges/README.md).
+
+Part 2465 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_types, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2465-guarded-codes/README.md).
+
+Part 2464 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_types and beam_ssa_codegen. No new dependency. [Validation](validation/part-2464-offset-argument/README.md).
+
+Part 2463 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_jump. No new dependency. [Validation](validation/part-2463-outgoing-values/README.md).
+
+Part 2462 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_trim. No new dependency. [Validation](validation/part-2462-branch-products/README.md).
+
+Part 2461 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2461-mapped-sequences/README.md).
+
+Part 2460 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2460-projected-products/README.md).
+
+Part 2459 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2459-column-tails/README.md).
+
+Part 2458 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2458-saved-products/README.md).
+
+Part 2457 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type (simplify_update_record), beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2457-record-replacements/README.md).
+
+Part 2456 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2456-predicate-scans/README.md).
+
+Part 2455 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2455-mapped-captures/README.md).
+
+Part 2454 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2454-projected-calls/README.md).
+
+Part 2453 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2453-excluded-keys/README.md).
+
+Part 2452 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_types and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2452-tuple-list-omission/README.md).
+
+Part 2451 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2451-list-products/README.md).
+
+Part 2450 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2450-arity-products/README.md).
+
+Part 2449 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt (ssa_opt_tail_literals), beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2449-tail-success/README.md).
+
+Part 2448 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2448-tagged-products/README.md).
+
+Part 2447 reuses the C# register and control flow planners following Apache-2.0 OTP sys_core_fold, beam_ssa_opt and beam_ssa_codegen. No new dependency. [Validation](validation/part-2447-constructor-runs/README.md).
+
+Part 2446 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt and beam_ssa_codegen. No new dependency. [Validation](validation/part-2446-tuple-inputs/README.md).
+
+Part 2445 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_call_types and beam_ssa_opt. No new dependency. [Validation](validation/part-2445-proven-tail-guards/README.md).
+
+Part 2444 reuses the C# register and control flow planners following Apache-2.0 OTP sys_core_fold, beam_ssa_opt and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2444-arm-constants/README.md).
+
+Part 2443 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_bool and beam_ssa_codegen. No new dependency. [Validation](validation/part-2443-predicate-references/README.md).
+
+Part 2442 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen, beam_jump and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2442-shared-columns/README.md).
+
+Part 2441 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2441-apply-frames/README.md).
+
+Part 2440 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
+Part 2439 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2439-local-selector/README.md).
+
+Part 2438 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2438-setup-delivery/README.md).
+
+Part 2437 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2437-watched-exit/README.md).
+
+Part 2436 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2436-callback-replies/README.md).
+
+Part 2435 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2435-wrapped-options/README.md).
+
+Part 2434 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_recv, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2434-typed-mail/README.md).
+
+Part 2433 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2433-pending-answers/README.md).
+
+Part 2432 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2432-visit-counters/README.md).
+
+Part 2431 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2431-retained-routes/README.md).
+
+Part 2430 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2430-caught-groups/README.md).
+
+Part 2429 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2429-dual-marker/README.md).
+
+Part 2428 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2428-mail-columns/README.md).
+
+Part 2427 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2427-fold-columns/README.md).
+
+Part 2426 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2426-joined-columns/README.md).
+
+Part 2425 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_block. No new dependency. [Validation](validation/part-2425-guarded-callbacks/README.md).
+
+Part 2424 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2424-remote-columns/README.md).
+
+Part 2423 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2423-singleton-alternatives/README.md).
+
+Part 2422 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_core_to_ssa, beam_ssa_codegen and beam_asm. No new dependency. [Validation](validation/part-2422-projected-order/README.md).
+
+Part 2421 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_trim. No new dependency. [Validation](validation/part-2421-nested-envelopes/README.md).
+
+Part 2420 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
+Part 2419 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2419-retained-columns/README.md).
+
+Part 2418 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2418-excluded-columns/README.md).
+
+Part 2417 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2417-finite-projection/README.md).
+
+Part 2416 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_ssa_opt and beam_jump. No new dependency. [Validation](validation/part-2416-grouped-record-fold/README.md).
+
+Part 2415 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_ssa_opt and beam_jump. No new dependency. [Validation](validation/part-2415-pair-accumulator/README.md).
+
+Part 2414 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2414-nested-lookups/README.md).
+
+Part 2413 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2413-mapped-pairs/README.md).
+
+Part 2412 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2412-projected-fields/README.md).
+
+Part 2411 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2411-record-aliases/README.md).
+
+Part 2410 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2410-captured-difference/README.md).
+
+Part 2409 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2409-guarded-rows/README.md).
+
+Part 2408 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2408-pair-flow/README.md).
+
+Part 2407 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2407-saved-closure/README.md).
+
+Part 2406 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_bsm, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2406-nested-cells/README.md).
+
+Part 2405 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2405-membership-projection/README.md).
+
+Part 2404 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2404-difference-dispatch/README.md).
+
+Part 2403 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen, beam_trim and lists. No new dependency. [Validation](validation/part-2403-key-append/README.md).
+
+Part 2402 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, sys_core_fold, beam_core_to_ssa, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2402-singleton-traversals/README.md).
+
+Part 2401 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2401-timed-monitor/README.md).
+
+Part 2400 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2400-protected-pairs/README.md).
+
+Part 2399 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and lists. No new dependency. [Validation](validation/part-2399-collection-dispatch/README.md).
+
+Part 2398 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_trim and beam_ssa_type. No new dependency. [Validation](validation/part-2398-tuple-append/README.md).
+
+Part 2397 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2397-recursive-map-fields/README.md).
+
+Part 2396 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2396-nested-map-defaults/README.md).
+
+Part 2395 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2395-receive-map-guards/README.md).
+
+Part 2394 reuses the C# register and control flow planners following Apache-2.0 OTP beam_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2394-map-value-joins/README.md).
+
+Part 2393 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2393-nested-map-paths/README.md).
+
+Part 2392 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
+Part 2391 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2391-tagged-effects/README.md).
+
+Part 2390 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_recv, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2390-monitor-joins/README.md).
+
+Part 2389 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2389-guarded-cursor/README.md).
+
+Part 2388 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2388-counted-queue/README.md).
+
+Part 2387 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2387-field-proofs/README.md).
+
+Part 2386 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2386-notified-products/README.md).
+
+Part 2385 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
+Part 2384 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2384-projected-map/README.md).
+
+Part 2383 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2383-finite-retry/README.md).
+
+Part 2382 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2382-length-continuations/README.md).
+
+Part 2381 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_codegen and beam_jump. No new dependency. [Validation](validation/part-2381-disjoint-payloads/README.md).
+
+Part 2380 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core lc_tq, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2380-protected-append/README.md).
+
+Part 2379 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2379-protected-sources/README.md).
+
+Part 2378 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2378-protected-calls/README.md).
+
+Part 2377 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2377-projected-return/README.md).
+
+Part 2376 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_core_to_ssa, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2376-nested-rows/README.md).
+
+Part 2375 uses the C# frame, move and message construction planners following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_block. No new dependency. [Validation](validation/part-2375-map-watch/README.md).
+
+Part 2374 uses the C# frame, move and message construction planners following Apache-2.0 OTP erl_bifs, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2374-send-continuations/README.md).
+
+Part 2373 uses the C# atom dispatch, move and message construction planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2373-product-sends/README.md).
+
+Part 2372 extends the C# tuple worklist and construction planner following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2372-receive-product-returns/README.md).
+
+Part 2371 shares the direct send planner and existing wait edges following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2371-projected-replies/README.md).
+
+Part 2370 reuses existing typed operands and frame writes following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2370-measured-arguments/README.md).
+
+Part 2369 reuses AttributeLiteral, the compiler walk and existing substitution following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2369-dominating-literals/README.md).
+
+Part 2368 reuses mask bounds, type joins, binary construction, exception handling and beam_trim following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2368-protected-resources/README.md).
+
+Part 2367 reuses counter bounds, binary construction, tuple projection and exception handling following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2367-indexed-conversion/README.md).
+
+Part 2366 reuses range proofs, binary construction and reply projections following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2366-reversed-pairs/README.md).
+
+Part 2365 reuses literal dispatch, frame allocation and ordered argument moves following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2365-prefix-columns/README.md).
+
+Part 2364 reuses guarded argument proofs, tuple arity dispatch and mailbox comparisons following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2364-mailbox-paths/README.md).
+
+Part 2363 reuses closed call enumeration, mask fixed points and field projection following Apache-2.0 OTP beam_bounds, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2363-paired-masks/README.md).
+
+Part 2362 reuses term ordering, literal selection and binary construction following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2362-normalized-fields/README.md).
+
+Part 2361 reuses reply analysis, frame allocation and saved argument moves following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2361-reply-retries/README.md).
+
+Part 2360 reuses integer range normalization, binary segment packing and record tests following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2360-bounded-requests/README.md).
+
+Part 2359 reuses binary segment packing and literal dispatch following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2359-projected-binaries/README.md).
+
+Part 2358 reuses terminal construction plans, binary fold segments and the local call walk following Apache-2.0 OTP beam_ssa_destructive_update, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2358-receive-accumulator/README.md).
+
+Part 2357 reuses terminal construction plans following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2357-protected-values/README.md).
+
+Part 2356 reuses the entry fixed point and ordered moves following Apache-2.0 OTP beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2356-guarded-inputs/README.md).
+
+Part 2355 reuses record proofs and terminal case frames following Apache-2.0 OTP beam_core_to_ssa and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2355-column-branches/README.md).
+
+Part 2354 reuses record proofs and literal dispatch following Apache-2.0 OTP beam_core_to_ssa and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2354-record-selector/README.md).
+
+Part 2353 reuses the shared-return pass following Apache-2.0 OTP beam_jump share_1 and eliminate_fallthroughs. No new dependency. [Validation](validation/part-2353-tag-returns/README.md).
+
+Part 2352 reuses the frame planner following Apache-2.0 OTP beam_ssa_pre_codegen reserve_yregs and beam_ssa_opt filter_gc_deflocs. No new dependency. [Validation](validation/part-2352-live-projections/README.md).
+
+Part 2351 reuses the compiler list analysis following Apache-2.0 OTP beam_call_types copy_list, lists_fold_type_1 and beam_ssa_type. No new dependency. [Validation](validation/part-2351-cons-branches/README.md).
+
+Part 2350 reuses the terminal planner following Apache-2.0 OTP beam_ssa_opt partition_deflocs, filter_deflocs and filter_gc_deflocs. No new dependency. [Validation](validation/part-2350-field-destinations/README.md).
+
+Part 2349 reuses the deferred tuple field planner following Apache-2.0 OTP beam_ssa_opt is_on_stack and filter_gc_deflocs. No new dependency. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
+Part 2348 reuses RecordExpressions.Create with erl_expand_records record_inits field order, the terminal planner and BEAM reader following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
+Part 2347 reuses the closure writer and branch planner following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
+Part 2346 reuses the arithmetic register planner and writer following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2346-bitwise-result-registers/README.md).
+
+Part 2345 reuses the safe BIF catalog, tagged tuple reader and integer type table following Apache-2.0 OTP beam_ssa_codegen, beam_jump and beam_core_to_ssa. No new dependency. [Validation](validation/part-2345-guard-entry-order/README.md).
+
+Part 2344 reuses decoded registers and the call argument scheduler following Apache-2.0 OTP beam_ssa_codegen prefer_xregs and setup_args. No new dependency. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
+
+Part 2343 reuses recursive list mapper extraction and generator exits following Apache-2.0 OTP v3_core and sys_core_fold. No new dependency. [Validation](validation/part-2343-list-send-effects/README.md).
+
+Part 2342 reuses the late instruction reader and register writer following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
+
+Part 2341 reuses private entry facts and linear frame trimming following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
+Part 2340 reuses frame ownership, list-tail liveness and the boolean result catalog following Apache-2.0 OTP beam_ssa_pre_codegen, beam_call_types and beam_ssa_type. No new dependency. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
+Part 2339 reuses the existing tuple projection order pass and compact operand writer following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No dependency change. [Validation](validation/part-2339-independent-tail-fields/README.md).
+
+Part 2338 reuses the existing record proof and projection flow following Apache-2.0 OTP beam_ssa_type and beam_types. No dependency change. [Validation](validation/part-2338-record-callers/README.md).
+
+Part 2337 reuses closure capture analysis, tuple state proofs, error arms and frame code following OTP beam_core_to_ssa, beam_types, beam_ssa_pre_codegen and beam_ssa_codegen under Apache-2.0. No dependency change. [Validation](validation/part-2337-selected-closures/README.md).
+
+Part 2336 reuses guard BIF resolution, argument reconstruction, caller analysis and tuple emission following OTP beam_ssa_type, beam_ssa_throw, beam_ssa_codegen and beam_jump under Apache-2.0. No dependency change. [Validation](validation/part-2336-signed-slice-options/README.md).
+
+Part 2335 reuses compiler callback proofs, tuple emission and frame code following OTP beam_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim under Apache-2.0. No dependency change. [Validation](validation/part-2335-slice-producers/README.md).
+
+Part 2334 reuses private caller analysis, bit segment emission and protected arguments following OTP beam_ssa_destructive_update and beam_ssa_codegen under Apache-2.0. No dependency change. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
+Part 2333 reuses compiler term folding, protected calls, argument lists and frame code following OTP beam_ssa_pre_codegen and beam_ssa_codegen under Apache-2.0. No dependency change. [Validation](validation/part-2333-protected-arguments/README.md).
+
+Part 2332 reuses compiler term folding, size operations, match commands and frame code following OTP v3_core, beam_ssa_bc_size, beam_ssa_bsm and beam_ssa_destructive_update under Apache-2.0. No dependency change. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
+Part 2331 reuses expression rewriting, fresh bindings and reachability following OTP sys_core_inline and cerl_trees under Apache-2.0. No dependency change. [Validation](validation/part-2331-inline-generators/README.md).
+
+Part 2330 reuses tuple arity dispatch, catch lowering and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
+Part 2329 reuses tuple arity dispatch, catch lowering and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
+Part 2328 reuses tuple return analysis, register moves and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2328-retained-tuple-appends/README.md).
+
+Part 2327 reuses recursive call-site evidence, register arithmetic and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2327-partitioned-cons-rows/README.md).
+
+Part 2326 reuses tuple analysis, call-copy cycles, register arithmetic and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2326-masked-list-cursors/README.md).
+
+Part 2325 reuses tuple analysis, local call resolution and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2325-tagged-list-continuations/README.md).
+
+Part 2324 reuses call-site analysis, list type facts and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2324-caught-reason-selection/README.md).
+
+Part 2323 reuses call-site analysis, list type facts and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2323-counted-head-selection/README.md).
+
+Part 2322 reuses call-site analysis, entry type facts and register trimming against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2322-measured-call-arguments/README.md).
+
+Part 2321 reuses the measured loop entry proof for parameter forwarding against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
+
+Part 2320 reuses ordinary call resolution and conditional branch emitters against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2320-measured-list-offsets/README.md).
+
+Part 2319 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
+Part 2318 reuses closed pattern folding, tagged selection and paired call results against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
+
+Part 2317 reuses the exhaustive literal result visitor and failure emitter against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
+Part 2316 reuses record matching, atom selection and ordinary call resolution against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2316-maybe-list-continuations/README.md).
+
+Part 2315 reuses closure environment analysis, record proof and guarded boolean calls against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
+Part 2314 reuses record shape readers, checked calls and frame tail emission against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2314-delayed-record-reads/README.md).
+
+Part 2313 reuses finite atom flow, tuple return proof and arity dispatch against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
+Part 2312 reuses literal pattern analysis, type proofs and tuple projection helpers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2312-literal-record-fields/README.md).
+
+Part 2311 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_types:lub/2, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2311-record-stack-joins/README.md).
+
+Part 2310 reuses incoming record and function proofs, typed calls and the record update header against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2310-record-callback-dispatch/README.md).
+
+Part 2309 reuses spawn checks, declared fun registration and receive edges against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2309-captured-receive-tails/README.md).
+
+Part 2308 reuses guard and BIF resolution, record shape proofs and paired tuple analysis against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
+Part 2307 reuses typed tag tests, tuple reconstruction, case failures and record updates against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
+
+Part 2306 reuses tuple shape proofs, pair construction and frame tails against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2306-tuple-result-flow/README.md).
+
+Part 2305 reuses tuple tests, parallel moves, literal append folding and frame tails against Apache-2.0 OTP sys_core_fold, beam_ssa_pre_codegen, beam_block and beam_trim. No dependency change. [Validation](validation/part-2305-trimmed-arguments/README.md).
+
+Part 2304 reuses tuple tests, parallel moves, cons construction and frame tails against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2304-tuple-field-lists/README.md).
+
+Part 2303 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
+Part 2302 reuses record expansion, closure allocation, call emission and shared reporting against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2302-reported-callbacks/README.md).
+
+Part 2301 reuses record parsing, tuple dispatch, typed arithmetic and boolean result proofs against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2301-depth-walk/README.md).
+
+Part 2300 reuses record proofs, arity selection, frame trimming and final instruction ownership checks against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_alias, beam_ssa_destructive_update and beam_trim. No dependency change. [Validation](validation/part-2300-nested-state-fallback/README.md).
+
+Part 2299 reuses event record parsing, tuple arity dispatch, call result proofs and closure allocation against Apache-2.0 OTP beam_core_to_ssa, beam_call_types, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
+Part 2298 reuses closed result proofs, dictionary access, arithmetic, tuple and map emitters against Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No dependency change. [Validation](validation/part-2298-record-map-lifetimes/README.md).
+
+Part 2297 reuses cardinality checks, callback operands and trim emission against Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_opt and beam_trim. No dependency change. [Validation](validation/part-2297-fold-remainder/README.md).
+
+Part 2296 reuses map operations, closure allocation and record ownership analysis against Apache-2.0 OTP sys_core_fold, beam_call_types, beam_ssa_type and beam_ssa_destructive_update. No dependency change. [Validation](validation/part-2296-map-fold-edges/README.md).
+
+Part 2295 reuses record expansion, temporary bindings and terminal instruction decoding against Apache-2.0 OTP cerl_inline, erl_expand_records, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2295-record-products/README.md).
+
+Part 2294 reuses entry argument moves, tuple result analysis and record tests against Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2294-take-edges/README.md).
+
+Part 2293 reuses BeamTargetedInlining, RecordExpressions and closed result analysis against Apache-2.0 OTP cerl_inline, erl_expand_records, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2293-release-inlining/README.md).
+
+Part 2292 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2292-joined-projections/README.md).
+
+Part 2291 reuses closure entries, call-site enumeration and throw stack proofs against Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_ssa_throw. No dependency change. [Validation](validation/part-2291-callback-tables/README.md).
+
+Part 2290 reuses tuple selection, frame trimming, tuple result analysis and record updates against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2290-tagged-streams/README.md).
+
+Part 2289 reuses tuple selection, input scheduling, throw stack analysis and append lowering against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2289-retained-call-arguments/README.md).
+
+Part 2288 reuses ordered selection, local caller analysis, throw stack analysis and list construction against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2288-nested-character-scans/README.md).
+
+Part 2287 reuses ordered cursor intervals, literal selection and accumulator input proofs against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2287-guarded-character-scans/README.md).
+
+Part 2286 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2286-state-dispatch/README.md).
+
+Part 2285 reuses field planning, protected calls, record updates and tuple arity selection against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2285-protected-record-updates/README.md).
+
+Part 2284 reuses the record result proof, field reader and constructor expansion against Apache-2.0 OTP lists, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2284-guarded-replies/README.md).
+
+Part 2283 reuses the record proof, parallel move scheduler and fixed apply planner against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2283-record-exits/README.md).
+
+Part 2282 reuses the argument constructor planner, exception branches and nested tuple selection against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2282-protected-choices/README.md).
+
+Part 2281 reuses closed caller enumeration, closure environments and existing monitor instructions against Apache-2.0 OTP beam_ssa_recv, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2281-signal-choices/README.md).
+
+Part 2280 reuses monitor reply planning, captured closure emission and closed BIF resolution against Apache-2.0 OTP beam_ssa_recv, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2280-monitored-return/README.md).
+
+Part 2279 reuses ordered command selection, record updates and closed BIF resolution against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2279-option-rows/README.md).
+
+Part 2278 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2278-tagged-effects/README.md).
+
+Part 2277 reuses local caller enumeration, fixed bit matching and branch frames against Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2277-counted-tails/README.md).
+
+Part 2276 reuses local caller enumeration, ordered map keys and branch frames against Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2276-checked-carriers/README.md).
+
+Part 2275 reuses the projection liveness, cold failure relocation and delayed product planning against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2275-delayed-input-products/README.md).
+
+Part 2274 reuses the list, map, tuple and tail call emitters against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
+Part 2273 reuses the call graph, closure writer, integer range and trim emitters against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2273-captured-reductions/README.md).
+
+Part 2272 reuses the arity dispatch, atom selection, record updates and exception writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_z. No dependency change. [Validation](validation/part-2272-variant-continuations/README.md).
+
+Part 2271 reuses the arity dispatch, atom selection, predicate analysis and receive writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2271-receive-route-columns/README.md).
+
+Part 2270 reuses the alias analysis, checked entry types, try frames and message generation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
+Part 2269 reuses the closure allocation, capture analysis, atom selection and private call proofs against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type, beam_core_to_ssa and beam_ssa_codegen. No dependency change. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
+
+Part 2268 reuses the record field writers, successful result facts, call resolution and trim costs against Apache-2.0 OTP beam_ssa_pre_codegen, beam_call_types, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2268-record-use-order/README.md).
+
+Part 2267 reuses the tuple checks, record writers and emitted call-edge ownership analysis against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_alias, beam_ssa_destructive_update and beam_ssa_codegen. No dependency change. [Validation](validation/part-2267-nested-variant-rows/README.md).
+
+Part 2266 reuses the entry guards, joined argument facts and the stack liveness proof against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_codegen and beam_jump. No dependency change. [Validation](validation/part-2266-guarded-effect-joins/README.md).
+
+Part 2265 reuses the arity dispatch, private call analysis and frame trimming against Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2265-receive-columns/README.md).
+
+Part 2264 reuses the tuple projection and cold failure writers against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No dependency change. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
+Part 2263 reuses the list, closure and frame writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2263-list-column-lifetimes/README.md).
+
+Part 2262 reuses the record test, tuple projection, frame trim and record update writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
+Part 2261 reuses the atom matrix, tuple projection, checked record update and cold failure writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
+Part 2260 reuses frame interval mapping, checked tuple writes and framed tails against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
+Part 2259 reuses frame root numbering, safe imports and the line table writer. Apache-2.0 OTP beam_ssa_pre_codegen turn_yregs, beam_ssa_codegen call_line and order_moves, beam_ssa_opt and erl_bifs are the references. No dependency change. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
+Part 2258 reuses argument moves, typed map fields and saved call operands. Apache-2.0 OTP beam_ssa_pre_codegen place_frames and reserve_xregs and beam_ssa_codegen guide branch placement and register use. No dependency change. [Validation](validation/part-2258-terminal-lookups/README.md).
+
+Part 2257 reuses private call analysis, binary match commands, record projections and literal elimination. Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide the changes. No new dependency. [Validation](validation/part-2257-offset-scans/README.md).
+
+Part 2256 reuses closure allocation, function reference interning and record construction with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2256-callback-options/README.md).
+
+Part 2255 reuses exact tests, stack record updates and tuple arity selection with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2255-continuation-rows/README.md).
+
+Part 2254 reuses head comparisons, closed selections, stack record projections and closure allocation with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2254-guarded-streams/README.md).
+
+Part 2253 reuses local call analysis, record projections, existing closure targets and frame emission. Apache-2.0 OTP beam_ssa_type, beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide the changes. No new dependency. [Validation](validation/part-2253-correlated-dispatch/README.md).
+
+Part 2252 reuses private argument analysis, function application and tuple projections with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2252-counted-transfers/README.md).
+
+Part 2251 reuses private argument analysis, receive helpers and tuple projections with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2251-deferred-transfers/README.md).
+
+Part 2250 reuses closed result analysis, closure allocation and tuple projections with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2250-closed-result-edges/README.md).
+
+Part 2249 reuses map reads, record projections, and frame trimming with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_ssa_bsm and beam_trim as references. No dependency change. [Validation](validation/part-2249-binary-state-choices/README.md).
+
+Part 2248 reuses map reads, record projections, and frame trimming with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2248-shared-state-writes/README.md).
+
+Part 2247 reuses ordered argument moves, literal dictionary reads, and map emission with Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2247-protected-effects/README.md).
+
+Part 2246 reuses structural map analysis, tail argument ordering and map emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
+Part 2245 reuses structural map analysis, tail argument ordering and map emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2245-nested-map-transfers/README.md).
+
+Part 2244 reuses the existing AST rewrite and binding analysis against Apache-2.0 OTP sys_core_fold as references. No dependency change. [Validation](validation/part-2244-private-bindings/README.md).
+
+Part 2243 reuses binary entry facts and binary command emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2243-shared-prefix/README.md).
+
+Part 2242 reuses integer operand and binary command emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
+Part 2241 reuses closed argument and fixed tuple analysis with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2241-measured-list-folds/README.md).
+
+Part 2240 reuses map default lowering and frame slot compaction with Apache-2.0 OTP sys_core_fold, beam_ssa_pre_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2240-map-continuations/README.md).
+
+Part 2239 reuses call-site and integer result proofs with Apache-2.0 OTP beam_ssa_pre_codegen, beam_call_types and beam_ssa_type as references. No dependency change. [Validation](validation/part-2239-clamped-sizes/README.md).
+
+Part 2238 reuses size BIF emission and checked projections with Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_ssa_type as references. No dependency change. [Validation](validation/part-2238-guarded-sizes/README.md).
+
+Part 2237 extends direct frame emission, tuple proofs and stack relocation against Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2237-measured-products/README.md).
+
+Part 2236 reuses list entry analysis, throw stack proofs and stack slot relocation against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2236-caught-list-folds/README.md).
+
+Part 2235 reuses record tests, integer floor normalization and outgoing tuple emission against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
+
+Part 2234 reuses record proofs, counter ranges and direct update emission against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2234-forwarded-record-updates/README.md).
+
+Part 2233 reuses local entry range checks, projected list proofs and direct emission against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2233-numbered-list-branches/README.md).
+
+Part 2232 reuses the direct emitter and existing TrimLinearStackFrames with Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No new dependency. [Validation](validation/part-2232-caught-pairs/README.md).
+
+Part 2231 extends fixed tuple proofs and record alias emission against Apache-2.0 OTP beam_ssa_type, beam_core_to_ssa and beam_ssa_codegen. No dependency change. [Validation](validation/part-2231-tagged-transfers/README.md).
+
+Part 2230 reuses EventRecord, parallel moves and match failure emitters against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_core_to_ssa. No new dependency. [Validation](validation/part-2230-record-carriers/README.md).
+
+Part 2229 reuses compact operand writers, tuple analysis and late scheduling against Apache-2.0 OTP beam_ssa_pre_codegen reserve_xregs and beam_ssa_codegen. No dependency change. [Validation](validation/part-2229-outgoing-tuples/README.md).
+
+Part 2228 reuses decoded compact operands, shared returns and late frame scheduling against Apache-2.0 OTP beam_ssa_codegen prefer_xregs and beam_jump. No dependency change. [Validation](validation/part-2228-live-entry-copies/README.md).
+
+Part 2227 reuses fixed tuple analysis, record projection, branch calls and protected cleanup against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2227-partitioned-replies/README.md).
+
+Part 2226 reuses record proofs, closure capture, call lowering and trim emission against pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2226-protected-record-folds/README.md).
+
+Part 2225 reuses ReadCallArgumentConstructions, entry facts and callback emission against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2225-projected-callbacks/README.md).
+
+Part 2224 reuses ProperListEntryFacts, decoded instructions and compact register writing against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
+Part 2223 reuses NumericComparisonBif, stack allocation and call lowering against pinned Apache-2.0 OTP beam_ssa_bool, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2223-comparison-effects/README.md).
+
+Part 2222 reuses HasOnlyLocalCalls, HasProvenRecordInput, closure capture analysis and compact instruction decoding against pinned Apache-2.0 OTP beam_ssa_alias, beam_ssa_destructive_update and beam_ssa_codegen. No new dependency. [Validation](validation/part-2222-record-transfers/README.md).
+
+Part 2221 reuses ForwardGcBifCallArguments, stack copy checks and the compact operand writer against pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen beam_block and beam_trim. No new dependency. [Validation](validation/part-2221-short-lived-call-results/README.md).
+
+Part 2220 reuses ProperListEntryFacts, RemoveProtectedEntryArgumentReloads and SortOutgoingStackLoads against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
+Part 2219 reuses ReadPartialCallCopies, IndependentCallMoveOrder and SortOutgoingStackLoads against pinned Apache-2.0 OTP beam_ssa_codegen, beam_block and beam_trim. No new dependency. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
+Part 2218 reuses HasProvenRecordInput, EmitKnownMapDefault and EmitDeclaredFunctionReference against pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2218-record-map-folds/README.md).
+
+Part 2217 reuses ReadSelectedRecordAlias, EmitGeneralClosure and EmitStackRecordUpdate against pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2217-record-fold-branches/README.md).
+
+Part 2216 reuses WriteCallArgumentCycle, tuple dominance checks and register encoding against pinned Apache-2.0 OTP beam_ssa_codegen:break_up_cycle. No new dependency. [Validation](validation/part-2216-tail-copy-cycles/README.md).
+
+Part 2215 reuses IsExhaustiveLocalBooleanSelector and EmitClosedListFilter against pinned Apache-2.0 OTP beam_ssa_type and beam_trim. No new dependency. [Validation](validation/part-2215-captured-filter-frames/README.md).
+
+Part 2214 reuses BuildRecursiveMapping and EmitMappingEnd with pinned Apache-2.0 OTP v3_core:lc_tq and beam_call_types:types for maps:to_list/1. No new dependency. [Validation](validation/part-2214-nested-map-generators/README.md).
+
+Part 2213 reuses C# CollectMoveChains and stack operand decoding. Apache-2.0 OTP beam_ssa_pre_codegen:turn_yregs and beam_ssa_codegen:order_moves guide slot numbering and copy order. No new dependency. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
+Part 2212 reuses C# return graph traversal, frame ownership, predecessor edges and call emitters. Apache-2.0 OTP beam_ssa_codegen and beam_trim guide projection sinking and the distinction between kills and dead slots. No new dependency. [Validation](validation/part-2212-last-stack-argument/README.md).
+
+Part 2211 reuses C# return graph traversal, frame ownership, predecessor edges and call emitters. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_trim guide projection sinking and the distinction between kills and dead slots. No new dependency. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
+Part 2210 reuses the C# call proof, guard interval reader, projection and heap emitters. Apache-2.0 OTP beam_ssa_type, beam_ssa_opt and beam_ssa_pre_codegen guide entry domains and frame lifetimes. No new dependency. [Validation](validation/part-2210-private-state-scans/README.md).
+
+Part 2209 reuses the C# return graph, column binder and stack emitter. Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt and beam_ssa_pre_codegen guide prefix grouping, projection sinking and frame placement. No new dependency. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
+Part 2208 reuses the C# integer bounds, call graph proofs, binary matcher and stack emitter. Apache-2.0 OTP v3_core, sys_core_fold, beam_ssa_type and beam_ssa_pre_codegen guide constant admission and input facts. No new dependency. [Validation](validation/part-2208-ordered-scan-guards/README.md).
+
+Part 2207 reuses C# entry analysis, field emission, tuple projection and late frame compaction. Pinned Apache-2.0 OTP beam_bounds, beam_call_types, beam_ssa_pre_codegen and beam_ssa_codegen guide range and liveness proofs. No dependency added. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
+Part 2206 reuses the C# closed comprehension planner, type table, guard partition and stack management. Apache-2.0 OTP v3_core, beam_ssa_bc_size, beam_ssa_bsm, beam_ssa_type and beam_types guide the two lifted loops, cursor ownership and serialized ranges. No new dependency. [Validation](validation/part-2206-dynamic-segments/README.md).
+
+Part 2205 reuses the C# constant bits reader, local call proof, binary matcher and stack emitter. Apache-2.0 OTP v3_core, sys_core_fold, beam_ssa_type and beam_ssa_pre_codegen guide constant admission and input facts. No new dependency. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
+Part 2204 reuses the C# bit matcher, cursor writer, constant evaluator and terminal closure pass. Apache-2.0 OTP beam_ssa_pre_codegen, beam_types and beam_ssa_codegen guide positions, bounds and operand order. No new dependency. [Validation](validation/part-2204-fixed-codec-positions/README.md).
+
+Part 2203 uses existing call-site analysis, bytecode writers and SDK collections. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen guide call and guard selection. No new dependency. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
+Part 2202 uses existing call-site analysis, bytecode writers and SDK collections. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen guide call and guard selection. No new dependency. [Validation](validation/part-2202-guarded-type-proofs/README.md).
+
+Part 2201 reuses C# call-site proofs, stack move ordering, tuple emitters and SDK collections. Pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2201-checked-list-producers/README.md).
+
+Part 2200 reuses C# stack ownership, ordered calls, projection flow and SDK collections. The pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim provide the comparison algorithms. No added dependency. [Validation](validation/part-2200-record-guard-forwarding/README.md).
+
+Part 2199 reuses C# record proofs, event projections, ordered moves and guarded tuple checks. Pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2199-protected-callback-selection/README.md).
+
+Part 2198 reuses C# linear stages, typed returns, ordered moves and tuple checks. Pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
+
+Part 2197 reuses C# entry facts, protected dispatch, tuple checks and range propagation. Pinned Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2197-guarded-effect-ranges/README.md).
+
+Part 2196 reuses C# entry ranges, closed exit analysis, projection liveness, frame emission and mailbox code. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_trim, beam_jump and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2196-list-entry-lifetimes/README.md).
+
+Part 2195 reuses C# entry facts, recursive list tails, move scheduling and frame liveness. Pinned Apache-2.0 OTP beam_types, beam_call_types, beam_ssa_type, beam_ssa_codegen and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2195-filtered-call-frames/README.md).
+
+Part 2194 reuses C# constructor folding, alias guards, list mappers and source-located match failures. Pinned Apache-2.0 OTP v3_core, beam_ssa_type, beam_call_types, beam_ssa_opt, beam_ssa_pre_codegen and beam_jump guide the implementation. No new dependency. [Validation](validation/part-2194-checked-list-producers/README.md).
+
+Part 2193 reuses C# receive markers, constructed maps, try handlers and recursive producer proofs. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_codegen, beam_ssa_recv, erl_expand_records, beam_call_types, beam_ssa_pre_codegen, beam_jump and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2193-protected-receive-edges/README.md).
+
+Part 2192 reuses C# structural proofs, tuple guards, map emission and closure capture analysis. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_codegen, beam_call_types, beam_ssa_pre_codegen, beam_jump and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2192-keyed-list-guards/README.md).
+
+Part 2191 reuses C# closure analysis, call edges, map checks and the two-arity selector. Pinned Apache-2.0 OTP cerl_inline, beam_core_to_ssa, beam_ssa_codegen, beam_call_types, beam_ssa_pre_codegen, beam_jump and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2191-cons-arity-dispatch/README.md).
+
+Part 2190 reuses the C# closure capture analysis, existing ordinal assignment and type guards. Pinned Apache-2.0 OTP compile, cerl_inline kill_id_anns and beam_core_to_ssa uexpr guide residual identities. No new dependency. [Validation](validation/part-2190-residual-closure-names/README.md).
+
+Part 2189 reuses the C# entry call planner, constant binding checks and ordered register moves. Pinned Apache-2.0 OTP beam_ssa_opt shrink_try and beam_ssa_codegen cg_try guide lifetime and landing register choices. No new dependency. [Validation](validation/part-2189-protected-entry-values/README.md).
+
+Part 2188 reuses C# local call worklist, terminal carrier reuse, entry guards and frame trimmer and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_core_to_ssa and beam_trim guide disjoint tests, product types and continuation frames. No new dependency. [Validation](validation/part-2188-guarded-application-calls/README.md).
+
+Part 2187 reuses C# register classification, tuple-shape analysis, call chains and the existing frame trimmer and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_core_to_ssa and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2187-checked-pair-projections/README.md).
+
+Part 2186 reuses C# call argument chains for both direct emission and late register moves and SDK collections. Apache-2.0 OTP beam_ssa_opt redundant_br and beam_ssa_codegen order_moves guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2186-independent-call-inputs/README.md).
+
+Part 2185 reuses C# closed-pattern extraction, entry call planning and exact term comparisons and SDK collections. Apache-2.0 OTP beam_ssa_opt redundant_br and beam_core_to_ssa guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2185-redundant-branches/README.md).
+
+Part 2184 reuses C# tagged call groups, constant folding, frame assignment and tuple arity proofs and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_core_to_ssa, sys_core_fold and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2184-tagged-call-columns/README.md).
+
 Part 2183 reuses C# guard lowering, receive markers, argument ordering and tuple construction and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2183-guarded-service-calls/README.md).
 
 Part 2182 reuses C# map iterator lowering, acquisition cleanup, arity proofs and callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, sys_core_fold and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2182-stateful-callbacks/README.md).

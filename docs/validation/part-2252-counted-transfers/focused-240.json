@@ -1,0 +1,24 @@
+{
+  "Partial": true,
+  "SelectedCount": 2,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/uses-tuple-record-update-field-failure-location",
+    "compiler/beam/wraps-tagged-state-call-results-without-saving-inputs"
+  ],
+  "Passed": 2,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 4465
+    },
+    {
+      "Name": "compiler/beam/wraps-tagged-state-call-results-without-saving-inputs",
+      "Status": "Passed",
+      "Milliseconds": 386
+    }
+  ]
+}

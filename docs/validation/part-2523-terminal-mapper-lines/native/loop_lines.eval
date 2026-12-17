@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=loop_lines,{module,M}=code:load_abs(filename:rootname(File)),
+[[b,a],[b,a]]=M:run(true,[a,b]),[[a,b],[a,b]]=M:run(false,[b,a]),[[]]=M:open(true,[[]]),
+[]=M:open(false,[]),{'EXIT',{{bad_generator,tail},_}}=catch M:open(false,[[2,1]|tail]),
+{'EXIT',{{bad_generator,bad},_}}=catch M:open(true,bad),
+{'EXIT',{function_clause,_}}=catch M:run(true,bad),io:format("ok~n"),halt().

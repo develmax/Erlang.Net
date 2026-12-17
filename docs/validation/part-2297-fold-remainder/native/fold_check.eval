@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=fold_check,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[a,b]=M:collect([a,b],[a,b]),ok=M:consume(ok,[]),[a]=M:consume([a],[{a,1}]),
+[{badmatch,1},badarg,{badmatch,2}]=[try F() of _->halt(3) catch error:E->E end || F<-[fun()->M:collect([a],[a,b]) end,fun()->M:consume([],bad) end,fun()->M:consume([],[{a,1},{b,2}]) end]],io:format("ok~n"),halt().

@@ -5,6 +5,7 @@ internal static class BeamTargetedInlining
     internal const int DefaultAutomaticInlineSize = 24;
     internal const int AutomaticInlineEffort = 150;
     private const int CoreApplyWeight = 3;
+    private const int CoreFunctionWeight = 6;
     private const int CoreConstructorWeight = 1;
     private const int CoreElementWeight = 1;
     private const int CoreLiteralWeight = 1;
@@ -12,6 +13,75 @@ internal static class BeamTargetedInlining
     private const int CoreClauseWeight = 1;
     private const int CoreMapPatternWeight = 4;
     private const int CoreMapPairWeight = 3;
+
+    // A constructor dispatch with a catch-all needs no function_clause
+    // stub. Account for the whole tree before any caller-specific pruning.
+    // cerl_inline charges construction and pattern extraction alike.
+    private static int ConstructorDispatchCost(FunctionDefinition function, int budget)
+    {
+        if (function.Arity < 2 || function.Clauses.Count < 2
+            || !BeamModuleCompiler.HasUnconditionalParameters(function.Clauses[^1])
+            || !function.Clauses.Any(row => row.Patterns.Any(pattern => pattern is Pattern.List)))
+        {
+            return 0;
+        }
+
+        long size = 0;
+        foreach (Clause row in function.Clauses)
+        {
+            if (row.Guard is not null || row.Body is not Expr.List)
+            {
+                return 0;
+            }
+
+            size += CoreClauseWeight;
+            foreach (var pattern in row.Patterns)
+            {
+                if (Weight(pattern) is not long weight)
+                {
+                    return 0;
+                }
+
+                size += weight;
+            }
+
+            foreach (var node in LocalFunctionEntries.Walk(row.Body))
+            {
+                size += node switch
+                {
+                    Expr.Variable => 0L,
+                    Expr.Literal => CoreLiteralWeight,
+                    Expr.Tuple tuple => CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count,
+                    Expr.List list => (CoreConstructorWeight + 2L * CoreElementWeight) * list.Items.Count
+                        + (list.Tail is null ? CoreLiteralWeight : 0),
+                    Expr.Call { Module: not null, DynamicRemote: false } call =>
+                        CoreApplyWeight + 2L * CoreLiteralWeight + (long)CoreArgumentWeight * call.Arguments.Count,
+                    _ => AutomaticInlineEffort
+                };
+                if (size >= AutomaticInlineEffort || size >= (long)budget + CoreApplyWeight + function.Arity)
+                {
+                    return 0;
+                }
+            }
+        }
+
+        return (int)size;
+
+        static long? Weight(Pattern pattern) => pattern switch
+        {
+            Pattern.Variable => 0L,
+            Pattern.Literal => CoreLiteralWeight,
+            Pattern.Tuple tuple => tuple.Items.Aggregate(
+                (long?)(CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count),
+                (size, part) => size + Weight(part)),
+            Pattern.List list => list.Items.Aggregate(
+                (CoreConstructorWeight + 2L * CoreElementWeight) * list.Items.Count
+                    + (list.Tail is null ? CoreLiteralWeight : Weight(list.Tail)),
+                (size, part) => size + Weight(part)
+            ),
+            _ => null
+        };
+    }
 
     private static int GuardedPairDispatchCost(FunctionDefinition function, int budget)
     {
@@ -299,6 +369,7 @@ internal static class BeamTargetedInlining
         var recursiveListDispatches = new Dictionary<(string, int), (string, int)>();
         var predicateAdapters = new Dictionary<(string, int), (string Name, int Arity)?>();
         var constructorTemplates = new HashSet<(string, int)>();
+        var defaultConstructors = new HashSet<(string, int)>();
         var recordAdapters = new HashSet<(string, int)>();
         ILookup<(string, int), (Clause Row, Expr.Call Call)>? recordAdapterSites = null;
         var releaseMapCallbacks = new HashSet<(string, int)>();
@@ -315,6 +386,20 @@ internal static class BeamTargetedInlining
                 {
                     continue;
                 }
+                if (!exports.Contains(signature)
+                    && ConstructorDispatchCost(
+                        function,
+                        sourceAutomatic
+                        ? module.AutomaticInlineSize ?? DefaultAutomaticInlineSize
+                        : profileInlining.Size.GetValueOrDefault()
+                    ) is > 0 and var dispatchCost)
+                {
+                    dispatches.Add(signature, (function, locations[index]));
+                    automaticCosts.Add(signature, dispatchCost);
+
+                    continue;
+                }
+
                 if (sourceAutomatic && !exports.Contains(signature)
                     && GuardedPairDispatchCost(function, module.AutomaticInlineSize ?? DefaultAutomaticInlineSize) is > 0 and var pairCost)
                 {
@@ -433,13 +518,20 @@ internal static class BeamTargetedInlining
                     {
                         recordAdapters.Add(signature);
                     }
+                    else if (IsBoundedDefaultConstructor(function, candidate, size))
+                    {
+                        constructorTemplates.Add(signature);
+                        defaultConstructors.Add(signature);
+                    }
                     else if (IsRecordConstructorTemplate(function, candidate, size))
                     {
                         constructorTemplates.Add(signature);
                     }
                     else if (!IsPredicateAdapter(function, candidate, size)
                         && !IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
+                        && (exports.Contains(signature) || !IsBoundedScalarAdapter(candidate, size))
                         && !IsForwardingAdapter(function, candidate, size)
+                        && !IsBoundedCallTemplate(function, candidate, size)
                         && !IsProjectedMembership(function, candidate, size)
                         && !IsFilterAdapter(function, candidate, size))
                     {
@@ -538,9 +630,29 @@ internal static class BeamTargetedInlining
                 int? enclosingWeight = null;
                 rewritten = rewritten with
                 {
-                    Body = Rewrite(rewritten.Body, Inline),
-                    Guard = rewritten.Guard is { } guard ? Rewrite(guard, Inline) : null
+                    Body = Rewrite(rewritten.Body, Inline, rewriteScope: RewriteGeneratorScope),
+                    Guard = rewritten.Guard is { } guard ? Rewrite(guard, Inline, rewriteScope: RewriteGeneratorScope) : null
                 };
+
+                // sys_core_inline visits the generated loop and its qualifiers.
+                // Only explicitly selected callees participate in this pass.
+                // Reuse the normal operand bindings and the current recursion
+                // stack while keeping automatic heuristics outside this scope.
+                Expr? RewriteGeneratorScope(Expr expression)
+                {
+                    if (originalWeights.Count == 0 || expression is not
+                        (Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension))
+                    {
+                        return null;
+                    }
+
+                    return Rewrite(
+                        expression,
+                        node => node is Expr.Call { Module: null, DynamicRemote: false } call
+                            && originalWeights.ContainsKey((call.Function, call.Arguments.Count)) ? Inline(node) : node,
+                        rewriteComprehensions: true
+                    );
+                }
 
                 Expr Inline(Expr expression)
                 {
@@ -601,7 +713,10 @@ internal static class BeamTargetedInlining
                     for (int index = 0; index < operands.Length; index++)
                     {
                         Expr argument = local.Arguments[index];
-                        if (predicate || IsInlineOperand(argument, constructor)
+                        // A constructed actual precedes calls in record defaults.
+                        // Keep the binding so sinking cannot invert those events.
+                        bool beforeDefaults = defaultConstructors.Contains(targetKey) && !IsImmutableReleaseOperand(argument);
+                        if (predicate || !beforeDefaults && IsInlineOperand(argument, constructor)
                             || recordAdapters.Contains(targetKey) && IsVariableList(argument))
                         {
                             operands[index] = argument;
@@ -883,13 +998,13 @@ internal static class BeamTargetedInlining
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Variable parameter],
+                            Body: Expr.Call
                             {
-                                Guard: null, Patterns: [Pattern.Variable parameter],
-                                Body: Expr.Call
-                                {
-                                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable outer, Expr.Variable item]
-                                } invoke
-                            }]
+                                Module: null, DynamicRemote: false, Arguments: [Expr.Variable outer, Expr.Variable item]
+                            } invoke
+                        }]
                     }, Expr.Variable source]
                 } || source.Name != input.Name || outer.Name != key.Name || parameter.Name == key.Name
                 || item.Name != parameter.Name || item.Name == VariableScopeNames.Wildcard
@@ -1078,6 +1193,115 @@ internal static class BeamTargetedInlining
             }
 
             return Constructor(clause.Body);
+        }
+
+        // cerl_inline charges uses of variables at zero and charges the
+        // residual application against the original call and size allowance.
+        // Restrict substitution here to linear arguments. A potentially
+        // effectful actual must still be evaluated at the call site.
+        bool IsBoundedCallTemplate(FunctionDefinition adapter, Clause clause, int budget)
+        {
+            if (adapter.Arity == 0 || exports.Contains((adapter.Name, adapter.Arity))
+                || clause.Body is not Expr.Call { DynamicRemote: false } call)
+            {
+                return false;
+            }
+
+            var formals = clause.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+            if (formals.Contains(VariableScopeNames.Wildcard))
+            {
+                return false;
+            }
+
+            long cost = CoreApplyWeight + (long)CoreArgumentWeight * call.Arguments.Count;
+            if (call.Module is null)
+            {
+                // Simple suffix extension follows the existing dispatch and
+                // single-use policy. Here at least one argument is reordered.
+                if (call.Arguments.Count <= adapter.Arity
+                    || clause.Patterns.Cast<Pattern.Variable>().Select(p => p.Name)
+                        .SequenceEqual(call.Arguments.Take(adapter.Arity).Select(arg => (arg as Expr.Variable)?.Name))
+                    || !module.DeclaredFunctions.Any(target => target.Name == call.Function && target.Arity == call.Arguments.Count)
+                    || module.DeclaredNifs?.Contains((call.Function, call.Arguments.Count)) == true)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                // Auto-imported BIFs need their own folding and exception
+                // rules even when the source spells the module explicitly.
+                if (call.Module == ErlangModuleNames.Module && AutoImportSignatures.Contains(call.Function, call.Arguments.Count))
+                {
+                    return false;
+                }
+                cost += 2L * CoreLiteralWeight;
+            }
+
+            foreach (var operand in call.Arguments)
+            {
+                if (operand is Expr.Variable variable && formals.Remove(variable.Name))
+                {
+                    continue;
+                }
+
+                if (operand is Expr.FunctionReference reference && module.DeclaredFunctions.Any(target =>
+                    target.Name == reference.Name && target.Arity == reference.Arity))
+                {
+                    cost += CoreFunctionWeight;
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(operand, out _))
+                {
+                    cost += CoreLiteralWeight;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            return formals.Count == 0 && cost < (long)budget + CoreApplyWeight + adapter.Arity && cost < AutomaticInlineEffort;
+        }
+
+        // Expand record defaults before charging their construction cost.
+        // A default call is evaluated once per construction and must remain
+        // at that position relative to the other fields.
+        bool IsBoundedDefaultConstructor(FunctionDefinition target, Clause row, int budget)
+        {
+            if (row.Body is not Expr.RecordConstruction { Wildcard: null } record
+                || exports.Contains((target.Name, target.Arity)))
+            {
+                return false;
+            }
+
+            var tuple = RecordExpressions.Create(record);
+            long cost = CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count;
+            var inputs = row.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+            bool hasDefaultCall = false;
+            foreach (var item in tuple.Items)
+            {
+                if (item is Expr.Variable variable && inputs.Remove(variable.Name))
+                {
+                    continue;
+                }
+
+                if (item is Expr.Call { Module: not null, DynamicRemote: false, Arguments: [] }
+                    && !record.Fields.Any(field => ReferenceEquals(field.Value, item)))
+                {
+                    cost += CoreApplyWeight + 2L * CoreLiteralWeight;
+                    hasDefaultCall = true;
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(item, out _))
+                {
+                    cost += CoreLiteralWeight;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            return hasDefaultCall && inputs.Count == 0 && cost < (long)budget + CoreApplyWeight + target.Arity && cost < AutomaticInlineEffort;
         }
 
         bool IsForwardingAdapter(FunctionDefinition adapter, Clause clause, int baseSize)
@@ -1366,6 +1590,61 @@ internal static class BeamTargetedInlining
         }
     }
 
+    // cerl_inline counts retained clauses, calls, argument transfers and
+    // literals. Bound substitutions as literals. The release rewriter
+    // accepts only variables and immutable operands, never dropped calls.
+    private static bool IsBoundedScalarAdapter(Clause clause, int baseSize)
+    {
+        long cost;
+        if (clause.Body is Expr.Call
+            {
+                DynamicRemote: false, Module: ErlangModuleNames.Module,
+                Function: AutoImportNames.Max or AutoImportNames.Min,
+                Arguments: [Expr.Binary
+                {
+                    Operator: ErlangOperators.Multiply or ErlangOperators.Plus,
+                    Left: Expr.Call { DynamicRemote: false, Module: null, Arguments: [Expr.Variable] },
+                    Right: Expr.Literal { Value: Integer }
+                }, Expr.Literal { Value: Integer }]
+            })
+        {
+            cost = 3 * CoreApplyWeight + 5 * CoreArgumentWeight + 3 * CoreLiteralWeight;
+        }
+        else if (clause.Body is Expr.Sequence
+        {
+            Items: [
+                    Expr.Case
+            {
+                Value: Expr.Call { Module: not null, DynamicRemote: false, Arguments: [] },
+                Clauses: [
+                {
+                    Guard: null, Patterns: [Pattern.Literal],
+                    Body: Expr.Sequence
+                    {
+                        Items: [Expr.Match
+                        {
+                            Pattern: Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                            Value: Expr.Call { Module: not null, DynamicRemote: false } effect
+                        }, Expr.Literal]
+                    }
+                },
+                { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Literal }
+                        ]
+            },
+                    Expr.Call { Module: not null, DynamicRemote: false, Arguments: [Expr.Variable] }]
+        } && effect.Arguments.All(a => AttributeLiteral.TryNormalizeConstant(a, out _)))
+        {
+            cost = 3 * CoreApplyWeight + (1L + effect.Arguments.Count) * CoreArgumentWeight
+                + 2 * CoreClauseWeight + (4L + effect.Arguments.Count) * CoreLiteralWeight;
+        }
+        else
+        {
+            return false;
+        }
+
+        return cost < (long)baseSize + CoreApplyWeight + clause.Patterns.Count && cost < AutomaticInlineEffort;
+    }
+
     private static bool IsBoundedReleaseDispatch(Clause clause, int baseSize)
     {
         if (clause.Body is not Expr.Case
@@ -1469,7 +1748,8 @@ internal static class BeamTargetedInlining
 
     // A singleton with a bound variable has no failure or side effect to reorder.
     private static bool IsInlineOperand(Expr argument, bool constructor) =>
-        IsImmutableReleaseOperand(argument) || constructor && argument is Expr.List { Items: [Expr.Variable], Tail: null };
+        IsImmutableReleaseOperand(argument) || constructor && (argument is Expr.List { Items: [Expr.Variable], Tail: null }
+            || argument is Expr.Tuple tuple && tuple.Items.All(IsImmutableReleaseOperand));
 
     private static bool IsImmutableReleaseOperand(Expr operand) =>
         operand is Expr.Variable || AttributeLiteral.TryNormalizeConstant(operand, out _);

@@ -1,0 +1,51 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 6,
+  "Counts": {
+    "Different": 6
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_ctrl.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\test_server_ctrl.erl",
+      "Detail": "Original length 221940, generated length 228840. AtU8 10014->9840, Code 64179->70974, ImpT 2392->2452, ExpT 1024->1024, FunT 1324->1348, LitT 11783->12027, LocT 3196->3112, Attr 39->39, Line 4404->4607, Type 210->44",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_service.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_service.erl",
+      "Detail": "Original length 86272, generated length 90340. AtU8 4645->4215, Code 24183->28883, ImpT 1240->1312, ExpT 400->400, FunT 748->748, LitT 2037->1966, LocT 2512->2308, Attr 98->98, Line 1303->1349, Type 65->22",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ftp-1.2.6\\ebin\\ftp_internal.beam",
+      "Status": "Different",
+      "Source": "lib\\ftp-1.2.6\\src\\ftp_internal.erl",
+      "Detail": "Original length 87124, generated length 90948. AtU8 3600->3603, Code 22997->26889, ImpT 976->964, ExpT 568->568, FunT 460->460, LitT 1744->1673, LocT 880->880, Attr 70->70, Line 1136->1168, Type 43->20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\file.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\file.erl",
+      "Detail": "Original length 68108, generated length 69100. AtU8 1797->1795, Code 10689->11782, ImpT 640->652, ExpT 856->856, FunT 76->76, LitT 625->603, LocT 388->388, Attr 183->183, Line 733->799, Type 182->36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_agent.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa_agent.erl",
+      "Detail": "Original length 122668, generated length 125864. AtU8 6680->6603, Code 31079->34302, ImpT 1384->1420, ExpT 916->916, FunT 196->196, LitT 10865->10865, LocT 1648->1612, Attr 64->64, Line 1917->1972, Type 24->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\io.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\io.erl",
+      "Detail": "Original length 37272, generated length 44056. AtU8 768->768, Code 6100->12872, ImpT 256->256, ExpT 664->664, LocT 124->124, Attr 39->39, Line 250->266, Type 22->18",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "megaco_tcp": {
+    "total": 49,
+    "equal": 33,
+    "old": 29,
+    "gained": [
+      "post_process_opts4/3",
+      "start_transport/0",
+      "stop_transport/1",
+      "upgrade_receive_handle/2"
+    ],
+    "lost": [],
+    "changed": [
+      "post_process_opts4/3",
+      "start_transport/0",
+      "stop_transport/1",
+      "upgrade_receive_handle/2"
+    ]
+  }
+}

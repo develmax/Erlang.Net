@@ -54,29 +54,29 @@ internal sealed partial class BeamModuleCompiler
                     or Expr.Tuple { Items: [Expr.Literal { Value: Atom }, Expr.Call] }
                     or Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Call });
             bool computedScalar = function.Clauses is [
-                {
-                    Body: Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Call }
-                or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
-                }];
-            bool optionDispatch = function.Clauses is [
             {
-                Body: Expr.Case
-                {
-                    Value: Expr.Call
-                    {
-                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                }
+                Body: Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Call }
+                or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
             }];
-            bool detailTab = function.Clauses is [
+            bool optionDispatch = function.Clauses is [
                 {
-                    Body: Expr.Sequence
+                    Body: Expr.Case
                     {
-                        Items: [
+                        Value: Expr.Call
+                        {
+                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                    }
+                }];
+            bool detailTab = function.Clauses is [
+            {
+                Body: Expr.Sequence
+                {
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: null } },
                 Expr.Match { Pattern: Pattern.Literal, Value: Expr.Call { Module: not null } }, Expr.Variable]
-                    }
-                }]
+                }
+            }]
                 || function.Clauses is [
                     {
                         Body: Expr.Sequence
@@ -87,21 +87,21 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }];
             bool pageRecord = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                }
-            }];
+                    }
+                }];
             bool mapDefaultCase = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                }
-            }];
+                    }
+                }];
             bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -152,15 +152,15 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }];
             bool taggedParser = function.Clauses is [
-            {
-                Body: Expr.Case
                 {
-                    Clauses: [
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+                    Body: Expr.Case
+                    {
+                        Clauses: [
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
             ]
-                }
-            }];
+                    }
+                }];
             bool recordDetails = function.Clauses is [
                 {
                     Body: Expr.Case
@@ -214,10 +214,10 @@ internal sealed partial class BeamModuleCompiler
             bool recordPredicate = function.Clauses is [{ Body: var recordBody }] && ReadRecordTest(recordBody) is not null;
             bool numericComparison = function.Clauses is [{ Body: Expr.Binary binary }] && IsNumericEquality(binary);
             bool subtraction = function.Clauses is [
-                {
-                    Body: Expr.Binary { Operator: ErlangOperators.Minus }
+            {
+                Body: Expr.Binary { Operator: ErlangOperators.Minus }
                 or Expr.Unary { Operator: ErlangOperators.Minus, Operand: not Expr.Literal }
-                }];
+            }];
             bool functionReference = function.Clauses is [{ Body: Expr.Call or Expr.Tuple or Expr.List } referenceClause]
                 && LocalFunctionEntries.Walk(referenceClause.Body).Any(expression => expression is Expr.FunctionReference);
             bool conditional = function.Clauses is [{ Body: Expr.If or Expr.Block }]
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-            {
-                Patterns: [Pattern.Variable key],
-                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+                {
+                    Patterns: [Pattern.Variable key],
+                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -263,6 +263,9 @@ internal sealed partial class BeamModuleCompiler
                 && !function.IsClosedListMapper && !emptyScan && nestedGenerator is null
                 && !callbackProducts.ContainsKey((function.Name, function.Arity))
                 && !mappedEffects.ContainsKey((function.Name, function.Arity))
+                && !blockLoops.ContainsKey((function.Name, function.Arity))
+                && !segmentLoops.ContainsKey((function.Name, function.Arity))
+                && !projectedSpines.ContainsKey((function.Name, function.Arity))
                 && !pairLoops.ContainsKey((function.Name, function.Arity))
                 && ReadTaggedAccumulator(function) is null)
             {
@@ -287,6 +290,21 @@ internal sealed partial class BeamModuleCompiler
 
             planner.emptyComprehensionScans.UnionWith(emptyComprehensionScans);
             planner.callbackPairSources.UnionWith(callbackPairSources);
+            if (blockLoops.TryGetValue((function.Name, function.Arity), out var blockLayout))
+            {
+                planner.blockLoops.Add((function.Name, function.Arity), blockLayout);
+            }
+
+            if (segmentLoops.TryGetValue((function.Name, function.Arity), out var segmentLayout))
+            {
+                planner.segmentLoops.Add((function.Name, function.Arity), segmentLayout);
+            }
+
+            if (projectedSpines.TryGetValue((function.Name, function.Arity), out var projectedLayout))
+            {
+                planner.projectedSpines.Add((function.Name, function.Arity), projectedLayout);
+            }
+
             if (pairLoops.TryGetValue((function.Name, function.Arity), out var pairLayout))
             {
                 planner.pairLoops.Add((function.Name, function.Arity), pairLayout);
@@ -372,7 +390,20 @@ internal sealed partial class BeamModuleCompiler
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
                 { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
-        if (!checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
+        bool nestedResult = function.Arity == 2 && function.Clauses is [
+        {
+            Guard: null, Body: Expr.Case
+            {
+                Value: Expr.Call, Clauses: [
+                { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
+            }
+        }];
+
+        bool intactList = function.Clauses is [
+            { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
+        bool nullaryRelay = function.Arity == 1 && !function.IsInlineFailure && function.Clauses is [
+        { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
+        if (!intactList && !nullaryRelay && !nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
             return false;
@@ -389,7 +420,10 @@ internal sealed partial class BeamModuleCompiler
             0
         );
 
-        return checkedRange && emitter.TryEmitCheckedInputRange(function)
+        return intactList && emitter.TryEmitIntactListForward(function, probe.nextLabel - 2)
+            || nullaryRelay && emitter.TryEmitNullaryResultRelay(function)
+            || nestedResult && emitter.TryEmitCompensatingPairCall(function)
+            || checkedRange && emitter.TryEmitCheckedInputRange(function)
             || closedSelector && emitter.TryEmitFiniteSelectorUse(function)
             || adjacent && emitter.TryEmitAdjacentListCalls(function)
             || retainedList && emitter.TryEmitCallResultsRetainedAsList(function.Clauses[0])
@@ -509,12 +543,25 @@ internal sealed partial class BeamModuleCompiler
 
         internal void Function(FunctionDefinition function)
         {
-            parentFunction ??= function;
-            if (owner.receiveScratchRegisters is null && (TryEmitClosureTupleProjection(function)
+            // Nested closures keep the original lexical name after direct lifting.
+            parentFunction ??= (owner.layoutProbeSource ?? owner).directLambdaOwners.GetValueOrDefault((function.Name, function.Arity)) ?? function;
+            if (owner.receiveScratchRegisters is null && (TryEmitFoldedTailTest(function)
+                    || TryEmitBinaryReceiveFold(function)
+                    || TryEmitGuardedDynamicTail(function)
+                    || TryEmitMaskPairFlow(function)
+                    || TryEmitColumnBranches(function, owner.nextLabel - 2)
+                    || TryEmitSingleColumnDispatch(function, owner.nextLabel - 2)
+                    || TryEmitPreparedRecordCall(function)
+                    || TryEmitCapturedPairEffectRow(function)
+                    || TryEmitCapturedConsPair(function)
+                    || TryEmitCapturedAndChain(function)
+                    || TryEmitClosureTupleProjection(function)
+                    || recursiveClosure is not null && TryEmitTupleFieldListTail(function)
                     || TryEmitProjectedTagActions(function)
                     || TryEmitClosedElementProjection(function)
                     || TryEmitProtectedInputFallback(function) || TryEmitProtectedConversion(function)
-                || TryEmitOptionalListPair(function, owner.nextLabel - 2) || TryEmitMappedFieldHelper(function)))
+                || TryEmitOptionalListPair(function, owner.nextLabel - 2) || TryEmitMappedFieldHelper(function)
+                || TryEmitNestedRowLoop(function)))
             {
                 return;
             }
@@ -523,7 +570,101 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitAcquiredCallbackArguments(function, failure)
+                if (TryEmitBoundClosureArgumentTail(function)
+                    || TryEmitProductPipeline(function)
+                    || TryEmitNestedProductSwitch(function, failure)
+                    || TryEmitProjectedModeSwitch(function)
+                    || TryEmitPairPrefixCase(function)
+                    || TryEmitMaskFold(function)
+                    || TryEmitMaskProjection(function)
+                    || TryEmitCursorStops(function, failure)
+                    || TryEmitTwoStageFold(function, failure)
+                    || TryEmitPrefixPartition(function, failure)
+                    || TryEmitProjectedTailCalls(function)
+                    || TryEmitShortListProduct(function)
+                    || TryEmitPrefixPairContinuation(function)
+                    || TryEmitAccumulatedPair(function)
+                    || TryEmitOrderedListEntry(function)
+                    || TryEmitEscapedScan(function, failure)
+                    || TryEmitSplitFieldPair(function)
+                    || TryEmitBoundedOffsetTable(function)
+                    || TryEmitBoundedOffsetRows(function, failure)
+                    || TryEmitMeasuredArgumentPair(function, failure)
+                    || TryEmitMaskedCallProduct(function, failure)
+                    || TryEmitCaughtReasonSelection(function)
+                    || TryEmitBranchProduct(function)
+                    || TryEmitTaggedListContinuation(function, failure)
+                    || TryEmitMaskedListCursor(function)
+                    || TryEmitPartitionedConsRows(function, failure)
+                    || TryEmitRetainedTupleAppend(function)
+                    || TryEmitProtectedCursorJoin(function, failure)
+                    || TryEmitProtectedZipReduction(function, failure)
+                    || TryEmitProtectedZipProducer(function)
+                    || TryEmitCountedHeadSelection(function, failure)
+                    || TryEmitOrderedArithmeticProducts(function)
+                    || TryEmitBlockLoop(function)
+                    || TryEmitSegmentLoops(function, failure)
+                    || TryEmitBinaryAliasForward(function, failure)
+                    || TryEmitTaggedListProducts(function)
+                    || TryEmitSparseBinaryReturn(function)
+                    || TryEmitGuardedBinaryColumn(function, failure)
+                    || TryEmitBitChoice(function)
+                    || TryEmitEmptyBinaryColumn(function)
+                    || TryEmitFormattedDispatch(function, failure)
+                    || TryEmitPositionedScalar(function, failure)
+                    || TryEmitShiftedScalar(function, failure)
+                    || TryEmitSkippedBinaryPrefix(function)
+                    || TryEmitNullaryTupleTail(function)
+                    || TryEmitProjectedMapDispatch(function, failure)
+                    || TryEmitIndexedMapFold(function)
+                    || TryEmitSplitListSelection(function)
+                    || TryEmitListResultColumns(function)
+                    || TryEmitListCallbackDispatch(function)
+                    || TryEmitProtectedLengthGuard(function)
+                    || TryEmitCheckedNilSubstitution(function)
+                    || TryEmitConditionalCallArgument(function)
+                    || TryEmitCheckedListProduct(function)
+                    || TryEmitCheckedListPair(function)
+                    || TryEmitFilteredRecordElement(function, failure)
+                    || TryEmitExcludedHeadEffect(function)
+                    || TryEmitOptionalPredicateFold(function, failure)
+                    || TryEmitDelayedAppendProducts(function)
+                    || TryEmitDelayedMapperProducts(function)
+                    || TryEmitBoundFieldTransfer(function)
+                    || TryEmitRecordArityCalls(function, failure)
+                    || TryEmitTaggedTransfer(function)
+                    || TryEmitLiteralRecordTransfers(function)
+                    || TryEmitProjectedRecordBody(function, failure)
+                    || TryEmitCapturedApplyPermutation(function)
+                    || TryEmitSunkProjectionEffects(function)
+                    || TryEmitConvertedRecordCapture(function)
+                    || TryEmitIgnoredCallContinuation(function)
+                    || TryEmitCaughtMapContinuation(function)
+                    || TryEmitNormalizedTupleColumn(function)
+                    || TryEmitSavedInputTupleEffects(function)
+                    || TryEmitCaughtProductLookup(function)
+                    || TryEmitMeasuredRecordEffects(function)
+                    || TryEmitSubtractedRecordFold(function)
+                    || TryEmitSharedMembershipResult(function)
+                    || TryEmitConditionalProjectionIdentity(function)
+                    || TryEmitNestedMapCursor(function, failure)
+                    || TryEmitProjectedPairCursor(function, failure)
+                    || TryEmitPartitionedReplies(function)
+                    || TryEmitRecordTransferCleanup(function, failure)
+                    || TryEmitConditionalRecordUpdate(function, failure)
+                    || TryEmitSharedRecordLookup(function, failure)
+                    || TryEmitCarriedMapValue(function, failure)
+                    || TryEmitCheckedMapFold(function)
+                    || TryEmitCheckedMapInsertion(function)
+                    || TryEmitIndependentRecordFold(function, failure)
+                    || TryEmitProjectedRecordFold(function, failure)
+                    || TryEmitRecordFoldAlternative(function, failure)
+                    || TryEmitCallbackProjectionUpdate(function)
+                    || TryEmitInsertedProductArgument(function)
+                    || TryEmitRetainedProductEffects(function)
+                    || TryEmitIntersectingColumns(function)
+                    || TryEmitCompensatingPairCall(function)
+                    || TryEmitAcquiredCallbackArguments(function, failure)
                     || TryEmitAcquiredSequence(function)
                     || TryEmitGuardedIntegerRanges(function)
                     || TryEmitSingletonSplice(function)
@@ -546,6 +687,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitBoundedBinaryRecord(function)
                     || TryEmitCheckedBinaryPrefix(function, failure)
                     || TryEmitListCallbackContinuation(function, failure)
+                    || TryEmitEntryPredicate(function)
                     || TryEmitTaggedCallColumns(function, failure)
                     || TryEmitProtectedListCursor(function, failure)
                     || TryEmitRepeatedPairProjection(function, failure)
@@ -564,6 +706,166 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitTupleWaitAndLookup(function, failure)
                     || TryEmitDeferredMapReceiver(function, failure)
                     || TryEmitProjectedPairLists(function, failure)
+                    || TryEmitGuardedPairProjections(function, failure)
+                    || TryEmitHoistedTryCallback(function)
+                    || TryEmitPreparedPairCalls(function)
+                    || TryEmitProtectedPrefixColumns(function, failure)
+                    || TryEmitAliasedConsTail(function)
+                    || TryEmitProjectedConsChoice(function)
+                    || TryEmitDeferredLookupFields(function)
+                    || TryEmitKeyedCallResult(function)
+                    || TryEmitConditionalElementOffset(function)
+                    || TryEmitTupleSizeSeed(function, failure)
+                    || TryEmitDescendingTupleWalk(function, failure)
+                    || TryEmitDropPrefixPipeline(function)
+                    || TryEmitListDropCursor(function, failure)
+                    || TryEmitIndexedConsMap(function, failure)
+                    || TryEmitOffsetTupleUpdates(function, failure)
+                    || TryEmitReferenceConstructorClosure(function)
+                    || TryEmitProjectedCallbackColumns(function, failure)
+                    || TryEmitMeasuredPairUpdate(function)
+                    || TryEmitMeasuredRecordColumns(function)
+                    || TryEmitNestedResponse(function)
+                    || TryEmitContinuedResponse(function, failure)
+                    || TryEmitGuardedResponseTail(function, failure)
+                    || TryEmitRetainedErrorArguments(function, failure)
+                    || TryEmitBooleanResponseChoice(function)
+                    || TryEmitPendingPairLoop(function)
+                    || TryEmitPairCycle(function)
+                    || TryEmitOutcomeListEffect(function)
+                    || TryEmitOutcomeRetry(function)
+                    || TryEmitNestedReplyColumns(function)
+                    || TryEmitGuardedOutcomeMap(function, failure)
+                    || TryEmitThreadedMapCalls(function, failure)
+                    || TryEmitProtectedEntryValues(function)
+                    || TryEmitConsArityFold(function, failure)
+                    || TryEmitKeyedFoldResult(function)
+                    || TryEmitParallelAccumulator(function, failure)
+                    || TryEmitTaggedConsBuilders(function)
+                    || TryEmitCheckedBooleanFallback(function)
+                    || TryEmitProductCellApply(function)
+                    || TryEmitClosureProductSeed(function)
+                    || TryEmitScaledInputs(function, failure)
+                    || TryEmitTaggedTakeRows(function, failure)
+                    || TryEmitListInputColumn(function, failure)
+                    || TryEmitKeyedListScan(function, failure)
+                    || TryEmitConsHeadPaths(function, failure)
+                    || TryEmitMappedPairField(function)
+                    || TryEmitCarriedPairRows(function)
+                    || TryEmitExpandedPairFold(function)
+                    || TryEmitRecordConsMapUpdate(function, failure)
+                    || TryEmitProjectedCallbackPipeline(function, failure)
+                    || TryEmitSelectedCallbackResult(function)
+                    || TryEmitMappedConsUpdate(function)
+                    || TryEmitCapturedKeyMapper(function)
+                    || TryEmitKeyArgumentPrefix(function)
+                    || TryEmitKeyedConsVisit(function, failure)
+                    || TryEmitComparedConsTail(function)
+                    || TryEmitProjectedKeyFold(function, failure)
+                    || TryEmitClosedSeedTail(function)
+                    || TryEmitKeyMapActions(function)
+                    || TryEmitProtectedTicket(function)
+                    || TryEmitAliasedTailSelection(function, failure)
+                    || TryEmitProtectedEffects(function)
+                    || TryEmitConvertedChunk(function)
+                    || TryEmitOffsetSeed(function)
+                    || TryEmitOffsetScan(function)
+                    || TryEmitProjectedTable(function, failure)
+                    || TryEmitPrefixRecordChoice(function)
+                    || TryEmitProjectedCandidate(function, failure)
+                    || TryEmitContinuationRows(function)
+                    || TryEmitGuardedScan(function)
+                    || TryEmitGuardedFieldAccumulator(function)
+                    || TryEmitCheckedCallbackResult(function)
+                    || TryEmitSeededCallbackOptions(function)
+                    || TryEmitCallbackOptions(function)
+                    || TryEmitProjectedDispatchRows(function)
+                    || TryEmitRecordDisjunction(function)
+                    || TryEmitSentRecordProjections(function)
+                    || TryEmitNestedVariantRows(function)
+                    || TryEmitVariantContinuations(function)
+                    || TryEmitNotifiedRecordTransfer(function)
+                    || TryEmitSharedRecordContinuation(function)
+                    || TryEmitTaggedRecordCalls(function, failure)
+                    || TryEmitForwardedTupleResult(function)
+                    || TryEmitLookupLeaves(function)
+                    || TryEmitTerminalMapColumn(function)
+                    || TryEmitDeferredTransfers(function, failure)
+                    || TryEmitChoiceConsumers(function, failure)
+                    || TryEmitBinaryStateChoices(function, failure)
+                    || TryEmitSharedStateWrites(function, failure)
+                    || TryEmitVariantMapContinuation(function, failure)
+                    || TryEmitNestedMapContinuation(function, failure)
+                    || TryEmitSharedMeasuredPrefix(function)
+                    || TryEmitSizedWordSuffix(function)
+                    || TryEmitMeasuredListHeader(function)
+                    || TryEmitProjectedListFold(function, failure)
+                    || TryEmitDefaultMapContinuation(function)
+                    || TryEmitProjectedBitTail(function, failure)
+                    || TryEmitClosedDefaultResult(function)
+                    || TryEmitLookupMissAction(function)
+                    || TryEmitOptionalSingletonResult(function, failure)
+                    || TryEmitProtectedLookupPaths(function, failure)
+                    || TryEmitSingletonPairChoice(function)
+                    || TryEmitSingletonFieldRetry(function)
+                    || TryEmitSingletonPairMapAlternative(function)
+                    || TryEmitSwitchedRecordRows(function, failure)
+                    || TryEmitCheckedListProjection(function)
+                    || TryEmitConstructedListQuery(function)
+                    || TryEmitGuardedAliasForward(function, failure)
+                    || TryEmitCheckedFieldEffects(function, failure)
+                    || TryEmitSiblingFieldCalls(function, failure)
+                    || TryEmitProjectedReductions(function, failure)
+                    || TryEmitTotalSpineMapper(function)
+                    || TryEmitMatchedMappedLists(function)
+                    || TryEmitCapturedFilterCall(function)
+                    || TryEmitCapturedEqualityFilter(function)
+                    || TryEmitSingletonFilterComparison(function)
+                    || TryEmitTupleEffectWalk(function, failure)
+                    || TryEmitCheckedPairWalk(function, failure)
+                    || TryEmitThreadedPairOptions(function)
+                    || TryEmitThreadedFieldPipeline(function)
+                    || TryEmitGuardedLeadingCall(function)
+                    || TryEmitMembershipAppend(function)
+                    || TryEmitFiniteReplyPaths(function)
+                    || TryEmitConditionalEcho(function)
+                    || TryEmitTimedProductChain(function)
+                    || TryEmitBoundedDelimiterWalk(function)
+                    || TryEmitIntactListForward(function, failure)
+                    || TryEmitCountedCaughtCall(function)
+                    || TryEmitGuardedNodeEnvelopes(function, failure)
+                    || TryEmitNestedSingletonChoice(function)
+                    || TryEmitLiteralStoppedPrefix(function, failure)
+                    || TryEmitReportedDispatch(function, failure)
+                    || TryEmitAddressedProduct(function)
+                    || TryEmitRetainedAppendScan(function, failure)
+                    || TryEmitListArgumentReply(function)
+                    || TryEmitNullaryResultRelay(function)
+                    || TryEmitRetainedCursor(function)
+                    || TryEmitTimedTransfer(function)
+                    || TryEmitRetainedListChoice(function)
+                    || TryEmitClampedSize(function)
+                    || TryEmitClampedQuotient(function)
+                    || TryEmitClosedArgumentList(function)
+                    || TryEmitGuardedDictionaryEffect(function)
+                    || TryEmitMembershipProducer(function)
+                    || TryEmitConstantKeyProjection(function)
+                    || TryEmitOptionalPairOutput(function)
+                    || TryEmitMaskedAtomChoice(function)
+                    || TryEmitPairStreamAppend(function)
+                    || TryEmitProjectedEffectJoin(function)
+                    || TryEmitProtectedRetryDispatch(function)
+                    || TryEmitComparedProducerCalls(function)
+                    || TryEmitProjectedCleanupTail(function)
+                    || TryEmitRecoverableDispatch(function)
+                    || TryEmitProtectedAritySelection(function, failure)
+                    || TryEmitCaughtProjectionApply(function, failure)
+                    || TryEmitDeferredNestedUpdate(function)
+                    || TryEmitGuardedNestedCallback(function)
+                    || TryEmitNestedProjectionProduct(function)
+                    || TryEmitProductDispatch(function)
+                    || TryEmitGuardedRecordForward(function, failure)
+                    || TryEmitRecordFieldOrEffect(function)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
@@ -583,6 +885,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitNamedTupleRequest(function, failure)
                     || TryEmitKeyedMapFold(function, failure) || TryEmitBoundCallbackLoop(function)
                     || TryEmitLinearCallback(function)
+                    || TryEmitProjectedSpine(function, failure)
                     || TryEmitPairedMap(function)
                     || TryEmitCursorPairs(function)
                     || TryEmitMergedOptions(function, failure)
@@ -635,6 +938,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRetainedPairTransfer(function)
                     || TryEmitProtectedSearches(function)
                     || TryEmitRankedCandidateLoop(function, failure)
+                    || TryEmitSelectedLinearRows(function)
                     || TryEmitCheckedLinearFrame(function)
                     || TryEmitDelimitedRangeCursor(function)
                     || TryEmitDelimitedSearchCursor(function)
@@ -965,6 +1269,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitForwardedLimits(function)
                     || TryEmitProjectedLimits(function)
                     || TryEmitExclusiveRecordFold(function, failure)
+                    || TryEmitSliceProducer(function, failure)
+                    || TryEmitBinaryFold(function, failure)
                     || TryEmitProtectedAccumulator(function, failure)
                     || TryEmitRecursiveProduct(function)
                     || TryEmitOffsetIntervals(function, failure)
@@ -979,6 +1285,22 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitStackReduction(function)
                     || TryEmitAliasedTransferTable(function)
                     || TryEmitMembershipFoldFailure(function)
+                    || TryEmitProtectedCallChoice(function) || TryEmitNestedReasonTail(function)
+                    || TryEmitProjectedStateCall(function, failure)
+                    || TryEmitProjectedStateEvent(function, failure)
+                    || TryEmitRetainedArgumentCalls(function) || TryEmitWrappedCatchChoice(function)
+                    || TryEmitRecordDefaultChoice(function, failure)
+                    || TryEmitFilteredTake(function, failure) || TryEmitSharedTakeFailure(function)
+                    || TryEmitNestedRecordAlternatives(function, failure)
+                    || TryEmitJoinedPairs(function) || TryEmitJoinedRecordContext(function)
+                    || TryEmitProjectedFunctionPairs(function) || TryEmitClosedReasonSelection(function)
+                    || TryEmitSharedPairGuards(function, failure) || TryEmitRetainedTriples(function)
+                    || TryEmitTaggedStream(function, failure)
+                    || TryEmitNestedCharacterScan(function, failure)
+                    || TryEmitGuardedCharacterScan(function, failure)
+                    || TryEmitProtectedRecordUpdate(function, failure)
+                    || TryEmitGuardedRecordReply(function)
+                    || TryEmitRecordExit(function, failure)
                     || TryEmitMonitorReplies(function)
                     || TryEmitCountedScanRetry(function)
                     || TryEmitRenderedTupleRows(function, failure)
@@ -1040,6 +1362,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitConvertedRecordBranches(function)
                     || TryEmitGuardedPairContinuation(function, failure)
                     || TryEmitGuardedRecordRelay(function, failure)
+                    || function.Clauses is [{ Guard: not null }] && TryEmitForwardedClosureArgumentTail(function, failure)
                     || TryEmitTailClosureBatch(function)
                     || TryEmitFreshCallbackInput(function, failure)
                     || TryEmitForwardedTupleCallback(function, failure)
@@ -1052,6 +1375,11 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitLengthExtremum(function, failure)
                     || TryEmitLengthDifference(function)
                     || TryEmitAugmentedTupleFold(function, failure)
+                    || TryEmitSelectedTransform(function)
+                    || TryEmitTupleOptionWrites(function)
+                    || TryEmitSignedSlices(function)
+                    || TryEmitProtectedArguments(function)
+                    || TryEmitGuardedArgumentModes(function)
                     || TryEmitMapContinuationRegions(function)
                     || TryEmitClosedMapColumns(function, failure)
                     || TryEmitProjectedMapSeeds(function, failure)
@@ -1196,6 +1524,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitIdentityGuardExit(function)
                     || TryEmitNoticeJoin(function)
                     || TryEmitGuardedListActivation(function, failure)
+                    || TryEmitGuardedLookupApplication(function)
                     || TryEmitGuardedLiteralApplication(function)
                     || TryEmitMeasuredSuffixPair(function, failure)
                     || TryEmitConditionalPacket(function, failure)
@@ -1476,6 +1805,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSingletonConsumers(function)
                     || TryEmitProjectedSearches(function, failure)
                     || TryEmitRecordMapDispatch(function, failure)
+                    || TryEmitTaggedProducts(function)
                     || function.Arity is >= 1 and <= 3 && TryEmitProjectionDecision(function)
                     || TryEmitSplitRecursions(function, failure)
                     || TryEmitTaggedFormatting(function, failure)
@@ -1550,6 +1880,35 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSelectedListCalls(function)
                     || function.Arity == 3 && TryEmitCommandReplies(function)
                     || function.Arity is 4 or 5 && TryEmitEventRecordCounters(function)
+                    || TryEmitDepthWalk(function, failure)
+                    || TryEmitRecordRestoration(function)
+                    || TryEmitGuardedStateTraversal(function)
+                    || TryEmitTupleFieldListTail(function)
+                    || TryEmitTupleExpansionTail(function)
+                    || TryEmitTaggedPrefixCalls(function)
+                    || TryEmitPairedTupleChoices(function)
+                    || TryEmitForwardedRecordFields(function)
+                    || TryEmitCallbackFieldSelection(function)
+                    || TryEmitRecordStackJoin(function)
+                    || TryEmitSingleValueColumns(function, failure)
+                    || TryEmitBoundFieldComparison(function)
+                    || TryEmitTaggedResultColumns(function, failure)
+                    || TryEmitClosedComparisonDirections(function)
+                    || TryEmitTupleResultDispatch(function, failure)
+                    || TryEmitLiteralHeadShift(function, failure)
+                    || TryEmitConsCountdown(function, failure)
+                    || TryEmitMeasuredLoop(function, failure)
+                    || TryEmitProjectedPredicateLoop(function, failure)
+                    || TryEmitCheckedMaybeArguments(function, failure)
+                    || TryEmitMaybeListLoop(function, failure)
+                    || TryEmitTaggedProjectionCalls(function, failure)
+                    || TryEmitDelayedRecordReads(function, failure)
+                    || TryEmitSiblingClosureList(function)
+                    || TryEmitProjectedTupleReplacement(function)
+                    || TryEmitNestedPayloadChoice(function)
+                    || TryEmitIdentifierPair(function)
+                    || TryEmitPairedRecordLists(function)
+                    || TryEmitRecordVisitor(function)
                     || TryEmitCallbackMatrix(function)
                     || TryEmitEventConstructors(function, failure)
                     || TryEmitStatusPipeline(function)
@@ -1637,6 +1996,12 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitGuardedForwardedAtom(function)
                     || TryEmitNestedApplicationColumns(function, failure)
                     || function.Arity == 3 && TryEmitDepthComparison(function, failure)
+                    || TryEmitCapturedSpawnWait(function)
+                    || TryEmitSpawnReceiveTail(function)
+                    || TryEmitDeclaredCallbackWait(function)
+                    || TryEmitRetryingSpawn(function)
+                    || TryEmitReceiveRoutes(function)
+                    || TryEmitProtectedIdentity(function)
                     || TryEmitSpawnTickets(function)
                     || TryEmitMonitoredNotification(function)
                     || TryEmitMonitoredForwardingLoop(function)
@@ -1716,6 +2081,16 @@ internal sealed partial class BeamModuleCompiler
             if (TryEmitMappedConstructors(function, owner.nextLabel - 2)
                 || TryEmitTaggedHistory(function)
                 || TryEmitCheckedActionPaths(function, owner.nextLabel - 2)
+                || TryEmitTupleApplyAlternatives(function)
+                || TryEmitSharedListLookup(function)
+                || TryEmitCheckedCarrierPipeline(function)
+                || TryEmitCheckedCarrierChoices(function)
+                || TryEmitAlignedLengthScan(function)
+                || TryEmitCountedListTail(function)
+                || TryEmitComputedConsArgument(function)
+                || TryEmitCapturedListReduction(function)
+                || TryEmitOptionalListLookup(function)
+                || TryEmitMirroredHeadComparisons(function)
                 || TryEmitCapturedRecordPaths(function)
                 || TryEmitMeasuredArithmetic(function, owner.nextLabel - 2)
                 || TryEmitGuardedArgumentSets(function)
@@ -2051,6 +2426,12 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitPostTryTaggedListAppend(function)
                 || TryEmitDeferredTupleListClosure(function)
                 || TryEmitProtectedSingletonOptions(function)
+                || TryEmitSizeGuardedCall(function, owner.nextLabel - 2)
+                || TryEmitObservedApply(function)
+                || TryEmitMeasuredAlternatives(function)
+                || TryEmitCaughtBinaryFold(function)
+                || TryEmitGuardedRecordAlternatives(function, owner.nextLabel - 2)
+                || TryEmitCaughtPairContinuations(function, owner.nextLabel - 2)
                 || TryEmitProvenCatchArgumentPreparation(function)
                 || TryEmitStacktraceConstructor(function)
                 || TryEmitCaughtPreparedTupleCall(function) || TryEmitProtectedCallTuple(function) || TryEmitTerminalProtectedTuples(function)
@@ -2112,6 +2493,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitNestedListGenerators(function)
                 || TryEmitNestedListCursorLayout(function)
                 || TryEmitComputedTupleZip(function)
+                || TryEmitProjectedRowSend(function)
+                || TryEmitProjectedGeneratorEffects(function)
                 || TryEmitDiscardedRowCallback(function)
                 || TryEmitMappedCallFrame(function)
                 || TryEmitRecursiveListCallMapping(function)
@@ -2230,6 +2613,8 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (TryEmitIncreasingConsLoop(function) || TryEmitPairedListAccumulator(function)
+                || TryEmitForwardedRecordUpdate(function)
+                || TryEmitNumberedListBranches(function, owner.nextLabel - 2)
                 || TryEmitCounteredTupleConsAccumulator(function, owner.nextLabel - 2)
                 || TryEmitDeferredTupleAccumulator(function, owner.nextLabel - 2)
                 || TryEmitClosedMaskFold(function) || TryEmitCountedMaskAccumulator(function) || TryEmitGuardedMaskAccumulatorEntry(function)
@@ -2724,6 +3109,71 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // A fresh destructure followed only by reconstruction of the same
+        // product is an identity. Keep the producer at its original location.
+        private FunctionDefinition FoldReassembledResults(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return function;
+            }
+
+            Clause[]? rewritten = null;
+            for (int i = 0; i < function.Clauses.Count; i++)
+            {
+                var clause = function.Clauses[i];
+                if (clause.Body is not Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Tuple { Items: [Pattern.Variable first, ..] } product, Value: Expr.Call call } match,
+                    var continuation]
+                    } sequence
+                    || !HasOrdinaryClosedTryTarget(call)
+                    || product.Items.Any(item => item is not Pattern.Variable variable || IsWildcard(variable)))
+                {
+                    continue;
+                }
+
+                var names = product.Items.Cast<Pattern.Variable>().Select(variable => variable.Name).ToHashSet(StringComparer.Ordinal);
+                if (names.Count != product.Items.Count || clause.Patterns.SelectMany(Semantics.Variables).Any(names.Contains)
+                    || LocalFunctionEntries.Walk(call).SelectMany(NestedPatterns).SelectMany(Semantics.Variables).Any(names.Contains)
+                    || LocalFunctionEntries.Walk(continuation).Any(item =>
+                        item is not (Expr.Call { DynamicRemote: false } or Expr.Tuple or Expr.List or Expr.Literal or Expr.Variable)))
+                {
+                    continue;
+                }
+
+                bool reconstructed = false;
+                Expr result = BeamTargetedInlining.Rewrite(
+                    continuation,
+                    item =>
+                {
+                    if (item is not Expr.Tuple tuple || !ReturnsMatchedTuple(product, tuple))
+                    {
+                        return item;
+                    }
+
+                    reconstructed = true;
+
+                    return new Expr.Variable(first.Name);
+                }
+                );
+
+                // Any remaining direct read of a field needs its original
+                // binding. Count reads in the input before reusing a name.
+                if (!reconstructed || LocalFunctionEntries.Walk(continuation).OfType<Expr.Variable>().Count(v => names.Contains(v.Name))
+                    != product.Items.Count || !HasFixedTupleCallResult(call, product.Items.Count))
+                {
+                    continue;
+                }
+
+                rewritten ??= function.Clauses.ToArray();
+                rewritten[i] = clause with { Body = sequence with { Items = [match with { Pattern = first }, result] } };
+            }
+
+            return rewritten is null ? function : function with { Clauses = rewritten };
+        }
+
         private void EmitGeneralFunction(FunctionDefinition function, int? entryInfo = null)
         {
             int functionInfo = entryInfo ?? owner.nextLabel - 2;
@@ -2731,8 +3181,13 @@ internal sealed partial class BeamModuleCompiler
             {
                 function = FoldLeadingCaseConstants(FoldLeadingDynamicModule(function));
                 function = FoldStraightSequenceConstants(function);
+                function = FoldReassembledResults(function);
                 function = FoldSingletonEntryCase(function);
                 function = FoldClosedEntryListPattern(function);
+            }
+            if (recursiveClosure is null && TryEmitSharedSingletonRows(function, functionInfo))
+            {
+                return;
             }
             if (recursiveClosure is null && (TryEmitCaughtPositionalListLoop(function, functionInfo)
                 || TryEmitCaughtComputedListResult(function)))
@@ -3797,7 +4252,7 @@ internal sealed partial class BeamModuleCompiler
                             terminalAtomTails: true
                         )))
                     {
-                        EmitCase(
+                        bool completedCase = EmitCase(
                             foldedEntryCase ?? entryCallCase,
                             null,
                             inputPrepared: true,
@@ -3808,7 +4263,7 @@ internal sealed partial class BeamModuleCompiler
                                 && IsProperListProducer(firstCall!.Module, firstCall.Call.Function, firstCall.Call.Arguments.Count),
                             returningResult: foldedEntryCase is null
                         );
-                        if (foldedEntryCase is null)
+                        if (foldedEntryCase is null && !completedCase)
                         {
                             owner.EmitFrameReturn(frameSize);
                         }
@@ -3886,13 +4341,13 @@ internal sealed partial class BeamModuleCompiler
 
                         return;
                     }
-                    else if (TryEmitTerminalSingletonListCase(body) || TryEmitTerminalNegatedBooleanCase(body))
+                    else if (TryEmitComparisonEffect(body) || TryEmitTerminalSingletonListCase(body) || TryEmitTerminalNegatedBooleanCase(body))
                     {
                         returnFrame = null;
                     }
-                    else
+                    else if (EmitReturnExpression(body, reuseCallSlots: true, terminalCase: true) && body is Expr.Case)
                     {
-                        EmitReturnExpression(body, reuseCallSlots: true, terminalCase: true);
+                        returnFrame = null;
                     }
                     if (returnFrame is int remainingFrame)
                     {
@@ -4776,7 +5231,7 @@ internal sealed partial class BeamModuleCompiler
             accepts
         );
 
-        private static bool HasOnlyLocalCalls(
+        internal static bool HasOnlyLocalCalls(
             FunctionDefinition function,
             int arity,
             IReadOnlySet<(string Name, int Arity)> exports,
@@ -5486,7 +5941,7 @@ internal sealed partial class BeamModuleCompiler
             bool reuseCallSlots = false
         )
         {
-            if (start == 0 && reuseCallSlots && TryEmitOrderedReceiveSequence(sequence))
+            if (start == 0 && reuseCallSlots && (TryEmitComparisonEffect(sequence) || TryEmitOrderedReceiveSequence(sequence)))
             {
                 return null;
             }
@@ -5567,9 +6022,9 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
-            EmitReturnExpression(sequence.Items[^1], reuseCallSlots, terminalCase: true);
+            bool terminal = EmitReturnExpression(sequence.Items[^1], reuseCallSlots, terminalCase: true);
 
-            return frameSize;
+            return terminal && sequence.Items[^1] is Expr.Case ? null : frameSize;
         }
 
         private bool TryEmitCaseResultBinding(Expr.Sequence sequence, int index)
@@ -8714,14 +9169,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
-                                {
-                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Type: BitSegmentTypes.Integer,
-                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                        Size: Expr.Variable width
-                                    }
-                                }]
+                                        Value: Pattern.Variable number, Specification:
+                                        {
+                                            Type: BitSegmentTypes.Integer,
+                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                            Size: Expr.Variable width
+                                        }
+                                    }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result
@@ -10154,7 +10609,8 @@ internal sealed partial class BeamModuleCompiler
             bool allowConstructedArgument = false,
             bool allowFunctionArgument = false,
             bool allowControlTransfer = false,
-            int preparedOperand = -1
+            int preparedOperand = -1,
+            bool allowProtectedClockConversion = false
         )
         {
             string? module;
@@ -10190,7 +10646,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            if (allowTermToBinary && IsTermToBinaryCall(call) && HasSimpleDecodeArguments(call))
+            if (allowProtectedClockConversion && call is
+                {
+                    Module: ErlangModuleNames.Module, Function: ConvertClockUnitFunction,
+                    DynamicRemote: false, Arguments.Count: 3
+                } && call.Arguments.All(arg => arg is Expr.Variable || AttributeLiteral.TryNormalizeConstant(arg, out _)))
+            {
+                module = ErlangModuleNames.Module;
+            }
+            else if (allowTermToBinary && IsTermToBinaryCall(call) && HasSimpleDecodeArguments(call))
             {
                 module = ErlangModuleNames.Module;
             }
@@ -10355,6 +10819,7 @@ internal sealed partial class BeamModuleCompiler
                             or (AutoImportNames.SpawnOpt, 2 or 3 or 4 or 5)
                             or (AutoImportNames.Apply, 2 or 3)
                             or (ErlangOperators.Append, 2)
+                            or (DisplayFunction, 1) or (ErlangStandardStreamNames.DisplayString, 1 or 2)
                             or (ErlangBasicBifNames.AppendElement, 2)
                             or (ErlangBasicBifNames.InsertElement, 3)
                             or (AutoImportNames.BinaryToList, 3)));
@@ -10947,6 +11412,18 @@ internal sealed partial class BeamModuleCompiler
 
                 return;
             }
+            if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } choices
+                && owner.receiveScratchRegisters is null
+                && TryEmitIntegerGuardSelection(
+                    null,
+                    choices,
+                    failure,
+                    selector
+                ))
+            {
+                return;
+            }
+
             if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } disjunction
                 && (owner.receiveScratchRegisters is not null || IsTotalTypeGuard(disjunction.Left)))
             {
@@ -11066,7 +11543,7 @@ internal sealed partial class BeamModuleCompiler
             RecordPredicateNames.IsRecord when owner.ResolvesErlangBif(test) => IsAnyNativeRecord,
             AutoImportNames.IsFloat => IsFloat,
             AutoImportNames.IsMap => IsMap,
-            AutoImportNames.IsBoolean when owner.receiveScratchRegisters is not null => IsBoolean,
+            AutoImportNames.IsBoolean when owner.ResolvesErlangBif(test) => IsBoolean,
             AutoImportNames.IsNumber => IsNumber,
             AutoImportNames.IsFunction => IsFunction,
             _ => 0
@@ -11078,7 +11555,8 @@ internal sealed partial class BeamModuleCompiler
             int failure,
             Func<string, (long Lower, long Upper)?>? integerBounds = null,
             int? integerGuardRegister = null,
-            int? integerCapture = null
+            int? integerCapture = null,
+            FunctionDefinition? entryTypes = null
         )
         {
             if (guard is Expr.GuardAlternatives compoundAlternatives
@@ -11095,7 +11573,8 @@ internal sealed partial class BeamModuleCompiler
                     failure,
                     integerBounds,
                     integerGuardRegister,
-                    integerCapture
+                    integerCapture,
+                    entryTypes
                 );
 
                 int? checkedInteger = ReadEntryTypeGuard(clause, conjunction.Left) is { Opcode: IsInteger } integerType
@@ -11108,28 +11587,17 @@ internal sealed partial class BeamModuleCompiler
                         failure,
                         integerBounds,
                         checkedInteger,
-                        integerCapture
+                        integerCapture,
+                        entryTypes
                     )
                     : conjunction with { Left = left };
             }
 
             if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } alternatives
-                && ReadIntegerGuardKey(alternatives.Left) is { } firstKey
-                && ReadIntegerGuardKey(alternatives.Right) is { } secondKey
-                && firstKey.Name == secondKey.Name && firstKey.Key.Value != secondKey.Key.Value
-                && HasUnconditionalParameters(clause))
+                && HasUnconditionalParameters(clause)
+                && TryEmitIntegerGuardSelection(clause, alternatives, failure))
             {
-                int register = Array.FindIndex(clause.Patterns.ToArray(),
-                    pattern => pattern is Pattern.Variable parameter && parameter.Name == firstKey.Name);
-                if (register >= 0)
-                {
-                    int success = Label();
-                    owner.EmitMembershipSelect(register, failure,
-                        new[] { firstKey.Key, secondKey.Key }.OrderBy(key => key.Value).Select(key => ((Term)key, success)));
-                    Mark(success);
-
-                    return null;
-                }
+                return null;
             }
 
             if (guard is not null && ReadTupleArityGuard(guard) is { Value: Expr.Variable tuple, Arity: var arity }
@@ -11197,6 +11665,12 @@ internal sealed partial class BeamModuleCompiler
                         // An is_integer guard refines the same SSA value along its success edge.
                         owner.EmitTypedRegister(checkedRegister, IntegerTypeBits);
                     }
+                    else if (entryTypes is not null && opcode is ExactEqualTest or ExactNotEqualTest
+                        && operand is Expr.Variable input && ArgumentRegister(clause, input.Name) is >= 0 and var source
+                        && ReadAtomOrTupleEntryType(entryTypes, source) is > 0 and var type)
+                    {
+                        owner.EmitTypedRegister(source, type);
+                    }
                     else
                     {
                         EmitDirectOperand(clause, operand);
@@ -11222,6 +11696,74 @@ internal sealed partial class BeamModuleCompiler
 
             return null;
 
+        }
+
+        private bool TryEmitIntegerGuardSelection(
+            Clause? clause,
+            Expr.Binary guard,
+            int failure,
+            string? selector = null
+        )
+        {
+            // All tests must be total, exact comparisons on the same entry
+            // value. An arithmetic equality would also accept a float.
+            if (ReadIntegerGuardKey(guard.Left) is not { } first)
+            {
+                return false;
+            }
+
+            int register;
+            bool stack = false;
+            if (clause is not null)
+            {
+                register = Array.FindIndex(clause.Patterns.ToArray(),
+                    pattern => pattern is Pattern.Variable parameter && parameter.Name == first.Name);
+                if (register < 0)
+                {
+                    return false;
+                }
+            }
+            else if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled)
+            {
+                return false;
+            }
+            else if (selector == first.Name)
+            {
+                register = 0;
+            }
+            else if (variables.TryGetValue(first.Name, out register))
+            {
+                stack = true;
+            }
+            else
+            {
+                return false;
+            }
+
+            var keys = new HashSet<Integer> { first.Key };
+            Expr remaining = guard.Right;
+            while (remaining is Expr.Binary { Operator: ErlangOperators.OrElse } next)
+            {
+                if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                    || ReadIntegerGuardKey(next.Left) is not { } key || key.Name != first.Name || !keys.Add(key.Key))
+                {
+                    return false;
+                }
+
+                remaining = next.Right;
+            }
+
+            if (ReadIntegerGuardKey(remaining) is not { } last || last.Name != first.Name || !keys.Add(last.Key))
+            {
+                return false;
+            }
+
+            int success = Label();
+            owner.Op(SelectValue, stack ? YRegisterTag : XRegisterTag, register);
+            owner.EmitMembershipSelectTable(failure, keys.OrderBy(key => key.Value).Select(key => ((Term)key, success)).ToArray());
+            Mark(success);
+
+            return true;
         }
 
         private static (string Name, Integer Key)? ReadIntegerGuardKey(Expr guard) => guard switch
@@ -11473,7 +12015,9 @@ internal sealed partial class BeamModuleCompiler
                         failure
                     );
                 }
-                else
+                else if (tuple.Items.Count != 2 || clause.Patterns[index] is not AliasPattern
+                    || !CanEmitClosedTryTuple(function)
+                    || !owner.HasTuplePairEntryFact((function.Name, function.Arity), index))
                 {
                     EmitTupleShapeTest(
                         XRegisterTag,
@@ -12804,10 +13348,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable result],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                        }],
+                            {
+                                Guard: null, Patterns: [Pattern.Variable result],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                            }],
                         Catches: [var handler]
                     }
                 }
@@ -13722,7 +14266,7 @@ internal sealed partial class BeamModuleCompiler
                     && AttributeLiteral.TryNormalizeConstant(right, out Term otherLiteral) && literal.Equals(otherLiteral);
         }
 
-        private void EmitCase(
+        private bool EmitCase(
             Expr.Case decision,
             int? guardFailure,
             (int First, int Second)? destinations = null,
@@ -13746,16 +14290,16 @@ internal sealed partial class BeamModuleCompiler
                     (clause.Body is Expr.Sequence sequence ? sequence.Items[^1] : clause.Body),
                     decision
                 )) == true;
-            if (!inputPrepared && guardFailure is null)
+            if (guardFailure is null)
             {
-                decision = RewriteExhaustiveLocalCase(decision);
+                decision = RewriteExhaustiveLocalCase(decision, inputPrepared);
             }
 
             if (!inputPrepared && guardFailure is null && destinations is null && exports is null
                 && !returnResult && !returningResult && !terminalCase && !tailFallback
                 && ownedResult is null && TryEmitNilShortcutCase(decision))
             {
-                return;
+                return false;
             }
 
             if (!inputPrepared && guardFailure is null
@@ -13770,14 +14314,14 @@ internal sealed partial class BeamModuleCompiler
                     ownedResult: ownedResult
                 ))
             {
-                return;
+                return false;
             }
 
             if (exports is null && !inputPrepared && destinations is null && guardFailure is null && TryEmitSingletonUnwrap(decision))
             {
                 RecordOwnedCaseResult(ownedResult);
 
-                return;
+                return false;
             }
 
             if (guardFailure is null)
@@ -13810,7 +14354,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 checkedRecordBindings = incomingRecords;
 
-                return;
+                return false;
             }
 
             if (exports is null && destinations is null && guardFailure is null
@@ -13828,7 +14372,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 checkedRecordBindings = incomingRecords;
 
-                return;
+                return false;
             }
             bool testInX0 = savedInput is null && guardFailure is null
                 && decision.Clauses is [
@@ -13858,7 +14402,7 @@ internal sealed partial class BeamModuleCompiler
                 && ownedResult is null && !tailFallback && HasCoveredTaggedCallPair(decision);
             registerPatterns |= coveredTaggedPair;
             int? input = testInX0 || registerPatterns ? null : savedInput ?? Save();
-            EmitCaseClauses(
+            bool terminal = EmitCaseClauses(
                 mixedClauses ?? decision.Clauses,
                 input,
                 guardFailure,
@@ -13886,6 +14430,8 @@ internal sealed partial class BeamModuleCompiler
                 closedStringPair: closedStringPair
             );
             checkedRecordBindings = incomingRecords;
+
+            return terminal;
         }
 
         private bool CanTestCasePatternInX0(Clause clause) =>
@@ -13907,7 +14453,10 @@ internal sealed partial class BeamModuleCompiler
             Expr.Binary { Operator: ErlangOperators.OrElse } disjunction =>
                 IsTotalTypeGuard(disjunction.Left) && CanTestCaseGuardInX0(disjunction.Right),
             Expr.Binary comparison when GuardComparisonOpcode(comparison) != 0 =>
-                comparison.Left is Expr.Variable or Expr.Literal && comparison.Right is Expr.Variable or Expr.Literal,
+                comparison.Left is Expr.Variable or Expr.Literal && comparison.Right is Expr.Variable or Expr.Literal
+                || comparison.Operator is ErlangOperators.NumericEqual or ErlangOperators.ExactEqual
+                    && (comparison.Left is Expr.Variable && IsNilExpression(comparison.Right)
+                        || comparison.Right is Expr.Variable && IsNilExpression(comparison.Left)),
             _ => IsTotalTypeGuard(guard)
         };
 
@@ -13953,7 +14502,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (reuseCallSlots)
                 {
-                    EmitCase(
+                    bool terminal = EmitCase(
                         decision,
                         null,
                         reuseBranchSlots: true,
@@ -13963,7 +14512,7 @@ internal sealed partial class BeamModuleCompiler
 
                     checkedRecordBindings = incomingRecords;
 
-                    return false;
+                    return terminal;
                 }
                 if (TryEmitPreparedTupleCase(decision, reuseSelectorSlots: true))
                 {
@@ -14111,7 +14660,7 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private void EmitCaseClauses(
+        private bool EmitCaseClauses(
             IReadOnlyList<Clause> clauses,
             int? input,
             int? guardFailure = null,
@@ -14205,7 +14754,7 @@ internal sealed partial class BeamModuleCompiler
                 checkedRecordBindings = originalRecordBindings;
                 nextSlot = caseLimit;
 
-                return;
+                return false;
             }
 
             if (sourceDecision is not null && guardFailure is null && failureReason is null
@@ -14268,7 +14817,7 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitFrameReturn(frameSize);
                 }
 
-                return;
+                return false;
             }
 
 
@@ -14392,6 +14941,8 @@ internal sealed partial class BeamModuleCompiler
             int arityFallbackIndex = groupedClauses + (mixedTuplePartition ? 1 : 0);
             Dictionary<int, int>? localTupleTagTypes = null;
             bool tagKnown = false;
+            List<int>? payloadFailures = null;
+            int payloadReturn = 0;
             int sharedPayloadArm = -1;
             int sharedPayloadSlot = -1;
             string? sharedPayloadName = null;
@@ -14438,6 +14989,52 @@ internal sealed partial class BeamModuleCompiler
                 checkedRecordBindings = new(originalRecordBindings, StringComparer.Ordinal);
                 nextSlot = caseBase;
                 Clause clause = OmitUnusedCaseBindings(clauses[clauseIndex], exports, branchContinuation);
+                // A tag group already has a common arity and tag proof.
+                // Group the next disjoint column only if all keys are unique,
+                // no guards or bindings survive, and every body is terminal.
+                if (tagKnown && tagEntries.ContainsKey(clauseIndex) && registerPatterns && input is null
+                    && guardFailure is null && destinations is null && tupleInput is null
+                    && branchContinuation is null && joined.Length == 0 && ownedResult is null
+                    && owner.receiveScratchRegisters is null && recursiveClosure is null
+                    && !tailFallback && taggedPayload is null && mixedFailure == 0
+                    && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                    && (returningResult || terminalCase || returnResult) && sourceDecision?.Value is Expr.Call)
+                {
+                    int last = clauseIndex;
+                    while (last < groupedClauses && !groupEnds.Contains(last))
+                    {
+                        last++;
+                    }
+
+                    if (last < groupedClauses && arityFallbackIndex == clauses.Count
+                        && TryEmitRecordPayloadColumn(
+                            clauses,
+                            clauseIndex,
+                            last,
+                            arityFallback,
+                            ref payloadReturn,
+                            out int nestedFailure
+                        ))
+                    {
+                        (payloadFailures ??= []).Add(nestedFailure);
+                        clauseIndex = last;
+                        continue;
+                    }
+
+                    if (last < groupedClauses && last > clauseIndex
+                        && TryEmitDisjointPayloadColumn(
+                            clauses,
+                            clauseIndex,
+                            last,
+                            arityFallback
+                        ))
+                    {
+                        clauseIndex = last;
+                        caseLimit = Math.Max(caseLimit, nextSlot);
+                        continue;
+                    }
+                }
+
                 var taggedGuard = ownsTaggedGuard ? ReadCoveredTaggedPairGuard(clause.Guard) : null;
                 if (tupleInput is { } prepared && clause.Patterns[0] is Pattern.Tuple tuple)
                 {
@@ -14863,6 +15460,13 @@ internal sealed partial class BeamModuleCompiler
             }
             else if (arityFallback != 0 && arityFallbackIndex == clauses.Count)
             {
+                if (payloadFailures is not null)
+                {
+                    foreach (var rejected in payloadFailures)
+                    {
+                        EmitBooleanCaseFailure(rejected, null);
+                    }
+                }
                 Mark(arityFallback);
             }
 
@@ -14907,6 +15511,13 @@ internal sealed partial class BeamModuleCompiler
             if (end != 0)
             {
                 Mark(end);
+                // A terminal identity arm already owns the short return.
+                // Other exits can reuse it without creating a second epilogue
+                // beyond the case failures for beam_jump to share backwards.
+                if (payloadReturn != 0)
+                {
+                    JumpTo(payloadReturn);
+                }
             }
             variables = original;
             foreach (var (name, slot) in joined)
@@ -14914,10 +15525,12 @@ internal sealed partial class BeamModuleCompiler
                 variables.Add(name, slot);
             }
             nextSlot = caseLimit;
-            if (returnResult && end != 0)
+            if (returnResult && end != 0 && payloadReturn == 0)
             {
                 owner.EmitFrameReturn(frameSize);
             }
+
+            return payloadReturn != 0;
 
             int LocalTagType(int arity)
             {
@@ -14989,6 +15602,192 @@ internal sealed partial class BeamModuleCompiler
                 return tuple.Items.All(item => item is Pattern.Any { } or Pattern.Variable { Name: VariableScopeNames.Wildcard }
                     || item is Pattern.Variable variable && names.Add(variable.Name));
             }
+        }
+
+        private bool TryEmitDisjointPayloadColumn(
+            IReadOnlyList<Clause> clauses,
+            int start,
+            int last,
+            int failure
+        )
+        {
+            var actions = new SortedDictionary<Atom, Expr.Call>(AtomDispatchOrder);
+            for (int index = start; index <= last; index++)
+            {
+                if (clauses[index] is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Literal { Value: Atom key }] }],
+                        Body: Expr.Call { Module: null, DynamicRemote: false } target
+                    }
+                    || !entries.ContainsKey((target.Function, target.Arguments.Count))
+                    || !actions.TryAdd(key, target))
+                {
+                    return false;
+                }
+            }
+
+            var table = actions.Reverse().Select(pair => (Key: pair.Key, Body: pair.Value, Label: Label())).ToArray();
+            owner.EmitTuplePart(0, 1, 1);
+            owner.Op(SelectValue, XRegisterTag, 1);
+            owner.EmitMembershipSelectTable(failure, table.Reverse().Select(item => ((Term)item.Key, item.Label)).ToArray());
+            var saved = variables;
+            var bindings = checkedRecordBindings;
+            int initial = nextSlot;
+            int high = initial;
+            foreach (var branch in table)
+            {
+                Mark(branch.Label);
+                variables = new(saved, StringComparer.Ordinal);
+                checkedRecordBindings = new(bindings, StringComparer.Ordinal);
+                nextSlot = initial;
+                if (!TailLocal(branch.Body, reuseCallSlots: true, caseTail: true))
+                {
+                    Expression(branch.Body);
+                    owner.EmitFrameReturn(frameSize);
+                }
+                high = Math.Max(high, nextSlot);
+            }
+            variables = saved;
+            checkedRecordBindings = bindings;
+            nextSlot = high;
+
+            return true;
+        }
+
+        // In a group of tagged pairs the whole input is still in X0.
+        // Fail a shared record check on the original term. After it succeeds
+        // a complete default row makes it safe to replace X0 by the field.
+        private bool TryEmitRecordPayloadColumn(
+            IReadOnlyList<Clause> clauses,
+            int start,
+            int last,
+            int failure,
+            ref int payloadReturn,
+            out int caseError
+        )
+        {
+            caseError = 0;
+            if (last - start < 2 || clauses[last] is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } record] }],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable input] } test, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Literal yes },
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }], Body: Expr.Literal no }]
+                    }
+                }
+                || !record.Items.Skip(1).All(Unbound) || !TryResolveOrdinaryCallTarget(test, out _)
+                || !variables.TryGetValue(input.Name, out int slot) || slot < 0 || deferredPairMembers.Count != 0
+                || yes.Value is not Atom || no.Value is not Atom || yes.Value.Equals(no.Value))
+            {
+                return false;
+            }
+
+            int column = -1;
+            var choices = new SortedDictionary<Atom, Atom>(AtomDispatchOrder);
+            for (int index = start; index < last; index++)
+            {
+                if (clauses[index] is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Tuple row] }],
+                        Body: Expr.Literal { Value: Atom value }
+                    }
+                    || row.Items.Count != record.Items.Count || row.Items[0] is not Pattern.Literal first || !first.Value.Equals(tag))
+                {
+                    return false;
+                }
+
+                int field = -1;
+                for (int i = 1; i < row.Items.Count; i++)
+                {
+                    if (Unbound(row.Items[i]))
+                    {
+                        continue;
+                    }
+
+                    if (field >= 0 || row.Items[i] is not Pattern.Literal { Value: Atom key } || !choices.TryAdd(key, value))
+                    {
+                        return false;
+                    }
+
+                    field = i;
+                }
+                if (field < 0 || column >= 0 && column != field)
+                {
+                    return false;
+                }
+                column = field;
+            }
+
+            int otherwise = Label();
+            int positive = Label();
+            int negative = Label();
+            caseError = Label();
+            var labels = new Dictionary<Atom, int>();
+            var arms = new List<(int Label, Atom Result, bool Identity)>();
+            foreach (var (key, value) in choices.Reverse())
+            {
+                bool identity = key.Equals(value);
+                if (!identity && (value.Equals(yes.Value) || value.Equals(no.Value)))
+                {
+                    labels.Add(key, value.Equals(yes.Value) ? positive : negative);
+                }
+                else
+                {
+                    int label = Label();
+                    labels.Add(key, label);
+                    arms.Add((label, value, identity));
+                }
+            }
+
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                tag,
+                record.Items.Count
+            );
+            owner.EmitTuplePart(1, column, 0);
+            owner.Op(SelectValue, XRegisterTag, 0);
+            owner.EmitMembershipSelectTable(otherwise, choices.Keys.Select(key => ((Term)key, labels[key])).ToArray());
+            foreach (var arm in arms)
+            {
+                Mark(arm.Label);
+                if (arm.Identity)
+                {
+                    payloadReturn = arm.Label;
+                }
+                else
+                {
+                    owner.EmitConstant(arm.Result, 0);
+                }
+                owner.EmitFrameReturn(frameSize);
+            }
+
+            Mark(otherwise);
+            Load(slot);
+            owner.EmitSlotKills([slot]);
+            EmitBranchCall(test, location);
+            owner.EmitAtomSelection(
+                0,
+                caseError,
+                ErlangBooleanAtoms.False,
+                negative,
+                ErlangBooleanAtoms.True,
+                positive
+            );
+            Mark(positive);
+            owner.EmitConstant(yes.Value, 0);
+            owner.EmitFrameReturn(frameSize);
+            Mark(negative);
+            owner.EmitConstant(no.Value, 0);
+            owner.EmitFrameReturn(frameSize);
+
+            return true;
+
+            static bool Unbound(Pattern item) => item is Pattern.Any || IsWildcard(item);
         }
 
         private Clause OmitUnusedCaseBindings(Clause clause, IReadOnlyList<string>? exports, Expr[]? continuation)
@@ -16842,6 +17641,45 @@ internal sealed partial class BeamModuleCompiler
                 _ => false
             };
 
+        private static Term? ReadExactPredicate(Expr.Case expression)
+        {
+            return expression.Clauses is [
+            {
+                Guard: null, Patterns: [var pattern],
+                Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }
+            },
+            {
+                Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }],
+                Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }
+            }
+            ] ? ReadClosedPattern(pattern) : null;
+        }
+
+        // A direct call can be planned before the selector enters the general
+        // case emitter. Feed its comparison through the same entry-call logic.
+        private bool TryEmitEntryPredicate(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [{ Guard: null, Body: Expr.Case { Value: Expr.Call producer } choice } clause]
+                || ReadExactPredicate(choice) is not { } constant)
+            {
+                return false;
+            }
+
+            var predicate = new Expr.Binary(ErlangOperators.ExactEqual, producer, new Expr.Literal(constant));
+
+            return TryEmitEntryCallComparison(clause with { Body = predicate });
+        }
+
+        private void EmitExactPredicate(Term key)
+        {
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.ExactEqual, 2));
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(key);
+            owner.Operand(XRegisterTag, 0);
+        }
+
         private bool TryCaseSelection(
             Expr.Case expression,
             int? input,
@@ -16855,6 +17693,23 @@ internal sealed partial class BeamModuleCompiler
             List<(int Position, int? Source)>? ownedResult = null
         )
         {
+            // beam_ssa_opt:redundant_br. The selector is already evaluated.
+            // Exact comparison is total and produces the value on both
+            // edges. A guard, effect, binding or continuation needs its edge.
+            if (input is null && branchContinuation is null && ownedResult is null
+                && reservedBooleanLabels is null && deferredBooleanFailures is null
+                && !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && ReadExactPredicate(expression) is { } matchedConstant)
+            {
+                EmitExactPredicate(matchedConstant);
+                if (returnResult)
+                {
+                    owner.EmitFrameReturn(frameSize);
+                }
+
+                return true;
+            }
+
             bool booleanPair = IsBooleanCase(expression);
             var fallback = expression.Clauses[^1].Patterns is [Pattern.Variable final] ? final : null;
             bool directAtomCall = !preparedInput && !booleanPair && !owner.ModuleOptimizationDisabled
@@ -17532,13 +18387,14 @@ internal sealed partial class BeamModuleCompiler
                 [
                 {
                     Guard: { } guard,
-                    Body: Expr.Call { Module: not null and not ErlangModuleNames.Module, DynamicRemote: false } call
+                    Body: Expr.Call { Module: not ErlangModuleNames.Module, DynamicRemote: false } call
                 },
                 {
                     Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
                     Body: Expr.Literal { Value: Atom }
                 }
                 ]
+                || call.Module is null && !entries.ContainsKey((call.Function, call.Arguments.Count))
                 || guard is Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } })
             {
                 return false;
@@ -17549,7 +18405,24 @@ internal sealed partial class BeamModuleCompiler
             int done = Label();
             var original = variables;
             variables = new(original, StringComparer.Ordinal);
-            Guard(guard, done);
+            if (call.Module is null && parentFunction is { Clauses: [var entry] } target
+                && entry.Guard is null && entry.Body is Expr.Sequence { Items: [var first, ..] }
+                && ReferenceEquals(first, expression) && HasUnconditionalParameters(entry)
+                && CanEmitSeparateEntryGuard(entry, guard))
+            {
+                // The frame copies have not clobbered the entry X registers.
+                // Keep the original arguments on the guard edge only.
+                EmitEntryGuardPrefix(
+                    entry,
+                    guard,
+                    done,
+                    entryTypes: target
+                );
+            }
+            else
+            {
+                Guard(guard, done);
+            }
             Expression(call);
             Mark(done);
             variables = original;
@@ -17704,24 +18577,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items:
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                        }],
-                        Body: Expr.Call
-                        {
-                            Module: null,
-                            DynamicRemote: false,
-                            Arguments: [Expr.Variable caughtInput]
-                        } caught
-                    }
+                            }],
+                            Body: Expr.Call
+                            {
+                                Module: null,
+                                DynamicRemote: false,
+                                Arguments: [Expr.Variable caughtInput]
+                            } caught
+                        }
                     ]
                 }
                 || input.Name != caughtInput.Name
@@ -17994,15 +18867,15 @@ internal sealed partial class BeamModuleCompiler
                     { Guard: null, Patterns: [Pattern.Variable fallbackBinding], Body: var fallback }
                     ],
                     Catches: [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items: [Pattern.Literal { Value: Atom exceptionClass },
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom exceptionClass },
                             Pattern.Variable reason, Pattern.Variable { Name: VariableScopeNames.Wildcard }]
-                        }],
-                        Body: var caught
-                    }]
+                            }],
+                            Body: var caught
+                        }]
                 }
                 || ReadSingleTupleField(pattern) is not { Field: Pattern.Variable field } access
                 || !AttributeLiteral.TryNormalizeConstant(fallback, out Term defaultValue)

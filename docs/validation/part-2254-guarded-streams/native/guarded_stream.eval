@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=guarded_stream,
+{module,M}=code:load_abs(filename:rootname(File)),
+{V,{tag,V}}=M:parse(t,tag,initial,[]),{t,tag,initial}=V,
+{[],_}=M:parse({ignore,ok,x},tag,1,[]),
+{failed,expected}=(catch M:parse(fail,tag,0,[])),
+{'EXIT',{{badmatch,bad},_}}=(catch M:parse(t,tag,initial,[{state,bad}])),
+skip=M:scan([32.0,9,13]),keep=M:scan([9.0]),keep=M:scan([32|bad]),
+keep=M:scan(bad),skip=M:scan([]),{[old],s}=M:acc({word,1,[32,9]},[old],s),
+{[{word,1,[65,66]}],s}=M:acc({word,1,[[65],[66]]},[],s),
+{[other],s}=M:acc(other,[],s),
+io:format("ok~n"),halt().

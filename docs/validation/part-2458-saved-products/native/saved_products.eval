@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=saved_products,{module,M}=code:load_abs(filename:rootname(File)),
+{node,[{a,b}]}=M:run(none,a,b),none=erase(saved),
+{node,[{id,"name"}],[{x,y}]}=M:run(name,x,y),name=erase(saved),
+{pair,[{id,"key"}],[{v,v},key]}=M:other(key,v),
+{'EXIT',{badarg,_}}=(catch M:run(23,x,y)),23=erase(saved),
+io:format("ok~n"),halt().

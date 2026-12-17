@@ -1,0 +1,2 @@
+[Path]=init:get_plain_arguments(),M=capture_wait,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),{finished,job,P}=M:watch(P,item),receive {started,item}->ok after 0->halt(2) end,receive {finished,job,P}->ok after 0->halt(3) end,undefined=get(expired),io:format("ok~n"),halt().

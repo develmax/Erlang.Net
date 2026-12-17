@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=protected_choices,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{pass,a}=M:open([{reply,{pass,a}}]),{fail,yes}=M:open([{reply,{fail,{wrapper,yes}}}]),
+try M:open([]) of _->halt(2) catch error:{try_clause,none}->ok end,
+v=M:strip(a,{{wrapper,v},{gen_server,call,x}}),
+expired=M:strip(k,{timeout,{gen_server,call,[]}}),late=get(k),{t,delay,[k]}=get(last),
+Echo=spawn(fun()->receive {'$gen_call',Who,Q}->gen_server:reply(Who,Q) end end),
+{done,test}=M:ask(Echo,test,2000),
+{failed,{closed,missing_process,noproc}}=M:ask(missing_process,hello,1000),io:format("ok~n"),halt().

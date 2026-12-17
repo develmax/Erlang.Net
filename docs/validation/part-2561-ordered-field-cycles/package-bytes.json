@@ -1,0 +1,47 @@
+{
+  "lib\\asn1-5.5.2\\ebin\\asn1ct_check.beam": {
+    "status": "Different",
+    "expected": "6e63abec1a97a8e971331bbb4dd978e2ea5f7d6ebaeea268c41ff0c4db7a4f7a",
+    "actual": "11e3421cc8c3da955f86d0dfe6ab0154012eff04c20dff183a94bd9f8cf13ae0"
+  },
+  "lib\\kernel-11.0.4\\ebin\\auth.beam": {
+    "status": "Different",
+    "expected": "0b1dad10b598baa3b79d68b3802918667d0c83b3cd009ef55cbd232699dad6e1",
+    "actual": "efe06ae9ec59efa139021f5189c4dba049af1f8dc682b23de67d1f9352ec1a68"
+  },
+  "lib\\observer-2.19\\ebin\\observer_port_wx.beam": {
+    "status": "Different",
+    "expected": "3716419f3cc85f1cfa4b02abc340e2b72624682ce63660168046123b69341321",
+    "actual": "fa42ca34e8e6181cb94ab40238b5bf24da535848dea97a649a80f2d12b44fc7e"
+  },
+  "lib\\observer-2.19\\ebin\\observer_sock_wx.beam": {
+    "status": "Different",
+    "expected": "b5759b693b7941dd4cbb3ceef8c45b24350a9f38605e8cb53156ec12bd5c98a6",
+    "actual": "ac1cc59724d604bb23b6bf7d788fdd41c150a2737483c6f9815c3e2eededa02d"
+  },
+  "lib\\observer-2.19\\ebin\\ttb.beam": {
+    "status": "Different",
+    "expected": "0ce539d32dac8bd1c301d7cfaeb6621bf6687262fb252a77a6eec9d2ae652ffa",
+    "actual": "79c0c045b3bd6c93ba1645b706140054b1d0cd2da5ad570067a431be8d9e343b"
+  },
+  "lib\\parsetools-2.8\\ebin\\leex.beam": {
+    "status": "Different",
+    "expected": "4d81b4898393f20c826dd8a4c54525984d117bb246744e7dda77f0c139ce367c",
+    "actual": "371e5485ae6c532f0d5644f0f82d23e85f7b4f2bcc7e334e857e9324a71c4b0a"
+  },
+  "lib\\sasl-4.4\\ebin\\rb.beam": {
+    "status": "Different",
+    "expected": "8749ba807d476c48276de85512ac08b3a4c9711924a88eed4850a03644cce7cd",
+    "actual": "01098a8725ce625b9cedd43a36282234edde29d77edefb5f80d478388cd8ed1d"
+  },
+  "lib\\stdlib-8.1\\ebin\\dets_v9.beam": {
+    "status": "Different",
+    "expected": "f131a1c4e60dd0b52f8b7e0f10b2b0f02b6006fdcf1955e01b7c4b6fac852840",
+    "actual": "814046849efe4929b8c98d09930b1cac2f9462821c7623bff2dafb03ede25523"
+  },
+  "lib\\stdlib-8.1\\ebin\\supervisor.beam": {
+    "status": "Different",
+    "expected": "7ae065d34f2b1dec6e98631cee9ae0d42eb68e38ce61180b06bb1fddf5322482",
+    "actual": "ae563d313a56a4294e023d70590ed7e1ded721a178b55d0fe40f9c0eff73b9ea"
+  }
+}

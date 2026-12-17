@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=offset_argument,{module,M}=code:load_abs(filename:rootname(File)),
+{{x,4,7},{x,7,10},{x,5,3},{x,9,7}}=M:run(x),
+{x,0,-2}=M:unknown(x,0),{x,0.5,-1.5}=M:unknown(x,0.5),
+F=M:escape(),{x,-2,-4}=F(x,-2),
+{'EXIT',{badarith,_}}=(catch F(x,bad)),io:format("ok~n"),halt().

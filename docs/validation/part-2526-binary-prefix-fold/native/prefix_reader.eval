@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=prefix_reader,{module,M}=code:load_abs(filename:rootname(File)),
+{[],<<42>>}=M:run(<<0,42>>),{[7,9],<<10>>}=M:run(<<5:3,2,7,9,10>>),
+{[1,2],<<>>}=M:run(<<2:2,2:14,1,2>>),
+{[],<<>>}=M:run(<<3:2,0:6>>),
+Payload=binary:copy(<<8>>,16384),{L,<<99>>}=M:run(<<3:2,1:6,Payload/binary,0,99>>),16384=length(L),8=lists:last(L),
+{'EXIT',{{case_clause,<<128>>},_}}=catch M:run(<<128>>),
+{'EXIT',{{case_clause,<<>>},_}}=catch M:run(<<>>),
+{'EXIT',{badarg,_}}=catch M:run(bad),
+{'EXIT',{{badmatch,absent},_}}=catch M:open(<<1>>,[]),io:format("ok~n"),halt().

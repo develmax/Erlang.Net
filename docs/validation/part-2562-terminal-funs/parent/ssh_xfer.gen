@@ -1,0 +1,12 @@
+~ encode_attr_flags/2
+{label,1}
+{line,[{location,[115,115,104,95,120,102,101,114,46,101,114,108],542}]}
+{func_info,{atom,ssh_xfer},{atom,encode_attr_flags},2}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,1},{atom,all}]}
+{move,{literal,[size,uidgid,permissions,acmodtime,accesstime,createtime,modifytime,acl,ownergroup,subsecond_times,bits,extended]},{x,1}}
+{call_only,2,{ssh_xfer,encode_attr_flags,2}}
+{label,3}
+{allocate_heap,0,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{ssh_xfer,'-encode_attr_flags/2-fun-0-',2},4,uniq,{x,0},{list,[{x,0}]}}
+{call_last,2,{ssh_xfer,encode_bits,2},0}

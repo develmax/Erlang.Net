@@ -1,0 +1,52 @@
+{
+  "lib\\asn1-5.5.2\\ebin\\asn1ct_parser2.beam": {
+    "status": "Different",
+    "expected": "ae05e0d42e8dfe078f0a226e5d7a353df64d9897f160839ffc0dce8cd7ebfe37",
+    "actual": "200f380865fd966757bf56c31ede8f46e86126062e99e50dac5f65d2fc2e551d"
+  },
+  "lib\\common_test-1.31.2\\ebin\\ct_property_test.beam": {
+    "status": "Different",
+    "expected": "e8b790ba37b239bcd71d304f1177c009dbd009c3438beaa5ea1cb8cab25123b3",
+    "actual": "dd0d6885aa304c3d5780c52bf8410dfae1d8094aa46a165e2e6f9035f80419ca"
+  },
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_callgraph.beam": {
+    "status": "Different",
+    "expected": "e43e83db0b89df8f1627b3e7bd921aa8711cd76c997546865ce2f01ef4c88eda",
+    "actual": "acc710001883d235ce4e7c3fec267633e6ee7408b8931a19be1cc0613205ca52"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet.beam": {
+    "status": "Different",
+    "expected": "7b5a7b2f505f7bc1cedc667d7dba0f7ccb0990eeb89b73b9b0ac7dfc81444ab5",
+    "actual": "5ca791a9812411498add73417827317f1eb4aae899bb45c53a982de670034e89"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmp_conf.beam": {
+    "status": "Different",
+    "expected": "8280762ab3a064f43a4ef26e0a252985b85d48d2dc057055b99118ac0251f904",
+    "actual": "63e9bae8566db12be0402b46923b667e467a98ae8c7c270fe85325f1354d60ad"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpm_config.beam": {
+    "status": "Different",
+    "expected": "3af7a615c63776d764d2f55f640f16a6942bbc342b64ff85c94164ef503c5661",
+    "actual": "eae2ca074516aebd53fc14afbb93cecbced59d70150808ff8df6c2c7ae21c862"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam": {
+    "status": "Different",
+    "expected": "f43ed4d92f54aad2ef714c4756474e1f9a09856799280afeced53ae01e09acff",
+    "actual": "0783ec98b253380ce78c1cb1b1e77140986cd394057d1fef0e9a7fba62b1c933"
+  },
+  "lib\\ssh-6.0.6\\ebin\\ssh.beam": {
+    "status": "Different",
+    "expected": "78ee0f18fd5502f806725f05a0da0b3a61a3491a4fc53db6b65bf1c14be4de4b",
+    "actual": "77f4304891ce7965118492fbe89ed701dcc3b25eaa2c69a3d09de410bb1b3d4d"
+  },
+  "lib\\stdlib-8.1\\ebin\\zip.beam": {
+    "status": "Different",
+    "expected": "851d029bb9cd0ed35c86502d2cdac57e1a3d8d617bdbc37f98d2bae328bc27a2",
+    "actual": "44c80c559b900ab763ab6cf58fc5b60b32f747fcdd174d28c4590f3f982645df"
+  },
+  "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.beam": {
+    "status": "Different",
+    "expected": "3c2581d8d335d6d4966ad6fb6b4378d4fa242997a3a72df5056b632d819dba0b",
+    "actual": "b659168c873b3cf78b07aa67ee38a9a37f411dc25822a2df80d27b24e0ea3683"
+  }
+}

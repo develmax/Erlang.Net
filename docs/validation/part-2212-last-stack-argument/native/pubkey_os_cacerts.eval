@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=pubkey_os_cacerts,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+true=is_boolean(M:clear()),io:format("~p~n",[M:clear()]),halt().

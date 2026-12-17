@@ -1,0 +1,17 @@
+~ precalc/1
+{label,1}
+{line,[{location,[111,98,115,101,114,118,101,114,95,112,101,114,102,95,119,120,46,101,114,108],454}]}
+{func_info,{atom,observer_perf_wx},{atom,precalc},1}
+{label,2}
+{allocate,1,1}
+{move,{x,0},{y,0}}
+{get_tuple_element,{x,0},1,{x,3}}
+{get_tuple_element,{y,0},4,{x,2}}
+{get_tuple_element,{y,0},5,{x,0}}
+{get_tuple_element,{y,0},7,{x,1}}
+{line,[{location,[111,98,115,101,114,118,101,114,95,112,101,114,102,95,119,120,46,101,114,108],455}]}
+{call,4,{observer_perf_wx,'-precalc/1-lc$^0/1-0-',4}}
+{test_heap,10,1}
+{update_record,{atom,reuse},9,{tr,{y,0},{t_tuple,0,false,#{}}},{x,0},{list,[6,{tr,{x,0},{t_list,any,any}}]}}
+{deallocate,1}
+return

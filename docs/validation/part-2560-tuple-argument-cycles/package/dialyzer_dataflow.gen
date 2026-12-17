@@ -1,0 +1,11 @@
+~ '-state__update_fun_entry/4-fun-0-'/1
+{label,1}
+{line,[{location,[100,105,97,108,121,122,101,114,95,100,97,116,97,102,108,111,119,46,101,114,108],3404}]}
+{func_info,{atom,dialyzer_dataflow},{atom,'-state__update_fun_entry/4-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,erl_types,t_is_equal,2}}

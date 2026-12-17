@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=return_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={settings,a,b,c,0,d},S=M:get([],S),
+{settings,1,b,2,0,false}=M:get([{a,1},{c,2},{d,0}],S),
+{settings,a,3,c,0,7}=M:get([{d,7},{b,3}],S),
+io:format("ok~n"),halt().

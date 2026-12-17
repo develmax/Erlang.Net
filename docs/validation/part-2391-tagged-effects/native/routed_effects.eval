@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=routed_effects,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R=make_ref(),P=self(),[0,k]=M:route({left,k,P,R},[0]),k=get(first),receive {got,left,k,R}->ok after 0->error(first) end,
+[other]=M:route({right,k,P,R},[]),k=get(second),receive {got,right,ok,R}->ok after 0->error(second) end,
+[false]=M:route({record,{a,false},P,R},[]),false=get(a),receive {got,record,done,R}->ok after 0->error(nested) end,
+[7]=M:route({long,k,P,7,R},[]),{P,7,R}=get(k),[]=M:route({note,q,a,b},[]),{a,b}=get(q),
+lists:foreach(fun(F)-> [1,2]=M:route(F,[2,1]) end,[{odd,a,b,c},{left,0,P,R},{left,b,none,R},{record,{a,wrong},P,R},{record,a,P,R},{long,a,b,c,d},none,{}]),
+receive _ -> error(unexpected) after 0->ok end,
+io:format("ok~n"),halt().

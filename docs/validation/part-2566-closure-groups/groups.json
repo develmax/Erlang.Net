@@ -1,0 +1,4503 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 154,
+    "modules": 10,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "do_parse/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ActualParameterList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_AlternativeTypeList/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_AlternativeTypeLists/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_AtNotationList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ComponentRelationConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ComponentTypeLists2/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Constraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Constraints/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefaultSyntax/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ElementSetSpecs/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Enumerations/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAdditionGroup2/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAdditions/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_FieldName/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_FieldSetting/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_FixedTypeValueFieldSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_GovernorAndActualParameter/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_IntersectionElements/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Intersections/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_NamedNumberList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectClassFieldType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectSet/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectSetAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_OpenTypeFieldVal/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_OptionalGroup/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_OptionalGroup/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParamGovAndRef/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedObjectAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedObjectClassAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedTypeAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedValueAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedValueSetTypeAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SequenceOfValue/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SymbolList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SymbolsFromModuleList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SyntaxList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Type/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TypeColonValue/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TypeConstraints/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Unions/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ValueAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ValueSet/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ValueSetTypeAssignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "prioritize_error/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "prioritize_error_1/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "resolve_module/3"
+      ],
+      [
+        "ct_property_test",
+        "'-print_frequency/0-fun-1-'/1"
+      ],
+      [
+        "ct_property_test",
+        "do_print_frequency_ranges/2"
+      ],
+      [
+        "ct_property_test",
+        "init_tool/1"
+      ],
+      [
+        "ct_property_test",
+        "max_in_list/1"
+      ],
+      [
+        "ct_property_test",
+        "num_digits/1"
+      ],
+      [
+        "ct_property_test",
+        "present_result/5"
+      ],
+      [
+        "ct_property_test",
+        "prt_val/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-build_maps/5-fun-0-'/6"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-get_edges_from_deps/1-fun-1-'/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_funs/1-fun-0-'/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_one_core_fun/2-fun-0-'/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "add_edges/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "condensation/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "get_label/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "mod_deps_to_dot/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "mod_deps_to_ps/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "module_postorder_from_funs/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "remove_external/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "reset_from_funs/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "scan_core_tree/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "to_ps/3"
+      ],
+      [
+        "inet",
+        "'-do_getif/2-fun-0-'/3"
+      ],
+      [
+        "inet",
+        "do_esock_ifset2/4"
+      ],
+      [
+        "inet",
+        "do_getif/2"
+      ],
+      [
+        "inet",
+        "ensure_sockaddr/1"
+      ],
+      [
+        "inet",
+        "esock_withsocket/2"
+      ],
+      [
+        "inet",
+        "filename2binary/1"
+      ],
+      [
+        "inet",
+        "fmt_status/1"
+      ],
+      [
+        "inet",
+        "getaddr/3"
+      ],
+      [
+        "inet",
+        "getaddr_tm/3"
+      ],
+      [
+        "inet",
+        "getaddrs/3"
+      ],
+      [
+        "inet",
+        "gethostbyaddr/2"
+      ],
+      [
+        "inet",
+        "gethostbyaddr_self/2"
+      ],
+      [
+        "inet",
+        "gethostbyname/3"
+      ],
+      [
+        "inet",
+        "lock_socket/2"
+      ],
+      [
+        "inet",
+        "net_getiflist/1"
+      ],
+      [
+        "inet",
+        "sctp_opt_ifaddr/5"
+      ],
+      [
+        "inet",
+        "tcp_controlling_process/2"
+      ],
+      [
+        "inet",
+        "tcp_sync_input/3"
+      ],
+      [
+        "inet",
+        "udp_sync_input/2"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_model/2"
+      ],
+      [
+        "snmp_conf",
+        "mk_addr_string_ntoa/3"
+      ],
+      [
+        "snmpm_config",
+        "agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "check_agent_config/2"
+      ],
+      [
+        "snmpm_config",
+        "cre_counter/2"
+      ],
+      [
+        "snmpm_config",
+        "cre_stats_counter/2"
+      ],
+      [
+        "snmpm_config",
+        "default_manager_config/1"
+      ],
+      [
+        "snmpm_config",
+        "dets_backup/4"
+      ],
+      [
+        "snmpm_config",
+        "get_stats_counter/1"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_user/2"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_user_from_sec_name/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_load_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "init_engine/0"
+      ],
+      [
+        "snmpm_config",
+        "is_known_engine_id/1"
+      ],
+      [
+        "snmpm_config",
+        "read_file/4"
+      ],
+      [
+        "snmpm_config",
+        "read_file/5"
+      ],
+      [
+        "snmpm_config",
+        "reset_stats_counter/1"
+      ],
+      [
+        "snmpm_config",
+        "reset_usm_cache/1"
+      ],
+      [
+        "snmpm_config",
+        "set_engine_boots/1"
+      ],
+      [
+        "snmpm_config",
+        "system_info/1"
+      ],
+      [
+        "snmpm_config",
+        "usm_user_info/3"
+      ],
+      [
+        "snmpm_config",
+        "which_users/0"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "do_init/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "do_irgc/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "fix_filter_address/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "get_info/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "get_socket_info/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_send_pdu/6"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_udp_error/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_udp_error_unknown/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "init/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "irgc_stop/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "send_pdu/7"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "socket_params/5"
+      ],
+      [
+        "ssh",
+        "close_listen_socket/2"
+      ],
+      [
+        "ssh",
+        "daemon_info/1"
+      ],
+      [
+        "ssh",
+        "tcpip_tunnel_to_server/6"
+      ],
+      [
+        "sudoku_game",
+        "check_must/1"
+      ],
+      [
+        "sudoku_game",
+        "init/1"
+      ],
+      [
+        "sudoku_game",
+        "loop/1"
+      ],
+      [
+        "sudoku_game",
+        "pick_shown/5"
+      ],
+      [
+        "sudoku_game",
+        "solve/6"
+      ],
+      [
+        "sudoku_game",
+        "solve_1/3"
+      ],
+      [
+        "zip",
+        "cd_file_header_to_file_info/3"
+      ],
+      [
+        "zip",
+        "check_dir_level/1"
+      ],
+      [
+        "zip",
+        "do_list_dir/2"
+      ],
+      [
+        "zip",
+        "do_openzip_open/2"
+      ],
+      [
+        "zip",
+        "do_t/2"
+      ],
+      [
+        "zip",
+        "do_zip/3"
+      ],
+      [
+        "zip",
+        "encode_extra/5"
+      ],
+      [
+        "zip",
+        "encode_extra_extended_timestamp/1"
+      ],
+      [
+        "zip",
+        "get_cd_loop/6"
+      ],
+      [
+        "zip",
+        "get_central_dir/4"
+      ],
+      [
+        "zip",
+        "get_filename_extra/4"
+      ],
+      [
+        "zip",
+        "get_filename_extra_comment/5"
+      ],
+      [
+        "zip",
+        "get_list_dir_options/2"
+      ],
+      [
+        "zip",
+        "local_file_header_from_info_method_name/6"
+      ],
+      [
+        "zip",
+        "put_central_dir/4"
+      ],
+      [
+        "zip",
+        "pwrite_iolist/3"
+      ],
+      [
+        "zip",
+        "raw_file_info_public/5"
+      ],
+      [
+        "zip",
+        "sanitize_filename/1"
+      ],
+      [
+        "zip",
+        "server_loop/2"
+      ],
+      [
+        "zip",
+        "time_to_string/1"
+      ],
+      [
+        "zip",
+        "update_extra_fields/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 57,
+    "modules": 9,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "check_rest/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "lookahead_definedsyntax/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "merge_constraints/3"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_AssignmentList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_BuiltinValue/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Class/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ComponentTypeList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ContentsConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedObject/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Elements/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExceptionSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAdditionAlternative/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAdditionList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ModuleDefinition/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectIdentifierValue/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_PresenceConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_PrimitiveFieldName/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SequenceValue/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SubtypeElements/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TypeOptionalitySpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TypeWithConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ValueOptionalitySpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ValueSetOptionalitySpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Word/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_or_tag/3"
+      ],
+      [
+        "ct_property_test",
+        "'-add_default_options/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "ct_property_test",
+        "'-compile_tests/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "ct_property_test",
+        "'-compile_tests/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "ct_property_test",
+        "'-cond_prt_vals/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "ct_property_test",
+        "get_frequencies/2"
+      ],
+      [
+        "ct_property_test",
+        "mean/1"
+      ],
+      [
+        "ct_property_test",
+        "which_module_exists/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "remove_unconfirmed/3"
+      ],
+      [
+        "inet",
+        "'-getopts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "inet",
+        "'-setopts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "inet",
+        "con_opt/3"
+      ],
+      [
+        "inet",
+        "gethostbyname_tm/4"
+      ],
+      [
+        "inet",
+        "list_opt/3"
+      ],
+      [
+        "inet",
+        "net_flags_to_inet_flags/2"
+      ],
+      [
+        "inet",
+        "pi_replace/2"
+      ],
+      [
+        "inet",
+        "sctp_opt/4"
+      ],
+      [
+        "inet",
+        "smax/2"
+      ],
+      [
+        "inet",
+        "udp_opt/3"
+      ],
+      [
+        "snmp_conf",
+        "'-check_sec_model/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmp_conf",
+        "check_mandatory/2"
+      ],
+      [
+        "snmp_conf",
+        "check_transport_opts/3"
+      ],
+      [
+        "snmp_conf",
+        "read_check/5"
+      ],
+      [
+        "snmpm_config",
+        "'-check_manager_config/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmpm_config",
+        "fix_agent_config/2"
+      ],
+      [
+        "snmpm_config",
+        "update_mini_mib/1"
+      ],
+      [
+        "ssh",
+        "'-daemon_info/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "check_must2/6"
+      ],
+      [
+        "zip",
+        "get_list_dir_opt/2"
+      ],
+      [
+        "zip",
+        "get_openzip_opt/2"
+      ],
+      [
+        "zip",
+        "get_unzip_opt/2"
+      ],
+      [
+        "zip",
+        "get_z_files/5"
+      ],
+      [
+        "zip",
+        "get_zip_opt/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 35,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_Setting/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_UpperEndpoint/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_UserDefinedConstraintParameter/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "strip_module_deps/2"
+      ],
+      [
+        "inet",
+        "do_ifget/3"
+      ],
+      [
+        "inet",
+        "do_ifset/3"
+      ],
+      [
+        "inet",
+        "hwaddr_from_net_getifaddrs/1"
+      ],
+      [
+        "snmp_conf",
+        "do_read/3"
+      ],
+      [
+        "snmpm_config",
+        "dets_backup/5"
+      ],
+      [
+        "snmpm_config",
+        "do_load_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_eboots/1"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_eltime/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_backup/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_register_user/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_unload_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_update_usm_user_info/4"
+      ],
+      [
+        "snmpm_config",
+        "increment_counter/4"
+      ],
+      [
+        "snmpm_config",
+        "read_agents_config_file/1"
+      ],
+      [
+        "snmpm_config",
+        "read_manager_config_file/1"
+      ],
+      [
+        "snmpm_config",
+        "read_users_config_file/1"
+      ],
+      [
+        "snmpm_config",
+        "terminate/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_inform_response_mt/4"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "maybe_handle_recv_msg_mt/4"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "maybe_handle_send_pdu_mt/6"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "maybe_udp_send/4"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "socket_open/2"
+      ],
+      [
+        "ssh",
+        "bad_arg/2"
+      ],
+      [
+        "ssh",
+        "chk_algos_opts/1"
+      ],
+      [
+        "ssh",
+        "daemon_info/2"
+      ],
+      [
+        "ssh",
+        "stop_daemon/3"
+      ],
+      [
+        "ssh",
+        "stop_listener/3"
+      ],
+      [
+        "zip",
+        "'-get_z_file/11-fun-0-'/4"
+      ],
+      [
+        "zip",
+        "file_name_search/2"
+      ],
+      [
+        "zip",
+        "get_unzip_options/2"
+      ],
+      [
+        "zip",
+        "get_zip_options/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 35,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "'-title/3-fun-0-'/4"
+      ],
+      [
+        "inet",
+        "fdopen/6"
+      ],
+      [
+        "inet",
+        "inet_withsocket/2"
+      ],
+      [
+        "inet",
+        "merge_base_sctp_options/3"
+      ],
+      [
+        "inet",
+        "sctp_opt/6"
+      ],
+      [
+        "snmp_conf",
+        "check_address/2"
+      ],
+      [
+        "snmp_conf",
+        "check_ip/2"
+      ],
+      [
+        "snmp_conf",
+        "read/3"
+      ],
+      [
+        "snmpm_config",
+        "'-dets_backup/5-fun-0-'/3"
+      ],
+      [
+        "snmpm_config",
+        "do_init/1"
+      ],
+      [
+        "snmpm_config",
+        "do_update_agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "ensure_agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "incr_counter/3"
+      ],
+      [
+        "snmpm_config",
+        "incr_stats_counter/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_config_opts/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_illegal/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_mandatory/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_config/3"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_config2/3"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-handle_inform_response/4-fun-0-'/6"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-maybe_handle_recv_msg/4-fun-0-'/6"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-maybe_handle_send_pdu/6-fun-0-'/6"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "common_socket_opts/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "create_filter/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "get_counters/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "get_opt/3"
+      ],
+      [
+        "ssh",
+        "continue_connect/3"
+      ],
+      [
+        "ssh",
+        "tcpip_tunnel_from_server/6"
+      ],
+      [
+        "ssh",
+        "update_lsocket/3"
+      ],
+      [
+        "sudoku_game",
+        "'-init/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-fun-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-fun-1-'/2"
+      ],
+      [
+        "sudoku_game",
+        "empty_table/1"
+      ],
+      [
+        "zip",
+        "'-fun_and_1/2-fun-0-'/3"
+      ],
+      [
+        "zip",
+        "print_header/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 27,
+    "modules": 8,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "get_token/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedObjectSet/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParameterizedValue/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SignedNumber/1"
+      ],
+      [
+        "ct_property_test",
+        "'-mean/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "ct_property_test",
+        "'-with_percentage/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "check_add_edge/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "check_add_edge/5"
+      ],
+      [
+        "inet",
+        "getfd/1"
+      ],
+      [
+        "inet",
+        "gethostbyaddr_tm_native/3"
+      ],
+      [
+        "inet",
+        "getiflist/1"
+      ],
+      [
+        "inet",
+        "ifget/2"
+      ],
+      [
+        "inet",
+        "ifset/2"
+      ],
+      [
+        "inet",
+        "sctp_options/2"
+      ],
+      [
+        "inet",
+        "tcp_close/1"
+      ],
+      [
+        "inet",
+        "udp_close/1"
+      ],
+      [
+        "snmp_conf",
+        "check_atom/2"
+      ],
+      [
+        "snmpm_config",
+        "'-do_update_agent_info/2-fun-0-'/2"
+      ],
+      [
+        "snmpm_config",
+        "check_agent_config/1"
+      ],
+      [
+        "snmpm_config",
+        "init_agent_config/1"
+      ],
+      [
+        "ssh",
+        "is_tcp_socket/1"
+      ],
+      [
+        "ssh",
+        "shell/3"
+      ],
+      [
+        "ssh",
+        "shell_socket/2"
+      ],
+      [
+        "zip",
+        "'-openzip_tt/1-fun-0-'/1"
+      ],
+      [
+        "zip",
+        "encode_extra_uid_gid/1"
+      ],
+      [
+        "zip",
+        "openzip_get_crc32/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 20,
+    "modules": 8,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ct_property_test",
+        "'-do_present_result/7-fun-1-'/6"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_tree/2-fun-1-'/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "edge_fold/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "find_non_local_calls/2"
+      ],
+      [
+        "inet",
+        "getaddrs_tm/3"
+      ],
+      [
+        "snmpm_config",
+        "agent_info/1"
+      ],
+      [
+        "snmpm_config",
+        "check_user_config/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_info/2"
+      ],
+      [
+        "snmpm_config",
+        "init_user_config/1"
+      ],
+      [
+        "snmpm_config",
+        "oid_to_name/1"
+      ],
+      [
+        "snmpm_config",
+        "oid_to_type/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_mandatory_option/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_option/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_cast/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_info/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "maybe_process_extra_info/1"
+      ],
+      [
+        "ssh",
+        "daemon_replace_options/2"
+      ],
+      [
+        "sudoku_game",
+        "indx/1"
+      ],
+      [
+        "zip",
+        "binary_io/2"
+      ],
+      [
+        "zip",
+        "get_filename/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 40,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_Assignment/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_BuiltinType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ComponentIdList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ComponentTypeLists/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedObjectSet/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedSyntax/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedSyntaxToken/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedValue2/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Enumeration_1/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Exports/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAdditionAlternativesList/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_FieldSpec/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Imports/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectSetSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_OptionalExtensionMarker/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Reference/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_RequiredToken/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SimpleDefinedType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SimpleDefinedValue/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_UserDefinedConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_WithSyntaxSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_or/3"
+      ],
+      [
+        "ct_property_test",
+        "get_frequencies_no_range/4"
+      ],
+      [
+        "inet",
+        "bindx/3"
+      ],
+      [
+        "inet",
+        "esock_ifget/4"
+      ],
+      [
+        "inet",
+        "fmt_compat_status_merge/3"
+      ],
+      [
+        "inet",
+        "gethostbyaddr_tm/3"
+      ],
+      [
+        "inet",
+        "mod/6"
+      ],
+      [
+        "inet",
+        "net_ifs2ifopts/4"
+      ],
+      [
+        "inet",
+        "net_unique_if_names/2"
+      ],
+      [
+        "snmp_conf",
+        "check_oid/1"
+      ],
+      [
+        "snmp_conf",
+        "check_taddress/2"
+      ],
+      [
+        "snmp_conf",
+        "mk_taddress/2"
+      ],
+      [
+        "snmp_conf",
+        "tdomain_to_domain/1"
+      ],
+      [
+        "snmpm_config",
+        "'-which_users/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpm_config",
+        "select_lowest_supported_version/2"
+      ],
+      [
+        "sudoku_game",
+        "'-solve/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "gen_loop/3"
+      ],
+      [
+        "zip",
+        "append_bins/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 29,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "'-resolve_module/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "asn1ct_parser2",
+        "'-resolve_module/3-lc$^1/1-1-'/4"
+      ],
+      [
+        "ct_property_test",
+        "'-do_present_result/7-inlined-1-'/2"
+      ],
+      [
+        "ct_property_test",
+        "'-do_present_result/7-lc$^0/1-0-'/2"
+      ],
+      [
+        "ct_property_test",
+        "'-do_print_frequency_ranges/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "ct_property_test",
+        "'-do_print_frequency_ranges/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "ct_property_test",
+        "'-do_print_frequency_ranges/2-lc$^2/1-2-'/1"
+      ],
+      [
+        "ct_property_test",
+        "'-do_print_frequency_ranges/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "ct_property_test",
+        "'-do_print_frequency_ranges/2-lc$^4/1-4-'/4"
+      ],
+      [
+        "ct_property_test",
+        "'-print_frequency/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-condensation/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-condensation/1-lc$^1/1-1-'/3"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-condensation/1-lc$^3/1-2-'/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-get_edges_from_deps/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-mod_deps_to_dot/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-mod_deps_to_dot/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_tree/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_tree/2-lc$^2/1-1-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_tree/2-lc$^3/1-2-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_tree/2-lc$^4/1-3-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-scan_core_tree/2-lc$^5/1-4-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-to_dot/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-to_dot/2-lc$^2/1-0-'/2"
+      ],
+      [
+        "inet",
+        "'-net_getiflist/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-get_info/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssh",
+        "'-bad_args/1-inlined-1-'/1"
+      ],
+      [
+        "ssh",
+        "'-fp_fmt/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssh",
+        "'-fp_fmt/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "sudoku_game",
+        "'-loop/1-lc$^2/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 16,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "'-parse_SymbolsFromModule/1-fun-0-'/2"
+      ],
+      [
+        "inet",
+        "gethostbyname_tm/5"
+      ],
+      [
+        "inet",
+        "ip/1"
+      ],
+      [
+        "snmp_conf",
+        "'-read_fd/6-fun-0-'/3"
+      ],
+      [
+        "snmp_conf",
+        "mk_addr_string/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_call/3"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_recv_pdu/8"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "logger/4"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "maybe_handle_recv_pdu/8"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "udp_send/3"
+      ],
+      [
+        "ssh",
+        "is_host1/1"
+      ],
+      [
+        "sudoku_game",
+        "'-solve_1/3-fun-0-'/5"
+      ],
+      [
+        "sudoku_game",
+        "'-solve_1/3-fun-1-'/5"
+      ],
+      [
+        "zip",
+        "get_zip_input/1"
+      ],
+      [
+        "zip",
+        "raw_file_info_etc/5"
+      ],
+      [
+        "zip",
+        "raw_short_print_info_etc/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 15,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_IElemsRec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_UnionsRec/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "lookup_label/2"
+      ],
+      [
+        "inet",
+        "fmt_addr/3"
+      ],
+      [
+        "snmpm_config",
+        "check_manager_config/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_call/3"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_disk_log/3"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "pdu_type_of/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "select_transport_from_domain/2"
+      ],
+      [
+        "ssh",
+        "'-bad_args/1-fun-1-'/2"
+      ],
+      [
+        "ssh",
+        "'-chk_algos_opts/1-fun-0-'/2"
+      ],
+      [
+        "zip",
+        "'-foldl/3-fun-3-'/4"
+      ],
+      [
+        "zip",
+        "file_io/2"
+      ],
+      [
+        "zip",
+        "raw_long_print_info_etc/5"
+      ],
+      [
+        "zip",
+        "raw_name_only/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 13,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_AtNotation/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedObjectClass/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_EnumerationItem/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "in_neighbours/2"
+      ],
+      [
+        "inet",
+        "info/3"
+      ],
+      [
+        "inet",
+        "port/1"
+      ],
+      [
+        "snmpm_config",
+        "do_usm_user_info/2"
+      ],
+      [
+        "snmpm_config",
+        "get_agent_mp_model/1"
+      ],
+      [
+        "snmpm_config",
+        "is_known_engine_id/2"
+      ],
+      [
+        "snmpm_config",
+        "select_lowest_supported_version/0"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_get_log_type/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_set_log_type/2"
+      ],
+      [
+        "zip",
+        "keep_old_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 11,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_ObjectSetFromObjects/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TypeFromObject/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ValueFromObject/1"
+      ],
+      [
+        "inet",
+        "change_bindx_0_port/2"
+      ],
+      [
+        "snmpm_config",
+        "'-agent_info/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_agent_config/3"
+      ],
+      [
+        "snmpm_config",
+        "versions/0"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "socket_params/4"
+      ],
+      [
+        "sudoku_game",
+        "all/1"
+      ],
+      [
+        "sudoku_game",
+        "validate/4"
+      ],
+      [
+        "zip",
+        "check_valid_location/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 10,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "'-prioritize_error/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ComponentType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ElementSetSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectClassDefn/1"
+      ],
+      [
+        "ct_property_test",
+        "'-median/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmp_conf",
+        "do_check_imask/1"
+      ],
+      [
+        "snmpm_config",
+        "user_info/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-terminate/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "sudoku_game",
+        "find_game2/3"
+      ],
+      [
+        "sudoku_game",
+        "get_poss/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "get_depends_on/2"
+      ],
+      [
+        "inet",
+        "ipv4_mapped_ipv6_address/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_info_down/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_recv_msg/4"
+      ],
+      [
+        "ssh",
+        "ssh_dbg_format/3"
+      ],
+      [
+        "ssh",
+        "valid_socket_to_use/2"
+      ],
+      [
+        "zip",
+        "'-file_name_search/2-fun-0-'/2"
+      ],
+      [
+        "zip",
+        "cd_file_header_from_lh_pos_and_extra/3"
+      ],
+      [
+        "zip",
+        "cd_file_header_to_bin/1"
+      ],
+      [
+        "zip",
+        "dos_date_time_from_datetime/1"
+      ],
+      [
+        "zip",
+        "eocd64_to_bin/1"
+      ],
+      [
+        "zip",
+        "eocd_to_bin/1"
+      ],
+      [
+        "zip",
+        "local_file_header_to_bin/1"
+      ],
+      [
+        "zip",
+        "local_file_header_to_file_info/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ct_property_test",
+        "is_odd/1"
+      ],
+      [
+        "ct_property_test",
+        "num/2"
+      ],
+      [
+        "ct_property_test",
+        "num_call/1"
+      ],
+      [
+        "snmp_conf",
+        "mk_bytes/1"
+      ],
+      [
+        "snmp_conf",
+        "mk_word/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "sz/1"
+      ],
+      [
+        "sudoku_game",
+        "all/3"
+      ],
+      [
+        "sudoku_game",
+        "indx/2"
+      ],
+      [
+        "sudoku_game",
+        "mat/2"
+      ],
+      [
+        "sudoku_game",
+        "rc_in_mat/1"
+      ],
+      [
+        "zip",
+        "binary_to_chars/2"
+      ],
+      [
+        "zip",
+        "get_end_of_central_dir/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "digraph_add_edge/3"
+      ],
+      [
+        "snmp_conf",
+        "check_integer/2"
+      ],
+      [
+        "snmp_conf",
+        "check_string/2"
+      ],
+      [
+        "snmp_conf",
+        "check_timer/1"
+      ],
+      [
+        "snmpm_config",
+        "stop_backup_server/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_irb/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_server_nis/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "do_close_log/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "do_reopen_log/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "handle_inform_request/9"
+      ],
+      [
+        "ssh",
+        "mangle_connect_address1/2"
+      ],
+      [
+        "ssh",
+        "mangle_tunnel_address/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ct_property_test",
+        "do_present_result/7"
+      ],
+      [
+        "inet",
+        "add_opt/4"
+      ],
+      [
+        "inet",
+        "net_flag_to_inet_flag/2"
+      ],
+      [
+        "inet",
+        "stop_timer/1"
+      ],
+      [
+        "ssh",
+        "fp_fmt/2"
+      ],
+      [
+        "ssh",
+        "ssh_dbg_comment/2"
+      ],
+      [
+        "sudoku_game",
+        "find_game/2"
+      ],
+      [
+        "zip",
+        "get_sync/2"
+      ],
+      [
+        "zip",
+        "heuristic_to_string/1"
+      ],
+      [
+        "zip",
+        "request/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "connect_options/2"
+      ],
+      [
+        "inet",
+        "listen_options/2"
+      ],
+      [
+        "inet",
+        "udp_options/2"
+      ],
+      [
+        "snmp_conf",
+        "mk_addr_string_ntoa/2"
+      ],
+      [
+        "snmp_conf",
+        "read_fd/6"
+      ],
+      [
+        "snmpm_config",
+        "dets_open/4"
+      ],
+      [
+        "ssh",
+        "transport_connect/4"
+      ],
+      [
+        "zip",
+        "add_cwd/2"
+      ],
+      [
+        "zip",
+        "do_unzip/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "esock_ifset/3"
+      ],
+      [
+        "snmp_conf",
+        "check_transport_port_ranges/1"
+      ],
+      [
+        "snmp_conf",
+        "do_check_emask/1"
+      ],
+      [
+        "snmp_conf",
+        "read_files/3"
+      ],
+      [
+        "snmpm_config",
+        "do_handle_register_agent/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_mibs/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_versions/1"
+      ],
+      [
+        "sudoku_game",
+        "delete/3"
+      ],
+      [
+        "zip",
+        "put_z_files/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_NamedType/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "digraph_add_edges/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "name_edges/3"
+      ],
+      [
+        "inet",
+        "net_getifaddrs/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-do_init/2-lc$^0/1-0-'/5"
+      ],
+      [
+        "zip",
+        "openzip_close/1"
+      ],
+      [
+        "zip",
+        "openzip_list_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 6,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "check_first/1"
+      ],
+      [
+        "inet",
+        "upper/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_log_size/1"
+      ],
+      [
+        "ssh",
+        "daemon/2"
+      ],
+      [
+        "ssh",
+        "daemon/3"
+      ],
+      [
+        "zip",
+        "get_comp_method/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 17,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "module_call_deps/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "module_postorder/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "to_dot/2"
+      ],
+      [
+        "snmpm_config",
+        "check_agent_config/12"
+      ],
+      [
+        "snmpm_config",
+        "do_update_agent_info/2"
+      ],
+      [
+        "snmpm_config",
+        "fix_agent_config/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_register_agent/3"
+      ],
+      [
+        "snmpm_config",
+        "handle_unregister_agent/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_unregister_usm_user/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_update_agent_info/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_update_agent_info/3"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-terminate/2-fun-0-'/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "terminate/2"
+      ],
+      [
+        "zip",
+        "copy_data_loop/6"
+      ],
+      [
+        "zip",
+        "get_z_data_loop/8"
+      ],
+      [
+        "zip",
+        "put_z_data_loop/8"
+      ],
+      [
+        "zip",
+        "zip_open/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "init_tool_extensions/1"
+      ],
+      [
+        "snmp_conf",
+        "check_address_ip/2"
+      ],
+      [
+        "snmp_conf",
+        "check_address_ip_port/2"
+      ],
+      [
+        "snmp_conf",
+        "check_transport_address/2"
+      ],
+      [
+        "snmpm_config",
+        "do_update_usm_user_info/4"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_auth/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_priv/2"
+      ],
+      [
+        "sudoku_game",
+        "level/1"
+      ],
+      [
+        "sudoku_game",
+        "mindx/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "do_gethostname/1"
+      ],
+      [
+        "inet",
+        "do_getiflist2/2"
+      ],
+      [
+        "inet",
+        "fmt_port/3"
+      ],
+      [
+        "inet",
+        "i/2"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_model/1"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_model/3"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "do_init_log/1"
+      ],
+      [
+        "ssh",
+        "'-bad_args/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "bind_random/4"
+      ],
+      [
+        "inet",
+        "open_fd/8"
+      ],
+      [
+        "snmpm_config",
+        "check_manager_config/2"
+      ],
+      [
+        "snmpm_config",
+        "do_agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "register_agent/3"
+      ],
+      [
+        "ssh",
+        "handle_daemon_args/2"
+      ],
+      [
+        "zip",
+        "put_z_file/10"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "name_edges/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "scan_one_core_fun/2"
+      ],
+      [
+        "inet",
+        "do_getiflist/2"
+      ],
+      [
+        "snmpm_config",
+        "read_usm_config_file/1"
+      ],
+      [
+        "zip",
+        "get_openzip_options/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_Tag/1"
+      ],
+      [
+        "ct_property_test",
+        "get_frequencies_no_range/1"
+      ],
+      [
+        "dialyzer_callgraph",
+        "new/0"
+      ],
+      [
+        "inet",
+        "fmt_status2/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "close/1"
+      ],
+      [
+        "inet",
+        "getopts/2"
+      ],
+      [
+        "inet",
+        "info/1"
+      ],
+      [
+        "inet",
+        "monitor/1"
+      ],
+      [
+        "inet",
+        "setopts/2"
+      ],
+      [
+        "inet",
+        "socket_to_list/1"
+      ],
+      [
+        "snmpm_config",
+        "init_usm_user_config/1"
+      ],
+      [
+        "zip",
+        "do_openzip_get/1"
+      ],
+      [
+        "zip",
+        "do_openzip_get/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "do_esock_ifget/3"
+      ],
+      [
+        "inet",
+        "do_esock_ifset/4"
+      ],
+      [
+        "inet",
+        "translate_ip/2"
+      ],
+      [
+        "snmpm_config",
+        "agent_info/2"
+      ],
+      [
+        "snmpm_config",
+        "do_user_info/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_agent_entry/2"
+      ],
+      [
+        "snmpm_config",
+        "which_agents/2"
+      ],
+      [
+        "zip",
+        "get_z_data/8"
+      ],
+      [
+        "zip",
+        "os_id_to_atom/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "udp_controlling_process/2"
+      ],
+      [
+        "snmp_conf",
+        "check_packet_size/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_conf_db_dir/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_default_agent_config/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_engine_id/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_name/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_sec_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "ensure_unique_names/2"
+      ],
+      [
+        "sudoku_game",
+        "solve_2/3"
+      ],
+      [
+        "zip",
+        "'-file_io/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "zip",
+        "flush_and_reverse/3"
+      ],
+      [
+        "zip",
+        "lists_foreach/2"
+      ],
+      [
+        "zip",
+        "put_cd_files_loop/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_usm_user/1"
+      ],
+      [
+        "sudoku_game",
+        "check_must3/5"
+      ],
+      [
+        "sudoku_game",
+        "get_nots/3"
+      ],
+      [
+        "sudoku_game",
+        "poss/2"
+      ],
+      [
+        "zip",
+        "get_z_file/11"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "compile_tests/2"
+      ],
+      [
+        "snmpm_config",
+        "get_engine_time/0"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_etime/1"
+      ],
+      [
+        "sudoku_game",
+        "new_game/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_pid",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "proc_mem/1"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "proc_mem/1"
+      ],
+      [
+        "zip",
+        "zip_t/1"
+      ],
+      [
+        "zip",
+        "zip_tt/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "is_word/1"
+      ],
+      [
+        "snmpm_config",
+        "get_agent_user_info/2"
+      ],
+      [
+        "ssh",
+        "shell/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "is_word_1/1"
+      ],
+      [
+        "snmpm_config",
+        "unregister_user/1"
+      ],
+      [
+        "zip",
+        "file_header_ctime_to_datetime/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ct_property_test",
+        "add_code_pathz/1"
+      ],
+      [
+        "inet",
+        "net_flags_maybe_add_running/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_conf_auto_save/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "traverse_commands/2"
+      ],
+      [
+        "snmp_conf",
+        "check_imask/1"
+      ],
+      [
+        "ssh",
+        "connect/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "hh_field/1"
+      ],
+      [
+        "snmpm_config",
+        "init/1"
+      ],
+      [
+        "zip",
+        "cdl_1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 22,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "'-parse_SymbolsFromModule/1-fun-1-'/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ActualParameter/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ConstraintSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_DefinedValue/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ExceptionIdentification/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_GeneralConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Governor/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Object/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectClass/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectDefn/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ObjectSetElements/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ParamGovernor/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Parameter/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ReferencedObjects/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_ReferencedType/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TableConstraint/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TokenOrGroupSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_Value/1"
+      ],
+      [
+        "zip",
+        "encode_string/1"
+      ],
+      [
+        "zip",
+        "get_input/1"
+      ],
+      [
+        "zip",
+        "openzip_t/1"
+      ],
+      [
+        "zip",
+        "openzip_tt/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_FixedTypeValueSetFieldSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_TypeFieldSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_VariableTypeValueFieldSpec/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_VariableTypeValueSetFieldSpec/1"
+      ],
+      [
+        "ct_property_test",
+        "'-cmnd_name/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "'-parse_BuiltinType/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "'-parse_BuiltinType/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "inet",
+        "'-bindx/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "inet",
+        "'-ii/3-lc$^1/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "gethostbyname_self/2"
+      ],
+      [
+        "inet",
+        "gethostbyname_string/2"
+      ],
+      [
+        "snmp_conf",
+        "check_mp_model/1"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_level/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "keyorder/4"
+      ],
+      [
+        "zip",
+        "zip_close/1"
+      ],
+      [
+        "zip",
+        "zip_get/1"
+      ],
+      [
+        "zip",
+        "zip_list_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "'-name_edges/2-fun-0-'/2"
+      ],
+      [
+        "dialyzer_callgraph",
+        "'-to_dot/2-fun-0-'/2"
+      ],
+      [
+        "zip",
+        "cd_file_header_extra_from_lh_and_pos/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "make_hostent/4"
+      ],
+      [
+        "zip",
+        "file_header_atime_to_datetime/1"
+      ],
+      [
+        "zip",
+        "file_header_mtime_to_datetime/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_emask/1"
+      ],
+      [
+        "zip",
+        "pwrite_binary/3"
+      ],
+      [
+        "zip",
+        "skip_z_data_descriptor/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "ensure_config/2"
+      ],
+      [
+        "zip",
+        "dos_date_time_to_datetime/2"
+      ],
+      [
+        "zip",
+        "get_percent/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "get_line/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_user/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_ComponentConstraint/1"
+      ],
+      [
+        "ct_property_test",
+        "median/1"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "ct_property_test",
+        "'-do_present_result/7-inlined-0-'/2"
+      ],
+      [
+        "ssh",
+        "'-bad_args/1-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "'-sequential_parallel/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmp_conf",
+        "check_address/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "swap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "quickcheck/2"
+      ],
+      [
+        "snmpm_config",
+        "'-dets_backup/4-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "gethostbyname_tm/3"
+      ],
+      [
+        "snmpm_config",
+        "register_user/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "open_setopts/5"
+      ],
+      [
+        "snmpm_config",
+        "verify_user_behaviour/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_last",
+    "generated": "trim",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "do_check_timer/4"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "which_domain/1"
+      ],
+      [
+        "snmpm_config",
+        "remove_duplicates/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_someof/2"
+      ],
+      [
+        "sudoku_game",
+        "update_must/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_net_if_mt",
+        "maybe_send_inform_response/7"
+      ],
+      [
+        "sudoku_game",
+        "get_known/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssh",
+        "connect/4"
+      ],
+      [
+        "sudoku_game",
+        "rcm/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-get_known/1-fun-0-'/3"
+      ],
+      [
+        "zip",
+        "'-encode_string/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "zip",
+        "cd_file_header_from_bin/1"
+      ],
+      [
+        "zip",
+        "local_file_header_from_bin/1"
+      ],
+      [
+        "zip",
+        "parse_extra/1"
+      ],
+      [
+        "zip",
+        "update_extended_timestamp/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "zip",
+        "find_eocd/1"
+      ],
+      [
+        "zip",
+        "update_extended_timestamp/2"
+      ],
+      [
+        "zip",
+        "update_unix3/2"
+      ],
+      [
+        "zip",
+        "update_zip64/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAdditionGroup/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_NamedNumber/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SelectionType/1"
+      ]
+    ]
+  },
+  {
+    "reference": "update_record",
+    "generated": "update_record",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "con_add/5"
+      ],
+      [
+        "inet",
+        "list_add/5"
+      ],
+      [
+        "inet",
+        "udp_add/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "dets_filename/2"
+      ],
+      [
+        "snmpm_config",
+        "mk_target_name/3"
+      ],
+      [
+        "snmpm_config",
+        "unregister_agent/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "do_unload_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "get_info/0"
+      ],
+      [
+        "snmpm_config",
+        "verify_module/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "handle_register_usm_user/1"
+      ],
+      [
+        "snmpm_config",
+        "init_mini_mib2/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_agent_config/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_net_if_mt",
+        "'-handle_inform_response/4-fun-1-'/4"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-maybe_handle_recv_msg/4-fun-1-'/4"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "'-maybe_handle_send_pdu/6-fun-1-'/6"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "is_end_delimiter/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_AlternativeTypeList_1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "parse_ExtensionAndException/1"
+      ],
+      [
+        "asn1ct_parser2",
+        "parse_SymbolsFromModule/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "ifget/3"
+      ],
+      [
+        "inet",
+        "ifset/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "is_ipv4_address/1"
+      ],
+      [
+        "inet",
+        "is_ipv6_address/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "open/8"
+      ],
+      [
+        "inet",
+        "open_bind/8"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "setpeername/2"
+      ],
+      [
+        "inet",
+        "setsockname/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "'-handle_call/3-fun-0-'/3"
+      ],
+      [
+        "snmpm_config",
+        "verify_network_interface_behaviour/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_conf_dir/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_log_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_net_if_mt",
+        "error_msg/2"
+      ],
+      [
+        "snmpm_net_if_mt",
+        "warning_msg/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "asn1ct_parser2",
+        "handle_parse_error/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "'-print_frequency_ranges/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ct_property_test",
+        "in_interval/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ct_property_test",
+        "init_per_suite/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ct_property_test",
+        "module_exists/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "'-module_call_deps/1-lc$^2/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "update_record",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "finalize/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "get_edges_from_deps/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_callgraph",
+        "merge_module_deps/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "'-hwaddr_from_net_getifaddrs/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "'-port_list/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "bind/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "bind_random/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_reference",
+    "generated": "test,is_reference",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "cancel_monitor/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "do_getifaddrs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "getif/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_boolean",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "i_options_all/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "ii/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "open_opts/8"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_port",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "port_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "port_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "timeout/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_port/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "tdomain_to_family/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "code_change/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "do_dets_open/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "init_mini_mib_elems/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "update_usm_user_info/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "user_info/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "user_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_mandatory_options/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_last",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_version/2"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_net_if_mt",
+        "'-worker/3-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_net_if_mt",
+        "worker/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssh",
+        "mangle_connect_address/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssh",
+        "shell/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssh",
+        "ssh_dbg_format/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-check_must/1-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tl",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "'-empty_table/1-lc$^3/1-3-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "add/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sudoku_game",
+        "new_game/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "other_mats/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sudoku_game",
+        "solve/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "zip",
+        "'-do_list_dir/2-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "'-foldl/3-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "'-get_comp_method/4-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "zip",
+        "'-update_extra_fields/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_create_bin",
+    "generated": "bs_create_bin",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "encode_extra_header/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "zip",
+        "encode_extra_zip64/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "find_eocd64/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function2",
+    "generated": "test,is_function2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "foldl/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "put_eocd/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "test,is_binary",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "skip_bin/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "zip",
+        "two_d/1"
+      ]
+    ]
+  }
+]

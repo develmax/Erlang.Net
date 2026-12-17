@@ -347,8 +347,269 @@ internal sealed partial class BeamModuleCompiler
 
         private const string SafeFunctionCallAtom = "safe";
 
+        // A recursive edge only carries a fact. Require at least one seed,
+        // refuse escaping functions and follow only unchanged lexical bindings.
+        private HashSet<string>? ReadPredicateTargets(FunctionDefinition root, int position, Expr.Call recurrence)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled)
+            {
+                return null;
+            }
+
+            var targets = new HashSet<string>(StringComparer.Ordinal);
+            var active = new HashSet<(string, int, int)>();
+
+            return Resolve(root, position) && targets.Count != 0 ? targets : null;
+
+            bool Resolve(FunctionDefinition target, int slot)
+            {
+                var key = (target.Name, target.Arity, slot);
+                if (!active.Add(key) || owner.IsDeclaredNative((target.Name, target.Arity)))
+                {
+                    return false;
+                }
+
+                bool seeded = false;
+                bool closed = HasOnlyLocalCalls(
+                    target,
+                    target.Arity,
+                    (caller, call) =>
+                {
+                    if (caller.Name == target.Name && caller.Arity == target.Arity)
+                    {
+                        return ReferenceEquals(call, recurrence)
+                            || caller.IsRecursiveListMapper && caller.Clauses[0].Patterns[slot] is Erlang.Pattern.Variable capture
+                            && call.Arguments[slot] is Expr.Variable carried && carried.Name == capture.Name
+                            && caller.Clauses[0].Body is Expr.List { Tail: var next } && ReferenceEquals(next, call);
+                    }
+
+                    seeded = true;
+                    if (call.Arguments[slot] is Expr.FunctionReference { Arity: 1 } reference)
+                    {
+                        var signature = (reference.Name, reference.Arity);
+                        if (!localFunctions.TryGetValue(signature, out var predicate) || owner.IsDeclaredNative(signature)
+                            || !predicate.Clauses.All(branch => IsBooleanResult(branch.Body)))
+                        {
+                            return false;
+                        }
+
+                        targets.Add(reference.Name);
+
+                        return true;
+                    }
+
+                    if (call.Arguments[slot] is not Expr.Variable argument)
+                    {
+                        return false;
+                    }
+
+                    foreach (var clause in caller.Clauses)
+                    {
+                        var body = LocalFunctionEntries.Walk(clause.Body).ToArray();
+                        if (!body.Any(expression => ReferenceEquals(expression, call)))
+                        {
+                            continue;
+                        }
+
+                        // An inner parameter or generator can hide an outer name.
+                        foreach (var expression in body)
+                        {
+                            if (expression is Expr.Fun fun
+                                && (fun.SelfName == argument.Name || fun.Clauses.Any(branch => branch.Patterns.Any(
+                                    pattern => pattern is not Erlang.Pattern.Variable parameter || parameter.Name == argument.Name)))
+                                || expression is Expr.ListComprehension query && query.Qualifiers.Any(qualifier =>
+                                    qualifier is ComprehensionQualifier.Generator generator
+                                    && (generator.Pattern is not Erlang.Pattern.Variable item || item.Name == argument.Name))
+                                || expression is Expr.MapComprehension or Expr.BinaryComprehension)
+                            {
+                                return false;
+                            }
+                        }
+
+                        int index = Array.FindIndex(clause.Patterns.ToArray(),
+                            pattern => pattern is Erlang.Pattern.Variable parameter && parameter.Name == argument.Name);
+
+                        return index >= 0 && Resolve(caller, index);
+                    }
+
+                    return false;
+                }
+                );
+                active.Remove(key);
+
+                return closed && seeded;
+            }
+        }
+
+        private bool TryEmitPredicateScan(FunctionDefinition function)
+        {
+            if (recursiveClosure is not null || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [
+                    Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable tail },
+                    Erlang.Pattern.Variable a, Erlang.Pattern.Variable b],
+                    Body: Expr.Case { Value: Expr.Apply { Function: Expr.Variable predicate, Arguments: [Expr.Variable input] } apply } choice
+                },
+                { Guard: null, Patterns: [var nil, Erlang.Pattern.Variable x, Erlang.Pattern.Variable y], Body: var onEmpty }
+                ] || !IsEmptyListPattern(nil) || !DistinctBindings(
+                    head,
+                    tail,
+                    a,
+                    b
+                )
+                || input.Name != head.Name || !ReadBooleanBranches(choice, out var yes, out var no)
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            bool replace = predicate.Name == b.Name;
+            Expr.Call recur;
+            if (replace)
+            {
+                if (yes is not Expr.List { Items: [Expr.Variable value], Tail: Expr.Variable keep }
+                    || value.Name != a.Name || keep.Name != tail.Name
+                    || no is not Expr.List { Items: [Expr.Variable first], Tail: Expr.Call rest } || first.Name != head.Name
+                    || IsWildcard(x) || !IsWildcard(y)
+                    || onEmpty is not Expr.List { Items: [Expr.Variable singleton], Tail: null } || singleton.Name != x.Name)
+                {
+                    return false;
+                }
+
+                recur = rest;
+            }
+            else
+            {
+                if (predicate.Name != a.Name || yes is not Expr.Variable selected || selected.Name != head.Name
+                    || no is not Expr.Call rest || !IsWildcard(x) || IsWildcard(y)
+                    || onEmpty is not Expr.Variable fallback || fallback.Name != y.Name)
+                {
+                    return false;
+                }
+
+                recur = rest;
+            }
+
+            if (!IsThreadEdge(recur, function) || !MatchesVariables(
+                recur.Arguments,
+                tail,
+                a,
+                b
+            )
+                || ReadPredicateTargets(function, replace ? 2 : 1, recur) is not { } targets)
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int miss = Label();
+            int empty = Label();
+            int frame = function.Arity + 1;
+            owner.EmitNonemptyList(0, empty);
+            EmitFrameAllocation(function.Arity, frame);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(1, 3);
+            owner.EmitListParts(
+                0,
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            ReloadOutgoingY(1, 0);
+            if (targets.Count != 1 && replace)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+            }
+
+            var at = apply.SourceLine == 0 ? location : new BeamSourceLocation(location.File, apply.SourceLine);
+            if (at != location)
+            {
+                owner.EmitLine(at);
+            }
+
+            if (targets.Count == 1)
+            {
+                Call(null, targets.Single(), 1);
+            }
+            else
+            {
+                owner.Op(CallFunTyped, AtomTag, owner.Intern(SafeFunctionCallAtom));
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.EmitTypedRegister(1, FunTypeBits);
+            }
+
+            owner.EmitAtomTest(0, ErlangBooleanAtoms.True, miss);
+            if (replace)
+            {
+                EmitOwnedRecordHeap(ConsHeapWords, 0);
+                owner.Op(PutList, YRegisterTag, 3);
+                owner.Operand(YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                ReloadOutgoingY(1, 0);
+            }
+
+            owner.EmitFrameReturn(frame);
+            Mark(miss);
+            ReloadOutgoingY(2, 2);
+            ReloadOutgoingY(3, 1);
+            ReloadOutgoingY(0, 0);
+            if (replace)
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    1,
+                    YRegisterTag,
+                    3
+                );
+                EmitRangeTrim(frame - 1, 1);
+                var next = CallLocation(recur, at);
+                if (next != at)
+                {
+                    owner.EmitLine(next);
+                }
+
+                owner.EmitRecursiveCons(entry, function.Arity);
+            }
+            else
+            {
+                EmitTailLocal(entry, function.Arity, frame);
+            }
+
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            if (replace)
+            {
+                EmitOwnedRecordHeap(ConsHeapWords, 2);
+                owner.Op(PutList, XRegisterTag, 1);
+                owner.LiteralOperand(Nil.Value);
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                owner.MoveToX0(XRegisterTag, 2);
+            }
+
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitClosedListCallback(FunctionDefinition function)
         {
+            if (TryEmitPredicateScan(function))
+            {
+                return true;
+            }
+
             if (recursiveClosure is not null || function.Arity != 3
                 || function.Clauses is not
                 [

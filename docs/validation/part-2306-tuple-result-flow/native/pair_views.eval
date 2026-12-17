@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=pair_views,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{a,b,4}=M:map({wrap,{a,b,3}}),other=M:map({wrap,other}),{a}=M:map({wrap,{a}}),
+F=fun(L,R)->V={frame,L,off,R},{V,A,B1,tag}=M:forward(V,tag),{A,B1} end,
+{{x,u},{y,v}}=F({x,u},{y,v}),{{x,u},{y,u}}=F({x,u},y),{{x,v},{y,v}}=F(x,{y,v}),{{x,missing},{y,missing}}=F(x,y),
+try M:unknown({frame,malformed,off,y},ctx) of _->halt(1) catch error:{badmatch,malformed}->ok end,
+try M:forward(bad,ctx) of _->halt(2) catch error:{badrecord,bad}->ok end,io:format("ok~n"),halt().

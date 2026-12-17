@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=comparison_effect_probe,
+{module,M}=code:load_abs(filename:rootname(File)),K=key,
+put(K,absent),{true,true}=M:different(K),changed=get(K),
+{true,false}=M:different(K),changed=get(K),
+put(K,1.0),{result,true}=M:same(K),1.0=get(K),
+put(K,1),{result,false}=M:same(K),hit=get(K),
+try M:unknown(K) of _ -> error(accepted) catch error:{badarg,hit}->ok end,hit=get(K),
+put(K,absent),{false,true}=M:again(K),changed=get(K),
+{K,false}=M:lookup(find,K),changed=get(K),{K,skipped}=M:lookup(skip,K),
+put(K,1.0),{true,false}=M:numeric(K),number=get(K),
+io:format("ok~n"),halt().

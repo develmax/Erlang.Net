@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=early_projection,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{keep,x}=M:convert(1,{keep,x}),
+{key,<<"AB">>}=M:convert(2,{key,[65,<<"B">>]}),
+{[],[3,2,1]}=M:transform({[],[1,2,3]},2),
+{[],x}=M:transform({[],x},1),
+rejected=M:guarded(2,{x}),
+try M:convert(0,{a}) of _->error(accepted) catch error:badarg->ok end,
+try M:convert(1,{bad}) of _->error(accepted) catch error:badarg->ok end,
+io:format("ok~n"),halt().

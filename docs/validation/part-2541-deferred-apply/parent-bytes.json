@@ -1,0 +1,42 @@
+{
+  "lib\\common_test-1.31.2\\ebin\\ct_property_test.beam": {
+    "status": "Different",
+    "expected": "e8b790ba37b239bcd71d304f1177c009dbd009c3438beaa5ea1cb8cab25123b3",
+    "actual": "130afb1e3c720d0b40f29a892e942d57a22b6465eb86c3a8c19afbe6ea008384"
+  },
+  "lib\\debugger-7.0\\ebin\\dbg_iserver.beam": {
+    "status": "Different",
+    "expected": "5d12c9ef5e0bebf46d8b7af806a6f549c96069fdf4796a62a64b2718dcd1d50f",
+    "actual": "2b13c148c0c771e0a4ec531539d07267ee6eb8e48422104eb788fc258304100b"
+  },
+  "lib\\debugger-7.0\\ebin\\dbg_wx_win.beam": {
+    "status": "Different",
+    "expected": "f5e47ebdd7b3772c4f9877d2b438046d88287fbc9713586a68a7ace93b48ad1d",
+    "actual": "540a5a0595bb293233c84125c7cba2a0127b7fb8870002776bff0abc75a56ec5"
+  },
+  "lib\\megaco-4.9.2\\ebin\\megaco_config.beam": {
+    "status": "Different",
+    "expected": "b9ddc3e46b45a05526f1b2cbc77db07ee63e769de707ed49f86e7b814e6af98b",
+    "actual": "0b25c63550ac0831bf143fb0e31108fe8089609ba5ef1e06dba4414f26a748f5"
+  },
+  "lib\\public_key-1.21.7\\ebin\\pubkey_cert.beam": {
+    "status": "Different",
+    "expected": "874d5e93df4aafa55d3aac11c0da0dd457a55f7ad16397e5b601445bd92a92e1",
+    "actual": "af19fd9e117f7795bfc90692218505f0af7012cf5ef3f44a765f78a1bb0c1454"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpa_supervisor.beam": {
+    "status": "Different",
+    "expected": "1f45ecd6051d6ac2fab37d50ade7563e25ea20ff9539d2a405446d2138f377f1",
+    "actual": "b61c01c78e2c7886fe37605edcd8746fdcfbf626d3bee61d052ff65395ea4658"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\demo.beam": {
+    "status": "Different",
+    "expected": "72865efc5fc1688a98b9945c89cef0d2532430fc5362a35107217a17fb06fffc",
+    "actual": "2a6fbad43f3c3748b236bf63e42226b77363b3d9b085f7a6bfba3ce9d2cfde98"
+  },
+  "lib\\wx-2.7\\doc\\examples\\demo\\ex_webview.beam": {
+    "status": "Different",
+    "expected": "da33f2ba77d225a8e1d808046175a6ef8ad36b50624d1ad3a909f8ac98b419f5",
+    "actual": "25663598fc2461438a0f013b364b0041e78bf3421453997ad7f043d5c6555255"
+  }
+}

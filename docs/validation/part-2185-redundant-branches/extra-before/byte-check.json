@@ -1,0 +1,66 @@
+[
+  {
+    "beam": "lib\\common_test-1.31.2\\ebin\\ct_logs.beam",
+    "equal": false,
+    "referenceBytes": 144596,
+    "generatedBytes": 148440,
+    "referenceSha256": "e281b0eab179c2df8623a6fbb8bda8ad8bd520191795e9de8b325e8d6e26b704",
+    "generatedSha256": "01e1c7ab07dd9bacef7f4d0660f84ad480234d0e079ab653f4c2a03ac154fd02"
+  },
+  {
+    "beam": "lib\\common_test-1.31.2\\ebin\\ct_master_logs.beam",
+    "equal": false,
+    "referenceBytes": 30224,
+    "generatedBytes": 30648,
+    "referenceSha256": "cf14241537b8ae666d48717ad6b2c1a4c658f73392d9a868e5a0aa536e4f0b41",
+    "generatedSha256": "b92d6a4ed7688c31c9c7af09c3fc11b7ec6f3bf78edeb7cb6be83cd9af003bbe"
+  },
+  {
+    "beam": "lib\\common_test-1.31.2\\ebin\\test_server.beam",
+    "equal": false,
+    "referenceBytes": 114636,
+    "generatedBytes": 118980,
+    "referenceSha256": "729d8df32ecc5b2590e35b7cda7e1a1225d86584d886725cf8c6011b7726036d",
+    "generatedSha256": "d948f1a111286f23c28dcd4b1e314dd9ffec7d18df42bbb3c747f8458b5a1a2c"
+  },
+  {
+    "beam": "lib\\edoc-1.5\\ebin\\edoc_layout.beam",
+    "equal": false,
+    "referenceBytes": 58752,
+    "generatedBytes": 60692,
+    "referenceSha256": "715271911ab8f29e9d1e7eb5c2df04be5d5201a9de55216aee4e6c99baffd626",
+    "generatedSha256": "eb44a9a547a99ae4d3551c651b65c9d3202f8b588691ad81c9e876455e48a43e"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\logger_formatter.beam",
+    "equal": false,
+    "referenceBytes": 29696,
+    "generatedBytes": 31108,
+    "referenceSha256": "3ed91bd9b779f081ec3acd0273271e6a61f52aaf15cd570551d16db47d27b8a6",
+    "generatedSha256": "4d8341796c49b4b0ec2876b796b95059696bb5fe3f95bac5d6c4c7b9b04867ab"
+  },
+  {
+    "beam": "lib\\snmp-5.20.5\\ebin\\snmp_framework_mib.beam",
+    "equal": false,
+    "referenceBytes": 33136,
+    "generatedBytes": 33604,
+    "referenceSha256": "65279120bd167a468a27ba3e3fb8e72c58e63b72fd8dcca59216fedfcd4f4bbf",
+    "generatedSha256": "13798ca6208fc7b8119f8d2835ad52a3281aa435a05fbaba0dc2fc3fa33f630b"
+  },
+  {
+    "beam": "lib\\stdlib-8.1\\ebin\\erl_lint.beam",
+    "equal": false,
+    "referenceBytes": 289396,
+    "generatedBytes": 306112,
+    "referenceSha256": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "generatedSha256": "b259c4a370ef4346bc34e99bbcaf5d30c5d9a7503b76959d4855ba68d637ac89"
+  },
+  {
+    "beam": "lib\\tools-4.2.3\\ebin\\cover.beam",
+    "equal": false,
+    "referenceBytes": 111280,
+    "generatedBytes": 114976,
+    "referenceSha256": "bd91407b40761a38591a284a78cf93f4cf69762071f737315e0287fc51900e2d",
+    "generatedSha256": "5197ec112645c0ce2de84300852b3436a35b321611718ace46fb8562506a3e59"
+  }
+]

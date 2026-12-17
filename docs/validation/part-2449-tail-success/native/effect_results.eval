@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=effect_results,{module,M}=code:load_abs(filename:rootname(File)),
+saved=M:run({x,absent}),undefined=get(latest),saved=M:run({x,[]}),done=erase(latest),
+saved=M:run({x,42}),{{x,event,2},[42]}=erase(data),done=erase(latest),
+saved=M:run({x,[1|two]}),{{x,event,2},[1|two]}=erase(data),done=erase(latest),
+{'EXIT',stop}=(catch M:run({stop,[a]})),{stop,event,2}=erase(latest),
+saved=M:other({x,[]}),saved=M:other({x,[a]}),saved=M:other({x,42}),
+lists:foreach(fun(X)->{'EXIT',{function_clause,[{M,run,[X],_}|_]}}=(catch M:run(X)) end,[wrong,{1,absent},{x},{x,[],z}]),
+io:format("ok~n"),halt().

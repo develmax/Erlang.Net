@@ -11,83 +11,92 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
-        private bool HasPriorListCallbackFailureReservation(
-            FunctionDefinition lexicalOwner,
-            Expr.Fun selected,
-            int ordinal
-        )
+        private int? ReadCallbackFailureOrdinal(FunctionDefinition lexicalOwner, Expr.Fun selected)
         {
-            if (ordinal is not (0 or 1) || !owner.HasStableListCallbackOrder
-                || lexicalOwner.Clauses is not [{ Guard: null } clause]
-                || !HasPartialTupleCallback(selected))
+            if (!owner.HasStableListCallbackOrder || selected.SelfName is not null)
             {
-                return false;
+                return null;
             }
 
-            var expressions = LocalFunctionEntries.ClauseExpressions([clause]).SelectMany(LocalFunctionEntries.Walk).ToArray();
-            if (expressions.OfType<Expr.Fun>().ToArray() is not [var first, var second]
-                || !ReferenceEquals(second, selected)
-                || !HasPartialTupleCallback(first)
-                || expressions.Any(expression => expression is Expr.FunctionReference or Expr.ListComprehension
-                    or Expr.BinaryComprehension or Expr.MapComprehension or Expr.Try or Expr.Catch or Expr.Receive
-                    or Expr.Maybe or Expr.Case or Expr.If or Expr.Apply or Expr.Call { DynamicRemote: true }))
+            // beam_core_to_ssa:translate_fc_args allocates the inlined name
+            // after translating the clause bodies. A closed fun can consume
+            // a name even if its eventual entry handles the failure itself.
+            int counter = 0;
+            int? result = null;
+            bool foundClause = false;
+            foreach (Clause clause in lexicalOwner.Clauses)
             {
-                return false;
-            }
-
-            // The Core traversal reaches the closed callback's failure before the captured one,
-            // even though lifting will leave its own function entry to report function_clause.
-            var callbacks = LinearValueCalls(clause.Body).Where(call =>
-                call is
+                int before = counter;
+                if (!Visit(clause.Body, true))
                 {
-                    Function: ListModuleNames.Map or ListModuleNames.ForEach,
-                    Arguments: [Expr.Fun, _]
+                    return null;
                 }
-                && (call.Module == ListModuleNames.Module
-                    || call.Module is null && !entries.ContainsKey((call.Function, call.Arguments.Count))
-                        && owner.ResolveExternalModule(call.Function, call.Arguments.Count) == ListModuleNames.Module)
-            ).ToArray();
 
-            if (callbacks is not [var prior, var later]
-                || !ReferenceEquals(prior.Arguments[0], first) || prior.Arguments[1] is not Expr.Variable
-                || !ReferenceEquals(later.Arguments[0], selected))
-            {
-                return false;
+                if (before != counter)
+                {
+                    if (foundClause)
+                    {
+                        return null;
+                    }
+
+                    foundClause = true;
+                }
             }
 
-            if (first.CoreOrdinal == 0 && ordinal == 1)
+            return counter > 1 ? result : null;
+
+            bool Visit(Expr expression, bool linear)
             {
-                return ClosureCaptures.Names(first) is { Length: 0 };
+                if (expression is Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
+                    or Expr.Receive or Expr.Try { After: not null })
+                {
+                    // Recursive lowering shares the name counter. Leave such
+                    // trees to the plans built while lifting their helpers.
+                    return false;
+                }
+
+                if (expression is Expr.Fun callback)
+                {
+                    if (!linear || callback.SelfName is not null)
+                    {
+                        return false;
+                    }
+
+                    foreach (Clause row in callback.Clauses)
+                    {
+                        if (!Visit(row.Body, callback.Clauses.Count == 1))
+                        {
+                            return false;
+                        }
+                    }
+
+                    if (callback.Clauses.Any(row => row.Guard is null && HasUnconditionalParameters(row)))
+                    {
+                        return true;
+                    }
+
+                    if (ReferenceEquals(callback, selected))
+                    {
+                        result = counter;
+                    }
+
+                    counter++;
+
+                    return true;
+                }
+
+                bool ordered = linear && expression is Expr.Call { DynamicRemote: false } or Expr.Sequence
+                    or Expr.List or Expr.Tuple or Expr.Block or Expr.Match or Expr.Binary;
+                foreach (Expr child in LocalFunctionEntries.Children(expression))
+                {
+                    if (!Visit(child, ordered))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
             }
-
-            if (first.CoreOrdinal != 1 || selected.CoreOrdinal != 0 || ordinal != 0
-                || clause.Body is not Expr.List { Items: [var left, var right], Tail: null }
-                || !ReferenceEquals(left, prior) || !ReferenceEquals(right, later))
-            {
-                return false;
-            }
-
-            // The left callback is the first evaluated argument, so only the
-            // function head's bindings can be in scope when it is constructed.
-            // Rewritten fun nodes may no longer have a cached capture plan.
-            var bindings = clause.Patterns.SelectMany(Semantics.Variables)
-                .Distinct(StringComparer.Ordinal)
-                .ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal);
-
-            // v3_core names these funs right to left. SSA visits their failures left to right.
-            return ClosureCaptures.Capture(first, bindings).Count == 0;
-
-            static bool HasPartialTupleCallback(Expr.Fun callback) =>
-                callback is { SelfName: null, Clauses: [{ Guard: null, Patterns: [AstPattern.Tuple] }] };
-
-            static IEnumerable<Expr.Call> LinearValueCalls(Expr expression) => expression switch
-            {
-                Expr.Call call => [call],
-                Expr.Sequence or Expr.List or Expr.Tuple or Expr.Block =>
-                    LocalFunctionEntries.Children(expression).SelectMany(LinearValueCalls),
-                Expr.Match { Pattern: AstPattern.Variable or AstPattern.Tuple, Value: var value } => LinearValueCalls(value),
-                _ => []
-            };
         }
 
         private static bool HasEarlierClosureFailureReservation(

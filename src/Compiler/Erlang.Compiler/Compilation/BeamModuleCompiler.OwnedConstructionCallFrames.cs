@@ -23,6 +23,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var (body, stackOperands) = decoded;
+        BeamProjectionFlow? flow = null;
         using var output = new MemoryStream();
         int copied = 0;
         int entry = 0;
@@ -126,8 +127,16 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                // The unprotected terminal path reads only the surviving tail
-                // of its frame after the call. Its removed slots need no kills.
+                // beam_trim starts at a kill. An entry initialization alone
+                // is not a kill at this call. Slots used only on sibling
+                // branches are still empty here, even if they are live at
+                // the same offset on another return path.
+                if (call == heap - 1 && (flow ??= new BeamProjectionFlow(body)).HasUnusedPrefix(
+                    frames.Owners[site - start], site, removed))
+                {
+                    continue;
+                }
+
                 int remaining = (int)width - removed;
                 output.Write(code.Span[copied..body[site].Offset]);
                 output.WriteByte(TrimFrame);
@@ -177,6 +186,53 @@ internal sealed partial class BeamModuleCompiler
         };
 
         void Unsigned(int value) => BeamCompactWriter.Write(output, BeamWire.UnsignedTag, value);
+    }
+
+    private sealed partial class BeamProjectionFlow
+    {
+        internal bool HasUnusedPrefix(int allocation, int site, int count)
+        {
+            if (body[allocation].Definition.Opcode is not (Allocate or AllocateHeap))
+            {
+                return false;
+            }
+
+            var visited = new HashSet<int>();
+            var pending = new Stack<int>();
+            pending.Push(site);
+            while (pending.TryPop(out int current))
+            {
+                if (!visited.Add(current))
+                {
+                    continue;
+                }
+
+                if (predecessors[current].Count == 0)
+                {
+                    return false;
+                }
+
+                foreach (int index in predecessors[current])
+                {
+                    if (index == allocation)
+                    {
+                        continue;
+                    }
+
+                    var instruction = body[index];
+                    if (instruction.Definition.Opcode is Allocate or AllocateHeap or TrimFrame
+                        || instruction.Definition.Opcode != InitYRegisters
+                        && instruction.Operands.Any(operand => operand.Kind == BeamOperandParameters.Y && operand.Value < count))
+                    {
+                        return false;
+                    }
+
+                    pending.Push(index);
+                }
+            }
+
+            return true;
+        }
     }
 
     private static bool HasCheckedConstructionCall(

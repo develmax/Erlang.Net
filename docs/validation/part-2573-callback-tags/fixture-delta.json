@@ -1,0 +1,30 @@
+{
+  "same": [
+    "'-each/3-lc$^0/1-0-'/3",
+    "'-hidden/2-fun-0-'/2",
+    "'-open/3-lc$^0/1-0-'/3",
+    "any/2",
+    "apply_all/2",
+    "arity/2",
+    "copied/1",
+    "each/3",
+    "each_remote/3",
+    "forward/1",
+    "hidden/2",
+    "invoke/2",
+    "module_info/0",
+    "module_info/1",
+    "open/3",
+    "pair/2",
+    "remote/2",
+    "reverse/2",
+    "through/2",
+    "unrelated/2"
+  ],
+  "different": [
+    "'-apply_all/2-lc$^0/1-0-'/2",
+    "'-each_remote/3-lc$^0/1-0-'/3",
+    "'-through/2-lc$^0/1-0-'/2",
+    "choose/3"
+  ]
+}

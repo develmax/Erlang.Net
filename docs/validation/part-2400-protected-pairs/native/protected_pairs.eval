@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=protected_pairs,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+undefined=M:route({convert,term_to_binary(a)}),a=get(result),true=get(done),
+<<0>>=binary_to_term(M:route({convert,<<0>>})),a=get(result),
+{wrapped,[{a,b}]}=M:route({raw,#{a=>b}}),{wrapped,other}=M:route({raw,other}),
+finished=M:route({"p",[a,b]}),"p!"=get(header),true=get(step),b=get(last),
+{'EXIT',{function_clause,_}}=(catch M:route({[],bad})),
+io:format("ok~n"),halt().

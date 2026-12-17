@@ -1,0 +1,159 @@
+[
+  {
+    "group": "beam_ssa_pre_codegen frame position",
+    "functions": 16,
+    "modules": 5,
+    "entries": {
+      "application_master": [
+        "get_child_i/3",
+        "relay_to_group_leader/2"
+      ],
+      "ct_conn_log_h": [
+        "conn_info/2",
+        "handle_event/2",
+        "write_error/5"
+      ],
+      "diameter_capx": [
+        "build_CEA/5",
+        "set_cap/2",
+        "vsa_apps/1"
+      ],
+      "diameter_make": [
+        "flatten/2",
+        "identify/1",
+        "merge/3",
+        "v/4"
+      ],
+      "logger_simple_h": [
+        "'-replay_buffer/1-F/1-0-'/1",
+        "display/1",
+        "display_report/1",
+        "log_internal/2"
+      ]
+    }
+  },
+  {
+    "group": "beam_core_to_ssa guard order and failure labels",
+    "functions": 15,
+    "modules": 4,
+    "entries": {
+      "application_master": [
+        "handle_msg/2",
+        "init/3",
+        "start_supervisor/3",
+        "start_the_app/5"
+      ],
+      "ct_conn_log_h": [
+        "do_open_files/2",
+        "format_title/3",
+        "pretty_head/1",
+        "pretty_head/3",
+        "write_report/5"
+      ],
+      "diameter_capx": [
+        "'-bCER/2-lc$^0/1-0-'/2",
+        "cap/2",
+        "vid/2",
+        "vsa/2"
+      ],
+      "diameter_make": [
+        "'-imports/2-lc$^0/1-0-'/1",
+        "vid/4"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 15,
+    "modules": 4,
+    "entries": {
+      "application_master": [
+        "init_loop/4",
+        "loop_it/4",
+        "main_loop/2",
+        "start_it/2",
+        "start_it/4",
+        "start_it_new/7",
+        "terminate_loop/2"
+      ],
+      "ct_conn_log_h": [
+        "write_report_with_header/6"
+      ],
+      "diameter_capx": [
+        "capx_to_caps/2",
+        "cea_from_cer/2",
+        "ipaddr/1",
+        "mk_caps/2",
+        "rCEA/3",
+        "rCER/3"
+      ],
+      "diameter_make": [
+        "make/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 14,
+    "modules": 4,
+    "entries": {
+      "application_master": [
+        "call/2",
+        "kill_all_procs_1/3",
+        "prep_stop/2",
+        "start_it_old/4"
+      ],
+      "ct_conn_log_h": [
+        "'-format_error/2-lc$^0/1-0-'/1",
+        "conn_info/1",
+        "get_log/3",
+        "open_files/3"
+      ],
+      "diameter_capx": [
+        "bCER/2",
+        "ca/4",
+        "map/3"
+      ],
+      "diameter_make": [
+        "'-flatten/2-fun-4-'/5",
+        "codec/2",
+        "is_path/1"
+      ]
+    }
+  },
+  {
+    "group": "Function extraction or termination",
+    "functions": 5,
+    "modules": 1,
+    "entries": {
+      "diameter_make": [
+        "'-flatten/2-lc$^0/1-2-'/2",
+        "'-flatten/2-lc$^1/1-3-'/1",
+        "'-flatten/2-lc$^3/1-5-'/1",
+        "'-flatten/2-lc$^6/1-0-'/2",
+        "'-flatten/2-lc$^8/1-1-'/4"
+      ]
+    }
+  },
+  {
+    "group": "Other make_fun3 to make_fun3",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "diameter_make": [
+        "imports/1",
+        "modes/1"
+      ]
+    }
+  },
+  {
+    "group": "Other gc_bif to gc_bif",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "logger_simple_h": [
+        "display_date/1"
+      ]
+    }
+  }
+]

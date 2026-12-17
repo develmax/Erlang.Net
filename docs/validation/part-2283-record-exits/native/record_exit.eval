@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=record_exit,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+R={ctx,lists,[a],[b]},[a,b]=M:run(R),ok=M:close(skip,R),undefined=get(last),[a,b]=M:close(done,R),P=self(),P=get(last),[a]=get(value),
+try M:close(done,{other,lists,[],[]}) of _->halt(2) catch error:function_clause->ok end,
+try M:run({ctx,missing,[],[]}) of _->halt(3) catch error:undef->ok end,io:format("ok~n"),halt().

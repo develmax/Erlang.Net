@@ -1,0 +1,10 @@
+~ read/2
+{label,1}
+{line,[{location,[115,110,109,112,95,99,111,110,102,46,101,114,108],200}]}
+{func_info,{atom,snmp_conf},{atom,read},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,2}]},2}
+{make_fun3,{snmp_conf,'-read/2-fun-0-',3},0,uniq,{x,1},{list,[{x,1}]}}
+{make_fun3,{snmp_conf,no_order,2},1,uniq,{x,2},{list,[]}}
+{swap,{x,1},{x,2}}
+{call_only,3,{snmp_conf,read,3}}

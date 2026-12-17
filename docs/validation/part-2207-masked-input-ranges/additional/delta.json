@@ -1,0 +1,88 @@
+{
+  "diameter_service": {
+    "total": 242,
+    "equal": 73,
+    "old": 71,
+    "gained": [
+      "start_transport/2",
+      "stop_transport/2"
+    ],
+    "lost": [],
+    "changed": [
+      "start_transport/2",
+      "stop_transport/2"
+    ]
+  },
+  "file": {
+    "total": 103,
+    "equal": 42,
+    "old": 38,
+    "gained": [
+      "change_group/2",
+      "change_mode/2",
+      "change_owner/2",
+      "change_owner/3"
+    ],
+    "lost": [],
+    "changed": [
+      "change_group/2",
+      "change_mode/2",
+      "change_owner/2",
+      "change_owner/3"
+    ]
+  },
+  "ftp_internal": {
+    "total": 120,
+    "equal": 43,
+    "old": 43,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "io": {
+    "total": 65,
+    "equal": 42,
+    "old": 41,
+    "gained": [
+      "get_chars/3"
+    ],
+    "lost": [],
+    "changed": [
+      "get_chars/3"
+    ]
+  },
+  "snmpa_agent": {
+    "total": 213,
+    "equal": 105,
+    "old": 100,
+    "gained": [
+      "backup/2",
+      "dump_mibs/2",
+      "me_of/2",
+      "mib_of/2",
+      "send_notification/3"
+    ],
+    "lost": [],
+    "changed": [
+      "backup/2",
+      "dump_mibs/2",
+      "me_of/2",
+      "mib_of/2",
+      "send_notification/3"
+    ]
+  },
+  "test_server_ctrl": {
+    "total": 351,
+    "equal": 148,
+    "old": 146,
+    "gained": [
+      "add_case/3",
+      "add_cases/3"
+    ],
+    "lost": [],
+    "changed": [
+      "add_case/3",
+      "add_cases/3"
+    ]
+  }
+}

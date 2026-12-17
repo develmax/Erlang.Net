@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=group_update,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S={store,1,[{a,[old]},{b,other}],true},
+{done,{store,1,[{a,[{y,{t,[]}},{x,{p,[1,2]}},old]},{b,other}],true}}=M:run(a,[{x,{p,[1,2]}},{y,{t,[]}}],S),
+{unknown,foo}=M:run(a,[{k,{x,foo}}],S),
+{done,arbitrary}=M:run(a,[],arbitrary),
+{'EXIT',{function_clause,_}}=(catch M:run(k,[{a,bad}],S)),
+{'EXIT',{function_clause,_}}=(catch M:run(k,[{a,{b,[]}}],wrong)),
+io:format("ok~n"),halt().

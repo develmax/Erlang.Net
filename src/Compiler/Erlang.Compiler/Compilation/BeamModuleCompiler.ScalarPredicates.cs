@@ -6,11 +6,79 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitNegatedCallResult(FunctionDefinition function)
+        {
+            if (function.Clauses is not
+                [
+                {
+                    Guard: null,
+                    Body: Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Call { DynamicRemote: false } call } negation
+                } clause]
+                || !HasUnconditionalParameters(clause) || owner.ResolvesErlangBif(call))
+            {
+                return false;
+            }
+
+            var inputs = clause.Patterns.Cast<Pattern.Variable>().Select(input => input.Name).ToArray();
+            if (ReadEntryCall(call, inputs) is not { } entry)
+            {
+                return false;
+            }
+
+            // beam_ssa_codegen:cg_block replaces not only for the exact
+            // atom set [false,true]. An arbitrary atom or a tuple returned
+            // by a lookup must still raise badarg when passed to not.
+            bool boolean = IsPredicateCall(call);
+            int type = boolean ? AtomTypeBits : ReadResultType(call, []);
+            if (!boolean && type is not (AtomTypeBits or (AtomTypeBits | TupleTypeBits)))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(inputs.Length, 0);
+            EmitEntryCall(entry);
+            if (boolean)
+            {
+                EmitBooleanResultNegation();
+            }
+            else
+            {
+                var previous = CallLocation(call, location);
+                owner.EmitArithmeticLine(negation.SourceLine, ref previous);
+                EmitBooleanNotInstruction(0);
+                owner.EmitTypedRegister(0, type);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.EmitFrameReturn(0);
+
+            return true;
+        }
+
+        private void EmitBooleanResultNegation()
+        {
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.ExactEqual, 2));
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.LiteralOperand(Term.A(ErlangBooleanAtoms.False));
+            owner.Operand(XRegisterTag, 0);
+        }
+
         private bool TryEmitScalarPredicateFlow(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure?.SelfName is not null || recursiveClosure?.GuardFailure is not null
                 || function.IsInlineFailure || owner.receiveScratchRegisters is not null
-                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.Arity != 1
+                || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return false;
+            }
+
+            if (TryEmitNegatedCallResult(function))
+            {
+                return true;
+            }
+
+            if (function.Arity != 1
                 || function.Clauses is not [{ Guard: null, Patterns: [var pattern], Body: var body }])
                 return false;
 
@@ -61,11 +129,7 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 EmitBranchCall(check, location);
-                owner.Op(BifTwo, LabelTag, 0);
-                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.ExactEqual, 2));
-                owner.EmitTypedRegister(0, AtomTypeBits);
-                owner.LiteralOperand(Term.A(ErlangBooleanAtoms.False));
-                owner.Operand(XRegisterTag, 0);
+                EmitBooleanResultNegation();
                 owner.EmitFrameReturn(0);
 
                 return true;
@@ -196,6 +260,26 @@ internal sealed partial class BeamModuleCompiler
 
             bool Boolean(Expr expression)
             {
+                if (expression is Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } })
+                {
+                    return true;
+                }
+
+                if (expression is Expr.Sequence { Items.Count: > 0 } sequence)
+                {
+                    return Boolean(sequence.Items[^1]);
+                }
+
+                if (expression is Expr.Case { Clauses.Count: > 0 } choice)
+                {
+                    return choice.Clauses.All(arm => Boolean(arm.Body));
+                }
+
+                if (expression is Expr.If { Clauses.Count: > 0 } conditional)
+                {
+                    return conditional.Clauses.All(arm => Boolean(arm.Body));
+                }
+
                 if (HasProvenBooleanResult(expression))
                     return true;
 

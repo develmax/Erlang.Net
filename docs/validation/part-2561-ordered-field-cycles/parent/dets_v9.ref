@@ -1,0 +1,11 @@
+~ '-prepare_file_init/5-fun-2-'/2
+{label,1}
+{line,[{location,[100,101,116,115,95,118,57,46,101,114,108],1176}]}
+{func_info,{atom,dets_v9},{atom,'-prepare_file_init/5-fun-2-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},4]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,2}}
+{call_ext_only,3,{extfunc,erlang,setelement,3}}

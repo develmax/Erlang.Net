@@ -215,6 +215,19 @@ internal sealed partial class BeamModuleCompiler
         Operand(BeamWire.UnsignedTag, call is null ? 2 : 1);
 
         int source = call is null ? 1 : 0;
+        EmitConstructorSteps(steps, source);
+
+        if (call is not null)
+        {
+            Op(Deallocate, BeamWire.UnsignedTag, 0);
+        }
+        instructions.WriteByte(Return);
+
+        return true;
+    }
+
+    private void EmitConstructorSteps(IEnumerable<ConstructorStep> steps, int source)
+    {
         foreach (ConstructorStep step in steps)
         {
             if (step.IsTuple)
@@ -247,14 +260,6 @@ internal sealed partial class BeamModuleCompiler
 
             source = 0;
         }
-
-        if (call is not null)
-        {
-            Op(Deallocate, BeamWire.UnsignedTag, 0);
-        }
-        instructions.WriteByte(Return);
-
-        return true;
     }
 
     private static bool TryReadConstructor(
@@ -324,7 +329,10 @@ internal sealed partial class BeamModuleCompiler
         return true;
     }
 
-    private static int ArgumentRegister(Clause clause, string name)
+    private static int ArgumentRegister(Clause clause, string name) =>
+        FindParameterIndex(clause, name) is >= 0 and var register ? register : throw new NotSupportedException(Unsupported);
+
+    private static int FindParameterIndex(Clause clause, string name)
     {
         for (int index = 0; index < clause.Patterns.Count; index++)
         {
@@ -334,6 +342,6 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        throw new NotSupportedException(Unsupported);
+        return -1;
     }
 }

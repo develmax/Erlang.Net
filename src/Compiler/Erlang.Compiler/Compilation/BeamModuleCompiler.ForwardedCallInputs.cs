@@ -127,6 +127,126 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // In a map-fold the list tail, accumulator and invariant parameters
+        // cross the callback. The returned pair dies at the recursive call,
+        // so neither projection needs a stack slot.
+        private bool TryEmitProjectedListFold(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [.., Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest },
+                        Pattern.Variable state, Pattern.Variable acc],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable item, Pattern.Variable updated] },
+                            Value: Expr.Call step
+                        },
+                            Expr.Call
+                        {
+                            Arguments: [.., Expr.Variable suffix, Expr.Variable next,
+                                Expr.List { Items: [Expr.Variable pushed], Tail: Expr.Variable previous }]
+                        } repeat
+                        ]
+                    }
+                } row,
+                {
+                    Guard: null, Patterns: [.., var nil, Pattern.Variable last, Pattern.Variable reversed],
+                    Body: Expr.Tuple
+                    {
+                        Items: [
+                            Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Reverse,
+                            DynamicRemote: false, Arguments: [Expr.Variable list]
+                        } finish,
+                            Expr.Variable returned]
+                    }
+                } end]
+                || !IsEmptyListPattern(nil) || !DistinctBindings(last, reversed)
+                || list.Name != reversed.Name || returned.Name != last.Name
+                || rest.Name != suffix.Name || updated.Name != next.Name || item.Name != pushed.Name
+                || previous.Name != acc.Name || !HasOrdinaryClosedTryTarget(repeat)
+                || repeat.Function != function.Name || repeat.Arguments.Count != function.Arity
+                || !HasOrdinaryClosedTryTarget(step) || !HasFixedTupleCallResult(step, 2))
+            {
+                return false;
+            }
+
+            int cursor = function.Arity - 3;
+            if (row.Patterns.Take(cursor).Any(p => p is not Erlang.Pattern.Variable)
+                || end.Patterns.Take(cursor).Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings([last, reversed, .. end.Patterns.Take(cursor)
+                    .OfType<Pattern.Variable>().Where(p => !IsWildcard(p))]))
+            {
+                return false;
+            }
+
+            var prefix = row.Patterns.Take(cursor).Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings([.. prefix, head, rest, acc, state, item, updated])
+                || !MatchesVariables(step.Arguments, [.. prefix, head, state])
+                || !MatchesVariables(repeat.Arguments.Take(cursor).ToArray(), prefix))
+            {
+                return false;
+            }
+
+            int done = Label();
+            int frame = cursor + 2;
+            owner.Op(IsNonemptyList, LabelTag, done);
+            owner.Operand(XRegisterTag, cursor);
+            EmitFrameAllocation(function.Arity, frame);
+            SaveOutgoingX(cursor + 2, 1);
+            for (int i = cursor - 1; i >= 0; i--)
+            {
+                SaveOutgoingX(i, frame - 1 - i);
+            }
+
+            owner.Op(GetList, XRegisterTag, cursor);
+            owner.Operand(XRegisterTag, cursor);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitCallLine(step, location);
+            Call(null, step.Function, step.Arguments.Count);
+
+            // Reserve the cons while X0 still roots both fields. The
+            // second extraction can target its outgoing argument directly.
+            EmitOwnedRecordHeap(2, 1);
+            owner.EmitTuplePart(0, 0, 1);
+            EmitFormatCons(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                1,
+                cursor + 2
+            );
+            owner.EmitTuplePart(0, 1, cursor + 1);
+            ReloadOutgoingY(0, cursor);
+            for (int i = cursor - 1; i >= 0; i--)
+            {
+                ReloadOutgoingY(frame - 1 - i, i);
+            }
+
+            int entry = entries[(function.Name, function.Arity)];
+            EmitTailLocal(owner.LocalCallTarget(function.Name, function.Arity, entry), function.Arity, frame);
+
+            Mark(done);
+            owner.EmitNilTest(XRegisterTag, cursor, failure);
+            EmitFrameAllocation(function.Arity, 1);
+            SaveOutgoingX(cursor + 1, 0);
+            owner.MoveToX0(XRegisterTag, cursor + 2);
+            owner.EmitCallLine(finish, location);
+            Call(finish.Module, finish.Function, 1);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
         private bool TryEmitPairStateFold(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [

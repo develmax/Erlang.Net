@@ -1,0 +1,21 @@
+~ '-meta_subtrees/1-lc$^0/1-0-'/1
+{label,1}
+{line,[{location,[101,114,108,95,115,121,110,116,97,120,46,101,114,108],8403}]}
+{func_info,{atom,erl_syntax},{atom,'-meta_subtrees/1-lc$^0/1-0-'},1}
+{label,2}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{allocate,1,1}
+{get_list,{x,0},{x,0},{y,0}}
+{line,[{location,[101,114,108,95,115,121,110,116,97,120,46,101,114,108],8402}]}
+{call,1,{erl_syntax,'-meta_subtrees/1-lc$^1/1-1-',1}}
+{line,[{location,[101,114,108,95,115,121,110,116,97,120,46,101,114,108],8401}]}
+{call,1,{erl_syntax,list,1}}
+{swap,{y,0},{x,0}}
+{line,[{location,[101,114,108,95,115,121,110,116,97,120,46,101,114,108],8403}]}
+{call,1,{erl_syntax,'-meta_subtrees/1-lc$^0/1-0-',1}}
+{test_heap,2,1}
+{put_list,{y,0},{x,0},{x,0}}
+{deallocate,1}
+return
+{label,3}
+return

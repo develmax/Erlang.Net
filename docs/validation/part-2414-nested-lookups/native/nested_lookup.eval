@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=nested_lookup,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R={info,id,first},C=fun(X)->{cfg,[{k,[{first,X}]}],fallback} end,
+{kind,chosen,{R,v}}=M:run(R,k,C({kind,v})),
+{skip,default,k}=M:run(R,k,C({skip,ignored})),{skip,default,k}=M:run(R,k,C(undefined)),
+{skip,default,fallback}=M:open(invalid,missing,C(wrong)),
+{'EXIT',{{badrecord,invalid},_}}=(catch M:open(invalid,k,C(wrong))),
+{'EXIT',{{case_clause,wrong},_}}=(catch M:run(R,k,C(wrong))),
+{'EXIT',{{badrecord,wrong},_}}=(catch M:run(R,k,wrong)),
+io:format("ok~n"),halt().

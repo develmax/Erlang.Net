@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=loop_sources,{module,M}=code:load_abs(filename:rootname(File)),
+[{y,b},{y,a}]=M:run([a,b]),[]=M:run([]),[{y,[a|bad]}]=M:run([[a|bad]]),
+[{y,a}]=M:either(true,[a]),{'EXIT',{{bad_generator,tail},_}}=catch M:either(false,[a|tail]),
+{'EXIT',{{bad_generator,bad},_}}=catch M:open(bad),
+{'EXIT',{function_clause,_}}=catch M:run(bad),[{y,a},{y,b}]=M:tuple({a,b}),[{y,1},{y,2}]=M:binary(<<1,2>>),
+[{y,key}]=M:keys(#{key=>val}),{'EXIT',{badarg,_}}=catch M:tuple(bad),
+{'EXIT',{badarg,_}}=catch M:binary(not_a_binary),
+{'EXIT',{{bad_generator,tail},_}}=catch M:suffix([z],tail),
+io:format("ok~n"),halt().

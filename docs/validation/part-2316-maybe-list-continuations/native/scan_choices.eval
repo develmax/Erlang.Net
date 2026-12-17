@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=scan_choices,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+X={box,yes,x},Y={box,no,x},Z={box,yes,z},K={by_name,x},
+true=M:matches(K,X),false=M:matches(K,Z),true=M:matches({by_key,term_to_binary(x)},X),
+{error,not_found}=M:scan(a,b,c,[],K,e,f),
+ok=M:scan(accept,b,c,[Z,Y,X],K,e,f),receive {accept,c,b,X}->ok after 0->halt(1) end,
+{error,not_found}=M:scan(reject,b,c,[X],K,e,f),receive {reject,c,b,X}->ok after 0->halt(2) end,
+try M:matches({other,1},X) of _->halt(3) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

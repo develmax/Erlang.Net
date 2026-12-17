@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=protected_values,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{ok,42}=M:invoke(42),no=M:invoke(no),{failed,{reason,oops}}=M:invoke(boom),
+try M:invoke(raised) of _->error(accepted) catch throw:raised->ok end,
+42=M:changed(42),no=M:changed(no),{ok,42}=M:strict(42),
+try M:strict(no) of _->error(accepted) catch error:{try_clause,no}->ok end,
+io:format("ok~n"),halt().

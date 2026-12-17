@@ -1,0 +1,18 @@
+[Ct]=init:get_plain_arguments(),
+C=ct_conn_log_h,{ok,Beam}=file:read_file(Ct),{module,C}=code:load_binary(C,Ct,Beam),
+Self=self(),GL=spawn(fun Loop()->receive
+  {io_request,Pid,Ref,{put_chars,_,Mod,Fun,Args}} ->
+      [Fmt|Rest]=Args,Chars=unicode:characters_to_binary(apply(Mod,Fun,[lists:flatten(Fmt)|Rest])),
+      Self ! {data,Chars}, Pid ! {io_reply,Ref,ok},Loop();
+  stop->ok end end),
+{ok,S}=C:init({GL,[{ct_telnet,{html,[]}}],[{prefix,full}]}),
+{ok,S}=C:handle_event({info_report,GL,{Self,{ct_connection,ct_telnet,send,demo},[]}},S),
+GL ! {io_request,Self,done,{put_chars,unicode,io_lib,format,["~s",["barrier"]]}},
+receive {data,<<"barrier">>} -> ok; {data,_} -> error(unexpected_header) after 1000->error(no_barrier) end,
+lists:foreach(fun({Action,Expected})->
+{ok,S}=C:handle_event({info_report,GL,{Self,{ct_connection,ct_telnet,Action,demo},{"~s",["payload"]}}},S),
+receive {data,Bin}->true=byte_size(Bin)>80,true=binary:match(Bin,Expected)=/=nomatch,true=binary:match(Bin,<<"CT_TELNET">>)=/=nomatch,true=binary:match(Bin,<<"= Client ">>)=/=nomatch after 1000->error(no_header) end,
+io:format("~p ~s~n",[Action,Expected]) end,
+[{open,<<"opened session to">>},{close,<<"closed session to">>},{connect,<<"connected to">>},{disconnect,<<"disconnected from">>},
+ {send,<<"----->">>},{cmd,<<"----->">>},{recv,<<"<-----">>},{unknown,<<"<---->">>}]),
+GL ! stop,io:format("header ok~n"),halt().

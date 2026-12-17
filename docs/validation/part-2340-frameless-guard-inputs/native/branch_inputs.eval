@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=branch_inputs,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+found=M:select([key],[key]),none=M:select([a],[b]),a=M:select([a,b],[a]),0=M:select([],[]),
+miss=M:check([]),one=M:check([key]),many=M:check([key,x]),
+empty=M:open(fun(_)->false end,[]),no=M:guarded([x],true),
+try M:open(fun(_)->other end,[]) of _->error(accepted) catch error:{case_clause,other}->ok end,
+try M:guarded([key],false) of _->error(accepted) catch error:{case_clause,true}->ok end,
+io:format("ok~n"),halt().

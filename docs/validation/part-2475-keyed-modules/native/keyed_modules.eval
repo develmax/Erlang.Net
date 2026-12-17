@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=keyed_modules,{module,M}=code:load_abs(filename:rootname(File)),
+done=M:run([]),done=M:run([a,{other,absent_key_module,x},{mode,1,v},{mode,erlang,v}|bad]),
+Pid=self(), {'EXIT',{undef,[{absent_key_module,accept,[selected,Pid,{ok,42}],_}|_]}}=(catch M:run([{mode,absent_key_module,{ok,42}}])),
+done=M:open(1,[{1.0,absent_key_module,ok}]),io:format("ok~n"),halt().

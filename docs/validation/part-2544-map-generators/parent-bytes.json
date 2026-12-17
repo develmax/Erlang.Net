@@ -1,0 +1,42 @@
+{
+  "lib\\erts-17.1\\ebin\\prim_socket.beam": {
+    "status": "Different",
+    "expected": "bb6fa9a9818d333a442f4e7ea31389dab6e609db6c81fd5e765fa601c017b863",
+    "actual": "d249fc602cd683320ede27b2631926a05baadc6fe4fd9191d18d82601d038083"
+  },
+  "lib\\kernel-11.0.4\\ebin\\gen_tcp_socket.beam": {
+    "status": "Different",
+    "expected": "26aa6598b47f9331cf7a7f2f561ba3b23d6fd3c97d21cb5e2b77185ecae96541",
+    "actual": "b39f76b2c64b6e04b3f5458f22767ecbe19e5edcd9d4bf2873334fc4db464ef2"
+  },
+  "lib\\kernel-11.0.4\\ebin\\inet.beam": {
+    "status": "Different",
+    "expected": "7b5a7b2f505f7bc1cedc667d7dba0f7ccb0990eeb89b73b9b0ac7dfc81444ab5",
+    "actual": "879d0b664f5cf22d2991e006a94094b9483595ac5e4792194863f147b2d0f9d5"
+  },
+  "lib\\kernel-11.0.4\\ebin\\net.beam": {
+    "status": "Different",
+    "expected": "e41de259ea029d67da4318b4025c30971aee9479e1ff772880c1460682d1fcfb",
+    "actual": "d38afdc8e73946d9109e1e59eaeafdc702c7409153bb5a588ab275b1197d61de"
+  },
+  "lib\\observer-2.19\\ebin\\observer_perf_wx.beam": {
+    "status": "Different",
+    "expected": "8b74e0e18e003c06dadfcdfe50d8395f2b3721feb903eff0a3d2c446faf9d9dd",
+    "actual": "d766ee8ee8a161d889f9e391861eaf8dded62128d7e5f1d4276ae019144aa099"
+  },
+  "lib\\runtime_tools-2.5\\ebin\\msacc.beam": {
+    "status": "Different",
+    "expected": "2ddc19c18f91ffedd791fa6cffc77559513057470602b1822592035da00e5ae7",
+    "actual": "b5b82474e81309a135785ba05eaa6e9a646d5288479a875ffaa3db880fc0074b"
+  },
+  "lib\\stdlib-8.1\\ebin\\argparse.beam": {
+    "status": "Different",
+    "expected": "9af785c966f3916070be17f3b42b39c59bf6c49633e06d245731f1bdc94736c5",
+    "actual": "5985fa02aef486c5713e1d3269a5c4d8b138322f30273f3da3ecadd81e18c07e"
+  },
+  "lib\\stdlib-8.1\\ebin\\edlin_expand.beam": {
+    "status": "Different",
+    "expected": "2b276446114ad6d2493536d232f3efbdc3e36cc3b28cf80afe3ef5689f958533",
+    "actual": "c7da09c0784d3a64ac702e518f438a40d90d1a8be6e8ea49cd63905b1ba1546c"
+  }
+}

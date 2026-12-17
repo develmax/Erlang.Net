@@ -1,0 +1,3070 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 95,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-traverse/4-fun-0-'/2"
+      ],
+      [
+        "dialyzer_dep",
+        "state__add_letrecs/3"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse/4"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse_clauses/6"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "abstract_code/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "avp_arities/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_arity/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_arities/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_name/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_enumerated_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_imported_avp_header/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_rec2msg/2"
+      ],
+      [
+        "diameter_codegen",
+        "enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_dict/1"
+      ],
+      [
+        "diameter_codegen",
+        "from_dict/4"
+      ],
+      [
+        "diameter_codegen",
+        "gen_hrl/2"
+      ],
+      [
+        "diameter_codegen",
+        "make_hrl_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "make_record_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_header/2"
+      ],
+      [
+        "diameter_codegen",
+        "write/3"
+      ],
+      [
+        "diameter_service",
+        "'-info_pid/2-fun-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_transport/2-fun-0-'/4"
+      ],
+      [
+        "diameter_service",
+        "accepted/3"
+      ],
+      [
+        "diameter_service",
+        "all_peers/2"
+      ],
+      [
+        "diameter_service",
+        "caps/2"
+      ],
+      [
+        "diameter_service",
+        "connection_info/2"
+      ],
+      [
+        "diameter_service",
+        "connection_info3/3"
+      ],
+      [
+        "diameter_service",
+        "connections_info/2"
+      ],
+      [
+        "diameter_service",
+        "find_incoming_app/4"
+      ],
+      [
+        "diameter_service",
+        "fltr_all/3"
+      ],
+      [
+        "diameter_service",
+        "fltr_any/3"
+      ],
+      [
+        "diameter_service",
+        "i/1"
+      ],
+      [
+        "diameter_service",
+        "info_connections/1"
+      ],
+      [
+        "diameter_service",
+        "info_peer/3"
+      ],
+      [
+        "diameter_service",
+        "info_pid/2"
+      ],
+      [
+        "diameter_service",
+        "info_port/1"
+      ],
+      [
+        "diameter_service",
+        "keyfind/3"
+      ],
+      [
+        "diameter_service",
+        "map_info/3"
+      ],
+      [
+        "diameter_service",
+        "merge_opts/2"
+      ],
+      [
+        "diameter_service",
+        "notify/2"
+      ],
+      [
+        "diameter_service",
+        "notify/3"
+      ],
+      [
+        "diameter_service",
+        "peer_acc/2"
+      ],
+      [
+        "diameter_service",
+        "peer_cb/3"
+      ],
+      [
+        "diameter_service",
+        "peer_info/1"
+      ],
+      [
+        "diameter_service",
+        "reconnect/2"
+      ],
+      [
+        "diameter_service",
+        "service_opts/1"
+      ],
+      [
+        "diameter_service",
+        "ss/3"
+      ],
+      [
+        "diameter_service",
+        "st/3"
+      ],
+      [
+        "diameter_service",
+        "stop/2"
+      ],
+      [
+        "diameter_service",
+        "watchdog_down/2"
+      ],
+      [
+        "diameter_service",
+        "wd/5"
+      ],
+      [
+        "diameter_service",
+        "which_connections1/2"
+      ],
+      [
+        "diameter_service",
+        "which_watchdogs/1"
+      ],
+      [
+        "erl_pp",
+        "'-legalize_vars/1-fun-0-'/2"
+      ],
+      [
+        "erl_pp",
+        "'-wordtable/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_pp",
+        "bit_elem/2"
+      ],
+      [
+        "erl_pp",
+        "guard_type/2"
+      ],
+      [
+        "erl_pp",
+        "legalize_name/3"
+      ],
+      [
+        "erl_pp",
+        "record_field/2"
+      ],
+      [
+        "erl_pp",
+        "same_line/4"
+      ],
+      [
+        "erl_pp",
+        "write_a_string/4"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform_sub_tree/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-enc_transform_sub_tree/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-encode_extensions/1-fun-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_cert1/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_otp_cert_polices/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "activate_waiting_readers/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "activate_waiting_readers_or_maybe_writer/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "get_targets/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "handle_maybe_active_or_waiting_down/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "invalidate/0"
+      ],
+      [
+        "ttb",
+        "do_tracer/3"
+      ],
+      [
+        "ttb",
+        "ensure_no_overloaded_nodes/0"
+      ],
+      [
+        "ttb",
+        "ensure_opt/1"
+      ],
+      [
+        "ttb",
+        "fetch_report/4"
+      ],
+      [
+        "ttb",
+        "fix_dot/1"
+      ],
+      [
+        "ttb",
+        "get_file/2"
+      ],
+      [
+        "ttb",
+        "handler/2"
+      ],
+      [
+        "ttb",
+        "init/2"
+      ],
+      [
+        "ttb",
+        "init_collector/4"
+      ],
+      [
+        "ttb",
+        "loop/2"
+      ],
+      [
+        "ttb",
+        "make_node_alive/2"
+      ],
+      [
+        "ttb",
+        "no_store_p/2"
+      ],
+      [
+        "ttb",
+        "prepare/1"
+      ],
+      [
+        "ttb",
+        "read_traci/1"
+      ],
+      [
+        "ttb",
+        "receive_files/4"
+      ],
+      [
+        "ttb",
+        "run_config/1"
+      ],
+      [
+        "ttb",
+        "start/1"
+      ],
+      [
+        "ttb",
+        "start_trace/4"
+      ],
+      [
+        "ttb",
+        "store/2"
+      ],
+      [
+        "ttb",
+        "try_send_flush_tick/1"
+      ],
+      [
+        "ttb",
+        "ts/0"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 22,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "state__new/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-cs_custom_avp/2-fun-0-'/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-m_enum/3-fun-0-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-info_peers/1-fun-1-'/5"
+      ],
+      [
+        "diameter_service",
+        "'-share_peers/2-fun-0-'/4"
+      ],
+      [
+        "diameter_service",
+        "'-start/5-fun-0-'/7"
+      ],
+      [
+        "diameter_service",
+        "conn_list/1"
+      ],
+      [
+        "diameter_service",
+        "eval/3"
+      ],
+      [
+        "erl_pp",
+        "call/4"
+      ],
+      [
+        "erl_pp",
+        "consecutive/6"
+      ],
+      [
+        "erl_pp",
+        "frmt/3"
+      ],
+      [
+        "erl_pp",
+        "fun_clause/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "dec_transform_dist_point/1"
+      ],
+      [
+        "snmpa_target_cache",
+        "handle_maybe_active_down/2"
+      ],
+      [
+        "ttb",
+        "'-fetch/4-fun-0-'/2"
+      ],
+      [
+        "ttb",
+        "'-run_config/1-fun-0-'/1"
+      ],
+      [
+        "ttb",
+        "fetch_partial_result/3"
+      ],
+      [
+        "ttb",
+        "format_opt/1"
+      ],
+      [
+        "ttb",
+        "no_store_write_trace_info/2"
+      ],
+      [
+        "ttb",
+        "resume_trace/1"
+      ],
+      [
+        "ttb",
+        "tracer/2"
+      ],
+      [
+        "ttb",
+        "write_info/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 31,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "state__add_deps/3"
+      ],
+      [
+        "dialyzer_dep",
+        "state__add_esc/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_hrl_forms/1-fun-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-name2rec/1-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_base_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "pp/2"
+      ],
+      [
+        "diameter_service",
+        "'-filter/3-fun-2-'/3"
+      ],
+      [
+        "diameter_service",
+        "connection_up/2"
+      ],
+      [
+        "diameter_service",
+        "connection_up/4"
+      ],
+      [
+        "diameter_service",
+        "find_incoming_app/3"
+      ],
+      [
+        "diameter_service",
+        "info_stats/1"
+      ],
+      [
+        "diameter_service",
+        "insert_peer/4"
+      ],
+      [
+        "diameter_service",
+        "peer_down/2"
+      ],
+      [
+        "diameter_service",
+        "pick_peer/4"
+      ],
+      [
+        "diameter_service",
+        "pick_peer/5"
+      ],
+      [
+        "diameter_service",
+        "report_status/5"
+      ],
+      [
+        "diameter_service",
+        "shutdown/2"
+      ],
+      [
+        "diameter_service",
+        "start/3"
+      ],
+      [
+        "diameter_service",
+        "wd_down/2"
+      ],
+      [
+        "erl_pp",
+        "'-legalize_vars/1-fun-1-'/2"
+      ],
+      [
+        "erl_pp",
+        "constraint/2"
+      ],
+      [
+        "erl_pp",
+        "field_type/2"
+      ],
+      [
+        "erl_pp",
+        "fun_type/2"
+      ],
+      [
+        "erl_pp",
+        "lattribute/2"
+      ],
+      [
+        "erl_pp",
+        "ltype/2"
+      ],
+      [
+        "erl_pp",
+        "map_pair_type/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "oid_to_ml_dsa_algo/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "oid_to_ml_kem_algo/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "oid_to_slh_dsa_algo/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "translate_cert_polices/1"
+      ],
+      [
+        "ttb",
+        "handler2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "traverse_list/5"
+      ],
+      [
+        "diameter_codegen",
+        "avp_info/1"
+      ],
+      [
+        "diameter_service",
+        "'-call_module/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "fltr_all/5"
+      ],
+      [
+        "diameter_service",
+        "fltr_first/5"
+      ],
+      [
+        "diameter_service",
+        "watchdog/6"
+      ],
+      [
+        "erl_pp",
+        "'-handle_step/4-fun-0-'/4"
+      ],
+      [
+        "erl_pp",
+        "guard_no_when/2"
+      ],
+      [
+        "erl_pp",
+        "pname/1"
+      ],
+      [
+        "snmpa_target_cache",
+        "'-get_targets/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ttb",
+        "seq_trigger_ms/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 8,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "filter/1"
+      ],
+      [
+        "diameter_service",
+        "handle_call/3"
+      ],
+      [
+        "diameter_service",
+        "transition/2"
+      ],
+      [
+        "diameter_service",
+        "whois/1"
+      ],
+      [
+        "erl_pp",
+        "sep/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "extension_id/1"
+      ],
+      [
+        "snmpa_target_cache",
+        "handle_info/2"
+      ],
+      [
+        "ttb",
+        "'-no_store_p/2-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 32,
+    "modules": 5,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-merge_outs/2-zlc$^0/2-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_arities/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_record_forms/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-all_peers/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-caps/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-complete/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_connections/1-lc$^3/1-3-'/4"
+      ],
+      [
+        "diameter_service",
+        "'-insert_peer/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-insert_peer/4-lc$^1/1-1-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-insert_peer/4-lc$^2/1-2-'/5"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^3/1-4-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-merge_opts/2-lc$^4/1-3-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-rpu/4-fun-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-tagged_info/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-which_watchdogs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-which_watchdogs/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform/1-lc$^2/1-1-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-dec_transform/1-lc$^3/1-0-'/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-enc_transform/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ttb",
+        "'-do_stop/4-inlined-1-'/1"
+      ],
+      [
+        "ttb",
+        "'-loop/2-lc$^2/1-1-'/1"
+      ],
+      [
+        "ttb",
+        "'-start_trace/4-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 17,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-state__new/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "dialyzer_dep",
+        "'-state__new/1-lc$^3/1-3-'/2"
+      ],
+      [
+        "dialyzer_dep",
+        "bind_list1/3"
+      ],
+      [
+        "dialyzer_dep",
+        "merge_outs/2"
+      ],
+      [
+        "diameter_service",
+        "'-conn_acc/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-ms/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-which_connections/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "cm/4"
+      ],
+      [
+        "diameter_service",
+        "fltr_first/3"
+      ],
+      [
+        "diameter_service",
+        "which_watchdogs/2"
+      ],
+      [
+        "erl_pp",
+        "'-falist/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_pp",
+        "has_nl/1"
+      ],
+      [
+        "snmpa_target_cache",
+        "active_waiting_writer/1"
+      ],
+      [
+        "ttb",
+        "collector/4"
+      ],
+      [
+        "ttb",
+        "get_node/1"
+      ],
+      [
+        "ttb",
+        "opt/2"
+      ],
+      [
+        "ttb",
+        "run_history/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 15,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_id/1"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_name/1"
+      ],
+      [
+        "diameter_service",
+        "filter/3"
+      ],
+      [
+        "diameter_service",
+        "filter/5"
+      ],
+      [
+        "diameter_service",
+        "ms/2"
+      ],
+      [
+        "diameter_service",
+        "q_restart/2"
+      ],
+      [
+        "erl_pp",
+        "fun_clauses/3"
+      ],
+      [
+        "erl_pp",
+        "lexpr/3"
+      ],
+      [
+        "snmpa_target_cache",
+        "handle_call/3"
+      ],
+      [
+        "snmpa_target_cache",
+        "handle_cast/2"
+      ],
+      [
+        "ttb",
+        "'-do_tracer/3-fun-1-'/5"
+      ],
+      [
+        "ttb",
+        "'-write_info/3-fun-0-'/4"
+      ],
+      [
+        "ttb",
+        "do_stop/4"
+      ],
+      [
+        "ttb",
+        "ip_to_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "bind_pats_list/3"
+      ],
+      [
+        "dialyzer_dep",
+        "set__union/2"
+      ],
+      [
+        "dialyzer_dep",
+        "state__store_callsite/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "caps_filter/2"
+      ],
+      [
+        "erl_pp",
+        "sig_type/1"
+      ],
+      [
+        "erl_pp",
+        "stack_backtrace/3"
+      ],
+      [
+        "pubkey_cert_records",
+        "'-decode_extensions/2-fun-0-'/2"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_supportedPublicKey/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 17,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-2-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_custom_avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "field/1"
+      ],
+      [
+        "diameter_codegen",
+        "imported_avp/3"
+      ],
+      [
+        "diameter_service",
+        "call_module/4"
+      ],
+      [
+        "diameter_service",
+        "remote_peer_up/4"
+      ],
+      [
+        "diameter_service",
+        "share_peers/2"
+      ],
+      [
+        "diameter_service",
+        "sp/3"
+      ],
+      [
+        "diameter_service",
+        "start/5"
+      ],
+      [
+        "diameter_service",
+        "start_fsm/2"
+      ],
+      [
+        "diameter_service",
+        "tc_timeout/2"
+      ],
+      [
+        "diameter_service",
+        "terminate/2"
+      ],
+      [
+        "erl_pp",
+        "bit_elem_type/1"
+      ],
+      [
+        "erl_pp",
+        "lc_qual/2"
+      ],
+      [
+        "ttb",
+        "'-clients/2-fun-2-'/1"
+      ],
+      [
+        "ttb",
+        "check_exists/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 10,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "empty_value/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "vendor_id_map/1"
+      ],
+      [
+        "diameter_service",
+        "delete_peer/2"
+      ],
+      [
+        "diameter_service",
+        "unexpected/3"
+      ],
+      [
+        "snmpa_target_cache",
+        "terminate/2"
+      ],
+      [
+        "ttb",
+        "'-do_stop/4-fun-1-'/3"
+      ],
+      [
+        "ttb",
+        "do_format/4"
+      ],
+      [
+        "ttb",
+        "get_next/1"
+      ],
+      [
+        "ttb",
+        "get_nodes/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-state__new/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-info_info/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-info_info/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_service",
+        "'-transport/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_pp",
+        "maybe_sep1/9"
+      ],
+      [
+        "ttb",
+        "'-run_history/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ttb",
+        "'-run_history/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "ttb",
+        "check_config/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "is_escape_op/3"
+      ],
+      [
+        "dialyzer_dep",
+        "is_literal_op/2"
+      ],
+      [
+        "dialyzer_dep",
+        "is_literal_op/3"
+      ],
+      [
+        "diameter_codegen",
+        "v/4"
+      ],
+      [
+        "diameter_service",
+        "keys/2"
+      ],
+      [
+        "ttb",
+        "get_fetch_dir/2"
+      ],
+      [
+        "ttb",
+        "get_handler/2"
+      ],
+      [
+        "ttb",
+        "transform_flags/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "encode_avp_flags/1"
+      ],
+      [
+        "diameter_codegen",
+        "encode_msg_flags/1"
+      ],
+      [
+        "erl_pp",
+        "bit_elems/2"
+      ],
+      [
+        "erl_pp",
+        "guard0/2"
+      ],
+      [
+        "erl_pp",
+        "latin1_state/1"
+      ],
+      [
+        "erl_pp",
+        "unicode_state/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "decode_extensions/2"
+      ],
+      [
+        "ttb",
+        "procs_ports/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "files/2"
+      ],
+      [
+        "diameter_codegen",
+        "include/2"
+      ],
+      [
+        "diameter_service",
+        "find_outgoing_app/2"
+      ],
+      [
+        "diameter_service",
+        "info_peer/1"
+      ],
+      [
+        "diameter_service",
+        "rpu/4"
+      ],
+      [
+        "diameter_service",
+        "which_connections/1"
+      ],
+      [
+        "erl_pp",
+        "legalize_vars/1"
+      ],
+      [
+        "ttb",
+        "string2ms/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 7,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "output/1"
+      ],
+      [
+        "dialyzer_dep",
+        "set__is_element/2"
+      ],
+      [
+        "dialyzer_dep",
+        "set__size/1"
+      ],
+      [
+        "dialyzer_dep",
+        "set__to_ordsets/1"
+      ],
+      [
+        "diameter_codegen",
+        "mod/2"
+      ],
+      [
+        "diameter_service",
+        "handle_info/2"
+      ],
+      [
+        "ttb",
+        "ms/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "bind_list/3"
+      ],
+      [
+        "diameter_service",
+        "local_peer_up/4"
+      ],
+      [
+        "diameter_service",
+        "restart/1"
+      ],
+      [
+        "erl_pp",
+        "abstract/2"
+      ],
+      [
+        "erl_pp",
+        "indent/2"
+      ],
+      [
+        "ttb",
+        "'-loop/2-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "cs_imported_avp/3"
+      ],
+      [
+        "diameter_service",
+        "config_dict/1"
+      ],
+      [
+        "diameter_service",
+        "send_event/1"
+      ],
+      [
+        "diameter_service",
+        "watchdog_down/3"
+      ],
+      [
+        "erl_pp",
+        "lfunction/2"
+      ],
+      [
+        "ttb",
+        "'-do_stop/4-fun-3-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "is_escape_op/2"
+      ],
+      [
+        "diameter_codegen",
+        "eaf/2"
+      ],
+      [
+        "erl_pp",
+        "word/2"
+      ],
+      [
+        "ttb",
+        "decode_filename/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-0-'/1"
+      ],
+      [
+        "diameter_service",
+        "pick/3"
+      ],
+      [
+        "erl_pp",
+        "line_size/3"
+      ],
+      [
+        "ttb",
+        "arg_list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 13,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "map__add/3"
+      ],
+      [
+        "dialyzer_dep",
+        "state__calls/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__deps/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__esc/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__get_rvals/2"
+      ],
+      [
+        "dialyzer_dep",
+        "state__letrecs/1"
+      ],
+      [
+        "dialyzer_dep",
+        "state__num_rvals/1"
+      ],
+      [
+        "diameter_service",
+        "close/1"
+      ],
+      [
+        "diameter_service",
+        "connection_down/3"
+      ],
+      [
+        "diameter_service",
+        "connection_up/3"
+      ],
+      [
+        "diameter_service",
+        "reopen/3"
+      ],
+      [
+        "diameter_service",
+        "state_cb/3"
+      ],
+      [
+        "pubkey_cert_records",
+        "encode_supportedPublicKey/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "remod/2"
+      ],
+      [
+        "erl_pp",
+        "fold_vars/3"
+      ],
+      [
+        "erl_pp",
+        "map_vars/2"
+      ],
+      [
+        "erl_pp",
+        "options/1"
+      ],
+      [
+        "ttb",
+        "check_client/2"
+      ],
+      [
+        "ttb",
+        "format/4"
+      ],
+      [
+        "ttb",
+        "write_config/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_imported_avp_name/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_custom_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_enumerated_avp/1"
+      ],
+      [
+        "diameter_service",
+        "info_apps/1"
+      ],
+      [
+        "diameter_service",
+        "start_tc/3"
+      ],
+      [
+        "ttb",
+        "clients/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "transport/1"
+      ],
+      [
+        "erl_pp",
+        "bit_elem_types/1"
+      ],
+      [
+        "erl_pp",
+        "cr_clause/2"
+      ],
+      [
+        "erl_pp",
+        "fl1/5"
+      ],
+      [
+        "erl_pp",
+        "try_clause/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "bind_defs/2"
+      ],
+      [
+        "dialyzer_dep",
+        "traverse_defs/5"
+      ],
+      [
+        "diameter_service",
+        "bins_sum2/2"
+      ],
+      [
+        "erl_pp",
+        "message/2"
+      ],
+      [
+        "erl_pp",
+        "specattr/2"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-1-'/1"
+      ],
+      [
+        "diameter_service",
+        "'-rpu/4-fun-0-'/3"
+      ],
+      [
+        "diameter_service",
+        "'-transport/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ttb",
+        "'-do_stop/4-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_id/1"
+      ],
+      [
+        "diameter_service",
+        "ipi/2"
+      ],
+      [
+        "erl_pp",
+        "'-fl/7-fun-0-'/6"
+      ],
+      [
+        "erl_pp",
+        "hash_after_integer/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "wrap/3"
+      ],
+      [
+        "diameter_service",
+        "choose/3"
+      ],
+      [
+        "diameter_service",
+        "default_tc/2"
+      ],
+      [
+        "erl_pp",
+        "indentation/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "bins_sum3/3"
+      ],
+      [
+        "erl_pp",
+        "f/5"
+      ],
+      [
+        "erl_pp",
+        "fl/7"
+      ],
+      [
+        "ttb",
+        "wait_for_fetch/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "complete/1"
+      ],
+      [
+        "diameter_service",
+        "tc/3"
+      ],
+      [
+        "erl_pp",
+        "lattribute/3"
+      ],
+      [
+        "ttb",
+        "proc_port/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "tu/1"
+      ],
+      [
+        "diameter_service",
+        "do_await_service_cleanup/2"
+      ],
+      [
+        "erl_pp",
+        "insert_newlines/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "config_acc/2"
+      ],
+      [
+        "erl_pp",
+        "record_name/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "namedCurves/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 9,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "primop/3"
+      ],
+      [
+        "dialyzer_dep",
+        "remote_call/3"
+      ],
+      [
+        "diameter_codegen",
+        "avp_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_name2rec/2"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_arity_1/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_header/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_msg_header/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "put_list",
+    "functions": 8,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "handle_cast/2"
+      ],
+      [
+        "ttb",
+        "ctp/2"
+      ],
+      [
+        "ttb",
+        "ctp/3"
+      ],
+      [
+        "ttb",
+        "ctpg/2"
+      ],
+      [
+        "ttb",
+        "ctpg/3"
+      ],
+      [
+        "ttb",
+        "ctpl/2"
+      ],
+      [
+        "ttb",
+        "ctpl/3"
+      ],
+      [
+        "ttb",
+        "write_trace_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "bins_sum/2"
+      ],
+      [
+        "diameter_service",
+        "share_peer/5"
+      ],
+      [
+        "ttb",
+        "dump_ti/2"
+      ],
+      [
+        "ttb",
+        "interpret_binary/3"
+      ],
+      [
+        "ttb",
+        "read_config/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "merge_service/2"
+      ],
+      [
+        "erl_pp",
+        "lexprs/2"
+      ],
+      [
+        "erl_pp",
+        "ltypes/2"
+      ],
+      [
+        "erl_pp",
+        "record_fields/2"
+      ],
+      [
+        "erl_pp",
+        "tuple/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-a_record/3-fun-0-'/3"
+      ],
+      [
+        "erl_pp",
+        "'-lexprs/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_pp",
+        "'-ltypes/3-lc$^0/1-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "call_only",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp_name/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_header/3-fun-0-'/3"
+      ],
+      [
+        "ttb",
+        "'-do_stop/4-fun-2-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-2-'/2"
+      ],
+      [
+        "erl_pp",
+        "lc_quals/2"
+      ],
+      [
+        "erl_pp",
+        "nonzero/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-include/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_service",
+        "cfg_acc/2"
+      ],
+      [
+        "diameter_service",
+        "peer_dict/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "a_record/2"
+      ],
+      [
+        "diameter_service",
+        "peer_down/4"
+      ],
+      [
+        "diameter_service",
+        "peer_up/4"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_avp_header/3"
+      ],
+      [
+        "ttb",
+        "'-clients/2-fun-1-'/4"
+      ],
+      [
+        "ttb",
+        "copy_partials/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "peers/4"
+      ],
+      [
+        "erl_pp",
+        "maybe_newlines/6"
+      ],
+      [
+        "erl_pp",
+        "maybe_sep/6"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "incr/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "dec/1"
+      ],
+      [
+        "snmpa_target_cache",
+        "inc/1"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "spacetab/0"
+      ],
+      [
+        "ttb",
+        "get_fd/1"
+      ],
+      [
+        "ttb",
+        "nods/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "state/1"
+      ],
+      [
+        "ttb",
+        "run_config/2"
+      ],
+      [
+        "ttb",
+        "stop/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-state__store_callsite/4-fun-0-'/3"
+      ],
+      [
+        "diameter_service",
+        "mod_state/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "add_external/1"
+      ],
+      [
+        "erl_pp",
+        "map_field/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_msg_header/4"
+      ],
+      [
+        "diameter_service",
+        "info_peers/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "do_write/3"
+      ],
+      [
+        "ttb",
+        "stop_opts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "cs/2"
+      ],
+      [
+        "ttb",
+        "get_procinfo/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "error_report/3"
+      ],
+      [
+        "erl_pp",
+        "simple_type/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "peer_acc/4"
+      ],
+      [
+        "erl_pp",
+        "binary_type/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "'-insert_sep/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "is_writer/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "m_enum/3"
+      ],
+      [
+        "diameter_codegen",
+        "msg2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "name2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "rec2msg/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "write_atom/2"
+      ],
+      [
+        "erl_pp",
+        "write_char/2"
+      ],
+      [
+        "erl_pp",
+        "write_singleton_atom_type/2"
+      ],
+      [
+        "erl_pp",
+        "write_string/2"
+      ],
+      [
+        "erl_pp",
+        "write_value/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "binary_caps/2"
+      ],
+      [
+        "diameter_service",
+        "complete_info/2"
+      ],
+      [
+        "diameter_service",
+        "remotes/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "nsz/2"
+      ],
+      [
+        "erl_pp",
+        "spaces/2"
+      ],
+      [
+        "erl_pp",
+        "write_a_string/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "info_caps/1"
+      ],
+      [
+        "diameter_service",
+        "mk_app/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "init_shared/1"
+      ],
+      [
+        "diameter_service",
+        "nodeup/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "cond_clause/2"
+      ],
+      [
+        "erl_pp",
+        "if_clause/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "pubkey_cert_records",
+        "dec_transform/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "enc_transform/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "pubkey_cert_records",
+        "supportedCurvesTypes/1"
+      ],
+      [
+        "pubkey_cert_records",
+        "supportedPublicKeyAlgorithms/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_target_cache",
+        "insert/2"
+      ],
+      [
+        "snmpa_target_cache",
+        "targets/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "timestamp/1"
+      ],
+      [
+        "ttb",
+        "update_procinfo/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "'-map__finalize/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "is_only_external/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "merge_outs/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "set__filter/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "state__store_num_rvals/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_dep",
+        "traverse_clauses/5"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-c_imported_avp_name/2-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-cs_imported_avp/3-fun-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "arity/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_empty_value/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "getr/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "caps_filter/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "connection_info2/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "eq/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "is_remote/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "service_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "stop/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "tagged_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_service",
+        "tc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_service",
+        "transport/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "'-fun_clauses/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "func_clause/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "lguard/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_pp",
+        "list/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "nl_indent/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "trim",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_pp",
+        "typeattr/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_target_cache",
+        "do_init/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ttb",
+        "do_write_config/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "fetch/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "get_et_handler/0"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "get_first/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "get_metafile/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "get_term/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ttb",
+        "host/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "make_node_dead/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ttb",
+        "run_printed/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ttb",
+        "stop_return/2"
+      ]
+    ]
+  }
+]

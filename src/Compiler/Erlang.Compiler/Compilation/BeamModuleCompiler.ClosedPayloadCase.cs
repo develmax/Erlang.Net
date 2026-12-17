@@ -30,6 +30,31 @@ internal sealed partial class BeamModuleCompiler
                 || ReadReturn(fallback.Body) is not { } otherwise)
                 return false;
 
+            if (decision.Clauses.Count == 2 && head.Guard is null
+                && field is Erlang.Pattern.Variable payload && !IsWildcard(payload) && !inputs.Contains(payload.Name)
+                && head.Body is Expr.List { Items: [Expr.Variable element], Tail: Expr.Variable rest }
+                && element.Name == payload.Name && otherwise.Input >= 0 && !otherwise.Singleton && otherwise.Transfer is null
+                && inputs[otherwise.Input] == rest.Name)
+            {
+                // The tagged result is the only tuple in the closed domain.
+                // Keep the original tail across the call on both paths.
+                int unchanged = Label();
+                EmitFrameAllocation(function.Arity, 1);
+                SaveOutgoingX(otherwise.Input, 0);
+                EmitEntryCall(selector);
+                owner.Op(IsTuple, LabelTag, unchanged);
+                owner.EmitTypedRegister(0, LocalAtomOrTupleType);
+                EmitOwnedRecordHeap(ConsHeapWords, 1);
+                owner.EmitTuplePart(0, 1, 0);
+                EmitRecordCons(YRegisterTag, 0);
+                owner.EmitFrameReturn(1);
+                Mark(unchanged);
+                ReloadOutgoingY(0, 0);
+                owner.EmitFrameReturn(1);
+
+                return true;
+            }
+
             var arms = new List<(Atom Key, PayloadReturn Result)>();
             var guards = new List<byte>();
             bool decompose = false;

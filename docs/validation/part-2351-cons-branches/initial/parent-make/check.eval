@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(), M=diameter_make,
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Dict=diameter_gen_base_rfc3588:dict(),
+{ok,[Dict]}=M:codec(Dict,[return,parse]),
+{ok,[Dict,Dict]}=M:codec(Dict,[return,parse,parse]),
+io:format("~w~n",[erlang:phash2(Dict)]),halt().

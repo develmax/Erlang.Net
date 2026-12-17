@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=tftp_lib,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun({Int,Code})->Bytes = <<0,5,Int:16,"sample",0>>,Msg=M:decode_msg(Bytes),
+{tftp_msg_error,Code,"sample",_}=Msg,Bytes=iolist_to_binary(M:encode_msg(Msg)) end,
+[{0,undef},{1,enoent},{2,eacces},{3,enospc},{4,badop},{5,badblk},{6,eexist},{7,baduser},{8,badopt},{9,9},{65535,65535}]),
+lists:foreach(fun(X)->{'EXIT',{{case_clause,X},_}}=(catch M:encode_msg({tftp_msg_error,X,"bad",undefined})) end,[wrong,-1,65536,1.0]),
+lists:foreach(fun({Bytes,Msg})->Bytes=iolist_to_binary(M:encode_msg(Msg)) end,
+[{<<0,1,"F",0,"mode",0,"k",0,"v",0>>,{tftp_msg_req,read,"F","mode",[{"k","v"}],undefined}},
+{<<0,2,"n",0,"m",0>>,{tftp_msg_req,write,"n","m",[],undefined}},
+{<<0,3,255,255,1,2>>,{tftp_msg_data,-1,<<1,2>>}},{<<0,4,0,1>>,{tftp_msg_ack,1}},{<<0,6>>,{tftp_msg_oack,[]}}]),
+{'EXIT',{badarg,_}}=(catch M:encode_msg({tftp_msg_ack,1.0})),
+{'EXIT',{function_clause,_}}=(catch M:encode_msg({tftp_msg_data,65536,<<>>})),
+{'EXIT',{{case_clause,invalid},_}}=(catch M:encode_msg({tftp_msg_req,invalid,"x","x",bad,undefined})),
+io:format("ok~n"),halt().

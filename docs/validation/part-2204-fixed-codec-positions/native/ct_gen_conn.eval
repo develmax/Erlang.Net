@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=ct_gen_conn,
+{module,M}=code:load_abs(filename:rootname(File)),
+K=(catch M:start(address,data,callback,[{name,example},invalid])),
+{'EXIT',{function_clause,[{M,opt,_,_}|_]}}=K,
+M=M:module_info(module),io:format("~p~n",[lists:sort(M:module_info(exports))]),halt().

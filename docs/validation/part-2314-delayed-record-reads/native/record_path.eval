@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=record_path,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+R={r,data,yes},{R,yes,b,a}=M:route(R,a,b),denied=M:route({r,x,no},a,b),
+good=M:run(ok,a,{a,b},R),{error,invalid}=M:run(ok,a,{c,b},R),
+try M:run(ok,a,invalid,R) of _->halt(1) catch error:{badmatch,invalid}->ok end,
+try M:run(other,a,{a,b},R) of _->halt(2) catch error:{case_clause,other}->ok end,
+true=M:find({r,x,{s,y,{r,z,[{m,2}]}}}),false=M:find({r,x,{s,y,absent}}),
+try M:find({r,x,bad}) of _->halt(3) catch error:{badrecord,bad}->ok end,
+try M:find({r,x,{s,y,{bad}}}) of _->halt(4) catch error:{case_clause,{bad}}->ok end,
+io:format("ok~n"),halt().

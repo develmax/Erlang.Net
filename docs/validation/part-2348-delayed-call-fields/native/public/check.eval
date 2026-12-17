@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=ct_conn_log_h,
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{ok,{state,[],group,disabled}}=M:init({group,[],[]}),
+{ok,S={state,[{group,[{sample,{html,[]}}]}],group,full}}=M:init({group,[{sample,{html,[]}}],[{prefix,full}]}),
+ok=M:terminate(normal,S),
+{ok,Fd}=file:open(File,[read,binary]),Ref=monitor(process,Fd),
+ok=M:terminate(normal,{state,[{group,[{sample,{html,[{first,Fd}]}}]}],group,short}),
+receive {'DOWN',Ref,process,Fd,_}->ok after 2000->error(not_closed) end,
+try M:terminate(normal,{other,[],group,short}) of _->error(accepted) catch error:function_clause->ok end,
+io:format("init, options, termination and file close ok~n"),halt().

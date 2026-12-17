@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.NonAllocatingBifTuple.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.NonAllocatingBifTuple.cs" Link="Compilation/BeamModuleCompiler.NonAllocatingBifTuple.cs" />
+  </ItemGroup>
+</Project>

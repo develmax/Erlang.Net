@@ -1,0 +1,98 @@
+{
+  "application_controller": {
+    "total": 165,
+    "equal": 69,
+    "old": 68,
+    "gained": [
+      "'-find_missing_dependency/2-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-find_missing_dependency/2-fun-0-'/2"
+    ],
+    "extra": 2
+  },
+  "ct_netconfc": {
+    "total": 164,
+    "equal": 70,
+    "old": 70,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "ct_snmp": {
+    "total": 70,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "diameter_codegen": {
+    "total": 184,
+    "equal": 90,
+    "old": 89,
+    "gained": [
+      "not_in/2"
+    ],
+    "lost": [],
+    "changed": [
+      "not_in/2"
+    ],
+    "extra": 4
+  },
+  "diameter_service": {
+    "total": 242,
+    "equal": 80,
+    "old": 80,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "re": {
+    "total": 68,
+    "equal": 18,
+    "old": 16,
+    "gained": [
+      "'-compile_split/2-fun-0-'/1",
+      "'-compile_split/2-fun-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-compile_split/2-fun-0-'/1",
+      "'-compile_split/2-fun-1-'/1"
+    ],
+    "extra": 0
+  },
+  "sets": {
+    "total": 73,
+    "equal": 19,
+    "old": 18,
+    "gained": [
+      "'-subtract/2-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-subtract/2-fun-0-'/2"
+    ],
+    "extra": 0
+  },
+  "systools_make": {
+    "total": 217,
+    "equal": 71,
+    "old": 69,
+    "gained": [
+      "'-load_appl_mods/4-fun-0-'/2",
+      "'-undefined_applications/1-fun-2-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-load_appl_mods/4-fun-0-'/2",
+      "'-undefined_applications/1-fun-2-'/2"
+    ],
+    "extra": 1
+  }
+}

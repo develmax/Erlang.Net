@@ -1,0 +1,23 @@
+~ '-create_subwindow/3-lc$^0/1-0-'/2
+{label,1}
+{line,[{location,[100,101,109,111,46,101,114,108],185}]}
+{func_info,{atom,demo},{atom,'-create_subwindow/3-lc$^0/1-0-'},2}
+{label,2}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{allocate,2,2}
+{move,{x,1},{y,1}}
+{get_list,{x,0},{x,0},{y,0}}
+{swap,{x,0},{x,1}}
+{call_fun2,{atom,safe},1,{tr,{x,1},{t_fun,any,any,any}}}
+{move,{y,0},{x,2}}
+{move,{y,1},{x,1}}
+{move,{x,0},{y,1}}
+{trim,1,1}
+{move,{x,2},{x,0}}
+{call,2,{demo,'-create_subwindow/3-lc$^0/1-0-',2}}
+{test_heap,2,1}
+{put_list,{y,0},{x,0},{x,0}}
+{deallocate,1}
+return
+{label,3}
+return

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=singleton_rows,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{one,[1,2]}=M:collect([a,b],[{a,one},{b,[{x,1},bad,{z,2}]}]),
+[{x,[b]},{y,[d]}]=M:collect(rows,[bad,{M,[{b}]},{M,[{d}]}]),
+[]=M:collect(rows,[{M,[]}]),
+{'EXIT',{{bad_generator,invalid},_}}=(catch M:collect(rows,invalid)),
+io:format("ok~n"),halt().

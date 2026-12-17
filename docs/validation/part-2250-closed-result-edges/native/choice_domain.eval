@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=choice_domain,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+T=ets:new(probe,[set]),
+42=M:count(k,T),false=M:first(k,T),missing=M:limit(k,T,5),missing=M:both(k,T,6),
+{'EXIT',{{badmatch,none},_}}=(catch M:lookup(k,T)),
+Q=queue:from_list([{item,7}]),true=ets:insert(T,{k,{5,Q}}),
+{5,Q}=M:lookup(k,T),5=M:count(k,T),{item,item}=M:first(k,T),
+5=M:limit(k,T,5),6=M:both(k,T,6),
+true=ets:insert(T,{k,bad}),
+{'EXIT',{function_clause,_}}=(catch M:count(k,T)),
+true=ets:insert(T,{k,{2,queue:from_list([bad])}}),
+{'EXIT',{{badmatch,bad},_}}=(catch M:first(k,T)),
+io:format("ok~n"),halt().

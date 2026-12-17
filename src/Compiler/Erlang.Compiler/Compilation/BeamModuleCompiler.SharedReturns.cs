@@ -145,6 +145,57 @@ internal sealed partial class BeamModuleCompiler
                 && atomNames[import.Function - 1] == function;
         }
 
+        // beam_ssa:normalize/1 puts the variable before the literal.
+        // Move only encoded sources after evaluation, including any type
+        // index attached to the register. Failure, live count and destination
+        // retain their positions for both collecting and non-collecting BIFs.
+        byte[]? NormalizeCommutativeSources()
+        {
+            byte[]? normalized = null;
+            foreach (var instruction in body)
+            {
+                if (instruction.Definition.Opcode is not (BifTwo or GcBifTwo)
+                    || instruction.Operands is not [.., var target, var left, var right, _]
+                    || !IsNonRegisterValue(left)
+                    || right.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
+                {
+                    continue;
+                }
+
+                var import = importsByIndex[(int)target.Value];
+                if (import.Arity != 2 || atomNames[import.Module - 1] != ErlangModuleNames.Module
+                    || atomNames[import.Function - 1] is not
+                        (ErlangOperators.And or ErlangOperators.Or or ErlangOperators.Xor
+                        or ErlangOperators.BitwiseAnd or ErlangOperators.BitwiseOr or ErlangOperators.BitwiseXor
+                        or ErlangOperators.Plus or ErlangOperators.Multiply
+                        or ErlangOperators.ExactEqual or ErlangOperators.ExactNotEqual
+                        or ErlangOperators.NumericEqual or ErlangOperators.NumericNotEqual))
+                {
+                    continue;
+                }
+
+                int operands = instruction.Offset + 1;
+                var cursor = new BeamCursor(code[operands..]);
+                _ = BeamCompactReader.Read(cursor);
+                if (instruction.Definition.Opcode == GcBifTwo)
+                {
+                    _ = BeamCompactReader.Read(cursor);
+                }
+
+                _ = BeamCompactReader.Read(cursor);
+                int first = operands + cursor.Position;
+                SkipComparisonSource(cursor, left);
+                int second = operands + cursor.Position;
+                SkipComparisonSource(cursor, right);
+                int end = operands + cursor.Position;
+                normalized ??= code.ToArray();
+                code.Span[second..end].CopyTo(normalized.AsSpan(first));
+                code.Span[first..second].CopyTo(normalized.AsSpan(first + (end - second)));
+            }
+
+            return normalized;
+        }
+
         bool IsPublicEntry(BeamInstruction instruction) => exportedFunctions.Contains((
             atomNames[(int)instruction.Operands[1].Value - 1],
             (int)instruction.Operands[2].Value
@@ -231,6 +282,23 @@ internal sealed partial class BeamModuleCompiler
                         && closure.CaptureCount == group.First().CaptureCount)
                         ? group.First().Arity - group.First().CaptureCount : -1
                 );
+            // A direct call removes the make_fun registration, but the
+            // lifted environment still precedes the formals in reserve_yregs.
+            // Read the current entry labels after any control-flow rewrites.
+            if (!shareReturns && directCaptureFormals.Count != 0)
+            {
+                closureEntries ??= [];
+                for (int index = 0; index + 1 < body.Count; index++)
+                {
+                    if (body[index] is { Definition.Opcode: FunctionInfo, Operands: [_, var name, var arity] }
+                        && body[index + 1] is { Definition.Opcode: Label, Operands: [var entry] }
+                        && directCaptureFormals.TryGetValue((atomNames[(int)name.Value - 1], (int)arity.Value), out int formals))
+                    {
+                        closureEntries.TryAdd((int)entry.Value, formals);
+                    }
+                }
+            }
+
             byte[]? simplified = SimplifyValueSelections(code, body, labelOperands)
                 ?? (shareReturns ? null : OrderSharedEntryAtomClauses(
                     code,
@@ -246,9 +314,11 @@ internal sealed partial class BeamModuleCompiler
                 ) : null)
                 ?? InvertBranchTests(code, body, labelOperands)
                 ?? NormalizeIntegerComparisons(code, body)
+                ?? (shareReturns || ModuleOptimizationDisabled || !SsaTypeInferenceEnabled ? null : NormalizeCommutativeSources())
                 ?? NormalizeNilEqualityTests(code, body)
                 ?? NormalizeNonnumericComparisonTests(code, body)
                 ?? AnnotateBinaryExtractRanges(code, body, atomNames)
+                ?? (shareReturns ? null : RemoveProvenLocalTupleChecks(code, body))
                 ?? NormalizeTaggedTupleBranches(code, body)
                 ?? (shareReturns ? null : ShareCheckedEntryRecordTests(code, body, labelOperands))
                 ?? AnnotateKeyFindTupleTests(
@@ -497,6 +567,14 @@ internal sealed partial class BeamModuleCompiler
                 && OrderEntryListKinds(code, body, labelOperands) is { } listLayout)
             {
                 return (listLayout, Enumerable.Range(0, labelCount).ToArray(), 0);
+            }
+
+            // Proving the nil alternative can remove the last incoming edge
+            // of a generator failure. Revisit reachability before finalizing
+            // label numbers, keeping any shared or fallthrough failure intact.
+            if (!shareReturns && SpecializeProvenListMatchFailures(code, body, atomNames) is { } specialized)
+            {
+                return (specialized, Enumerable.Range(0, labelCount).ToArray(), 0);
             }
 
             return shareReturns ? null : OrderNestedEntryLabels(
@@ -833,11 +911,44 @@ internal sealed partial class BeamModuleCompiler
     {
         var unprotected = UnprotectedReturnLabels(body, start, end);
         var returns = new Dictionary<string, int>(StringComparer.Ordinal);
+        bool shareTagExits = unprotected is null && body.Skip(start).Take(end - start)
+            .Any(instruction => instruction.Definition.Opcode == SelectTupleArity);
         // OTP beam_jump:share_1 chooses the last occurrence of a sequence.
         for (int index = end - 2; index > start; index--)
         {
             if (body[index] is not { Definition.Opcode: Label, Operands: [var entry] })
             {
+                // A one-key selection becomes an exact test. Its successful
+                // edge has no explicit label in the direct emitter, but is
+                // a separate basic block in OTP before jump sharing.
+                if (shareTagExits && returns.Count != 0 && index + 3 < end
+                    && body[index - 1] is { Definition.Opcode: GetTupleElement, Operands: [_, _, var field] }
+                    && body[index] is { Definition.Opcode: ExactEqualTest, Operands: [_, var tested, _] }
+                    && tested == field && body[index + 1] is
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [
+                        { Kind: BeamOperandParameters.Atom },
+                        { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true }
+                        ]
+                    }
+                    && body[index + 2].Definition.Opcode == Return)
+                {
+                    int first = body[index + 1].Offset;
+                    int after = body[index + 3].Offset;
+                    string suffix = Convert.ToHexString(code.Span[first..after]);
+                    if (returns.TryGetValue(suffix, out int destination))
+                    {
+                        edits.Add(new(
+                            first,
+                            after,
+                            LabelTag,
+                            destination,
+                            IsJump: true
+                        ));
+                    }
+                }
+
                 continue;
             }
 

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=edoc_types,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+As=[{t_atom,[one,"desc"],a},{t_atom,[],b},{t_atom,["another",two],c}],
+Spec={t_spec,none,{t_fun,[],As,unused},[]},
+[one,'_',two]=M:arg_names(Spec),["desc",[],"another"]=M:arg_descs(Spec),
+{'EXIT',{badarg,_}}=(catch M:arg_names({t_spec,none,{t_fun,[],[bad],unused},[]})),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:arg_descs({t_spec,none,{t_fun,[],bad,unused},[]})),
+Updated=M:set_arg_names(Spec,[a,b,c]),[a,b,c]=M:arg_names(Updated),["desc",[],"another"]=M:arg_descs(Updated),
+{'EXIT',{function_clause,_}}=(catch M:arg_names({t_spec,none,{t_fun,[],[{t_atom,[1|bad],x}],unused},[]})),
+io:format("ok~n"),halt().

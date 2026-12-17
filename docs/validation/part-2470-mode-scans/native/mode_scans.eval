@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=mode_scans,{module,M}=code:load_abs(filename:rootname(File)),
+[]=M:run(<<>>),[[],[],[]]=M:run(<<0,0,0>>),[[48,57],[47,0,9,58],[1,255]]=M:run(<<48,57,0,47,48,57,58,0,49,255,0>>),
+incomplete=(catch M:run(<<1,0,2>>)),
+{'EXIT',{function_clause,_}}=(catch M:open(<<1>>,[],[])),
+{'EXIT',{if_clause,_}}=(catch M:open(<<1,0>>,[bad],[])),
+{'EXIT',{function_clause,_}}=(catch M:open(<<1:1>>,[shift],[])),
+io:format("ok~n"),halt().

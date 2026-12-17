@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=branch_results,{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun(V)->[first,V]=M:run(V),{[first,V],V}=M:keep(V),undefined=get(order) end,[0,0.0,a,{}]),io:format("ok~n"),halt().

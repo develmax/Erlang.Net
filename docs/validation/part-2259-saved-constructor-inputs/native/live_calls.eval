@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=live_calls,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+N=node(),P=self(),ok=M:send(token),receive {key,[N],token}->ok after 1000->error(timeout) end,
+{a,b,[P],limit}=M:fold(a,b),N=M:short(),{P,true}=M:safe(),
+keep=M:guarded(keep,false),{ready,[N],go}=M:guarded(go,true),N=M:unsafe(1),
+try M:unsafe(2) of _ -> error(unexpected) catch error:function_clause -> ok end,io:format("ok~n"),halt().

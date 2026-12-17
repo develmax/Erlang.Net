@@ -1,0 +1,96 @@
+~ dispatch/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],5}]}
+{func_info,{atom,guarded_effects},{atom,dispatch},2}
+{label,2}
+{allocate,2,2}
+{move,{x,1},{y,0}}
+{move,{x,0},{y,1}}
+{test,is_atom,{f,3},[{x,0}]}
+{test,is_ne_exact,{f,3},[{tr,{x,1},{t_union,{t_atom,any},none,none,{t_tuple,0,false,#{}},none,none}},{atom,stop}]}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],6}]}
+{call,1,{guarded_effects,mark,1}}
+{label,3}
+{test,is_pid,{f,4},[{y,1}]}
+{move,{y,0},{x,1}}
+{move,{y,1},{x,0}}
+{call_last,2,{guarded_effects,finish,2},2}
+{label,4}
+{move,{y,1},{x,0}}
+{init_yregs,{list,[{y,1}]}}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],8}]}
+{call_ext,1,{extfunc,erlang,whereis,1}}
+{test,is_eq_exact,{f,5},[{x,0},{atom,undefined}]}
+{move,{literal,{error,absent}},{x,0}}
+{deallocate,2}
+return
+{label,5}
+{move,{y,0},{x,1}}
+{call_last,2,{guarded_effects,finish,2},2}
+~ finish/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],14}]}
+{func_info,{atom,guarded_effects},{atom,finish},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,0},{x,1}]}}
+return
+~ lookup/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],3}]}
+{func_info,{atom,guarded_effects},{atom,lookup},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,1},{list,[{atom,get},{x,1}]}}
+{call_only,2,{guarded_effects,dispatch,2}}
+~ mark/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],13}]}
+{func_info,{atom,guarded_effects},{atom,mark},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,marker},{x,0}}
+{call_ext_only,2,{extfunc,erlang,put,2}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,guarded_effects},{atom,module_info},0}
+{label,2}
+{move,{atom,guarded_effects},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,guarded_effects},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,guarded_effects},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ observe/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],15}]}
+{func_info,{atom,guarded_effects},{atom,observe},2}
+{label,2}
+{allocate,2,2}
+{move,{x,1},{y,0}}
+{move,{x,0},{y,1}}
+{move,{atom,before},{x,0}}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],16}]}
+{call,1,{guarded_effects,mark,1}}
+{test,is_atom,{f,3},[{y,1}]}
+{test,is_ne_exact,{f,3},[{y,0},{atom,stop}]}
+{move,{y,1},{x,0}}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],17}]}
+{call,1,{guarded_effects,mark,1}}
+{label,3}
+{test_heap,3,0}
+{put_tuple2,{x,0},{list,[{y,1},{y,0}]}}
+{deallocate,2}
+return
+~ stop/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,54,47,103,117,97,114,100,101,100,95,101,102,102,101,99,116,115,46,101,114,108],4}]}
+{func_info,{atom,guarded_effects},{atom,stop},1}
+{label,2}
+{move,{atom,stop},{x,1}}
+{call_only,2,{guarded_effects,dispatch,2}}

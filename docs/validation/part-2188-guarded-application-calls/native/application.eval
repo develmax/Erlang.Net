@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=application,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+undefined=M:get_supervisor(otp_parity_no_app),
+undefined=M:get_application(otp_parity_no_module),
+{error,function_clause}=Reason(fun()->M:get_application([]) end),
+{error,function_clause}=Reason(fun()->M:set_env(bad,[]) end),
+{exit,{badarg,{application,permit,[dummy,invalid]}}}=Reason(fun()->M:permit(dummy,invalid) end),
+io:format("ok ~p~n",[M]),halt().

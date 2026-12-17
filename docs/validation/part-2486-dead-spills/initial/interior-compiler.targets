@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.LateInteriorFrameCompaction.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.LateInteriorFrameCompaction.cs" Link="Compilation/BeamModuleCompiler.LateInteriorFrameCompaction.cs" />
+  </ItemGroup>
+</Project>

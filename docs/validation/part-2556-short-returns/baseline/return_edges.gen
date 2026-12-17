@@ -1,0 +1,92 @@
+~ '-select/1-fun-0-'/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,return_edges},{atom,'-select/1-fun-0-'},1}
+{label,2}
+{call_ext_only,1,{extfunc,erlang,is_atom,1}}
+~ fallback/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,return_edges},{atom,fallback},2}
+{label,2}
+{bif,get,{f,0},[{x,0}],{x,0}}
+{test,is_eq_exact,{f,3},[{x,0},{atom,undefined}]}
+{move,{x,1},{x,0}}
+return
+{label,3}
+return
+~ filtered/1
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,return_edges},{atom,filtered},1}
+{label,2}
+{allocate,0,1}
+{call,1,{return_edges,select,1}}
+{test,is_nil,{f,3},[{tr,{x,0},{t_list,any,any}}]}
+{move,{atom,empty},{x,0}}
+{label,3}
+{deallocate,0}
+return
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,return_edges},{atom,module_info},0}
+{label,2}
+{move,{atom,return_edges},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,return_edges},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,return_edges},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ protected/1
+{label,1}
+{line,[{location,[],8}]}
+{func_info,{atom,return_edges},{atom,protected},1}
+{label,2}
+{allocate,1,1}
+{'catch',{y,0},{f,3}}
+{call_fun,0}
+{label,3}
+{catch_end,{y,0}}
+{test,is_tagged_tuple,{f,4},[{x,0},2,{atom,'EXIT'}]}
+{move,{atom,none},{x,0}}
+{label,4}
+{deallocate,1}
+return
+~ select/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,return_edges},{atom,select},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{return_edges,'-select/1-fun-0-',1},0,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ shared/1
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,return_edges},{atom,shared},1}
+{label,2}
+{bif,get,{f,0},[{x,0}],{x,0}}
+{allocate,1,1}
+{test,is_tagged_tuple,{f,3},[{x,0},2,{atom,error}]}
+{move,{atom,undefined},{x,0}}
+{label,3}
+{move,{x,0},{y,0}}
+{bif,'=:=',{f,0},[{y,0},{atom,ok}],{x,0}}
+{deallocate,1}
+return
+~ tag/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,return_edges},{atom,tag},1}
+{label,2}
+{bif,get,{f,0},[{x,0}],{x,0}}
+{test,is_tagged_tuple,{f,3},[{x,0},2,{atom,error}]}
+{move,{atom,undefined},{x,0}}
+{label,3}
+return

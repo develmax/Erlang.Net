@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=bound_literals,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{["tail",ok],"tail"}=M:route(ok),"tail"=get(after_call),
+{["tail",ok],"tail!"}=M:route(ok),"tail!"=get(after_call),
+{error,bad,"tail"}=M:route(bad),bad=get(before),
+{12,a,undefined}=M:guarded(1,a),{11,b,1}=M:guarded(2,b),bad=M:guarded(1.0,x),2=get(number),
+yes=M:repeat(test,13),no=M:repeat(other,1),
+try M:repeat(test,12) of _->error(accepted) catch error:{badmatch,12}->ok end,
+same=M:check(13,13),other=M:check(12,13),other=M:check(13,13.0),
+42=(M:capture(true))(42),13=(M:capture(false))(42),
+13=M:arg(13,true),try M:arg(7,false) of _->error(accepted) catch error:{badmatch,7}->ok end,
+io:format("ok~n"),halt().

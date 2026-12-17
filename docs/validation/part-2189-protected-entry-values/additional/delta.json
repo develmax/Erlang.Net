@@ -1,0 +1,158 @@
+{
+  "beam_lib": {
+    "total": 118,
+    "equal": 47,
+    "old": 43,
+    "gained": [
+      "chunks/3",
+      "cmp/2",
+      "read_chunk_data/2",
+      "strip/2"
+    ],
+    "lost": [],
+    "changed": [
+      "chunks/3",
+      "cmp/2",
+      "read_chunk_data/2",
+      "strip/2"
+    ]
+  },
+  "dbg_ieval": {
+    "total": 193,
+    "equal": 58,
+    "old": 57,
+    "gained": [
+      "match/3"
+    ],
+    "lost": [],
+    "changed": [
+      "match/3"
+    ]
+  },
+  "dialyzer_dataflow": {
+    "total": 241,
+    "equal": 61,
+    "old": 60,
+    "gained": [
+      "bind_pat_vars/5"
+    ],
+    "lost": [],
+    "changed": [
+      "bind_pat_vars/5"
+    ]
+  },
+  "edlin_context": {
+    "total": 36,
+    "equal": 9,
+    "old": 8,
+    "gained": [
+      "over_to_opening/1"
+    ],
+    "lost": [],
+    "changed": [
+      "over_to_opening/1"
+    ]
+  },
+  "erl_erts_errors": {
+    "total": 63,
+    "equal": 28,
+    "old": 26,
+    "gained": [
+      "must_be_iodata/1",
+      "must_be_time_unit/1"
+    ],
+    "lost": [],
+    "changed": [
+      "must_be_iodata/1",
+      "must_be_time_unit/1"
+    ]
+  },
+  "erl_stdlib_errors": {
+    "total": 61,
+    "equal": 18,
+    "old": 16,
+    "gained": [
+      "must_be_pattern/1",
+      "unicode_encoding/1"
+    ],
+    "lost": [],
+    "changed": [
+      "must_be_pattern/1",
+      "unicode_encoding/1"
+    ]
+  },
+  "gen_tcp_socket": {
+    "total": 158,
+    "equal": 41,
+    "old": 40,
+    "gained": [
+      "stop_server/1"
+    ],
+    "lost": [],
+    "changed": [
+      "stop_server/1"
+    ]
+  },
+  "httpc_handler": {
+    "total": 84,
+    "equal": 19,
+    "old": 18,
+    "gained": [
+      "info/1"
+    ],
+    "lost": [],
+    "changed": [
+      "info/1"
+    ]
+  },
+  "mnesia_recover": {
+    "total": 93,
+    "equal": 42,
+    "old": 41,
+    "gained": [
+      "get_master_node_info/0"
+    ],
+    "lost": [],
+    "changed": [
+      "get_master_node_info/0"
+    ]
+  },
+  "pg": {
+    "total": 53,
+    "equal": 29,
+    "old": 27,
+    "gained": [
+      "get_local_members/2",
+      "get_members/2"
+    ],
+    "lost": [],
+    "changed": [
+      "get_local_members/2",
+      "get_members/2"
+    ]
+  },
+  "tls_gen_connection_1_3": {
+    "total": 35,
+    "equal": 9,
+    "old": 8,
+    "gained": [
+      "export_key_materials/4"
+    ],
+    "lost": [],
+    "changed": [
+      "export_key_materials/4"
+    ]
+  },
+  "tls_sender": {
+    "total": 50,
+    "equal": 23,
+    "old": 22,
+    "gained": [
+      "downgrade/2"
+    ],
+    "lost": [],
+    "changed": [
+      "downgrade/2"
+    ]
+  }
+}

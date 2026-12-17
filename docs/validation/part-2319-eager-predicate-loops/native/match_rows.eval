@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=match_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+K={key,{algorithm,alg,0},a,b,1},H={item,K,v,yes,yes,0},
+Run=fun(L)->M:scan(a,b,1.0,L) end,
+{error,missing}=Run([invalid,{item,invalid,v,yes,yes,0}]),
+{ok,H}=Run([setelement(2,H,setelement(5,setelement(3,K,bad),0)),setelement(4,H,no),setelement(5,H,no),H]),
+[{alg,a},{alg,b},{alg,a},{alg,b},{alg,a},{alg,b},{alg,a},{alg,b}]=[receive X->X after 0->timeout end||_<-lists:seq(1,8)],
+lists:foreach(fun(I)->try Run([setelement(2,H,setelement(I,K,bad))]) of _->halt(2) catch error:{badarg,other}->ok end end,[3,4]),
+try Run([setelement(2,H,setelement(2,K,invalid))]) of _->halt(3) catch error:{badrecord,invalid}->ok end,
+io:format("ok~n"),halt().

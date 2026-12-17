@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=dets_server,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+undefined=whereis(dets),undefined=M:pid2name(self()),P=whereis(dets),true=is_pid(P),
+true=is_pid(whereis(dets_sup)),[]=M:all(),undefined=M:pid2name(self()),P=whereis(dets),
+io:format("ok~n"),halt().

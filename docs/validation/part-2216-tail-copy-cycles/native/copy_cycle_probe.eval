@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=copy_cycle_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+{b,c,d,[{tag,a},{old,true}]}=M:rotate(a,b,c,d),
+{a,b,c,[]}=M:rotate(a,b,c,[]),
+[{k,[1,2]}]=M:unpack([{k,1},{k,2}]),
+N=node(),P=self(),{N,a,b,c,d}=M:pass(a,b,c,d),{P,a,b,c}=M:identity(a,b,c),{N,a,b,a}=M:pair(a,b),
+io:format("ok~n"),halt().

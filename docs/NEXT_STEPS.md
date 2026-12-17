@@ -1,5 +1,699 @@
 # Next steps
 
+Inspect list result proofs on comparisons with the empty list. [Validation](validation/part-2581-captured-types/README.md).
+
+Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
+
+Inspect the remaining mixed choice arms and extension paths. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
+
+Inspect unproven return paths and binary match contexts. [Validation](validation/part-2527-cursor-inputs/README.md).
+
+Propagate bitstring entry proofs across the private wrappers. [Validation](validation/part-2526-binary-prefix-fold/README.md).
+
+Inspect checked projections and binary conversion tails in the remaining encoders. [Validation](validation/part-2525-field-sequence/README.md).
+
+Inspect remaining nil edges from tuple and record field patterns. [Validation](validation/part-2524-producer-spines/README.md).
+
+Propagate successful producer list proofs to complex callers. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
+
+Check the location attached to remaining error blocks before dropping their labels. [Validation](validation/part-2522-generator-exits/README.md).
+
+Check the propagated proper-list result of the outer producer independently of the inner elements. [Validation](validation/part-2521-nested-mapper/README.md).
+
+Inspect repeated list tests and delayed tuple reads across guard exits. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
+Inspect remaining binding proofs, including dynamically supplied lists of functions. [Validation](validation/part-2519-mapper-calls/README.md).
+
+Inspect closed callback proofs and recursive input type propagation. [Validation](validation/part-2518-mapped-spine/README.md).
+
+Inspect fixed size and range-checked conversion branches. [Validation](validation/part-2517-byte-arms/README.md).
+
+Inspect unmatched binary length and fragment branches. [Validation](validation/part-2516-length-arms/README.md).
+
+Track continuation slots and length ranges through guarded arms. [Validation](validation/part-2515-length-paths/README.md).
+
+Inspect selector lifetimes at joins with additional constructors. [Validation](validation/part-2514-cons-arms/README.md).
+
+Inspect remaining constructor lifetimes and branch sharing. [Validation](validation/part-2513-projected-arms/README.md).
+
+Check stack lifetime across straight-line calls and remaining branch-dependent entry guards. [Validation](validation/part-2512-projection-captures/README.md).
+
+Inspect remaining branch sharing and inferred entry types. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
+Check integer guard facts and frame aliasing at subsequent uses. [Validation](validation/part-2510-pair-lifetimes/README.md).
+
+Use the fresh census to prioritize frame lifetime proofs. [Validation](validation/part-2509-guard-chains/README.md).
+
+Inspect redundant frame slots on adjacent calls. [Validation](validation/part-2508-projected-list/README.md).
+
+Review shared projections and live record arguments. [Validation](validation/part-2507-discarded-protection/README.md).
+
+Explore remaining stack slot order dependencies. [Validation](validation/part-2506-call-result-join/README.md).
+
+Inspect caller facts on nested projections. [Validation](validation/part-2505-shared-fields/README.md).
+
+Check shared record projections before nested remote calls. [Validation](validation/part-2504-keyed-field/README.md).
+
+Check surviving caller proof and record layouts. [Validation](validation/part-2503-alternative-kills/README.md).
+
+Inspect shared tuple reads and guard fallbacks. [Validation](validation/part-2502-branch-reader/README.md).
+
+Examine record field projection and result inference. [Validation](validation/part-2501-lifted-bindings/README.md).
+
+Examine common saved inputs across guarded calls. [Validation](validation/part-2500-prefix-result/README.md).
+
+Examine register ordering at the next captured accumulator call. [Validation](validation/part-2499-nested-predicate/README.md).
+
+Review spills created by nested tuple checks in private closures. [Validation](validation/part-2498-nested-reference/README.md).
+
+Inspect repeated tuple proofs at recursive branch joins. [Validation](validation/part-2497-projected-prefix/README.md).
+
+Review propagation of list results into record updates. [Validation](validation/part-2496-caught-payload/README.md).
+
+Review record and tuple field lifetimes at remaining call boundaries. [Validation](validation/part-2495-mapped-suffix/README.md).
+
+Inspect the remaining closure argument order and record proofs. [Validation](validation/part-2494-checked-generator/README.md).
+
+Review long-lived input ordering across direct calls and closures. [Validation](validation/part-2493-retained-apply/README.md).
+
+Continue with shared preparation of call and apply results. [Validation](validation/part-2492-retained-builder/README.md).
+
+Inspect retained results used by the final effect call. [Validation](validation/part-2491-branch-effects/README.md).
+
+Inspect remaining frame owners and checked argument preservation. [Validation](validation/part-2490-guarded-conversion/README.md).
+
+Review result spills that survive only during argument setup. [Validation](validation/part-2489-retired-messages/README.md).
+
+Reuse the outgoing message register when tuple construction retires the last stack input. [Validation](validation/part-2488-length-choice/README.md).
+
+Keep the measured call result live through a guarded length comparison. [Validation](validation/part-2487-projected-calls/README.md).
+
+Sink checked tuple projections into the outgoing register after frame allocation. [Validation](validation/part-2486-dead-spills/README.md).
+
+Remove unused argument spills after heap scheduling. [Validation](validation/part-2485-branch-lists/README.md).
+
+Track proper list proofs through try branches and completed length checks. [Validation](validation/part-2484-projected-reads/README.md).
+
+Move projected generator fields directly into their frame destinations. [Validation](validation/part-2483-saved-list-tests/README.md).
+
+Prefer an immediately available typed result on the empty-list test. [Validation](validation/part-2482-filtered-rows/README.md).
+
+Reuse the consumed generator register on tuple filters. [Validation](validation/part-2481-joined-choices/README.md).
+
+Preserve joined constant results directly in an owned frame. [Validation](validation/part-2480-carried-mapping/README.md).
+
+Share repeated guard proofs before frame placement. [Validation](validation/part-2479-projected-trim/README.md).
+
+Advance the last trim across a checked projection with a stack-free failure. [Validation](validation/part-2478-branch-results/README.md).
+
+Coalesce non-overlapping stack values on adjacent calls and preserve argument evaluation order. [Validation](validation/part-2477-bif-products/README.md).
+
+Track immediate BIF results through tuple and list construction without a redundant frame. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
+Share proved tag and key tests across rows with the same result. [Validation](validation/part-2475-keyed-modules/README.md).
+
+Defer single-use tuple fields past the branch that selects a dynamic module call. [Validation](validation/part-2474-inherited-errors/README.md).
+
+Re-rank the remaining candidate functions by their earliest common difference. [Validation](validation/part-2473-record-options/README.md).
+
+Factor guarded option folds with shared failure and record update tails. [Validation](validation/part-2472-binary-columns/README.md).
+
+Group fixed width binary prefixes before decoding branch suffixes. [Validation](validation/part-2471-tagged-bits/README.md).
+
+Carry proven integer ranges into binary construction in tagged branches. [Validation](validation/part-2470-mode-scans/README.md).
+
+Propagate binary tail and list element facts across private recursion. [Validation](validation/part-2469-projected-series/README.md).
+
+Schedule ordered projection series and release tuple storage at the last read. [Validation](validation/part-2468-shared-key-guards/README.md).
+
+Compare compound dictionary decisions and shared failure continuations. [Validation](validation/part-2467-terminal-fields/README.md).
+
+Propagate bounded integer facts to the next dispatch and reuse the expression planner. [Validation](validation/part-2466-divided-ranges/README.md).
+
+Propagate integer intervals through masking, division and remainder. [Validation](validation/part-2465-guarded-codes/README.md).
+
+Extend caller facts to fixed-width binary extractions and masked arithmetic. [Validation](validation/part-2464-offset-argument/README.md).
+
+Extend caller facts to bounded arithmetic and delayed field tests. [Validation](validation/part-2463-outgoing-values/README.md).
+
+Group the remaining functions by the first divergent decision and caller facts. [Validation](validation/part-2462-branch-products/README.md).
+
+Plan four-element record alternatives and their checked joins. [Validation](validation/part-2461-mapped-sequences/README.md).
+
+Schedule the larger record alternatives with shared projected arguments. [Validation](validation/part-2460-projected-products/README.md).
+
+Schedule nested constructor calls under each tag of the wide record matrix. [Validation](validation/part-2459-column-tails/README.md).
+
+Analyze forwarded fields at shared record dispatch joins. [Validation](validation/part-2458-saved-products/README.md).
+
+Inspect product construction and shared record tail decisions. [Validation](validation/part-2457-record-replacements/README.md).
+
+Inspect guarded record fallback and nested record updates. [Validation](validation/part-2456-predicate-scans/README.md).
+
+Propagate callback return facts to the recursive list consumers. [Validation](validation/part-2455-mapped-captures/README.md).
+
+Analyze the remaining multi-call and receive branches. [Validation](validation/part-2454-projected-calls/README.md).
+
+Inspect remaining copies and stack slots on checked effect paths. [Validation](validation/part-2453-excluded-keys/README.md).
+
+Group repeated tagged options and prove accumulator survival through the callback. [Validation](validation/part-2452-tuple-list-omission/README.md).
+
+Compare the next closest module and preserve any remaining chunk differences. [Validation](validation/part-2451-list-products/README.md).
+
+Use caller proofs of nonempty proper lists to schedule tagged record construction. [Validation](validation/part-2450-arity-products/README.md).
+
+Plan the remaining tuple arity groups after the first ordinary call. [Validation](validation/part-2449-tail-success/README.md).
+
+Extend continuation analysis to lists of calls with a common successful result. [Validation](validation/part-2448-tagged-products/README.md).
+
+Reduce frame demand across interleaved effect calls and tuple choices. [Validation](validation/part-2447-constructor-runs/README.md).
+
+Inspect remaining list and tagged dispatch joins. [Validation](validation/part-2446-tuple-inputs/README.md).
+
+Follow projected values and recursive call inputs on the remaining candidate paths. [Validation](validation/part-2445-proven-tail-guards/README.md).
+
+Review remaining frame placement and value lifetimes across branches. [Validation](validation/part-2444-arm-constants/README.md).
+
+Check the remaining record and list comprehension calls. [Validation](validation/part-2443-predicate-references/README.md).
+
+Reduce constructor dispatch differences in the next cohort. [Validation](validation/part-2442-shared-columns/README.md).
+
+Compare selector ordering and repeated projections across multi-clause functions. [Validation](validation/part-2441-apply-frames/README.md).
+
+Measure additional eligible return shapes and branch continuations in the release queue. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
+Prioritize return-shape proofs and redundant tuple reconstruction across list folds. [Validation](validation/part-2439-local-selector/README.md).
+
+Rank the remaining release modules on the current compiler and keep the corpus gate open. [Validation](validation/part-2438-setup-delivery/README.md).
+
+Check setup, publication and the live state across the final dispatch. [Validation](validation/part-2437-watched-exit/README.md).
+
+Retain correlation fields through nested receives and discard caught callback values. [Validation](validation/part-2436-callback-replies/README.md).
+
+Project the saved callback result after its success notification. [Validation](validation/part-2435-wrapped-options/README.md).
+
+Share nested record projections before tail dispatch. [Validation](validation/part-2434-typed-mail/README.md).
+
+Follow the integer record field across recursive mailbox handlers. [Validation](validation/part-2433-pending-answers/README.md).
+
+Check shared tuple dispatch and the original failing value across a reply. [Validation](validation/part-2432-visit-counters/README.md).
+
+Check the list traversal counter and the receive loop joins. [Validation](validation/part-2431-retained-routes/README.md).
+
+Check protected dynamic error reports and record field receivers. [Validation](validation/part-2430-caught-groups/README.md).
+
+Check caught callbacks and the lifetime of retained state. [Validation](validation/part-2429-dual-marker/README.md).
+
+Check the marker lifetime for two different correlation references. [Validation](validation/part-2428-mail-columns/README.md).
+
+Check receive markers and forwarded requests. [Validation](validation/part-2427-fold-columns/README.md).
+
+Check accumulator shape and field lifetime across folds. [Validation](validation/part-2426-joined-columns/README.md).
+
+Check call sequences with a shared tuple input. [Validation](validation/part-2425-guarded-callbacks/README.md).
+
+Check guard partitioning, exception handlers and tail fun arguments. [Validation](validation/part-2424-remote-columns/README.md).
+
+Check dynamic remote argument ordering. [Validation](validation/part-2423-singleton-alternatives/README.md).
+
+Check shared singleton conversions in diameter_capx. [Validation](validation/part-2422-projected-order/README.md).
+
+Order lifted functions across nested generator boundaries. [Validation](validation/part-2421-nested-envelopes/README.md).
+
+Check overlapping event rows, guard failure and evaluation order. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
+Share the retained column choice with guarded record forwarding. [Validation](validation/part-2419-retained-columns/README.md).
+
+Check retained tuple fields and conditional format selection. [Validation](validation/part-2418-excluded-columns/README.md).
+
+Use the return type of a local selector to eliminate unreachable tuple arms. [Validation](validation/part-2417-finite-projection/README.md).
+
+Check finite input domains before dropping a repeated literal test. [Validation](validation/part-2416-grouped-record-fold/README.md).
+
+Check delayed record updates with nested pair inputs. [Validation](validation/part-2415-pair-accumulator/README.md).
+
+Check guarded tuple selection and ordered formatting calls. [Validation](validation/part-2414-nested-lookups/README.md).
+
+Check nested lookup continuations and shared case results. [Validation](validation/part-2413-mapped-pairs/README.md).
+
+Rank allocations around nested report and error calls. [Validation](validation/part-2412-projected-fields/README.md).
+
+Use the same record shape proofs when selecting the report and error paths. [Validation](validation/part-2411-record-aliases/README.md).
+
+Rank remaining mismatches by shared allocation and lifetime requirements. [Validation](validation/part-2410-captured-difference/README.md).
+
+Check capture order and the lifetime of call operands across list subtraction. [Validation](validation/part-2409-guarded-rows/README.md).
+
+Sink frames into fallback branches after guarded list and tagged tuple rows. [Validation](validation/part-2408-pair-flow/README.md).
+
+Split transient and live tuple projections before a tagged dispatch. [Validation](validation/part-2407-saved-closure/README.md).
+
+Check closure lifetimes across a nested call with a literal seed. [Validation](validation/part-2406-nested-cells/README.md).
+
+Check dispatch over nested cons and binary heads. [Validation](validation/part-2405-membership-projection/README.md).
+
+Check capture placement and protected projections in the enclosing fold. [Validation](validation/part-2404-difference-dispatch/README.md).
+
+Check list subtraction and capture order across dynamic calls. [Validation](validation/part-2403-key-append/README.md).
+
+Check the enclosing tuple and list dispatch after generator lifting. [Validation](validation/part-2402-singleton-traversals/README.md).
+
+Check lowering and capture order for nested list generators and singleton sources. [Validation](validation/part-2401-timed-monitor/README.md).
+
+Check delayed monitor references and shared success exits across nested receive paths. [Validation](validation/part-2400-protected-pairs/README.md).
+
+Check tuple dispatch across protected conversion and list report paths. [Validation](validation/part-2399-collection-dispatch/README.md).
+
+Check tuple dispatch across protected conversion and list report paths. [Validation](validation/part-2398-tuple-append/README.md).
+
+Trace live tuple projections through the append chain. [Validation](validation/part-2397-recursive-map-fields/README.md).
+
+Trace the recursive closure through the map update and tuple tag dispatch. [Validation](validation/part-2396-nested-map-defaults/README.md).
+
+Trace presence tests into default map lookups and fallback sends. [Validation](validation/part-2395-receive-map-guards/README.md).
+
+Trace map pattern propagation through recursive closure and receive branches. [Validation](validation/part-2394-map-value-joins/README.md).
+
+Trace the map value union through recursive updates and list construction. [Validation](validation/part-2393-nested-map-paths/README.md).
+
+Trace argument and map field facts across the remaining logging callbacks. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
+Follow cursor, request and queue values through the recursive receive loop. [Validation](validation/part-2391-tagged-effects/README.md).
+
+Project common fields before dispatch and move allocation below the request guards. [Validation](validation/part-2390-monitor-joins/README.md).
+
+Trace monitor messages and failure edges through progress notifications. [Validation](validation/part-2389-guarded-cursor/README.md).
+
+Follow selectors through completion callbacks and carry the pending request list across the branches. [Validation](validation/part-2388-counted-queue/README.md).
+
+Use ownership and field facts before scheduling updates to counted queues. [Validation](validation/part-2387-field-proofs/README.md).
+
+Trace monitor references through lists in private record fields. [Validation](validation/part-2386-notified-products/README.md).
+
+Extend the proven pair continuation to callbacks between projection and the final consumer. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
+Audit values retained across retry paths, binary concatenation and error construction. [Validation](validation/part-2384-projected-map/README.md).
+
+Audit guarded projection from stack frames and the map default continuation. [Validation](validation/part-2383-finite-retry/README.md).
+
+Track private return sets through recursive list dispatch. [Validation](validation/part-2382-length-continuations/README.md).
+
+Derive finite return sets across local calls before recursive list dispatch. [Validation](validation/part-2381-disjoint-payloads/README.md).
+
+Share nested record dispatch and preserve failure labels across tuple choices. [Validation](validation/part-2380-protected-append/README.md).
+
+Check captured accumulator tails in protected comprehensions. [Validation](validation/part-2379-protected-sources/README.md).
+
+Check record field lifetimes across protected continuations. [Validation](validation/part-2378-protected-calls/README.md).
+
+Check protected calls and exception-only argument lifetimes. [Validation](validation/part-2377-projected-return/README.md).
+
+Move the frame below early returns after BIF projections. [Validation](validation/part-2376-nested-rows/README.md).
+
+Check generator helpers and recursive list guards. [Validation](validation/part-2375-map-watch/README.md).
+
+Check record field guards and live fields across branch joins. [Validation](validation/part-2374-send-continuations/README.md).
+
+Check self sends with live tail inputs and timed receives. [Validation](validation/part-2373-product-sends/README.md).
+
+Follow tuple results through message construction and a send before the final projection. [Validation](validation/part-2372-receive-product-returns/README.md).
+
+Check frame sharing across tuple-returning calls and the remaining selective receives. [Validation](validation/part-2371-projected-replies/README.md).
+
+Check remaining branch allocations and live tuple projections. [Validation](validation/part-2370-measured-arguments/README.md).
+
+Check remaining branch allocations and live tuple projections. [Validation](validation/part-2369-dominating-literals/README.md).
+
+Check the remaining shared frame and tuple dispatch groups. [Validation](validation/part-2368-protected-resources/README.md).
+
+Check the common catch continuations, caller input unions and resource cleanup. [Validation](validation/part-2367-indexed-conversion/README.md).
+
+Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2366-reversed-pairs/README.md).
+
+Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2365-prefix-columns/README.md).
+
+Check return tags through protected calls and command decoding. [Validation](validation/part-2364-mailbox-paths/README.md).
+
+Propagate guarded tuple results to callers and inspect port response decoding. [Validation](validation/part-2363-paired-masks/README.md).
+
+Check list inputs and accumulator facts across tail calls. [Validation](validation/part-2362-normalized-fields/README.md).
+
+Check recursive normalization, tuple arity proofs and integer bounds at the caller. [Validation](validation/part-2361-reply-retries/README.md).
+
+Extend reply handling to shared retry continuations and list prefixes. [Validation](validation/part-2360-bounded-requests/README.md).
+
+Check shared guarded record prefixes and integer bounds. [Validation](validation/part-2359-projected-binaries/README.md).
+
+Check port cleanup, private call continuations and exception paths. [Validation](validation/part-2358-receive-accumulator/README.md).
+
+Check writable binary seeds and receiving loops. [Validation](validation/part-2357-protected-values/README.md).
+
+Check intermediate values surviving calls and heap reservations. [Validation](validation/part-2356-guarded-inputs/README.md).
+
+Check guard exclusions and dynamic tail calls. [Validation](validation/part-2355-column-branches/README.md).
+
+Check multi-generator recursion and closure ordering. [Validation](validation/part-2354-record-selector/README.md).
+
+Check multi-generator recursion and closure ordering. [Validation](validation/part-2353-tag-returns/README.md).
+
+Check multi-generator recursion and closure ordering. [Validation](validation/part-2352-live-projections/README.md).
+
+Check captured tuple fields and discarded comprehension lifetimes. [Validation](validation/part-2351-cons-branches/README.md).
+
+Check private list argument facts and nested generator scopes. [Validation](validation/part-2350-field-destinations/README.md).
+
+Check the single-call tuple result case and nested generator scopes. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
+Check private list spines and projection lifetimes. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
+Check private list spines and projection lifetimes. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
+Check Core free variable ordering and closed boolean arguments. [Validation](validation/part-2346-bitwise-result-registers/README.md).
+
+Check call return types and remaining stack copies. [Validation](validation/part-2345-guard-entry-order/README.md).
+
+Check source line elimination, call return types and remaining stack copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
+
+Check projected tuple continuations after the generated call and complex comprehension sources. [Validation](validation/part-2343-list-send-effects/README.md).
+
+Check record tests before argument spills and repeated comparisons in the eight remaining candidates. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
+
+Check tuple field lifetimes across calls and frames in the eight remaining candidates. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
+Continue with branch lifetimes and surviving call inputs across the eight remaining candidates. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
+Continue with frame width and delayed projections across calls in eight candidates. [Validation](validation/part-2339-independent-tail-fields/README.md).
+
+Continue with tuple field extraction order and delayed projections across calls in eight candidates. [Validation](validation/part-2338-record-callers/README.md).
+
+Continue with shared private record and tuple arguments in the eight remaining candidates. [Validation](validation/part-2337-selected-closures/README.md).
+
+Continue with guarded closures and protected dispatch in the nine remaining candidates. [Validation](validation/part-2336-signed-slice-options/README.md).
+
+Continue with guarded signed slice lengths and option dispatch in the nine remaining candidates. [Validation](validation/part-2335-slice-producers/README.md).
+
+Continue with list cursors and slice construction in the nine remaining candidates. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
+Continue with private binary folds and list cursors in the nine remaining candidates. [Validation](validation/part-2333-protected-arguments/README.md).
+
+Continue with argument retention on protected errors and guarded dispatch in the nine remaining candidates. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
+Continue with binary generator lifting and bitstring append planning in the nine remaining candidates. [Validation](validation/part-2331-inline-generators/README.md).
+
+Continue with shared branch scheduling among 9 candidates. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2328-retained-tuple-appends/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2327-partitioned-cons-rows/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2326-masked-list-cursors/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2325-tagged-list-continuations/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2324-caught-reason-selection/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2323-counted-head-selection/README.md).
+
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2322-measured-call-arguments/README.md).
+
+Continue with megaco_binary_term_id_gen guarded list exits among 10 candidates. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
+
+Continue with megaco_binary_term_id_gen measured list exits among 10 candidates. [Validation](validation/part-2320-measured-list-offsets/README.md).
+
+Continue with shared branch and call scheduling among 10 candidates. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
+Continue with pubkey_ocsp list traversal among 11 candidates. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
+
+Continue with pubkey_ocsp list traversal and tuple selection among 11 candidates. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
+Continue with pubkey_ocsp nested records among 11 candidates. [Validation](validation/part-2316-maybe-list-continuations/README.md).
+
+Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
+Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2314-delayed-record-reads/README.md).
+
+Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
+Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2312-literal-record-fields/README.md).
+
+Continue with shared branch and call scheduling among 11 candidates. [Validation](validation/part-2311-record-stack-joins/README.md).
+
+Continue with ttb_et record stack updates among 12 candidates. [Validation](validation/part-2310-record-callback-dispatch/README.md).
+
+Continue with ttb_et record dispatch among 12 candidates. [Validation](validation/part-2309-captured-receive-tails/README.md).
+
+Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
+Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
+
+Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2306-tuple-result-flow/README.md).
+
+Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2305-trimmed-arguments/README.md).
+
+Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2304-tuple-field-lists/README.md).
+
+Continue with shared branch and call scheduling among 12 candidates. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
+Continue with sys_core_alias state dispatch among 13 candidates. [Validation](validation/part-2302-reported-callbacks/README.md).
+
+Continue with sys_core_alias protected rethrows and state dispatch among 13 candidates. [Validation](validation/part-2301-depth-walk/README.md).
+
+Continue with sys_core_alias pre/2, def/1 and ntk_1/4 among 13 candidates. [Validation](validation/part-2300-nested-state-fallback/README.md).
+
+Continue with sys_core_alias nested alias states and protected continuations among 13 candidates. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
+Continue with sys_core_alias recursive pattern key walks and protected continuations among 13 candidates. [Validation](validation/part-2298-record-map-lifetimes/README.md).
+
+Continue with sys_core_alias shared map lookup paths and record field lifetimes among 13 candidates. [Validation](validation/part-2297-fold-remainder/README.md).
+
+Continue with sys_core_alias mapfold and projected accumulators among 13 candidates. [Validation](validation/part-2296-map-fold-edges/README.md).
+
+Continue with sys_core_alias state propagation and callbacks among 13 candidates. [Validation](validation/part-2295-record-products/README.md).
+
+Continue with sys_core_alias record result projections among 13 candidates. [Validation](validation/part-2294-take-edges/README.md).
+
+Continue with closed result choices and record projections in sys_core_alias among 13 candidates. [Validation](validation/part-2293-release-inlining/README.md).
+
+Continue with automatic inlining in sys_core_alias among 13 candidates. [Validation](validation/part-2292-joined-projections/README.md).
+
+Continue with edoc_macros record state and result joins among 14 candidates. [Validation](validation/part-2291-callback-tables/README.md).
+
+Continue with edoc_macros closure construction and error selection among 14 candidates. [Validation](validation/part-2290-tagged-streams/README.md).
+
+Continue with edoc_macros guarded list and record transformations among 14 candidates. [Validation](validation/part-2289-retained-call-arguments/README.md).
+
+Continue with edoc_macros caught macros and list construction among 14 candidates. [Validation](validation/part-2288-nested-character-scans/README.md).
+
+Continue with edoc_macros cursor content and macro expansion among 14 candidates. [Validation](validation/part-2287-guarded-character-scans/README.md).
+
+Continue with edoc_macros and sys_core_alias among 14 candidates. [Validation](validation/part-2286-state-dispatch/README.md).
+
+Continue with ct_gen_conn handle_info/2 and handle_call/3 among 15 candidates. [Validation](validation/part-2285-protected-record-updates/README.md).
+
+Continue with ct_gen_conn protected initialization, handle_info/2 and handle_call/3 among 15 candidates. [Validation](validation/part-2284-guarded-replies/README.md).
+
+Continue with ct_gen_conn guarded result dispatch and callback updates among 15 candidates. [Validation](validation/part-2283-record-exits/README.md).
+
+Continue with ct_gen_conn delayed record callback fields among 15 candidates. [Validation](validation/part-2282-protected-choices/README.md).
+
+Continue with ct_gen_conn protected call paths among 15 candidates. [Validation](validation/part-2281-signal-choices/README.md).
+
+Continue with ct_gen_conn forwarded monitor references and typed comparisons among 15 candidates. [Validation](validation/part-2280-monitored-return/README.md).
+
+Continue with ct_gen_conn monitor and reply flows among 15 candidates. [Validation](validation/part-2279-option-rows/README.md).
+
+Continue with ct_gen_conn record updates and guard folding among 15 candidates. [Validation](validation/part-2278-tagged-effects/README.md).
+
+Continue with diameter_dist tagged callback branches among 16 candidates. [Validation](validation/part-2277-counted-tails/README.md).
+
+Continue with diameter_dist counted tails and binary scanning among 16 candidates. [Validation](validation/part-2276-checked-carriers/README.md).
+
+Continue with diameter_dist routing and binary splitting among 16 candidates. [Validation](validation/part-2275-delayed-input-products/README.md).
+
+Continue with diameter_dist routing and binary splitting among 16 candidates. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
+Continue with diameter_dist dispatch and routing among 16 candidates. [Validation](validation/part-2273-captured-reductions/README.md).
+
+Continue with the next release candidates including diameter_dist and ct_gen_conn. [Validation](validation/part-2272-variant-continuations/README.md).
+
+Continue with independent command arms and protected record calls among 17 candidates. [Validation](validation/part-2271-receive-route-columns/README.md).
+
+Continue with receive selection and independent command arms among 17 candidates. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
+Continue with conditional registration, exception edges and receive continuations among 17 candidates. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
+
+Continue with closure captures, sends and receive continuations among 17 candidates. [Validation](validation/part-2268-record-use-order/README.md).
+
+Continue with branch frames, process messages and guarded calls among 17 candidates. [Validation](validation/part-2267-nested-variant-rows/README.md).
+
+Continue with nested tuple selection and checked record updates among 17 candidates. [Validation](validation/part-2266-guarded-effect-joins/README.md).
+
+Continue with discarded effects and shared continuations among 17 candidates. [Validation](validation/part-2265-receive-columns/README.md).
+
+Continue with selective receive and timeout paths among 17 candidates. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
+Continue with projected pair results and case failures on branching paths among 17 candidates. [Validation](validation/part-2263-list-column-lifetimes/README.md).
+
+Continue with list matching and tagged call results on branching paths among 17 candidates. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
+Continue with record access and queue updates on branching paths among 17 candidates. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
+Continue with shared record validation and tuple selection in 17 candidates. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
+Continue on 17 candidates with post-call values and linear constructor frame roots. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
+Continue on 17 candidates with call argument order, safe BIF lines and the live slots used for constructors. [Validation](validation/part-2258-terminal-lookups/README.md).
+
+Continue the 17 different candidates with shared list, guard and frame passes. Retain all 833 matches as controls for the broader gate. [Validation](validation/part-2257-offset-scans/README.md).
+
+Continue with the remaining 18 candidates with binary splitting and continuation effects. [Validation](validation/part-2256-callback-options/README.md).
+
+Continue with the remaining 18 candidates with binary splitting and callback options. [Validation](validation/part-2255-continuation-rows/README.md).
+
+Continue with the remaining 18 candidates with record access and continuation state. [Validation](validation/part-2254-guarded-streams/README.md).
+
+Continue the 18 different candidates with common guarded list scans and callback frames. Retain all 832 matches as controls for the broader gate. [Validation](validation/part-2253-correlated-dispatch/README.md).
+
+Continue with the remaining 19 candidates with callback and record state transitions. [Validation](validation/part-2252-counted-transfers/README.md).
+
+Continue with the remaining 19 candidates with timer and callback control flow. [Validation](validation/part-2251-deferred-transfers/README.md).
+
+Continue with the remaining 19 candidates with closure ordering and remaining queue control flow. [Validation](validation/part-2250-closed-result-edges/README.md).
+
+Continue with the remaining 19 candidates with propagation of local tagged return types. [Validation](validation/part-2249-binary-state-choices/README.md).
+
+Continue with the remaining 20 candidates with record selection and nested binary alternatives. [Validation](validation/part-2248-shared-state-writes/README.md).
+
+Continue with the remaining 20 candidates with nested map selection and record state transitions. [Validation](validation/part-2247-protected-effects/README.md).
+
+Continue with the remaining 20 candidates and protected logging effects and remaining record state transitions. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
+Continue with the remaining 20 candidates and guarded record results feeding nested map updates. [Validation](validation/part-2245-nested-map-transfers/README.md).
+
+Continue with the remaining 20 candidates and protected call argument lifetimes and nested map continuations. [Validation](validation/part-2244-private-bindings/README.md).
+
+Continue with the remaining 20 candidates and remaining multibranch call and map continuations. [Validation](validation/part-2243-shared-prefix/README.md).
+
+Continue with the remaining 20 candidates and common prefixes of alternative binary patterns. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
+Continue with the remaining 20 candidates and shared binary match contexts. [Validation](validation/part-2241-measured-list-folds/README.md).
+
+Continue with the remaining 20 candidates and live tuple fields in loop continuations. [Validation](validation/part-2240-map-continuations/README.md).
+
+Continue with the remaining 20 candidates and binary construction from record fields. [Validation](validation/part-2239-clamped-sizes/README.md).
+
+Continue with the remaining 20 candidates and size arithmetic after proven binary guards. [Validation](validation/part-2238-guarded-sizes/README.md).
+
+Continue from the remaining 20 candidates and the separately ranked corpus residuals. Refresh broader controls before the final connected gate. [Validation](validation/part-2237-measured-products/README.md).
+
+Continue with the measured aggregate returned by a checked list fold. [Validation](validation/part-2236-caught-list-folds/README.md).
+
+Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
+
+Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2234-forwarded-record-updates/README.md).
+
+Continue with record proofs through recursive forwarding and checked field replacement. [Validation](validation/part-2233-numbered-list-branches/README.md).
+
+Extend the catch result lifetime analysis to recursive list consumption with checked record inputs and nonreturning alternatives. [Validation](validation/part-2232-caught-pairs/README.md).
+
+Continue on 21 candidates with common guarded case continuations across protected calls. [Validation](validation/part-2231-tagged-transfers/README.md).
+
+Continue on 21 candidates with live fields across protected dispatch and shared tuple-result tests. [Validation](validation/part-2230-record-carriers/README.md).
+
+Continue on 21 candidates with projected fields before protected calls and record reconstruction. [Validation](validation/part-2229-outgoing-tuples/README.md).
+
+Check nested tuple construction in outgoing argument registers on the 21 remaining candidates. [Validation](validation/part-2228-live-entry-copies/README.md).
+
+Continue on 21 candidates with entry register copies and call continuations. [Validation](validation/part-2227-partitioned-replies/README.md).
+
+Continue on 22 candidates with guarded dispatch and shared reply continuations. [Validation](validation/part-2226-protected-record-folds/README.md).
+
+Continue on 22 candidates with try-after cleanup and shared guarded dispatch. [Validation](validation/part-2225-projected-callbacks/README.md).
+
+Continue on 22 candidates with nested tuple construction, guarded callbacks and exception paths. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
+Continue on 22 candidates, starting with cons extraction, captured atom types and guarded tuple dispatch. [Validation](validation/part-2223-comparison-effects/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2222-record-transfers/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2221-short-lived-call-results/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2218-record-map-folds/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2217-record-fold-branches/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2216-tail-copy-cycles/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2215-captured-filter-frames/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2214-nested-map-generators/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2212-last-stack-argument/README.md).
+
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
+Continue on 23 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2210-private-state-scans/README.md).
+
+Continue on 23 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
+Continue on 23 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2208-ordered-scan-guards/README.md).
+
+Continue on the remaining 23 candidates with shared branches and recursive cursors, then revisit the wider census. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
+Continue with private input intervals and shared failure edges on 23 candidates. Retain the 802 controls for the connected check. [Validation](validation/part-2206-dynamic-segments/README.md).
+
+Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
+Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2204-fixed-codec-positions/README.md).
+
+Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
+Continue on 25 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2202-guarded-type-proofs/README.md).
+
+Continue with the remaining 25 candidates, especially guard selection and frame placement. Keep the 802 prior matches as controls. Run the connected regression and a fresh 1,366-file comparison before acceptance. [Validation](validation/part-2201-checked-list-producers/README.md).
+
+Continue on 26 candidates starting with list producers and dependent record projections. Preserve 802 controls. The connected regression and fresh 1,366-path acceptance remain pending. [Validation](validation/part-2200-record-guard-forwarding/README.md).
+
+Continue on the 27 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2199-protected-callback-selection/README.md).
+
+Continue on the 28 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
+
+Continue on the 29 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2197-guarded-effect-ranges/README.md).
+
+Continue on the 30 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2196-list-entry-lifetimes/README.md).
+
+Continue on the 31 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2195-filtered-call-frames/README.md).
+
+Continue on the 32 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2194-checked-list-producers/README.md).
+
+Continue on the 33 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2193-protected-receive-edges/README.md).
+
+Continue on the 34 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2192-keyed-list-guards/README.md).
+
+Continue on the 35 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2191-cons-arity-dispatch/README.md).
+
+Continue with the 36 candidates and 12 related residuals. Keep the matching controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2190-residual-closure-names/README.md).
+
+Continue with the 36 candidates and 12 related residuals. Keep the matching controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2189-protected-entry-values/README.md).
+
+Continue on the 36 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2188-guarded-application-calls/README.md).
+
+Continue on the 37 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2187-checked-pair-projections/README.md).
+
+Continue on the 38 residual candidates, starting with register assignment, tuple proofs and shared branch continuations. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2186-independent-call-inputs/README.md).
+
+Continue on the 38 residual candidates, starting with the remaining two atom-result branches, register assignment and type proofs. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2185-redundant-branches/README.md).
+
+Continue on the 38 residual candidates, starting with shared predicate and register differences. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2184-tagged-call-columns/README.md).
+
 Continue on the 39 residual candidates, starting with repeated guard and frame differences. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2183-guarded-service-calls/README.md).
 
 Continue on the 40 residual candidates, starting with checked service option paths. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2182-stateful-callbacks/README.md).

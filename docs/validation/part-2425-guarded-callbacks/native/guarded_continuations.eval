@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=guarded_continuations,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[2]=M:run(c,[#{key=>2}]),1=M:run(d,1),[]=M:run(c,[]),[[]]=M:run(a,[]),[1]=M:run(m,[1]),
+{{oops},{{invalid,{c,x}}}}=(catch M:run(c,x)),
+{{bad},{{badkey,key}}}=(catch M:run(c,[#{}])),
+{'EXIT',{{badmap,other},[_|_]}}=(catch M:guarded(other)),
+[1,2]=M:paths([{x,bad},{a,[1,2]}]),[3,4]=M:paths({k,f,[3],[4]}),
+{'EXIT',{{badmatch,[x]},_}}=(catch M:paths({x})),io:format("ok~n"),halt().

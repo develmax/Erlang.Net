@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=edoc_types,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{type,t}=M:to_ref({t_name,p,[],t}),
+{type,n}=M:to_ref({t_name,[],[],n}),
+{module,m,{type,n}}=M:to_ref({t_type,[],{t_name,[],m,n},[]}),
+{app,a,{module,m,{type,t}}}=M:to_ref({t_typedef,{t_def,{t_name,a,m,t},none},[],none,[]}),
+lists:foreach(fun(T)->{'EXIT',{function_clause,_}}=(catch M:to_ref(T)) end,[none,{t_name},{t_name,[],t},{t_unknown,[],m,t}]),
+io:format("ok~n"),halt().

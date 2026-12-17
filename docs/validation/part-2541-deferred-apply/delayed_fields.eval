@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=delayed_fields,{module,M}=code:load_abs(filename:rootname(File)),
+[{v,3},{b,2},{a,1}]=M:run("ts",{1,2},3,"ok"),
+[{v,3},{b,2},{a,1}]=M:open("ts",{ctx,{1,2},3,"ok"}),
+try M:run(bad,{},3,[]) of V->error(V) catch error:function_clause->ok end,
+try M:open("ts",{wrong,{1,2},3,"ok"}) of Z->error(Z) catch error:function_clause->ok end,
+try M:run(bad,{a,b},3,[]) of X->error(X) catch error:badarg->ok end,
+io:format("ok~n"),halt().

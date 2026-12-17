@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=bounded_events,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[]=M:run([]),[a]=M:run([a]),[a,b]=M:run([a,b]),X=os:type(),
+[a,b,#{kind:=overflow,payload:={dropped,[2]},extra:=#{ref:=X}}]=M:run([a,b,c,d]),
+{'EXIT',{function_clause,_}}=(catch M:run([a|bad])),
+io:format("ok~n"),halt().

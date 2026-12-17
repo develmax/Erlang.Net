@@ -1,0 +1,12 @@
+~ '-find_missing_dependency/2-fun-0-'/2
+{label,1}
+{line,[{location,[97,112,112,108,105,99,97,116,105,111,110,95,99,111,110,116,114,111,108,108,101,114,46,101,114,108],1462}]}
+{func_info,{atom,application_controller},{atom,'-find_missing_dependency/2-fun-0-'},2}
+{label,2}
+{allocate,0,2}
+{move,{x,1},{x,2}}
+{move,{integer,1},{x,1}}
+{call_ext,3,{extfunc,lists,keymember,3}}
+{bif,'not',{f,0},[{x,0}],{x,0}}
+{deallocate,0}
+return

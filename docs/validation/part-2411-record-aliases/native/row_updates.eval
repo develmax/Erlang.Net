@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=row_updates,{ok,Beam}=file:read_file(File),{module,M}=code:load_binary(M,File,Beam),
+M=ets:new(M,[named_table,{keypos,2}]),R={info,idle,a,undefined,zero}=M:run(a,empty),
+true=ets:insert(M,{hit,a,b,c}),R2={info,idle,a,b,c}=M:run(other,{ok,R}),R2=M:run(x,{ok,R2}),
+bad=M:unsafe(c,bad),{other,0,undefined,0,0}=M:unsafe(c,{other,0,undefined,0,0}),
+true=ets:insert(M,{wrong,a,b,c}),{'EXIT',{{case_clause,[{wrong,a,b,c}]},_}}=(catch M:run(a,empty)),
+io:format("ok~n"),halt().

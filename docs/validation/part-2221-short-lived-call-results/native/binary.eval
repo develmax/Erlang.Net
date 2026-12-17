@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=binary,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+<<"aXbYc">>=M:replace(<<"abc">>,<<"b">>,<<"XY">>,[{insert_replaced,1}]),io:format("ok~n"),halt().

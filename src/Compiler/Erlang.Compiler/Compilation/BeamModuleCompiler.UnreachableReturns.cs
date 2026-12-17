@@ -41,7 +41,10 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 int failureOpcode = body[failure].Definition.Opcode;
-                if (failureOpcode is not (BadRecord or BadMatch or CaseEnd or IfEnd))
+                // A line belongs to the terminal call when the next block
+                // starts another function. An interior target may inherit
+                // that line, so keep the existing boundary check below.
+                if (failureOpcode is not (BadRecord or BadMatch or CaseEnd or IfEnd or TailExternalCall))
                 {
                     continue;
                 }

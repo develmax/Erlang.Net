@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=megaco_messenger_misc,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+try M:encode_trans_request(bad,{'TransactionRequest',7,[]}) of _ -> error(missing) catch error:function_clause -> ok end,
+io:format("ok~n"),halt().

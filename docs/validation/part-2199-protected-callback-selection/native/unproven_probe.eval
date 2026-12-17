@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=unproven_probe,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+unused=M:run(a,none,bad),
+{error,function_clause}=Reason(fun()->M:run(a,x,{wrong,{values,bad,{a,b}}}) end),
+{error,function_clause}=Reason(fun()->M:run(a,x,bad) end),
+{a,extra,x}=M:run(a,x,{box,{values,fun(A,V,B)->{A,V,B} end,{extra,unused}}}),
+io:format("ok ~p~n",[M]),halt().

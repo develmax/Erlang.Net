@@ -15,6 +15,9 @@ internal static class BeamRetiredConsClearChecks
         var compiler = new BeamModuleCompiler("beam_retired_cons_clear");
         _ = Call(compiler, "Intern", "keep");
         if (Apply(Fixture()) is not { } ordered || !ordered.SequenceEqual(Fixture(early: true))
+            || Apply(Fixture(duplicate: true)) is not { } once || !once.SequenceEqual(ordered)
+            || Apply(Fixture(incompletePath: true, duplicate: true)) is not null
+            || Apply(Fixture(laterRead: true, duplicate: true)) is not null
             || Apply(ordered) is not null || Apply(Fixture(laterRead: true)) is not null
             || Apply(Fixture(incompletePath: true)) is not null)
         {
@@ -31,12 +34,17 @@ internal static class BeamRetiredConsClearChecks
         );
     }
 
-    private static byte[] Fixture(bool early = false, bool laterRead = false, bool incompletePath = false)
+    private static byte[] Fixture(
+        bool early = false,
+        bool laterRead = false,
+        bool incompletePath = false,
+        bool duplicate = false
+    )
     {
         byte[] clear = [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
         byte[] more = laterRead ? [Move, Y(0), X(0)] : [];
         byte[] bypass = incompletePath ? [IsNil, F(4), X(0)] : [];
-        byte[] onCall = early ? clear : [];
+        byte[] onCall = early || duplicate ? clear : [];
         byte[] atJoin = early ? [] : clear;
 
         return

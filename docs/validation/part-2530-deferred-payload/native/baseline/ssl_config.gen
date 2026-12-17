@@ -1,0 +1,22 @@
+~ group_pairs/1
+{label,1}
+{line,[{location,[115,115,108,95,99,111,110,102,105,103,46,101,114,108],167}]}
+{func_info,{atom,ssl_config},{atom,group_pairs},1}
+{label,2}
+{allocate,3,1}
+{init_yregs,{list,[{y,0},{y,1}]}}
+{move,{x,0},{y,2}}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{get_list,{y,2},{y,1},{y,0}}
+{test,is_map,{f,3},[{y,1}]}
+{get_map_elements,{f,3},{tr,{y,1},{t_map,any,any}},{list,[{atom,certs},{x,0}]}}
+{move,{x,0},{y,1}}
+{test,is_nil,{f,3},[{x,0}]}
+{test,is_nil,{f,3},[{y,0}]}
+{move,{literal,#{rsa => [],eddsa => [],ecdsa => [],dsa => [],mldsa => [],slhdsa => [],rsa_pss_pss => []}},{x,0}}
+{deallocate,3}
+return
+{label,3}
+{move,{literal,#{rsa => [],eddsa => [],ecdsa => [],dsa => [],mldsa => [],slhdsa => [],rsa_pss_pss => []}},{x,1}}
+{move,{y,2},{x,0}}
+{call_last,2,{ssl_config,group_pairs,2},3}

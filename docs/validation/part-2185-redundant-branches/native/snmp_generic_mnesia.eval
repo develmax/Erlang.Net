@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=snmp_generic_mnesia,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:table_func(new,local_probe),
+{noError,0}=M:table_func(undo,none,[],local_probe),
+{error,function_clause}=Reason(fun()->M:table_func(invalid,local_probe) end),
+io:format("ok ~p~n",[M]),halt().

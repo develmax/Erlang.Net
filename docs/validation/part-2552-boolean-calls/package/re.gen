@@ -1,0 +1,21 @@
+~ '-compile_split/2-fun-0-'/1
+{label,1}
+{line,[{location,[114,101,46,101,114,108],1267}]}
+{func_info,{atom,re},{atom,'-compile_split/2-fun-0-'},1}
+{label,2}
+{allocate,0,1}
+{line,[{location,[114,101,46,101,114,108],1268}]}
+{call,1,{re,runopt,1}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return
+~ '-compile_split/2-fun-1-'/1
+{label,1}
+{line,[{location,[114,101,46,101,114,108],1274}]}
+{func_info,{atom,re},{atom,'-compile_split/2-fun-1-'},1}
+{label,2}
+{allocate,0,1}
+{call,1,{re,copt,1}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return

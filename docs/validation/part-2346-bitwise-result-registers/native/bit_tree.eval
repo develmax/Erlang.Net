@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=bit_tree,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+lists:foreach(fun({A,X,C,D})->
+ V=(A bsl 24) bor (X bsl 16) bor (C bsl 8) bor D,V=M:pack(A,X,C,D),
+ W=(A bsl 8) bxor (X bsl 3) bxor C,W=M:combine(A,X,C),
+ R=(A bsl 2) bor (X bsl 1) bor (A band C),R=M:repeat(A,X,C)
+ end,[{1,2,3,4},{-1,2,-5,7},{1 bsl 150,2,3,0},{0,0,0,0}]),
+error=M:branch(bad,0),7=M:branch(3,1),
+try M:pack(1,bad,0,0) of _->error(accepted) catch error:badarith->ok end,
+io:format("ok~n"),halt().

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=ttb_et,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+{ok,Pid}=et_collector:start_link([]),
+ok=M:handler(undefined,end_of_trace,undefined,Pid),
+ok=et_collector:stop(Pid),io:format("ok~n"),halt().

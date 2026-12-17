@@ -1,0 +1,3612 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 115,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "arg_map_to_arg_list/4"
+      ],
+      [
+        "argparse",
+        "get_float/3"
+      ],
+      [
+        "argparse",
+        "is_digits/1"
+      ],
+      [
+        "argparse",
+        "match_long/2"
+      ],
+      [
+        "argparse",
+        "parse/3"
+      ],
+      [
+        "argparse",
+        "run/3"
+      ],
+      [
+        "argparse",
+        "validate_command/2"
+      ],
+      [
+        "argparse",
+        "wrap_line/3"
+      ],
+      [
+        "edlin_expand",
+        "add_to_last_nesting/2"
+      ],
+      [
+        "edlin_expand",
+        "bif/1"
+      ],
+      [
+        "edlin_expand",
+        "expand/3"
+      ],
+      [
+        "edlin_expand",
+        "expand_bifs/1"
+      ],
+      [
+        "edlin_expand",
+        "expand_binding/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_filepath/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_function_parameter_type/7"
+      ],
+      [
+        "edlin_expand",
+        "expand_function_type/6"
+      ],
+      [
+        "edlin_expand",
+        "expand_keyword/1"
+      ],
+      [
+        "edlin_expand",
+        "expand_module_function/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_module_name/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_name/5"
+      ],
+      [
+        "edlin_expand",
+        "expand_nesting_content/4"
+      ],
+      [
+        "edlin_expand",
+        "expand_record/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_record_field_name/4"
+      ],
+      [
+        "edlin_expand",
+        "expand_record_fields/8"
+      ],
+      [
+        "edlin_expand",
+        "expand_shell_default/1"
+      ],
+      [
+        "edlin_expand",
+        "expand_user_defined_functions/2"
+      ],
+      [
+        "edlin_expand",
+        "get_exports/1"
+      ],
+      [
+        "edlin_expand",
+        "is_type/3"
+      ],
+      [
+        "edlin_expand",
+        "match/3"
+      ],
+      [
+        "edlin_expand",
+        "print_function_head1/4"
+      ],
+      [
+        "edlin_expand",
+        "shell_default_or_bif/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "accept/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "call/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "connect_lookup/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "controlling_process/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "fdopen/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "getopts/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_close/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_recv/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_recv_error_exit_on_close/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_send_error/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "init/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "listen/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "nopush_or_cork/0"
+      ],
+      [
+        "gen_tcp_socket",
+        "send/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "sendfile/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "server_vars/0"
+      ],
+      [
+        "gen_tcp_socket",
+        "setopts_opts/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_setopts/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "terminate/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "which_default_bind_address2/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "which_packet_type/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "wrap_counters/4"
+      ],
+      [
+        "inet",
+        "'-do_getif/2-fun-0-'/3"
+      ],
+      [
+        "inet",
+        "do_esock_ifset2/4"
+      ],
+      [
+        "inet",
+        "do_getif/2"
+      ],
+      [
+        "inet",
+        "ensure_sockaddr/1"
+      ],
+      [
+        "inet",
+        "esock_withsocket/2"
+      ],
+      [
+        "inet",
+        "filename2binary/1"
+      ],
+      [
+        "inet",
+        "fmt_status/1"
+      ],
+      [
+        "inet",
+        "getaddr/3"
+      ],
+      [
+        "inet",
+        "getaddr_tm/3"
+      ],
+      [
+        "inet",
+        "getaddrs/3"
+      ],
+      [
+        "inet",
+        "gethostbyaddr/2"
+      ],
+      [
+        "inet",
+        "gethostbyaddr_self/2"
+      ],
+      [
+        "inet",
+        "gethostbyname/3"
+      ],
+      [
+        "inet",
+        "lock_socket/2"
+      ],
+      [
+        "inet",
+        "net_getiflist/1"
+      ],
+      [
+        "inet",
+        "sctp_opt_ifaddr/5"
+      ],
+      [
+        "inet",
+        "tcp_controlling_process/2"
+      ],
+      [
+        "inet",
+        "tcp_sync_input/3"
+      ],
+      [
+        "inet",
+        "udp_sync_input/2"
+      ],
+      [
+        "msacc",
+        "available/0"
+      ],
+      [
+        "msacc",
+        "keyfind/3"
+      ],
+      [
+        "msacc",
+        "keyreplace/4"
+      ],
+      [
+        "net",
+        "do_getifaddrs/2"
+      ],
+      [
+        "net",
+        "getifaddrs/1"
+      ],
+      [
+        "net",
+        "if_index2name/1"
+      ],
+      [
+        "net",
+        "if_name2index/1"
+      ],
+      [
+        "net",
+        "if_names/0"
+      ],
+      [
+        "net",
+        "info/0"
+      ],
+      [
+        "net",
+        "sleep/1"
+      ],
+      [
+        "net",
+        "win_name/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-fun-0-'/7"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-1-'/9"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-2-'/7"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-4-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-5-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-6-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-7-'/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_2/3"
+      ],
+      [
+        "observer_perf_wx",
+        "destroy_gc/1"
+      ],
+      [
+        "observer_perf_wx",
+        "interval_dialog/2"
+      ],
+      [
+        "observer_perf_wx",
+        "lmax/3"
+      ],
+      [
+        "observer_perf_wx",
+        "make_win/4"
+      ],
+      [
+        "observer_perf_wx",
+        "precalc/4"
+      ],
+      [
+        "observer_perf_wx",
+        "slider/5"
+      ],
+      [
+        "observer_perf_wx",
+        "to_string/1"
+      ],
+      [
+        "prim_socket",
+        "do_connect/4"
+      ],
+      [
+        "prim_socket",
+        "enc_ioctl_request/1"
+      ],
+      [
+        "prim_socket",
+        "getopt_native/3"
+      ],
+      [
+        "prim_socket",
+        "info/1"
+      ],
+      [
+        "prim_socket",
+        "ioctl/4"
+      ],
+      [
+        "prim_socket",
+        "on_load/1"
+      ],
+      [
+        "prim_socket",
+        "open/2"
+      ],
+      [
+        "prim_socket",
+        "open/4"
+      ],
+      [
+        "prim_socket",
+        "p_get_is_supported/3"
+      ],
+      [
+        "prim_socket",
+        "put_supports_table/2"
+      ],
+      [
+        "prim_socket",
+        "recv/4"
+      ],
+      [
+        "prim_socket",
+        "recvfrom/4"
+      ],
+      [
+        "prim_socket",
+        "recvmmsg/6"
+      ],
+      [
+        "prim_socket",
+        "recvmsg/5"
+      ],
+      [
+        "prim_socket",
+        "sendmsg/4"
+      ],
+      [
+        "prim_socket",
+        "sendto/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 22,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "collect_arguments/3"
+      ],
+      [
+        "argparse",
+        "collect_options/4"
+      ],
+      [
+        "argparse",
+        "parse_impl/2"
+      ],
+      [
+        "edlin_expand",
+        "longest_common_head/2"
+      ],
+      [
+        "edlin_expand",
+        "same_head/1"
+      ],
+      [
+        "edlin_expand",
+        "special_sort1/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-externalize_getopts/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-internalize_setopts/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-socket_setopts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "call_getopts/5"
+      ],
+      [
+        "inet",
+        "bindx/3"
+      ],
+      [
+        "inet",
+        "esock_ifget/4"
+      ],
+      [
+        "inet",
+        "fmt_compat_status_merge/3"
+      ],
+      [
+        "inet",
+        "gethostbyaddr_tm/3"
+      ],
+      [
+        "inet",
+        "mod/6"
+      ],
+      [
+        "inet",
+        "net_ifs2ifopts/4"
+      ],
+      [
+        "inet",
+        "net_unique_if_names/2"
+      ],
+      [
+        "msacc",
+        "merge_threads/2"
+      ],
+      [
+        "net",
+        "win_getifaddrs_aa2/3"
+      ],
+      [
+        "net",
+        "win_getifaddrs_iat2/3"
+      ],
+      [
+        "observer_perf_wx",
+        "strokeLines/2"
+      ],
+      [
+        "prim_socket",
+        "rest_iov/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 53,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "argparse",
+        "'-arg_map_to_arg_list/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "argparse",
+        "'-format_type/1-lc$^0/1-1-'/1"
+      ],
+      [
+        "argparse",
+        "'-format_type/1-lc$^1/1-2-'/1"
+      ],
+      [
+        "argparse",
+        "'-format_type/1-lc$^2/1-0-'/1"
+      ],
+      [
+        "argparse",
+        "'-parse/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "argparse",
+        "'-parse/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "argparse",
+        "'-parse_impl/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "argparse",
+        "'-validate_command/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "argparse",
+        "'-validate_type/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "argparse",
+        "'-validate_type/3-lc$^1/1-1-'/3"
+      ],
+      [
+        "argparse",
+        "'-validate_type/3-lc$^2/1-2-'/3"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_bifs/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_filepath/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_function_type/6-lc$^0/1-1-'/9"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_function_type/6-lc$^1/1-2-'/8"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_function_type/6-lc$^2/1-0-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_name/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_name/5-lc$^1/1-1-'/3"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_name/5-lc$^2/1-2-'/4"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_name/5-lc$^3/1-3-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_name/5-lc$^4/1-4-'/3"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_name/5-lc$^7/1-5-'/4"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_nesting_content/4-lc$^3/1-1-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_record_field_content/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_record_field_content/5-lc$^1/1-1-'/3"
+      ],
+      [
+        "edlin_expand",
+        "'-extract_record_fields/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-extract_record_fields/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-format_matches/2-lc$^3/1-1-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-format_section_matches/3-lc$^3/1-1-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-is_type/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-is_type/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-match/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-match/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-match/3-lc$^3/1-3-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-match/3-lc$^4/1-2-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-match/3-lc$^5/1-4-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-print_function_head1/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-setopts_opts/2-lc$^0/1-0-'/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-socket_getopt_value/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-terminate/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-which_default_bind_address2/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-wrap_counters/4-lc$^0/1-0-'/4"
+      ],
+      [
+        "inet",
+        "'-net_getiflist/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "msacc",
+        "'-stats/0-inlined-1-'/1"
+      ],
+      [
+        "msacc",
+        "'-stats/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/2-lc$^3/1-3-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-lc$^1/1-1-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-lc$^2/1-0-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-precalc/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-precalc/4-lc$^2/1-1-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-restart_fetcher/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "prim_socket",
+        "'-dec_cmsgs/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "prim_socket",
+        "'-enc_cmsgs/2-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 30,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "minimax/5"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_nesting_content/4-lc$^2/1-2-'/1"
+      ],
+      [
+        "edlin_expand",
+        "all_nil/1"
+      ],
+      [
+        "edlin_expand",
+        "all_tails/2"
+      ],
+      [
+        "edlin_expand",
+        "find_type/2"
+      ],
+      [
+        "edlin_expand",
+        "same_head/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-internalize_getopts/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "call_setopts/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "connect_loop/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "getstat_what/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "open_opts/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_copy_opts/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_setopts/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "split_open_opts/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "which_sockets/2"
+      ],
+      [
+        "inet",
+        "'-getopts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "inet",
+        "'-setopts/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "inet",
+        "con_opt/3"
+      ],
+      [
+        "inet",
+        "gethostbyname_tm/4"
+      ],
+      [
+        "inet",
+        "list_opt/3"
+      ],
+      [
+        "inet",
+        "net_flags_to_inet_flags/2"
+      ],
+      [
+        "inet",
+        "pi_replace/2"
+      ],
+      [
+        "inet",
+        "sctp_opt/4"
+      ],
+      [
+        "inet",
+        "smax/2"
+      ],
+      [
+        "inet",
+        "udp_opt/3"
+      ],
+      [
+        "msacc",
+        "'-map/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_3/5-lc$^0/1-0-'/5"
+      ],
+      [
+        "observer_perf_wx",
+        "'-collect_data/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "strip/3"
+      ],
+      [
+        "prim_socket",
+        "merge_values/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 18,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-convert_type/4-lc$^0/1-0-'/4"
+      ],
+      [
+        "argparse",
+        "wrap_text/3"
+      ],
+      [
+        "edlin_expand",
+        "get_arities/3"
+      ],
+      [
+        "edlin_expand",
+        "print_function_head_from_type/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "connect/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "connect/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "connect_lookup/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "controlling_process/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_accept_success/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "listen_open/6"
+      ],
+      [
+        "inet",
+        "fdopen/6"
+      ],
+      [
+        "inet",
+        "inet_withsocket/2"
+      ],
+      [
+        "inet",
+        "merge_base_sctp_options/3"
+      ],
+      [
+        "net",
+        "'-win_getifaddrs_aa3/3-lc$^0/1-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-3-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-precalc/1-lc$^0/1-0-'/4"
+      ],
+      [
+        "prim_socket",
+        "'-supports/1-fun-2-'/3"
+      ],
+      [
+        "prim_socket",
+        "merge_sockaddr/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 18,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-validate_command/2-fun-2-'/3"
+      ],
+      [
+        "argparse",
+        "convert_type/4"
+      ],
+      [
+        "argparse",
+        "format_width/3"
+      ],
+      [
+        "edlin_expand",
+        "fold_completion_result/2"
+      ],
+      [
+        "edlin_expand",
+        "format_val/1"
+      ],
+      [
+        "edlin_expand",
+        "special_sort/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "curated_error_reason/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_active/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_connect/6"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_event/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_recv_packet/6"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_send_reason/1"
+      ],
+      [
+        "inet",
+        "gethostbyname_tm/5"
+      ],
+      [
+        "inet",
+        "ip/1"
+      ],
+      [
+        "msacc",
+        "'-add_counters/2-fun-0-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_info/2"
+      ],
+      [
+        "prim_socket",
+        "enc_protocol/1"
+      ],
+      [
+        "prim_socket",
+        "enc_sockopt/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 10,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-validate_command/2-fun-3-'/4"
+      ],
+      [
+        "edlin_expand",
+        "split_at_last_slash/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "split_start_opts/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "try_listen/3"
+      ],
+      [
+        "inet",
+        "do_ifget/3"
+      ],
+      [
+        "inet",
+        "do_ifset/3"
+      ],
+      [
+        "inet",
+        "hwaddr_from_net_getifaddrs/1"
+      ],
+      [
+        "msacc",
+        "stats/0"
+      ],
+      [
+        "observer_perf_wx",
+        "setup_graph_drawing/1"
+      ],
+      [
+        "prim_socket",
+        "enc_ioctl_flags/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 30,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-fold_args_map/5-fun-0-'/5"
+      ],
+      [
+        "argparse",
+        "'-validate_command/2-fun-1-'/3"
+      ],
+      [
+        "argparse",
+        "action/4"
+      ],
+      [
+        "argparse",
+        "consume/3"
+      ],
+      [
+        "argparse",
+        "executable/1"
+      ],
+      [
+        "argparse",
+        "format_opt_help/2"
+      ],
+      [
+        "argparse",
+        "get_help/2"
+      ],
+      [
+        "argparse",
+        "handle/4"
+      ],
+      [
+        "argparse",
+        "merge_arguments/3"
+      ],
+      [
+        "argparse",
+        "validate_option/2"
+      ],
+      [
+        "edlin_expand",
+        "'-format_matches/2-fun-1-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-format_section_matches/3-fun-1-'/3"
+      ],
+      [
+        "edlin_expand",
+        "format_title/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "bind_addr/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "count_wrap/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "counter_value/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_connected/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_recv_error/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_open/3"
+      ],
+      [
+        "msacc",
+        "'-merge_threads/2-fun-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-print_thread_info/2-fun-0-'/3"
+      ],
+      [
+        "msacc",
+        "'-stats/0-fun-1-'/2"
+      ],
+      [
+        "msacc",
+        "'-stats/2-fun-1-'/2"
+      ],
+      [
+        "msacc",
+        "'-statssort/1-fun-0-'/2"
+      ],
+      [
+        "msacc",
+        "get_thread_perc/2"
+      ],
+      [
+        "msacc",
+        "print_thread_info/2"
+      ],
+      [
+        "net",
+        "win_getifaddrs_aa4/4"
+      ],
+      [
+        "prim_socket",
+        "decode_control_messages/1"
+      ],
+      [
+        "prim_socket",
+        "enc_msg/1"
+      ],
+      [
+        "prim_socket",
+        "enc_sockaddr/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 20,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "catch_all_positional/2"
+      ],
+      [
+        "argparse",
+        "format_error/1"
+      ],
+      [
+        "edlin_expand",
+        "'-format_matches/2-fun-2-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-format_section_matches/3-fun-2-'/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_record_field_content/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "recv/3"
+      ],
+      [
+        "inet",
+        "ipv4_mapped_ipv6_address/1"
+      ],
+      [
+        "net",
+        "iat_broadaddr/2"
+      ],
+      [
+        "net",
+        "ipv4_to_bin/1"
+      ],
+      [
+        "net",
+        "ipv6_to_bin/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-slider/5-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_3/5"
+      ],
+      [
+        "observer_perf_wx",
+        "drawRoundedRectangle/6"
+      ],
+      [
+        "observer_perf_wx",
+        "drawText/4"
+      ],
+      [
+        "observer_perf_wx",
+        "draw_borders/4"
+      ],
+      [
+        "observer_perf_wx",
+        "draw_win/4"
+      ],
+      [
+        "observer_perf_wx",
+        "step/3"
+      ],
+      [
+        "observer_perf_wx",
+        "strokeLine/5"
+      ],
+      [
+        "observer_perf_wx",
+        "terminate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 17,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "get_int/3"
+      ],
+      [
+        "argparse",
+        "parse_positional/3"
+      ],
+      [
+        "edlin_expand",
+        "field_width/3"
+      ],
+      [
+        "edlin_expand",
+        "in_range/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "connect_lookup/6"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_unexpected/4"
+      ],
+      [
+        "inet",
+        "getfd/1"
+      ],
+      [
+        "inet",
+        "gethostbyaddr_tm_native/3"
+      ],
+      [
+        "inet",
+        "getiflist/1"
+      ],
+      [
+        "inet",
+        "ifget/2"
+      ],
+      [
+        "inet",
+        "ifset/2"
+      ],
+      [
+        "inet",
+        "sctp_opt/6"
+      ],
+      [
+        "inet",
+        "sctp_options/2"
+      ],
+      [
+        "inet",
+        "tcp_close/1"
+      ],
+      [
+        "inet",
+        "udp_close/1"
+      ],
+      [
+        "observer_perf_wx",
+        "precalc/1"
+      ],
+      [
+        "prim_socket",
+        "options_table/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 14,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "add_args/2"
+      ],
+      [
+        "argparse",
+        "wordwrap/5"
+      ],
+      [
+        "edlin_expand",
+        "format_matches/2"
+      ],
+      [
+        "edlin_expand",
+        "format_section_matches/3"
+      ],
+      [
+        "edlin_expand",
+        "over_filepath/2"
+      ],
+      [
+        "edlin_expand",
+        "to_legacy_format/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "is_map_keys/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "reverse/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_copy_opts/2"
+      ],
+      [
+        "inet",
+        "esock_ifset/3"
+      ],
+      [
+        "net",
+        "if_info_search/2"
+      ],
+      [
+        "prim_socket",
+        "enc_msg_flags/3"
+      ],
+      [
+        "prim_socket",
+        "invalid_iov/2"
+      ],
+      [
+        "prim_socket",
+        "options_table/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 9,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "deliver_data/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "next_packet/4"
+      ],
+      [
+        "inet",
+        "do_esock_ifget/3"
+      ],
+      [
+        "inet",
+        "do_esock_ifset/4"
+      ],
+      [
+        "inet",
+        "translate_ip/2"
+      ],
+      [
+        "msacc",
+        "stats/2"
+      ],
+      [
+        "net",
+        "getifaddrs_filter_map/1"
+      ],
+      [
+        "observer_perf_wx",
+        "bytes/2"
+      ],
+      [
+        "prim_socket",
+        "supports/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "expand_string/1"
+      ],
+      [
+        "edlin_expand",
+        "extract_record_field/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "is_localhost/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "peername/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_getopt_value/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "sockname/1"
+      ],
+      [
+        "inet",
+        "getaddrs_tm/3"
+      ],
+      [
+        "msacc",
+        "'-get_thread_perc/3-F/2-0-'/4"
+      ],
+      [
+        "prim_socket",
+        "enc_path/1"
+      ],
+      [
+        "prim_socket",
+        "sendmsg_result/6"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "clean_path/1"
+      ],
+      [
+        "edlin_expand",
+        "over_word/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "socknames/1"
+      ],
+      [
+        "inet",
+        "change_bindx_0_port/2"
+      ],
+      [
+        "observer_perf_wx",
+        "getSize/1"
+      ],
+      [
+        "observer_perf_wx",
+        "translate/6"
+      ],
+      [
+        "observer_perf_wx",
+        "window_geom/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "check_integer_type/2"
+      ],
+      [
+        "inet",
+        "bind_random/4"
+      ],
+      [
+        "inet",
+        "open_fd/8"
+      ],
+      [
+        "msacc",
+        "'-print_stats_header/2-fun-0-'/3"
+      ],
+      [
+        "net",
+        "process_phys_addr/2"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "extract_record_fields/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "monitor/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_setopt_value/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_to_list/1"
+      ],
+      [
+        "inet",
+        "close/1"
+      ],
+      [
+        "inet",
+        "getopts/2"
+      ],
+      [
+        "inet",
+        "info/1"
+      ],
+      [
+        "inet",
+        "monitor/1"
+      ],
+      [
+        "inet",
+        "setopts/2"
+      ],
+      [
+        "inet",
+        "socket_to_list/1"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_event/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "format_required/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "call_setopts_server/6"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_accept/6"
+      ],
+      [
+        "observer_perf_wx",
+        "collect_data/3"
+      ],
+      [
+        "observer_perf_wx",
+        "info/3"
+      ],
+      [
+        "prim_socket",
+        "'-enc_msg/1-fun-0-'/2"
+      ],
+      [
+        "prim_socket",
+        "is_supported/1"
+      ],
+      [
+        "prim_socket",
+        "is_supported/2"
+      ],
+      [
+        "prim_socket",
+        "sendmsg_invalid/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "'-is_valid_option_help/1-fun-0-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "call_setopts_active/5"
+      ],
+      [
+        "gen_tcp_socket",
+        "deliver_data/3"
+      ],
+      [
+        "inet",
+        "do_gethostname/1"
+      ],
+      [
+        "inet",
+        "do_getiflist2/2"
+      ],
+      [
+        "inet",
+        "fmt_port/3"
+      ],
+      [
+        "inet",
+        "i/2"
+      ],
+      [
+        "observer_perf_wx",
+        "init_data/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "call_setopts_socket/6"
+      ],
+      [
+        "inet",
+        "info/3"
+      ],
+      [
+        "inet",
+        "port/1"
+      ],
+      [
+        "observer_perf_wx",
+        "restart_fetcher/2"
+      ],
+      [
+        "prim_socket",
+        "getopt_result/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-expand_nesting_content/4-lc$^1/1-3-'/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "'-split_start_opts/1-lc$^1/1-0-'/1"
+      ],
+      [
+        "inet",
+        "ensure_unique_names/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^1/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 14,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "format_default/1"
+      ],
+      [
+        "argparse",
+        "format_description/1"
+      ],
+      [
+        "argparse",
+        "format_type/1"
+      ],
+      [
+        "argparse",
+        "requires_argument/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "decode_packet/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "handle_recv/6"
+      ],
+      [
+        "gen_tcp_socket",
+        "recv_data_deliver/4"
+      ],
+      [
+        "net",
+        "getifaddrs_filter/2"
+      ],
+      [
+        "net",
+        "shortest_matching_prefix/2"
+      ],
+      [
+        "net",
+        "shortest_matching_prefix/3"
+      ],
+      [
+        "net",
+        "win_getifaddrs_aa3/3"
+      ],
+      [
+        "net",
+        "win_getifaddrs_broadaddr/2"
+      ],
+      [
+        "net",
+        "win_getifaddrs_iat3/3"
+      ],
+      [
+        "net",
+        "win_getifaddrs_mask/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-expand_binding/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_function_parameter_type/7-lc$^1/1-1-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_module_name/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "edlin_expand",
+        "'-expand_record_fields/8-lc$^1/1-1-'/2"
+      ],
+      [
+        "edlin_expand",
+        "'-get_arities/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "edlin_expand",
+        "expand_function/1"
+      ],
+      [
+        "edlin_expand",
+        "number_matches/1"
+      ],
+      [
+        "edlin_expand",
+        "to_atom/1"
+      ],
+      [
+        "msacc",
+        "from_file/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-handle_event/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "calc_delta/2"
+      ],
+      [
+        "observer_perf_wx",
+        "uppercase/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "try_global_default/3"
+      ],
+      [
+        "argparse",
+        "validate_action/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "ok/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_getopt/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_setopt/3"
+      ],
+      [
+        "prim_socket",
+        "getopt/2"
+      ],
+      [
+        "prim_socket",
+        "getopt/3"
+      ],
+      [
+        "prim_socket",
+        "sendv_result/5"
+      ],
+      [
+        "prim_socket",
+        "setopt_common/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "no_digits/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "call_bind/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "default_any/3"
+      ],
+      [
+        "inet",
+        "add_opt/4"
+      ],
+      [
+        "inet",
+        "net_flag_to_inet_flag/2"
+      ],
+      [
+        "inet",
+        "stop_timer/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "call_setopts_result/3"
+      ],
+      [
+        "gen_tcp_socket",
+        "close_server/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "default_active_true/1"
+      ],
+      [
+        "inet",
+        "fmt_addr/3"
+      ],
+      [
+        "observer_perf_wx",
+        "getTextExtent/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setFont/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "get_tuple_element",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "'-format_width/3-lc$^0/1-0-'/4"
+      ],
+      [
+        "inet",
+        "is_ipv4_address/1"
+      ],
+      [
+        "inet",
+        "is_ipv6_address/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-collect_data/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-strokeLines/2-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "fold_args_map/5"
+      ],
+      [
+        "inet",
+        "do_getiflist/2"
+      ],
+      [
+        "inet",
+        "inet_getif/1"
+      ],
+      [
+        "inet",
+        "net_getif/1"
+      ],
+      [
+        "msacc",
+        "get_thread_perc/3"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-expand_nesting_content/4-lc$^3/1-1-'/4"
+      ],
+      [
+        "edlin_expand",
+        "'-is_type/3-fun-2-'/1"
+      ],
+      [
+        "gen_tcp_socket",
+        "server_read_opts/0"
+      ],
+      [
+        "gen_tcp_socket",
+        "socket_send_error/1"
+      ],
+      [
+        "msacc",
+        "'-stats/0-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "connect_open/7"
+      ],
+      [
+        "inet",
+        "connect_options/2"
+      ],
+      [
+        "inet",
+        "listen_options/2"
+      ],
+      [
+        "inet",
+        "udp_options/2"
+      ],
+      [
+        "msacc",
+        "print/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "getstat_div/2"
+      ],
+      [
+        "inet",
+        "open/8"
+      ],
+      [
+        "inet",
+        "open_bind/8"
+      ],
+      [
+        "prim_socket",
+        "send/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "val/2"
+      ],
+      [
+        "msacc",
+        "'-stats/0-F/2-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setBrush/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setPen/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "abbreviated/3"
+      ],
+      [
+        "inet",
+        "hh_field/1"
+      ],
+      [
+        "observer_perf_wx",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-expand_user_defined_functions/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "inet",
+        "net_getifaddrs/1"
+      ],
+      [
+        "prim_socket",
+        "protocols_table/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "completion_status_reason/1"
+      ],
+      [
+        "inet",
+        "ifget/3"
+      ],
+      [
+        "inet",
+        "ifset/3"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "handle_recv_more/6"
+      ],
+      [
+        "observer_perf_wx",
+        "make_splines/7"
+      ],
+      [
+        "observer_perf_wx",
+        "spline_tan/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "module_socket/1"
+      ],
+      [
+        "prim_socket",
+        "'-supports/1-fun-3-'/3"
+      ],
+      [
+        "prim_socket",
+        "'-supports/1-fun-4-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "'-bindx/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "inet",
+        "'-ii/3-lc$^1/1-0-'/1"
+      ],
+      [
+        "net",
+        "'-win_names/0-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "gethostbyname_self/2"
+      ],
+      [
+        "inet",
+        "gethostbyname_string/2"
+      ],
+      [
+        "net",
+        "getifaddrs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "ii/3"
+      ],
+      [
+        "net",
+        "get_ip_address_table/1"
+      ],
+      [
+        "net",
+        "win_getifaddrs/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "format_error/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "setopts/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "is_valid_command_help/1"
+      ],
+      [
+        "prim_socket",
+        "connect/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "is_valid_option_help/1"
+      ],
+      [
+        "inet",
+        "net_flags_maybe_add_running/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "validate_args/3"
+      ],
+      [
+        "inet",
+        "upper/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-get_arities/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "prim_socket",
+        "'-supports/2-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "jump",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "expand/2"
+      ],
+      [
+        "inet",
+        "open_opts/8"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "get_arities/2"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_sync_event/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "address/1"
+      ],
+      [
+        "inet",
+        "'-hwaddr_from_net_getifaddrs/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "exit_on_close/2"
+      ],
+      [
+        "net",
+        "getifaddrs_filter_flags/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "info/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "fmt_status2/1"
+      ],
+      [
+        "observer_perf_wx",
+        "make_lines/6"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "open_setopts/5"
+      ],
+      [
+        "prim_socket",
+        "supports/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "print_int/3"
+      ],
+      [
+        "observer_perf_wx",
+        "make_lines/4"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "refresh_panel/4"
+      ],
+      [
+        "prim_socket",
+        "sendmmsg/4"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "prim_socket",
+        "bind/2"
+      ],
+      [
+        "prim_socket",
+        "bind/3"
+      ],
+      [
+        "prim_socket",
+        "sendmsg/5"
+      ],
+      [
+        "prim_socket",
+        "sendto/5"
+      ]
+    ]
+  },
+  {
+    "reference": "update_record",
+    "generated": "update_record",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "con_add/5"
+      ],
+      [
+        "inet",
+        "list_add/5"
+      ],
+      [
+        "inet",
+        "udp_add/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-handle_info/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^3/1-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "'-format_help/2-fun-0-'/3"
+      ],
+      [
+        "argparse",
+        "format_help/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "continue_parser/3"
+      ],
+      [
+        "argparse",
+        "maybe_validate/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "send_result/4"
+      ],
+      [
+        "gen_tcp_socket",
+        "terminate/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "start_server/2"
+      ],
+      [
+        "gen_tcp_socket",
+        "start_server/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "setpeername/2"
+      ],
+      [
+        "inet",
+        "setsockname/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function",
+    "generated": "test,is_function",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "net",
+        "win_getifaddrs_aa/3"
+      ],
+      [
+        "net",
+        "win_getifaddrs_iat/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "calc_max1/1"
+      ],
+      [
+        "observer_perf_wx",
+        "get_dirty_cpu/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "prim_socket",
+        "dec_cmsgs/2"
+      ],
+      [
+        "prim_socket",
+        "enc_cmsgs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "prim_socket",
+        "ioctl/2"
+      ],
+      [
+        "prim_socket",
+        "ioctl/3"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-format_description/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-format_help/2-lc$^1/1-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "default/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "maybe_concat/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "split_to_option/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "validate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "validate_type/3"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-expand_filepath/2-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "call_ext",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-format_section_matches1/3-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "'-strip_quotes/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "call_ext",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "expand_map/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "fold_results/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "format_col/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "format_section_matches1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "match_arguments/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "match_arguments1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edlin_expand",
+        "over_white/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edlin_expand",
+        "print_function_head/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "controlling_process/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "getstat/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "handle_closed/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "next_packet/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "open_opts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "read_size/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_map_assoc",
+    "generated": "test,is_map",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "recv_start/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "send_timeout/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "gen_tcp_socket",
+        "sockaddrs/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "'-port_list/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "bind/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "bind_random/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_reference",
+    "generated": "test,is_reference",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "cancel_monitor/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "do_getifaddrs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "gethostbyname_tm/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "getif/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_boolean",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "i_options_all/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "make_hostent/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_port",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "port_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "port_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "deallocate",
+    "generated": "label",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "timeout/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet",
+        "timeout/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet",
+        "udp_controlling_process/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq",
+    "generated": "test,is_eq",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "msacc",
+        "percentage/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "msacc",
+        "print_stats_header/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "msacc",
+        "print_stats_overview/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "net",
+        "getaddrinfo/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_map",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "net",
+        "getnameinfo/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bs_start_match4",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "net",
+        "masked_eq/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-draw_win/4-fun-0-'/14"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "add_data_1/6"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "add_lines/6"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "make_gc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "fmove",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "spline/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_lt",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "splines/7"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_boolean",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "prim_socket",
+        "'-enc_ioctl_flags/2-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "prim_socket",
+        "'-merge_sockaddr/2-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "prim_socket",
+        "get_is_supported/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "prim_socket",
+        "is_supported_option/2"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,5400 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 186,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-standard_move/1-fun-0-'/2"
+      ],
+      [
+        "cover",
+        "analyse_all/3"
+      ],
+      [
+        "cover",
+        "analyse_all_to_file/2"
+      ],
+      [
+        "cover",
+        "analyse_list_to_file/3"
+      ],
+      [
+        "cover",
+        "cid_to_abstract/1"
+      ],
+      [
+        "cover",
+        "collector_proc/0"
+      ],
+      [
+        "cover",
+        "counters_mapping_table/1"
+      ],
+      [
+        "cover",
+        "create_counters/1"
+      ],
+      [
+        "cover",
+        "create_header/2"
+      ],
+      [
+        "cover",
+        "delete_all_counters/0"
+      ],
+      [
+        "cover",
+        "do_analyse_to_file1/4"
+      ],
+      [
+        "cover",
+        "do_parallel_analysis_to_file/5"
+      ],
+      [
+        "cover",
+        "find_source/2"
+      ],
+      [
+        "cover",
+        "get_abstract_code/2"
+      ],
+      [
+        "cover",
+        "get_beam_file/3"
+      ],
+      [
+        "cover",
+        "get_compile_info/2"
+      ],
+      [
+        "cover",
+        "get_data_for_remote_loading/1"
+      ],
+      [
+        "cover",
+        "get_term/1"
+      ],
+      [
+        "cover",
+        "init_main/1"
+      ],
+      [
+        "cover",
+        "init_remote/2"
+      ],
+      [
+        "cover",
+        "is_loaded/2"
+      ],
+      [
+        "cover",
+        "main_process_loop/1"
+      ],
+      [
+        "cover",
+        "maybe_create_counters/2"
+      ],
+      [
+        "cover",
+        "native_move/1"
+      ],
+      [
+        "cover",
+        "not_loaded/3"
+      ],
+      [
+        "cover",
+        "patch_code/3"
+      ],
+      [
+        "cover",
+        "pmap_spawn/4"
+      ],
+      [
+        "cover",
+        "print_lines/6"
+      ],
+      [
+        "cover",
+        "remote_process_loop/1"
+      ],
+      [
+        "cover",
+        "sync_compiled/2"
+      ],
+      [
+        "cover",
+        "table_data/3"
+      ],
+      [
+        "cover",
+        "write/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_fields/8-fun-0-'/8"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_nn_fields/4-fun-0-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_exprs/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-expr_list/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-format_fa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-format_mfa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-fun_clauses1/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr_list/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_fields/6-fun-1-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_list/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_native_record_fields/5-fun-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-type_def/6-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge_pat/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-vtupdate/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "add_usage_warning/6"
+      ],
+      [
+        "erl_lint",
+        "behaviour_check/2"
+      ],
+      [
+        "erl_lint",
+        "bin_element/4"
+      ],
+      [
+        "erl_lint",
+        "check_deprecated/2"
+      ],
+      [
+        "erl_lint",
+        "check_dialyzer_attribute/2"
+      ],
+      [
+        "erl_lint",
+        "check_field_default_1/1"
+      ],
+      [
+        "erl_lint",
+        "check_imports/2"
+      ],
+      [
+        "erl_lint",
+        "check_modifiers/2"
+      ],
+      [
+        "erl_lint",
+        "check_modifiers_1/4"
+      ],
+      [
+        "erl_lint",
+        "check_multi_field_init/4"
+      ],
+      [
+        "erl_lint",
+        "check_nifs/2"
+      ],
+      [
+        "erl_lint",
+        "check_option_functions/4"
+      ],
+      [
+        "erl_lint",
+        "check_removed/2"
+      ],
+      [
+        "erl_lint",
+        "check_type/2"
+      ],
+      [
+        "erl_lint",
+        "check_unexported_functions/1"
+      ],
+      [
+        "erl_lint",
+        "check_unsafe/2"
+      ],
+      [
+        "erl_lint",
+        "check_untyped_records/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_functions/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_records/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_types_1/2"
+      ],
+      [
+        "erl_lint",
+        "clause/2"
+      ],
+      [
+        "erl_lint",
+        "define_function/4"
+      ],
+      [
+        "erl_lint",
+        "disallowed_compile_flags/2"
+      ],
+      [
+        "erl_lint",
+        "do_expr_var/4"
+      ],
+      [
+        "erl_lint",
+        "exports/1"
+      ],
+      [
+        "erl_lint",
+        "extract_sequences/3"
+      ],
+      [
+        "erl_lint",
+        "format_error/1"
+      ],
+      [
+        "erl_lint",
+        "format_function/5"
+      ],
+      [
+        "erl_lint",
+        "format_mna/1"
+      ],
+      [
+        "erl_lint",
+        "forms/2"
+      ],
+      [
+        "erl_lint",
+        "fun_clause/3"
+      ],
+      [
+        "erl_lint",
+        "head/4"
+      ],
+      [
+        "erl_lint",
+        "icrt_clause/3"
+      ],
+      [
+        "erl_lint",
+        "icrt_export/4"
+      ],
+      [
+        "erl_lint",
+        "import/3"
+      ],
+      [
+        "erl_lint",
+        "includes_qlc_hrl/2"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/3"
+      ],
+      [
+        "erl_lint",
+        "keyword_warning/3"
+      ],
+      [
+        "erl_lint",
+        "loc/2"
+      ],
+      [
+        "erl_lint",
+        "not_deprecated/2"
+      ],
+      [
+        "erl_lint",
+        "not_removed/2"
+      ],
+      [
+        "erl_lint",
+        "not_unsafe/2"
+      ],
+      [
+        "erl_lint",
+        "nowarn_function/2"
+      ],
+      [
+        "erl_lint",
+        "optional_callbacks/3"
+      ],
+      [
+        "erl_lint",
+        "pack_warnings/1"
+      ],
+      [
+        "erl_lint",
+        "record_def_1/5"
+      ],
+      [
+        "erl_lint",
+        "shadow_vars/4"
+      ],
+      [
+        "erl_lint",
+        "spec_decl/4"
+      ],
+      [
+        "erl_lint",
+        "start/2"
+      ],
+      [
+        "erl_lint",
+        "suggest_field_name/6"
+      ],
+      [
+        "erl_lint",
+        "test_overriden_by_local/4"
+      ],
+      [
+        "erl_lint",
+        "try_clauses/6"
+      ],
+      [
+        "erl_lint",
+        "warn_redefined_builtin_type/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "do_accept/7"
+      ],
+      [
+        "inet_tcp_dist",
+        "do_setup/7"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_listen/4"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_select/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "flush_controller/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_hs_data/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "get_port_range/0"
+      ],
+      [
+        "inet_tcp_dist",
+        "get_remote_id/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "setopts/2"
+      ],
+      [
+        "inet_tcp_dist",
+        "splitnode/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "tick/2"
+      ],
+      [
+        "leex",
+        "'-dfa_edgelabel/2-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "build_combined_nfa/1"
+      ],
+      [
+        "leex",
+        "build_dfa/6"
+      ],
+      [
+        "leex",
+        "build_nfa/3"
+      ],
+      [
+        "leex",
+        "collect_action/4"
+      ],
+      [
+        "leex",
+        "collect_rule/3"
+      ],
+      [
+        "leex",
+        "compile/3"
+      ],
+      [
+        "leex",
+        "file_copy/2"
+      ],
+      [
+        "leex",
+        "filenames/3"
+      ],
+      [
+        "leex",
+        "format_symbol/2"
+      ],
+      [
+        "leex",
+        "minimise_dfa/2"
+      ],
+      [
+        "leex",
+        "nextline/3"
+      ],
+      [
+        "leex",
+        "open_inc_file/1"
+      ],
+      [
+        "leex",
+        "options/1"
+      ],
+      [
+        "leex",
+        "out_dfa/6"
+      ],
+      [
+        "leex",
+        "re_alt/3"
+      ],
+      [
+        "leex",
+        "re_parse/2"
+      ],
+      [
+        "leex",
+        "re_seq/3"
+      ],
+      [
+        "leex",
+        "select_recognized_opts/1"
+      ],
+      [
+        "leex",
+        "shorten_filename/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-assert_correct_cstruct/1-fun-1-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-read_cstructs_from_disc/0-fun-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-fun-2-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "assert_correct_cstruct/1"
+      ],
+      [
+        "mnesia_schema",
+        "check_can_write/1"
+      ],
+      [
+        "mnesia_schema",
+        "create_disc_table/1"
+      ],
+      [
+        "mnesia_schema",
+        "create_external_table/4"
+      ],
+      [
+        "mnesia_schema",
+        "do_add_backend_type/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_add_table_copy/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_change_table_frag/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_create_table/1"
+      ],
+      [
+        "mnesia_schema",
+        "do_del_table_copy/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_delete_backend_type/1"
+      ],
+      [
+        "mnesia_schema",
+        "do_delete_table_property/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_merge_schema/1"
+      ],
+      [
+        "mnesia_schema",
+        "do_read_table_property/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_write_table_property/2"
+      ],
+      [
+        "mnesia_schema",
+        "get_ext_types_disc_/0"
+      ],
+      [
+        "mnesia_schema",
+        "info/0"
+      ],
+      [
+        "mnesia_schema",
+        "init/1"
+      ],
+      [
+        "mnesia_schema",
+        "is_remote_member/1"
+      ],
+      [
+        "mnesia_schema",
+        "make_add_snmp/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_add_table_copy/3"
+      ],
+      [
+        "mnesia_schema",
+        "make_add_table_index/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_change_table_access_mode/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_change_table_load_order/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_create_table/1"
+      ],
+      [
+        "mnesia_schema",
+        "make_del_table_index/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_delete_table/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_merge_schema/3"
+      ],
+      [
+        "mnesia_schema",
+        "make_transform/4"
+      ],
+      [
+        "mnesia_schema",
+        "merge_cstructs/3"
+      ],
+      [
+        "mnesia_schema",
+        "prefered_index_types/1"
+      ],
+      [
+        "mnesia_schema",
+        "purge_tmp_files/0"
+      ],
+      [
+        "mnesia_schema",
+        "read_cstructs_from_disc/0"
+      ],
+      [
+        "mnesia_schema",
+        "read_nodes/0"
+      ],
+      [
+        "mnesia_schema",
+        "transform_objs/8"
+      ],
+      [
+        "mnesia_schema",
+        "unsafe_make_create_table/1"
+      ],
+      [
+        "mnesia_schema",
+        "val/1"
+      ],
+      [
+        "mnesia_schema",
+        "verify/3"
+      ],
+      [
+        "mnesia_schema",
+        "verify_nodes/1"
+      ],
+      [
+        "mnesia_schema",
+        "version/0"
+      ],
+      [
+        "mnesia_schema",
+        "warn_user_connect_failed/1"
+      ],
+      [
+        "mnesia_schema",
+        "where_to_commit/2"
+      ],
+      [
+        "observer_port_wx",
+        "'-filter_monitor_info/0-fun-1-'/1"
+      ],
+      [
+        "observer_port_wx",
+        "'-update_grid2/4-fun-1-'/5"
+      ],
+      [
+        "observer_port_wx",
+        "do_display_port_info/2"
+      ],
+      [
+        "observer_port_wx",
+        "init/1"
+      ],
+      [
+        "observer_port_wx",
+        "port_info_fields/1"
+      ],
+      [
+        "observer_port_wx",
+        "update_grid2/4"
+      ],
+      [
+        "observer_sock_wx",
+        "do_display_socket_info/2"
+      ],
+      [
+        "observer_sock_wx",
+        "do_init/4"
+      ],
+      [
+        "observer_sock_wx",
+        "socket_info_fields/1"
+      ],
+      [
+        "observer_sock_wx",
+        "update_grid2/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 38,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-analyse_all_to_file/2-fun-0-'/4"
+      ],
+      [
+        "cover",
+        "'-analyse_list_to_file/3-fun-1-'/4"
+      ],
+      [
+        "cover",
+        "'-collect/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-remote_collect/3-fun-0-'/4"
+      ],
+      [
+        "cover",
+        "do_import_to_table/4"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_missing_callbacks/2-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-feature_keywords/0-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-most_possible_string/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "bit_type/4"
+      ],
+      [
+        "erl_lint",
+        "check_undefined_functions/1"
+      ],
+      [
+        "erl_lint",
+        "exprs_opt/3"
+      ],
+      [
+        "erl_lint",
+        "handle_generators/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_field/4"
+      ],
+      [
+        "erl_lint",
+        "warn_underscore_match/3"
+      ],
+      [
+        "erl_lint",
+        "warn_underscore_match_pat/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "'-gen_listen/3-fun-0-'/4"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_setup/5"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_accept_connection/6"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_setup/6"
+      ],
+      [
+        "inet_tcp_dist",
+        "listen_loop/4"
+      ],
+      [
+        "leex",
+        "'-out_dfa_edges/2-fun-1-'/4"
+      ],
+      [
+        "leex",
+        "build_dfa/2"
+      ],
+      [
+        "leex",
+        "pack_cc/1"
+      ],
+      [
+        "leex",
+        "pp_tokens/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-make_change_table_majority/2-fun-0-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-unsafe_make_create_table/1-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-fun-3-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "change_prop_in_existing_op/4"
+      ],
+      [
+        "mnesia_schema",
+        "get_initial_schema/3"
+      ],
+      [
+        "mnesia_schema",
+        "initial_schema_properties_/1"
+      ],
+      [
+        "mnesia_schema",
+        "make_del_table_copy/2"
+      ],
+      [
+        "observer_port_wx",
+        "'-init/1-fun-0-'/4"
+      ],
+      [
+        "observer_port_wx",
+        "'-update_grid2/4-fun-0-'/3"
+      ],
+      [
+        "observer_port_wx",
+        "get_selected_items/3"
+      ],
+      [
+        "observer_port_wx",
+        "inet_extra_fields/1"
+      ],
+      [
+        "observer_sock_wx",
+        "'-do_init/4-fun-0-'/4"
+      ],
+      [
+        "observer_sock_wx",
+        "'-update_grid2/4-fun-0-'/3"
+      ],
+      [
+        "observer_sock_wx",
+        "get_selected_items/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 27,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-merge_fun/1-fun-0-'/2"
+      ],
+      [
+        "cover",
+        "analyse_list/4"
+      ],
+      [
+        "cover",
+        "find_main_filename/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_specs/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_gexpr/2-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-unused_vars/3-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_no_unused/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_unused_vars/3-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-warn_unused_vars/3-fun-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "add_warning/3"
+      ],
+      [
+        "erl_lint",
+        "args_list/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_add_conflicts/2"
+      ],
+      [
+        "erl_lint",
+        "check_export_record_1/4"
+      ],
+      [
+        "erl_lint",
+        "check_nn_field/6"
+      ],
+      [
+        "erl_lint",
+        "exist_field/2"
+      ],
+      [
+        "erl_lint",
+        "find_field/2"
+      ],
+      [
+        "erl_lint",
+        "guard/3"
+      ],
+      [
+        "erl_lint",
+        "has_wildcard_field/1"
+      ],
+      [
+        "erl_lint",
+        "is_bit_size_illegal/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "'-merge_options/1-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "'-report_errors/1-fun-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "do_make_merge_schema/3"
+      ],
+      [
+        "observer_port_wx",
+        "display_port_info/3"
+      ],
+      [
+        "observer_port_wx",
+        "sel/1"
+      ],
+      [
+        "observer_sock_wx",
+        "display_socket_info/3"
+      ],
+      [
+        "observer_sock_wx",
+        "sel/1"
+      ],
+      [
+        "observer_sock_wx",
+        "socketrec_to_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 26,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "merge_functions/2"
+      ],
+      [
+        "cover",
+        "remove_myself/2"
+      ],
+      [
+        "erl_lint",
+        "'-auto_import_suppressed/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-bif_clashes/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_nifs/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_on_load/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-compiler_options/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-do_expr_var/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pat_binsize_var/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_field_name/6-lc$^0/1-0-'/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "fam_setup/4"
+      ],
+      [
+        "leex",
+        "'-min_update_trans/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "eclosure/3"
+      ],
+      [
+        "leex",
+        "pack_dfa/4"
+      ],
+      [
+        "leex",
+        "pack_trans/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_restore/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_set_schema/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-init_backends/0-lc$^1/1-1-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-prefered_index_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "ensure_no_schema/1"
+      ],
+      [
+        "mnesia_schema",
+        "make_delete_table_properties/3"
+      ],
+      [
+        "mnesia_schema",
+        "make_write_table_properties/3"
+      ],
+      [
+        "observer_port_wx",
+        "'-inet_extra_fields/1-lc$^0/1-1-'/1"
+      ],
+      [
+        "observer_port_wx",
+        "'-inet_extra_fields/1-lc$^1/1-0-'/1"
+      ],
+      [
+        "observer_sock_wx",
+        "'-extra_fields/1-lc$^0/1-1-'/1"
+      ],
+      [
+        "observer_sock_wx",
+        "'-extra_fields/1-lc$^1/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 20,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "merge_clauses/3"
+      ],
+      [
+        "cover",
+        "patch_code1/2"
+      ],
+      [
+        "erl_lint",
+        "check_format_1/1"
+      ],
+      [
+        "erl_lint",
+        "check_qlc_hrl/5"
+      ],
+      [
+        "erl_lint",
+        "check_type_2/3"
+      ],
+      [
+        "erl_lint",
+        "comprehension_pattern/3"
+      ],
+      [
+        "erl_lint",
+        "format_fa/1"
+      ],
+      [
+        "erl_lint",
+        "is_map_fields/2"
+      ],
+      [
+        "erl_lint",
+        "map_fields/4"
+      ],
+      [
+        "inet_tcp_dist",
+        "split_node/3"
+      ],
+      [
+        "leex",
+        "'-non_white/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "leex",
+        "check_options/3"
+      ],
+      [
+        "leex",
+        "dfa_edgelabel/2"
+      ],
+      [
+        "leex",
+        "re_alt1/3"
+      ],
+      [
+        "leex",
+        "re_hex/2"
+      ],
+      [
+        "mnesia_schema",
+        "create_table/1"
+      ],
+      [
+        "mnesia_schema",
+        "restore_tab_items/7"
+      ],
+      [
+        "mnesia_schema",
+        "transform_obj/9"
+      ],
+      [
+        "observer_port_wx",
+        "get_indecies/3"
+      ],
+      [
+        "observer_sock_wx",
+        "get_indecies/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 27,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "do_compile_beam/3"
+      ],
+      [
+        "cover",
+        "do_parallel_analysis/6"
+      ],
+      [
+        "erl_lint",
+        "check_remote_self_call/5"
+      ],
+      [
+        "erl_lint",
+        "check_type_1/3"
+      ],
+      [
+        "erl_lint",
+        "exist_any_record/3"
+      ],
+      [
+        "erl_lint",
+        "fun_clauses1/3"
+      ],
+      [
+        "erl_lint",
+        "handle_bitstring_gen_pat/2"
+      ],
+      [
+        "erl_lint",
+        "lc_quals/3"
+      ],
+      [
+        "erl_lint",
+        "obsolete_guard/2"
+      ],
+      [
+        "erl_lint",
+        "pat_binsize_var/5"
+      ],
+      [
+        "erl_lint",
+        "pat_var/5"
+      ],
+      [
+        "erl_lint",
+        "record_def/5"
+      ],
+      [
+        "erl_lint",
+        "taint_stack_var/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "listen_options/0"
+      ],
+      [
+        "leex",
+        "dfa_state_exist/3"
+      ],
+      [
+        "leex",
+        "var_used/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-check_if_exists/1-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "arrange_restore/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_merge_versions/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_set_schema/2"
+      ],
+      [
+        "mnesia_schema",
+        "incr_version/1"
+      ],
+      [
+        "mnesia_schema",
+        "insert_cstruct/3"
+      ],
+      [
+        "mnesia_schema",
+        "prepare_commit/3"
+      ],
+      [
+        "mnesia_schema",
+        "remote_read_schema/0"
+      ],
+      [
+        "mnesia_schema",
+        "undo_prepare_commit/2"
+      ],
+      [
+        "mnesia_schema",
+        "verify_merge/1"
+      ],
+      [
+        "observer_sock_wx",
+        "'-update_grid2/4-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 20,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "call/1"
+      ],
+      [
+        "cover",
+        "do_analyse_to_file/5"
+      ],
+      [
+        "cover",
+        "do_compile_beam1/4"
+      ],
+      [
+        "cover",
+        "move_counters/2"
+      ],
+      [
+        "erl_lint",
+        "behaviour_callbacks/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "accept_loop/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "get_ifs/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "merge_options/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "merge_options/4"
+      ],
+      [
+        "leex",
+        "leex_ret/1"
+      ],
+      [
+        "leex",
+        "out_erlang_code/4"
+      ],
+      [
+        "leex",
+        "out_file/8"
+      ],
+      [
+        "mnesia_schema",
+        "do_change_table_access_mode/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_change_table_copy_type/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_create_table_1/1"
+      ],
+      [
+        "mnesia_schema",
+        "init_backends/0"
+      ],
+      [
+        "mnesia_schema",
+        "make_change_table_copy_type/3"
+      ],
+      [
+        "mnesia_schema",
+        "make_dump_tables/1"
+      ],
+      [
+        "mnesia_schema",
+        "read_disc_schema/2"
+      ],
+      [
+        "observer_sock_wx",
+        "extra_fields/1"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 121,
+    "modules": 5,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "cover",
+        "'-delete_all_counters/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-main_process_loop/1-inlined-1-'/1"
+      ],
+      [
+        "cover",
+        "'-native_move/1-fun-1-'/2"
+      ],
+      [
+        "cover",
+        "'-native_move/1-inlined-1-'/1"
+      ],
+      [
+        "cover",
+        "'-native_move/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-remote_process_loop/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-sync_compiled/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-inlined-6-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^0/1-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^1/1-4-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^2/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^3/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^4/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^2/1-2-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-inlined-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-inlined-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_untyped_records/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^2/1-2-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^6/1-5-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-inlined-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-disallowed_compile_flags/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-disallowed_compile_flags/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_error/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_error/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-initially_reached_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^5/1-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^5/1-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-nowarn_function/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-nowarn_function/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^0/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^1/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_record_name/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_record_name/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_no_unsafe/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_redefined_builtin_type/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_redefined_builtin_type/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "leex",
+        "'-build_dfa/6-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "'-build_dfa/6-lc$^1/1-1-'/3"
+      ],
+      [
+        "leex",
+        "'-build_dfa/6-lc$^2/1-2-'/4"
+      ],
+      [
+        "leex",
+        "'-eclosure/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "leex",
+        "'-move/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "leex",
+        "'-move/3-lc$^1/1-1-'/4"
+      ],
+      [
+        "leex",
+        "'-prep_out_actions/1-lc$^0/1-1-'/1"
+      ],
+      [
+        "leex",
+        "'-prep_out_actions/1-lc$^1/1-2-'/1"
+      ],
+      [
+        "leex",
+        "'-select_recognized_opts/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-ext_real_suffixes/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-ext_tmp_suffixes/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-list2cs/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-list2cs/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-prepare_op/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-prepare_op/3-lc$^2/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-rec2list/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_external_copies/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-fun-1-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-inlined-1-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-where_to_commit/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-where_to_commit/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-where_to_commit/2-lc$^2/1-2-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-where_to_commit/2-lc$^3/1-3-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-where_to_commit/2-lc$^4/1-5-'/4"
+      ],
+      [
+        "observer_port_wx",
+        "'-filter_monitor_info/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_port_wx",
+        "'-handle_event/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "observer_port_wx",
+        "'-handle_event/2-lc$^2/1-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 69,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-analyse_list/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-analyse_list/4-lc$^1/1-1-'/1"
+      ],
+      [
+        "cover",
+        "'-analyse_list_to_file/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-compile_beam_directory/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "cover",
+        "'-compile_directory/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "cover",
+        "'-compile_module/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "cover",
+        "'-sync_compiled/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "cover",
+        "escape_lt_and_gt1/2"
+      ],
+      [
+        "cover",
+        "get_file/2"
+      ],
+      [
+        "cover",
+        "get_mods_and_beams/2"
+      ],
+      [
+        "cover",
+        "is_options/1"
+      ],
+      [
+        "cover",
+        "load_compiled/2"
+      ],
+      [
+        "cover",
+        "split_ok_error/3"
+      ],
+      [
+        "cover",
+        "update_compiled/2"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-lc$^1/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_nifs/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-handle_generators/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-handle_generators/4-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-includes_qlc_hrl/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-init_fields/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-remove_non_visible/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_deprecated/5"
+      ],
+      [
+        "erl_lint",
+        "check_assoc_fields/2"
+      ],
+      [
+        "erl_lint",
+        "check_export_record_2/5"
+      ],
+      [
+        "erl_lint",
+        "check_record_types/6"
+      ],
+      [
+        "erl_lint",
+        "check_specs/4"
+      ],
+      [
+        "erl_lint",
+        "deprecated_desc/1"
+      ],
+      [
+        "erl_lint",
+        "exist_native_record_field/2"
+      ],
+      [
+        "erl_lint",
+        "extract_modifiers/4"
+      ],
+      [
+        "erl_lint",
+        "filter_generators/3"
+      ],
+      [
+        "erl_lint",
+        "func_location_error/4"
+      ],
+      [
+        "erl_lint",
+        "icrt_export/5"
+      ],
+      [
+        "erl_lint",
+        "ignore_predefined_funcs/1"
+      ],
+      [
+        "erl_lint",
+        "is_fa_list/1"
+      ],
+      [
+        "erl_lint",
+        "lc_quals/4"
+      ],
+      [
+        "erl_lint",
+        "optional_cbs/3"
+      ],
+      [
+        "erl_lint",
+        "parse_options/2"
+      ],
+      [
+        "erl_lint",
+        "pre_scan/2"
+      ],
+      [
+        "erl_lint",
+        "reached_functions/4"
+      ],
+      [
+        "erl_lint",
+        "removed_desc/1"
+      ],
+      [
+        "erl_lint",
+        "unsafe_desc/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "'-merge_options/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "'-options/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "accept/2"
+      ],
+      [
+        "leex",
+        "build_dfa/7"
+      ],
+      [
+        "leex",
+        "pack_crs/1"
+      ],
+      [
+        "leex",
+        "pack_errors/1"
+      ],
+      [
+        "leex",
+        "pack_warnings/1"
+      ],
+      [
+        "leex",
+        "parse_rule/6"
+      ],
+      [
+        "leex",
+        "re_char_class/3"
+      ],
+      [
+        "leex",
+        "re_seq1/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_merge_schema/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_merge_schema/1-lc$^2/1-2-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_merge_schema/1-lc$^3/1-3-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_merge_schema/1-lc$^4/1-4-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-make_dump_tables/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-using_backend_type/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "announce_im_running/2"
+      ],
+      [
+        "mnesia_schema",
+        "check_active/3"
+      ],
+      [
+        "mnesia_schema",
+        "merge_storage_type/5"
+      ],
+      [
+        "mnesia_schema",
+        "prepare_ops/6"
+      ],
+      [
+        "mnesia_schema",
+        "purge_known_files/4"
+      ],
+      [
+        "mnesia_schema",
+        "rec2list/4"
+      ],
+      [
+        "mnesia_schema",
+        "remove_node_from_tabs/2"
+      ],
+      [
+        "mnesia_schema",
+        "restore_items/5"
+      ],
+      [
+        "mnesia_schema",
+        "restore_schema/2"
+      ],
+      [
+        "mnesia_schema",
+        "undo_prepare_ops/2"
+      ],
+      [
+        "mnesia_schema",
+        "update_existing_op/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 28,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-do_analyse/3-fun-0-'/2"
+      ],
+      [
+        "cover",
+        "analyse_clause_calls/3"
+      ],
+      [
+        "cover",
+        "analyse_clause_cov/5"
+      ],
+      [
+        "cover",
+        "do_compile1/3"
+      ],
+      [
+        "cover",
+        "do_export/4"
+      ],
+      [
+        "cover",
+        "merge_dup_lines/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-fun-4-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-export/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "depr_cat/3"
+      ],
+      [
+        "erl_lint",
+        "expr_check_match_zero/2"
+      ],
+      [
+        "erl_lint",
+        "gexpr/3"
+      ],
+      [
+        "erl_lint",
+        "is_autoimport_suppressed/2"
+      ],
+      [
+        "erl_lint",
+        "is_pattern_expr_1/1"
+      ],
+      [
+        "erl_lint",
+        "is_valid_record/1"
+      ],
+      [
+        "erl_lint",
+        "maps_prepend/3"
+      ],
+      [
+        "erl_lint",
+        "maybe_add_warning/3"
+      ],
+      [
+        "erl_lint",
+        "only_vars/1"
+      ],
+      [
+        "erl_lint",
+        "pattern/4"
+      ],
+      [
+        "erl_lint",
+        "removed_cat/3"
+      ],
+      [
+        "erl_lint",
+        "unsafe_cat/3"
+      ],
+      [
+        "leex",
+        "'-options/1-fun-1-'/2"
+      ],
+      [
+        "leex",
+        "comp_crs/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-new_cs/4-fun-0-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-pick_external_copies/2-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "check_keys/3"
+      ],
+      [
+        "mnesia_schema",
+        "prepare_op/3"
+      ],
+      [
+        "observer_port_wx",
+        "get_ports2/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 26,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-7-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_specs_without_function/1-fun-0-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_type/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-fun-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-export_type/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-4-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_map/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge_pat/3-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "callback_decl/4"
+      ],
+      [
+        "erl_lint",
+        "check_format_2/2"
+      ],
+      [
+        "erl_lint",
+        "check_record/4"
+      ],
+      [
+        "erl_lint",
+        "check_record_types/5"
+      ],
+      [
+        "erl_lint",
+        "comprehension_expr/3"
+      ],
+      [
+        "erl_lint",
+        "form/2"
+      ],
+      [
+        "erl_lint",
+        "is_valid_call/1"
+      ],
+      [
+        "erl_lint",
+        "on_load/3"
+      ],
+      [
+        "erl_lint",
+        "pat_bit_size/4"
+      ],
+      [
+        "leex",
+        "'-report_warnings/1-fun-0-'/2"
+      ],
+      [
+        "leex",
+        "build_nfa/4"
+      ],
+      [
+        "leex",
+        "preproc_opt/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-set_ext_types/3-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "change_storage_type/3"
+      ],
+      [
+        "mnesia_schema",
+        "check_restore_arg/2"
+      ],
+      [
+        "mnesia_schema",
+        "verify_index_plugin/3"
+      ],
+      [
+        "observer_port_wx",
+        "handle_info/2"
+      ],
+      [
+        "observer_sock_wx",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 22,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "catch_clause/3"
+      ],
+      [
+        "erl_lint",
+        "check_field/9"
+      ],
+      [
+        "erl_lint",
+        "check_field_default/3"
+      ],
+      [
+        "erl_lint",
+        "check_native_record_fields_usage/3"
+      ],
+      [
+        "erl_lint",
+        "check_undefined_types/1"
+      ],
+      [
+        "erl_lint",
+        "expr_var/4"
+      ],
+      [
+        "erl_lint",
+        "format_mfa/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_element_1/4"
+      ],
+      [
+        "erl_lint",
+        "reached_types/1"
+      ],
+      [
+        "erl_lint",
+        "track_doc/2"
+      ],
+      [
+        "erl_lint",
+        "used_record/2"
+      ],
+      [
+        "erl_lint",
+        "used_type/3"
+      ],
+      [
+        "leex",
+        "out_accept_tran/4"
+      ],
+      [
+        "leex",
+        "out_action_code/4"
+      ],
+      [
+        "leex",
+        "out_noaccept_tran/3"
+      ],
+      [
+        "leex",
+        "out_trans/2"
+      ],
+      [
+        "leex",
+        "output_encoding_comment/2"
+      ],
+      [
+        "leex",
+        "pp_symbol/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-where_to_commit/2-fun-5-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "do_delete_index_plugin/1"
+      ],
+      [
+        "observer_port_wx",
+        "get_ports/1"
+      ],
+      [
+        "observer_sock_wx",
+        "update_gen_socket_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 18,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-main_process_loop/1-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_local_opaque_types/1-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_record_fields_usage/3-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-def_fields/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-import/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "attribute_state/2"
+      ],
+      [
+        "erl_lint",
+        "check_on_load/1"
+      ],
+      [
+        "erl_lint",
+        "check_unexported_functions_1/3"
+      ],
+      [
+        "erl_lint",
+        "fun_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "guard_test2/3"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test2/2"
+      ],
+      [
+        "erl_lint",
+        "no_guard_bif_clash/2"
+      ],
+      [
+        "erl_lint",
+        "pattern_element/4"
+      ],
+      [
+        "erl_lint",
+        "start_state/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-make_transform/4-fun-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "merge_versions/4"
+      ],
+      [
+        "observer_port_wx",
+        "handle_event/2"
+      ],
+      [
+        "observer_sock_wx",
+        "handle_event/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 16,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "do_compile/3"
+      ],
+      [
+        "cover",
+        "do_start_nodes/2"
+      ],
+      [
+        "erl_lint",
+        "'-pack_errors/1-fun-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "check_callback_information/1"
+      ],
+      [
+        "erl_lint",
+        "export/3"
+      ],
+      [
+        "erl_lint",
+        "export_type/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-make_transform/4-fun-1-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_external_copies/1-fun-3-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "dirty_read_table_property/2"
+      ],
+      [
+        "mnesia_schema",
+        "ensure_active/2"
+      ],
+      [
+        "mnesia_schema",
+        "existed_before/1"
+      ],
+      [
+        "mnesia_schema",
+        "ext_real_suffixes/1"
+      ],
+      [
+        "mnesia_schema",
+        "ext_tmp_suffixes/1"
+      ],
+      [
+        "mnesia_schema",
+        "get_table_properties/1"
+      ],
+      [
+        "observer_port_wx",
+        "popup_unavailable_info/1"
+      ],
+      [
+        "observer_sock_wx",
+        "popup_unavailable_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "do_analyse/3"
+      ],
+      [
+        "cover",
+        "reset_counters/1"
+      ],
+      [
+        "erl_lint",
+        "check_behaviour/1"
+      ],
+      [
+        "erl_lint",
+        "check_format_2a/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "expand_option/1"
+      ],
+      [
+        "leex",
+        "default_option/1"
+      ],
+      [
+        "mnesia_schema",
+        "delete_recursive/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 33,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "do_spawn/3"
+      ],
+      [
+        "erl_lint",
+        "any_control_characters/1"
+      ],
+      [
+        "erl_lint",
+        "copy_expr/2"
+      ],
+      [
+        "erl_lint",
+        "feature_keywords/0"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr_list/2"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/2"
+      ],
+      [
+        "erl_lint",
+        "normalise_fields/2"
+      ],
+      [
+        "erl_lint",
+        "vtmerge/2"
+      ],
+      [
+        "erl_lint",
+        "vtnew/2"
+      ],
+      [
+        "erl_lint",
+        "vtold/2"
+      ],
+      [
+        "erl_lint",
+        "vtupdate/2"
+      ],
+      [
+        "leex",
+        "out_dfa_states/3"
+      ],
+      [
+        "mnesia_schema",
+        "add_backend_type/2"
+      ],
+      [
+        "mnesia_schema",
+        "add_index_plugin/3"
+      ],
+      [
+        "mnesia_schema",
+        "add_snmp/2"
+      ],
+      [
+        "mnesia_schema",
+        "add_table_copy/3"
+      ],
+      [
+        "mnesia_schema",
+        "add_table_index/2"
+      ],
+      [
+        "mnesia_schema",
+        "change_table_access_mode/2"
+      ],
+      [
+        "mnesia_schema",
+        "change_table_copy_type/3"
+      ],
+      [
+        "mnesia_schema",
+        "change_table_frag/2"
+      ],
+      [
+        "mnesia_schema",
+        "change_table_load_order/2"
+      ],
+      [
+        "mnesia_schema",
+        "change_table_majority/2"
+      ],
+      [
+        "mnesia_schema",
+        "del_snmp/1"
+      ],
+      [
+        "mnesia_schema",
+        "del_table_copy/2"
+      ],
+      [
+        "mnesia_schema",
+        "del_table_index/2"
+      ],
+      [
+        "mnesia_schema",
+        "delete_backend_type/1"
+      ],
+      [
+        "mnesia_schema",
+        "delete_index_plugin/1"
+      ],
+      [
+        "mnesia_schema",
+        "delete_table/1"
+      ],
+      [
+        "mnesia_schema",
+        "delete_table_property/2"
+      ],
+      [
+        "mnesia_schema",
+        "dump_tables/1"
+      ],
+      [
+        "mnesia_schema",
+        "merge_schema/0"
+      ],
+      [
+        "mnesia_schema",
+        "merge_schema/1"
+      ],
+      [
+        "mnesia_schema",
+        "move_table/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 31,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "log_native_move_error/1"
+      ],
+      [
+        "erl_lint",
+        "add_imports/3"
+      ],
+      [
+        "erl_lint",
+        "add_lint_error/3"
+      ],
+      [
+        "erl_lint",
+        "anno_set_file/2"
+      ],
+      [
+        "erl_lint",
+        "bool_option/4"
+      ],
+      [
+        "erl_lint",
+        "catch_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "check_imports/3"
+      ],
+      [
+        "erl_lint",
+        "check_nn_imports/4"
+      ],
+      [
+        "erl_lint",
+        "comprehension_exprs/3"
+      ],
+      [
+        "erl_lint",
+        "def_fields/4"
+      ],
+      [
+        "erl_lint",
+        "expr_bin/4"
+      ],
+      [
+        "erl_lint",
+        "expr_list/3"
+      ],
+      [
+        "erl_lint",
+        "func_location_warning/3"
+      ],
+      [
+        "erl_lint",
+        "gexpr_list/3"
+      ],
+      [
+        "erl_lint",
+        "icrt_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "is_guard_expr/1"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_list/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_map/4"
+      ],
+      [
+        "erl_lint",
+        "update_fields/6"
+      ],
+      [
+        "erl_lint",
+        "value_option/7"
+      ],
+      [
+        "erl_lint",
+        "vtmerge/1"
+      ],
+      [
+        "leex",
+        "add_error/3"
+      ],
+      [
+        "leex",
+        "build_nfa_lit/4"
+      ],
+      [
+        "leex",
+        "build_nfa_seq/4"
+      ],
+      [
+        "leex",
+        "preprocess_options/1"
+      ],
+      [
+        "leex",
+        "report_errors/1"
+      ],
+      [
+        "leex",
+        "verbose_print/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-assert_correct_cstruct/1-fun-2-'/5"
+      ],
+      [
+        "mnesia_schema",
+        "expand_index_attrs/4"
+      ],
+      [
+        "mnesia_schema",
+        "pick_external_copies/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 24,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-do_start_nodes/2-fun-0-'/3"
+      ],
+      [
+        "cover",
+        "collect_modules/2"
+      ],
+      [
+        "cover",
+        "counter_index/5"
+      ],
+      [
+        "cover",
+        "do_collect/3"
+      ],
+      [
+        "cover",
+        "do_collection/3"
+      ],
+      [
+        "cover",
+        "do_compile_beams/2"
+      ],
+      [
+        "cover",
+        "remote_call/2"
+      ],
+      [
+        "cover",
+        "remote_reply/2"
+      ],
+      [
+        "cover",
+        "send_chunk/2"
+      ],
+      [
+        "cover",
+        "transform/4"
+      ],
+      [
+        "erl_lint",
+        "check_fields/8"
+      ],
+      [
+        "erl_lint",
+        "check_nif_inline/2"
+      ],
+      [
+        "erl_lint",
+        "check_nn_fields/4"
+      ],
+      [
+        "erl_lint",
+        "function/5"
+      ],
+      [
+        "erl_lint",
+        "ginit_fields/6"
+      ],
+      [
+        "erl_lint",
+        "pack_errors/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_bin/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_fields/6"
+      ],
+      [
+        "erl_lint",
+        "pattern_native_record_fields/5"
+      ],
+      [
+        "erl_lint",
+        "unused_vars/3"
+      ],
+      [
+        "erl_lint",
+        "vtmerge_pat/3"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_listen/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-merge_schema/1-fun-1-'/1"
+      ],
+      [
+        "mnesia_schema",
+        "schema_coordinator/3"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 16,
+    "modules": 4,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "cover",
+        "'-main_process_loop/1-inlined-0-'/1"
+      ],
+      [
+        "cover",
+        "'-native_move/1-fun-0-'/2"
+      ],
+      [
+        "cover",
+        "'-native_move/1-inlined-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-inlined-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-fun-0-'/1"
+      ],
+      [
+        "leex",
+        "'-eclosure/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-list2cs/2-lc$^1/1-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-list2cs/2-lc$^2/1-1-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-fun-1-'/4"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_nodes/1-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 13,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "splice/2"
+      ],
+      [
+        "erl_lint",
+        "'-exprs_opt/3-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-fun_clauses/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-start/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "check_format_3/3"
+      ],
+      [
+        "erl_lint",
+        "exprs/3"
+      ],
+      [
+        "erl_lint",
+        "guard_tests/3"
+      ],
+      [
+        "erl_lint",
+        "handle_comprehension/4"
+      ],
+      [
+        "erl_lint",
+        "handle_generator/6"
+      ],
+      [
+        "erl_lint",
+        "icrt_clauses/4"
+      ],
+      [
+        "erl_lint",
+        "vtupd_export_expr_list/4"
+      ],
+      [
+        "leex",
+        "min_use/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-get_table_properties/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "add_imported/5"
+      ],
+      [
+        "cover",
+        "fix_state_and_result/3"
+      ],
+      [
+        "cover",
+        "get_all_importfiles/2"
+      ],
+      [
+        "cover",
+        "get_all_modules/2"
+      ],
+      [
+        "cover",
+        "insert_in_collection_table/1"
+      ],
+      [
+        "cover",
+        "merge/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_mark_new/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "all_behaviour_callbacks/3"
+      ],
+      [
+        "erl_lint",
+        "eval_file_attr/2"
+      ],
+      [
+        "erl_lint",
+        "record_field/5"
+      ],
+      [
+        "inet_tcp_dist",
+        "check_ip/3"
+      ],
+      [
+        "mnesia_schema",
+        "remove_duplicates/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "get_all_modules/1"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-fun-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-6-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-fun-7-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_warning/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-fun-5-'/2"
+      ],
+      [
+        "erl_lint",
+        "obsolete_builtin_type/1"
+      ],
+      [
+        "leex",
+        "add_error/2"
+      ],
+      [
+        "leex",
+        "out_dfa_state/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_verify/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 11,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "imported_info/3"
+      ],
+      [
+        "cover",
+        "remove_imported/2"
+      ],
+      [
+        "erl_lint",
+        "add_missing_spec_warnings/3"
+      ],
+      [
+        "erl_lint",
+        "arguments/1"
+      ],
+      [
+        "erl_lint",
+        "depr_fa/4"
+      ],
+      [
+        "erl_lint",
+        "elemtype_check/4"
+      ],
+      [
+        "erl_lint",
+        "good_string_size_type/2"
+      ],
+      [
+        "erl_lint",
+        "unsafe_fa/4"
+      ],
+      [
+        "leex",
+        "strip_extension/2"
+      ],
+      [
+        "mnesia_schema",
+        "check_if_disc_required/2"
+      ],
+      [
+        "mnesia_schema",
+        "set_where_to_read/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 10,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "are_loaded/5"
+      ],
+      [
+        "cover",
+        "do_get_all_importfiles/2"
+      ],
+      [
+        "cover",
+        "merge_functions/3"
+      ],
+      [
+        "erl_lint",
+        "behaviour_deprecated/3"
+      ],
+      [
+        "erl_lint",
+        "behaviour_missing_callbacks/2"
+      ],
+      [
+        "leex",
+        "'-min_update/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "leex",
+        "build_nfa_list/4"
+      ],
+      [
+        "leex",
+        "min_dfa/3"
+      ],
+      [
+        "leex",
+        "parse_rule_regexp/3"
+      ],
+      [
+        "mnesia_schema",
+        "has_duplicates/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 10,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-check_type_2/3-fun-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-normalise_fields/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-normalise_fields/2-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr_fields/4"
+      ],
+      [
+        "erl_lint",
+        "is_inline_opt/1"
+      ],
+      [
+        "erl_lint",
+        "pat_bit_expr/4"
+      ],
+      [
+        "leex",
+        "format_error/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-do_read_table_property/2-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "info2/2"
+      ],
+      [
+        "observer_sock_wx",
+        "get_sockets/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "bit_size/4"
+      ],
+      [
+        "erl_lint",
+        "format_error_1/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "nodelay/0"
+      ],
+      [
+        "leex",
+        "count_lines/3"
+      ],
+      [
+        "mnesia_schema",
+        "delete_schema2/0"
+      ],
+      [
+        "mnesia_schema",
+        "do_add_index_plugin/3"
+      ],
+      [
+        "mnesia_schema",
+        "expand_storage_type/1"
+      ],
+      [
+        "mnesia_schema",
+        "pick/4"
+      ],
+      [
+        "mnesia_schema",
+        "ram_delete_table/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "outfilename/2"
+      ],
+      [
+        "erl_lint",
+        "check_call/5"
+      ],
+      [
+        "erl_lint",
+        "check_load_nif/5"
+      ],
+      [
+        "erl_lint",
+        "init_fields/7"
+      ],
+      [
+        "erl_lint",
+        "removed_fa/4"
+      ],
+      [
+        "leex",
+        "re_char/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-assert_correct_cstruct/1-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "schema_transaction/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 7,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-merge_fun/1-fun-1-'/2"
+      ],
+      [
+        "cover",
+        "pmap/2"
+      ],
+      [
+        "erl_lint",
+        "args_length/1"
+      ],
+      [
+        "erl_lint",
+        "deprecated_function/5"
+      ],
+      [
+        "erl_lint",
+        "deprecated_type/5"
+      ],
+      [
+        "leex",
+        "pp_sep/4"
+      ],
+      [
+        "mnesia_schema",
+        "attr_to_pos/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "do_compile_beam2/6"
+      ],
+      [
+        "erl_lint",
+        "return_status/1"
+      ],
+      [
+        "erl_lint",
+        "used_vars/2"
+      ],
+      [
+        "leex",
+        "out_tokens_wrapper/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_merge_cstructs/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-expr/3-fun-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-2-'/7"
+      ],
+      [
+        "erl_lint",
+        "'-good_string_size_type/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pattern/4-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "bit_size_check/4"
+      ],
+      [
+        "erl_lint",
+        "is_format_function/2"
+      ],
+      [
+        "mnesia_schema",
+        "new_cs/4"
+      ],
+      [
+        "observer_sock_wx",
+        "get_sockets/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "remote_load_compiled/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_untyped_records/2-fun-2-'/3"
+      ],
+      [
+        "erl_lint",
+        "call_function/4"
+      ],
+      [
+        "erl_lint",
+        "import_native_record/3"
+      ],
+      [
+        "leex",
+        "'-report_errors/1-fun-1-'/1"
+      ],
+      [
+        "leex",
+        "'-report_warnings/1-fun-1-'/2"
+      ],
+      [
+        "leex",
+        "min_delete/6"
+      ],
+      [
+        "leex",
+        "werror/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "canonicalize_string/1"
+      ],
+      [
+        "erl_lint",
+        "check_specs_without_function/1"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test2_info/1"
+      ],
+      [
+        "inet_tcp_dist",
+        "gen_accept/2"
+      ],
+      [
+        "leex",
+        "add_warning/3"
+      ],
+      [
+        "leex",
+        "out_module/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "check_native_records_header/2"
+      ],
+      [
+        "erl_lint",
+        "initially_reached/1"
+      ],
+      [
+        "erl_lint",
+        "suggest_record_name/4"
+      ],
+      [
+        "leex",
+        "report_warnings/1"
+      ],
+      [
+        "mnesia_schema",
+        "create_disc_only_table/2"
+      ],
+      [
+        "mnesia_schema",
+        "create_ram_table/2"
+      ],
+      [
+        "mnesia_schema",
+        "restore_func/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "compile_beam/1"
+      ],
+      [
+        "cover",
+        "compile_module/2"
+      ],
+      [
+        "erl_lint",
+        "format_record_name/1"
+      ],
+      [
+        "mnesia_schema",
+        "'-list2cs/2-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "attr_to_pos/2"
+      ],
+      [
+        "mnesia_schema",
+        "legal_backend_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "get_doc_attr/2"
+      ],
+      [
+        "erl_lint",
+        "is_pattern_expr/1"
+      ],
+      [
+        "erl_lint",
+        "update_doc_attr/4"
+      ],
+      [
+        "leex",
+        "when_bool/2"
+      ],
+      [
+        "mnesia_schema",
+        "check_duplicates/2"
+      ],
+      [
+        "mnesia_schema",
+        "purge_dir/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "untrack_doc/2"
+      ],
+      [
+        "leex",
+        "parse_code/3"
+      ],
+      [
+        "leex",
+        "parse_defs/3"
+      ],
+      [
+        "leex",
+        "parse_rules/4"
+      ],
+      [
+        "leex",
+        "parse_rules_end/5"
+      ],
+      [
+        "mnesia_schema",
+        "undo_prepare_op/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "analyse_to_file/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-fun-1-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-verify_external_copies/1-fun-1-'/5"
+      ],
+      [
+        "mnesia_schema",
+        "replace_props/2"
+      ],
+      [
+        "mnesia_schema",
+        "set_record_validation/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "get_downs/1"
+      ],
+      [
+        "cover",
+        "get_downs_r/1"
+      ],
+      [
+        "cover",
+        "pmap_collect/2"
+      ],
+      [
+        "erl_lint",
+        "warn_unused_vars/3"
+      ],
+      [
+        "mnesia_schema",
+        "receive_sync/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-do_compile_beams/2-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "add_error/2"
+      ],
+      [
+        "erl_lint",
+        "add_warning/2"
+      ],
+      [
+        "mnesia_schema",
+        "cs2list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "remote_load_compiled/4"
+      ],
+      [
+        "erl_lint",
+        "check_format_4/3"
+      ],
+      [
+        "erl_lint",
+        "most_possible_string/2"
+      ],
+      [
+        "leex",
+        "warn_ignored_chars/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "check_record_info_call/4"
+      ],
+      [
+        "leex",
+        "build_nfa_alt/4"
+      ],
+      [
+        "leex",
+        "disjoint_crs/1"
+      ],
+      [
+        "observer_sock_wx",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-filter_options/1-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-shadow_vars/4-fun-0-'/3"
+      ],
+      [
+        "mnesia_schema",
+        "check_if_exists/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "analyse_clause/2"
+      ],
+      [
+        "erl_lint",
+        "extract_sequence/4"
+      ],
+      [
+        "mnesia_schema",
+        "opt_create_dir/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "escape_lt_and_gt/2"
+      ],
+      [
+        "erl_lint",
+        "warn_if_literal_update/3"
+      ],
+      [
+        "mnesia_schema",
+        "'-delete_schema/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "get_compiled_still_loaded/2"
+      ],
+      [
+        "leex",
+        "'-out_dfa_edges/2-fun-2-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "init_backend/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "write_module_data/2"
+      ],
+      [
+        "erl_lint",
+        "behaviour_add_conflict/5"
+      ],
+      [
+        "mnesia_schema",
+        "verify_external_copies/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "check_local_opaque_types/1"
+      ],
+      [
+        "mnesia_schema",
+        "make_change_table_majority/2"
+      ],
+      [
+        "observer_port_wx",
+        "portrec_to_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "format_filename/3"
+      ],
+      [
+        "leex",
+        "out_string_1/2"
+      ],
+      [
+        "leex",
+        "out_token_2/3"
+      ],
+      [
+        "mnesia_schema",
+        "delete_cstruct/2"
+      ],
+      [
+        "mnesia_schema",
+        "make_move_table/3"
+      ],
+      [
+        "mnesia_schema",
+        "read_schema/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-main_process_loop/1-fun-0-'/4"
+      ],
+      [
+        "cover",
+        "'-main_process_loop/1-fun-4-'/6"
+      ],
+      [
+        "cover",
+        "'-main_process_loop/1-fun-5-'/5"
+      ],
+      [
+        "cover",
+        "'-remote_process_loop/1-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unexported_functions_1/3-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "analyse/1"
+      ],
+      [
+        "cover",
+        "analyse/2"
+      ],
+      [
+        "cover",
+        "analyse/3"
+      ],
+      [
+        "erl_lint",
+        "gen_type_paren_1/2"
+      ],
+      [
+        "erl_lint",
+        "warn_obsolete_op/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "add_error/3"
+      ],
+      [
+        "erl_lint",
+        "check_existing_field/11"
+      ],
+      [
+        "erl_lint",
+        "is_imported_from_erlang/2"
+      ],
+      [
+        "erl_lint",
+        "is_imported_function/2"
+      ],
+      [
+        "mnesia_schema",
+        "ensure_non_empty/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-behaviour_check/2-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "initially_reached_types/1"
+      ],
+      [
+        "erl_lint",
+        "vt_no_unsafe/1"
+      ],
+      [
+        "leex",
+        "move/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "file/2"
+      ],
+      [
+        "mnesia_schema",
+        "delete_schema/1"
+      ],
+      [
+        "mnesia_schema",
+        "list2cs/2"
+      ],
+      [
+        "mnesia_schema",
+        "restore/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "clear_counters/1"
+      ],
+      [
+        "cover",
+        "insert_in_collection_table/2"
+      ],
+      [
+        "mnesia_schema",
+        "wild/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "expr/3"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr/2"
+      ],
+      [
+        "leex",
+        "out_action/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "out_head_1/5"
+      ],
+      [
+        "mnesia_schema",
+        "compare_storage_type/3"
+      ],
+      [
+        "mnesia_schema",
+        "do_read_disc_schema/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-do_analyse/3-fun-1-'/2"
+      ],
+      [
+        "leex",
+        "make_dfa/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "'-log_native_move_error/1-fun-0-'/2"
+      ],
+      [
+        "observer_sock_wx",
+        "infomap_to_rec/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "get_source_info/2"
+      ],
+      [
+        "mnesia_schema",
+        "cs2list/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-any_control_characters/1-fun-0-'/1"
+      ],
+      [
+        "leex",
+        "quote/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-is_guard_test2_info/1-fun-0-'/3"
+      ],
+      [
+        "leex",
+        "output_file_directive/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "call_epmd_function/3"
+      ],
+      [
+        "leex",
+        "set_encoding/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "'-build_nfa_lit/4-fun-0-'/2"
+      ],
+      [
+        "mnesia_schema",
+        "'-initial_schema_properties/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "re_repeat1/4"
+      ],
+      [
+        "mnesia_schema",
+        "skip_tab_items/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 7,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-behaviour_conflicting/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_callback_information/1-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_nn_imports/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-depr_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-removed_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-unsafe_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "is_obsolete_builtin_type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-expr/3-fun-3-'/7"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-4-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-5-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "call_only",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "export_info/1"
+      ],
+      [
+        "cover",
+        "export_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "move_counters1/3"
+      ],
+      [
+        "cover",
+        "reset_counters1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "bif",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "remote_start/1"
+      ],
+      [
+        "cover",
+        "start/0"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "add_lint_warning/3"
+      ],
+      [
+        "erl_lint",
+        "imported/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "function_state/2"
+      ],
+      [
+        "erl_lint",
+        "set_form_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "'-prep_out_actions/1-fun-2-'/1"
+      ],
+      [
+        "leex",
+        "parse_rules/7"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "jump",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "out_dfa_graph/3"
+      ],
+      [
+        "leex",
+        "out_file/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "'-expand_index_attrs/4-fun-0-'/5"
+      ],
+      [
+        "mnesia_schema",
+        "'-rec2list/4-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "get_tid_ts_and_lock/2"
+      ],
+      [
+        "mnesia_schema",
+        "write_table_property/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "real_suffixes/1"
+      ],
+      [
+        "mnesia_schema",
+        "tmp_suffixes/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-move_counters1/3-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "'-spawn_job_r/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "analyse_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "analyse_to_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "collect_module/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "cover",
+        "do_compile2/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "get_compile_options/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "patch_code_tuple/5"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "call",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "reload_originals/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "cover",
+        "throw_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-pack_errors/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "add_behaviour_warning/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "auto_import_suppressed/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "bif_clash_specifically_disabled/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "check_module_name/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "clauses/2"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "is_gexpr_op/2"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "is_literal_update/1"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "merge_state/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "return",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "merge_used/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "rewrite_compr_assign/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "type_def/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "vtexport/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "controller/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "inet_tcp_dist",
+        "is_node_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "'-epsilon_trans/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "build_dfa/4"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "env_default_opts/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "in_crs/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "parse_defs/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "leex",
+        "parse_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "leex",
+        "re_single/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "'-assert_correct_cstruct/1-fun-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "api_list2cs/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "check_semantics/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "do_restore/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "ensure_not_active/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "good_ix_pos/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_schema",
+        "has_known_suffix/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_schema",
+        "intersect_types/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_schema",
+        "make_del_snmp/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_schema",
+        "transform_table/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_schema",
+        "verify_backend_type/2"
+      ]
+    ]
+  },
+  {
+    "reference": "update_record",
+    "generated": "update_record",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_schema",
+        "verify_cstruct/1"
+      ]
+    ]
+  }
+]

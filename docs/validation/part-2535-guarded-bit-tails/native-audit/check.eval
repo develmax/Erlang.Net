@@ -1,0 +1,6 @@
+[File|Tests]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+[begin F=list_to_atom("enc_"++Test),Record=list_to_atom(Test),
+ P=fun(V)->apply(M,F,[{Record,<<1,2,3,4>>,V}]) end,
+ A=P(asn1_NOVALUE),B=P(65535),
+ [begin {'EXIT',{error,{asn1,{illegal_integer,X}}}}=catch P(X) end || X <- [-1,65536,bad]],
+ io:format("~w~n",[{F,A,B}]) end || Test <- Tests],halt().

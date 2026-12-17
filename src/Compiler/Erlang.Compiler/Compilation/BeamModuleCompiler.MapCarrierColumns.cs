@@ -82,6 +82,143 @@ internal sealed partial class BeamModuleCompiler
             return seeded;
         }
 
+        // Preserve the incoming column across a refutable field guard.
+        // A missing maps:get/3 key uses the default instead of retrying
+        // the next clause. Only a constant default may skip evaluation.
+        private bool TryEmitTerminalMapColumn(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [var first, ..,
+                {
+                    Patterns: [Erlang.Pattern.Variable or Erlang.Pattern.Any], Guard: null, Body: var last
+                }] || function.Clauses.Count > 3 || !TryFoldSourceConstant(last, out var fallback))
+            {
+                return false;
+            }
+
+            Action<int, int>? alternative = null;
+            if (function.Clauses.Count == 3)
+            {
+                var row = function.Clauses[1];
+                if (row.Patterns is not [Erlang.Pattern.Variable direct]
+                    || ReadIdentityGuard(row, direct) is not { } identity)
+                {
+                    return false;
+                }
+
+                alternative = identity;
+            }
+
+            Atom key;
+            Term? missing = null;
+            Action<int, int>? check = null;
+            if (first is
+                {
+                    Patterns: [AliasPattern alias], Guard: null, Body: Expr.Call
+                    {
+                        Module: MapModuleNames.Module, Function: MapModuleNames.Get, DynamicRemote: false,
+                        IsCoreMapDefault: true, Arguments: [Expr.Literal { Value: Atom field }, Expr.Variable source, var initial]
+                    }
+                } && owner.CoreMapCallsEnabled && TryReadPatternAlias(alias, out var name, out var pattern)
+                && !IsWildcard(name) && name.Name == source.Name && pattern is MapPattern { Fields.Count: 0 }
+                && TryFoldSourceConstant(initial, out var value))
+            {
+                key = field;
+                missing = value;
+            }
+            else if (first.Patterns is [MapPattern
+            {
+                Fields: [{ Key: Expr.Literal { Value: Atom selected }, Value: Erlang.Pattern.Variable binding }]
+            }] && ReadIdentityGuard(first, binding) is { } guard)
+            {
+                key = selected;
+                check = guard;
+            }
+            else
+            {
+                return false;
+            }
+
+            int next = Label();
+            int otherwise = alternative is null ? next : Label();
+            bool separate = missing is not null && !missing.Equals(fallback);
+            int failed = separate ? Label() : missing is null ? next : otherwise;
+            int register = check is not null && alternative is not null ? 1 : 0;
+            EmitMapTypeTest(0, next);
+            EmitKnownMapFields(
+                XRegisterTag,
+                0,
+                failed,
+                (key, XRegisterTag, register)
+            );
+            check?.Invoke(register, next);
+            if (register != 0)
+            {
+                owner.MoveToX0(XRegisterTag, register);
+            }
+
+            owner.instructions.WriteByte(Return);
+            if (separate)
+            {
+                Mark(failed);
+                owner.EmitLiteralReturn(missing!);
+            }
+
+            Mark(next);
+            if (alternative is not null)
+            {
+                alternative(0, otherwise);
+                owner.instructions.WriteByte(Return);
+                Mark(otherwise);
+            }
+
+            owner.EmitLiteralReturn(fallback);
+
+            return true;
+
+            Action<int, int>? ReadIdentityGuard(Clause row, Erlang.Pattern.Variable input)
+            {
+                if (IsWildcard(input) || row.Body is not Expr.Variable returned || input.Name != returned.Name)
+                {
+                    return null;
+                }
+
+                if (row.Guard is Expr.Call test && owner.ResolvesErlangBif(test)
+                    && MatchesVariables(test.Arguments, input) && TypeGuardOpcode(test) is > 0 and var opcode)
+                {
+                    return (x, failure) => EmitProjectionTest(opcode, x, failure);
+                }
+
+                if (row.Guard is not Expr.Binary { Operator: ErlangOperators.AndAlso, Left: var type, Right: Expr.Binary limit }
+                    || !IsUnaryEntryTest(type, AutoImportNames.IsInteger, input))
+                {
+                    return null;
+                }
+
+                Integer? lower = limit switch
+                {
+                    { Operator: ErlangOperators.LessOrEqual, Left: Expr.Literal { Value: Integer bound }, Right: Expr.Variable x }
+                        when x.Name == input.Name => bound,
+                    { Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable x, Right: Expr.Literal { Value: Integer bound } }
+                        when x.Name == input.Name => bound,
+                    _ => null
+                };
+
+                if (lower is null)
+                {
+                    return null;
+                }
+
+                return (x, failure) =>
+                {
+                    EmitProjectionTest(IsInteger, x, failure);
+                    owner.Op(IsGreaterOrEqual, LabelTag, failure);
+                    owner.EmitTypedRegister(x, IntegerTypeBits);
+                    owner.LiteralOperand(lower);
+                };
+            }
+        }
+
         private bool TryEmitMapColumnFallback(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not
@@ -164,10 +301,10 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Base: Expr.Variable map,
                         Fields: [
-                        {
-                            Exact: false, Key: Expr.Literal { Value: Atom field },
-                            Value: Expr.List { Items: [Expr.Variable item], Tail: null }
-                        }
+                            {
+                                Exact: false, Key: Expr.Literal { Value: Atom field },
+                                Value: Expr.List { Items: [Expr.Variable item], Tail: null }
+                            }
                         ]
                     }
                 }

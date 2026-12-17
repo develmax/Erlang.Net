@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=tagged_updates,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+N=node(),S=sets:new(),{ok,S}=M:note({add,k,0},S),{k,S}=get(value),{seen,N}=get(k),
+{ok,S}=M:note({drop,k,1},S),[{{item,k},[],[true]}]=get(last),
+{ok,S}=M:note(other,S),{ok,S}=M:change({add,N},S),{k,S}=get(value),
+{ok,S}=M:change({add,other},S),{other,S}=get(value),
+{ok,U}=M:change({add,N,[a,b]},S),2=sets:size(U),[{a,N},{b,N}]=get(key),
+{ok,U}=M:change({drop,other,[b]},U),[{{item,other},[{any,false,{v,b}}],[true]}]=get(key),
+{ok,V}=M:change({drop,N,[b]},U),[a]=sets:to_list(V),
+try M:change({add,N,bad},U) of _->halt(2) catch error:{bad_generator,bad}->ok end,io:format("ok~n"),halt().

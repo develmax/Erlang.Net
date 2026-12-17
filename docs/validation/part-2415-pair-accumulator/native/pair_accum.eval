@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=pair_accum,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{done,[{x,1},{y,1}]}=M:run([{x,a},{y,a}],[]),
+{failed,{bad_item,b,2}}=M:run([{x,a},{y,b}],[]),
+{'EXIT',{{case_clause,unknown},_}}=(catch M:run([{x,c}],[])),
+{'EXIT',{function_clause,_}}=(catch M:run([invalid],[])),
+io:format("ok~n"),halt().

@@ -1,0 +1,42 @@
+{
+  "lib\\ftp-1.2.6\\ebin\\ftp_internal.beam": {
+    "status": "Different",
+    "expected": "2d769c26273b3a0372dded283d5a6c55676091e7bd4b4b20b1574b3d9f0a03f4",
+    "actual": "78c2cb72ba85251a208e6ac78efaac34bf72cbc306cdd6c3b881708815f934a0"
+  },
+  "lib\\kernel-11.0.4\\ebin\\global.beam": {
+    "status": "Different",
+    "expected": "77e89c9f883c7bcc7ddecf8b6860a5bfc9799928be0f03acf2ae04f8830cb6e8",
+    "actual": "a8f3eec3d9ecf4266b86cc9532e780d7017070167a9b20bed7f1023e5a848fa1"
+  },
+  "lib\\os_mon-2.12\\ebin\\memsup.beam": {
+    "status": "Different",
+    "expected": "fc7dbf3334b2b38eac73bb263618539a97cb0f9fe020a6896726e532ece51871",
+    "actual": "52bbd48f4341e9c5777193ca391ecf139547cbea22430829ffaa4ffdc10f11a2"
+  },
+  "lib\\runtime_tools-2.5\\ebin\\system_information.beam": {
+    "status": "Different",
+    "expected": "d9af1129d556810a4b425de4e8c71561107cbc6e7ec483cf67266a2fa7bdf933",
+    "actual": "44fa192e149a905b2c0f2197430706a5c813d24edab993e938ad3a9df2f638b9"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmp_config.beam": {
+    "status": "Different",
+    "expected": "7b7f0a8326259d477f77c575f9d28a0089851c457b312c94cfdaa8575651777c",
+    "actual": "3734d1a6000ed525a158922b066d46903317e4d09923bcab3b464eabc3798b30"
+  },
+  "lib\\stdlib-8.1\\ebin\\io_lib.beam": {
+    "status": "Different",
+    "expected": "2c7c6039401447eab90c103eddfdfc489f4f8745f56adce86facbc796bc58e04",
+    "actual": "8bd0044bb619628a517166641d32a1c39ef4e6531542ee31c2640d055c6ee807"
+  },
+  "lib\\tools-4.2.3\\ebin\\eprof.beam": {
+    "status": "Different",
+    "expected": "810053451008d3c99c4eef6f04365f0a1a8196f55d8ae4ec088e7e385d0ae550",
+    "actual": "08bb4e8221ad29cff1d9c009795501b0037ead071acb5be8a2d501ef750d065b"
+  },
+  "lib\\wx-2.7\\doc\\examples\\sudoku\\sudoku_game.beam": {
+    "status": "Different",
+    "expected": "3c2581d8d335d6d4966ad6fb6b4378d4fa242997a3a72df5056b632d819dba0b",
+    "actual": "402934b6702119b494b1a8c87b31896f252b5dda646110af768443f4c8850f70"
+  }
+}

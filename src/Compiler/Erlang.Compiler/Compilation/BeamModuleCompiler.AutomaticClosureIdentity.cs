@@ -2,6 +2,13 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // compile.erl can run cerl_inline after sys_core_inline. An explicit
+    // inline target list alone does not erase identity annotations.
+    internal bool ErasesCoreClosureIds
+    {
+        get; init;
+    }
+
     private Dictionary<(string Name, int Arity), FunctionDefinition>? automaticClosureSourceFunctions;
     private readonly Dictionary<(string Name, int Arity), bool> automaticClosureIdentities = [];
 
@@ -12,9 +19,17 @@ internal sealed partial class BeamModuleCompiler
 
     private string? ReadSsaClosureName(FunctionDefinition lexicalOwner, Expr.Fun closure, int coreOrdinal)
     {
+        if ((automaticCoreInlining || ErasesCoreClosureIds) && closure.SelfName is null
+            && ResidualClosureOrdinals(lexicalOwner) is { } ordinals && (uint)coreOrdinal < (uint)ordinals.Length)
+        {
+            return LinearClosureName(lexicalOwner, ordinals[coreOrdinal]);
+        }
+
         if (!automaticCoreInlining || sourceModule is null)
         {
-            return null;
+            return ErasesCoreClosureIds && IsExhaustiveAnonymousClosure(closure) && HasOnlyAnonymousDefinitions(lexicalOwner)
+                ? LinearClosureName(lexicalOwner, coreOrdinal)
+                : null;
         }
 
         if (ReadLinearClosureIdentity(lexicalOwner, closure, coreOrdinal) is { } linear)
@@ -36,9 +51,125 @@ internal sealed partial class BeamModuleCompiler
             ordinal = 0;
         }
 
+        // cerl_inline:kill_id_anns discards the source identity on a
+        // residual fun. beam_core_to_ssa:uexpr visits the body before
+        // assigning the anonymous name. Use the postorder numbering of
+        // surviving definitions if no other construct reserves a name.
+        if (ordinal is null && IsExhaustiveAnonymousClosure(closure)
+            && HasOnlyAnonymousDefinitions(lexicalOwner))
+        {
+            ordinal = coreOrdinal;
+        }
+
         return ordinal is { } value
             ? FormattableString.Invariant($"-{lexicalOwner.Name}/{lexicalOwner.Arity}-anonymous-{value}-")
             : null;
+    }
+
+    private readonly Dictionary<FunctionDefinition, int[]?> residualClosureOrdinals =
+        new(ReferenceEqualityComparer.Instance);
+
+    // cerl_inline removes the id annotation on residual functions. In
+    // beam_core_to_ssa, translate_fc_args reserves names on the first
+    // traversal, before uexpr lifts any anonymous definitions. A partial
+    // lambda consumes a number even when the error needs no separate stub.
+    private int[]? ResidualClosureOrdinals(FunctionDefinition function)
+    {
+        if (residualClosureOrdinals.TryGetValue(function, out int[]? cached))
+        {
+            return cached;
+        }
+
+        int failures = 0;
+        int definitions = 0;
+        foreach (Expr node in LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk))
+        {
+            if (node is Expr.Fun { SelfName: null } lambda)
+            {
+                definitions++;
+                if (!HasUnconditionalExit(lambda))
+                {
+                    failures++;
+                }
+            }
+            else if (node is Expr.Fun or Expr.ListComprehension or Expr.MapComprehension
+                or Expr.BinaryComprehension or Expr.Receive or Expr.FunctionReference)
+            {
+                return residualClosureOrdinals[function] = null;
+            }
+        }
+
+        // Multiple clauses can reorder definitions during match compilation.
+        // Preserve the existing planner when the Core order is ambiguous.
+        if (failures == 0 || definitions > 1 && function.Clauses.Count != 1)
+        {
+            return residualClosureOrdinals[function] = null;
+        }
+
+        if (definitions == 1)
+        {
+            return residualClosureOrdinals[function] = [failures];
+        }
+
+        // v3_core:safe_list numbers sibling operands right to left. The
+        // SSA traversal follows evaluation order. Require a bijection so
+        // nested lambdas and eliminated definitions cannot alias a sibling.
+        var core = OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Core).ToArray();
+        var ssa = OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Ssa).ToArray();
+        if (core.Length != definitions || ssa.Length != definitions)
+        {
+            return residualClosureOrdinals[function] = null;
+        }
+
+        var positions = new Dictionary<Expr, int>(ReferenceEqualityComparer.Instance);
+        for (int i = 0; i < definitions; i++)
+        {
+            if (ssa[i] is not Expr.Fun || !positions.TryAdd(ssa[i], failures + i))
+            {
+                return residualClosureOrdinals[function] = null;
+            }
+        }
+
+        var ordinals = new int[definitions];
+        for (int i = 0; i < definitions; i++)
+        {
+            if (!positions.Remove(core[i], out ordinals[i]))
+            {
+                return residualClosureOrdinals[function] = null;
+            }
+        }
+
+        return residualClosureOrdinals[function] = ordinals;
+    }
+
+    private readonly Dictionary<FunctionDefinition, bool> onlyAnonymousDefinitions =
+        new(ReferenceEqualityComparer.Instance);
+
+    private bool HasOnlyAnonymousDefinitions(FunctionDefinition function)
+    {
+        if (onlyAnonymousDefinitions.TryGetValue(function, out bool known))
+        {
+            return known;
+        }
+
+        bool found = false;
+        foreach (var node in LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk))
+        {
+            if (node is Expr.Fun callback && IsExhaustiveAnonymousClosure(callback))
+            {
+                found = true;
+            }
+            else if (node is Expr.Fun or Expr.ListComprehension or Expr.MapComprehension
+                or Expr.BinaryComprehension or Expr.Receive or Expr.FunctionReference)
+            {
+                found = false;
+                break;
+            }
+        }
+
+        onlyAnonymousDefinitions[function] = found;
+
+        return found;
     }
 
     private int? ReadPredicateValueClosureOrdinal(FunctionDefinition owner, Expr.Fun closure)
@@ -454,9 +585,9 @@ internal sealed partial class BeamModuleCompiler
     {
         if (function.Clauses is not
         [
-            {
-                Body: Expr.Call { DynamicRemote: false, Arguments: [Expr.Fun callback, _, _] } call
-            }
+        {
+            Body: Expr.Call { DynamicRemote: false, Arguments: [Expr.Fun callback, _, _] } call
+        }
         ]
         || !IsTotalAnonymousClosure(callback))
         {
@@ -501,7 +632,10 @@ internal sealed partial class BeamModuleCompiler
         // reserve a synthetic name for the caller's function-clause failure.
         head[selector] = new Pattern.Variable(VariableScopeNames.Wildcard);
 
-        return HasUnconditionalParameters(first with { Patterns = head });
+        return HasUnconditionalParameters(first with
+        {
+            Patterns = head
+        });
     }
 
     private static bool IsTotalAnonymousClosure(Expr.Fun closure) => closure.SelfName is null

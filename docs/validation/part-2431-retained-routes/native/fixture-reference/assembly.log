@@ -1,0 +1,5 @@
+artifacts/beam-local/part-2431/next-probe/retained_routes.erl:25:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   25|     case catch M:step(S) of
+%     |          ^

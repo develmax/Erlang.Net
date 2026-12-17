@@ -6,6 +6,168 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // beam_ssa_bool can discard the badarg edge only when the
+        // predicate is known to be boolean. Keep the comparison live
+        // across the optional call, then negate it with an exact test.
+        private bool TryEmitComparisonEffect(
+            Expr body,
+            (Pattern.Variable Variable, int Register)[]? inputs = null
+        )
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
+                || body is not Expr.Sequence
+                {
+                    Items: [.., Expr.Match
+                    {
+                        Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } binding,
+                        Value: Expr.Binary comparison
+                    }, Expr.Binary
+                    {
+                        Operator: ErlangOperators.AndAlso or ErlangOperators.OrElse,
+                        Left: Expr.Variable flag,
+                        Right: Expr.Call { DynamicRemote: false } effect
+                    } branch, Expr.Tuple result]
+                } sequence
+                || flag.Name != binding.Name || variables.ContainsKey(binding.Name) || deferredPairMembers.Count != 0
+                || comparison.Operator is not (ErlangOperators.NumericEqual or ErlangOperators.NumericNotEqual
+                    or ErlangOperators.ExactEqual or ErlangOperators.ExactNotEqual)
+                || !BindColumnCall(ref effect) || !effect.Arguments.All(IsPreparedOperand)
+                || effect.Arguments.OfType<Expr.Variable>().Any(v => v.Name == binding.Name))
+            {
+                return false;
+            }
+
+            // For symmetric comparisons the constant can move to the right
+            // without changing the order of effects or numeric equality.
+            var (value, literal) = comparison.Left is Expr.Literal
+                ? (comparison.Right, comparison.Left)
+                : (comparison.Left, comparison.Right);
+            if (value is not Expr.Call { DynamicRemote: false } producer || !producer.Arguments.All(IsPreparedOperand)
+                || literal is not Expr.Literal constant)
+            {
+                return false;
+            }
+
+            bool negate = false;
+            foreach (var item in result.Items)
+            {
+                if (item is Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Variable input }
+                    && input.Name == binding.Name)
+                {
+                    negate = true;
+                }
+                else if (item is not Expr.Literal && item is not Expr.Variable)
+                {
+                    return false;
+                }
+            }
+
+            if (!negate || sequence.Items.Count > 4
+                || inputs is not null && (decoderSlotCount != 0 || nextSlot != 0
+                    || inputs.Any(input => input.Variable.Name == binding.Name)))
+            {
+                return false;
+            }
+
+            // Forward one fresh construction to its sole use. Other
+            // arguments are already values, so evaluation order is fixed.
+            if (sequence.Items.Count == 4)
+            {
+                if (sequence.Items[0] is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } prefix,
+                        Value: Expr.List or Expr.Tuple
+                    } build
+                    || variables.ContainsKey(prefix.Name) || inputs?.Any(input => input.Variable.Name == prefix.Name) == true
+                    || prefix.Name == binding.Name
+                    || LocalFunctionEntries.Walk(build.Value).Any(node => node is not
+                        (Expr.List or Expr.Tuple or Expr.Literal or Expr.Variable))
+                    || producer.Arguments.OfType<Expr.Variable>().Count(v => v.Name == prefix.Name) != 1
+                    || sequence.Items.Skip(1).SelectMany(LocalFunctionEntries.Walk)
+                        .OfType<Expr.Variable>().Count(v => v.Name == prefix.Name) != 1)
+                {
+                    return false;
+                }
+
+                producer = producer with
+                {
+                    Arguments = producer.Arguments.Select(arg =>
+                        arg is Expr.Variable v && v.Name == prefix.Name ? build.Value : arg).ToArray()
+                };
+            }
+
+            int? reserved = null;
+            if (inputs is not null)
+            {
+                // The predicate has the latest last use. It gets the low
+                // slot so earlier arguments can die at the effect call.
+                reserved = Slot();
+                int live = inputs.Length == 0 ? 0 : inputs.Max(binding => binding.Register) + 1;
+                EmitFrameAllocation(live, frameSize);
+                EmitFrameInitialization(inputs.Length + 1, frameSize, reserved);
+                foreach (var (variable, register) in inputs)
+                {
+                    int slot = Slot();
+                    SaveOutgoingX(register, slot);
+                    variables.Add(variable.Name, slot);
+                }
+            }
+
+            var saved = result.Items.OfType<Expr.Variable>().Where(v => v.Name != binding.Name)
+                .Select(v => variables[v.Name]).ToHashSet();
+            var arguments = effect.Arguments.OfType<Expr.Variable>().Select(v => variables[v.Name]).ToHashSet();
+            int? released = variables.Values.Where(slot => !saved.Contains(slot) && !arguments.Contains(slot))
+                .OrderDescending().Cast<int?>().FirstOrDefault();
+            Expression(producer);
+            int predicate = reserved ?? released ?? Slot();
+            string operation = IsNumericEquality(comparison) ? NumericComparisonBif(comparison) : comparison.Operator;
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation, 2));
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(constant.Value);
+            owner.Operand(YRegisterTag, predicate);
+
+            int skip = Label();
+            owner.Op(branch.Operator == ErlangOperators.OrElse ? ExactNotEqualTest : ExactEqualTest, LabelTag, skip);
+            owner.Operand(YRegisterTag, predicate);
+            owner.Operand(AtomTag, owner.Intern(ErlangBooleanAtoms.True));
+            var previous = LoadCallArguments(effect.Arguments, null, orderSimpleOperands: true);
+            int[] retired = arguments.Except(saved).Order().ToArray();
+            if (retired.Length != 0)
+            {
+                ClearDetailSlots(retired);
+            }
+
+            EmitBranchCall(effect, previous);
+            Mark(skip);
+            EmitOwnedRecordHeap(result.Items.Count + 1, 0);
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.ExactEqual, 2));
+            owner.EmitTypedRegister(predicate, AtomTypeBits, registerTag: YRegisterTag);
+            owner.Operand(AtomTag, owner.Intern(ErlangBooleanAtoms.False));
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, result.Items.Count);
+            foreach (var item in result.Items)
+            {
+                if (item is Expr.Literal member)
+                {
+                    owner.LiteralOperand(member.Value);
+                }
+                else if (item is Expr.Variable variable)
+                {
+                    owner.Operand(YRegisterTag, variable.Name == binding.Name ? predicate : variables[variable.Name]);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+            }
+
+            owner.EmitFrameReturn(frameSize);
+
+            return true;
+        }
+
         private bool TryEmitTerminalNegatedBooleanCase(Expr body)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled

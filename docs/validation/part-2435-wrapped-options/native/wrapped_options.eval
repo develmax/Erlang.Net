@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=wrapped_options,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),D={config,d,off,bad},{t,S,v,D}=M:run(t,{box,D},S,v),
+Run=fun(H)->M:run(t,{box,{config,d,on,H}},S,v) end,
+{t,S,v,m,a,on,[d]}=Run({wrapper,[m,a]}),
+{t,S,v,m,a,on,[d]}=Run({m,a}),
+{t,S,v,wrapper,[m,a,b],on,[d]}=Run({wrapper,[m,a,b]}),
+{t,S,v,wrapper,[m|a],on,[d]}=Run({wrapper,[m|a]}),
+X={t,{failed,{keys,{{handler,bad},{mode,on}}}}},X=Run(bad),receive X->ok after 0->error(reply) end,
+{'EXIT',{{badrecord,no},_}}=(catch M:run(t,no,S,v)),{'EXIT',{{badrecord,other},_}}=(catch M:run(t,{box,other},S,v)),
+io:format("ok~n"),halt().

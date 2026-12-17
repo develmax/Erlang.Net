@@ -490,8 +490,148 @@ internal sealed partial class BeamModuleCompiler
             _ => expression
         };
 
+        private static FunctionDefinition FoldGuardedSequenceConstants(FunctionDefinition function)
+        {
+            Clause[]? clauses = null;
+            for (int index = 0; index < function.Clauses.Count; index++)
+            {
+                var row = function.Clauses[index];
+                if (row is not
+                    {
+                        Guard: { } guard, Body: Expr.Sequence
+                        {
+                            Items: [Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable, Value: Expr.Literal
+                            }, ..]
+                        }
+                    } || !HasUnconditionalParameters(row))
+                {
+                    continue;
+                }
+
+                // The guard executes in the parameter environment. Only the
+                // successful edge reaches these fresh, single-assignment names.
+                var unguarded = row with { Guard = null };
+                var folded = FoldStraightSequenceConstants(function with { Clauses = [unguarded] }).Clauses[0];
+                if (!ReferenceEquals(folded.Body, row.Body))
+                {
+                    clauses ??= function.Clauses.ToArray();
+                    clauses[index] = folded with { Guard = guard };
+                }
+            }
+
+            return clauses is null ? function : function with { Clauses = clauses };
+        }
+
+        // The prefix was checked by FoldStraightSequenceConstants. Every
+        // successful exit from that prefix binds the same literal. No new
+        // binding from inside an arm can escape into another arm.
+        private static Expr? RewriteDominatedBranches(Expr expression, IReadOnlyDictionary<string, Term> constants)
+        {
+            if (constants.Count == 0)
+            {
+                return null;
+            }
+
+            bool substituted = false;
+            Expr? result = Rewrite(expression);
+
+            return substituted ? result : null;
+
+            Expr? Rewrite(Expr node)
+            {
+                switch (node)
+                {
+                    case Expr.Case branch:
+                        if (Rewrite(branch.Value) is not { } selector)
+                        {
+                            return null;
+                        }
+
+                        var arms = new List<Clause>(branch.Clauses.Count);
+                        foreach (var arm in branch.Clauses)
+                        {
+                            if (!arm.Patterns.All(Fresh)
+                                || arm.Guard is { } guard && LocalFunctionEntries.Walk(guard).OfType<Expr.Variable>()
+                                    .Any(v => constants.ContainsKey(v.Name))
+                                || Rewrite(arm.Body) is not { } body)
+                            {
+                                return null;
+                            }
+
+                            arms.Add(arm with { Body = body });
+                        }
+
+                        return branch with { Value = selector, Clauses = arms };
+                    case Expr.Sequence sequence:
+                        var items = new List<Expr>(sequence.Items.Count);
+                        foreach (var item in sequence.Items)
+                        {
+                            if (Rewrite(item) is not { } next)
+                            {
+                                return null;
+                            }
+
+                            items.Add(next);
+                        }
+
+                        return sequence with { Items = items };
+                    case Expr.Match match:
+                        return Fresh(match.Pattern) && Rewrite(match.Value) is { } value ? match with { Value = value } : null;
+                    default:
+                        bool reads = false;
+                        foreach (var part in LocalFunctionEntries.Walk(node))
+                        {
+                            if (!IsStraightValue(part))
+                            {
+                                return null;
+                            }
+                            if (part is Expr.Variable input && constants.ContainsKey(input.Name))
+                            {
+                                reads = true;
+                            }
+                        }
+
+                        if (!reads)
+                        {
+                            return node;
+                        }
+
+                        substituted = true;
+
+                        var prepared = SubstituteConstants(node, constants);
+                        if (prepared is Expr.Binary { Operator: ErlangOperators.Append }
+                            && AttributeLiteral.TryNormalizeConstant(prepared, out var literal))
+                        {
+                            return new Expr.Literal(literal);
+                        }
+
+                        return prepared;
+                }
+            }
+
+            bool Fresh(Pattern pattern) => pattern switch
+            {
+                Erlang.Pattern.Any or Erlang.Pattern.Literal => true,
+                Pattern.Variable variable => !constants.ContainsKey(variable.Name),
+                Pattern.Tuple tuple => tuple.Items.All(Fresh),
+                Pattern.List list => list.Items.All(Fresh) && (list.Tail is null || Fresh(list.Tail)),
+                AliasPattern alias => Fresh(alias.Left) && Fresh(alias.Right),
+                _ => false
+            };
+        }
+
+        private static bool IsStraightValue(Expr value) => value is Expr.Literal or Expr.Variable or Expr.Tuple or Expr.List
+            or Expr.Unary or Expr.Binary or Expr.RecordConstruction { Wildcard: null } or Expr.Call { DynamicRemote: false };
+
         private static FunctionDefinition FoldStraightSequenceConstants(FunctionDefinition function)
         {
+            if (function.Clauses.Any(row => row.Guard is not null && row.Body is Expr.Sequence))
+            {
+                return FoldGuardedSequenceConstants(function);
+            }
+
             if (function.Clauses is not [{ Guard: null, Body: Expr.Sequence sequence } clause]
                 || (!HasUnconditionalParameters(clause) && !clause.Patterns.All(pattern =>
                     pattern is Erlang.Pattern.Literal or Erlang.Pattern.List { Items.Count: 0, Tail: null }))
@@ -510,7 +650,13 @@ internal sealed partial class BeamModuleCompiler
                 {
                     if (!CanRewriteCaseSelector(decision))
                     {
-                        return function;
+                        if (RewriteDominatedBranches(decision, constants) is not { } rewritten)
+                        {
+                            return function;
+                        }
+
+                        items.Add(rewritten);
+                        continue;
                     }
 
                     items.Add(decision with { Value = SubstituteConstants(decision.Value, constants) });
@@ -612,9 +758,6 @@ internal sealed partial class BeamModuleCompiler
 
             bool PatternReadsBinding(Expr.Case decision) => decision.Clauses.SelectMany(arm => arm.Patterns)
                 .SelectMany(Semantics.Variables).Any(constants.ContainsKey);
-
-            static bool IsStraightValue(Expr value) => value is Expr.Literal or Expr.Variable or Expr.Tuple or Expr.List
-                or Expr.Unary or Expr.Binary or Expr.RecordConstruction { Wildcard: null } or Expr.Call { DynamicRemote: false };
         }
 
         private FunctionDefinition FoldEntryResultCase(FunctionDefinition function)

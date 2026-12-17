@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=field_plans_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+C={cfg,{addr,id,peer},none,lists,[a,b,c,d,e],4,h},
+[d,e]=M:send(C,2),{'EXIT',_}=M:send(setelement(4,C,missing_provider),2),
+{packet,h,{data,version,id,body}}=M:pack(C,version,body),
+try M:pack(setelement(2,C,bad),v,b) of _ -> error(missing) catch error:{badrecord,bad} -> ok end,
+T={result,k,f,b,l,e},{value,k,f,b,l,e}=M:convert(C,T),{value,k,f,b}=M:convert(other,T),
+{value,k,f,b}=M:convert(setelement(6,C,4.0),T),
+try M:convert(C,bad) of _ -> error(missing) catch error:{badmatch,bad} -> ok end,
+try M:convert(other,bad) of _ -> error(missing) catch error:{badmatch,bad} -> ok end,
+io:format("ok~n"),halt().

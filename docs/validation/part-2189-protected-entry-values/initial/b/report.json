@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\erl_erts_errors.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\erl_erts_errors.erl",
+      "Detail": "Original length 65416, generated length 69816. AtU8 4160-\u003E4171, Code 16782-\u003E21361, ImpT 436-\u003E448, ExpT 52-\u003E52, FunT 76-\u003E76, LitT 6110-\u003E6031, LocT 712-\u003E712, Attr 39-\u003E39, Line 628-\u003E662, Type 205-\u003E46",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_recover.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_recover.erl",
+      "Detail": "Original length 45340, generated length 46916. AtU8 3240-\u003E3275, Code 11827-\u003E13384, ImpT 1036-\u003E1048, ExpT 448-\u003E448, FunT 52-\u003E52, LitT 895-\u003E870, LocT 676-\u003E676, Line 716-\u003E768, Type 70-\u003E16",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

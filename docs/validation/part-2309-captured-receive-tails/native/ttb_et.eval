@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=ttb_et,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+try M:handler(undefined,test_event,[],invalid_collector) of _->halt(1) catch exit:{bad_event,test_event}->ok end,
+io:format("ok~n"),halt().

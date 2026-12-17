@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=join_paths,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Env=[{"xy",u}],F=fun(L)->lists:flatten(io_lib:format("~p ~p ~p ~p ~p",["x","y",u,"*",L])) end,
+R=F("z"),R=M:render("xz","y",Env),T=F("<code>x</code>"),T=M:render("x","y",Env),
+D=dict:from_list([{a,"hello"},{b,fun(X,N,E)->[X,N,E] end},{c,fun(_,_,_)->{c,[]} end},{d,42}]),
+"hello"=M:begin_path(a,[],1,D,e),["cb",3,e]=M:begin_path(b,"bc",3,D,e),
+{4,{"seen",[c]}}=(catch M:begin_path(c,[],4,D,e)),"?"=M:begin_path(z,[],5,D,e),receive {5,"unknown",[z]}->ok after 100->halt(2) end,
+try M:begin_path(d,[],6,D,e) of _->halt(3) catch error:if_clause->ok end,io:format("ok~n"),halt().

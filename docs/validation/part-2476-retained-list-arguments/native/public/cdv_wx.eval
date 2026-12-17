@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=cdv_wx,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+put(needle,12),{reply,12,kept}=M:handle_call({get_attrib,needle},self(),kept),
+{reply,undefined,kept}=M:handle_call({get_attrib,unbound_probe},self(),kept),
+{reply,ok,kept}=M:handle_call({get_attrib,needle,wrong},self(),kept),
+{reply,ok,kept}=M:handle_call(other,self(),kept),io:format("ok~n"),halt().

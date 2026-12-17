@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=saved_inputs_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+saved_counts=ets:new(saved_counts,[named_table]),
+true=M:put_count(key),2=M:put_count(key),
+{a,{c,d},[7,8],8}=M:feed(a,[7,8],c,d,5),
+{{b,a},a,b,a}=M:mutate(a,b),
+try M:feed(a,b,c,d,5) of _ -> error(missing) catch error:badarg -> ok end,
+io:format("ok~n"),halt().

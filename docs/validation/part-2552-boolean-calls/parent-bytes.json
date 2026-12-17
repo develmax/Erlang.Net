@@ -1,0 +1,42 @@
+{
+  "lib\\common_test-1.31.2\\ebin\\ct_netconfc.beam": {
+    "status": "Different",
+    "expected": "664cdca98ed984b9bd132d263cd6d14b3fe0ca382bcab1ad9183050cde309444",
+    "actual": "1b09fd876e7814a3d00512179c0d03907b44bc6374e0f42b959efec5d2cd31cb"
+  },
+  "lib\\common_test-1.31.2\\ebin\\ct_snmp.beam": {
+    "status": "Different",
+    "expected": "b83b1410b13ad24136127ab3d9c3761f8c96437fd3f8c2ce5e0fffbd8c0899d2",
+    "actual": "28687953c57c28e338adfa2e0f42b3c0cd0e8a94cdf0a5d405328b44f3f1ab5c"
+  },
+  "lib\\diameter-2.7.2\\ebin\\diameter_codegen.beam": {
+    "status": "Different",
+    "expected": "afecb6bc42661d2509a339f7665f1497252df8ffee2d455a533b71162225ad0a",
+    "actual": "a505405e425708ee23132901f36da9385a1f9c0ca01a2e8aeffb050797f43c4b"
+  },
+  "lib\\diameter-2.7.2\\ebin\\diameter_service.beam": {
+    "status": "Different",
+    "expected": "3421571bfc61e325dd3809b048348396c1aac29007c5e0dfa5f65eb8de528571",
+    "actual": "237d1751a0190ead6b6e759df25dd7ae7982ac20f5901dab4b1671379a25a934"
+  },
+  "lib\\kernel-11.0.4\\ebin\\application_controller.beam": {
+    "status": "Different",
+    "expected": "44b2e26a48a32257fabdd50d1b5799ad1749ee6ef35715975c3ce6fca2ab6456",
+    "actual": "fa08928ab09130ddbff35628fed1574a3825770e86541b1f830701242e84126f"
+  },
+  "lib\\sasl-4.4\\ebin\\systools_make.beam": {
+    "status": "Different",
+    "expected": "8b59ced67169800ebd77d48fe2eefe048d44047b5115f5f05a2007dc3e490182",
+    "actual": "6870802ab2b567098bb1debe53736217027ae34ec64aef9dd7e9f61987785413"
+  },
+  "lib\\stdlib-8.1\\ebin\\re.beam": {
+    "status": "Different",
+    "expected": "209f22d045a795a01ff7d6f4322b7ac2c32c261192a4014370a55bd1a1619015",
+    "actual": "bd10e889bcec46da5d9a3a298ccdd495fd6cf8a7474249e509ffab62c1759044"
+  },
+  "lib\\stdlib-8.1\\ebin\\sets.beam": {
+    "status": "Different",
+    "expected": "9e9c19ca453744d6dd509138b031ca77dc6964ecdf97c7189e1ec58f8c824055",
+    "actual": "71657ab2bcd566d542a6ad59db5d7fc3e080daaf6c2c70ab3122fc69ca2d1f7a"
+  }
+}

@@ -6,7 +6,7 @@ internal sealed partial class BeamModuleCompiler
 {
     private byte[]? ReuseTaggedTailProjectionCarrier(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsTaggedTuple)
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsTaggedTuple) && !code.Span.Contains(SelectValue)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
             return null;
@@ -17,13 +17,25 @@ internal sealed partial class BeamModuleCompiler
         var edits = new List<CodeEdit>();
         for (int start = 1; start + 4 < body.Count; start++)
         {
-            if (body[start - 1].Definition.Opcode is not (LocalCall or ExternalCall)
+            bool selected = start >= 4 && body[start].Definition.Opcode == Label
+                && body[start - 1].Definition.Opcode == SelectValue
+                && IsProjectedTagSelection(body, start - 3, start - 1)
+                && body[start - 1].Operands.Skip(4).Where((_, i) => i % 2 == 0)
+                    .Any(label => label.Value == body[start].Operands[0].Value)
+                && body[start - 3] is { Definition.Opcode: TestArity, Operands: [_, var tested, _] }
+                && tested == result;
+            if (!selected && (body[start - 1].Definition.Opcode is not (LocalCall or ExternalCall)
                 || body[start] is not
                 {
                     Definition.Opcode: IsTaggedTuple,
-                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 }, var carrier, var width, _]
-                }
-                || carrier != result || body[start + 1] is not
+                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 }, var carrier, _, _]
+                } || carrier != result))
+            {
+                continue;
+            }
+
+            var width = selected ? body[start - 3].Operands[2] : body[start].Operands[2];
+            if (body[start + 1] is not
                 {
                     Definition.Opcode: TestHeap,
                     Operands: [{ Kind: BeamOperandParameters.Unsigned, Value.Sign: > 0 }, { Value.IsOne: true }]
@@ -45,6 +57,25 @@ internal sealed partial class BeamModuleCompiler
                 terminal++;
             }
 
+            // An outer argument can consume X0 and overwrite X1 in
+            // the same instruction. Do not reuse X0 if the outer tuple
+            // still reads X1, or if the carrier is a separate operand.
+            int arity = 1;
+            if (selected && terminal + 1 < body.Count && body[terminal] is
+                {
+                    Definition.Opcode: PutTuple, Operands: [var outgoing, _, ..]
+                } outer && outgoing == temporary && outer.Operands.Skip(2).Contains(result)
+                && !outer.Operands.Skip(2).Any(value => SameProjectionRegister(value, temporary))
+                && body[terminal + 1] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.Y }, var first]
+                } && first == result)
+            {
+                arity = 2;
+                terminal += 2;
+            }
+
             if (terminal < body.Count && body[terminal].Definition.Opcode == Line)
             {
                 terminal++;
@@ -53,15 +84,15 @@ internal sealed partial class BeamModuleCompiler
             if (terminal >= body.Count || body[terminal] is not
                 {
                     Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
-                    Operands: [{ Value.IsOne: true }, _, _]
-                })
+                    Operands: [var arguments, _, _]
+                } || arguments.Value != arity)
             {
                 continue;
             }
 
             // The tuple lives through the check and the GC root boundary.
             // On success its final read can use the result register because
-            // the remaining instructions only build the one tail argument.
+            // the old projection register is dead before the tail transfer.
             int offset = body[start + 2].Offset + 1;
             var projection = new BeamCursor(code[offset..body[start + 3].Offset]);
             _ = BeamCompactReader.Read(projection);

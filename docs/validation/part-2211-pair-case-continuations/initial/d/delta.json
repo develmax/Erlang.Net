@@ -1,0 +1,21 @@
+{
+  "xmerl_uri": {
+    "total": 31,
+    "equal": 30,
+    "old": 26,
+    "gained": [
+      "parse_ftp/2",
+      "parse_http/2",
+      "scan_hostport/2",
+      "scan_pathquery/1"
+    ],
+    "lost": [],
+    "changed": [
+      "parse_ftp/2",
+      "parse_http/2",
+      "parse_sip/2",
+      "scan_hostport/2",
+      "scan_pathquery/1"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=length_choice,{module,M}=code:load_abs(filename:rootname(File)),
+put(k,[a,b,c]),[a,b,c]=M:run(k),[a,b,c,more]=M:append(k),
+put(k,[a,b,c,d]),[a,b,c,more]=M:run(k),[short]=M:other(k),
+put(k,[a|bad]),[a|bad]=M:run(k),{'EXIT',{badarg,_}}=(catch M:append(k)),io:format("ok~n"),halt().

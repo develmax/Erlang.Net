@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=megaco_binary_term_id_gen,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+IDs=["1010","0101"],LC=[4,4],
+{'TerminationID',[],[165]}=M:encode_without_wildcards(IDs,LC),
+{megaco_term_id,false,IDs}=M:decode_without_wildcards([165],LC),
+W=["10*","0101"],{'TerminationID',Wild,Raw}=M:encode_with_wildcards(W,LC),
+{megaco_term_id,true,W}=M:decode_with_wildcards(Wild,Raw,LC),
+Z=["1010","0$"],{'TerminationID',Wild2,Raw2}=M:encode_with_wildcards(Z,LC),
+{megaco_term_id,true,Z}=M:decode_with_wildcards(Wild2,Raw2,LC),
+io:format("ok~n"),halt().

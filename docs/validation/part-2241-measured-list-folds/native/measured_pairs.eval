@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=measured_pairs,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+[<<2,1,9,0,3>>,[1,<<1,2>>]]=M:wrap(2,[1,<<1,2>>]),
+[<<2,5,6,0,0>>,[]]=M:unproven(2,{5,6},[]),
+{'EXIT',{badarg,_}}=(catch M:wrap(2,[bad])),
+{'EXIT',{function_clause,_}}=(catch M:unproven(2,[],[])),
+{[{tag,x},{tag,y}],3}=M:fold(tag,[x,y],1,[]),
+{[],1}=M:fold(tag,[],1,[]),
+{'EXIT',{function_clause,_}}=(catch M:fold(tag,[x|invalid],1,[])),
+{'EXIT',{{badmatch,invalid},_}}=(catch M:mixed(bad,[x],1,[])),
+io:format("ok~n"),halt().

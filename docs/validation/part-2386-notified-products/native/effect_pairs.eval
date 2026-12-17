@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=effect_pairs,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{skipped,[]}=M:combine(false,me,id,[]),{me,id,undefined}=get(next),
+{{42,true,a},[done]}=M:combine(true,me,id,[]),
+{{a,b},x}=M:checked(false,me,id,x),put(reply,ok),
+{{complete,{42,true,b}},[done]}=M:checked(true,me,id,[]),
+put(reply,no),{'EXIT',{{badmatch,no},_}}=(catch M:checked(true,me,id,[])),
+{'EXIT',{{case_clause,bad},_}}=(catch M:combine(bad,me,id,[])),
+io:format("ok~n"),halt().

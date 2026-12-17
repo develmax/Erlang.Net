@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=branch_value,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+V=M:lookup(),true=is_reference(V),V=M:lookup(),V=get(token),W=M:retain(key),W=get(key),W=M:retain(key),
+b=M:select(a,b),put(flag,yes),a=M:select(a,b),
+[] = M:choose(#{}),a=M:choose(#{key=>a}),[a|b]=M:choose([a|b]),[]=M:choose(12),
+none=M:limit(1),2=M:limit(2),none=M:limit(#{n=>1}),3=M:limit(#{n=>3}),none=M:limit(2.0),
+missing=M:other(#{}),other=M:other(42),no=M:write(b,c),undefined=M:write(undefined,42),42=get(saved),io:format("ok~n"),halt().

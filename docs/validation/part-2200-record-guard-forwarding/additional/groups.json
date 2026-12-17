@@ -1,0 +1,27 @@
+[
+  {
+    "group": "other or new",
+    "functions": 16,
+    "modules": 1,
+    "entries": {
+      "megaco_tcp": [
+        "'-start_tcp_listener/2-lc$^0/1-0-'/1",
+        "add_tpkt_header/1",
+        "connect/2",
+        "handle_info/2",
+        "init/1",
+        "listen/2",
+        "parse_options/3",
+        "post_process_opts/2",
+        "post_process_opts/3",
+        "post_process_opts2/2",
+        "resetup/3",
+        "send_message/2",
+        "setup/2",
+        "start_accept/3",
+        "start_connection/2",
+        "start_tcp_listener/2"
+      ]
+    }
+  }
+]

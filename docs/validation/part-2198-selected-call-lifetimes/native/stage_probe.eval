@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=stage_probe,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{fixed,fixed,entry,[{v,6},{k,8}],{linked,fixed}}=M:assemble(p,q,fixed,3,9),
+{short,left,[{n,9,left,4}],{pair,left},[{k,8}],left}=M:assemble(p,q,short,3,9),
+{long,right,[{n,9,right,4},{x,0,right,4}],{pair,right},[{k,8}],right}=M:assemble(p,q,long,3,9),
+{error,{case_clause,unknown}}=Reason(fun()->M:assemble(p,q,unknown,3,9) end),
+{error,badarith}=Reason(fun()->M:assemble(p,q,fixed,not_number,9) end),
+{error,{badmatch,no_pair}}=Reason(fun()->M:require(no_pair) end),
+io:format("ok ~p~n",[M]),halt().

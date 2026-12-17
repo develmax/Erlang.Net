@@ -1,0 +1,6 @@
+{
+  "ProcessId": 39956,
+  "Name": "erl.exe",
+  "CommandLine": "\"D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\library376-official-compiler\\installed\\bin\\erl.exe\" +S 1:1 -noshell -eval \"spawn(fun()->timer:sleep(9000),halt(99) end).\" -eval \"[File]=init:get_plain_arguments(),M=row_projection_probe,\ncode:unstick_mod(M),\n{module,M}=code:load_abs(filename:rootname(File)),\nD=#{k=>[a,[x|y],{u,v},[]]},\n[{k,[{x,y}]}]=M:split(D),[{k,[{u,v}]}]=M:keep(D),[]=M:split(#{}),\n[{k,[{u,v}]}]=M:unchecked([skip,{k,[{u,v}]}]),\ntry M:keep(#{k=>[{}|bad]}) of _->error(accepted) catch error:{bad_generator,bad}->ok end,\ntry M:split(bad) of _->error(accepted) catch error:{badmap,bad}->ok end,io:format(\\\"ok~n\\\"),halt().\" -extra D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/nested-map-generators-2214/package/row_projection_probe.beam",
+  "CreationDate": "2026-12-14T23:05:46.731456+03:00"
+}

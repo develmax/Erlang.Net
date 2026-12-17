@@ -1,0 +1,52 @@
+{
+  "lib\\dialyzer-6.0.3\\ebin\\erl_types.beam": {
+    "status": "Different",
+    "expected": "59dbf2725cd64937b5cd74bf2098fab8d8d7111b483319da9c4b51def2a7f411",
+    "actual": "a879ac15e83b61547a81ff67b78c5b8ae0cd9d9a370afb0ef760a596523acb4c"
+  },
+  "lib\\erts-17.1\\ebin\\init.beam": {
+    "status": "Different",
+    "expected": "9dfa5f06201db888a474228153e43fb34b5442dc3538b5c50369372a193b8df8",
+    "actual": "5f901f44438cb880ba947c0e6ba80a2f9b3c06ef4996c669438507fcfe6676c3"
+  },
+  "lib\\kernel-11.0.4\\ebin\\global.beam": {
+    "status": "Different",
+    "expected": "77e89c9f883c7bcc7ddecf8b6860a5bfc9799928be0f03acf2ae04f8830cb6e8",
+    "actual": "c83e83fc74ab994a7eb7a03d513d09ed78260f9be0e6a6891b1921af4ca12af9"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_schema.beam": {
+    "status": "Different",
+    "expected": "222148a55aa4c5cbaba3fa9f3f8ab2283addbb88857bb3242d78987e6f7dd35b",
+    "actual": "092206f13d799c341fd928de1036f0fcdd5cc04ca10052f319939ff5f2e8e73b"
+  },
+  "lib\\ssh-6.0.6\\ebin\\ssh_dbg.beam": {
+    "status": "Different",
+    "expected": "d654b919904f0455d5e2584539820da2c3204c82b4edf60f6be637de1f2ca9d0",
+    "actual": "7e3a98cbaeca91f48f5944f1532988693fb5f28344d060101f69ba1a52f216ce"
+  },
+  "lib\\ssh-6.0.6\\ebin\\ssh_xfer.beam": {
+    "status": "Different",
+    "expected": "3dcd482e820cd612aaeed52f0b58653257ab1916528b0065a6a6f76075bcbe02",
+    "actual": "912eb8e9e20a9308304b1677165c1753c5073b789b86e948e4c918cd181eaeb1"
+  },
+  "lib\\stdlib-8.1\\ebin\\c.beam": {
+    "status": "Different",
+    "expected": "7613506d1f94c6b13a14b7b3d7efa3d1a10f837189638e9cd34f4f4e1a3ef665",
+    "actual": "7a0aafd110b8a7bb4cc7d96cc339c277e18ee8e1539af7d589891b7840b09e20"
+  },
+  "lib\\stdlib-8.1\\ebin\\zip.beam": {
+    "status": "Different",
+    "expected": "851d029bb9cd0ed35c86502d2cdac57e1a3d8d617bdbc37f98d2bae328bc27a2",
+    "actual": "0dd0e0c29aff5383fc46f403a3cd4909febf0f93a2be0da7d1e816255f57dfa9"
+  },
+  "lib\\tools-4.2.3\\ebin\\lcnt.beam": {
+    "status": "Different",
+    "expected": "adcb29e0d1d9c0d6e3c1ea7cfa4a21f449113a6e948964e2148f2d7cd7476f65",
+    "actual": "767d7a96ae92994a7165d5c97d555e572902e1475b64cd4be8d8bb5e47a39ffa"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_ucs.beam": {
+    "status": "Different",
+    "expected": "4544f0125500cc25c5d5b6dab9d5068bf73953a3d997181fe5507d1616596a50",
+    "actual": "efaefb86ae3487674ecd8c74878fb1e71a0365b3cb0ff207e9fbfc5c7616853c"
+  }
+}

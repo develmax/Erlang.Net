@@ -6,6 +6,370 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record BinaryFold(Expr.Call Recur, Expr.Bits Append, int[] Sources);
+
+        private sealed record BinaryFoldSeed(
+            Expr.Call Invoke,
+            Expr.Bits Initial,
+            Atom Category,
+            ArgumentError Recovery,
+            ArgumentError Fallback
+        );
+
+        private bool TryEmitBinaryFold(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function))
+            {
+                return false;
+            }
+
+            if (function.Arity == 2 && ReadBinaryFoldSeed(function) is { } seed
+                && localFunctions.TryGetValue((seed.Invoke.Function, seed.Invoke.Arguments.Count), out var worker)
+                && ReadBinaryFold(worker) is { } fold && HasPrivateBinarySeed(worker, fold))
+            {
+                EmitBinarySeed(seed);
+
+                return true;
+            }
+
+            if (ReadBinaryFold(function) is not { } loop)
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int buffer = arity - 1;
+            bool writable = HasPrivateBinarySeed(function, loop);
+            int done = Label();
+            owner.Op(IsNonemptyList, LabelTag, done);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, arity);
+            owner.Operand(XRegisterTag, 0);
+            var at = location;
+            owner.EmitArithmeticLine(loop.Append.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                arity + 1,
+                BitSyntaxDefaults.BinaryUnit,
+                buffer,
+                loop.Sources.Length
+            );
+            for (int i = 0; i < loop.Sources.Length; i++)
+            {
+                int source = loop.Sources[i];
+                string kind = i != 0 ? BitSegmentTypes.Binary : writable ? BinaryPrivateAppendSegment : BinaryAppendSegment;
+                EmitFoldSegment(
+                    kind,
+                    i + 1,
+                    XRegisterTag,
+                    source,
+                    writable && source != arity
+                );
+            }
+
+            EmitTailLocal(entries[(function.Name, arity)], arity, null);
+            Mark(done);
+            owner.Op(IsNil, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            owner.MoveToX0(XRegisterTag, buffer);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private BinaryFold? ReadBinaryFold(FunctionDefinition function)
+        {
+            if (function.Arity < 2 || function.Arity >= FirstReservedXRegister
+                || !CanEmitClosedTryTuple(function)
+                || function.Clauses is not [
+                { Guard: null, Patterns: [var empty, .., Erlang.Pattern.Variable result], Body: Expr.Variable returned } finish,
+                {
+                    Guard: null, Patterns: [
+                        Erlang.Pattern.List { Items: [Erlang.Pattern.Variable item], Tail: Erlang.Pattern.Variable tail },
+                        .., Erlang.Pattern.Variable buffer
+                    ], Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false,
+                        Arguments: [Expr.Variable next, .., Expr.Bits append]
+                    } recur
+                } step
+                ] || !IsEmptyListPattern(empty) || result.Name != returned.Name || IsWildcard(result)
+                || finish.Patterns.Skip(1).Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings(finish.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>().Where(v => !IsWildcard(v)).ToArray())
+                || step.Patterns.Skip(1).Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings([item, tail, .. step.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>()])
+                || next.Name != tail.Name || recur.Function != function.Name || recur.Arguments.Count != function.Arity
+                || append.Segments.Count < 2 || !IsFoldSource(append.Segments[0], buffer.Name))
+            {
+                return null;
+            }
+
+            var registers = new Dictionary<string, int>(StringComparer.Ordinal) { [item.Name] = function.Arity };
+            for (int index = 1; index < function.Arity - 1; index++)
+            {
+                var parameter = (Erlang.Pattern.Variable)step.Patterns[index];
+                if (recur.Arguments[index] is not Expr.Variable argument || argument.Name != parameter.Name)
+                {
+                    return null;
+                }
+
+                registers.Add(parameter.Name, index);
+            }
+
+            var sources = new int[append.Segments.Count];
+            sources[0] = function.Arity - 1;
+            for (int i = 1; i < sources.Length; i++)
+            {
+                var field = append.Segments[i];
+                if (field.Value is not Expr.Variable value || !IsFoldSource(field, value.Name)
+                    || !registers.TryGetValue(value.Name, out sources[i]))
+                {
+                    return null;
+                }
+            }
+
+            return new BinaryFold(recur, append, sources);
+        }
+
+        private static bool IsFoldSource(BitSegment segment, string name) =>
+            segment is
+            {
+                Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit,
+                Size: null, Value: Expr.Variable input
+            } && input.Name == name;
+
+        // beam_ssa_destructive_update follows every incoming edge back to a
+        // fresh writable seed. Reject an escaped fun or an external accumulator.
+        private bool HasPrivateBinarySeed(FunctionDefinition worker, BinaryFold loop)
+        {
+            bool found = false;
+            bool closed = worker.Arity == 3 && HasOnlyLocalCalls(
+                worker,
+                worker.Arity,
+                (caller, call) =>
+            {
+                if (ReferenceEquals(call, loop.Recur))
+                {
+                    return true;
+                }
+
+                if (ReadBinaryFoldSeed(caller) is not { } seed || !ReferenceEquals(seed.Invoke, call))
+                {
+                    return false;
+                }
+
+                found = true;
+
+                return true;
+            }
+            );
+
+            return closed && found;
+        }
+
+        private BinaryFoldSeed? ReadBinaryFoldSeed(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Arity != 2 || function.Clauses is not [
+                {
+                    Patterns: [var nil, Erlang.Pattern.Variable emptySeparator],
+                    Body: Expr.Bits { Segments.Count: 0 }
+                } empty,
+                {
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable only], Tail: null },
+                    Erlang.Pattern.Variable singleSeparator], Guard: { } guard, Body: Expr.Variable result
+                },
+                {
+                    Patterns: [AliasPattern alias, Erlang.Pattern.Variable separator],
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0,
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match { Pattern: Erlang.Pattern.Variable buffer, Value: Expr.Bits { Segments.Count: 0 } },
+                            Expr.Call
+                            {
+                                Module: null, DynamicRemote: false, Arguments: [
+                                Expr.Variable cursor, Expr.Variable delimiter, Expr.Bits { Segments: [var prefix, var first] } initial
+                            ]
+                            } invoke
+                        ]
+                        },
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                {
+                                    Items: [
+                            Erlang.Pattern.Literal { Value: Atom kind }, var reason, var trace
+                        ]
+                                }], Body: var recovery
+                            }]
+                    }
+                } start,
+                var fallback
+            ] || !IsEmptyListPattern(nil) || IsWildcard(emptySeparator)
+                || !IsUnaryEntryTest(empty.Guard, AutoImportNames.IsBinary, emptySeparator)
+                || only.Name != result.Name || !DistinctBindings(only, singleSeparator)
+                || PredicateConjuncts(guard).ToArray() is not [var testItem, var testSeparator]
+                || !IsUnaryEntryTest(testItem, AutoImportNames.IsBinary, only)
+                || !IsUnaryEntryTest(testSeparator, AutoImportNames.IsBinary, singleSeparator)
+                || !TryReadPatternAlias(alias, out var list, out var shape)
+                || shape is not Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable tail }
+                || !DistinctBindings(
+                    list,
+                    head,
+                    tail,
+                    separator,
+                    buffer
+                )
+                || !IsUnaryEntryTest(start.Guard, AutoImportNames.IsBinary, separator)
+                || cursor.Name != tail.Name || delimiter.Name != separator.Name
+                || !IsFoldSource(prefix, buffer.Name) || !IsFoldSource(first, head.Name)
+                || !IsEffectWildcard(reason) || !IsEffectWildcard(trace)
+                || ReadArgumentError(start with { Patterns = [list, separator] }, recovery) is not { } error
+                || ReadArgumentFallback(fallback) is not { } rejected)
+            {
+                return null;
+            }
+
+            return new BinaryFoldSeed(
+                invoke,
+                initial,
+                kind,
+                error,
+                rejected
+            );
+        }
+
+        private void EmitBinarySeed(BinaryFoldSeed seed)
+        {
+            int build = Label();
+            int handler = Label();
+            int propagate = Label();
+            int empty = Label();
+            int rejected = Label();
+            owner.Op(IsNonemptyList, LabelTag, empty);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(IsNil, LabelTag, build);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(IsBinary, LabelTag, build);
+            owner.Operand(XRegisterTag, 2);
+            TestSeparator();
+            owner.MoveToX0(XRegisterTag, 2);
+            owner.instructions.WriteByte(Return);
+
+            Mark(build);
+            TestSeparator();
+            const int token = 4;
+            const int frame = token + 1;
+            EmitFrameAllocation(token, frame);
+            EmitFrameInitialization(token, frame);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(3, 1);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            owner.EmitConstant(Term.I(BinaryComprehensionInitialCapacity), 0);
+            owner.instructions.WriteByte(InitializeWritableBinary);
+            owner.Op(TryEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, handler);
+            var at = location;
+            owner.EmitArithmeticLine(seed.Initial.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                1,
+                BitSyntaxDefaults.BinaryUnit,
+                2,
+                2
+            );
+            EmitFoldSegment(
+                BinaryPrivateAppendSegment,
+                1,
+                XRegisterTag,
+                0,
+                false
+            );
+            EmitFoldSegment(
+                BitSegmentTypes.Binary,
+                2,
+                YRegisterTag,
+                0,
+                false
+            );
+            ReloadOutgoingY(2, 1);
+            ReloadOutgoingY(1, 0);
+            owner.EmitSlotKills([0, 1]);
+            EmitBranchCall(seed.Invoke, at);
+            owner.Op(TryEnd, YRegisterTag, token);
+            owner.EmitFrameReturn(frame);
+
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, token);
+            owner.EmitAtomTest(
+                0,
+                seed.Category.Name,
+                propagate,
+                AtomTypeBits
+            );
+            EmitArgumentError(
+                seed.Recovery,
+                2,
+                frame,
+                firstSlot: 2
+            );
+            Mark(propagate);
+            owner.Op(Raise, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+
+            Mark(empty);
+            owner.Op(IsNil, LabelTag, rejected);
+            owner.Operand(XRegisterTag, 0);
+            TestSeparator();
+            owner.EmitLiteralReturn(new BitString([]));
+            Mark(rejected);
+            EmitArgumentError(seed.Fallback, 2, null);
+
+            void TestSeparator()
+            {
+                owner.Op(IsBinary, LabelTag, rejected);
+                owner.Operand(XRegisterTag, 1);
+            }
+        }
+
+        private void EmitFoldSegment(
+            string kind,
+            int ordinal,
+            int tag,
+            int register,
+            bool matchable
+        )
+        {
+            owner.EmitBinarySegmentPrefix(
+                kind,
+                ordinal,
+                BitSyntaxDefaults.BinaryUnit,
+                BitByteOrders.Big
+            );
+            if (matchable)
+            {
+                owner.EmitTypedRegister(
+                    register,
+                    MatchableTypeBits,
+                    registerTag: tag,
+                    unit: BitSyntaxDefaults.BinaryUnit
+                );
+            }
+            else
+            {
+                owner.Operand(tag, register);
+            }
+
+            owner.LiteralOperand(Term.A(BitSizeAtoms.All));
+        }
+
         private bool TryEmitProtectedAccumulator(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts())
@@ -37,11 +401,11 @@ internal sealed partial class BeamModuleCompiler
                         } start,
                         After: null,
                         Clauses: [
-                        {
-                            Patterns: [Erlang.Pattern.Variable data],
-                            Guard: Expr.Call { Function: AutoImportNames.IsBitstring, Arguments: [Expr.Variable checkedData] } check,
-                            Body: var result
-                        }],
+                            {
+                                Patterns: [Erlang.Pattern.Variable data],
+                                Guard: Expr.Call { Function: AutoImportNames.IsBitstring, Arguments: [Expr.Variable checkedData] } check,
+                                Body: var result
+                            }],
                         Catches: [
                             {
                                 Guard: null, Patterns: [Erlang.Pattern.Tuple

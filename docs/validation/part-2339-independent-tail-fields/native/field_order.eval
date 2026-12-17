@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=field_order,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+A={cell,a,left},B1={cell,b,right},
+{a,b}=M:run(A,b),{a,b}=M:known(a,B1),{a,b}=M:checked(A,B1),{a,b}=M:both(a,b),
+{b,a}=M:reverse(A,B1),{a,b}=M:mixed(A,b),{a,x,b}=M:trip(A,x,B1),
+lists:foreach(fun(F)->try F() of V->error({accepted,V}) catch error:function_clause->ok end end,
+[fun()->M:run({other,x,y},b) end,fun()->M:known(a,{cell}) end,fun()->M:trip(A,b,bad) end]),
+io:format("ok~n"),halt().

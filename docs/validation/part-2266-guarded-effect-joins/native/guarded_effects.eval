@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=guarded_effects,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),{P,{get,key}}=M:lookup(P,key),undefined=get(marker),{error,absent}=M:stop(absent_name),undefined=get(marker),
+{error,absent}=M:lookup(absent_name,a),absent_name=get(marker),true=register(live_name,P),{P,{get,b}}=M:lookup(live_name,b),live_name=get(marker),
+{P,stop}=M:observe(P,stop),before=get(marker),{new_name,cmd}=M:observe(new_name,cmd),new_name=get(marker),
+try M:lookup(7,key) of _ ->halt(2) catch error:badarg -> ok end,io:format("ok~n"),halt().

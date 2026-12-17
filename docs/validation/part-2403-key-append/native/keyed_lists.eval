@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=keyed_lists,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+L=[{k,[a]},{x,z}], [{k,[a,b]},{x,z}]=M:insert({k,[b]},L),[{m,[]}|L]=M:insert({m,[]},L),
+[{k,[b,a]},{x,z}]=M:add(k,[b],none,L),L=M:add(k,[b],{present,{k,value}},L),[{m,[u]}|L]=M:add(m,[u],none,L),
+{'EXIT',{function_clause,_}}=(catch M:insert({1,[x]},[{1.0,[y]}])),
+{'EXIT',{{case_clause,{1.0,[y]}},_}}=(catch M:add(1,[x],none,[{1.0,[y]}])),
+io:format("ok~n"),halt().

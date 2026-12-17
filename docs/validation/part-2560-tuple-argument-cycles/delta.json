@@ -1,0 +1,208 @@
+{
+  "asn1ct_check": {
+    "total": 451,
+    "equal": 142,
+    "old": 142,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "normalize_objectclassfieldvalue/3"
+    ],
+    "extra": 1
+  },
+  "asn1ct_value": {
+    "total": 38,
+    "equal": 8,
+    "old": 7,
+    "gained": [
+      "check_external/1"
+    ],
+    "lost": [],
+    "changed": [
+      "check_external/1"
+    ],
+    "extra": 0
+  },
+  "auth": {
+    "total": 37,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "dets_v9": {
+    "total": 184,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "dialyzer_dataflow": {
+    "total": 241,
+    "equal": 66,
+    "old": 65,
+    "gained": [
+      "'-state__update_fun_entry/4-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-state__update_fun_entry/4-fun-0-'/1"
+    ],
+    "extra": 1
+  },
+  "erl_lint": {
+    "total": 612,
+    "equal": 138,
+    "old": 133,
+    "gained": [
+      "'-check_type_2/3-fun-0-'/2",
+      "'-check_type_2/3-fun-1-'/2",
+      "'-check_type_2/3-fun-2-'/2",
+      "'-check_type_2/3-fun-5-'/2",
+      "is_default_type/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-check_type_2/3-fun-0-'/2",
+      "'-check_type_2/3-fun-1-'/2",
+      "'-check_type_2/3-fun-2-'/2",
+      "'-check_type_2/3-fun-5-'/2",
+      "is_default_type/1"
+    ],
+    "extra": 8
+  },
+  "erl_scan": {
+    "total": 132,
+    "equal": 43,
+    "old": 39,
+    "gained": [
+      "scan_exponent/6",
+      "scan_exponent_sign/6",
+      "scan_fraction/6",
+      "scan_number/6"
+    ],
+    "lost": [],
+    "changed": [
+      "scan_exponent/6",
+      "scan_exponent_sign/6",
+      "scan_fraction/6",
+      "scan_number/6"
+    ],
+    "extra": 1
+  },
+  "leex": {
+    "total": 198,
+    "equal": 68,
+    "old": 67,
+    "gained": [
+      "'-build_nfa_seq/4-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-build_nfa_seq/4-fun-0-'/2"
+    ],
+    "extra": 1
+  },
+  "observer_port_wx": {
+    "total": 47,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "observer_sock_wx": {
+    "total": 47,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "get_sockets/1"
+    ],
+    "extra": 0
+  },
+  "rb": {
+    "total": 81,
+    "equal": 40,
+    "old": 39,
+    "gained": [
+      "run_re/2"
+    ],
+    "lost": [],
+    "changed": [
+      "run_re/2"
+    ],
+    "extra": 0
+  },
+  "snmpa_agent": {
+    "total": 213,
+    "equal": 108,
+    "old": 105,
+    "gained": [
+      "'-do_send_trap/8-fun-0-'/1",
+      "'-handle_pdu/8-fun-0-'/1",
+      "'-worker/4-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_send_trap/8-fun-0-'/1",
+      "'-handle_pdu/8-fun-0-'/1",
+      "'-worker/4-fun-0-'/1"
+    ],
+    "extra": 0
+  },
+  "test_server": {
+    "total": 212,
+    "equal": 87,
+    "old": 86,
+    "gained": [
+      "'-get_loc/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_loc/1-fun-0-'/1"
+    ],
+    "extra": 1
+  },
+  "ttb": {
+    "total": 174,
+    "equal": 72,
+    "old": 72,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "xref_base": {
+    "total": 215,
+    "equal": 69,
+    "old": 68,
+    "gained": [
+      "'-pack/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-pack/1-fun-0-'/1"
+    ],
+    "extra": 0
+  },
+  "xref_compiler": {
+    "total": 83,
+    "equal": 32,
+    "old": 31,
+    "gained": [
+      "'-make_instr/3-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-make_instr/3-fun-0-'/2"
+    ],
+    "extra": 0
+  }
+}

@@ -1,0 +1,30 @@
+Root=element(2,Mode),
+{ok,Files}=file:read_file(filename:join(Root,"files.txt")),
+Diff=fun
+ Loop([X|Xs],[X|Ys],K)->Loop(Xs,Ys,K+1);
+ Loop([],[],_)->same;
+ Loop([], [Y|_], K)->{K,absent,Y};
+ Loop([X|_],[],K)->{K,X,absent};
+ Loop([X|_],[Y|_],K)->{K,X,Y}
+end,
+Fmt=fun(T)->lists:flatten(io_lib:format("~W",[T,7])) end,
+{ok,Out}=file:open(filename:join(Root,"rank.tsv"),[write,exclusive,{encoding,utf8}]),
+lists:foreach(fun(Rel)->
+ case {Read(filename:join(Reference,Rel)),Read(filename:join(Generated,Rel))} of
+  {{ok,M,Rf},{ok,M,Gf}}->
+   Keys=lists:usort(maps:keys(Rf)++maps:keys(Gf)),
+   Rows=lists:filtermap(fun({Name,A}=K)->
+    {RO,R}=maps:get(K,Rf,{[],[]}),{GO,G}=maps:get(K,Gf,{[],[]}),
+    case Diff(R,G,1) of
+     same->false;
+     {Pos,L,H}->
+      {true,io_lib:format("~s\t~w/~w\t~w\t~w\t~w\t~w\t~w\t~w\t~w\t~s\t~s~n",
+       [Rel,Name,A,length(R),length(G),Pos,Opcode(L),Opcode(H),FirstDifference(RO,GO),AllocationDifference(R,G),Fmt(L),Fmt(H)])}
+    end
+   end,Keys),
+   ok=io:put_chars(Out,[io_lib:format("~s\t#summary\t~w\t~w\t~w~n",[Rel,map_size(Rf),map_size(Gf),length(Rows)]),Rows]);
+  _->ok=io:format(Out,"~s\t#unreadable~n",[Rel])
+ end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+ok=file:close(Out),
+halt().

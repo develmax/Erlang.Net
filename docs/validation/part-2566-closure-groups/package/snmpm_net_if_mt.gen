@@ -1,0 +1,31 @@
+~ handle_inform_response/4
+{label,1}
+{line,[{location,[115,110,109,112,109,95,110,101,116,95,105,102,46,101,114,108],968}]}
+{func_info,{atom,snmpm_net_if_mt},{atom,handle_inform_response},4}
+{label,2}
+{test_heap,{alloc,[{words,5},{floats,0},{funs,2}]},4}
+{make_fun3,{snmpm_net_if_mt,'-handle_inform_response/4-fun-1-',4},7,uniq,{x,0},{list,[{x,0},{x,1},{x,2}]}}
+{make_fun3,{snmpm_net_if_mt,'-handle_inform_response/4-fun-0-',6},8,uniq,{x,1},{list,[{x,1},{x,2}]}}
+{move,{x,3},{x,2}}
+{call_only,3,{snmpm_net_if_mt,worker,3}}
+~ maybe_handle_recv_msg/4
+{label,1}
+{line,[{location,[115,110,109,112,109,95,110,101,116,95,105,102,46,101,114,108],806}]}
+{func_info,{atom,snmpm_net_if_mt},{atom,maybe_handle_recv_msg},4}
+{label,2}
+{test_heap,{alloc,[{words,5},{floats,0},{funs,2}]},4}
+{make_fun3,{snmpm_net_if_mt,'-maybe_handle_recv_msg/4-fun-1-',4},5,uniq,{x,2},{list,[{x,0},{x,1},{x,2}]}}
+{make_fun3,{snmpm_net_if_mt,'-maybe_handle_recv_msg/4-fun-0-',6},6,uniq,{x,1},{list,[{x,0},{x,1}]}}
+{move,{x,2},{x,0}}
+{move,{x,3},{x,2}}
+{call_only,3,{snmpm_net_if_mt,worker,3}}
+~ maybe_handle_send_pdu/6
+{label,1}
+{line,[{location,[115,110,109,112,109,95,110,101,116,95,105,102,46,101,114,108],1050}]}
+{func_info,{atom,snmpm_net_if_mt},{atom,maybe_handle_send_pdu},6}
+{label,2}
+{test_heap,{alloc,[{words,7},{floats,0},{funs,2}]},6}
+{make_fun3,{snmpm_net_if_mt,'-maybe_handle_send_pdu/6-fun-1-',6},9,uniq,{x,0},{list,[{x,0},{x,1},{x,2},{x,3},{x,4}]}}
+{make_fun3,{snmpm_net_if_mt,'-maybe_handle_send_pdu/6-fun-0-',6},10,uniq,{x,1},{list,[{x,3},{x,4}]}}
+{move,{x,5},{x,2}}
+{call_only,3,{snmpm_net_if_mt,worker,3}}

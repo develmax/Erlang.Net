@@ -1,0 +1,87 @@
+0 SimplifyValueSelections(code, body, labelOperands)
+1 (shareReturns ? null : OrderSharedEntryAtomClauses(
+2 (SsaTypeInferenceEnabled ? CombineAtomMembershipTests(
+3 InvertBranchTests(code, body, labelOperands)
+4 NormalizeIntegerComparisons(code, body)
+5 (shareReturns || ModuleOptimizationDisabled || !SsaTypeInferenceEnabled ? null : NormalizeCommutativeSources())
+6 NormalizeNilEqualityTests(code, body)
+7 NormalizeNonnumericComparisonTests(code, body)
+8 AnnotateBinaryExtractRanges(code, body, atomNames)
+9 (shareReturns ? null : RemoveProvenLocalTupleChecks(code, body))
+10 NormalizeTaggedTupleBranches(code, body)
+11 (shareReturns ? null : ShareCheckedEntryRecordTests(code, body, labelOperands))
+12 AnnotateKeyFindTupleTests(
+13 RemoveTerminalTupleAlias(code, body)
+14 PlaceCheckedFieldCallFrame(code, body)
+15 FoldListHeadSwap(code, body)
+16 ReuseReconstructedCons(code, body)
+17 CombineConstructionHeapChecks(code, body)
+18 CombineStackAndHeapAllocation(code, body, dictionaryLookupImport)
+19 KeepTerminalCallResultsInX0(code, body, stackOperands)
+20 KeepAdjacentResultsInX0(code, body, stackOperands)
+21 DelayCallResultStoreThroughConstruction(
+22 ForwardCallResult(code, body)
+23 SeparateBinaryArgumentReturnFrame(code, body)
+24 EliminateEntryArgumentCopies(
+25 RemoveProtectedEntryArgumentReloads(code, body)
+26 UseSavedBranchOperands(code, body)
+27 ForwardSavedCallResults(code, body, stackOperands)
+28 PlaceEntryBifBeforeAllocation(
+29 KeepCallResultForArithmeticFanout(
+30 DelayCallResultStoreThroughArithmetic(
+31 KeepValidatedCallValueInRegisters(
+32 StoreBifResultsDirectly(code, body)
+33 (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled
+34 ConstructSendTupleInArgument(code, body)
+35 StoreConstructionResultsDirectly(code, body)
+36 ReuseReturningTupleRegister(code, body)
+37 SinkTupleReadsAcrossCalls(
+38 RemoveRepeatedFailureProjections(
+39 ForwardStackProjections(code, body)
+40 ForwardInteriorCallArgumentCopies(code, body)
+41 RemoveDeadStackProjections(code, body, requiresOrdinaryCall: false)
+42 RemoveDeadCheckedEntryListHeads(code, body)
+43 ForwardDuplicatedTrailingFrameReads(code, body, stackOperands)
+44 RemoveUnusedTrailingFrameSlots(code, body)
+45 ReallocateLeafFrameRegisters(
+46 DelayArityTagFrames(code, body)
+47 DelayEntryStackFrame(
+48 SplitCheckedConversionFrames(code, body)
+49 SinkTupleReadsPastGuards(code, body)
+50 SimplifyFrameInitialization(code, body)
+51 FoldTerminalCalls(code, body)
+52 ScheduleCallResultStores(code, body)
+53 ExchangeCallResultWithSavedInput(code, body)
+54 ExchangeCallResultWithDeadArgument(code, body, stackOperands)
+55 ReuseStackSlots(code, body, stackOperands)
+56 OrderIndependentStackStores(code, body)
+57 LoadCallArgumentsBeforeReusedResultStore(code, body)
+58 ComposeTailArgumentCopies(code, body)
+59 OrderIndependentCallArguments(code, body)
+60 ReallocateSingletonRecordTail(code, body)
+61 RetainPositionedBinaryTail(
+62 TrimAllocationLiveRegisters(code, body)
+63 NormalizeTailCallFrames(
+64 KeepMatchedCallProjectionInX(code, body)
+65 MoveHeapTestsBeforeNeutralInstructions(
+66 RemoveProvenLocalRecordChecks(code, body, atomNames)
+67 (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+68 (shareReturns ? null : EliminateEntryArgumentCopies(
+69 (shareReturns ? null : ReuseStackSlots(
+70 (shareReturns ? null : EliminateEntryArgumentCopies(
+71 (shareReturns ? null : EliminateEntryArgumentCopies(
+72 (shareReturns ? null : MoveTerminalErrorBlocks(code, body, labelCount))
+73 (shareReturns ? null : ForwardDuplicatedOwnedFrameReads(code, body, stackOperands))
+74 (shareReturns ? null : CompactDisjointFrames(code, body, stackOperands))
+75 (shareReturns ? null : ReallocateLeafFrameRegisters(
+76 (shareReturns ? null : DelayEntryStackFrame(
+77 (shareReturns ? null : PromotePostCallProjectionSlots(
+78 (shareReturns ? null : PromoteTransientFrameSlots(code, body, stackOperands))
+79 (shareReturns ? null : RemoveSelectFallbackFrame(
+80 (shareReturns ? null : ReallocateLeafFrameRegisters(
+81 KeepAdjacentResultsInX0(
+82 (shareReturns ? null : RemoveDeadStackProjections(code, body, requiresOrdinaryCall: true))
+83 (shareReturns ? null : RemoveOverwrittenTupleProjections(code, body))
+84 (shareReturns ? null : StoreRecordUpdateInCallArgument(code, body))
+85 (shareReturns ? null : LocalizeCheckedRecordCallFrame(
+86 (shareReturns ? null : ReuseProducerBinaryMatchFailure(code, body, atomNames))

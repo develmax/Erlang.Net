@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(Port,Text) ->
+ Msg={'MegacoMessage',asn1_NOVALUE,{'Message',1,{domainName,{'DomainName',"abc",Port}},{messageError,{'ErrorDescriptor',410,Text}}}},
+ {ok,B}=M:encode_message([],Msg),true=is_binary(B),{_,_}=binary:match(B,<<"abc">>),{_,_}=binary:match(B,<<"410">>),B end,
+A=F(asn1_NOVALUE,asn1_NOVALUE),C=F(1234,"help"),
+{_,_}=binary:match(C,<<"1234">>),{_,_}=binary:match(C,<<"help">>),nomatch=binary:match(A,<<"1234">>),
+{error,bad_megaco_message}=M:encode_message([],wrong),
+io:format("~w ~w~n",[A,C]),halt().

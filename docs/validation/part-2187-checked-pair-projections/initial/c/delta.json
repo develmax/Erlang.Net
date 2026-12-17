@@ -1,0 +1,48 @@
+{
+  "snmp_generic_mnesia": {
+    "total": 28,
+    "equal": 28,
+    "old": 10,
+    "gained": [
+      "'-table_func/4-fun-0-'/3",
+      "get_elements/2",
+      "make_row/2",
+      "make_row2/2",
+      "make_row_list/1",
+      "make_row_list/3",
+      "set_new_row/3",
+      "table_construct_row/4",
+      "table_delete_row/2",
+      "table_func/4",
+      "table_get_row/2",
+      "table_set_element/4",
+      "table_set_elements/4",
+      "table_set_status/7",
+      "table_try_make_consistent/2",
+      "table_try_make_consistent/7",
+      "variable_get/1",
+      "variable_inc/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-table_func/4-fun-0-'/3",
+      "get_elements/2",
+      "make_row/2",
+      "make_row2/2",
+      "make_row_list/1",
+      "make_row_list/3",
+      "set_new_row/3",
+      "table_construct_row/4",
+      "table_delete_row/2",
+      "table_func/4",
+      "table_get_row/2",
+      "table_set_element/4",
+      "table_set_elements/4",
+      "table_set_status/7",
+      "table_try_make_consistent/2",
+      "table_try_make_consistent/7",
+      "variable_get/1",
+      "variable_inc/2"
+    ]
+  }
+}

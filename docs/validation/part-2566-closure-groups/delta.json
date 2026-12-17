@@ -1,0 +1,138 @@
+{
+  "asn1ct_parser2": {
+    "total": 206,
+    "equal": 46,
+    "old": 46,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "parse_ActualParameter/1",
+      "parse_BuiltinValue/1",
+      "parse_ConstraintSpec/1",
+      "parse_DefinedValue/1",
+      "parse_Elements/1",
+      "parse_ExceptionIdentification/1",
+      "parse_GeneralConstraint/1",
+      "parse_Governor/1",
+      "parse_Object/1",
+      "parse_ObjectClass/1",
+      "parse_ObjectDefn/1",
+      "parse_ObjectSetElements/1",
+      "parse_ParamGovernor/1",
+      "parse_Parameter/1",
+      "parse_ReferencedObjects/1",
+      "parse_ReferencedType/1",
+      "parse_TableConstraint/1",
+      "parse_TokenOrGroupSpec/1",
+      "parse_Value/1"
+    ],
+    "extra": 0
+  },
+  "ct_property_test": {
+    "total": 74,
+    "equal": 29,
+    "old": 28,
+    "gained": [
+      "sequential_parallel/1"
+    ],
+    "lost": [],
+    "changed": [
+      "sequential_parallel/1"
+    ],
+    "extra": 1
+  },
+  "dialyzer_callgraph": {
+    "total": 94,
+    "equal": 42,
+    "old": 42,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "inet": {
+    "total": 251,
+    "equal": 130,
+    "old": 128,
+    "gained": [
+      "inet_getif/1",
+      "net_getif/1"
+    ],
+    "lost": [],
+    "changed": [
+      "inet_getif/1",
+      "net_getif/1"
+    ],
+    "extra": 0
+  },
+  "snmp_conf": {
+    "total": 71,
+    "equal": 27,
+    "old": 26,
+    "gained": [
+      "read/2"
+    ],
+    "lost": [],
+    "changed": [
+      "read/2"
+    ],
+    "extra": 0
+  },
+  "snmpm_config": {
+    "total": 254,
+    "equal": 113,
+    "old": 113,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmpm_net_if_mt": {
+    "total": 97,
+    "equal": 38,
+    "old": 35,
+    "gained": [
+      "handle_inform_response/4",
+      "maybe_handle_recv_msg/4",
+      "maybe_handle_send_pdu/6"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_inform_response/4",
+      "maybe_handle_recv_msg/4",
+      "maybe_handle_send_pdu/6"
+    ],
+    "extra": 0
+  },
+  "ssh": {
+    "total": 78,
+    "equal": 39,
+    "old": 38,
+    "gained": [
+      "bad_args/1"
+    ],
+    "lost": [],
+    "changed": [
+      "bad_args/1"
+    ],
+    "extra": 1
+  },
+  "sudoku_game": {
+    "total": 62,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "zip": {
+    "total": 174,
+    "equal": 55,
+    "old": 55,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}

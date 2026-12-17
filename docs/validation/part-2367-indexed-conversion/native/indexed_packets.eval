@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=indexed_packets,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+done=M:run(a,[]),done=M:run(a,[{-128,<<>>},{127,[1,<<2>>]}]),
+{failed,{4,bounds}}=M:run(a,[{0,[]},{128,[]}]),{failed,{2,bounds}}=M:run(a,[{-129,not_data}]),
+{failed,badarg}=M:run(a,[{0,[300]}]),{failed,badarg}=M:run(a,[{1,<<>>}]),
+{failed,{5,rejected}}=M:run(a,[{0,[1,2]},{2,<<>>},{1,<<>>}]),
+invalid=M:run(a,[bad]),invalid=M:run(a,[{1,<<>>}|bad]) ,
+try M:run(b,[{3,[]}]) of _->error(accepted) catch error:{case_clause,stopped}->ok end,io:format("ok~n"),halt().

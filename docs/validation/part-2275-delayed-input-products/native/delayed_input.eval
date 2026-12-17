@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=delayed_input,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[]=M:values([]),[{<<"a">>,a},{<<"b">>,b}]=M:values([a,b]),
+try M:values([1|bad]) of _->halt(2) catch error:badarg->ok end,
+try M:values([a|bad]) of _->halt(3) catch error:{bad_generator,bad}->ok end,
+io:format("ok~n"),halt().

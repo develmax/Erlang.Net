@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=setup_delivery,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),C={cfg,app,10},G=case group_leader()==whereis(init) of true->init;false->group_leader() end,
+Check=fun(Reply)->receive {ready,S}->ok after 0->error(ready) end,receive {started,app,Reply}->ok after 0->error(reply) end end,
+{S,{s,child,C,G}}=M:run(S,C,{ok,child}),Check({ok,S}),{{mail,app},S}=get(key),
+{'EXIT',why}=(catch M:run(S,C,{error,why})),Check({error,why}),
+{'EXIT',bad}=(catch M:run(S,C,bad)),Check({error,bad}),
+{'EXIT',{other,a}}=(catch M:run(S,C,{other,a})),Check({error,{other,a}}),
+{'EXIT',{{badrecord,none},_}}=(catch M:run(S,none,bad)),receive {ready,S}->ok after 0->error(order) end,
+io:format("ok~n"),halt().

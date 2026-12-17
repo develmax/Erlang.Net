@@ -1,0 +1,20 @@
+~ erl_anno_file/2
+{label,1}
+{line,[{location,[98,101,97,109,95,100,111,99,46,101,114,108],1056}]}
+{func_info,{atom,beam_doc},{atom,erl_anno_file},2}
+{label,2}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{line,[{location,[98,101,97,109,95,100,111,99,46,101,114,108],1057}]}
+{call_ext,1,{extfunc,erl_anno,file,1}}
+{test,is_eq_exact,{f,3},[{x,0},{atom,undefined}]}
+{test,is_tagged_tuple,{f,4},[{y,0},33,{atom,docs}]}
+{get_tuple_element,{y,0},2,{x,0}}
+{deallocate,1}
+return
+{label,3}
+{deallocate,1}
+return
+{label,4}
+{line,[{location,[98,101,97,109,95,100,111,99,46,101,114,108],1059}]}
+{badrecord,{y,0}}

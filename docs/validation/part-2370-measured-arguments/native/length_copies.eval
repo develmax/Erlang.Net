@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=length_copies,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{got,t}=M:pad(abc,t),"abc......"=get(previous),{got,{4,v}}=M:misread(test,v),"test....."=get(previous),
+{got,z}=M:pad(abcdefghi,z),"abcdefghi"=get(previous),
+{123,pass}=M:pad(123,pass),
+try M:pad(abcdefghij,x) of _ -> error(accepted) catch error:function_clause -> ok end,
+"abcdefghi"=get(previous),io:format("ok~n"),halt().

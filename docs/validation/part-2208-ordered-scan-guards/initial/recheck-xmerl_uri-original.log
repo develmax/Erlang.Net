@@ -1,0 +1,6 @@
+[{http,"a.com",80,"/a%20b","?x=A"},
+ {http,"host",80,"/%20",[]},
+ {http,"host",80,"/a%25",[]},
+ {'test+4',"abc"},
+ {error,no_scheme}]
+{ftp,{"user","pw"},"example.org",21,"/a"}

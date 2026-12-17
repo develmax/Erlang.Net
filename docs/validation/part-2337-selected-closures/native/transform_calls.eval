@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=transform_calls,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+<<"abc">>=M:map(<<"abc">>,<<"z">>,<<"q">>,[]),
+<<"xbc">>=M:map(<<"abc">>,<<"a">>,<<"x">>,[]),
+<<"aabcaabc">>=M:map(<<"abcabc">>,<<"a">>,fun(X)-> <<X/binary,X/binary>> end,[every]),
+<<"xabx">>=M:map(<<"xax">>,<<"a">>,<<"b">>,[{insert,0}]),
+<<"xabyabz">>=M:map(<<"ab">>,<<"ab">>,<<"xyz">>,[{insert,[2,1]}]),
+<<"abz">>=M:map(<<"aba">>,<<"a">>,<<"z">>,[{window,{1,2}}]),
+lists:foreach(fun(A)->try apply(M,map,A) of X->error({unexpected,X}) catch error:badarg:St -> [{M,map,A,_}|_]=St end end,
+[[<<"a">>,<<"a">>,bad,[]],[<<"a">>,<<"a">>,<<"xy">>,[bad]],[<<"a">>,<<"a">>,<<"x">>,[{insert,2}]]]),io:format("ok~n"),halt().

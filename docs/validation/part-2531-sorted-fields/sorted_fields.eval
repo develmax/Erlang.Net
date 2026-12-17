@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=sorted_fields,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{a,2},skip,{b,1}], [b,a]=M:pairs(L),[b,a]=M:reuse(L),[a,b]=lists:sort(M:names(#{a=>2,b=>3})),[a,b]=M:tags(),
+[1,2]=M:unknown([a,{b,2},{a,1},{}]),[a,b]=M:mixed([skip,b,a]),[]=M:pairs([]),
+{'EXIT',{{badmap,nonmap},_}}=catch M:names(nonmap),
+{'EXIT',{{bad_generator,tail},_}}=catch M:pairs([{a,3}|tail]),io:format("ok~n"),halt().

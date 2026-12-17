@@ -1,0 +1,17 @@
+[File]=init:get_plain_arguments(),M=xmerl_eventp,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Tmp=filename:join(os:getenv("TEMP"),"xmerl-stream-"++os:getpid()++".xml"),
+ok=file:write_file(Tmp,<<"<!DOCTYPE r [<!ELEMENT r (#PCDATA)>]><r>abc</r>">>,[exclusive]),
+try
+  {Parsed,[]}=M:stream(Tmp,[]),
+  xmlElement=element(1,Parsed),
+  {Doc,[]}=M:stream_sax(Tmp,xmerl_xml,[],[]),
+  Expected=iolist_to_binary(Doc),
+  true=byte_size(Expected)>0,
+  Long=binary:copy(<<"abcdefghij klmno ">>,1024),
+  ok=file:write_file(Tmp,<<"<r>",Long/binary,"</r>">>),
+  {Full,[]}=M:stream_sax(Tmp,xmerl_xml,[],[]),
+  Actual=iolist_to_binary(Full),
+  <<"<r>",Long:(byte_size(Long))/binary,"</r>">>=Actual,
+  io:format("ok ~p~n",[{Expected,byte_size(Actual)}])
+after file:delete(Tmp) end,halt().

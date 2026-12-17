@@ -1,0 +1,11 @@
+artifacts/beam-local/part-2430/next-probe/caught_groups.erl:4:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    4|     case catch acquire(T,M,A,P,L) of
+%     |          ^
+
+artifacts/beam-local/part-2430/next-probe/caught_groups.erl:22:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   22|     case catch M:begin_op(T,A) of
+%     |          ^

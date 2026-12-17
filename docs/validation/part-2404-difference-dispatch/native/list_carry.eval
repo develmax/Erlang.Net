@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=list_carry,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[{src,[b],ok}]=M:run([{bad,[a]},{M,[a,b]}],[a],ok),
+[]=M:run([],bad,no),{'EXIT',{badarg,_}}=(catch M:run([{M,bad}],[],ok)),
+{'EXIT',{undef,_}}=(catch M:run([{missing_module,[b]}],[],ok)),
+io:format("ok~n"),halt().

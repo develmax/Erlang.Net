@@ -20,7 +20,8 @@ internal sealed partial class BeamModuleCompiler
 
             // No call-site proof or callee result assumption is needed, including
             // in modules with on_load. A native target is an opaque ordinary call.
-            return TryEmitTupleKeyCalls(function)
+            return TryEmitMixedTagColumn(function, failure)
+                || TryEmitTupleKeyCalls(function)
                 || TryEmitMapOptionCalls(function, failure)
                 || TryEmitProtectedProjectionCall(function);
         }

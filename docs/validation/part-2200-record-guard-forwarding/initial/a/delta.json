@@ -1,0 +1,45 @@
+{
+  "megaco_udp": {
+    "total": 31,
+    "equal": 30,
+    "old": 14,
+    "gained": [
+      "block/1",
+      "close/1",
+      "create_send_handle/3",
+      "do_create_send_handle/3",
+      "get_stats/2",
+      "open/2",
+      "parse_options/3",
+      "post_process_opts/1",
+      "post_process_opts/2",
+      "post_process_opts2/1",
+      "post_process_opts4/3",
+      "send_message/2",
+      "start_transport/0",
+      "stop_transport/1",
+      "unblock/1",
+      "upgrade_receive_handle/2"
+    ],
+    "lost": [],
+    "changed": [
+      "block/1",
+      "close/1",
+      "create_send_handle/3",
+      "do_create_send_handle/3",
+      "get_stats/2",
+      "maybe_create_snmp_counters/1",
+      "open/2",
+      "parse_options/3",
+      "post_process_opts/1",
+      "post_process_opts/2",
+      "post_process_opts2/1",
+      "post_process_opts4/3",
+      "send_message/2",
+      "start_transport/0",
+      "stop_transport/1",
+      "unblock/1",
+      "upgrade_receive_handle/2"
+    ]
+  }
+}

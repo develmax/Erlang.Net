@@ -1,0 +1,98 @@
+[
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_block.beam",
+    "equal": false,
+    "referenceBytes": 19084,
+    "generatedBytes": 20412,
+    "referenceSha256": "541d5d5138c465d5fcf4d6d6e3fc1b8a4fd09566ce44b3341ad800e56f035743",
+    "generatedSha256": "cc09399072e6a7a1d8d4ce6d952279ed40f803c92f67d35570dd6de51815e0c0"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_jump.beam",
+    "equal": false,
+    "referenceBytes": 35152,
+    "generatedBytes": 37868,
+    "referenceSha256": "4e15af451af1de6713b2c1fcaf2ca4a96f80f8c81de8c7c38b552c027ae2157a",
+    "generatedSha256": "4e2d90fbcc80c08533800519661503e796fd746b78028e95d8973cf881cd3981"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_bc_size.beam",
+    "equal": false,
+    "referenceBytes": 29272,
+    "generatedBytes": 31976,
+    "referenceSha256": "01ad017c7ab2d5c5501c9ca389991a2218336d774cc6ab4087d37ca95d58fa81",
+    "generatedSha256": "658cf81f1a388fa199dcb257870b40f5a43e0eaadded11ca1a6e5d3c552ffdec"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_bsm.beam",
+    "equal": false,
+    "referenceBytes": 51280,
+    "generatedBytes": 54088,
+    "referenceSha256": "3a7b12e0fdc0bf482807846b19eb2dd1cc043fc1ff41260a32d4cd7c5583cf6f",
+    "generatedSha256": "d127d2792046193c2ab70d6062a8d57bf519239ce008628837fa8994139e3e37"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_dead.beam",
+    "equal": false,
+    "referenceBytes": 48380,
+    "generatedBytes": 51756,
+    "referenceSha256": "ae90f3f62e92810a2ab490bfa05958e00d875d61cfaaf8435b1349c3356d91ce",
+    "generatedSha256": "a75dfa03425d22d0ea3d960cc72308771091c3cd58ed28e61b11e0bbdb8686dc"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_destructive_update.beam",
+    "equal": false,
+    "referenceBytes": 47636,
+    "generatedBytes": 52024,
+    "referenceSha256": "5d0d6ee8ddaf444934b393ac9031cc2e31fb4d7b8d1aac2ab00627ecd4b94ff2",
+    "generatedSha256": "b177c4886c9520c66a1317f41043505212eb492e7a8cba5d2d97f4668e520092"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_lint.beam",
+    "equal": false,
+    "referenceBytes": 26180,
+    "generatedBytes": 27112,
+    "referenceSha256": "50f8058c5a4cab1ad6ce4d0667790de25df6565f28991583be8430a2bd70e6fa",
+    "generatedSha256": "bb105d85ca5f1c44a62b1af8fb4d68d4450b72d5fd357e068ecaa01af60564af"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_ss.beam",
+    "equal": false,
+    "referenceBytes": 33176,
+    "generatedBytes": 34676,
+    "referenceSha256": "5f5fdd02f346b570884df2eb4eac3ff68f2731d9d7e57ad54560f479520a09eb",
+    "generatedSha256": "14d809b11a9b1fa1d28518bd52335779f9eeab61178088e79b69c2c6d018aa6d"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_trim.beam",
+    "equal": false,
+    "referenceBytes": 33288,
+    "generatedBytes": 34700,
+    "referenceSha256": "4be4ff61fe5f68684783d91e88138111efe2999067af97a3e75c69bda44e6f0f",
+    "generatedSha256": "78e96f05cba45dc108644154862a72d1f7395581aadf254a8965f9513b6923c1"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\cerl_trees.beam",
+    "equal": false,
+    "referenceBytes": 48868,
+    "generatedBytes": 51164,
+    "referenceSha256": "8cbd73d3e54ae075d06fc7ae6686874878297813ba17ac2c95a3715b23f680e8",
+    "generatedSha256": "d8d0166e9bebad062bccb8d6fbb80283f476448442e243a40c9ed00b2dcfd67f"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\core_lint.beam",
+    "equal": false,
+    "referenceBytes": 33860,
+    "generatedBytes": 33408,
+    "referenceSha256": "4707d06206ad4c573b1f4caeff9f5d4398fe79ede45f76a542eb75370cc3e42b",
+    "generatedSha256": "812fcdf0eb0f61e9851ecb67a730c401a1d1cb681544e13fd91692281e36adfd"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\sys_coverage.beam",
+    "equal": false,
+    "referenceBytes": 33308,
+    "generatedBytes": 35864,
+    "referenceSha256": "ec5a502cc3c45c63db8ac92fe4f65e363500742dfa5288f879868d08a699f48b",
+    "generatedSha256": "c6f5a974161355eb61994822c0a524edf8ded298ace32758e8df7e1dfd1a5d4f"
+  }
+]

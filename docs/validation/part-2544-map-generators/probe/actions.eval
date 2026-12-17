@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+D=fun(T,I,N)->#{'$type'=>msacc_data,type=>T,id=>I,counters=>#{sleep=>50,emulator=>N}} end,
+Stats=[D(scheduler,1,25),D(scheduler,2,37),D(aux,1,8)],
+ok=M:print(standard_io,Stats,#{}),
+70=M:stats(system_runtime,Stats),
+220=M:stats(system_realtime,Stats),
+halt().

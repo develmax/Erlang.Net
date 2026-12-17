@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=pair_capture_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+S={bucket,#{a=>[a,b],c=>[a,b]}},
+S=M:fold(op,none,S),{bucket,#{a:=[a],c:=[a,b]}}=M:fold(op,{a,op},S),
+[{op,{a,op},a}]=M:mixed({a,op},[t]),
+[{{b,v},v,b}]=M:shadow({a,op},[{b,v}]),
+lists:foreach(fun(F) -> try F() of _ -> error(accepted) catch error:function_clause -> ok end end,
+    [fun()->M:open(op,bad,k,[],#{}) end,fun()->M:shadow({a,op},[bad]) end,fun()->M:direct(bad) end]),
+io:format("ok~n"),halt().

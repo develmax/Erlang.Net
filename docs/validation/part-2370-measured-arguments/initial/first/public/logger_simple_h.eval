@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),undefined=whereis(M),lists:foreach(fun(Key)->ok=M:log(#{msg=>{report,#{answer=>42}},meta=>#{internal_log_event=>true,time=>1710000000123456,error_logger=>#{type=>Key}}},#{}) end,[hello,{nested,42}]),halt().

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=sized_suffix,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+<<1,2>>=M:mix(258,<<0,0>>),
+<<3:3,254,253>>=M:mix(-1,<<3:3,1,2>>),
+{'EXIT',{{badmatch,<<0>>},_}}=(catch M:mix(not_integer,<<0>>)),
+{'EXIT',{badarg,_}}=(catch M:mix(not_integer,nonbinary)),
+{'EXIT',{badarith,_}}=(catch M:mix(not_integer,<<0,0>>)),
+{'EXIT',{{badmatch,<<0,0>>},_}}=(catch M:invalid(1,<<0,0>>)),
+io:format("ok~n"),halt().

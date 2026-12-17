@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=diameter_dist,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+N=node(),N=M:hash(false,no_service,<<>>),N=M:hash(1,no_service,<<>>),
+T=ets:new(diameter_dist_service,[named_table]),true=ets:insert(T,{svc,[one]}),
+N=M:hash(false,svc,<<>>),one=M:hash(foo,svc,<<>>),false=M:hash(foo,[]),
+io:format("ok~n"),halt().

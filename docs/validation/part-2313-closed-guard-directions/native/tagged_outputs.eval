@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=tagged_outputs,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{failed,{item,{b,1}}}=M:box({b,1},d),{failed,{item,{other,2}}}=M:box({c,2},d),{ok,x}=M:box({a,2},x),
+ok=M:low(2,1),{error,range}=M:low(1,2),ok=M:high(1,2),ok=M:low(2.0,2),{error,range}=M:open(1,2,other),
+{main,{whole,a,b}}=M:inspect({{whole,a,b},skip}),{int,5}=M:inspect({5,{meta,x,y,z}}),v=M:inspect({{part,v},unknown}),
+try M:inspect({bad,bad}) of _->halt(1) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

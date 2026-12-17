@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=inbox_columns,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),P!{lost,other,worker,P,kept},P!{lost,none,worker,P,reason},failed=M:run(P),kept=M:open(P,other),missing=M:open(P,none),P!{P,done},done=M:run(P),
+spawn(fun()->timer:sleep(15),P!{P,later} end),later=M:run(P),io:format("ok~n"),halt().

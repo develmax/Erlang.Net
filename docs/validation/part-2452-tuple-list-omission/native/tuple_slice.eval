@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=tuple_slice,{module,M}=code:load_abs(filename:rootname(File)),
+{k0,b}=M:many({k0,a,b}),{k13,d}=M:many({k13,c,d}),{a}=M:run({a,1}),{b,2}=M:run({b,0,2}),{c,3,4}=M:run({c,2,3,4}),
+lists:foreach(fun(F)->
+ {'EXIT',{{badmatch,[]},_}}=(catch F({})),{'EXIT',{{badmatch,[a]},_}}=(catch F({a})),
+ {'EXIT',{badarg,_}}=(catch F(a)),{a,3}=F({a,x,3})
+end,[fun M:open/1,M:escape()]),
+io:format("ok~n"),halt().

@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=diameter_types,
+{module,M}=code:load_abs(filename:rootname(File)),
+I=fun(Name,N)->Bin=apply(M,Name,[encode,N,#{}]), N=apply(M,Name,[decode,Bin,#{}]),Bin end,
+V=[I(Name,42)||Name<-['Integer32','Integer64','Unsigned32','Unsigned64']],
+W=[I(Name,0.25)||Name<-['Float32','Float64']],
+infinity=M:'Float32'(decode,<<0:1,255:8,1:23>>,#{}),
+'-infinity'=M:'Float64'(decode,<<1:1,2047:11,0:52>>,#{}),
+{'EXIT',{{'DIAMETER',5014,<<1:1>>},_}}=(catch M:'Integer32'(decode,<<1:1>>,#{})),
+{'EXIT',{function_clause,[{M,'Float32',[encode,<<1:32>>,#{}],_}|_]}}=(catch M:'Float32'(encode,<<1:32>>,#{})),
+io:format("~p~n",[{V,W}]),halt().

@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=event_text,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Test=fun(E,Expected)->{Text,stack}=M:render(ev,E,stack),Expected=lists:flatten(Text) end,
+Test({invoke,{tag,walk,[a,b,c,[{entry,1,2,3,4,5},tail]]}},"3 4"),
+Test({invoke,{tag,read,[1,2]}},"1 2"),Test({invoke,{tag,find,[a,b|tail]}},"a b"),
+Test({completed,{tag,read,2},ok},"ok"),
+lists:foreach(fun(E)->try M:render(ev,E,stack) of _->halt(2) catch error:function_clause->ok end end,
+[{invoke,{tag,read,[a,b,c]}},{invoke,{tag,walk,[a,b,c,[bad]]}},{invoke,{tag,find,[a]}},{completed,{wrong,read,2},ok}]),
+io:format("ok~n"),halt().

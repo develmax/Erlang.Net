@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=tracked_modes,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+local=M:run(direct),plain=erase(recorded),
+R=make_ref(),self()!{'DOWN',R,process,self(),normal},
+remote=M:run(normal),undefined=get(recorded),remote=M:run(fail),fail=erase(recorded),
+local=M:run(waiting),waiting=get(recorded),
+receive {'DOWN',R,_,_,normal} -> ok after 0 -> error(lost) end,
+io:format("ok~n"),halt().

@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=direct_lambdas,{module,M}=code:load_abs(filename:rootname(File)),
+{{value,a},{value,next}}=M:bound(a),[{left,b}]=M:create([b],true),[{right,b}]=M:create([b],false),
+{x,F}=M:escape(x),y=F(y),{a,b}=M:captured(a,b),
+{'EXIT',{{badarity,_},_}}=(catch M:wrong()),
+io:format("ok~n"),halt().

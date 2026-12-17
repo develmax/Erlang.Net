@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=xref_reader,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+F={function,1,f,0,[{clause,1,[],[],[{'case',1,{atom,1,ok},[{clause,1,[{atom,1,ok}],[],[{atom,1,yes}]}]}]}]},
+{ok,sample,{[{{sample,f,0},1}],[],[],[],[],[],[],[],[],[]},[]}=M:module(sample,[F],true,[],[],[],[]),
+io:format("ok~n"),halt().

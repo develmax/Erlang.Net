@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=list_split,{module,M}=code:load_abs(filename:rootname(File)),
+ok=M:read([ok]),
+try M:read([1|2]) of V->error(V) catch error:{badmatch,{ok,[1|2]}}->ok end,
+b=M:pair([{a,b}]),0=M:pair([{a,b},c]),0=M:pair([bad]),
+{ok,v}=M:tag([{item,0,v}]),error=M:tag([{other,0,v}]),error=M:tag([]),
+{ok,[ok]}=M:keep([ok]),[1|2]=M:keep([1|2]),
+io:format("ok~n"),halt().

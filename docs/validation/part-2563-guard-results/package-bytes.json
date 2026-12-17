@@ -1,0 +1,62 @@
+{
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_utils.beam": {
+    "status": "Different",
+    "expected": "39bc6fdd722ff49b6f98b0124aa3f3af79edaced36a575735d07456dbe7ec55f",
+    "actual": "04496df6eb6bd15876b606a64653dc7e933faed8661e57f3002167a6e015cdb6"
+  },
+  "lib\\ftp-1.2.6\\ebin\\ftp_internal.beam": {
+    "status": "Different",
+    "expected": "2d769c26273b3a0372dded283d5a6c55676091e7bd4b4b20b1574b3d9f0a03f4",
+    "actual": "fbd9de9e54f1ba4c5409cd35c2af59a98173f25895682bfa8c139dac560968ed"
+  },
+  "lib\\kernel-11.0.4\\ebin\\code_server.beam": {
+    "status": "Different",
+    "expected": "5c82ea136bddbc5cdc57454ab6ed3ed6125442ed6444faf519c2d9cfa566ade7",
+    "actual": "302e5f4712d01f79f3137ef3dda19fc3cd1a13e7998116286e76fa9ee8a02c85"
+  },
+  "lib\\reltool-1.1\\ebin\\reltool_utils.beam": {
+    "status": "Different",
+    "expected": "25d2bd540de08fcf9e7eedf2259e8a0c99f68d2a5dd3a27e199c954835ce12ce",
+    "actual": "34608ff0a656cccc96c45cb532e881878a026a19a67ca1866a4307d347da07f0"
+  },
+  "lib\\sasl-4.4\\ebin\\release_handler.beam": {
+    "status": "Different",
+    "expected": "953e4835632f902ff8cfe701bb47caacb09046caea6201d16ca4480dbf0b4670",
+    "actual": "50f1af95c5b155cabecb3a20e6488aad9c57adc083c2ba961028f1db1fe53e87"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpa_mib.beam": {
+    "status": "Different",
+    "expected": "9cd03690c5c67e3a8b61f783035234d3b68607438d397678a31beab2516e5b16",
+    "actual": "eec0cf5824442f77b2632aa076d5d9a6f3b586293694633ff547c94bede18572"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_latin1.beam": {
+    "status": "Different",
+    "expected": "8247c37b52877328d7113fb5124d9f140541cadae110b14de53329ccad8744dc",
+    "actual": "41fbd59397a9c4466303f540c6d500be4fb6a72013c4130c22015589e8abf7d9"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_list.beam": {
+    "status": "Different",
+    "expected": "e8491b2571ef037987738f3d1f42aecb9e2683760c0eb0aba2314a5d050e83b0",
+    "actual": "89890a848669c028851fc3430803c8e97dab1491a25701c49c73621225ad3b2f"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf16be.beam": {
+    "status": "Different",
+    "expected": "ad0179a9dff89c1f6de688a61972e00d2325f58fa5e75edd6eb2d3f22a06f77d",
+    "actual": "8504ffce9138ada803bdb85cb4cb93cabf13c6a2b1737658529b495c1af7bfe4"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf16le.beam": {
+    "status": "Different",
+    "expected": "dffad7e4d4ba8fdfd64b90d40f40318cdc54329fafd91d857d66e8b51cc2ab30",
+    "actual": "32428d5a2b47d7f058466f15eeafeb7ae5098775524152ac43a6cfa2d0219bcc"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf8.beam": {
+    "status": "Different",
+    "expected": "ca5e576baf498bebfc6f0f2102e8ffd58aad5f45bdfbd29b1b26ed2bdc1e3179",
+    "actual": "22308a76d7c5d25a8fb51934dee7d4a4a2ffc8a13024de0220abd7a14d0429a0"
+  },
+  "lib\\xmerl-2.2\\ebin\\xmerl_xsd_type.beam": {
+    "status": "Different",
+    "expected": "b34479746094b4353a2f704f6cad79cabd26734ccc44e1c0d545cfbc04290a91",
+    "actual": "e57431a6d70496ba5e9878d6ba3b04daef2008f73256126b32f784c64f95b222"
+  }
+}

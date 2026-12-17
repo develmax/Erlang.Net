@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=join_columns,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{z,[k],z}=M:run(z,{ctx,k,f},M),
+{z,z,{{key,k},{{code,ok},k}}}=M:chain(z,{ctx,k,f},M),
+{[],[],{{code,empty},{{code,ok},k}}}=M:chain([],{ctx,k,f},M),
+{{code,none},t}=M:choose(x,[],b,M,t),
+{'EXIT',{{case_clause,[1,2]},_}}=(catch M:choose(x,long,b,M,t)),
+{'EXIT',{function_clause,_}}=(catch M:run(z,invalid,M)),io:format("ok~n"),halt().

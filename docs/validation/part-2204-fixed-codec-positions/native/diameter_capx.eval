@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=diameter_capx,
+{module,M}=code:load_abs(filename:rootname(File)),
+C=list_to_tuple([diameter_caps,"host","realm",undefined,undefined,"product"|lists:duplicate(8,undefined)]),
+R=M:binary_caps(C),<<"host">>=element(2,R),<<"realm">>=element(3,R),<<"product">>=element(6,R),
+M=M:module_info(module),io:format("~p~n",[lists:sort(M:module_info(exports))]),halt().

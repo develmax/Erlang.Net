@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=httpd_response,{module,M}=code:load_abs(filename:rootname(File)),
+Opts=[binary,{active,false},{ip,{127,0,0,1}}],
+lists:foreach(fun({Version,Flag,Expected})->
+ {ok,L}=gen_tcp:listen(0,Opts),{ok,{Ip,Port}}=inet:sockname(L),
+ {ok,C}=gen_tcp:connect(Ip,Port,Opts,1500),{ok,S}=gen_tcp:accept(L,1500),
+ try R={mod,undefined,[],ip_comm,S,unused,"GET",[],"/",Version,undefined,[],undefined,true},
+ ok=M:send_chunk(bad,<<>>,bad),ok=M:send_chunk(bad,[],bad),
+ ok=M:send_chunk(R,<<"xy">>,Flag), Want=case {Version,Flag} of {"HTTP/1.1",false}-><<"2\r\nxy\r\n">>;_-><<"xy">> end,{ok,Want}=gen_tcp:recv(C,byte_size(Want),1500),
+ ok=M:send_final_chunk(R,[],Flag), Expected=gen_tcp:recv(C,0,1500)
+ after gen_tcp:close(C),gen_tcp:close(S),gen_tcp:close(L) end
+end,[{"HTTP/1.1",false,{ok,<<"0\r\n\r\n">>}},{"HTTP/1.0",false,{error,closed}},{"HTTP/1.1",true,{error,closed}}]),io:format("ok~n"),halt().

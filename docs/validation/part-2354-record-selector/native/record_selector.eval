@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=record_selector,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P=[{val,1},{default,42}],
+{"same",1}=M:run({item,val,z},P),{"same",42}=M:run({item,missing,a},P),
+{"left",42}=M:run({item,undefined,b},P),{"right",undefined}=M:run({item,key,c},[]),
+{"other",1}=M:run({item,val,123},P),"other"=M:open({other,key,z}),"other"=M:open(bad),
+"same"=M:open({item,val,a}),42=M:lookup({item,undefined,a},P),
+try M:lookup({other,val,z},P) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

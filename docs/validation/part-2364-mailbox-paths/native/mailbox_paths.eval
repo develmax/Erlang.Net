@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=mailbox_paths,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{ok,D}=ram_file:open(<<>>,[binary,read]),P=element(3,D),true=is_port(P),Self=self(),
+Self!{gone,unrelated,1},Self!{P,{packet,[]}},Self!{P,{packet,[42|tail]}},Self!{gone,P,reason},
+{item,42,tail}=M:watch(P),{failed,down}=M:watch(P),
+receive {gone,unrelated,1} -> ok after 0 -> error(lost) end,
+receive {P,{packet,[]}} -> ok after 0 -> error(lost) end,
+Self!{k,{packet,[x,y]}},{item,x,[y]}=M:any(k),
+missing=M:finish([]),Self!{gone,[a],stopped},consumed=M:finish([a]),
+Self!{gone,foo,stop},consumed=M:finish(foo),missing=M:finish(foo),
+ok=ram_file:close(D),io:format("ok~n"),halt().

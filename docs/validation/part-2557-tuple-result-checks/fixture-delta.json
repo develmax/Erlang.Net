@@ -1,0 +1,20 @@
+{
+  "same": [
+    "escaped/1",
+    "external/1",
+    "known/1",
+    "leak/0",
+    "module_info/0",
+    "module_info/1",
+    "product/1",
+    "relay/1"
+  ],
+  "different": [
+    "field/1",
+    "nested/1",
+    "open/1",
+    "read/1",
+    "tag/1",
+    "unknown/1"
+  ]
+}

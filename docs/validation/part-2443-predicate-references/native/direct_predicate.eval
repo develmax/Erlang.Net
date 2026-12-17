@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=direct_predicate,{module,M}=code:load_abs(filename:rootname(File)),
+abc=M:run(abc),none=M:run(1),[]=M:project({a,[]}),none=M:project({a,b}),
+{'EXIT',{badarg,_}}=(catch M:project({a})),a=M:deep({outer,1,{inner,{x,a}}}),
+{'EXIT',{function_clause,_}}=(catch M:deep({outer,1,{other,b}})),
+{'EXIT',{function_clause,_}}=(catch M:tagged({outer,a,{inner,b}})),
+[7]=M:keep([7]),true=M:positive([a|b]),false=M:accept({}),
+io:format("ok~n"),halt().

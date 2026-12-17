@@ -1,0 +1,11 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(), code:unstick_mod(zip), {module,zip}=code:load_abs(filename:rootname(File)),
+Payload = <<0,1,2,3,255>>,
+{ok,{_,Bytes}}=zip:create("archive.zip",[{"entry.bin",Payload}],[memory]),
+{ok,[{"entry.bin",Payload}]}=zip:extract(Bytes,[memory]),
+{error,bad_eocd}=zip:extract(<<0,1,2,3>>,[memory]),
+io:format("roundtrip ~p and bad_eocd~n",[Payload]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{error,{'EXIT',{{badmatch,<<0,1,2,3>>},[{zip,binary_io,2,[{file,"zip.erl"},{line,2749}]},{zip,get_end_of_central_dir,4,[{file,"zip.erl"},{line,2037}]},{zip,get_central_dir,4,[{file,"zip.erl"},{line,1910}]},{zip,do_unzip,2,[{file,"zip.erl"},{line,425}]},{zip,unzip,2,[{file,"zip.erl"},{line,413}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]}]}}}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2561-depth/zip-execution/original.dump...done

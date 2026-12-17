@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=guard_results,{module,M}=code:load_abs(filename:rootname(File)),
+true=M:nonneg(0),false=M:nonneg(-1),false=M:nonneg(a),
+true=M:dec($0),true=M:dec($9),false=M:dec($:),false=M:dec($/),
+true=M:edge(3),false=M:edge(1.5),true=M:below(-1),false=M:below(4),
+true=M:eq(1,1.0),false=M:eq(1,2),true=M:alt(a,1),false=M:alt(2,2),
+true=M:flag({key,7}),false=M:flag({key,no}),ok=M:other(1),false=M:other(-1),
+true=M:unsafe({true}),false=M:unsafe([]),false=M:unsafe({not_true}),
+io:format("ok~n"),halt().

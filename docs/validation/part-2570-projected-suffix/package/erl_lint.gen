@@ -1,0 +1,44 @@
+~ '-check_deprecated/2-fun-3-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1570}]}
+{func_info,{atom,erl_lint},{atom,'-check_deprecated/2-fun-3-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,add_error,3}}
+~ '-check_removed/2-fun-3-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1624}]}
+{func_info,{atom,erl_lint},{atom,'-check_removed/2-fun-3-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,add_error,3}}
+~ '-check_unsafe/2-fun-3-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1677}]}
+{func_info,{atom,erl_lint},{atom,'-check_unsafe/2-fun-3-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,add_error,3}}
+~ '-check_unused_records/2-fun-4-'/2
+{label,1}
+{line,[{location,[101,114,108,95,108,105,110,116,46,101,114,108],1960}]}
+{func_info,{atom,erl_lint},{atom,'-check_unused_records/2-fun-4-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{call_only,3,{erl_lint,exist_any_record,3}}

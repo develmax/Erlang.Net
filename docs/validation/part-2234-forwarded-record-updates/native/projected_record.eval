@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=projected_record,
+{module,M}=code:load_abs(filename:rootname(File)),
+B={item,id,none,0,old},
+{done,[{2,{wrapped,{item,id,{part,[x]},2,more}}},{3,{wrapped,{item,id,{part,[y]},3,last}}}]}=M:run(ok,B,[x,y]),
+{failed,reason}=(catch M:run(fail,B,[x])),
+{'EXIT',{{badrecord,bad},_}}=(catch M:other(ok,bad,a,1,f)),
+{'EXIT',{{badmatch,bad},_}}=(catch M:run(ok,bad,[x])),
+io:format("ok~n"),halt().

@@ -1,0 +1,4 @@
+[File,Out]=init:get_plain_arguments(),M=io_lib_pretty,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Inputs=[ok,42,{a,b},[x,y,z],{item,#{name=>n,data=><<1,2,3>>}},[aa|tail],lists:seq(1,40)],
+Results=[try iolist_to_binary(M:print(X)) catch C:E->{C,E} end||X<-Inputs],
+ok=file:write_file(Out,term_to_binary(Results)),halt().

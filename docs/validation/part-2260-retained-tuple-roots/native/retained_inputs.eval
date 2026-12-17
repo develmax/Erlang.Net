@@ -1,0 +1,1 @@
+[Path]=init:get_plain_arguments(),M=retained_inputs,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),{result,id,val}=M:build(id,val),id=get(key),io:format("ok~n"),halt().

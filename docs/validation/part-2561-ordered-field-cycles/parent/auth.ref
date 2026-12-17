@@ -1,0 +1,17 @@
+~ handle_cast/2
+{label,1}
+{line,[{location,[97,117,116,104,46,101,114,108],267}]}
+{func_info,{atom,auth},{atom,handle_cast},2}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,0},3,{atom,print}]}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{get_tuple_element,{x,0},1,{x,1}}
+{get_tuple_element,{x,0},2,{x,0}}
+{swap,{x,0},{x,1}}
+{line,[{location,[97,117,116,104,46,101,114,108],269}]}
+{call_ext,2,{extfunc,error_logger,error_msg,2}}
+{test_heap,3,0}
+{put_tuple2,{x,0},{list,[{atom,noreply},{y,0}]}}
+{deallocate,1}
+return

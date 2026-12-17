@@ -168,6 +168,205 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // A local producer may prove both the width and the set of tags.
+        // An uncovered tag still needs the original pair for case_end.
+        private bool TryEmitTaggedTransfer(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [
+                    Pattern.Variable carrier, Pattern.Variable mode, Pattern.Variable input],
+                        Body: Expr.Case
+                        {
+                            Value: Expr.Call producer, Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom success }, Pattern.Variable payload] }],
+                                Body: Expr.Call { Arguments: [Expr.Variable saved, Expr.Literal option, Expr.Variable forwarded] } next
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom alternate }, Pattern.Variable other] }],
+                                Body: Expr.Tuple { Items: [Expr.Literal returned, Expr.Variable preserved] }
+                            }]
+                        }
+                    }]
+                || !DistinctBindings(
+                    carrier,
+                    mode,
+                    input,
+                    payload
+                ) || !DistinctBindings(
+                    carrier,
+                    mode,
+                    input,
+                    other
+                )
+                || success.Equals(alternate) || !alternate.Equals(returned.Value) || other.Name != preserved.Name
+                || saved.Name != carrier.Name || forwarded.Name != payload.Name
+                || !MatchesVariables(
+                    producer.Arguments,
+                    carrier,
+                    mode,
+                    input
+                )
+                || !BindColumnCall(ref producer) || producer.Module is not null
+                || !BindColumnCall(ref next) || next.Module is not null
+                || !entries.TryGetValue((next.Function, next.Arguments.Count), out int target))
+            {
+                return false;
+            }
+
+            var tags = new HashSet<Atom>();
+            if (!HasTupleResult(
+                [producer],
+                2,
+                requireAtomTag: true,
+                tags
+            )
+                || !tags.Contains(success) || !tags.Contains(alternate))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(function.Arity, 1);
+            SaveOutgoingX(0, 0);
+            EmitBranchCall(producer, location);
+            owner.EmitTuplePart(0, 0, 1);
+            int unchanged = Label();
+            int bad = 0;
+            if (tags.Count == 2)
+            {
+                EmitColumnComparison(1, success, unchanged);
+            }
+            else
+            {
+                int selected = Label();
+                bad = Label();
+                owner.instructions.WriteByte(SelectValue);
+                owner.EmitTypedRegister(1, AtomTypeBits);
+                owner.EmitMembershipSelectTable(
+                    bad,
+                    new (Term Key, int Label)[] { (success, selected), (alternate, unchanged) }
+                    .OrderBy(pair => pair.Key, MapExpressionKeyOrder).ToArray()
+                );
+                Mark(selected);
+            }
+
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitConstant(option.Value, 1);
+            ReloadOutgoingY(0, 0);
+            EmitTailLocal(owner.LocalCallTarget(next.Function, next.Arguments.Count, target), next.Arguments.Count, 1);
+            Mark(unchanged);
+            owner.EmitFrameReturn(1);
+            if (bad != 0)
+            {
+                EmitBooleanCaseFailure(bad, null);
+            }
+
+            return true;
+        }
+
+        private bool TryEmitLiteralRecordTransfers(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Arity != 3 || function.Clauses is not [_, _, .., { Guard: null } last]
+                || !IndependentVariables(last.Patterns) || last.Patterns[0] is not Pattern.Variable state
+                || ReadTransfer(last, state) is not { } fallback)
+            {
+                return false;
+            }
+
+            var rows = new SortedDictionary<Atom, Action<int>>(Comparer<Atom>.Create(CompareAtoms));
+            StateHead? common = null;
+            int field = 0;
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row.Guard is not null || ReadStateHead(row.Patterns[0]) is not { } head
+                    || ReadSelectedRecordAlias(row.Patterns[0], head.Tag.Name, head.Width) is not
+                    { Item: Pattern.Literal { Value: Atom selector } } match
+                    || common is not null && (!head.Tag.Equals(common.Tag) || head.Width != common.Width || field != match.Field)
+                    || ReadTransfer(row, head.Alias) is not { } emit || !rows.TryAdd(selector, emit))
+                {
+                    return false;
+                }
+
+                common = head;
+                field = match.Field;
+            }
+
+            if (common is null)
+            {
+                return false;
+            }
+
+            int miss = Label();
+            owner.EmitRecordTest(
+                miss,
+                XRegisterTag,
+                0,
+                common.Tag,
+                common.Width
+            );
+            owner.EmitTuplePart(0, field, 3);
+            var labels = rows.Keys.ToDictionary(tag => tag, _ => Label());
+            owner.EmitMembershipSelect(3, miss, rows.Keys.Select(key => ((Term)key, labels[key])));
+            foreach (var (key, emit) in rows.Reverse())
+            {
+                Mark(labels[key]);
+                emit(miss);
+            }
+
+            Mark(miss);
+            fallback(miss);
+
+            return true;
+
+            Action<int>? ReadTransfer(Clause row, Pattern.Variable alias)
+            {
+                if (row is not
+                    {
+                        Patterns: [_, var option, Pattern.Variable item],
+                        Body: Expr.Call { Arguments: [Expr.Variable original, Expr.Literal action, Expr.Variable data, var rest] } call
+                    }
+                    || !DistinctBindings(alias, item) || alias.Name != original.Name || item.Name != data.Name
+                    || !BindColumnCall(ref call) || call.Module is not null)
+                {
+                    return null;
+                }
+
+                bool cons = rest is Expr.List { Items: [Expr.Variable variable], Tail: null }
+                    && option is Pattern.Variable parameter && !IsWildcard(parameter) && variable.Name == parameter.Name;
+                if (option is not Erlang.Pattern.Literal && !IndependentVariables([option], alias, item)
+                    || !cons && !IsNilExpression(rest))
+                {
+                    return null;
+                }
+
+                return miss =>
+                {
+                    if (option is Pattern.Literal expected)
+                    {
+                        EmitColumnComparison(1, expected.Value, miss);
+                    }
+
+                    if (cons)
+                    {
+                        EmitOwnedRecordHeap(2, 3);
+                        owner.Op(PutList, XRegisterTag, 1);
+                        owner.LiteralOperand(Nil.Value);
+                        owner.Operand(XRegisterTag, 3);
+                    }
+                    else
+                    {
+                        owner.EmitConstant(Nil.Value, 3);
+                    }
+
+                    owner.EmitConstant(action.Value, 1);
+                    EmitPreparedTail(call, location);
+                };
+            }
+        }
+
         private bool HasCoveredTaggedCallPair(Expr.Case decision)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled

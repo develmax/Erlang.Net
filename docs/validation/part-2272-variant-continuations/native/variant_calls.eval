@@ -1,0 +1,9 @@
+[Path]=init:get_plain_arguments(),M=variant_calls,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),S={ctx,absent_name,false,[]},A={work,[{flag,true}],[]},B0={work,[{flag,false}],[]},
+{yes,A,P,R,S}=M:run(P,{submit,A},S),receive {id,R}->ok after 0->halt(1) end,
+{no,B0,P,U,S}=M:run(P,{submit,B0},S),receive {id,U}->ok after 0->halt(2) end,
+{ctx,absent_name,true,[]}=M:run(P,close,S),receive {ok,closed}->ok after 0->halt(3) end,
+{a,S}=M:run(P,{watch,a,x},S),{S,b}=M:run(P,{clear,b},S),S=M:run(P,{unknown,item},S),receive {error,{bad,{unknown,item}}}->ok after 0 ->halt(4) end,
+try M:run(P,close,other) of _->halt(5) catch error:{badrecord,other}->ok end,
+try M:run(P,{submit,other},S) of _->halt(6) catch error:{badrecord,other}->ok end,
+try M:run(P,{submit,{work,[],[]}},S) of _->halt(7) catch error:{case_clause,undefined}->ok end,io:format("ok~n"),halt().

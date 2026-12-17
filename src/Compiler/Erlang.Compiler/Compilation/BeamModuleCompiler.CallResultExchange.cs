@@ -488,13 +488,13 @@ internal sealed partial class BeamModuleCompiler
 
             int entry = start;
             start = end + 1;
-            if (PlanExchange(entry, end) is not { } plan)
+            if (FindExchange(entry, end) is not { } plan)
             {
                 continue;
             }
 
-            var (allocation, spill, store, load, clear) = plan;
-            for (int index = allocation; index < end; index++)
+            var (allocation, spill, store, load, clear, limit) = plan;
+            for (int index = allocation; index < limit; index++)
             {
                 BeamInstruction instruction = body[index];
                 if (index == clear)
@@ -554,9 +554,45 @@ internal sealed partial class BeamModuleCompiler
 
         return output.ToArray();
 
-        (int Allocation, int Spill, int Store, int Load, int Clear)? PlanExchange(int entry, int end)
+        (int Allocation, int Spill, int Store, int Load, int Clear, int Limit)? FindExchange(int entry, int end)
         {
-            int allocation = FindEntryFrameAllocation(body, entry, end);
+            int first = FindEntryFrameAllocation(body, entry, end);
+            if (PlanExchange(
+                entry,
+                end,
+                first,
+                false
+            ) is { } primary)
+            {
+                return primary;
+            }
+
+            // A sibling can allocate its own frame. Require a straight path ending
+            // in a tail call so no stack state is shared with another branch.
+            for (int index = entry + 1; index < end; index++)
+            {
+                if (body[index].Definition.Opcode == Allocate && index != first
+                    && PlanExchange(
+                        entry,
+                        end,
+                        index,
+                        true
+                    ) is { } sibling)
+                {
+                    return sibling;
+                }
+            }
+
+            return null;
+        }
+
+        (int Allocation, int Spill, int Store, int Load, int Clear, int Limit)? PlanExchange(
+            int entry,
+            int end,
+            int allocation,
+            bool tailOnly
+        )
+        {
             if (allocation < 0 || body[allocation].Definition.Opcode != Allocate || body[allocation].Operands[0].Value != 2)
             {
                 return null;
@@ -569,7 +605,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int store = call + 1;
-            if (store + 2 >= end || !IsExchangeReturningCall(body[call], 1)
+            if (store + 2 >= end || !IsExchangeReturningCall(body[call], 0)
                 || body[store] is not { Definition.Opcode: Move, Operands: [var result, var saved] } || result != x0
                 || body[store + 1] is not { Definition.Opcode: Move, Operands: [var input, var argument] } || argument != x0
                 || input is not { Kind: BeamOperandParameters.Y, TypeIndex: null }
@@ -628,7 +664,19 @@ internal sealed partial class BeamModuleCompiler
                 consume++;
             }
 
-            if (consume == end || !IsExchangeReturningCall(body[consume], 2))
+            if (consume < end && body[consume] is
+                {
+                    Definition.Opcode: TailExternalCallWithFrame or TailLocalCallWithFrame,
+                    Operands: [var arity, _, var width]
+                } && arity.Value == 2 && width.Value == 2
+                && ReadDisjointFrameOwnership(body, entry, end) is { } frames
+                && frames.Owners[consume - entry] == allocation)
+            {
+                // Both values are consumed by the tail call. No clear precedes the exit.
+                return (allocation, spill, store, load, -1, consume + 1);
+            }
+
+            if (tailOnly || body[call].Operands[0].Value.IsZero || consume == end || !IsExchangeReturningCall(body[consume], 2))
             {
                 return null;
             }
@@ -654,7 +702,7 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
-            return (allocation, spill, store, load, clear);
+            return (allocation, spill, store, load, clear, end);
         }
     }
 

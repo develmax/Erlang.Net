@@ -32,6 +32,10 @@ internal sealed partial class BeamModuleCompiler
         if (code.Span.Contains(GetTupleElement))
         {
             updated = Rewrite(updated is null ? code : updated, OutgoingSlotRewrite.Rotate) ?? updated;
+        }
+
+        if (code.Span.Contains(GetTupleElement) || code.Span.Contains(TailDynamicApply))
+        {
             updated = EliminateProjectedTailFrames(updated is null ? code : updated, labelCount) ?? updated;
         }
 
@@ -126,10 +130,78 @@ internal sealed partial class BeamModuleCompiler
                 values[target] = source;
             }
 
-            int call = next;
+            // setup_args places a literal function name immediately after
+            // the arguments and module. It cannot clobber any live X source.
+            bool literalName = next < body.Count && body[next] is
+            {
+                Definition.Opcode: Move,
+                Operands: [
+                { Kind: BeamOperandParameters.Atom, Value.Sign: > 0 },
+                { Kind: BeamOperandParameters.X, TypeIndex: null } name
+                ]
+            } && name.Value == live;
+            int call = literalName ? next + 1 : next;
             while (call < body.Count && body[call].Definition.Opcode == Line)
             {
                 call++;
+            }
+
+            if (width.Value.Sign > 0 && fields.Count <= 1 && call + 1 < body.Count
+                && body[call] is { Definition.Opcode: TailDynamicApply, Operands: [var count, var frame] }
+                && frame.Value == width.Value && count.Value + 2 == live + (literalName ? 1 : 0))
+            {
+                // A tail apply still needs its continuation frame. Prove a
+                // bijection of value origins before removing any stack copies.
+                // A single dominating projection can reuse its dead carrier.
+                var order = new int[live];
+                for (int target = 0; target < live; target++)
+                {
+                    int origin = values.GetValueOrDefault(new BeamOperand(BeamOperandParameters.X, target), -1);
+                    order[target] = origin == carrier ? -1 : origin == live ? carrier : origin;
+                }
+
+                if (order.Contains(-1) || order.Distinct().Count() != live)
+                {
+                    continue;
+                }
+
+                if (fields.Count != 0 && !(flow ??= new BeamProjectionFlow(body)).HasCheckedTupleField(
+                    index, new BeamOperand(BeamOperandParameters.X, carrier), fields[0]))
+                {
+                    continue;
+                }
+
+                output.Write(code.Span[copied..body[index].Offset]);
+                output.WriteByte(Allocate);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, live);
+                if (fields.Count != 0)
+                {
+                    output.WriteByte(GetTupleElement);
+                    BeamCompactWriter.Write(output, XRegisterTag, carrier);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, fields[0].Value);
+                    BeamCompactWriter.Write(output, XRegisterTag, carrier);
+                }
+
+                if (literalName)
+                {
+                    output.Write(code.Span[body[next].Offset..body[next + 1].Offset]);
+                    next++;
+                }
+
+                WriteOutgoingCycles(output, order);
+                output.Write(code.Span[body[next].Offset..body[call].Offset]);
+                output.WriteByte(TailDynamicApply);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, count.Value);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+                copied = body[call + 1].Offset;
+                index = call;
+                continue;
+            }
+
+            if (literalName)
+            {
+                continue;
             }
 
             int arity = live + fields.Count - 1;
@@ -171,32 +243,7 @@ internal sealed partial class BeamModuleCompiler
                 BeamCompactWriter.Write(output, XRegisterTag, field == fields.Count - 1 ? carrier : live + field);
             }
 
-            var cycles = new Stack<List<int>>();
-            for (int start = 0; start < arity; start++)
-            {
-                if (sources[start] == start)
-                {
-                    continue;
-                }
-
-                var cycle = new List<int>();
-                int current = start;
-                do
-                {
-                    cycle.Add(current);
-                    int following = sources[current];
-                    sources[current] = current;
-                    current = following;
-                } while (current != start);
-                cycles.Push(cycle);
-            }
-
-            foreach (var cycle in cycles)
-            {
-                WriteCallArgumentCycle(output, cycle);
-                highestOpcode = Math.Max(highestOpcode, Swap);
-            }
-
+            WriteOutgoingCycles(output, sources);
             output.Write(code.Span[body[next].Offset..body[call].Offset]);
             bool local = body[call].Definition.Opcode == TailLocalCallWithFrame;
             output.WriteByte(local ? TailLocalCall : TailExternalCall);
@@ -214,6 +261,35 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private void WriteOutgoingCycles(Stream output, int[] sources)
+    {
+        var cycles = new Stack<List<int>>();
+        for (int start = 0; start < sources.Length; start++)
+        {
+            if (sources[start] == start)
+            {
+                continue;
+            }
+
+            var cycle = new List<int>();
+            int current = start;
+            do
+            {
+                cycle.Add(current);
+                int following = sources[current];
+                sources[current] = current;
+                current = following;
+            } while (current != start);
+            cycles.Push(cycle);
+        }
+
+        foreach (var cycle in cycles)
+        {
+            WriteCallArgumentCycle(output, cycle);
+            highestOpcode = Math.Max(highestOpcode, Swap);
+        }
     }
 
     private static OutgoingFrameSlots? PlanTransientOutgoingSlots(

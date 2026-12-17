@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_parser2.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_parser2.erl",
+      "Detail": "Original length 92240, generated length 97672. AtU8 6310-\u003E6256, Code 26612-\u003E32092, ImpT 280-\u003E292, ExpT 52-\u003E52, FunT 1636-\u003E1636, LitT 1071-\u003E1071, LocT 2428-\u003E2404, Attr 39-\u003E39, Line 1173-\u003E1248, Type 74-\u003E24",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\test_server.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\test_server.erl",
+      "Detail": "Original length 114636, generated length 118832. AtU8 6594-\u003E6468, Code 31758-\u003E36115, ImpT 1816-\u003E1840, ExpT 760-\u003E760, FunT 1084-\u003E1084, LitT 4181-\u003E4190, LocT 1792-\u003E1744, Attr 39-\u003E39, Line 1957-\u003E2020, Type 115-\u003E38",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\ttb.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\ttb.erl",
+      "Detail": "Original length 79828, generated length 82084. AtU8 4542-\u003E4498, Code 18630-\u003E21041, ImpT 1780-\u003E1780, ExpT 520-\u003E520, FunT 772-\u003E772, LitT 1415-\u003E1382, LocT 1576-\u003E1552, Attr 133-\u003E133, Line 1136-\u003E1160, Type 110-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\manager\\snmpm_net_if_mt.erl",
+      "Detail": "Original length 54564, generated length 55488. AtU8 3553-\u003E3560, Code 13584-\u003E14682, ImpT 868-\u003E892, ExpT 244-\u003E244, FunT 316-\u003E316, LitT 4024-\u003E3823, LocT 928-\u003E916, Attr 139-\u003E139, Line 751-\u003E783, Type 43-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_config.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\ssl_config.erl",
+      "Detail": "Original length 124104, generated length 131464. AtU8 9036-\u003E8903, Code 29192-\u003E36678, ImpT 1432-\u003E1540, ExpT 184-\u003E184, FunT 700-\u003E700, LitT 4868-\u003E4876, LocT 2524-\u003E2440, Attr 39-\u003E39, Line 1525-\u003E1639, Type 178-\u003E40",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_lint.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_lint.erl",
+      "Detail": "Original length 289396, generated length 305004. AtU8 18420-\u003E15825, Code 86603-\u003E105903, ImpT 1564-\u003E1564, ExpT 232-\u003E232, FunT 3028-\u003E3028, LitT 13769-\u003E13635, LocT 7120-\u003E6184, Attr 314-\u003E314, Line 4535-\u003E4616, Type 190-\u003E82",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\qlc.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\qlc.erl",
+      "Detail": "Original length 187120, generated length 193552. AtU8 9286-\u003E8326, Code 48873-\u003E56828, ImpT 1516-\u003E1528, ExpT 460-\u003E460, FunT 2308-\u003E2308, LitT 2264-\u003E2195, LocT 4324-\u003E3904, Attr 76-\u003E76, Line 2973-\u003E3070, Type 241-\u003E62",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=closure_order,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+[["ab","c"],[]]=M:run([{a,[{a,{[{"ab",n},bad,{["c"],n}],1}},bad]},{b,[]}]),
+done=M:each([{a,[{a,{b,[{1,first},{2,last}]}}]}]),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:run([{a,bad}])),
+io:format("ok~n"),halt().

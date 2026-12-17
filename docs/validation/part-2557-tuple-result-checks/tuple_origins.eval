@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=tuple_origins,{module,M}=code:load_abs(filename:rootname(File)),
+{true,true}=M:read(true),ok=M:tag(ok),{false,false}=M:nested(false),{ok,ok}=M:open(ok),
+try M:open(false) of V->error(V) catch error:{badmatch,none}->ok end,
+try M:tag(bad) of W->error(W) catch error:{badmatch,{bad,[bad],other}}->ok end,
+try M:nested({}) of Z->error(Z) catch error:{badmatch,{other,[],false}}->ok end,
+other=M:known(key),other=M:external({a,b,other}),
+try (M:leak())(bad) of R->error(R) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

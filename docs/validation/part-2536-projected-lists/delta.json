@@ -1,0 +1,138 @@
+{
+  "dbg_wx_win": {
+    "total": 22,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "demo": {
+    "total": 32,
+    "equal": 29,
+    "old": 29,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "edoc": {
+    "total": 51,
+    "equal": 30,
+    "old": 30,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "ex_webview": {
+    "total": 29,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "httpd_response": {
+    "total": 28,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "megaco": {
+    "total": 107,
+    "equal": 86,
+    "old": 86,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmp_conf": {
+    "total": 71,
+    "equal": 26,
+    "old": 26,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmp_config": {
+    "total": 220,
+    "equal": 88,
+    "old": 88,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "snmp_misc": {
+    "total": 68,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmpa": {
+    "total": 150,
+    "equal": 116,
+    "old": 116,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmpa_agent": {
+    "total": 213,
+    "equal": 105,
+    "old": 105,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmpa_conf": {
+    "total": 117,
+    "equal": 109,
+    "old": 105,
+    "gained": [
+      "do_write_agent_conf/2",
+      "do_write_standard_conf/3",
+      "do_write_vacm_conf/2",
+      "write_context_conf/2"
+    ],
+    "lost": [],
+    "changed": [
+      "do_write_agent_conf/2",
+      "do_write_standard_conf/3",
+      "do_write_vacm_conf/2",
+      "write_context_conf/2"
+    ],
+    "extra": 0
+  },
+  "snmpa_local_db": {
+    "total": 93,
+    "equal": 55,
+    "old": 55,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmpm_config": {
+    "total": 254,
+    "equal": 111,
+    "old": 111,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=entry_capture_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+{k,{left,right,k},0}=M:walk(k),[{a,[1,2]}]=M:group([{a,1},{a,2}]),
+{a,D,ok}=M:live(a),0=dict:size(D),
+io:format("ok~n"),halt().

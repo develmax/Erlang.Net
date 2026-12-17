@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=transfer_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={data,{found,self()},b,c,[{{found,{x,y,z}},next}],e},{x,y,z,{data,key,b,c,next,e}}=M:notify(key,S),receive {sent,key}->ok after 0 ->halt(3) end,
+{found,_}=element(2,S),[{{found,{x,y,z}},next}]=element(5,S),N=setelement(2,S,none),N=M:notify(other,N),
+try M:notify(key,setelement(2,S,{found,7})) of _->halt(1) catch error:badarg ->ok end,io:format("ok~n"),halt().

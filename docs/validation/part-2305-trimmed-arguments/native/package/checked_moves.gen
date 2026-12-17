@@ -1,0 +1,58 @@
+~ collect/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,checked_moves},{atom,collect},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,0},{x,1}]}}
+return
+~ finish/2
+{label,1}
+{line,[{location,[],8}]}
+{func_info,{atom,checked_moves},{atom,finish},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,0},{x,1}]}}
+return
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,checked_moves},{atom,module_info},0}
+{label,2}
+{move,{atom,checked_moves},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,checked_moves},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,checked_moves},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ run/3
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,checked_moves},{atom,run},3}
+{label,2}
+{test,is_nonempty_list,{f,1},[{x,0}]}
+{allocate,2,3}
+{move,{x,2},{y,0}}
+{move,{x,1},{y,1}}
+{move,{x,2},{x,1}}
+{line,[{location,[],4}]}
+{call,2,{checked_moves,collect,2}}
+{swap,{y,1},{x,0}}
+{move,{y,0},{x,1}}
+{trim,1,1}
+{line,[{location,[],5}]}
+{call,2,{checked_moves,translate,2}}
+{move,{y,0},{x,1}}
+{call_ext_last,2,{extfunc,checked_moves,finish,2},1}
+~ translate/2
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,checked_moves},{atom,translate},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,0},{x,1}]}}
+return

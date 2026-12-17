@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+A={'StatisticsParameter',[1,2,3,4],asn1_NOVALUE},
+[align,0]=M:enc_StatisticsDescriptor([]),
+[align,1,Item]=M:enc_StatisticsDescriptor([A]),
+[align,127|Short]=M:enc_StatisticsDescriptor(lists:duplicate(127,A)),
+[align,<<2:2,128:14>>|Long]=M:enc_StatisticsDescriptor(lists:duplicate(128,A)),
+Short=lists:duplicate(127,Item),Long=[Item|Short],
+{'EXIT',{badarg,_}}=catch M:enc_StatisticsDescriptor([A|bad_tail]),
+io:format("~w~n",[Item]),halt().

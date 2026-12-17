@@ -1,0 +1,15 @@
+Error! Failed to eval: [Ct]=init:get_plain_arguments(),
+C=ct_conn_log_h,{ok,Beam}=file:read_file(Ct),{module,C}=code:load_binary(C,Ct,Beam),
+Self=self(),GL=spawn(fun Loop()->receive
+  {io_request,Pid,Ref,{put_chars,_,Mod,Fun,Args}} ->
+      Chars=unicode:characters_to_binary(apply(Mod,Fun,Args)),
+      Self ! {data,Chars}, Pid ! {io_reply,Ref,ok},Loop();
+  stop->ok end end),
+{ok,S}=C:init({GL,[{sample,{html,[]}}],[{prefix,full}]}),
+{ok,S}=C:handle_event({info_report,GL,{Self,{ct_connection,sample,open,demo},[]}},S),
+receive {data,Bin}->true=byte_size(Bin)>80,true=binary:match(Bin,<<"SAMPLE">>)=/=nomatch,true=binary:match(Bin,<<"= Client ">>)=/=nomatch after 1000->error(no_header) end,
+GL ! stop,io:format("header ok~n"),halt().
+
+Runtime terminating during boot ({terminated,[{io,format,[<0.83.0>,["$tc_html","~n~ts~ts~ts"],[[10,[61,32,"SAMPLE",32,61,61,61,61,32,"15",45,"Dec",45,"2026",58,58,"19",58,"06",58,"17",44,"622",32,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61]],[10,[61,32,67,108,105,101,110,116,32,"<0.10.0>",32,"opened session to",32,["demo",40,"undefined",41],32,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61]],[]]],[{file,"io.erl"},{line,200},{error_info,#{cause=>{io,terminated},module=>erl_stdlib_errors}}]},{ct_conn_log_h,handle_event,2,[{file,"ct_conn_log_h.erl"},{line,82}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2349/parent-public/generated.dump...done

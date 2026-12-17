@@ -492,7 +492,8 @@ internal sealed partial class BeamModuleCompiler
         bool reuseMatchingInput = false,
         Action? emitComputedFallback = null,
         bool hasFallbackClause = true,
-        int selectorType = 0
+        int selectorType = 0,
+        Action<int>? prepareSelector = null
     )
     {
         var comparer = Comparer<Term>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
@@ -507,6 +508,7 @@ internal sealed partial class BeamModuleCompiler
             labels.Add(branch.Result, nextLabel++);
         }
         int failure = functionInfo ?? nextLabel++;
+        prepareSelector?.Invoke(failure);
 
         instructions.WriteByte(SelectValue);
         if (selectorType != 0 && branches.All(branch => branch.Key is Atom)
@@ -934,24 +936,16 @@ internal sealed partial class BeamModuleCompiler
         return order;
     }
 
-    private void EmitOrderedTailMoves(
-        List<(int Destination, int Source)> registerMoves,
-        List<(int Destination, Term Value)> constants,
-        List<(int Destination, int Source)>? stackMoves = null,
-        int[]? expiredSlots = null,
-        bool deferX0Constant = false,
-        bool deferX0StackLoad = false
+    // beam_ssa_codegen:order_moves consumes destination-sorted assignments.
+    // The payload can be a source term or an index into a decoded move block.
+    private static List<List<(int Destination, int? Source, int Tag, T Value, byte Opcode)>> CollectMoveChains<T>(
+        List<(int Destination, int? Source, int Tag, T Value)> moves
     )
     {
-        var moves = registerMoves.Select(move => (move.Destination, Source: (int?)move.Source, Tag: XRegisterTag, Value: (Term?)null))
-            .Concat(constants.Select(move => (move.Destination, Source: (int?)null, Tag: XRegisterTag, Value: (Term?)move.Value)))
-            .Concat((stackMoves ?? []).Select(move => (move.Destination, Source: (int?)move.Source, Tag: YRegisterTag, Value: (Term?)null)))
-            .OrderBy(move => move.Destination)
-            .ToList();
-        var chains = new List<List<(int Destination, int? Source, int Tag, Term? Value, byte Opcode)>>();
+        var chains = new List<List<(int Destination, int? Source, int Tag, T Value, byte Opcode)>>();
         while (moves.Count != 0)
         {
-            var chain = new List<(int Destination, int? Source, int Tag, Term? Value, byte Opcode)>();
+            var chain = new List<(int Destination, int? Source, int Tag, T Value, byte Opcode)>();
             var move = moves[0];
             moves.RemoveAt(0);
             chain.Add((move.Destination, move.Source, move.Tag, move.Value, Move));
@@ -988,6 +982,25 @@ internal sealed partial class BeamModuleCompiler
 
             chains.Add(chain);
         }
+
+        return chains;
+    }
+
+    private void EmitOrderedTailMoves(
+        List<(int Destination, int Source)> registerMoves,
+        List<(int Destination, Term Value)> constants,
+        List<(int Destination, int Source)>? stackMoves = null,
+        int[]? expiredSlots = null,
+        bool deferX0Constant = false,
+        bool deferX0StackLoad = false
+    )
+    {
+        var moves = registerMoves.Select(move => (move.Destination, Source: (int?)move.Source, Tag: XRegisterTag, Value: (Term?)null))
+            .Concat(constants.Select(move => (move.Destination, Source: (int?)null, Tag: XRegisterTag, Value: (Term?)move.Value)))
+            .Concat((stackMoves ?? []).Select(move => (move.Destination, Source: (int?)move.Source, Tag: YRegisterTag, Value: (Term?)null)))
+            .OrderBy(move => move.Destination)
+            .ToList();
+        var chains = CollectMoveChains(moves);
 
         var stackLoads = new List<(int Destination, int Source)>();
         bool pendingKill = expiredSlots is { Length: > 0 };
@@ -1102,20 +1115,12 @@ internal sealed partial class BeamModuleCompiler
             }
             while (current != first);
 
-            int pivot = cycle[^1];
-            for (int index = cycle.Count - 2; index >= 0; index--)
+            // Use the same break_up_cycle order as SSA call copies for
+            // every cycle length, including a constructed argument in X0.
+            if (cycle.Count > 1)
             {
-                int register = cycle[index];
-                if (cycle.Count == 3)
-                {
-                    Op(Swap, XRegisterTag, index == 0 ? register : pivot);
-                    Operand(XRegisterTag, index == 0 ? pivot : register);
-                }
-                else
-                {
-                    Op(Swap, XRegisterTag, Math.Min(register, pivot));
-                    Operand(XRegisterTag, Math.Max(register, pivot));
-                }
+                highestOpcode = Math.Max(highestOpcode, Swap);
+                WriteCallArgumentCycle(instructions, cycle);
             }
         }
     }

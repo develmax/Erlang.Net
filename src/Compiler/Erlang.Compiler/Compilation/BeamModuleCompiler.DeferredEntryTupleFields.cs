@@ -45,18 +45,26 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
-            if (late.Length == 1)
+            // beam_ssa_opt:partition_deflocs orders the destinations in
+            // execution order. Measure collection paths from the earliest
+            // destination, not from the block that matched the tuple.
+            int firstRegion = fields.Where(field => firstAndLast.ContainsKey(field.Value))
+                .Min(field => Region(firstAndLast[field.Value].First));
+            var acrossCalls = late.Where(field => Region(firstAndLast[field.Value].First) > firstRegion).ToArray();
+            if (acrossCalls is [var single])
             {
-                int target = Region(firstAndLast[late[0].Value].First);
-                bool carrierLivesAcrossCall = target < calls.Length
-                    && firstAndLast.TryGetValue(carrier, out var retained) && retained.Last > calls[target];
-                // A single delayed field can retain a large tuple across a
-                // recursive call. Admit it when the tuple still needs a home
-                // after the destination block, or the intervening calls meet
-                // OTP's erlang-module recursion heuristic.
+                int target = Region(firstAndLast[single.Value].First);
+                bool carrierLivesAcrossCall = firstAndLast.TryGetValue(carrier, out var retained)
+                    && retained.Last > calls[firstRegion];
+                // filter_gc_deflocs tests recursive calls from the original
+                // definition only for the one remaining cross-call read.
                 if (!carrierLivesAcrossCall && arm.Calls.Take(target).Any(call => call.Module != ErlangModuleNames.Module))
                 {
-                    return null;
+                    late = late.Where(field => field != single).ToArray();
+                    if (late.Length == 0)
+                    {
+                        return null;
+                    }
                 }
             }
 

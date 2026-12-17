@@ -1,0 +1,20 @@
+~ token_tag2string/3
+{label,1}
+{line,[{location,[109,101,103,97,99,111,46,101,114,108],2226}]}
+{func_info,{atom,megaco},{atom,token_tag2string},3}
+{label,2}
+{select_val,{x,1},{f,5},{list,[{atom,compact},{f,4},{atom,pretty},{f,3}]}}
+{label,3}
+{move,{atom,megaco_pretty_text_encoder},{x,1}}
+{call_only,3,{megaco,token_tag2string,3}}
+{label,4}
+{move,{atom,megaco_compact_text_encoder},{x,1}}
+{call_only,3,{megaco,token_tag2string,3}}
+{label,5}
+{test,is_atom,{f,1},[{x,0}]}
+{test,is_atom,{f,1},[{x,1}]}
+{allocate,0,3}
+{move,{atom,token_tag2string},{x,3}}
+{swap,{x,1},{x,2}}
+{line,[{location,[109,101,103,97,99,111,46,101,114,108],2231}]}
+{apply_last,2,0}

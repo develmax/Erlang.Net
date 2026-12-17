@@ -1,0 +1,37 @@
+{
+  "lib\\compiler-10.0.6\\ebin\\beam_core_to_ssa.beam": {
+    "status": "Different",
+    "expected": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+    "actual": "62e9262fb12d1ba836b63d0d3cb33ec0c1b0e2aafce237c97099da8668584efe"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_types.beam": {
+    "status": "Different",
+    "expected": "5425632dba60a320b37fb15a1039d692bd267dcaa21b5030250fbd31e2690f19",
+    "actual": "ded8214ff9e4180d965d498c7eb0699b5340956870f5d593d5d89c8abd757633"
+  },
+  "lib\\compiler-10.0.6\\ebin\\v3_core.beam": {
+    "status": "Different",
+    "expected": "868defdbed8248054c43cbd1ab213ef8b1b0e6fb7845398e374cb4cf06b837cb",
+    "actual": "0f51358ece9f6a06ca8b28c5a727de83271bb3e54325bfce45afbca8b3f637ce"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_index.beam": {
+    "status": "Different",
+    "expected": "f4248424a0462cd7e66528e92ea70a5f9c81ae9ad2bc092a50c7075c541070b6",
+    "actual": "b7b7e4565aafd29ee990c1870dd2725b81a0dde7b7d79a9f2bfecb091eb849bd"
+  },
+  "lib\\snmp-5.20.5\\ebin\\snmpa.beam": {
+    "status": "Different",
+    "expected": "4264b4f9f20771a10101f843a8d59dfb137b2b9b7e74cf256947709386870712",
+    "actual": "a6169fb904c21ebb37d61354cada24ed271d56a7f973976ab826c42f0f541a26"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_lint.beam": {
+    "status": "Different",
+    "expected": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "actual": "b68aa5f0443fcf4b50e8d145f781b4e236f7ca52dfa12330761274411a12317d"
+  },
+  "lib\\tools-4.2.3\\ebin\\xref_base.beam": {
+    "status": "Different",
+    "expected": "6b63afabf97d974cc2f25ae2f2c7cd344be3685b43a5c2e25588eb0b6f0d5c0d",
+    "actual": "57aa1c440362da82ab822e41b63280c23c82f2cddd8bc5058bb5df929dd7c705"
+  }
+}

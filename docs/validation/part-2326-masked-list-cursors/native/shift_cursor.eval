@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=shift_cursor,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{[high,low,high,low],[4],1}=M:take(0,[5,2],4,[]),
+{[high],[0],3}=M:take(2,[4],1,[]),
+{[a],bad,3}=M:take(3,bad,0,[a]),
+{'EXIT',{short,{3,[],1,[]}}}=(catch M:take(3,[],1,[])),
+{'EXIT',{short,{0,[],1,[]}}}=(catch M:take(3,[bad],1,[])),
+{'EXIT',{badarith,_}}=(catch M:take(0,[bad],1,[])),
+io:format("ok~n"),halt().

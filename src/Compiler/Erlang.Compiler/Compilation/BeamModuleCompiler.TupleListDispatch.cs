@@ -13,8 +13,193 @@ internal sealed partial class BeamModuleCompiler
             Term Constant
         );
 
+        private sealed record ProjectedListSeries(
+            Expr.Call Tail,
+            int[] Fields,
+            Expr.Call[] Calls,
+            Term?[] Elements
+        );
+
+        private bool TryEmitProjectedListSeries(FunctionDefinition function)
+        {
+            if (recursiveClosure is not null || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Variable selector, Clauses: [
+                        {
+                            Patterns: [Erlang.Pattern.Variable list],
+                            Guard: Expr.Call { Function: AutoImportNames.IsList, Arguments: [Expr.Variable checkedList], DynamicRemote: false } test,
+                            Body: Expr.Variable kept
+                        }, _, _, ..]
+                    } choice
+                }]
+                || IsWildcard(input) || selector.Name != input.Name || IsWildcard(list)
+                || list.Name != checkedList.Name || list.Name != kept.Name || !owner.ResolvesErlangBif(test))
+            {
+                return false;
+            }
+
+            var plans = new SortedDictionary<int, ProjectedListSeries>();
+            foreach (var row in choice.Clauses.Skip(1))
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Tuple tuple],
+                        Body: Expr.Call { Arguments: [Expr.List { Tail: null, Items: var elements }] } tail
+                    }
+                    || tuple.Items.Count is < 2 or >= FirstReservedXRegister || !BindActionCall(ref tail)
+                    || !tuple.Items.All(field => field is Erlang.Pattern.Variable))
+                {
+                    return false;
+                }
+
+                var names = tuple.Items.Cast<Erlang.Pattern.Variable>().ToArray();
+                if (!DistinctBindings([input, .. names]))
+                {
+                    return false;
+                }
+
+                var constants = new Term?[elements.Count];
+                var ordinals = new List<int>();
+                var calls = new List<Expr.Call>();
+                for (int i = 0; i < elements.Count; i++)
+                {
+                    Expr item = elements[i];
+                    if (TryFoldSourceConstant(item, out var constant))
+                    {
+                        constants[i] = constant;
+                        continue;
+                    }
+
+                    if (item is Expr.Call { Arguments: [var argument] } call && BindActionCall(ref call))
+                    {
+                        calls.Add(call);
+                        item = argument;
+                    }
+
+                    if (item is not Expr.Variable variable)
+                    {
+                        return false;
+                    }
+
+                    int field = Array.FindIndex(names, name => name.Name == variable.Name);
+                    if (field < 0 || ordinals.Contains(field))
+                    {
+                        return false;
+                    }
+
+                    ordinals.Add(field);
+                }
+
+                // A single register suffices for the final value only if the
+                // rightmost cons uses it before overwriting the destination.
+                if (ordinals.Count != names.Length || constants[^1] is not null
+                    || calls.Count != 0 && calls.Count != names.Length
+                    || !plans.TryAdd(names.Length, new(
+                        tail,
+                        [.. ordinals],
+                        [.. calls],
+                        constants
+                    )))
+                {
+                    return false;
+                }
+            }
+
+            int tuples = Label();
+            var arms = plans.Reverse().Select(pair => (Arity: pair.Key, Start: Label(), Plan: pair.Value)).ToArray();
+            int fail = Label();
+            owner.Op(IsList, LabelTag, tuples);
+            owner.Operand(XRegisterTag, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(tuples);
+            owner.EmitTupleArityDispatch(fail, arms.Reverse().Select(arm => (arm.Arity, arm.Start)).ToArray());
+            foreach (var arm in arms)
+            {
+                Mark(arm.Start);
+                EmitProjectedListSeries(arm.Plan);
+            }
+
+            Mark(fail);
+            owner.EmitLine(new(choice.PreprocessorFile ?? location.File, choice.SourceLine));
+            owner.Op(CaseEnd, XRegisterTag, 0);
+
+            return true;
+        }
+
+        private void EmitProjectedListSeries(ProjectedListSeries plan)
+        {
+            int last = plan.Fields.Length - 1;
+            int words = plan.Elements.Length * ConsHeapWords;
+            var at = location;
+            bool acrossCalls = plan.Calls.Length != 0;
+            if (acrossCalls)
+            {
+                // Keep one root for all unconsumed projections. Its interval
+                // ends at the final read, before spilling the previous call.
+                EmitBranchFrame(1, last - 1);
+                owner.EmitTuplePart(0, plan.Fields[0], 0);
+                at = EmitBranchCall(plan.Calls[0], at);
+                for (int i = 1; i <= last; i++)
+                {
+                    owner.EmitTuplePart(
+                        last - 1,
+                        plan.Fields[i],
+                        1,
+                        YRegisterTag
+                    );
+                    SaveOutgoingX(0, Slot(i - 1));
+                    owner.MoveToX0(XRegisterTag, 1);
+                    at = EmitBranchCall(plan.Calls[i], at);
+                }
+                EmitOwnedRecordHeap(words, 1);
+            }
+            else
+            {
+                EmitOwnedRecordHeap(words, 1);
+                for (int i = 0; i <= last; i++)
+                {
+                    owner.EmitTuplePart(0, plan.Fields[i], i == last ? 0 : i + 1);
+                }
+            }
+
+            int field = last;
+            for (int i = plan.Elements.Length - 1; i >= 0; i--)
+            {
+                int? rest = i == plan.Elements.Length - 1 ? null : 0;
+                if (plan.Elements[i] is { } constant)
+                {
+                    EmitBranchCons(() => owner.LiteralOperand(constant), rest, 0);
+                    continue;
+                }
+
+                int register = field == last ? 0 : acrossCalls ? Slot(field) : field + 1;
+                int tag = acrossCalls && field != last ? YRegisterTag : XRegisterTag;
+                EmitBranchCons(() => owner.Operand(tag, register), rest, 0);
+                field--;
+            }
+
+            if (acrossCalls)
+            {
+                EmitBranchTail(plan.Tail, last, at);
+            }
+            else
+            {
+                EmitPreparedTail(plan.Tail, at);
+            }
+
+            int Slot(int result) => result == last - 1 ? last - 1 : last - 2 - result;
+        }
+
         private bool TryEmitTupleListDispatch(FunctionDefinition function)
         {
+            if (function.Arity == 1)
+            {
+                return TryEmitProjectedListSeries(function);
+            }
+
             if (recursiveClosure is not null || function.Clauses is not [_, _, ..,
                 {
                     Guard: null, Patterns: [

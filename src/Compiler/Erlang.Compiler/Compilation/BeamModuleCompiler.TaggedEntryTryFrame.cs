@@ -37,6 +37,20 @@ internal sealed partial class BeamModuleCompiler
             int save = allocation + 1;
             BeamInstruction? initialize = body[save].Definition.Opcode == InitYRegisters ? body[save++] : null;
             int predicate = save + 1;
+            if (body[predicate].Definition.Opcode is IsInteger or IsAtom or IsNil or IsList or IsNonemptyList
+                && TrySplitProtectedGuardChain(
+                    code,
+                    body,
+                    flow ??= new BeamProjectionFlow(body),
+                    allocation,
+                    save,
+                    output,
+                    ref copied
+                ))
+            {
+                continue;
+            }
+
             int tail = predicate + 4;
             int fallback = tail + 1;
             int protect = fallback + 1;
@@ -139,6 +153,153 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private static bool TrySplitProtectedGuardChain(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        BeamProjectionFlow flow,
+        int allocation,
+        int save,
+        MemoryStream output,
+        ref int copied
+    )
+    {
+        if (body[save] is not
+            { Definition.Opcode: Move, Operands: [var input, { Kind: BeamOperandParameters.Y, TypeIndex: null } carrier] }
+            || !IsBareX0(input) || carrier.Value >= body[allocation].Operands[0].Value)
+        {
+            return false;
+        }
+
+        // A failed guard retains the original argument. Only follow a label
+        // owned by that failure edge, never a join reached with another X0.
+        using var entry = new MemoryStream();
+        var width = body[allocation].Operands[0];
+        bool excludedNil = false;
+        int guard = save + 1;
+        while (guard + 5 < body.Count && body[guard] is
+            { Definition.Opcode: var test, Operands: [{ Kind: BeamOperandParameters.Label } rejected, var source] }
+            && source == carrier && flow.TryGetSingleForwardTarget(guard, (int)rejected.Value, out int next))
+        {
+            if (body[guard + 1].Definition.Opcode == TryEnter)
+            {
+                break;
+            }
+
+            if (test == IsNil && body[guard + 1] is
+                { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Nil }, var result] }
+                && result == input && body[guard + 2] is { Definition.Opcode: Deallocate, Operands: [var released] }
+                && released == width && body[guard + 3].Definition.Opcode == Return && next == guard + 4)
+            {
+                WriteEntryGuard(test, rejected);
+                entry.WriteByte(Return);
+                excludedNil = true;
+            }
+            else if (test is IsInteger or IsAtom or IsList or IsNonemptyList
+                && IsMove(body[guard + 1], carrier, input)
+                && IsTail(guard + 2, 1, out int tail) && next == tail + 1)
+            {
+                WriteEntryGuard(test, rejected);
+                WriteTail(guard + 2, tail);
+            }
+            else
+            {
+                return false;
+            }
+
+            entry.Write(code.Span[body[next].Offset..body[next + 1].Offset]);
+            guard = next + 1;
+        }
+
+        int protect = guard + 1;
+        if (guard + 3 >= body.Count || body[guard] is not
+            { Definition.Opcode: IsList, Operands: [{ Kind: BeamOperandParameters.Label } failure, var checkedValue] }
+            || checkedValue != carrier || !flow.TryGetSingleForwardTarget(guard, (int)failure.Value, out int fallback)
+            || body[protect] is not
+            { Definition.Opcode: TryEnter, Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } token, var landing] }
+            || token == carrier || token.Value >= width.Value || !IsMove(body[protect + 1], carrier, input)
+            || !TryReadOwnedTryFallback(
+                body,
+                flow,
+                protect,
+                landing,
+                token
+            )
+            || !flow.TryGetSingleForwardTarget(protect, (int)landing.Value, out int handler)
+            || handler >= fallback || body[handler + 1].Definition.Opcode != TryCase)
+        {
+            return false;
+        }
+
+        // The default path builds a cons directly from the incoming root.
+        // Its heap check must now keep X0 live instead of relying on the frame.
+        int heap = fallback + 1;
+        if (heap + 4 >= body.Count || body[heap] is not
+            { Definition.Opcode: TestHeap, Operands: [var words, { Value.IsZero: true }] }
+            || body[heap + 1] is not
+            {
+                Definition.Opcode: PutList,
+                Operands: [var head, { Kind: BeamOperandParameters.Nil },
+                { Kind: BeamOperandParameters.X, Value.IsOne: true } list]
+            } || head != carrier || body[heap + 2] is not
+            { Definition.Opcode: Move, Operands: [var constant, var destination] }
+            || !IsFrameCopyLiteral(constant) || destination != input || !IsTail(heap + 3, 2, out int last))
+        {
+            return false;
+        }
+
+        for (int index = protect + 2; index < fallback; index++)
+        {
+            if (body[index].Definition.Opcode is FunctionInfo or EndCode)
+            {
+                return false;
+            }
+        }
+
+        WriteEntryGuard(excludedNil ? IsNonemptyList : IsList, failure);
+        output.Write(code.Span[copied..body[allocation].Offset]);
+        entry.WriteTo(output);
+        output.Write(code.Span[body[allocation].Offset..body[allocation + 1].Offset]);
+        output.Write(code.Span[body[save].Offset..body[save + 1].Offset]);
+        output.Write(code.Span[body[protect].Offset..body[protect + 1].Offset]);
+        output.Write(code.Span[body[protect + 2].Offset..body[heap].Offset]);
+        output.WriteByte(TestHeap);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, words.Value);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+        output.WriteByte(PutList);
+        WriteRegister(output, input);
+        BeamCompactWriter.Write(output, AtomTag, NilAtomIndex);
+        WriteRegister(output, list);
+        WriteTail(heap + 2, last, output);
+        copied = body[last + 1].Offset;
+
+        return true;
+
+        void WriteEntryGuard(byte opcode, BeamOperand label)
+        {
+            entry.WriteByte(opcode);
+            BeamCompactWriter.Write(entry, LabelTag, label.Value);
+            WriteRegister(entry, input);
+        }
+
+        bool IsTail(int start, int arity, out int tail)
+        {
+            tail = body[start].Definition.Opcode == Line ? start + 1 : start;
+
+            return tail + 1 < body.Count && body[tail] is
+            { Definition.Opcode: TailExternalCallWithFrame, Operands: [var args, _, var frame] }
+                && args.Value == arity && frame == width;
+        }
+
+        void WriteTail(int start, int tail, MemoryStream? stream = null)
+        {
+            stream ??= entry;
+            stream.Write(code.Span[body[start].Offset..body[tail].Offset]);
+            stream.WriteByte(TailExternalCall);
+            int end = body[tail + 1].Offset - CompactRegisterCountWidth((int)width.Value);
+            stream.Write(code.Span[(body[tail].Offset + 1)..end]);
+        }
     }
 
     private static bool IsMove(BeamInstruction instruction, BeamOperand source, BeamOperand destination) =>

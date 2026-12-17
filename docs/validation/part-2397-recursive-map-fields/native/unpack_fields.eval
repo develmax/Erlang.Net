@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=unpack_fields,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+I=#{label=>[a,b,c,d],payload=>{item,{wrap,2}},quality=>1},
+[[b],[a],[c]]=M:run([I,I#{payload=>1},I#{payload=>3}]),
+{'EXIT',{function_clause,_}}=(catch M:run([#{payload=>{wrap,3}}])),
+{'EXIT',{function_clause,_}}=(catch M:run([other])),
+io:format("ok~n"),halt().

@@ -1,0 +1,2956 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 52,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "'-sparse_foldl/5-fun-0-'/5"
+      ],
+      [
+        "array",
+        "'-sparse_foldr/5-fun-0-'/5"
+      ],
+      [
+        "array",
+        "from/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "abstract_code/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "avp_arities/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_arity/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_arities/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_name/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_enumerated_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_imported_avp_header/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_rec2msg/2"
+      ],
+      [
+        "diameter_codegen",
+        "enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_dict/1"
+      ],
+      [
+        "diameter_codegen",
+        "from_dict/4"
+      ],
+      [
+        "diameter_codegen",
+        "gen_hrl/2"
+      ],
+      [
+        "diameter_codegen",
+        "make_hrl_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "make_record_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_header/2"
+      ],
+      [
+        "diameter_codegen",
+        "write/3"
+      ],
+      [
+        "eunit_data",
+        "echo_proc/0"
+      ],
+      [
+        "eunit_data",
+        "objfile_module/1"
+      ],
+      [
+        "eunit_data",
+        "parse_command_line/2"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-34-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-52-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-55-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-58-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-61-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-64-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-mf_wrapper/2-fun-0-'/2"
+      ],
+      [
+        "eunit_test",
+        "enter_context/4"
+      ],
+      [
+        "eunit_test",
+        "run_testfun/1"
+      ],
+      [
+        "group",
+        "format_expression/2"
+      ],
+      [
+        "group",
+        "format_expression1/2"
+      ],
+      [
+        "group",
+        "pop_state/1"
+      ],
+      [
+        "group",
+        "setopts/2"
+      ],
+      [
+        "group",
+        "start/3"
+      ],
+      [
+        "group",
+        "whereis_shell/0"
+      ],
+      [
+        "mnesia_index",
+        "'-create_fun/3-fun-1-'/2"
+      ],
+      [
+        "mnesia_index",
+        "del_ixes/5"
+      ],
+      [
+        "ssh_cli",
+        "'-exec_in_self_group/5-fun-0-'/4"
+      ],
+      [
+        "ssh_cli",
+        "guess_encoding/2"
+      ],
+      [
+        "ssh_cli",
+        "pty_opt/2"
+      ],
+      [
+        "ssh_cli",
+        "start_exec_shell/3"
+      ],
+      [
+        "ssl_trace",
+        "get_proc_stack/1"
+      ],
+      [
+        "ssl_trace",
+        "init/1"
+      ],
+      [
+        "ssl_trace",
+        "stop/0"
+      ],
+      [
+        "ssl_trace",
+        "trace_info/1"
+      ],
+      [
+        "ssl_trace",
+        "try_handle_trace/4"
+      ],
+      [
+        "ssl_trace",
+        "ts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 41,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "sparse_size/1"
+      ],
+      [
+        "diameter_codegen",
+        "empty_value/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "vendor_id_map/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-15-'/2"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-27-'/0"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-30-'/1"
+      ],
+      [
+        "eunit_data",
+        "lazy_test_/0"
+      ],
+      [
+        "eunit_data",
+        "ping/1"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-11-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-14-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-17-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-2-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-20-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-23-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-26-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-29-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-32-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-35-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-38-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-41-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-44-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-47-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-5-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-50-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-53-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-56-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-59-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-62-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-65-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-67-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-8-'/0"
+      ],
+      [
+        "eunit_test",
+        "multi_setup/1"
+      ],
+      [
+        "group",
+        "get_terminal_state/1"
+      ],
+      [
+        "group",
+        "get_tty_geometry/1"
+      ],
+      [
+        "group",
+        "get_unicode_state/1"
+      ],
+      [
+        "group",
+        "set_unicode_state/2"
+      ],
+      [
+        "mnesia_index",
+        "'-init_ext_index/5-fun-3-'/7"
+      ],
+      [
+        "mnesia_index",
+        "del_index_info/2"
+      ],
+      [
+        "mnesia_index",
+        "dirty_read2/3"
+      ],
+      [
+        "ssh_cli",
+        "exec_in_self_group/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 19,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "fix/1"
+      ],
+      [
+        "array",
+        "sparse_to_list/1"
+      ],
+      [
+        "array",
+        "sparse_to_orddict/1"
+      ],
+      [
+        "array",
+        "to_list/1"
+      ],
+      [
+        "array",
+        "to_orddict/1"
+      ],
+      [
+        "diameter_codegen",
+        "encode_avp_flags/1"
+      ],
+      [
+        "diameter_codegen",
+        "encode_msg_flags/1"
+      ],
+      [
+        "diameter_codegen",
+        "to_upper/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-13-'/1"
+      ],
+      [
+        "eunit_data",
+        "data_test_/0"
+      ],
+      [
+        "eunit_data",
+        "extract_testfuns/4"
+      ],
+      [
+        "eunit_data",
+        "generator/0"
+      ],
+      [
+        "eunit_data",
+        "lazy_gen/1"
+      ],
+      [
+        "eunit_test",
+        "macro_test_/0"
+      ],
+      [
+        "eunit_test",
+        "wrapper_test_/0"
+      ],
+      [
+        "ssh_cli",
+        "exec_direct/6"
+      ],
+      [
+        "ssh_cli",
+        "exec_in_erlang_default_shell/5"
+      ],
+      [
+        "ssl_trace",
+        "start_tracer/2"
+      ],
+      [
+        "ssl_trace",
+        "trace_profiles/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 18,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "relax/1"
+      ],
+      [
+        "array",
+        "upgrade/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_hrl_forms/1-fun-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-name2rec/1-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_base_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "pp/2"
+      ],
+      [
+        "eunit_data",
+        "enter_context/3"
+      ],
+      [
+        "eunit_data",
+        "iter_next/1"
+      ],
+      [
+        "eunit_data",
+        "iter_prev/1"
+      ],
+      [
+        "group",
+        "get_all_lines/1"
+      ],
+      [
+        "group",
+        "getopts/1"
+      ],
+      [
+        "mnesia_index",
+        "'-del_index_info/2-fun-0-'/2"
+      ],
+      [
+        "mnesia_index",
+        "db_match_erase/2"
+      ],
+      [
+        "mnesia_index",
+        "db_put/2"
+      ],
+      [
+        "ssh_cli",
+        "eval/1"
+      ],
+      [
+        "ssh_cli",
+        "handle_msg/2"
+      ],
+      [
+        "ssh_cli",
+        "handle_ssh_msg/2"
+      ],
+      [
+        "ssh_cli",
+        "parse/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 17,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "mapfoldl_2_1/10"
+      ],
+      [
+        "array",
+        "mapfoldr_2_1/10"
+      ],
+      [
+        "array",
+        "new_1/4"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl_2_1/10"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr_2_1/10"
+      ],
+      [
+        "eunit_data",
+        "'-get_directory_modules/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "eunit_test",
+        "multi_setup/2"
+      ],
+      [
+        "eunit_test",
+        "prune_trace/2"
+      ],
+      [
+        "group",
+        "expand_encoding/1"
+      ],
+      [
+        "group",
+        "is_latin1/1"
+      ],
+      [
+        "mnesia_index",
+        "'-add_index2/7-lc$^0/1-0-'/3"
+      ],
+      [
+        "mnesia_index",
+        "'-del_object_index3/7-lc$^0/1-0-'/2"
+      ],
+      [
+        "mnesia_index",
+        "'-read/5-lc$^0/1-0-'/3"
+      ],
+      [
+        "mnesia_index",
+        "del_object_index3/7"
+      ],
+      [
+        "mnesia_index",
+        "init_ext_index/5"
+      ],
+      [
+        "mnesia_index",
+        "pick_index/3"
+      ],
+      [
+        "ssl_trace",
+        "unknown_types/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 14,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-cs_custom_avp/2-fun-0-'/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-m_enum/3-fun-0-'/3"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-fun-10-'/2"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-28-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-40-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-43-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-46-'/0"
+      ],
+      [
+        "eunit_test",
+        "rethrow/4"
+      ],
+      [
+        "mnesia_index",
+        "'-dirty_read2/3-fun-0-'/4"
+      ],
+      [
+        "mnesia_index",
+        "'-init_ext_index/5-fun-2-'/6"
+      ],
+      [
+        "mnesia_index",
+        "add_index_info/3"
+      ],
+      [
+        "mnesia_index",
+        "del_index_table/3"
+      ],
+      [
+        "ssh_cli",
+        "to_group/3"
+      ],
+      [
+        "ssl_trace",
+        "'-start_dbg_tracer/2-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "concat/1"
+      ],
+      [
+        "array",
+        "mapfoldl_3_1/7"
+      ],
+      [
+        "array",
+        "mapfoldr_3_1/7"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl_3_1/8"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr_3_1/8"
+      ],
+      [
+        "diameter_codegen",
+        "avp_info/1"
+      ],
+      [
+        "eunit_data",
+        "cmd_parse_read_quoted/3"
+      ],
+      [
+        "eunit_data",
+        "cmd_parse_read_unquoted/2"
+      ],
+      [
+        "eunit_data",
+        "parse_peer_args/1"
+      ],
+      [
+        "eunit_test",
+        "'-multi_setup/2-fun-0-'/4"
+      ],
+      [
+        "group",
+        "'-normalize_request/1-fun-0-'/2"
+      ],
+      [
+        "ssh_cli",
+        "io_requests/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 11,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "prune_left/3"
+      ],
+      [
+        "array",
+        "prune_right/3"
+      ],
+      [
+        "diameter_codegen",
+        "filter/1"
+      ],
+      [
+        "eunit_data",
+        "lookahead/2"
+      ],
+      [
+        "group",
+        "handle_info/3"
+      ],
+      [
+        "group",
+        "normalize_request/1"
+      ],
+      [
+        "group",
+        "putc_request/3"
+      ],
+      [
+        "mnesia_index",
+        "add_index2/7"
+      ],
+      [
+        "mnesia_index",
+        "delete_transient_index/3"
+      ],
+      [
+        "mnesia_index",
+        "index_vals_f/3"
+      ],
+      [
+        "ssh_cli",
+        "io_request/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 17,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "foldl_1/8"
+      ],
+      [
+        "array",
+        "foldl_4/7"
+      ],
+      [
+        "array",
+        "foldr_1/8"
+      ],
+      [
+        "array",
+        "foldr_4/7"
+      ],
+      [
+        "array",
+        "from_list_1/6"
+      ],
+      [
+        "array",
+        "mapfoldl_1/8"
+      ],
+      [
+        "array",
+        "mapfoldr_1/8"
+      ],
+      [
+        "array",
+        "push_n/3"
+      ],
+      [
+        "array",
+        "reset_1/4"
+      ],
+      [
+        "array",
+        "set_leaf/4"
+      ],
+      [
+        "array",
+        "shrink/5"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr_1/8"
+      ],
+      [
+        "diameter_codegen",
+        "v/4"
+      ],
+      [
+        "eunit_data",
+        "get_file_tests/1"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-31-'/0"
+      ],
+      [
+        "group",
+        "append/3"
+      ],
+      [
+        "group",
+        "err_func/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "is_array/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-2-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_arities/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_custom_avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "field/1"
+      ],
+      [
+        "diameter_codegen",
+        "imported_avp/3"
+      ],
+      [
+        "eunit_data",
+        "'-extract_testfuns/4-fun-0-'/5"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-fun-8-'/1"
+      ],
+      [
+        "mnesia_index",
+        "init_index/2"
+      ],
+      [
+        "ssh_cli",
+        "out_enc/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_id/1"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_name/1"
+      ],
+      [
+        "eunit_data",
+        "objfile_test/1"
+      ],
+      [
+        "eunit_data",
+        "parse/2"
+      ],
+      [
+        "eunit_data",
+        "parse_simple/1"
+      ],
+      [
+        "eunit_data",
+        "push_order/3"
+      ],
+      [
+        "group",
+        "server/3"
+      ],
+      [
+        "mnesia_index",
+        "'-index_info/2-fun-0-'/2"
+      ],
+      [
+        "mnesia_index",
+        "tab2filename/2"
+      ],
+      [
+        "ssl_trace",
+        "handle_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_avp_header/3"
+      ],
+      [
+        "eunit_data",
+        "extract_module_tests/3"
+      ],
+      [
+        "group",
+        "search_down_stack/2"
+      ],
+      [
+        "group",
+        "search_up_stack/2"
+      ],
+      [
+        "group",
+        "start_shell_fun/1"
+      ],
+      [
+        "group",
+        "start_shell_mfa/3"
+      ],
+      [
+        "mnesia_index",
+        "read/5"
+      ],
+      [
+        "ssh_cli",
+        "start_shell/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 19,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "append/2"
+      ],
+      [
+        "array",
+        "concat/2"
+      ],
+      [
+        "array",
+        "foldl/5"
+      ],
+      [
+        "array",
+        "foldr/5"
+      ],
+      [
+        "array",
+        "get/2"
+      ],
+      [
+        "array",
+        "mapfoldl/5"
+      ],
+      [
+        "array",
+        "mapfoldr/5"
+      ],
+      [
+        "array",
+        "reset/2"
+      ],
+      [
+        "array",
+        "resize/2"
+      ],
+      [
+        "array",
+        "set/3"
+      ],
+      [
+        "array",
+        "slice/3"
+      ],
+      [
+        "array",
+        "sparse_foldl/5"
+      ],
+      [
+        "array",
+        "sparse_foldr/5"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl/5"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr/5"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-1-'/2"
+      ],
+      [
+        "group",
+        "get_chars_dumb/5"
+      ],
+      [
+        "group",
+        "get_line_dumb/5"
+      ],
+      [
+        "ssh_cli",
+        "get_dumb/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "mapfoldl_2/12"
+      ],
+      [
+        "array",
+        "mapfoldr_2/12"
+      ],
+      [
+        "array",
+        "prune_left/4"
+      ],
+      [
+        "array",
+        "prune_right/4"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl_2/12"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr_2/12"
+      ],
+      [
+        "eunit_data",
+        "check_setup_list/2"
+      ],
+      [
+        "eunit_data",
+        "next/2"
+      ],
+      [
+        "group",
+        "init/1"
+      ],
+      [
+        "mnesia_index",
+        "'-add_index2/7-lc$^1/1-1-'/5"
+      ],
+      [
+        "mnesia_index",
+        "'-delete_index2/4-lc$^0/1-0-'/5"
+      ],
+      [
+        "mnesia_index",
+        "'-dirty_select/3-lc$^0/1-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 7,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "map/2"
+      ],
+      [
+        "array",
+        "sparse_map/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-include/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "group",
+        "down_stack/1"
+      ],
+      [
+        "group",
+        "save_line/2"
+      ],
+      [
+        "mnesia_index",
+        "del_object_index2/6"
+      ],
+      [
+        "mnesia_index",
+        "delete_index2/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_data",
+        "group/1"
+      ],
+      [
+        "mnesia_index",
+        "'-index_positions/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "mnesia_index",
+        "clear_index2/4"
+      ],
+      [
+        "mnesia_index",
+        "merge/4"
+      ],
+      [
+        "ssh_cli",
+        "set_echo/1"
+      ],
+      [
+        "ssl_trace",
+        "'-process_profile/3-lc$^0/1-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "shift/2"
+      ],
+      [
+        "diameter_codegen",
+        "files/2"
+      ],
+      [
+        "diameter_codegen",
+        "include/2"
+      ],
+      [
+        "eunit_test",
+        "'-wrapper_test_/0-fun-0-'/0"
+      ],
+      [
+        "mnesia_index",
+        "get_index_table/3"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 18,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp/4-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-inlined-0-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-14-'/2"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-29-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-inlined-0-'/1"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-0-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-12-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-15-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-18-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-21-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-24-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-3-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-6-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-9-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-wrapper_test_/0-fun-1-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-wrapper_test_/0-fun-3-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp/4-inlined-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_arities/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-inlined-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_record_forms/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-inlined-2-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-lc$^11/1-0-'/1"
+      ],
+      [
+        "mnesia_index",
+        "'-add_ram_index/3-lc$^1/1-0-'/3"
+      ],
+      [
+        "mnesia_index",
+        "'-create_fun/3-lc$^0/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "collect_leafs/6"
+      ],
+      [
+        "array",
+        "from_fun_1/7"
+      ],
+      [
+        "array",
+        "from_list_2/6"
+      ],
+      [
+        "array",
+        "from_orddict_1/6"
+      ],
+      [
+        "array",
+        "get_1/4"
+      ],
+      [
+        "array",
+        "old_sparse_foldl_2/9"
+      ],
+      [
+        "eunit_data",
+        "push_timeout/3"
+      ],
+      [
+        "mnesia_index",
+        "dirty_match_object/3"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-a_record/3-fun-0-'/3"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-fun-0-'/2"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-fun-1-'/3"
+      ],
+      [
+        "eunit_test",
+        "'-multi_setup/1-fun-0-'/2"
+      ],
+      [
+        "eunit_test",
+        "'-multi_setup/1-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_data",
+        "'-lazy_gen/1-fun-0-'/0"
+      ],
+      [
+        "group",
+        "'-dumb/3-fun-0-'/5"
+      ],
+      [
+        "ssl_trace",
+        "trace_pid/1"
+      ],
+      [
+        "ssl_trace",
+        "trace_ts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "from_orddict_0/5"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-0-'/1"
+      ],
+      [
+        "group",
+        "check_valid_opts/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "cs_imported_avp/3"
+      ],
+      [
+        "group",
+        "push_state/2"
+      ],
+      [
+        "ssh_cli",
+        "t2str/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 9,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "foldl/3"
+      ],
+      [
+        "array",
+        "foldr/3"
+      ],
+      [
+        "array",
+        "mapfoldl/3"
+      ],
+      [
+        "array",
+        "mapfoldr/3"
+      ],
+      [
+        "array",
+        "sparse_foldl/3"
+      ],
+      [
+        "array",
+        "sparse_foldr/3"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl/3"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr/3"
+      ],
+      [
+        "group",
+        "format_io_request_log/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 8,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "foldl_3/6"
+      ],
+      [
+        "array",
+        "foldl_6/6"
+      ],
+      [
+        "array",
+        "foldr_3/6"
+      ],
+      [
+        "array",
+        "foldr_6/6"
+      ],
+      [
+        "array",
+        "grow_left_1/3"
+      ],
+      [
+        "array",
+        "grow_left_2/2"
+      ],
+      [
+        "array",
+        "old_sparse_foldl_3/7"
+      ],
+      [
+        "diameter_codegen",
+        "tu/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 6,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_index",
+        "'-del_ixes/5-lc$^0/1-0-'/3"
+      ],
+      [
+        "mnesia_index",
+        "'-del_ixes/5-lc$^1/1-1-'/3"
+      ],
+      [
+        "mnesia_index",
+        "'-put_index_vals/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "mnesia_index",
+        "'-put_index_vals/4-lc$^1/1-1-'/3"
+      ],
+      [
+        "ssl_trace",
+        "'-disable_profile/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_trace",
+        "'-enable_profile/1-lc$^0/1-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_lt",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "foldl_2/9"
+      ],
+      [
+        "array",
+        "foldl_5/8"
+      ],
+      [
+        "array",
+        "foldr_2/9"
+      ],
+      [
+        "array",
+        "foldr_5/8"
+      ],
+      [
+        "ssl_trace",
+        "reduce_budget/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "edit_line_dumb/3"
+      ],
+      [
+        "group",
+        "edit_line_noshell/4"
+      ],
+      [
+        "group",
+        "putc_requests/4"
+      ],
+      [
+        "mnesia_index",
+        "init_disc_index/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "io_reply/2"
+      ],
+      [
+        "mnesia_index",
+        "db_erase/2"
+      ],
+      [
+        "mnesia_index",
+        "db_get/2"
+      ],
+      [
+        "mnesia_index",
+        "db_select/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "set_leaf_1/3"
+      ],
+      [
+        "array",
+        "unfold/2"
+      ],
+      [
+        "eunit_data",
+        "'-lazy_gen/1-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "mod/2"
+      ],
+      [
+        "group",
+        "get_line_edlin/6"
+      ],
+      [
+        "group",
+        "start_shell/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "cast/3"
+      ],
+      [
+        "group",
+        "check_encoding/2"
+      ],
+      [
+        "mnesia_index",
+        "'-create_fun/3-fun-2-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_index",
+        "'-add_ram_index/3-fun-2-'/5"
+      ],
+      [
+        "mnesia_index",
+        "'-index_vals_f/3-fun-1-'/2"
+      ],
+      [
+        "ssl_trace",
+        "trace_module/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "call_only",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp/4-fun-4-'/2"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-fun-6-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-cs_imported_avp/3-fun-1-'/3"
+      ],
+      [
+        "eunit_data",
+        "'-parse/2-fun-2-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_empty_value/1"
+      ],
+      [
+        "ssl_trace",
+        "common_prefix/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_id/1"
+      ],
+      [
+        "group",
+        "type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "wrap/3"
+      ],
+      [
+        "ssh_cli",
+        "write_chars/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_index",
+        "'-del_object_index2/6-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssh_cli",
+        "'-replace_escapes/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function2",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssh_cli",
+        "'-exec_direct/6-fun-0-'/3"
+      ],
+      [
+        "ssl_trace",
+        "start/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 11,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-11-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-17-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-19-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-21-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-23-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-25-'/0"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-32-'/0"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-36-'/1"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-5-'/0"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-7-'/0"
+      ],
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-9-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 9,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-1-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-10-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-13-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-16-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-19-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-25-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-4-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-wrapper_test_/0-fun-2-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-wrapper_test_/0-fun-4-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "from_list/2"
+      ],
+      [
+        "array",
+        "from_orddict/2"
+      ],
+      [
+        "array",
+        "get_leaf/4"
+      ],
+      [
+        "array",
+        "shrink_left/5"
+      ],
+      [
+        "array",
+        "shrink_left_2/4"
+      ],
+      [
+        "array",
+        "shrink_right/5"
+      ],
+      [
+        "array",
+        "shrink_right_2/5"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl_1/8"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 7,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_name2rec/2"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_arity_1/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_header/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_msg_header/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "collect_leafs/3"
+      ],
+      [
+        "array",
+        "from_list_2_0/3"
+      ],
+      [
+        "array",
+        "grow_1/3"
+      ],
+      [
+        "array",
+        "new/3"
+      ],
+      [
+        "array",
+        "pad/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 5,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "m_enum/3"
+      ],
+      [
+        "diameter_codegen",
+        "msg2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "name2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "rec2msg/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "mapfoldl_3/8"
+      ],
+      [
+        "array",
+        "mapfoldr_3/8"
+      ],
+      [
+        "array",
+        "sparse_mapfoldl_3/9"
+      ],
+      [
+        "array",
+        "sparse_mapfoldr_3/9"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_imported_avp_name/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_custom_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_enumerated_avp/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_trace",
+        "disable_profile/1"
+      ],
+      [
+        "ssl_trace",
+        "enable_profile/1"
+      ],
+      [
+        "ssl_trace",
+        "switch/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "array",
+        "find_bits/2"
+      ],
+      [
+        "array",
+        "old_sparse_foldl_1/6"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "call_only",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp_name/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_header/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "remod/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-22-'/0"
+      ],
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-7-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "dumb/3"
+      ],
+      [
+        "group",
+        "xterm/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "format_io_request_log/1"
+      ],
+      [
+        "group",
+        "format_status/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssh_cli",
+        "claim_encoding/1"
+      ],
+      [
+        "ssh_cli",
+        "has_chars/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "grow/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "array",
+        "is_fix/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-c_imported_avp_name/2-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "a_record/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "arity/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_msg_header/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "do_write/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "eaf/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "getr/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-0-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_data",
+        "'-data_test_/0-fun-12-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_data",
+        "'-get_directory_module_tests/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_data",
+        "'-objfile_test/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function2",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_data",
+        "check_arity/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "try_end",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_data",
+        "get_module_tests/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_data",
+        "iter_id/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_function",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_data",
+        "parse_function/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_data",
+        "trivial_generator_test_/0"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-37-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "eunit_test",
+        "'-macro_test_/0-fun-49-'/0"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "eunit_test",
+        "'-multi_setup/2-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "update_record",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "'-xterm/3-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "do_setopts/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "get_line_edlin/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "init/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "log_io_request/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "group",
+        "putc_request/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "save_line_buffer/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "server_name/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "group",
+        "up_stack/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_index",
+        "'-ext_index_instances/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_index",
+        "add_ram_index/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_index",
+        "dirty_select/3"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "mnesia_index",
+        "ext_index_instances/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "mnesia_index",
+        "init_indecies/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssh_cli",
+        "get_echo/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssh_cli",
+        "ssh_dbg_format/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_trace",
+        "'-try_handle_trace/4-fun-0-'/9"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_trace",
+        "get_write_fun/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_trace",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_trace",
+        "new_proc/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_function2",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_trace",
+        "start_dbg_tracer/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_trace",
+        "write_txt/4"
+      ]
+    ]
+  }
+]

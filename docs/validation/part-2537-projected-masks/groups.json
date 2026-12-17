@@ -1,0 +1,3373 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 95,
+    "modules": 13,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "entry/4"
+      ],
+      [
+        "dbg_wx_win",
+        "menu_name/2"
+      ],
+      [
+        "dbg_wx_win",
+        "verify/2"
+      ],
+      [
+        "demo",
+        "init/1"
+      ],
+      [
+        "edoc",
+        "'-check_forms/3-fun-0-'/3"
+      ],
+      [
+        "edoc",
+        "run/2"
+      ],
+      [
+        "edoc",
+        "target_dir_info/4"
+      ],
+      [
+        "ex_webview",
+        "create_buttons/2"
+      ],
+      [
+        "ex_webview",
+        "create_pair/3"
+      ],
+      [
+        "httpd_response",
+        "create_header/2"
+      ],
+      [
+        "httpd_response",
+        "send_response_old/3"
+      ],
+      [
+        "httpd_response",
+        "send_status/4"
+      ],
+      [
+        "megaco",
+        "conn_info/1"
+      ],
+      [
+        "megaco",
+        "enable_trace/2"
+      ],
+      [
+        "megaco",
+        "info/0"
+      ],
+      [
+        "megaco",
+        "ms1/0"
+      ],
+      [
+        "megaco",
+        "os_info/0"
+      ],
+      [
+        "megaco",
+        "user_info/1"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_model/2"
+      ],
+      [
+        "snmp_conf",
+        "mk_addr_string_ntoa/3"
+      ],
+      [
+        "snmp_config",
+        "'-write_agent_snmp_vacm_conf/3-fun-3-'/3"
+      ],
+      [
+        "snmp_config",
+        "'-write_config_file/6-fun-0-'/3"
+      ],
+      [
+        "snmp_config",
+        "append_config_file/7"
+      ],
+      [
+        "snmp_config",
+        "ask_priv_key/2"
+      ],
+      [
+        "snmp_config",
+        "close_config_file/3"
+      ],
+      [
+        "snmp_config",
+        "config2/0"
+      ],
+      [
+        "snmp_config",
+        "config_agent_snmp/2"
+      ],
+      [
+        "snmp_config",
+        "config_agent_sys/0"
+      ],
+      [
+        "snmp_config",
+        "config_agent_transport/1"
+      ],
+      [
+        "snmp_config",
+        "config_agent_transports/2"
+      ],
+      [
+        "snmp_config",
+        "config_manager_sys/0"
+      ],
+      [
+        "snmp_config",
+        "do_verify_address/3"
+      ],
+      [
+        "snmp_config",
+        "ensure_started/1"
+      ],
+      [
+        "snmp_config",
+        "mk_name/2"
+      ],
+      [
+        "snmp_config",
+        "read_config_file/4"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_key2/3"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_conf/5"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_notify_conf/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_params_conf/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_vacm_conf/3"
+      ],
+      [
+        "snmp_config",
+        "write_config_file/6"
+      ],
+      [
+        "snmp_misc",
+        "format_vb/2"
+      ],
+      [
+        "snmp_misc",
+        "mk_msg_flags/2"
+      ],
+      [
+        "snmp_misc",
+        "sleep/1"
+      ],
+      [
+        "snmp_misc",
+        "verify_behaviour/2"
+      ],
+      [
+        "snmpa",
+        "print_mib_variables2/2"
+      ],
+      [
+        "snmpa_agent",
+        "'-handle_mibs_cache_request/2-fun-0-'/2"
+      ],
+      [
+        "snmpa_agent",
+        "check_enums/4"
+      ],
+      [
+        "snmpa_agent",
+        "do_filter_notification/2"
+      ],
+      [
+        "snmpa_agent",
+        "do_get/2"
+      ],
+      [
+        "snmpa_agent",
+        "do_get/3"
+      ],
+      [
+        "snmpa_agent",
+        "do_get/4"
+      ],
+      [
+        "snmpa_agent",
+        "do_get_bulk/6"
+      ],
+      [
+        "snmpa_agent",
+        "do_get_next/2"
+      ],
+      [
+        "snmpa_agent",
+        "do_handle_send_trap/8"
+      ],
+      [
+        "snmpa_agent",
+        "do_init/4"
+      ],
+      [
+        "snmpa_agent",
+        "do_subagent_set/1"
+      ],
+      [
+        "snmpa_agent",
+        "get_agent_info/3"
+      ],
+      [
+        "snmpa_agent",
+        "handle_pdu2/7"
+      ],
+      [
+        "snmpa_agent",
+        "handle_send_trap/3"
+      ],
+      [
+        "snmpa_agent",
+        "init/1"
+      ],
+      [
+        "snmpa_agent",
+        "maybe_call/2"
+      ],
+      [
+        "snmpa_agent",
+        "proc_mem/1"
+      ],
+      [
+        "snmpa_agent",
+        "send_discovery/8"
+      ],
+      [
+        "snmpa_agent",
+        "terminating_discovery_stage2/0"
+      ],
+      [
+        "snmpa_agent",
+        "terminating_trigger_username/0"
+      ],
+      [
+        "snmpa_agent",
+        "worker_loop/2"
+      ],
+      [
+        "snmpa_agent",
+        "worker_maybe_announce_available/2"
+      ],
+      [
+        "snmpa_local_db",
+        "dets_size/1"
+      ],
+      [
+        "snmpa_local_db",
+        "do_dets_open/3"
+      ],
+      [
+        "snmpa_local_db",
+        "get_info/2"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_create_row/5"
+      ],
+      [
+        "snmpa_local_db",
+        "init/1"
+      ],
+      [
+        "snmpa_local_db",
+        "table_construct_row/4"
+      ],
+      [
+        "snmpa_local_db",
+        "table_get/3"
+      ],
+      [
+        "snmpm_config",
+        "agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "check_agent_config/2"
+      ],
+      [
+        "snmpm_config",
+        "cre_counter/2"
+      ],
+      [
+        "snmpm_config",
+        "cre_stats_counter/2"
+      ],
+      [
+        "snmpm_config",
+        "default_manager_config/1"
+      ],
+      [
+        "snmpm_config",
+        "dets_backup/4"
+      ],
+      [
+        "snmpm_config",
+        "get_stats_counter/1"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_user/2"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_user_from_sec_name/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_load_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "init_engine/0"
+      ],
+      [
+        "snmpm_config",
+        "is_known_engine_id/1"
+      ],
+      [
+        "snmpm_config",
+        "read_file/4"
+      ],
+      [
+        "snmpm_config",
+        "read_file/5"
+      ],
+      [
+        "snmpm_config",
+        "reset_stats_counter/1"
+      ],
+      [
+        "snmpm_config",
+        "reset_usm_cache/1"
+      ],
+      [
+        "snmpm_config",
+        "set_engine_boots/1"
+      ],
+      [
+        "snmpm_config",
+        "system_info/1"
+      ],
+      [
+        "snmpm_config",
+        "usm_user_info/3"
+      ],
+      [
+        "snmpm_config",
+        "which_users/0"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 53,
+    "modules": 11,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "'-create_menu_item/5-fun-2-'/6"
+      ],
+      [
+        "edoc",
+        "expand_opts/1"
+      ],
+      [
+        "edoc",
+        "file/2"
+      ],
+      [
+        "megaco",
+        "format_timestamp/3"
+      ],
+      [
+        "snmp_conf",
+        "check_address/2"
+      ],
+      [
+        "snmp_conf",
+        "check_ip/2"
+      ],
+      [
+        "snmp_conf",
+        "read/3"
+      ],
+      [
+        "snmp_config",
+        "append_config_file/6"
+      ],
+      [
+        "snmp_config",
+        "config_manager2/0"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_agent/0"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_agents/1"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_user/0"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_users/1"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_usms/1"
+      ],
+      [
+        "snmp_config",
+        "is_members/2"
+      ],
+      [
+        "snmp_config",
+        "snmp_agent2/0"
+      ],
+      [
+        "snmp_config",
+        "verify_netif_recbuf_or_sndbuf/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/6"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/7"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/3"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/5"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_usm_conf/4"
+      ],
+      [
+        "snmp_misc",
+        "format_timestamp/3"
+      ],
+      [
+        "snmp_misc",
+        "keyreplaceadd/4"
+      ],
+      [
+        "snmpa",
+        "log_to_io/2"
+      ],
+      [
+        "snmpa",
+        "log_to_io/3"
+      ],
+      [
+        "snmpa",
+        "log_to_txt/2"
+      ],
+      [
+        "snmpa",
+        "log_to_txt/4"
+      ],
+      [
+        "snmpa",
+        "send_trap/4"
+      ],
+      [
+        "snmpa_agent",
+        "'-handle_call/3-fun-2-'/4"
+      ],
+      [
+        "snmpa_agent",
+        "check_octet_string/5"
+      ],
+      [
+        "snmpa_agent",
+        "discovery/6"
+      ],
+      [
+        "snmpa_agent",
+        "do_send_trap/8"
+      ],
+      [
+        "snmpa_agent",
+        "handle_pdu/8"
+      ],
+      [
+        "snmpa_agent",
+        "worker/4"
+      ],
+      [
+        "snmpa_agent",
+        "worker_start/0"
+      ],
+      [
+        "snmpa_conf",
+        "community_entry/1"
+      ],
+      [
+        "snmpa_local_db",
+        "do_init/4"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_delete/3"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_delete/4"
+      ],
+      [
+        "snmpa_local_db",
+        "table_find_first_after/4"
+      ],
+      [
+        "snmpa_local_db",
+        "table_find_first_after_maybe_same/4"
+      ],
+      [
+        "snmpm_config",
+        "'-dets_backup/5-fun-0-'/3"
+      ],
+      [
+        "snmpm_config",
+        "do_init/1"
+      ],
+      [
+        "snmpm_config",
+        "do_update_agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "ensure_agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "incr_counter/3"
+      ],
+      [
+        "snmpm_config",
+        "incr_stats_counter/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_config_opts/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_illegal/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_mandatory/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_config/3"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_config2/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 21,
+    "modules": 10,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "create_menu_item/5"
+      ],
+      [
+        "edoc",
+        "expand_sources/5"
+      ],
+      [
+        "httpd_response",
+        "split_header/2"
+      ],
+      [
+        "megaco",
+        "'-nc/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "megaco",
+        "'-ni/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmp_conf",
+        "'-check_sec_model/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmp_conf",
+        "check_mandatory/2"
+      ],
+      [
+        "snmp_conf",
+        "check_transport_opts/3"
+      ],
+      [
+        "snmp_conf",
+        "read_check/5"
+      ],
+      [
+        "snmp_config",
+        "verify_lines/4"
+      ],
+      [
+        "snmp_misc",
+        "check_tag_list/3"
+      ],
+      [
+        "snmp_misc",
+        "is_BitString/1"
+      ],
+      [
+        "snmp_misc",
+        "is_oid2/1"
+      ],
+      [
+        "snmp_misc",
+        "is_string/1"
+      ],
+      [
+        "snmpa",
+        "'-print_mib_tables/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpa",
+        "'-print_mib_variables/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "filter_notification/3"
+      ],
+      [
+        "snmpa_agent",
+        "validate_get_v1_2/1"
+      ],
+      [
+        "snmpm_config",
+        "'-check_manager_config/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmpm_config",
+        "fix_agent_config/2"
+      ],
+      [
+        "snmpm_config",
+        "update_mini_mib/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 14,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "update_break/2"
+      ],
+      [
+        "httpd_response",
+        "traverse_modules/2"
+      ],
+      [
+        "megaco",
+        "find_file/2"
+      ],
+      [
+        "snmp_conf",
+        "check_oid/1"
+      ],
+      [
+        "snmp_conf",
+        "check_taddress/2"
+      ],
+      [
+        "snmp_conf",
+        "mk_taddress/2"
+      ],
+      [
+        "snmp_conf",
+        "tdomain_to_domain/1"
+      ],
+      [
+        "snmp_misc",
+        "is_oid/1"
+      ],
+      [
+        "snmp_misc",
+        "multi_map/2"
+      ],
+      [
+        "snmp_misc",
+        "str_xor/2"
+      ],
+      [
+        "snmpa_agent",
+        "validate_next_v1_2/3"
+      ],
+      [
+        "snmpa_local_db",
+        "get_elements/2"
+      ],
+      [
+        "snmpm_config",
+        "'-which_users/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpm_config",
+        "select_lowest_supported_version/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 29,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc",
+        "'-toc/3-fun-0-'/3"
+      ],
+      [
+        "edoc",
+        "parse_file/4"
+      ],
+      [
+        "edoc",
+        "toc/3"
+      ],
+      [
+        "megaco",
+        "try_load/2"
+      ],
+      [
+        "snmp_conf",
+        "do_read/3"
+      ],
+      [
+        "snmp_config",
+        "read_and_parse_term/2"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_files/11"
+      ],
+      [
+        "snmpa_agent",
+        "get_err_i/1"
+      ],
+      [
+        "snmpa_agent",
+        "increment_counter/3"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_backup/2"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_delete_row/4"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_set_elements/5"
+      ],
+      [
+        "snmpa_local_db",
+        "table_loop/5"
+      ],
+      [
+        "snmpa_local_db",
+        "table_loop2/5"
+      ],
+      [
+        "snmpa_local_db",
+        "table_max_col/6"
+      ],
+      [
+        "snmpa_local_db",
+        "terminate/2"
+      ],
+      [
+        "snmpm_config",
+        "dets_backup/5"
+      ],
+      [
+        "snmpm_config",
+        "do_load_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_eboots/1"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_eltime/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_backup/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_register_user/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_unload_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_update_usm_user_info/4"
+      ],
+      [
+        "snmpm_config",
+        "increment_counter/4"
+      ],
+      [
+        "snmpm_config",
+        "read_agents_config_file/1"
+      ],
+      [
+        "snmpm_config",
+        "read_manager_config_file/1"
+      ],
+      [
+        "snmpm_config",
+        "read_users_config_file/1"
+      ],
+      [
+        "snmpm_config",
+        "terminate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 11,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc",
+        "read_source/2"
+      ],
+      [
+        "edoc",
+        "read_source_2/2"
+      ],
+      [
+        "edoc",
+        "toc/2"
+      ],
+      [
+        "httpd_response",
+        "send_response/3"
+      ],
+      [
+        "snmp_conf",
+        "mk_addr_string_ntoa/2"
+      ],
+      [
+        "snmp_conf",
+        "read_fd/6"
+      ],
+      [
+        "snmp_config",
+        "do_host/1"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_community_conf/1"
+      ],
+      [
+        "snmp_misc",
+        "mem_size/1"
+      ],
+      [
+        "snmpa_agent",
+        "handle_discovery_stage1_finish/4"
+      ],
+      [
+        "snmpm_config",
+        "dets_open/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 7,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "create_menus/4"
+      ],
+      [
+        "edoc",
+        "fll/3"
+      ],
+      [
+        "httpd_response",
+        "add_default_headers/2"
+      ],
+      [
+        "snmp_misc",
+        "verify_behaviour2/2"
+      ],
+      [
+        "snmpa",
+        "'-which_transports/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "terminate/2"
+      ],
+      [
+        "snmpa_local_db",
+        "set_new_row/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 20,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_atom/2"
+      ],
+      [
+        "snmp_config",
+        "guess_agent_name/0"
+      ],
+      [
+        "snmp_config",
+        "guess_engine_name/0"
+      ],
+      [
+        "snmp_misc",
+        "get_option/2"
+      ],
+      [
+        "snmp_misc",
+        "get_option/3"
+      ],
+      [
+        "snmpa",
+        "system_start_time/0"
+      ],
+      [
+        "snmpa_agent",
+        "'-do_send_trap/8-fun-0-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "'-handle_pdu/8-fun-0-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "'-worker/4-fun-0-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "backup_server_stop/1"
+      ],
+      [
+        "snmpa_agent",
+        "handle_get_log_type/1"
+      ],
+      [
+        "snmpa_agent",
+        "handle_get_request_limit/1"
+      ],
+      [
+        "snmpa_agent",
+        "handle_set_log_type/2"
+      ],
+      [
+        "snmpa_agent",
+        "handle_set_request_limit/2"
+      ],
+      [
+        "snmpa_agent",
+        "local_engine_id/1"
+      ],
+      [
+        "snmpa_agent",
+        "originating_disco_opts/0"
+      ],
+      [
+        "snmpa_agent",
+        "terminating_disco_opts/0"
+      ],
+      [
+        "snmpm_config",
+        "'-do_update_agent_info/2-fun-0-'/2"
+      ],
+      [
+        "snmpm_config",
+        "check_agent_config/1"
+      ],
+      [
+        "snmpm_config",
+        "init_agent_config/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 10,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc",
+        "check_forms/3"
+      ],
+      [
+        "edoc",
+        "helpful_message/1"
+      ],
+      [
+        "megaco",
+        "format_long_timestamp/1"
+      ],
+      [
+        "megaco",
+        "format_short_timestamp/1"
+      ],
+      [
+        "snmp_conf",
+        "read/2"
+      ],
+      [
+        "snmp_misc",
+        "format_long_timestamp/1"
+      ],
+      [
+        "snmp_misc",
+        "format_short_timestamp/1"
+      ],
+      [
+        "snmpa_agent",
+        "del_notification_filter/2"
+      ],
+      [
+        "snmpa_agent",
+        "handle_mibs_cache_request/2"
+      ],
+      [
+        "snmpm_config",
+        "read_usm_config_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 9,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "ask_auth_key/2"
+      ],
+      [
+        "snmp_misc",
+        "now/1"
+      ],
+      [
+        "snmpa",
+        "make_pretty_mib/1"
+      ],
+      [
+        "snmpa_agent",
+        "process_pdu/5"
+      ],
+      [
+        "snmpa_local_db",
+        "table_set_status/7"
+      ],
+      [
+        "snmpm_config",
+        "agent_info/2"
+      ],
+      [
+        "snmpm_config",
+        "do_user_info/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_agent_entry/2"
+      ],
+      [
+        "snmpm_config",
+        "which_agents/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 19,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "add_break/3"
+      ],
+      [
+        "demo",
+        "load_example/2"
+      ],
+      [
+        "httpd_response",
+        "send_header/3"
+      ],
+      [
+        "snmpa_agent",
+        "do_set/2"
+      ],
+      [
+        "snmpa_agent",
+        "handle_backup/2"
+      ],
+      [
+        "snmpa_agent",
+        "handle_send_trap/8"
+      ],
+      [
+        "snmpa_agent",
+        "maybe_forward_trap/7"
+      ],
+      [
+        "snmpa_agent",
+        "maybe_send_trap/8"
+      ],
+      [
+        "snmpa_agent",
+        "start_mib_server/4"
+      ],
+      [
+        "snmpa_agent",
+        "start_net_if/6"
+      ],
+      [
+        "snmpa_agent",
+        "start_note_store/3"
+      ],
+      [
+        "snmpm_config",
+        "check_agent_config/12"
+      ],
+      [
+        "snmpm_config",
+        "do_update_agent_info/2"
+      ],
+      [
+        "snmpm_config",
+        "fix_agent_config/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_register_agent/3"
+      ],
+      [
+        "snmpm_config",
+        "handle_unregister_agent/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_unregister_usm_user/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_update_agent_info/2"
+      ],
+      [
+        "snmpm_config",
+        "handle_update_agent_info/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc",
+        "fix_last_line/1"
+      ],
+      [
+        "snmp_conf",
+        "check_packet_size/1"
+      ],
+      [
+        "snmp_config",
+        "verify_dets_auto_save/1"
+      ],
+      [
+        "snmp_config",
+        "verify_irb_user/1"
+      ],
+      [
+        "snmp_config",
+        "verify_netif_req_limit/1"
+      ],
+      [
+        "snmp_config",
+        "verify_user_id/1"
+      ],
+      [
+        "snmp_misc",
+        "format/3"
+      ],
+      [
+        "snmpm_config",
+        "verify_conf_db_dir/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_default_agent_config/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_engine_id/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_name/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_sec_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_address_ip/2"
+      ],
+      [
+        "snmp_conf",
+        "check_address_ip_port/2"
+      ],
+      [
+        "snmp_conf",
+        "check_transport_address/2"
+      ],
+      [
+        "snmpa",
+        "verbosity/2"
+      ],
+      [
+        "snmpa_agent",
+        "add_notification_filter/3"
+      ],
+      [
+        "snmpa_agent",
+        "register_notification_filter/5"
+      ],
+      [
+        "snmpa_agent",
+        "validate_err/3"
+      ],
+      [
+        "snmpa_agent",
+        "workers_start/1"
+      ],
+      [
+        "snmpa_local_db",
+        "table_func/4"
+      ],
+      [
+        "snmpm_config",
+        "do_update_usm_user_info/4"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_auth/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user_priv/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ex_webview",
+        "handle_info/2"
+      ],
+      [
+        "snmp_conf",
+        "check_integer/2"
+      ],
+      [
+        "snmp_conf",
+        "check_string/2"
+      ],
+      [
+        "snmp_conf",
+        "check_timer/1"
+      ],
+      [
+        "snmp_config",
+        "config/0"
+      ],
+      [
+        "snmp_config",
+        "config_agent/0"
+      ],
+      [
+        "snmp_config",
+        "config_manager/0"
+      ],
+      [
+        "snmpa_agent",
+        "validate_err/2"
+      ],
+      [
+        "snmpm_config",
+        "stop_backup_server/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_irb/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_server_nis/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 11,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ex_webview",
+        "update_passive_boxes/2"
+      ],
+      [
+        "snmp_conf",
+        "check_transport_port_ranges/1"
+      ],
+      [
+        "snmp_conf",
+        "do_check_emask/1"
+      ],
+      [
+        "snmp_conf",
+        "read_files/3"
+      ],
+      [
+        "snmp_config",
+        "process_ata_vsns/5"
+      ],
+      [
+        "snmpa_agent",
+        "add_usm_users/1"
+      ],
+      [
+        "snmpa_agent",
+        "disco_opts/0"
+      ],
+      [
+        "snmpa_agent",
+        "subagents_verbosity/2"
+      ],
+      [
+        "snmpm_config",
+        "do_handle_register_agent/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_mibs/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_versions/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "demo",
+        "handle_event/2"
+      ],
+      [
+        "edoc",
+        "find_invalid_unicode/1"
+      ],
+      [
+        "snmpa_agent",
+        "handle_acm_error/6"
+      ],
+      [
+        "snmpa_agent",
+        "handle_discovery_response/2"
+      ],
+      [
+        "snmpa_agent",
+        "process_msg/8"
+      ],
+      [
+        "snmpa_local_db",
+        "code_change/3"
+      ],
+      [
+        "snmpm_config",
+        "init_usm_user_config/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "do_check_imask/1"
+      ],
+      [
+        "snmp_config",
+        "prepend_lines/3"
+      ],
+      [
+        "snmp_misc",
+        "is_tmask_match/3"
+      ],
+      [
+        "snmpa_agent",
+        "handle_backup_res/2"
+      ],
+      [
+        "snmpm_config",
+        "get_engine_boots/0"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_cache/1"
+      ],
+      [
+        "snmpm_config",
+        "user_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ex_webview",
+        "handle_event/2"
+      ],
+      [
+        "httpd_response",
+        "generate_and_send_response/1"
+      ],
+      [
+        "httpd_response",
+        "send_body/3"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_atl_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_config_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_term_disco_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_atl_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_config_opt/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_opt/2"
+      ],
+      [
+        "snmpa_agent",
+        "check_integer/3"
+      ],
+      [
+        "snmpa_agent",
+        "net_if_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 10,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/4"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_target_addr_conf/6"
+      ],
+      [
+        "snmp_config",
+        "write_manager_snmp_conf/5"
+      ],
+      [
+        "snmpa",
+        "send_notification/3"
+      ],
+      [
+        "snmpa",
+        "send_notification/4"
+      ],
+      [
+        "snmpa",
+        "send_notification/5"
+      ],
+      [
+        "snmpa",
+        "send_notification/6"
+      ],
+      [
+        "snmpa",
+        "send_notification/7"
+      ],
+      [
+        "snmpa_agent",
+        "start_link/5"
+      ],
+      [
+        "snmpm_config",
+        "do_dets_open/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "delete_break/1"
+      ],
+      [
+        "snmp_config",
+        "default_dir/2"
+      ],
+      [
+        "snmp_config",
+        "verify_dir/1"
+      ],
+      [
+        "snmpa_local_db",
+        "dets_open/3"
+      ],
+      [
+        "snmpm_config",
+        "do_usm_user_info/2"
+      ],
+      [
+        "snmpm_config",
+        "get_agent_mp_model/1"
+      ],
+      [
+        "snmpm_config",
+        "is_known_engine_id/2"
+      ],
+      [
+        "snmpm_config",
+        "select_lowest_supported_version/0"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco",
+        "conn_info/2"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_model/1"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_model/3"
+      ],
+      [
+        "snmp_misc",
+        "format_val/4"
+      ],
+      [
+        "snmpa_local_db",
+        "delete/3"
+      ],
+      [
+        "snmpa_local_db",
+        "insert/4"
+      ],
+      [
+        "snmpa_local_db",
+        "lookup/3"
+      ],
+      [
+        "snmpa_local_db",
+        "match/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 8,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "'-read_fd/6-fun-0-'/3"
+      ],
+      [
+        "snmp_conf",
+        "mk_addr_string/1"
+      ],
+      [
+        "snmp_config",
+        "'-sort_lines/2-fun-0-'/3"
+      ],
+      [
+        "snmpa_agent",
+        "add_nf/4"
+      ],
+      [
+        "snmpa_agent",
+        "handle_call/3"
+      ],
+      [
+        "snmpa_agent",
+        "handle_info/2"
+      ],
+      [
+        "snmpa_agent",
+        "make_value_a_correct_value/3"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_atl_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_config_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_disco_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_orig_disco_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_term_disco_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_atl_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_config_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_manager_opts/2"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file_services/2"
+      ],
+      [
+        "snmp_misc",
+        "get_sec_level/1"
+      ],
+      [
+        "snmpm_config",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "cheat/3"
+      ],
+      [
+        "snmpa_agent",
+        "handle_cast/2"
+      ],
+      [
+        "snmpa_local_db",
+        "handle_info/2"
+      ],
+      [
+        "snmpa_local_db",
+        "table_search_next/4"
+      ],
+      [
+        "snmpm_config",
+        "agent_info/1"
+      ],
+      [
+        "snmpm_config",
+        "check_user_config/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_info/2"
+      ],
+      [
+        "snmpm_config",
+        "init_user_config/1"
+      ],
+      [
+        "snmpm_config",
+        "oid_to_name/1"
+      ],
+      [
+        "snmpm_config",
+        "oid_to_type/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_mandatory_option/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_option/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc",
+        "application/3"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp/2"
+      ],
+      [
+        "snmp_config",
+        "config_manager_snmp_usm/0"
+      ],
+      [
+        "snmp_config",
+        "verify_port_number/1"
+      ],
+      [
+        "snmp_config",
+        "verify_pos_integer/1"
+      ],
+      [
+        "snmp_config",
+        "verify_timeout/1"
+      ],
+      [
+        "snmpm_config",
+        "user_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "snmp_config",
+        "'-write_agent_snmp_target_params_conf/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpa",
+        "'-print_mib_tables2/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmpa",
+        "'-print_mib_variables2/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmpa_agent",
+        "'-handle_call/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "'-handle_call/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "snmpa_agent",
+        "'-handle_call/3-lc$^3/1-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_agent_snmp_usm_conf2/3"
+      ],
+      [
+        "snmpa_agent",
+        "handle_snmp_pdu/8"
+      ],
+      [
+        "snmpa_agent",
+        "invalidate_ca_cache/0"
+      ],
+      [
+        "snmpm_config",
+        "check_manager_config/2"
+      ],
+      [
+        "snmpm_config",
+        "do_agent_info/3"
+      ],
+      [
+        "snmpm_config",
+        "register_agent/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco",
+        "load/2"
+      ],
+      [
+        "snmpa_local_db",
+        "dets_filename/2"
+      ],
+      [
+        "snmpm_config",
+        "dets_filename/2"
+      ],
+      [
+        "snmpm_config",
+        "mk_target_name/3"
+      ],
+      [
+        "snmpm_config",
+        "unregister_agent/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tagged_tuple",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco",
+        "nc/1"
+      ],
+      [
+        "megaco",
+        "ni/1"
+      ],
+      [
+        "snmp_config",
+        "write_sys_config_file/2"
+      ],
+      [
+        "snmpm_config",
+        "get_engine_time/0"
+      ],
+      [
+        "snmpm_config",
+        "get_usm_etime/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "convert_usm_key/2"
+      ],
+      [
+        "snmpa",
+        "print_mib_info/1"
+      ],
+      [
+        "snmpa",
+        "print_mib_tables/1"
+      ],
+      [
+        "snmpa",
+        "print_mib_variables/1"
+      ],
+      [
+        "snmpa_agent",
+        "get_stats_counters/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc",
+        "set_app_default/3"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_usm_conf/5"
+      ],
+      [
+        "snmpa_agent",
+        "handle_discovery/8"
+      ],
+      [
+        "snmpa_agent",
+        "worker_short_name/2"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco",
+        "do_format_short_timestamp/2"
+      ],
+      [
+        "snmp_misc",
+        "do_format_short_timestamp/2"
+      ],
+      [
+        "snmp_misc",
+        "is_reportable/1"
+      ],
+      [
+        "snmpm_config",
+        "ensure_config/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_emask/1"
+      ],
+      [
+        "snmp_config",
+        "verify_passwd/1"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_key/3"
+      ],
+      [
+        "snmpa",
+        "discovery/6"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_misc",
+        "format_pdu/2"
+      ],
+      [
+        "snmpa_agent",
+        "validate_next_v1/2"
+      ],
+      [
+        "snmpm_config",
+        "check_manager_config/1"
+      ],
+      [
+        "snmpm_config",
+        "handle_call/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "httpd_response",
+        "map_status_code/2"
+      ],
+      [
+        "snmp_conf",
+        "which_domain/1"
+      ],
+      [
+        "snmpm_config",
+        "remove_duplicates/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "verify_transport_address/2"
+      ],
+      [
+        "snmpa_agent",
+        "verbosity/2"
+      ],
+      [
+        "snmpa_conf",
+        "target_params_entry/4"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_config_file/5"
+      ],
+      [
+        "snmp_misc",
+        "is_crypto_supported/1"
+      ],
+      [
+        "snmpa_local_db",
+        "'-handle_call/3-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_eq_exact",
+    "functions": 27,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "tdomain_to_family/1"
+      ],
+      [
+        "snmp_config",
+        "verify_agent_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_atl_repair/1"
+      ],
+      [
+        "snmp_config",
+        "verify_atl_seqno/1"
+      ],
+      [
+        "snmp_config",
+        "verify_atl_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_bool/1"
+      ],
+      [
+        "snmp_config",
+        "verify_db_init_error/1"
+      ],
+      [
+        "snmp_config",
+        "verify_dets_repair/1"
+      ],
+      [
+        "snmp_config",
+        "verify_irb/1"
+      ],
+      [
+        "snmp_config",
+        "verify_mib_storage_action/1"
+      ],
+      [
+        "snmp_config",
+        "verify_mib_storage_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_notif_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_port_number_info/1"
+      ],
+      [
+        "snmp_config",
+        "verify_prio/1"
+      ],
+      [
+        "snmp_config",
+        "verify_retransmission_timeout/1"
+      ],
+      [
+        "snmp_config",
+        "verify_sec_level/1"
+      ],
+      [
+        "snmp_config",
+        "verify_sec_model/1"
+      ],
+      [
+        "snmp_config",
+        "verify_sec_type/1"
+      ],
+      [
+        "snmp_config",
+        "verify_term_disco_behaviour/1"
+      ],
+      [
+        "snmp_config",
+        "verify_transport_domain/1"
+      ],
+      [
+        "snmp_config",
+        "verify_transport_kind/1"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_auth_protocol/1"
+      ],
+      [
+        "snmp_config",
+        "verify_usm_priv_protocol/1"
+      ],
+      [
+        "snmp_config",
+        "verify_verbosity/1"
+      ],
+      [
+        "snmp_config",
+        "verify_version/1"
+      ],
+      [
+        "snmp_config",
+        "verify_versions/1"
+      ],
+      [
+        "snmp_config",
+        "verify_yes_or_no/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco",
+        "info/2"
+      ],
+      [
+        "snmpm_config",
+        "'-agent_info/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "snmpm_config",
+        "get_agent_user_info/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_agent_config/3"
+      ],
+      [
+        "snmpm_config",
+        "versions/0"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "mk_bytes/1"
+      ],
+      [
+        "snmp_conf",
+        "mk_word/2"
+      ],
+      [
+        "snmp_misc",
+        "is_auth/1"
+      ],
+      [
+        "snmp_misc",
+        "is_priv/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "put_list",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "write_agent_snmp_context_conf/1"
+      ],
+      [
+        "snmp_config",
+        "write_agent_snmp_standard_conf/2"
+      ],
+      [
+        "snmp_config",
+        "write_manager_snmp_conf/4"
+      ],
+      [
+        "snmpa_agent",
+        "spawn_thread/7"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_mp_model/1"
+      ],
+      [
+        "snmp_conf",
+        "check_sec_level/1"
+      ],
+      [
+        "snmp_config",
+        "verify_module/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ex_webview",
+        "do_init/1"
+      ],
+      [
+        "snmp_misc",
+        "tag_delimiter_found/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "megaco",
+        "'-find_file/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "snmpa_agent",
+        "mapfoldl/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "megaco",
+        "handle_trace/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_conf_auto_save/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_address/3"
+      ],
+      [
+        "snmpa_local_db",
+        "dets_backup/5"
+      ]
+    ]
+  },
+  {
+    "reference": "call_last",
+    "generated": "trim",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_conf",
+        "do_check_timer/4"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "process_ata_address/1"
+      ],
+      [
+        "snmpa_conf",
+        "'-write_community_conf/2-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "read_lines/3"
+      ],
+      [
+        "snmpa_agent",
+        "handle_me_of/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "write_agent_snmp_files/12"
+      ],
+      [
+        "snmpm_config",
+        "verify_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_misc",
+        "symbolify_oid/2"
+      ],
+      [
+        "snmpm_config",
+        "verify_user_behaviour/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_agent",
+        "do_handle_pdu/8"
+      ],
+      [
+        "snmpm_config",
+        "verify_usm_user/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "make_response_pdu/5"
+      ],
+      [
+        "snmpm_config",
+        "unregister_user/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_agent",
+        "start_link/4"
+      ],
+      [
+        "snmpa_local_db",
+        "start_link/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_local_db",
+        "handle_cast/2"
+      ],
+      [
+        "snmpm_config",
+        "init_mini_mib_elems/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_pid",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_local_db",
+        "proc_mem/1"
+      ],
+      [
+        "snmpm_config",
+        "proc_mem/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_boolean",
+    "generated": "move",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa",
+        "log_to_txt/3"
+      ],
+      [
+        "snmpa",
+        "log_to_txt/6"
+      ],
+      [
+        "snmpa",
+        "log_to_txt/7"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "agent_info/1"
+      ],
+      [
+        "snmpa_agent",
+        "note_store_info/1"
+      ],
+      [
+        "snmpa_agent",
+        "validate_get_v1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "do_unload_mib/1"
+      ],
+      [
+        "snmpm_config",
+        "get_info/0"
+      ],
+      [
+        "snmpm_config",
+        "verify_module/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "handle_register_usm_user/1"
+      ],
+      [
+        "snmpm_config",
+        "init_mini_mib2/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_agent_config/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "incr_timer_value/2"
+      ],
+      [
+        "snmp_config",
+        "verify_max_message_size/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa",
+        "load_mib/2"
+      ],
+      [
+        "snmpa",
+        "unload_mib/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa",
+        "print_mib_tables/2"
+      ],
+      [
+        "snmpa",
+        "print_mib_variables/2"
+      ]
+    ]
+  },
+  {
+    "reference": "deallocate",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_agent",
+        "local_db_info/0"
+      ],
+      [
+        "snmpa_agent",
+        "symbolic_store_info/0"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "'catch'",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "mib_server_info/0"
+      ],
+      [
+        "snmpa_agent",
+        "subagents_verbosity/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_agent",
+        "notif_worker_start/0"
+      ],
+      [
+        "snmpa_agent",
+        "set_worker_start/0"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "line",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "'-handle_call/3-fun-0-'/3"
+      ],
+      [
+        "snmpm_config",
+        "verify_network_interface_behaviour/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_conf_dir/1"
+      ],
+      [
+        "snmpm_config",
+        "verify_log_dir/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dbg_wx_win",
+        "motion/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc",
+        "parse_file/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_ext_last",
+    "generated": "call_ext",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc",
+        "scan_and_parse/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ex_webview",
+        "button/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_imask/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "check_port/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_conf",
+        "keyorder/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "'-write_agent_snmp_files/11-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "snmp_config",
+        "'-write_agent_snmp_target_params_conf/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "ask/3"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "config_sys/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "sort_lines/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file_agent_disco_opt/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file_service/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_config",
+        "write_sys_config_file_service_opts/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmp_misc",
+        "diff/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa",
+        "current_get/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa",
+        "gc_mibs_cache/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa",
+        "print_mib_tables2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa",
+        "register_notification_filter/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "check_size/3"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "mk_next_oid/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "tr_var/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_pid",
+    "generated": "test,is_pid",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpa_agent",
+        "worker_stop/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpa_conf",
+        "do_write_target_addr_conf/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "'-dets_backup/4-fun-0-'/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "code_change/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "register_user/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "update_usm_user_info/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "user_info/0"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_log_size/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_mandatory_options/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_someof/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_user/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_last",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "snmpm_config",
+        "verify_version/2"
+      ]
+    ]
+  }
+]

@@ -9,7 +9,15 @@ internal sealed partial class BeamModuleCompiler
         internal static bool MayPlanOrderedAtoms(FunctionDefinition function) =>
             function.Clauses.Count >= 2 && function.Clauses.All(clause => clause.Guard is null)
             && function.Clauses.Any(clause => clause.Patterns.Any(pattern => ReadAtomPattern(pattern).Key is not null))
-            && function.Clauses.Any(clause => LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Call));
+            && (function.Clauses.Any(clause => LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Call))
+                || IsBooleanConstruction(function));
+
+        private static bool IsBooleanConstruction(FunctionDefinition function) =>
+            function.Clauses.Count == 2
+            && function.Clauses.All(clause => clause.Body is Expr.List or Expr.Tuple or Expr.Variable
+                && clause.Patterns.Any(pattern => ReadAtomPattern(pattern).Key?.Name
+                    is ErlangBooleanAtoms.True or ErlangBooleanAtoms.False))
+            && function.Clauses.Any(clause => clause.Body is Expr.List or Expr.Tuple);
 
         internal bool TryEmitPlannedOrderedAtoms(FunctionDefinition function)
         {

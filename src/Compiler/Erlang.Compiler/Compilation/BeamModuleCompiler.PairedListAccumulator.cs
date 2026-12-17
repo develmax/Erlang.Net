@@ -210,8 +210,184 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // A strict pair match dominates the allocation. Both fields have
+        // continuations across the call, so project directly into their homes.
+        private bool TryEmitPairReplyFold(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [
+                            Pattern.List { Items: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }], Tail: Pattern.Variable tail },
+                            Pattern.Variable acc
+                        ],
+                    Body: Expr.Case { Value: Expr.Call { Arguments: [Expr.Variable input, var options] } step, Clauses.Count: 2 } decision
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Nil } or Pattern.List { Items.Count: 0, Tail: null }, Pattern.Variable result],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom done }, Expr.Call finish] }
+                }
+                ]
+                || !DistinctBindings(
+                    key,
+                    value,
+                    tail,
+                    acc
+                ) || !DistinctBindings(result)
+                || input.Name != value.Name || !TryFoldSourceConstant(options, out var constant)
+                || !MatchesVariables(finish.Arguments, result)
+                || !TryResolveOrdinaryCallTarget(step, out var source)
+                || !TryResolveOrdinaryCallTarget(finish, out var finalizer)
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            var arms = new List<(Atom Tag, Action Emit)>();
+            foreach (var arm in decision.Clauses)
+            {
+                if (arm.Guard is not null || arm.Patterns is not [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable payload]
+                    }] || !DistinctBindings(
+                        key,
+                        value,
+                        tail,
+                        acc,
+                        payload
+                    ))
+                {
+                    return false;
+                }
+
+                if (arm.Body is Expr.Call
+                    {
+                        Module: null, DynamicRemote: false, Arguments: [Expr.Variable rest, Expr.List
+                        {
+                            Items: [Expr.Tuple { Items: [Expr.Variable name, Expr.Variable element] }], Tail: Expr.Variable list
+                        }]
+                    } loop && loop.Function == function.Name && rest.Name == tail.Name && name.Name == key.Name
+                    && element.Name == payload.Name && list.Name == acc.Name)
+                {
+                    arms.Add((tag, EmitNext));
+                }
+                else if (arm.Body is Expr.Tuple
+                {
+                    Items: [Expr.Literal { Value: Atom outer }, Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom inner }, Expr.Variable item, Expr.Variable detail]
+                    }]
+                } && item.Name == value.Name && detail.Name == payload.Name)
+                {
+                    arms.Add((tag, () => EmitStop(outer, inner)));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            arms.Sort((left, right) => AtomDispatchOrder.Compare(left.Tag, right.Tag));
+            if (arms[0].Tag.Equals(arms[1].Tag))
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int high = Label();
+            int low = Label();
+            int empty = Label();
+            int invalid = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                3
+            );
+            EmitTupleArityGuard(2, 2, failure);
+            EmitFrameAllocation(4, 4);
+            SaveOutgoingX(3, 2);
+            SaveOutgoingX(1, 3);
+            owner.EmitTuplePart(
+                2,
+                0,
+                1,
+                outputTag: YRegisterTag
+            );
+            owner.EmitTuplePart(
+                2,
+                1,
+                0,
+                outputTag: YRegisterTag
+            );
+            owner.EmitConstant(constant, 1);
+            ReloadOutgoingY(0, 0);
+            EmitBranchCall(step with { Module = source }, location);
+
+            // The selector must survive both arity and tag failure. The
+            // payload is live on every selected edge and can be read once.
+            EmitTupleArityGuard(0, 2, invalid);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitAtomSelection(
+                1,
+                invalid,
+                arms[0].Tag.Name,
+                low,
+                arms[1].Tag.Name,
+                high
+            );
+            Mark(high);
+            arms[1].Emit();
+            Mark(low);
+            arms[0].Emit();
+
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            EmitFrameAllocation(2, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(finish with { Module = finalizer }, location);
+            EmitOwnedRecordHeap(3, 1);
+            EmitTaggedValue(done, 0, 0);
+            owner.EmitFrameReturn(0);
+            EmitBinaryCaseFailure(decision, invalid, 0);
+
+            return true;
+
+            void EmitNext()
+            {
+                EmitOwnedRecordHeap(3 + ConsHeapWords, 3);
+                owner.EmitTagMatchTuple(0, (YRegisterTag, 1), (XRegisterTag, 2));
+                owner.Op(PutList, XRegisterTag, 0);
+                owner.Operand(YRegisterTag, 3);
+                owner.Operand(XRegisterTag, 1);
+                ReloadOutgoingY(2, 0);
+                owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, 2);
+                owner.Operand(LabelTag, entry);
+                owner.Operand(BeamWire.UnsignedTag, 4);
+            }
+
+            void EmitStop(Atom outer, Atom inner)
+            {
+                EmitOwnedRecordHeap(7, 3);
+                owner.EmitTupleHeader(XRegisterTag, 3);
+                owner.LiteralOperand(inner);
+                owner.Operand(YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 2);
+                EmitTaggedValue(outer, 0, 0);
+                owner.EmitFrameReturn(4);
+            }
+        }
+
         private bool TryEmitPairedListAccumulator(FunctionDefinition function)
         {
+            if (TryEmitPairReplyFold(function))
+            {
+                return true;
+            }
+
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null
                 || function.Clauses is not [var first, var second])
             {

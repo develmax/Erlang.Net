@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=catch_select,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{ok,{a,b,c}}=M:wrap(a,b,c),{'EXIT',{args,fail,missing,q}}=(catch M:wrap(fail,missing,q)),{'EXIT',otherwise}=(catch M:wrap(fail,otherwise,q)),
+{{d,e},d}=M:retained(d,e),{'EXIT',{args,fail,missing}}=(catch M:retained(fail,missing)),io:format("ok~n"),halt().

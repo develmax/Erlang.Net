@@ -1,0 +1,107 @@
+~ '-filtered/2-fun-0-'/2
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,call_boolean},{atom,'-filtered/2-fun-0-'},2}
+{label,2}
+{allocate,0,2}
+{call_ext,2,{extfunc,lists,member,2}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return
+~ checked/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,call_boolean},{atom,checked},1}
+{label,2}
+{allocate,0,1}
+{call,1,{call_boolean,known,1}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return
+~ filtered/2
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,call_boolean},{atom,filtered},2}
+{label,2}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{call_boolean,'-filtered/2-fun-0-',2},0,uniq,{x,1},{list,[{x,1}]}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ has_key/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,call_boolean},{atom,has_key},2}
+{label,2}
+{allocate,0,2}
+{move,{x,1},{x,2}}
+{move,{integer,1},{x,1}}
+{call_ext,3,{extfunc,lists,keymember,3}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return
+~ keep/2
+{label,1}
+{line,[{location,[],12}]}
+{func_info,{atom,call_boolean},{atom,keep},2}
+{label,2}
+{allocate,0,2}
+{move,{x,1},{x,2}}
+{move,{integer,1},{x,1}}
+{call_ext,3,{extfunc,lists,keyfind,3}}
+{bif,'not',{f,0},[{tr,{x,0},{t_union,{t_atom,any},none,none,{t_tuple,0,false,#{}},none,none}}],{x,0}}
+{deallocate,0}
+return
+~ known/1
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,call_boolean},{atom,known},1}
+{label,2}
+{bif,'=:=',{f,0},[{x,0},{atom,on}],{x,0}}
+return
+~ member/2
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,call_boolean},{atom,member},2}
+{label,2}
+{allocate,0,2}
+{swap,{x,0},{x,1}}
+{call_ext,2,{extfunc,lists,member,2}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,call_boolean},{atom,module_info},0}
+{label,2}
+{move,{atom,call_boolean},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,call_boolean},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,call_boolean},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ opaque/1
+{label,1}
+{line,[{location,[],9}]}
+{func_info,{atom,call_boolean},{atom,opaque},1}
+{label,2}
+{allocate,0,1}
+{call,1,{call_boolean,unknown,1}}
+{bif,'not',{f,0},[{tr,{x,0},{t_atom,any}}],{x,0}}
+{deallocate,0}
+return
+~ unknown/1
+{label,1}
+{line,[{location,[],10}]}
+{func_info,{atom,call_boolean},{atom,unknown},1}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,0},{atom,on}]}
+{move,{atom,true},{x,0}}
+return
+{label,3}
+{move,{atom,undecided},{x,0}}
+return

@@ -604,8 +604,349 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record ProjectedListCall(
+            Expr.Call Target,
+            Term Constant,
+            int Width,
+            Atom? Key,
+            bool IncludeKey
+        );
+
+        // Group constructor columns before allocating any destinations. On a
+        // failed shape or key test the original selector must still be live.
+        private bool TryEmitProjectedListDispatch(FunctionDefinition function)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not (null or { SelfName: null, CaptureCount: 1, GuardFailure: null })
+                || function.Arity is not (2 or 3) || function.Clauses is not [var first, .., { Guard: null } fallback]
+                || !HasUnconditionalParameters(fallback))
+            {
+                return false;
+            }
+
+            bool separate = function.Arity == 3;
+            int selector = !separate && first.Patterns[0] is Pattern.Tuple ? 0 : 1;
+            var original = (Pattern.Variable)fallback.Patterns[selector];
+            if (recursiveClosure is not null && (selector != 0 || separate) || IsWildcard(original) || fallback.Body is not Expr.Call
+                {
+                    Module: null, DynamicRemote: false,
+                    Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom reason }, var rejected] }]
+                } reject || !entries.ContainsKey((reject.Function, 1)))
+            {
+                return false;
+            }
+
+            if (separate)
+            {
+                if (rejected is not Expr.Tuple pair || !MatchesVariables(pair.Items, original, (Pattern.Variable)fallback.Patterns[2]))
+                {
+                    return false;
+                }
+            }
+            else if (rejected is not Expr.Variable bad || bad.Name != original.Name)
+            {
+                return false;
+            }
+
+            if (!separate && selector == 1 && TryEmitGuardedListContinuation(function, Reject))
+            {
+                return true;
+            }
+
+            var rows = new List<ProjectedListCall>();
+            foreach (var clause in function.Clauses.SkipLast(1))
+            {
+                if (clause.Guard is not null || clause.Patterns[1 - selector] is not Pattern.Variable context
+                    || clause.Body is not Expr.Call
+                    {
+                        Module: not (null or ErlangModuleNames.Module), DynamicRemote: false,
+                        Arguments: [Expr.Variable sink, var literal, Expr.List { Items: var items, Tail: null }]
+                    } target || context.Name != sink.Name || !AttributeLiteral.TryNormalizeConstant(literal, out var constant))
+                {
+                    return false;
+                }
+
+                IReadOnlyList<Pattern> fields;
+                if (separate)
+                {
+                    fields = [clause.Patterns[1], clause.Patterns[2]];
+                }
+                else if (clause.Patterns[selector] is Pattern.Tuple tuple)
+                {
+                    fields = tuple.Items;
+                }
+                else
+                {
+                    return false;
+                }
+
+                if (fields.Count < 2 || fields.Count + function.Arity >= FirstReservedXRegister)
+                {
+                    return false;
+                }
+
+                var values = new List<Pattern.Variable>();
+                Pattern leading = fields[0];
+                bool includeKey = leading is AliasPattern;
+                if (leading is AliasPattern alias)
+                {
+                    if (!TryReadPatternAlias(alias, out var binding, out leading))
+                    {
+                        return false;
+                    }
+
+                    values.Add(binding);
+                }
+
+                Atom? key = (leading as Pattern.Literal)?.Value as Atom;
+                if (key is null && (separate || includeKey))
+                {
+                    return false;
+                }
+
+                foreach (var field in fields.Skip(key is null ? 0 : 1))
+                {
+                    if (field is not Pattern.Variable value)
+                    {
+                        return false;
+                    }
+
+                    values.Add(value);
+                }
+
+                if (values.Count < 2 || !DistinctBindings([context, .. values]) || !MatchesVariables(items, [.. values]))
+                {
+                    return false;
+                }
+
+                rows.Add(new ProjectedListCall(
+                    target,
+                    constant,
+                    fields.Count,
+                    key,
+                    includeKey
+                ));
+            }
+
+            var groups = rows.GroupBy(row => row.Width).OrderByDescending(group => group.Key).ToArray();
+            if (groups.Any(group => group.Count() > 1 && (group.Any(row => row.Key is null)
+                || group.Select(row => row.Key).Distinct().Count() != group.Count()))
+                || groups.Any(group => group.Any(row => row.IncludeKey) && !group.All(row => row.IncludeKey))
+                || separate && rows.Count < 2)
+            {
+                return false;
+            }
+
+            int failure = Label();
+            var labels = groups.Select(group => (Arity: group.Key, Label: groups.Length > 1 ? Label() : 0)).ToArray();
+            if (!separate)
+            {
+                if (groups.Length == 1)
+                {
+                    EmitTupleArityGuard(selector, groups[0].Key, failure);
+                }
+                else
+                {
+                    owner.EmitTupleArityDispatch(failure, labels.Reverse().ToArray(), selector);
+                }
+            }
+
+            for (int i = 0; i < groups.Length; i++)
+            {
+                if (labels[i].Label != 0)
+                {
+                    Mark(labels[i].Label);
+                }
+
+                var group = groups[i];
+                int keyRegister = separate ? selector : function.Arity;
+                if (!separate && group.First().Key is not null)
+                {
+                    owner.EmitTuplePart(selector, 0, keyRegister);
+                }
+
+                if (!separate && group.First().IncludeKey)
+                {
+                    for (int index = 1; index < group.Key; index++)
+                    {
+                        owner.EmitTuplePart(selector, index, keyRegister + index);
+                    }
+                }
+
+                if (group.Count() == 1)
+                {
+                    var row = group.First();
+                    if (row.Key is not null)
+                    {
+                        EmitExactInput(keyRegister, row.Key, failure);
+                    }
+
+                    EmitBody(row, row.Key);
+                    continue;
+                }
+
+                // beam_ssa_share retains the first equivalent target in
+                // switch order. Layout visits the distinct targets in reverse.
+                var ordered = group.OrderBy(row => row.Key!, Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+                var blocks = ordered.GroupBy(row => (row.Target.Module, row.Target.Function, row.Constant, row.IncludeKey))
+                    .Select(block => (Rows: block.ToArray(), Label: Label())).ToArray();
+                EmitLiteralBranches(keyRegister, failure, blocks.SelectMany(block =>
+                    block.Rows.Select(row => ((Term)row.Key!, block.Label))).ToArray());
+                foreach (var block in blocks.Reverse())
+                {
+                    Mark(block.Label);
+                    var row = block.Rows[0];
+                    EmitBody(row, block.Rows.Length == 1 ? row.Key : null);
+                }
+            }
+
+            Mark(failure);
+            Reject();
+
+            return true;
+
+            void Reject()
+            {
+                EmitOwnedRecordHeap(separate ? 6 : 3, separate ? function.Arity : selector + 1);
+                if (separate)
+                {
+                    owner.EmitTagMatchTuple(0, (XRegisterTag, 1), (XRegisterTag, 2));
+                }
+
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(reason);
+                owner.Operand(XRegisterTag, separate ? 0 : selector);
+                EmitRegisterTailTarget(reject, 1);
+            }
+
+            void EmitBody(ProjectedListCall row, Atom? singleton)
+            {
+                int start = row.Key is null || row.IncludeKey ? 0 : 1;
+                int count = row.Width - start;
+                int words = count * ConsHeapWords;
+                int scratch = separate ? 2 : selector;
+                if (separate)
+                {
+                    EmitOwnedRecordHeap(words, function.Arity);
+                }
+                else if (row.IncludeKey)
+                {
+                    // The key and the remaining projections are live at
+                    // the switch. The original tuple dies on the chosen edge.
+                    EmitOwnedRecordHeap(words, row.Width + function.Arity);
+                }
+                else
+                {
+                    EmitOwnedRecordHeap(words, function.Arity);
+                    for (int index = 0; index < count; index++)
+                    {
+                        int destination = index + 1 == count ? selector : function.Arity + index;
+                        owner.EmitTuplePart(selector, start + index, destination);
+                    }
+                }
+
+                int? tail = null;
+                for (int index = count - 1; index >= 0; index--)
+                {
+                    int source = separate ? index + 1
+                        : index + 1 == count && !row.IncludeKey ? selector : function.Arity + index;
+                    if (index == 0 && row.IncludeKey && singleton is not null)
+                    {
+                        EmitBranchCons(() => owner.LiteralOperand(singleton), tail, 2);
+                    }
+                    else
+                    {
+                        EmitBranchCons(() => owner.Operand(XRegisterTag, source), tail, index == 0 ? 2 : scratch);
+                    }
+
+                    tail = scratch;
+                }
+
+                if (selector == 0)
+                {
+                    owner.MoveToX0(XRegisterTag, 1);
+                }
+
+                owner.EmitConstant(row.Constant, 1);
+                EmitRegisterTailTarget(row.Target, 3);
+            }
+        }
+
+        private bool TryEmitGuardedListContinuation(FunctionDefinition function, Action reject)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [global::Erlang.Pattern.Variable { }, Pattern.List { Items: [], Tail: null } or Pattern.Literal { Value: Nil }],
+                    Body: Expr empty
+                },
+                {
+                    Patterns: [Pattern.Variable context, Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest }],
+                    Guard: Expr.Call { Function: AutoImportNames.IsList, Arguments: [Expr.Variable tested] } guard,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call
+                        {
+                            DynamicRemote: false, Module: not (null or ErlangModuleNames.Module),
+                            Arguments: [Expr.Variable receiver, Expr literal, Expr.List { Items: [Expr.Variable item], Tail: null }]
+                        } effect,
+                            Expr.Call { Module: null, DynamicRemote: false } recur
+                        ]
+                    }
+                }, _]
+                || !DistinctBindings(context, head, rest) || head.Name != tested.Name || !owner.ResolvesErlangBif(guard)
+                || receiver.Name != context.Name || item.Name != head.Name || recur.Function != function.Name
+                || !MatchesVariables(recur.Arguments, context, rest) || !entries.ContainsKey((recur.Function, function.Arity))
+                || !AttributeLiteral.TryNormalizeConstant(literal, out var constant)
+                || !AttributeLiteral.TryNormalizeConstant(empty, out var done))
+            {
+                return false;
+            }
+
+            // Match the cons before nil. The failed head guard must retain
+            // the whole list for the default clause. Only the call needs Y.
+            int nil = Label();
+            int failure = Label();
+            owner.EmitNonemptyList(1, nil);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                3
+            );
+            owner.Op(IsList, LabelTag, failure);
+            owner.Operand(XRegisterTag, 2);
+            EmitFrameAllocation(4, 2, ConsHeapWords);
+            SaveOutgoingX(3, 0);
+            SaveOutgoingX(0, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 2), null, 2);
+            owner.EmitConstant(constant, 1);
+            var at = EmitBranchCall(effect, location);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.MoveToX0(YRegisterTag, 1);
+            EmitBranchTail(recur, 2, at);
+            Mark(nil);
+            owner.EmitNilTest(XRegisterTag, 1, failure);
+            owner.EmitConstant(done, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(failure);
+            reject();
+
+            return true;
+        }
+
         private bool TryEmitTupleListTailCall(FunctionDefinition function)
         {
+            if (function.Clauses.Count > 1)
+            {
+                return TryEmitProjectedListDispatch(function);
+            }
+
             if (function.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause))
             {
                 return false;

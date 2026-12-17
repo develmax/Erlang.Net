@@ -1,0 +1,77 @@
+{
+  "dialyzer_dep": {
+    "total": 63,
+    "equal": 18,
+    "old": 17,
+    "gained": [
+      "all_vars/2"
+    ],
+    "lost": [],
+    "changed": [
+      "all_vars/2"
+    ],
+    "extra": 0
+  },
+  "diameter_codegen": {
+    "total": 184,
+    "equal": 95,
+    "old": 94,
+    "gained": [
+      "to_upper/1"
+    ],
+    "lost": [],
+    "changed": [
+      "to_upper/1"
+    ],
+    "extra": 2
+  },
+  "diameter_service": {
+    "total": 242,
+    "equal": 81,
+    "old": 81,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "erl_pp": {
+    "total": 178,
+    "equal": 86,
+    "old": 86,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "pubkey_cert_records": {
+    "total": 43,
+    "equal": 20,
+    "old": 20,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "snmpa_target_cache": {
+    "total": 42,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "ttb": {
+    "total": 174,
+    "equal": 75,
+    "old": 74,
+    "gained": [
+      "'-collect_files/1-fun-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-collect_files/1-fun-1-'/1"
+    ],
+    "extra": 1
+  }
+}

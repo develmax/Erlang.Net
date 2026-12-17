@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=tftp_lib,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+P=self(),C=M:parse_config([{host,{127,0,0,1}}]),config=element(1,C),P=element(2,C),
+{'EXIT',{badarg,bad}}=(catch M:parse_config(bad)),
+io:format("ok~n"),halt().

@@ -1,0 +1,7 @@
+Module	Function	Instruction	Reference	Generated
+application_master	handle_msg/2	5	{test,is_tuple,{f,8},[{x,0}]}	{test,is_tuple,{f,10},[{x,0}]}
+application_master	init/3	24	{test,is_eq,{f,3},[{y,2},{x,0}]}	{move,{x,0},{y,1}}
+application_master	loop_it/4	5	{allocate,5,4}	{allocate,9,4}
+application_master	main_loop/2	5	{allocate,2,2}	{allocate,4,2}
+application_master	start_it/4	5	{allocate,4,4}	{allocate,8,4}
+application_master	start_it_old/4	5	{get_tuple_element,{x,3},4,{x,3}}	{jump,{f,4}}

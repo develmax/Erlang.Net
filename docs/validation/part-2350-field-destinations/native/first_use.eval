@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=first_use,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{ok,[0,1,2,3]}=M:finish({info,a,b,c,[0,1]},[3,2],ok),
+T={entry,other,client},V={client,erlang:phash2(T)},V=M:unpack(T),
+W={client,erlang:phash2(other)},W=M:early(T),
+X={client,erlang:phash2(other),erlang:phash2(client)},X=M:sequence(T),
+try M:finish({info,a,b,c,bad},[],ok) of _->error(accepted) catch error:badarg->ok end,
+try M:unpack({other,x,y}) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

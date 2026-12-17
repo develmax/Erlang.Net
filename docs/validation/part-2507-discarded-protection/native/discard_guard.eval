@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=discard_guard,{module,M}=code:load_abs(filename:rootname(File)),
+[]=M:run(no,{box,a,0,1}),a=erase(saved),[]=M:run(no,{box,b,0,4}),b=erase(saved),
+{'EXIT',{function_clause,_}}=catch M:run(no,{other,a,0,1}),
+{'EXIT',_}=M:used([]),ok=M:used([ok]),done=M:plain([]),done=M:plain([ok]),
+{a,{box,a,{a,b},{box,a,{a,b},undefined}}}=M:fresh(a,b),a=erase(saved),
+{'EXIT',{{badrecord,wrong},_}}=catch M:unknown(a,wrong),a=erase(saved),
+io:format("ok~n"),halt().

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "refresh-pins.py", line 26, in <module>
+    compiler_rows(resource)
+  File "refresh-pins.py", line 17, in compiler_rows
+    patch(manifest, dependency)
+  File "<string>", line 34, in patch
+ValueError: not enough values to unpack (expected 1, got 0)

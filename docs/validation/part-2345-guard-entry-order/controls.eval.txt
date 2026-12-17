@@ -1,0 +1,16 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    Walk=fun Check([{test,is_integer,F,[R]},{test,Op,G,Args}|T]) when F=/=G,Op=:=is_lt;F=/=G,Op=:=is_ge->
+      lists:any(fun(X)->case X of {integer,_}->true;_->false end end,Args) orelse Check(T);
+      Check([{test,is_tagged_tuple,F,[A|_]},{test,is_tagged_tuple,F,[B|_]},{get_tuple_element,A,_,X},{test,is_eq_exact,F,[X,_]},{get_tuple_element,B,_,X},{test,is_eq_exact,F,[X,_]}|_])->true;
+      Check([{test,is_tagged_tuple,F,[A|_]},{get_tuple_element,A,_,X},{test,is_eq_exact,F,[X,_]},{test,is_tagged_tuple,F,[B|_]},{get_tuple_element,B,_,X},{test,is_eq_exact,F,[X,_]}|_])->true;
+      Check([_|T])->Check(T);Check([])->false end,
+    Walk(Ins) orelse
+      (lists:any(fun(I)->case I of {call_ext,0,{extfunc,erlang,Bif,0}}->erl_bifs:is_safe(erlang,Bif,0);_->false end end, Ins)
+      andalso lists:any(fun(I)->Opcode(I)=:=call_last end, Ins))
+    end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

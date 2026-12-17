@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=dbg_wx_break_win,{module,M}=code:load_abs(filename:rootname(File)),try M:create_win(none,none,unsupported,none,none) of _->error(missing) catch error:{case_clause,unsupported}->ok end,io:format("ok~n"),halt().

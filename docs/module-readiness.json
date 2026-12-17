@@ -35,7 +35,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Sha256": "988FA0A2CBBC5925F981C6B84597A9C3F315BD9A6A878BF58B6953D033BF8B0A"
+      "Sha256": "0E609D073E0F9AEF064C90FC5AE49D1B8912B77E8DCB504C8A48E3EBF461A036"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CompileException.cs",
@@ -34682,7 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part 2183 checks protected arguments, guarded lookups, deferred constructors and monitor copies on 48 Windows candidates and 285 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
+        "Part 2581 checks capture types on 7 candidates and 41 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",

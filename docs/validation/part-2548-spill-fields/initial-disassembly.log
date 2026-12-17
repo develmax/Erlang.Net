@@ -1,0 +1,3 @@
+=erl_crash_dump:0.5
+Thu Dec 17 05:18:58 2026
+Slogan: Runtime terminating during boot ({{badmatch,{error,eexist}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{lists,foreach_1,2,[{file,"lists.erl"},{line,2641}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})

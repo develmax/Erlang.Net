@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=ct_ssh,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ok=logger:set_primary_config(level,none),
+F='-init/3-fun-0-',1=erlang:trace_pattern({M,F,2},[{'_',[],[{return_trace}]}],[local]),
+Opts=[{connect_timeout,15},{port,1},{ssh,n},{sftp,n},{silently_accept_hosts,false},{user_interaction,false},bad,{k,1},{k,2},{a,b,c}],
+{P,Ref}=spawn_monitor(fun()->receive go -> {'EXIT',{{case_clause,local_only},_}}=(catch M:init(t,{local_only,undefined,0},Opts)) end end),
+1=erlang:trace(P,true,[call]),P!go,
+receive {'DOWN',Ref,process,P,normal}->ok after 4000->exit(no_exit) end,
+Wait=erlang:trace_delivered(P),receive {trace_delivered,P,Wait}->ok after 1000->exit(wait) end,
+Read=fun Loop(Acc)->receive {trace,P,return_from,{M,F,2},R}->Loop([R|Acc]) after 0->Acc end end,
+Rows=Read([]),true=(length(Rows)=:=length(Opts)),[{k,1},{connect_timeout,15}]=hd(Rows),
+io:format("ok~n"),halt().

@@ -1,0 +1,19 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    Ops=[Opcode(I)||I<-Ins,Opcode(I)=/=line],
+    lists:any(fun(I)->lists:any(fun({extfunc,erlang,display,1})->true;({extfunc,erlang,display_string,_})->true;(_)->false end,tuple_to_list(I)) end,[I||I<-Ins,is_tuple(I)]) orelse
+    lists:any(fun({call_ext,_,{extfunc,lists,droplast,1}})->true;({call_ext_only,_,{extfunc,lists,droplast,1}})->true;(_)->false end,Ins) orelse
+      (lists:any(fun({test,is_nil,_,_})->true;(_)->false end,Ins) andalso lists:member(get_list,Ops) andalso
+      lists:any(fun({test,is_eq_exact,_,_})->true;(_)->false end,Ins) andalso length(Ops)<18) orelse
+      (lists:member(get_hd,Ops) andalso lists:any(fun({test,is_nonempty_list,_,_})->true;(_)->false end,Ins) andalso
+       lists:member(jump,Ops) andalso length(Ops)<30) orelse
+    lists:any(fun({get_list,_,{y,_},{y,_}})->true;(_)->false end,Ins) andalso lists:member(trim,Ops) orelse
+      (lists:any(fun({get_tuple_element,{y,_},_,{x,_}})->true;(_)->false end,Ins) andalso
+       lists:member(allocate,Ops) andalso lists:member(call_ext_last,Ops) andalso
+       lists:member(call_ext,Ops) andalso length(Ops)<36)
+    end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

@@ -1027,6 +1027,195 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitProjectedPairNotification(function);
         }
 
+        // A missing key and a non-map have different successors. Allocate
+        // the continuation below the type test, then join the lookup and
+        // the constant default with only the values used by later calls.
+        private bool TryEmitDefaultMapContinuation(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable map],
+                        Body: Expr.Sequence sequence
+                    }]
+                || sequence.Items is not [Expr.Match { Pattern: Pattern.Variable selected, Value: var lookup }, ..]
+                || !DistinctBindings(input, map, selected)
+                || !IsDefaultMapRead(
+                    lookup,
+                    map.Name,
+                    out var key,
+                    out var fallback
+                ))
+            {
+                return false;
+            }
+
+            string? sizeBinding = null;
+            Expr.Call? measure = null;
+            Expr.Call? convert = null;
+            Expr.Call? bypass = null;
+            Term? smallTag = null;
+            IReadOnlyList<Expr> continuation = sequence.Items;
+            if (sequence.Items is [_, Expr.Case
+                {
+                    Value: Expr.Call
+                    {
+                        Function: AutoImportNames.IolistSize, DynamicRemote: false,
+                        Arguments: [Expr.Variable measured]
+                    } size,
+                    Clauses: [
+                    {
+                        Patterns: [Pattern.Variable count], Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Greater,
+                            Left: Expr.Variable number, Right: Expr.Variable bound
+                        }, Body: Expr.Sequence large
+                    },
+                    {
+                        Patterns: [var otherwise], Guard: null, Body: Expr.Call
+                        {
+                            Arguments: [
+                            var identifier, Expr.Variable unchanged, Expr.Variable same]
+                        } small
+                    }
+                    ]
+                }])
+            {
+                if (!owner.ResolvesErlangBif(size) || measured.Name != input.Name
+                    || !DistinctBindings(
+                        input,
+                        map,
+                        selected,
+                        count
+                    ) || number.Name != count.Name
+                    || bound.Name != selected.Name || !IsWildcard(otherwise) || !HasOrdinaryClosedTryTarget(small)
+                    || !TryFoldSourceConstant(identifier, out smallTag) || unchanged.Name != input.Name || same.Name != map.Name)
+                {
+                    return false;
+                }
+
+                sizeBinding = count.Name;
+                measure = size;
+                bypass = small;
+                continuation = large.Items;
+            }
+
+            if (continuation.Count != (measure is null ? 3 : 2)
+                || continuation[^2] is not Expr.Match
+                {
+                    Pattern: Pattern.Variable result,
+                    Value: Expr.Call { Arguments: [var data, Expr.Variable limit] } process
+                }
+                || !DistinctBindings(
+                    input,
+                    map,
+                    selected,
+                    result
+                ) || limit.Name != selected.Name
+                || !TryResolveOrdinaryCallTarget(process, out var module)
+                || continuation[^1] is not Expr.Call { Arguments: [var tag, Expr.Variable output, Expr.Variable saved] } next
+                || !HasOrdinaryClosedTryTarget(next) || !TryFoldSourceConstant(tag, out var marker)
+                || output.Name != result.Name || saved.Name != map.Name)
+            {
+                return false;
+            }
+
+            if (measure is not null)
+            {
+                if (data is not Expr.Call { Module: not null, DynamicRemote: false, Arguments: [Expr.Variable value] } transform
+                    || value.Name != input.Name || result.Name == sizeBinding)
+                {
+                    return false;
+                }
+
+                convert = transform;
+            }
+            else if (data is not Expr.Variable direct || direct.Name != input.Name)
+            {
+                return false;
+            }
+
+            int invalid = Label();
+            owner.Op(IsMap, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 1);
+            var previous = location;
+            int shortPath = 0;
+            if (measure is null)
+            {
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(1, 0);
+                EmitKnownMapDefault(
+                    XRegisterTag,
+                    1,
+                    1,
+                    key,
+                    fallback
+                );
+            }
+            else
+            {
+                EmitFrameAllocation(2, 3);
+                EmitFrameInitialization(0, 1);
+                SaveOutgoingX(1, 1);
+                SaveOutgoingX(0, 2);
+                EmitKnownMapDefault(
+                    XRegisterTag,
+                    1,
+                    0,
+                    () => owner.LiteralOperand(key),
+                    fallback,
+                    savedSlot: 0
+                );
+                ReloadOutgoingY(2, 0);
+                owner.EmitCallLine(measure, previous);
+                Call(ErlangModuleNames.Module, measure.Function, 1);
+                previous = CallLocation(measure, previous);
+                shortPath = Label();
+                owner.Op(IsLess, LabelTag, shortPath);
+                owner.Operand(YRegisterTag, 0);
+                owner.EmitTypedRegister(0, IntegerTypeBits, lower: 0);
+                ReloadOutgoingY(2, 0);
+                var slots = new Dictionary<string, int>(StringComparer.Ordinal) { [map.Name] = 1, [selected.Name] = 0 };
+                CompactCallSlots(slots, 3);
+                owner.EmitCallLine(convert!, previous);
+                Call(convert!.Module, convert.Function, 1);
+                previous = CallLocation(convert, previous);
+                ReloadOutgoingY(slots[selected.Name], 1);
+                slots.Remove(selected.Name);
+                CompactCallSlots(slots, 2);
+            }
+
+            owner.EmitCallLine(process, previous);
+            Call(module, process.Function, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 2);
+            Tail(next, marker, 1);
+            if (bypass is not null)
+            {
+                Mark(shortPath);
+                ReloadOutgoingY(1, 2);
+                ReloadOutgoingY(2, 1);
+                Tail(bypass, smallTag!, 3);
+            }
+
+            Mark(invalid);
+            EmitDefaultMapError(XRegisterTag, 1, null);
+
+            return true;
+
+            void Tail(Expr.Call target, Term prefix, int frame)
+            {
+                owner.EmitConstant(prefix, 0);
+                int address = entries[(target.Function, target.Arguments.Count)];
+                EmitTailLocal(owner.LocalCallTarget(target.Function, target.Arguments.Count, address), target.Arguments.Count, frame);
+            }
+        }
+
         private bool IsDefaultMapRead(
             Expr expression,
             string name,
@@ -1049,6 +1238,21 @@ internal sealed partial class BeamModuleCompiler
             int destination,
             Term key,
             Term fallback
+        ) => EmitKnownMapDefault(
+            tag,
+            register,
+            destination,
+            () => owner.LiteralOperand(key),
+            fallback
+        );
+
+        private void EmitKnownMapDefault(
+            int tag,
+            int register,
+            int destination,
+            Action emitKey,
+            Term fallback,
+            int? savedSlot = null
         )
         {
             int missing = Label();
@@ -1057,11 +1261,16 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitTypedRegister(register, MapTypeBits, registerTag: tag);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, 2);
-            owner.LiteralOperand(key);
+            emitKey();
             owner.Operand(XRegisterTag, destination);
+            if (savedSlot is int slot)
+            {
+                SaveOutgoingX(destination, slot);
+            }
+
             owner.Op(Jump, LabelTag, done);
             Mark(missing);
-            owner.EmitConstant(fallback, destination);
+            owner.EmitConstant(fallback, savedSlot ?? destination, savedSlot.HasValue ? YRegisterTag : XRegisterTag);
             Mark(done);
         }
 
@@ -1691,7 +1900,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private static bool ReadAtomGuardKeys(Expr guard, string input, List<Atom> keys)
+        internal static bool ReadAtomGuardKeys(Expr guard, string input, List<Atom> keys)
         {
             if (guard is Expr.GuardAlternatives alternatives)
             {

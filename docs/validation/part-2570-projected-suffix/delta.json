@@ -1,0 +1,83 @@
+{
+  "cover": {
+    "total": 278,
+    "equal": 125,
+    "old": 125,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 3
+  },
+  "erl_lint": {
+    "total": 612,
+    "equal": 143,
+    "old": 139,
+    "gained": [
+      "'-check_deprecated/2-fun-3-'/2",
+      "'-check_removed/2-fun-3-'/2",
+      "'-check_unsafe/2-fun-3-'/2",
+      "'-check_unused_records/2-fun-4-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-check_deprecated/2-fun-3-'/2",
+      "'-check_removed/2-fun-3-'/2",
+      "'-check_unsafe/2-fun-3-'/2",
+      "'-check_unused_records/2-fun-4-'/2"
+    ],
+    "extra": 8
+  },
+  "inet_tcp_dist": {
+    "total": 59,
+    "equal": 26,
+    "old": 26,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "leex": {
+    "total": 198,
+    "equal": 69,
+    "old": 68,
+    "gained": [
+      "'-out_dfa_edges/2-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-out_dfa_edges/2-fun-0-'/2"
+    ],
+    "extra": 1
+  },
+  "mnesia_schema": {
+    "total": 344,
+    "equal": 116,
+    "old": 115,
+    "gained": [
+      "'-init_backends/0-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init_backends/0-fun-0-'/2"
+    ],
+    "extra": 4
+  },
+  "observer_port_wx": {
+    "total": 47,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "observer_sock_wx": {
+    "total": 47,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  }
+}
