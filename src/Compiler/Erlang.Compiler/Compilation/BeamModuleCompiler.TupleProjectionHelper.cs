@@ -80,7 +80,10 @@ internal sealed partial class BeamModuleCompiler
 
             int entry = owner.nextLabel - 1;
             int empty = Label();
-            int invalid = Label();
+            // This specialized mapper does not go through BuildRecursiveMapping.
+            // Use the incoming list proof for its actual lifted entry.
+            var compiler = owner.layoutProbeSource ?? owner;
+            bool proper = compiler.properProjectionEntries.Contains(function.Name);
             owner.Op(IsNonemptyList, LabelTag, empty);
             owner.Operand(XRegisterTag, 0);
             owner.Op(Allocate, BeamWire.UnsignedTag, 1);
@@ -96,16 +99,15 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, 0);
             owner.Operand(XRegisterTag, 0);
             owner.EmitFrameReturn(1);
-            Mark(empty);
-            owner.Op(IsNil, LabelTag, invalid);
-            owner.Operand(XRegisterTag, 0);
-            owner.instructions.WriteByte(Return);
-            Mark(invalid);
-            owner.Op(TestHeap, BeamWire.UnsignedTag, 3);
-            owner.Operand(BeamWire.UnsignedTag, 1);
-            owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(ErlangErrorReasons.BadGenerator)), (XRegisterTag, 0));
-            owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
-            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
+            if (proper)
+            {
+                Mark(empty);
+                owner.instructions.WriteByte(Return);
+            }
+            else
+            {
+                owner.EmitMappingEnd(empty, Label());
+            }
 
             return true;
         }

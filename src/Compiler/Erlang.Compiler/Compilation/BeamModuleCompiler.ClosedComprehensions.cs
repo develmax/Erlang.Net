@@ -2,6 +2,7 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private readonly HashSet<string> properProjectionEntries = new(StringComparer.Ordinal);
     private readonly Dictionary<(string Name, int Arity), FunctionDefinition> directLambdaOwners = [];
     private readonly Dictionary<(string Name, int Arity), int> directCaptureFormals = [];
 
@@ -334,6 +335,21 @@ internal sealed partial class BeamModuleCompiler
                 if (!declared.Contains((projectionName, 1))
                     && ExtractTupleProjection(projectionClause.Body, projectionName, locations[index]) is { } projection)
                 {
+                    // Consult the original call graph before the mapper has
+                    // replaced the comprehension in its parent's return.
+                    if (projectionClause.Body is Expr.ListComprehension original
+                        && ReadTupleProjection(original) is { } generatorInput
+                        && HasProvenGeneratorInput(
+                            function,
+                            projectionClause,
+                            original,
+                            generatorInput.Source.Name,
+                            localFunctions
+                        ))
+                    {
+                        properProjectionEntries.Add(projectionName);
+                    }
+
                     declared.Add((projectionName, 1));
                     rewritten[index] = function with { Clauses = [projectionClause with { Body = projection.Body }] };
                     helpers.Add((projection.Helper, projection.Location));

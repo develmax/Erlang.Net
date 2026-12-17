@@ -1080,6 +1080,7 @@ internal sealed partial class BeamModuleCompiler
                 discarded,
                 allowStrict,
                 appendTail,
+                lexicalParent: function,
                 allowGuardedAliasSibling: orderedTupleDefinitions,
                 allowOrderedFilters: anonymous.Length == 0 && mapSibling is null
                     && (!nestedSiblings || !nestedCaseSiblings && comprehension.Qualifiers is [
@@ -1590,6 +1591,69 @@ internal sealed partial class BeamModuleCompiler
             && tuple.Items.All(field => field is Pattern.Variable or Pattern.Literal { Value: Atom });
     }
 
+    // Source functions still contain the original comprehension expressions
+    // here. Keep this fixed point separate from the later lifted helpers.
+    private ProperListEntryFacts? generatorSourceFacts;
+
+    private bool HasProvenGeneratorInput(
+        FunctionDefinition? parent,
+        Clause clause,
+        Expr.ListComprehension comprehension,
+        string name,
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
+    )
+    {
+        if (parent is null || name == VariableScopeNames.Wildcard || OnLoadFunction is not null
+            || sourceModule?.DeclaredNifs is { Count: > 0 } || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || !parent.Clauses.Any(row => ReferenceEquals(row, clause)))
+        {
+            return false;
+        }
+
+        ProperListEntryFacts Facts() => generatorSourceFacts ??= new ProperListEntryFacts(
+            this,
+            localFunctions,
+            exportedFunctions,
+            includeListResults: true
+        );
+
+        var signature = (parent.Name, parent.Arity);
+        if (!exportedFunctions.Contains(signature))
+        {
+            for (int index = 0; index < clause.Patterns.Count; index++)
+            {
+                if (clause.Patterns[index] is Pattern.Variable formal && formal.Name == name
+                    && Facts().Proves(signature, index, nonempty: false))
+                {
+                    return true;
+                }
+            }
+        }
+
+        // A sequence can bind several aliases to the same value. Each
+        // successful match forwards its entire right operand, not a field.
+        bool CompletedBinding(Expr expression, string variable)
+        {
+            bool binds = false;
+            while (expression is Expr.Match match)
+            {
+                binds |= match.Pattern is Pattern.Variable bound && bound.Name == variable;
+                expression = match.Value;
+            }
+
+            return binds && (IsProperListValue(expression, []) || expression is Expr.Call { Module: null, DynamicRemote: false } producer
+                && Facts().ProvesProperListResult((producer.Function, producer.Arguments.Count)));
+        }
+
+        return HasDominatingListBinding(
+            clause,
+            comprehension,
+            name,
+            IsProperListValue,
+            completedLength: CompletedBinding
+        );
+    }
+
     private (Expr.Call Call, FunctionDefinition Helper, BeamSourceLocation Location)? PlanRecursiveListComprehension(
         Expr.ListComprehension comprehension,
         Clause parentClause,
@@ -1600,6 +1664,7 @@ internal sealed partial class BeamModuleCompiler
         bool discarded,
         bool allowStrict,
         Expr? appendTail,
+        FunctionDefinition? lexicalParent = null,
         bool allowGuardedAliasSibling = false,
         bool allowOrderedFilters = false
     )
@@ -2174,6 +2239,13 @@ internal sealed partial class BeamModuleCompiler
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
                 || source is Expr.Variable provenList && (HasProperListBinding(parentClause, comprehension, provenList.Name)
+                    || HasProvenGeneratorInput(
+                        lexicalParent,
+                        parentClause,
+                        comprehension,
+                        provenList.Name,
+                        localFunctions
+                    )
                     || HasDominatingListBinding(
                         parentClause,
                         comprehension,
@@ -3012,7 +3084,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],

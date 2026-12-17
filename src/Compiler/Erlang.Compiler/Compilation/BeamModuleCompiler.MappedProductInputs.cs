@@ -126,7 +126,24 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Guard: null, Patterns: [Erlang.Pattern.List { Items: [var head], Tail: Erlang.Pattern.Variable tail }, ..],
                     Body: Expr.List { Items: [var product], Tail: Expr.Call recur }
-                } row, ..,
+                } row, ..]
+                || !IsThreadEdge(recur, function)
+                || !IndependentVariables(row.Patterns.Skip(1)))
+            {
+                return false;
+            }
+
+            // A proven list has one identity exit instead of a nil arm
+            // and a bad_generator arm. Its element type still needs an
+            // independent proof before dropping the tuple failure edge.
+            bool proper = function.Clauses[^1] is
+            {
+                Guard: null,
+                Patterns: [Erlang.Pattern.Variable baseInput, ..],
+                Body: Expr.Variable baseResult
+            } finish && !IsWildcard(baseInput) && baseInput.Name == baseResult.Name
+                && finish.Patterns.Skip(1).All(IsEffectWildcard);
+            if (!proper && (function.Clauses is not [..,
                 { Guard: null, Patterns: [var nil, ..], Body: var done } terminal,
                 {
                     Guard: null, Patterns: [Erlang.Pattern.Variable invalid, ..], Body: Expr.Call
@@ -141,12 +158,12 @@ internal sealed partial class BeamModuleCompiler
                 } failure]
                 || !IsEmptyListPattern(nil) || !IsNilExpression(done)
                 || !terminal.Patterns.Skip(1).All(IsEffectWildcard) || !failure.Patterns.Skip(1).All(IsEffectWildcard)
-                || IsWildcard(invalid) || invalid.Name != rejected.Name || !IsThreadEdge(recur, function)
-                || !IndependentVariables(row.Patterns.Skip(1)))
+                || IsWildcard(invalid) || invalid.Name != rejected.Name))
             {
                 return false;
             }
 
+            int exits = proper ? 1 : 2;
             var calls = new List<Expr.Call>();
 
             bool ReadLeaves(Expr item)
@@ -182,7 +199,7 @@ internal sealed partial class BeamModuleCompiler
             bool keepHead = !pair && calls.Count == 1;
             if (pair)
             {
-                if (capture || calls.Count != 1 || function.Clauses.Count != 4
+                if (capture || calls.Count != 1 || function.Clauses.Count != 2 + exits
                     || head is not Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable left, Erlang.Pattern.Variable right] }
                     || !DistinctBindings(left, right, tail) || !MatchesVariables(first.Arguments, left, right)
                     || function.Clauses[1] is not
@@ -199,7 +216,7 @@ internal sealed partial class BeamModuleCompiler
             }
             else if (keepHead)
             {
-                if (capture || function.Clauses.Count != 3 || head is not Erlang.Pattern.Variable retained
+                if (capture || function.Clauses.Count != 1 + exits || head is not Erlang.Pattern.Variable retained
                     || !DistinctBindings(retained, tail) || first.Arguments is not [Expr.Variable source, Expr.Literal option]
                     || source.Name != retained.Name)
                 {
@@ -213,7 +230,7 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                if (function.Clauses.Count != 3 || calls.Count != 2 || head is not Erlang.Pattern.Variable item
+                if (function.Clauses.Count != 1 + exits || calls.Count != 2 || head is not Erlang.Pattern.Variable item
                     || !DistinctBindings([item, tail, .. context]) || !MatchesVariables(first.Arguments, [item, .. context])
                     || !MatchesVariables(calls[1].Arguments, item))
                 {
@@ -320,7 +337,7 @@ internal sealed partial class BeamModuleCompiler
             emit();
             owner.EmitFrameReturn(2);
 
-            if (closed)
+            if (proper || closed)
             {
                 Mark(empty);
                 owner.instructions.WriteByte(Return);

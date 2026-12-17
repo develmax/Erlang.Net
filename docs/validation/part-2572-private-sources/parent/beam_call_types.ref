@@ -1,0 +1,15 @@
+~ '-mixed_arith_types/1-lc$^2/1-1-'/1
+{label,1}
+{line,[{location,[98,101,97,109,95,99,97,108,108,95,116,121,112,101,115,46,101,114,108],1253}]}
+{func_info,{atom,beam_call_types},{atom,'-mixed_arith_types/1-lc$^2/1-1-'},1}
+{label,2}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{allocate,0,1}
+{get_tl,{x,0},{x,0}}
+{call,1,{beam_call_types,'-mixed_arith_types/1-lc$^2/1-1-',1}}
+{test_heap,2,1}
+{put_list,{literal,{t_number,any}},{x,0},{x,0}}
+{deallocate,0}
+return
+{label,3}
+return

@@ -25470,6 +25470,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPrivateSources = "Propagate list facts across private calls and aliases while preserving public checks.";
+
+    private static void VerifyPrivateSources()
+    {
+        const string source = """
+            -module(private_sources).
+            -export([outer/1,loose/1,bind/1,nested/1,branch/1,open/1]).
+            outer(L) -> closed([X || X <- L]).
+            closed(Vs) -> [{tag,V} || V <- Vs].
+            loose(L) -> open([X || X <- L]).
+            open(Vs) -> [{tag,V} || V <- Vs].
+            bind(L) -> X=source(L), {ok,[convert(I) || I <- X]}.
+            nested(L) -> [H|_] = X=source(L), {H,[convert(I) || I <- X]}.
+            branch(L) -> {ok,[convert(I) || I <- other(L)]}.
+            other([]) -> [];
+            other([_|_]=L) -> source(L);
+            other(bad) -> [v|bad].
+            source(L) -> [V || V <- L].
+            convert(I) -> {item,I}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "private_sources.erl"));
+
+        if (Body("-bind/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || Body("-nested/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || Body("-closed/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-branch/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-open/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-source/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongPrivateSources);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongPrivateSources);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33442,6 +33485,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySharedEnvironment();
         VerifyProjectedSuffix();
         VerifyProperSources();
+        VerifyPrivateSources();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();
