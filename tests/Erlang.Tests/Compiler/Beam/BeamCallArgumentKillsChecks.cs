@@ -24660,6 +24660,47 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaptureArityProof = "Propagate guarded callback arities into lifted closures.";
+
+    private static void VerifyCaptureArityProof()
+    {
+        const string source = """
+            -module(capture_proof).
+            -export([direct/1,branch/1,unknown/1,wrong/1,shadow/1]).
+            direct(F) when is_function(F,2) -> fun(A,B) -> F(A,B) end.
+            branch(X) -> case X of F when is_function(F,1) -> fun(A) -> F(A) end; _ -> none end.
+            unknown(F) -> fun(A) -> F(A) end.
+            wrong(F) when is_function(F,2) -> fun(A) -> F(A) end.
+            shadow(F) when is_function(F,1) -> fun(F) -> F(ok) end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "capture_proof.erl"));
+        if (!Body("-direct/1-fun-0-").Any(op => Opcode(op) == CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongCaptureArityProof);
+        }
+
+        var direct = Body("-direct/1-fun-0-").Single(op => Opcode(op) == CallFunTyped);
+        var branch = Body("-branch/1-fun-0-").Single(op => Opcode(op) == CallFunTyped);
+        var wrong = Body("-wrong/1-fun-0-").Single(op => Opcode(op) == CallFunTyped);
+        if (Value(Items(direct, "Operands").First()) != Value(Items(branch, "Operands").First())
+            || Value(Items(direct, "Operands").First()) == Value(Items(wrong, "Operands").First())
+            || !Body("-unknown/1-fun-0-").Any(op => Opcode(op) == CallFun)
+            || !Body("-shadow/1-fun-0-").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongCaptureArityProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCaptureArityProof);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32614,6 +32655,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallBoolean();
         VerifyProjectedPredicateOperand();
         VerifyProducerTailProof();
+        VerifyCaptureArityProof();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

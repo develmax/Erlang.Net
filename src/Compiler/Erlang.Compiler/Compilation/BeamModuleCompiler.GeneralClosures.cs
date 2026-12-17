@@ -4097,6 +4097,120 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private void RecordCapturedFunctionGuards(
+            FunctionDefinition parent,
+            Expr.Fun closure,
+            IReadOnlyList<string> captures
+        )
+        {
+            if (captures.Count == 0 || !CanUseEntryTypeFacts() || closure.SelfName is not null)
+            {
+                return;
+            }
+
+            // Only successful guards on the lexical path to this creation
+            // constrain captures. A sibling clause or a different fun does not.
+            foreach (Clause clause in parent.Clauses)
+            {
+                VisitClause(clause);
+            }
+
+            void VisitClause(Clause clause)
+            {
+                if (clause.Guard is Expr.Call { Arguments: [Expr.Variable variable, ..] } guard
+                    && captures.Contains(variable.Name) && owner.ResolvesErlangBif(guard)
+                    && guard.Function == AutoImportNames.IsFunction && !guard.DynamicRemote
+                    && guard.Arguments.Count is 1 or 2 && ContainsCreation(clause.Body))
+                {
+                    if (guard.Arguments.Count == 1)
+                    {
+                        RecordUses(variable.Name, null);
+                    }
+                    else if (guard.Arguments[1] is Expr.Literal { Value: Integer arity }
+                        && arity.Value >= 0 && arity.Value <= BeamWire.MaximumArity)
+                    {
+                        RecordUses(variable.Name, (int)arity.Value);
+                    }
+                }
+
+                VisitBranches(clause.Body);
+            }
+
+            void VisitBranches(Expr expression)
+            {
+                if (expression is Expr.Case choice)
+                {
+                    foreach (Clause branch in choice.Clauses)
+                    {
+                        VisitClause(branch);
+                    }
+
+                    return;
+                }
+
+                if (expression is Expr.If conditional)
+                {
+                    foreach (Clause branch in conditional.Clauses)
+                    {
+                        VisitClause(branch);
+                    }
+
+                    return;
+                }
+
+                if (!StartsScope(expression))
+                {
+                    foreach (Expr child in LocalFunctionEntries.Children(expression))
+                    {
+                        VisitBranches(child);
+                    }
+                }
+            }
+
+            bool ContainsCreation(Expr expression) =>
+                ReferenceEquals(expression, closure)
+                || !StartsScope(expression) && LocalFunctionEntries.Children(expression).Any(ContainsCreation);
+
+            static bool StartsScope(Expr expression) =>
+                expression is Expr.Fun or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension;
+
+            void RecordUses(string name, int? arity)
+            {
+                foreach (Clause clause in closure.Clauses)
+                {
+                    if (!clause.Patterns.SelectMany(Semantics.Variables).Contains(name))
+                    {
+                        VisitUses(clause.Body);
+                    }
+                }
+
+                void VisitUses(Expr expression)
+                {
+                    if (StartsScope(expression))
+                    {
+                        return;
+                    }
+
+                    if (expression is Expr.Apply { Function: Expr.Variable target } apply && target.Name == name)
+                    {
+                        if (arity == apply.Arguments.Count)
+                        {
+                            owner.provenCallbackSites.Add(apply);
+                        }
+                        else
+                        {
+                            owner.functionOnlyCallbackSites.Add(apply);
+                        }
+                    }
+
+                    foreach (Expr child in LocalFunctionEntries.Children(expression))
+                    {
+                        VisitUses(child);
+                    }
+                }
+            }
+        }
+
         private void EmitGeneralClosure(
             Expr.Fun function,
             bool emitCapturedFailure = false,
@@ -4147,6 +4261,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var lexicalOwner = parentFunction!;
+            RecordCapturedFunctionGuards(lexicalOwner, function, captures);
             int ordinal = function.CoreOrdinal ?? anonymousOrdinal++;
             string name = function.SelfName is { } self
                 ? FormattableString.Invariant($"-{lexicalOwner.Name}/{lexicalOwner.Arity}-{self}/{declaredArity}-{ordinal}-")

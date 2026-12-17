@@ -1,0 +1,12 @@
+~ '-start_tracer/2-fun-0-'/4
+{label,1}
+{line,[{location,[115,115,108,95,116,114,97,99,101,46,101,114,108],205}]}
+{func_info,{atom,ssl_trace},{atom,'-start_tracer/2-fun-0-'},4}
+{label,2}
+{allocate,1,4}
+{move,{x,2},{y,0}}
+{move,{x,3},{x,2}}
+{call_fun,2}
+{move,{y,0},{x,0}}
+{deallocate,1}
+return

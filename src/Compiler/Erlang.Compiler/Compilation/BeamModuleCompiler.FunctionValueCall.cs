@@ -11,6 +11,8 @@ internal sealed partial class BeamModuleCompiler
 
     private readonly HashSet<Expr.Apply> provenCallbackSites = new(ReferenceEqualityComparer.Instance);
 
+    private readonly HashSet<Expr.Apply> functionOnlyCallbackSites = new(ReferenceEqualityComparer.Instance);
+
     private sealed partial class GeneralEmitter
     {
         private bool TryEmitDirectFunctionValueCall(FunctionDefinition function)
@@ -143,9 +145,10 @@ internal sealed partial class BeamModuleCompiler
         {
             var previous = location;
             owner.EmitArithmeticLine(apply.SourceLine, ref previous);
-            if (owner.provenCallbackSites.Contains(apply) || HasMultipleKnownCallbackTargets(apply))
+            bool safe = owner.provenCallbackSites.Contains(apply) || HasMultipleKnownCallbackTargets(apply);
+            if (safe || owner.functionOnlyCallbackSites.Contains(apply))
             {
-                owner.Op(CallFunTyped, AtomTag, owner.Intern(SafeFunctionCallAtom));
+                owner.Op(CallFunTyped, AtomTag, owner.Intern(safe ? SafeFunctionCallAtom : UncheckedArityCallAtom));
                 owner.Operand(BeamWire.UnsignedTag, apply.Arguments.Count);
                 owner.EmitTypedRegister(apply.Arguments.Count, FunTypeBits);
 

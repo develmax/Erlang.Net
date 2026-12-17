@@ -1,0 +1,65 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 8,
+  "Counts": {
+    "Different": 8
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_codegen.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\compiler\\diameter_codegen.erl",
+      "Detail": "Original length 59420, generated length 59436. AtU8 3634-\u003E3539, Code 19706-\u003E20642, ImpT 628-\u003E652, ExpT 52-\u003E52, FunT 1252-\u003E1252, LitT 2299-\u003E1583, LocT 2164-\u003E2116, Attr 67-\u003E67, Line 894-\u003E898, Type 112-\u003E24",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_data.beam",
+      "Status": "Different",
+      "Source": "lib\\eunit-2.11\\src\\eunit_data.erl",
+      "Detail": "Original length 45728, generated length 47628. AtU8 2933-\u003E2968, Code 11412-\u003E13234, ImpT 832-\u003E856, ExpT 184-\u003E184, FunT 1204-\u003E1252, LitT 1914-\u003E1914, LocT 964-\u003E976, Attr 92-\u003E92, Line 490-\u003E528, Type 112-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_test.beam",
+      "Status": "Different",
+      "Source": "lib\\eunit-2.11\\src\\eunit_test.erl",
+      "Detail": "Original length 28244, generated length 32340. AtU8 2295-\u003E2605, Code 6759-\u003E10803, ImpT 220-\u003E220, ExpT 124-\u003E124, FunT 1348-\u003E1612, LitT 2323-\u003E1680, LocT 784-\u003E916, Attr 230-\u003E230, Line 306-\u003E320, Type 36-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\group.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\group.erl",
+      "Detail": "Original length 62912, generated length 66800. AtU8 2832-\u003E2834, Code 17824-\u003E21709, ImpT 1096-\u003E1084, ExpT 196-\u003E196, FunT 196-\u003E196, LitT 1498-\u003E1493, LocT 676-\u003E676, Attr 39-\u003E39, Line 804-\u003E838, Type 76-\u003E52",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_index.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_index.erl",
+      "Detail": "Original length 32052, generated length 32528. AtU8 2382-\u003E2328, Code 9225-\u003E9818, ImpT 832-\u003E844, ExpT 304-\u003E304, FunT 388-\u003E388, LitT 244-\u003E224, LocT 652-\u003E628, Line 538-\u003E538, Type 61-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_cli.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_cli.erl",
+      "Detail": "Original length 42440, generated length 43528. AtU8 2129-\u003E2147, Code 9509-\u003E10644, ImpT 568-\u003E580, ExpT 136-\u003E136, FunT 268-\u003E268, LitT 1131-\u003E1064, LocT 472-\u003E472, Attr 106-\u003E106, Line 426-\u003E450, Type 58-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_trace.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\ssl_trace.erl",
+      "Detail": "Original length 29900, generated length 30624. AtU8 1919-\u003E1927, Code 5567-\u003E6280, ImpT 580-\u003E616, ExpT 232-\u003E232, FunT 508-\u003E508, LitT 4580-\u003E4580, LocT 604-\u003E604, Attr 70-\u003E70, Line 348-\u003E360, Type 58-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\array.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\array.erl",
+      "Detail": "Original length 75544, generated length 77252. AtU8 1586-\u003E1566, Code 19705-\u003E21676, ImpT 292-\u003E268, ExpT 628-\u003E628, FunT 316-\u003E316, LocT 976-\u003E976, Attr 39-\u003E39, Line 1164-\u003E1168, Type 254-\u003E34",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

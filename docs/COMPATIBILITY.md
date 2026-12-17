@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2554. Eight modules loaded and returned their identities on three builds under Windows ERTS. The fixture exercises singleton, wrong tag, empty, filtered, improper tail and throwing input on the installed and generated paths. [Validation](validation/part-2554-proper-list-results/README.md).
+Part 2555. The eight modules returned their identities on the installed, parent and candidate images under Windows ERTS. The fixture invokes binary and unary callbacks and checks the fallback branch, badarity, badfun and shadowing. [Validation](validation/part-2555-captured-callbacks/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

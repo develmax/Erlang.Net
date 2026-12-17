@@ -1,0 +1,4 @@
+artifacts/beam-local/part-2556-b/probe-b/capture_proof.erl:7:40: Warning: variable 'F' shadowed in 'fun'
+%    7| shadow(F) when is_function(F,1) -> fun(F) -> F(ok) end.
+%     |                                        ^
+

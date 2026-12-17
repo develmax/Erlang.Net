@@ -1,0 +1,52 @@
+~ '-map/2-fun-0-'/4
+{label,1}
+{line,[{location,[97,114,114,97,121,46,101,114,108],1567}]}
+{func_info,{atom,array},{atom,'-map/2-fun-0-'},4}
+{label,2}
+{allocate,0,4}
+{move,{x,3},{x,2}}
+{call_fun2,{atom,safe},2,{tr,{x,2},{t_fun,any,any,any}}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{x,0},nil]}}
+{deallocate,0}
+return
+~ '-sparse_foldl/5-fun-0-'/5
+{label,1}
+{line,[{location,[97,114,114,97,121,46,101,114,108],1757}]}
+{func_info,{atom,array},{atom,'-sparse_foldl/5-fun-0-'},5}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,1},{x,4}]}
+{move,{x,2},{x,0}}
+return
+{label,3}
+{allocate,0,4}
+{line,[{location,[97,114,114,97,121,46,101,114,108],1758}]}
+{call_fun2,{atom,safe},3,{tr,{x,3},{t_fun,any,any,any}}}
+{deallocate,0}
+return
+~ '-sparse_foldr/5-fun-0-'/5
+{label,1}
+{line,[{location,[97,114,114,97,121,46,101,114,108],1908}]}
+{func_info,{atom,array},{atom,'-sparse_foldr/5-fun-0-'},5}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,1},{x,4}]}
+{move,{x,2},{x,0}}
+return
+{label,3}
+{allocate,0,4}
+{line,[{location,[97,114,114,97,121,46,101,114,108],1909}]}
+{call_fun2,{atom,safe},3,{tr,{x,3},{t_fun,any,any,any}}}
+{deallocate,0}
+return
+~ '-sparse_map/2-fun-0-'/4
+{label,1}
+{line,[{location,[97,114,114,97,121,46,101,114,108],1588}]}
+{func_info,{atom,array},{atom,'-sparse_map/2-fun-0-'},4}
+{label,2}
+{allocate,0,4}
+{move,{x,3},{x,2}}
+{call_fun2,{atom,safe},2,{tr,{x,2},{t_fun,any,any,any}}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{x,0},nil]}}
+{deallocate,0}
+return

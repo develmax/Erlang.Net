@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=capture_proof,{module,M}=code:load_abs(filename:rootname(File)),
+42=(M:direct(fun erlang:'+'/2))(20,22),42=(M:branch(fun erlang:abs/1))(-42),none=M:branch(false),
+ok=(M:shadow(fun erlang:abs/1))(fun(V)->V end),
+try (M:wrong(fun erlang:'+'/2))(42) of V->error(V) catch error:{badarity,_}->ok end,
+try (M:unknown(bad))(1) of W->error(W) catch error:{badfun,bad}->ok end,
+io:format("ok~n"),halt().

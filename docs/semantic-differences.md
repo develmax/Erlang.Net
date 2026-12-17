@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2554. Three functions gained in edoc_layout and reltool_target. No whole file gains or losses. The .NET literal reader rejects the external fun in the original fixture. That separate loading defect remains open. [Validation](validation/part-2554-proper-list-results/README.md).
+Part 2555. Ten functions gained across array, group, mnesia_index, ssh_cli and ssl_trace. The five fixture closure bodies now match the oracle. Three enclosing functions still differ. No whole file gains or losses. Guard alternatives, nested scopes and inferred local targets need separate proofs. [Validation](validation/part-2555-captured-callbacks/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

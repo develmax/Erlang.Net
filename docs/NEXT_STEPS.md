@@ -1,6 +1,6 @@
 # Next steps
 
-Trace the external fun literal rejection in the managed loader and continue frame placement for fallible BIFs. [Validation](validation/part-2554-proper-list-results/README.md).
+Check shared fallthrough and jump returns against beam_jump:unshare. [Validation](validation/part-2555-captured-callbacks/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

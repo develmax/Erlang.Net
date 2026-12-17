@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2554 reuses the C# private entry facts and list result analysis following Apache-2.0 OTP beam_call_types:types/3 and beam_ssa_type. No new dependency. [Validation](validation/part-2554-proper-list-results/README.md).
+Part 2555 reuses the C# closure lifting and typed function call emission following Apache-2.0 OTP beam_ssa_type and beam_ssa_codegen:build_fun_call and fun_call_tag/3. No new dependency. [Validation](validation/part-2555-captured-callbacks/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 
