@@ -25,6 +25,9 @@ public sealed class RuntimeModuleSelection
         if (backend == RuntimeModuleBackend.Managed && module == StringFloatNativeNames.Module
             && !LibrarySelectionNames.StringDependencies.All(value => requested.Contains(value, StringComparer.Ordinal)))
             throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));
+        if (backend == RuntimeModuleBackend.Managed && module == ErlCommentScan.Module
+            && !requested.Contains(StringFloatNativeNames.Module, StringComparer.Ordinal))
+            throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));
         if (backend == RuntimeModuleBackend.Managed && module == UnicodeNativeNames.Module
             && !LibrarySelectionNames.UnicodeDependencies.All(value => requested.Contains(value, StringComparer.Ordinal)))
             throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));

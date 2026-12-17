@@ -802,4 +802,8 @@
     <EmbeddedResource Include="../../src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sax_old_dom.erl;../../src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sax_old_dom.hrl;../../src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
                       LogicalName="Erlang.Tests.Resources.Beam.%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fixtures/CommentScanOtp2911/erl_comment_scan_expected.etf"
+      LogicalName="Erlang.Tests.CommentScanOtp2911.Expected" />
+  </ItemGroup>
 </Project>

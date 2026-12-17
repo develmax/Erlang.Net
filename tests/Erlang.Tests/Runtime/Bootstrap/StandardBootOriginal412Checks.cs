@@ -69,6 +69,12 @@ internal static class StandardBootOriginal412Checks
             ));
             initIdentity = registered.Equals(session.InitializationProcess);
             StandardBootOriginal412Access.Require(started && initIdentity);
+            if (Environment.GetEnvironmentVariable("ERLANG_TEST_COMMENT_SCAN_STANDARD_BOOT") == "1")
+            {
+                int matched = await ErlCommentScanBootChecks.Verify(owner, caller, output);
+                File.WriteAllText(Path.Combine(output, "comment-scan-passed.txt"), $"{matched} successful OTP-file-service comparisons.");
+                return;
+            }
             if (includeCollectors)
                 collectors = await StandardBootCollectors415Proof.Capture(owner);
             if (includeWholePersistent)
