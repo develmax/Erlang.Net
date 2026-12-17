@@ -51,7 +51,9 @@ internal static class BeamLiteralFormTransform
         return functions;
 
         Expr Rewrite(Expr expression) => BeamTargetedInlining.Rewrite(
-            expression, unchanged => unchanged, rewriteComprehensions: true,
+            expression,
+            unchanged => unchanged,
+            rewriteComprehensions: true,
             rewriteScope: node =>
             {
                 if (!replacements.TryGetValue(node, out var replacement))
@@ -60,6 +62,7 @@ internal static class BeamLiteralFormTransform
                 }
 
                 applied.Add(node);
+
                 return replacement;
             }
         );
@@ -89,7 +92,13 @@ internal static class BeamLiteralFormTransform
             }
 
             if (expressionForms.TryGetValue(old, out var expression)
-                && TryImport(old, changed, expression, expressionForms, out var converted))
+                && TryImport(
+                    old,
+                    changed,
+                    expression,
+                    expressionForms,
+                    out var converted
+                ))
             {
                 if (!replacements.TryAdd(expression, converted))
                 {
@@ -142,6 +151,7 @@ internal static class BeamLiteralFormTransform
             && previous.Value != integer.Value && SameLocation(oldAnno, newAnno))
         {
             replacement = literal with { Value = integer };
+
             return true;
         }
 
@@ -156,9 +166,14 @@ internal static class BeamLiteralFormTransform
             return ReadConstant(changed, out replacement);
         }
 
-        if (changed is not TupleTerm { Items: [Atom { Name: "call" }, _, TupleTerm
-            { Items: [Atom { Name: "remote" }, _, TupleTerm { Items: [Atom { Name: "atom" }, _, Atom module] },
-                TupleTerm { Items: [Atom { Name: "atom" }, _, Atom function] }] }, var changedArgs] }
+        if (changed is not TupleTerm
+            {
+                Items: [Atom { Name: "call" }, _, TupleTerm
+                {
+                    Items: [Atom { Name: "remote" }, _, TupleTerm { Items: [Atom { Name: "atom" }, _, Atom module] },
+                TupleTerm { Items: [Atom { Name: "atom" }, _, Atom function] }]
+                }, var changedArgs]
+            }
             || module.Name != call.Module || !TryReadLine(newAnno, out int newLine))
         {
             return false;
@@ -189,6 +204,7 @@ internal static class BeamLiteralFormTransform
             PreprocessorFile = newLine == 0 ? null : call.PreprocessorFile,
             HasExplicitEmptySourceLocation = newLine == 0
         };
+
         return true;
     }
 
@@ -198,12 +214,15 @@ internal static class BeamLiteralFormTransform
         {
             case TupleTerm { Items: [Atom { Name: "atom" }, _, Atom value] }:
                 expression = new Expr.Literal(value);
+
                 return true;
             case TupleTerm { Items: [Atom { Name: "integer" }, _, Integer value] }:
                 expression = new Expr.Literal(value);
+
                 return true;
             case TupleTerm { Items: [Atom { Name: "nil" }, _] }:
                 expression = new Expr.List([]);
+
                 return true;
             case TupleTerm { Items: [Atom { Name: "tuple" }, _, var elements] }:
                 var items = new List<Expr>();
@@ -212,6 +231,7 @@ internal static class BeamLiteralFormTransform
                     if (!ReadConstant(element, out var item))
                     {
                         expression = null!;
+
                         return false;
                     }
 
@@ -219,15 +239,18 @@ internal static class BeamLiteralFormTransform
                 }
 
                 expression = new Expr.Tuple(items);
+
                 return true;
             case TupleTerm { Items: [Atom { Name: "cons" }, _, var head, var tail] }
                 when ReadConstant(head, out var first) && ReadConstant(tail, out var rest):
                 expression = rest is Expr.List list
                     ? new Expr.List([first, .. list.Items], list.Tail)
                     : new Expr.List([first], rest);
+
                 return true;
             default:
                 expression = null!;
+
                 return false;
         }
     }
@@ -279,10 +302,12 @@ internal static class BeamLiteralFormTransform
         if (location is Integer value && value.Value >= 0 && value.Value <= int.MaxValue)
         {
             line = (int)value.Value;
+
             return true;
         }
 
         line = 0;
+
         return false;
     }
 

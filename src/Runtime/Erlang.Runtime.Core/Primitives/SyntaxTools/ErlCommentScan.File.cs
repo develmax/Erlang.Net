@@ -26,18 +26,33 @@ internal static partial class ErlCommentScan
 
         if (path is not Nil)
         {
-            await Report(registry, context, BadFilenameFormat, Term.List(path, Term.I(25)));
+            await Report(
+                registry,
+                context,
+                BadFilenameFormat,
+                Term.List(path, Term.I(25))
+            );
             throw new ErlangException(Term.A("error"), ErlangExceptionClasses.Exit);
         }
 
         Term read;
         try
         {
-            read = await registry.Call(context, File, ReadFileFunction, input);
+            read = await registry.Call(
+                context,
+                File,
+                ReadFileFunction,
+                input
+            );
         }
         catch (ErlangException failure)
         {
-            await Report(registry, context, ReadErrorFormat, Term.List(input));
+            await Report(
+                registry,
+                context,
+                ReadErrorFormat,
+                Term.List(input)
+            );
             if (failure.ExceptionClass == ErlangExceptionClasses.Throw)
                 throw;
 
@@ -49,7 +64,12 @@ internal static partial class ErlCommentScan
 
         if (read is TupleTerm { Items: [Atom { Name: "error" }, var fileError] })
         {
-            await Report(registry, context, ReadErrorFormat, Term.List(input));
+            await Report(
+                registry,
+                context,
+                ReadErrorFormat,
+                Term.List(input)
+            );
             throw new ErlangException(Term.Tuple(Term.A(ReadOperation), fileError), ErlangExceptionClasses.Exit);
         }
 
@@ -57,22 +77,48 @@ internal static partial class ErlCommentScan
             throw new ErlangException(Term.Tuple(Term.A("case_clause"), read));
 
         string? declared = ReadDeclaredEncoding(bytes.ByteSpan);
-        _ = UnicodeNative.TryCapture(registry, UnicodeNativeNames.Module, UnicodeNativeNames.ToList, 2, out var convert);
-        Term decoded = await ConvertFile(convert, context, bytes, declared ?? UnicodeNativeNames.Utf8);
+        _ = UnicodeNative.TryCapture(
+            registry,
+            UnicodeNativeNames.Module,
+            UnicodeNativeNames.ToList,
+            2,
+            out var convert
+        );
+        Term decoded = await ConvertFile(
+            convert,
+            context,
+            bytes,
+            declared ?? UnicodeNativeNames.Utf8
+        );
         if (decoded is Cons or Nil)
             return await ScanString(context, decoded);
         if (declared is null)
         {
-            Term fallback = await ConvertFile(convert, context, bytes, UnicodeNativeNames.Latin1);
+            Term fallback = await ConvertFile(
+                convert,
+                context,
+                bytes,
+                UnicodeNativeNames.Latin1
+            );
             if (fallback is Cons or Nil)
                 return await ScanString(context, fallback);
         }
 
-        await Report(registry, context, ReadErrorFormat, Term.List(input));
+        await Report(
+            registry,
+            context,
+            ReadErrorFormat,
+            Term.List(input)
+        );
         throw new ErlangException(decoded, ErlangExceptionClasses.Exit);
     }
 
-    private static async ValueTask<Term> ConvertFile(ErlangFunction convert, ProcessContext context, Term bytes, string encoding)
+    private static async ValueTask<Term> ConvertFile(
+        ErlangFunction convert,
+        ProcessContext context,
+        Term bytes,
+        string encoding
+    )
     {
         try
         {
@@ -83,15 +129,29 @@ internal static partial class ErlCommentScan
             if (failure.ExceptionClass == ErlangExceptionClasses.Throw)
                 return failure.Reason;
 
-            return Term.Tuple(Term.A("EXIT"), failure.ExceptionClass == ErlangExceptionClasses.Error
+            return Term.Tuple(
+                Term.A("EXIT"),
+                failure.ExceptionClass == ErlangExceptionClasses.Error
                 ? Term.Tuple(failure.Reason, failure.StackTraceTerm ?? Nil.Value)
-                : failure.Reason);
+                : failure.Reason
+            );
         }
     }
 
-    private static async ValueTask Report(ModuleRegistry registry, ProcessContext context, string format, Term args)
+    private static async ValueTask Report(
+        ModuleRegistry registry,
+        ProcessContext context,
+        string format,
+        Term args
+    )
     {
-        _ = await registry.Call(context, ErrorLogger, ErrorMessage, Term.String(format), args);
+        _ = await registry.Call(
+            context,
+            ErrorLogger,
+            ErrorMessage,
+            Term.String(format),
+            args
+        );
     }
 
     // epp:read_encoding_from_binary/1 searches comments in the first two LF

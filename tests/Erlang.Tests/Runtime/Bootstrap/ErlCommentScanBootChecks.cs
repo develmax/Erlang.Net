@@ -46,7 +46,11 @@ internal static class ErlCommentScanBootChecks
             try
             {
                 Term result = await actor.InvokeAsync(async context => await owner.Modules.Call(
-                    context, "erl_comment_scan", "file", input));
+                    context,
+                    "erl_comment_scan",
+                    "file",
+                    input
+                ));
                 actual = Term.Tuple(Term.A("ok"), result);
             }
             catch (ErlangException failure)

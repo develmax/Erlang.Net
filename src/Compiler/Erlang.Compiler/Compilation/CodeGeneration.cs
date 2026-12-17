@@ -214,7 +214,15 @@ public static partial class CodeGeneration
         var parser = new Parser(source, tokens, allowBeamOnLoad: true);
         var module = parser.ParseModule();
 
-        return EmitParsedBeam(sourcePath, preprocessor, buildProfile, tokens, source, parser, module);
+        return EmitParsedBeam(
+            sourcePath,
+            preprocessor,
+            buildProfile,
+            tokens,
+            source,
+            parser,
+            module
+        );
     }
 
     private static byte[] EmitParsedBeam(

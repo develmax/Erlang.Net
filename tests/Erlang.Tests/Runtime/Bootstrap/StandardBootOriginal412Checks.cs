@@ -73,6 +73,7 @@ internal static class StandardBootOriginal412Checks
             {
                 int matched = await ErlCommentScanBootChecks.Verify(owner, caller, output);
                 File.WriteAllText(Path.Combine(output, "comment-scan-passed.txt"), $"{matched} successful OTP-file-service comparisons.");
+
                 return;
             }
             if (includeCollectors)

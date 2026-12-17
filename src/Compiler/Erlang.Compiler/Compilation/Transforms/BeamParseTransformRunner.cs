@@ -26,13 +26,24 @@ internal static class BeamParseTransformRunner
             .ConfigureAwait(false);
         var image = runtime.Modules.SourceOwner(module, EntryPoint, 2) as PreparedBeamImage
             ?? throw new InvalidOperationException(CodeGenerationDiagnostics.ParseTransformRequiresBeam(module));
-        return await InvokePreparedAsync(runtime, image, forms, options, cancellation)
+
+        return await InvokePreparedAsync(
+            runtime,
+            image,
+            forms,
+            options,
+            cancellation
+        )
             .ConfigureAwait(false);
     }
 
     internal static async Task<Term> InvokePreparedAsync(
-        ProcessRuntime runtime, PreparedBeamImage image, Term forms, Term options,
-        CancellationToken cancellation)
+        ProcessRuntime runtime,
+        PreparedBeamImage image,
+        Term forms,
+        Term options,
+        CancellationToken cancellation
+    )
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(image);
@@ -40,6 +51,7 @@ internal static class BeamParseTransformRunner
         ArgumentNullException.ThrowIfNull(options);
         cancellation.ThrowIfCancellationRequested();
         string module = image.Name;
+
         void RequireExpectedImage()
         {
             if (!ReferenceEquals(runtime.Modules.SourceOwner(module, EntryPoint, 2), image))

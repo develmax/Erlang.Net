@@ -142,7 +142,12 @@ internal static class BeamParseTransformRunnerChecks
             string path = Path.Combine(directory.FullName, name + ".erl");
             File.WriteAllText(path, source + "\n");
             var profile = new BeamReleaseBuildProfile(
-                "10.0.4", path, directory.FullName, [], [], EmitDocumentation: false
+                "10.0.4",
+                path,
+                directory.FullName,
+                [],
+                [],
+                EmitDocumentation: false
             );
             byte[] transformer = CodeGeneration.CompileBeamModule(rewrite, Transformer + ".erl");
             var selection = new RuntimeLibrarySelection([
@@ -150,14 +155,24 @@ internal static class BeamParseTransformRunnerChecks
                 RuntimeModuleSelection.Beam(Transformer, transformer, ["erlang"])
             ]);
             byte[] actual = await CodeGeneration.CompileBeamFileWithParseTransformAsync(
-                path, profile, selection, Transformer, Nil.Value, RuntimeNativePrimitives.None,
+                path,
+                profile,
+                selection,
+                Transformer,
+                Nil.Value,
+                RuntimeNativePrimitives.None,
                 cancellation: cancellation
             );
             await using var host = await ProcessRuntime.CreateAsync(selection, RuntimeNativePrimitives.None, cancellation);
             var image = host.Modules.SourceOwner(Transformer, "parse_transform", 2) as PreparedBeamImage
                 ?? throw new InvalidOperationException("The host did not publish the selected transform image.");
             byte[] hosted = await CodeGeneration.CompileBeamFileWithPreparedParseTransformAsync(
-                path, profile, host, image, Nil.Value, cancellation: cancellation
+                path,
+                profile,
+                host,
+                image,
+                Nil.Value,
+                cancellation: cancellation
             );
             if (!hosted.AsSpan().SequenceEqual(actual))
                 throw new InvalidOperationException("The prepared host and fresh selection must emit the same BEAM.");
@@ -165,7 +180,13 @@ internal static class BeamParseTransformRunnerChecks
             try
             {
                 _ = await CodeGeneration.CompileBeamFileWithPreparedParseTransformAsync(
-                    path, profile, host, unpublished, Nil.Value, cancellation: cancellation);
+                    path,
+                    profile,
+                    host,
+                    unpublished,
+                    Nil.Value,
+                    cancellation: cancellation
+                );
                 throw new InvalidOperationException("An unpublished replacement transform was accepted.");
             }
             catch (InvalidOperationException error) when (error.Message == CodeGenerationDiagnostics.ParseTransformRequiresBeam(Transformer))
@@ -174,8 +195,13 @@ internal static class BeamParseTransformRunnerChecks
             try
             {
                 _ = await CodeGeneration.CompileBeamFileWithParseTransformAsync(
-                    path, profile, selection, Transformer, Term.List(Term.A("reject")),
-                    RuntimeNativePrimitives.None, cancellation: cancellation
+                    path,
+                    profile,
+                    selection,
+                    Transformer,
+                    Term.List(Term.A("reject")),
+                    RuntimeNativePrimitives.None,
+                    cancellation: cancellation
                 );
                 throw new InvalidOperationException("Expected unsupported form changes to be rejected.");
             }
@@ -192,6 +218,7 @@ internal static class BeamParseTransformRunnerChecks
                 "-module(direct_transform_subject).\n-export([value/0]).\nvalue() -> 1.\n",
                 name + ".erl"
             );
+
             byte[] Code(byte[] image) => Chunks(image).Single(section => section.Id == "Code").Data;
             if (!Code(actual).AsSpan().SequenceEqual(Code(expected))
                 || Code(actual).AsSpan().SequenceEqual(Code(old)))

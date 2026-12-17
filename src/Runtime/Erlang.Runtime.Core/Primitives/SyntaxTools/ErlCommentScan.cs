@@ -18,10 +18,30 @@ internal static partial class ErlCommentScan
 
     internal static void Register(ModuleRegistry registry) => registry.InstallPreloaded(target =>
     {
-        target.RegisterReviewedManagedLibrary789(Module, ScanLines, 1, (context, args) => Scan(context, args[0]));
-        target.RegisterReviewedManagedLibrary789(Module, JoinLines, 1, (context, args) => Join(context, args[0]));
-        target.RegisterReviewedManagedLibrary789(Module, String, 1, (context, args) => ScanString(context, args[0]));
-        target.RegisterReviewedManagedLibrary789(Module, File, 1, (context, args) => ReadFile(registry, context, args[0]));
+        target.RegisterReviewedManagedLibrary789(
+            Module,
+            ScanLines,
+            1,
+            (context, args) => Scan(context, args[0])
+        );
+        target.RegisterReviewedManagedLibrary789(
+            Module,
+            JoinLines,
+            1,
+            (context, args) => Join(context, args[0])
+        );
+        target.RegisterReviewedManagedLibrary789(
+            Module,
+            String,
+            1,
+            (context, args) => ScanString(context, args[0])
+        );
+        target.RegisterReviewedManagedLibrary789(
+            Module,
+            File,
+            1,
+            (context, args) => ReadFile(registry, context, args[0])
+        );
     });
 
     private static async ValueTask<Term> ScanString(ProcessContext context, Term input)
@@ -67,7 +87,14 @@ internal static partial class ErlCommentScan
                     input = afterCr.Tail;
                 if (state == ScanState.Comment)
                 {
-                    comments = await AddComment(context, line, column, margin, reversedText, comments);
+                    comments = await AddComment(
+                        context,
+                        line,
+                        column,
+                        margin,
+                        reversedText,
+                        comments
+                    );
                     reversedText = Nil.Value;
                 }
 
@@ -129,16 +156,41 @@ internal static partial class ErlCommentScan
             throw Clause();
 
         return state == ScanState.Comment
-            ? await AddComment(context, line, column, margin, reversedText, comments)
+            ? await AddComment(
+                context,
+                line,
+                column,
+                margin,
+                reversedText,
+                comments
+            )
             : comments;
     }
 
     private static async ValueTask<Term> AddComment(
-        ProcessContext context, int line, int column, int margin, Term reversedText, Term comments)
+        ProcessContext context,
+        int line,
+        int column,
+        int margin,
+        Term reversedText,
+        Term comments
+    )
     {
-        Term trimmed = await context.Runtime.Modules.Call(context, String, "trim", reversedText, Term.A("leading"));
+        Term trimmed = await context.Runtime.Modules.Call(
+            context,
+            String,
+            "trim",
+            reversedText,
+            Term.A("leading")
+        );
+
         return new Cons(
-            Term.Tuple(Term.I(line), Term.I(column + 1), Term.I(column - margin), Reverse(trimmed)),
+            Term.Tuple(
+                Term.I(line),
+                Term.I(column + 1),
+                Term.I(column - margin),
+                Reverse(trimmed)
+            ),
             comments
         );
     }
@@ -160,12 +212,27 @@ internal static partial class ErlCommentScan
             if (cell.Head is not TupleTerm { Items: [var nextLine, var nextColumn, var nextIndent, var nextText] })
                 throw Clause();
             bool joins = line is Integer or FloatTerm
-                && nextLine.Equals(ErlangOperatorValues.Binary("-", line, Term.I(1), context))
+                && nextLine.Equals(ErlangOperatorValues.Binary(
+                    "-",
+                    line,
+                    Term.I(1),
+                    context
+                ))
                 && nextColumn.Equals(column) && indent is Integer or FloatTerm
-                && ErlangOperatorValues.Binary("+", indent, Term.I(1), context).Equals(column);
+                && ErlangOperatorValues.Binary(
+                    "+",
+                    indent,
+                    Term.I(1),
+                    context
+                ).Equals(column);
             if (!joins)
             {
-                groups = new Cons(Term.Tuple(line, column, indent, lines), groups);
+                groups = new Cons(Term.Tuple(
+                    line,
+                    column,
+                    indent,
+                    lines
+                ), groups);
                 lines = Nil.Value;
             }
 
@@ -179,7 +246,12 @@ internal static partial class ErlCommentScan
         if (remaining is not Nil)
             throw Clause();
 
-        return Reverse(new Cons(Term.Tuple(line, column, indent, lines), groups));
+        return Reverse(new Cons(Term.Tuple(
+            line,
+            column,
+            indent,
+            lines
+        ), groups));
     }
 
     private static Term Reverse(Term items)
@@ -198,6 +270,7 @@ internal static partial class ErlCommentScan
         value is Integer number && number.Value >= 0 && number.Value <= 0x10FFFF ? (int)number.Value : -1;
 
     private static int Tab(int column) => column - (column % TabWidth) + TabWidth;
+
     private static ErlangException Clause() => new(ErlangErrorReasons.FunctionClause);
 
     private enum ScanState

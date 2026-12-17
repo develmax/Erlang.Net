@@ -24,7 +24,12 @@ internal static class BeamParseTransformForms
                     var kept = entries.Where(entry => !IsDeclaration(entry)).ToArray();
                     if (kept.Length != entries.Length)
                     {
-                        cleaned.Add(Term.Tuple(kind, annotation, option, Cons.From(kept)));
+                        cleaned.Add(Term.Tuple(
+                            kind,
+                            annotation,
+                            option,
+                            Cons.From(kept)
+                        ));
                         continue;
                     }
                 }

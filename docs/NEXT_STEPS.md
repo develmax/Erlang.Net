@@ -1,5 +1,7 @@
 # Next steps
 
+Run the remaining current-head package gates for Part 2590, then apply common OTP register and control-flow analysis to the matching merl_transform forms. Check source-justified guards and operands before the final unnormalized Windows release SHA. Do not introduce per-module instruction rules. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 Carry tuple field identities through register assignment. Compare the X0 and X1 choices before tail calls in matching_paths:typed/1 and range/1. Preserve GC roots on guarded/2 and stale/2. Extend the constructor matrix across calling and protected clauses only after checking frame ownership and function_clause arguments. [Validation](validation/part-2584-match-retries/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).

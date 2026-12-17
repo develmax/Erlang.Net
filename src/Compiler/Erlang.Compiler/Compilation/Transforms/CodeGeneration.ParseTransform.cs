@@ -14,10 +14,22 @@ public static partial class CodeGeneration
         IReadOnlyList<string>? includeDirectories = null,
         CancellationToken cancellation = default
     )
-        => CompileBeamFileWithParseTransformCoreAsync(sourcePath, buildProfile, transformModule,
+        => CompileBeamFileWithParseTransformCoreAsync(
+            sourcePath,
+            buildProfile,
+            transformModule,
             (input, deadline) => BeamParseTransformRunner.InvokeAsync(
-                selection, transformModule, input, transformOptions, nativePrimitives, deadline),
-            otpLibraryDirectory, includeDirectories, cancellation);
+                selection,
+                transformModule,
+                input,
+                transformOptions,
+                nativePrimitives,
+                deadline
+            ),
+            otpLibraryDirectory,
+            includeDirectories,
+            cancellation
+        );
 
     // Boot composition is explicit. Never auto-load or replace a transform.
     internal static Task<byte[]> CompileBeamFileWithPreparedParseTransformAsync(
@@ -32,10 +44,22 @@ public static partial class CodeGeneration
     )
     {
         ArgumentNullException.ThrowIfNull(transformer);
-        return CompileBeamFileWithParseTransformCoreAsync(sourcePath, buildProfile, transformer.Name,
+
+        return CompileBeamFileWithParseTransformCoreAsync(
+            sourcePath,
+            buildProfile,
+            transformer.Name,
             (input, deadline) => BeamParseTransformRunner.InvokePreparedAsync(
-                host, transformer, input, transformOptions, deadline),
-            otpLibraryDirectory, includeDirectories, cancellation);
+                host,
+                transformer,
+                input,
+                transformOptions,
+                deadline
+            ),
+            otpLibraryDirectory,
+            includeDirectories,
+            cancellation
+        );
     }
 
     private static async Task<byte[]> CompileBeamFileWithParseTransformCoreAsync(
@@ -50,7 +74,12 @@ public static partial class CodeGeneration
     {
         ArgumentNullException.ThrowIfNull(buildProfile);
         sourcePath = Path.GetFullPath(sourcePath);
-        var preprocessor = OpenBeamSource(sourcePath, otpLibraryDirectory, includeDirectories, buildProfile);
+        var preprocessor = OpenBeamSource(
+            sourcePath,
+            otpLibraryDirectory,
+            includeDirectories,
+            buildProfile
+        );
         var tokens = preprocessor.Run();
         string source = preprocessor.CombinedSource;
         int transformCount = 0;
@@ -64,6 +93,7 @@ public static partial class CodeGeneration
                 }
 
                 transformCount++;
+
                 return true;
             }
         };
@@ -75,14 +105,26 @@ public static partial class CodeGeneration
 
         var expressionForms = new Dictionary<Term, Expr>(ReferenceEqualityComparer.Instance);
         var metadata = BuildBeamMetadata(
-            module, tokens, source, module.DeclaredExports.ToHashSet(), preprocessor,
-            parser, buildProfile, prepareForms: true, expressionForms: expressionForms
+            module,
+            tokens,
+            source,
+            module.DeclaredExports.ToHashSet(),
+            preprocessor,
+            parser,
+            buildProfile,
+            prepareForms: true,
+            expressionForms: expressionForms
         );
         Term input = metadata.AbstractForms
             ?? throw new NotSupportedException(BeamSourcePassDiagnostics.MissingForms);
         input = BeamParseTransformForms.RemoveDeclarations(input);
         Term output = await invokeTransform(input, cancellation).ConfigureAwait(false);
-        var functions = BeamLiteralFormTransform.Import(module, input, output, expressionForms);
+        var functions = BeamLiteralFormTransform.Import(
+            module,
+            input,
+            output,
+            expressionForms
+        );
         if (metadata.TransformedDebugOptions is { } debugOptions)
         {
             var debug = Term.Tuple(Term.A("debug_info_v1"), Term.A("erl_abstract_code"),
@@ -92,7 +134,15 @@ public static partial class CodeGeneration
 
         module = module with { DeclaredFunctions = functions, Functions = PredefinedModuleFunctions.Add(module.Name, functions) };
 
-        return EmitParsedBeam(sourcePath, preprocessor, buildProfile, tokens, source, parser,
-            module, metadata with { AbstractForms = output });
+        return EmitParsedBeam(
+            sourcePath,
+            preprocessor,
+            buildProfile,
+            tokens,
+            source,
+            parser,
+            module,
+            metadata with { AbstractForms = output }
+        );
     }
 }

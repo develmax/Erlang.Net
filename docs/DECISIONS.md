@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Keep parse-transform provider selection explicit — 2026-12-17
+
+Use an explicitly selected BEAM image in a fresh runtime or an already prepared and published BEAM image in a caller-owned host. Verify provider ownership and reject unknown transformed form changes. Use OTP-compatible string and file services for the comment scanner. Do not loosen loader admission or equate transformed form equality with binary equality. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 ## Schedule register promotion after sharing failure paths — 2026-12-17
 
 Share predicates and available field definitions only with a proof on every incoming edge. Delay post-call field promotion until the retry graph is simplified. Reuse liveness and interference over the whole continuation, preserving the frame for the return address. Keep early guard arithmetic, collection and protected regions outside this late proof. [Validation](validation/part-2584-match-retries/README.md).
