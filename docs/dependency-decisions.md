@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2549 reuses the C# closure destination writer and instruction reader following Apache-2.0 OTP beam_ssa_type:opt_make_fun/4, beam_ssa_codegen and beam_block:swap_opt_block/2. No new dependency. [Validation](validation/part-2549-closure-exchange/README.md).
+Part 2550 reuses the C# branch liveness analysis and compact operand writer following Apache-2.0 OTP beam_ssa_pre_codegen:opt_get_list_is/4, expire_active/4, select_register/2 and beam_z:undo_renames/1. No new dependency. [Validation](validation/part-2550-list-split/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

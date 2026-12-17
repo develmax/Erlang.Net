@@ -1,6 +1,6 @@
 # Next steps
 
-Check list tail register reuse on success and failure edges. [Validation](validation/part-2549-closure-exchange/README.md).
+Eliminate intermediate copies during adjacent cons construction where the old registers are dead. [Validation](validation/part-2550-list-split/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

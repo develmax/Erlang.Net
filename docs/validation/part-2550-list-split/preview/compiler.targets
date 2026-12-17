@@ -1,0 +1,22 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CheckedListTailCallInput.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CheckedListTailCallInput.cs" Link="Compilation/BeamModuleCompiler.CheckedListTailCallInput.cs" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

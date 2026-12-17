@@ -255,8 +255,27 @@ internal sealed partial class BeamModuleCompiler
         using var output = new MemoryStream();
         BeamProjectionFlow? flow = null;
         int copied = 0;
-        for (int split = 2; split + 13 < body.Count; split++)
+        for (int split = 2; split + 3 < body.Count; split++)
         {
+            if (TryReuseCheckedListSource(
+                code,
+                body,
+                split,
+                ref flow,
+                output,
+                ref copied,
+                out int last
+            ))
+            {
+                split = last;
+                continue;
+            }
+
+            if (split + 13 >= body.Count)
+            {
+                continue;
+            }
+
             if (body[split - 2].Definition.Opcode != Label || body[split - 1] is not
                 {
                     Definition.Opcode: IsNonemptyList,
@@ -357,5 +376,120 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private static bool TryReuseCheckedListSource(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int split,
+        ref BeamProjectionFlow? flow,
+        MemoryStream output,
+        ref int copied,
+        out int last
+    )
+    {
+        last = split;
+        if (body[split] is not
+            {
+                Definition.Opcode: GetList,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } list,
+                { Kind: BeamOperandParameters.X, TypeIndex: null } head,
+                { Kind: BeamOperandParameters.X, TypeIndex: null } tail]
+            }
+            || list == tail || head == tail || tail.Value <= list.Value
+            || body[split - 1] is not { Definition.Opcode: IsNonemptyList, Operands: [_, var source] }
+            || !SameProjectionRegister(source, list))
+        {
+            return false;
+        }
+
+        // Before beam_z combines the pair, get_hd must leave the source
+        // available for get_tl. Its interval ends at the second read.
+        // Keep the assigned head if it already has a separate register.
+        var newHead = head == list ? tail : head;
+        int nil = split + 1;
+        while (nil < body.Count && body[nil] is
+            { Definition.Opcode: IsTuple or TestArity or IsTaggedTuple, Operands: [_, var checkedHead, ..] }
+            && checkedHead == head)
+        {
+            nil++;
+        }
+
+        if (nil + 2 >= body.Count || body[nil] is not { Definition.Opcode: IsNil, Operands: [_, var rest] }
+            || rest != tail)
+        {
+            return false;
+        }
+
+        int use = nil + 1;
+        if (body[use].Definition.Opcode == TestHeap)
+        {
+            use++;
+        }
+
+        if (use + 1 >= body.Count
+            || !(body[use] is { Definition.Opcode: Move, Operands: [var value, _] } && value == head
+                || body[use] is { Definition.Opcode: GetTupleElement, Operands: [var tuple, _, _] } && tuple == head)
+            || body[use].Operands[^1] is not { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true } result)
+        {
+            return false;
+        }
+
+        // Only the head can cross this heap check. A higher head needs a
+        // contiguous prefix. The nil test just established the extra root.
+        if (use != nil + 1 && !(head == list && tail.Value == list.Value + 1
+            && body[nil + 1] is { Operands: [_, var live] } && live.Value == tail.Value))
+        {
+            return false;
+        }
+
+        flow ??= new BeamProjectionFlow(body);
+        for (int guard = split + 1; guard <= nil; guard++)
+        {
+            if (!flow.IsGuardTemporaryDeadOnFailure(guard, list, preserveHeapRoots: true)
+                || !flow.IsGuardTemporaryDeadOnFailure(guard, tail, preserveHeapRoots: true))
+            {
+                return false;
+            }
+        }
+
+        if (list != result && !flow.IsFallthroughTemporaryDead(use, list)
+            || tail != result && !flow.IsFallthroughTemporaryDead(use, tail))
+        {
+            return false;
+        }
+
+        output.Write(code.Span[copied..body[split].Offset]);
+        output.WriteByte(GetList);
+        WriteRegister(output, list);
+        WriteRegister(output, newHead);
+        WriteRegister(output, list);
+        for (int guard = split + 1; guard <= nil; guard++)
+        {
+            var cursor = new BeamCursor(code[(body[guard].Offset + 1)..]);
+            _ = BeamCompactReader.Read(cursor);
+            int start = body[guard].Offset + 1 + cursor.Position;
+            _ = BeamCompactReader.Read(cursor);
+            output.Write(code.Span[body[guard].Offset..start]);
+            WriteRegister(output, guard == nil ? list : newHead);
+            output.Write(code.Span[(body[guard].Offset + 1 + cursor.Position)..body[guard + 1].Offset]);
+        }
+
+        if (use != nil + 1)
+        {
+            int width = tail.Value < 1 << BeamWire.CompactSmallPayloadShift ? 1 : 2;
+            output.Write(code.Span[body[nil + 1].Offset..(body[use].Offset - width)]);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, tail.Value + 1);
+        }
+
+        output.WriteByte(body[use].Definition.Opcode);
+        WriteRegister(output, newHead);
+        var operand = new BeamCursor(code[(body[use].Offset + 1)..]);
+        _ = BeamCompactReader.Read(operand);
+        output.Write(code.Span[(body[use].Offset + 1 + operand.Position)..body[use + 1].Offset]);
+        copied = body[use + 1].Offset;
+        last = use;
+
+        return true;
     }
 }

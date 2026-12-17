@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2549. Six functions gained across six modules. ct_logs:get_format_args/1 still uses a different lambda index. No whole file gains or losses. [Validation](validation/part-2549-closure-exchange/README.md).
+Part 2550. No whole file gains or losses. All 17 historical short list differences on erl_syntax were already resolved on the parent compiler. [Validation](validation/part-2550-list-split/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

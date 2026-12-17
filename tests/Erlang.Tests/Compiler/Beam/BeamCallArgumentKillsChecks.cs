@@ -24471,6 +24471,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongListSplit = "Keep the list live until its tail is read and preserve the original on retry.";
+
+    private static void VerifyListSplit()
+    {
+        const string source = """
+            -module(list_split).
+            -export([read/1,pair/1,tag/1,keep/1]).
+            read(S) -> {ok,[Value]} = wrap(S), Value.
+            wrap(X) -> {ok,X}.
+            pair(S) -> case lists:reverse(S) of [{_,Value}] -> Value; _ -> 0 end.
+            tag(S) -> case lists:reverse(S) of [{item,_,Value}] -> {ok,Value}; _ -> error end.
+            keep([Head]=Whole) -> {Head,Whole};
+            keep(Other) -> Other.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "list_split.erl"));
+        foreach (string name in new[] { "read", "pair", "tag", "keep" })
+        {
+            var split = Body(name).Single(op => Opcode(op) == GetList);
+            var operands = Items(split, "Operands").ToArray();
+            if (Value(operands[0]) == Value(operands[1])
+                || (Value(operands[0]) == Value(operands[2])) != (name != "keep"))
+            {
+                throw new InvalidOperationException(WrongListSplit);
+            }
+        }
+
+        if (!Body("tag").Any(op => Opcode(op) == TestHeap && Value(Items(op, "Operands").Last()) == 2))
+        {
+            throw new InvalidOperationException(WrongListSplit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongListSplit);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32420,6 +32462,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMapArguments();
         VerifySpillFields();
         VerifyClosureExchange();
+        VerifyListSplit();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

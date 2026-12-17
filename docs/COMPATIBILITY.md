@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2549. The eight modules loaded and returned their own identities in three builds under Windows ERTS. The fixture exercised plain and tagged projection, an invalid tag, normal and thrown callback results, and a known tuple result. [Validation](validation/part-2549-closure-exchange/README.md).
+Part 2550. Eight candidate modules loaded and returned their identities in three builds under Windows ERTS. The fixture checked singleton matches, a retained alias, wrong tags, an improper list, a pair of elements and empty input. [Validation](validation/part-2550-list-split/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

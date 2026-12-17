@@ -1,0 +1,108 @@
+{
+  "beam_ssa_pre_codegen": {
+    "total": 251,
+    "equal": 24,
+    "old": 22,
+    "gained": [
+      "'-break_out_debug_line/1-anonymous-0-'/3",
+      "'-break_out_debug_line/1-anonymous-1-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-break_out_debug_line/1-anonymous-0-'/3",
+      "'-break_out_debug_line/1-anonymous-1-'/2"
+    ],
+    "extra": 31
+  },
+  "edlin_context": {
+    "total": 36,
+    "equal": 11,
+    "old": 10,
+    "gained": [
+      "to_atom/1"
+    ],
+    "lost": [],
+    "changed": [
+      "to_atom/1"
+    ],
+    "extra": 0
+  },
+  "epp": {
+    "total": 152,
+    "equal": 36,
+    "old": 36,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "assert_guard_expr/1"
+    ],
+    "extra": 0
+  },
+  "erl_bif_types": {
+    "total": 242,
+    "equal": 73,
+    "old": 70,
+    "gained": [
+      "'-type/4-fun-113-'/1",
+      "'-type/4-fun-125-'/1",
+      "'-type/4-fun-7-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-type/4-fun-113-'/1",
+      "'-type/4-fun-125-'/1",
+      "'-type/4-fun-7-'/1"
+    ],
+    "extra": 1
+  },
+  "erl_syntax": {
+    "total": 464,
+    "equal": 355,
+    "old": 355,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "msacc": {
+    "total": 51,
+    "equal": 24,
+    "old": 23,
+    "gained": [
+      "from_file/1"
+    ],
+    "lost": [],
+    "changed": [
+      "from_file/1"
+    ],
+    "extra": 1
+  },
+  "snmpa_usm": {
+    "total": 46,
+    "equal": 25,
+    "old": 23,
+    "gained": [
+      "get_engine_boots/1",
+      "get_engine_latest_time/1"
+    ],
+    "lost": [],
+    "changed": [
+      "get_engine_boots/1",
+      "get_engine_latest_time/1"
+    ],
+    "extra": 0
+  },
+  "xmerl_scan": {
+    "total": 348,
+    "equal": 118,
+    "old": 117,
+    "gained": [
+      "check_elements2/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check_elements2/2"
+    ],
+    "extra": 51
+  }
+}
