@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),
+{beam_file,_,_,_,_,Fs}=beam_disasm:file(File),
+[io:format("~w~n",[I])||{function,build,_,_,Is}<-Fs,I<-Is],
+{module,root_projection}=code:load_binary(root_projection,File,element(2,file:read_file(File))),
+failed=root_projection:run(no),
+Xs=[{index,K,lists:duplicate(K,member)}||K<-lists:seq(1,128)],
+Rs=[begin {{ok,{{ok,X},second,third}},second,third}=root_projection:run(X) end||X<-Xs],
+io:format("~w ~w~n",[length(Rs),erlang:md5(term_to_binary(Rs))]),halt().

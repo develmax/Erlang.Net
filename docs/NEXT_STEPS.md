@@ -1,6 +1,6 @@
 # Next steps
 
-Compare temporary register choices for closures and captured call results before Y allocation. Start from demo:init/1, which now has the same number of reservations as OTP. Preserve the 41 matching controls, closure capture order, live GC roots and failure edges. [Validation](validation/part-2586-heap/README.md).
+Trace tuple element extraction from direct call results across shared failure paths in demo:init/1. Compare the X result and retained tuple carrier, then check tagged tuple dispatch. Preserve the 41 matching controls, closure capture order, live GC roots and failure edges. [Validation](validation/part-2587-roots/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

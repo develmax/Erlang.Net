@@ -1,0 +1,90 @@
+{
+  "Partial": true,
+  "SelectedCount": 13,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/allocates-catch-frame-only-on-protected-branch",
+    "compiler/beam/allocates-frames-only-on-the-required-part-of-a-tagged-choice",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/localizes-guarded-receive-recurrence-frames",
+    "compiler/beam/places-independent-protected-frames-after-literal-entry-guard",
+    "compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result",
+    "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+    "compiler/beam/reuses-a-retired-slot-only-on-the-owned-checked-call-path",
+    "compiler/beam/reuses-disjoint-try-tag-stack-slots",
+    "compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler",
+    "compiler/beam/reuses-retired-entry-slot-before-following-call",
+    "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+    "compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection"
+  ],
+  "Passed": 13,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 7664
+    },
+    {
+      "Name": "compiler/beam/allocates-frames-only-on-the-required-part-of-a-tagged-choice",
+      "Status": "Passed",
+      "Milliseconds": 1549
+    },
+    {
+      "Name": "compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/reuses-disjoint-try-tag-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/places-independent-protected-frames-after-literal-entry-guard",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+      "Status": "Passed",
+      "Milliseconds": 434
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 194
+    },
+    {
+      "Name": "compiler/beam/allocates-catch-frame-only-on-protected-branch",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection",
+      "Status": "Passed",
+      "Milliseconds": 225
+    },
+    {
+      "Name": "compiler/beam/localizes-guarded-receive-recurrence-frames",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "compiler/beam/reuses-a-retired-slot-only-on-the-owned-checked-call-path",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/reuses-retired-entry-slot-before-following-call",
+      "Status": "Passed",
+      "Milliseconds": 229
+    }
+  ]
+}

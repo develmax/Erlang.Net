@@ -60,8 +60,17 @@ internal static class BeamCheckedNestedTupleRetryChecks
             throw new InvalidOperationException(WrongValueRanges);
         }
 
+        if (Reallocate(ConstructionRoots()) is not { } roots
+            || !roots.SequenceEqual(ConstructionRoots(compact: true))
+            || Reallocate(ConstructionRoots(retainResult: true)) is not null
+            || Reallocate(ConstructionRoots(clobber: true)) is not null)
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+
         VerifyGuardedConstruction();
         VerifyConstructionHeap();
+        VerifyResultAcrossFailure();
 
         return Task.CompletedTask;
 
@@ -138,6 +147,71 @@ internal static class BeamCheckedNestedTupleRetryChecks
             return instructions[start..end].Count(instruction =>
                 (byte)Property(Property(instruction, "Definition"), "Opcode") is TestHeap or AllocateHeap);
         }
+    }
+
+    private static void VerifyResultAcrossFailure()
+    {
+        const string source = """
+            -module(root_projection).
+            -export([build/3, wrap/1, collect/3, run/1]).
+            build(A,B,C) ->
+                V = ?MODULE:wrap(A),
+                case V of
+                    {ok,_} ->
+                        O = ?MODULE:collect([fun() -> V end],B,C),
+                        T = ?MODULE:wrap(O),
+                        case T of
+                            {ok,_} -> ?MODULE:collect([fun() -> T end],B,C);
+                            Error -> Error
+                        end;
+                    Error -> Error
+                end.
+            wrap(no) -> failed;
+            wrap(A) -> {ok,A}.
+            collect([F],B,C) -> {F(),B,C}.
+            run(X) -> build(X,second,third).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "root_projection.erl"));
+        object build = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "build");
+        int first = (int)Property(build, "FirstInstructionIndex");
+        int end = (int)Property(build, "EndInstructionIndex");
+        var frames = Items(code, "Instructions").ToArray()[first..end]
+            .Where(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode") == Allocate)
+            .Select(instruction => (int)(System.Numerics.BigInteger)Property(Items(instruction, "Operands").First(), "Value"));
+        if (!frames.SequenceEqual([2]))
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+    }
+
+    private static byte[] ConstructionRoots(bool compact = false, bool retainResult = false, bool clobber = false)
+    {
+        byte width = U(compact ? 2 : 3);
+        byte first = Y(compact ? 1 : 2);
+        byte second = Y(compact ? 0 : 1);
+        byte value = compact ? X(0) : Y(0);
+        byte[] initialize = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
+        byte[] save = compact ? [] : [Move, X(0), value];
+        byte[] overwrite = clobber ? [Move, A(1), X(0)] : [];
+        byte live = U(compact || retainResult ? 1 : 0);
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ),
+            Allocate, width, U(2), .. initialize, Move, X(1), second, Move, X(0), first,
+            ExternalCall, U(2), U(0), IsAtom, F(3), X(0), .. save, .. overwrite,
+            TestHeap, ExtendedTag | AllocationList << 4, U(AllocationKinds),
+            U(AllocationWords), U(3), U(AllocationFloats), U(0), U(AllocationFuns), U(1), live,
+            MakeFun, U(0), value, ExtendedListOperand, U(1), value, PutList, value, A(0), X(1),
+            Move, retainResult ? X(0) : first, X(0), ExternalCall, U(2), U(0),
+            Move, first, X(0), Move, second, X(1), TailExternalCallWithFrame, U(2), U(0), width,
+            Label, U(3), Move, first, X(0), Deallocate, width, Return, EndCode
+        ];
     }
 
     private static byte[] ProjectedArgument(

@@ -1,0 +1,14 @@
+[File,Source]=init:get_plain_arguments(),
+M=list_to_atom(filename:basename(File,".beam")),
+{ok,Forms}=epp:parse_file(Source,[],[]),
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+Result=case compile:forms(Forms,[binary,deterministic,return_errors,return_warnings]) of
+ {ok,pattern_matrix,Bin,_}->
+   {module,pattern_matrix}=code:load_binary(pattern_matrix,"pattern_matrix.beam",Bin),
+   Terms=[pattern_matrix:choose({route,5}),pattern_matrix:limit({box,c,125}),pattern_matrix:split({a,c}),pattern_matrix:exception({data,0})],
+   [{n,25},127,{third,c},{rest,0}]=Terms,
+   {ok,erlang:md5(Bin),Terms};
+ Other->Other
+end,
+io:format("~tp~n",[Result]),case Result of {ok,_,_}->halt(0);_->halt(1) end.

@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2586 combined 85 heap checks across the selected changed bodies. The probe still differs in frame placement and X roots. Normalized release matches cover 958/2549 functions among the 24 different files. [Validation](validation/part-2586-heap/README.md).
+Part 2587 removed 64 normalized Y references across the selected changed bodies. The probe reaches two slots and captures X0 directly in both closures. Move order and labels still differ. Normalized release matches cover 958/2549 functions among the 24 different files. [Validation](validation/part-2587-roots/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

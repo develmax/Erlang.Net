@@ -204,7 +204,7 @@ internal sealed partial class BeamModuleCompiler
         // reserve_xregs can prefer the final argument register when its
         // previous value is dead on every edge. Keep an actual stack home
         // for any range crossing a clobber or lacking a single definition.
-        var promoted = new Dictionary<int, (int Register, int Move)>();
+        var promoted = new Dictionary<int, (int Register, int? Move)>();
         var reserved = new Dictionary<int, int>();
         var joins = Enumerable.Range(0, parents.Count).GroupBy(Root)
             .Where(group => group.Skip(1).Any()).Select(group => group.Key).ToHashSet();
@@ -251,6 +251,167 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // prefer_xregs: a construction need not acquire a stack home just
+        // because the provisional emitter used one. Keep X0 from a save
+        // through its last use, or reuse it for a constructor result. Inputs
+        // are read before the destination is written at the same instruction.
+        if (rewrites.Flow is { } graph)
+        {
+            var resultRegister = new BeamOperand(BeamOperandParameters.X, 0);
+            var occupied = promoted.Where(pair => pair.Value.Register == 0)
+                .Select(pair => (First: sources[pair.Key].Definition, Last: pair.Value.Move!.Value))
+                .ToArray();
+            var liveSites = new Dictionary<int, List<int>>();
+            for (int index = 0; index < incoming.Length; index++)
+            {
+                if (incoming[index] is not { } state)
+                {
+                    continue;
+                }
+
+                foreach (int id in state.Values)
+                {
+                    if (!liveSites.TryGetValue(id, out var sites))
+                    {
+                        sites = [];
+                        liveSites.Add(id, sites);
+                    }
+
+                    sites.Add(start + index);
+                }
+            }
+
+            var retained = new HashSet<int>();
+            int busyUntil = start - 1;
+            for (int value = 0; value < sources.Count; value++)
+            {
+                int first = sources[value].Definition;
+                if (first < busyUntil || retained.Contains(first) || Root(value) != value || joins.Contains(value)
+                    || arguments.ContainsKey(value) || promoted.ContainsKey(value))
+                {
+                    continue;
+                }
+
+                var definition = body[first];
+                bool save = definition is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true, TypeIndex: null }, _]
+                };
+                if (!save && !IsConstructor(definition.Definition.Opcode))
+                {
+                    continue;
+                }
+
+                int final = start + (intervals[last[value]].End - 1) / positionsPerInstruction;
+                if (save)
+                {
+                    // A failure arm can restore a call result long after the
+                    // successful path has consumed it. Prove availability only
+                    // on live edges, before overwriting X0 on the other arm.
+                    if (!liveSites.TryGetValue(value, out var sites))
+                    {
+                        if (first > start && IsResultCall(body[first - 1].Definition.Opcode))
+                        {
+                            promoted.Add(value, (0, first));
+                        }
+
+                        continue;
+                    }
+
+                    if (!sites.Any(at => IsConstructor(body[at].Definition.Opcode)
+                            && operands.TryGetValue(at, out var inputs) && inputs.Contains(value))
+                        || occupied.Any(range => range.First <= final && first <= range.Last))
+                    {
+                        continue;
+                    }
+
+                    int slot = sources[value].Slot;
+                    var through = new List<int>();
+                    var roots = new List<int>();
+                    var restores = new List<int>();
+                    bool preserved = true;
+                    foreach (int at in sites)
+                    {
+                        var step = body[at];
+                        if (step is
+                            {
+                                Definition.Opcode: Move,
+                                Operands: [{ Kind: BeamOperandParameters.Y } source,
+                                { Kind: BeamOperandParameters.X, Value.IsZero: true }]
+                            } && source.Value == slot)
+                        {
+                            restores.Add(at);
+                        }
+                        else if (effects[at - start].FallsThrough && at + 1 < end
+                            && incoming[at - start + 1]?.GetValueOrDefault(slot, -1) == value)
+                        {
+                            through.Add(at);
+                            if (step.Definition.Opcode == TestHeap && step.Operands[^1].Value.IsZero)
+                            {
+                                roots.Add(at);
+                            }
+                            else if (!PreservesFrameCopyRegister(step, resultRegister))
+                            {
+                                preserved = false;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (preserved)
+                    {
+                        promoted.Add(value, (0, first));
+                        rewrites.Removed.UnionWith(restores);
+                        rewrites.ExtraHeapRoots.UnionWith(roots);
+                        retained.UnionWith(through);
+                    }
+
+                    continue;
+                }
+
+                if (final <= first || !operands.TryGetValue(final, out var uses) || !uses.Contains(value)
+                    || !IsConstructor(body[final].Definition.Opcode)
+                    || occupied.Any(range => range.First <= final && first <= range.Last)
+                    || !graph.Value.IsBranchTemporaryDead(first, resultRegister))
+                {
+                    continue;
+                }
+
+                bool safe = true;
+                List<int>? heaps = null;
+                for (int at = first + 1; at < final; at++)
+                {
+                    var step = body[at];
+                    if (step.Definition.Opcode == TestHeap && step.Operands[^1].Value.IsZero)
+                    {
+                        (heaps ??= []).Add(at);
+                        continue;
+                    }
+
+                    if (step.Definition.Opcode is Label or Jump or SelectValue or SelectTupleArity
+                        || effects[at - start].Targets is { Count: > 0 }
+                        || !PreservesFrameCopyRegister(step, resultRegister))
+                    {
+                        safe = false;
+                        break;
+                    }
+                }
+
+                if (safe)
+                {
+                    promoted.Add(value, (0, null));
+                    busyUntil = final;
+                    if (heaps is not null)
+                    {
+                        rewrites.ExtraHeapRoots.UnionWith(heaps);
+                    }
+                }
+            }
+        }
+
+        static bool IsConstructor(byte opcode) => opcode is MakeFun or PutList or PutTuple;
+
         var ordered = last.Keys.Where(value => !promoted.ContainsKey(value))
             .OrderBy(value => arguments.GetValueOrDefault(value, int.MaxValue))
             .ThenBy(value => value)
@@ -278,7 +439,10 @@ internal sealed partial class BeamModuleCompiler
                 if (promoted.TryGetValue(value, out var location))
                 {
                     rewrites.XOperands.Add((at, ordinal), location.Register);
-                    rewrites.Removed.Add(location.Move);
+                    if (location.Move is int removed)
+                    {
+                        rewrites.Removed.Add(removed);
+                    }
                 }
                 else
                 {

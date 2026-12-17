@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Track saved call results through live edges — 2026-12-17
+
+A value used on the failure path can die earlier on the successful path. Prove X0 survives on every live edge before eliding a save or restore. Keep a promoted capture visible to GC and reject a conflicting X0 definition. [Validation](validation/part-2587-roots/README.md).
+
 ## Accumulate construction requirements within a basic block — 2026-12-17
 
 Keep the first reservation and root prefix. Sum words, floats and functions separately. End the scan on control flow, potential GC, unsupported allocations or overflow. A later check can be removed only after intervening construction. [Validation](validation/part-2586-heap/README.md).
