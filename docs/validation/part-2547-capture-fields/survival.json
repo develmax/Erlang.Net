@@ -1,0 +1,142 @@
+{
+  "snmpa_conf": {
+    "wholeFile": true,
+    "retained": [
+      "do_write_agent_conf/2",
+      "do_write_standard_conf/3",
+      "do_write_vacm_conf/2",
+      "write_context_conf/2",
+      "ip_and_port_to_taddr/2",
+      "target_addr_entry/6",
+      "target_addr_entry/7",
+      "target_addr_entry/8",
+      "'-write_community_conf/2-fun-0-'/2",
+      "community_entry/1",
+      "do_write_target_addr_conf/2",
+      "target_params_entry/4"
+    ],
+    "lost": []
+  },
+  "ex_webview": {
+    "wholeFile": false,
+    "retained": [
+      "create_pair/3"
+    ],
+    "lost": []
+  },
+  "ct_property_test": {
+    "wholeFile": false,
+    "retained": [
+      "traverse_commands/3"
+    ],
+    "lost": []
+  },
+  "pubkey_cert": {
+    "wholeFile": false,
+    "retained": [
+      "validity_format/3"
+    ],
+    "lost": []
+  },
+  "snmpa_supervisor": {
+    "wholeFile": false,
+    "retained": [
+      "get_option/4"
+    ],
+    "lost": []
+  },
+  "demo": {
+    "wholeFile": false,
+    "retained": [
+      "load_example/2"
+    ],
+    "lost": []
+  },
+  "observer_procinfo": {
+    "wholeFile": false,
+    "retained": [
+      "local_pid_str/1"
+    ],
+    "lost": []
+  },
+  "public_key": {
+    "wholeFile": false,
+    "retained": [
+      "normalise_string/1"
+    ],
+    "lost": []
+  },
+  "edlin_context": {
+    "wholeFile": false,
+    "retained": [
+      "is_binding/1"
+    ],
+    "lost": []
+  },
+  "edlin_expand": {
+    "wholeFile": false,
+    "retained": [
+      "'-expand_function_parameter_type/7-lc$^0/1-0-'/1"
+    ],
+    "lost": []
+  },
+  "inet": {
+    "wholeFile": false,
+    "retained": [
+      "'-net_collect_ifopts/3-lc$^0/1-0-'/2",
+      "net_collect_ifopts/3"
+    ],
+    "lost": []
+  },
+  "msacc": {
+    "wholeFile": false,
+    "retained": [
+      "'-print_stats_overview/2-lc$^0/1-0-'/1"
+    ],
+    "lost": []
+  },
+  "net": {
+    "wholeFile": false,
+    "retained": [
+      "'-win_indexes/0-lc$^0/1-0-'/1",
+      "'-win_indexes/0-lc$^1/1-1-'/1",
+      "win_indexes/0"
+    ],
+    "lost": []
+  },
+  "argparse": {
+    "wholeFile": false,
+    "retained": [
+      "'-parse/3-lc$^0/1-0-'/1",
+      "'-parse/3-lc$^1/1-1-'/1"
+    ],
+    "lost": []
+  },
+  "observer_app_wx": {
+    "wholeFile": false,
+    "retained": [
+      "'-build_tree/2-inlined-1-'/2",
+      "'-build_tree/2-lc$^0/1-0-'/1",
+      "'-handle_info/2-lc$^1/1-1-'/1"
+    ],
+    "lost": []
+  },
+  "observer_perf_wx": {
+    "wholeFile": false,
+    "retained": [
+      "'-precalc/4-lc$^0/1-0-'/2"
+    ],
+    "lost": []
+  },
+  "edlin_type_suggestion": {
+    "wholeFile": false,
+    "retained": [
+      "'-get_types1/5-lc$^0/1-0-'/5",
+      "'-print_type/4-lc$^0/1-0-'/4",
+      "'-print_type/4-lc$^1/1-1-'/4",
+      "'-print_type/4-lc$^2/1-2-'/4",
+      "'-print_type/4-lc$^4/1-3-'/4"
+    ],
+    "lost": []
+  }
+}

@@ -24368,6 +24368,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaptureFields = "Number projected captures after arguments and preserve fresh generator bindings.";
+
+    private static void VerifyCaptureFields()
+    {
+        const string source = """
+            -module(capture_fields).
+            -export([single/1,alias/1,combined/2,prior/2,shadow/2]).
+            single({cfg,A,Xs,B,C}) -> [row(A,X,C,B) || X <- Xs].
+            alias({cfg,A,Xs,B,C}=All) -> Out=[row(A,X,C,B) || X <- Xs], {All,Out}.
+            combined(P,{B,C}) -> [row(P,X,C,B) || X <- [1,2]].
+            prior(Seq,Map) ->
+                Z=[V || #{v:=V} <- Seq],
+                #{pair:={A,B}}=Map,
+                [row(Z,X,A,B) || X <- Seq].
+            shadow({cfg,A,Xs,B,C},Key) -> [row(A,Key,C,B) || A <- Xs].
+            row(A,B,C,D) -> {A,B,C,D}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "capture_fields.erl"));
+        if (Body("-single/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || Body("-alias/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || Body("-combined/2-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || Body("-shadow/2-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || Body("-prior/2-lc$^1/1-1-").Count(item => Opcode(item) == Swap) != 1)
+        {
+            throw new InvalidOperationException(WrongCaptureFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCaptureFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32313,6 +32351,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyCaptureFields();
         VerifyMapArguments();
         VerifySiblingLists();
         VerifySelectMaps();

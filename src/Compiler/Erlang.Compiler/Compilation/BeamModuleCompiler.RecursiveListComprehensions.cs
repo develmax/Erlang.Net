@@ -1936,6 +1936,12 @@ internal sealed partial class BeamModuleCompiler
             .Where(free.Remove)
             .Concat(free.Order(StringComparer.Ordinal))
             .ToArray();
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && appendTail is null
+            && OrderProjectedMapperCaptures(parentClause, comprehension, captures) is { } numbered)
+        {
+            captures = numbered;
+        }
+
         // Match the capture order of record fields bound in the head when
         // the entire environment consists of these projected filter keys.
         // Change both the entry and the recursive call at the same point.
@@ -2667,6 +2673,108 @@ internal sealed partial class BeamModuleCompiler
         };
     }
 
+    // beam_core_to_ssa:get_match builds tuple fields using new_vars/3,
+    // which prepends fresh numbers. The free-variable ordset then visits
+    // the projected fields in reverse order, after the incoming arguments.
+    private static string[]? OrderProjectedMapperCaptures(
+        Clause parent,
+        Expr.ListComprehension query,
+        IReadOnlyList<string> environment
+    )
+    {
+        if (environment.Count < 2 || query is not
+            {
+                Qualifiers: [ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Variable head }],
+                Items: [Expr.Call { DynamicRemote: false } call]
+            } || call.Arguments.Count != environment.Count + 1
+            || !environment.Append(head.Name).ToHashSet(StringComparer.Ordinal)
+                .SetEquals(call.Arguments.OfType<Expr.Variable>().Select(argument => argument.Name)))
+        {
+            return null;
+        }
+
+        var pending = environment.ToHashSet(StringComparer.Ordinal);
+        var ordered = new List<string>();
+        foreach (var pattern in parent.Patterns)
+        {
+            TakeBinding(pattern);
+        }
+
+        foreach (var pattern in parent.Patterns)
+        {
+            TakeFields(pattern);
+        }
+
+        // A preceding generator result and a destructured match in this
+        // sequence dominate the use. Do not cross an alternative branch.
+        if (pending.Count != 0)
+        {
+            foreach (var sequence in LocalFunctionEntries.Walk(parent.Body).OfType<Expr.Sequence>())
+            {
+                int index = Array.FindIndex(sequence.Items.ToArray(), item =>
+                    ReferenceEquals(item, query) || item is Expr.Match match && ReferenceEquals(match.Value, query));
+                if (index < 0)
+                {
+                    continue;
+                }
+
+                foreach (var item in sequence.Items.Take(index).OfType<Expr.Match>())
+                {
+                    if (item.Value is Expr.ListComprehension)
+                    {
+                        TakeBinding(item.Pattern);
+                    }
+
+                    TakeFields(item.Pattern);
+                }
+
+                break;
+            }
+        }
+
+        return pending.Count == 0 && ordered.Count == environment.Count ? ordered.ToArray() : null;
+
+        void TakeBinding(Pattern pattern)
+        {
+            if (pattern is Pattern.Variable variable && pending.Remove(variable.Name))
+            {
+                ordered.Add(variable.Name);
+            }
+            else if (pattern is AliasPattern alias)
+            {
+                TakeBinding(alias.Left);
+                TakeBinding(alias.Right);
+            }
+        }
+
+        void TakeFields(Pattern pattern)
+        {
+            switch (pattern)
+            {
+                case AliasPattern alias:
+                    TakeFields(alias.Left);
+                    TakeFields(alias.Right);
+                    break;
+                case Pattern.Tuple tuple:
+                    foreach (var field in tuple.Items.Reverse())
+                    {
+                        TakeBinding(field);
+                    }
+
+                    foreach (var field in tuple.Items)
+                    {
+                        TakeFields(field);
+                    }
+
+                    break;
+                case MapPattern { Fields: [{ Key: Expr.Literal, Value: var value }] }:
+                    TakeBinding(value);
+                    TakeFields(value);
+                    break;
+            }
+        }
+    }
+
     // A relaxed generator skips non-maps, absent keys and failed guards.
     // An alias keeps the original map alive until the row has been accepted.
     private sealed record MapListSelection(Atom? Key, Term? Expected, string? Capture);
@@ -2924,13 +3032,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle

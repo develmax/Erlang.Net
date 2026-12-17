@@ -1,6 +1,6 @@
 # Next steps
 
-Check the numbering of captures from tuple patterns and preceding list bindings. [Validation](validation/part-2546-map-arguments/README.md).
+Continue with general helper extraction and liveness after a recursive call. [Validation](validation/part-2547-capture-fields/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

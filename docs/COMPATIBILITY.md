@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2546. All eight modules loaded and returned their identities on the original, parent and candidate builds. Windows ERTS checked empty and improper lists, a middle and a final element argument, reordered captures and a repeated operand. [Validation](validation/part-2546-map-arguments/README.md).
+Part 2547. All eight modules loaded and returned their identities in three builds under Windows ERTS. The fixture checked a record alias, direct tuple fields, a mix of arguments and tuple fields, shadowed names, and a prior generator binding followed by a destructured map field. [Validation](validation/part-2547-capture-fields/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,0 +1,8 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2548/capture_fields.erl:10:13: Warning: variable 'A' is unused
+%   10| shadow({cfg,A,Xs,B,C},Key) -> [row(A,Key,C,B) || A <- Xs].
+%     |             ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2548/capture_fields.erl:10:50: Warning: variable 'A' shadowed in generate
+%   10| shadow({cfg,A,Xs,B,C},Key) -> [row(A,Key,C,B) || A <- Xs].
+%     |                                                  ^
+

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=capture_fields,{module,M}=code:load_abs(filename:rootname(File)),
+Config={cfg,a,[1,2],b,c},
+[{a,1,c,b},{a,2,c,b}]=M:single(Config),{Config,[{a,1,c,b},{a,2,c,b}]}=M:alias(Config),
+[{p,1,c,b},{p,2,c,b}]=M:combined(p,{b,c}),
+S=#{v=>s},[{[s],S,a,b},{[s],no,a,b}]=M:prior([S,no],#{pair=>{a,b}}),
+[{1,key,c,b},{2,key,c,b}]=M:shadow(Config,key),
+io:format("ok~n"),halt().
