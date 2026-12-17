@@ -1,0 +1,37 @@
+{
+  "lib\\diameter-2.7.2\\ebin\\diameter_service.beam": {
+    "status": "Different",
+    "expected": "3421571bfc61e325dd3809b048348396c1aac29007c5e0dfa5f65eb8de528571",
+    "actual": "8d228fab84941542288db4455d34384ad4229288edba46be0e15a485ae9215f6"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_lib.beam": {
+    "status": "Different",
+    "expected": "b6fea37d64a9ac624926398436c8824f0750f9113da1394047f0bcbd4526743a",
+    "actual": "38a1071184f013ec539632fbc1f39c937e8acc654e277d650f5e0989020a5429"
+  },
+  "lib\\observer-2.19\\ebin\\observer_lib.beam": {
+    "status": "Different",
+    "expected": "35cfce54ddc1469a7ec3cbc64595110f637bcafe498235edcbade9a2ab68c92c",
+    "actual": "e80cc567b0fe548a14689bd56f6b273f2c21111fb7fa283d12871cf7754c11b4"
+  },
+  "lib\\ssl-11.7.7\\ebin\\ssl_config.beam": {
+    "status": "Different",
+    "expected": "96287c7d15e5e3ef17bdd5dc01ae6e7ff7d39831bd569b6fed89c22095e455e2",
+    "actual": "78b30209580baa3d2351c90f4dcc190ee5707798fcbf80cd09fc45335508c13a"
+  },
+  "lib\\ssl-11.7.7\\ebin\\tls_server_session_ticket.beam": {
+    "status": "Different",
+    "expected": "922d5da12907700c58908c3bae2181cd2e2c90046fcede74cb612f1290ab1bc0",
+    "actual": "9977eb673d9991aa1d0cff3f8ad5f51aac2983203144b4b0e70c38289707f4eb"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_lint.beam": {
+    "status": "Different",
+    "expected": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "actual": "b68aa5f0443fcf4b50e8d145f781b4e236f7ca52dfa12330761274411a12317d"
+  },
+  "lib\\stdlib-8.1\\ebin\\shell_docs.beam": {
+    "status": "Different",
+    "expected": "197162c292c54bf67cc365c602f8bbb1fc241ce837bef1b9121bfc51e6d10839",
+    "actual": "2373f17b632784ac2d76c24d95b5b52383020b826c928d93d071c6e571373181"
+  }
+}

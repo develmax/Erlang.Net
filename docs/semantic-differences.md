@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2579. 4 more normalized functions matched across 3 modules. No whole file gains or losses. [Validation](validation/part-2579-outgoing-pairs/README.md).
+Part 2580. 2 more normalized functions matched across 2 modules. No whole file gains or losses. [Validation](validation/part-2580-comparison-bifs/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

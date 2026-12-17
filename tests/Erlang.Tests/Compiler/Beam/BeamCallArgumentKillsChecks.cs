@@ -25799,6 +25799,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrderedRelations = "Normalize ordered comparisons after evaluation and shift only proven integer bounds.";
+
+    private static void VerifyOrderedRelations()
+    {
+        const string source = """
+            -module(ordered_relations).
+            -export([gt/2,le/2,lt/2,ge/2,small/1,big/1,any/1,trace/0,typed/1]).
+            gt(X,Y) -> X > Y.
+            le(X,Y) -> X =< Y.
+            lt(X,Y) -> X < Y.
+            ge(X,Y) -> X >= Y.
+            small(X) when is_integer(X) -> X < 10.
+            big(X) when is_integer(X) -> X > 99999999999999999999999999999.
+            any(X) -> X > 10.
+            typed(X) when is_integer(X) -> 0 < X.
+            trace() -> put(first,1) > put(second,2).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "ordered_relations.erl"));
+
+        object[] Compare(string name) => Items(Body(name).Single(op => Opcode(op) == BifTwo), "Operands").ToArray();
+
+        var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+        if (atoms.Contains(">") || atoms.Contains("=<")
+            || Value(Compare("gt")[2]) != 1 || Value(Compare("le")[2]) != 1
+            || Value(Compare("lt")[2]) != 0 || Value(Compare("ge")[2]) != 0
+            || Value(Compare("small")[2]) != 9 || Value(Compare("typed")[3]) != 1
+            || Value(Compare("big")[3]) != BigInteger.Pow(10, 29)
+            || Value(Compare("any")[2]) != 10)
+        {
+            throw new InvalidOperationException(WrongOrderedRelations);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongOrderedRelations);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33779,6 +33822,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOpaqueBranches();
         VerifyForwardedMoves();
         VerifyOutgoingPairs();
+        VerifyOrderedRelations();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

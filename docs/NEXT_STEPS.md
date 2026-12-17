@@ -1,6 +1,6 @@
 # Next steps
 
-Review remaining outgoing copies with partially retained X arguments. [Validation](validation/part-2579-outgoing-pairs/README.md).
+Propagate actual operand types into remaining comparison sites. [Validation](validation/part-2580-comparison-bifs/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

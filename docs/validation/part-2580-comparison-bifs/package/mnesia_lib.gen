@@ -1,0 +1,26 @@
+~ have_majority/3
+{label,1}
+{line,[{location,[109,110,101,115,105,97,95,108,105,98,46,101,114,108],735}]}
+{func_info,{atom,mnesia_lib},{atom,have_majority},3}
+{label,2}
+{allocate,2,3}
+{init_yregs,{list,[{y,0}]}}
+{move,{x,1},{y,1}}
+{move,{x,1},{x,0}}
+{move,{x,2},{x,1}}
+{line,[{location,[109,110,101,115,105,97,95,108,105,98,46,101,114,108],736}]}
+{call_ext,2,{extfunc,erlang,'--',2}}
+{move,{x,0},{y,0}}
+{move,{y,1},{x,0}}
+{move,{y,0},{x,1}}
+{init_yregs,{list,[{y,1}]}}
+{line,[{location,[109,110,101,115,105,97,95,108,105,98,46,101,114,108],737}]}
+{call_ext,2,{extfunc,erlang,'--',2}}
+{init_yregs,{list,[{y,1}]}}
+{line,[{location,[109,110,101,115,105,97,95,108,105,98,46,101,114,108],738}]}
+{gc_bif,length,{f,0},1,[{x,0}],{x,0}}
+{move,{x,0},{y,1}}
+{gc_bif,length,{f,0},0,[{y,0}],{x,0}}
+{bif,'<',{f,0},[{x,0},{y,1}],{x,0}}
+{deallocate,2}
+return

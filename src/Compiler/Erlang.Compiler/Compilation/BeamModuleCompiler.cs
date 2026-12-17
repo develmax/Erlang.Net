@@ -1231,6 +1231,136 @@ internal sealed partial class BeamModuleCompiler(
         }
     }
 
+    // beam_a:rename_instr operates on evaluated operands. Leave the
+    // computations that produced them, the failure edge and the result intact.
+    private byte[]? NormalizeComparisonBifs(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (!code.Span.Contains(BifTwo) || !atoms.TryGetValue(ErlangModuleNames.Module, out int erlang))
+        {
+            return null;
+        }
+
+        int greater = Find(ErlangOperators.Greater);
+        int inclusive = Find(ErlangOperators.LessOrEqual);
+        int less = Find(ErlangOperators.Less);
+        if (greater < 0 && inclusive < 0 && less < 0
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 0; index + 1 < body.Count; index++)
+        {
+            if (body[index] is not
+                { Definition.Opcode: BifTwo, Operands: [var failure, var operation, var left, var right, var result] }
+                || operation.Value != greater && operation.Value != inclusive && operation.Value != less)
+            {
+                continue;
+            }
+
+            bool reverse = operation.Value != less;
+            if (reverse)
+            {
+                (left, right) = (right, left);
+            }
+
+            bool atLeast = operation.Value == inclusive;
+            if (!atLeast && left.Kind == BeamOperandParameters.Integer && IsIntegerRegister(right, index))
+            {
+                (left, right) = (WithIntegerType(right), left with { Value = left.Value + 1 });
+                atLeast = true;
+            }
+            else if (!atLeast && right.Kind == BeamOperandParameters.Integer && IsIntegerRegister(left, index))
+            {
+                (left, right) = (right with { Value = right.Value - 1 }, WithIntegerType(left));
+                atLeast = true;
+            }
+            else if (!reverse)
+            {
+                continue;
+            }
+
+            string comparison = atLeast ? ErlangOperators.GreaterOrEqual : ErlangOperators.Less;
+            output.Write(code.Span[copied..body[index].Offset]);
+            output.WriteByte(BifTwo);
+            BeamCompactWriter.Write(output, LabelTag, failure.Value);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, Import(ErlangModuleNames.Module, comparison, 2));
+            WriteSource(left);
+            WriteSource(right);
+            WriteRegister(output, result);
+            copied = body[index + 1].Offset;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        int Find(string op) => atoms.TryGetValue(op, out int atom)
+            && imports.TryGetValue((erlang, atom, 2), out int position) ? position : -1;
+
+        bool IsIntegerRegister(BeamOperand value, int index)
+        {
+            if (value.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
+            {
+                return false;
+            }
+
+            if (value.TypeIndex is int type)
+            {
+                return typeBits[type].Bits == IntegerTypeBits;
+            }
+
+            // An immediately preceding successful type test is also a
+            // proof when the emitter has not attached the type yet.
+            return SsaTypeInferenceEnabled && index > 0
+                && body[index - 1] is { Definition.Opcode: IsInteger, Operands: [_, var tested] } && tested == value;
+        }
+
+        BeamOperand WithIntegerType(BeamOperand value) => value.TypeIndex is not null ? value
+            : value with { TypeIndex = GetOperandTypeIndex((IntegerTypeBits, null, null, null)) };
+
+        void WriteSource(BeamOperand value)
+        {
+            switch (value.Kind)
+            {
+                case BeamOperandParameters.X:
+                case BeamOperandParameters.Y:
+                    if (value.TypeIndex is int type)
+                    {
+                        output.WriteByte(ExtendedTypedRegisterOperand);
+                        WriteRegister(output, value);
+                        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, type);
+                    }
+                    else
+                    {
+                        WriteRegister(output, value);
+                    }
+
+                    break;
+                case BeamOperandParameters.Atom:
+                case BeamOperandParameters.Nil:
+                    BeamCompactWriter.Write(output, AtomTag, value.Value);
+                    break;
+                case BeamOperandParameters.Integer:
+                    BeamCompactWriter.Write(output, BeamWire.IntegerTag, value.Value);
+                    break;
+                case BeamOperandParameters.LiteralValue:
+                    output.WriteByte(ExtendedLiteralOperand);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, value.Value);
+                    break;
+                default:
+                    throw new NotSupportedException(Unsupported);
+            }
+        }
+    }
+
     private void EmitCode(
         Stream output,
         IReadOnlyList<FunctionDefinition> functions,
@@ -1458,6 +1588,8 @@ internal sealed partial class BeamModuleCompiler(
             labelCount,
             finalPass: true
         ) ?? code;
+
+        code = NormalizeComparisonBifs(code, labelCount) ?? code;
 
         if ((ownedReceiveFrames is not null || mixedTupleReturns is not null)
             && OrderRelocatedEntryTables(code, labelCount) is { } orderedTables)

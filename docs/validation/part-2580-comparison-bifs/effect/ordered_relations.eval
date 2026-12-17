@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=ordered_relations,{module,M}=code:load_abs(filename:rootname(File)),
+true=M:gt(b,a),true=M:le(1,1.0),false=M:lt(1.0,1),true=M:ge(1,1.0),
+true=M:small(9),false=M:small(10),false=M:typed(0),true=M:typed(1),
+true=M:big(100000000000000000000000000000),false=M:big(0),
+true=M:any(10.5),false=M:any(10),true=M:any(foo),put(first,3),
+true=M:trace(),2=get(first),
+io:format("ok~n"),halt().
