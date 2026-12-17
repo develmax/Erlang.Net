@@ -1,0 +1,79 @@
+{
+  "asn1ct_constructed_per": {
+    "total": 222,
+    "equal": 78,
+    "old": 78,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-enc_map_match/2-lc$^3/1-3-'/2"
+    ],
+    "extra": 3
+  },
+  "beam_ssa_opt": {
+    "total": 324,
+    "equal": 20,
+    "old": 20,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 28
+  },
+  "cover": {
+    "total": 278,
+    "equal": 125,
+    "old": 125,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 3
+  },
+  "erl_pp": {
+    "total": 178,
+    "equal": 85,
+    "old": 85,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "mnesia_frag": {
+    "total": 133,
+    "equal": 47,
+    "old": 47,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "observer_lib": {
+    "total": 99,
+    "equal": 40,
+    "old": 39,
+    "gained": [
+      "'-add_entries/5-lc$^4/1-2-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-add_entries/5-lc$^1/1-0-'/2",
+      "'-add_entries/5-lc$^4/1-2-'/2",
+      "'-create_box/2-lc$^1/1-3-'/2",
+      "'-create_box/2-lc$^5/1-1-'/2"
+    ],
+    "extra": 0
+  },
+  "ssl_config": {
+    "total": 225,
+    "equal": 58,
+    "old": 58,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-emulated_options/4-lc$^1/1-0-'/2",
+      "'-validate_versions/2-lc$^1/1-0-'/2",
+      "'-validate_versions/2-lc$^3/1-1-'/2",
+      "group_pairs/1"
+    ],
+    "extra": 0
+  }
+}

@@ -25571,6 +25571,43 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongStackCallback = "Follow saved callback values through stack copies only with a proven target.";
+
+    private static void VerifyStackCallback()
+    {
+        const string source = """
+            -module(stack_callback).
+            -export([choose/2,open/2,wrong/1,split/3,keep/2]).
+            choose(a,L) -> F=fun(V)-> {V,L} end, R=[F(I) || I <- L], {R,L};
+            choose(b,L) -> G=fun(V)-> {L,V} end, S=[G(I) || I <- L], {S,L}.
+            open(L,F) -> [F(I) || I <- L].
+            wrong(L) -> F=fun(X,Y)-> {X,Y,L} end, [F(I) || I <- L].
+            split(B,L,F) -> G=case B of true -> fun(V)-> {V,L} end; false -> F end, [G(I) || I <- L].
+            keep(L,K) -> F=fun(V)-> {V,K} end, R=[F(I) || I <- L], {R,K}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "stack_callback.erl"));
+
+        if (!Body("-choose/2-lc$^1/1-0-").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("-choose/2-lc$^3/1-1-").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("-keep/2-lc$^1/1-0-").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("-wrong/1-lc$^1/1-0-").Any(op => Opcode(op) == CallFun)
+            || !Body("-open/2-lc$^0/1-0-").Any(op => Opcode(op) == CallFun)
+            || !Body("-split/3-lc$^1/1-0-").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongStackCallback);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongStackCallback);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33545,6 +33582,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProperSources();
         VerifyPrivateSources();
         VerifyCallbackTags();
+        VerifyStackCallback();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

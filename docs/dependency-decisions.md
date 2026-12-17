@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2573 reuses the C# typed operand table, decoder and callback writer following Apache-2.0 OTP beam_ssa_type:opt_fun_call and beam_ssa_codegen:fun_call_tag. No new dependency. [Validation](validation/part-2573-callback-tags/README.md).
+Part 2574 reuses the C# typed operand table, decoder and callback writer following Apache-2.0 OTP beam_ssa_type:opt_fun_call and beam_ssa_codegen:fun_call_tag. No new dependency. [Validation](validation/part-2574-stack-callback/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

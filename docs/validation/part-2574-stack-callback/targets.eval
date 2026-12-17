@@ -1,0 +1,10 @@
+[Ref,Gen|Beams]=init:get_plain_arguments(),
+Read=fun(P)->
+ {beam_file,M,_,_,_,Fs}=beam_disasm:file(P),
+ Labels=maps:from_list([{L,{F,A}}||{function,F,A,L,_}<-Fs]),
+ [{{M,F,A},maps:get(Target,Labels)} || {function,F,A,_,Is}<-Fs,{call_fun2,{f,Target},_,_}<-Is]
+end,
+lists:foreach(fun(B)->
+ Original=Read(filename:join(Ref,B)),Candidate=Read(filename:join(Gen,B)),
+ io:format("~p ~w~n",[B,[{K,V,proplists:get_value(K,Original)} || {K,V}<-Candidate]])
+end,Beams),halt().

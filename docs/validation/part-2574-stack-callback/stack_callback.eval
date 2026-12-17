@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=stack_callback,{module,M}=code:load_abs(filename:rootname(File)),
+{[{x,[x]}],[x]}=M:choose(a,[x]),{[{[y],y}],[y]}=M:choose(b,[y]),
+[z]=M:open([ok],fun(_)->z end),{[{v,k}],k}=M:keep([v],k),
+{'EXIT',{{badarity,_},_}}=(catch M:wrong([1])),
+{'EXIT',{{badfun,other},_}}=(catch M:split(false,[1],other)),
+[{1,[1]}]=M:split(true,[1],other),
+io:format("ok~n"),halt().

@@ -1,6 +1,6 @@
 # Next steps
 
-Follow known callback arity through lifted mapper arguments. [Validation](validation/part-2573-callback-tags/README.md).
+Compare missing and extra lifted function identities against the pinned lowering order. [Validation](validation/part-2574-stack-callback/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -46,6 +46,20 @@ internal sealed partial class BeamModuleCompiler
         return output.ToArray();
     }
 
+    private static bool TraceCallbackCopy(BeamInstruction instruction, ref BeamOperand callee)
+    {
+        if (instruction.Operands[1] == callee)
+        {
+            callee = instruction.Operands[0];
+        }
+        else if (instruction.Definition.Opcode == Swap && instruction.Operands[0] == callee)
+        {
+            callee = instruction.Operands[1];
+        }
+
+        return callee.Kind is BeamOperandParameters.X or BeamOperandParameters.Y;
+    }
+
     private sealed partial class GeneralEmitter
     {
         // beam_ssa_codegen:fun_call_tag uses safe only for a matching arity.
@@ -61,24 +75,10 @@ internal sealed partial class BeamModuleCompiler
                     case Line:
                         continue;
                     case Move:
-                        if (instruction.Operands[1] == callee)
-                        {
-                            callee = instruction.Operands[0];
-                            if (callee.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
-                            {
-                                return null;
-                            }
-                        }
-
-                        continue;
                     case Swap:
-                        if (instruction.Operands[0] == callee)
+                        if (!TraceCallbackCopy(instruction, ref callee))
                         {
-                            callee = instruction.Operands[1];
-                        }
-                        else if (instruction.Operands[1] == callee)
-                        {
-                            callee = instruction.Operands[0];
+                            return null;
                         }
 
                         continue;
@@ -364,8 +364,7 @@ internal sealed partial class BeamModuleCompiler
 
     private int? ReadUniqueCallbackSource(IReadOnlyList<BeamInstruction> body, BeamOperand label, int self)
     {
-        BeamOperand x0 = new(BeamOperandParameters.X, 0);
-        BeamOperand x1 = new(BeamOperandParameters.X, 1);
+        var callee = new BeamOperand(BeamOperandParameters.X, 1);
         int caller = -1;
         for (int index = 0; index < body.Count; index++)
         {
@@ -393,19 +392,69 @@ internal sealed partial class BeamModuleCompiler
         for (int index = caller - 1; index >= 0; index--)
         {
             BeamInstruction instruction = body[index];
-            if (instruction is { Definition.Opcode: MakeFun, Operands: [var lambda, var destination, var count, ..] }
-                && destination == x1 && lambda.Value < closures.Count
-                && closures[(int)lambda.Value] is { } owned
-                && count.Value == owned.CaptureCount && owned.Arity == owned.CaptureCount + 1)
+            // A returning call kills the X bank. Only a live stack value
+            // survives it. Undo each trim before following the previous copy.
+            switch (instruction.Definition.Opcode)
             {
-                return (int)lambda.Value;
-            }
+                case MakeFun:
+                    if (instruction.Operands is [var lambda, var destination, var count, ..]
+                        && destination == callee && lambda.Value < closures.Count
+                        && closures[(int)lambda.Value] is { } owned
+                        && count.Value == owned.CaptureCount && owned.Arity == owned.CaptureCount + 1)
+                    {
+                        return (int)lambda.Value;
+                    }
 
-            if (instruction.Definition.Opcode is Line or TrimFrame
-                || instruction is { Definition.Opcode: Move, Operands: [_, var target] }
-                    && (target == x0 || target.Kind == BeamOperandParameters.Y))
-            {
-                continue;
+                    return null;
+                case Line:
+                case IsLess:
+                case IsTuple:
+                case TestArity:
+                    continue;
+                case Move:
+                case Swap:
+                    if (!TraceCallbackCopy(instruction, ref callee))
+                    {
+                        return null;
+                    }
+
+                    continue;
+                case TrimFrame:
+                    if (callee.Kind == BeamOperandParameters.Y)
+                    {
+                        if (callee.Value >= instruction.Operands[1].Value)
+                        {
+                            return null;
+                        }
+
+                        callee = new BeamOperand(BeamOperandParameters.Y, callee.Value + instruction.Operands[0].Value);
+                    }
+
+                    continue;
+                case LocalCall:
+                case ExternalCall:
+                    if (callee.Kind != BeamOperandParameters.Y)
+                    {
+                        return null;
+                    }
+
+                    continue;
+                case GcBifOne:
+                case GcBifTwo:
+                case GcBifThree:
+                    if (callee.Kind != BeamOperandParameters.Y || instruction.Operands[^1] == callee)
+                    {
+                        return null;
+                    }
+
+                    continue;
+                case GetTupleElement:
+                    if (instruction.Operands[^1] == callee)
+                    {
+                        return null;
+                    }
+
+                    continue;
             }
 
             break;
