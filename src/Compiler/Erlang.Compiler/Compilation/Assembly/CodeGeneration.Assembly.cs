@@ -11,22 +11,18 @@ public static partial class CodeGeneration
         IReadOnlyList<string>? includeDirectories = null
     )
     {
-        var forms = new Parser(File.ReadAllText(assemblyPath)).ParseAssemblyTerms();
-        string name = Path.GetFileNameWithoutExtension(assemblyPath);
-        BeamMacroPreprocessor? companion = abstractSourcePath is null
-            ? null
-            : OpenBeamSource(
-                Path.GetFullPath(abstractSourcePath),
+        string? companion = abstractSourcePath is null ? null : Path.GetFullPath(abstractSourcePath);
+
+        return Passes.BeamPassCompiler.CompileAssembly(
+            Path.GetFullPath(assemblyPath),
+            buildProfile,
+            companion,
+            companion is null ? null : IncludeResolver(
+                companion,
                 otpLibraryDirectory,
                 includeDirectories,
                 buildProfile
-            );
-
-        return new BeamModuleCompiler(name, maybeEnabled: false).EmitAssembly(
-            forms,
-            buildProfile,
-            companion,
-            Path.GetFileName(abstractSourcePath)
+            )
         );
     }
 }

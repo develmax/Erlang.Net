@@ -1,110 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-
 namespace Erlang.Tests;
 
 internal static class BeamPartialTrimCallExchangeChecks
 {
     internal const string TestName = "compiler/beam/exchanges-call-result-before-redundant-single-slot-trim";
-    private const int UnsignedOperandTag = 0;
-    private const string Failure = "The exchange must preserve outgoing arguments and every exit that still uses the original frame.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("partial_trim_call_exchange");
-        if (Rewrite(Fixture()) is not byte[] actual || !actual.AsSpan().SequenceEqual(Fixture(compact: true))
-            || Rewrite(Fixture(usesScratchBeforeCall: true)) is not null
-            || Rewrite(Fixture(crossesCut: true)) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_partial_trim_call_exchange).
+            -export([probe/0, exchange/2, scratch/2, crossed/2]).
 
-        return Task.CompletedTask;
+            exchange(A,B) -> V = id(A), pair(B,V).
+            scratch(A,B) -> V = id(A), W = {V,B}, pair(W,V).
+            crossed(A,B) -> V = id(A), W = id(B), pair(W,V).
+            pair(A,B) -> {A,B}.
+            id(X) -> {r,X}.
 
-        object? Rewrite(byte[] code) => BeamBinaryHostAccess.Call(
-            compiler,
-            "CoalescePartialTrimCallExchanges",
-            (ReadOnlyMemory<byte>)code,
-            5
+            probe() ->
+                {b,{r,a}} = exchange(a,b), {{{r,a},b},{r,a}} = scratch(a,b),
+                {{r,b},{r,a}} = crossed(a,b),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_partial_trim_call_exchange",
+            source,
+            "504126b55716939a1a1f4b0a5e80ea25436208198b57b94c97d42e07e5fcff36"
         );
-    }
-
-    private static byte[] Fixture(
-        bool compact = false,
-        bool usesScratchBeforeCall = false,
-        bool crossesCut = false
-    )
-    {
-        const int returning = 3;
-        const int afterTrim = 4;
-        int width = compact ? 1 : 2;
-        int saved = compact ? 0 : 1;
-        using var code = new MemoryStream();
-        Op(Label, (UnsignedOperandTag, 1));
-        Op(
-            FunctionInfo,
-            (AtomTag, 1),
-            (AtomTag, 1),
-            (UnsignedOperandTag, 1)
-        );
-        Op(Label, (UnsignedOperandTag, 2));
-        Op(Allocate, (UnsignedOperandTag, width), (UnsignedOperandTag, 1));
-        if (!compact)
-        {
-            code.WriteByte(InitYRegisters);
-            code.WriteByte(ExtendedListOperand);
-            BeamCompactWriter.Write(code, UnsignedOperandTag, 1);
-            BeamCompactWriter.Write(code, YRegisterTag, 0);
-        }
-
-        Op(Move, (XRegisterTag, 0), (YRegisterTag, saved));
-        Op(
-            ExactEqualTest,
-            (LabelTag, crossesCut ? afterTrim : returning),
-            (XRegisterTag, 0),
-            (AtomTag, 1)
-        );
-        Op(
-            TailExternalCallWithFrame,
-            (UnsignedOperandTag, 1),
-            (UnsignedOperandTag, 0),
-            (UnsignedOperandTag, width)
-        );
-        Op(Label, (UnsignedOperandTag, returning));
-        if (usesScratchBeforeCall)
-        {
-            Op(Move, (YRegisterTag, 0), (XRegisterTag, 0));
-        }
-
-        Op(ExternalCall, (UnsignedOperandTag, 1), (UnsignedOperandTag, 0));
-        if (compact)
-        {
-            Op(Swap, (YRegisterTag, saved), (XRegisterTag, 0));
-        }
-        else
-        {
-            Op(Move, (XRegisterTag, 0), (YRegisterTag, 0));
-            Op(Move, (YRegisterTag, saved), (XRegisterTag, 0));
-            Op(Move, (YRegisterTag, 0), (YRegisterTag, saved));
-            Op(TrimFrame, (UnsignedOperandTag, 1), (UnsignedOperandTag, 1));
-        }
-
-        Op(Label, (UnsignedOperandTag, afterTrim));
-        Op(ExternalCall, (UnsignedOperandTag, 1), (UnsignedOperandTag, 1));
-        Op(Move, (YRegisterTag, 0), (XRegisterTag, 0));
-        Op(Deallocate, (UnsignedOperandTag, 1));
-        Op(Return);
-        Op(EndCode);
-
-        return code.ToArray();
-
-        void Op(byte opcode, params (int Tag, int Value)[] operands)
-        {
-            code.WriteByte(opcode);
-            foreach (var (tag, value) in operands)
-            {
-                BeamCompactWriter.Write(code, tag, value);
-            }
-        }
     }
 }

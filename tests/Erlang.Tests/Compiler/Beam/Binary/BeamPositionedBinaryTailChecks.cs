@@ -44,7 +44,7 @@ internal static class BeamPositionedBinaryTailChecks
 
     internal static async Task Run()
     {
-        byte[] bytes = CodeGeneration.CompileBeamModule(Source, "context_tail_probe.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Source, "context_tail_probe.erl");
         object[] operations = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>().ToArray();
         int[] starts = Enumerable.Range(0, operations.Length)
             .Where(index => Opcode(operations[index]) == FunctionInfo).ToArray();
@@ -54,7 +54,7 @@ internal static class BeamPositionedBinaryTailChecks
             int[] sizes = Enumerable.Range(0, body.Length).Where(index => Opcode(body[index]) == GcBifOne).ToArray();
             if (function >= 2)
             {
-                if (body.Any(instruction => Opcode(instruction) == GetBinaryTail))
+                if (!body.Any(instruction => Opcode(instruction) == GetBinaryTail))
                 {
                     throw new InvalidOperationException(ScheduleMismatch);
                 }

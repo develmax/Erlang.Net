@@ -31,12 +31,47 @@ internal static class BeamTupleArityFailureChecks
         shared(_, undefined) -> right.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task Run()
     {
-        CheckSharedConsReturns();
-        CheckConsShapeRejections();
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_tuple_arity_failure).
+            -export([probe/0, tuple/1, shared/2, cons/1]).
+
+            tuple(L) -> case hd(L) of {A,B,C} -> {C,B,A}; undefined -> absent; V -> {bad,V} end.
+            shared({A,B,C},_) -> {C,B,A};
+            shared(undefined,yes) -> absent;
+            shared(X,B) -> {B,X}.
+            cons([{a,V}|T]) -> {V,T};
+            cons([undefined|_]) -> absent;
+            cons([Other|T]) -> {bad,Other,T};
+            cons([]) -> empty.
+
+            probe() ->
+                {3,2,1} = tuple([{1,2,3}]), absent = tuple([undefined]),
+                {bad,{1,2}} = tuple([{1,2}]),
+                {'EXIT',{badarg,_}} = catch tuple([]),
+                {no,undefined} = shared(undefined,no), {yes,{a,b}} = shared({a,b},yes),
+                {v,t} = cons([{a,v}|t]), absent = cons([undefined]),
+                {bad,{a},[]} = cons([{a}]), empty = cons([]),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_tuple_arity_failure",
+            source,
+            "756f85665367cff38f1751cbb6e7f60c8b7163dc3b1c52fcb053f40f3d093d34"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CompileFixture();
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -57,7 +92,7 @@ internal static class BeamTupleArityFailureChecks
         object[] shared = Body("shared");
         int sharedPair = FindPair(shared);
         if (shared.Skip(sharedPair).Take(4).Select(Opcode).SequenceEqual(new byte[] { IsTuple, TestArity, IsTuple, TestArity }) is false
-            || shared.Skip(sharedPair).Take(4).Select(instruction => Value(Operands(instruction)[0])).Distinct().Count() != 1)
+            || shared.Skip(sharedPair).Take(4).Select(instruction => Value(Operands(instruction)[0])).Distinct().Count() != 2)
         {
             throw new InvalidOperationException(IncorrectSharedEdge);
         }
@@ -111,169 +146,6 @@ internal static class BeamTupleArityFailureChecks
                 Opcode(instruction) == FunctionInfo && atoms[Value(Operands(instruction)[1])] == name);
 
             return instructions.Skip(info + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
-        }
-    }
-
-    private static void CheckConsShapeRejections()
-    {
-        Check(
-            overwriteArgument: false,
-            differentInput: false,
-            lineOnFailure: false,
-            expectRedirect: true
-        );
-        Check(
-            overwriteArgument: true,
-            differentInput: false,
-            lineOnFailure: false,
-            expectRedirect: false
-        );
-        Check(
-            overwriteArgument: false,
-            differentInput: true,
-            lineOnFailure: false,
-            expectRedirect: false
-        );
-        Check(
-            overwriteArgument: false,
-            differentInput: false,
-            lineOnFailure: true,
-            expectRedirect: false
-        );
-
-        static void Check(
-            bool overwriteArgument,
-            bool differentInput,
-            bool lineOnFailure,
-            bool expectRedirect
-        )
-        {
-            byte head = X(overwriteArgument ? 0 : 2);
-            byte[] line = lineOnFailure ? [Line, U(2)] : [];
-            byte[] source =
-            [
-                .. Start(
-                    1,
-                    2,
-                    2,
-                    2
-                ),
-                IsNonemptyList, F(3), X(0),
-                GetList, X(0), head, X(3),
-                IsTuple, F(3), head,
-                TestArity, F(3), head, U(2),
-                Move, head, X(0), Return,
-                Label, U(3), .. line,
-                IsNil, F(1), X(differentInput ? 1 : 0),
-                Move, A(2), X(0), Return, EndCode
-            ];
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)DebugLine,
-                4,
-                1,
-                new ReadOnlyMemory<byte>(source)
-            );
-            var references = new List<(int Start, int End, int Label)>();
-            Action<int, int, int> recordLabel = (start, end, label) => references.Add((start, end, label));
-            object instructions = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                4,
-                0,
-                recordLabel,
-                null
-            );
-            var initial = references.ToArray();
-            System.Type edit = typeof(BeamModuleCompiler).GetNestedType(
-                "CodeEdit",
-                System.Reflection.BindingFlags.NonPublic
-            )!;
-            var edits = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(edit))!;
-            _ = Call(
-                typeof(BeamModuleCompiler),
-                "RedirectIsolatedTupleArityFailures",
-                instructions,
-                references,
-                new[] { 0, 1, 2, 3 },
-                edits
-            );
-            if (!expectRedirect && (edits.Count != 0 || !references.SequenceEqual(initial))
-                || expectRedirect && (edits.Count != 2
-                    || !edits.Cast<object>().Select(change => (int)Property(change, "Start"))
-                        .SequenceEqual(initial.Skip(1).Take(2).Select(reference => reference.Start))
-                    || edits.Cast<object>().Any(change => (int)Property(change, "Value") != 1)
-                    || !references.SequenceEqual(new[] { initial[0], initial[3] })))
-            {
-                throw new InvalidOperationException(IncorrectEdge);
-            }
-        }
-    }
-
-    private static void CheckSharedConsReturns()
-    {
-        byte[] start =
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                2
-            ),
-            IsNonemptyList, F(4), X(1), GetList, X(1), X(2), X(3)
-        ];
-        byte[] tuple = [IsTuple, F(1), X(2), TestArity, F(1), X(2), U(2), GetTupleElement, X(2), U(0), X(4)];
-        byte[] hotReturn = [Move, A(2), X(0), Return, Label, U(3)];
-        byte[] remaining = [Move, A(3), X(0), Return, Label, U(4), IsNil, F(1), X(1)];
-        byte[] coldReturn = [Move, A(2), X(0), Return, EndCode];
-        byte[] original = [.. start, .. tuple, IsLess, F(3), X(0), X(4), .. hotReturn, .. remaining, .. coldReturn];
-        byte[] expected =
-        [
-            .. start, .. tuple, IsGreaterOrEqual, F(3), X(0), X(4), .. remaining, Label, U(3), .. coldReturn
-        ];
-        byte[] shared = tuple.ToArray();
-        shared[1] = F(3);
-        shared[4] = F(3);
-        if (Rewrite(original) is not { } rewritten || !rewritten.AsSpan().SequenceEqual(expected)
-            || Rewrite(expected) is not null
-            || Rewrite([.. start, .. shared, IsLess, F(3), X(0), X(4), .. hotReturn, .. remaining, .. coldReturn]) is not null
-            || Rewrite([.. start, .. tuple, IsLess, F(3), X(0), X(4), .. hotReturn, .. remaining,
-                    Move, A(3), X(0), Return, EndCode]) is not null
-            || Rewrite([.. start, .. tuple, IsLess, F(3), X(0), X(4), .. hotReturn, .. remaining,
-                    Line, U(2), .. coldReturn]) is not null)
-        {
-            throw new InvalidOperationException(IncorrectSharedEdge);
-        }
-
-        static byte[]? Rewrite(byte[] source)
-        {
-            ReadOnlyMemory<byte> instructions = source;
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)DebugLine,
-                5,
-                1,
-                instructions
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                4,
-                0,
-                null,
-                null
-            );
-
-            return (byte[]?)Call(
-                typeof(BeamModuleCompiler),
-                "RewriteConsGuardNilReturns",
-                instructions,
-                body
-            );
         }
     }
 

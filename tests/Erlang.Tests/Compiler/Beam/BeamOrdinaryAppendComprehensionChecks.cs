@@ -61,7 +61,7 @@ internal static class BeamOrdinaryAppendComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(beam);
         var names = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
@@ -74,8 +74,8 @@ internal static class BeamOrdinaryAppendComprehensionChecks
             [("3/1-1-", 1), ("2/1-0-", 2), ("1/1-2-", 2), ("0/1-3-", 1)]
         );
         Check("plain", 1, [("0/1-0-", 1)]);
-        Check("fused", 2, []);
-        Check("constant", 1, []);
+        Check("fused", 2, [("1/1-1-", 2), ("0/1-0-", 1)]);
+        Check("constant", 1, [("1/1-0-", 1)]);
 
         await using var runtime = new ProcessRuntime();
         var dependencies = new BeamDependencySelection(["lists", ErlangModuleNames.Module]);

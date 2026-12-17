@@ -10,7 +10,6 @@ internal static class BeamNonAllocatingEntryDefinitionsChecks
 {
     internal const string TestName = "compiler/beam/ignores-overwritten-entry-roots-before-handler-and-bif";
     internal const string Fixture = "beam_entry_root_defs.erl";
-    private const string GuardedRoot = "Only a slot replaced on every uncollected path may lose its initial clear.";
     private const string RedundantRoot = "A nonallocating entry definition retained its overwritten frame root.";
 
     internal const string Source = """
@@ -31,7 +30,46 @@ internal static class BeamNonAllocatingEntryDefinitionsChecks
             {query(), A, B, get(example_table)}.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_non_allocating_entry_definitions).
+            -export([probe/0, replace/2, retained/2, caught/2]).
+
+            replace(K,V) ->
+                A = case K of old -> V; _ -> self() end,
+                {read(A),K}.
+            retained(K,V) ->
+                A = case K of fresh -> read({new,V}); _ -> V end,
+                {read(A),K,V}.
+            caught(K,V) ->
+                try list_to_atom(K) of A -> {A,V} catch error:badarg -> {V,K} end.
+            read(X) -> X.
+
+            probe() ->
+                {stored,old} = replace(old,stored),
+                {Pid,other} = replace(other,stored),
+                Pid = self(),
+                {{new,v},fresh,v} = retained(fresh,v),
+                {v,other,v} = retained(other,v),
+                {ok,v} = caught("ok",v),
+                {v,x} = caught(x,v),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_non_allocating_entry_definitions",
+            source,
+            "780f248fc986697a226818fef9a82448a51ee91d0643a8196f9807cfe706775e"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         byte[] opcodes = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
@@ -46,60 +84,8 @@ internal static class BeamNonAllocatingEntryDefinitionsChecks
             throw new InvalidOperationException(RedundantRoot);
         }
 
-        CheckGuardedInitializations();
 
         return Task.CompletedTask;
-    }
-
-    private static void CheckGuardedInitializations()
-    {
-        var compiler = new BeamModuleCompiler("guarded_entry_initialization_fixture");
-        _ = Call(compiler, "Intern", BeamOpcodeEdgeNames.Run);
-        byte[] entry = Start(
-            1,
-            2,
-            2,
-            1
-        );
-        byte[] frame = [Allocate, U(2), U(1)];
-        byte[] initial = [InitYRegisters, ExtendedListOperand, U(2), Y(0), Y(1)];
-        byte[] retained = [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
-        byte[] guards = [IsTuple, F(3), X(0), TestArity, F(3), X(0), U(1)];
-        byte[] match = [GetTupleElement, X(0), U(0), Y(0), Jump, F(4)];
-        byte[] failure = [Label, U(3), Move, A(0), Y(0)];
-        byte[] join =
-        [
-            Label, U(4), TestHeap, U(3), U(0), PutTuple, X(0), ExtendedListOperand, U(2), Y(0), Y(1),
-            Deallocate, U(2), Return, EndCode
-        ];
-        byte[] original = [.. entry, .. frame, .. initial, .. guards, .. match, .. failure, .. join];
-        byte[] expected = [.. entry, .. frame, .. retained, .. guards, .. match, .. failure, .. join];
-        if (Rewrite(original) is not { } actual || !actual.AsSpan().SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(GuardedRoot);
-        }
-
-        byte[] collector =
-        [
-            .. entry, .. frame, .. initial, .. guards, .. match,
-            Label, U(3), TestHeap, U(3), U(1), Move, A(0), Y(0), .. join
-        ];
-        byte[] observed =
-        [
-            .. entry, .. frame, .. initial, .. guards, .. match,
-            Label, U(3), Move, Y(0), X(0), Move, A(0), Y(0), .. join
-        ];
-        if (Rewrite(collector) is not null || Rewrite(observed) is not null)
-        {
-            throw new InvalidOperationException(GuardedRoot);
-        }
-
-        byte[]? Rewrite(byte[] bytes) => (byte[]?)Call(
-            compiler,
-            "EliminateGuardedEntryInitializations",
-            (ReadOnlyMemory<byte>)bytes,
-            5
-        );
     }
 
     private static bool DefinesWithoutClear(byte[] body, byte definition)

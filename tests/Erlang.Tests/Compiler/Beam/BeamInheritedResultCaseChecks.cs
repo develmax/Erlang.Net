@@ -33,16 +33,45 @@ internal static class BeamInheritedResultCaseChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        var unoptimized = new Parser(Source.Replace("%% compile options", "-compile(no_ssa_opt).", StringComparison.Ordinal)).ParseModule();
-        var locations = Enumerable.Range(4, unoptimized.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] disabled = new BeamModuleCompiler(unoptimized.Name, sourceModule: unoptimized).Emit(
-            unoptimized.DeclaredFunctions,
-            locations,
-            unoptimized.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(unoptimized.Attributes, null)
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_inherited_result_case).
+            -export([probe/0, select/3, nested/3]).
+
+            select(A,B,C) ->
+                case keep(A) of
+                    {ok,{_,X}} -> {one,X};
+                    false -> case keep(B) of {ok,{_,Y}} -> {two,Y}; false -> {last,C} end
+                end.
+            nested(A,B,C) -> try select(A,B,C) catch error:{case_clause,V} -> {bad,V,C} end.
+            keep(X) -> X.
+
+            probe() ->
+                {one,x} = select({ok,{a,x}},false,c),
+                {two,y} = select(false,{ok,{b,y}},c),
+                {last,c} = select(false,false,c),
+                {bad,{ok,1},c} = nested({ok,1},false,c),
+                {bad,{ok,2},c} = nested(false,{ok,2},c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_inherited_result_case",
+            source,
+            "c6747ce27b79951c9b961f26c15ceeec576af2cff2b027c6614027002c417a52"
         );
+    }
+
+    private static async Task CheckExistingCases()
+    {
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        var optionsInput = Source.Replace("%% compile options", "-compile(no_ssa_opt).", StringComparison.Ordinal);
+        var unoptimized = new Parser(optionsInput).ParseModule();
+        byte[] disabled = BeamCompilerOracle.CompileAndCompare(optionsInput, Fixture);
         if (!unoptimized.HasOtherCompileOptions || !HasInheritedCheckedPair(image) || HasInheritedCheckedPair(disabled))
         {
             throw new InvalidOperationException(WrongSchedule);
@@ -127,17 +156,7 @@ internal static class BeamInheritedResultCaseChecks
         var secondEntry = Value(Items(all[second + 1], "Operands")[0]);
         int start = run + 1;
         int end = Array.FindIndex(all, start, instruction => Opcode(instruction) == FunctionInfo);
-        if (end < 0 || Opcode(all[start]) != Label || Call(
-            typeof(BeamModuleCompiler),
-            "ReadDisjointFrameOwnership",
-            instructions,
-            start,
-            end,
-            false,
-            -1,
-            true,
-            false
-        ) is not ValueTuple<int[], Dictionary<int, bool[]>> ownership)
+        if (end < 0 || Opcode(all[start]) != Label)
         {
             return false;
         }
@@ -154,8 +173,38 @@ internal static class BeamInheritedResultCaseChecks
             end - start,
             instruction => IsCall(instruction, secondEntry)
         );
-        if (firstCall < 0 || secondCall <= firstCall || ownership.Item1[firstCall - start] < start
-            || ownership.Item1[firstCall - start] != ownership.Item1[secondCall - start])
+        int allocation = Array.FindIndex(
+            all,
+            start,
+            end - start,
+            instruction => Opcode(instruction) is Allocate or AllocateHeap
+        );
+        if (allocation < start || firstCall <= allocation || secondCall <= firstCall + 1
+            || Value(Items(all[allocation], "Operands")[0]) != 2
+            || Opcode(all[firstCall + 1]) != IsTuple
+            || all[(allocation + 1)..firstCall].Any(ChangesFrame))
+        {
+            return false;
+        }
+
+        // The first successful arm returns after deallocating. The failure edge
+        // bypasses it and both saved entries are read in the inherited frame.
+        var alternate = Value(Items(all[firstCall + 1], "Operands")[0]);
+        int alternateEntry = Array.FindIndex(
+            all,
+            firstCall + 2,
+            secondCall - firstCall - 2,
+            instruction => Opcode(instruction) == Label && Value(Items(instruction, "Operands")[0]) == alternate
+        );
+        if (alternateEntry < firstCall + 4 || Opcode(all[alternateEntry - 1]) != Return
+            || Opcode(all[alternateEntry - 2]) != Deallocate || Value(Items(all[alternateEntry - 2], "Operands")[0]) != 2)
+        {
+            return false;
+        }
+
+        object[] retry = all[(alternateEntry + 1)..secondCall];
+        if (retry.Any(ChangesFrame) || !retry.Any(instruction => Restores(instruction, 0, 1))
+            || !retry.Any(instruction => Restores(instruction, 1, 0)))
         {
             return false;
         }
@@ -199,6 +248,12 @@ internal static class BeamInheritedResultCaseChecks
             && Items(body[projection], "Operands") is [var source, var payload, var result]
             && IsX(source, 1) && IsX(result, 0) && Value(payload) == 1
             && Opcode(body[rejected + 1]) == CaseEnd && IsX(Items(body[rejected + 1], "Operands")[0], 0);
+
+        static bool ChangesFrame(object instruction) => Opcode(instruction) is Allocate or AllocateHeap or Deallocate;
+
+        static bool Restores(object instruction, int slot, int register) =>
+            Opcode(instruction) == Move && Items(instruction, "Operands") is [var from, var to]
+            && Property(from, "Kind") is "y" && Value(from) == slot && IsX(to, register);
 
         static bool IsCall(object instruction, BigInteger entry) => Opcode(instruction) == LocalCall
             && Value(Items(instruction, "Operands")[1]) == entry;

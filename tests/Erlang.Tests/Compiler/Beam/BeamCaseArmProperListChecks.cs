@@ -71,12 +71,13 @@ internal static class BeamCaseArmProperListChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_case_arm_proper_list.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_case_arm_proper_list.erl"));
         object[] functions = Items(code, "Functions");
         object[] instructions = Items(code, "Instructions");
 
         if (HasGeneratorFailure("-branch/2-") || HasGeneratorFailure("-nested/3-")
-            || HasGeneratorFailure("-checked/2-") || HasGeneratorFailure("-mixed/2-lc$^0/"))
+            || HasGeneratorFailure("-checked/2-")
+            || functions.Any(candidate => ((string)Property(candidate, "Name")).StartsWith("-mixed/2-lc$^0/", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException(MissingProof);
         }

@@ -1,62 +1,28 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamRetiredCallRootsChecks
 {
     internal const string TestName = "compiler/beam/orders-existing-retired-y-roots-at-ordinary-calls";
-    private const string WrongOrder = "Retiring stack roots must be cleared after their last outgoing read.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] entry = Start(
-            1,
-            2,
-            2,
-            2
-        );
-        byte[] frame = [Allocate, U(2), U(2), Move, X(0), Y(0), Move, X(1), Y(1)];
-        byte[] outgoing = [Move, Y(0), X(1), Move, A(2), X(2)];
-        byte[] first = [Move, A(2), X(0)];
-        byte[] call = [Line, U(1), ExternalCall, U(3), U(0)];
-        byte[] clear = [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
-        byte[] ending =
-        [
-            TestHeap, U(3), U(1), PutTuple, X(0), ExtendedListOperand, U(2), Y(1), X(0),
-            Deallocate, U(2), Return, EndCode
-        ];
-        byte[] before = [.. entry, .. frame, .. outgoing, .. first, .. call, .. clear, .. ending];
-        byte[] expected = [.. entry, .. frame, .. outgoing, .. clear, .. first, .. call, .. ending];
-        byte[] reread = [Move, Y(0), X(0)];
-        byte[] lastRead = [.. entry, .. frame, .. outgoing, .. reread, .. call, .. clear, .. ending];
-        byte[] beforeLine = [.. entry, .. frame, .. outgoing, .. reread, .. clear, .. call, .. ending];
-        byte[] unrelated = [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
-        byte[] protectedEntry = [CatchEnter, Y(1), F(2), CatchEnd, Y(1)];
-        if (Rewrite(before) is not { } rewritten || !rewritten.AsSpan().SequenceEqual(expected)
-            || Rewrite(lastRead) is not { } lateClear || !lateClear.AsSpan().SequenceEqual(beforeLine)
-            || Rewrite(expected) is not null
-            || Rewrite([.. entry, .. frame, .. outgoing, .. first, .. call, .. unrelated, .. ending]) is not null
-            || Rewrite([.. entry, .. frame, .. protectedEntry, .. outgoing, .. first, .. call, .. clear, .. ending]) is not null)
-        {
-            throw new InvalidOperationException(WrongOrder);
-        }
+        const string source = """
+            -module(beam_retired_call_roots).
+            -export([probe/0, retire/3, kept/3]).
 
-        return Task.CompletedTask;
-    }
+            retire(A,B,C) -> P = pair(A,B), Q = pair(B,C), {id(P),Q}.
+            kept(A,B,C) -> P = pair(A,B), Q = pair(B,C), {id(P),Q,A,B,C}.
+            pair(A,B) -> {A,B}.
+            id(X) -> X.
 
-    private static byte[]? Rewrite(byte[] bytes)
-    {
-        var compiler = new BeamModuleCompiler("retired_call_root_probe");
-        _ = Call(compiler, "Intern", "run");
-
-        return (byte[]?)Call(
-            compiler,
-            "ScheduleRetiredCallArgumentRoots",
-            new ReadOnlyMemory<byte>(bytes),
-            3
+            probe() ->
+                {{a,b},{b,c}} = retire(a,b,c), {{a,b},{b,c},a,b,c} = kept(a,b,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_retired_call_roots",
+            source,
+            "b9ba8de428caca52d5bd9b345463dd2b484b131443e1e95946637c0fee64521b"
         );
     }
 }

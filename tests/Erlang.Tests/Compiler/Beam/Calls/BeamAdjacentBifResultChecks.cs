@@ -18,7 +18,7 @@ internal static class BeamAdjacentBifResultChecks
                 Seconds = calendar:datetime_to_gregorian_seconds(Utc) - 62105714048,
                 {Seconds band 4294967295, Seconds}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "bif_result_chain.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "bif_result_chain.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> rootedResult =
         [
@@ -34,8 +34,9 @@ internal static class BeamAdjacentBifResultChecks
         ReadOnlySpan<byte> laterRead =
         [
             BeamEmissionFormat.GcBifTwo, 0x05, 0x10, 0x20, 0x03, 0x79, 0x0E, 0x75, 0xC9, 0xFD, 0x80, 0x03,
-            BeamEmissionFormat.Move, 0x03, 0x04, BeamEmissionFormat.Line, 0x80,
-            BeamEmissionFormat.GcBifTwo, 0x05, 0x00, 0x30, 0x04, 0x79, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x03
+            BeamEmissionFormat.Line, 0x80, BeamEmissionFormat.GcBifTwo, 0x05, 0x10, 0x30,
+            BeamEmissionFormat.ExtendedTypedRegisterOperand, 0x03, 0x10, 0x79, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x13,
+            BeamEmissionFormat.TestHeap, 0x30, 0x20, BeamEmissionFormat.PutTuple, 0x03, 0x17, 0x20, 0x13, 0x03
         ];
         if (code.AsSpan().IndexOf(rootedResult) < 0 || code.AsSpan().IndexOf(laterRead) < 0)
         {

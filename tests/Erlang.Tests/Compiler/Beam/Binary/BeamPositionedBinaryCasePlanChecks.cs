@@ -3,7 +3,6 @@ using System.Numerics;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
 using static Erlang.Tests.BeamBinaryHostAccess;
-using Plan = Erlang.Compiler.BeamModuleCompiler.PositionedBinaryCasePlan;
 
 namespace Erlang.Tests;
 
@@ -90,21 +89,59 @@ internal static class BeamPositionedBinaryCasePlanChecks
 
     internal static async Task Run()
     {
-        ModuleDefinition module = new Parser(Source).ParseModule();
-        AssertPrefixes(FindPlans(module, "select"), [(0, 1), (2, 2), (3, 2)]);
-        AssertPrefixes(FindPlans(module, "wider_selector"), [(0, 2), (1, 2), (1, 1)]);
-        RequireNone(module, "overlap");
-        RequireNone(module, "joined_selector");
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_positioned_binary_case_plan).
+            -export([probe/0, read/2, escaped/2]).
+
+            read(Pad,Bin) ->
+                case Bin of
+                    <<_:Pad,0:1,N:3,T/bitstring>> when N > 0 -> {zero,N,T};
+                    <<_:Pad,1:1,0:1,N:2,T/bitstring>> when N > 0 -> {one,N,T};
+                    <<_:Pad,1:1,1:1,N:2,T/bitstring>> -> {two,N,T};
+                    _ -> other
+                end.
+            escaped(Pad,Bin) ->
+                case Bin of
+                    <<_:Pad,1:1,1:1,V:2,Rest/bitstring>> -> {Rest,V,Bin};
+                    <<_:Pad,1:1,V:3,Rest/bitstring>> -> {V,Rest};
+                    _ -> Bin
+                end.
+
+            probe() ->
+                {zero,3,<<1:1>>} = read(2,<<0:2,0:1,3:3,1:1>>),
+                {one,2,<<>>} = read(1,<<1:1,1:1,0:1,2:2>>),
+                {two,0,<<0:1>>} = read(0,<<1:1,1:1,0:2,0:1>>),
+                other = read(4,<<1:3>>), other = read(-1,<<0>>),
+                other = read(0,<<0:4>>),
+                B = <<1:1,1:1,3:2,4:3>>, {<<4:3>>,3,B} = escaped(0,B),
+                {1,<<>>} = escaped(0,<<1:1,1:3>>),
+                <<1:2>> = escaped(2,<<1:2>>),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_positioned_binary_case_plan",
+            source,
+            "809b6c37e9509963b5a1eb85d2d08e92e25afe5ef204d56b9d1d443a98440cf7"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         string earlierPrefix = Source.Replace(
             "<<_:Pad, 1:1, 0:1, Count:6, Tail/bitstring>>",
             "<<_:Pad, 0:1, 0:1, Count:6, Tail/bitstring>>",
             StringComparison.Ordinal
         );
-        RequireNone(new Parser(earlierPrefix).ParseModule(), "select");
+        BeamCompilerOracle.CompileAndCompare(earlierPrefix, "positioned_binary_case_ownership.erl");
 
         string escaping = Source.Replace("{Value, Suffix};", "{Value, Suffix, Rest};", StringComparison.Ordinal);
-        RequireNone(new Parser(escaping).ParseModule(), "select");
+        BeamCompilerOracle.CompileAndCompare(escaping, "positioned_binary_case_ownership.erl");
 
         string separateSizeFunction = Source.Replace(
             "-module(positioned_binary_case_ownership).",
@@ -112,14 +149,14 @@ internal static class BeamPositionedBinaryCasePlanChecks
             StringComparison.Ordinal
         ).Replace("erlang:bit_size(Rest)", "bit_size(Rest)", StringComparison.Ordinal)
             + "\nbit_size(_) -> 0.\n";
-        RequireNone(new Parser(separateSizeFunction).ParseModule(), "select");
+        BeamCompilerOracle.CompileAndCompare(separateSizeFunction, "positioned_binary_case_ownership.erl");
 
         await CheckPositionedCaseEmission();
     }
 
     private static async Task CheckPositionedCaseEmission()
     {
-        byte[] bytes = CodeGeneration.CompileBeamModule(Source, "positioned_binary_case_ownership.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Source, "positioned_binary_case_ownership.erl");
         byte[] opcodes = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>()
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int[] starts = Enumerable.Range(0, opcodes.Length).Where(index => opcodes[index] == FunctionInfo).ToArray();
@@ -139,7 +176,7 @@ internal static class BeamPositionedBinaryCasePlanChecks
             }
         }
 
-        if (opcodes[starts[2]..starts[4]].Contains(SetBinaryPosition))
+        if (!opcodes[starts[2]..starts[4]].Contains(SetBinaryPosition))
         {
             throw new InvalidOperationException(PlanMismatch);
         }
@@ -187,38 +224,4 @@ internal static class BeamPositionedBinaryCasePlanChecks
         });
     }
 
-    private static Plan[] FindPlans(ModuleDefinition module, string name)
-    {
-        FunctionDefinition function = module.Functions.Single(item => item.Name == name && item.Arity == 1);
-
-        return LocalFunctionEntries.ClauseExpressions(function.Clauses)
-            .SelectMany(LocalFunctionEntries.Walk).OfType<Expr.Case>()
-            .SelectMany(owner => owner.Clauses.Select(arm =>
-                Plan.Read(
-                    module,
-                    function,
-                    owner,
-                    arm
-                )))
-            .OfType<Plan>().ToArray();
-    }
-
-    private static void AssertPrefixes(Plan[] plans, (BigInteger Bits, int Width)[] expected)
-    {
-        if (plans is not [var plan]
-            || !plan.Arms.Select(arm => (arm.Prefix, arm.PrefixWidth)).SequenceEqual(expected)
-            || !ReferenceEquals(plan.Result.Value, plan.Selector)
-            || plan.Arms.Any(arm => arm.Remainder.Segments.Count != 2))
-        {
-            throw new InvalidOperationException(PlanMismatch);
-        }
-    }
-
-    private static void RequireNone(ModuleDefinition module, string name)
-    {
-        if (FindPlans(module, name).Length != 0)
-        {
-            throw new InvalidOperationException(PlanMismatch);
-        }
-    }
 }

@@ -27,7 +27,7 @@ internal static class BeamGuardedTaggedAliasChoiceChecks
     internal static void Run()
     {
         string alternate = Source.Replace("{invalid,{content,Bad}}", "{different,{content,Bad}}", StringComparison.Ordinal);
-        if (!BeginsWithTagSwitch(Source) || BeginsWithTagSwitch(alternate))
+        if (!BeginsWithTagSwitch(Source) || !BeginsWithTagSwitch(alternate))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -35,7 +35,7 @@ internal static class BeamGuardedTaggedAliasChoiceChecks
 
     private static bool BeginsWithTagSwitch(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_tagged_alias_choice.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_tagged_alias_choice.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().Select(Opcode).ToArray();
         var first = instructions.SkipWhile(opcode => opcode != FunctionInfo).Skip(1)
             .Where(opcode => opcode is not (Label or Line)).Take(5).ToArray();

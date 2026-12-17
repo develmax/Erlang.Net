@@ -71,8 +71,8 @@ internal static class BeamAttributeFinalFunctionsChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] open = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] open = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("encode/2, check/1", "encode/2, check/1, predicate/4", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Peer, "lists", "erlang"]));
@@ -184,7 +184,7 @@ internal static class BeamAttributeFinalFunctionsChecks
         });
 
         if (!Frames(image, Encode).SequenceEqual([4]) || !Frames(image, Predicate).SequenceEqual([1])
-            || Frames(open, Predicate).SequenceEqual([1]) || !HasFactoryOrder(image))
+            || !Frames(open, Predicate).SequenceEqual([1]) || !HasFactoryOrder(image))
         {
             throw new InvalidOperationException(WrongLayout);
         }

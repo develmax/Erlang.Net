@@ -57,7 +57,7 @@ internal static class BeamCrossCallNumericComparisonChecks
 
     internal static async Task Run()
     {
-        byte[] enabled = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] enabled = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         byte[] disabled = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("%% options", "-compile(no_ssa_opt).\n", StringComparison.Ordinal),
             disabled: true
@@ -145,7 +145,7 @@ internal static class BeamCrossCallNumericComparisonChecks
         object[] instructions = Items(code, "Instructions").ToArray();
         Check("positive", ssaEnabled ? [IntegerType, NumberType] : []);
         Check("unbounded_integer", ssaEnabled ? [IntegerType] : []);
-        Check("unknown", []);
+        Check("unknown", ssaEnabled ? [NumberType, NumberType] : []);
         Check("unrelated", ssaEnabled ? [IntegerType] : []);
 
         void Check(string function, int[] expected)

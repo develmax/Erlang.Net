@@ -50,12 +50,12 @@ internal static class BeamEnrollmentObjectEncoderChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] wrongSelector = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] wrongSelector = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("beam_selected_record:select(B)", "beam_selected_record:select(A)", StringComparison.Ordinal),
             Fixture
         );
-        byte[] dynamicTags = CodeGeneration.CompileBeamModule(
+        byte[] dynamicTags = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("pack(Body,[3])", "pack(Body,Tags)", StringComparison.Ordinal),
             Fixture
         );
@@ -106,7 +106,7 @@ internal static class BeamEnrollmentObjectEncoderChecks
         });
 
         if (!RetainsCallback(image, "direct", indirect: false) || !RetainsCallback(image, "indirect", indirect: true)
-            || RetainsCallback(wrongSelector, "direct", indirect: false) || RetainsCallback(dynamicTags, "indirect", indirect: true))
+            || !RetainsCallback(wrongSelector, "direct", indirect: false) || !RetainsCallback(dynamicTags, "indirect", indirect: true))
         {
             throw new InvalidOperationException(WrongLayout);
         }

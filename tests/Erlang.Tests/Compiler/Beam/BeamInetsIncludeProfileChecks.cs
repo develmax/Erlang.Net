@@ -73,7 +73,7 @@ internal static class BeamInetsIncludeProfileChecks
         string relativeSource = Path.GetRelativePath(root, source);
         var profile = OtpWindowsReleaseProfiles.FindForSource(Application, relativeSource)
             ?? throw new InvalidOperationException("The Windows inets build profile was unavailable.");
-        var paths = OtpWindowsInetsIncludePaths.Find(
+        var paths = OtpWindowsReleaseIncludePaths.Find(
             library,
             Application,
             source,

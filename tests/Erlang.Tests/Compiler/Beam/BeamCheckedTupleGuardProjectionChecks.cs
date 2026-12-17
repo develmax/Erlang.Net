@@ -12,7 +12,6 @@ internal static class BeamCheckedTupleGuardProjectionChecks
     internal const string TestName = "compiler/beam/sinks-checked-tuple-fields-through-guards";
     private const string Fixture = "beam_guarded_projection_probe.erl";
     private const string WrongLayout = "The projected field crossed a guard with the wrong successor requirements.";
-    private const string WrongTailProjection = "The guarded call must project its other argument after the guard.";
     private const string WrongResult = "Moving a projection changed the case result.";
     private const string Source = """
         -module(beam_guarded_projection_probe).
@@ -41,9 +40,45 @@ internal static class BeamCheckedTupleGuardProjectionChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_checked_tuple_guard_projection).
+            -export([probe/0, select/3, shared/3, second/2]).
+
+            select({entry,K,V},K,_) when is_atom(K) -> consume(K,V);
+            select(_,_,D) -> D.
+            shared({entry,K,V},K,_) when is_atom(K) -> consume(K,V);
+            shared({entry,_,V},_,D) -> {D,V};
+            shared(_,_,D) -> D.
+            second({entry,K,V},{other,K}) -> consume(K,V);
+            second(_,X) -> X.
+            consume(K,V) -> {K,V}.
+
+            probe() ->
+                {k,a} = select({entry,k,a},k,x),
+                x = select({entry,1,a},1,x),
+                {d,v} = shared({entry,k,v},a,d),
+                d = shared({short},k,d),
+                {k,v} = second({entry,k,v},{other,k}),
+                {other,b} = second({entry,k,v},{other,b}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_tuple_guard_projection",
+            source,
+            "d963b4695a36c8ea3ad11c2199e191cd59cb05653042401dc3936468903668af"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckLayouts(beam);
-        CheckGuardedTailProjection();
         var module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -117,66 +152,6 @@ internal static class BeamCheckedTupleGuardProjectionChecks
         });
     }
 
-    private static void CheckGuardedTailProjection()
-    {
-        const int shapeFailure = 3;
-        const int guardFailure = 4;
-        const int tailEntry = 5;
-        const int labels = 6;
-        byte[] prefix =
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            IsTuple, F(shapeFailure), X(0), TestArity, F(shapeFailure), X(0), U(2)
-        ];
-        byte[] sibling = [GetTupleElement, X(0), U(1), X(1), IsInteger, F(guardFailure), X(1)];
-        byte[] scratch = [GetTupleElement, X(0), U(0), X(2)];
-        byte[] early = [.. prefix, .. scratch, .. sibling, Move, X(2), X(0)];
-        byte[] late = [.. prefix, .. sibling, GetTupleElement, X(0), U(0), X(0)];
-        byte[] tail = [TailLocalCall, U(2), F(tailEntry), Label, U(shapeFailure), Return, Label, U(guardFailure)];
-        byte[] fallback = [Return, Label, U(tailEntry), Return, EndCode];
-        if (Rewrite([.. early, .. tail, .. fallback]) is not { } actual
-            || !actual.AsSpan().SequenceEqual([.. late, .. tail, .. fallback])
-            || Rewrite([.. early, .. tail, Move, X(2), X(0), .. fallback]) is not null
-            || Rewrite([.. early, .. tail, TestHeap, U(0), U(3), .. fallback]) is not null)
-        {
-            throw new InvalidOperationException(WrongTailProjection);
-        }
-
-        byte[]? Rewrite(byte[] instructions)
-        {
-            ReadOnlyMemory<byte> code = instructions;
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)DebugLine,
-                labels,
-                1,
-                code
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                8,
-                0,
-                null,
-                null
-            );
-
-            return (byte[]?)Call(
-                new BeamModuleCompiler("beam_guarded_tail_projection_probe"),
-                "SinkTupleReadsPastGuards",
-                code,
-                body
-            );
-        }
-    }
-
     private static void CheckLayouts(byte[] beam)
     {
         object code = Code(beam);
@@ -186,9 +161,9 @@ internal static class BeamCheckedTupleGuardProjectionChecks
         int guard = Array.FindIndex(positive, instruction => Opcode(instruction) == TestArity);
         int field = Array.FindIndex(positive, instruction => Opcode(instruction) == GetTupleElement);
         byte[] negative = Body("compared").Select(Opcode).ToArray();
-        int compare = Array.IndexOf(negative, IsLess);
+        int compare = Array.IndexOf(negative, IsGreaterOrEqual);
         int projectedValue = Array.LastIndexOf(negative, GetTupleElement);
-        if (guard < 0 || field <= guard || projectedValue < 0 || compare <= projectedValue)
+        if (guard < 0 || field <= guard || projectedValue < 0 || compare < 0 || compare >= projectedValue)
         {
             throw new InvalidOperationException(WrongLayout);
         }

@@ -13,8 +13,6 @@ public sealed partial class Parser
     private readonly string source;
     private readonly int[] sourceLineStarts;
     private readonly bool allowBeamOnLoad;
-    private readonly Dictionary<Expr, Token> debugOperators = new(ReferenceEqualityComparer.Instance);
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pattern.List, Expr.Binary> prefixPatterns = new();
 
     public Parser(string text, bool blockPrefix = false)
         : this(text, Lexer.Scan(text, blockPrefix))
@@ -29,26 +27,10 @@ public sealed partial class Parser
         tokens = sourceTokens;
     }
 
-    internal Func<string, bool>? AdmitParseTransform { get; init; }
-    internal bool HasDeferredParseTransform { get; private set; }
+    private bool Transformed { get; init; }
 
-    internal RecordDefinition? FindDebugRecord(string name) => records.GetValueOrDefault(name);
-
-    internal Token? FindDebugOperator(Expr expression) => debugOperators.GetValueOrDefault(expression);
-
-    internal static Expr? DebugPrefixPattern(Pattern.List pattern) =>
-        prefixPatterns.TryGetValue(pattern, out var expression) ? expression : null;
-
-    internal Expr ParseDebugExpression(List<Token> expressionTokens)
-    {
-        var parser = new Parser(source, expressionTokens);
-        foreach (var (name, definition) in records)
-        {
-            parser.records.Add(name, definition);
-        }
-
-        return parser.ParseExpression();
-    }
+    internal static ModuleDefinition ParseTransformedForms(string source) =>
+        new Parser(source) { Transformed = true }.ParseModule();
 
     private Token Current => tokens[position];
 
@@ -119,10 +101,9 @@ public sealed partial class Parser
         var documentation = new List<DocumentationSourceForm>();
         var typeForms = new List<ModuleAttribute>();
         List<(string Name, int Arity)>? declaredNifs = null;
-        string? firstFunctionFile = null;
         string? onLoad = null;
         int onLoadOffset = 0;
-        var callBindings = new SourceCallBindingBuilder(AdmitParseTransform);
+        var callBindings = new SourceCallBindingBuilder();
         while (Current.Kind != LexerTokenKinds.EndOfInput)
         {
             if (Take(ErlangSyntaxTokens.AttributeIntroducer))
@@ -217,6 +198,10 @@ public sealed partial class Parser
                     Expect(ErlangSyntaxTokens.CloseParenthesis);
                     ExpectFormTerminator();
                     callBindings.Compile(option, offset);
+                    if (!Transformed && callBindings.HasParseTransforms)
+                    {
+                        return Passes.BeamPassCompiler.TransformSource(source, module is null ? "nofile" : module + ".erl");
+                    }
                 }
                 else if (attr == ModuleAttributeNames.Record)
                 {
@@ -262,10 +247,6 @@ public sealed partial class Parser
                     throw new CompileException(CompilerDiagnosticCodes.UnsupportedSyntax, ParserDiagnostics.UnsupportedAttribute(attr), Current.Start);
                 continue;
             }
-            if (functions.Count == 0)
-            {
-                firstFunctionFile = Current.PreprocessorFile;
-            }
 
             string fname = Name();
             Expect(ErlangSyntaxTokens.OpenParenthesis);
@@ -288,42 +269,6 @@ public sealed partial class Parser
         }
         if (module is null)
             throw Error(ParserDiagnostics.MissingModuleAttribute);
-        (string Name, int Arity)[] eunitExports = [];
-        bool generatedEunitTest = false;
-        if (callBindings.EunitAutoExportCount != 0)
-        {
-            eunitExports = functions.Where(EunitAutoExport.IsExported)
-                .Select(function => (function.Name, function.Arity)).Distinct()
-                .OrderBy(signature => Term.Tuple(Term.A(signature.Name), Term.I(signature.Arity)))
-                .ToArray();
-            exports.AddRange(eunitExports.Where(signature => !exports.Contains(signature)).ToArray());
-            generatedEunitTest = !functions.Any(function => function is { Name: EunitAutoExport.Test, Arity: 0 });
-            if (generatedEunitTest)
-            {
-                if (!exports.Contains((EunitAutoExport.Test, 0)))
-                {
-                    exports.Add((EunitAutoExport.Test, 0));
-                }
-                functions.Add(EunitAutoExport.Wrapper(module));
-            }
-        }
-
-        if (callBindings.HasMatchSpecTransform)
-        {
-            for (int index = 0; index < functions.Count; index++)
-            {
-                functions[index] = MatchSpecSourceTransform.Apply(functions[index]);
-            }
-        }
-
-        IReadOnlyList<int> diameterAccessorLines = [];
-        if (callBindings.HasDiameterRecordTransform)
-        {
-            var accessors = DiameterRecordSourceTransform.Generate(attributes, records, firstFunctionFile);
-            functions.InsertRange(0, accessors.Select(entry => entry.Function));
-            exports.AddRange(accessors.Select(entry => (entry.Function.Name, entry.Function.Arity)));
-            diameterAccessorLines = accessors.Select(entry => entry.Line).ToArray();
-        }
 
         if (onLoad is not null && !functions.Any(function => function.Name == onLoad && function.Arity == 0))
         {
@@ -339,11 +284,6 @@ public sealed partial class Parser
         {
             DeclaredNifs = declaredNifs,
             OnLoadFunction = onLoad,
-            EunitExports = eunitExports,
-            DiameterAccessorLines = diameterAccessorLines,
-            HasResolvedDiameterRecordTransform = callBindings.HasDiameterRecordTransform,
-            EunitAutoExportCount = callBindings.EunitAutoExportCount,
-            HasGeneratedEunitTest = generatedEunitTest,
             Documentation = documentation.AsReadOnly(),
             TypeForms = typeForms.AsReadOnly(),
             HasOtherCompileOptions = callBindings.HasOtherCompileOptions,
@@ -370,7 +310,6 @@ public sealed partial class Parser
             if (!nativeRecords.ContainsKey(name))
                 throw RecordError(records.ContainsKey(name) ? NativeRecordDiagnostics.TupleExport : NativeRecordDiagnostics.Undefined(name));
         }
-        HasDeferredParseTransform = callBindings.HasDeferredParseTransform;
         ComprehensionSourceBindings.Bind(result);
         SourceContinuationBindings.Bind(result);
         Semantics.Validate(result);
@@ -480,10 +419,6 @@ public sealed partial class Parser
                     PreprocessorLine = operatorToken.PreprocessorLine,
                     PreprocessorFile = operatorToken.PreprocessorFile
                 };
-            if (allowBeamOnLoad)
-            {
-                debugOperators.Add(left, operatorToken);
-            }
             if (p == OperatorPrecedence.Comparison && SyntaxToken && Precedence(Current.Text) == OperatorPrecedence.Comparison)
                 throw Error(ParserDiagnostics.ChainedComparison);
         }
@@ -525,10 +460,6 @@ public sealed partial class Parser
             {
                 Token postfix = tokens[position - 1];
                 result = Is(ErlangSyntaxTokens.OpenTuple) ? ParseMap(result, postfix) : ParseRecord(result);
-                if (allowBeamOnLoad)
-                {
-                    debugOperators.Add(result, postfix);
-                }
             }
             else if (!stopQualifier && Take(ErlangSyntaxTokens.ModuleQualifier))
             {
@@ -536,13 +467,8 @@ public sealed partial class Parser
             }
             else if (Take(ErlangSyntaxTokens.OpenParenthesis))
             {
-                Token postfix = tokens[position - 1];
                 var args = Arguments();
                 result = result is Expr.Literal { Value: Atom fn } ? fn.Name == RecordAtoms.RecordInfo ? RecordInfo(args) : RecordPredicateCall(null, fn.Name, args) : new Expr.Apply(result, args);
-                if (allowBeamOnLoad && result is Expr.Apply)
-                {
-                    debugOperators.Add(result, postfix);
-                }
             }
             else
                 break;
@@ -558,21 +484,12 @@ public sealed partial class Parser
                 SourceLine = sourceToken.PreprocessorLine == 0 ? sourceLine : sourceToken.PreprocessorLine,
                 PreprocessorFile = sourceToken.PreprocessorFile
             },
-            Expr.Apply apply when apply.SourceLine == 0 => LocateApply(apply, sourceToken.HasExplicitFileLocation
-                ? sourceToken.PreprocessorLine : sourceLine),
+            Expr.Apply apply when apply.SourceLine == 0 => apply with
+            {
+                SourceLine = sourceToken.HasExplicitFileLocation ? sourceToken.PreprocessorLine : sourceLine
+            },
             _ => result
         };
-    }
-
-    private Expr.Apply LocateApply(Expr.Apply apply, int sourceLine)
-    {
-        var located = apply with { SourceLine = sourceLine };
-        if (debugOperators.Remove(apply, out Token? postfix))
-        {
-            debugOperators.Add(located, postfix);
-        }
-
-        return located;
     }
 
     private Expr PrimaryValue(bool bitSegment, bool stopQualifier)
@@ -1386,10 +1303,7 @@ public sealed partial class Parser
             return suffix;
         }
 
-        var list = new Pattern.List(items, suffix);
-        prefixPatterns.Add(list, prefix);
-
-        return list;
+        return new Pattern.List(items, suffix);
     }
 
     private static bool PrefixItems(Expr expression, List<Pattern> items)

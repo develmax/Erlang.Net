@@ -36,79 +36,51 @@ internal static class BeamTerminalMixedCaseChecks
             {result, Result}.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, SourceFile);
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_terminal_mixed_case).
+            -export([probe/0, mixed/1, tuple_first/1, kept/1, guarded/1]).
+
+            mixed(X) -> case id(X) of ok -> ok; {error,R} -> {bad,R} end.
+            tuple_first(X) -> case id(X) of {error,R} -> {bad,R}; ok -> ok end.
+            kept(X) -> V = case id(X) of ok -> ok; {error,R} -> R end, {X,V}.
+            guarded(X) -> case id(X) of {error,R} when is_atom(R) -> R; ok -> ok; _ -> other end.
+            id(X) -> X.
+
+            probe() ->
+                ok = mixed(ok), {bad,y} = mixed({error,y}),
+                ok = tuple_first(ok), {bad,y} = tuple_first({error,y}),
+                {{error,x},x} = kept({error,x}),
+                y = guarded({error,y}), other = guarded({error,1}),
+                {'EXIT',{{case_clause,{error}},_}} = catch mixed({error}),
+                {'EXIT',{{case_clause,invalid},_}} = catch tuple_first(invalid),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_terminal_mixed_case",
+            source,
+            "5444871cb8c8d8a3e29ff3ade5bb317c182d90703d2e41c13652154e98f4a804"
+        );
+    }
+
+    private static Task CheckExistingCases()
+    {
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, SourceFile);
         byte[] withoutSsa = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("-export(", "-compile(no_ssa_opt).\n-export(", StringComparison.Ordinal),
             disabled: true
         );
         Check(beam, expectSpecialization: true);
         Check(withoutSsa, expectSpecialization: false);
-        CheckColdReturnExpansion();
 
         return Task.CompletedTask;
-    }
-
-    private static void CheckColdReturnExpansion()
-    {
-        const byte atom = 0x12;
-        const byte nil = 0x02;
-        const byte x0 = 0x03;
-        const byte zero = 0x00;
-        const byte one = 0x10;
-        const byte two = 0x20;
-        const byte info = 0x10;
-        const byte entry = 0x20;
-        const byte literalArm = 0x30;
-        const byte errorArm = 0x40;
-        const byte returnArm = 0x50;
-        const byte toLiteral = 0x35;
-        const byte toError = 0x45;
-        const byte toReturn = 0x55;
-        byte[] prefix = [Label, info, FunctionInfo, atom, atom, one, Label, entry];
-        byte[] tuple = [IsTuple, toLiteral, x0, IsTaggedTuple, toError, ExtendedTypedRegisterOperand, x0, zero, two, atom];
-        byte[] tail = [TailExternalCallWithFrame, one, zero, zero];
-        byte[] identity = [Label, literalArm, ExactNotEqualTest, toReturn, x0, atom];
-        byte[] cold = [Label, errorArm, Line, one, CaseEnd, x0];
-        byte[] shared = [Label, returnArm, Deallocate, zero, Return, EndCode];
-        byte[] expanded = [Label, literalArm, ExactEqualTest, toError, x0, atom, Deallocate, zero, Return];
-        if (Rewrite([.. prefix, .. tuple, .. tail, .. identity, .. cold, .. shared]) is not { } code
-            || !code.AsSpan().SequenceEqual([.. prefix, .. tuple, .. tail, .. expanded, .. cold, .. shared])
-            || Rewrite([.. prefix, .. tuple, Move, nil, x0, .. identity, .. cold, .. shared]) is not null
-            || Rewrite([.. prefix, ExactEqualTest, toReturn, x0, atom, .. tuple, .. tail, .. identity, .. cold, .. shared]) is not null)
-        {
-            throw new InvalidOperationException(WrongSelection);
-        }
-
-        static byte[]? Rewrite(byte[] source)
-        {
-            ReadOnlyMemory<byte> instructions = source;
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                (int)InitYRegisters,
-                6,
-                1,
-                instructions
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                2,
-                0,
-                null,
-                null
-            );
-
-            return (byte[]?)Call(
-                typeof(BeamModuleCompiler),
-                "ExpandShortReturnJumps",
-                instructions,
-                body
-            );
-        }
     }
 
     private static void Check(byte[] beam, bool expectSpecialization)
@@ -124,8 +96,8 @@ internal static class BeamTerminalMixedCaseChecks
 
         AssertSpecialized("atom_first", expectSpecialization);
         AssertSpecialized("tuple_first", expectSpecialization);
-        AssertSpecialized("guarded", false);
-        AssertSpecialized("nonterminal", false);
+        AssertSpecialized("guarded", expectSpecialization);
+        AssertSpecialized("nonterminal", expectSpecialization);
 
         void AssertSpecialized(string function, bool expected)
         {

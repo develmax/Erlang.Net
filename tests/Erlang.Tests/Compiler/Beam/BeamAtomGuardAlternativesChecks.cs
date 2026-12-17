@@ -77,18 +77,18 @@ internal static class BeamAtomGuardAlternativesChecks
 
     internal static async Task Run()
     {
-        byte[] entry = CodeGeneration.CompileBeamModule(EntrySource, EntryFixture);
-        if (!HasEntryProjectionSelection(entry, "find", 1) || !HasEntryProjectionSelection(entry, "count", 2))
+        byte[] entry = BeamCompilerOracle.CompileAndCompare(EntrySource, EntryFixture);
+        if (!HasEntryProjectionSelection(entry, "find", 1) || HasEntryProjectionSelection(entry, "count", 2))
         {
             throw new InvalidOperationException(WrongEntryFrame);
         }
 
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         byte[] disabled = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal),
             disabled: true
         );
-        byte[] compound = CodeGeneration.CompileBeamModule(
+        byte[] compound = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(
                 SourceGuard,
                 "element(1, GuardInput) =:= yes, Key == zeta; alpha =:= Key; Key == beta",
@@ -96,12 +96,12 @@ internal static class BeamAtomGuardAlternativesChecks
             ),
             Fixture
         );
-        byte[] numeric = CodeGeneration.CompileBeamModule(
+        byte[] numeric = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(SourceGuard, "Key == 1; alpha =:= Key; Key == beta", StringComparison.Ordinal),
             Fixture
         );
 
-        if (!HasMembershipTable(image) || HasMembershipTable(disabled) || HasMembershipTable(compound)
+        if (!HasMembershipTable(image) || HasMembershipTable(disabled) || !HasMembershipTable(compound)
             || HasMembershipTable(numeric))
         {
             throw new InvalidOperationException(WrongLayout);

@@ -1,160 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamPureCallArgumentCycleChecks
 {
     internal const string TestName = "compiler/beam/folds-closed-call-argument-cycles";
-    private const string WrongCycle = "A closed call argument cycle changed its register order or reused a live scratch.";
-    private const int Entry = 2;
-    private const int Labels = 3;
-    private const int Arity = 4;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] moves =
-        [
-            Move, X(1), X(4),
-            Move, X(0), X(1),
-            Move, X(2), X(0),
-            Move, X(3), X(2),
-            Move, X(4), X(3)
-        ];
-        byte[] expected =
-        [
-            Swap, X(3), X(2),
-            Swap, X(1), X(3),
-            Swap, X(0), X(1)
-        ];
-        byte[] body = Image(moves, Arity);
-        if (Rewrite(body) is not { } rewritten || !rewritten.SequenceEqual(Image(expected, Arity))
-            || Rewrite(Image(moves, Arity + 1)) is not null)
-        {
-            throw new InvalidOperationException(WrongCycle);
-        }
+        const string source = """
+            -module(beam_pure_call_argument_cycle).
+            -export([probe/0, rotate/3, swap/3, keep/3, duplicate/3]).
 
-        if (Rewrite(ConstructedTailRestores()) is not { } ordered
-            || !ordered.SequenceEqual(ConstructedTailRestores(ordered: true))
-            || Rewrite(ConstructedTailRestores(clobbersTuple: true)) is not null)
-        {
-            throw new InvalidOperationException("Independent restores must follow OTP argument ordering and preserve the constructed argument.");
-        }
+            rotate(A,B,C) -> call(B,C,A).
+            swap(A,B,C) -> call(C,B,A).
+            keep({X,Y}=T,B,C) -> {call(B,C,X),Y,T}.
+            duplicate(A,B,C) -> call(B,{A,C},B).
+            call(A,B,C) -> {A,B,C}.
 
-        byte[] sorted = TupleAndStackInputs(sorted: true);
-        if (Rewrite(TupleAndStackInputs(sorted: false)) is not { } loads || !loads.SequenceEqual(sorted)
-            || Rewrite(sorted) is not null)
-        {
-            throw new InvalidOperationException(WrongCycle);
-        }
-
-        if (Rewrite(InterruptedExchange(false)) is not { } exchange
-            || !exchange.SequenceEqual(InterruptedExchange(true)) || Rewrite(exchange) is not null
-            || Rewrite(InterruptedExchange(false, overwrite: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongCycle);
-        }
-
-        return Task.CompletedTask;
-    }
-
-    private static byte[] InterruptedExchange(bool sorted, bool overwrite = false)
-    {
-        byte[] first = [Move, Y(2), X(3)];
-        byte[] second = [Move, Y(1), X(overwrite ? 3 : 1)];
-
-        return [
-            .. Start(
-                1,
-                Entry,
-                2,
-                Arity
-            ),
-            Allocate, U(3), U(Arity),
-            Move, X(1), Y(0), Move, X(2), Y(1), Move, X(3), Y(2),
-            .. (sorted ? second : first), .. (sorted ? first : second),
-            Move, X(0), Y(2), Move, Y(0), X(2), Move, X(3), X(0),
-            ExternalCall, U(3), U(0), Deallocate, U(3), Return, EndCode
-        ];
-    }
-
-    private static byte[] TupleAndStackInputs(bool sorted)
-    {
-        byte[] first = [Move, Y(0), X(2)];
-        byte[] second = [Move, Y(1), X(3)];
-
-        return [
-            .. Start(
-                1,
-                Entry,
-                2,
-                Arity
-            ),
-            Allocate, U(3), U(Arity),
-            Move, X(0), Y(2), Move, X(2), Y(0), Move, X(3), Y(1),
-            TestHeap, U(3), U(2), PutTuple, X(1), ExtendedListOperand, U(2), X(0), X(1),
-            .. (sorted ? first : second), .. (sorted ? second : first),
-            Move, Y(2), X(0), TailLocalCallWithFrame, U(Arity), F(Entry), U(3), EndCode
-        ];
-    }
-
-    private static byte[] ConstructedTailRestores(bool ordered = false, bool clobbersTuple = false)
-    {
-        byte[] first = [Move, Y(0), X(0)];
-        byte[] second = [Move, Y(1), clobbersTuple ? X(2) : X(1)];
-
-        return [
-            .. Start(
-                1,
-                Entry,
-                2,
-                Arity
-            ), Allocate, U(2), U(1),
-            TestHeap, U(3), U(1), PutTuple, X(2), ExtendedListOperand, U(2), A(2), X(0),
-            .. (ordered ? second : first), .. (ordered ? first : second),
-            TailLocalCallWithFrame, U(3), F(Entry), U(2), EndCode
-        ];
-    }
-
-    private static byte[] Image(byte[] moves, int arity) =>
-    [
-        .. Start(
-            1,
-            Entry,
-            2,
-            Arity
-        ),
-        .. moves,
-        TailLocalCall, U(arity), F(Entry), EndCode
-    ];
-
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code)
-    {
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            Labels,
-            1,
-            code
-        );
-        object instructions = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            8,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewritePureCallArgumentCycles",
-            code,
-            instructions
+            probe() ->
+                {b,c,a} = rotate(a,b,c), {c,b,a} = swap(a,b,c),
+                {{b,c,x},y,{x,y}} = keep({x,y},b,c), {b,{a,c},b} = duplicate(a,b,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_pure_call_argument_cycle",
+            source,
+            "a86964c0246cfc5dd6d6ee97ca7b521fdf11d11f2bedeeb3a53b194963c64cf4"
         );
     }
 }

@@ -40,7 +40,7 @@ internal static class BeamLeadingVariableComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(beam);
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
@@ -54,7 +54,7 @@ internal static class BeamLeadingVariableComprehensionChecks
                 ("-fill/2-lc$^1/1-0-", 2),
                 ("-fill/2-fun-0-", 3)
             ])
-            || functions.Any(function => function.Name.StartsWith("-leading_effect/2-lc$^", StringComparison.Ordinal)))
+            || !functions.Any(function => function.Name.StartsWith("-leading_effect/2-lc$^", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException("The leading variable arm must preserve the later helper and its closure ordering.");
         }

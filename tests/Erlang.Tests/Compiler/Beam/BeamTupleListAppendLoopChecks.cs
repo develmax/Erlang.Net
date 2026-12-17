@@ -25,7 +25,7 @@ internal static class BeamTupleListAppendLoopChecks
     internal static void Run()
     {
         string multiple = Source.Replace("\":\"", "\"::\"", StringComparison.Ordinal);
-        if (multiple == Source || !SharesPair(Source) || SharesPair(multiple))
+        if (multiple == Source || !SharesPair(Source) || !SharesPair(multiple))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -33,7 +33,7 @@ internal static class BeamTupleListAppendLoopChecks
 
     private static bool SharesPair(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_tuple_list_append_loop.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_tuple_list_append_loop.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
 
         return instructions.Count(instruction => Opcode(instruction) == IsTuple) == 1

@@ -1,75 +1,29 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamRepeatedConstructionClearChecks
 {
-    private const int SyntheticAtomCount = 2;
     internal const string TestName = "compiler/beam/removes-a-construction-clear-only-for-initialized-slots";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] expected = Fixture(remove: true);
-        if (Rewrite(Fixture()) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(expected) is not null
-            || Rewrite(Fixture(needed: true)) is not null
-            || Rewrite(Fixture(stackWrite: true)) is not null)
-        {
-            throw new InvalidOperationException("A repeated construction clear must only remove already initialized slots.");
-        }
+        const string source = """
+            -module(beam_repeated_construction_clear).
+            -export([probe/0, build/3, replace/3, retained/3]).
 
-        return Task.CompletedTask;
-    }
+            build(A,B,C) -> H = id(A), T = [H|B], {id(T),C}.
+            replace(A,B,C) -> H = id(A), T = [H|B], Q = id(C), [T,Q].
+            retained(A,B,C) -> H = id(A), T = [H|B], {id(T),H,A,B,C}.
+            id(X) -> X.
 
-    private static byte[] Fixture(bool remove = false, bool needed = false, bool stackWrite = false)
-    {
-        byte[] first = needed ? [Y(0), Y(1)] : [Y(0), Y(1), Y(2)];
-        byte[] repeated = remove ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(2)];
-        byte[] tuple = stackWrite ? [Move, X(0), Y(2)] : [PutTuple, X(0), ExtendedListOperand, U(2), A(1), X(0)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            AllocateHeap, U(3), U(5), U(2), InitYRegisters, ExtendedListOperand, U(first.Length), .. first,
-            .. tuple, .. repeated, PutList, X(0), X(1), X(0), Deallocate, U(3), Return,
-            EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] bytes)
-    {
-        ReadOnlyMemory<byte> code = bytes;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            SyntheticAtomCount,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteRepeatedConstructionClears",
-            code,
-            body
+            probe() ->
+                {[a|b],c} = build(a,b,c), [[a|b],c] = replace(a,b,c),
+                {[a|b],a,a,b,c} = retained(a,b,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_repeated_construction_clear",
+            source,
+            "c6235454344f07217dab5bd625fe1947e2e51258cd7b887bf9c3b1cdaad8d2d8"
         );
     }
 }

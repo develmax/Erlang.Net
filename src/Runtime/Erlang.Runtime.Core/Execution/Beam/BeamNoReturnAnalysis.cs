@@ -93,8 +93,11 @@ internal static class BeamNoReturnAnalysis
                     break;
                 case BeamLinkNames.ExternalTailCall:
                 case BeamOnLoadNames.ExternalLast:
-                    if (!Import(code, (int)operands[1].Value))
+                    if (!Import(code, (int)operands[1].Value)
+                        && !BeamRaiseEmptyTraceProof.ProveTail(code, function, current.Pc))
+                    {
                         return false;
+                    }
                     break;
                 case BeamRegisterNames.Call:
                     if (ordinaryCallContinuation)

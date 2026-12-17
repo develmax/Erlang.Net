@@ -29,7 +29,7 @@ internal static class BeamLiteralMapFieldTailChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_literal_map_field_tail.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_literal_map_field_tail.erl");
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -51,8 +51,8 @@ internal static class BeamLiteralMapFieldTailChecks
             throw new InvalidOperationException(WrongLayout);
         }
 
-        object[] body = instructions.Skip(info + 2).Take(6).ToArray();
-        byte[] expected = [IsMap, GetMapElements, ExactEqualTest, Move, Line, TailExternalCall];
+        object[] body = instructions.Skip(info + 2).Take(8).ToArray();
+        byte[] expected = [IsMap, GetMapElements, ExactEqualTest, GetMapElements, Return, Label, Move, Return];
         if (!expected.SequenceEqual(body.Select(Opcode)))
         {
             throw new InvalidOperationException(WrongLayout);
@@ -61,9 +61,12 @@ internal static class BeamLiteralMapFieldTailChecks
         int rejected = Value(Items(instructions[infoLabel], "Operands")[0]);
         object[] extraction = Items(body[1], "Operands");
         object[] literal = Items(body[2], "Operands");
+        object[] lookup = Items(body[3], "Operands");
         if (Value(Items(body[0], "Operands")[0]) != rejected || Value(extraction[0]) != rejected
             || Value(literal[0]) != rejected || Value(extraction[1]) != 1 || Value(extraction[^1]) != 2
-            || Value(literal[1]) != 2 || atoms[Value(literal[^1])] != "selected")
+            || Value(literal[1]) != 2 || atoms[Value(literal[^1])] != "selected"
+            || Value(lookup[0]) != Value(Items(body[5], "Operands")[0]) || Value(lookup[1]) != 1
+            || Value(lookup[^2]) != 0 || Value(lookup[^1]) != 0 || atoms[Value(Items(body[6], "Operands")[0])] != "absent")
         {
             throw new InvalidOperationException(WrongLayout);
         }

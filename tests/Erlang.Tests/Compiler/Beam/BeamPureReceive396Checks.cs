@@ -1,6 +1,7 @@
 using static Erlang.Tests.BeamPureReceive396Names;
 using System.Collections;
 using Erlang;
+using Erlang.Compiler;
 using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
@@ -135,6 +136,18 @@ internal static class BeamPureReceive396Checks
             Nil.Value
         ));
         Refuses<NotSupportedException>(() => Plan(Code(Image([10, F(5), U(0), X(0), X(1)], ReceiveLength484Names.StatefulImport, 1))));
+        byte[] operatorTest = [BeamEmissionFormat.BifTwo, F(5), U(0), X(0), X(0), X(1)];
+        foreach (string operation in new[]
+            {
+                ErlangOperators.And, ErlangOperators.Or, ErlangOperators.Xor,
+                ErlangOperators.ExactEqual, ErlangOperators.ExactNotEqual, ErlangOperators.NumericEqual, ErlangOperators.NumericNotEqual,
+                ErlangOperators.Less, ErlangOperators.LessOrEqual, ErlangOperators.Greater, ErlangOperators.GreaterOrEqual
+            })
+        {
+            _ = Plan(Code(Image(operatorTest, operation)));
+        }
+
+        Refuses<NotSupportedException>(() => Plan(Code(Image(operatorTest, ErlangModuleNames.Put))));
         Refuses<NotSupportedException>(() => Plan(Code(Image([75, U(0)]))));
         Refuses<NotSupportedException>(() => Plan(Code(Image([166, F(5), X(0), U(1), X(1)]))));
 

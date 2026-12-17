@@ -22,7 +22,7 @@ internal static class BeamUnusedTupleBindingChecks
             effect(Value) ->
                 {_Unused = probe:value(Value), tag}.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "literal_tuple_alias.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "literal_tuple_alias.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> literalCounter =
         [
@@ -32,8 +32,8 @@ internal static class BeamUnusedTupleBindingChecks
         ];
         ReadOnlySpan<byte> existingBinding =
         [
-            BeamEmissionFormat.ExactNotEqualTest, 0x55, 0x03, 0x13,
-            BeamEmissionFormat.Line, 0x40, BeamEmissionFormat.BadMatch, 0x03
+            BeamEmissionFormat.ExactEqualTest, 0x55, 0x03, 0x11, BeamEmissionFormat.Move, 0x47, 0x10, 0x03,
+            BeamEmissionFormat.Return, BeamEmissionFormat.Label, 0x50, BeamEmissionFormat.Line, 0x40, BeamEmissionFormat.BadMatch, 0x11
         ];
         ReadOnlySpan<byte> laterRead =
         [
@@ -44,7 +44,7 @@ internal static class BeamUnusedTupleBindingChecks
         ReadOnlySpan<byte> effectfulValue =
         [
             BeamEmissionFormat.ExternalCall, 0x10, 0x10, BeamEmissionFormat.TestHeap, 0x30, 0x10,
-            BeamEmissionFormat.PutTuple, 0x03, BeamEmissionFormat.ExtendedListOperand, 0x20, 0x03, 0x82
+            BeamEmissionFormat.PutTuple, 0x03, BeamEmissionFormat.ExtendedListOperand, 0x20, 0x03, 0xC2
         ];
         if (code.AsSpan().IndexOf(literalCounter) < 0 || code.AsSpan().IndexOf(existingBinding) < 0
             || code.AsSpan().IndexOf(laterRead) < 0 || code.AsSpan().IndexOf(effectfulValue) < 0)

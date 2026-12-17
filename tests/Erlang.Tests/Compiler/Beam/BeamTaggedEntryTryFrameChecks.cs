@@ -1,6 +1,5 @@
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -23,18 +22,33 @@ internal static class BeamTaggedEntryTryFrameChecks
 
     internal static async Task Run()
     {
-        byte[] before = Fixture();
-        byte[] expected = Fixture(split: true);
-        if (Rewrite(before) is not { } after || !after.SequenceEqual(expected)
-            || Rewrite(after) is not null
-            || Rewrite(Fixture(restoreSlot: HandlerSlot)) is not null
-            || Rewrite(Fixture(backEdgeToFallback: true)) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_tagged_entry_try_frame).
+            -export([probe/0, tail/1, loop/1]).
 
+            tail({marker,A,B}) -> {A,B};
+            tail(X) -> try length(X) catch error:badarg -> other end.
+            loop({again,X}) -> loop(X);
+            loop(X) -> tail(X).
+
+            probe() ->
+                {11,22} = tail({marker,11,22}), 2 = tail([11,22]), other = tail({marker,11}),
+                other = tail(bad), 0 = loop({again,[]}), other = loop({again,invalid}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_tagged_entry_try_frame",
+            source,
+            "8f5d916eef34e0a13781386456d72c211f221438d238ffdf00252d26a93dfdef"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] runtimeBefore = Fixture(includeLine: false);
-        byte[] runtimeAfter = Rewrite(runtimeBefore) ?? throw new InvalidOperationException(Failure);
+        byte[] runtimeAfter = Fixture(split: true, includeLine: false);
         var prior = BeamModule.Prepare(Image(runtimeBefore[..^1], labels: LabelCount, functions: 2));
         var moved = BeamModule.Prepare(Image(runtimeAfter[..^1], labels: LabelCount, functions: 2));
         await using var runtime = new ProcessRuntime();
@@ -59,32 +73,6 @@ internal static class BeamTaggedEntryTryFrameChecks
 
             return Nil.Value;
         });
-    }
-
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code)
-    {
-        var compiler = new BeamModuleCompiler(BeamOpcodeEdgeNames.Module);
-        string[] fixtureAtoms =
-        [
-            BeamOpcodeEdgeNames.Run,
-            BeamOpcodeEdgeNames.Middle,
-            BeamOpcodeEdgeNames.Leaf,
-            BeamOpcodeEdgeNames.Erlang,
-            BeamOpcodeEdgeNames.Length,
-            BeamOpcodeEdgeNames.Marker,
-            BeamOpcodeEdgeNames.Other
-        ];
-        foreach (string atom in fixtureAtoms)
-        {
-            _ = Call(compiler, "Intern", atom);
-        }
-
-        return (byte[]?)Call(
-            compiler,
-            "PlaceTaggedEntryTailBeforeTryFrame",
-            code,
-            LabelCount
-        );
     }
 
     private static byte[] Fixture(

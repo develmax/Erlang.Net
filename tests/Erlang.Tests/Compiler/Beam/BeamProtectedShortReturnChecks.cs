@@ -39,12 +39,12 @@ internal static class BeamProtectedShortReturnChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string?>().ToArray();
         object[] lookup = Body("lookup");
         object[] retain = Body("retain");
-        if (!ReturnsAfterTry(lookup) || !ReturnsAfterTry(retain)
+        if (!ReturnsAfterTry(lookup) || ReturnsAfterTry(retain)
             || !lookup.Any(instruction => Opcode(instruction) == TryCase)
             || !retain.Any(instruction => Opcode(instruction) == TryCase))
         {

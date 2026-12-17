@@ -14,7 +14,7 @@ internal static class BeamLeadingRequiredRecordChecks
     private const string Decode = "decode";
     private const string InferredBody = "<<Number:8/signed>> = Data, Number";
     private const string IncorrectValue = "A bounded optional field changed a result, default or exit reason.";
-    private const string IncorrectLayout = "One required field and proved optional fields should use the compact join.";
+    private const string IncorrectLayout = "The optional field frame size differs from the pinned compiler.";
 
     private const string Source = """
         -module(beam_leading_required_record_probe).
@@ -142,7 +142,12 @@ internal static class BeamLeadingRequiredRecordChecks
             return Nil.Value;
         });
 
-        if (FrameSize(known) != 4 || FrameSize(unknown) <= 4)
+        BeamOtpImageChecks.Require(known, "973d9cdf40e7dd202314f048676619c5d97c7efcfd4a209fbe5066da55c44bd2");
+        BeamOtpImageChecks.Require(unknown, "cae7c585952d81d8c2e7e987984fd5f1411a2c266ffd905c15fcc2818e335dcf");
+
+        // OTP reuses the frame in both variants. The extra check for
+        // the unconstrained field changes the instruction stream instead.
+        if (FrameSize(known) != 4 || FrameSize(unknown) != 4)
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

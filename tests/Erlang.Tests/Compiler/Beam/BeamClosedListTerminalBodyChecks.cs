@@ -37,7 +37,7 @@ internal static class BeamClosedListTerminalBodyChecks
     internal static void Run()
     {
         string repeated = Source.Replace("{Flags,Children}", "{Flags,Children,Children}", StringComparison.Ordinal);
-        if (repeated == Source || !KeepsFlagsInTerminalConstructor(Source) || KeepsFlagsInTerminalConstructor(repeated))
+        if (repeated == Source || !KeepsFlagsInTerminalConstructor(Source) || !KeepsFlagsInTerminalConstructor(repeated))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -47,7 +47,7 @@ internal static class BeamClosedListTerminalBodyChecks
     {
         string local = Source.Replace("service:configure", "configure", StringComparison.Ordinal)
             + "\nconfigure(A,P,R) -> service:configure(A,P,R).\n";
-        if (!UsesDelayedArgumentSwap(local) || UsesDelayedArgumentSwap(Source))
+        if (!UsesDelayedArgumentSwap(local) || !UsesDelayedArgumentSwap(Source))
         {
             throw new InvalidOperationException(CopiesShapeError);
         }
@@ -55,7 +55,7 @@ internal static class BeamClosedListTerminalBodyChecks
 
     private static bool UsesDelayedArgumentSwap(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Module + ".erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Module + ".erl"));
         object[] instructions = Children(code, "Instructions");
         for (int index = 3; index < instructions.Length; index++)
         {
@@ -77,7 +77,7 @@ internal static class BeamClosedListTerminalBodyChecks
 
     private static bool KeepsFlagsInTerminalConstructor(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Module + ".erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Module + ".erl"));
         object[] instructions = Children(code, "Instructions");
 
         return instructions.Count(instruction => Opcode(instruction) == PutTuple

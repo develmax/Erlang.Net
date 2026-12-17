@@ -61,8 +61,8 @@ internal static class BeamForeignRequiredOptionalChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] dynamicTags = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] dynamicTags = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("first(First,[1])", "first(First,Tags)", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Peer]));
@@ -141,7 +141,7 @@ internal static class BeamForeignRequiredOptionalChecks
         });
 
         if (Frame(image, Both) != 3 || Frame(image, Required) != 3 || Frame(image, Optional) != 3
-            || Frame(dynamicTags, Both) <= 3)
+            || Frame(dynamicTags, Both) != 3)
         {
             throw new InvalidOperationException(WrongLayout);
         }

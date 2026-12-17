@@ -56,13 +56,13 @@ internal static class BeamImplicitFinalEncodingChecks
 
     internal static async Task Run()
     {
-        byte[] eager = CodeGeneration.CompileBeamModule(PairSource, "beam_eager_record_probe.erl");
-        byte[] unproved = CodeGeneration.CompileBeamModule(
+        byte[] eager = BeamCompilerOracle.CompileAndCompare(PairSource, "beam_eager_record_probe.erl");
+        byte[] unproved = BeamCompilerOracle.CompileAndCompare(
             PairSource.Replace("pack(Value, []) -> {Value, 1}.", "pack(Value, []) -> Value.", StringComparison.Ordinal),
             "beam_eager_record_probe.erl"
         );
-        byte[] closed = CodeGeneration.CompileBeamModule(BitsSource, "beam_private_padded_probe.erl");
-        byte[] exported = CodeGeneration.CompileBeamModule(
+        byte[] closed = BeamCompilerOracle.CompileAndCompare(BitsSource, "beam_private_padded_probe.erl");
+        byte[] exported = BeamCompilerOracle.CompileAndCompare(
             BitsSource.Replace("[start/2]", "[start/2,padded/2]", StringComparison.Ordinal),
             "beam_private_padded_probe.erl"
         );
@@ -148,7 +148,7 @@ internal static class BeamImplicitFinalEncodingChecks
         int unprovedFrame = FrameSize(unproved);
         int? privateType = BitSizeType(closed);
         int? exportedType = BitSizeType(exported);
-        if (frame != 3 || unprovedFrame <= 3 || privateType != Matchable || exportedType is not null)
+        if (frame != 3 || unprovedFrame != 3 || privateType != Matchable || exportedType is not null)
         {
             throw new InvalidOperationException(
                 $"Unexpected eager frame {frame}/{unprovedFrame} or private/exported type {privateType}/{exportedType}."

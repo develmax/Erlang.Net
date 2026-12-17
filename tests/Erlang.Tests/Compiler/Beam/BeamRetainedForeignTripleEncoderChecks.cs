@@ -51,8 +51,8 @@ internal static class BeamRetainedForeignTripleEncoderChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] dynamicTags = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] dynamicTags = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("middle(Second,[2])", "middle(Second,Tags)", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Peer]));
@@ -156,7 +156,7 @@ internal static class BeamRetainedForeignTripleEncoderChecks
             }
         });
 
-        if (Frame(image, LocalMiddle) != 3 || Frame(image, RemoteMiddle) != 4 || Frame(dynamicTags, RemoteMiddle) <= 4)
+        if (Frame(image, LocalMiddle) != 3 || Frame(image, RemoteMiddle) != 4 || Frame(dynamicTags, RemoteMiddle) != 4)
         {
             throw new InvalidOperationException(WrongLayout);
         }

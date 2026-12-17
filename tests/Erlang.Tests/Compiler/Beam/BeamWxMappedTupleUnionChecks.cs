@@ -49,7 +49,7 @@ internal static class BeamWxMappedTupleUnionChecks
             StringComparison.Ordinal
         );
         string boundEnvironment = Source.Replace("Environment", "Receiver", StringComparison.Ordinal);
-        if (!UsesMappedPairFrame(Source) || UsesMappedPairFrame(largerGuard) || UsesMappedPairFrame(boundEnvironment))
+        if (!UsesMappedPairFrame(Source) || !UsesMappedPairFrame(largerGuard) || !UsesMappedPairFrame(boundEnvironment))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -57,7 +57,7 @@ internal static class BeamWxMappedTupleUnionChecks
 
     private static bool UsesMappedPairFrame(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_wx_mapped_tuple_union.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_wx_mapped_tuple_union.erl"));
         object[] body = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(instruction => Opcode(instruction) != FunctionInfo).Skip(1)
             .TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();

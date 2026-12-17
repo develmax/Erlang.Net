@@ -88,14 +88,23 @@ internal static class BeamTransitiveRecordProofChecks
         BeamModule changed = Check(changedCycle, 2);
         BeamModule interior = Check(Interior, 1);
         BeamModule overwritten = Check(Overwritten, 2);
-        // Preserve the caller-free proof check before dead function elimination.
-        Check(WithoutCallers.Replace("-export", "-compile(no_module_opt).\n-export", StringComparison.Ordinal), 1);
-        byte[] optimized = CodeGeneration.CompileBeamModule(WithoutCallers, File);
-        var names = ((IEnumerable)Property(Code(optimized), "Functions")).Cast<object>()
-            .Select(function => (string)Property(function, "Name")).ToArray();
-        if (!names.SequenceEqual(["identity", "module_info", "module_info"]))
+        // no_module_opt still runs dead function elimination. Giving the
+        // function an external entry must retain both the function and its test.
+        string uncalled = WithoutCallers.Replace("-export", "-compile(no_module_opt).\n-export", StringComparison.Ordinal);
+        string callable = WithoutCallers.Replace("-export", "-compile([export_all]).\n-export", StringComparison.Ordinal);
+        BeamModule exposed = Check(callable, 1);
+        AssertUnreachable(uncalled);
+        AssertUnreachable(WithoutCallers);
+
+        static void AssertUnreachable(string source)
         {
-            throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.UnexpectedReachableFunctions);
+            byte[] optimized = BeamCompilerOracle.CompileAndCompare(source, File);
+            var names = ((IEnumerable)Property(Code(optimized), "Functions")).Cast<object>()
+                .Select(function => (string)Property(function, "Name")).ToArray();
+            if (!names.SequenceEqual(["identity", "module_info", "module_info"]))
+            {
+                throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.UnexpectedReachableFunctions);
+            }
         }
 
         await using var runtime = new ProcessRuntime();
@@ -105,7 +114,12 @@ internal static class BeamTransitiveRecordProofChecks
             Term value = Term.A("value");
             Term record = Term.Tuple(Term.A("entry"), value);
             Term expected = Term.Tuple(Term.A("tag"), value);
-            if (!value.Equals(await cycle.Invoke(context, "checked", record))
+            if (!value.Equals(await exposed.Invoke(
+                context,
+                "inspect",
+                record,
+                Term.A("read")
+            )) || !value.Equals(await cycle.Invoke(context, "checked", record))
                 || !expected.Equals(await image.Invoke(context, "checked", record))
                 || !expected.Equals(await visible.Invoke(
                     context,
@@ -133,6 +147,21 @@ internal static class BeamTransitiveRecordProofChecks
                 )))
             {
                 throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.ForwardedRecordChanged);
+            }
+
+            try
+            {
+                await exposed.Invoke(
+                    context,
+                    "inspect",
+                    Term.Tuple(Term.A("wrong"), value),
+                    Term.A("read")
+                );
+                throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.UncheckedRecordAccepted);
+            }
+            catch (ErlangException error) when (error.Reason.Equals(Term.A("function_clause")))
+            {
+                // Unknown callers cannot supply a record proof.
             }
 
             await Reject(cycle, Term.Tuple(Term.A("wrong"), value));
@@ -172,7 +201,7 @@ internal static class BeamTransitiveRecordProofChecks
 
     private static BeamModule Check(string source, int expectedChecks)
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(source, File);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, File);
         object code = Code(beam);
         int checks = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .Count(instruction => (string)Property(Property(instruction, "Definition"), "Name") == "is_tagged_tuple");

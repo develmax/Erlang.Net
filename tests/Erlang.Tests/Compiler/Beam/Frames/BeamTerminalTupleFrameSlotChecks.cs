@@ -13,7 +13,6 @@ internal static class BeamTerminalTupleFrameSlotChecks
     internal const string TestName = "compiler/beam/promotes-terminal-tuple-result-scratch";
     private const string Fixture = "beam_terminal_tuple_frame.erl";
     private const string IncorrectWidth = "Only the post-call tuple projection may leave the frame.";
-    private const string InvalidPrefix = "An uninitialized X prefix cannot be extended through a heap test.";
     private const string IncorrectRoots = "Each terminal record result must retain the roots used by that branch.";
     private const string Source = """
         -module(beam_terminal_tuple_frame).
@@ -44,7 +43,49 @@ internal static class BeamTerminalTupleFrameSlotChecks
         touch(Value) -> Value.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_terminal_tuple_frame_slot).
+            -export([probe/0, read/1, keep/1, first/2]).
+            -record(state,{name,key,cont}).
+
+            read(#state{key=K,cont=C}=S) ->
+                case step(K,C) of
+                    eof -> {ok,S,[]};
+                    {error,E} -> {error,{failed,E}};
+                    {Next,Rows} -> {ok,S#state{cont=Next},Rows}
+                end.
+            keep(#state{key=K}=S) -> V = id(K), {V,[S#state.name],S}.
+            first(S,Other) -> K = S#state.key, V = id(Other), {K,V,[S#state.name]}.
+            step(_,done) -> eof;
+            step(error,E) -> {error,E};
+            step(K,V) -> {done,[{K,V}]}.
+            id(X) -> X.
+
+            probe() ->
+                {ok,{state,n,k,done},[{k,v}]} = read({state,n,k,v}),
+                {ok,{state,n,k,done},[]} = read({state,n,k,done}),
+                {error,{failed,reason}} = read({state,n,error,reason}),
+                {k,[n],{state,n,k,v}} = keep({state,n,k,v}),
+                {k,z,[n]} = first({state,n,k,v},z),
+                {'EXIT',{{badrecord,other},_}} = catch first(other,z),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_terminal_tuple_frame_slot",
+            source,
+            "65ca1ae4570ab78b3337e96989f85975057952929214b6922a57f6be14c034d8"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
@@ -80,73 +121,10 @@ internal static class BeamTerminalTupleFrameSlotChecks
             throw new InvalidOperationException(IncorrectRoots);
         }
 
-        if (!CanExtendRootPrefix(initializeX1: true)
-            || CanExtendRootPrefix(initializeX1: false)
-            || CanExtendRootPrefix(initializeX1: true, dropRoots: true))
-        {
-            throw new InvalidOperationException(InvalidPrefix);
-        }
-
         return Task.CompletedTask;
 
         int FindStart(string name) =>
             (int)Property(functions.Single(function => (string)Property(function, "Name") == name), "FirstInstructionIndex");
-    }
-
-    private static bool CanExtendRootPrefix(bool initializeX1, bool dropRoots = false)
-    {
-        byte[] prefix = initializeX1 ? [GetTupleElement, X(0), U(1), X(1)] : [];
-        byte[] drop = dropRoots ? [TestHeap, U(0), U(0)] : [];
-        byte[] entry = Start(
-            1,
-            2,
-            1,
-            1
-        );
-        byte[] program =
-        [
-            .. entry, GetTupleElement, X(0), U(0), Y(0), .. prefix, .. drop,
-            TestHeap, U(2), U(0), PutList, Y(0), A(NilAtomIndex), X(0), Return, EndCode
-        ];
-        ReadOnlyMemory<byte> code = program;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            3,
-            1,
-            code
-        );
-        object decoded = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-        object[] instructions = ((IEnumerable)decoded).Cast<object>().ToArray();
-        System.Type type = typeof(BeamModuleCompiler).GetNestedType("BeamProjectionFlow", BindingFlags.NonPublic)!;
-        object flow = Activator.CreateInstance(
-            type,
-            BindingFlags.Instance | BindingFlags.NonPublic,
-            binder: null,
-            args: [decoded],
-            culture: null
-        )!;
-        int first = Array.FindIndex(instructions, instruction => Opcode(instruction) == GetTupleElement);
-        int last = Array.FindIndex(instructions, instruction => Opcode(instruction) == PutList);
-        var heaps = new HashSet<int> { last - 1 };
-
-        return (bool)Call(
-            flow,
-            "HasInitializedTerminalTupleRoots",
-            first,
-            last,
-            2,
-            heaps
-        );
     }
 
     private static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");

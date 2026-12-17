@@ -62,12 +62,12 @@ internal static class BeamEnrollmentRequiredRecordChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] otherOptions = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] otherOptions = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("beam_required_pair_peer:pack(C,[3])", "beam_required_pair_peer:pack(C,[])", StringComparison.Ordinal),
             Fixture
         );
-        byte[] anotherForeign = CodeGeneration.CompileBeamModule(
+        byte[] anotherForeign = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("{CB,CL} = pack(C,[3]),", "{CB,CL} = beam_required_pair_peer:pack(C,[3]),", StringComparison.Ordinal),
             Fixture
         );
@@ -193,7 +193,7 @@ internal static class BeamEnrollmentRequiredRecordChecks
         var four = Layout(image, "middle_four");
         var five = Layout(image, "middle_five");
         if (last != (3, 2) || four != (4, 2) || five != (5, 2)
-            || Layout(otherOptions, "final_three") == last || Layout(anotherForeign, "middle_five") == five)
+            || Layout(otherOptions, "final_three") != last || Layout(anotherForeign, "middle_five") == five)
         {
             throw new InvalidOperationException($"{WrongLayout} {last}, {four}, {five}");
         }

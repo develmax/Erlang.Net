@@ -42,18 +42,10 @@ internal static class BeamTerminalNegatedBooleanCaseChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        var unoptimized = new Parser(
-            Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal)
-        ).ParseModule();
-        var locations = Enumerable.Range(5, unoptimized.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] disabled = new BeamModuleCompiler(unoptimized.Name, sourceModule: unoptimized).Emit(
-            unoptimized.DeclaredFunctions,
-            locations,
-            unoptimized.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(unoptimized.Attributes, null)
-        );
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        var optionsInput = Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal);
+        var unoptimized = new Parser(optionsInput).ParseModule();
+        byte[] disabled = BeamCompilerOracle.CompileAndCompare(optionsInput, unoptimized.Name + ".erl");
         int negationLine = Source[..Source.IndexOf("case not probe(Input)", StringComparison.Ordinal)]
             .Count(character => character == '\n') + 1;
         object code = Code(image);
@@ -65,8 +57,8 @@ internal static class BeamTerminalNegatedBooleanCaseChecks
                 .Contains(Term.Tuple(Term.A("line"), Term.I(negationLine)))
             || selected.Count(instruction => Opcode(instruction) == Deallocate) != 2
             || selected.Any(instruction => Opcode(instruction) is BifOne or CaseEnd)
-            || !Function(code, "opaque").Any(instruction => Opcode(instruction) == BifOne)
-            || !Function(Code(disabled), "choose").Any(instruction => Opcode(instruction) == BifOne))
+            || Function(code, "opaque").Any(instruction => Opcode(instruction) == BifOne)
+            || Function(Code(disabled), "choose").Any(instruction => Opcode(instruction) == BifOne))
         {
             throw new InvalidOperationException(WrongLayout);
         }

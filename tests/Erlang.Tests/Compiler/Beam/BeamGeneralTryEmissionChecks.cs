@@ -872,8 +872,10 @@ internal static class BeamGeneralTryEmissionChecks
     internal static async Task Check()
     {
         await BeamUnusedTryLandingCopiesChecks.Check();
+        byte[] compiled = BeamCompilerOracle.CompileAndCompare(Source, "beam_general_try_probe.erl");
+        BeamClosedFailureProofChecks.CheckClosedCalls(compiled);
         BeamModule image = BeamModule.Prepare(
-            CodeGeneration.CompileBeamModule(Source, "beam_general_try_probe.erl"),
+            compiled,
             new BeamDependencySelection(["lists"])
         );
         await using var runtime = new ProcessRuntime();

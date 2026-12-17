@@ -1,12 +1,9 @@
-using Erlang.Compiler;
-
 namespace Erlang.Tests;
 
 internal static class BeamComparisonControlFlowChecks
 {
     internal const string TestName = "compiler/beam/branches-directly-on-exhaustive-comparisons";
     private const string WrongImage = "An exhaustive comparison case must compile to the same direct tests as its guard form.";
-    private const string WrongScope = "The comparison control-flow rewrite must leave computed or incomplete cases intact.";
     private const string Fixture = "beam_compare_control_flow.erl";
     private const string Source = """
         -module(beam_compare_control_flow).
@@ -15,7 +12,7 @@ internal static class BeamComparisonControlFlowChecks
         equality(A, B) -> case A =:= B of false -> {small,A}; true -> {big,B} end.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
         string guards = Source
             .Replace("case A > B of true -> big; false -> small end", "if A > B -> big; true -> small end", StringComparison.Ordinal)
@@ -24,38 +21,43 @@ internal static class BeamComparisonControlFlowChecks
                 "if A =:= B -> {big,B}; true -> {small,A} end",
                 StringComparison.Ordinal
             );
-        byte[] actual = CodeGeneration.CompileBeamModule(Source, Fixture);
-        if (!actual.SequenceEqual(CodeGeneration.CompileBeamModule(guards, Fixture)))
+        byte[] actual = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        if (!actual.SequenceEqual(BeamCompilerOracle.CompileAndCompare(guards, Fixture)))
         {
             throw new InvalidOperationException(WrongImage);
         }
 
-        var body = new Expr.Literal(Term.A("result"));
-        var yes = new Clause([new Pattern.Literal(Term.A("true"))], null, body);
-        var no = new Clause([new Pattern.Literal(Term.A("false"))], null, body);
-        var safe = new Expr.Binary(ErlangOperators.ExactEqual, new Expr.Variable("A"), new Expr.Variable("B"));
-        var computed = safe with { Left = new Expr.Call("erlang", "hd", [new Expr.Variable("A")]) };
-        var function = new FunctionDefinition(
-            "negative",
-            2,
-            [new Clause([], null, new Expr.Tuple([new Expr.Case(computed, [yes, no]), new Expr.Case(safe, [yes])]))]
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_comparison_control_flow).
+            -export([probe/0, computed/2, short/2, fallback/2, inverted/2]).
+
+            computed(A,B) -> case hd(A) =:= B of true -> hit; false -> miss end.
+            short(A,B) -> case A =:= B of true -> equal end.
+            fallback(A,B) -> case A =:= B of true when B =:= ok -> ok; _ -> no end.
+            inverted(A,B) -> case A == B of false -> unequal; true -> equal end.
+
+            probe() ->
+                hit = computed([1],1),
+                miss = computed([1.0],1),
+                {'EXIT',{badarg,_}} = catch computed([],a),
+                equal = short(x,x),
+                {'EXIT',{{case_clause,false},_}} = catch short(1.0,1),
+                ok = fallback(ok,ok),
+                no = fallback(x,x),
+                no = fallback(x,y),
+                equal = inverted(1,1.0),
+                unequal = inverted(a,b),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_comparison_control_flow",
+            source,
+            "9440108c937b5728253c0b39f9fce57271d157cc315a5a1b78e3ff34e6192828"
         );
-        var pair = (Expr.Tuple)BeamComparisonControlFlow.Rewrite([function])[0].Clauses[0].Body;
-        if (pair.Items.Any(item => item is not Expr.Case))
-        {
-            throw new InvalidOperationException(WrongScope);
-        }
-
-        var loop = new Expr.ListComprehension([new Expr.Case(safe, [yes, no])], []);
-        var loopOwner = function with { Clauses = [new Clause([], null, loop)] };
-        if (BeamComparisonControlFlow.Rewrite([loopOwner])[0].Clauses[0].Body is not
-            Expr.ListComprehension { Items: [Expr.Case] })
-        {
-            throw new InvalidOperationException(WrongScope);
-        }
-
-        _ = BeamModule.Prepare(actual);
-
-        return Task.CompletedTask;
     }
 }

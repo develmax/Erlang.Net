@@ -35,12 +35,12 @@ internal static class BeamLiteralAppendListChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         var names = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .Select(function => ((string)Property(function, "Name"), (int)Property(function, "Arity"))).ToHashSet();
         if (!names.Contains(("-collect/0-lc$^0/1-0-", 1))
-            || names.Contains(("-unknown/1-lc$^0/1-0-", 1)))
+            || !names.Contains(("-unknown/1-lc$^0/1-0-", 1)))
         {
             throw new InvalidOperationException("Only the proper generator has the fused literal-tail helper.");
         }

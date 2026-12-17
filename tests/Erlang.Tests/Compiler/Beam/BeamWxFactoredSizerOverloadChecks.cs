@@ -99,7 +99,7 @@ internal static class BeamWxFactoredSizerOverloadChecks
             "Effective,case erlang:get(wx_env) of {wx_env,InputType,_,_} -> InputType; _ -> erlang:error({wx,unknown_env}) end,1841",
             StringComparison.Ordinal
         );
-        if (ReadFunctions(bound)("construct", 2).Body.Count(instruction => Opcode(instruction) == Allocate) == 2)
+        if (ReadFunctions(bound)("construct", 2).Body.Count(instruction => Opcode(instruction) == Allocate) != 2)
         {
             throw new InvalidOperationException(WrongBinding);
         }
@@ -109,7 +109,7 @@ internal static class BeamWxFactoredSizerOverloadChecks
 
     private static Func<string, int, (object[] Body, int Failure)> ReadFunctions(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         var instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
 

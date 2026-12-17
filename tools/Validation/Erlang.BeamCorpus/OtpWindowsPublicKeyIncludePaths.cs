@@ -17,18 +17,24 @@ internal sealed class OtpWindowsPublicKeyIncludePaths(string library, DirectoryI
                 File.Copy(header, Path.Combine(overlay.FullName, Path.GetFileName(header)));
             }
 
-            // The same makefile installs a copy of this generated source header in include.
-            const string installedHeader = "PKCS-FRAME.hrl";
-            string sourceCopy = Path.Combine(overlay.FullName, installedHeader);
-            string installedCopy = Path.Combine(
-                library,
-                Application,
-                "include",
-                installedHeader
-            );
-            if (!File.Exists(sourceCopy) && File.Exists(installedCopy))
+            // The installer also copies generated public headers to
+            // include/. Only headers with an ASN.1 input belong in src/.
+            string application = Path.Combine(library, Application);
+            string includes = Path.Combine(application, "include");
+            if (Directory.Exists(includes))
             {
-                File.Copy(installedCopy, sourceCopy);
+                foreach (string installedCopy in Directory.EnumerateFiles(includes, "*.hrl"))
+                {
+                    string file = Path.GetFileName(installedCopy);
+                    string sourceCopy = Path.Combine(overlay.FullName, file);
+                    if (!File.Exists(sourceCopy) && OtpWindowsReleaseProfiles.HasAsn1Input(
+                        application,
+                        Path.GetFileNameWithoutExtension(file)
+                    ))
+                    {
+                        File.Copy(installedCopy, sourceCopy);
+                    }
+                }
             }
 
             return new(library, overlay);
@@ -48,6 +54,36 @@ internal sealed class OtpWindowsPublicKeyIncludePaths(string library, DirectoryI
     )
     {
         string sourceArgument = Path.GetFileName(source);
+        // lib/public_key/asn1/Makefile writes the .erl and .hrl pair to
+        // $(ESRC). The filename seen by epp is relative to the generator's
+        // working directory, even when the host stages headers separately.
+        if (application == Application
+            && profile.RecordedSourceFile is { } input
+            && input == "../src/" + sourceArgument
+            && profile.WorkingDirectory == "/daily_build/otp_src/lib/public_key/asn1"
+            && profile.SourcePath == profile.WorkingDirectory + "/" + input
+            && profile.IncludeDirectories.Count == 0)
+        {
+            string work = sourceHeaders is null
+                ? Path.Combine(library, Application, "asn1")
+                : Path.Combine(
+                    sourceHeaders,
+                    "lib",
+                    "public_key",
+                    "asn1"
+                );
+
+            return new(
+                input,
+                new(work, "."),
+                [],
+                new Dictionary<string, BeamIncludeSearchDirectory>(StringComparer.Ordinal)
+            )
+            {
+                PhysicalSourceDirectory = generatedSource.FullName
+            };
+        }
+
         string localInclude = SourceDirectory + "/../include";
         string asn1Include = SourceDirectory + "/../asn1";
         if (application != Application || profile.WorkingDirectory != SourceDirectory

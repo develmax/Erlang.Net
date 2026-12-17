@@ -140,18 +140,6 @@ using var publicKeyIncludePaths = publicKeyHeaders is not null
     ? OtpWindowsPublicKeyIncludePaths.Create(Path.Combine(root, "lib"), publicKeyHeaders)
     : null;
 
-IReadOnlyList<ModuleDefinition>? passModules = null;
-if (options.PassProvider is { } provider)
-{
-    string path = Path.GetFullPath(provider);
-    if (!File.Exists(path) || (passModules = BeamCorpusPassProvider.Load(path)).Count == 0)
-    {
-        Console.Error.WriteLine(BeamCorpusDiagnostics.InvalidPassProvider);
-
-        return 2;
-    }
-}
-
 var sources = Directory.EnumerateFiles(root, "*.erl", SearchOption.AllDirectories)
     .ToLookup(path => (Application(path), Path.GetFileNameWithoutExtension(path)));
 if (progressPath is not null)
@@ -170,34 +158,12 @@ var results = new BeamCorpusResult[beams.Length];
 double[]? elapsedByModule = measure ? new double[beams.Length] : null;
 long comparisonStart = measure ? Stopwatch.GetTimestamp() : 0;
 var parallel = new ParallelOptions { MaxDegreeOfParallelism = options.Jobs };
-if (passModules is null)
-{
-    await Parallel.ForAsync(
-        0,
-        beams.Length,
-        parallel,
-        (index, cancellation) => CompareAt(index, null, cancellation)
-    );
-}
-else
-{
-    int nextIndex = -1;
-    await Parallel.ForAsync(
-        0,
-        Math.Min(options.Jobs, beams.Length),
-        parallel,
-        async (_, cancellation) =>
-        {
-            await using var compiler = await BeamSourcePassCompiler.CreateAsync(passModules, cancellation);
-            int index;
-            while ((index = Interlocked.Increment(ref nextIndex)) < beams.Length)
-            {
-                cancellation.ThrowIfCancellationRequested();
-                await CompareAt(index, compiler, cancellation);
-            }
-        }
-    );
-}
+await Parallel.ForAsync(
+    0,
+    beams.Length,
+    parallel,
+    CompareAt
+);
 long comparisonEnd = measure ? Stopwatch.GetTimestamp() : 0;
 
 var counts = results.GroupBy(result => result.Status).OrderBy(group => group.Key, StringComparer.Ordinal)
@@ -259,11 +225,12 @@ static string[]? ReadModuleSelection(string path)
     return null;
 }
 
-async ValueTask CompareAt(int queueIndex, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
+ValueTask CompareAt(int queueIndex, CancellationToken cancellation)
 {
+    cancellation.ThrowIfCancellationRequested();
     int index = comparisonOrder?[queueIndex] ?? queueIndex;
     long started = measure || progress is not null ? Stopwatch.GetTimestamp() : 0;
-    BeamCorpusResult result = await Compare(beams[index], passCompiler, cancellation);
+    BeamCorpusResult result = Compare(beams[index]);
     results[index] = result;
     double milliseconds = started == 0 ? 0 : Stopwatch.GetElapsedTime(started).TotalMilliseconds;
     if (elapsedByModule is not null)
@@ -279,31 +246,43 @@ async ValueTask CompareAt(int queueIndex, BeamSourcePassCompiler? passCompiler, 
             progress.WriteLine(line);
         }
     }
+
+    return ValueTask.CompletedTask;
 }
 
-async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
+BeamCorpusResult Compare(string beam)
 {
     string relative = Path.GetRelativePath(root, beam);
+    string module = Path.GetFileNameWithoutExtension(beam);
+    string application = Application(beam);
+    string library = Path.Combine(root, "lib");
     string sameDirectory = Path.ChangeExtension(beam, ".erl");
     var candidates = File.Exists(sameDirectory)
         ? [sameDirectory]
-        : sources[(Application(beam), Path.GetFileNameWithoutExtension(beam))].ToArray();
-    if (candidates.Length == 0 && relative == Path.Combine(
-        "lib",
-        "eldap-1.3.1",
-        "ebin",
-        "ELDAPv3.beam"
-    ))
+        : sources[(application, module)].ToArray();
+    BeamReleaseBuildProfile? generatedProfile = null;
+    if (candidates.Length == 0)
     {
         try
         {
-            candidates = [OtpAsn1Source.Generate(root, report)];
+            if (OtpAsn1Source.Generate(
+                application,
+                Path.Combine(library, application),
+                module,
+                report
+            ) is { } input)
+            {
+                candidates = [input.Source];
+                generatedProfile = input.Profile;
+            }
         }
-        catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception or IOException or UnauthorizedAccessException)
+        catch (Exception error) when (error is InvalidOperationException or IOException or UnauthorizedAccessException
+            or FormatException or NotSupportedException)
         {
             return new(relative, "SourceGenerationFailed", Detail: error.Message);
         }
     }
+
     if (candidates.Length != 1)
     {
         return new(
@@ -320,57 +299,19 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
     BeamAssemblySourceIdentity? assemblyInput = null;
     try
     {
-        string library = Path.Combine(root, "lib");
-        string application = Application(beam);
-        var profile = OtpWindowsReleaseProfiles.FindForSource(application, relativeSource);
+        var profile = generatedProfile ?? OtpWindowsReleaseProfiles.FindForSource(application, relativeSource, source);
         if (profile is not null)
         {
-            var includePaths = OtpWindowsSnmpIncludePaths.Find(
-                library,
-                application,
-                source,
-                profile
-            ) ?? publicKeyIncludePaths?.Find(
-                application,
-                source,
-                profile,
-                sourceHeaders
-            ) ?? OtpWindowsBootstrapLibraryIncludePaths.Find(
+            profile = OtpWindowsReleaseProfiles.BindIncludes(
                 library,
                 application,
                 source,
                 profile,
-                sourceHeaders
-            ) ?? OtpWindowsInetsIncludePaths.Find(
-                library,
-                application,
-                source,
-                profile,
-                sourceHeaders
-            ) ?? OtpWindowsCoreIncludePaths.Find(
-                library,
-                application,
-                source,
-                profile,
-                sourceHeaders
-            ) ?? OtpWindowsInTreeLibraryIncludePaths.Find(
-                library,
-                application,
-                source,
-                profile,
-                sourceHeaders
+                sourceHeaders,
+                publicKeyIncludePaths
             );
-            if (includePaths is not null)
-            {
-                profile = profile with { IncludePathMap = includePaths };
-            }
         }
-        var includeDirectories = IncludeDirectories(
-            library,
-            application,
-            publicKeyHeaders,
-            sourceHeaders
-        );
+
         if (profile is not null && Path.GetExtension(profile.SourcePath).Equals(".S", StringComparison.OrdinalIgnoreCase))
         {
             string assembly = Path.ChangeExtension(source, ".S");
@@ -384,18 +325,7 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
                 assembly,
                 profile,
                 source,
-                library,
-                includeDirectories
-            );
-        }
-        else if (passCompiler is not null && profile is not null)
-        {
-            generated = await passCompiler.CompileFileAsync(
-                source,
-                library,
-                includeDirectories,
-                profile,
-                cancellation
+                library
             );
         }
         else
@@ -403,8 +333,7 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
             generated = CodeGeneration.CompileBeamFile(
                 source,
                 library,
-                includeDirectories,
-                profile
+                buildProfile: profile
             );
         }
     }
@@ -502,73 +431,4 @@ static string? EmissionSite(NotSupportedException error)
     return file is null
         ? $"{method.DeclaringType?.Name}.{method.Name}"
         : $"{Path.GetFileName(file)}:{frame.GetFileLineNumber()} ({method.Name})";
-}
-
-static string[] IncludeDirectories(
-    string library,
-    string application,
-    string? publicKeyHeaders,
-    string? sourceHeaders
-)
-{
-    string directory = Path.Combine(library, application);
-    string include = Path.Combine(directory, "include");
-    if (application.StartsWith("wx-", StringComparison.Ordinal))
-    {
-        // The installed examples are one directory deeper than in the source tree.
-        return [include, Path.Combine(directory, "src"), Path.Combine(directory, "examples", "demo")];
-    }
-    if (application.StartsWith("snmp-", StringComparison.Ordinal))
-    {
-        return [include, Path.Combine(directory, "src", "misc"), Path.Combine(directory, "src", "app"),
-            Path.Combine(directory, "src", "compiler")];
-    }
-
-    if (application.StartsWith("stdlib-", StringComparison.Ordinal))
-    {
-        string kernel = Path.Combine(library, "kernel-11.0.4", "include");
-
-        return sourceHeaders is null
-            ? [include, kernel]
-            : [include, kernel, Path.Combine(
-                sourceHeaders,
-                "lib",
-                "stdlib",
-                "src"
-            )];
-    }
-
-    string appName = application.Split('-', 2)[0];
-    string[] extra = appName switch
-    {
-        "common_test" => [Path.Combine(library, "snmp-5.20.5", "include"), Path.Combine(library, "kernel-11.0.4", "include")],
-        "public_key" when publicKeyHeaders is not null => [publicKeyHeaders],
-        "compiler" or "parsetools" or "sasl" => [Path.Combine(library, "stdlib-8.1", "include")],
-        "eldap" => [Path.Combine(directory, "ebin")],
-        "erts" => [Path.Combine(library, "kernel-11.0.4", "src"), Path.Combine(library, "kernel-11.0.4", "include")],
-        "inets" => [Path.Combine(directory, "src", "inets_app"), Path.Combine(directory, "src", "http_lib")],
-        "observer" => [Path.Combine(library, "et-1.8", "include")],
-        _ => []
-    };
-    if (sourceHeaders is null)
-    {
-        return [include, .. extra];
-    }
-
-    // Use the upstream source layout for both local and sibling application headers.
-    string sourceDirectory = appName == "erts"
-        ? Path.Combine(
-            sourceHeaders,
-            "erts",
-            "preloaded",
-            "src"
-        )
-        : Path.Combine(
-            sourceHeaders,
-            "lib",
-            appName,
-            "src"
-        );
-
-    return [include, .. extra, sourceDirectory];
 }

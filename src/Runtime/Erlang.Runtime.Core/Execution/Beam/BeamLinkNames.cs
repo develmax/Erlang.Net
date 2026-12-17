@@ -4,6 +4,9 @@ internal static class BeamLinkNames
 {
     internal const string Label = "label";
     internal const string Line = "line";
+    internal const string DebugLine = "debug_line";
+    internal const string DebugEntry = "entry";
+    internal const string DebugLocation = "line";
     internal const string FunctionInfo = "func_info";
     internal const string CodeEnd = "int_code_end";
     internal const string Move = "move";

@@ -43,8 +43,8 @@ internal static class BeamRetainedRecordEncoderChecks
 
     internal static async Task Run()
     {
-        byte[] known = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unknown = CodeGeneration.CompileBeamModule(
+        byte[] known = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unknown = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(KnownPair, "pack(Value, []) -> Value.", StringComparison.Ordinal), Fixture
         );
         var knownModule = BeamModule.Prepare(known);
@@ -105,7 +105,7 @@ internal static class BeamRetainedRecordEncoderChecks
             return Nil.Value;
         });
 
-        if (FrameSize(known) != 4 || FrameSize(unknown) <= 4)
+        if (FrameSize(known) != 4 || FrameSize(unknown) != 4)
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

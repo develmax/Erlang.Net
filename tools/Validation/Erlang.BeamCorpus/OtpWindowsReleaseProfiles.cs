@@ -4,8 +4,8 @@ using Erlang;
 internal static class OtpWindowsReleaseProfiles
 {
     private const string BuildRoot = "/daily_build/otp_src/lib/";
-    private const string BootstrapKernelIncludes = "/daily_build/otp_src/bootstrap/lib/kernel/include/";
-    private const string BootstrapStdlibIncludes = "/daily_build/otp_src/bootstrap/lib/stdlib/include/";
+    private const string WindowsLibrary = "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/";
+    private const string PlatformCompiler = "10.0.6";
     private const string LdapBuildDirectory = BuildRoot + "eldap/src";
     private const string BootstrapCompiler = "10.0.4";
     private static readonly string[] DocumentationWarnings =
@@ -15,319 +15,194 @@ internal static class OtpWindowsReleaseProfiles
         "warn_missing_spec_documented"
     ];
 
-    internal static BeamReleaseBuildProfile? FindForSource(string application, string relativeSource)
+    internal static BeamReleaseBuildProfile? FindForSource(
+        string application,
+        string relativeSource,
+        string? physicalSource = null
+    )
     {
         string module = Path.GetFileNameWithoutExtension(relativeSource);
-        string? directory = relativeSource.Split(Path.DirectorySeparatorChar) switch
-        {
-            ["lib", var sourceApplication, "src", var subdirectory, _] when sourceApplication == application => subdirectory,
-            ["lib", var sourceApplication, "src", _] when sourceApplication == application => "src",
-            ["lib", "wx-2.7", "doc", "examples", ("demo" or "sudoku") and var example, _] => example,
-            ["lib", "snmp-5.20.5", "doc", "examples", ("ex1" or "ex2") and var example, _] => example,
-            ["lib", "megaco-4.9.2", "doc", "examples", "meas", _] => "meas",
-            ["lib", "common_test-1.31.2", "proper_ext", _] => "proper_ext",
-            _ => null
-        };
-        var profile = Find(application, module, isGeneratedWxSource: application == "wx-2.7" && directory == "gen")
-            ?? (application, directory) switch
-            {
-                ("inets-9.8", "inets_app" or "http_lib" or "http_client" or "http_server") => InetsLibrary(module, directory),
-                ("snmp-5.20.5", "agent" or "manager" or "misc" or "compiler" or "app") => SnmpLibrary(module, directory),
-                ("megaco-4.9.2", "app" or "binary" or "engine" or "flex" or "tcp" or "text" or "udp")
-                    => MegacoProfile(directory, module, useBuildDefinitions: true),
-                ("diameter-2.7.2", "base" or "transport" or "gen" or "compiler" or "info")
-                    => Diameter(directory, module) with { AllowIncompleteAbstractCode = true },
-                ("wx-2.7", "demo" or "sudoku") => WxExample(directory, module),
-                ("wx-2.7", "src" or "gen") => WxDriver(module, directory == "gen"),
-                ("snmp-5.20.5", "ex1" or "ex2") => SnmpExample(directory, module),
-                ("megaco-4.9.2", "meas") => CreateAt(
-                    BuildRoot + "megaco/examples/meas",
-                    module,
-                    ["../include"],
-                    [.. DocumentationWarnings, "nowarn_missing_spec_documented", "nowarn_deprecated_catch"]
-                )
-                    with
-                { AllowIncompleteAbstractCode = true },
-                ("common_test-1.31.2", "proper_ext") => CreateAt(
-                    BuildRoot + "common_test/proper_ext",
-                    module,
-                    ["../include"],
-                    DocumentationWarnings
-                ) with
-                { AllowIncompleteAbstractCode = true },
-                ("ssl-11.7.7", "src") => WithBuildDefinitions(SecureTransportLibrary("ssl", module),
-                    new Dictionary<string, Term> { ["VSN"] = Term.String("11.7.7") }),
-                ("ssh-6.0.6", "src") => SecureTransportLibrary("ssh", module),
-                ("common_test-1.31.2", "src") => Create(
-                    "common_test",
-                    module,
-                    ["../include", BuildRoot + "snmp/include", "../../xmerl/inc", BuildRoot + "kernel/include"],
-                    [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"]
-                ) with
-                {
-                    AllowIncompleteAbstractCode = true,
-                    RecordedIncludeFiles = new Dictionary<string, string>
-                    {
-                        ["ct.hrl"] = BuildRoot + "common_test/src/../include/ct.hrl",
-                        ["eep48.hrl"] = BootstrapKernelIncludes + "eep48.hrl",
-                        ["file.hrl"] = BootstrapKernelIncludes + "file.hrl",
-                        ["logger.hrl"] = BootstrapKernelIncludes + "logger.hrl",
-                        ["ct_event.hrl"] = module == "cte_track"
-                                ? "/daily_build/otp_src/bootstrap/lib/common_test/include/ct_event.hrl"
-                                : BuildRoot + "common_test/src/../include/ct_event.hrl"
-                    }
-                },
-                _ => null
-            };
-
-        if (profile is null)
+        string[] parts = relativeSource.Replace('\\', '/').Split('/');
+        if (parts.Length < 4 || parts[0] != "lib" || parts[1] != application)
         {
             return null;
         }
 
-        if (SupplementalIncludeFiles(application, module) is { } includes)
+        string? directory = parts switch
         {
-            profile = profile with { RecordedIncludeFiles = includes };
-        }
-
-        if (application.StartsWith("snmp-", StringComparison.Ordinal)
-            && profile.IncludeDirectories.FirstOrDefault(path => path.EndsWith("/../misc", StringComparison.Ordinal)) is { } misc)
-        {
-            // The agent, app and manager makefiles pass -I../misc to erlc.
-            const string header = "snmp_debug.hrl";
-            var files = profile.RecordedIncludeFiles?.ToDictionary(StringComparer.Ordinal)
-                ?? new Dictionary<string, string>(StringComparer.Ordinal);
-            files.TryAdd(header, misc + "/" + header);
-            profile = profile with { RecordedIncludeFiles = files };
-        }
-
-        if (profile is not null && application == "kernel-11.0.4" && directory == "src")
-        {
-            // The installed application's include directory is first in the corpus search path.
-            // Kernel's pinned Makefile supplies -I../include from the build source directory.
-            profile = profile with
-            {
-                RecordedIncludeSearchDirectories = new Dictionary<int, string> { [0] = BuildRoot + "kernel/src/../include" }
-            };
-        }
-
-        return profile;
-    }
-
-    private static IReadOnlyDictionary<string, string>? SupplementalIncludeFiles(string application, string module) =>
-        (application, module) switch
-        {
-            ("kernel-11.0.4", "code_server") => new Dictionary<string, string>
-            {
-                ["file.hrl"] = BootstrapKernelIncludes + "file.hrl",
-                ["ms_transform.hrl"] = BootstrapStdlibIncludes + "ms_transform.hrl"
-            },
-            ("kernel-11.0.4", "global") or ("dialyzer-6.0.3", "dialyzer_plt") or ("stdlib-8.1", "qlc_pt") => new Dictionary<string, string>
-            {
-                ["ms_transform.hrl"] = BootstrapStdlibIncludes + "ms_transform.hrl"
-            },
-            ("stdlib-8.1", "filelib") => new Dictionary<string, string>
-            {
-                ["file.hrl"] = BootstrapKernelIncludes + "file.hrl"
-            },
-            ("observer-2.19", "crashdump_viewer") => new Dictionary<string, string>
-            {
-                ["file.hrl"] = BuildRoot + "kernel/include/file.hrl",
-                ["ms_transform.hrl"] = BuildRoot + "stdlib/include/ms_transform.hrl"
-            },
-            ("parsetools-2.8", "yecc") => new Dictionary<string, string>
-            {
-                ["erl_compile.hrl"] = BuildRoot + "stdlib/include/erl_compile.hrl",
-                ["ms_transform.hrl"] = BuildRoot + "stdlib/include/ms_transform.hrl"
-            },
+            [_, _, "src", var subdirectory, _] => subdirectory,
+            [_, _, "src", _] => "src",
+            [_, _, "doc", "examples", var example, _] => "examples/" + example,
+            [_, _, "proper_ext", _] => "proper_ext",
             _ => null
         };
 
-    internal static BeamReleaseBuildProfile? Find(
-        string application,
-        string module,
-        bool isGeneratedWxSource = false
-    ) => (application, module) switch
-    {
-        ("eunit-2.11", _) => Eunit(module),
-        ("asn1-5.5.2", "asn1ct_table") => new(
-            BootstrapCompiler,
-            BuildRoot + "asn1/src/asn1ct_table.erl",
-            BuildRoot + "asn1/src",
-            [BuildRoot + "stdlib"],
-            [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ),
-        ("compiler-10.0.6", "beam_asm") => WithBuildDefinitions(
-            new(
-                BootstrapCompiler,
-                BuildRoot + "compiler/src/beam_asm.erl",
-                BuildRoot + "compiler/src",
-                [BuildRoot + "compiler/src/../../stdlib/include", BuildRoot + "compiler/src/."],
-                [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "inline", "warn_unused_import", "warn_missing_spec"]
-            ),
-            new Dictionary<string, Term> { ["COMPILER_VSN"] = Term.String("10.0.6") }
-        ),
-        ("dialyzer-6.0.3", _) => Dialyzer(module),
-        ("compiler-10.0.6", "erl_bifs" or "beam_opcodes") => new(
-            BootstrapCompiler,
-            BuildRoot + "compiler/src/" + module + ".erl",
-            BuildRoot + "compiler/src",
-            [BuildRoot + "compiler/src/../../stdlib/include", BuildRoot + "compiler/src/."],
-            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "inline", "warn_unused_import", "warn_missing_spec"]
-        ),
-        ("kernel-11.0.4", "erl_reply" or "erl_signal_handler" or "prim_tty_sighandler" or "logger_handler") => new(
-            BootstrapCompiler,
-            BuildRoot + "kernel/src/" + module + ".erl",
-            BuildRoot + "kernel/src",
-            [BuildRoot + "kernel/src/../include"],
-            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op"]
-        ),
-        ("ssh-6.0.6", "ssh_no_io" or "ssh_daemon_channel" or "ssh_server_channel" or "ssh_sftpd_file_api"
-            or "ssh_channel" or "ssh_server_key_api" or "ssh_client_key_api") => new(
-                BootstrapCompiler,
-                BuildRoot + "ssh/src/" + module + ".erl",
-                BuildRoot + "ssh/src",
-                [BuildRoot + "kernel/src"],
-                [.. DocumentationWarnings, "warn_unused_vars", "nowarn_deprecated_callback", "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
-                RecordedIncludeFiles: new Dictionary<string, string>
-                {
-                    ["public_key.hrl"] = "/daily_build/otp_src/bootstrap/lib/public_key/include/public_key.hrl"
-                }
-            ),
-        ("observer-2.19", "cdv_detail_wx" or "cdv_html_wx") => ObserverDetail(module),
-        ("observer-2.19", "cdv_persistent_cb" or "cdv_atom_cb" or "cdv_timer_cb" or "cdv_fun_cb" or "cdv_dist_cb" or "cdv_port_cb" or "cdv_ets_cb" or "cdv_mod_cb" or "cdv_sched_cb" or "cdv_proc_cb" or "cdv_int_tab_cb" or "cdv_mem_cb") => Create(
-            "observer",
-            module,
-            ["../include", "../../et/include", "../../../libraries/et/include", BuildRoot.TrimEnd('/')],
-            [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ) with
+        // erts/preloaded/src/Makefile compiles .S and consults the .erl
+        // companion for abstract code. Both inputs must be present.
+        if (application == "erts-17.1" && directory == "src" && physicalSource is not null
+            && File.Exists(Path.ChangeExtension(physicalSource, ".S")))
         {
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["wx.hrl"] = BuildRoot + "wx/include/wx.hrl"
-            }
-        },
-        ("observer-2.19", "cdv_gen_cb" or "cdv_bin_cb" or "cdv_term_cb") => Create(
+            return Preloaded(module, assembly: true);
+        }
+
+        if (application == OtpWindowsPublicKeyIncludePaths.Application && directory == "src" && physicalSource is not null
+            && HasAsn1Input(Path.GetDirectoryName(Path.GetDirectoryName(physicalSource)!)!, module))
+        {
+            return PublicKeyAsn1(module);
+        }
+
+        return (application, directory) switch
+        {
+            ("megaco-4.9.2", "app" or "binary" or "engine" or "flex" or "tcp" or "text" or "udp")
+                => MegacoProfile(directory, module),
+            ("ssl-11.7.7", "src") => SslLibrary(module),
+            ("inets-9.8", "inets_app" or "http_lib" or "http_client" or "http_server") => InetsLibrary(module, directory),
+            ("snmp-5.20.5", "agent" or "manager" or "misc" or "compiler" or "app") => SnmpLibrary(module, directory),
+            ("diameter-2.7.2", "base" or "transport" or "gen" or "compiler" or "info")
+                => Diameter(directory, module),
+            ("wx-2.7", "examples/demo" or "examples/sudoku") => WxExample(directory, module),
+            ("wx-2.7", "src" or "gen") => WxDriver(module, directory == "gen"),
+            ("snmp-5.20.5", "examples/ex1" or "examples/ex2") => SnmpExample(directory, module),
+            ("megaco-4.9.2", "examples/meas") => CreateAt(
+                BuildRoot + "megaco/examples/meas",
+                module,
+                ["../include"],
+                [.. DocumentationWarnings, "nowarn_missing_spec_documented", "nowarn_deprecated_catch"]
+            ),
+            ("common_test-1.31.2", "proper_ext") => CreateAt(
+                BuildRoot + "common_test/proper_ext",
+                module,
+                ["../include"],
+                DocumentationWarnings
+            ),
+            ("ssh-6.0.6", "src") => SecureTransportLibrary("ssh", module),
+            ("common_test-1.31.2", "src") => Create(
+                "common_test",
+                module,
+                ["../include", BuildRoot + "snmp/include", "../../xmerl/inc", BuildRoot + "kernel/include"],
+                [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"]
+            ),
+            ("ssl-11.7.7", "examples/src") => CreateAt(
+                BuildRoot + "ssl/examples/src",
+                module,
+                [],
+                [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_doc", "nowarn_missing_spec_documented"]
+            ),
+            ("sasl-4.4", "examples/src") => SaslExample(module),
+            (_, "src") => SourceLibrary(application, module),
+            _ => null
+        };
+    }
+
+    internal static string Root(BeamReleaseBuildProfile profile) =>
+        (profile.WorkingDirectory.StartsWith(WindowsLibrary[..^"lib/".Length], StringComparison.Ordinal)
+            ? WindowsLibrary
+            : BuildRoot)[..^"lib/".Length];
+
+    internal static BeamReleaseBuildProfile BindIncludes(
+        string library,
+        string application,
+        string source,
+        BeamReleaseBuildProfile profile,
+        string? sourceHeaders = null,
+        OtpWindowsPublicKeyIncludePaths? publicKeyIncludePaths = null
+    )
+    {
+        var includePaths = publicKeyIncludePaths?.Find(
+            application,
+            source,
+            profile,
+            sourceHeaders
+        ) ?? OtpWindowsReleaseIncludePaths.Find(
+            library,
+            application,
+            source,
+            profile,
+            sourceHeaders
+        );
+
+        return profile with { IncludePathMap = includePaths };
+    }
+
+    private static BeamReleaseBuildProfile? SourceLibrary(string application, string module) => application switch
+    {
+        "eunit-2.11" => Create(
+            "eunit",
+            module,
+            ["../include"],
+            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "warn_unused_import"]
+        ),
+        "dialyzer-6.0.3" => Dialyzer(module),
+        "observer-2.19" => Create(
             "observer",
             module,
             ["../include", "../../et/include", "../../../libraries/et/include", BuildRoot.TrimEnd('/')],
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
         ),
-        ("observer-2.19", _) => Create(
-            "observer",
-            module,
-            ["../include", "../../et/include", "../../../libraries/et/include", BuildRoot.TrimEnd('/')],
-            [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("debugger-7.0", _) => Create(
+        "debugger-7.0" => Create(
             "debugger",
             module,
             [BuildRoot.TrimEnd('/')],
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ) with
-        {
-            AllowIncompleteAbstractCode = true,
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["file.hrl"] = BuildRoot + "kernel/include/file.hrl",
-                ["wx.hrl"] = BuildRoot + "wx/include/wx.hrl"
-            }
-        },
-        ("megaco-4.9.2", "megaco_config_misc" or "megaco_encoder" or "megaco_transport" or "megaco_edist_compress") => MegacoProfile("engine", module),
-        ("megaco-4.9.2", "megaco_ber_encoder" or "megaco_per_encoder" or "megaco_binary_encoder") => MegacoProfile("binary", module) with
-        {
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["megaco_message_internal.hrl"] = BuildRoot + "megaco/src/engine/megaco_message_internal.hrl",
-                ["megaco/src/engine/megaco_message_internal.hrl"] = BuildRoot + "megaco/src/engine/megaco_message_internal.hrl"
-            }
-        },
-        ("asn1-5.5.2", _) => Asn1Library(module),
-        ("erts-17.1", _) => Preloaded(module),
-        ("sasl-4.4", "target_system") => SaslExample(module),
-        ("eldap-1.3.1", "ELDAPv3") => Ldap(),
-        ("eldap-1.3.1", "eldap") => Create(
+        ),
+        "asn1-5.5.2" => Asn1Library(module),
+        "erts-17.1" => Preloaded(module),
+        "eldap-1.3.1" => Create(
             "eldap",
             module,
             ["../include", "../ebin"],
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("crypto-5.10", _) => WithBuildDefinitions(
+        ),
+        "crypto-5.10" => WithBuildDefinitions(
             Create(
                 "crypto",
                 module,
                 ["../include"],
                 DocumentationWarnings
-            ) with
-            { AllowIncompleteAbstractCode = true },
+            ),
             new Dictionary<string, Term> { ["CRYPTO_VSN"] = Term.String("5.10") }
         ),
-        ("wx-2.7", not "gl") when isGeneratedWxSource => WxGenerated(module),
-        ("kernel-11.0.4", "pg2" or "disk_log_sup" or "inet6_tcp_dist") => Create(
-            "kernel",
-            module,
-            ["../include"],
-            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op"]
-        ),
-        ("mnesia-4.27", _) => Create(
+        "mnesia-4.27" => Create(
             "mnesia",
             module,
             [],
             [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
             "mnesia_4.27"
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("sasl-4.4", _) => Create(
+        ),
+        "sasl-4.4" => Create(
             "sasl",
             module,
             ["../../stdlib/include"],
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("tools-4.2.3", _) => Create(
+        ),
+        "tools-4.2.3" => Create(
             "tools",
             module,
             [],
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        )
-            with
-        { AllowIncompleteAbstractCode = true },
-        ("os_mon-2.12", _) => Create(
+        ),
+        "os_mon-2.12" => Create(
             "os_mon",
             module,
             ["../include"],
             DocumentationWarnings
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("runtime_tools-2.5", _) => Create(
+        ),
+        "runtime_tools-2.5" => Create(
             "runtime_tools",
             module,
             ["../include", "../../et/include", "../../../libraries/et/include"],
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("ftp-1.2.6", "ftp_app") => new(
-            BootstrapCompiler,
-            BuildRoot + "ftp/src/ftp_app.erl",
-            BuildRoot + "ftp/src",
-            [BuildRoot + "kernel/src"],
-            [.. DocumentationWarnings, "warn_unused_vars", "nowarn_deprecated_catch"],
-            RecordedDefinitions: new Dictionary<string, Term> { ["VSN"] = Term.String("1.2.6") }
         ),
-        ("ftp-1.2.6", _) => WithBuildDefinitions(
+        "ftp-1.2.6" => WithBuildDefinitions(
             Create(
                 "ftp",
                 module,
                 [BuildRoot + "kernel/src"],
                 [.. DocumentationWarnings, "warn_unused_vars", "nowarn_deprecated_catch"]
-            )
-                with
-            { AllowIncompleteAbstractCode = true },
+            ),
             new Dictionary<string, Term> { ["VSN"] = Term.String("1.2.6") }
         ),
-        ("reltool-1.1", _) => Create(
+        "reltool-1.1" => Create(
             "reltool",
             module,
             [BuildRoot.TrimEnd('/')],
@@ -336,14 +211,11 @@ internal static class OtpWindowsReleaseProfiles
         ) with
         {
             InsertedAttributeName = "app_vsn",
-            WarningsBeforeInsertion = DocumentationWarnings.Length,
-            AllowIncompleteAbstractCode = true
+            WarningsBeforeInsertion = DocumentationWarnings.Length
         },
-        ("syntax_tools-4.1.1", _) => SyntaxTools(module),
-        ("snmp-5.20.5", "snmpa_error_io") => SnmpLibrary(module, "agent"),
-        ("snmp-5.20.5", "snmpm_user_default") => SnmpLibrary(module, "manager"),
-        ("et-1.8", _) => Et(module),
-        ("edoc-1.5", _) => Create(
+        "syntax_tools-4.1.1" => SyntaxTools(module),
+        "et-1.8" => Et(module),
+        "edoc-1.5" => Create(
             "edoc",
             module,
             ["../include", "../../xmerl/include", BuildRoot.TrimEnd('/')],
@@ -351,110 +223,15 @@ internal static class OtpWindowsReleaseProfiles
                 "no_docs", "nowarn_missing_spec_documented", "warn_deprecated_catch"]
         ) with
         {
-            EmitDocumentation = false,
-            AllowIncompleteAbstractCode = true
+            EmitDocumentation = false
         },
-        ("parsetools-2.8", _) => Create(
+        "parsetools-2.8" => Create(
             "parsetools",
             module,
             [BuildRoot + "stdlib/include"],
             [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"]
-        )
-                with
-        { AllowIncompleteAbstractCode = true },
-        ("inets-9.8", "http_uri") => new(
-            BootstrapCompiler,
-            BuildRoot + "inets/src/http_lib/http_uri.erl",
-            BuildRoot + "inets/src/http_lib",
-            [BuildRoot + "inets/src/http_lib/../../include", BuildRoot + "inets/src/http_lib/../inets_app"],
-            [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
-            "inets-9.8",
-            "app_vsn",
-            DocumentationWarnings.Length
         ),
-        ("inets-9.8", "httpd_connection_sup" or "httpd_acceptor_sup") => new(
-            BootstrapCompiler,
-            BuildRoot + "inets/src/http_server/" + module + ".erl",
-            BuildRoot + "inets/src/http_server",
-            [BuildRoot + "inets/src/http_server/../inets_app", BuildRoot + "inets/src/http_server/../http_lib"],
-            [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
-            "inets-9.8",
-            "app_vsn",
-            DocumentationWarnings.Length,
-            RecordedDefinitions: new Dictionary<string, Term> { ["SERVER_SOFTWARE"] = Term.String("inets/9.8") }
-        ),
-        ("inets-9.8", "inets_app" or "inets_lib" or "inets_service") => new(
-            BootstrapCompiler,
-            BuildRoot + "inets/src/inets_app/" + module + ".erl",
-            BuildRoot + "inets/src/inets_app",
-            [],
-            [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
-            "inets-9.8",
-            "app_vsn",
-            DocumentationWarnings.Length
-        ),
-        ("snmp-5.20.5", "snmpm_user_old") => new(
-            BootstrapCompiler,
-            BuildRoot + "snmp/src/manager/snmpm_user_old.erl",
-            BuildRoot + "snmp/src/manager",
-            [BuildRoot + "snmp/src/manager/../../include", BuildRoot + "snmp/src/manager/../misc", BuildRoot + "stdlib"],
-            [.. DocumentationWarnings, "nowarn_deprecated_catch", "warn_unused_vars"],
-            "snmp-5.20.5",
-            "app_vsn",
-            RecordedDefinitions: new Dictionary<string, Term>
-            {
-                ["default_verbosity"] = Term.A("silence"),
-                ["version"] = Term.String("5.20.5")
-            }
-        ),
-        ("snmp-5.20.5", "snmpa_discovery_handler_default") => new(
-            BootstrapCompiler,
-            BuildRoot + "snmp/src/agent/snmpa_discovery_handler_default.erl",
-            BuildRoot + "snmp/src/agent",
-            [BuildRoot + "snmp/src/agent/../../include", BuildRoot + "snmp/src/agent/../app", BuildRoot + "snmp/src/agent/../misc", BuildRoot + "stdlib"],
-            [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_spec_documented", "nowarn_deprecated_catch"],
-            "snmp-5.20.5",
-            "app_vsn",
-            DocumentationWarnings.Length + 1,
-            new Dictionary<string, Term>
-            {
-                ["empty_pdu_size"] = Term.I(21),
-                ["default_verbosity"] = Term.A("silence"),
-                ["version"] = Term.String("5.20.5")
-            }
-        ),
-        ("ssl-11.7.7", "inet6_tls_dist" or "tls_connection_sup" or "dtls_connection_sup" or "dtls_listener_sup"
-            or "dtls_server_sup" or "dtls_sup" or "ssl_sup" or "ssl_connection_sup" or "ssl_dist_connection_sup" or "tls_sup" or "tls_server_sup" or "tls_dist_sup" or "tls_dist_server_sup"
-            or "dtls_server_session_cache_sup" or "ssl_server_session_cache_sup" or "ssl_app" or "ssl_admin_sup" or "ssl_dist_admin_sup"
-            or "ssl_listen_tracker_sup" or "tls_server_session_ticket_sup" or "tls_dyn_connection_sup"
-            or "ssl_upgrade_server_session_cache_sup" or "ssl_dist_sup" or "ssl_client_session_cache_db" or "dtls_v1" or "dtls_socket"
-            or "inet_epmd_tls_socket" or "ssl_crl_cache_api" or "ssl_session_cache_api") => new(
-                BootstrapCompiler,
-                BuildRoot + "ssl/src/" + module + ".erl",
-                BuildRoot + "ssl/src",
-                [BuildRoot + "kernel/src"],
-                [.. DocumentationWarnings, "warn_unused_vars", "nowarn_deprecated_callback", "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
-                RecordedDefinitions: new Dictionary<string, Term> { ["VSN"] = Term.String("11.7.7") },
-                RecordedIncludeFiles: module == "inet_epmd_tls_socket"
-                ? new Dictionary<string, string>
-                {
-                    ["dist.hrl"] = "/daily_build/otp_src/bootstrap/lib/kernel/include/dist.hrl",
-                    ["dist_util.hrl"] = "/daily_build/otp_src/bootstrap/lib/kernel/include/dist_util.hrl",
-                    ["logger.hrl"] = "/daily_build/otp_src/bootstrap/lib/kernel/include/logger.hrl",
-                    ["net_address.hrl"] = "/daily_build/otp_src/bootstrap/lib/kernel/include/net_address.hrl",
-                    ["public_key.hrl"] = "/daily_build/otp_src/bootstrap/lib/public_key/include/public_key.hrl"
-                }
-                : module is "dtls_server_session_cache_sup" or "ssl_server_session_cache_sup"
-                or "ssl_upgrade_server_session_cache_sup" or "ssl_client_session_cache_db" or "dtls_socket"
-                or "ssl_crl_cache_api" or "ssl_session_cache_api"
-                ? new Dictionary<string, string>
-                {
-                    ["logger.hrl"] = "/daily_build/otp_src/bootstrap/lib/kernel/include/logger.hrl",
-                    ["public_key.hrl"] = "/daily_build/otp_src/bootstrap/lib/public_key/include/public_key.hrl"
-                }
-                : null
-            ),
-        ("odbc-2.17.1", _) => UseBuildDefinitions(new(
+        "odbc-2.17.1" => UseBuildDefinitions(new(
             BootstrapCompiler,
             BuildRoot + "odbc/src/" + module + ".erl",
             BuildRoot + "odbc/src",
@@ -463,99 +240,21 @@ internal static class OtpWindowsReleaseProfiles
             "odbc-2.17.1",
             "app_vsn",
             DocumentationWarnings.Length,
-            new Dictionary<string, Term> { ["SERVER_SOFTWARE"] = Term.String("odbc/2.17.1") },
-            AllowIncompleteAbstractCode: true
+            new Dictionary<string, Term> { ["SERVER_SOFTWARE"] = Term.String("odbc/2.17.1") }
         )),
-        ("tftp-1.3", _) => Create(
+        "tftp-1.3" => Create(
             "tftp",
             module,
             [],
             [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_spec_documented", "warn_obsolete_bool_op", "nowarn_deprecated_catch"]
-        ) with
-        { AllowIncompleteAbstractCode = true },
-        ("stdlib-8.1", "dets_sup") => Create(
-            "stdlib",
-            module,
-            ["../include", "../../kernel/include"],
-            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op"]
         ),
-        ("ssl-11.7.7", "client_server") => new(
-            BootstrapCompiler,
-            BuildRoot + "ssl/examples/src/client_server.erl",
-            BuildRoot + "ssl/examples/src",
-            [],
-            [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_doc", "nowarn_missing_spec_documented"]
-        ),
-        ("ssl-11.7.7", "ssl_srp_primes") => new(
-            BootstrapCompiler,
-            BuildRoot + "ssl/src/ssl_srp_primes.erl",
-            BuildRoot + "ssl/src",
-            [BuildRoot + "kernel/src"],
-            [.. DocumentationWarnings, "warn_unused_vars", "nowarn_deprecated_callback", "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
-            RecordedDefinitions: new Dictionary<string, Term> { ["VSN"] = Term.String("11.7.7") }
-        ),
-        ("public_key-1.21.7", "AlgorithmInformation-2009" or "AttributeCertificateVersion1-2009"
-            or "CMSAesRsaesOaep-2009" or "CryptographicMessageSyntax-2009"
-            or "CryptographicMessageSyntaxAlgorithms-2009" or "DSS" or "ECPrivateKey"
-            or "EnrollmentMessageSyntax-2009" or "KEMAlgorithmInformation-2023" or "OCSP-2024-08"
-            or "OTP-PKIX" or "OTP-PKIX-Relaxed" or "PKCS-1" or "PKCS-3" or "PKCS-10" or "PKCS-FRAME"
-            or "PKIX-CommonTypes-2009" or "PKIX-X400Address-2009" or "PKIX1-PSS-OAEP-Algorithms-2009"
-            or "PKIX1Explicit-2009" or "PKIX1Implicit-2009" or "PKIXAlgs-2009"
-            or "PKIXAttributeCertificate-2009" or "PKIXCMP-2023" or "PKIXCRMF-2009"
-            or "RFC5639" or "Safecurves-pkix-18" or "SecureMimeMessageV3dot1-2009"
-            or "SLH-DSA-Module-2024" or "X509-ML-DSA-2025" or "X509-ML-KEM-2025") => PublicKeyAsn1(module),
-        ("xmerl-2.2", _) => Create(
+        "xmerl-2.2" => Create(
             "xmerl",
             module,
             ["../include"],
             [.. DocumentationWarnings, "warn_unused_vars", "warn_obsolete_bool_op"]
-        ) with
-        {
-            AllowIncompleteAbstractCode = true,
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["xmerl.hrl"] = BuildRoot + "xmerl/src/../include/xmerl.hrl"
-            }
-        },
-        ("diameter-2.7.2", "diameter_etcp_sup") => Diameter("transport", module),
-        ("diameter-2.7.2", "diameter_transport" or "diameter_tcp_sup") => Diameter("transport", module) with { AllowIncompleteAbstractCode = true },
-        ("diameter-2.7.2", "diameter_app" or "diameter_config_sup" or "diameter_watchdog_sup" or "diameter_peer_fsm_sup" or "diameter_service_sup") => Diameter("base", module),
-        ("snmp-5.20.5", "snmp_pdus_basic") => Snmp(
-            module, "misc", ["../../include", "../app", "../compile", BuildRoot + "stdlib"]),
-        ("snmp-5.20.5", "snmpa_net_if_filter") => SnmpLibrary(module, "agent") with
-        {
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["snmp_debug.hrl"] = BuildRoot + "snmp/src/agent/../misc/snmp_debug.hrl"
-            }
-        },
-        ("snmp-5.20.5", "snmpm_net_if_filter") => Snmp(
-            module, "manager", ["../../include", "../misc", BuildRoot + "stdlib"]) with
-        {
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["snmp_debug.hrl"] = BuildRoot + "snmp/src/manager/../misc/snmp_debug.hrl"
-            }
-        },
-        ("common_test-1.31.2", "ct_suite") => Create(
-            "common_test",
-            module,
-            ["../include", BuildRoot + "snmp/include", "../../xmerl/inc", BuildRoot + "kernel/include"],
-            [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"]
         ),
-        ("snmp-5.20.5", "snmp_config") => UseBuildDefinitions(Snmp(module, "misc",
-            ["../../include", "../app", "../compile", BuildRoot + "stdlib"])),
-        ("snmp-5.20.5", "snmpa_mib" or "snmpa_symbolic_store") => UseBuildDefinitions(SnmpAgentBehaviour(module) with
-        {
-            RecordedIncludeFiles = null
-        }),
-        ("snmp-5.20.5", "snmpm_user" or "snmpm_network_interface" or "snmpm_network_interface_filter") =>
-            Snmp(module, "manager", ["../../include", "../misc", BuildRoot + "stdlib"]),
-        ("snmp-5.20.5", "snmpa_authentication_service" or "snmpa_discovery_handler" or "snmpa_error_report"
-            or "snmpa_get_mechanism" or "snmpa_mib_data" or "snmpa_mib_storage" or "snmpa_network_interface"
-            or "snmpa_network_interface_filter" or "snmpa_notification_delivery_info_receiver" or "snmpa_notification_filter"
-            or "snmpa_set_mechanism") => SnmpAgentBehaviour(module),
-        ("public_key-1.21.7", _) => Create(
+        "public_key-1.21.7" => Create(
             "public_key",
             module,
             ["../include", "../asn1"],
@@ -563,11 +262,11 @@ internal static class OtpWindowsReleaseProfiles
             "public_key-1.21.7"
         ) with
         {
-            InsertedAttributeName = "app_vsn",
-            AllowIncompleteAbstractCode = true
+            InsertedAttributeName = "app_vsn"
         },
-        ("stdlib-8.1", _) => CoreLibrary("stdlib", module, ["../include", "../../kernel/include"]),
-        ("kernel-11.0.4", "erl_epmd") => WithBuildDefinitions(
+        "stdlib-8.1" => CoreLibrary("stdlib", module, ["../include", "../../kernel/include"]),
+        // Target-specific -D options in kernel/src/Makefile and compiler/src/Makefile.
+        "kernel-11.0.4" when module == "erl_epmd" => WithBuildDefinitions(
             CoreLibrary("kernel", module, ["../include"]),
             new Dictionary<string, Term>
             {
@@ -578,8 +277,12 @@ internal static class OtpWindowsReleaseProfiles
                 ["epmd_port_no"] = Term.I(4369)
             }
         ),
-        ("kernel-11.0.4", _) => CoreLibrary("kernel", module, ["../include"]),
-        ("compiler-10.0.6", _) => CompilerLibrary(module),
+        "kernel-11.0.4" => CoreLibrary("kernel", module, ["../include"]),
+        "compiler-10.0.6" when module == "beam_asm" => WithBuildDefinitions(
+            CompilerLibrary(module),
+            new Dictionary<string, Term> { ["COMPILER_VSN"] = Term.String("10.0.6") }
+        ),
+        "compiler-10.0.6" => CompilerLibrary(module),
         _ => null
     };
 
@@ -590,55 +293,11 @@ internal static class OtpWindowsReleaseProfiles
             module,
             [],
             [.. DocumentationWarnings, "warn_export_vars", "warn_unused_import", "warn_missing_spec", "warn_obsolete_bool_op"]
-        ) with
-        { AllowIncompleteAbstractCode = true };
+        );
 
         return module is "dialyzer_cl_parse" or "dialyzer_cplt" or "dialyzer_iplt" or "dialyzer_plt" or "typer"
             ? WithBuildDefinitions(profile, new Dictionary<string, Term> { ["VSN"] = Term.String("v6.0.3") })
             : profile;
-    }
-
-    private static BeamReleaseBuildProfile ObserverDetail(string module)
-    {
-        var profile = Create(
-            "observer",
-            module,
-            ["../include", "../../et/include", "../../../libraries/et/include", BuildRoot.TrimEnd('/')],
-            [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        );
-
-        return profile with
-        {
-            RecordedCompileOptions =
-            [
-                Term.A("debug_info"),
-                .. profile.IncludeDirectories.Select(path => Term.Tuple(Term.A("i"), Term.String(path))),
-                .. profile.WarningOptions.Select(Term.A)
-            ],
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["wx.hrl"] = BuildRoot + "wx/include/wx.hrl"
-            }
-        };
-    }
-
-    private static BeamReleaseBuildProfile Eunit(string module)
-    {
-        const string directory = BuildRoot + "eunit/src";
-        const string include = directory + "/../include";
-
-        return new(
-            BootstrapCompiler,
-            directory + "/" + module + ".erl",
-            directory,
-            [include],
-            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "warn_unused_import"],
-            RecordedIncludeFiles: new Dictionary<string, string>
-            {
-                ["eunit.hrl"] = include + "/eunit.hrl",
-                ["assert.hrl"] = "../../stdlib/include/assert.hrl"
-            }
-        );
     }
 
     private static BeamReleaseBuildProfile Et(string module)
@@ -654,7 +313,6 @@ internal static class OtpWindowsReleaseProfiles
 
         return profile with
         {
-            AllowIncompleteAbstractCode = true,
             RecordedDebugOptions =
             [
                 Term.Tuple(Term.A("cwd"), Term.String(profile.WorkingDirectory)),
@@ -674,24 +332,14 @@ internal static class OtpWindowsReleaseProfiles
         [.. DocumentationWarnings, "warn_export_vars", "warn_unused_vars", "nowarn_deprecated_catch"],
         "diameter-2.7.2",
         "app_vsn",
-        RecordedSourceFile: subdirectory + "/" + module + ".erl",
-        RecordedIncludeFiles: new Dictionary<string, string>
-        {
-            ["diameter.hrl"] = BuildRoot + "diameter/include/diameter.hrl",
-            ["diameter_gen.hrl"] = BuildRoot + "diameter/include/diameter_gen.hrl"
-        }
-    )
-    {
-        RecordedExecutableIncludePaths = subdirectory == "gen"
-            ? new Dictionary<string, string> { ["diameter_gen.hrl"] = BuildRoot + "diameter/include/diameter_gen.hrl" }
-            : null
-    };
+        RecordedSourceFile: subdirectory + "/" + module + ".erl"
+    );
 
-    private static BeamReleaseBuildProfile MegacoProfile(string subdirectory, string module, bool useBuildDefinitions = false)
+    private static BeamReleaseBuildProfile MegacoProfile(string subdirectory, string module)
     {
-        const string flexBuildRoot = "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/";
+        bool local = OtpWindowsPrebuild.RequiresBuild("megaco", "ebin/" + module + ".beam");
         bool flex = subdirectory == "flex";
-        string applicationRoot = (flex ? flexBuildRoot : BuildRoot) + "megaco";
+        string applicationRoot = (local ? WindowsLibrary : BuildRoot) + "megaco";
         string directory = applicationRoot + "/src/" + subdirectory;
         string include = directory + "/../../include";
         const string version = "megaco-4.9.2";
@@ -723,7 +371,7 @@ internal static class OtpWindowsReleaseProfiles
         }
 
         return new(
-            flex ? "10.0.6" : BootstrapCompiler,
+            local ? PlatformCompiler : BootstrapCompiler,
             directory + "/" + module + ".erl",
             directory,
             [include],
@@ -732,25 +380,17 @@ internal static class OtpWindowsReleaseProfiles
             "app_vsn",
             RecordedCompileOptions: [debug, .. compileDefinitions, includeOption, .. docs, transform, insert, .. trailing],
             RecordedDebugOptions: [define, Term.Tuple(Term.A("cwd"), Term.String(directory)), includeOption, debug, .. docs, insert, .. trailing],
-            RecordedIncludeFiles: subdirectory is "engine" or "tcp" or "udp"
-                ? new Dictionary<string, string> { ["megaco.hrl"] = BuildRoot + "megaco/include/megaco.hrl" }
-                : null,
-            PreprocessorDefinitions: useBuildDefinitions ? definitions : null,
-            AllowIncompleteAbstractCode: useBuildDefinitions
-        )
-        {
-            // megaco.mk adds this application's ebin to the compiler code path.
-            RecordedIncludeLibraryRoots = new Dictionary<string, string> { ["megaco"] = applicationRoot }
-        };
+            PreprocessorDefinitions: definitions
+        );
     }
+
 
     private static BeamReleaseBuildProfile SyntaxTools(string module) => Create(
         "syntax_tools",
         module,
         ["../include"],
         [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "warn_unused_import"]
-    ) with
-    { AllowIncompleteAbstractCode = true };
+    );
 
     private static BeamReleaseBuildProfile InetsLibrary(string module, string subdirectory)
     {
@@ -762,16 +402,6 @@ internal static class OtpWindowsReleaseProfiles
             "http_lib" => ["../../include", "../inets_app"],
             _ => []
         };
-        var recordedIncludes = new Dictionary<string, string>
-        {
-            ["kernel/include/file.hrl"] = BootstrapKernelIncludes + "file.hrl",
-            ["kernel/include/inet.hrl"] = BootstrapKernelIncludes + "inet.hrl"
-        };
-        if (subdirectory == "http_lib")
-            recordedIncludes["inets_internal.hrl"] = BuildRoot + "inets/src/inets_app/inets_internal.hrl";
-        if (subdirectory == "http_server")
-            recordedIncludes["inets/include/httpd.hrl"] = BuildRoot + "inets/include/httpd.hrl";
-
         var profile = new BeamReleaseBuildProfile(
             BootstrapCompiler,
             directory + "/" + module + ".erl",
@@ -780,9 +410,7 @@ internal static class OtpWindowsReleaseProfiles
             [.. DocumentationWarnings, "warn_obsolete_bool_op", "nowarn_deprecated_catch"],
             "inets-9.8",
             "app_vsn",
-            DocumentationWarnings.Length,
-            AllowIncompleteAbstractCode: true,
-            RecordedIncludeFiles: recordedIncludes
+            DocumentationWarnings.Length
         );
 
         return subdirectory == "http_server"
@@ -807,7 +435,7 @@ internal static class OtpWindowsReleaseProfiles
             }
         };
 
-        return UseBuildDefinitions(profile with { AllowIncompleteAbstractCode = true });
+        return UseBuildDefinitions(profile);
     }
 
     private static BeamReleaseBuildProfile SnmpAgentBehaviour(string module)
@@ -828,10 +456,6 @@ internal static class OtpWindowsReleaseProfiles
                 ["empty_pdu_size"] = Term.I(21),
                 ["default_verbosity"] = Term.A("silence"),
                 ["version"] = Term.String("5.20.5")
-            },
-            RecordedIncludeFiles: new Dictionary<string, string>
-            {
-                ["snmp_types.hrl"] = BuildRoot + "snmp/include/snmp_types.hrl"
             }
         );
     }
@@ -856,7 +480,9 @@ internal static class OtpWindowsReleaseProfiles
         );
     }
 
-    private static BeamReleaseBuildProfile Ldap()
+    // lib/eldap/src/Makefile invokes erlc -bber +legacy_erlang_types.
+    // The schema declares the module. The application supplies this rule.
+    internal static BeamReleaseBuildProfile LegacyBer(string module)
     {
         const string source = LdapBuildDirectory;
         string[] includes = [source + "/../include", source + "/../ebin", ".", source + "/../asn1"];
@@ -865,7 +491,7 @@ internal static class OtpWindowsReleaseProfiles
 
         return new(
             BootstrapCompiler,
-            source + "/../ebin/ELDAPv3.erl",
+            source + "/../ebin/" + module + ".erl",
             source,
             includes,
             DocumentationWarnings,
@@ -904,50 +530,37 @@ internal static class OtpWindowsReleaseProfiles
             module,
             includes,
             [.. DocumentationWarnings, "nowarn_deprecated_catch"]
-        )
-            with
-        { AllowIncompleteAbstractCode = true };
+        );
 
         return module == "asn1ct"
             ? WithBuildDefinitions(profile, new Dictionary<string, Term> { ["vsn"] = Term.String("5.5.2") })
             : profile;
     }
 
-    private static BeamReleaseBuildProfile Preloaded(string module)
+    private static BeamReleaseBuildProfile Preloaded(string module, bool assembly = false)
     {
-        const string windowsBuildRoot = "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/";
-        bool windowsBuild = module == "prim_eval";
-        string root = windowsBuild ? windowsBuildRoot : BuildRoot[..^"lib/".Length];
+        string root = (assembly ? WindowsLibrary : BuildRoot)[..^"lib/".Length];
         string directory = root + "erts/preloaded/src";
 
         return new(
-            windowsBuild ? "10.0.6" : BootstrapCompiler,
-            directory + "/" + module + (windowsBuild ? ".S" : ".erl"),
+            assembly ? PlatformCompiler : BootstrapCompiler,
+            directory + "/" + module + (assembly ? ".S" : ".erl"),
             directory,
             [root + "lib/kernel/src", root + "lib/kernel/include"],
-            [.. DocumentationWarnings, "nowarn_deprecated_catch"],
-            AllowIncompleteAbstractCode: true
+            [.. DocumentationWarnings, "nowarn_deprecated_catch"]
         );
     }
 
     private static BeamReleaseBuildProfile WxExample(string subdirectory, string module)
     {
-        string directory = BuildRoot + "wx/examples/" + subdirectory;
-        bool usesRelativeWxHeader = subdirectory == "sudoku" || module is "ex_aui" or "ex_htmlWindow";
+        string directory = BuildRoot + "wx/" + subdirectory;
 
         return new(
             BootstrapCompiler,
             directory + "/" + module + ".erl",
             directory,
             [BuildRoot.TrimEnd('/')],
-            [.. DocumentationWarnings, "nowarn_missing_doc", "nowarn_missing_spec_documented", "nowarn_deprecated_catch"],
-            RecordedIncludeFiles: new Dictionary<string, string>
-            {
-                ["wx.hrl"] = usesRelativeWxHeader ? "../../include/wx.hrl" : BuildRoot + "wx/include/wx.hrl",
-                ["gl.hrl"] = BuildRoot + "wx/include/gl.hrl",
-                ["glu.hrl"] = BuildRoot + "wx/include/glu.hrl"
-            },
-            AllowIncompleteAbstractCode: true
+            [.. DocumentationWarnings, "nowarn_missing_doc", "nowarn_missing_spec_documented", "nowarn_deprecated_catch"]
         );
     }
 
@@ -960,46 +573,14 @@ internal static class OtpWindowsReleaseProfiles
             directory + "/" + module + ".erl",
             directory,
             [],
-            [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_spec_documented"],
-            AllowIncompleteAbstractCode: true
-        );
-    }
-
-    private static BeamReleaseBuildProfile WxGenerated(string module)
-    {
-        const string directory = BuildRoot + "wx/src";
-        string sourceFile = "gen/" + module + ".erl";
-        string[] includes = [directory + "/../include", BuildRoot.TrimEnd('/')];
-        string[] warnings = [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_doc",
-            "warn_obsolete_bool_op", "nowarn_deprecated_catch"];
-        Term define = Term.Tuple(Term.A("d"), Term.A("CAN_BUILD_DRIVER"));
-        Term debug = Term.A("debug_info");
-        var includeOptions = includes.Select(path => Term.Tuple(Term.A("i"), Term.String(path)));
-
-        return new(
-            BootstrapCompiler,
-            directory + "/" + sourceFile,
-            directory,
-            includes,
-            warnings,
-            RecordedCompileOptions: [debug, define, .. includeOptions, .. warnings.Select(Term.A)],
-            RecordedDebugOptions: [
-                define, Term.Tuple(Term.A("cwd"), Term.String(directory)), .. includeOptions, debug, .. warnings.Select(Term.A)
-            ],
-            RecordedSourceFile: sourceFile,
-            RecordedIncludeFiles: new Dictionary<string, string>
-            {
-                ["wx.hrl"] = directory + "/../include/wx.hrl",
-                ["wxe.hrl"] = "wxe.hrl",
-                ["gen/wxe_funcs.hrl"] = "gen/wxe_funcs.hrl"
-            }
+            [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_spec_documented"]
         );
     }
 
     private static BeamReleaseBuildProfile WxDriver(string module, bool generated)
     {
-        const string windowsRoot = "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/";
-        string root = generated ? windowsRoot : BuildRoot;
+        bool local = OtpWindowsPrebuild.RequiresBuild("wx", "ebin/" + module + ".beam");
+        string root = local ? WindowsLibrary : BuildRoot;
         string directory = root + "wx/src";
         string[] includes = [directory + "/../include", root.TrimEnd('/')];
         string[] warnings = [.. DocumentationWarnings, "warn_unused_vars", "nowarn_missing_doc",
@@ -1011,7 +592,7 @@ internal static class OtpWindowsReleaseProfiles
         string source = (generated ? directory + "/gen" : directory) + "/" + module + ".erl";
 
         return new(
-            generated ? "10.0.6" : BootstrapCompiler,
+            local ? PlatformCompiler : BootstrapCompiler,
             source,
             directory,
             includes,
@@ -1020,15 +601,14 @@ internal static class OtpWindowsReleaseProfiles
             RecordedDebugOptions: [define, Term.Tuple(Term.A("cwd"), Term.String(directory)), .. includeOptions,
                 debug, .. warnings.Select(Term.A)],
             RecordedSourceFile: generated ? "gen/" + module + ".erl" : null,
-            PreprocessorDefinitions: new Dictionary<string, Term> { [driverDefinition] = Term.A("true") },
-            AllowIncompleteAbstractCode: true
+            PreprocessorDefinitions: new Dictionary<string, Term> { [driverDefinition] = Term.A("true") }
         );
     }
 
     private static BeamReleaseBuildProfile SnmpExample(string subdirectory, string module) =>
         WithBuildDefinitions(
             CreateAt(
-                BuildRoot + "snmp/examples/" + subdirectory,
+                BuildRoot + "snmp/" + subdirectory,
                 module,
                 ["../include", BuildRoot + "stdlib"],
                 [.. DocumentationWarnings, "nowarn_missing_doc", "nowarn_missing_spec_documented", "nowarn_deprecated_catch"],
@@ -1036,8 +616,7 @@ internal static class OtpWindowsReleaseProfiles
             ) with
             {
                 InsertedAttributeName = "app_vsn",
-                WarningsBeforeInsertion = DocumentationWarnings.Length,
-                AllowIncompleteAbstractCode = true
+                WarningsBeforeInsertion = DocumentationWarnings.Length
             },
             new Dictionary<string, Term> { ["version"] = Term.String("5.20.5") }
         );
@@ -1050,7 +629,20 @@ internal static class OtpWindowsReleaseProfiles
     private static BeamReleaseBuildProfile UseBuildDefinitions(BeamReleaseBuildProfile profile) =>
         profile with { PreprocessorDefinitions = profile.RecordedDefinitions };
 
-    private static BeamReleaseBuildProfile PublicKeyAsn1(string module)
+    // lib/public_key/asn1/Makefile has equivalent .asn1 and .set.asn
+    // pattern rules. The release installer drops the latter descriptors.
+    internal static bool HasAsn1Input(string applicationRoot, string module)
+    {
+        string inputs = Path.Combine(applicationRoot, "asn1");
+
+        return File.Exists(Path.Combine(inputs, module + ".asn1"))
+            || File.Exists(Path.Combine(inputs, module + ".set.asn"))
+            || typeof(OtpWindowsReleaseProfiles).Assembly.GetManifestResourceInfo(
+                "OtpReleaseInputs.public_key." + module + ".set.asn"
+            ) is not null;
+    }
+
+    internal static BeamReleaseBuildProfile PublicKeyAsn1(string module)
     {
         string directory = BuildRoot + "public_key/asn1";
         string source = "../src/" + module + ".erl";
@@ -1071,9 +663,13 @@ internal static class OtpWindowsReleaseProfiles
             module,
             includes,
             [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op"]
-        )
-            with
-        { AllowIncompleteAbstractCode = true };
+        );
+
+    private static BeamReleaseBuildProfile SslLibrary(string module) =>
+        WithBuildDefinitions(
+            SecureTransportLibrary("ssl", module),
+            new Dictionary<string, Term> { ["VSN"] = Term.String("11.7.7") }
+        );
 
     private static BeamReleaseBuildProfile SecureTransportLibrary(string application, string module) =>
         Create(
@@ -1082,17 +678,7 @@ internal static class OtpWindowsReleaseProfiles
             [BuildRoot + "kernel/src"],
             [.. DocumentationWarnings, "warn_unused_vars", "nowarn_deprecated_callback",
                 "warn_obsolete_bool_op", "nowarn_deprecated_catch"]
-        )
-            with
-        {
-            AllowIncompleteAbstractCode = true,
-            RecordedIncludeFiles = new Dictionary<string, string>
-            {
-                ["file.hrl"] = BootstrapKernelIncludes + "file.hrl",
-                ["logger.hrl"] = BootstrapKernelIncludes + "logger.hrl",
-                ["public_key.hrl"] = "/daily_build/otp_src/bootstrap/lib/public_key/include/public_key.hrl"
-            }
-        };
+        );
 
     private static BeamReleaseBuildProfile CompilerLibrary(string module) =>
         Create(
@@ -1102,9 +688,7 @@ internal static class OtpWindowsReleaseProfiles
             [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op",
                 .. module == "core_parse" ? Array.Empty<string>() : new[] { "inline" },
                 "warn_unused_import", "warn_missing_spec"]
-        )
-            with
-        { AllowIncompleteAbstractCode = true };
+        );
 
     private static BeamReleaseBuildProfile Create(
         string application,

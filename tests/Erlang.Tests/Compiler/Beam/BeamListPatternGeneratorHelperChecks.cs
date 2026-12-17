@@ -25,14 +25,14 @@ internal static class BeamListPatternGeneratorHelperChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .Select(function => (Name: (string)Property(function, "Name"), Arity: (int)Property(function, "Arity")))
             .ToHashSet();
         if (!functions.Contains(("-single/1-lc$^0/1-0-", 1))
             || !functions.Contains(("-head/1-lc$^0/1-0-", 1))
             || !functions.Contains(("-captured/2-lc$^0/1-0-", 2))
-            || functions.Any(function => function.Name.StartsWith("-strict/1-lc$^", StringComparison.Ordinal)))
+            || !functions.Any(function => function.Name.StartsWith("-strict/1-lc$^", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException(WrongTopology);
         }

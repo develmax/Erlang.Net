@@ -34,7 +34,7 @@ internal static class BeamTerminalRecordOperandRootChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_terminal_record_operand_roots.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_terminal_record_operand_roots.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] resolved = Body("closed");
@@ -47,7 +47,7 @@ internal static class BeamTerminalRecordOperandRootChecks
             throw new InvalidOperationException(MissingRoots);
         }
 
-        if (Body("retained").Where(instruction => Opcode(instruction) == GcBifTwo)
+        if (!Body("retained").Where(instruction => Opcode(instruction) == GcBifTwo)
             .Any(instruction => ReadOperands(instruction)[^1] == ("x", 1)))
         {
             throw new InvalidOperationException(LostContinuation);

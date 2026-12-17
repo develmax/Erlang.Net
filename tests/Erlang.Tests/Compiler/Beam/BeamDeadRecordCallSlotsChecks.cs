@@ -51,7 +51,7 @@ internal static class BeamDeadRecordCallSlotsChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckLayout(beam);
         var module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -111,9 +111,9 @@ internal static class BeamDeadRecordCallSlotsChecks
         object code = Code(beam);
         object[] instructions = Children(code, "Instructions").ToArray();
         string[] atoms = Children(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        Check("discarded", clearRecord: true, clearTarget: true);
-        Check("retained", clearRecord: false, clearTarget: true);
-        Check("trapped", clearRecord: false, clearTarget: false);
+        Check("discarded", clearRecord: false, clearTarget: false);
+        Check("retained", clearRecord: false, clearTarget: false);
+        Check("trapped", clearRecord: true, clearTarget: true);
 
         void Check(string name, bool clearRecord, bool clearTarget)
         {

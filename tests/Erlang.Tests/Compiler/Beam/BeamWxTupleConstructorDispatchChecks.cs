@@ -102,7 +102,7 @@ internal static class BeamWxTupleConstructorDispatchChecks
             StringComparison.Ordinal
         );
         var guarded = ReadFunctions(repeated);
-        if (guarded("construct", 1).Body.Any(instruction => Opcode(instruction) == SelectTupleArity)
+        if (!guarded("construct", 1).Body.Any(instruction => Opcode(instruction) == SelectTupleArity)
             || guarded("simple", 1).Body.All(instruction => Opcode(instruction) != ExactEqualTest))
         {
             throw new InvalidOperationException(WrongBinding);
@@ -113,7 +113,7 @@ internal static class BeamWxTupleConstructorDispatchChecks
             "queue_cmd(Size,Effective,case erlang:get(wx_env) of {wx_env,Width,_,_} -> Width; _ -> erlang:error({wx,unknown_env}) end,1832)",
             StringComparison.Ordinal
         );
-        if (ReadFunctions(bound)("construct", 2).Body.Any(instruction => Opcode(instruction) == SelectTupleArity))
+        if (!ReadFunctions(bound)("construct", 2).Body.Any(instruction => Opcode(instruction) == SelectTupleArity))
         {
             throw new InvalidOperationException(WrongBinding);
         }
@@ -123,7 +123,7 @@ internal static class BeamWxTupleConstructorDispatchChecks
 
     private static Func<string, int, (object[] Body, int Failure)> ReadFunctions(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         var instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
 

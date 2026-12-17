@@ -96,5 +96,5 @@ internal static class BeamReceiveBinaryPairs
             or BeamBinaryNames.ExtractTail or BeamBinaryNames.SavePosition or BeamBinaryNames.RestorePosition
             or BeamFloatStringNames.ExtractFloat or BeamFloatStringNames.MatchString or BeamBinaryNames.ExtractInteger
             or BeamBinaryNames.ExtractUtf16 or BeamBinaryNames.ExtractUtf32 or BeamBinaryNames.ExtractUtf8
-            or BeamBinaryNames.SkipUtf16 or BeamBinaryNames.SkipUtf32 or BeamBinaryNames.SkipUtf8 or BeamBinaryNames.SkipBits;
+            or BeamBinaryNames.SkipUtf16 or BeamBinaryNames.SkipUtf32 or BeamBinaryNames.SkipUtf8 or BeamBinaryNames.TestTail or BeamBinaryNames.SkipBits;
 }

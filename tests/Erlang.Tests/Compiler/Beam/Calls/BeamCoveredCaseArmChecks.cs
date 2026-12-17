@@ -92,13 +92,13 @@ internal static class BeamCoveredCaseArmChecks
 
     internal static Task Run()
     {
-        byte[] original = CodeGeneration.CompileBeamModule(Source, Filename);
+        byte[] original = BeamCompilerOracle.CompileAndCompare(Source, Filename);
         CheckRemoval(original, Cover, equivalent: true);
         CheckRemoval(original, Binding, equivalent: false);
         CheckRemoval(original, Guard, equivalent: false);
         CheckRemoval(original, Effect, equivalent: false);
         CheckRemoval(original, Order, equivalent: false);
-        CheckRemoval(original, LocalTail, equivalent: true);
+        CheckRemoval(original, LocalTail, equivalent: false);
         CheckRemoval(original, GuardedTail, equivalent: false);
         CheckRemoval(original, OverlappingTail, equivalent: false);
         CheckRemoval(original, EffectfulTail, equivalent: false);
@@ -112,7 +112,7 @@ internal static class BeamCoveredCaseArmChecks
         int lineStart = Source.LastIndexOf('\n', markerIndex) + 1;
         int lineEnd = Source.IndexOf('\n', markerIndex);
         // Leave the newline so offsets for every retained expression are unchanged.
-        byte[] alternative = CodeGeneration.CompileBeamModule(Source.Remove(lineStart, lineEnd - lineStart), Filename);
+        byte[] alternative = BeamCompilerOracle.CompileAndCompare(Source.Remove(lineStart, lineEnd - lineStart), Filename);
         if (original.SequenceEqual(alternative) != equivalent)
         {
             throw new InvalidOperationException($"Covered-arm byte comparison for {marker} expected equality {equivalent}.");

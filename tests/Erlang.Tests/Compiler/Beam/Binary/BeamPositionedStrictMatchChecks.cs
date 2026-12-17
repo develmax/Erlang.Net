@@ -71,7 +71,7 @@ internal static class BeamPositionedStrictMatchChecks
 
     internal static async Task Run()
     {
-        byte[] bytes = CodeGeneration.CompileBeamModule(Source, "positioned_strict_match.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Source, "positioned_strict_match.erl");
         byte[] opcodes = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>()
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int[] starts = Enumerable.Range(0, opcodes.Length).Where(index => opcodes[index] == FunctionInfo).ToArray();
@@ -92,9 +92,9 @@ internal static class BeamPositionedStrictMatchChecks
             }
         }
 
-        if (opcodes[starts[2]..starts[3]].Contains(SetBinaryPosition)
+        if (!opcodes[starts[2]..starts[3]].Contains(SetBinaryPosition)
             || !opcodes[starts[4]..starts[5]].Contains(SetBinaryPosition)
-            || opcodes[starts[5]..starts[6]].Contains(SetBinaryPosition))
+            || !opcodes[starts[5]..starts[6]].Contains(SetBinaryPosition))
         {
             throw new InvalidOperationException(CodeMismatch);
         }

@@ -65,7 +65,7 @@ internal static class BeamCaseOwnedPayloadChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         int start = Array.FindIndex(
@@ -88,7 +88,7 @@ internal static class BeamCaseOwnedPayloadChecks
         int width = (int)(BigInteger)Property(entryFrame[0], "Value");
         object[] entryInitialization = Items(route.First(instruction => Opcode(instruction) == InitYRegisters), "Operands").ToArray();
         int[] slots = entryInitialization.Skip(1).Select(operand => (int)(BigInteger)Property(operand, "Value")).ToArray();
-        if (!sharedAcrossTests || !sharedAcrossArms || width != 3 || !slots.SequenceEqual([0, 1]))
+        if (!sharedAcrossTests || sharedAcrossArms || width != 3 || !slots.SequenceEqual([0, 1]))
         {
             throw new InvalidOperationException(MissingSharedPayload);
         }

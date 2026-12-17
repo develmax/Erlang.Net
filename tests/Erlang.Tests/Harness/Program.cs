@@ -12419,6 +12419,22 @@ Test(Erlang.Tests.BeamCaseFailureLocationChecks.TestName, Erlang.Tests.BeamCaseF
 Test(Erlang.Tests.BeamLiteralIdentityDispatchChecks.TestName, Erlang.Tests.BeamLiteralIdentityDispatchChecks.Run);
 Test(Erlang.Tests.BeamReleaseLeafInliningChecks.TestName, Erlang.Tests.BeamReleaseLeafInliningChecks.Run);
 Test(Erlang.Tests.BeamReleaseZipInliningChecks.TestName, Erlang.Tests.BeamReleaseZipInliningChecks.Run);
+Test(Erlang.Tests.BeamCompiledPassChecks.TestName, Erlang.Tests.BeamCompiledPassChecks.Run);
+Test(Erlang.Tests.BeamCompiledProofChecks.TestName, Erlang.Tests.BeamCompiledProofChecks.Run);
+Test(Erlang.Tests.BeamPassDiscoveryChecks.TestName, Erlang.Tests.BeamPassDiscoveryChecks.Run);
+Test(Erlang.Tests.BeamPassTransformChecks.TestName, Erlang.Tests.BeamPassTransformChecks.Run);
+Test(Erlang.Tests.BeamTransformLocationChecks.TestName, Erlang.Tests.BeamTransformLocationChecks.Run);
+Test(Erlang.Tests.BeamManagedTransformChecks.TestName, Erlang.Tests.BeamManagedTransformChecks.Run);
+Test(Erlang.Tests.BeamRelocatedDocumentationChecks.TestName, Erlang.Tests.BeamRelocatedDocumentationChecks.Run);
+Test(Erlang.Tests.BeamCompilerInputChecks.TestName, Erlang.Tests.BeamCompilerInputChecks.Run);
+Test(Erlang.Tests.BeamUnmappedIncludeChecks.TestName, Erlang.Tests.BeamUnmappedIncludeChecks.Run);
+Test(Erlang.Tests.BeamOtpImageChecks.TestName, Erlang.Tests.BeamOtpImageChecks.Run);
+Test(Erlang.Tests.BeamEppLintChecks.TestName, Erlang.Tests.BeamEppLintChecks.Run);
+Test(Erlang.Tests.BeamNestedIncludeResolutionChecks.TestName, Erlang.Tests.BeamNestedIncludeResolutionChecks.Run);
+Test(Erlang.Tests.BeamReleaseInputChecks.TestName, Erlang.Tests.BeamReleaseInputChecks.Run);
+Test(Erlang.Tests.BeamEppSourceFileChecks.TestName, Erlang.Tests.BeamEppSourceFileChecks.Run);
+Test(Erlang.Tests.BeamEvaluationPassChecks.TestName, Erlang.Tests.BeamEvaluationPassChecks.Run);
+Test(Erlang.Tests.BeamCompiledFoldingChecks.TestName, Erlang.Tests.BeamCompiledFoldingChecks.Run);
 Test(Erlang.Tests.BeamRetainedConstructorAliasChecks.TestName, Erlang.Tests.BeamRetainedConstructorAliasChecks.Run);
 Test(Erlang.Tests.BeamCheckedTupleHeapChecks.TestName, Erlang.Tests.BeamCheckedTupleHeapChecks.Run);
 Test(Erlang.Tests.BeamFlatTupleListHelperChecks.TestName, Erlang.Tests.BeamFlatTupleListHelperChecks.Run);
@@ -12959,7 +12975,7 @@ Test(
     Erlang.Tests.BeamRetainedCheckedEntryFrameOrderChecks.TestName,
     Erlang.Tests.BeamRetainedCheckedEntryFrameOrderChecks.Run
 );
-TestSynchronous(Erlang.Tests.BeamClosedCatchEmptyStackThrowChecks.TestName, Erlang.Tests.BeamClosedCatchEmptyStackThrowChecks.Run);
+Test(Erlang.Tests.BeamClosedCatchEmptyStackThrowChecks.TestName, Erlang.Tests.BeamClosedCatchEmptyStackThrowChecks.Run);
 Test(
     Erlang.Tests.BeamProtectedTupleGuardAlternativesChecks.TestName,
     Erlang.Tests.BeamProtectedTupleGuardAlternativesChecks.Run
@@ -12990,12 +13006,12 @@ Test(Erlang.Tests.BeamAritySelectedFieldChecks.TestName, Erlang.Tests.BeamArityS
 Test(Erlang.Tests.BeamCheckedMapTupleFieldsChecks.TestName, Erlang.Tests.BeamCheckedMapTupleFieldsChecks.Run);
 Test(Erlang.Tests.BeamTerminalConsRecordUpdateChecks.TestName, Erlang.Tests.BeamTerminalConsRecordUpdateChecks.Run);
 Test(Erlang.Tests.BeamAliasedEntryFieldUseChecks.TestName, Erlang.Tests.BeamAliasedEntryFieldUseChecks.Run);
-TestSynchronous(Erlang.Tests.BeamImmediateEffectClosureChecks.TestName, Erlang.Tests.BeamImmediateEffectClosureChecks.Run);
+Test(Erlang.Tests.BeamImmediateEffectClosureChecks.TestName, Erlang.Tests.BeamImmediateEffectClosureChecks.Run);
 Test(Erlang.Tests.BeamTrimBeforeCompleteReleaseChecks.TestName, Erlang.Tests.BeamTrimBeforeCompleteReleaseChecks.Run);
 Test(Erlang.Tests.BeamProjectedPairCallSetupChecks.TestName, Erlang.Tests.BeamProjectedPairCallSetupChecks.Run);
 Test(Erlang.Tests.BeamProtectedPairedGuardValueChecks.TestName, Erlang.Tests.BeamProtectedPairedGuardValueChecks.Run);
 Test(Erlang.Tests.BeamKnownListBooleanCaseChecks.TestName, Erlang.Tests.BeamKnownListBooleanCaseChecks.Run);
-TestSynchronous(Erlang.Tests.BeamUnusedClosureFrameSlotChecks.TestName, Erlang.Tests.BeamUnusedClosureFrameSlotChecks.Run);
+Test(Erlang.Tests.BeamUnusedClosureFrameSlotChecks.TestName, Erlang.Tests.BeamUnusedClosureFrameSlotChecks.Run);
 Test(Erlang.Tests.BeamOperatorShortCircuitChecks.TestName, Erlang.Tests.BeamOperatorShortCircuitChecks.Run);
 Test(Erlang.Tests.BeamCheckedCallProjectionFrameChecks.TestName, Erlang.Tests.BeamCheckedCallProjectionFrameChecks.Run);
 Test(Erlang.Tests.BeamSunkTupleArgumentFieldChecks.TestName, Erlang.Tests.BeamSunkTupleArgumentFieldChecks.Run);
@@ -13005,45 +13021,45 @@ TestSynchronous(Erlang.Tests.BeamProtectedMessageLoopChecks.TestName, Erlang.Tes
 Test(Erlang.Tests.BeamDeferredConstructionFieldChecks.TestName, Erlang.Tests.BeamDeferredConstructionFieldChecks.Run);
 Test(Erlang.Tests.BeamPinnedListPredicateChecks.TestName, Erlang.Tests.BeamPinnedListPredicateChecks.Run);
 Test(Erlang.Tests.BeamGuardedReturningTailFrameChecks.TestName, Erlang.Tests.BeamGuardedReturningTailFrameChecks.Run);
-TestSynchronous(Erlang.Tests.BeamLocalTaggedTuplePayloadChecks.TestName, Erlang.Tests.BeamLocalTaggedTuplePayloadChecks.Run);
+Test(Erlang.Tests.BeamLocalTaggedTuplePayloadChecks.TestName, Erlang.Tests.BeamLocalTaggedTuplePayloadChecks.Run);
 Test(Erlang.Tests.BeamReturnedTupleInputFrameChecks.TestName, Erlang.Tests.BeamReturnedTupleInputFrameChecks.Run);
 Test(Erlang.Tests.BeamRetiredRecordTailSlotChecks.TestName, Erlang.Tests.BeamRetiredRecordTailSlotChecks.Run);
-TestSynchronous(Erlang.Tests.BeamTerminalEmptyStackThrowChecks.TestName, Erlang.Tests.BeamTerminalEmptyStackThrowChecks.Run);
+Test(Erlang.Tests.BeamTerminalEmptyStackThrowChecks.TestName, Erlang.Tests.BeamTerminalEmptyStackThrowChecks.Run);
 Test(Erlang.Tests.BeamOutgoingClosureRegisterChecks.TestName, Erlang.Tests.BeamOutgoingClosureRegisterChecks.Run);
 Test(Erlang.Tests.BeamLiteralMapFieldTailChecks.TestName, Erlang.Tests.BeamLiteralMapFieldTailChecks.Run);
 Test(Erlang.Tests.BeamEntryTupleMaskTailChecks.TestName, Erlang.Tests.BeamEntryTupleMaskTailChecks.Run);
-TestSynchronous(Erlang.Tests.BeamCheckedListTailCallInputChecks.TestName, Erlang.Tests.BeamCheckedListTailCallInputChecks.Run);
+Test(Erlang.Tests.BeamCheckedListTailCallInputChecks.TestName, Erlang.Tests.BeamCheckedListTailCallInputChecks.Run);
 Test(Erlang.Tests.BeamSingletonTupleListReturnChecks.TestName, Erlang.Tests.BeamSingletonTupleListReturnChecks.Run);
 Test(Erlang.Tests.BeamOrderedPairTakeChecks.TestName, Erlang.Tests.BeamOrderedPairTakeChecks.Run);
 Test(Erlang.Tests.BeamOrderedPairMergeChecks.TestName, Erlang.Tests.BeamOrderedPairMergeChecks.Run);
 Test(Erlang.Tests.BeamTerminalStatusCleanupChecks.TestName, Erlang.Tests.BeamTerminalStatusCleanupChecks.Run);
 Test(Erlang.Tests.BeamDeferredRecordTailArgumentChecks.TestName, Erlang.Tests.BeamDeferredRecordTailArgumentChecks.Run);
-TestSynchronous(Erlang.Tests.BeamListCallRetryLayoutChecks.TestName, Erlang.Tests.BeamListCallRetryLayoutChecks.Run);
+Test(Erlang.Tests.BeamListCallRetryLayoutChecks.TestName, Erlang.Tests.BeamListCallRetryLayoutChecks.Run);
 Test(Erlang.Tests.BeamCheckedPairListCallbackChecks.TestName, Erlang.Tests.BeamCheckedPairListCallbackChecks.Run);
 Test(Erlang.Tests.BeamBoundTupleBitwiseGuardChecks.TestName, Erlang.Tests.BeamBoundTupleBitwiseGuardChecks.Run);
-TestSynchronous(Erlang.Tests.BeamOverwrittenFrameMoveChecks.TestName, Erlang.Tests.BeamOverwrittenFrameMoveChecks.Run);
-TestSynchronous(Erlang.Tests.BeamRetainedListFieldChecks.TestName, Erlang.Tests.BeamRetainedListFieldChecks.Run);
+Test(Erlang.Tests.BeamOverwrittenFrameMoveChecks.TestName, Erlang.Tests.BeamOverwrittenFrameMoveChecks.Run);
+Test(Erlang.Tests.BeamRetainedListFieldChecks.TestName, Erlang.Tests.BeamRetainedListFieldChecks.Run);
 Test(Erlang.Tests.BeamCaughtPositionalListLoopChecks.TestName, Erlang.Tests.BeamCaughtPositionalListLoopChecks.Run);
 Test(Erlang.Tests.BeamAliasedTupleGuardElementChecks.TestName, Erlang.Tests.BeamAliasedTupleGuardElementChecks.Run);
-TestSynchronous(Erlang.Tests.BeamEntryFieldArgumentChecks.TestName, Erlang.Tests.BeamEntryFieldArgumentChecks.Run);
+Test(Erlang.Tests.BeamEntryFieldArgumentChecks.TestName, Erlang.Tests.BeamEntryFieldArgumentChecks.Run);
 Test(Erlang.Tests.BeamOrderedPairRemovalUpdateChecks.TestName, Erlang.Tests.BeamOrderedPairRemovalUpdateChecks.Run);
 Test(Erlang.Tests.BeamSharedMapBitwiseTailChecks.TestName, Erlang.Tests.BeamSharedMapBitwiseTailChecks.Run);
-TestSynchronous(Erlang.Tests.BeamCheckedConsResultOrderChecks.TestName, Erlang.Tests.BeamCheckedConsResultOrderChecks.Run);
+Test(Erlang.Tests.BeamCheckedConsResultOrderChecks.TestName, Erlang.Tests.BeamCheckedConsResultOrderChecks.Run);
 Test(Erlang.Tests.BeamPairedTupleBitwiseChecks.TestName, Erlang.Tests.BeamPairedTupleBitwiseChecks.Run);
 Test(Erlang.Tests.BeamOrderedPairUpdateChecks.TestName, Erlang.Tests.BeamOrderedPairUpdateChecks.Run);
-TestSynchronous(Erlang.Tests.BeamProjectedEntryCallArgumentChecks.TestName, Erlang.Tests.BeamProjectedEntryCallArgumentChecks.Run);
+Test(Erlang.Tests.BeamProjectedEntryCallArgumentChecks.TestName, Erlang.Tests.BeamProjectedEntryCallArgumentChecks.Run);
 Test(Erlang.Tests.BeamOrderedTupleConsLookupChecks.TestName, Erlang.Tests.BeamOrderedTupleConsLookupChecks.Run);
 Test(Erlang.Tests.BeamCheckedTupleAfterFieldEffectChecks.TestName, Erlang.Tests.BeamCheckedTupleAfterFieldEffectChecks.Run);
-TestSynchronous(Erlang.Tests.BeamClosedStringArmCallRootChecks.TestName, Erlang.Tests.BeamClosedStringArmCallRootChecks.Run);
+Test(Erlang.Tests.BeamClosedStringArmCallRootChecks.TestName, Erlang.Tests.BeamClosedStringArmCallRootChecks.Run);
 Test(Erlang.Tests.BeamProjectedFrameInitializationChecks.TestName, Erlang.Tests.BeamProjectedFrameInitializationChecks.Run);
 Test(Erlang.Tests.BeamInnerCheckedReturnLayoutChecks.TestName, Erlang.Tests.BeamInnerCheckedReturnLayoutChecks.Run);
 Test(Erlang.Tests.BeamReturnedStatusCaptureChecks.TestName, Erlang.Tests.BeamReturnedStatusCaptureChecks.Run);
 Test(Erlang.Tests.BeamFramedTaggedGuardTailChecks.TestName, Erlang.Tests.BeamFramedTaggedGuardTailChecks.Run);
-TestSynchronous(Erlang.Tests.BeamColdBooleanCaseLineChecks.TestName, Erlang.Tests.BeamColdBooleanCaseLineChecks.Run);
-TestSynchronous(Erlang.Tests.BeamClearedTokenFrameSlotChecks.TestName, Erlang.Tests.BeamClearedTokenFrameSlotChecks.Run);
+Test(Erlang.Tests.BeamColdBooleanCaseLineChecks.TestName, Erlang.Tests.BeamColdBooleanCaseLineChecks.Run);
+Test(Erlang.Tests.BeamClearedTokenFrameSlotChecks.TestName, Erlang.Tests.BeamClearedTokenFrameSlotChecks.Run);
 Test(Erlang.Tests.BeamSavedChoiceFrameChecks.TestName, Erlang.Tests.BeamSavedChoiceFrameChecks.Run);
 Test(Erlang.Tests.BeamConsumedTupleCarrierChecks.TestName, Erlang.Tests.BeamConsumedTupleCarrierChecks.Run);
-TestSynchronous(Erlang.Tests.BeamProjectionInitializationChecks.TestName, Erlang.Tests.BeamProjectionInitializationChecks.Run);
+Test(Erlang.Tests.BeamProjectionInitializationChecks.TestName, Erlang.Tests.BeamProjectionInitializationChecks.Run);
 Test(Erlang.Tests.BeamCapturedEntryIntegerChecks.TestName, Erlang.Tests.BeamCapturedEntryIntegerChecks.Run);
 Test(Erlang.Tests.BeamComputedComprehensionTailChecks.TestName, Erlang.Tests.BeamComputedComprehensionTailChecks.Run);
 Test(Erlang.Tests.BeamReturnedTupleCaptureChecks.TestName, Erlang.Tests.BeamReturnedTupleCaptureChecks.Run);
@@ -13103,24 +13119,11 @@ Test(
     Erlang.Tests.BeamCheckedResultRecordContinuationChecks.TestName,
     Erlang.Tests.BeamCheckedResultRecordContinuationChecks.Run
 );
-Test(
-    Erlang.Tests.BeamDeferredTupleListArgumentChecks.TestName,
-    () =>
-{
-    Erlang.Tests.BeamDeferredTupleListArgumentChecks.Run();
-
-    return Task.CompletedTask;
-}
-);
+Test(Erlang.Tests.BeamDeferredTupleListArgumentChecks.TestName, Erlang.Tests.BeamDeferredTupleListArgumentChecks.Run);
 Test(Erlang.Tests.BeamMixedCaseSelectedTupleChecks.TestName, Erlang.Tests.BeamMixedCaseSelectedTupleChecks.Run);
 Test(
     Erlang.Tests.BeamDictionaryArgumentContinuationChecks.TestName,
-    () =>
-{
-    Erlang.Tests.BeamDictionaryArgumentContinuationChecks.Run();
-
-    return Task.CompletedTask;
-}
+    Erlang.Tests.BeamDictionaryArgumentContinuationChecks.Run
 );
 Test(
     Erlang.Tests.BeamGuardedTaggedTryChecks.TestName,
@@ -13441,15 +13444,7 @@ Test(
 }
 );
 Test(Erlang.Tests.BeamIntegerGuardedReferenceChecks.TestName, Erlang.Tests.BeamIntegerGuardedReferenceChecks.Run);
-Test(
-    Erlang.Tests.BeamColdExactMatchFailureChecks.TestName,
-    () =>
-{
-    Erlang.Tests.BeamColdExactMatchFailureChecks.Run();
-
-    return Task.CompletedTask;
-}
-);
+Test(Erlang.Tests.BeamColdExactMatchFailureChecks.TestName, Erlang.Tests.BeamColdExactMatchFailureChecks.Run);
 Test(
     Erlang.Tests.BeamProjectionTemporaryDeathChecks.TestName,
     () =>
@@ -13596,15 +13591,7 @@ Test(
     return Task.CompletedTask;
 }
 );
-Test(
-    Erlang.Tests.BeamLateOutgoingRootTrimChecks.TestName,
-    () =>
-{
-    Erlang.Tests.BeamLateOutgoingRootTrimChecks.Run();
-
-    return Task.CompletedTask;
-}
-);
+Test(Erlang.Tests.BeamLateOutgoingRootTrimChecks.TestName, Erlang.Tests.BeamLateOutgoingRootTrimChecks.Run);
 Test(
     Erlang.Tests.BeamDeferredHandlerTupleFieldsChecks.TestName,
     () =>
@@ -13888,15 +13875,7 @@ Test(
 }
 );
 Test(Erlang.Tests.BeamSequentialListGeneratorChecks.TestName, Erlang.Tests.BeamSequentialListGeneratorChecks.Run);
-Test(
-    Erlang.Tests.BeamProjectedEntryListFrameChecks.TestName,
-    () =>
-{
-    Erlang.Tests.BeamProjectedEntryListFrameChecks.Run();
-
-    return Task.CompletedTask;
-}
-);
+Test(Erlang.Tests.BeamProjectedEntryListFrameChecks.TestName, Erlang.Tests.BeamProjectedEntryListFrameChecks.Run);
 Test(Erlang.Tests.BeamImplicitFinalEncodingChecks.TestName, Erlang.Tests.BeamImplicitFinalEncodingChecks.Run);
 Test(Erlang.Tests.BeamCaughtListTailFramesChecks.TestName, Erlang.Tests.BeamCaughtListTailFramesChecks.Run);
 Test(Erlang.Tests.BeamBinaryChoiceWireUnitChecks.TestName, Erlang.Tests.BeamBinaryChoiceWireUnitChecks.Run);
@@ -13984,15 +13963,7 @@ Test(
 }
 );
 Test(Erlang.Tests.BeamIntegerStackEntryChecks.TestName, Erlang.Tests.BeamIntegerStackEntryChecks.Run);
-Test(
-    Erlang.Tests.BeamTerminalCallResultArgumentChecks.TestName,
-    () =>
-{
-    Erlang.Tests.BeamTerminalCallResultArgumentChecks.Run();
-
-    return Task.CompletedTask;
-}
-);
+Test(Erlang.Tests.BeamTerminalCallResultArgumentChecks.TestName, Erlang.Tests.BeamTerminalCallResultArgumentChecks.Run);
 Test(Erlang.Tests.BeamLocalMeasurementResultChecks.TestName, Erlang.Tests.BeamLocalMeasurementResultChecks.Run);
 Test(
     Erlang.Tests.BeamTerminalCallResultArgumentChecks.FrameTestName,
@@ -14272,15 +14243,7 @@ Test(
     Erlang.Tests.BeamMixedDefaultAndBoundedSequencesChecks.TestName,
     Erlang.Tests.BeamMixedDefaultAndBoundedSequencesChecks.Run
 );
-Test(
-    Erlang.Tests.BeamPhysicalLabelOrderChecks.TestName,
-    () =>
- {
-     Erlang.Tests.BeamPhysicalLabelOrderChecks.Run();
-
-     return Task.CompletedTask;
- }
-);
+Test(Erlang.Tests.BeamPhysicalLabelOrderChecks.TestName, Erlang.Tests.BeamPhysicalLabelOrderChecks.Run);
 Test(Erlang.Tests.BeamFinalAssemblyTablesChecks.TestName, Erlang.Tests.BeamFinalAssemblyTablesChecks.Run);
 Test(Erlang.Tests.BeamWxTupleConstructorDispatchChecks.TestName, Erlang.Tests.BeamWxTupleConstructorDispatchChecks.Run);
 Test(Erlang.Tests.BeamClosedFieldSelectorChecks.TestName, Erlang.Tests.BeamClosedFieldSelectorChecks.Run);

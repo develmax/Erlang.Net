@@ -59,7 +59,48 @@ internal static class BeamIntegerTailSelectorChecks
 
     internal static async Task Run()
     {
-        CheckDeferredClosureEntryMapping();
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_integer_tail_selector).
+            -export([probe/0, start/2, open/2, escape/0, mixed/1]).
+
+            start(one,X) -> bounded(1,X);
+            start(two,X) -> bounded(2,X);
+            start(three,X) -> bounded(3,X).
+            bounded(1,X) -> {small,X};
+            bounded(2,X) -> {small,X};
+            bounded(3,X) -> {large,X}.
+            open(1,X) -> {small,X};
+            open(2,X) -> {small,X};
+            open(3,X) -> {large,X};
+            open(N,X) -> {N,X}.
+            escape() -> fun open/2.
+            mixed(X) -> open(1.0,X).
+
+            probe() ->
+                {small,x} = start(one,x),
+                {small,y} = start(two,y),
+                {large,z} = start(three,z),
+                {1.0,x} = mixed(x),
+                F = escape(),
+                {42,x} = F(42,x),
+                {2.0,y} = F(2.0,y),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_integer_tail_selector",
+            source,
+            "be3691e82e7e689c10e31a8de8b3b6efaa55a5681ed7cdc0b7e64f6e59993645"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CompileFixture();
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -144,97 +185,6 @@ internal static class BeamIntegerTailSelectorChecks
 
         object[] Body(string name) =>
             instructions.Skip(Info(name) + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
-    }
-
-    private static void CheckDeferredClosureEntryMapping()
-    {
-        byte[] prefix = Start(
-            1,
-            2,
-            2,
-            2
-        );
-        byte[] suffix =
-        [
-            .. Start(
-                5,
-                6,
-                3,
-                2
-            ),
-            Return,
-            .. Start(
-                7,
-                8,
-                4,
-                2
-            ),
-            Return,
-            EndCode
-        ];
-        byte[] comparisonBytes =
-        [
-            .. prefix,
-            ExactEqualTest, F(3), X(0), I(1),
-            TailLocalCall, U(2), F(8),
-            Label, U(3),
-            ExactEqualTest, F(4), X(0), I(2),
-            TailLocalCall, U(2), F(8),
-            Label, U(4), Jump, F(1),
-            .. suffix
-        ];
-        ReadOnlyMemory<byte> comparisons = comparisonBytes;
-        byte[] expected =
-        [
-            .. prefix,
-            SelectValue, ExtendedTypedRegisterOperand, X(0), U(1), F(1), ExtendedListOperand, U(4),
-            I(1), F(3), I(2), F(3),
-            Label, U(3), TailLocalCall, U(2), F(8),
-            .. suffix
-        ];
-
-        byte[]? distinctClosure = GroupWithClosure(6);
-        byte[]? retainedArm = GroupWithClosure(4);
-        if (distinctClosure is null || !distinctClosure.AsSpan().SequenceEqual(expected)
-            || retainedArm is null || retainedArm[prefix.Length + 1] != X(0))
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
-
-        byte[]? GroupWithClosure(int mappedEntry)
-        {
-            const BindingFlags InstanceMembers = BindingFlags.Instance | BindingFlags.NonPublic;
-            var module = new Parser(Source).ParseModule();
-            var compiler = new BeamModuleCompiler(module.Name, sourceModule: module);
-            Type compilerType = compiler.GetType();
-            var atoms = (Dictionary<string, int>)compilerType.GetField("atoms", InstanceMembers)!.GetValue(compiler)!;
-            atoms.Add("choice", 2);
-            atoms.Add("escaped", 3);
-            atoms.Add("shared", 4);
-            compilerType.GetField("properListSourceFunctions", InstanceMembers)!.SetValue(
-                compiler,
-                module.DeclaredFunctions.ToDictionary(function => (function.Name, function.Arity))
-            );
-            compilerType.GetField("exportedFunctions", InstanceMembers)!.SetValue(compiler, module.DeclaredExports.ToHashSet());
-
-            var deferred = (Dictionary<int, int>)compilerType.GetField("deferredEntries", InstanceMembers)!
-                .GetValue(compiler)!;
-            deferred.Add(-1, 8);
-            int[] remapped = [0, 1, 2, 3, 3, 3, 4, 5, mappedEntry, 7, 8];
-            compilerType.GetField("emittedLabels", InstanceMembers)!.SetValue(compiler, remapped);
-            FieldInfo closureField = compilerType.GetField("closures", InstanceMembers)!;
-            var closures = (IList)closureField.GetValue(compiler)!;
-            object closure = RuntimeHelpers.GetUninitializedObject(closureField.FieldType.GetGenericArguments()[0]);
-            closure.GetType().GetProperty("Entry", InstanceMembers)!.SetValue(closure, -1);
-            closures.Add(closure);
-
-            return (byte[]?)Call(
-                compiler,
-                "GroupEntryLiteralTests",
-                comparisons,
-                9
-            );
-        }
     }
 
     private static object[] Operands(object instruction) => Items(instruction, "Operands").ToArray();

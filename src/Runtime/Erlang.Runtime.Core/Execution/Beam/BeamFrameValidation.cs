@@ -3,7 +3,13 @@ namespace Erlang;
 
 internal static class BeamFrameValidation
 {
-    internal static void Validate(BeamLinkedCode code, BeamLinkedFunction function, IReadOnlyDictionary<int, BeamReceivePlan> receives)
+    internal static void Validate(
+        BeamLinkedCode code,
+        BeamLinkedFunction function,
+        IReadOnlyDictionary<int, BeamReceivePlan> receives,
+        bool contextEntry,
+        Action<BeamLinkedFunction> scheduleContext
+    )
     {
         if (code.Instructions.Skip(function.FirstInstructionIndex)
             .Take(function.EndInstructionIndex - function.FirstInstructionIndex)
@@ -15,7 +21,7 @@ internal static class BeamFrameValidation
                 or BeamBinaryNames.Start or BeamBinaryNames.Match or BeamBinaryNames.Create
                 or BeamBinaryNames.StartLegacy or BeamBinaryNames.ExtractBinary or BeamBinaryNames.InitializeWritable
                 or BeamBinaryNames.ExtractTail or BeamBinaryNames.SavePosition or BeamBinaryNames.RestorePosition
-                or BeamFloatStringNames.ExtractFloat or BeamFloatStringNames.MatchString or BeamBinaryNames.ExtractInteger or BeamBinaryNames.ExtractUtf16 or BeamBinaryNames.ExtractUtf32 or BeamBinaryNames.ExtractUtf8 or BeamBinaryNames.SkipUtf16 or BeamBinaryNames.SkipUtf32 or BeamBinaryNames.SkipUtf8 or BeamBinaryNames.SkipBits
+                or BeamFloatStringNames.ExtractFloat or BeamFloatStringNames.MatchString or BeamBinaryNames.ExtractInteger or BeamBinaryNames.ExtractUtf16 or BeamBinaryNames.ExtractUtf32 or BeamBinaryNames.ExtractUtf8 or BeamBinaryNames.SkipUtf16 or BeamBinaryNames.SkipUtf32 or BeamBinaryNames.SkipUtf8 or BeamBinaryNames.TestTail or BeamBinaryNames.SkipBits
                 or BeamCollectionOpcodeNames.FloatMove or BeamCollectionOpcodeNames.FloatConvert or BeamCollectionOpcodeNames.FloatNegate or BeamCollectionOpcodeNames.FloatMultiply or BeamCollectionOpcodeNames.FloatAdd or BeamCollectionOpcodeNames.FloatSubtract or BeamCollectionOpcodeNames.FloatDivide)
             || code.Instructions.Skip(function.FirstInstructionIndex)
                 .Take(function.EndInstructionIndex - function.FirstInstructionIndex)
@@ -27,7 +33,13 @@ internal static class BeamFrameValidation
                     is BeamGeneralOpcodeNames.BinaryTest or BeamGeneralOpcodeNames.FunctionTest)
                 || BeamReceivePureBifs.RequiresAsync(code, plan)))
         {
-            ValidateExceptional(code, function, receives);
+            ValidateExceptionalEntry(
+                code,
+                function,
+                receives,
+                contextEntry ? BeamBinaryEntryProtocol.ContextMask(code, function) : BigInteger.Zero,
+                scheduleContext
+            );
 
             return;
         }
@@ -423,37 +435,12 @@ internal static class BeamFrameValidation
             && left.ContextX == right.ContextX && left.ContextY == right.ContextY
             && left.PositionX == right.PositionX && left.PositionY == right.PositionY;
 
-    private static void ValidateExceptional(
-        BeamLinkedCode code,
-        BeamLinkedFunction function,
-        IReadOnlyDictionary<int, BeamReceivePlan> receives
-    )
-    {
-        BigInteger contexts = BeamBinaryEntryProtocol.ContextMask(code, function);
-        bool required = BeamBinaryEntryProtocol.RequiresContext(code, function);
-        ValidateExceptionalEntry(
-            code,
-            function,
-            receives,
-            required ? contexts : BigInteger.Zero
-        );
-        if (!required && contexts != BigInteger.Zero
-            && code.Instructions.Any(instruction =>
-                instruction.Definition.Name is BeamRegisterNames.Call or BeamLinkNames.LocalCall or BeamGeneralOpcodeNames.LocalLast
-                && instruction.Operands[1].Value == function.EntryLabel))
-            ValidateExceptionalEntry(
-                code,
-                function,
-                receives,
-                contexts
-            );
-    }
-
     private static void ValidateExceptionalEntry(
         BeamLinkedCode code,
         BeamLinkedFunction function,
         IReadOnlyDictionary<int, BeamReceivePlan> receives,
-        BigInteger entryContexts
+        BigInteger entryContexts,
+        Action<BeamLinkedFunction> scheduleContext
     )
     {
         // Binary candidate contexts must be fresh and fully consumed inside
@@ -797,6 +784,11 @@ internal static class BeamFrameValidation
                     {
                         Data = { [nameof(ExceptionalState)] = state, [nameof(BeamLinkedFunction)] = callee }
                     };
+                if (actual != BigInteger.Zero)
+                {
+                    scheduleContext(callee);
+                }
+
                 Exception();
             }
 
@@ -930,6 +922,7 @@ internal static class BeamFrameValidation
                     if (name is not (BeamBinaryNames.SkipUtf8 or BeamBinaryNames.SkipUtf16 or BeamBinaryNames.SkipUtf32))
                         Write(operands[4]);
                     break;
+                case BeamBinaryNames.TestTail:
                 case BeamFloatStringNames.MatchString:
                     if (!Context(operands[1]))
                         throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
@@ -1333,7 +1326,14 @@ internal static class BeamFrameValidation
                     Read(operands[2]);
                     Read(operands[3]);
                     if (!BeamInfallibleBifContract.IsInfallible(code, instruction))
+                    {
                         Branch(operands[0]);
+                        if (BeamLiteralCallFailureProof.FailsWithLiterals(code, instruction))
+                        {
+                            continue;
+                        }
+                    }
+
                     Write(operands[4]);
                     break;
                 case BeamGeneralOpcodeNames.UnaryGcBif:
@@ -1425,7 +1425,16 @@ internal static class BeamFrameValidation
                             || Class(new(BeamOperandParameters.X, BeamTryParameters.RawRaiseClassRegister))
                                 && BeamRaiseEmptyTraceProof.Prove(code, function, state.Pc))
                         || name == BeamRegisterNames.Call && (BeamNoReturnAnalysis.Local(code, (int)operands[1].Value)
-                            || BeamLiteralCallFailureProof.Prove(code, function, state.Pc)))
+                            || BeamLiteralCallFailureProof.Prove(
+                                code,
+                                function,
+                                state.Pc,
+                                handlerTargets.Contains(state.Pc + 1)
+                            ))
+                    || name == BeamLambdaNames.Call
+                    && (operands[0].Kind == BeamOperandParameters.Unsigned
+                        && BeamNoReturnAnalysis.Local(code, code.Lambdas[(int)operands[0].Value].Label)
+                        || handlerTargets.Contains(state.Pc + 1) && BeamLambdaArityProof.AlwaysFails(code, function, state.Pc)))
                         continue;
                     state = state with { InitializedX = BigInteger.Zero, TermX = Bit(0), RawX = BigInteger.Zero, MarkerX = BigInteger.Zero, ContextX = BigInteger.Zero, PositionX = BigInteger.Zero, ClassX = BigInteger.Zero };
                     break;

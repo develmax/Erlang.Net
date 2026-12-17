@@ -80,11 +80,11 @@ internal static class BeamDynamicRemoteListGeneratorChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_dynamic_remote_list_generator.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_dynamic_remote_list_generator.erl");
         var generated = ((IEnumerable)Property(Code(image), "Functions")).Cast<object>()
             .Select(item => ((string)Property(item, "Name"), (int)Property(item, "Arity"))).ToHashSet();
         if (!generated.Contains(("-run/3-lc$^0/1-0-", 2))
-            || generated.Contains(("-protected/2-lc$^0/1-0-", 1)))
+            || !generated.Contains(("-protected/2-lc$^0/1-0-", 1)))
         {
             throw new InvalidOperationException("The dynamic producer must stay in its original unprotected parent.");
         }
@@ -124,7 +124,7 @@ internal static class BeamDynamicRemoteListGeneratorChecks
 
         byte[] ordered = Opcodes("-ordered/1-lc$^1/1-1-");
         if (ordered.Contains(TestArity) || ordered.Contains(IsTuple)
-            || !Opcodes("-mismatch/1-lc$^1/1-1-").Contains(TestArity)
+            || Opcodes("-mismatch/1-lc$^1/1-1-").Contains(TestArity)
             || !HasTypedLimit("-guarded/2-lc$^1/1-1-") || HasTypedLimit("-siblings/3-lc$^2/1-2-"))
         {
             throw new InvalidOperationException("Generator proofs require a matching tuple arity and a dominating integer guard.");

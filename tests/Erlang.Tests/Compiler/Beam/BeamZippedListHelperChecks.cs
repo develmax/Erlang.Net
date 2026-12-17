@@ -34,7 +34,7 @@ internal static class BeamZippedListHelperChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         BeamModule module = BeamModule.Prepare(image);
         RequireLayout(Code(image));
         VerifyTupleFold();
@@ -142,7 +142,7 @@ internal static class BeamZippedListHelperChecks
         });
     }
 
-    private const string WrongJoin = "Tuple dispatch must preserve both inputs until guards pass and float operations require a proven float result.";
+    private const string WrongJoin = "Tuple dispatch must preserve both inputs until guards pass and convert mixed numeric inputs before multiplication.";
 
     private static void VerifyTupleFold()
     {
@@ -181,7 +181,7 @@ internal static class BeamZippedListHelperChecks
             ratio(X,Y) -> if Y == 0 -> 0.0; true -> X/Y end.
             render(X) -> probe:render(X).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(sample, "fold_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(sample, "fold_probe.erl"));
         var timed = Body(code, "run", 1);
         var joined = Body(code, "run", 2);
         var inner = Body(code, "-run/2-fun-1-", 2);
@@ -190,6 +190,7 @@ internal static class BeamZippedListHelperChecks
             || !timed.Where(item => Opcode(item) == Allocate).Select(item => Values(item)[0]).SequenceEqual([2, 1])
             || !joined.Where(item => Opcode(item) == Allocate).Select(item => Values(item)[0]).SequenceEqual([3, 1, 1])
             || joined.Count(item => Opcode(item) == FloatMultiply) != 1
+            || joined.Count(item => Opcode(item) == FloatConvert) != 2
             || inner.TakeWhile(item => Opcode(item) != TrimFrame).Any(item => Opcode(item) == PutTuple)
             || Values(inner.Single(item => Opcode(item) == TrimFrame)) is not [1, 5])
         {
@@ -197,8 +198,12 @@ internal static class BeamZippedListHelperChecks
         }
 
         string integerFallback = sample.Replace("-> 0.0", "-> 0", StringComparison.Ordinal);
-        object unproven = Code(CodeGeneration.CompileBeamModule(integerFallback, "fold_probe.erl"));
-        if (Body(unproven, "run", 2).Any(item => Opcode(item) == FloatMultiply))
+        object unproven = Code(BeamCompilerOracle.CompileAndCompare(integerFallback, "fold_probe.erl"));
+        // N/C produces a float on success. With the integer fallback the other
+        // operand needs fconv, while the operation itself is still fmul.
+        var numeric = Body(unproven, "run", 2);
+        if (numeric.Count(item => Opcode(item) == FloatMultiply) != 1
+            || numeric.Count(item => Opcode(item) == FloatConvert) != 3)
         {
             throw new InvalidOperationException(WrongJoin);
         }
@@ -233,7 +238,7 @@ internal static class BeamZippedListHelperChecks
         int constructor = Array.FindIndex(computed, instruction => Opcode(instruction) == PutTuple);
         if (operation < 0 || frame <= operation || recurse <= frame || constructor <= recurse
             || Values(computed[frame]) is not [3, 9]
-            || functions.Any(function => (string)Property(function, "Name") == FilteredHelper)
+            || functions.Count(function => (string)Property(function, "Name") == FilteredHelper) != 1
             || ownerBody.Select(Opcode).ToArray() is not [TailLocalCall]
             || Values(ownerBody[0]) is not [2, var jump] || jump != entry
             || body.Select(Opcode).ToArray() is not [

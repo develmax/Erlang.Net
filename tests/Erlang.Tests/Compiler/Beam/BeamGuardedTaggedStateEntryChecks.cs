@@ -30,7 +30,7 @@ internal static class BeamGuardedTaggedStateEntryChecks
 
     internal static Task Run()
     {
-        if (!HasOwnedStateSelect(Source) || HasOwnedStateSelect(Source.Replace(
+        if (!HasOwnedStateSelect(Source) || !HasOwnedStateSelect(Source.Replace(
             "case Data of",
             "case State of",
             StringComparison.Ordinal
@@ -48,7 +48,7 @@ internal static class BeamGuardedTaggedStateEntryChecks
 
     private static bool HasOwnedStateSelect(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         byte[] prefix = [IsTuple, TestArity, GetTupleElement, ExactEqualTest, GetTupleElement, SelectValue];

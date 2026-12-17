@@ -48,7 +48,7 @@ internal static class BeamMixedMapListComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         BeamModule module = BeamModule.Prepare(image, new BeamDependencySelection([Lists, Maps]));
         string[] names = module.Functions.Select(function => function.Name).ToArray();
         if (!names.Contains("-before/2-lc$^1/1-1-") || !names.Contains("-before/2-lc$^0/1-0-")
@@ -77,11 +77,11 @@ internal static class BeamMixedMapListComprehensionChecks
         }
 
         string withInline = Source.Replace("-export(", "-compile(inline).\n-export(", StringComparison.Ordinal);
-        byte[] inlineImage = CodeGeneration.CompileBeamModule(withInline, Fixture);
+        byte[] inlineImage = BeamCompilerOracle.CompileAndCompare(withInline, Fixture);
         BeamModule inlineModule = BeamModule.Prepare(inlineImage, new BeamDependencySelection([Lists, Maps]));
         string[] inlineNames = inlineModule.Functions.Select(function => function.Name).ToArray();
         if (!inlineNames.Contains("-inline_bound/2-lc$^1/1-1-") || !inlineNames.Contains("-inline_bound/2-lc$^0/1-0-")
-            || inlineNames.Any(name => name.StartsWith("-inline_prefix_call/2-lc$^", StringComparison.Ordinal)))
+            || !inlineNames.Any(name => name.StartsWith("-inline_prefix_call/2-lc$^", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException(MissingHelper);
         }

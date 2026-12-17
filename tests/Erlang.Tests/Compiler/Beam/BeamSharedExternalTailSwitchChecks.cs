@@ -29,7 +29,7 @@ internal static class BeamSharedExternalTailSwitchChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         VerifyInstructions(Code(beam));
 
         // io_lib is exercised by the pinned ERTS fixture. Registered
@@ -37,7 +37,7 @@ internal static class BeamSharedExternalTailSwitchChecks
         string runtimeSource = Source.Replace("io_lib:write(", "maps:keys(", StringComparison.Ordinal)
             .Replace("io_lib:write_atom(A)", "maps:values(A)", StringComparison.Ordinal)
             .Replace("io_lib:format(\"~s\", [V])", "lists:member(marker, [V])", StringComparison.Ordinal);
-        byte[] runtimeBeam = CodeGeneration.CompileBeamModule(runtimeSource, Module + ".erl");
+        byte[] runtimeBeam = BeamCompilerOracle.CompileAndCompare(runtimeSource, Module + ".erl");
         VerifyInstructions(Code(runtimeBeam));
         BeamModule image = BeamModule.Prepare(runtimeBeam);
         await using var runtime = new ProcessRuntime();
@@ -91,9 +91,9 @@ internal static class BeamSharedExternalTailSwitchChecks
             targets.Add(atoms[Value(operands[index])]!, Value(operands[index + 1]));
         }
 
-        if (targets.Count != 6 || !targets.TryGetValue("float", out int common)
+        if (targets.Count != 7 || !targets.TryGetValue("float", out int common)
             || targets["integer"] != common || targets["reserved_symbol"] != common
-            || new[] { common, targets["char"], targets["atom"], targets["var"] }.Distinct().Count() != 4)
+            || new[] { common, targets["char"], targets["atom"], targets["var"], targets["guarded"] }.Distinct().Count() != 5)
         {
             throw new InvalidOperationException(TargetsMismatch);
         }

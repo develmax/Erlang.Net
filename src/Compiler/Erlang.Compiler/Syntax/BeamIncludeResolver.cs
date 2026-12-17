@@ -5,62 +5,51 @@ internal sealed class BeamIncludeResolver(
     IReadOnlyList<string> includeDirectories,
     IReadOnlyDictionary<int, string>? recordedIncludeSearchDirectories = null,
     BeamIncludePathMap? pathMap = null,
-    string? mainPhysicalPath = null,
-    IReadOnlyDictionary<string, string>? recordedExecutablePaths = null
+    string? mainPhysicalPath = null
 )
 {
     internal string? SourceArgument => pathMap?.SourceArgument;
 
-    internal string ExecutableFile(string requested, string basename, bool deterministic) => deterministic
-        ? basename
-        : recordedExecutablePaths?.GetValueOrDefault(requested) ?? recordedExecutablePaths?.GetValueOrDefault(basename) ?? basename;
+    internal Action<string, ReadOnlyMemory<byte>>? VerifyInput { get; init; }
 
     internal BeamResolvedInclude? ResolveInclude(
+        string sourceArgument,
         string currentPath,
         string? currentArgument,
         string requested,
         bool library
     )
     {
-        if (pathMap is null || currentArgument is null || mainPhysicalPath is null)
-        {
-            string? legacyPath = Resolve(
-                currentPath,
-                requested,
-                library,
-                currentArgument,
-                out string? legacyRecordedPath
-            );
-
-            return legacyPath is null ? null : new(legacyPath, legacyRecordedPath);
-        }
         if (!IsRelativeInclude(requested))
         {
             return null;
         }
 
+        string input = mainPhysicalPath ?? currentPath;
         var main = new BeamIncludeSearchDirectory(
-            pathMap.PhysicalSourceDirectory ?? Path.GetDirectoryName(mainPhysicalPath)!,
-            RecordedDirectory(pathMap.SourceArgument)
+            pathMap?.PhysicalSourceDirectory ?? Path.GetDirectoryName(input)!,
+            RecordedDirectory(sourceArgument)
         );
-        var current = pathMap.PhysicalSourceDirectory is not null && currentPath == mainPhysicalPath
-            && currentArgument == pathMap.SourceArgument
+        var current = currentPath == input
             ? main
             : new BeamIncludeSearchDirectory(
                 Path.GetDirectoryName(currentPath)!,
-                RecordedDirectory(currentArgument)
+                RecordedDirectory(currentArgument ?? ".")
             );
 
-        // EPP replaces only the first search directory when entering an include.
+        // compile:parse_module supplies [".", Dir | inc_paths(Opts)].
+        // epp:enter_file2 replaces only the head it prepended. Thus the
+        // main directory is still searched while inside another header.
+        var working = pathMap?.WorkingDirectory ?? new BeamIncludeSearchDirectory(Directory.GetCurrentDirectory(), ".");
         var candidate = ResolveCandidate(current, requested)
-            ?? ResolveCandidate(pathMap.WorkingDirectory, requested)
+            ?? ResolveCandidate(working, requested)
             ?? ResolveCandidate(main, requested);
         if (candidate is not null)
         {
             return candidate;
         }
 
-        foreach (var directory in pathMap.IncludeDirectories)
+        foreach (var directory in SearchPath())
         {
             candidate = ResolveCandidate(directory, requested);
             if (candidate is not null)
@@ -69,8 +58,18 @@ internal sealed class BeamIncludeResolver(
             }
         }
 
+        if (!library)
+        {
+            return null;
+        }
+
+        if (pathMap is null)
+        {
+            return ResolveLibrary(requested) is { } header ? new(header) : null;
+        }
+
         string[] parts = requested.Split('/', 2);
-        if (library && parts.Length == 2 && IsRelativeInclude(parts[1])
+        if (parts.Length == 2 && IsRelativeInclude(parts[1])
             && pathMap.Libraries.TryGetValue(parts[0], out var application))
         {
             return ResolveCandidate(application, parts[1]);
@@ -79,12 +78,53 @@ internal sealed class BeamIncludeResolver(
         return null;
     }
 
+    private IEnumerable<BeamIncludeSearchDirectory> SearchPath()
+    {
+        if (pathMap is not null)
+        {
+            return pathMap.IncludeDirectories;
+        }
+
+        return includeDirectories.Select((path, index) =>
+            new BeamIncludeSearchDirectory(path, recordedIncludeSearchDirectories?.GetValueOrDefault(index) ?? "."));
+    }
+
+    // epp:scan_filedoc_content/4 passes exactly the head of its
+    // search path to file:path_open/3. There is no include fallback.
+    internal BeamResolvedInclude? ResolveBesideSource(
+        string currentPath,
+        string currentArgument,
+        string requested
+    )
+    {
+        if (!IsRelativeInclude(requested))
+        {
+            return null;
+        }
+
+        string recorded = RecordedDirectory(currentArgument);
+        bool main = currentPath == mainPhysicalPath;
+        string? physical = main ? pathMap?.PhysicalSourceDirectory : null;
+        // With a bare source argument the head of the EPP path is ".".
+        // A relocated build maps that directory to the source tree, even
+        // when the .erl itself was read from the installed release.
+        if (main && physical is null && recorded == "." && pathMap is not null)
+        {
+            return ResolveCandidate(pathMap.WorkingDirectory, requested);
+        }
+
+        var directory = new BeamIncludeSearchDirectory(physical ?? Path.GetDirectoryName(currentPath)!, recorded);
+
+        return ResolveCandidate(directory, requested);
+    }
+
     private static bool IsRelativeInclude(string requested) =>
         !string.IsNullOrWhiteSpace(requested) && requested.IndexOf('\0') < 0 && !Path.IsPathRooted(requested);
 
-    private static BeamResolvedInclude? ResolveCandidate(BeamIncludeSearchDirectory directory, string requested)
+    private BeamResolvedInclude? ResolveCandidate(BeamIncludeSearchDirectory directory, string requested)
     {
-        string? physicalPath = Path.GetFullPath(requested, directory.PhysicalDirectory);
+        string? physicalPath = pathMap?.SourceRelocation?.Resolve(directory.PhysicalDirectory, requested)
+            ?? Path.GetFullPath(requested, directory.PhysicalDirectory);
         if (!File.Exists(physicalPath))
         {
             physicalPath = ResolveRenamedChild(directory, requested);
@@ -140,49 +180,13 @@ internal sealed class BeamIncludeResolver(
         return path.StartsWith('/') ? "/" + joined : joined;
     }
 
-    internal string? Resolve(
-        string currentPath,
-        string requested,
-        bool library,
-        string? recordedParent,
-        out string? recordedPath
-    )
+    internal string? ResolveLibrary(string requested)
     {
-        recordedPath = null;
         if (!IsRelativeInclude(requested))
         {
             return null;
         }
 
-        if (!library)
-        {
-            string local = Path.GetFullPath(requested, Path.GetDirectoryName(currentPath)!);
-            if (File.Exists(local))
-            {
-                if (recordedParent?.LastIndexOf('/') is int separator && separator >= 0)
-                {
-                    recordedPath = recordedParent[..(separator + 1)] + requested;
-                }
-
-                return local;
-            }
-
-            for (int index = 0; index < includeDirectories.Count; index++)
-            {
-                string included = Path.GetFullPath(requested, includeDirectories[index]);
-                if (File.Exists(included))
-                {
-                    if (recordedIncludeSearchDirectories?.GetValueOrDefault(index) is { } buildDirectory)
-                    {
-                        recordedPath = buildDirectory.TrimEnd('/') + "/" + requested;
-                    }
-
-                    return included;
-                }
-            }
-
-            return null;
-        }
         if (otpLibraryDirectory is null || !Directory.Exists(otpLibraryDirectory))
         {
             return null;
@@ -206,7 +210,8 @@ internal sealed class BeamIncludeResolver(
         string header = Path.GetFullPath(parts[1], application);
         string relative = Path.GetRelativePath(application, header);
 
-        return relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal) || !File.Exists(header)
+        return Path.IsPathRooted(relative) || relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal)
+            || !File.Exists(header)
             ? null
             : header;
     }

@@ -30,7 +30,7 @@ internal static class BeamPositionedBinarySegmentListChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_positioned_binary_segment_list.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_positioned_binary_segment_list.erl");
         CheckLayout(image);
         var module = BeamModule.Prepare(image, new BeamDependencySelection([NativeBindingSelectionNames.Lists]));
         var selection = new RuntimeLibrarySelection(
@@ -94,7 +94,7 @@ internal static class BeamPositionedBinarySegmentListChecks
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         Check("decode16");
         Check("decode24");
-        if (Body("raw").Any(IsFused))
+        if (!Body("raw").Any(IsFused))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

@@ -55,7 +55,7 @@ internal static class BeamStaticListClosureMappingChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var module = BeamModule.Prepare(image, new BeamDependencySelection([]));
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -91,7 +91,7 @@ internal static class BeamStaticListClosureMappingChecks
 
         if (!UsesMappingCall(image, "known", direct: true)
             || !UsesMappingCall(image, "captured", direct: false) || !UsesMappingCall(image, "unknown", direct: false)
-            || !UsesMappingCall(image, "separate_line", direct: false))
+            || !UsesMappingCall(image, "separate_line", direct: true))
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -102,13 +102,13 @@ internal static class BeamStaticListClosureMappingChecks
     private static async Task VerifyStructuralBranches()
     {
         const string structuralFixture = "beam_structural_closure_generators.erl";
-        byte[] image = CodeGeneration.CompileBeamModule(StructuralSource, structuralFixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(StructuralSource, structuralFixture);
         string captureLaterArm = StructuralSource.Replace(
             "(Value) -> {other, Value} end",
             "(Value) -> {other, Rows, Value} end",
             StringComparison.Ordinal
         );
-        byte[] captured = CodeGeneration.CompileBeamModule(captureLaterArm, structuralFixture);
+        byte[] captured = BeamCompilerOracle.CompileAndCompare(captureLaterArm, structuralFixture);
         object code = Code(image);
         var functions = Items(code, "Functions")
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))

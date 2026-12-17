@@ -35,11 +35,11 @@ internal static class BeamMapIteratorHelperChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, ModuleName + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, ModuleName + ".erl");
         object code = Code(image);
         RequireHelper(code, "-copy/1-lc$^0/1-0-", 1);
         RequireHelper(code, "-choose/2-lc$^0/1-0-", 2);
-        if (Items(code, "Functions").Any(item => (string)Property(item, "Name") == "-unrelated/1-lc$^0/1-0-"))
+        if (!Items(code, "Functions").Any(item => (string)Property(item, "Name") == "-unrelated/1-lc$^0/1-0-"))
         {
             throw new InvalidOperationException(WrongShape);
         }

@@ -39,23 +39,39 @@ internal static class BeamLeafMapAssociationChecks
 
     internal static async Task Run()
     {
-        if (PlanRoots(registerBase: false, missingPrefix: false) != 1
-            || PlanRoots(registerBase: true, missingPrefix: false) is not null
-            || PlanRoots(registerBase: false, missingPrefix: true) is not null
-            || PlanRoots(
-                registerBase: true,
-                missingPrefix: false,
-                allowRegisterBase: true
-            ) != 1
-            || PlanRoots(
-                registerBase: true,
-                missingPrefix: true,
-                allowRegisterBase: true
-            ) is not null)
-        {
-            throw new InvalidOperationException(WrongRoots);
-        }
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_leaf_map_association).
+            -export([probe/0, make/3, replace/3, exact/3]).
+
+            make(A,B,V) -> #{A=>first,B=>{second,V}}.
+            replace(M,K,V) -> M#{K=>[V]}.
+            exact(M,K,V) -> M#{K:={new,V}}.
+
+            probe() ->
+                #{a:=first,b:={second,v}} = make(a,b,v),
+                #{k:={second,v}} = make(k,k,v),
+                #{1:=first,1.0:={second,v}} = make(1,1.0,v),
+                #{a:=[v]} = replace(#{},a,v),
+                #{a:={new,v}} = exact(#{a=>old},a,v),
+                {'EXIT',{{badkey,a},_}} = catch exact(#{},a,v),
+                {'EXIT',{{badmap,x},_}} = catch replace(x,a,v),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_leaf_map_association",
+            source,
+            "ba809c8b183bf0157dd1529ec6a595f856550903350e39ec8e295dff2b61e550"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
         object[] update = FunctionBody(image, "update");
         if (update.Any(instruction => Opcode(instruction) is Allocate or AllocateHeap)
@@ -156,64 +172,6 @@ internal static class BeamLeafMapAssociationChecks
                 new(Term.A("metadata"), metadata)
             ]);
         });
-    }
-
-    private static int? PlanRoots(bool registerBase, bool missingPrefix, bool allowRegisterBase = false)
-    {
-        const int join = 3;
-        byte[] entry = Start(
-            1,
-            2,
-            2,
-            1
-        );
-        byte[] mapBase = registerBase ? [X(0)] : [ExtendedLiteralOperand, U(0)];
-        byte[] ordinary =
-        [
-            Move, X(0), Y(0),
-            PutMapAssoc, F(0), .. mapBase, X(0), U(registerBase ? 1 : 0),
-            ExtendedListOperand, U(2), A(3), Y(0)
-        ];
-        byte[] withGap =
-        [
-            Move, A(2), Y(0), IsAtom, F(join), X(0), Move, A(3), X(1), Label, U(join),
-            PutMapAssoc, F(0), .. mapBase, X(3), U(1), ExtendedListOperand,
-            U(4), A(3), X(0), A(4), Y(0), Move, X(3), X(0)
-        ];
-        byte[] bytes =
-        [
-            .. entry, Allocate, U(1), U(1), .. (missingPrefix ? withGap : ordinary),
-            Deallocate, U(1), Return, EndCode
-        ];
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            4,
-            1,
-            new ReadOnlyMemory<byte>(bytes)
-        );
-        object decoded = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            5,
-            1,
-            null,
-            null
-        );
-        object[] instructions = ((IEnumerable)decoded).Cast<object>().ToArray();
-        var planner = typeof(BeamModuleCompiler).GetMethod(
-            "PlanLeafFrameRegisters",
-            BindingFlags.Static | BindingFlags.NonPublic
-        );
-        Func<object, bool>? isColdMapErrorTail = allowRegisterBase ? _ => false : null;
-        object?[] arguments = [decoded, 2, instructions.Length - 1, 1, false, null, null, false,
-            null, null, 0, false, null, null, null, null, isColdMapErrorTail, false];
-
-        return planner!.Invoke(null, arguments) is int?[] && arguments[6] is Dictionary<int, int> roots
-            ? roots[Array.FindIndex(instructions, instruction => Opcode(instruction) == PutMapAssoc)]
-            : null;
     }
 
     private static object[] FunctionBody(byte[] image, string function)

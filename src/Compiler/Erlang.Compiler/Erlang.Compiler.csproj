@@ -9,4 +9,7 @@
           CopyToPublishDirectory="PreserveNewest" TargetPath="Erlang.Beam.Zlib.dll" />
     <None Include="../../../licenses/ZLIB-LICENSE.txt" Pack="true" PackagePath="licenses/" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Erlang.CompilerPasses" />
+  </ItemGroup>
 </Project>

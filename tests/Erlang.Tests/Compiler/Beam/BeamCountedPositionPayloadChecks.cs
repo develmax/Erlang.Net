@@ -50,10 +50,10 @@ internal static class BeamCountedPositionPayloadChecks
 
     internal static async Task Run()
     {
-        byte[] closedImage = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] closedImage = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         string openSource = Source.Replace(ClosedExports, OpenExports, StringComparison.Ordinal)
             .Replace(PositivePacker, ZeroPacker, StringComparison.Ordinal);
-        byte[] openImage = CodeGeneration.CompileBeamModule(openSource, Fixture);
+        byte[] openImage = BeamCompilerOracle.CompileAndCompare(openSource, Fixture);
         var dependencies = new BeamDependencySelection(["lists"]);
         var closed = BeamModule.Prepare(closedImage, dependencies);
         var open = BeamModule.Prepare(openImage, dependencies);
@@ -128,7 +128,7 @@ internal static class BeamCountedPositionPayloadChecks
         var openEncoder = ReadBody(openImage, Assemble);
         if (frames is not [0, 0, 0]
             || !closedEncoder.Any(instruction => Opcode(instruction) == TrimFrame)
-            || openEncoder.Any(instruction => Opcode(instruction) == TrimFrame))
+            || !openEncoder.Any(instruction => Opcode(instruction) == TrimFrame))
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

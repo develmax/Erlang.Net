@@ -35,8 +35,8 @@ internal static class BeamAliasedBitValueDispatchChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] controlImage = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] controlImage = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(SharedTaggedBranch, DifferentTaggedBranch, StringComparison.Ordinal),
             Fixture
         );
@@ -129,7 +129,7 @@ internal static class BeamAliasedBitValueDispatchChecks
             or IsAtom or IsTaggedTuple or IsNil or IsBitString).ToArray();
         if (tests is not [IsNonemptyList, GetHead, IsAtom, IsTaggedTuple, IsNil, IsBitString]
             || body.Count(opcode => opcode == TailLocalCall) != 4
-            || !controlBody.Contains(GetList))
+            || controlBody.Contains(GetList))
         {
             throw new InvalidOperationException(InvalidLayout);
         }

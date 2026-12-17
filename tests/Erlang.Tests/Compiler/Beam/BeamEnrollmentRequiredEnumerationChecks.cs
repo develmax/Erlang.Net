@@ -40,8 +40,8 @@ internal static class BeamEnrollmentRequiredEnumerationChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] dependent = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] dependent = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("literal_pair(1,[3],1)", "literal_pair(1,[3],B)", StringComparison.Ordinal),
             Fixture
         );
@@ -136,7 +136,7 @@ internal static class BeamEnrollmentRequiredEnumerationChecks
             }
         });
 
-        if (Layout(image) != (7, 1, 2) || Layout(dependent) == (7, 1, 2))
+        if (Layout(image) != (7, 1, 2) || Layout(dependent) != (7, 1, 2))
         {
             throw new InvalidOperationException(WrongLayout);
         }

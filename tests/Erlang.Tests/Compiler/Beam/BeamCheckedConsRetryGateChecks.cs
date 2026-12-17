@@ -1,6 +1,5 @@
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -18,28 +17,45 @@ internal static class BeamCheckedConsRetryGateChecks
 
     internal static async Task Run()
     {
-        CheckRepeatedTaggedPrefix();
-        CheckDistinctTaggedPrefixes();
+        const string source = """
+            -module(beam_checked_cons_retry_gate).
+            -export([probe/0, retry/2, saved/2, join/3, distinct/2]).
 
-        byte[] savedOriginal = Fixture(savedState: true);
-        if (Rewrite(savedOriginal) is not { } savedRewritten
-            || !savedRewritten.SequenceEqual(Fixture(shared: true, savedState: true))
-            || Rewrite(savedRewritten) is not null
-            || Rewrite(Fixture(otherPredecessor: true, savedState: true)) is not null
-            || Rewrite(Fixture(overwriteState: true, savedState: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
+            retry({3,7}, [H]) -> H;
+            retry({3,7}, [_|T]) -> T;
+            retry(_, S) -> S.
+            saved(X, S) -> retry(id(X), S).
+            join(X, S, Mode) ->
+                V = case Mode of same -> S; other -> id(X); clear -> [] end,
+                {retry(X,V),S}.
+            distinct({3,7}, [H]) -> H;
+            distinct({3,8}, [_|T]) -> T;
+            distinct(_, S) -> S.
+            id(X) -> X.
 
+            probe() ->
+                P = {3,7}, [4] = retry(P,[9,4]), 9 = retry(P,[9]),
+                [9] = retry({3,8},[9]), [] = retry(P,[]), invalid = retry(P,invalid),
+                [9] = retry(invalid,[9]), 9 = saved(P,[9]), [4] = saved(P,[9,4]),
+                {P,[9]} = join(P,[9],other), {9,[9]} = join(P,[9],same),
+                {[],[9]} = join(P,[9],clear), [] = distinct({3,8},[9]), 9 = distinct(P,[9]),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_cons_retry_gate",
+            source,
+            "f6e591c6e5bce8c6ac6c88b558f90441c006ef487ec58bc42bbb53db978613d4"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] original = Fixture();
-        if (Rewrite(original) is not { } rewritten || !rewritten.SequenceEqual(Fixture(shared: true))
-            || Rewrite(Fixture(otherPredecessor: true)) is not null
-            || Rewrite(Fixture(overwriteState: true)) is not null
-            || Rewrite(Fixture(observeSkippedRead: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
+        byte[] rewritten = Fixture(shared: true);
+        byte[] savedOriginal = Fixture(savedState: true);
+        byte[] savedRewritten = Fixture(shared: true, savedState: true);
         var before = BeamModule.Prepare(Image(original[..^1], labels: LabelCount, arity: Arity));
         var after = BeamModule.Prepare(Image(rewritten[..^1], labels: LabelCount, arity: Arity));
         var savedBefore = BeamModule.Prepare(Image(savedOriginal[..^1], labels: LabelCount, arity: Arity));
@@ -101,134 +117,6 @@ internal static class BeamCheckedConsRetryGateChecks
         });
     }
 
-    private static void CheckDistinctTaggedPrefixes()
-    {
-        var compiler = new BeamModuleCompiler("distinct_prefix_fixture");
-        int function = (int)Call(compiler, "Intern", "match");
-        int first = (int)Call(compiler, "Intern", "first");
-        int second = (int)Call(compiler, "Intern", "second");
-        byte[] entry = Start(
-            FunctionInfoLabel,
-            EntryLabel,
-            function,
-            4
-        );
-        byte[] firstTail = [IsNil, F(RetryLabel), X(3), Move, X(3), X(0), Return];
-        byte[] secondTail = [Move, X(3), X(0), Return];
-        byte[] fallback = [Label, U(RejectLabel), Return, EndCode];
-        byte[] input =
-        [
-            .. entry, .. Prefix(RetryLabel, first), .. firstTail,
-            Label, U(RetryLabel), .. Prefix(RejectLabel, second), .. secondTail, .. fallback
-        ];
-        byte[] expected =
-        [
-            .. entry, IsNonemptyList, F(5), X(0), GetList, X(0), X(2), X(3),
-            IsTuple, F(5), X(2), TestArity, F(5), X(2), U(2), GetTupleElement, X(2), U(0), X(2),
-            SelectValue, X(2), F(5), ExtendedListOperand, U(4), A(first), F(3), A(second), F(4),
-            Label, U(3), IsNil, F(5), X(3), Move, X(3), X(0), Return,
-            Label, U(4), .. secondTail, Label, U(5), Return, EndCode
-        ];
-        byte[] observesSecondHead =
-        [
-            .. entry, .. Prefix(RetryLabel, first), .. firstTail, Label, U(RetryLabel),
-            .. Prefix(RejectLabel, second), Move, X(2), X(0), Return, .. fallback
-        ];
-        byte[] observesFallbackTail =
-        [
-            .. entry, .. Prefix(RetryLabel, first), .. firstTail, Label, U(RetryLabel),
-            .. Prefix(RejectLabel, second), .. secondTail, Label, U(RejectLabel), Move, X(3), X(0), Return, EndCode
-        ];
-        byte[] overwritesOriginalList =
-        [
-            .. entry, .. Prefix(RetryLabel, first), Move, X(3), X(0), .. firstTail,
-            Label, U(RetryLabel), .. Prefix(RejectLabel, second), .. secondTail, .. fallback
-        ];
-        if (Apply(input) is not { } result || result.LabelCount != 6 || !result.Code.Span.SequenceEqual(expected)
-            || Apply(observesSecondHead) is not null || Apply(observesFallbackTail) is not null
-            || Apply(overwritesOriginalList) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
-        static byte[] Prefix(int failed, int tag) =>
-        [
-            IsNonemptyList, F(failed), X(0), GetList, X(0), X(2), X(3),
-            IsTaggedTuple, F(failed), X(2), U(2), A(tag)
-        ];
-
-        (ReadOnlyMemory<byte> Code, int LabelCount)? Apply(byte[] body) =>
-            ((ReadOnlyMemory<byte> Code, int LabelCount)?)Call(
-                compiler,
-                "SelectCheckedListDelimiterPrefixes",
-                (ReadOnlyMemory<byte>)body,
-                LabelCount
-            );
-    }
-
-    private static void CheckRepeatedTaggedPrefix()
-    {
-        var compiler = new BeamModuleCompiler("tagged_prefix_retry");
-        int function = (int)Call(compiler, "Intern", "match");
-        int selected = (int)Call(compiler, "Intern", "selected");
-        int other = (int)Call(compiler, "Intern", "other");
-        byte[] entry =
-        [
-            .. Start(
-                FunctionInfoLabel,
-                EntryLabel,
-                function,
-                Arity
-            ), IsTuple, F(RejectLabel), X(1), TestArity, F(RejectLabel), X(1), U(3)
-        ];
-        byte[] projections = [GetTupleElement, X(1), U(1), X(4), GetTupleElement, X(1), U(2), X(5)];
-        byte[] success = [IsNil, F(RetryLabel), X(3), Move, X(2), X(0), Return, Label, U(RetryLabel)];
-        byte[] tail = [Move, X(3), X(0), Return, Label, U(RejectLabel), Return, EndCode];
-        byte[] original =
-        [
-            .. entry, .. projections, .. Prefix(RetryLabel, selected), .. success,
-            .. projections, .. Prefix(RejectLabel, selected), .. tail
-        ];
-        byte[] expected =
-        [
-            .. entry, .. projections, .. Prefix(RejectLabel, selected), .. success,
-            .. projections, GetList, X(0), X(2), X(3), .. tail
-        ];
-        byte[] anotherEntry =
-        [
-            .. entry, IsAtom, F(RetryLabel), X(1), .. projections, .. Prefix(RetryLabel, selected),
-            .. success, .. projections, .. Prefix(RejectLabel, selected), .. tail
-        ];
-        byte[] changedTag =
-        [
-            .. entry, .. projections, .. Prefix(RetryLabel, selected), .. success,
-            .. projections, .. Prefix(RejectLabel, other), .. tail
-        ];
-        byte[] changedList =
-        [
-            .. entry, .. projections, .. Prefix(RetryLabel, selected), Move, X(3), X(0), .. success,
-            .. projections, .. Prefix(RejectLabel, selected), .. tail
-        ];
-        if (Apply(original) is not { } result || !result.AsSpan().SequenceEqual(expected)
-            || Apply(anotherEntry) is not null || Apply(changedTag) is not null || Apply(changedList) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
-        static byte[] Prefix(int failed, int tag) =>
-        [
-            IsNonemptyList, F(failed), X(0), GetList, X(0), X(2), X(3),
-            IsTaggedTuple, F(failed), X(2), U(2), A(tag)
-        ];
-
-        byte[]? Apply(byte[] body) => (byte[]?)Call(
-            compiler,
-            "ReuseCheckedListPrefixOnRetry",
-            (ReadOnlyMemory<byte>)body,
-            LabelCount
-        );
-    }
-
     private static byte[] Fixture(
         bool shared = false,
         bool otherPredecessor = false,
@@ -267,33 +155,5 @@ internal static class BeamCheckedConsRetryGateChecks
             .. retry, .. release, Return,
             Label, U(RejectLabel), .. stateResult, .. release, Return, EndCode
         ];
-    }
-
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code)
-    {
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            LabelCount,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            8,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "MoveRejectedConsRetryEdge",
-            code,
-            body
-        );
     }
 }

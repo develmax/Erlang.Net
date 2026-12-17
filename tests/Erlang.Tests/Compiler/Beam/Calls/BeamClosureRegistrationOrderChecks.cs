@@ -9,7 +9,6 @@ namespace Erlang.Tests;
 internal static class BeamClosureRegistrationOrderChecks
 {
     internal const string TestName = "compiler/beam/registers-lambdas-in-first-use-order";
-    private const string WrongOrdinals = "Closure renumbering must follow first use and keep capture counts and shared uses.";
 
     private const string OwnedSource = """
         -module(beam_owned_list_callback).
@@ -27,22 +26,43 @@ internal static class BeamClosureRegistrationOrderChecks
         """;
     private const string WrongCallback = "The known callback did not use its existing lambda registration.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] first = [MakeFun, U(1), X(0), ExtendedListOperand, U(1), X(0)];
-        byte[] second = [MakeFun, U(0), X(0), ExtendedListOperand, U(0)];
-        byte[] direct = [CallFunTyped, U(0), U(1), ExtendedTypedRegisterOperand, X(1), U(0)];
-        byte[] invalidDirect = [CallFunTyped, U(2), U(1), ExtendedTypedRegisterOperand, X(1), U(0)];
-        if (Plan([.. first, .. second, .. first], [0, 1]) is not [1, 0]
-            || Plan([.. direct, .. first, .. second], [0, 1]) is not [0, 1]
-            || Plan([.. invalidDirect, .. first, .. second], [0, 1]) is not null
-            || Plan([.. second, .. first], [0, 1]) is not [0, 1]
-            || Plan(first, [0, 1]) is not null
-            || Plan([.. first, .. second], [0, 0]) is not null)
-        {
-            throw new InvalidOperationException(WrongOrdinals);
-        }
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_closure_registration_order).
+            -export([probe/0, make/2, shared/2, local/1]).
+
+            make(X,Y) ->
+                Zed = fun(A) -> {X,A} end,
+                Alpha = fun(A) -> {Y,A,X} end,
+                {Alpha,Zed,Alpha,fun local/1}.
+            shared(X,Y) ->
+                F = fun(A) -> {A,X} end,
+                {F(Y),F,F}.
+            local(A) -> {local,A}.
+
+            probe() ->
+                {A,Z,A,L} = make(x,y),
+                {y,k,x} = A(k), {x,k} = Z(k), {local,k} = L(k),
+                {{y,x},F,F} = shared(x,y), {v,x} = F(v),
+                {'EXIT',{{badarity,_},_}} = catch F(),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_closure_registration_order",
+            source,
+            "e46097e4138667c4cb6265c7b48ac9864ab05458d85271c5903cf5a5defb0f81"
+        );
+    }
+
+    private static Task CheckExistingCases()
+    {
         object code = Code(CodeGeneration.CompileBeamModule(OwnedSource, "beam_owned_list_callback.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>();
         if (!instructions.Any(IsOwnedCallback))
@@ -61,37 +81,4 @@ internal static class BeamClosureRegistrationOrderChecks
         return opcode == CallFunTyped && (string)Property(operands.First(), "Kind") == BeamBinaryHostNames.Unsigned;
     }
 
-    private static int[]? Plan(byte[] uses, int[] captures)
-    {
-        byte[] bytes =
-        [
-            Label, U(1), FunctionInfo, A(1), A(2), U(1), Label, U(2),
-            .. uses, Return, EndCode
-        ];
-        var image = new ReadOnlyMemory<byte>(bytes);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return (int[]?)Call(
-            typeof(BeamModuleCompiler),
-            "ReadClosureRegistrations",
-            body,
-            captures
-        );
-    }
 }

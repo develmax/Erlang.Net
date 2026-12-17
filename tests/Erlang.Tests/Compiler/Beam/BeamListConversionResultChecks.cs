@@ -87,7 +87,7 @@ internal static class BeamListConversionResultChecks
 
     internal static async Task Run()
     {
-        byte[] enabled = CodeGeneration.CompileBeamModule(Source, SourceFile);
+        byte[] enabled = BeamCompilerOracle.CompileAndCompare(Source, SourceFile);
         byte[] disabled = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("-export(", "-compile(no_ssa_opt).\n-export(", StringComparison.Ordinal),
             disabled: true
@@ -162,9 +162,9 @@ internal static class BeamListConversionResultChecks
             "copied_length",
             GcBifOne,
             ssaEnabled,
-            expectedOnStack: true
+            expectedInRegister: true
         );
-        Check("shadow", BifOne, false);
+        Check("shadow", ssaEnabled ? GetTail : BifOne, false);
         Check("dynamic", BifOne, false);
         Check("unrelated", BifOne, false);
         Check("branch", BifOne, false);
@@ -173,17 +173,23 @@ internal static class BeamListConversionResultChecks
             string function,
             byte opcode,
             bool expectType,
-            bool expectedOnStack = false
+            bool expectedInRegister = false
         )
         {
             int match = Array.FindIndex(entries, entry => atoms[(int)(BigInteger)Property(Operand(instructions[entry], 1), "Value")] == function);
             object operation = instructions[entries[match]..entries[match + 1]].Single(item => Opcode(item) == opcode);
-            object operand = Operand(operation, opcode == GcBifOne ? 3 : 2);
+            int input = opcode switch
+            {
+                GetTail => 0,
+                GcBifOne => 3,
+                _ => 2
+            };
+            object operand = Operand(operation, input);
             object? typeIndex = Property(operand, "TypeIndex");
             if ((expectType
                     ? typeIndex is not int index || (int)Property(types[index], "TypeUnion") != ListType
                     : typeIndex is not null)
-                || expectedOnStack && (string)Property(operand, "Kind") != "y")
+                || expectedInRegister && (string)Property(operand, "Kind") != "x")
             {
                 throw new InvalidOperationException(WrongOperand);
             }

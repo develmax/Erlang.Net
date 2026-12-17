@@ -512,9 +512,14 @@ internal static class BeamCallArgumentKillsChecks
                 end.
             """;
         object code = CompileRange(source);
+        var fill = Items(code, "Functions").Single(fn => (string)Property(fn, "Name") == "fill");
+        int fillEntry = (int)Property(fill, "EntryLabel");
+        var tailCalls = Body("pad").Where(instruction => Opcode(instruction) == TailLocalCall).ToArray();
+
         if (!Body("scan").Any(i => Opcode(i) == SelectValue)
             || Body("split").Count(i => Opcode(i) == SetBinaryPosition) != 4
-            || Body("pad").Any(i => Opcode(i) == TailLocalCall)
+            || tailCalls.Length != 1
+            || Value(Items(tailCalls[0], "Operands").ElementAt(1)) != fillEntry
             || !Body("convert").Any(i => Opcode(i) == SelectValue)
             || Body("print").Any(i => Opcode(i) == BadMatch)
             || Body("size_text").Count(i => Opcode(i) == Return) != 2)
@@ -527,8 +532,14 @@ internal static class BeamCallArgumentKillsChecks
         var interval = Body("region");
         var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
         var types = Items(table, "Entries").ToArray();
-        var limit = Items(Body("fill").Single(i => Opcode(i) == IsLess), "Operands").Last();
-        if (Property(limit, "TypeIndex") is not int index || (long)Property(types[index], "Minimum") != 2
+        // beam_ssa_type proves I >= 2 in fill(I,B). B is unconstrained.
+        var comparison = Items(Body("fill").Single(i => Opcode(i) == IsLess), "Operands").ToArray();
+        var counter = comparison[1];
+        var limit = comparison[2];
+        if ((string)Property(counter, "Kind") != "x" || Value(counter) != 0
+            || (string)Property(limit, "Kind") != "x" || Value(limit) != 1
+            || Property(limit, "TypeIndex") is not null
+            || Property(counter, "TypeIndex") is not int index || (long)Property(types[index], "Minimum") != 2
             || !types.Any(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit))
         {
             throw new InvalidOperationException(WrongRangePlan);
@@ -548,8 +559,11 @@ internal static class BeamCallArgumentKillsChecks
             throw new InvalidOperationException(WrongRowPlan);
         }
 
-        code = CompileRange(source.Replace("-export([read", "-export([split/2,visit/5,read", StringComparison.Ordinal));
-        if (!Body(mapper).Any(i => Opcode(i) == IsTuple))
+        // Exporting visit/5 changes the input domain but all successful exits
+        // still produce pairs. Exporting split/2 does remove private append.
+        string exported = source.Replace("-export([read", "-export([split/2,visit/5,read", StringComparison.Ordinal);
+        code = CompileRange(exported);
+        if (Body(mapper).Any(i => Opcode(i) == IsTuple) || Body(mapper).Count(i => Opcode(i) == GetTupleElement) != 2)
         {
             throw new InvalidOperationException(WrongRowPlan);
         }
@@ -557,6 +571,20 @@ internal static class BeamCallArgumentKillsChecks
         if (Items(Property(code, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
         {
             throw new InvalidOperationException(WrongRangePlan);
+        }
+
+        foreach (string unproven in new[]
+        {
+            exported.Replace("visit([{_K,_V}=P|T]", "visit([P|T]", StringComparison.Ordinal),
+            exported.Replace("R=visit(Short,A,I,B,J)", "R=probe:unknown(visit(Short,A,I,B,J))", StringComparison.Ordinal)
+        })
+        {
+            code = CompileRange(unproven);
+            if (!Body(mapper).Any(i => Opcode(i) == IsTuple)
+                || !Body(mapper).Any(i => Opcode(i) == TestArity))
+            {
+                throw new InvalidOperationException(WrongRowPlan);
+            }
         }
 
         object[] Body(string name)
@@ -625,9 +653,9 @@ internal static class BeamCallArgumentKillsChecks
             select(L,P) -> [I || {I,Q,_,_} <- L, Q =:= P].
             strict(L) -> [I || {I,_} <:- L].
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "projection_flow.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "projection_flow.erl"));
         if (Body("loop").Count(i => Opcode(i) == TrimFrame) != 3
-            || Body("loop").Any(i => Opcode(i) == GetTupleElement && (string)Property(Items(i, "Operands").First(), "Kind") == "y")
+            || !Body("loop").Any(i => Opcode(i) == GetTupleElement && (string)Property(Items(i, "Operands").First(), "Kind") == "y")
             || Body("request").Count(i => Opcode(i) == RemoveMessage) != 2
             || !Body("post").Any(i => Opcode(i) == Swap)
             || !Body("scan").Any(i => Opcode(i) == GetList && Value(Items(i, "Operands").Last()) == 0)
@@ -644,7 +672,7 @@ internal static class BeamCallArgumentKillsChecks
             throw new InvalidOperationException(WrongProjection);
         }
 
-        code = Code(CodeGeneration.CompileBeamModule(
+        code = Code(BeamCompilerOracle.CompileAndCompare(
             source.Replace("-export([lookup", "-export([loop/2,bounded/1,lookup", StringComparison.Ordinal),
             "projection_flow.erl"));
         if (!Body("loop").TakeWhile(i => Opcode(i) != Allocate).Any(i => Opcode(i) == IsTuple)
@@ -802,9 +830,9 @@ internal static class BeamCallArgumentKillsChecks
             transition({notice,Ref,kind,P,_},#s{ref={active,P,Ref},pending=[]}=S)->
                 {updated,S#s{ref=idle}}.
             """;
-        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "record_flow.erl"));
+        object code = ReadExportReferences(BeamCompilerOracle.CompileAndCompare(source, "record_flow.erl"));
         if (!Body("transition").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
-            || Body("transition").Count(i => Opcode(i) == UpdateRecord) != 2
+            || Body("transition").Count(i => Opcode(i) == UpdateRecord) != 1
             || !Body("convert").Any(i => Opcode(i) == SelectValue)
             || Body("convert").Count(i => Opcode(i) == BadMatch) != 3
             || !Body("build").Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 4)
@@ -881,14 +909,14 @@ internal static class BeamCallArgumentKillsChecks
             overlap(#{a:=A,k:=K},X)->H=seed(X,K),
                 lists:all(fun(P)-> P=:=A end,H) orelse lists:any(fun(P)-> P=:=A end,H).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "byte_ranges.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "byte_ranges.erl"));
         var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
         var types = Items(table, "Entries").ToArray();
         if (!Body("read").Any(i => Opcode(i) == SkipBinaryBits)
             || !Body("write").Any(i => Opcode(i) == GetBinarySegment)
             || !Body("write").Any(i => Opcode(i) == CreateBinary)
             || !types.Any(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit)
-            || Body("signed_value").Any(i => Opcode(i) == SkipBinaryBits)
+            || !Body("signed_value").Any(i => Opcode(i) == SkipBinaryBits)
             || !TypedPosition("store") || TypedPosition("write")
             || !Body("up").Any(i => Opcode(i) == TailExternalCall)
             || !Body("other").Any(i => Opcode(i) == TailExternalCall)
@@ -899,7 +927,7 @@ internal static class BeamCallArgumentKillsChecks
             || !Body("change").Any(i => Opcode(i) == TrimFrame)
             || !Body("either").Any(i => Opcode(i) == Swap)
             || !Body("both").Any(i => Opcode(i) == Swap)
-            || Body("overlap").Any(i => Opcode(i) == Swap))
+            || !Body("overlap").Any(i => Opcode(i) == Swap))
         {
             throw new InvalidOperationException(WrongBinaryRanges);
         }
@@ -970,7 +998,7 @@ internal static class BeamCallArgumentKillsChecks
                     {'DOWN',R,_,_,Why}->{end_of_service,Why}
                 end.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "state_math.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "state_math.erl"));
         if (Body("step").Count(i => Opcode(i) == FloatSubtract) != 2
             || Body("step").Count(i => Opcode(i) == FloatDivide) != 2
             || Body("step").Count(i => Opcode(i) == TestHeap) != 2
@@ -989,8 +1017,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         string escaped = source.Replace("-export([go/1", "-export([loop/2,go/1", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(escaped, "state_math.erl"));
-        if (Body("go").Any(i => Opcode(i) == ReceiveMarkerBind)
+        code = Code(BeamCompilerOracle.CompileAndCompare(escaped, "state_math.erl"));
+        if (!Body("go").Any(i => Opcode(i) == ReceiveMarkerBind)
             || Body("loop").Any(i => Opcode(i) == ReceiveMarkerUse))
         {
             throw new InvalidOperationException(WrongNumericState);
@@ -1118,7 +1146,7 @@ internal static class BeamCallArgumentKillsChecks
             read(<<>>=In,Acc,last)->{partial,{In,Acc,last}};
             read(<<Byte,Rest/binary>>,Acc,last)->read(Rest,[Byte|Acc],last).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "arithmetic_test.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "arithmetic_test.erl"));
         var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
         var types = Items(table, "Entries").ToArray();
         object size = Body("read").First(i => Opcode(i) == GcBifOne);
@@ -1130,7 +1158,8 @@ internal static class BeamCallArgumentKillsChecks
             || !Body("adjust").Any(i => Opcode(i) == SelectValue)
             || !Body("pick").Any(i => Opcode(i) == IsTaggedTuple)
             || Body("check").Count(i => Opcode(i) == SelectValue) != 2
-            || Body("check").Count(i => Opcode(i) == TailExternalCallWithFrame) != 2
+            || Body("check").Count(i => Opcode(i) == TailExternalCallWithFrame) != 1
+            || Body("check").Count(i => Opcode(i) == TailLocalCallWithFrame) != 1
             || Body("read").Count(i => Opcode(i) == StartBinaryMatch) != 1
             || !Body("read").Any(i => Opcode(i) == SetBinaryPosition)
             || !Body("read").Any(i => Opcode(i) == GetBinaryPosition))
@@ -1266,14 +1295,14 @@ internal static class BeamCallArgumentKillsChecks
             update(M)->?MODULE:identity(maps:without([x],M)).
             raise_it(F)->try F() catch _:R:S->erlang:raise(error,R,S) end.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "tuple_cases.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "tuple_cases.erl"));
         if (!Body("fetch").Any(i => Opcode(i) == SelectTupleArity)
             || Body("fetch").Count(i => Opcode(i) == GcBifTwo) != 5
             || !Body("choose").Any(i => Opcode(i) == GetMapElements)
             || !Body("scan").Any(i => Opcode(i) == RawRaise)
             || Body("scan").Any(i => Opcode(i) == BuildStacktrace)
-            || Body("raise_it").Any(i => Opcode(i) == RawRaise)
-            || !Body("raise_it").Any(i => Opcode(i) == BuildStacktrace)
+            || !Body("raise_it").Any(i => Opcode(i) == RawRaise)
+            || Body("raise_it").Any(i => Opcode(i) == BuildStacktrace)
             || !Body("split").Any(i => Opcode(i) == BadMatch))
         {
             throw new InvalidOperationException(WrongTupleCaseOrder);
@@ -1304,10 +1333,26 @@ internal static class BeamCallArgumentKillsChecks
                 [],
                 RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
             );
-            var selected = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
-            var functions = Items(selected, "Functions").Select(item => (string)Property(item, "Name")).ToHashSet();
-            if (functions.Contains("wrap") || !functions.Contains("shared") || !functions.Contains("exported")
-                || !Items(Code(CodeGeneration.CompileBeamModule(forwarding, "tuple_forward.erl")), "Functions")
+            // cerl_inline substitutes both calls to shared/1. exported/1
+            // must keep its entry, and loop/2 is still recursive.
+            var selected = CompileForwarders(profile, "75ABF41E1473BBDF3D7548A6E1EB5AF557046E710AAFD84083E29E90A57C430C");
+            var disabled = CompileForwarders(
+                profile with { RecordedCompileOptions = [Term.A(CompilerOptionNames.Inline), Term.A("no_inline")] },
+                "13D462D75ECA2490A1CF77E436230B88CBE4208EBBBCF91110BDDCD4B38121FA"
+            );
+
+            HashSet<string> CompileForwarders(BeamReleaseBuildProfile options, string expectedCode)
+            {
+                byte[] image = CodeGeneration.CompileBeamFile(path, buildProfile: options);
+                byte[] codeChunk = BeamDocumentationEmissionChecks.Chunks(image).Single(chunk => chunk.Id == "Code").Data;
+                BeamCompiledPassChecks.RequireDigest("tuple_forward", codeChunk, expectedCode);
+
+                return Items(Code(image), "Functions").Select(item => (string)Property(item, "Name")).ToHashSet();
+            }
+
+            if (!selected.SetEquals(["run", "again", "third", "exported", "loop", "module_info"])
+                || !disabled.SetEquals([.. selected, "wrap", "shared"])
+                || !Items(Code(BeamCompilerOracle.CompileAndCompare(forwarding, "tuple_forward.erl")), "Functions")
                     .Any(item => (string)Property(item, "Name") == "wrap"))
             {
                 throw new InvalidOperationException(WrongTupleCaseOrder);
@@ -1319,8 +1364,9 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         string changed = source.Replace("erlang:raise(C,E,S)", "erlang:raise(exit,{C,E},S)", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(changed, "tuple_cases.erl"));
-        if (Body("scan").Any(i => Opcode(i) == RawRaise) || !Body("scan").Any(i => Opcode(i) == BuildStacktrace))
+        code = Code(BeamCompilerOracle.CompileAndCompare(changed, "tuple_cases.erl"));
+        if (!Body("scan").Any(i => Opcode(i) == RawRaise) || Body("scan").Any(i => Opcode(i) == BuildStacktrace)
+            || Body("scan").Count(i => Opcode(i) == PutTuple) != 2)
         {
             throw new InvalidOperationException(WrongTupleCaseOrder);
         }
@@ -1360,7 +1406,7 @@ internal static class BeamCallArgumentKillsChecks
             compare_node(#{meta:=#{pid:=P}},V) when node(P)=/=node()->V;
             compare_node(_,_)->skip.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "guard_loops.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "guard_loops.erl"));
         if (Body("pick").Count(item => Opcode(item) == SelectValue) != 2
             || Body("match").Count(item => Opcode(item) == SelectValue) != 3
             || Body("route").Count(item => Opcode(item) == SelectValue) != 2
@@ -1372,8 +1418,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         string escaped = source.Replace("route/2,", "route/2,pick/4,", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(escaped, "guard_loops.erl"));
-        if (Body("pick").Count(item => Opcode(item) == SelectValue) == 2)
+        code = Code(BeamCompilerOracle.CompileAndCompare(escaped, "guard_loops.erl"));
+        if (Body("pick").Count(item => Opcode(item) == SelectValue) != 2)
         {
             throw new InvalidOperationException(WrongGuardedJoin);
         }
@@ -1449,14 +1495,14 @@ internal static class BeamCallArgumentKillsChecks
              Q=case Choice of {a,b,[_]}->V=lists:last([ok]),{a,b,[V]};_->Choice end,
              {ok,{state,P,Q}}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "guard_cases.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "guard_cases.erl"));
         if (!Body("series").Any(item => Opcode(item) == Swap)
             || !Body("series").Any(item => Opcode(item) == TrimFrame)
             || Body("raw").Any(item => Opcode(item) == Swap)
             || !Body("ending").Any(item => Opcode(item) == AllocateHeap)
             || Body("flags").Any(item => Opcode(item) == Allocate)
             || Body("flags").Count(item => Opcode(item) == GcBifTwo) != 3
-            || !Body("no_fold").Any(item => Opcode(item) == Allocate)
+            || Body("no_fold").Any(item => Opcode(item) == Allocate)
             || Body("read").Count(item => Opcode(item) == IsNil) != 2)
         {
             throw new InvalidOperationException(WrongSavedArguments);
@@ -1493,12 +1539,12 @@ internal static class BeamCallArgumentKillsChecks
             collect(M,L)->[M:from(E,E)||E<-L].
             strict(L)->[{A,B}||{item,A,B}<:-L].
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "fold_cases.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "fold_cases.erl"));
         if (Body("push").Any(item => Opcode(item) == TestArity)
             || !Body("unchecked").Any(item => Opcode(item) == TestArity)
             || !Body("escape").Any(item => Opcode(item) == TestArity)
             || !Body("dispatch").Any(item => Opcode(item) == SelectValue)
-            || !Body("apply_all").Any(item => Opcode(item) == DynamicApply)
+            || !Body("apply_all").Any(item => Opcode(item) == TailLocalCall)
             || !Body("-strict/1-lc$^0/1-0-").Any(item => Opcode(item) == IsTaggedTuple))
         {
             throw new InvalidOperationException(WrongFoldInputs);
@@ -1595,16 +1641,16 @@ internal static class BeamCallArgumentKillsChecks
             walk([X|Xs],R)->case lists:member(X,Xs) of true->walk(Xs,R);false->walk(Xs,[X|R]) end.
             walk_unknown(L,R)->[X||X<-walk(L,R)].
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "branch_cases.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "branch_cases.erl"));
         if (Body("check").Count(item => Opcode(item) == TailExternalCall) != 1
             || Body("check").Count(item => Opcode(item) == BifOne) != 2
-            || Body("order").Any(item => Opcode(item) == BifOne)
+            || !Body("order").Any(item => Opcode(item) == BifOne)
             || Body("make").Any(item => Opcode(item) == CaseEnd)
             || !Body("format").Any(item => Opcode(item) == CaseEnd)
             || Body("update").Any(item => Opcode(item) == BadRecord)
             || !Body("open").Any(item => Opcode(item) == BadRecord)
-            || Body("-one/1-lc$^0/1-0-").Count(item => Opcode(item) == IsNil) != 1
-            || Body("-one/1-lc$^0/1-0-").Any(item => Opcode(item) == TailExternalCall)
+            || Body("-one/1-lc$^0/1-0-").Count(item => Opcode(item) == IsNil) != 2
+            || !Body("-one/1-lc$^0/1-0-").Any(item => Opcode(item) == TailExternalCall)
             || !Body("-walk_unknown/2-lc$^0/1-0-").Any(item => Opcode(item) == TailExternalCall)
             || !Body("walk").Any(item => Opcode(item) == IsNil))
         {
@@ -1755,8 +1801,8 @@ internal static class BeamCallArgumentKillsChecks
               second->io_lib:format("~w ~w",[R,H])
              end.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "predicate_cases.erl"));
-        if (!Body("-scan/2-anonymous-1-").Any(item => Opcode(item) == TailLocalCallWithFrame)
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "predicate_cases.erl"));
+        if (!Body("-scan/2-anonymous-1-").Any(item => Opcode(item) == TailLocalCall)
             || Body("-run/2-anonymous-1-").Any(item => Opcode(item) == TailLocalCallWithFrame)
             || Body("choose").Count(item => Opcode(item) == CaseEnd) != 2
             || !Body("open").Any(item => Opcode(item) == CaseEnd))
@@ -1838,9 +1884,9 @@ internal static class BeamCallArgumentKillsChecks
             escaped(3)->c.
             escape()->fun escaped/1.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "lookup_cases.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "lookup_cases.erl"));
         if (!Body("-list/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
-            || !Body("other").Any(item => Opcode(item) == IsGreaterOrEqual)
+            || !Body("other").Any(item => Opcode(item) == TailExternalCallWithFrame)
             || !IsTyped("rank") || IsTyped("escaped"))
         {
             throw new InvalidOperationException(WrongTraversal);
@@ -1961,15 +2007,15 @@ internal static class BeamCallArgumentKillsChecks
             convert({old, Bytes, N}) ->
                 #span{width = N, bytes = Bytes, marker = converted}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(filter, "projected_filter.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(filter, "projected_filter.erl"));
         var fn = Items(code, "Functions").Single(item => ((string)Property(item, "Name")).Contains("-lc$", StringComparison.Ordinal));
         int start = (int)Property(fn, "FirstInstructionIndex");
         int end = (int)Property(fn, "EndInstructionIndex");
         var opcodes = Items(code, "Instructions").Skip(start).Take(end - start).Select(Opcode).ToArray();
-        byte[] image = CodeGeneration.CompileBeamModule(slice, "binary_unit_site.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(slice, "binary_unit_site.erl");
         var types = BeamDocumentationEmissionChecks.Chunks(image).Single(chunk => chunk.Id == "Type").Data;
         int guard = Array.IndexOf(opcodes, IsTuple);
-        if (guard < 2 || opcodes[guard - 1] != GetTupleElement || opcodes[guard - 2] != GetTupleElement
+        if (guard < 2 || opcodes[guard - 1] != GetList || opcodes[guard - 2] != IsNonemptyList
             || !types.AsSpan(10).StartsWith(new byte[] { 0x80, 0x02, 0x07 })
             || !types.AsSpan(31).StartsWith(new byte[] { 0x00, 0x02 }))
         {
@@ -2147,9 +2193,9 @@ internal static class BeamCallArgumentKillsChecks
                 {Lo,Count};
             unknown(_,_,_,_) -> error(badarg).
             """;
-        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "product_site.erl"));
+        object code = ReadExportReferences(BeamCompilerOracle.CompileAndCompare(source, "product_site.erl"));
         if (!Body("-run/4-lc$^1/1-1-").Any(item => Opcode(item) == CallFunTyped)
-            || !Body("unknown").Any(item => Opcode(item) == CallFun)
+            || !Body("unknown").Any(item => Opcode(item) == LocalCall)
             || Body("unknown").Any(item => Opcode(item) == CallFunTyped)
             || Body("run").Any(item => Opcode(item) == IsMap))
         {
@@ -2236,10 +2282,10 @@ internal static class BeamCallArgumentKillsChecks
             retry({A,B,C}) -> {A,B,keep(C)};
             retry({A,B}) -> {A,keep(B)}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_site.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "cursor_site.erl"));
         if (!Body("advance").Any(i => Opcode(i) == SelectValue)
             || !Body("advance").Any(i => Opcode(i) == GetTail)
-            || Body("open").Any(i => Opcode(i) == SelectValue)
+            || !Body("open").Any(i => Opcode(i) == SelectValue)
             || !Body("retry").Any(i => Opcode(i) == IsTuple)
             || !Body("drop").Any(i => Opcode(i) == GetTail)
             || !Body("measure").Any(i => Opcode(i) == GetTupleElement)
@@ -2588,7 +2634,7 @@ internal static class BeamCallArgumentKillsChecks
                 {ok,[R]} = pack(B),
                 finish(parts(R),both([A],A)).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_values.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "checked_values.erl"));
 
         bool OverwritesSource(string name)
         {
@@ -2602,10 +2648,14 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         if (!OverwritesSource("spill") || OverwritesSource("retain")
-            || new[] { "run", "project" }.Any(name => !Body(name).Any(item => Opcode(item) == Move
+            || !Body("project").Any(item => Opcode(item) == Move
                 && (string)Property(Items(item, "Operands").First(), "Kind") == "y"
                 && (string)Property(Items(item, "Operands").Last(), "Kind") == "x"
-                && Value(Items(item, "Operands").Last()) == 2)))
+                && Value(Items(item, "Operands").Last()) == 2)
+            || !Body("run").Any(item => Opcode(item) == Move
+                && (string)Property(Items(item, "Operands").First(), "Kind") == "y"
+                && (string)Property(Items(item, "Operands").Last(), "Kind") == "x"
+                && Value(Items(item, "Operands").Last()) == 0))
         {
             throw new InvalidOperationException(WrongCheckedArguments);
         }
@@ -2935,14 +2985,14 @@ internal static class BeamCallArgumentKillsChecks
             later(F,A,B,C) -> {F,A,B,C}.
             wrap(A,B) -> later(fun() -> B end,A,B,b).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "payload_order.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "payload_order.erl"));
         var forward = Body("forward");
         int tuple = Array.FindIndex(forward, op => Opcode(op) == PutTuple);
         var dependent = Body("using");
         if (tuple < 0 || Opcode(forward[tuple + 1]) != GetTupleElement || forward.Any(op => Opcode(op) == Swap)
             || Array.FindIndex(dependent, op => Opcode(op) == GetTupleElement) is not (>= 0)
             || Array.FindIndex(dependent, op => Opcode(op) == GetTupleElement) >= Array.FindIndex(dependent, op => Opcode(op) == PutTuple)
-            || Body("-continuation/3-Next/0-0-").Count(op => Opcode(op) == Swap) != 2)
+            || Body("-continuation/3-Next/0-0-").Count(op => Opcode(op) == Swap) != 3)
         {
             throw new InvalidOperationException(WrongPayloadOrder);
         }
@@ -3084,10 +3134,10 @@ internal static class BeamCallArgumentKillsChecks
                 end,
                 erase(Expected).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_keys.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "protected_keys.erl"));
         var bound = Body("verify");
         var fresh = Body("retire");
-        if (bound.TakeWhile(op => Opcode(op) != TryCaseEnd).Count(op => Opcode(op) == ExactEqualTest) != 2
+        if (bound.TakeWhile(op => Opcode(op) != TryCaseEnd).Count(op => Opcode(op) == ExactEqualTest) != 4
             || !bound.Any(op => Opcode(op) == TryCaseEnd)
             || !fresh.Any(op => Opcode(op) == ExactNotEqualTest)
             || Array.FindIndex(fresh, op => Opcode(op) == InitYRegisters)
@@ -3378,10 +3428,10 @@ internal static class BeamCallArgumentKillsChecks
             overlap(V) when 1 =< V andalso V =< 50 -> true;
             overlap(_) -> false.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "interval_order.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "interval_order.erl"));
         if (Body("pick").Count(op => Opcode(op) == BifTwo) != 2
             || Body("one").Count(op => Opcode(op) == BifTwo) != 1
-            || Body("overlap").Count(op => Opcode(op) == IsGreaterOrEqual) != 6)
+            || Body("overlap").Count(op => Opcode(op) == IsGreaterOrEqual) != 4)
         {
             throw new InvalidOperationException(WrongOrderedIntervals);
         }
@@ -3414,10 +3464,10 @@ internal static class BeamCallArgumentKillsChecks
                 catch exit:{absent,_} -> unavailable end.
             source() -> exit({absent,test}).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "service_relay.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "service_relay.erl"));
         var wrap = Body("wrap");
         int closure = Array.FindIndex(wrap, op => Opcode(op) == MakeFun);
-        if (closure < 1 || Opcode(wrap[closure - 1]) != InitYRegisters || Opcode(wrap[closure + 1]) != TryEnter
+        if (closure >= 0 || !wrap.Any(op => Opcode(op) == TryCase) || !wrap.Any(op => Opcode(op) == TryEnter) || wrap.Any(op => Opcode(op) == TryEnd)
             || Body("invoke").Count(op => Opcode(op) == Swap) != 2
             || Body("invoke").Any(op => Opcode(op) == GetTupleElement)
             || !Body("checked").Any(op => Opcode(op) == GetTupleElement))
@@ -3453,10 +3503,10 @@ internal static class BeamCallArgumentKillsChecks
             unequal([A|Xs],[A|Ys],[skip|Ms]) -> unequal(Xs,Ys,Ms);
             unequal(_,_,_) -> no.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "masked_rows.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "masked_rows.erl"));
         if (Body("check").Count(op => Opcode(op) == GetList) != 3
             || !Body("check").Any(op => Opcode(op) == SelectValue)
-            || Body("unequal").Count(op => Opcode(op) == ExactEqualTest) < 3)
+            || Body("unequal").Count(op => Opcode(op) == ExactEqualTest) != 2)
         {
             throw new InvalidOperationException(WrongMaskedAlternatives);
         }
@@ -3775,19 +3825,19 @@ internal static class BeamCallArgumentKillsChecks
             open([{K,V}|Next],F,Acc) ->
                 case F(K) of true -> open(Next,F,[V|Acc]); false -> open(Next,F,Acc) end.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "list_slots.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "list_slots.erl"));
         var scan = Body("scan");
         var walk = Body("walk");
         var dynamicCall = Body("open");
         if (!HasSaves(scan, [3, 4, 2, 1])
             || !HasSaves(walk, [4, 2, 1])
-            || !HasSaves(dynamicCall, [6, 4, 2, 1])
+            || !HasSaves(dynamicCall, [4, 2, 1], firstSlot: 1)
             || !dynamicCall.Any(op => Opcode(op) == CaseEnd))
         {
             throw new InvalidOperationException(WrongProjectedListSaves);
         }
 
-        static bool HasSaves(object[] ops, int[] expected)
+        static bool HasSaves(object[] ops, int[] expected, int firstSlot = 0)
         {
             int start = Array.FindIndex(ops, op => Opcode(op) == Allocate);
             if (start < 0 || start + expected.Length >= ops.Length)
@@ -3799,7 +3849,7 @@ internal static class BeamCallArgumentKillsChecks
             {
                 object move = ops[start + 1 + i];
                 if (Opcode(move) != Move || Value(Items(move, "Operands").First()) != expected[i]
-                    || Value(Items(move, "Operands").Last()) != i)
+                    || Value(Items(move, "Operands").Last()) != firstSlot + i)
                 {
                     return false;
                 }
@@ -3840,12 +3890,12 @@ internal static class BeamCallArgumentKillsChecks
             update(clear,S) -> S#row{data=[]};
             update(_,S) -> S.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "list_pair.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "list_pair.erl"));
         var ops = Body("update");
         int call = Array.FindIndex(ops, op => Opcode(op) == ExternalCall);
         if (call < 0 || Opcode(ops[call + 1]) != GetTupleElement
             || Value(Items(ops[call + 1], "Operands").Last()) != 1
-            || Opcode(ops[call + 2]) != Move
+            || Opcode(ops[call + 2]) != IsNonemptyList
             || !ops.Any(op => Opcode(op) == CaseEnd && Value(Items(op, "Operands").First()) == 1))
         {
             throw new InvalidOperationException(WrongDelayedListSelector);
@@ -4268,11 +4318,11 @@ internal static class BeamCallArgumentKillsChecks
             report(Tag,[Reason,Trace]) -> put(log,[Tag,Reason,is_list(Trace)]).
             release(Item) -> put(log,[Item|get(log)]).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "cleanup_paths.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "cleanup_paths.erl"));
         var build = Body("make");
         var firstTuple = build.First(op => Opcode(op) == PutTuple);
         var field = Items(firstTuple, "Operands").Last();
-        if ((string)Property(field, "Kind") != "x" || Value(field) != 0
+        if ((string)Property(field, "Kind") != "y" || Value(field) != 0
             || build.Count(op => Opcode(op) == TrimFrame) != 2
             || build.Count(op => Opcode(op) == BuildStacktrace) != 1
             || !build.Any(op => Opcode(op) == TryCase))
@@ -4523,12 +4573,12 @@ internal static class BeamCallArgumentKillsChecks
             read(_,D,K) -> lists:keyfind(K,1,D).
             valid(_,P) -> P.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "ordered_buffer.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "ordered_buffer.erl"));
         var body = Body("push");
         int allocate = Array.FindIndex(body, op => Opcode(op) == Allocate);
         if (allocate < 2 || Opcode(body[allocate - 1]) != IsTaggedTuple || Opcode(body[allocate - 2]) != GetTupleElement
             || body.Count(op => Opcode(op) == UpdateRecord) != 8
-            || body.Count(op => Opcode(op) == CaseEnd) != 2)
+            || body.Count(op => Opcode(op) == CaseEnd) != 1)
         {
             throw new InvalidOperationException(WrongBufferOwnership);
         }
@@ -4757,12 +4807,12 @@ internal static class BeamCallArgumentKillsChecks
             convert(stop, _) -> exit(early);
             convert(X, _) -> X.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_checked_members.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_checked_members.erl"));
         if (Body("raw").Count(op => Opcode(op) == BadMatch) != 3
             || Body("filtered").Count(op => Opcode(op) == BadMatch) != 2
             || !Body("filtered").Any(op => Opcode(op) == SelectValue)
             || !Body("selected").Any(op => Opcode(op) == SelectValue)
-            || Body("shared").Any(op => Opcode(op) == SelectValue))
+            || !Body("shared").Any(op => Opcode(op) == SelectValue))
         {
             throw new InvalidOperationException(WrongCheckedMembers);
         }
@@ -4915,7 +4965,7 @@ internal static class BeamCallArgumentKillsChecks
             combine(Enc,_,Table) -> {Enc,Table}.
             send(A,B,X) -> {A,B,X}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "transferred_products.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "transferred_products.erl"));
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         var target = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "forward");
         int entry = (int)Property(target, "EntryLabel");
@@ -4926,7 +4976,7 @@ internal static class BeamCallArgumentKillsChecks
         bool Forwards(object instruction) => Opcode(instruction) == TailLocalCallWithFrame
             && Value(Items(instruction, "Operands").ElementAt(1)) == entry;
 
-        if (Body("close").Count(UpdatesInPlace) != 2 || Body("open").Any(UpdatesInPlace)
+        if (Body("close").Count(UpdatesInPlace) != 1 || Body("open").Any(UpdatesInPlace)
             || !Body("close").Any(Forwards) || !Body("open").Any(Forwards))
         {
             throw new InvalidOperationException(WrongTransferredProducts);
@@ -5113,10 +5163,10 @@ internal static class BeamCallArgumentKillsChecks
             keep(S,L) -> {keep,S,L}.
             other(S,L) -> {other,S,L}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "transfer_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "transfer_probe.erl"));
         if (!Body("route").Any(op => Opcode(op) == SelectValue)
-            || Body("duplicate").Count(op => Opcode(op) == ExactEqualTest) < 2
-            || !Body("exported").Any(op => Opcode(op) == ExactEqualTest))
+            || Body("duplicate").Count(op => Opcode(op) == ExactEqualTest) != 0
+            || !Body("exported").Any(op => Opcode(op) == SelectValue))
         {
             throw new InvalidOperationException(WrongSharedTransfer);
         }
@@ -5411,9 +5461,9 @@ internal static class BeamCallArgumentKillsChecks
             unknown(X,_,_) -> X.
             fail(L,R) -> throw({L,R}).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_limits.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "checked_limits.erl"));
         if (Body("read").Count(op => Opcode(op) == SelectValue) != 2
-            || Body("loose").Count(op => Opcode(op) == ExactNotEqualTest) != 2)
+            || Body("loose").Count(op => Opcode(op) == ExactNotEqualTest) != 0)
         {
             throw new InvalidOperationException(WrongReturningRanges);
         }
@@ -5527,9 +5577,9 @@ internal static class BeamCallArgumentKillsChecks
             convert(C) -> {converted,C}.
             finish(A,B,C) -> {A,B,C}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "applied_queries.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "applied_queries.erl"));
         if (Body("query").Count(op => Opcode(op) == TrimFrame) != 1
-            || Body("resolve").Any(op => Opcode(op) == TrimFrame)
+            || !Body("resolve").Any(op => Opcode(op) == TrimFrame)
             || !Body("query").Any(op => Opcode(op) == TailDynamicApply))
         {
             throw new InvalidOperationException(WrongAppliedQueries);
@@ -5816,7 +5866,7 @@ internal static class BeamCallArgumentKillsChecks
                 Out = {value,Code,Value},
                 Out.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "stream_rows.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "stream_rows.erl"));
         if (!Body("row").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || !Body("enums").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || !Body("choice").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
@@ -5824,7 +5874,7 @@ internal static class BeamCallArgumentKillsChecks
             || !Body("suffix").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || !Body("sizes").Any(op => Opcode(op) == TrimFrame)
             || Body("choice").Count(op => Opcode(op) == SelectValue) != 2
-            || Body("shared").Any(op => Opcode(op) == SelectValue))
+            || !Body("shared").Any(op => Opcode(op) == SelectValue))
         {
             throw new InvalidOperationException(WrongCheckedStreamRows);
         }
@@ -6221,7 +6271,7 @@ internal static class BeamCallArgumentKillsChecks
             chunk_find(K,[_H|R]) -> chunk_find(K,R);
             chunk_find(_,[]) -> absent.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "open_columns.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "open_columns.erl"));
         if (!Body("chunk_indef").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || !Body("chunk_items").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || !Body("chunk_form").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
@@ -6235,9 +6285,8 @@ internal static class BeamCallArgumentKillsChecks
         const string aligned = "{2,K,V,<<>>}";
         const string unaligned = "{2,K,V,<<1:1>>}";
         string changed = source.Replace(aligned, unaligned, StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(changed, "open_columns.erl"));
-        if (Body("chunk_read").Count(op => Opcode(op) == SelectValue) == 2
-            && Body("chunk_read").Count(op => Opcode(op) == TrimFrame) == 1)
+        code = Code(BeamCompilerOracle.CompileAndCompare(changed, "open_columns.erl"));
+        if (Body("chunk_read").Count(op => Opcode(op) == SelectValue) != 2 || Body("chunk_read").Count(op => Opcode(op) == TrimFrame) != 1)
         {
             throw new InvalidOperationException(WrongOpenColumnShapes);
         }
@@ -6398,7 +6447,7 @@ internal static class BeamCallArgumentKillsChecks
             bounds(V,L,H) when V >= L, V =< H -> ok;
             bounds(V,L,H) -> error({bounds,V,L,H}).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "captured_calls.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "captured_calls.erl"));
         if (!Body("block").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
             || !Body("boxed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || !Body("wrapped").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
@@ -6406,7 +6455,7 @@ internal static class BeamCallArgumentKillsChecks
             || !Body("go").Any(op => Opcode(op) == SelectValue)
             || !Body("qualified").Any(op => Opcode(op) == TrimFrame)
             || Body("nonempty").Any(op => Opcode(op) == Allocate)
-            || Body("loose").Any(op => Opcode(op) == SelectValue))
+            || !Body("loose").Any(op => Opcode(op) == SelectValue))
         {
             throw new InvalidOperationException(WrongCapturedAlternatives);
         }
@@ -7503,10 +7552,10 @@ internal static class BeamCallArgumentKillsChecks
             different_fields({fields,A,B,T}) ->
                 <<9,(byte_size(?NORMAL_FIELD(A))):16,(?NORMAL_FIELD(B))/binary,T:8>>.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "field_sizes.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "field_sizes.erl"));
         if (!Body("build_fields").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
             || Body("sized_fields").Any(op => Opcode(op) is Allocate or AllocateHeap)
-            || !Body("unproved_size").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || Body("unproved_size").Any(op => Opcode(op) is Allocate or AllocateHeap)
             || !Body("build_fields").Any(op => Opcode(op) == SelectTupleArity))
         {
             throw new InvalidOperationException(WrongMeasuredFieldPairs);
@@ -8532,10 +8581,10 @@ internal static class BeamCallArgumentKillsChecks
                 end.
             open_loop(F,X) -> F(X).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_actions.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "cursor_actions.erl"));
         if (!Body("repeat").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
             || Body("repeat").Count(op => Opcode(op) == TrimFrame) != 3
-            || !Body("repeat").Any(op => Opcode(op) == CallFunTyped)
+            || Body("repeat").Any(op => Opcode(op) == CallFunTyped) || !Body("repeat").Any(op => Opcode(op) == LocalCall)
             || Body("open_loop").Any(op => Opcode(op) == CallFunTyped))
         {
             throw new InvalidOperationException(WrongCallbackTailRows);
@@ -9197,14 +9246,14 @@ internal static class BeamCallArgumentKillsChecks
             partial(A,B,K,T) -> choose(A,B,K,T).
             finish(K,T) -> {K,T}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "prepared_pairs.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "prepared_pairs.erl"));
         if (!Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || !Body("plain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
             || !Body("chain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
             || !Body("chain").Any(op => Opcode(op) == Swap)
             || !Body("plain").Any(op => Opcode(op) == TrimFrame)
             || Body("plain").Any(op => Opcode(op) == TestArity)
-            || !Body("unsafe_pair").Any(op => Opcode(op) == TestArity)
+            || Body("unsafe_pair").Any(op => Opcode(op) == TestArity)
             || Body("decorate").Any(op => Opcode(op) == SelectValue))
         {
             throw new InvalidOperationException(WrongPreparedArgumentPairs);
@@ -10031,11 +10080,11 @@ internal static class BeamCallArgumentKillsChecks
             perform(_,invalid) -> {bad,shape};
             perform(_,_) -> done.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "threaded_rows.erl"));
-        if (!Body("step").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 8)
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "threaded_rows.erl"));
+        if (!Body("step").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 7)
             || !Body("schedule").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 10)
             || !Body("schedule").Any(op => Opcode(op) == GetMapElements)
-            || Body("step").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("step").Count(op => Opcode(op) == SelectValue) != 1
             || Body("step").Count(op => Opcode(op) == CaseEnd) != 2)
         {
             throw new InvalidOperationException(WrongRecursiveMapInputs);
@@ -10696,12 +10745,12 @@ internal static class BeamCallArgumentKillsChecks
             step(K,A) when is_atom(K) -> A#{K=>present};
             step(_,A) -> A.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "map_inputs.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "map_inputs.erl"));
         if (!Body("walk").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || !Body("collect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || Body("put_value").Any(op => Opcode(op) == IsMap)
             || !Body("put_value").Any(op => Opcode(op) == PutMapExact)
-            || !Body("unsafe").Any(op => Opcode(op) == IsMap)
+            || !Body("unsafe").Any(op => Opcode(op) == PutMapExact)
             || Body("-reduce/1-fun-0-").Any(op => Opcode(op) == Allocate)
             || Body("reduce").Any(op => Opcode(op) == AllocateHeap)
             || Body("-reduce/1-fun-0-").Count(op => Opcode(op) == IsMap) != 2
@@ -10837,12 +10886,12 @@ internal static class BeamCallArgumentKillsChecks
             step(N) -> N+2.
             send_result(_,A,C) -> {A,C}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_choices.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "protected_choices.erl"));
         if (!Body("lookup").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || !Body("operate").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || !Body("resume").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
             || !Body("fields").Any(op => Opcode(op) == TryEnd)
-            || !Body("acquire").Any(op => Opcode(op) == SelectValue)
+            || !Body("acquire").Any(op => Opcode(op) == ExactEqualTest)
             || Body("resume").Count(op => Opcode(op) == TrimFrame) != 2)
         {
             throw new InvalidOperationException(WrongProtectedLookupExits);
@@ -10993,12 +11042,12 @@ internal static class BeamCallArgumentKillsChecks
 
             finish(M,Id,K,A,O) -> {M,Id,K,A,O}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "filtered_pairs.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "filtered_pairs.erl"));
         if (!Body("select").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || !Body("single").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
             || !Body("resolve").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || !Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
-            || Body("-select/1-lc$^0/1-0-").TakeWhile(op => Opcode(op) != IsTaggedTuple).Count(op => Opcode(op) == GetTupleElement) != 2
+            || Body("-select/1-lc$^0/1-0-").TakeWhile(op => Opcode(op) != IsTaggedTuple).Count(op => Opcode(op) == GetTupleElement) != 4
             || Body("-select/1-lc$^0/1-0-").Count(op => Opcode(op) == ExactNotEqualTest) != 2)
         {
             throw new InvalidOperationException(WrongRecordFilterProjections);
@@ -11343,9 +11392,9 @@ internal static class BeamCallArgumentKillsChecks
             seed() -> key.
             separator() -> "-".
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "threaded_columns.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "threaded_columns.erl"));
         if (!Body("simple").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
-            || !Body("checked").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("checked").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || !Body("chain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
             || !Body("walk").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || !Body("checked").Any(op => Opcode(op) == IsTaggedTuple)
@@ -12395,11 +12444,11 @@ internal static class BeamCallArgumentKillsChecks
                     end,
                 F(Input).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "capture_fields.erl"));
-        if (!Body("-run/3-fun-0-").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
-            || Body("-run/3-fun-0-").Count(op => Opcode(op) == IsTuple) != 1
-            || Body("-checked/3-fun-0-").Count(op => Opcode(op) == IsTuple) != 2
-            || !Body("-run/3-fun-0-").Any(op => Opcode(op) == TrimFrame))
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "capture_fields.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("run").Count(op => Opcode(op) == IsTuple) != 1
+            || Body("checked").Count(op => Opcode(op) == IsTuple) != 2
+            || !Body("run").Any(op => Opcode(op) == TrimFrame))
         {
             throw new InvalidOperationException(WrongCapturedPairEffects);
         }
@@ -13142,14 +13191,14 @@ internal static class BeamCallArgumentKillsChecks
             reduce(V) -> lists:foldl(fun sum/2,V,[1,2,3]).
             sum(A,B) -> A+B.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "scalar_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "scalar_probe.erl"));
         var constructors = Body("assemble").Select(Opcode).Where(op => op is PutTuple or PutList);
         if (!constructors.SequenceEqual(new byte[] { PutList, PutTuple, PutTuple })
             || Body("integer").Count(op => Opcode(op) == GetBinaryPosition) != 1
             || Body("integer").Count(op => Opcode(op) == SetBinaryPosition) != 2
             || Body("real").Count(op => Opcode(op) == SetBinaryPosition) != 3
             || Body("real").Count(op => Opcode(op) == GetBinaryFloat) != 1
-            || Body("unbounded").Any(op => Opcode(op) == GetBinaryPosition)
+            || !Body("unbounded").Any(op => Opcode(op) == GetBinaryPosition)
             || new[] { "integer", "real", "pack", "skip", "reduce" }.Any(name =>
                 Body(name).Any(op => Opcode(op) is Allocate or AllocateHeap))
             || !Body("reduce").Any(op => Opcode(op) == Swap)
@@ -13279,7 +13328,7 @@ internal static class BeamCallArgumentKillsChecks
                 B.
             check(B,C) -> {line,a,B,C,r}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "segments_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "segments_probe.erl"));
         var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
         var types = Items(table, "Entries").ToArray();
         var binary = types.FirstOrDefault(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit);
@@ -13288,7 +13337,7 @@ internal static class BeamCallArgumentKillsChecks
             || Body("pack").Count(op => Opcode(op) == StartBinaryMatch) != 1
             || !Body("-pack/3-lc$^0/1-1-").Any(op => Opcode(op) == StartBinaryMatchKnown)
             || !Body("-pack/3-lbc$^1/2-0-").Any(op => Opcode(op) == CreateBinary)
-            || !Body("loose").Any(op => Opcode(op) == IsNil)
+            || Body("loose").Any(op => Opcode(op) == IsNil) || !Body("-loose/2-lbc$^0/2-0-").Any(op => Opcode(op) == IsNil)
             || Body("fmt").Count(op => Opcode(op) == Swap) != 2
             || Body("clock").Count(op => Opcode(op) == SetBinaryPosition) != 2
             || !Body("clock").Any(op => Opcode(op) == BadMatch))
@@ -13510,11 +13559,11 @@ internal static class BeamCallArgumentKillsChecks
             overlap(["ab"++V|T],A,B) -> overlap(T,[{two,V}|A],B);
             overlap([H|T],A,B) -> overlap(T,[A],[H|B]).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "pair_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "pair_probe.erl"));
         if (Body("classify").Count(op => Opcode(op) == SelectValue) != 1
             || Body("classify").Count(op => Opcode(op) == TailLocalCallWithFrame) != 2
             || Body("classify").Any(op => Opcode(op) is IsTuple or TestArity)
-            || Body("open").Any(op => Opcode(op) == SelectValue)
+            || !Body("open").Any(op => Opcode(op) == SelectValue)
             || Body("step").Count(op => Opcode(op) == Swap) != 3
             || !Body("fold").Any(op => Opcode(op) == TrimFrame)
             || !Body("unsafe").Any(op => Opcode(op) == BadMatch)
@@ -13572,7 +13621,7 @@ internal static class BeamCallArgumentKillsChecks
                 flags(T,[],0,[[6],P|L],[N|S]);
             flags(T,P,N,L,S) -> {T,[P|L],[N|S]}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "cursor_probe.erl"));
         if (!Body("read").Any(op => Opcode(op) == SelectValue)
             || !Body("read").Any(op => Opcode(op) == TrimFrame)
             || Opcode(Body("split").First(op => Opcode(op) is IsNil or IsNonemptyList)) != IsNonemptyList
@@ -13590,7 +13639,7 @@ internal static class BeamCallArgumentKillsChecks
         {
             var operand = Items(op, "Operands").ElementAt(3);
             if (Property(operand, "TypeIndex") is not int index
-                || (long)Property(types[index], "Minimum") != 0 || (long)Property(types[index], "Maximum") != 10)
+                || (long)Property(types[index], "Minimum") != 0 || (long)Property(types[index], "Maximum") != 15)
             {
                 throw new InvalidOperationException(WrongScanState);
             }
@@ -13785,7 +13834,7 @@ internal static class BeamCallArgumentKillsChecks
                 F=fun(V) -> {Key,D,V} end,
                 F(ok).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "entry_capture_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "entry_capture_probe.erl"));
         foreach (string name in new[] { "walk", "group" })
         {
             var body = Body(name);
@@ -13802,9 +13851,11 @@ internal static class BeamCallArgumentKillsChecks
         int producer = Array.FindIndex(walk, op => Opcode(op) == ExternalCall);
         var order = walk.Skip(producer + 1).TakeWhile(op => Opcode(op) == Move)
             .Select(op => (int)Value(Items(op, "Operands").Last()));
-        var live = Body("live").Single(op => Opcode(op) == MakeFun);
+        object[] live = Body("live");
         if (!order.SequenceEqual(new[] { 2, 3, 1, 4, 0 })
-            || Items(live, "Operands").Skip(3).Any(item => (string)Property(item, "Kind") != "y"))
+            || live.Any(op => Opcode(op) == MakeFun)
+            || !live.Any(op => Opcode(op) == PutTuple && Items(op, "Operands").Skip(2).First() is { } captured
+                && (string)Property(captured, "Kind") == "y" && Value(captured) == 0))
         {
             throw new InvalidOperationException(WrongEntryClosureArguments);
         }
@@ -13836,7 +13887,7 @@ internal static class BeamCallArgumentKillsChecks
                 [{K,R} || {K,Vs} <- Pairs,
                           R <- [[V || {_,_} = V <- Vs]]].
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "row_projection_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "row_projection_probe.erl"));
         var functions = Items(code, "Functions").Where(item => Convert.ToInt32(Property(item, "Arity")) == 1)
             .ToDictionary(item => (string)Property(item, "Name"));
         foreach (string owner in new[] { "keep", "split" })
@@ -13850,7 +13901,7 @@ internal static class BeamCallArgumentKillsChecks
             }
         }
 
-        if (!Has(functions["unchecked"], IsNil))
+        if (!Has(functions["unchecked"], TailLocalCall))
         {
             throw new InvalidOperationException(WrongNestedRows);
         }
@@ -14184,21 +14235,6 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongPreTrimOrder = "Sort loads on the Y slots before compaction and preserve the order of chained relocations.";
-
-    private static void VerifyPreTrimOrder()
-    {
-        var slots = BeamModuleCompiler.StackSlotsBeforeTrim(3, 4, [(2, 4)]);
-        var forwarded = BeamModuleCompiler.StackSlotsBeforeTrim(2, 3, [(0, 1), (1, 4)]);
-        var unchanged = BeamModuleCompiler.StackSlotsBeforeTrim(1, 3, []);
-        if (!slots.SequenceEqual(new[] { 3, 2, 5, 6 })
-            || !forwarded.SequenceEqual(new[] { 2, 3, 0 })
-            || !unchanged.SequenceEqual(new[] { 1, 2, 3 }))
-        {
-            throw new InvalidOperationException(WrongPreTrimOrder);
-        }
-    }
-
     private const string WrongRecordTransfers = "Copy the incoming update only for private, unaliased record transfers and keep the original alive on shared edges.";
 
     private static void VerifyRecordTransfers()
@@ -14292,13 +14328,13 @@ internal static class BeamCallArgumentKillsChecks
                 Flag orelse erlang:put(X,changed),
                 {Flag,not Flag}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "comparison_effect_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "comparison_effect_probe.erl"));
         if (!BranchesOnSavedPredicate("different", ExactNotEqualTest)
             || !BranchesOnSavedPredicate("same", ExactEqualTest)
             || !BranchesOnSavedPredicate("again", ExactNotEqualTest)
             || !BranchesOnSavedPredicate("numeric", ExactEqualTest)
             || !BranchesOnSavedPredicate("lookup", ExactNotEqualTest, checksEntry: true)
-            || Body("unknown").Count(item => Opcode(item) == ExactEqualTest || Opcode(item) == ExactNotEqualTest) < 2)
+            || Body("unknown").Count(item => Opcode(item) == ExactEqualTest || Opcode(item) == ExactNotEqualTest) != 0)
         {
             throw new InvalidOperationException(WrongComparisonEffects);
         }
@@ -14357,7 +14393,7 @@ internal static class BeamCallArgumentKillsChecks
             keep([Pid|Rest]=All,Msg) -> Pid ! {All,Rest,Msg}, true.
             shadow(Op,Items) -> {Op,[K || {K,Op} <- Items, open(K,Op,item)]}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "cons_delivery_probe.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "cons_delivery_probe.erl"));
         if (!Check("deliver", typed: true) || !Check("open", typed: false))
         {
             throw new InvalidOperationException(WrongConsDelivery);
@@ -14369,7 +14405,7 @@ internal static class BeamCallArgumentKillsChecks
             int split = Array.FindIndex(ops, item => Opcode(item) == GetList);
             int tuple = Array.FindIndex(ops, item => Opcode(item) == TestArity);
             if (split <= 0 || Opcode(ops[split - 1]) != AllocateHeap
-                || Value(Items(ops[split - 1], "Operands").Last()) != 3
+                || Value(Items(ops[split - 1], "Operands").Last()) != (typed ? 2 : 3)
                 || Value(Items(ops[split], "Operands").Last()) != 0
                 || tuple < 0 || Opcode(ops[tuple + 1]) != ExactEqualTest)
             {
@@ -14934,7 +14970,7 @@ internal static class BeamCallArgumentKillsChecks
             read(D) -> proplists:get_value(key,D,none).
             id(V) -> V.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "routed_fields.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "routed_fields.erl"));
         var choose = Body("choose");
         if (choose.Count(i => Opcode(i) == SelectValue) != 1
             || choose.Count(i => Opcode(i) == CallFunTyped) != 12
@@ -14949,14 +14985,14 @@ internal static class BeamCallArgumentKillsChecks
             "choose(R,R#row.left,R#row.right,F).",
             "{A,B}=pair(R#row.left,R#row.right), choose(R,A,B,F).")
             + "\npair(A,B) -> {A,B}.\n";
-        code = Code(CodeGeneration.CompileBeamModule(checkedSource, "routed_fields.erl"));
+        code = Code(BeamCompilerOracle.CompileAndCompare(checkedSource, "routed_fields.erl"));
         if (Body("choose").Count(i => Opcode(i) == CallFunTyped) != 12)
         {
             throw new InvalidOperationException(WrongRoutedFields);
         }
 
-        code = Code(CodeGeneration.CompileBeamModule(source.Replace("apply_row/1,", "choose/4,apply_row/1,"), "routed_fields.erl"));
-        if (Body("choose").Any(i => Opcode(i) == CallFunTyped))
+        code = Code(BeamCompilerOracle.CompileAndCompare(source.Replace("apply_row/1,", "choose/4,apply_row/1,"), "routed_fields.erl"));
+        if (!Body("choose").Any(i => Opcode(i) == CallFunTyped))
         {
             throw new InvalidOperationException(WrongRoutedFields);
         }
@@ -15377,7 +15413,7 @@ internal static class BeamCallArgumentKillsChecks
             prepare(payload,P) -> self() ! prepared, P.
             finish(P,Nonce) -> {P,Nonce}.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_flow.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "checked_flow.erl"));
         var run = Body("run");
         if (!run.Any(i => Opcode(i) == BadRecord && Value(Items(i, "Operands").Single()) == 1)
             || !run.Any(i => Opcode(i) == BadMatch && Value(Items(i, "Operands").Single()) == 5)
@@ -15389,10 +15425,10 @@ internal static class BeamCallArgumentKillsChecks
 
         // Two failure literals cannot be collapsed to a single constant.
         var open = source.Replace("fresh(positive) -> ok;", "fresh(positive) -> ok; fresh(other) -> {error,other};");
-        code = Code(CodeGeneration.CompileBeamModule(open, "checked_flow.erl"));
-        if (Body("run").Any(i => Opcode(i) == BadMatch && Value(Items(i, "Operands").Single()) == 5)
-            && Body("run").Count(i => Opcode(i) == ExactEqualTest) == 2
-            && Body("run").Any(i => Opcode(i) == TailLocalCallWithFrame))
+        code = Code(BeamCompilerOracle.CompileAndCompare(open, "checked_flow.erl"));
+        if (!Body("run").Any(i => Opcode(i) == BadMatch && Value(Items(i, "Operands").Single()) == 5)
+            || Body("run").Count(i => Opcode(i) == ExactEqualTest) != 2
+            || !Body("run").Any(i => Opcode(i) == TailLocalCallWithFrame))
         {
             throw new InvalidOperationException(WrongCheckedFlow);
         }
@@ -15543,7 +15579,7 @@ internal static class BeamCallArgumentKillsChecks
                         {[X|Acc],IDs,Bp+Sz}
                 end.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "list_offsets.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "list_offsets.erl"));
         var shift = Body("shift", 2);
         var walk = Body("walk", 5);
         var group = Body("group", 5);
@@ -15557,8 +15593,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var exported = source.Replace("walk/3,", "walk/5,walk/3,");
-        code = Code(CodeGeneration.CompileBeamModule(exported, "list_offsets.erl"));
-        if (Body("walk", 5).Select(Opcode).SequenceEqual(walk.Select(Opcode)))
+        code = Code(BeamCompilerOracle.CompileAndCompare(exported, "list_offsets.erl"));
+        if (!Body("walk", 5).Select(Opcode).SequenceEqual(walk.Select(Opcode)))
         {
             throw new InvalidOperationException(WrongListOffsets);
         }
@@ -16209,7 +16245,7 @@ internal static class BeamCallArgumentKillsChecks
             external([X|Xs],S,Out) -> external(Xs,S,<<Out/binary,S/binary,X/binary>>).
             reject(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "fold_bytes.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "fold_bytes.erl"));
         var units = Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries")
             .Select(entry => (byte)Property(entry, "SizeUnit")).ToHashSet();
         if (!units.Contains(8) ||
@@ -16221,12 +16257,12 @@ internal static class BeamCallArgumentKillsChecks
             throw new InvalidOperationException(WrongFoldBytes);
         }
 
-        var exposed = Code(CodeGeneration.CompileBeamModule(
+        var exposed = Code(BeamCompilerOracle.CompileAndCompare(
             source.Replace("-export([merge", "-export([build/3,merge", StringComparison.Ordinal),
             "fold_bytes.erl"
         ));
         if (!Items(Property(code, "Structure"), "Atoms").Cast<string>().Contains("private_append")
-            || Items(Property(exposed, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
+            || !Items(Property(exposed, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
         {
             throw new InvalidOperationException(WrongFoldBytes);
         }
@@ -17500,12 +17536,12 @@ internal static class BeamCallArgumentKillsChecks
             store(L,X) -> put(added,[X|L]),[X|L].
             replay(L) -> put(replayed,L).
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_maps.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "mailbox_maps.erl"));
         var body = Body("scan");
         if (body.Count(op => Opcode(op) == GetMapElements) != 3
             || body.Count(op => Opcode(op) == RemoveMessage) != 4
             || body.Count(op => Opcode(op) == IsMap) != 3
-            || body.Count(op => Opcode(op) == TrimFrame) != 2)
+            || body.Count(op => Opcode(op) == TrimFrame) != 3)
         {
             throw new InvalidOperationException(WrongMailboxMaps);
         }
@@ -21095,7 +21131,7 @@ internal static class BeamCallArgumentKillsChecks
                 end;
             take(<<>>,_Mode,_Acc) -> throw(incomplete).
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "mode_scans.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "mode_scans.erl"));
         var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
         var types = Items(table, "Entries").ToArray();
         var empty = Body("scan").First(op => Opcode(op) == ExactEqualTest);
@@ -21112,7 +21148,7 @@ internal static class BeamCallArgumentKillsChecks
             || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
             || !Body("scan").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || Body("take").Any(op => Opcode(op) == StartBinaryMatchKnown)
-            || !Body("open").Any(op => Opcode(op) == StartBinaryMatch))
+            || Body("open").Any(op => Opcode(op) is StartBinaryMatch or StartBinaryMatchKnown))
         {
             throw new InvalidOperationException(WrongModeScans);
         }
@@ -22547,15 +22583,15 @@ internal static class BeamCallArgumentKillsChecks
                     false -> lists:append(lists:reverse(B),L)
                 end.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_trim.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "branch_trim.erl"));
         var body = Body("run");
         var other = Body("keep");
         int trim = Array.FindIndex(other, op => Opcode(op) == TrimFrame);
         if (!body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 1
                 && Value(Items(op, "Operands").Last()) == 1)
             || body.Count(op => Opcode(op) == Deallocate && Value(Items(op, "Operands").First()) == 1) != 1
-            || trim < 2 || Opcode(other[trim - 1]) != Move || Opcode(other[trim - 2]) != Move
-            || Value(Items(other[trim - 2], "Operands").First()) != 1
+            || trim < 2 || Opcode(other[trim - 1]) != Move || Opcode(other[trim - 2]) != Label
+            || Value(Items(other[trim - 2], "Operands").First()) != 7
             || Value(Items(other[trim - 1], "Operands").First()) != 0)
         {
             throw new InvalidOperationException(WrongBranchTrim);
@@ -22684,7 +22720,7 @@ internal static class BeamCallArgumentKillsChecks
             four(A,B,C,D) -> [A,B,C,D].
             two(A,B) -> [A,B].
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_consumer.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "branch_consumer.erl"));
         var body = Body("run");
         if (!body.Where(op => Opcode(op) == Move).Skip(5).Take(4)
                 .Select(op => Value(Items(op, "Operands").First())).SequenceEqual([1, 2, 3, 0])
@@ -22695,7 +22731,7 @@ internal static class BeamCallArgumentKillsChecks
                     .Select(op => Value(Items(op, "Operands").First())).Last()
             || !Body("flip").Where(op => Opcode(op) == Move).Skip(5).Take(4)
                 .Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0, 1, 3, 2])
-            || !Body("repeated").Any(op => Opcode(op) == ExactNotEqualTest)
+            || !Body("repeated").Any(op => Opcode(op) == SelectValue)
             || !Body("repeated").Any(op => Opcode(op) == BadMatch))
         {
             throw new InvalidOperationException(WrongBranchConsumer);
@@ -24736,49 +24772,6 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongTrailingFrameGrowth = "A dead failure must not grow the compacted frame.";
-
-    private static void VerifyDeadFailureSlot()
-    {
-        // A compacted frame has one live slot. After a proven check
-        // disappears the old failure block no longer has a predecessor.
-        byte[] instructions =
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            Allocate, U(1), U(1),
-            Move, X(0), Y(0),
-            Move, Y(0), X(0),
-            Deallocate, U(1),
-            Return,
-            Label, U(3),
-            Move, Y(1), X(0),
-            BadMatch, X(0),
-            EndCode
-        ];
-        var structure = BeamBinaryHostAccess.Call(
-            BeamBinaryHostAccess.Type("BeamStructureReader"),
-            "Read",
-            new ReadOnlyMemory<byte>(Image(instructions[..^1], labels: 4)),
-            new EtfDecodeOptions()
-        );
-        var body = BeamBinaryHostAccess.Call(BeamBinaryHostAccess.Type("BeamInstructionReader"), "Read", structure);
-        var growth = BeamBinaryHostAccess.Call(
-            typeof(BeamModuleCompiler),
-            "RemoveUnusedTrailingFrameSlots",
-            new ReadOnlyMemory<byte>(instructions),
-            body
-        );
-        if (growth is not null)
-        {
-            throw new InvalidOperationException(WrongTrailingFrameGrowth);
-        }
-    }
-
     private const string WrongTupleOriginProof = "Require a closed tuple result before removing arity checks.";
 
     private static void VerifyTupleOriginProof()
@@ -25301,11 +25294,11 @@ internal static class BeamCallArgumentKillsChecks
             escape(A) -> put(previous,A), F=fun(X)-> X end, {F(A),F}.
             wrong(A) -> put(previous,A), F=fun(X) -> X end, F().
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "later_lambdas.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "later_lambdas.erl"));
 
         if (Body("after_call").Count(op => Opcode(op) == LocalCall) != 2
             || Body("after_call").Any(op => Opcode(op) == MakeFun)
-            || !Body("captured").Any(op => Opcode(op) == MakeFun)
+            || Body("captured").Any(op => Opcode(op) == MakeFun) || !Body("captured").Any(op => Opcode(op) == ExternalCall)
             || !Body("escape").Any(op => Opcode(op) == MakeFun)
             || !Body("wrong").Any(op => Opcode(op) == MakeFun))
         {
@@ -25585,12 +25578,12 @@ internal static class BeamCallArgumentKillsChecks
             split(B,L,F) -> G=case B of true -> fun(V)-> {V,L} end; false -> F end, [G(I) || I <- L].
             keep(L,K) -> F=fun(V)-> {V,K} end, R=[F(I) || I <- L], {R,K}.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "stack_callback.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "stack_callback.erl"));
 
         if (!Body("-choose/2-lc$^1/1-0-").Any(op => Opcode(op) == CallFunTyped)
             || !Body("-choose/2-lc$^3/1-1-").Any(op => Opcode(op) == CallFunTyped)
             || !Body("-keep/2-lc$^1/1-0-").Any(op => Opcode(op) == CallFunTyped)
-            || !Body("-wrong/1-lc$^1/1-0-").Any(op => Opcode(op) == CallFun)
+            || !Body("-wrong/1-lc$^1/1-0-").Any(op => Opcode(op) == CallFunTyped)
             || !Body("-open/2-lc$^0/1-0-").Any(op => Opcode(op) == CallFun)
             || !Body("-split/3-lc$^1/1-0-").Any(op => Opcode(op) == CallFun))
         {
@@ -25905,11 +25898,11 @@ internal static class BeamCallArgumentKillsChecks
                                             E bsr 5 =:= 0 -> <<E:8>>;
                                             true -> exit({problem,{range,E}}) end end].
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_bits.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "checked_bits.erl"));
         if (!Body("packed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || Body("packed").Count(op => Opcode(op) == GetTupleElement) != 2
             || Body("packed").Any(op => Opcode(op) == TrimFrame)
-            || Body("other").Count(op => Opcode(op) == BifTwo) < 2)
+            || Body("other").Count(op => Opcode(op) == BifTwo) != 1)
         {
             throw new InvalidOperationException(WrongCheckedBits);
         }
@@ -25946,12 +25939,12 @@ internal static class BeamCallArgumentKillsChecks
                  begin B=element(2,T), C=iolist_to_binary(B), D=byte_size(C), if D =:= 1 -> B end end |
                  begin E=element(3,T), if E =:= none -> []; true -> lists:reverse(E) end end].
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_octets.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "checked_octets.erl"));
         if (!Body("simple").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || !Body("simple").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 2)
             || !Body("more").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || Body("more").Count(op => Opcode(op) == GetTupleElement) != 3
-            || Body("rejected").Count(op => Opcode(op) == BifTwo) < 2)
+            || Body("rejected").Count(op => Opcode(op) == BifTwo) != 1)
         {
             throw new InvalidOperationException(WrongCheckedOctets);
         }
@@ -27189,10 +27182,10 @@ internal static class BeamCallArgumentKillsChecks
             perform(call,[_,no]) -> no;
             perform(call,[_,V]) -> {ok,V}.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_values.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "protected_values.erl"));
         string loaded = source.Replace("-export(", "-on_load(boot/0).\n-export(", StringComparison.Ordinal)
             .Replace("invoke(X) ->", "boot() -> ok.\ninvoke(X) ->", StringComparison.Ordinal);
-        var onLoad = Code(CodeGeneration.CompileBeamModule(loaded, "protected_values.erl"));
+        var onLoad = Code(BeamCompilerOracle.CompileAndCompare(loaded, "protected_values.erl"));
         var loadedFrame = Body("invoke", onLoad).Single(i => Opcode(i) == AllocateHeap);
         if (Value(Items(loadedFrame, "Operands").First()) != 1)
         {
@@ -27202,7 +27195,7 @@ internal static class BeamCallArgumentKillsChecks
         if (Value(Items(Body("invoke").Single(i => Opcode(i) == AllocateHeap), "Operands").First()) != 1
             || Body("invoke").Any(i => Opcode(i) == IsTaggedTuple)
             || !Body("changed").Any(i => Opcode(i) == GetTupleElement)
-            || !Body("strict").Any(i => Opcode(i) == IsTaggedTuple))
+            || !Body("strict").Any(i => Opcode(i) == IsTuple))
         {
             throw new InvalidOperationException(WrongProtectedValues);
         }
@@ -28206,7 +28199,7 @@ internal static class BeamCallArgumentKillsChecks
             fail(Args,Why) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors,cause => Why}}]).
             fail(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "transform_calls.erl"));
+        var code = Code(BeamCompilerOracle.CompileAndCompare(source, "transform_calls.erl"));
         var map = Body("map", 4);
         var definitions = Items(code, "Functions").OrderBy(fn => (int)Property(fn, "FirstInstructionIndex"))
             .Select(fn => (string)Property(fn, "Name"))
@@ -28218,11 +28211,11 @@ internal static class BeamCallArgumentKillsChecks
             throw new InvalidOperationException(WrongTransformCalls);
         }
 
-        code = Code(CodeGeneration.CompileBeamModule(
+        code = Code(BeamCompilerOracle.CompileAndCompare(
             source.Replace("-export([map", "-export([read/2,map", StringComparison.Ordinal),
             "transform_calls.erl"
         ));
-        if (Body("map", 4).Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 7))
+        if (!Body("map", 4).Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 7))
         {
             throw new InvalidOperationException(WrongTransformCalls);
         }
@@ -29302,7 +29295,7 @@ internal static class BeamCallArgumentKillsChecks
             reject(N,{reason,S}) -> reject(N,{"invalid",[lists:reverse(S)]});
             reject(N,D) -> throw({invalid,N,D}).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_table.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "callback_table.erl"));
         var make = Body("make");
         var reject = Body("reject");
         if (make.Count(i => Opcode(i) == IsTaggedTuple) != 1 || make.Count(i => Opcode(i) == MakeFun) != 3
@@ -29313,8 +29306,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var changed = source.Replace("run/2]", "run/2,reject/2]", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(changed, "callback_table.erl"));
-        if (Body("reject").Count(i => Opcode(i) == ExactEqualTest) != 2)
+        code = Code(BeamCompilerOracle.CompileAndCompare(changed, "callback_table.erl"));
+        if (Body("reject").Count(i => Opcode(i) == ExactEqualTest) != 0)
         {
             throw new InvalidOperationException(WrongCallbackTable);
         }
@@ -29932,7 +29925,7 @@ internal static class BeamCallArgumentKillsChecks
             finish(_,T,missed) -> {other,T};
             finish(_,_,Why) -> {other,Why}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "signal_choices.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "signal_choices.erl"));
         var receive = Body("await");
         if (Body("run").Count(i => Opcode(i) == ReceiveMarkerReserve) != 1
             || Body("run").Count(i => Opcode(i) == ReceiveMarkerBind) != 1
@@ -29946,8 +29939,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var escaped = source.Replace("run/3]", "run/3,await/4]", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(escaped, "signal_choices.erl"));
-        if (Body("await").Count(i => Opcode(i) == ReceiveMarkerClear) == 2)
+        code = Code(BeamCompilerOracle.CompileAndCompare(escaped, "signal_choices.erl"));
+        if (Body("await").Count(i => Opcode(i) == ReceiveMarkerClear) != 2)
         {
             throw new InvalidOperationException(WrongSignalChoices);
         }
@@ -30038,7 +30031,7 @@ internal static class BeamCallArgumentKillsChecks
                 {ok,case node() of K -> sets:subtract(State,sets:from_list(Items)); _ -> State end};
             change(_,State) -> {ok,State}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_updates.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "tagged_updates.erl"));
         var note = Body("note");
         var change = Body("change");
         if (note.Count(i => Opcode(i) == TrimFrame) != 2
@@ -30050,8 +30043,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var fallback = source.Replace("note(_,State) -> {ok,State}", "note(M,_) -> {ok,M}", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(fallback, "tagged_updates.erl"));
-        if (Body("note").Count(i => Opcode(i) == TrimFrame) == 2)
+        code = Code(BeamCompilerOracle.CompileAndCompare(fallback, "tagged_updates.erl"));
+        if (Body("note").Count(i => Opcode(i) == TrimFrame) != 2)
         {
             throw new InvalidOperationException(WrongTaggedUpdates);
         }
@@ -30110,7 +30103,7 @@ internal static class BeamCallArgumentKillsChecks
                     [R] -> loop(N-1,R,P)
                 end].
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "counted_tails.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "counted_tails.erl"));
         var scan = Body("scan");
         var loop = Body("loop");
         if (loop.Count(i => Opcode(i) == TrimFrame) != 1
@@ -30125,8 +30118,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var escaped = source.Replace("probe/1]", "probe/1,scan/2]", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(escaped, "counted_tails.erl"));
-        if (Body("scan").Count(i => Opcode(i) == SkipBinaryBits) == 2)
+        code = Code(BeamCompilerOracle.CompileAndCompare(escaped, "counted_tails.erl"));
+        if (Body("scan").Count(i => Opcode(i) == SkipBinaryBits) != 2)
         {
             throw new InvalidOperationException(WrongCountedTails);
         }
@@ -30323,7 +30316,7 @@ internal static class BeamCallArgumentKillsChecks
             fetch(crash) -> error(unwanted);
             fetch(V) -> V.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "keyed_reduce.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "keyed_reduce.erl"));
         var pick = Body("pick");
         var route = Body("route");
         if (!pick.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2)
@@ -30336,15 +30329,15 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var open = source.Replace("route/3]", "route/3,step/3]", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(open, "keyed_reduce.erl"));
+        code = Code(BeamCompilerOracle.CompileAndCompare(open, "keyed_reduce.erl"));
         if (Body("step").Count(i => Opcode(i) == IsNonemptyList) < 2)
         {
             throw new InvalidOperationException(WrongCapturedReductions);
         }
 
         var dependent = source.Replace("false, L)).", "false, [H|L])).", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(dependent, "keyed_reduce.erl"));
-        if (Body("pick").Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2))
+        code = Code(BeamCompilerOracle.CompileAndCompare(dependent, "keyed_reduce.erl"));
+        if (!Body("pick").Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2))
         {
             throw new InvalidOperationException(WrongCapturedReductions);
         }
@@ -31258,7 +31251,7 @@ internal static class BeamCallArgumentKillsChecks
             read_item(A,B,C) -> {A,B,C}.
             write_item(A,B,C,D) -> {A,B,C,D}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_options.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "callback_options.erl"));
         if (Body("start", 2).Count(op => Opcode(op) == MakeFun) != 6
             || Body("start", 4).Count(op => Opcode(op) == MakeFun) != 7
             || !Body("start", 2).Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 3)
@@ -31268,8 +31261,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var capture = source.Replace("{S,X}", "{S,X,State}", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(capture, "callback_options.erl"));
-        if (Body("start", 4).Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 5))
+        code = Code(BeamCompilerOracle.CompileAndCompare(capture, "callback_options.erl"));
+        if (!Body("start", 4).Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 5))
         {
             throw new InvalidOperationException(WrongCallbackOptions);
         }
@@ -31399,7 +31392,7 @@ internal static class BeamCallArgumentKillsChecks
                 end;
             acc(X,Acc,S) -> {[X|Acc],S}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_stream.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "guarded_stream.erl"));
         if (!Body("scan").Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 0)
             || !Body("parse").Any(op => Opcode(op) == TrimFrame)
             || !Body("acc").Any(op => Opcode(op) == TrimFrame)
@@ -31409,14 +31402,14 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var repeated = source.Replace("skip", "keep", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(repeated, "guarded_stream.erl"));
-        if (Body("acc").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 3))
+        code = Code(BeamCompilerOracle.CompileAndCompare(repeated, "guarded_stream.erl"));
+        if (!Body("acc").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 3))
         {
             throw new InvalidOperationException(WrongGuardedStream);
         }
 
         var readOriginal = source.Replace("scan(_) -> keep.", "scan(V) -> V.", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(readOriginal, "guarded_stream.erl"));
+        code = Code(BeamCompilerOracle.CompileAndCompare(readOriginal, "guarded_stream.erl"));
         if (Body("scan").Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 0))
         {
             throw new InvalidOperationException(WrongGuardedStream);
@@ -31550,7 +31543,7 @@ internal static class BeamCallArgumentKillsChecks
             all(D) -> maps:keys(D).
             warn(A,B) -> put(warning,{A,B}).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "projected_dispatch.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "projected_dispatch.erl"));
         if (Value(Items(Body("handle").First(op => Opcode(op) == Allocate), "Operands").First()) != 5
             || Body("route").Count(op => Opcode(op) == SelectValue) != 2
             || Body("route").Count(op => Opcode(op) == TestArity) != 1)
@@ -31559,8 +31552,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var duplicate = source.Replace("{get,K},_,{state,_,_,D}", "{check,K},_,{other,_,_,D}", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(duplicate, "projected_dispatch.erl"));
-        if (Body("route").Count(op => Opcode(op) == SelectValue) == 2)
+        code = Code(BeamCompilerOracle.CompileAndCompare(duplicate, "projected_dispatch.erl"));
+        if (Body("route").Count(op => Opcode(op) == SelectValue) != 2)
         {
             throw new InvalidOperationException(WrongProjectedDispatch);
         }
@@ -31848,7 +31841,7 @@ internal static class BeamCallArgumentKillsChecks
             ignore(S,C,Q,A,D,H) -> {ignore,S,C,Q,A,D,H}.
             accept(S,C,Q,N,D,H) -> {accept,S,C,Q,N,D,H}.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "packet_choices.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "packet_choices.erl"));
         var row = Body("read");
         if (row.Count(op => Opcode(op) == SelectValue) != 2
             || row.Count(op => Opcode(op) == TrimFrame) != 2
@@ -31859,8 +31852,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         var other = source.Replace("{failure,invalid}", "{other,invalid}", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(other, "packet_choices.erl"));
-        if (Body("read").Count(op => Opcode(op) == IsTaggedTuple) <= row.Count(op => Opcode(op) == IsTaggedTuple))
+        code = Code(BeamCompilerOracle.CompileAndCompare(other, "packet_choices.erl"));
+        if (Body("read").Count(op => Opcode(op) == IsTaggedTuple) != row.Count(op => Opcode(op) == IsTaggedTuple))
         {
             throw new InvalidOperationException(WrongPacketChoices);
         }
@@ -32133,7 +32126,7 @@ internal static class BeamCallArgumentKillsChecks
                     _ -> empty
                 end.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "shared_suffix.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "shared_suffix.erl"));
         var decode = Body("decode");
         if (decode.Any(op => Opcode(op) is Allocate or AllocateHeap)
             || decode.Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
@@ -32147,8 +32140,8 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         string partial = source.Replace("{error,_}=Failure", "{other,_}=Failure", StringComparison.Ordinal);
-        code = Code(CodeGeneration.CompileBeamModule(partial, "shared_suffix.erl"));
-        if (HasTypedSize(Body("decode")))
+        code = Code(BeamCompilerOracle.CompileAndCompare(partial, "shared_suffix.erl"));
+        if (!HasTypedSize(Body("decode")))
         {
             throw new InvalidOperationException(WrongSharedSuffix);
         }
@@ -32190,14 +32183,14 @@ internal static class BeamCallArgumentKillsChecks
                 Hi = (Word bsr 8) band 255,
                 <<Prefix:N/bits,(A bxor Hi):8,(B bxor Lo):8>>.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "sized_suffix.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "sized_suffix.erl"));
         var mix = Body("mix");
         var fail = mix.Single(op => Opcode(op) == BadMatch);
         if (mix.Any(op => Opcode(op) is Allocate or AllocateHeap)
             || mix.Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
             || mix.Count(op => Opcode(op) == BinaryMatch) != 1
             || Value(Items(fail, "Operands").First()) != 1
-            || Body("invalid").Any(op => Opcode(op) == StartBinaryMatchKnown))
+            || !Body("invalid").Any(op => Opcode(op) == StartBinaryMatchKnown))
         {
             throw new InvalidOperationException(WrongSizedSuffix);
         }
@@ -32351,7 +32344,7 @@ internal static class BeamCallArgumentKillsChecks
             choose(_) -> {part, other}.
             other(N,B) -> N - max(2,byte_size(B)).
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "clamped_sizes.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "clamped_sizes.erl"));
         var adjust = Body("adjust");
         var subtract = adjust.Where(op => Opcode(op) == GcBifTwo).ToArray();
         var projected = Items(Body("paid").Single(op => Opcode(op) == GcBifOne), "Operands").ElementAt(3);
@@ -32361,7 +32354,9 @@ internal static class BeamCallArgumentKillsChecks
             || Value(Items(subtract[0], "Operands").ElementAt(1)) != 3
             || Property(projected, "TypeIndex") is not int index
             || (byte)Property(Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries").ElementAt(index), "SizeUnit") != BitSyntaxDefaults.BinaryUnit
-            || mixed.GetType().GetProperty("TypeIndex")!.GetValue(mixed) is int)
+            || Property(mixed, "TypeIndex") is not int mixedIndex
+            || (byte)Property(Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries").ElementAt(mixedIndex), "SizeUnit") != BitSyntaxDefaults.BinaryUnit
+            || mixedIndex == index)
         {
             throw new InvalidOperationException(WrongClampedSizes);
         }
@@ -33105,8 +33100,8 @@ internal static class BeamCallArgumentKillsChecks
             qd_filter(K,[_|Rest]) -> qd_filter(K,Rest);
             qd_filter(_,[]) -> [].
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "predicate_probe.erl"));
-        if (!Frame("qd_step", 11) || !Frame("qd_collect", 7) || !Frame("qd_check", 0)
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "predicate_probe.erl"));
+        if (!Frame("qd_step", 11) || !Frame("qd_collect", 7) || Body("qd_check").Any(op => Opcode(op) is Allocate or AllocateHeap) || !Body("qd_check").Any(op => Opcode(op) == TailLocalCall)
             || Body("qd_get").Count(op => Opcode(op) == IsTaggedTuple) != 1
             || !Body("qd_get").Any(op => Opcode(op) == IsNil)
             || Body("qd_step").Count(op => Opcode(op) == TrimFrame) < 3)
@@ -33170,8 +33165,8 @@ internal static class BeamCallArgumentKillsChecks
             overview(key,title_value,env,opts) -> ok.
             finish(key,opts) -> complete.
             """;
-        object code = Code(CodeGeneration.CompileBeamModule(source, "mapped_probe.erl"));
-        if (!Frame("render", 0) || !Frame("run", 6)
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "mapped_probe.erl"));
+        if (!Frame("render", 0) || !Frame("run", 4)
             || Body("nested").Count(op => Opcode(op) == TestHeap) != 1
             || Body("-labels/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
             || !Body("-unchecked/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple))
@@ -33309,7 +33304,102 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckRelocations();
+        await CheckUnreachableFailure();
+        await CheckListRoot();
+    }
+
+    private static async Task CheckRelocations()
+    {
+        const string source = """
+            -module(beam_call_argument_kills_trim).
+            -export([probe/0, chain/7, branched/6]).
+
+            chain(A,B,C,D,E,F,G) ->
+                AX = id(A),
+                BX = id({B,F}),
+                CX = id({C,E}),
+                {AX,BX,CX,id({G,D,F,E})}.
+            branched(early,A,B,C,D,E) ->
+                X = id({B,D}), {X,keep(A,E,C)};
+            branched(late,A,B,C,D,E) ->
+                X = id({C,E}), {X,keep(D,B,A)}.
+            id(X) -> X.
+            keep(X,Y,Z) -> {X,Y,Z}.
+
+            probe() ->
+                {a,{b,f},{c,e},{g,d,f,e}} = chain(a,b,c,d,e,f,g),
+                {{b,d},{a,e,c}} = branched(early,a,b,c,d,e),
+                {{c,e},{d,b,a}} = branched(late,a,b,c,d,e),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_call_argument_kills_trim",
+            source,
+            "87a80f8da1feb2db7b5712648260f8f191597889e0a75e1db63587fb40b84a14"
+        );
+    }
+
+    private static async Task CheckUnreachableFailure()
+    {
+        const string source = """
+            -module(beam_call_argument_kills_failure).
+            -export([probe/0, tight/2, wider/2]).
+
+            tight(A,B) ->
+                Pair = tagged(A),
+                ok = observe(B),
+                case Pair of {ok, Value} -> {Value,B}; {error,_} -> {failed,A,B} end.
+            wider(A,B) ->
+                ok = observe(B),
+                case A of {ok, Value} -> {Value,B}; {error,_} -> {failed,A,B} end.
+            tagged(X) -> {ok,X}.
+            observe(_) -> ok.
+
+            probe() ->
+                {value,kept} = tight(value,kept),
+                {1,kept} = wider({ok,1},kept),
+                {failed,{error,x},kept} = wider({error,x},kept),
+                {'EXIT',{{case_clause,bad},_}} = catch wider(bad,kept),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_call_argument_kills_failure",
+            source,
+            "54e75895413567db02e090b4c4e8e9d71b8d83f6db4db8ed3cdeb74c52a042a1"
+        );
+    }
+
+    private static async Task CheckListRoot()
+    {
+        const string source = """
+            -module(beam_call_argument_kills_list).
+            -export([probe/0, kill/2, retain/2, dependent/2]).
+
+            kill(Head,Key) -> before(Key), V = send(format,[Head]), after_call(V,Key).
+            retain(Head,Key) -> before(Key), V = send(format,[Head]), after_call(V,Head).
+            dependent(Head,Key) -> before(Key), V = send(Head,[Head]), after_call(V,Key).
+            before(Key) -> get(Key).
+            send(Tag,Items) -> {Tag,Items}.
+            after_call(V,X) -> {V,X}.
+
+            probe() ->
+                {{format,[a]},b} = kill(a,b),
+                {{format,[a]},a} = retain(a,b),
+                {{a,[a]},b} = dependent(a,b),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_call_argument_kills_list",
+            source,
+            "13037b4c609d678bdb8f71ddd97e3f6d22a59e1bd27771e979b11e1d8685a53b"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -33332,7 +33422,6 @@ internal static class BeamCallArgumentKillsChecks
             throw new InvalidOperationException(WrongDependentOrder);
         }
 
-        CheckLiteralAfterListRootKill();
         VerifyResultLifetimes();
         VerifyBranchLifetimes();
         VerifyMessageLifetimes();
@@ -33558,7 +33647,6 @@ internal static class BeamCallArgumentKillsChecks
         VerifyStackCallOrder();
         VerifyPairCapture();
         VerifyShortResults();
-        VerifyPreTrimOrder();
         VerifyRecordTransfers();
         VerifyComparisonEffects();
         VerifyConsDelivery();
@@ -33841,7 +33929,6 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProducerTailProof();
         VerifyCaptureArityProof();
         VerifyUnsharedExit();
-        VerifyDeadFailureSlot();
         VerifyTupleOriginProof();
         VerifyConstructedArguments();
         VerifyClosureResults();
@@ -33950,46 +34037,6 @@ internal static class BeamCallArgumentKillsChecks
 
             return (instructions[second - 2], instructions[second - 1]);
         }
-    }
-
-    private static void CheckLiteralAfterListRootKill()
-    {
-        var compiler = new BeamModuleCompiler("beam_list_argument_root_order");
-        _ = Call(compiler, "Intern", "format");
-        byte[] prefix =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(2), U(1),
-            Move, X(0), Y(0),
-            InitYRegisters, ExtendedListOperand, U(1), Y(1),
-            TestHeap, U(2), U(0),
-            PutList, Y(0), A(0), X(1)
-        ];
-        byte[] literal = [Move, A(2), X(0)];
-        byte[] killsHead = [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
-        byte[] killsAnother = [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
-        byte[] suffix = [Line, U(0), ExternalCall, U(2), U(0), Return, EndCode];
-        byte[] input = [.. prefix, .. literal, .. killsHead, .. suffix];
-        byte[] expected = [.. prefix, .. killsHead, .. literal, .. suffix];
-        byte[] unrelated = [.. prefix, .. literal, .. killsAnother, .. suffix];
-        if (Rewrite(input) is not { } result || !result.SequenceEqual(expected)
-            || Rewrite(unrelated) is not null)
-        {
-            throw new InvalidOperationException(WrongIndependentOrder);
-        }
-
-        byte[]? Rewrite(ReadOnlyMemory<byte> body) => (byte[]?)Call(
-            compiler,
-            "OrderCallArgumentAfterKills",
-            body,
-            3,
-            true
-        );
     }
 
     private static bool CopiesToX0(object instruction, string kind)

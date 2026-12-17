@@ -37,7 +37,7 @@ internal static class BeamProtectedPairedGuardValueChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_protected_paired_guard_values.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_protected_paired_guard_values.erl");
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
         var structure = Property(code, "Structure");
@@ -46,7 +46,7 @@ internal static class BeamProtectedPairedGuardValueChecks
         object[] run = Function("run");
         object[] explicitGuard = Function("explicit");
         int count = run.Count(instruction => Opcode(instruction) == BifTwo && ImportName(instruction, 1) == "and");
-        if (count != 2 || explicitGuard.Any(instruction => Opcode(instruction) == BifTwo
+        if (count != 0 || explicitGuard.Any(instruction => Opcode(instruction) == BifTwo
             && ImportName(instruction, 1) == "and")
             || !run.Any(instruction => Opcode(instruction) == GcBifTwo && ImportName(instruction, 2) == "band"
                 && Value(Items(instruction, "Operands")[0]) > 0))

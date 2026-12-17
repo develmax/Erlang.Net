@@ -40,7 +40,7 @@ internal sealed class NativeRecordTypeParser(
                 Token token = tokens[index];
                 if (token.Start == offset)
                 {
-                    return BeamReleaseFunctionDebug.AbstractAnnotation(token, source);
+                    return SourceAnnotations.AbstractAnnotation(token, source);
                 }
             }
         }
@@ -60,7 +60,7 @@ internal sealed class NativeRecordTypeParser(
 
         Term location = Term.Tuple(Term.I(line), Term.I(column));
 
-        return BeamReleaseFunctionDebug.TypeSourceAnnotation(source.AsSpan(offset), location);
+        return SourceAnnotations.TypeSourceAnnotation(source.AsSpan(offset), location);
     }
 
     private Term Node(string kind, int offset, params Term[] values) => new TupleTerm(new[] { Term.A(kind), Annotation(offset) }.Concat(values));
@@ -134,7 +134,7 @@ internal sealed class NativeRecordTypeParser(
             Token operation = tokens[Position++];
             value = Term.Tuple(
                 Term.A(NativeRecordTypeNames.Operator),
-                BeamReleaseFunctionDebug.AbstractAnnotation(operation, source),
+                SourceAnnotations.AbstractAnnotation(operation, source),
                 Term.A(operation.Text),
                 value,
                 Arithmetic(priority + 1)

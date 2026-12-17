@@ -1,60 +1,34 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamSharedArityPayloadRetryChecks
 {
     internal const string TestName = "compiler/beam/reuses-a-shared-arity-payload-on-list-retry";
-    private const string WrongLayout = "The shared field must reach every retry edge from an unchanged tuple carrier.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_shared_arity_payload_retry");
-        _ = Call(compiler, "Intern", "first");
-        _ = Call(compiler, "Intern", "second");
-        _ = Call(compiler, "Intern", "third");
-        if (Apply(Fixture()) is not { } changed || !changed.SequenceEqual(Fixture(shared: true))
-            || Apply(changed) is not null || Apply(Fixture(clobbered: true)) is not null
-            || Apply(Fixture(unprepared: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_shared_arity_payload_retry).
+            -export([probe/0, retry/1, changed/2]).
 
-        return Task.CompletedTask;
+            retry({first,[H|T]}) -> {H,T};
+            retry({second,[]}) -> empty;
+            retry({third,[H|_]}) -> H;
+            retry({_,L}) when is_list(L) -> {list,L};
+            retry(T) -> {other,T}.
+            changed({_,P}, X) -> {P,retry(id(X))}.
+            id(X) -> X.
 
-        byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "ReuseSharedArityPayloadOnRetry",
-            code,
-            9
+            probe() ->
+                {a,[b]} = retry({first,[a,b]}), empty = retry({second,[]}),
+                v = retry({third,[v]}), {list,[]} = retry({first,[]}),
+                {other,{third,no}} = retry({third,no}), {other,x} = retry(x),
+                {p,q} = changed({first,p},{third,[q]}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_shared_arity_payload_retry",
+            source,
+            "51dca74347a72d97b648d064b7f3d149ad5bc3024781eac9c9f0eb4e81348ed3"
         );
-    }
-
-    private static byte[] Fixture(bool shared = false, bool clobbered = false, bool unprepared = false)
-    {
-        byte[] overwrite = clobbered ? [Move, X(0), X(2)] : [];
-        byte[] bypass = unprepared ? [IsTaggedTuple, F(8), X(1), U(2), A(2), ExactEqualTest, F(7), X(0), I(0)] : [];
-        byte[] repeated = shared ? [] : [GetTupleElement, X(1), U(1), X(2)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            .. bypass, IsTuple, F(8), X(1), SelectTupleArity, X(1), F(8), ExtendedListOperand, U(2), U(2), F(3),
-            Label, U(3), GetTupleElement, X(1), U(0), X(3), GetTupleElement, X(1), U(1), X(2),
-            SelectValue, X(3), F(8), ExtendedListOperand, U(6), A(2), F(4), A(3), F(5), A(4), F(6),
-            Label, U(4), .. overwrite, IsNil, F(7), X(0), Return,
-            Label, U(5), IsNonemptyList, F(7), X(0), Return,
-            Label, U(6), Move, X(2), X(0), Return,
-            Label, U(7), .. repeated, IsNonemptyList, F(8), X(0), Move, X(2), X(0), Return,
-            Label, U(8), Return, EndCode
-        ];
     }
 }

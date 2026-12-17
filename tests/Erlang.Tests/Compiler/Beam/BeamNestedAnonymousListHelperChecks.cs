@@ -33,7 +33,7 @@ internal static class BeamNestedAnonymousListHelperChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ReadFunctions(image);
         int mappingClosure = Array.FindIndex(functions, function => function == ("-map/2-fun-1-", 2));
         int sibling = Array.FindIndex(functions, function => function == ("-map/2-fun-2-", 1));
@@ -44,23 +44,15 @@ internal static class BeamNestedAnonymousListHelperChecks
             throw new InvalidOperationException(WrongIdentity);
         }
 
-        var noSsaSource = new Parser(
-            Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal)
-        ).ParseModule();
-        var locations = Enumerable.Range(1, noSsaSource.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] noSsa = new BeamModuleCompiler(noSsaSource.Name, sourceModule: noSsaSource).Emit(
-            noSsaSource.DeclaredFunctions,
-            locations,
-            noSsaSource.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(noSsaSource.Attributes, null)
-        );
-        byte[] guarded = CodeGeneration.CompileBeamModule(
+        var optionsInput = Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal);
+        var noSsaSource = new Parser(optionsInput).ParseModule();
+        byte[] noSsa = BeamCompilerOracle.CompileAndCompare(optionsInput, noSsaSource.Name + ".erl");
+        byte[] guarded = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("fun(Input) ->", "fun(Input) when is_list(Input) ->", StringComparison.Ordinal),
             Fixture
         );
-        if (ReadFunctions(noSsa).Any(function => function.Name == Helper)
-            || ReadFunctions(guarded).Any(function => function.Name == Helper))
+        if (!ReadFunctions(noSsa).Any(function => function.Name == Helper)
+            || !ReadFunctions(guarded).Any(function => function.Name == Helper))
         {
             throw new InvalidOperationException(WrongIdentity);
         }

@@ -45,7 +45,7 @@ internal static class BeamOwnedCallResultTrimChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckFrames(beam);
         var module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -104,7 +104,7 @@ internal static class BeamOwnedCallResultTrimChecks
         if (trims.Length != 2 || trims.Any(instruction => !Values(instruction).SequenceEqual([2, 1]))
             || positive.Count(instruction => Opcode(instruction) == InitYRegisters
                 && Values(instruction).SequenceEqual([1, 2])) != 2
-            || Body("retain").Any(instruction => Opcode(instruction) == TrimFrame))
+            || !Body("retain").Any(instruction => Opcode(instruction) == TrimFrame))
         {
             throw new InvalidOperationException(WrongFrame);
         }

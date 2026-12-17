@@ -11,7 +11,7 @@ internal static class BeamClosedStringCaseChecks
 {
     internal const string TestName = "compiler/beam/partitions-closed-string-case-by-first-cons";
     private const string Fixture = "beam_closed_string_case.erl";
-    private const string WrongLayout = "Expected a first-cons selector only for distinct closed string keys.";
+    private const string WrongLayout = "Expected first-cons dispatch with an independent fallback for the prefix arm.";
     private const string WrongValue = "Closed string selection changed an accepted arm or its original fallback value.";
 
     private const string Source = """
@@ -36,7 +36,7 @@ internal static class BeamClosedStringCaseChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] instructions = Items(code, "Instructions");
@@ -45,12 +45,12 @@ internal static class BeamClosedStringCaseChecks
         if (selection is null
             || Items(selection, "Operands") is not
                 [var register, var failure, _, var firstKey, var firstEntry, var secondKey, var secondEntry]
-            || Value(register) != 1 || Value(firstKey) != 'l' || Value(secondKey) != 's'
+            || Value(register) != 2 || Value(firstKey) != 'l' || Value(secondKey) != 's'
             || LabelPosition(secondEntry) < 0 || LabelPosition(firstEntry) <= LabelPosition(secondEntry)
             || body.Count(instruction => Opcode(instruction) == GetList) != 1
             || body.Count(instruction => Opcode(instruction) == ExactEqualTest
                 && Value(Items(instruction, "Operands")[0]) == Value(failure)) != 2
-            || ReadBody("overlap").Any(instruction => Opcode(instruction) == SelectValue))
+            || ReadBody("overlap").Count(instruction => Opcode(instruction) == SelectValue) != 1)
         {
             throw new InvalidOperationException(WrongLayout);
         }

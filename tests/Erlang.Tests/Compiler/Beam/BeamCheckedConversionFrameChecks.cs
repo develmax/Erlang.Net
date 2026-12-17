@@ -64,7 +64,7 @@ internal static class BeamCheckedConversionFrameChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckFrames(beam);
         var module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -124,7 +124,7 @@ internal static class BeamCheckedConversionFrameChecks
         Check("grow", split: true);
         Check("shrink", split: true);
         Check("retained", split: false);
-        Check("guarded", split: false);
+        Check("guarded", split: true);
 
         void Check(string function, bool split)
         {

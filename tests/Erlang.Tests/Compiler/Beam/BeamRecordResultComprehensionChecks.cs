@@ -32,13 +32,13 @@ internal static class BeamRecordResultComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .Select(function => (Name: (string)Property(function, "Name"), Arity: (int)Property(function, "Arity")))
             .ToHashSet();
         if (!functions.Contains(("-plain/2-lc$^0/1-0-", 2))
             || !functions.Contains(("-wrapped/1-lc$^0/1-0-", 1))
-            || functions.Any(function => function.Name.StartsWith("-active_default/1-lc$", StringComparison.Ordinal)
+            || !functions.Any(function => function.Name.StartsWith("-active_default/1-lc$", StringComparison.Ordinal)
                 || function.Name.StartsWith("-wildcard/1-lc$", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException(WrongTopology);

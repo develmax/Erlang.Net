@@ -35,7 +35,7 @@ internal static class BeamGuardedTupleConsFrameChecks
 
     internal static async Task Run()
     {
-        byte[] bytes = CodeGeneration.CompileBeamModule(Source, "guarded_tuple_cons_frames.erl");
+        byte[] bytes = BeamCompilerOracle.CompileAndCompare(Source, "guarded_tuple_cons_frames.erl");
         object[] instructions = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>().ToArray();
         int[] entries = Enumerable.Range(0, instructions.Length)
             .Where(index => Opcode(instructions[index]) == FunctionInfo).ToArray();
@@ -51,16 +51,18 @@ internal static class BeamGuardedTupleConsFrameChecks
         int tagged = Array.FindIndex(body, instruction => Opcode(instruction) == IsTaggedTuple);
         if (frames.Length != 2 || head < 0 || head >= frames[0] || swap <= frames[0] || swap >= frames[1]
             || tagged <= frames[1] || Operand(body[frames[0]], 0) != 1 || Operand(body[frames[0]], 1) != 2
-            || Operand(body[frames[1]], 0) != 2 || Operand(body[frames[1]], 1) != 2
-            || body.Any(instruction => Opcode(instruction) is PutList or TrimFrame)
-            || !instructions[entries[1]..entries[2]].Any(instruction => Opcode(instruction) == PutList))
+            || Operand(body[frames[1]], 0) != 1 || Operand(body[frames[1]], 1) != 2
+            || body.Any(instruction => Opcode(instruction) == PutList) || body.Count(instruction => Opcode(instruction) == TrimFrame) != 1
+            || instructions[entries[1]..entries[2]].Any(instruction => Opcode(instruction) == PutList) || !instructions[entries[1]..entries[2]].Any(instruction => Opcode(instruction) == GetList))
         {
             throw new InvalidOperationException(WrongLayout);
         }
 
         int effect = Array.FindIndex(body, tagged + 1, instruction => Opcode(instruction) == ExternalCall);
         int projection = Array.FindIndex(body, tagged + 1, instruction => Opcode(instruction) == GetTupleElement);
-        if (effect <= tagged || projection <= effect || Opcode(body[projection - 1]) != TestHeap)
+        if (effect <= tagged || projection >= 0 || effect + 2 >= body.Length
+            || Opcode(body[effect + 1]) != TestHeap || Opcode(body[effect + 2]) != PutTuple
+            || Operand(body[effect + 2], 2) != 0 || Operand(body[effect + 2], 3) != 17)
         {
             throw new InvalidOperationException(WrongLayout);
         }

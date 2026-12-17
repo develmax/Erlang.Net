@@ -12,13 +12,53 @@ internal static class BeamCheckedEntryRootOrderChecks
     internal const string TestName = "compiler/beam/orders-checked-entry-frame-roots-and-delays-call-result-copies";
     private const string Module = "checked_root_order_fixture";
     private const string Fixture = Module + ".erl";
-    private const string RootPass = "OrderCheckedEntryFrameRoots";
-    private const string DelayPass = "DelayCheckedEntryCallResultCopies";
-    private const int FirstDefinitionSlot = 1;
-    private const int SavedResultSlot = 0;
     private const int ProjectedField = 2;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_checked_entry_root_order).
+            -export([probe/0, unary/1, binary/1, mark/1, denied/1]).
+            -record(payload,{entry,next,saved}).
+
+            unary(P) ->
+                V = id(P#payload.entry),
+                mark(P#payload.next),
+                case V of ok -> {V,P#payload.saved}; {error,_} -> V end.
+            binary(P) ->
+                V = id(P#payload.entry),
+                Next = save(marker,P#payload.next),
+                Last = mark(Next),
+                {V,Last,P#payload.saved}.
+            denied(P) ->
+                V = id(P#payload.entry),
+                case V of no -> no; yes -> mark(P#payload.next) end.
+            id(X) -> X.
+            save(K,V) -> {K,V}.
+            mark(X) -> put(seen,X), X.
+
+            probe() ->
+                {ok,retained} = unary({payload,ok,next,retained}), next = get(seen),
+                {error,bad} = unary({payload,{error,bad},step,k}), step = get(seen),
+                {x,{marker,y},z} = binary({payload,x,y,z}), {marker,y} = erase(seen),
+                no = denied({payload,no,unused,k}), undefined = get(seen),
+                {'EXIT',{{badrecord,bad},_}} = catch unary(bad),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_checked_entry_root_order",
+            source,
+            "7fafc083ec5b2e50fd60c3c3bdd4312e11561b40cbc61b210ab3cf23a348dab6"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         var assembly = typeof(BeamCheckedEntryRootOrderChecks).Assembly;
         string name = assembly.GetManifestResourceNames()
@@ -28,62 +68,6 @@ internal static class BeamCheckedEntryRootOrderChecks
         object code = Code(CodeGeneration.CompileBeamModule(source.ReadToEnd(), Fixture));
         CheckCompiledCall(code, "unary", 1);
         CheckCompiledCall(code, "binary", 2);
-
-        var compiler = new BeamModuleCompiler(Module);
-        CheckPass(
-            compiler,
-            RootPass,
-            Image(),
-            Image(renumber: true),
-            BeamCheckedEntryRootOrderDiagnostics.RootPermutation
-        );
-        CheckPass(
-            compiler,
-            DelayPass,
-            Image(),
-            Image(delay: true),
-            BeamCheckedEntryRootOrderDiagnostics.DelayedCopy
-        );
-
-        byte[] literalArgument = [Move, A(1), X(0)];
-        CheckPass(
-            compiler,
-            RootPass,
-            Image(binaryArgument: literalArgument),
-            Image(renumber: true, binaryArgument: literalArgument),
-            BeamCheckedEntryRootOrderDiagnostics.RootPermutation
-        );
-        CheckPass(
-            compiler,
-            DelayPass,
-            Image(binaryArgument: literalArgument),
-            Image(delay: true, binaryArgument: literalArgument),
-            BeamCheckedEntryRootOrderDiagnostics.DelayedCopy
-        );
-
-        // The reject edge allocates its own frame.
-        byte[] otherOwner =
-        [
-            Allocate, U(1), U(1), Move, X(0), Y(0),
-            Move, Y(0), X(0), Deallocate, U(1), Return
-        ];
-        CheckDeclined(compiler, Image(fallback: otherOwner), BeamCheckedEntryRootOrderDiagnostics.SeparateOwner);
-
-        // The tuple is still known, but this checkpoint changes the X live range.
-        byte[] heapCheck = [TestHeap, U(2), U(1)];
-        CheckDeclined(
-            compiler,
-            Image(betweenSpillAndProjection: heapCheck),
-            BeamCheckedEntryRootOrderDiagnostics.HeapBoundary
-        );
-
-        // This call reads the saved return value as its unprojected argument.
-        byte[] savedArgument = [Move, Y(1), X(0)];
-        CheckDeclined(
-            compiler,
-            Image(binaryArgument: savedArgument),
-            BeamCheckedEntryRootOrderDiagnostics.SavedFirstArgument
-        );
 
         return Task.CompletedTask;
     }
@@ -160,68 +144,4 @@ internal static class BeamCheckedEntryRootOrderChecks
 
     private static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
 
-    private static void CheckPass(
-        BeamModuleCompiler compiler,
-        string pass,
-        byte[] original,
-        byte[] expected,
-        string diagnostic
-    )
-    {
-        if (Rewrite(compiler, pass, original) is not { } actual || !actual.SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(diagnostic);
-        }
-    }
-
-    private static void CheckDeclined(BeamModuleCompiler compiler, byte[] original, string diagnostic)
-    {
-        if (Rewrite(compiler, RootPass, original) is not null || Rewrite(compiler, DelayPass, original) is not null)
-        {
-            throw new InvalidOperationException(diagnostic);
-        }
-    }
-
-    private static byte[]? Rewrite(BeamModuleCompiler compiler, string pass, ReadOnlyMemory<byte> raw) =>
-        (byte[]?)Call(
-            compiler,
-            pass,
-            raw,
-            4
-        );
-
-    private static byte[] Image(
-        bool renumber = false,
-        bool delay = false,
-        byte[]? fallback = null,
-        byte[]? betweenSpillAndProjection = null,
-        byte[]? binaryArgument = null
-    )
-    {
-        byte carrier = Y(renumber ? FirstDefinitionSlot : SavedResultSlot);
-        byte retained = Y(renumber ? SavedResultSlot : FirstDefinitionSlot);
-        byte[] alreadySaved = [Move, X(0), retained];
-        byte[] field = [GetTupleElement, carrier, U(ProjectedField), X(delay || binaryArgument is not null ? 1 : 0)];
-        byte[] finishArgument = binaryArgument ?? (delay ? [Move, X(1), X(0)] : []);
-        byte[] callSetup = delay
-            ? [.. field, .. alreadySaved, .. finishArgument]
-            : [.. alreadySaved, .. (betweenSpillAndProjection ?? []), .. field, .. finishArgument];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            IsTaggedTuple, F(3), X(0), U(4), A(1),
-            Allocate, U(2), U(1),
-            InitYRegisters, ExtendedListOperand, U(1), retained,
-            Move, X(0), carrier, GetTupleElement, X(0), U(1), X(0),
-            ExternalCall, U(1), U(0), .. callSetup, ExternalCall, U(binaryArgument is null ? 1 : 2), U(1),
-            Move, retained, X(0), Deallocate, U(2), Return,
-            Label, U(3), .. (fallback ?? [BadRecord, X(0)]), EndCode
-        ];
-    }
 }

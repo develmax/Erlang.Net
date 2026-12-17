@@ -33,11 +33,11 @@ internal static class BeamOrderedListQualifierChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_ordered_list_qualifier.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_ordered_list_qualifier.erl");
         var generated = ((IEnumerable)Property(Code(image), "Functions")).Cast<object>()
             .Select(item => ((string)Property(item, "Name"), (int)Property(item, "Arity"))).ToHashSet();
         if (!generated.Contains(("-run/1-lc$^0/1-0-", 1))
-            || generated.Contains(("-protected/1-lc$^0/1-0-", 1)))
+            || !generated.Contains(("-protected/1-lc$^0/1-0-", 1)))
         {
             throw new InvalidOperationException("Only the unprotected qualifiers belong in the new helper.");
         }

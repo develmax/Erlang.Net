@@ -13,7 +13,7 @@ internal static class BeamNestedRecordColdCasesChecks
 
     internal static Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(
             BeamOwnedRecordFrameSlotsChecks.Source,
             BeamOwnedRecordFrameSlotsChecks.Fixture
         );
@@ -21,7 +21,7 @@ internal static class BeamNestedRecordColdCasesChecks
         object[] instructions = Children(code, "Instructions").ToArray();
         string[] atoms = Children(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         if (!HasTrailingOrder("preserve") || !HasTrailingOrder("reordered")
-            || !Body("run").Where(IsFailure).Select(Opcode).SequenceEqual([CaseEnd, CaseEnd, CaseEnd, BadRecord]))
+            || !Body("run").Where(IsFailure).Select(Opcode).SequenceEqual([CaseEnd, CaseEnd, BadRecord, CaseEnd]))
         {
             throw new InvalidOperationException(WrongLayout);
         }

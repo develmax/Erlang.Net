@@ -70,8 +70,8 @@ internal static class BeamPrefixedTaggedFieldLifetimeChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] runtimeTags = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] runtimeTags = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("read_number(First, [1])", "read_number(First, Tags)", StringComparison.Ordinal), Fixture
         );
         var module = BeamModule.Prepare(image, new BeamDependencySelection([Required]));
@@ -163,7 +163,7 @@ internal static class BeamPrefixedTaggedFieldLifetimeChecks
         });
 
         if (Layout(image, Prefix).Frame != 4 || Layout(image, Enumerated) != (5, true)
-            || Layout(runtimeTags, Enumerated).FirstHeadInArgument)
+            || !Layout(runtimeTags, Enumerated).FirstHeadInArgument)
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

@@ -69,7 +69,7 @@ internal static class BeamListGeneratorErrorLineChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_list_generator_error_line.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_list_generator_error_line.erl"));
         object[] instructions = Items(code, "Instructions");
         object[] functions = Items(code, "Functions");
         Term[] locations = Items(code, "SourceLocations").Cast<Term>().ToArray();
@@ -94,7 +94,7 @@ internal static class BeamListGeneratorErrorLineChecks
         if (!HasHelper("-literal_siblings/1-lc$^0/1-0-")
             || !HasHelper("-literal_siblings/1-lc$^1/1-1-")
             || !HasHelper("-improper_sibling/2-lc$^0/1-0-")
-            || HasHelper("-improper_sibling/2-lc$^1/1-1-"))
+            || !HasHelper("-improper_sibling/2-lc$^1/1-1-"))
         {
             throw new InvalidOperationException(WrongLiteralHelpers);
         }

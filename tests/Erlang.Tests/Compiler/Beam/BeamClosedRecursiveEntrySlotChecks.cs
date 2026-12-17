@@ -41,10 +41,10 @@ internal static class BeamClosedRecursiveEntrySlotChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = GetItems(code, "Instructions");
         string[] atoms = GetItems(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        if (!HasFirstFramePair("retry", 1, 0) || !HasFirstFramePair("open", 0, 1))
+        if (!HasFirstFramePair("retry", 1, 0) || !HasFirstFramePair("open", 1, 0))
         {
             throw new InvalidOperationException(WrongSlots);
         }

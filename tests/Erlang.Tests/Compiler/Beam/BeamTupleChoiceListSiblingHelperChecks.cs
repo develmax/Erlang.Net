@@ -41,7 +41,7 @@ internal static class BeamTupleChoiceListSiblingHelperChecks
 
     internal static async Task Run()
     {
-        byte[] bytecode = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] bytecode = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         string[] names = ((IEnumerable)Property(Code(bytecode), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (string)Property(function, "Name"))
@@ -52,8 +52,8 @@ internal static class BeamTupleChoiceListSiblingHelperChecks
                 "-choose/2-lc$^1/1-2-",
                 "-choose/2-lc$^3/1-3-"
             ])
-            || Helpers("constant_selector", 1).Any()
-            || Helpers("duplicate_pattern", 2).Any())
+            || !Helpers("constant_selector", 1).Any()
+            || !Helpers("duplicate_pattern", 2).Any())
         {
             throw new InvalidOperationException(WrongOrder);
         }

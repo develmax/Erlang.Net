@@ -42,7 +42,7 @@ internal static class BeamStrictListAliasComprehensionChecks
         observe(Value, Target) -> Target ! {seen, Value}, Value.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static void Run()
     {
@@ -53,7 +53,7 @@ internal static class BeamStrictListAliasComprehensionChecks
             || !HasRecursiveListResult("-mixed/4-lc$^1/1-1-", 2)
             || !HasRecursiveListResult("-siblings/2-lc$^0/1-0-", 1)
             || !HasRecursiveListResult("-siblings/2-lc$^1/1-1-", 1)
-            || HasRecursiveListResult("-repeat/2-lc$^0/1-0-", 1))
+            || !HasRecursiveListResult("-repeat/2-lc$^0/1-0-", 1))
         {
             throw new InvalidOperationException(MissingHelper);
         }

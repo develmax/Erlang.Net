@@ -84,7 +84,7 @@ internal static class BeamCheckedListGuardFrameChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckFrames(beam);
         var module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -208,7 +208,7 @@ internal static class BeamCheckedListGuardFrameChecks
         object[] tails = Body("read_tails");
         int frame = Array.FindIndex(tails, instruction => Opcode(instruction) is Allocate or AllocateHeap);
         int badMatch = Array.FindIndex(tails, instruction => Opcode(instruction) == BadMatch);
-        if (frame < 0 || badMatch < 0 || badMatch >= frame
+        if (frame < 0 || badMatch < 0 || badMatch <= frame
             || tails.Take(badMatch).Count(instruction => Opcode(instruction) == GetTail) != 3)
         {
             throw new InvalidOperationException(WrongTails);

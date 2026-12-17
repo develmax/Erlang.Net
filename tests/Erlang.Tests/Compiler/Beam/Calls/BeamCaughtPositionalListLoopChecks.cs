@@ -40,11 +40,11 @@ internal static class BeamCaughtPositionalListLoopChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        if (!HasDirectProtectedArguments(ReadBody("phase")) || HasDirectProtectedArguments(ReadBody("exchanged")))
+        if (!HasDirectProtectedArguments(ReadBody("phase")) || !HasDirectProtectedArguments(ReadBody("exchanged")))
         {
             throw new InvalidOperationException(BadLayout);
         }

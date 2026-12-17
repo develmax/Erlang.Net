@@ -1,53 +1,29 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamRepeatedFallthroughFrameWriteChecks
 {
     internal const string TestName = "compiler/beam/keeps-one-copy-at-a-repeated-fallthrough-frame-write";
-    private const string WrongLayout = "A repeated fallthrough save can disappear only if every incoming path keeps the join save.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_repeated_fallthrough_write");
-        _ = Call(compiler, "Intern", "first");
-        if (Apply(Fixture()) is not { } rewritten || !rewritten.SequenceEqual(Fixture(removed: true))
-            || Apply(rewritten) is not null || Apply(Fixture(heapBoundary: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_repeated_fallthrough_frame_write).
+            -export([probe/0, same/2, different/2, heap/2]).
 
-        return Task.CompletedTask;
+            same(X,B) -> Y = case B of true -> id(X), X; false -> X end, {id(Y),X}.
+            different(X,B) -> Y = case B of true -> id(other); false -> X end, {id(Y),X}.
+            heap(X,B) -> Y = case B of true -> [X]; false -> X end, {id(Y),X}.
+            id(X) -> X.
 
-        byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "RemoveRepeatedFallthroughFrameWrites",
-            code,
-            5
+            probe() ->
+                {x,x} = same(x,true), {x,x} = same(x,false), {other,x} = different(x,true),
+                {x,x} = different(x,false), {[x],x} = heap(x,true), {x,x} = heap(x,false),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_repeated_fallthrough_frame_write",
+            source,
+            "76d7b917a57f2522e1d76dcc703611c046993f430b46398f9c84d5cf042ec332"
         );
-    }
-
-    private static byte[] Fixture(bool removed = false, bool heapBoundary = false)
-    {
-        byte[] fallthrough = removed ? [] : [Move, X(0), Y(0)];
-        byte[] boundary = heapBoundary ? [TestHeap, U(2), U(2)] : [];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            Allocate, U(1), U(2), InitYRegisters, ExtendedListOperand, U(1), Y(0),
-            ExactEqualTest, F(4), X(0), A(2),
-            .. fallthrough, .. boundary,
-            Label, U(3), Move, X(0), Y(0), Move, Y(0), X(0), Deallocate, U(1), Return,
-            Label, U(4), Move, X(1), X(0), Jump, F(3), EndCode
-        ];
     }
 }

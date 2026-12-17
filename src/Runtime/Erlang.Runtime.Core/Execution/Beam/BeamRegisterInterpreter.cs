@@ -2,6 +2,23 @@ namespace Erlang;
 
 internal static partial class BeamRegisterInterpreter
 {
+    private static async ValueTask InvokeProvenRaise(ProcessContext context, BeamExternalImport import, Term[] arguments)
+    {
+        if (!context.Runtime.Modules.TryInvokeCanonicalNoReturn(
+            context,
+            import.Module,
+            import.Function,
+            arguments,
+            out ValueTask<Term> pending
+        ))
+        {
+            throw new NotSupportedException(BeamOnLoadDiagnostics.Frame);
+        }
+
+        _ = await pending;
+        throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
+    }
+
     public static ValueTask<Term> Execute(
         ProcessContext context,
         BeamLinkedCode code,
@@ -858,6 +875,15 @@ internal static partial class BeamRegisterInterpreter
                                     new ErlangException(ErlangErrorReasons.BadArgument)
                                 );
                             break;
+                        case BeamBinaryNames.TestTail:
+                            if (!BeamBinaryFieldExecution.TestTail(registers, operands))
+                                pc = Branch(
+                                    code,
+                                    function,
+                                    operands[0],
+                                    new ErlangException(ErlangErrorReasons.BadArgument)
+                                );
+                            break;
                         case BeamBinaryNames.SkipBits:
                             if (!BeamBinaryFieldExecution.Skip(code, registers, operands))
                                 pc = Branch(
@@ -975,17 +1001,15 @@ internal static partial class BeamRegisterInterpreter
                                 { Name: ErlangExceptionClasses.Error or ErlangExceptionClasses.Exit or ErlangExceptionClasses.Throw })
                             {
                                 functionFrame!.SetContinuation(code, pc);
-                                if (!context.Runtime.Modules.TryInvokeCanonicalNoReturn(
-                                    context,
-                                    import.Module,
-                                    import.Function,
-                                    importedArguments,
-                                    out ValueTask<Term> emptyTraceRaise
-                                ))
-                                    throw new NotSupportedException(BeamOnLoadDiagnostics.Frame);
-                                _ = await emptyTraceRaise;
-                                throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
+                                await InvokeProvenRaise(context, import, importedArguments);
                             }
+
+                            if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast
+                                && BeamRaiseEmptyTraceProof.ProveTail(code, function, pc - 1))
+                            {
+                                await InvokeProvenRaise(context, import, importedArguments);
+                            }
+
                             BeamCallFrame? externalLastFrame = null;
                             bool sourceLoadNif = BeamExternalImports.IsSourceLoadNif(import);
                             if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast
@@ -1328,6 +1352,11 @@ internal static partial class BeamRegisterInterpreter
                             registers.CheckLive((int)operands[0].Value);
                             BeamExternalImport tailImport = BeamExternalImports.Resolve(code, (int)operands[1].Value);
                             Term[] tailArguments = Enumerable.Range(0, tailImport.Arity).Select(registers.Read).ToArray();
+                            if (BeamRaiseEmptyTraceProof.ProveTail(code, function, pc - 1))
+                            {
+                                await InvokeProvenRaise(context, tailImport, tailArguments);
+                            }
+
                             if (!BeamExternalImports.IsNativePrimitive(tailImport))
                             {
                                 functionFrame?.Dispose();

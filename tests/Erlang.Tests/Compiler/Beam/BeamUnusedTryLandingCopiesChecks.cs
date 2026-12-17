@@ -1,7 +1,6 @@
 using Erlang;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -14,36 +13,35 @@ internal static class BeamUnusedTryLandingCopiesChecks
 
     internal static async Task Check()
     {
-        byte[] expected = Fixture(compacted: true);
-        byte[] original = Fixture();
-        byte[] withClass = Fixture(saveClass: true);
-        byte[] withSeparateClass = Fixture(saveClass: true, separateClass: true);
-        byte[] separateExpected = Fixture(compacted: true, separateClass: true);
-        if (Rewrite(original) is not { } reduced || !reduced.AsSpan().SequenceEqual(expected)
-            || Rewrite(withClass) is not { } compactedClass || !compactedClass.AsSpan().SequenceEqual(expected)
-            || Rewrite(withSeparateClass) is not { } compactedSeparate || !compactedSeparate.AsSpan().SequenceEqual(separateExpected)
-            || Rewrite(Fixture(
-                saveClass: true,
-                separateClass: true,
-                initializeClass: false
-            )) is not null
-            || Rewrite(Fixture(
-                saveClass: true,
-                separateClass: true,
-                continuation: [Move, Y(1), X(0), Deallocate, U(2), Return]
-            )) is not null
-            || Rewrite(Fixture(
-                saveClass: true,
-                separateClass: true,
-                continuation: [ExternalCall, U(0), U(0), Move, A(7), X(0), Deallocate, U(2), Return]
-            )) is not null
-            || Rewrite(Fixture(continuation: [BuildStacktrace, Deallocate, U(1), Return])) is not null
-            || Rewrite(Fixture(continuation: [Move, Y(0), X(0), BuildStacktrace, Deallocate, U(1), Return])) is not null
-            || Rewrite(Fixture(continuation: [TestHeap, U(3), U(1), Move, A(7), X(0), Deallocate, U(1), Return])) is not null)
-        {
-            throw new InvalidOperationException(IncorrectRewrite);
-        }
+        const string source = """
+            -module(beam_unused_try_landing_copies).
+            -export([probe/0, size_of/1, class/1, preserve/2]).
 
+            size_of(X) -> try length(X) catch _:_ -> marker end.
+            class(X) -> try length(X) catch C:_ -> C end.
+            preserve(X, P) -> try length(X) catch C:R -> {P,C,R} end.
+
+            probe() ->
+                2 = size_of([1,2]), marker = size_of(not_a_list),
+                error = class(not_a_list), {saved,error,badarg} = preserve(not_a_list,saved),
+                0 = preserve([],none),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_unused_try_landing_copies",
+            source,
+            "d5a59ac9f82b98fb46059494f49c9fcea5257d7aa4bf1b6783d1728ba38eaff3"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
+        byte[] original = Fixture();
+        byte[] reduced = Fixture(compacted: true);
+        byte[] withSeparateClass = Fixture(saveClass: true, separateClass: true);
+        byte[] compactedSeparate = Fixture(compacted: true, separateClass: true);
         var wide = BeamModule.Prepare(Image(original[..^1], labels: LabelCount));
         var narrow = BeamModule.Prepare(Image(reduced[..^1], labels: LabelCount));
         var withAlias = BeamModule.Prepare(Image(withSeparateClass[..^1], labels: LabelCount));
@@ -101,32 +99,5 @@ internal static class BeamUnusedTryLandingCopiesChecks
             ExternalCall, U(1), U(0), TryEnd, Y(0), Deallocate, U(width), Return,
             Label, U(Handler), TryCase, Y(0), .. copies, .. continuation, EndCode
         ];
-    }
-
-    private static byte[]? Rewrite(byte[] source)
-    {
-        ReadOnlyMemory<byte> code = source;
-        var compiler = new BeamModuleCompiler("beam_unused_try_landing_copies_probe");
-        // Keep the synthetic instruction atom operands aligned with BeamOpcodeEdgeBytes.Image.
-        string[] fixtureAtoms =
-        [
-            BeamOpcodeEdgeNames.Run,
-            BeamOpcodeEdgeNames.Middle,
-            BeamOpcodeEdgeNames.Leaf,
-            BeamOpcodeEdgeNames.Erlang,
-            BeamOpcodeEdgeNames.Length,
-            BeamOpcodeEdgeNames.Marker
-        ];
-        foreach (string name in fixtureAtoms)
-        {
-            _ = Call(compiler, "Intern", name);
-        }
-
-        return (byte[]?)Call(
-            compiler,
-            "RemoveUnusedTryLandingCopies",
-            code,
-            LabelCount
-        );
     }
 }

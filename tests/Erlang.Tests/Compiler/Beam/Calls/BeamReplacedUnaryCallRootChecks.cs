@@ -1,82 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamReplacedUnaryCallRootChecks
 {
     internal const string TestName = "compiler/beam/clears-an-outgoing-unary-root-before-replacing-its-slot";
-    private const string WrongLayout = "A retired Y root may be cleared after copying its value into the call argument.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        if (Rewrite(Layout(cleared: false)) is not { } result
-            || !result.SequenceEqual(Layout(cleared: true))
-            || Rewrite(Layout(cleared: false, preservesSlot: true)) is not null
-            || Rewrite(Layout(cleared: false, trimsLater: true)) is not { } trimmed
-            || !trimmed.SequenceEqual(Layout(cleared: true, trimsLater: true))
-            || Rewrite(result) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_replaced_unary_call_root).
+            -export([probe/0, replace/2, saved/2, later/2]).
 
-        return Task.CompletedTask;
-    }
+            replace(X,P) -> A = first(X), V = next(A), {V,P}.
+            saved(X,P) -> A = first(X), V = next(A), {V,P,A}.
+            later(X,P) -> A = first(X), V = next(A), Z = next(P), {V,Z}.
+            first(X) -> {a,X}.
+            next(A) -> {next,A}.
 
-    private static byte[] Layout(bool cleared, bool preservesSlot = false, bool trimsLater = false)
-    {
-        byte[] retirement = cleared ? [InitYRegisters, ExtendedListOperand, U(1), Y(0)] : [];
-
-        byte[] finish = trimsLater
-            ? [TrimFrame, U(1), U(1), Move, Y(0), X(0), Deallocate, U(1), Return]
-            : [Move, Y(preservesSlot ? 0 : 1), X(0), Deallocate, U(2), Return];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                1
-            ),
-            Allocate, U(2), U(1), InitYRegisters, ExtendedListOperand, U(1), Y(1),
-            Move, X(0), Y(0), TestHeap, U(2), U(1), PutList, X(0), A(0), Y(1),
-            Move, Y(0), X(0), .. retirement, ExternalCall, U(1), U(0),
-            Move, X(0), Y(preservesSlot ? 1 : 0),
-            .. finish,
-            EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            3,
-            1,
-            image
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            1,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteDeadRecordCallSlots",
-            image,
-            body,
-            true
+            probe() ->
+                A = {a,x}, {{next,A},p} = replace(x,p),
+                {{next,A},p,A} = saved(x,p), {{next,A},{next,p}} = later(x,p),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_replaced_unary_call_root",
+            source,
+            "54949779d8818c81cb7d3cad3bd926df8c8eb4a9b3f10a3d97ca5185d1438154"
         );
     }
 }

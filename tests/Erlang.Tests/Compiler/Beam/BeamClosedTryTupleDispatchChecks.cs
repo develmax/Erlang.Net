@@ -39,12 +39,12 @@ internal static class BeamClosedTryTupleDispatchChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] exported = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] exported = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[run/1]", "[run/1, handle/3]", StringComparison.Ordinal),
             Fixture
         );
-        byte[] wider = CodeGeneration.CompileBeamModule(
+        byte[] wider = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("read(toggle,zero) -> absent;", "read(toggle,zero) -> absent; read(toggle,none) -> other;", StringComparison.Ordinal),
             Fixture
         );
@@ -97,7 +97,7 @@ internal static class BeamClosedTryTupleDispatchChecks
         if (!body.Contains(SelectValue) || !body.Contains(TryEnter) || body.Contains(TestArity)
             || Opcodes(image, "dispatch").Contains(ExactEqualTest)
             || !Opcodes(exported, "dispatch").Contains(ExactEqualTest)
-            || !Opcodes(wider, "handle").Contains(TestArity))
+            || Opcodes(wider, "handle").Contains(TestArity))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

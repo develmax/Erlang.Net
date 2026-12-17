@@ -44,14 +44,14 @@ internal static class BeamCheckedNilStatePairResultChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         if (!HasSingleSlotResult(image)
-            || HasSingleSlotResult(CodeGeneration.CompileBeamModule(Source.Replace(
+            || HasSingleSlotResult(BeamCompilerOracle.CompileAndCompare(Source.Replace(
                 "42, Route, Outer),",
                 "42, inspect(Route), Outer),",
                 StringComparison.Ordinal
             ), Fixture))
-            || HasSingleSlotResult(CodeGeneration.CompileBeamModule(Source.Replace(
+            || HasSingleSlotResult(BeamCompilerOracle.CompileAndCompare(Source.Replace(
                 "{stop, Begin, End};",
                 "{stop, Begin, Begin};",
                 StringComparison.Ordinal
@@ -124,7 +124,7 @@ internal static class BeamCheckedNilStatePairResultChecks
     private static bool HasSingleSlotResult(byte[] image)
     {
         object[] instructions = Items(Code(image), "Instructions").ToArray();
-        byte[] prefix = [IsNil, AllocateHeap, Move, GetTupleElement, PutList];
+        byte[] prefix = [ExactEqualTest, AllocateHeap, Move, GetTupleElement, PutList];
         for (int start = 0; start + prefix.Length <= instructions.Length; start++)
         {
             if (!instructions.Skip(start).Take(prefix.Length).Select(Opcode).SequenceEqual(prefix)
@@ -138,7 +138,7 @@ internal static class BeamCheckedNilStatePairResultChecks
             if (leaf.Count(opcode => opcode == LocalCall) == 2
                 && Array.IndexOf(leaf, LocalCall) < Array.IndexOf(leaf, TrimFrame)
                 && Array.IndexOf(leaf, TrimFrame) < Array.LastIndexOf(leaf, LocalCall)
-                && leaf.TakeLast(7).SequenceEqual([IsTuple, TestArity, TestHeap, GetTupleElement, GetTupleElement, PutTuple, Deallocate]))
+                && leaf.TakeLast(6).SequenceEqual([IsTuple, TestHeap, GetTupleElement, GetTupleElement, PutTuple, Deallocate]))
             {
                 return true;
             }

@@ -9,20 +9,7 @@ namespace Erlang.Tests;
 internal static class BeamDeadStackProjectionChecks
 {
     internal const string TestName = "compiler/beam/clears-unread-stack-projections";
-    private const string MissingRewrite = "An unread stack projection still occupied its stack slot.";
-    private const string WrongPhase = "Stack projection cleanup used the wrong phase for a function's calls.";
     private const string EnlargedFrames = "Removing unread projections enlarged a previously compacted frame.";
-    private const string UnsafeRewrite = "A stack projection read on a reachable path lost its value.";
-    private const byte X0 = 0x03;
-    private const byte X1 = 0x13;
-    private const byte Y0 = 0x04;
-    private const byte Y1 = 0x14;
-    private const byte Zero = 0x00;
-    private const byte One = 0x10;
-    private const byte Two = 0x20;
-    private const byte SecondLabel = 0x25;
-    private const byte ThirdLabel = 0x35;
-    private const byte Three = 0x30;
 
     private const string Source = """
         -module(beam_late_stack_projection).
@@ -45,103 +32,46 @@ internal static class BeamDeadStackProjectionChecks
             end.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] frame = [Label, One, Allocate, Two, One];
-        byte[] tupleHead = [GetTupleElement, X0, Zero, Y0];
-        byte[] tupleTail = [GetTupleElement, X0, One, Y1];
-        byte[] listParts = [GetList, X0, Y0, Y1];
-        byte[] clearHead = [InitYRegisters, ExtendedListOperand, One, Y0];
-        byte[] clearTail = [InitYRegisters, ExtendedListOperand, One, Y1];
-        byte[] collect = [TestHeap, Zero, One, ExternalCall, One, Zero];
-        byte[] useHead = [Move, Y0, X0];
-        byte[] useTail = [Move, Y1, X0];
-        byte[] finish = [Deallocate, Two, Return];
-        byte[] tuple = [.. frame, .. tupleHead, .. tupleTail, .. collect, .. useHead, .. finish, EndCode];
-        byte[] droppedTail = [.. frame, .. tupleHead, .. clearTail, .. collect, .. useHead, .. finish, EndCode];
-        RequireRewrite(tuple, droppedTail);
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
-        byte[] leaf = [.. frame, .. tupleHead, .. tupleTail, .. useHead, .. finish, EndCode];
-        byte[] droppedLeaf = [.. frame, .. tupleHead, .. clearTail, .. useHead, .. finish, EndCode];
-        RequireRewrite(leaf, droppedLeaf, requiresOrdinaryCall: false);
-        if (Rewrite(tuple, requiresOrdinaryCall: false) is not null || Rewrite(leaf) is not null)
-        {
-            throw new InvalidOperationException(WrongPhase);
-        }
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_dead_stack_projection).
+            -export([probe/0, dead/1, read/1, conditional/2, shared/2]).
 
-        RequireRewrite(
-            [.. frame, .. listParts, .. collect, .. useHead, .. finish, EndCode],
-            [.. frame, GetHead, X0, Y0, .. clearTail, .. collect, .. useHead, .. finish, EndCode]
+            dead({tag,A,_Unused}) -> V = keep(A), {V,A}.
+            read({tag,A,B}) -> V = keep(A), {V,B}.
+            conditional({tag,A,B},K) ->
+                V = keep(A),
+                case K of use -> {V,B}; skip -> {V,A} end.
+            shared({tag,A,B},K) ->
+                V = case K of left -> keep(A); right -> keep(B) end,
+                {V,A,B}.
+            keep(V) -> {saved,V}.
+
+            probe() ->
+                {{saved,x},x} = dead({tag,x,y}), {{saved,x},y} = read({tag,x,y}),
+                {{saved,x},x} = conditional({tag,x,y},skip),
+                {{saved,x},y} = conditional({tag,x,y},use),
+                {{saved,y},x,y} = shared({tag,x,y},right),
+                {{saved,x},x,y} = shared({tag,x,y},left),
+                {'EXIT',{function_clause,_}} = catch dead({tag,x}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_dead_stack_projection",
+            source,
+            "5c5606678176c46cec9234fd1756ee54f20099cfab857e977667bb287a41e3b0"
         );
-        RequireRewrite(
-            [.. frame, .. listParts, .. collect, .. useTail, .. finish, EndCode],
-            [.. frame, GetTail, X0, Y1, .. clearHead, .. collect, .. useTail, .. finish, EndCode]
-        );
-        RequireRewrite(
-            [.. frame, .. listParts, .. collect, .. finish, EndCode],
-            [.. frame, InitYRegisters, ExtendedListOperand, Two, Y0, Y1, .. collect, .. finish, EndCode]
-        );
-        byte[] callingBranch = [
-            .. frame, .. tupleHead, .. tupleTail, IsNil, SecondLabel, X0,
-            .. useHead, .. finish, Label, Two, .. collect, .. useHead, .. finish, EndCode
-        ];
-        byte[] droppedOnBranches = [
-            .. frame, .. tupleHead, .. clearTail, IsNil, SecondLabel, X0,
-            .. useHead, .. finish, Label, Two, .. collect, .. useHead, .. finish, EndCode
-        ];
-        RequireRewrite(callingBranch, droppedOnBranches);
-        if (Rewrite(callingBranch, requiresOrdinaryCall: false) is not null)
-        {
-            throw new InvalidOperationException(WrongPhase);
-        }
+    }
 
-        byte[] joined =
-        [
-            .. frame, .. tupleHead, IsNil, SecondLabel, X0,
-            .. tupleTail, Jump, ThirdLabel, Label, Two, .. tupleTail, Label, Three,
-            .. collect, .. useHead, .. finish, EndCode
-        ];
-        byte[] joinedExpected =
-        [
-            .. frame, .. tupleHead, IsNil, SecondLabel, X0,
-            .. clearTail, Jump, ThirdLabel, Label, Two, .. clearTail, Label, Three,
-            .. collect, .. useHead, .. finish, EndCode
-        ];
-        RequireRewrite(joined, joinedExpected);
-        byte[] trimmed = [.. frame, .. listParts, TrimFrame, One, One, .. useHead, Deallocate, One, Return, EndCode];
-        byte[] branchReadsTail =
-        [
-            .. frame, .. tupleHead, .. tupleTail, IsNil, SecondLabel, X0,
-            .. collect, .. useHead, .. finish,
-            Label, Two, .. useTail, .. finish, EndCode
-        ];
-        byte[] aliasedInput =
-        [
-            .. frame, Move, X0, Y1, GetList, Y1, Y0, Y1,
-            .. collect, .. useHead, .. finish, EndCode
-        ];
-        byte[] bothRead =
-        [
-            .. frame, .. listParts, .. collect, .. useHead, Move, Y1, X1,
-            .. finish, EndCode
-        ];
-        if (Rewrite(branchReadsTail) is not null || Rewrite(trimmed, requiresOrdinaryCall: false) is not null
-            || Rewrite(aliasedInput) is not null || Rewrite(bothRead) is not null)
-        {
-            throw new InvalidOperationException(UnsafeRewrite);
-        }
-
-        byte[] compacted =
-        [
-            Label, One, Allocate, One, One, .. tupleHead, .. collect, .. useHead,
-            Deallocate, One, Return, EndCode
-        ];
-        if (Rewrite(droppedTail, "RemoveUnusedTrailingFrameSlots") is not { } shortened
-            || !shortened.AsSpan().SequenceEqual(compacted))
-        {
-            throw new InvalidOperationException(MissingRewrite);
-        }
-
+    private static Task CheckExistingCases()
+    {
         RequirePreservedFrameWidths();
 
         return Task.CompletedTask;
@@ -173,44 +103,4 @@ internal static class BeamDeadStackProjectionChecks
         }
     }
 
-    private static void RequireRewrite(byte[] source, byte[] expected, bool requiresOrdinaryCall = true)
-    {
-        if (Rewrite(source, requiresOrdinaryCall: requiresOrdinaryCall) is not { } actual
-            || !actual.AsSpan().SequenceEqual(expected))
-        {
-            throw new InvalidOperationException(MissingRewrite);
-        }
-    }
-
-    private static byte[]? Rewrite(
-        byte[] source,
-        string method = "RemoveDeadStackProjections",
-        bool requiresOrdinaryCall = true
-    )
-    {
-        ReadOnlyMemory<byte> instructions = source;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            4,
-            1,
-            instructions
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            2,
-            0,
-            null,
-            null
-        );
-
-        object[] arguments = method == "RemoveDeadStackProjections"
-            ? [instructions, body, requiresOrdinaryCall]
-            : [instructions, body];
-
-        return (byte[]?)Call(typeof(BeamModuleCompiler), method, arguments);
-    }
 }

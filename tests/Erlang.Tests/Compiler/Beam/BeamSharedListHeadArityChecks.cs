@@ -37,7 +37,7 @@ internal static class BeamSharedListHeadArityChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "list_head_arity_probe.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "list_head_arity_probe.erl");
         CheckDispatch(image);
 
         var module = BeamModule.Prepare(image);
@@ -118,7 +118,7 @@ internal static class BeamSharedListHeadArityChecks
             || Opcode(positive[selectIndex - 2]) != GetList
             || positive.Count(instruction => Opcode(instruction) == SelectTupleArity) != 1
             || positive.Any(instruction => Opcode(instruction) == TestArity)
-            || negative.Any(instruction => Opcode(instruction) == SelectTupleArity))
+            || !negative.Any(instruction => Opcode(instruction) == SelectTupleArity))
         {
             throw new InvalidOperationException(WrongDispatch);
         }

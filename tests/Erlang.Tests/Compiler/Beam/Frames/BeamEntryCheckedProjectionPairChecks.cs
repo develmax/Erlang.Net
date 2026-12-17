@@ -65,7 +65,7 @@ internal static class BeamEntryCheckedProjectionPairChecks
         byte[] taggedCode = CompileCode(tagged);
         byte[] sharedCallCode = CompileCode(sharedCall);
         if (!HasPlainEntryPair(directCode, commonFailure: true, nextOpcode: SelectValue)
-            || !HasPlainEntryPair(fallbackCode, commonFailure: false, nextOpcode: Allocate)
+            || !HasPlainEntryPair(fallbackCode, commonFailure: false, nextOpcode: SelectValue)
             || !HasTaggedEntryPair(taggedCode, input: 0x23, arity: 0x40)
             || HasTaggedEntryPair(sharedCallCode, input: 0x03, arity: 0x30))
         {
@@ -91,7 +91,7 @@ internal static class BeamEntryCheckedProjectionPairChecks
                     nextOpcode
                 )
                 && (nextOpcode != SelectValue || it[16] == it[10])
-                && (commonFailure || it[14] == 0x33))
+                && it[14] == 0x03)
             {
                 return true;
             }
@@ -104,7 +104,7 @@ internal static class BeamEntryCheckedProjectionPairChecks
     {
         ReadOnlySpan<byte> prefix = [IsTaggedTuple, 0x15, input, arity];
         int index = code.IndexOf(prefix);
-        if (index < 0 || index > code.Length - 14)
+        if (index < 0 || index > code.Length - 17)
         {
             return false;
         }
@@ -114,8 +114,8 @@ internal static class BeamEntryCheckedProjectionPairChecks
             input,
             0x10,
             0x20,
-            Allocate
-        );
+            GetTupleElement
+        ) && code[index + 14] == input && code[index + 15] == 0x30 && code[index + 16] == input;
     }
 
     private static bool IsRegisterPair(
@@ -131,7 +131,7 @@ internal static class BeamEntryCheckedProjectionPairChecks
 
     private static byte[] CompileCode(string source)
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_entry_checked_projection_pair.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_entry_checked_projection_pair.erl");
         _ = BeamModule.Prepare(beam);
 
         return BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;

@@ -4,6 +4,34 @@ namespace Erlang.Compiler;
 
 internal static class BitConstruction
 {
+    // erl_pp can render a binary literal as a sequence of integer or
+    // Unicode fields. Use the same bit construction as the executing
+    // compiler for a closed, target-independent constant.
+    internal static BitString? TryCreateLiteral(Expr.Bits bits)
+    {
+        var parts = new List<(Term Value, Term? Size, BitSegment Segment)>();
+        foreach (BitSegment segment in bits.Segments)
+        {
+            if (segment.Value is not Expr.Literal literal || segment.Size is not null
+                || segment.Endian == BitByteOrders.Native)
+            {
+                return null;
+            }
+
+            parts.Add((literal.Value, null, segment));
+        }
+
+        try
+        {
+            return Create(parts, encodeFloatInOrder: true);
+        }
+        catch (ErlangException)
+        {
+            // Invalid segments must fail only when this branch executes.
+            return null;
+        }
+    }
+
     public static BitString Create(IReadOnlyList<(Term Value, Term? Size, BitSegment Segment)> segments, bool encodeFloatInOrder = false)
     {
         var expanded = new List<(Term Value, Term? Size, BitSegment Segment)>();

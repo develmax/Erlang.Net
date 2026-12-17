@@ -1,83 +1,32 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamTerminalCheckedTupleFieldChecks
 {
     internal const string TestName = "compiler/beam/reuses-a-checked-tuple-for-its-terminal-field-equality";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        byte[] original = Fixture();
-        byte[] expected = Fixture(rewritten: true);
-        if (Rewrite(original) is not { } result || !result.SequenceEqual(expected)
-            || Rewrite(expected) is not null
-            || Rewrite(Fixture(observesOnFailure: true)) is not null
-            || Rewrite(Fixture(usesCarrierAtHeap: true)) is not null
-            || Rewrite(Fixture(comparesCarrier: true)) is not null)
-        {
-            throw new InvalidOperationException("The checked field may replace its tuple only when both outcomes retire it.");
-        }
+        const string source = """
+            -module(beam_terminal_checked_tuple_field).
+            -export([probe/0, equals/2, whole/2, fail/2, build/2]).
 
-        return Task.CompletedTask;
-    }
+            equals({tag,V},P) -> V =:= P;
+            equals(_,_) -> false.
+            whole({tag,_}=T,P) -> T =:= P;
+            whole(_,_) -> false.
+            fail({tag,V}=T,P) -> case V =:= P of true -> ok; false -> {reject,T} end.
+            build({tag,V}=T,P) -> {[T],V =:= P}.
 
-    private static byte[] Fixture(
-        bool rewritten = false,
-        bool observesOnFailure = false,
-        bool usesCarrierAtHeap = false,
-        bool comparesCarrier = false
-    )
-    {
-        byte field = rewritten ? X(3) : X(4);
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                5
-            ),
-            IsTuple, F(3), X(3), TestArity, F(3), X(3), U(2),
-            GetTupleElement, X(3), U(0), field,
-            ExactEqualTest, F(3), field, comparesCarrier ? X(3) : X(0),
-            TestHeap, U(4), usesCarrierAtHeap ? U(4) : U(3),
-            UpdateRecord, A(2), U(3), X(1), X(0), ExtendedListOperand, U(2), U(3), X(2),
-            Return,
-            Label, U(3), Move, observesOnFailure ? X(3) : X(1), X(0), Return, EndCode
-        ];
-    }
-
-    private static byte[]? Rewrite(byte[] bytes)
-    {
-        ReadOnlyMemory<byte> code = bytes;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)UpdateRecord,
-            4,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteTerminalCheckedTupleField",
-            code,
-            body
+            probe() ->
+                T = {tag,1}, true = equals(T,1), false = equals(T,1.0), false = equals(no,no),
+                true = whole(T,T), false = whole(T,1),
+                ok = fail(T,1), {reject,T} = fail(T,1.0), {[T],true} = build(T,1),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_terminal_checked_tuple_field",
+            source,
+            "2dcf2fa08f89905b6d754ae7d44af73892fced28e148a5d7d8a9e4c687e91360"
         );
     }
 }

@@ -55,7 +55,7 @@ internal static class BeamDecodedIntegerPrefixChecks
             [].
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task Run()
     {
@@ -73,7 +73,9 @@ internal static class BeamDecodedIntegerPrefixChecks
             || direct.Count(instruction => Opcode(instruction) == PutList) != 2
             || direct.Any(instruction => Opcode(instruction) == PutTuple)
             || !direct.Any(instruction => Opcode(instruction) == TailExternalCallWithFrame)
-            || !shifted.Any(instruction => Opcode(instruction) == PutTuple))
+            || shifted.Any(instruction => Opcode(instruction) == PutTuple)
+            || shifted.Count(instruction => Opcode(instruction) == PutList) != 2
+            || shifted.Count(instruction => Opcode(instruction) == IsGreaterOrEqual) != 2)
         {
             throw new InvalidOperationException(WrongSchedule);
         }

@@ -36,7 +36,7 @@ internal static class BeamNumberRecordGuardChecks
 
     internal static async Task Run()
     {
-        byte[] enabled = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] enabled = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         byte[] disabled = BeamAdjacentNumericResultChecks.Compile(
             Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal),
             disabled: true
@@ -87,7 +87,7 @@ internal static class BeamNumberRecordGuardChecks
         object[] instructions = Items(code, "Instructions").ToArray();
         Check("positive", ssaEnabled);
         Check("unknown", false);
-        Check("after_call", false);
+        Check("after_call", ssaEnabled);
         Check("other", false);
 
         void Check(string function, bool bounded)
@@ -97,8 +97,20 @@ internal static class BeamNumberRecordGuardChecks
                 instruction => Opcode(instruction) == FunctionInfo
                 && atoms[(int)(BigInteger)Property(Items(instruction, "Operands").ElementAt(1), "Value")] == function
             );
-            object update = instructions.Skip(entry + 1).TakeWhile(item => Opcode(item) != FunctionInfo)
-                .Single(item => Opcode(item) == UpdateRecord);
+            object[] body = instructions.Skip(entry + 1).TakeWhile(item => Opcode(item) != FunctionInfo).ToArray();
+            if (!ssaEnabled)
+            {
+                if (body.Any(item => Opcode(item) == UpdateRecord)
+                    || !body.Any(item => Opcode(item) is TailExternalCall or TailExternalCallWithFrame
+                        && (BigInteger)Property(Items(item, "Operands").First(), "Value") == 3))
+                {
+                    throw new InvalidOperationException(WrongType);
+                }
+
+                return;
+            }
+
+            object update = body.Single(item => Opcode(item) == UpdateRecord);
             object operand = Items(update, "Operands").Last();
             bool hasBound = Property(operand, "TypeIndex") is int type
                 && (int)Property(types[type], "TypeUnion") == NumberType

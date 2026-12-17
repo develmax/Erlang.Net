@@ -20,7 +20,7 @@ internal static class BeamDisjointNilIntegerEntriesChecks
             numeric(Number, Input) when Number == 49 -> exit({error, {probe, Input}});
             numeric(Other, Input) -> exit({error, {probe, Other, Input}}).
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_nil_integer_entry_probe.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_nil_integer_entry_probe.erl");
         byte[] code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> partitioned =
         [
@@ -29,7 +29,7 @@ internal static class BeamDisjointNilIntegerEntriesChecks
         ];
         ReadOnlySpan<byte> numeric =
         [
-            BeamEmissionFormat.NumericEqualTest, 0x85, 0x03, 0x09, 0x31
+            BeamEmissionFormat.NumericEqualTest, 0x85, BeamEmissionFormat.ExtendedTypedRegisterOperand, 0x03, 0x20, 0x09, 0x31
         ];
         int selected = code.AsSpan().IndexOf(partitioned);
         if (selected < 0 || code.AsSpan(selected + partitioned.Length).IndexOf(numeric) < 0)

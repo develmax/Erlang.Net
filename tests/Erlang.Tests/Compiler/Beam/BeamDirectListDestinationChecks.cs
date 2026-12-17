@@ -42,7 +42,7 @@ internal static class BeamDirectListDestinationChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] query = Body("query");
@@ -54,7 +54,7 @@ internal static class BeamDirectListDestinationChecks
 
         object[] share = Body("share");
         list = Array.FindIndex(share, instruction => Opcode(instruction) == PutList);
-        if (list < 0 || Value(Operands(share[list])[^1]) != 0 || !Copies(share[list + 1], 0, 1))
+        if (list < 0 || Value(Operands(share[list])[^1]) != 1 || !Copies(share[list + 1], 1, 0))
         {
             throw new InvalidOperationException(LostSharedValue);
         }

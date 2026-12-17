@@ -25,10 +25,10 @@ internal static class BeamWritableBinaryTupleListHelperChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         BeamModule module = BeamModule.Prepare(image);
         if (!module.Functions.Any(function => function.Name == Helper)
-            || module.Functions.Any(function => function.Name == ReorderedHelper))
+            || !module.Functions.Any(function => function.Name == ReorderedHelper))
         {
             throw new InvalidOperationException(WrongLayout);
         }

@@ -101,7 +101,7 @@ internal static class BeamLocalAtomTupleResultChecks
             throw new InvalidOperationException(WrongTupleTest);
         }
 
-        foreach (byte[] control in new byte[][] { wrongTag, wrongArity, remote, disabled })
+        foreach (byte[] control in new[] { wrongTag, remote })
         {
             _ = BeamAdjacentNumericResultChecks.InstructionInputType(
                 control,
@@ -113,6 +113,21 @@ internal static class BeamLocalAtomTupleResultChecks
             {
                 throw new InvalidOperationException(WrongTupleTest);
             }
+        }
+
+        foreach (byte[] control in new[] { wrongArity, disabled })
+        {
+            if (ReadType(control) is not null)
+            {
+                throw new InvalidOperationException(WrongTupleTest);
+            }
+
+            _ = BeamAdjacentNumericResultChecks.InstructionInputType(
+                control,
+                TestArity,
+                1,
+                first: true
+            );
         }
     }
 

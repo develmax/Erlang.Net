@@ -58,7 +58,7 @@ internal static class BeamTerminalEffectfulCaseCarrierChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "terminal_effectful_carrier_fixture.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "terminal_effectful_carrier_fixture.erl"));
         byte[] carrier = Instructions(code, "keep");
         int effect = Array.LastIndexOf(carrier, ExternalCall);
         int check = Array.LastIndexOf(carrier, IsTaggedTuple, effect);
@@ -76,9 +76,9 @@ internal static class BeamTerminalEffectfulCaseCarrierChecks
             throw new InvalidOperationException(BeamTerminalEffectfulCaseCarrierDiagnostics.TypedEntry);
         }
 
-        VerifyOriginalConstruction(code, "changed");
-        VerifyOriginalConstruction(code, "identity");
-        VerifyOriginalConstruction(code, "reads_field");
+        VerifyOriginalConstruction(code, "changed", reuse: false);
+        VerifyOriginalConstruction(code, "identity", reuse: true);
+        VerifyOriginalConstruction(code, "reads_field", reuse: true);
 
         byte[] list = Instructions(code, "rebuild");
         if (list.Count(instruction => instruction == PutTuple) != 1
@@ -88,12 +88,12 @@ internal static class BeamTerminalEffectfulCaseCarrierChecks
         }
     }
 
-    private static void VerifyOriginalConstruction(object code, string name)
+    private static void VerifyOriginalConstruction(object code, string name, bool reuse)
     {
         byte[] instructions = Instructions(code, name);
         int effect = Array.LastIndexOf(instructions, ExternalCall);
         var continuation = instructions.Skip(effect + 1).TakeWhile(instruction => instruction != Return);
-        if (effect < 0 || !continuation.Contains(PutTuple))
+        if (effect < 0 || (reuse ? !continuation.SequenceEqual([Move, Deallocate]) : !continuation.SequenceEqual([TestHeap, GetTupleElement, PutTuple, Deallocate])))
         {
             throw new InvalidOperationException(BeamTerminalEffectfulCaseCarrierDiagnostics.Control);
         }

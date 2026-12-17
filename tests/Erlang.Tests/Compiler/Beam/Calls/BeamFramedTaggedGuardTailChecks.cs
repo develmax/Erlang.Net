@@ -54,7 +54,7 @@ internal static class BeamFramedTaggedGuardTailChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         object[] instructions = Items(code, "Instructions");
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
@@ -168,7 +168,7 @@ internal static class BeamFramedTaggedGuardTailChecks
     {
         int select = Array.FindIndex(body, instruction => Opcode(instruction) == SelectValue);
 
-        return select > 0 && Opcode(body[select - 1]) == IsTaggedTuple
+        return select > 0 && Opcode(body[select - 1]) == IsTuple
             && body.Skip(select + 1).Zip(body.Skip(select + 2)).Any(pair =>
                 Opcode(pair.First) == TestHeap && Opcode(pair.Second) == GetTupleElement);
     }

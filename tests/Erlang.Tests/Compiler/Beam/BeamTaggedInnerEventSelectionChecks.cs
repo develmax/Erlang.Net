@@ -67,7 +67,7 @@ internal static class BeamTaggedInnerEventSelectionChecks
             StringComparison.Ordinal
         ).Replace("wxMenu:getLabel(Object,Id)", "wxMenu:getLabel(Object,Object)", StringComparison.Ordinal);
         object[] exact = ReadFunctions(repeated)("event", 2).Body;
-        if (exact.Any(instruction => Opcode(instruction) == SelectTupleArity)
+        if (!exact.Any(instruction => Opcode(instruction) == SelectTupleArity)
             || !exact.Where(instruction => Opcode(instruction) == ExactEqualTest)
                 .Select(Operands)
                 .Any(operands => operands.Skip(1).All(value => (string)Property(value, "Kind") is "x" or "y")))
@@ -87,7 +87,7 @@ internal static class BeamTaggedInnerEventSelectionChecks
 
     private static Func<string, int, (object[] Body, int Failure)> ReadFunctions(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         var instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
 

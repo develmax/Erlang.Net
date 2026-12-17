@@ -55,7 +55,7 @@ internal static class BeamStdlibIncludeProfileChecks
         string relativeSource = Path.GetRelativePath(root, source);
         var profile = OtpWindowsReleaseProfiles.FindForSource(Application, relativeSource)
             ?? throw new InvalidOperationException("The Windows stdlib build profile was unavailable.");
-        var includePaths = OtpWindowsCoreIncludePaths.Find(
+        var includePaths = OtpWindowsReleaseIncludePaths.Find(
             library,
             Application,
             source,

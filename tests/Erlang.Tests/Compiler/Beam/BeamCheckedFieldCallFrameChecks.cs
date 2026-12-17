@@ -28,11 +28,11 @@ internal static class BeamCheckedFieldCallFrameChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(beam);
         object[] instructions = Children(code, "Instructions");
         string[] atoms = Children(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        if (!HasMovedField(Body("scan")) || HasMovedField(Body("third_arg")))
+        if (!HasMovedField(Body("scan")) || !HasMovedField(Body("third_arg")))
         {
             throw new InvalidOperationException(ShapeError);
         }

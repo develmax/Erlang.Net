@@ -35,13 +35,15 @@ internal static class BeamTupleOuterListGeneratorChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         var helpers = ((IEnumerable)Property(Code(beam), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (Name: (string)Property(function, "Name"), Arity: (int)Property(function, "Arity")))
             .Where(function => function.Name.Contains("-lc$^", StringComparison.Ordinal))
             .ToArray();
         if (!helpers.SequenceEqual([
+                ("-repeated/1-lc$^0/1-0-", 1),
+                ("-repeated/1-lc$^1/1-1-", 2),
                 ("-computed/1-lc$^0/1-0-", 1),
                 ("-computed/1-lc$^1/1-1-", 2),
                 ("-captured/2-lc$^0/1-0-", 2),

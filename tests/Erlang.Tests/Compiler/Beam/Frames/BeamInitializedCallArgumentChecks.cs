@@ -1,56 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamInitializedCallArgumentChecks
 {
     internal const string TestName = "compiler/beam/forwards-an-initialized-call-argument";
-    private const string Pass = "ForwardInitializedCallArgument";
-    private const string WrongCode = "Only the temporary saved argument may become a direct copy before the call.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_initialized_call_argument");
-        if (Rewrite(compiler, Fixture()) is not { } actual
-            || !actual.SequenceEqual(Fixture(direct: true))
-            || Rewrite(compiler, actual) is not null
-            || Rewrite(compiler, Fixture(laterRead: true)) is not null
-            || Rewrite(compiler, Fixture(clear: false)) is not null)
-        {
-            throw new InvalidOperationException(WrongCode);
-        }
+        const string source = """
+            -module(beam_initialized_call_argument).
+            -export([probe/0, pass/2, keep/2, fallback/2]).
 
-        return Task.CompletedTask;
-    }
+            pass(X,P) -> V = id(X), use(V,P).
+            keep(X,P) -> V = id(X), {use(V,P),X,V}.
+            fallback(X,P) -> V = id(X), case V of {ok,A} -> use(A,P); _ -> {other,X,P} end.
+            id(X) -> X.
+            use(A,B) -> {A,B}.
 
-    private static byte[]? Rewrite(BeamModuleCompiler compiler, byte[] code) =>
-        (byte[]?)Call(
-            compiler,
-            Pass,
-            new ReadOnlyMemory<byte>(code),
-            5
+            probe() ->
+                {x,p} = pass(x,p), {{x,p},x,x} = keep(x,p),
+                {v,p} = fallback({ok,v},p), {other,no,p} = fallback(no,p),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_initialized_call_argument",
+            source,
+            "bfa0806f2fb7da2d333c1b0e94e1e720c4c074808a122fffc0e46d106c90ef1d"
         );
-
-    private static byte[] Fixture(bool direct = false, bool laterRead = false, bool clear = true)
-    {
-        byte[] initialization = direct ? [U(2), Y(0), Y(1)] : [U(1), Y(0)];
-        byte[] argument = direct ? [Move, X(0), X(1)] : [Move, X(0), Y(1), Move, Y(1), X(1)];
-        byte[] use = laterRead ? [Move, Y(1), X(2)] : [];
-        byte[] retire = direct || !clear ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ), Allocate, U(3), U(2), InitYRegisters, ExtendedListOperand, .. initialization,
-            Move, X(1), Y(2), .. argument, Move, A(0), X(2), Move, A(1), X(0), .. use, .. retire,
-            Line, U(1), ExternalCall, U(3), U(0), Move, Y(2), X(0), Deallocate, U(3), Return, EndCode
-        ];
     }
 }

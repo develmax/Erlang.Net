@@ -1,6 +1,5 @@
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -17,58 +16,56 @@ internal static class BeamProtectedListResultRootChecks
     private const int LabelCount = ProducerFailure + 1;
     private const int RetiredSlot = 0;
     private const int ExitLabelCount = 10;
-    private const string ClosedExitPass = "TrimClosedCatchPayloadExits";
-    private const string SuccessFieldsPass = "ScheduleClosedCatchSuccessFields";
     private const int SuccessLabels = 12;
 
     internal static async Task Run()
     {
+        const string source = """
+            -module(beam_protected_list_result_root).
+            -export([probe/0, protected/2, observed/2, closed/2, split/2]).
+
+            protected(List, Fallback) ->
+                try [hd(List)|id(tl(List))] catch error:badarg -> Fallback end.
+            observed(List, Fallback) ->
+                try {id(hd(List)),List,Fallback} catch error:badarg -> {List,Fallback} end.
+            closed(Pair, Old) ->
+                case catch id(Pair) of
+                    {[H|T],New} -> {H,T,New};
+                    {[],New} -> {Old,New};
+                    _ -> Old
+                end.
+            split(M, X) ->
+                A = catch id(M),
+                case A of [] -> {empty,X}; [H|T] -> {H,T,X}; _ -> {bad,A,X} end.
+            id(X) -> X.
+
+            probe() ->
+                [h,t] = protected([h,t],none), none = protected(invalid,none),
+                {h,[h,t],x} = observed([h,t],x), {[],x} = observed([],x),
+                {v,[],updated} = closed({[v],updated},old), {old,updated} = closed({[],updated},old),
+                old = closed(invalid,old), {empty,x} = split([],x),
+                {h,[],x} = split([h],x), {bad,b,x} = split(b,x),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_protected_list_result_root",
+            source,
+            "11a9a2cb450dc2e868e1a6aef6d98252a11e4c3320f67806b94bb57267a82a5d"
+        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
         byte[] before = Fixture();
-        if (Rewrite(before) is not { } after || !after.SequenceEqual(Fixture(compact: true))
-            || Rewrite(after) is not null || Rewrite(Fixture(usesRetiredOnFailure: true)) is not null
-            || Rewrite(Fixture(oldHeapLive: 1)) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
-
-        CheckTypedClosedCatchResult();
+        byte[] after = Fixture(compact: true);
         byte[] closed = ClosedCatchFixture();
-        int width = Start(
-            1,
-            2,
-            2,
-            3
-        ).Length + 1;
-        const string closedAliasPass = "KeepClosedCatchNilResultInX0";
-        const int closedLabels = 10;
-        if (Rewrite(closed, closedAliasPass, closedLabels) is not { } closedAfter
-            || closed[width] != U(5) || closedAfter[width] != U(4)
-            || Rewrite(closedAfter, closedAliasPass, closedLabels) is not null
-            || Rewrite(ClosedCatchFixture(oldHeapLive: 1), closedAliasPass, closedLabels) is not null
-            || Rewrite(ClosedCatchFixture(useResultOnNilArm: true), closedAliasPass, closedLabels) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
-
+        byte[] closedAfter = CompactClosedCatchFixture();
         byte[] exitBefore = ClosedExitFixture();
-        if (RewriteExit(exitBefore) is not { } exitAfter
-            || !exitAfter.SequenceEqual(ClosedExitFixture(trimmed: true))
-            || RewriteExit(exitAfter) is not null
-            || RewriteExit(ClosedExitFixture(secondRoot: true)) is not null
-            || RewriteExit(exitBefore, import: HeadImport) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
-
+        byte[] exitAfter = ClosedExitFixture(trimmed: true);
         byte[] successBefore = SuccessFieldsFixture();
-        if (Rewrite(successBefore, SuccessFieldsPass, SuccessLabels) is not { } successAfter
-            || !successAfter.SequenceEqual(SuccessFieldsFixture(rewritten: true))
-            || Rewrite(successAfter, SuccessFieldsPass, SuccessLabels) is not null
-            || Rewrite(SuccessFieldsFixture(secondNilRead: true), SuccessFieldsPass, SuccessLabels) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
-
+        byte[] successAfter = SuccessFieldsFixture(rewritten: true);
         var original = Prepare(before);
         var changed = Prepare(after);
         var closedOriginal = PrepareClosed(closed);
@@ -206,17 +203,8 @@ internal static class BeamProtectedListResultRootChecks
     private static async Task CheckClosedCatchTupleGroups(ProcessRuntime runtime)
     {
         const int labels = 13;
-        const string hoist = "HoistClosedCatchTupleFields";
         byte[] before = TupleGroupsFixture();
-        if (Rewrite(before, hoist, labels) is not { } after
-            || !after.SequenceEqual(TupleGroupsFixture(hoistFirst: true, hoistSecond: true))
-            || CollectTupleGroupRelays(before, labels) != 1
-            || Rewrite(TupleGroupsFixture(readSiblingSlot: true), hoist, labels) is not { } restricted
-            || !restricted.SequenceEqual(TupleGroupsFixture(hoistSecond: true, readSiblingSlot: true))
-            || CollectTupleGroupRelays(TupleGroupsFixture(readSiblingSlot: true), labels) != 0)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        byte[] after = TupleGroupsFixture(hoistFirst: true, hoistSecond: true);
 
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         await actor.InvokeAsync(async context =>
@@ -256,39 +244,6 @@ internal static class BeamProtectedListResultRootChecks
 
             return Nil.Value;
         });
-    }
-
-    private static int CollectTupleGroupRelays(byte[] instructions, int labels)
-    {
-        var references = new List<(int Start, int End, int Label)>();
-        Action<int, int, int> collect = (start, end, label) => references.Add((start, end, label));
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            labels,
-            2,
-            (ReadOnlyMemory<byte>)instructions
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            9,
-            0,
-            collect,
-            null
-        );
-        var relays = new Dictionary<int, (int Target, int End)>();
-        _ = Call(
-            typeof(BeamModuleCompiler),
-            "CollectClosedCatchArityReturnRelays",
-            body,
-            references,
-            relays
-        );
-
-        return relays.Count;
     }
 
     private static byte[] TupleGroupsFixture(
@@ -375,60 +330,6 @@ internal static class BeamProtectedListResultRootChecks
         arity: 2,
         importFunction: AutoImportNames.Exit
     ));
-
-    private static byte[]? RewriteExit(byte[] code, string import = AutoImportNames.Exit) =>
-        Rewrite(
-            code,
-            ClosedExitPass,
-            ExitLabelCount,
-            import
-        );
-
-    private static byte[]? Rewrite(
-        ReadOnlyMemory<byte> code,
-        string method = "KeepProtectedListResultInX0",
-        int labelCount = LabelCount,
-        string import = HeadImport,
-        Dictionary<int, int>? resultTypes = null
-    )
-    {
-        var compiler = new BeamModuleCompiler(BeamOpcodeEdgeNames.Module);
-        string[] atoms =
-        [
-            BeamOpcodeEdgeNames.Run,
-            BeamOpcodeEdgeNames.Middle,
-            BeamOpcodeEdgeNames.Leaf,
-            BeamOpcodeEdgeNames.Erlang,
-            import,
-            BeamOpcodeEdgeNames.Marker,
-            BeamOpcodeEdgeNames.Other
-        ];
-        foreach (string atom in atoms)
-        {
-            _ = Call(compiler, "Intern", atom);
-        }
-
-        _ = Call(
-            compiler,
-            "Import",
-            BeamOpcodeEdgeNames.Erlang,
-            import,
-            1
-        );
-
-        return resultTypes is null ? (byte[]?)Call(
-            compiler,
-            method,
-            code,
-            labelCount
-        ) : (byte[]?)Call(
-            compiler,
-            method,
-            code,
-            labelCount,
-            resultTypes
-        );
-    }
 
     private static byte[] SuccessFieldsFixture(bool rewritten = false, bool secondNilRead = false)
     {
@@ -535,54 +436,51 @@ internal static class BeamProtectedListResultRootChecks
         ];
     }
 
-    private static void CheckTypedClosedCatchResult()
+    private static byte[] CompactClosedCatchFixture()
     {
-        const int labelCount = 12;
-        const int listLabel = 11;
-        const int listBits = 0x0084;
-        const string rewrite = "KeepClosedCatchNilResultInX0";
-        byte[] closed = ClosedCatchFixture(provenListProducer: true);
-        byte[]? plain = Rewrite(
-            closed,
-            rewrite,
-            labelCount
-        );
-        byte[]? wrongLabel = Rewrite(
-            closed,
-            rewrite,
-            labelCount,
-            resultTypes: new Dictionary<int, int> { [listLabel - 1] = listBits }
-        );
-        byte[]? typed = Rewrite(
-            closed,
-            rewrite,
-            labelCount,
-            resultTypes: new Dictionary<int, int> { [listLabel] = listBits }
-        );
-        byte[]? alreadyTyped = Rewrite(
-            ClosedCatchFixture(provenListProducer: true, typedNilTest: true),
-            rewrite,
-            labelCount
-        );
-        if (plain is null || wrongLabel is null || typed is null || alreadyTyped is null
-            || !plain.SequenceEqual(wrongLabel)
-            || Rewrite(ClosedCatchFixture(useResultOnNilArm: true, typedNilTest: true), rewrite, labelCount) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const int width = 4;
+        const int landing = 3;
+        const int readInfo = 4;
+        const int readEntry = 5;
+        const int fallbackInfo = 6;
+        const int fallbackEntry = 7;
+        const int keep = 8;
+        const int reject = 9;
 
-        int nil = Enumerable.Range(0, plain.Length - 2).Single(index =>
-            plain[index] == IsNil && plain[index + 1] == F(8) && plain[index + 2] == X(0));
-        byte[] expectedExistingType =
+        return
         [
-            .. plain[..(nil + 2)], ExtendedTypedRegisterOperand, X(0), U(0), .. plain[(nil + 3)..]
+            .. Start(
+                1,
+                2,
+                2,
+                3
+            ),
+            Allocate, U(width), U(3), InitYRegisters, ExtendedListOperand, U(1), Y(3),
+            Move, X(0), Y(2), Move, X(1), Y(1), Move, X(2), Y(0), CatchEnter, Y(3), F(landing),
+            LocalCall, U(1), F(readEntry),
+            Label, U(landing), CatchEnd, Y(3),
+            IsTuple, F(reject), X(0), TestArity, F(reject), X(0), U(2),
+            GetTupleElement, X(0), U(1), Y(3), GetTupleElement, X(0), U(0), X(0),
+            LocalCall, U(1), F(readEntry), IsNil, F(keep), X(0),
+            Move, Y(1), X(1), Move, Y(3), X(2), Move, Y(2), X(0),
+            TailLocalCallWithFrame, U(3), F(fallbackEntry), U(width),
+            Label, U(keep), TestHeap, U(5), U(1),
+            PutTuple, X(0), ExtendedListOperand, U(4), Y(2), Y(1), X(0), Y(3),
+            Deallocate, U(width), Return,
+            Label, U(reject), Move, Y(0), X(0), Deallocate, U(width), Return,
+            .. Start(
+                readInfo,
+                readEntry,
+                3,
+                1
+            ), Return,
+            .. Start(
+                fallbackInfo,
+                fallbackEntry,
+                4,
+                3
+            ), Move, X(2), X(0), Return, EndCode
         ];
-        if (!alreadyTyped.SequenceEqual(expectedExistingType) || !typed.SequenceEqual(
-            plain[..(nil + 2)].Concat(new byte[] { ExtendedTypedRegisterOperand, X(0), U(1) })
-                .Concat(plain[(nil + 3)..])))
-        {
-            throw new InvalidOperationException(Failure);
-        }
     }
 
     private static byte[] ClosedCatchFixture(

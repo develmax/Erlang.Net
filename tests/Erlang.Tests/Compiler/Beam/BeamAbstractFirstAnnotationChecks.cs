@@ -1,4 +1,5 @@
 using Erlang.Compiler;
+using Erlang.Compiler.Passes;
 using static Erlang.Tests.BeamDocumentationEmissionChecks;
 
 namespace Erlang.Tests;
@@ -12,7 +13,18 @@ internal static class BeamAbstractFirstAnnotationChecks
 
     internal static Task Run()
     {
-        CheckTraversal();
+        // first_anno/1 stops fold_anno/3 with a throw when the source location advances.
+        PassPrimitives.Session? previous = PassPrimitives.Current;
+        PassPrimitives.Current = new PassPrimitives.Session();
+        try
+        {
+            CheckTraversal();
+        }
+        finally
+        {
+            PassPrimitives.Current = previous;
+        }
+
         const string source = """
             -module(beam_first_annotation).
             -export([run/2]).
@@ -50,6 +62,13 @@ internal static class BeamAbstractFirstAnnotationChecks
         return Task.CompletedTask;
     }
 
+    private static Term FirstAnnotation(Term expression)
+    {
+        object value = PassPrimitives.ToValue(expression);
+
+        return PassPrimitives.ToTerm(Pass_erl_parse.Run_first_anno_1(value));
+    }
+
     private static void CheckTraversal()
     {
         Term annotation = Term.List(
@@ -71,8 +90,8 @@ internal static class BeamAbstractFirstAnnotationChecks
             Term.Tuple(Term.A("integer"), Position(21, 4), Term.I(0)),
             Term.Tuple(Term.A("integer"), Position(21, 12), Term.I(1))
         );
-        if (!BeamAbstractFirstAnnotation.Read(tuple).Equals(annotation)
-            || !BeamAbstractFirstAnnotation.Read(op).Equals(Position(21, 4)))
+        if (!FirstAnnotation(tuple).Equals(annotation)
+            || !FirstAnnotation(op).Equals(Position(21, 4)))
         {
             throw new InvalidOperationException(TraversalFailure);
         }

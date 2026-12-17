@@ -9,8 +9,6 @@ namespace Erlang.Tests;
 internal static class BeamTerminalEffectCallTrimChecks
 {
     internal const string TestName = "compiler/beam/trims-the-final-retained-effect-call-slot";
-    private const string Pass = "TrimSingleSlotAfterFinalCallSetup";
-    private const string Mismatch = "Expected the final ordinary call to use its outgoing argument root after the last frame trim.";
 
     private const string PlannerSource = """
         -module(beam_call_frame_reuse).
@@ -38,82 +36,48 @@ internal static class BeamTerminalEffectCallTrimChecks
             support:finish(Root).
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_terminal_effect_call_trim).
+            -export([probe/0, final/2, saved/2, shared/2, later/2]).
+
+            final(A,B) -> Root = id(A), mark(B), mark(Root), ok.
+            saved(A,B) -> Root = id(A), mark(B), mark(Root), Root.
+            shared(A,B) ->
+                Root = id(A),
+                case B of stop -> Root; _ -> mark(B), mark(Root), done end.
+            later(A,B) -> Saved = id(A), Other = id(B), mark(Saved), mark(Other), {ok,Saved}.
+            id(V) -> V.
+            mark(V) -> put(log,[V|get(log)]).
+
+            probe() ->
+                put(log,[]), ok = final(a,b), [a,b] = erase(log),
+                put(log,[]), a = saved(a,b), [a,b] = erase(log),
+                put(log,[]), a = shared(a,stop), [] = get(log),
+                done = shared(c,d), [c,d] = erase(log),
+                put(log,[]), {ok,a} = later(a,b), [b,a] = erase(log),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_terminal_effect_call_trim",
+            source,
+            "12961882b200622a7425dcd359d100f53ef07ccb37f04f5bd3a5a2e032ab4562"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         CheckSourcePlanner();
 
-        var compiler = new BeamModuleCompiler("terminal_effect_call_trim_fixture");
-        if (Rewrite(Fixture()) is not byte[] trimmed || !trimmed.SequenceEqual(Fixture(trimmed: true))
-            || Rewrite(trimmed) is not null || Rewrite(Fixture(sharedEntry: true)) is not null
-            || Rewrite(Fixture(returnSaved: true)) is not null)
-        {
-            throw new InvalidOperationException(Mismatch);
-        }
-
-        _ = Call(
-            compiler,
-            "Import",
-            "trim_probe_support",
-            "observe",
-            0
-        );
-        if (RewriteLinear(Relocation(writesLater: true)) is not null
-            || RewriteLinear(Relocation()) is not byte[] relocated
-            || !relocated.SequenceEqual(Relocation(trimmed: true)))
-        {
-            throw new InvalidOperationException("A dead slot that is written later blocks the highest candidate relocation.");
-        }
-
-        byte[] prefix =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ),
-            Allocate, U(3), U(3), Move, X(0), Y(0), Move, X(1), Y(1), Move, X(2), Y(2),
-            PutList, Y(0), X(1), X(0)
-        ];
-        byte[] invoke = [Line, U(1), LocalCall, U(1), F(2)];
-        byte[] finish = [Move, Y(0), X(0), Deallocate, U(1), Return, EndCode];
-        byte[] earlier =
-        [
-            .. prefix, InitYRegisters, ExtendedListOperand, U(1), Y(0), .. invoke,
-            TrimFrame, U(2), U(1), .. finish
-        ];
-        byte[] expected =
-        [
-            .. prefix, TrimFrame, U(1), U(2), .. invoke, TrimFrame, U(1), U(1), .. finish
-        ];
-        if (RewriteLinear(earlier, beforeListRelease: true) is not { } actual || !actual.SequenceEqual(expected)
-            || RewriteLinear(expected, beforeListRelease: true) is not null
-            || RewriteLinear([
-                .. prefix, InitYRegisters, ExtendedListOperand, U(1), Y(1), .. invoke,
-                TrimFrame, U(2), U(1), .. finish
-            ], beforeListRelease: true) is not null)
-        {
-            throw new InvalidOperationException(Mismatch);
-        }
-
         return Task.CompletedTask;
 
-        byte[]? RewriteLinear(byte[] bytes, bool beforeListRelease = false) => (byte[]?)Call(
-            compiler,
-            "TrimLinearStackFrames",
-            new ReadOnlyMemory<byte>(bytes),
-            3,
-            null,
-            null,
-            beforeListRelease
-        );
-
-        byte[]? Rewrite(byte[] bytes) => (byte[]?)Call(
-            compiler,
-            Pass,
-            new ReadOnlyMemory<byte>(bytes),
-            4
-        );
     }
 
     private static void CheckSourcePlanner()
@@ -154,44 +118,4 @@ internal static class BeamTerminalEffectCallTrimChecks
         }
     }
 
-    private static byte[] Relocation(bool writesLater = false, bool trimmed = false)
-    {
-        byte frame = U(trimmed ? 1 : 3);
-        byte source = Y(0);
-        byte[] clearOrTrim = trimmed ? [Move, Y(0), Y(2), TrimFrame, U(2), U(1)]
-            : [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
-        byte[] later = writesLater ? [Move, X(0), Y(2), Move, Y(2), X(1)] : [];
-
-        return [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ), Allocate, U(3), U(3), Move, X(0), Y(0), Move, X(1), Y(1),
-            Move, X(2), Y(2), .. clearOrTrim, Line, U(1), ExternalCall, U(0), U(0),
-            .. later, Move, source, X(0), Deallocate, frame, Return, EndCode
-        ];
-    }
-
-    private static byte[] Fixture(bool trimmed = false, bool sharedEntry = false, bool returnSaved = false)
-    {
-        byte[] released = trimmed ? [TrimFrame, U(1), U(0)] : [];
-        byte[] marker = sharedEntry ? [Label, U(3)] : [];
-        byte source = returnSaved ? Y(0) : A(1);
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            Allocate, U(2), U(2), Move, X(0), Y(0), Move, X(1), Y(1),
-            Move, Y(0), X(0), TrimFrame, U(1), U(1), LocalCall, U(1), F(2),
-            .. marker, Move, Y(0), X(0), .. released, Line, U(1), LocalCall, U(1), F(2),
-            Move, source, X(0), Deallocate, U(trimmed ? 0 : 1), Return, EndCode
-        ];
-    }
 }

@@ -1,70 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamTerminalTryLandingCopiesChecks
 {
     internal const string TestName = "compiler/beam/removes-dead-terminal-try-copies-in-sibling-handlers";
-    private const string Module = "beam_terminal_try_landing_copies_probe";
-    private const string WrongLayout = "Removing dead exception copies must preserve values read by a sibling handler.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler(Module);
-        Verify(compiler, liveSecondReason: false);
-        Verify(compiler, liveSecondReason: true);
+        const string source = """
+            -module(beam_terminal_try_landing_copies).
+            -export([probe/0, siblings/2, reason/2]).
 
-        return Task.CompletedTask;
-    }
+            siblings(first,X) -> try length(X) catch error:_ -> first_error end;
+            siblings(second,X) -> try element(1,X) catch error:_ -> second_error end.
+            reason(first,X) -> try length(X) catch error:_ -> first_error end;
+            reason(second,X) -> try element(1,X) catch error:R -> {second_error,R} end.
 
-    private static void Verify(BeamModuleCompiler compiler, bool liveSecondReason)
-    {
-        byte[] original = Fixture(compacted: false, liveSecondReason: liveSecondReason);
-        byte[] expected = Fixture(compacted: true, liveSecondReason: liveSecondReason);
-        if (Rewrite(compiler, original) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(compiler, actual) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
-    }
-
-    private static byte[] Fixture(bool compacted, bool liveSecondReason)
-    {
-        byte[] copies = [Move, X(0), Y(1), Move, X(1), Y(2), Move, X(2), X(0), Move, X(0), Y(3)];
-        byte[] first = compacted ? [] : copies;
-        byte[] second = compacted && !liveSecondReason ? [] : copies;
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            IsLess, F(4), X(0), A(1),
-            .. Arm(3), Label, U(3), TryCase, Y(0), .. first, Move, A(1), X(0),
-            Deallocate, U(4), Return,
-            Label, U(4), .. Arm(5), Label, U(5), TryCase, Y(0), .. second,
-            Move, liveSecondReason ? Y(2) : A(1), X(0), Deallocate, U(4), Return, EndCode
-        ];
-
-        static byte[] Arm(int handler) =>
-        [
-            Allocate, U(4), U(1), InitYRegisters, ExtendedListOperand, U(3), Y(1), Y(2), Y(3),
-            TryEnter, Y(0), F(handler), ExternalCall, U(1), U(0),
-            TryEnd, Y(0), Deallocate, U(4), Return
-        ];
-    }
-
-    private static byte[]? Rewrite(BeamModuleCompiler compiler, ReadOnlyMemory<byte> code) =>
-        (byte[]?)Call(
-            compiler,
-            "RemoveTerminalTryLandingCopies",
-            code,
-            6
+            probe() ->
+                2 = siblings(first,[a,b]), first_error = siblings(first,none),
+                a = siblings(second,{a}), second_error = siblings(second,none),
+                first_error = reason(first,none), {second_error,badarg} = reason(second,none),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_terminal_try_landing_copies",
+            source,
+            "3f78468f01d78a70f46be5c707ff6226abfa3bba7f1b07f9c0271f146c9cf402"
         );
+    }
 }

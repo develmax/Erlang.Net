@@ -46,12 +46,12 @@ internal static class BeamNumericRecordOperandChecks
         ));
         _ = BeamAdjacentNumericResultChecks.InstructionInputType(
             positive,
-            AllocateHeap,
-            2,
+            TestHeap,
+            1,
             first: true
         );
         if (ReadValueType(positive) != NumberType || ReadValueType(disabled, required: false) is not null
-            || ReadValueType(clobber) is not null || ReadValueType(call) is not null
+            || ReadValueType(clobber) is not null || ReadValueType(call) != NumberType
             || ReadValueType(join) is not null || ReadValueType(bounded) == NumberType)
         {
             throw new InvalidOperationException(Failure);

@@ -1,83 +1,37 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamCaughtTailArgumentsChecks
 {
     internal const string TestName = "compiler/beam/forwards-caught-value-to-shared-tail-arguments";
-    private const string WrongLayout = "Both exception branches and the successful call must pass their original result to the shared tail.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_caught_tail_arguments");
-        _ = Call(compiler, "Intern", "throw");
-        _ = Call(compiler, "Intern", "exit_value");
-        _ = Call(compiler, "Intern", "wrapped");
-        if (Apply(Fixture(), 6) is not ValueTuple<ReadOnlyMemory<byte>, int> forwarded
-            || forwarded.Item2 != 5 || !forwarded.Item1.Span.SequenceEqual(Fixture(forwarded: true))
-            || Apply(forwarded.Item1, 5) is not null || Apply(Fixture(usesTrace: true), 6) is not null
-            || Apply(Fixture(observesNonreceiver: true), 6) is not null
-            || Apply(Fixture(missingProtectedLine: true), 6) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_caught_tail_arguments).
+            -export([probe/0, relay/2, observed/2]).
 
-        return Task.CompletedTask;
+            relay(Receiver, X) ->
+                Value = try produce(X) catch throw:R -> R; exit:R -> {failed,R} end,
+                deliver(Receiver,Value).
+            observed(Receiver, X) ->
+                Value = try produce(X) catch C:R:Trace -> {C,R,is_list(Trace)} end,
+                {X,deliver(Receiver,Value)}.
+            produce({throw,R}) -> throw(R);
+            produce({exit,R}) -> exit(R);
+            produce(X) -> X.
+            deliver(To,V) -> {To,V}.
 
-        object? Apply(ReadOnlyMemory<byte> code, int labels) => Call(
-            compiler,
-            "KeepCaughtResultInTailArguments",
-            code,
-            labels
+            probe() ->
+                {a,ok} = relay(a,ok), {b,t} = relay(b,{throw,t}),
+                {c,{failed,e}} = relay(c,{exit,e}),
+                {{throw,x},{d,{throw,x,true}}} = observed(d,{throw,x}),
+                {p,{d,p}} = observed(d,p),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_caught_tail_arguments",
+            source,
+            "b611a2de2ce67b4b0543e8ca5fe82e7db90ab4fa2da11417f487f5e3d7c5127d"
         );
-    }
-
-    private static byte[] Fixture(
-        bool forwarded = false,
-        bool usesTrace = false,
-        bool observesNonreceiver = false,
-        bool missingProtectedLine = false
-    )
-    {
-        byte[] header =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                4
-            )
-        ];
-        byte[] callLocation = missingProtectedLine ? [] : [Line, U(1)];
-        byte receiver = X(observesNonreceiver ? 2 : 3);
-        byte reason = Y(usesTrace ? 0 : 1);
-        if (forwarded)
-        {
-            return
-            [
-                .. header, Allocate, U(2), U(4), Move, X(3), Y(0), TryEnter, Y(1), F(3),
-                .. callLocation, ExternalCall, U(3), U(0), TryEnd, Y(1), Move, X(0), X(1), Jump, F(4),
-                Label, U(3), TryCase, Y(1), ExactNotEqualTest, F(4), ExtendedTypedRegisterOperand, X(0), U(1), A(2),
-                TestHeap, U(6), U(2), PutTuple, X(0), ExtendedListOperand, U(2), A(3), X(1),
-                PutTuple, X(1), ExtendedListOperand, U(2), A(4), X(0), Label, U(4),
-                Move, Y(0), X(0), Line, U(2), TailExternalCallWithFrame, U(2), U(1), U(2), EndCode
-            ];
-        }
-
-        return
-        [
-            .. header, Allocate, U(4), U(4), InitYRegisters, ExtendedListOperand, U(2), Y(0), Y(1),
-            Move, receiver, Y(2), TryEnter, Y(3), F(3),
-            .. callLocation, ExternalCall, U(3), U(0), TryEnd, Y(3), Jump, F(5),
-            Label, U(3), TryCase, Y(3), Move, X(1), Y(1), Move, X(0), Y(3), Move, X(2), X(0), Move, X(0), Y(0),
-            ExactEqualTest, F(4), Y(3), A(2), Move, Y(1), X(0), Jump, F(5),
-            Label, U(4), TestHeap, U(6), U(0), PutTuple, X(0), ExtendedListOperand, U(2), A(3), reason,
-            PutTuple, X(0), ExtendedListOperand, U(2), A(4), X(0), Label, U(5),
-            Move, X(0), Y(3), Move, Y(3), X(1), Move, Y(2), X(0),
-            Line, U(2), TailExternalCallWithFrame, U(2), U(1), U(4), EndCode
-        ];
     }
 }

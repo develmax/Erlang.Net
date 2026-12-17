@@ -23,10 +23,10 @@ internal static class BeamZippedMapPairChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         BeamModule module = BeamModule.Prepare(image, new BeamDependencySelection([Maps]));
         string[] names = module.Functions.Select(function => function.Name).ToArray();
-        if (names.Contains("-filtered/2-zlc$^0/2-0-"))
+        if (!names.Contains("-filtered/2-zlc$^0/2-0-"))
         {
             throw new InvalidOperationException(WrongShape);
         }

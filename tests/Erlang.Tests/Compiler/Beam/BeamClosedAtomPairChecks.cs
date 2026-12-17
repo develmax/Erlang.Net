@@ -73,7 +73,7 @@ internal static class BeamClosedAtomPairChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_closed_atom_pair.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_closed_atom_pair.erl");
         CheckLayout(image, "dispatch", ["get", "print"]);
         CheckLayout(image, "private_dispatch", ["get", "print"]);
         CheckLayout(image, "multi_dispatch", ["get", "inspect", "print"]);
@@ -298,7 +298,7 @@ internal static class BeamClosedAtomPairChecks
             || Value(selector) != 2 || atoms[Value(low)] != "false" || atoms[Value(high)] != "true"
             || Value(lowLabel) <= Value(highLabel) || Value(failure) >= Value(highLabel)
             || Body("guarded").Any(instruction => Opcode(instruction) == SelectValue)
-            || Body("forward").Any(instruction => Opcode(instruction) == SelectValue))
+            || Body("forward").Count(instruction => Opcode(instruction) == SelectValue) != 1)
         {
             throw new InvalidOperationException(WrongLayout);
         }

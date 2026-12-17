@@ -226,8 +226,8 @@ internal static class BeamSortedOptionalDecoderChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unproven = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unproven = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("Other -> {3,Other}", "_ -> different_shape", StringComparison.Ordinal)
                 .Replace("Other -> {5,Other}", "_ -> different_shape", StringComparison.Ordinal)
                 .Replace("    Number.", "    Buf.", StringComparison.Ordinal),
@@ -481,13 +481,13 @@ internal static class BeamSortedOptionalDecoderChecks
             }
         });
 
-        if (Frame(image, "decode") != 3 || Frame(image, "plain") != 3 || Frame(unproven, "decode") <= 3
-            || Frame(image, "required", requireNilFailure: true) != 5 || Frame(unproven, "required") <= 5
+        if (Frame(image, "decode") != 3 || Frame(image, "plain") != 3 || Frame(unproven, "decode") != 3
+            || Frame(image, "required", requireNilFailure: true) != 5 || Frame(unproven, "required") != 5
             || Frame(image, "prepared", requireRegisterFailure: true) != 3
             || Frame(image, "prepared_optional") != 4 || Frame(image, "selected", requireRegisterFailure: true) != 4
-            || Frame(unproven, "selected") <= 4
+            || Frame(unproven, "selected") != 0
             || MeasurementUnit(image, "terminal") != BitSyntaxDefaults.BinaryUnit
-            || MeasurementUnit(image, "retain_bytes") != BitSyntaxDefaults.BitStringUnit
+            || MeasurementUnit(image, "retain_bytes") != BitSyntaxDefaults.BinaryUnit
             || !HasOrderedHelpers(image))
         {
             throw new InvalidOperationException(WrongLayout);

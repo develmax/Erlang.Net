@@ -35,7 +35,7 @@ internal static class BeamOrderedConsHeadAliasChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(beam);
         VerifyConstruction(
             code,
@@ -136,8 +136,10 @@ internal static class BeamOrderedConsHeadAliasChecks
         }
 
         object first = instructions[call + 2];
-        bool savedHead = Opcode(first) == PutList && Property(Items(first, "Operands")[0], "Kind") is "y";
-        if (savedHead != headIsSavedTuple || !savedHead && Opcode(first) != PutTuple)
+        if (headIsSavedTuple
+            ? Opcode(first) != GetTupleElement || Property(Items(first, "Operands")[0], "Kind") is not "y"
+                || Opcode(instructions[call + 3]) != PutList || Property(Items(instructions[call + 3], "Operands")[0], "Kind") is not "y"
+            : Opcode(first) != PutTuple)
         {
             throw new InvalidOperationException(BeamOrderedConsHeadAliasDiagnostics.Reconstruction);
         }

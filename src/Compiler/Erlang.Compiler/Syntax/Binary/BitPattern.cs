@@ -77,7 +77,7 @@ public sealed record BitPattern(IReadOnlyList<BitPatternSegment> Segments) : Pat
         out matched
     );
 
-    private bool ReadFields(
+    internal bool ReadFields(
         BitString input,
         byte[] bytes,
         int start,

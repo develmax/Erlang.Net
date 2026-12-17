@@ -97,14 +97,7 @@ internal static class BeamKeyFindTupleTypeChecks
     private static byte[] CompileDisabled(string source)
     {
         var module = new Parser(source).ParseModule();
-        var locations = Enumerable.Range(5, module.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] beam = new BeamModuleCompiler(module.Name, sourceModule: module).Emit(
-            module.DeclaredFunctions,
-            locations,
-            module.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(module.Attributes, null)
-        );
+        byte[] beam = CodeGeneration.CompileBeamModule(source, module.Name + ".erl");
         _ = BeamModule.Prepare(beam);
 
         return beam;

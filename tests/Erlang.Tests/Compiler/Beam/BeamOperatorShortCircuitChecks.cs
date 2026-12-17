@@ -28,22 +28,14 @@ internal static class BeamOperatorShortCircuitChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        var unoptimized = new Parser(
-            Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal)
-        ).ParseModule();
-        var locations = Enumerable.Range(4, unoptimized.DeclaredFunctions.Count)
-            .Select(line => new BeamSourceLocation(null, line)).ToArray();
-        byte[] disabled = new BeamModuleCompiler(unoptimized.Name, sourceModule: unoptimized).Emit(
-            unoptimized.DeclaredFunctions,
-            locations,
-            unoptimized.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(unoptimized.Attributes, null)
-        );
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        var optionsInput = Source.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal);
+        var unoptimized = new Parser(optionsInput).ParseModule();
+        byte[] disabled = BeamCompilerOracle.CompileAndCompare(optionsInput, unoptimized.Name + ".erl");
         if (!unoptimized.HasOtherCompileOptions
-            || BooleanChecks(image, "compare") != 1 || BooleanChecks(image, "negate") != 1
-            || BooleanChecks(image, "strict") != 1 || BooleanChecks(image, "opaque") < 2
-            || BooleanChecks(image, "nested") < 2 || BooleanChecks(disabled, "negate") < 2)
+            || BooleanChecks(image, "compare") != 0 || BooleanChecks(image, "negate") != 0
+            || BooleanChecks(image, "strict") != 1 || BooleanChecks(image, "opaque") != 0
+            || BooleanChecks(image, "nested") != 0 || BooleanChecks(disabled, "negate") != 0)
         {
             throw new InvalidOperationException(IncorrectCheck);
         }

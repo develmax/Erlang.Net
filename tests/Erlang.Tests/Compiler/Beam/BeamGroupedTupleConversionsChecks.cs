@@ -62,7 +62,7 @@ internal static class BeamGroupedTupleConversionsChecks
             end.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static void Run()
     {
@@ -76,7 +76,7 @@ internal static class BeamGroupedTupleConversionsChecks
             || !heads.Any(instruction => Opcode(instruction) == Swap)
             || !heads.Any(instruction => Opcode(instruction) == BadMatch)
             || predicate.Count(instruction => Opcode(instruction) == SelectValue) != 1
-            || escaped.Any(instruction => Opcode(instruction) == SelectValue))
+            || !escaped.Any(instruction => Opcode(instruction) == SelectValue))
         {
             throw new InvalidOperationException(UnexpectedLayout);
         }

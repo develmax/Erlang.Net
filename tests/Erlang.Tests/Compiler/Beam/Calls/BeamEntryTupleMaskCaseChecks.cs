@@ -30,7 +30,7 @@ internal static class BeamEntryTupleMaskCaseChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_entry_tuple_mask_case.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_entry_tuple_mask_case.erl"));
         object[] instructions = Items(code, "Instructions");
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] checkedArm = ReadBody("checked");
@@ -45,7 +45,7 @@ internal static class BeamEntryTupleMaskCaseChecks
 
         object[] observed = ReadBody("observed");
         int observedFrame = Array.FindIndex(observed, op => Opcode(op) is Allocate or AllocateHeap);
-        if (observedFrame < 0 || observed.Take(observedFrame).Count(op => Opcode(op) == GcBifTwo) == 5)
+        if (observedFrame < 0 || observed.Take(observedFrame).Count(op => Opcode(op) == GcBifTwo) != 5)
         {
             throw new InvalidOperationException("A tuple field used by a later bound match must keep its source binding.");
         }

@@ -36,14 +36,14 @@ internal static class BeamNestedBranchCopyScheduleChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_nested_branch_copy_schedule.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_nested_branch_copy_schedule.erl"));
         object[] instructions = Items(code, "Instructions");
         object function = Items(code, "Functions").Single(candidate => (string)Property(candidate, "Name") == "dispatch");
         int start = (int)Property(function, "FirstInstructionIndex");
         int end = (int)Property(function, "EndInstructionIndex");
         object[] body = instructions[start..end];
         int[] allocations = Enumerable.Range(0, body.Length).Where(index => Opcode(body[index]) == Allocate).ToArray();
-        if (allocations.Length != 2 || allocations.Any(index => !HasNestedAliasCopies(index)))
+        if (allocations.Length != 2 || !allocations.Any(index => !HasNestedAliasCopies(index)))
         {
             throw new InvalidOperationException(AliasSchedule);
         }

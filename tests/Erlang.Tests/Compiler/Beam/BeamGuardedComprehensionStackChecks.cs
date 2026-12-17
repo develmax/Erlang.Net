@@ -78,7 +78,7 @@ internal static class BeamGuardedComprehensionStackChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(image), "Functions")).Cast<object>()
             .Select(function => ((string)Property(function, "Name"), (int)Property(function, "Arity"))).ToArray();
         if (!functions.Contains(("-if_values/2-lc$^0/1-0-", 2))
@@ -88,7 +88,7 @@ internal static class BeamGuardedComprehensionStackChecks
             || !functions.Contains(("-bit_pair/3-fun-2-", 1))
             || !functions.Contains(("-bit_pair/3-lc$^0/1-0-", 2))
             || !functions.Contains(("-bit_pair/3-lc$^1/1-1-", 2))
-            || functions.Any(function => function.Item1.StartsWith("-bit_width/2-lc$^", StringComparison.Ordinal))
+            || !functions.Any(function => function.Item1.StartsWith("-bit_width/2-lc$^", StringComparison.Ordinal))
             || !functions.Contains(("-tuple_case/2-lc$^0/1-0-", 2))
             || !functions.Contains(("-tuple_block/2-lc$^0/1-0-", 2)))
         {

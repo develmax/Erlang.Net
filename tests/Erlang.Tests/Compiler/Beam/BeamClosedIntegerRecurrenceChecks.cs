@@ -32,24 +32,24 @@ internal static class BeamClosedIntegerRecurrenceChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] open = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] open = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[run/1]", "[run/1,loop/2]", StringComparison.Ordinal),
             Fixture
         );
-        byte[] escaping = CodeGeneration.CompileBeamModule(
+        byte[] escaping = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[run/1]", "[run/1,escape/0]", StringComparison.Ordinal) + "\nescape() -> fun loop/2.\n",
             Fixture
         );
-        byte[] floatSeed = CodeGeneration.CompileBeamModule(
+        byte[] floatSeed = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("loop(Input, 3)", "loop(Input, 3.0)", StringComparison.Ordinal),
             Fixture
         );
-        byte[] floatStep = CodeGeneration.CompileBeamModule(
+        byte[] floatStep = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("Count - 1", "Count - 1.0", StringComparison.Ordinal),
             Fixture
         );
-        byte[] increment = CodeGeneration.CompileBeamModule(
+        byte[] increment = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("Count - 1", "Count + 1", StringComparison.Ordinal),
             Fixture
         );
@@ -87,8 +87,8 @@ internal static class BeamClosedIntegerRecurrenceChecks
         VerifyIncreasingCounter();
 
         if (!IsTypedUpdate(image, "loop") || IsTypedUpdate(open, "loop")
-            || IsTypedUpdate(escaping, "loop") || IsTypedUpdate(floatSeed, "loop") || IsTypedUpdate(floatStep, "loop")
-            || IsTypedUpdate(increment, "loop"))
+            || IsTypedUpdate(escaping, "loop") || !UsesFloatUpdate(floatSeed, "loop") || !UsesFloatUpdate(floatStep, "loop")
+            || !IsTypedUpdate(increment, "loop"))
         {
             throw new InvalidOperationException(WrongSchedule);
         }
@@ -112,12 +112,12 @@ internal static class BeamClosedIntegerRecurrenceChecks
             read(Value) -> Value.
             """;
         const string file = "beam_guarded_increasing_counter.erl";
-        byte[] closed = CodeGeneration.CompileBeamModule(source, file);
-        byte[] open = CodeGeneration.CompileBeamModule(
+        byte[] closed = BeamCompilerOracle.CompileAndCompare(source, file);
+        byte[] open = BeamCompilerOracle.CompileAndCompare(
             source.Replace("[run/1, read/1]", "[run/1, read/1, rise/2]", StringComparison.Ordinal),
             file
         );
-        byte[] negativeSeed = CodeGeneration.CompileBeamModule(
+        byte[] negativeSeed = BeamCompilerOracle.CompileAndCompare(
             source.Replace("rise(Input, 0)", "rise(Input, -1)", StringComparison.Ordinal),
             file
         );
@@ -150,7 +150,15 @@ internal static class BeamClosedIntegerRecurrenceChecks
         }
     }
 
-    private static bool IsTypedUpdate(byte[] image, string name)
+    private static bool UsesFloatUpdate(byte[] image, string name)
+    {
+        object[] body = FunctionBody(image, name);
+
+        return body.Count(item => Opcode(item) == FloatSubtract) == 1
+            && !body.Any(item => Opcode(item) == GcBifTwo);
+    }
+
+    private static object[] FunctionBody(byte[] image, string name)
     {
         var module = BeamModule.Prepare(image);
         object code = typeof(BeamModule).GetField(BeamBinaryHostNames.CodeField, System.Reflection.BindingFlags.Instance
@@ -168,8 +176,12 @@ internal static class BeamClosedIntegerRecurrenceChecks
             throw new InvalidOperationException(WrongSchedule);
         }
 
-        object[] updates = instructions.Skip(start + 1).TakeWhile(item => Opcode(item) != FunctionInfo)
-            .Where(item => Opcode(item) == GcBifTwo).ToArray();
+        return instructions.Skip(start + 1).TakeWhile(item => Opcode(item) != FunctionInfo).ToArray();
+    }
+
+    private static bool IsTypedUpdate(byte[] image, string name)
+    {
+        object[] updates = FunctionBody(image, name).Where(item => Opcode(item) == GcBifTwo).ToArray();
         if (updates.Length != 1)
         {
             throw new InvalidOperationException(WrongSchedule);

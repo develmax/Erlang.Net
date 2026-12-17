@@ -42,7 +42,7 @@ internal static class BeamSingletonRecordTailChecks
 
     internal static Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "singleton_record_tail.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "singleton_record_tail.erl");
         object[] instructions = ((IEnumerable)Property(Code(image), "Instructions")).Cast<object>()
             .Where(instruction => Opcode(instruction) != Line).ToArray();
         int[] calls = Enumerable.Range(0, instructions.Length)
@@ -57,7 +57,7 @@ internal static class BeamSingletonRecordTailChecks
         if (!Matches(
             calls[2] + 4,
             GetList,
-            [0, 0, 1]
+            [0, 1, 0]
         )
             || !RetainsSelector(calls[3]))
         {

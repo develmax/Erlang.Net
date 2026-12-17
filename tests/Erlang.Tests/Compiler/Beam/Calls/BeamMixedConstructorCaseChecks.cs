@@ -118,7 +118,7 @@ internal static class BeamMixedConstructorCaseChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(beam);
         AssertDispatch(code, Read, endsWithCaseError: true);
         AssertDispatch(code, "with_default", endsWithCaseError: false);
@@ -133,7 +133,6 @@ internal static class BeamMixedConstructorCaseChecks
             "proof",
             endsWithCaseError: true,
             callOpcode: LocalCall,
-            closedAtom: true,
             typedTag: true
         );
         AssertDispatch(
@@ -148,7 +147,7 @@ internal static class BeamMixedConstructorCaseChecks
             "unknown_tag",
             endsWithCaseError: true,
             callOpcode: LocalCall,
-            closedAtom: true
+            typedTag: true
         );
 
         var image = BeamModule.Prepare(beam, new BeamDependencySelection([Provider]));
@@ -240,7 +239,6 @@ internal static class BeamMixedConstructorCaseChecks
         string function,
         bool endsWithCaseError,
         byte callOpcode = ExternalCall,
-        bool closedAtom = false,
         bool typedTag = false
     )
     {
@@ -268,7 +266,7 @@ internal static class BeamMixedConstructorCaseChecks
         if (OperandValue(guard, 1) != 0 || OperandValue(select, 0) != 0
             || OperandValue(select, 3) != 2 || OperandValue(select, 5) != 3
             || arityThree < 0 || arityThree >= arityTwo || arityTwo >= atomEntry || atomEntry >= failEntry
-            || checksAtom == closedAtom
+            || !checksAtom
             || (Opcode(body[failEntry + 1]) == CaseEnd) != endsWithCaseError)
         {
             throw new InvalidOperationException(BeamMixedConstructorCaseDiagnostics.Partition);

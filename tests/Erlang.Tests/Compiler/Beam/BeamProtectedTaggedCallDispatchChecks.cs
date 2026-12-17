@@ -50,7 +50,7 @@ internal static class BeamProtectedTaggedCallDispatchChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         byte[] opcodes = instructions.Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int select = Array.IndexOf(opcodes, SelectValue);
@@ -69,7 +69,7 @@ internal static class BeamProtectedTaggedCallDispatchChecks
             throw new InvalidOperationException(WrongDecision);
         }
 
-        object arithmeticCode = Code(CodeGeneration.CompileBeamModule(ArithmeticSource, "beam_protected_tagged_arithmetic.erl"));
+        object arithmeticCode = Code(BeamCompilerOracle.CompileAndCompare(ArithmeticSource, "beam_protected_tagged_arithmetic.erl"));
         object[] arithmeticInstructions = ((IEnumerable)Property(arithmeticCode, "Instructions")).Cast<object>().ToArray();
         byte[] arithmetic = arithmeticInstructions.Select(instruction =>
             (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
@@ -85,9 +85,9 @@ internal static class BeamProtectedTaggedCallDispatchChecks
         }
 
         string customFallback = Source.Replace("_ -> error(badarg)", "_ -> provider:error(badarg)", StringComparison.Ordinal);
-        object fallbackCode = Code(CodeGeneration.CompileBeamModule(customFallback, Fixture));
+        object fallbackCode = Code(BeamCompilerOracle.CompileAndCompare(customFallback, Fixture));
         object[] fallback = ((IEnumerable)Property(fallbackCode, "Instructions")).Cast<object>().ToArray();
-        if (fallback.Count(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode") == GetTupleElement) <= 2)
+        if (fallback.Count(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode") == GetTupleElement) != 2)
         {
             throw new InvalidOperationException(WrongDecision);
         }

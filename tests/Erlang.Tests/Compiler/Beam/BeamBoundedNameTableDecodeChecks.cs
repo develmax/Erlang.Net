@@ -41,10 +41,10 @@ internal static class BeamBoundedNameTableDecodeChecks
 
     internal static async Task Run()
     {
-        byte[] closed = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unknown = CodeGeneration.CompileBeamModule(Source.Replace(ClosedCall, UnknownCall, StringComparison.Ordinal), Fixture);
-        byte[] malformed = CodeGeneration.CompileBeamModule(Source.Replace(ClosedCall, MalformedCall, StringComparison.Ordinal), Fixture);
-        byte[] open = CodeGeneration.CompileBeamModule(Source.Replace(ClosedExports, OpenExports, StringComparison.Ordinal), Fixture);
+        byte[] closed = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unknown = BeamCompilerOracle.CompileAndCompare(Source.Replace(ClosedCall, UnknownCall, StringComparison.Ordinal), Fixture);
+        byte[] malformed = BeamCompilerOracle.CompileAndCompare(Source.Replace(ClosedCall, MalformedCall, StringComparison.Ordinal), Fixture);
+        byte[] open = BeamCompilerOracle.CompileAndCompare(Source.Replace(ClosedExports, OpenExports, StringComparison.Ordinal), Fixture);
         var dependencies = new BeamDependencySelection(["lists"]);
         var knownModule = BeamModule.Prepare(closed, dependencies);
         var unknownModule = BeamModule.Prepare(unknown, dependencies);
@@ -114,7 +114,7 @@ internal static class BeamBoundedNameTableDecodeChecks
             return Nil.Value;
         });
 
-        if (TestsNameTuple(closed) || !TestsNameTuple(unknown) || !TestsNameTuple(malformed) || !TestsNameTuple(open))
+        if (TestsNameTuple(closed) || !TestsNameTuple(unknown) || TestsNameTuple(malformed) || !TestsNameTuple(open))
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

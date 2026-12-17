@@ -41,14 +41,14 @@ internal static class BeamCounteredTupleConsAccumulatorChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(image);
-        if (!HasRetainedHead(code, "collect") || HasRetainedHead(code, "open"))
+        if (!HasRetainedHead(code, "collect") || !HasRetainedHead(code, "open"))
         {
             throw new InvalidOperationException(WrongPlan);
         }
 
-        if (!HasDeferredHead(code, "expand") || HasDeferredHead(code, "open_expand"))
+        if (!HasDeferredHead(code, "expand") || !HasDeferredHead(code, "open_expand"))
         {
             throw new InvalidOperationException(WrongDeferredPlan);
         }

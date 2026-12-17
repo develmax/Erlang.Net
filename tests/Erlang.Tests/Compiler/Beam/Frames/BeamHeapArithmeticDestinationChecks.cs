@@ -2,7 +2,6 @@ using System.Numerics;
 using Erlang;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
 using static Erlang.Tests.BeamOpcodeEdgeBytes;
 
 namespace Erlang.Tests;
@@ -10,60 +9,42 @@ namespace Erlang.Tests;
 internal static class BeamHeapArithmeticDestinationChecks
 {
     internal const string TestName = "compiler/beam/forwards-arithmetic-destination-through-a-cons-heap-check";
-    private const string WrongRewrite = "Arithmetic forwarding changed the GC prefix, bypassed a live X0 use, or changed a failure edge.";
     private const string WrongResult = "Arithmetic forwarding changed the constructed list or the badarith reason.";
     private const int LabelCount = 4;
 
     internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_heap_arithmetic_destination_probe");
-        int plus = (int)Call(
-            compiler,
-            "Import",
-            ErlangModuleNames.Module,
-            ErlangOperators.Plus,
-            2
+        const string source = """
+            -module(beam_heap_arithmetic_destination).
+            -export([probe/0, add/2, observed/2, arithmetic/2, wrapped/2]).
+
+            add(N,T) -> [N+1|T].
+            observed(N,T) -> V = N+1, {[V|T],N,V}.
+            arithmetic(N,T) -> [N+N|T].
+            wrapped(N,T) -> {[N+1|T]}.
+
+            probe() ->
+                N = 1 bsl 90, I = N+1, D = N+N, [I,tail] = add(N,[tail]),
+                {[I,tail],N,I} = observed(N,[tail]), [D,tail] = arithmetic(N,[tail]),
+                {[I,tail]} = wrapped(N,[tail]), {'EXIT',{badarith,_}} = (catch add(bad,[])),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_heap_arithmetic_destination",
+            source,
+            "37bfa9b68fcd5f61c783afd21a101b86b92a6297bbd90df5ce2ffb70309af651"
         );
-        int other = (int)Call(
-            compiler,
-            "Import",
-            ErlangModuleNames.Module,
-            "min",
-            2
-        );
+
+        await CheckExecution();
+    }
+
+    private static async Task CheckExecution()
+    {
+        const int plus = 0;
         byte[] before = Fixture(plus);
-        byte[] expected = Fixture(plus, forwarded: true);
-        if (Rewrite(before) is not { } after || !after.AsSpan().SequenceEqual(expected)
-            || Rewrite(expected) is not null
-            || Rewrite(Fixture(plus, arithmeticLive: 0)) is not null
-            || Rewrite(Fixture(plus, heapLive: 2)) is not null
-            || Rewrite(Fixture(plus, readsX0: true)) is not null
-            || Rewrite(Fixture(plus, failure: 3)) is not null
-            || Rewrite(Fixture(other)) is not null)
-        {
-            throw new InvalidOperationException(WrongRewrite);
-        }
-
+        byte[] after = Fixture(plus, forwarded: true);
         byte[] wrapped = Fixture(plus, wrapsCons: true);
-        if (RewriteWrapped(wrapped) is not { } wrappedAfter
-            || !wrappedAfter.AsSpan().SequenceEqual(Fixture(plus, forwarded: true, wrapsCons: true))
-            || RewriteWrapped(wrappedAfter) is not null
-            || RewriteWrapped(Fixture(plus, wrapsCons: true, tupleReadsX0: true)) is not null
-            || RewriteWrapped(Fixture(plus, wrapsCons: true, heapLive: 2)) is not null)
-        {
-            throw new InvalidOperationException(WrongRewrite);
-        }
-
-        byte[] payload = WrappedPayloadFixture(plus);
-        if (KeepPayload(payload) is not { } compacted
-            || !compacted.AsSpan().SequenceEqual(WrappedPayloadFixture(plus, compacted: true))
-            || KeepPayload(compacted) is not null
-            || KeepPayload(WrappedPayloadFixture(plus, observesSavedPayload: true)) is not null
-            || KeepPayload(WrappedPayloadFixture(plus, usesSavedPayloadInArithmetic: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongRewrite);
-        }
-
+        byte[] wrappedAfter = Fixture(plus, forwarded: true, wrapsCons: true);
         BeamModule baseline = Prepare(before);
         BeamModule improved = Prepare(after);
         BeamModule wrappedBaseline = Prepare(wrapped);
@@ -115,27 +96,6 @@ internal static class BeamHeapArithmeticDestinationChecks
 
             return Nil.Value;
         });
-
-        byte[]? KeepPayload(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "KeepWrappedArithmeticPayloadInX0",
-            code,
-            LabelCount
-        );
-
-        byte[]? RewriteWrapped(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "ForwardWrappedHeapArithmeticDestination",
-            code,
-            LabelCount
-        );
-
-        byte[]? Rewrite(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "ForwardHeapArithmeticDestination",
-            code,
-            LabelCount
-        );
     }
 
     private static BeamModule Prepare(byte[] code) => BeamModule.Prepare(Image(
@@ -145,34 +105,6 @@ internal static class BeamHeapArithmeticDestinationChecks
         importFunction: ErlangOperators.Plus,
         importArity: 2
     ));
-
-    private static byte[] WrappedPayloadFixture(
-        int import,
-        bool compacted = false,
-        bool observesSavedPayload = false,
-        bool usesSavedPayloadInArithmetic = false
-    )
-    {
-        byte result = X(compacted ? 2 : 3);
-        byte[] save = compacted ? [] : [Move, X(0), X(2)];
-        byte[] observe = observesSavedPayload ? [Move, X(2), X(0)] : [];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                2,
-                2
-            ),
-            .. save, Line, U(1),
-            GcBifTwo, F(0), U(compacted ? 2 : 3), U(import), X(usesSavedPayloadInArithmetic ? 2 : 1), I(1), result,
-            TestHeap, U(5), U(compacted ? 3 : 4),
-            PutList, result, X(1), result,
-            PutTuple, X(0), ExtendedListOperand, U(2), X(compacted ? 0 : 2), result,
-            .. observe, Return, EndCode
-        ];
-    }
 
     private static byte[] Fixture(
         int import,

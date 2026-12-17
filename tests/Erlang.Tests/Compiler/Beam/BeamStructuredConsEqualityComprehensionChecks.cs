@@ -48,14 +48,14 @@ internal static class BeamStructuredConsEqualityComprehensionChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Module + ".erl");
         object code = Code(beam);
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => ((string)Property(function, "Name"), (int)Property(function, "Arity"))).ToArray();
         var partition = functions.Where(function => function.Item1.StartsWith("-partition/2-lc$^", StringComparison.Ordinal));
         if (!partition.SequenceEqual([("-partition/2-lc$^1/1-0-", 1), ("-partition/2-lc$^0/1-1-", 1)])
-            || functions.Any(function => function.Item1.StartsWith("-bare/3-lc$^", StringComparison.Ordinal)
+            || !functions.Any(function => function.Item1.StartsWith("-bare/3-lc$^", StringComparison.Ordinal)
                 || function.Item1.StartsWith("-mixed/3-lc$^", StringComparison.Ordinal)))
         {
             throw new InvalidOperationException("Repeated cons head bindings must preserve the pinned comprehension order.");

@@ -103,7 +103,7 @@ internal static class BeamWxFontConstructorOverloadChecks
             "Effective,case erlang:get(wx_env) of {wx_env,W,_,_} -> W; _ -> erlang:error({wx,unknown_env}) end,1853",
             StringComparison.Ordinal
         );
-        if (ReadFunctions(bound)("construct", 5).Body.Count(instruction => Opcode(instruction) == AllocateHeap) == 2)
+        if (ReadFunctions(bound)("construct", 5).Body.Count(instruction => Opcode(instruction) == AllocateHeap) != 2)
         {
             throw new InvalidOperationException(WrongBinding);
         }
@@ -126,7 +126,7 @@ internal static class BeamWxFontConstructorOverloadChecks
 
     private static Func<string, int, (object[] Body, int Failure)> ReadFunctions(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, Fixture));
         var instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
 

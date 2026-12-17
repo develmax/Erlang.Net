@@ -9,7 +9,7 @@ internal static class BeamReleaseLeafInliningChecks
 {
     internal const string TestName = "compiler/beam/release-inline-bounded-leaf";
     private const string Module = "beam_release_inline_leaf";
-    private const string Failure = "Release auto-inlining must substitute only the bounded leaf and honor the effective options.";
+    private const string Failure = "Release inlining must honor escapes, the cost limit and the effective options.";
     private const string Source = """
         -module(beam_release_inline_leaf).
         %% options
@@ -54,8 +54,9 @@ internal static class BeamReleaseLeafInliningChecks
             CheckLocalCount(Source, debugOnly, 1);
             CheckLocalCount(Source, disabled, 1);
             CheckLocalCount(Source.Replace("%% options", "-compile(no_inline).", StringComparison.Ordinal), fallback, 1);
-            CheckLocalCount(Source.Replace("pack(Input)", "pack(erlang:integer_to_binary(Input))", StringComparison.Ordinal), fallback, 1);
-            CheckLocalCount(Source.Replace("{ok, Argument}", "erlang:integer_to_binary(Argument)", StringComparison.Ordinal), fallback, 1);
+            // OTP evaluates the argument exactly once and removes the local call.
+            CheckLocalCount(Source.Replace("pack(Input)", "pack(erlang:integer_to_binary(Input))", StringComparison.Ordinal), fallback, 0);
+            CheckLocalCount(Source.Replace("{ok, Argument}", "erlang:integer_to_binary(Argument)", StringComparison.Ordinal), fallback, 0);
             CheckLocalCount(Source.Replace("pack(Input)", "{pack(Input), fun pack/1}", StringComparison.Ordinal), fallback, 1);
             CheckLocalCount(
                 Source.Replace("-export([value/1])", "-export([value/1, pack/1])", StringComparison.Ordinal),
@@ -77,7 +78,7 @@ internal static class BeamReleaseLeafInliningChecks
                     StringComparison.Ordinal
                 ),
                 explicitInline,
-                1
+                0
             );
             var inlinedMap = CheckLocalCount(MapCallbackSource, explicitInline, 0);
             await CheckMapCallback(inlinedMap);

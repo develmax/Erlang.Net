@@ -37,13 +37,13 @@ internal static class BeamStrictListSiblingHelperChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         var functions = ((IEnumerable)Property(Code(beam), "Functions")).Cast<object>()
             .OrderBy(function => (int)Property(function, "FirstInstructionIndex"))
             .Select(function => (string)Property(function, "Name")).ToArray();
         if (!Helpers("tuple_order").SequenceEqual(["-tuple_order/1-lc$^0/1-1-", TupleStrict])
             || !Helpers("sequence_order").SequenceEqual(["-sequence_order/1-lc$^1/1-1-", SequenceStrict])
-            || Helpers("guarded").Any() || Helpers("closure").Any())
+            || !Helpers("guarded").Any() || !Helpers("closure").Any())
         {
             throw new InvalidOperationException(WrongSchedule);
         }

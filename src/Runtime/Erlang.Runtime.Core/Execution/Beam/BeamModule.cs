@@ -44,7 +44,7 @@ public sealed partial class BeamModule
     {
         ArgumentNullException.ThrowIfNull(dependencies);
         byte[] owned = bytes.ToArray();
-        BeamLinkedCode linked = BeamLinkedCodeReader.Read(BeamStructureReader.Read(owned)) with
+        BeamLinkedCode linked = BeamLinkedCodeReader.ReadUnbound(owned) with
         {
             RegistryModuleDependencies = dependencies.RegistryModules
         };

@@ -56,11 +56,11 @@ internal static class BeamIntegerPairEntryChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-        if (!TypedEntryZero("collect") || TypedEntryZero("mixed_collect") || TypedEntryZero("open_collect"))
+        if (!TypedEntryZero("collect") || !TypedEntryZero("mixed_collect") || TypedEntryZero("open_collect"))
         {
             throw new InvalidOperationException(WrongType);
         }

@@ -82,7 +82,7 @@ internal static class BeamFinalFrameReturnsChecks
     {
         const string error = "The shared terminal frame did not clear branch roots or retain cold exit locations.";
         string differentReturn = Source.Replace("ok -> Alternate", "ok -> {paired, Alternate}", StringComparison.Ordinal);
-        if (!HasColdFrameLayout(Source) || HasColdFrameLayout(differentReturn))
+        if (!HasColdFrameLayout(Source) || !HasColdFrameLayout(differentReturn))
         {
             throw new InvalidOperationException(error);
         }
@@ -105,7 +105,7 @@ internal static class BeamFinalFrameReturnsChecks
 
     private static object[] ReadOperations(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_shared_frame_return.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_shared_frame_return.erl"));
 
         return ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(operation => Opcode(operation) != FunctionInfo).Skip(1)

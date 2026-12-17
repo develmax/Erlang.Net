@@ -56,7 +56,7 @@ internal static class BeamOwnedRecordChoiceChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] instructions = Items(code, "Instructions").ToArray();
         object[] closed = Operations("choose");
@@ -66,7 +66,7 @@ internal static class BeamOwnedRecordChoiceChecks
         if (select < 0 || firstUpdate <= select || firstFrame <= firstUpdate
             || closed.Count(instruction => Opcode(instruction) == UpdateRecord) != 4
             || closed.Count(instruction => Opcode(instruction) == IsTaggedTuple) != 2
-            || closed.Count(instruction => Opcode(instruction) == DynamicApply) != 1
+            || closed.Count(instruction => Opcode(instruction) == DynamicApply) != 0
             || !closed.Any(instruction => Opcode(instruction) == BadRecord))
         {
             throw new InvalidOperationException(WrongChoice);

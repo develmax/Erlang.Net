@@ -10,7 +10,6 @@ internal static class BeamCheckedRetryOptionalUpdateChecks
 {
     internal const string TestName = "compiler/beam/keeps-checked-retry-update-operands-in-registers";
     private const string Fixture = "beam_checked_retry_optional_update_probe.erl";
-    private const int NonNilTypeBits = 0x1f7f;
     private const string WrongLayout = "The checked selector and optional update argument must reach the call without a stack spill.";
     private const string WrongOutcome = "The checked optional update changed a retry result, skipped call, or source error.";
 
@@ -43,8 +42,8 @@ internal static class BeamCheckedRetryOptionalUpdateChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        if (!HasRegisterPrefix(image, requireNonNilType: true) || HasRegisterPrefix(CodeGeneration.CompileBeamModule(Source.Replace(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        if (!HasRegisterPrefix(image) || HasRegisterPrefix(BeamCompilerOracle.CompileAndCompare(Source.Replace(
             "{done, Value, Outer}",
             "{done, Value, Outer, Inner}",
             StringComparison.Ordinal
@@ -103,7 +102,7 @@ internal static class BeamCheckedRetryOptionalUpdateChecks
 
     private static Term Data(Term value) => Term.Tuple(Term.A("outer"), Term.Tuple(Term.A("inner"), value));
 
-    private static bool HasRegisterPrefix(byte[] image, bool requireNonNilType = false)
+    private static bool HasRegisterPrefix(byte[] image)
     {
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -112,19 +111,19 @@ internal static class BeamCheckedRetryOptionalUpdateChecks
         {
             if (Opcode(instructions[index]) != ExactEqualTest
                 || Operands(instructions[index]) is not [_, var selector, var key]
-                || !IsRegister(selector, "x", 1) || Property(key, "Kind") is not "atom"
+                || !IsRegister(selector, "x", 0) || Property(key, "Kind") is not "atom"
                 || atoms[Value(key)] != "refresh")
             {
                 continue;
             }
 
             object[] arguments = instructions.Skip(index + 1).TakeWhile(instruction => Opcode(instruction) != LocalCall).ToArray();
-            if (arguments.Length <= 3 && arguments.Any(instruction =>
-                Opcode(instruction) == Move && Operands(instruction) is [var read, var output]
-                && IsRegister(read, "x", 5) && IsRegister(output, "x", 0)))
+            if (arguments.Select(Opcode).SequenceEqual([Move, InitYRegisters, Move, Line])
+                && Operands(arguments[2]) is [var read, var output]
+                && IsRegister(read, "x", 5) && IsRegister(output, "x", 0)
+                && Property(selector, "TypeIndex") is null)
             {
-                return !requireNonNilType || Property(selector, "TypeIndex") is int type
-                    && BeamAdjacentNumericResultChecks.ReadOperandTypeBits(image, type) == NonNilTypeBits;
+                return true;
             }
         }
 

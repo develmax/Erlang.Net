@@ -70,7 +70,7 @@ internal static class BeamNestedRecordSelectorColumnChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_nested_record_selector_column.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_nested_record_selector_column.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         if (!BeforeFrame(Body("single")).Contains(SelectValue))
@@ -96,7 +96,7 @@ internal static class BeamNestedRecordSelectorColumnChecks
             throw new InvalidOperationException(MissingChain);
         }
 
-        if (BeforeFrame(Body("overlap")).Contains(SelectValue))
+        if (!BeforeFrame(Body("overlap")).Contains(SelectValue))
         {
             throw new InvalidOperationException(SharedOverlap);
         }

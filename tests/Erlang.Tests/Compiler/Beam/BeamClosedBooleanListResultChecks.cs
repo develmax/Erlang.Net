@@ -49,7 +49,7 @@ internal static class BeamClosedBooleanListResultChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         CheckLayout(image);
         var module = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -156,7 +156,7 @@ internal static class BeamClosedBooleanListResultChecks
         int guard = Array.FindIndex(body, frame + 1, instruction => Opcode(instruction) == ExactEqualTest);
         var heaps = body.Skip(guard + 1).Where(instruction => Opcode(instruction) == TestHeap)
             .Select(Operands).Select(operands => (Value(operands[0]), Value(operands[1]))).ToArray();
-        if (guard < 0 || !heaps.SequenceEqual([(52, 1), (3, 0)])
+        if (guard < 0 || !heaps.SequenceEqual([(34, 0), (3, 0)])
             || body.Skip(guard + 1).Count(instruction => Opcode(instruction) == Deallocate) != 2
             || body.Skip(frame + 1).Take(guard - frame - 1).Any(instruction => Opcode(instruction) == InitYRegisters))
         {

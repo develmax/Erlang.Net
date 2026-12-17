@@ -34,14 +34,14 @@ internal static class BeamGroupedClosedCallbackChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, ModuleName + ".erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, ModuleName + ".erl");
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
         object[] closed = ReadInstructions(code, instructions, "closed");
         object[] captured = ReadInstructions(code, instructions, "captured");
         if (!closed.Any(instruction => Opcode(instruction) == SelectTupleArity)
             || closed.Count(instruction => Opcode(instruction) == MakeFun) != 1
-            || captured.Any(instruction => Opcode(instruction) == SelectTupleArity)
+            || !captured.Any(instruction => Opcode(instruction) == SelectTupleArity)
             || Items(code, "Functions").Count(item => (string)Property(item, "Name") == "-closed/2-fun-0-") != 1)
         {
             throw new InvalidOperationException(WrongShape);

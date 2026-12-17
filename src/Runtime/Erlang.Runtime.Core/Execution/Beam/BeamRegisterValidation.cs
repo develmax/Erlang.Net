@@ -10,21 +10,31 @@ internal static class BeamRegisterValidation
         certificate?.RecordSuccess(entry); // Failures and nonmember aliases are never memoized.
     }
 
-    private static void ValidateCore(BeamLinkedCode code, BeamLinkedFunction entry, HashSet<int>? visited = null)
+    private static void ValidateCore(BeamLinkedCode code, BeamLinkedFunction entry, HashSet<(int EntryLabel, bool Context)>? visited = null)
     {
         if (code.Lambdas.Count != 0)
         {
             _ = BeamChecksumReader.Read(code);
         }
-        visited ??= new HashSet<int>();
-        var pending = new Stack<BeamLinkedFunction>();
-        pending.Push(entry);
-        while (pending.TryPop(out BeamLinkedFunction? function))
+        visited ??= new();
+        // A binary-matching function can be entered with a term or with a
+        // match context. Validate each mode reached by an actual call edge.
+        var pending = new Stack<(BeamLinkedFunction Function, bool Context)>();
+
+        void Schedule(BeamLinkedFunction target) => pending.Push((target, false));
+
+        void ScheduleContext(BeamLinkedFunction target) => pending.Push((target, true));
+
+        Schedule(entry);
+        while (pending.TryPop(out var request))
         {
-            if (!visited.Add(function.EntryLabel))
+            BeamLinkedFunction function = request.Function;
+            bool context = request.Context || BeamBinaryEntryProtocol.RequiresContext(code, function);
+            if (!visited.Add((function.EntryLabel, context)))
             {
                 continue;
             }
+
             BeamTupleSelectValidation.Validate(code, function);
             var receives = new Dictionary<int, BeamReceivePlan>();
             var handled = new HashSet<int>();
@@ -137,6 +147,7 @@ internal static class BeamRegisterValidation
                         if (instruction.Definition.Name is not (BeamBinaryNames.SkipUtf8 or BeamBinaryNames.SkipUtf16 or BeamBinaryNames.SkipUtf32))
                             Destination(operands[4]);
                         break;
+                    case BeamBinaryNames.TestTail:
                     case BeamFloatStringNames.MatchString:
                         Branch(code, function, operands[0]);
                         Destination(operands[1]);
@@ -336,7 +347,7 @@ internal static class BeamRegisterValidation
                         break;
                     case BeamGeneralOpcodeNames.LocalLast:
                         Live(operands[0]);
-                        pending.Push(code.Functions.Single(target => target.EntryLabel == operands[1].Value));
+                        Schedule(code.Functions.Single(target => target.EntryLabel == operands[1].Value));
                         break;
                     case BeamGeneralOpcodeNames.CaseEnd:
                         Source(operands[0]);
@@ -411,16 +422,16 @@ internal static class BeamRegisterValidation
                         {
                             Source(operand);
                         }
-                        pending.Push(code.Functions.Single(target => target.EntryLabel == code.Lambdas[(int)operands[0].Value].Label));
+                        Schedule(code.Functions.Single(target => target.EntryLabel == code.Lambdas[(int)operands[0].Value].Label));
                         break;
                     case BeamLambdaNames.Call:
                         Source(operands[2]);
                         if (operands[0].Kind == BeamOperandParameters.Unsigned)
-                            pending.Push(code.Functions.Single(target => target.EntryLabel == code.Lambdas[(int)operands[0].Value].Label));
+                            Schedule(code.Functions.Single(target => target.EntryLabel == code.Lambdas[(int)operands[0].Value].Label));
                         break;
                     case BeamRegisterNames.Call:
                     case BeamLinkNames.LocalCall:
-                        pending.Push(code.Functions.Single(target => target.EntryLabel == operands[1].Value));
+                        Schedule(code.Functions.Single(target => target.EntryLabel == operands[1].Value));
                         break;
                     case BeamLinkNames.IntegerTest:
                         Branch(code, function, operands[0]);
@@ -461,7 +472,13 @@ internal static class BeamRegisterValidation
                         throw new NotSupportedException(BeamRegisterNames.Unsupported);
                 }
             }
-            BeamFrameValidation.Validate(code, function, receives);
+            BeamFrameValidation.Validate(
+                code,
+                function,
+                receives,
+                context,
+                ScheduleContext
+            );
         }
     }
 
@@ -470,7 +487,7 @@ internal static class BeamRegisterValidation
     internal sealed class PreparationBatch476
     {
         private readonly BeamLinkedCode code;
-        private readonly HashSet<int> visited = new();
+        private readonly HashSet<(int EntryLabel, bool Context)> visited = new();
         private bool failed;
 
         internal PreparationBatch476(BeamLinkedCode code)

@@ -50,7 +50,7 @@ internal static class BeamValidatedCallValueChecks
                     error:badarg -> caught
                 end.
             """;
-        byte[] beam = CodeGeneration.CompileBeamModule(source, "beam_validated_call_value.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(source, "beam_validated_call_value.erl");
         ReadOnlySpan<byte> code = BeamDocumentationEmissionChecks.Chunks(beam).Single(chunk => chunk.Id == "Code").Data;
         ReadOnlySpan<byte> decode =
         [
@@ -61,7 +61,7 @@ internal static class BeamValidatedCallValueChecks
         [
             GcBifOne, 0x05, 0x10, 0x10, 0x03, 0x13,
             IsGreaterOrEqual, 0x95, ExtendedTypedRegisterOperand, 0x13, 0x10, 0x21,
-            IsLess, 0x95, 0x13, 0x81, Deallocate, 0x00, Return
+            IsGreaterOrEqual, 0x95, 0x71, ExtendedTypedRegisterOperand, 0x13, 0x30, Deallocate, 0x00, Return
         ];
         ReadOnlySpan<byte> construction =
         [
@@ -71,12 +71,13 @@ internal static class BeamValidatedCallValueChecks
         ];
         ReadOnlySpan<byte> failureReadsValue =
         [
-            GcBifOne, 0x05, 0x00, 0x10, 0x04, 0x03, Move, 0x03, 0x13,
+            GcBifOne, 0x05, 0x10, 0x10, 0x03, 0x13,
             ExactEqualTest, 0xc5, ExtendedTypedRegisterOperand, 0x13, 0x10, 0x41
         ];
         ReadOnlySpan<byte> activeHandler =
         [
-            GcBifOne, 0x05, 0x00, 0x10, 0x14, 0x03, Move, 0x03, 0x04
+            GcBifOne, 0x05, 0x10, 0x10, 0x03, 0x13,
+            ExactEqualTest, 0xf5, ExtendedTypedRegisterOperand, 0x13, 0x10, 0x41
         ];
         if (code.IndexOf(decode) < 0 || code.IndexOf(range) < 0 || code.IndexOf(construction) < 0)
         {

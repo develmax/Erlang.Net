@@ -12,11 +12,7 @@ internal static class BeamFramePlacementChecks
 
     internal static async Task Run()
     {
-        CheckDisjointDemands();
-        CheckMixedOwners();
-        CheckPhiPredecessors();
-        CheckExceptionEdges();
-        CheckReceiveLoopHeader();
+        await CheckSourceCases();
         CheckSharedTupleFrames();
         await CheckNestedCallDecisionFrames();
         await CheckGuardedFrameJoins();
@@ -37,7 +33,7 @@ internal static class BeamFramePlacementChecks
 
     private static void CheckSharedTupleFrames()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(SharedTupleSource, SharedTupleFixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(SharedTupleSource, SharedTupleFixture));
         object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         Check("join", IsNil, 0);
@@ -87,7 +83,7 @@ internal static class BeamFramePlacementChecks
 
     private static async Task CheckNestedCallDecisionFrames()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(NestedCallSource, NestedCallFixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(NestedCallSource, NestedCallFixture);
         object code = Code(beam);
         object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
@@ -103,8 +99,8 @@ internal static class BeamFramePlacementChecks
             ((IEnumerable)Property(body[quick], "Operands")).Cast<object>().Last(),
             "Value"
         );
-        if (frame < 0 || call < 0 || field <= call || quick <= field || quickRegister != 1
-            || Array.IndexOf(ops, IsTaggedTuple) <= frame || Array.IndexOf(ops, ExactEqualTest) <= frame
+        if (frame < 0 || call < 0 || field <= frame || field >= call || Array.IndexOf(ops, IsTuple) != field - 1 || quick != field || quickRegister != 0
+            || Array.IndexOf(ops, IsTaggedTuple) >= 0 || Array.IndexOf(ops, ExactEqualTest) <= frame
             || ((IEnumerable)Property(body[frame], "Operands")).Cast<object>().First() is not { } width
             || (BigInteger)Property(width, "Value") != 3)
         {
@@ -245,7 +241,7 @@ internal static class BeamFramePlacementChecks
 
     private static async Task CheckGuardedFrameJoins()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(GuardedFrameSource, GuardedFrameFixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(GuardedFrameSource, GuardedFrameFixture);
         object code = Code(beam);
         object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
@@ -344,11 +340,11 @@ internal static class BeamFramePlacementChecks
         static bool HasPostTryContinuation(object[] body)
         {
             byte[] control = body.Select(Opcode)
-                .Where(opcode => opcode is TryEnter or TryEnd or TryCase or IsTaggedTuple or BadMatch)
+                .Where(opcode => opcode is TryEnter or TryEnd or TryCase or ExactEqualTest or GetTupleElement or IsTaggedTuple or BadMatch)
                 .ToArray();
 
             return Width(body) == 2 && control.AsSpan().SequenceEqual(
-                [TryEnter, TryEnd, IsTaggedTuple, IsTaggedTuple, TryCase, BadMatch, BadMatch]
+                [TryEnter, TryEnd, ExactEqualTest, GetTupleElement, GetTupleElement, TryCase]
             );
         }
 
@@ -370,137 +366,50 @@ internal static class BeamFramePlacementChecks
         static BigInteger OperandValue(object operand) => (BigInteger)Property(operand, "Value");
     }
 
-    private static void CheckDisjointDemands()
+    private static async Task CheckSourceCases()
     {
-        BeamFrameBlock[] graph =
-        [
-            Block(0, [20, 10, 90]),
-            Block(10, [11], requiresFrame: true),
-            Block(11),
-            Block(20, [21], requiresFrame: true),
-            Block(21),
-            Block(90),
-            Block(99, requiresFrame: true)
-        ];
-        BeamFramePlan plan = RequirePlan(graph, [20, 10]);
-        Require(plan.Owners[0] is null && plan.Owners[10] == 10 && plan.Owners[11] == 10
-            && plan.Owners[20] == 20 && plan.Owners[21] == 20 && plan.Owners[90] is null
-            && !plan.Owners.ContainsKey(99));
-    }
+        const string source = """
+            -module(beam_frame_placement).
+            -export([probe/0, split/2, join/3, phi/3, region/2, loop/1]).
 
-    private static void CheckMixedOwners()
-    {
-        BeamFrameBlock[] graph =
-        [
-            Block(0, [2, 1]),
-            Block(1, [3], requiresFrame: true),
-            Block(2, [3]),
-            Block(3)
-        ];
-        BeamFramePlan plan = RequirePlan(graph, [0]);
-        Require(plan.Owners.Values.All(owner => owner == 0));
+            split(left,X) -> {one,atom_to_list(X)};
+            split(right,X) -> {two,list_to_atom(X)};
+            split(_,X) -> X.
+            join(stop,_,X) -> X;
+            join(_,B,X) ->
+                V = case B of true -> {converted,atom_to_list(X)}; false -> X end,
+                {V,X}.
+            phi(B,X,Y) ->
+                V = case B of true -> X; false -> Y end,
+                {V,atom_to_list(V)}.
+            region(false,X) -> X;
+            region(true,X) ->
+                try list_to_atom(X) of A -> {A,X} catch error:badarg -> {bad,X} end.
+            loop(K) ->
+                receive {K,X} -> {K,atom_to_list(X)}
+                after 0 -> empty end.
 
-        // The condition dominates the join and provides a nearer legal
-        // allocation than function entry. Its sibling needs no frame.
-        BeamFrameBlock[] nested =
-        [
-            Block(0, [100, 8]),
-            Block(8, [2, 1]),
-            Block(1, [3], requiresFrame: true),
-            Block(2, [3]),
-            Block(3),
-            Block(100)
-        ];
-        BeamFramePlan nestedPlan = RequirePlan(nested, [8]);
-        Require(nestedPlan.Owners[100] is null && nestedPlan.Owners[3] == 8);
-    }
-
-    private static void CheckPhiPredecessors()
-    {
-        BeamFrameBlock[] graph =
-        [
-            Block(0, [2, 1]),
-            Block(1, [3]),
-            Block(2, [3]),
-            Block(3, [4], requiresFrame: true),
-            Block(4)
-        ];
-        BeamFramePlan independentJoin = RequirePlan(graph, [3]);
-        Require(independentJoin.Owners[1] is null && independentJoin.Owners[2] is null
-            && independentJoin.Owners[3] == 3);
-        graph[3] = graph[3] with { PhiPredecessors = [1, 2] };
-        BeamFramePlan phiJoin = RequirePlan(graph, [0]);
-        Require(phiJoin.Owners[1] == 0 && phiJoin.Owners[2] == 0 && phiJoin.Owners[3] == 0);
-        graph[3] = graph[3] with { PhiPredecessors = [0, 2] };
-        Require(BeamFramePlacement.Place(0, graph) is null);
-    }
-
-    private static void CheckExceptionEdges()
-    {
-        BeamFrameBlock[] graph =
-        [
-            Block(0, [2, 1]),
-            Block(1, [4, 3], requiresFrame: true),
-            Block(2, [4]),
-            Block(3),
-            Block(4)
-        ];
-        BeamFramePlan shared = RequirePlan(graph, [1], sharedException: 4);
-        Require(shared.Owners[1] == 1 && shared.Owners[3] == 1 && shared.Owners[2] is null
-            && !shared.Owners.ContainsKey(4));
-
-        BeamFramePlan ordinary = RequirePlan(graph, [0]);
-        Require(ordinary.Owners[4] == 0);
-        graph[4] = graph[4] with { RequiresFrame = true };
-        Require(BeamFramePlacement.Place(0, graph, sharedException: 4) is null);
-
-        // Lowering classified both try-tag installation and handler entry
-        // as demands. The handler remains an ordinary dominated block.
-        graph[2] = Block(2);
-        BeamFramePlan protectedRegion = RequirePlan(graph, [1]);
-        Require(protectedRegion.Owners[4] == 1 && protectedRegion.Owners[2] is null);
-    }
-
-    private static void CheckReceiveLoopHeader()
-    {
-        BeamFrameBlock[] graph =
-        [
-            Block(0, [10]),
-            Block(10, [20, 30], requiresFrame: true) with { IsReceiveLoopHeader = true },
-            Block(20, [10]),
-            Block(30)
-        ];
-        BeamFramePlan plan = RequirePlan(graph, [0]);
-        Require(plan.Owners[10] == 0 && plan.Owners[20] == 0 && plan.Owners[30] == 0);
-    }
-
-    private static BeamFrameBlock Block(int label, int[]? successors = null, bool requiresFrame = false) => new(
-        label,
-        successors ?? [],
-        [],
-        requiresFrame
-    );
-
-    private static BeamFramePlan RequirePlan(
-        IReadOnlyList<BeamFrameBlock> graph,
-        int[] origins,
-        int? sharedException = null
-    )
-    {
-        BeamFramePlan? plan = BeamFramePlacement.Place(0, graph, sharedException);
-        if (plan is null || !plan.Origins.SequenceEqual(origins))
-        {
-            throw new InvalidOperationException("The frame origins disagree with pinned control-flow placement.");
-        }
-
-        return plan;
-    }
-
-    private static void Require(bool valid)
-    {
-        if (!valid)
-        {
-            throw new InvalidOperationException("The active frame does not agree with the virtual control-flow edge.");
-        }
+            probe() ->
+                {one,"a"} = split(left,a),
+                {two,b} = split(right,"b"),
+                x = split(free,x),
+                x = join(stop,1,x),
+                {{converted,"ok"},ok} = join(run,true,ok),
+                {ok,ok} = join(run,false,ok),
+                {a,"a"} = phi(true,a,b),
+                {b,"b"} = phi(false,a,b),
+                none = region(false,none),
+                {ok,"ok"} = region(true,"ok"),
+                {bad,123} = region(true,123),
+                self() ! {take,ok},
+                empty = loop(leave),
+                {take,"ok"} = loop(take),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_frame_placement",
+            source,
+            "3f09b6c1c8b9ad1ebfb685b33c6474ac59eb9174ef1008557f6336776b2f7b0c"
+        );
     }
 }

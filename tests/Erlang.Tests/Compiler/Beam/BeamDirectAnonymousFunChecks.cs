@@ -42,14 +42,14 @@ internal static class BeamDirectAnonymousFunChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         Func<string, object[]> body = ReadBodies(beam);
 
         bool UsesClosure(string name) => body(name).Any(instruction => Opcode(instruction) == MakeFun);
-        if (!UsesClosure("value") || !UsesClosure("protected_value")
+        if (UsesClosure("value") || UsesClosure("protected_value")
             || body("ordinal").Count(instruction => Opcode(instruction) == MakeFun) != 1
             || body("-ordinal/1-fun-1-").Length == 0 || body("-ordinal/1-fun-0-").Length != 0
-            || !UsesClosure("callable") || !UsesClosure("reference"))
+            || UsesClosure("callable") || !UsesClosure("reference"))
         {
             throw new InvalidOperationException(Failure);
         }

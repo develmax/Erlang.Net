@@ -23,11 +23,11 @@ internal static class BeamMapIteratorListProjectionChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_map_iterator_list_probe.erl");
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, "beam_map_iterator_list_probe.erl");
         object code = Code(image);
         RequireHelper("select", 1);
         RequireHelper("fields", 2);
-        if (Functions().Any(item => (string)Property(item, "Name") == "-captured/2-lc$^0/1-0-"))
+        if (!Functions().Any(item => (string)Property(item, "Name") == "-captured/2-lc$^0/1-0-"))
         {
             throw new InvalidOperationException("A captured result needs a separate iterator layout.");
         }

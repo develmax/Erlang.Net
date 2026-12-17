@@ -53,7 +53,7 @@ internal static class BeamRequiredOptionalSequenceDecoderChecks
         read(Value, Label) -> {Label, Value}.
         """;
 
-    internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
+    internal static byte[] CompileFixture() => BeamCompilerOracle.CompileAndCompare(Source, Fixture);
 
     internal static async Task Run()
     {
@@ -74,7 +74,7 @@ internal static class BeamRequiredOptionalSequenceDecoderChecks
 
         object[] body = instructions.Skip(start + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
         object[] frames = body.Where(instruction => Opcode(instruction) == Allocate).ToArray();
-        if (frames is not [var frame] || Items(frame, "Operands").Select(Value).ToArray() is not [5, 2]
+        if (frames is not [var frame] || Items(frame, "Operands").Select(Value).ToArray() is not [4, 2]
             || body.Count(instruction => Opcode(instruction) == GetList) != 4
             || body.Count(instruction => Opcode(instruction) == IsGreaterOrEqual) != 2)
         {

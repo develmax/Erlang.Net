@@ -20,17 +20,45 @@ internal static class BeamTupleFieldLiteralRetryChecks
 
     internal static async Task Run()
     {
-        CheckSourceEntry();
-        CheckStableProjectionRetry();
-        CheckInterleavedStableProjectionRetry();
-        byte[] original = Fixture();
-        if (Rewrite(original) is not { } rewritten || !rewritten.SequenceEqual(Fixture(shared: true))
-            || Rewrite(Fixture(extraPredecessor: true)) is not null
-            || Rewrite(Fixture(overwrite: true)) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_tuple_field_literal_retry).
+            -export([probe/0, choose/2, open/2]).
+
+            choose({key,A,root},[]) -> {first,A};
+            choose({key,A,B},State) -> {other,A,B,State};
+            choose({key,A},State) -> {pair,A,State};
+            choose(X,State) -> {X,State}.
+            open({tag,A,B},A) when B =:= take -> B;
+            open({tag,A,B},B) -> A;
+            open(X,_) -> X.
+
+            probe() ->
+                {first,a} = choose({key,a,root},[]),
+                {other,a,root,s} = choose({key,a,root},s),
+                {other,a,b,[]} = choose({key,a,b},[]), {pair,a,s} = choose({key,a},s),
+                {bad,s} = choose(bad,s),
+                take = open({tag,a,take},a), a = open({tag,a,b},b),
+                {tag,a,b} = open({tag,a,b},c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_tuple_field_literal_retry",
+            source,
+            "00bb0c63332168ab050d43254cf9291460ff79815dd54c04e2ab21b8288b4a58"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
+        CheckSourceEntry();
+        byte[] original = Fixture();
+        byte[] rewritten = Fixture(shared: true);
         var before = BeamModule.Prepare(Image(original[..^1], labels: LabelCount, arity: Arity));
         var after = BeamModule.Prepare(Image(rewritten[..^1], labels: LabelCount, arity: Arity));
         await using var runtime = new ProcessRuntime();
@@ -69,112 +97,6 @@ internal static class BeamTupleFieldLiteralRetryChecks
 
             return Nil.Value;
         });
-    }
-
-    private static void CheckStableProjectionRetry()
-    {
-        var compiler = new BeamModuleCompiler("beam_stable_retry_fixture");
-        _ = Call(compiler, "Intern", "stable_retry_tag");
-        byte[] checkedTuple =
-        [
-            .. Start(
-                FunctionInfoLabel,
-                EntryLabel,
-                2,
-                Arity
-            ), IsTuple, F(RejectLabel), X(0), TestArity, F(RejectLabel), X(0), U(3)
-        ];
-        byte[] fields = [GetTupleElement, X(0), U(1), X(2), GetTupleElement, X(0), U(2), X(3)];
-        byte[] guard =
-        [
-            IsNonemptyList, F(RetryLabel), X(1), GetList, X(1), X(4), X(5),
-            IsTaggedTuple, F(RetryLabel), X(4), U(2), A(2), IsNil, F(RetryLabel), X(5),
-            Move, X(2), X(0), Return, Label, U(RetryLabel)
-        ];
-        byte[] continuation = [Move, X(3), X(0), Return, Label, U(RejectLabel), Move, X(1), X(0), Return, EndCode];
-        byte[] input = [.. checkedTuple, .. fields, .. guard, .. fields, .. continuation];
-        byte[] expected = [.. checkedTuple, .. fields, .. guard, .. continuation];
-        byte[] otherPredecessor = [.. checkedTuple, IsAtom, F(RetryLabel), X(1), .. fields, .. guard, .. fields, .. continuation];
-        byte[] overwritten = [.. checkedTuple, .. fields, Move, X(1), X(2), .. guard, .. fields, .. continuation];
-        byte[] collects = [.. checkedTuple, .. fields, TestHeap, U(2), U(4), .. guard, .. fields, .. continuation];
-        if (Apply(input) is not { } actual || !actual.AsSpan().SequenceEqual(expected)
-            || Apply(otherPredecessor) is not null || Apply(overwritten) is not null || Apply(collects) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
-        byte[]? Apply(byte[] bytes) => (byte[]?)Call(
-            compiler,
-            "ReuseStableRetryTupleProjections",
-            (ReadOnlyMemory<byte>)bytes,
-            LabelCount
-        );
-    }
-
-    private static void CheckInterleavedStableProjectionRetry()
-    {
-        var compiler = new BeamModuleCompiler("beam_interleaved_stable_retry");
-        _ = Call(compiler, "Intern", "stable_retry_tag");
-        _ = Call(compiler, "Intern", "stable_retry_field");
-        byte[] prefix =
-        [
-            .. Start(
-                FunctionInfoLabel,
-                EntryLabel,
-                2,
-                Arity
-            ),
-            IsTaggedTuple, F(RejectLabel), X(0), U(3), A(2)
-        ];
-        byte[] first = [GetTupleElement, X(0), U(1), X(2)];
-        byte[] second = [GetTupleElement, X(0), U(2), X(3)];
-        byte[] guard = [ExactEqualTest, F(RetryLabel), X(3), I(7), Move, X(2), X(0), Return, Label, U(RetryLabel)];
-        byte[] literal = [ExactEqualTest, F(RejectLabel), X(2), A(3)];
-        byte[] end = [ExactEqualTest, F(RejectLabel), X(3), I(8), Move, X(1), X(0), Return,
-            Label, U(RejectLabel), Return, EndCode];
-        byte[] input = [.. prefix, .. first, .. second, .. guard, .. first, .. literal, .. second, .. end];
-        byte[] expected = [.. prefix, .. first, .. second, .. guard, .. literal, .. end];
-        byte[] earlyRetry = [.. prefix, IsAtom, F(RetryLabel), X(1), .. input[prefix.Length..]];
-        byte[] clobber = [.. prefix, .. first, .. second, Move, X(1), X(2), .. input[(prefix.Length + first.Length + second.Length)..]];
-        byte[] duplicatedTag = prefix[^5..];
-        byte[] independentCheck = prefix.ToArray();
-        independentCheck[^4] = F(RetryLabel);
-        byte[] beforeTagSharing =
-        [
-            .. independentCheck, .. first, .. second, .. guard, .. duplicatedTag, .. first, .. literal, .. second, .. end
-        ];
-        if (Apply(beforeTagSharing) is not null
-            || Call(
-                compiler,
-                "ShareMatchFailurePrefixes",
-                (ReadOnlyMemory<byte>)beforeTagSharing,
-                LabelCount
-            ) is not byte[] shared || !shared.AsSpan().SequenceEqual(input)
-            || Apply(shared) is not { } actual || !actual.AsSpan().SequenceEqual(expected)
-            || Apply(expected) is not null || Apply(earlyRetry) is not null || Apply(clobber) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
-        byte[] typedGuard = [IsInteger, F(RetryLabel), X(2), IsGreaterOrEqual, F(RetryLabel), X(2), I(4),
-            Move, X(2), X(0), Return, Label, U(RetryLabel)];
-        byte[] exit = [Move, X(2), X(0), Return, Label, U(RejectLabel), Move, X(1), X(0), Return, EndCode];
-        byte[] one = [.. prefix, .. first, .. typedGuard, .. first, .. exit];
-        byte[] oneExpected = [.. prefix, .. first, .. typedGuard, .. exit];
-        byte[] overwritten = [.. prefix, .. first, Move, X(1), X(2), .. typedGuard, .. first, .. exit];
-        byte[] incomplete = [.. prefix, IsAtom, F(RetryLabel), X(1), .. first, .. typedGuard, .. first, .. exit];
-        if (Apply(one) is not { } factored || !factored.SequenceEqual(oneExpected) || Apply(factored) is not null
-            || Apply(overwritten) is not null || Apply(incomplete) is not null)
-        {
-            throw new InvalidOperationException(WrongPath);
-        }
-
-        byte[]? Apply(byte[] bytes) => (byte[]?)Call(
-            compiler,
-            "ReuseStableRetryTupleProjections",
-            (ReadOnlyMemory<byte>)bytes,
-            LabelCount
-        );
     }
 
     private static void CheckSourceEntry()
@@ -288,36 +210,4 @@ internal static class BeamTupleFieldLiteralRetryChecks
         ];
     }
 
-    private static byte[]? Rewrite(ReadOnlyMemory<byte> code)
-    {
-        var labels = new List<(int Start, int End, int Label)>();
-        Action<int, int, int> label = (start, end, key) => labels.Add((start, end, key));
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            LabelCount,
-            1,
-            code
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            8,
-            0,
-            label,
-            null
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteFailureProjectionJoins",
-            code,
-            body,
-            labels,
-            false,
-            true
-        );
-    }
 }

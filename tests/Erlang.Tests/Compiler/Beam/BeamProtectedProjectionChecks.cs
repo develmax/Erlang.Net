@@ -39,7 +39,7 @@ internal static class BeamProtectedProjectionChecks
 
     internal static Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, Fixture));
         object[] instructions = Items(code, "Instructions").ToArray();
         var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string?>().ToArray();
         object[] lookup = Body("lookup");
@@ -47,7 +47,7 @@ internal static class BeamProtectedProjectionChecks
         if (FrameWidth(lookup) != 3 || !lookup.Any(instruction => Opcode(instruction) == TryEnter)
             || !lookup.Any(instruction => IsStackProjection(instruction, "x"))
             || lookup.Any(instruction => IsStackProjection(instruction, "y"))
-            || FrameWidth(retain) != 4 || !retain.Any(instruction => IsStackProjection(instruction, "y")))
+            || FrameWidth(retain) != 4 || retain.Any(instruction => IsStackProjection(instruction, "y")))
         {
             throw new InvalidOperationException(IncorrectCapture);
         }

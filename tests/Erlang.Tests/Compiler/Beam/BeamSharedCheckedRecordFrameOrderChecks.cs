@@ -1,93 +1,33 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamSharedCheckedRecordFrameOrderChecks
 {
     internal const string TestName = "compiler/beam/orders-shared-record-roots-by-ssa-field-identity";
-    private const string Failure = "The record save order changed a live source or a retained slot.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        const int badShape = 1;
-        const int entry = 2;
-        const int retry = 3;
-        byte[] prefix =
-        [
-            .. Start(
-                badShape,
-                entry,
-                2,
-                2
-            ),
-            IsTaggedTuple, F(badShape), X(0), U(4), A(3),
-            GetTupleElement, X(0), U(1), X(2),
-            GetTupleElement, X(0), U(2), X(3),
-            GetTupleElement, X(0), U(3), X(0),
-            ExactEqualTest, F(retry), X(2), A(4),
-            AllocateHeap, U(3), U(4), U(4)
-        ];
-        byte[] oldSaves = [Move, X(1), Y(0), Move, X(3), Y(1), Move, X(0), Y(2)];
-        byte[] newSaves = [Move, X(3), Y(0), Move, X(0), Y(1), Move, X(1), Y(2)];
-        byte[] afterTrim =
-        [
-            TrimFrame, U(2), U(1), ExternalCall, U(2), U(1), Move, Y(0), X(0), Deallocate, U(1), Return,
-            Label, U(retry), Return, EndCode
-        ];
-        byte[] preparation =
-        [
-            PutList, Y(1), A(0), X(0), PutList, Y(2), X(0), X(2), ExternalCall, U(1), U(0),
-            Move, Y(2), X(1), Move, Y(1), X(0)
-        ];
-        byte[] original = [.. prefix, .. oldSaves, .. preparation, Move, Y(0), Y(2), .. afterTrim];
-        byte[] expected =
-        [
-            .. prefix, .. newSaves, PutList, X(3), A(0), X(0), PutList, Y(1), X(0), X(2),
-            ExternalCall, U(1), U(0), Move, Y(1), X(1), Move, Y(0), X(0), .. afterTrim
-        ];
-        if (Rewrite(original) is not { } rewritten || !rewritten.AsSpan().SequenceEqual(expected)
-            || Rewrite(expected) is not null
-            || Rewrite([.. prefix, .. oldSaves, .. preparation, Move, Y(1), Y(2), .. afterTrim]) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_shared_checked_record_frame_order).
+            -export([probe/0, save/2, shared/2]).
 
-        return Task.CompletedTask;
-    }
+            -record(r,{a,b,c}).
+            save(#r{a=A,b=B,c=C}=R, X) -> {id(B),A,C,X,R};
+            save(T,X) -> {other,T,X}.
+            shared(#r{a=A,b=B,c=C}, X) ->
+                V = case X of a -> id(A); b -> id(B); _ -> id(C) end,
+                {V,B,A,C}.
+            id(X) -> X.
 
-    private static byte[]? Rewrite(byte[] instructions)
-    {
-        const int labels = 4;
-        ReadOnlyMemory<byte> code = instructions;
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)DebugLine,
-            labels,
-            1,
-            code
-        );
-        var operands = new List<(int Start, int End, int Slot)>();
-        Action<int, int, int> capture = (start, end, slot) => operands.Add((start, end, slot));
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            8,
-            0,
-            null,
-            capture
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "OrderSharedCheckedRecordCallFrames",
-            code,
-            body,
-            operands
+            probe() ->
+                R = #r{a=1,b=2,c=3}, {2,1,3,x,R} = save(R,x),
+                {other,{r,1,2},x} = save({r,1,2},x),
+                {1,2,1,3} = shared(R,a), {2,2,1,3} = shared(R,b), {3,2,1,3} = shared(R,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_shared_checked_record_frame_order",
+            source,
+            "84b6dfe2e8516a66483d25d0ba98fe51d0a798b24c531675857678ae1bb98633"
         );
     }
 }

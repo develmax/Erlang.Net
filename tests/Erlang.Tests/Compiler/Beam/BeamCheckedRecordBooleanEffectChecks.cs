@@ -35,14 +35,14 @@ internal static class BeamCheckedRecordBooleanEffectChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
         if (!HasCheckedEffect(image)
-            || HasCheckedEffect(CodeGeneration.CompileBeamModule(Source.Replace(
+            || HasCheckedEffect(BeamCompilerOracle.CompileAndCompare(Source.Replace(
                 "true -> ok",
                 "true -> observe(probe_call, [Message])",
                 StringComparison.Ordinal
             ), Fixture))
-            || HasCheckedEffect(CodeGeneration.CompileBeamModule(Source.Replace(
+            || !HasCheckedEffect(BeamCompilerOracle.CompileAndCompare(Source.Replace(
                 "case Data#outer",
                 "case\n Data#outer",
                 StringComparison.Ordinal

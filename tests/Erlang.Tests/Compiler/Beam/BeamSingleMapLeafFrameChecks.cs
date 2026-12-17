@@ -34,11 +34,37 @@ internal static class BeamSingleMapLeafFrameChecks
 
     internal static async Task Run()
     {
-        if (!PlansPhysicalLeaf(multipleKeys: false) || PlansPhysicalLeaf(multipleKeys: true))
-        {
-            throw new InvalidOperationException(WrongFrame);
-        }
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
 
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_single_map_leaf_frame).
+            -export([probe/0, get_one/3, built/3, kept/3]).
+
+            get_one(K,{M,_},D) -> case M of #{K:=V} -> V; #{} -> D; _ -> invalid end.
+            built(K,M,D) -> case M of #{K:=V} -> {present,[V]}; #{} -> D; _ -> invalid end.
+            kept(K,M,D) -> case M of #{K:=V} -> {id(V),M}; _ -> D end.
+            id(V) -> V.
+
+            probe() ->
+                a = get_one(1,{#{1=>a},x},b), b = get_one(1.0,{#{1=>a},x},b),
+                invalid = get_one(k,{bad,x},unused), {present,[a]} = built(k,#{k=>a},b),
+                b = built(k,#{},b), invalid = built(k,invalid,b),
+                {a,#{k:=a}} = kept(k,#{k=>a},b), b = kept(k,bad,b),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_single_map_leaf_frame",
+            source,
+            "3abf52d67d64b1c306597bb154288931b5f39f73843fdf6856869ca9f83623e2"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
         if (!IsFrameless(image, "lookup") || !IsFrameless(image, "with_heap"))
         {
@@ -108,53 +134,6 @@ internal static class BeamSingleMapLeafFrameChecks
 
             throw new InvalidOperationException(WrongResult);
         });
-    }
-
-    private static bool PlansPhysicalLeaf(bool multipleKeys)
-    {
-        const int previousValue = 1;
-        const int fallback = 3;
-        byte[] entry = Start(
-            1,
-            2,
-            2,
-            2
-        );
-        byte[] keys = multipleKeys ? [U(4), A(3), Y(0), A(4), X(0)] : [U(2), A(3), Y(0)];
-        byte[] code =
-        [
-            .. entry,
-            Allocate, U(1), U(2), Move, X(previousValue), Y(0),
-            IsMap, F(fallback), X(0),
-            GetMapElements, F(fallback), X(0), ExtendedListOperand, .. keys,
-            Move, Y(0), X(0), Deallocate, U(1), Return,
-            Label, U(fallback), Move, Y(0), X(0), Deallocate, U(1), Return, EndCode
-        ];
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            (int)InitYRegisters,
-            4,
-            1,
-            new ReadOnlyMemory<byte>(code)
-        );
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            5,
-            0,
-            null,
-            null
-        );
-        int end = ((IEnumerable)body).Cast<object>().Count() - 1;
-        var plan = typeof(BeamModuleCompiler).GetMethod(
-            "PlanLeafFrameRegisters",
-            BindingFlags.Static | BindingFlags.NonPublic
-        );
-        object?[] arguments = [body, 2, end, 2, false, null, null, false, null, null, 0, false, null, null, null, null, null, false];
-
-        return plan!.Invoke(null, arguments) is int?[] registers && registers.Length == 1 && registers[0].HasValue;
     }
 
     private static bool IsFrameless(byte[] image, string name)

@@ -60,6 +60,38 @@ internal static class BeamOtpEtfCompression
         return result;
     }
 
+    // beam_asm uses the complete zlib stream for compressed_literals. ETF
+    // compression above has a separate header and can choose the plain input.
+    internal static byte[] CompressPayload(byte[] input)
+    {
+        if (!HasPinnedCompressor)
+        {
+            using var output = new MemoryStream();
+            using (var zlib = new System.IO.Compression.ZLibStream(output, System.IO.Compression.CompressionLevel.Optimal, leaveOpen: true))
+            {
+                zlib.Write(input);
+            }
+
+            return output.ToArray();
+        }
+
+        // zlib compressBound for the default window and memory levels.
+        uint size = (uint)input.Length;
+        uint length = checked(size + (size >> 12) + (size >> 14) + (size >> 25) + 13);
+        byte[] buffer = new byte[length];
+        if (Compress(
+            input,
+            size,
+            buffer,
+            ref length
+        ) != 0)
+        {
+            throw new InvalidOperationException(Failed);
+        }
+
+        return buffer.AsSpan(0, checked((int)length)).ToArray();
+    }
+
     [DllImport(Library, EntryPoint = "erlang_beam_zlib_compress", CallingConvention = CallingConvention.Cdecl)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory)]
     private static extern int Compress(

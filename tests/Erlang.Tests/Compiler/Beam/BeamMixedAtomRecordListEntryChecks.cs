@@ -36,7 +36,7 @@ internal static class BeamMixedAtomRecordListEntryChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, File);
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, File);
         CheckShape(beam);
         BeamModule module = BeamModule.Prepare(beam);
         await using var runtime = new ProcessRuntime();
@@ -140,7 +140,7 @@ internal static class BeamMixedAtomRecordListEntryChecks
         byte[] body = instructions.Skip(entry + 1).Select(Opcode).TakeWhile(opcode => opcode != FunctionInfo).ToArray();
         int atomDispatch = Array.IndexOf(body, SelectValue);
         if (!body.Contains(SelectTupleArity) || atomDispatch < 0
-            || body.Skip(atomDispatch + 1).Count(opcode => opcode == GetList) < 2)
+            || body.Skip(atomDispatch + 1).Count(opcode => opcode == GetList) != 1)
         {
             throw new InvalidOperationException(WrongShape);
         }

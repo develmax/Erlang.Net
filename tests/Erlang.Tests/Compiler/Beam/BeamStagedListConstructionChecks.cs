@@ -40,72 +40,44 @@ internal static class BeamStagedListConstructionChecks
         finish(S,Cat,Ss,Stack,_T,_Ts,_Z) -> {S,Cat,Ss,Stack}.
         """;
 
-    private static void CheckSingletonTailScratch()
-    {
-        if (Rewrite(Build()) is not { } result || !result.AsSpan().SequenceEqual(Build(rewritten: true))
-            || Rewrite(Build(keepsScratch: true)) is not null
-            || Rewrite(Build(collects: true)) is not null)
-        {
-            throw new InvalidOperationException(RedundantStaging);
-        }
-
-        static byte[] Build(bool rewritten = false, bool keepsScratch = false, bool collects = false)
-        {
-            byte[] save = rewritten ? [] : [Move, X(0), X(1)];
-            byte[] collector = collects ? [TestHeap, U(4), U(2)] : [];
-
-            return
-            [
-                .. Start(
-                    1,
-                    2,
-                    1,
-                    1
-                ),
-                Allocate, U(0), U(1), TestHeap, U(6), U(1),
-                PutList, X(0), A(0), X(0),
-                .. save, .. collector,
-                PutList, rewritten ? X(0) : X(1), A(2), X(0),
-                PutList, A(2), X(0), X(0),
-                TailExternalCallWithFrame, U(keepsScratch ? 2 : 1), U(0), U(0), EndCode
-            ];
-        }
-
-        static byte[]? Rewrite(byte[] bytes)
-        {
-            ReadOnlyMemory<byte> code = bytes;
-            object header = New(
-                "BeamCodeHeader",
-                0,
-                MinimumHighestOpcode,
-                3,
-                1,
-                code
-            );
-            object body = Call(
-                Type("BeamInstructionReader"),
-                "Read",
-                header,
-                3,
-                0,
-                null,
-                null
-            );
-
-            return (byte[]?)Call(
-                typeof(BeamModuleCompiler),
-                "RewriteUnaryTailListScratch",
-                code,
-                body
-            );
-        }
-    }
-
     internal static byte[] CompileFixture() => CodeGeneration.CompileBeamModule(Source, Fixture);
 
     internal static async Task Run()
     {
-        CheckSingletonTailScratch();
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_staged_list_construction).
+            -export([probe/0, saved/5, discarded/5, kept/5]).
+
+            saved(S,X,Y,Z,T) ->
+                V = id(S), finish(V,[X],[Y|T],{Z,S}).
+            discarded(S,X,Y,Z,T) ->
+                id(S), finish(ok,[X],[Y|T],{Z,T}).
+            kept(S,X,Y,Z,T) ->
+                L = [X], V = finish(S,L,[Y|T],Z), {V,L}.
+            finish(A,B,C,D) -> {A,B,C,D}.
+            id(X) -> X.
+
+            probe() ->
+                {s,[x],[y,t],{z,s}} = saved(s,x,y,z,[t]),
+                {ok,[x],[y|t],{z,t}} = discarded(s,x,y,z,t),
+                {{s,[x],[y|t],z},[x]} = kept(s,x,y,z,t),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_staged_list_construction",
+            source,
+            "5c91f91d536c59fb9247fd1941afae26e71a6b94c150f3abf8ff608bd0ae9a41"
+        );
+    }
+
+    private static async Task CheckExistingCases()
+    {
         byte[] image = CompileFixture();
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();

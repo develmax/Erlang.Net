@@ -1,60 +1,30 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamAdjacentFrameInitializationChecks
 {
     internal const string TestName = "compiler/beam/merges-adjacent-initializations-of-one-frame";
-    private const string Failure = "Adjacent frame clears must keep all slots in ascending order.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_adjacent_frame_initializations");
-        byte[] header = [.. Start(
-            1,
-            2,
-            1,
-            1
-        ), Allocate, U(4), U(1)];
-        byte[] tail = [Move, Y(0), X(0), Deallocate, U(4), Return, EndCode];
-        byte[] before =
-        [
-            .. header,
-            InitYRegisters, ExtendedListOperand, U(2), Y(0), Y(2),
-            InitYRegisters, ExtendedListOperand, U(2), Y(1), Y(2),
-            InitYRegisters, ExtendedListOperand, U(1), Y(3),
-            .. tail
-        ];
-        byte[] expected =
-        [
-            .. header,
-            InitYRegisters, ExtendedListOperand, U(4), Y(0), Y(1), Y(2), Y(3),
-            .. tail
-        ];
-        byte[] split =
-        [
-            .. header,
-            InitYRegisters, ExtendedListOperand, U(4), Y(0), Y(1), Y(2), Y(3),
-            Move, X(0), Y(1),
-            InitYRegisters, ExtendedListOperand, U(1), Y(1),
-            .. tail
-        ];
-        if (Rewrite(before) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(expected) is not null || Rewrite(split) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_adjacent_frame_initialization).
+            -export([probe/0, same/3, separated/3, separate/3]).
 
-        return Task.CompletedTask;
+            same(A,B,C) -> X = id(A), Y = id(B), Z = id(C), {X,Y,Z}.
+            separated(A,B,C) -> X = id(A), T = [B,C], Y = id(T), {X,Y,A}.
+            separate(A,B,C) ->
+                case A of true -> {id(B),C}; false -> {B,id(C),A} end.
+            id(X) -> X.
 
-        byte[]? Rewrite(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "MergeAdjacentFrameInitializations",
-            code,
-            3
+            probe() ->
+                {a,b,c} = same(a,b,c), {a,[b,c],a} = separated(a,b,c),
+                {b,c} = separate(true,b,c), {b,c,false} = separate(false,b,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_adjacent_frame_initialization",
+            source,
+            "59112ca7b30a327591da718f4df563e27bad5d02ee51e36735c7b04c51a615ec"
         );
     }
 }

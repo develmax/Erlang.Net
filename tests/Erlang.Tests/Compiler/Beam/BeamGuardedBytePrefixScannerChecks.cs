@@ -32,7 +32,7 @@ internal static class BeamGuardedBytePrefixScannerChecks
     {
         string exported = Source.Replace("decode/1]", "decode/1,decode/2]", StringComparison.Ordinal);
         string nonInteger = Source.Replace("decode(Bin,0).", "decode(Bin,0.0).", StringComparison.Ordinal);
-        if (!HasSharedContext(Source) || HasSharedContext(exported) || HasSharedContext(nonInteger))
+        if (!HasSharedContext(Source) || !HasSharedContext(exported) || !HasSharedContext(nonInteger))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -40,7 +40,7 @@ internal static class BeamGuardedBytePrefixScannerChecks
 
     private static bool HasSharedContext(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_guarded_byte_prefix_scanner.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_guarded_byte_prefix_scanner.erl"));
         var atoms = ((IEnumerable)Property(Property(code, "Structure"), "Atoms")).Cast<string?>().ToArray();
         var operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(operation => Opcode(operation) != FunctionInfo

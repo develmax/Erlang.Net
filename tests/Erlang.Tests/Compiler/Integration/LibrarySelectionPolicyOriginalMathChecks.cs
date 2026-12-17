@@ -25,13 +25,13 @@ internal static class LibrarySelectionPolicyOriginalMathChecks
         {
             before = Bodies(registry).Where(pair => pair.Key.Module == MathModule)
                 .ToDictionary(pair => (pair.Key.Function, pair.Key.Arity), pair => pair.Value);
-            Require(before.Count == 26 && before.ContainsKey((MathNative, 1)));
+            Require(before.Count == 26 && before.ContainsKey((LibrarySelectionPolicyControlNames.MathNative, 1)));
         });
         using var plan = (IDisposable)Prepare(runtime.Modules, request);
         await runtime.InitializeModulesAsync(registry =>
         {
             Publish(registry, plan);
-            prepared = (PreparedBeamImage)registry.SourceOwner(MathModule, MathNative, 1)!;
+            prepared = (PreparedBeamImage)registry.SourceOwner(MathModule, LibrarySelectionPolicyControlNames.MathNative, 1)!;
             Require(prepared.NativePrimitiveExports.Count == OriginalMathPrimitiveCount);
             IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> captured = Captured(prepared);
             Require(captured.Count == OriginalMathPrimitiveCount);

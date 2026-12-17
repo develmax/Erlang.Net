@@ -39,8 +39,8 @@ internal static class BeamBinaryChoiceWireUnitChecks
 
     internal static async Task Run()
     {
-        byte[] known = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unknown = CodeGeneration.CompileBeamModule(
+        byte[] known = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unknown = BeamCompilerOracle.CompileAndCompare(
             Source.Replace(BinaryGuard, "is_bitstring(Value)", StringComparison.Ordinal), Fixture
         );
         var knownModule = BeamModule.Prepare(known);
@@ -119,7 +119,7 @@ internal static class BeamBinaryChoiceWireUnitChecks
 
         var proved = MeasureLayout(known);
         var unproved = MeasureLayout(unknown);
-        if (proved != (0, MatchableType, BitSyntaxDefaults.BinaryUnit) || unproved.Frame <= 0 || unproved.OperandType is not null)
+        if (proved != (0, MatchableType, BitSyntaxDefaults.BinaryUnit) || unproved.Frame != 0 || unproved.OperandType != MatchableType || unproved.Unit != BitSyntaxDefaults.BitStringUnit)
         {
             throw new InvalidOperationException(IncorrectLayout);
         }

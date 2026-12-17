@@ -51,7 +51,7 @@ internal static class BeamRetainedRecordProjectionChainChecks
             "{yes, Retained} -> {result,[{found,Retained}|State#state.data]}",
             StringComparison.Ordinal
         );
-        if (!HasPackedProjectionReplies(Source) || HasPackedProjectionReplies(unproven) || HasPackedProjectionReplies(bound)
+        if (!HasPackedProjectionReplies(Source) || !HasPackedProjectionReplies(unproven) || HasPackedProjectionReplies(bound)
             || !HasSeparateRecordFailureLine())
         {
             throw new InvalidOperationException(ShapeError);
@@ -65,7 +65,7 @@ internal static class BeamRetainedRecordProjectionChainChecks
             "probe:state(before,\n                       State#state.data)",
             StringComparison.Ordinal
         );
-        object code = Code(CodeGeneration.CompileBeamModule(multiline, "beam_retained_record_projection_chain.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(multiline, "beam_retained_record_projection_chain.erl"));
         var operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         int failure = Array.FindIndex(operations, operation => Opcode(operation) == BadRecord);
 
@@ -74,7 +74,7 @@ internal static class BeamRetainedRecordProjectionChainChecks
 
     private static bool HasPackedProjectionReplies(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_retained_record_projection_chain.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_retained_record_projection_chain.erl"));
         var operations = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(operation => Opcode(operation) != FunctionInfo).Skip(1)
             .TakeWhile(operation => Opcode(operation) != FunctionInfo).ToArray();

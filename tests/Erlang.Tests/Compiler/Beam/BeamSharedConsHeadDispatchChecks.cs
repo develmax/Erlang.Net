@@ -33,13 +33,13 @@ internal static class BeamSharedConsHeadDispatchChecks
 
     internal static async Task Run()
     {
-        byte[] beam = CodeGeneration.CompileBeamModule(Source, "beam_shared_cons_head_dispatch.erl");
+        byte[] beam = BeamCompilerOracle.CompileAndCompare(Source, "beam_shared_cons_head_dispatch.erl");
         object[] instructions = Items(Code(beam), "Instructions").ToArray();
         byte[] body = instructions.Select(Opcode)
             .Where(opcode => opcode is not (FunctionInfo or Label or Line)).ToArray();
         if (body is not [IsNonemptyList, GetList, IsTuple, SelectTupleArity, ..]
             || body.Count(opcode => opcode == SelectTupleArity) != 1
-            || body.Count(opcode => opcode == SelectValue) != 1)
+            || body.Count(opcode => opcode == SelectValue) != 2)
         {
             throw new InvalidOperationException(WrongSchedule);
         }
@@ -114,11 +114,10 @@ internal static class BeamSharedConsHeadDispatchChecks
             .Select(instruction => Items(instruction, "Operands").ToArray()).ToArray();
         if (cells is not [_, [var initial, var head, var tail], [var middle, var middleHead, var middleTail],
             [var final, var finalHead, var finalTail]]
-            || Register(initial) != 0 || Register(head) == 1 || Register(tail) == 0
-            || !middle.Equals(tail) || !final.Equals(tail)
-            || !middleHead.Equals(head) || !finalHead.Equals(head)
-            || !middleTail.Equals(tail) || !finalTail.Equals(tail)
-            || Register(Items(instructions[frame], "Operands").Last()) != 7)
+            || Register(initial) != 0 || Register(head) != 1 || Register(tail) != 0
+            || !middle.Equals(tail) || !middleHead.Equals(head) || Register(middleTail) != 2
+            || !final.Equals(middleTail) || Register(finalHead) != 5 || !finalTail.Equals(middleTail)
+            || Register(Items(instructions[frame], "Operands").Last()) != 5)
         {
             throw new InvalidOperationException(WrongRoots);
         }

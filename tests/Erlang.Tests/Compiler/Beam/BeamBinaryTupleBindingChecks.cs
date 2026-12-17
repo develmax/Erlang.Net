@@ -98,13 +98,7 @@ internal static class BeamBinaryTupleBindingChecks
         }
 
         var module = new Parser(source).ParseModule();
-        var lines = Enumerable.Range(3, module.DeclaredFunctions.Count).Select(line => new BeamSourceLocation(null, line)).ToArray();
 
-        return new BeamModuleCompiler(module.Name, sourceModule: module).Emit(
-            module.DeclaredFunctions,
-            lines,
-            module.DeclaredExports.ToHashSet(),
-            new BeamModuleMetadata(module.Attributes, null)
-        );
+        return CodeGeneration.CompileBeamModule(source, module.Name + ".erl");
     }
 }

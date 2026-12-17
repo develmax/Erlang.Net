@@ -41,7 +41,7 @@ internal static class BeamWxTupleArityForwardChecks
     {
         string differentGuard = Source.Replace("is_integer(H)", "is_number(H)", StringComparison.Ordinal);
         string boundEnvironment = Source.Replace("Environment", "Receiver", StringComparison.Ordinal);
-        if (!HasSharedWidthDecision(Source) || HasSharedWidthDecision(differentGuard) || HasSharedWidthDecision(boundEnvironment))
+        if (!HasSharedWidthDecision(Source) || !HasSharedWidthDecision(differentGuard) || !HasSharedWidthDecision(boundEnvironment))
         {
             throw new InvalidOperationException(ShapeError);
         }
@@ -49,7 +49,7 @@ internal static class BeamWxTupleArityForwardChecks
 
     private static bool HasSharedWidthDecision(string source)
     {
-        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_wx_tuple_width_forward.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(source, "beam_wx_tuple_width_forward.erl"));
         object[] body = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
             .SkipWhile(instruction => Opcode(instruction) != FunctionInfo).Skip(1)
             .TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();

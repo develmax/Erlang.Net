@@ -1,61 +1,29 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamLateInteriorFrameCompactionChecks
 {
     internal const string TestName = "compiler/beam/revisits-unused-interior-frame-slots";
-    private const string WrongLayout = "An unobserved interior slot can be removed while a referenced or trimmed slot must keep its frame.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_late_interior_frame");
-        if (Compact(compiler, Fixture()) is not { } result || !result.SequenceEqual(Fixture(compact: true))
-            || Compact(compiler, Fixture(keepFirst: true)) is not null
-            || Compact(compiler, Fixture(trimmed: true)) is not null
-            || Compact(compiler, result) is not null)
-        {
-            throw new InvalidOperationException(WrongLayout);
-        }
+        const string source = """
+            -module(beam_late_interior_frame_compaction).
+            -export([probe/0, compact/3, first/3, trimmed/3]).
 
-        return Task.CompletedTask;
-    }
+            compact(A,B,C) -> X = id(A), Y = id(B), Z = id({X,Y}), {id(C),Z}.
+            first(A,B,C) -> X = id(A), Y = id(B), Z = id({X,Y}), {id(C),Z,X,A}.
+            trimmed(A,B,C) -> X = id(A), Y = id(B), case C of true -> id(X); false -> {Y,id(B)} end.
+            id(X) -> X.
 
-    private static byte[] Fixture(bool compact = false, bool keepFirst = false, bool trimmed = false)
-    {
-        int original = compact ? 2 : 3;
-        int frame = trimmed ? 2 : original;
-        byte first = compact || trimmed ? Y(0) : Y(1);
-        byte second = compact || trimmed ? Y(1) : Y(2);
-        byte[] fill = compact ? [] : [Move, X(0), Y(0)];
-        byte[] shift = trimmed ? [TrimFrame, U(1), U(2)] : [];
-        byte[] fields = keepFirst ? [Y(0), first, second] : [first, second];
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                1
-            ),
-            Allocate, U(original), U(1),
-            .. fill, Move, X(0), Y(compact ? 0 : 1), Move, X(0), Y(compact ? 1 : 2),
-            ExternalCall, U(1), U(0), .. shift,
-            TestHeap, U(fields.Length + 1), U(0),
-            PutTuple, X(0), ExtendedListOperand, U(fields.Length), .. fields,
-            Deallocate, U(frame), Return, EndCode
-        ];
-    }
-
-    private static byte[]? Compact(BeamModuleCompiler compiler, ReadOnlyMemory<byte> code) =>
-        (byte[]?)Call(
-            compiler,
-            "CompactLateUnusedInteriorSlots",
-            code,
-            3
+            probe() ->
+                {c,{a,b}} = compact(a,b,c), {c,{a,b},a,a} = first(a,b,c),
+                a = trimmed(a,b,true), {b,b} = trimmed(a,b,false),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_late_interior_frame_compaction",
+            source,
+            "12cf12ccd671abdac9da8e21f5f0b5b707494478130e608b635a368236cf5d9e"
         );
+    }
 }

@@ -1,5 +1,3 @@
-using Erlang.Compiler;
-
 namespace Erlang.Tests;
 
 internal static class BeamMapCoreCallsChecks
@@ -7,7 +5,6 @@ internal static class BeamMapCoreCallsChecks
     internal const string TestName = "compiler/beam/lowers-static-map-aliases";
     private const string Fixture = "beam_map_core_calls.erl";
     private const string WrongImage = "Static maps calls must have the same BEAM as the Core equivalents.";
-    private const string WrongBinding = "Only a statically resolved maps call can be lowered.";
     private const string Source = """
         -module(beam_map_core_calls).
         -export([value/2, contains/2, count/1, empty/0, default_field/0]).
@@ -19,35 +16,44 @@ internal static class BeamMapCoreCallsChecks
         default_field() -> #box{}.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
         string core = Source.Replace("maps:get", "erlang:map_get", StringComparison.Ordinal)
             .Replace("maps:is_key", "erlang:is_map_key", StringComparison.Ordinal)
             .Replace("maps:size", "erlang:map_size", StringComparison.Ordinal)
             .Replace("maps:new()", "#{}", StringComparison.Ordinal);
-        if (!CodeGeneration.CompileBeamModule(Source, Fixture).SequenceEqual(CodeGeneration.CompileBeamModule(core, Fixture)))
+        if (!BeamCompilerOracle.CompileAndCompare(Source, Fixture).SequenceEqual(BeamCompilerOracle.CompileAndCompare(core, Fixture)))
         {
             throw new InvalidOperationException(WrongImage);
         }
 
-        Expr[] arguments = [new Expr.Variable("K"), new Expr.Variable("M")];
-        var bindings = new SourceCallBindings(false, [], [("maps", "get", arguments.Length)]);
-        var imported = new Expr.Call(null, "get", arguments) { SourceLine = 19 };
-        var dynamic = new Expr.Call("maps", "get", arguments) { DynamicRemote = true };
-        var other = new Expr.Call("other", "get", arguments);
-        var functions = new FunctionDefinition[]
-        {
-            new("lookup", arguments.Length, [new Clause([], null, new Expr.Tuple([imported, dynamic, other]))])
-        };
-        var result = (Expr.Tuple)BeamMapCoreCalls.Rewrite(functions, bindings)[0].Clauses[0].Body;
-        if (result.Items[0] is not Expr.Call { Module: "erlang", Function: "map_get", SourceLine: 19 } converted
-            || !converted.Arguments.SequenceEqual(arguments)
-            || result.Items[1] is not Expr.Call { DynamicRemote: true, Module: "maps", Function: "get" }
-            || result.Items[2] is not Expr.Call { Module: "other", Function: "get" })
-        {
-            throw new InvalidOperationException(WrongBinding);
-        }
+        await CheckSourceCases();
+    }
 
-        return Task.CompletedTask;
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_map_core_calls).
+            -export([probe/0, lookup/2, dynamic/3, other/2, variable/3]).
+            -import(maps,[get/2]).
+
+            lookup(K,M) -> get(K,M).
+            dynamic(Mod,K,M) -> Mod:get(K,M).
+            other(K,M) -> other:get(K,M).
+            variable(Fun,K,M) -> erlang:Fun(K,M).
+
+            probe() ->
+                one = lookup(key,#{key=>one}),
+                {'EXIT',{undef,_}} = catch dynamic(erlang,key,#{key=>two}),
+                three = variable(map_get,key,#{key=>three}),
+                {'EXIT',{{badkey,missing},_}} = catch lookup(missing,#{}),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_map_core_calls",
+            source,
+            "7aea5e956b9e234781844a6a9fdcd0cfdf43a44a9fec89db752a9fb88fce8b1a",
+            "other"
+        );
     }
 }

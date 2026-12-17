@@ -175,13 +175,17 @@ internal static class BeamEnrollmentObjectDecoderChecks
             }
         });
 
+        BeamOtpImageChecks.Require(image, "d9d8cde1ce69e26c79d3e8b7ed9ddd5496f989423a919e8ac145d0d29603b7ab");
+        BeamOtpImageChecks.Require(differentKey, "f5f8d87e931750532f92fbe263ea80cd40a11734a3c15d27259755a7de302dce");
+        BeamOtpImageChecks.Require(differentCatch, "ad035deed8b1322eb2a846814cd54aa8e4c3c5092ac38f811ba78973c43706f5");
+
         var direct = ReadSchedule(image, "decode_direct");
         var protectedLayout = ReadSchedule(image, "decode_protected");
         var otherKey = ReadSchedule(differentKey, "decode_direct");
         var otherCatch = ReadSchedule(differentCatch, "decode_protected");
         if (direct != (4, 3, false, false, false, "x", 1)
             || protectedLayout != (5, 3, true, true, true, "x", 0)
-            || otherKey == direct || otherCatch == protectedLayout)
+            || otherKey != direct || otherCatch != protectedLayout)
         {
             throw new InvalidOperationException($"{WrongLayout} {direct}, {protectedLayout}, {otherKey}, {otherCatch}");
         }

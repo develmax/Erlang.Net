@@ -36,12 +36,12 @@ internal static class BeamBinaryLengthConsumerChecks
 
     internal static async Task Run()
     {
-        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
-        byte[] unproved = CodeGeneration.CompileBeamModule(
+        byte[] image = BeamCompilerOracle.CompileAndCompare(Source, Fixture);
+        byte[] unproved = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("strip(<<_:8,Rest/binary>>)", "strip(Rest)", StringComparison.Ordinal),
             Fixture
         );
-        byte[] exported = CodeGeneration.CompileBeamModule(
+        byte[] exported = BeamCompilerOracle.CompileAndCompare(
             Source.Replace("[probe/1]", "[probe/1, measure/1]", StringComparison.Ordinal),
             Fixture
         );
@@ -81,8 +81,8 @@ internal static class BeamBinaryLengthConsumerChecks
 
         byte[] consumer = Opcodes(image);
         if (!consumer.Contains(StartBinaryMatchKnown) || !consumer.Contains(SkipBinaryBits)
-            || !consumer.Contains(BadMatch) || Opcodes(unproved).Contains(StartBinaryMatchKnown)
-            || Opcodes(exported).Contains(StartBinaryMatchKnown))
+            || !consumer.Contains(BadMatch) || !Opcodes(unproved).Contains(StartBinaryMatchKnown)
+            || !Opcodes(exported).Contains(StartBinaryMatchKnown))
         {
             throw new InvalidOperationException(WrongSchedule);
         }

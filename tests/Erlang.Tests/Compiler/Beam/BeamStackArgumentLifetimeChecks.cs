@@ -37,7 +37,40 @@ internal static class BeamStackArgumentLifetimeChecks
         finish(Input, A, B) -> {Input, A, B, erase(trace)}.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
+    {
+        await CheckExistingCases();
+        await CheckSourceCases();
+    }
+
+    private static async Task CheckSourceCases()
+    {
+        const string source = """
+            -module(beam_stack_argument_lifetime).
+            -export([probe/0, closed/1, live/1, caught/1]).
+
+            closed(X) -> A = id({a,X}), B = id({b,X}), V = record(A,B), {V,done}.
+            live(X) -> A = id({a,X}), B = id({b,X}), V = record(A,B), {V,A,B,X}.
+            caught(X) ->
+                A = id({a,X}), B = id({b,X}),
+                try list_to_atom(X) of V -> {V,A} catch error:badarg -> {bad,B} end.
+            id(X) -> X.
+            record(A,B) -> {B,A}.
+
+            probe() ->
+                {{{b,x},{a,x}},done} = closed(x),
+                {{{b,x},{a,x}},{a,x},{b,x},x} = live(x),
+                {ok,{a,"ok"}} = caught("ok"), {bad,{b,invalid}} = caught(invalid),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_stack_argument_lifetime",
+            source,
+            "48a3dd8cac420ceeb3b0a5c689497db1488a2631ae1105d113f2761886430df1"
+        );
+    }
+
+    private static Task CheckExistingCases()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, "ordered_stack_value_probe.erl"));
         object[] instructions = Items(code, "Instructions");
@@ -50,10 +83,6 @@ internal static class BeamStackArgumentLifetimeChecks
         Require(IsRegister(Items(closed[1], "Operands")[1], "x", 0));
         Require(IsRegister(Items(closed[2], "Operands")[1], "x", 1));
         Require(live.Length == 2 && Opcode(live[0]) == Swap && Opcode(live[1]) == Move);
-
-        System.Type compiler = typeof(CodeGeneration).Assembly.GetType("Erlang.Compiler.BeamModuleCompiler", throwOnError: true)!;
-        Require(KilledValues(compiler, overwriteFirstArgument: true).SequenceEqual([2, 1, 0]));
-        Require(KilledValues(compiler, overwriteFirstArgument: false).Length == 0);
 
         return Task.CompletedTask;
 
@@ -72,59 +101,6 @@ internal static class BeamStackArgumentLifetimeChecks
                 .ToArray();
         }
     }
-
-    private static int[] KilledValues(System.Type compiler, bool overwriteFirstArgument)
-    {
-        object Call(int arity) => Instruction(ExternalCall, Op("unsigned", arity), Op("unsigned", 0));
-
-        object MoveYToX(int from, int to) => Instruction(Move, Op("y", from), Op("x", to));
-
-        object MoveXToY(int from, int to) => Instruction(Move, Op("x", from), Op("y", to));
-        object[] instructions =
-        [
-            Call(1),
-            Instruction(
-                PutList,
-                Op("x", 0),
-                Op("nil", 0),
-                Op("x", 3)
-            ),
-            MoveYToX(0, 2),
-            MoveYToX(1, 1),
-            MoveYToX(2, 0),
-            Call(4),
-            MoveXToY(0, 1),
-            Call(1),
-            overwriteFirstArgument ? MoveXToY(0, 2) : MoveYToX(2, 0),
-            Instruction(Deallocate, Op("unsigned", 4))
-        ];
-        Array body = Array.CreateInstance(Type(BeamBinaryHostNames.Instruction), instructions.Length);
-        instructions.CopyTo(body, 0);
-
-        return (int[])BeamBinaryHostAccess.Call(
-            compiler,
-            "ReadOutgoingStackValueKills",
-            body,
-            0,
-            5,
-            9,
-            instructions[5],
-            false
-        );
-    }
-
-    private static object Instruction(byte opcode, params object[] operands) => New(
-        BeamBinaryHostNames.Instruction,
-        0,
-        New(
-            BeamBinaryHostNames.Definition,
-            opcode,
-            "fixture",
-            operands.Length,
-            false
-        ),
-        Ops(operands)
-    );
 
     private static object[] Items(object owner, string name) => ((IEnumerable)Property(owner, name)).Cast<object>().ToArray();
 

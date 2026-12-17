@@ -1,60 +1,33 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamAdvancedOwnedPrefixTrimChecks
 {
     internal const string TestName = "compiler/beam/advances-trim-over-a-cleared-prefix";
-    private const string Pass = "AdvanceClearedOwnedPrefixTrim";
-    private const string Failure = "The already-cleared prefix may be trimmed before the first call, while retaining the other roots.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("advance_owned_prefix_fixture");
-        if (Rewrite(Fixture()) is not byte[] moved || !moved.SequenceEqual(Fixture(advanced: true))
-            || Rewrite(Fixture(readPrefix: true)) is not null
-            || Rewrite(Fixture(entry: true)) is not null
-            || Rewrite(moved) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_advanced_owned_prefix_trim).
+            -export([probe/0, trim/3, kept/3, entry/3]).
 
-        return Task.CompletedTask;
+            trim(A,B,C) -> P = id(A), Q = join(P,B), finish(Q,C).
+            kept(A,B,C) -> P = id(A), Q = join(P,B), {finish(Q,C),A,P}.
+            entry(A,B,C) ->
+                V = case A of skip -> B; _ -> join(id(A),B) end,
+                finish(V,C).
+            id(X) -> X.
+            join(X,Y) -> {X,Y}.
+            finish(V,C) -> {done,V,C}.
 
-        byte[]? Rewrite(byte[] code) => (byte[]?)Call(
-            compiler,
-            Pass,
-            new ReadOnlyMemory<byte>(code),
-            5
+            probe() ->
+                {done,{a,b},c} = trim(a,b,c), {{done,{a,b},c},a,a} = kept(a,b,c),
+                {done,b,c} = entry(skip,b,c), {done,{a,b},c} = entry(a,b,c),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_advanced_owned_prefix_trim",
+            source,
+            "04317ad91a8b92dfd639d97df462af559432785b62b1fd045a1d5909d04833fb"
         );
-    }
-
-    private static byte[] Fixture(bool advanced = false, bool readPrefix = false, bool entry = false)
-    {
-        byte[] release = advanced ? [TrimFrame, U(1), U(1)] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
-        byte[] boundary = entry ? [Label, U(3)] : [];
-        byte[] use = readPrefix ? [Move, Y(0), X(1)] : [];
-        byte[] redundant = advanced ? [] : [Move, X(0), Y(0), TrimFrame, U(1), U(1)];
-        int retained = advanced ? 0 : 1;
-
-        return
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                2
-            ),
-            Allocate, U(2), U(2), Move, X(1), Y(0), Move, X(0), Y(1),
-            Move, Y(0), X(1), .. release,
-            Move, Y(retained), X(0), Line, U(1), ExternalCall, U(2), U(0),
-            .. boundary, .. use,
-            Move, Y(retained), X(0), Line, U(2), ExternalCall, U(1), U(1),
-            .. redundant, Line, U(3), ExternalCall, U(1), U(2),
-            Move, Y(0), X(0), Deallocate, U(1), Return, EndCode
-        ];
     }
 }

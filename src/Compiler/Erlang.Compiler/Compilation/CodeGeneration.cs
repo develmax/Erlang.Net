@@ -156,7 +156,12 @@ public static partial class CodeGeneration
     }
 
     public static byte[] CompileBeamModule(string source, string sourcePath) =>
-        CompileBeamModule(sourcePath, new BeamMacroPreprocessor(source, sourcePath));
+        Passes.BeamPassCompiler.Compile(
+            sourcePath,
+            source,
+            null,
+            null
+        );
 
     public static byte[] CompileBeamFile(
         string sourcePath,
@@ -167,9 +172,10 @@ public static partial class CodeGeneration
     {
         sourcePath = Path.GetFullPath(sourcePath);
 
-        return CompileBeamModule(
+        return Passes.BeamPassCompiler.Compile(
             sourcePath,
-            OpenBeamSource(
+            null,
+            IncludeResolver(
                 sourcePath,
                 otpLibraryDirectory,
                 includeDirectories,
@@ -179,289 +185,47 @@ public static partial class CodeGeneration
         );
     }
 
-    private static BeamMacroPreprocessor OpenBeamSource(
+    private static BeamIncludeResolver IncludeResolver(
         string sourcePath,
         string? otpLibraryDirectory,
         IReadOnlyList<string>? includeDirectories,
         BeamReleaseBuildProfile? buildProfile
-    )
-    {
-        string source = File.ReadAllText(sourcePath);
-        var resolver = new BeamIncludeResolver(
-            otpLibraryDirectory is null ? null : Path.GetFullPath(otpLibraryDirectory),
-            includeDirectories?.Select(Path.GetFullPath).ToArray() ?? [],
-            buildProfile?.RecordedIncludeSearchDirectories,
-            buildProfile?.IncludePathMap,
-            sourcePath,
-            buildProfile?.RecordedExecutableIncludePaths
-        );
+    ) => new(
+        otpLibraryDirectory is null ? null : Path.GetFullPath(otpLibraryDirectory),
+        includeDirectories?.Select(Path.GetFullPath).ToArray() ?? [],
+        buildProfile?.RecordedIncludeSearchDirectories,
+        buildProfile?.IncludePathMap,
+        sourcePath
+    );
 
-        bool deterministic = buildProfile is null || buildProfile.RecordedCompileOptions?.Contains(Term.A("deterministic")) == true;
-
-        return new(
-            source,
-            sourcePath,
-            resolver,
-            deterministic,
-            buildProfile?.PreprocessorDefinitions
-        );
-    }
-
-    private static byte[] CompileBeamModule(string sourcePath, BeamMacroPreprocessor preprocessor, BeamReleaseBuildProfile? buildProfile = null)
-    {
-        var tokens = preprocessor.Run();
-        string source = preprocessor.CombinedSource;
-        var parser = new Parser(source, tokens, allowBeamOnLoad: true);
-        var module = parser.ParseModule();
-
-        return EmitParsedBeam(
-            sourcePath,
-            preprocessor,
-            buildProfile,
-            tokens,
-            source,
-            parser,
-            module
-        );
-    }
-
-    private static byte[] EmitParsedBeam(
-        string sourcePath,
-        BeamMacroPreprocessor preprocessor,
-        BeamReleaseBuildProfile? buildProfile,
-        IReadOnlyList<Token> tokens,
-        string source,
-        Parser parser,
-        ModuleDefinition module,
-        BeamModuleMetadata? importedMetadata = null
-    )
-    {
-        if (!string.Equals(Path.GetFileNameWithoutExtension(sourcePath), module.Name, StringComparison.Ordinal))
-        {
-            throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
-        }
-
-        var functions = module.DeclaredFunctions;
-        var exports = module.DeclaredExports.ToHashSet();
-        if (functions.Any(function => function.Name == "module_info"))
-        {
-            throw new NotSupportedException(BeamEmissionFormat.Unsupported);
-        }
-
-        // v3_core:module/2 runs before closure lifting. Without a -nifs
-        // declaration a static load_nif/2 call marks every top-level Core
-        // definition, including the predefined module functions. An explicit
-        // empty declaration suppresses this fallback.
-        if (module.DeclaredNifs is null && functions.Any(function =>
-            LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk)
-                .Any(node => node is Expr.Call
-                {
-                    DynamicRemote: false, Module: ErlangModuleNames.Module, Function: SourceLoadNifNames.Function, Arguments.Count: 2
-                })))
-        {
-            module = module with { DeclaredNifs = module.Functions.Select(item => (item.Name, item.Arity)).ToArray() };
-        }
-
-        var lines = BeamSourceForms.FunctionLines(tokens, module);
-        var profileInlining = BeamReleaseLeafInliningPlan.Read(module, buildProfile);
-        bool automaticInlining = module.AutomaticInlining && !profileInlining.SuppressAutomatic
-            || profileInlining.Size is not null;
-        if (module.InlineTargets.Count != 0 || automaticInlining)
-        {
-            (functions, lines) = BeamTargetedInlining.Apply(
-                module,
-                lines,
-                exports,
-                profileInlining
-            );
-        }
-        bool debugInstructions = UsesBeamDebugInstructions(buildProfile);
-        if (!debugInstructions)
-        {
-            functions = BeamComparisonControlFlow.Rewrite(functions);
-        }
-
-        bool coreMapCallsEnabled = !debugInstructions
-            && !HasReleaseCompileOption(buildProfile, CompilerOptionNames.DisableCoreOptimization)
-            && !HasReleaseCompileOption(buildProfile, CompilerOptionNames.DisableCoreFolding);
-        if (coreMapCallsEnabled)
-        {
-            functions = BeamMapCoreCalls.Rewrite(functions, module.CallBindings);
-        }
-
-        if (!module.DisableModuleOptimization && !module.HasOtherCompileOptions)
-        {
-            functions = BeamImmediateEffectClosures.Inline(functions);
-        }
-        // As in sys_core_fold and beam_clean, start at public entries and
-        // keep edges through both direct calls and local fun references.
-        // A dynamic remote dispatch cannot reach a private local definition.
-        // Keep the conservative opaque-dispatch check for transformed code.
-        if (module.HasResolvedDiameterRecordTransform || coreMapCallsEnabled && !module.DisableModuleOptimization)
-        {
-            (functions, lines) = BeamSourceReachability.Retain(
-                functions,
-                lines,
-                IsEmissionRoot,
-                module.HasResolvedDiameterRecordTransform ? module.Name : null
-            );
-        }
-
-        bool IsEmissionRoot(FunctionDefinition function)
-        {
-            var signature = (function.Name, function.Arity);
-
-            return exports.Contains(signature) || function.Arity == 0 && function.Name == module.OnLoadFunction
-                || module.DeclaredNifs?.Contains(signature) == true;
-        }
-
-        BeamModuleMetadata metadata = importedMetadata ?? BuildBeamMetadata(
-            module,
-            tokens,
-            source,
-            exports,
-            preprocessor,
-            parser,
-            buildProfile
-        );
-
-        string? lineFile = buildProfile?.RecordedSourceFile
-            ?? (buildProfile is { RecordSourceFileInLineTable: true } ? buildProfile.SourcePath : null);
-
-        bool inlineListFunctions = buildProfile?.RecordedCompileOptions?.Contains(Term.A(CompilerOptionNames.InlineListFunctions))
-            ?? buildProfile?.WarningOptions.Contains(CompilerOptionNames.InlineListFunctions) ?? false;
-
-        return new BeamModuleCompiler(
-            module.Name,
-            lineFile,
-            module,
-            preprocessor.MaybeEnabled,
-            automaticCoreInlining: automaticInlining && !module.HasOtherCompileOptions && module.InlineTargets.Count == 0
-                && !inlineListFunctions,
-            entryTupleAliasesEnabled: !DisableEntryTupleAliases(buildProfile),
-            inlineListFunctions: inlineListFunctions
-        )
-        {
-            ErasesCoreClosureIds = automaticInlining,
-            CoreMapCallsEnabled = coreMapCallsEnabled
-        }.Emit(
-            functions,
-            lines,
-            exports,
-            metadata
-        );
-    }
-
-    internal static (BeamModuleMetadata Metadata, bool MaybeEnabled) PrepareReleasePassSource(
+    internal static Task<byte[]> CompileWithTransformsAsync(
         string sourcePath,
         string? otpLibraryDirectory,
         IReadOnlyList<string>? includeDirectories,
         BeamReleaseBuildProfile profile,
-        Func<string, bool> admitParseTransform
+        string? singleTransform,
+        Func<string, Term, Term, Task<Term>?> invoke,
+        CancellationToken cancellation
     )
     {
+        ArgumentNullException.ThrowIfNull(profile);
+        cancellation.ThrowIfCancellationRequested();
         string path = Path.GetFullPath(sourcePath);
-        var preprocessor = OpenBeamSource(
+
+        return Passes.BeamPassCompiler.CompileHosted(
             path,
-            otpLibraryDirectory,
-            includeDirectories,
-            profile
-        );
-        var tokens = preprocessor.Run();
-        string source = preprocessor.CombinedSource;
-        var parser = new Parser(source, tokens, allowBeamOnLoad: true)
-        {
-            AdmitParseTransform = admitParseTransform
-        };
-        var module = parser.ParseModule();
-        if (!string.Equals(Path.GetFileNameWithoutExtension(path), module.Name, StringComparison.Ordinal))
-        {
-            throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
-        }
-
-        if (module.DeclaredFunctions.Any(function => function.Name == "module_info"))
-        {
-            throw new NotSupportedException(BeamEmissionFormat.Unsupported);
-        }
-
-        var metadata = BuildBeamMetadata(
-            module,
-            tokens,
-            source,
-            module.DeclaredExports.ToHashSet(),
-            preprocessor,
-            parser,
+            IncludeResolver(
+                path,
+                otpLibraryDirectory,
+                includeDirectories,
+                profile
+            ),
             profile,
-            prepareForms: true
+            singleTransform,
+            invoke,
+            cancellation
         );
-
-        return (metadata, preprocessor.MaybeEnabled);
     }
-
-    private static BeamModuleMetadata BuildBeamMetadata(
-        ModuleDefinition module,
-        IReadOnlyList<Token> tokens,
-        string source,
-        IReadOnlySet<(string Name, int Arity)> exports,
-        BeamMacroPreprocessor preprocessor,
-        Parser parser,
-        BeamReleaseBuildProfile? buildProfile,
-        bool prepareForms = false,
-        Dictionary<Term, Expr>? expressionForms = null
-    )
-    {
-        var specs = buildProfile is null && module.Documentation.Count == 0 && !module.HasGeneratedEunitTest
-            ? new Dictionary<int, Parser.ReleaseSpec>()
-            : BeamSourceForms.Starts(tokens)
-                .Where(index => tokens[index].Text == ErlangSyntaxTokens.AttributeIntroducer && tokens[index + 1].Text == "spec")
-                .ToDictionary(index => index, index => Parser.ReadReleaseSpec(source, tokens, index + 2));
-        string? documentationSource = buildProfile?.SourcePath;
-        if (buildProfile is { RecordedSourceFile: { } recordedFile })
-        {
-            int directoryEnd = Math.Max(buildProfile.SourcePath.LastIndexOf('/'), buildProfile.SourcePath.LastIndexOf('\\')) + 1;
-            documentationSource = buildProfile.SourcePath[..directoryEnd] + recordedFile;
-        }
-        byte[]? docs = buildProfile is { EmitDocumentation: false } ? null : BeamDocumentationWriter.Build(
-            module,
-            tokens,
-            source,
-            exports,
-            specs.Values,
-            documentationSource,
-            buildProfile?.RecordedIncludeFiles
-        );
-
-        return buildProfile is null
-            ? new BeamModuleMetadata(module.Attributes, docs)
-            : BeamReleaseMetadataWriter.Build(
-                module,
-                tokens,
-                source,
-                buildProfile,
-                docs,
-                specs,
-                preprocessor.FileTransitions,
-                parser,
-                prepareForms,
-                expressionForms
-            );
-    }
-
-    private static bool DisableEntryTupleAliases(BeamReleaseBuildProfile? profile)
-    {
-        return HasReleaseCompileOption(profile, CompilerOptionNames.DisableCoreAliases)
-            || HasReleaseCompileOption(profile, CompilerOptionNames.DisableCoreOptimization)
-            || UsesBeamDebugInstructions(profile);
-    }
-
-    private static bool UsesBeamDebugInstructions(BeamReleaseBuildProfile? profile) =>
-        HasReleaseCompileOption(profile, CompilerOptionNames.BeamDebugInfo)
-        || profile?.RecordedDebugOptions?.Contains(Term.A(CompilerOptionNames.BeamDebugInfo)) == true;
-
-    private static bool HasReleaseCompileOption(BeamReleaseBuildProfile? profile, string option) =>
-        profile?.RecordedCompileOptions is { } options
-            ? options.Contains(Term.A(option))
-            : profile?.WarningOptions.Contains(option) == true;
 
     internal static string ModuleCode(ModuleDefinition module, string sourcePath, bool includeAttributes = true)
     {

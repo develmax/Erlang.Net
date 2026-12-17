@@ -1,76 +1,29 @@
-using Erlang.Compiler;
-using static Erlang.Compiler.BeamEmissionFormat;
-using static Erlang.Tests.BeamBinaryHostAccess;
-using static Erlang.Tests.BeamOpcodeEdgeBytes;
-
 namespace Erlang.Tests;
 
 internal static class BeamUnchangedCallSpillChecks
 {
     internal const string TestName = "compiler/beam/removes-unchanged-register-spills-before-calls";
-    private const string Failure = "Preserve outgoing arguments and remove only a provably unchanged stack spill.";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        var compiler = new BeamModuleCompiler("beam_unchanged_call_spill_probe");
-        byte[] before =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ),
-            Allocate, U(1), U(3), Move, X(0), Y(0), Move, X(2), X(1), Move, Y(0), X(0), TrimFrame, U(1), U(0),
-            Line, U(1), ExternalCall, U(2), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        byte[] expected =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ),
-            Move, X(2), X(1), Allocate, U(0), U(2),
-            Line, U(1), ExternalCall, U(2), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        byte[] clobbered =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ),
-            Allocate, U(1), U(3), Move, X(0), Y(0), Move, X(2), X(0), Move, Y(0), X(0), TrimFrame, U(1), U(0),
-            Line, U(1), ExternalCall, U(2), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        byte[] collecting =
-        [
-            .. Start(
-                1,
-                2,
-                1,
-                3
-            ),
-            Allocate, U(1), U(3), Move, X(0), Y(0), Move, X(2), X(1), TestHeap, U(2), U(3),
-            Move, Y(0), X(0), TrimFrame, U(1), U(0),
-            Line, U(1), ExternalCall, U(2), U(0), Deallocate, U(0), Return, EndCode
-        ];
-        if (Rewrite(before) is not { } actual || !actual.SequenceEqual(expected)
-            || Rewrite(expected) is not null || Rewrite(clobbered) is not null || Rewrite(collecting) is not null)
-        {
-            throw new InvalidOperationException(Failure);
-        }
+        const string source = """
+            -module(beam_unchanged_call_spill).
+            -export([probe/0, spill/2, changed/2, keep/2]).
 
-        return Task.CompletedTask;
+            spill(X,Y) -> A = X, R = id({X,Y}), {A,R}.
+            changed(X,Y) -> A = id(X), R = id({A,Y}), {X,R,A}.
+            keep(X,Y) -> R = id({X,Y}), {X,Y,R}.
+            id(X) -> {r,X}.
 
-        byte[]? Rewrite(ReadOnlyMemory<byte> code) => (byte[]?)Call(
-            compiler,
-            "RemoveUnchangedCallSpills",
-            code,
-            3
+            probe() ->
+                {x,{r,{x,y}}} = spill(x,y), {x,{r,{{r,x},y}},{r,x}} = changed(x,y),
+                {x,y,{r,{x,y}}} = keep(x,y),
+                ok.
+            """;
+        await BeamPassProbe.Verify(
+            "beam_unchanged_call_spill",
+            source,
+            "bd031bee0b82bdf5f5e8cc19bba6e90625734f272aec1b7a8d2fce25ec81d865"
         );
     }
 }

@@ -30,7 +30,7 @@ internal static class BeamSpilledResultLiteralMovesChecks
 
     internal static void Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, "beam_spilled_result_literal_call.erl"));
+        object code = Code(BeamCompilerOracle.CompileAndCompare(Source, "beam_spilled_result_literal_call.erl"));
         var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         var functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] moves = ReadArgumentMoves("saved");
@@ -43,8 +43,9 @@ internal static class BeamSpilledResultLiteralMovesChecks
         }
 
         object[] lower = ReadArgumentMoves("low");
-        if (!lower.Any(move => Operands(move) is [("x", 0), ("x", 1)])
-            || lower.Any(move => Operands(move) is [("x", 1), ("x", 0)]))
+        if (lower.Length < 2 || Opcode(lower[^1]) != Swap
+            || Operands(lower[^1]) is not [("x", 0), ("x", 1)]
+            || !lower.Any(move => Opcode(move) == Move && Operands(move) is [("y", 1), ("x", 1)]))
         {
             throw new InvalidOperationException(OverwrittenArgument);
         }
@@ -58,7 +59,7 @@ internal static class BeamSpilledResultLiteralMovesChecks
             int call = Array.FindIndex(body, instruction => Opcode(instruction) == ExternalCall && Operands(instruction)[0].Value == 7);
 
             return body[..call].Reverse()
-                .TakeWhile(instruction => Opcode(instruction) == Move && Operands(instruction)[1].Kind == "x")
+                .TakeWhile(instruction => Opcode(instruction) is Move or Swap && Operands(instruction)[1].Kind == "x")
                 .Reverse().ToArray();
         }
     }

@@ -103,13 +103,24 @@ internal static class BeamRecordFieldCallOperandChecks
         DirectoryInfo temporary = Directory.CreateTempSubdirectory("erlang-record-entry-");
         try
         {
+            const string application = "xmerl-2.2";
+            string library = Path.Combine(temporary.FullName, "lib");
+            string directory = Directory.CreateDirectory(Path.Combine(library, application, "src")).FullName;
             foreach (string file in new[] { source, module + ".hrl", "xmerl_internal.hrl" })
             {
-                File.WriteAllBytes(Path.Combine(temporary.FullName, file), BeamModuleEmissionChecks.Read(file));
+                File.WriteAllBytes(Path.Combine(directory, file), BeamModuleEmissionChecks.Read(file));
             }
 
-            var profile = OtpWindowsReleaseProfiles.Find("xmerl-2.2", module);
-            object code = Code(CodeGeneration.CompileBeamFile(Path.Combine(temporary.FullName, source), buildProfile: profile));
+            string input = Path.Combine(directory, source);
+            var profile = OtpWindowsReleaseProfiles.FindForSource(application, Path.GetRelativePath(temporary.FullName, input), input)
+                ?? throw new InvalidOperationException(WrongProjection);
+            profile = OtpWindowsReleaseProfiles.BindIncludes(
+                library,
+                application,
+                input,
+                profile
+            );
+            object code = Code(CodeGeneration.CompileBeamFile(input, library, buildProfile: profile));
             object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "build_dom");
             int start = (int)Property(function, "FirstInstructionIndex");
             int end = (int)Property(function, "EndInstructionIndex");

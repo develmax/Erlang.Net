@@ -88,6 +88,13 @@ internal static class BeamBinaryInstructionValidation
                 ReadOnlyMemory<byte> pattern = structure.Chunks.Single(chunk => chunk.Id == BeamBinaryNames.StringTable).Payload;
                 Require(operands[3].Value + (operands[2].Value + BeamBinaryNames.BitsPerByte - 1) / BeamBinaryNames.BitsPerByte <= pattern.Length);
                 break;
+            case BeamBinaryNames.TestTail:
+                Require(operands.Count == 3
+                    && operands[0].Kind == BeamOperandParameters.Label
+                    && operands[0].Value > 0);
+                Register(operands[1]);
+                Unsigned(operands[2]);
+                break;
             case BeamBinaryNames.SkipBits:
                 Require(operands.Count == 5 && operands[0].Kind == BeamOperandParameters.Label);
                 Register(operands[1]);
