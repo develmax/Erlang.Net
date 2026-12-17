@@ -25372,6 +25372,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedSuffix = "Preserve tuple argument cycles when the last read frees the carrier.";
+
+    private static void VerifyProjectedSuffix()
+    {
+        const string source = """
+            -module(projected_suffix).
+            -export([pair/1,outer/2,triple/2,live/1,reverse/1,acc/2,advance/2,fold/2,forward/2,dup/2,save/2,first/2,cons/1,pass/2,pass/3,pass/4]).
+            acc(L,S) -> lists:foldl(fun({A,B},C) -> pass(B,A,C) end,S,L).
+            advance(L,S) -> lists:foldl(fun({A,B},C) -> pass(A,B,C) end,S,L).
+            fold({A,B},C) -> pass(B,A,C).
+            forward({A,B},C) -> pass(A,B,C).
+            dup({A,B},C) -> pass(B,C,C,A).
+            pair({A,B}) -> pass(A,B).
+            outer(X,{A,B}) -> pass(X,A,B).
+            triple(X,{A,B,C}) -> pass(X,A,B,C).
+            live(T={A,B}) -> pass(A,B,T).
+            reverse({A,B}) -> pass(B,A).
+            first({A,B},V) -> {pass(A,B),V}.
+            cons(L) -> lists:map(fun({A,B})-> pass(A,B) end,L).
+            save(V,{A,B}) -> {pass(A,B),V}.
+            pass(A,B) -> {A,B}.
+            pass(A,B,C) -> {A,B,C}.
+            pass(A,B,C,D) -> {A,B,C,D}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_suffix.erl"));
+
+        var cycle = Body("-acc/2-fun-0-").Where(op => Opcode(op) == Swap).ToArray();
+        if (cycle.Length != 1 || Value(Items(cycle[0], "Operands").First()) != 1
+            || Value(Items(cycle[0], "Operands").Last()) != 2
+            || Body("-acc/2-fun-0-").Any(op => Opcode(op) == Move)
+            || Body("live").Count(op => Opcode(op) == Swap) != 2
+            || Body("dup").Count(op => Opcode(op) == Move) != 1
+            || Body("reverse").Any(op => Opcode(op) == Swap)
+            || Body("triple").Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongProjectedSuffix);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedSuffix);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33342,6 +33391,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDirectLambdas();
         VerifyLaterLambdas();
         VerifySharedEnvironment();
+        VerifyProjectedSuffix();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

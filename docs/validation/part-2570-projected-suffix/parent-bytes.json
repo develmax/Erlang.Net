@@ -1,0 +1,37 @@
+{
+  "lib\\kernel-11.0.4\\ebin\\inet_tcp_dist.beam": {
+    "status": "Different",
+    "expected": "a5ae2b16dd061e81b74e316a7d37cfbdd860988baf47d2bb9c9bc7428a20721a",
+    "actual": "7308cc00a065f7b105a126a46c2db9dfcf6adb08925b23c516c8fe171acf6e44"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_schema.beam": {
+    "status": "Different",
+    "expected": "222148a55aa4c5cbaba3fa9f3f8ab2283addbb88857bb3242d78987e6f7dd35b",
+    "actual": "092206f13d799c341fd928de1036f0fcdd5cc04ca10052f319939ff5f2e8e73b"
+  },
+  "lib\\observer-2.19\\ebin\\observer_port_wx.beam": {
+    "status": "Different",
+    "expected": "3716419f3cc85f1cfa4b02abc340e2b72624682ce63660168046123b69341321",
+    "actual": "fa42ca34e8e6181cb94ab40238b5bf24da535848dea97a649a80f2d12b44fc7e"
+  },
+  "lib\\observer-2.19\\ebin\\observer_sock_wx.beam": {
+    "status": "Different",
+    "expected": "b5759b693b7941dd4cbb3ceef8c45b24350a9f38605e8cb53156ec12bd5c98a6",
+    "actual": "ac1cc59724d604bb23b6bf7d788fdd41c150a2737483c6f9815c3e2eededa02d"
+  },
+  "lib\\parsetools-2.8\\ebin\\leex.beam": {
+    "status": "Different",
+    "expected": "4d81b4898393f20c826dd8a4c54525984d117bb246744e7dda77f0c139ce367c",
+    "actual": "371e5485ae6c532f0d5644f0f82d23e85f7b4f2bcc7e334e857e9324a71c4b0a"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_lint.beam": {
+    "status": "Different",
+    "expected": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "actual": "3b1e164f830bdd09d9d5afe702b7019bd8babcd42d3104ad03215bbba9ca22d2"
+  },
+  "lib\\tools-4.2.3\\ebin\\cover.beam": {
+    "status": "Different",
+    "expected": "bd91407b40761a38591a284a78cf93f4cf69762071f737315e0287fc51900e2d",
+    "actual": "b6b2f72fff9dc4b38282b9eeabde9e970a1fdbeeafebbc7a756e64df334c05b4"
+  }
+}

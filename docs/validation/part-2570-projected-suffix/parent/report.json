@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\inet_tcp_dist.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\inet_tcp_dist.erl",
+      "Detail": "Original length 23684, generated length 24092. AtU8 1631-\u003E1638, Code 5656-\u003E6067, ImpT 496-\u003E484, ExpT 388-\u003E388, FunT 172-\u003E172, LitT 874-\u003E909, LocT 328-\u003E328, Attr 39-\u003E39, Line 362-\u003E368, Type 54-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_schema.beam",
+      "Status": "Different",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_schema.erl",
+      "Detail": "Original length 169696, generated length 174520. AtU8 10925-\u003E10601, Code 48570-\u003E53953, ImpT 2248-\u003E2332, ExpT 1048-\u003E1048, FunT 1564-\u003E1564, LitT 5021-\u003E4852, LocT 3088-\u003E2944, Line 3702-\u003E3790, Type 158-\u003E66",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\observer_port_wx.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\observer_port_wx.erl",
+      "Detail": "Original length 40544, generated length 40904. AtU8 2555-\u003E2477, Code 6978-\u003E7509, ImpT 1000-\u003E1012, ExpT 136-\u003E136, FunT 148-\u003E148, LitT 2396-\u003E2379, LocT 436-\u003E400, Attr 69-\u003E69, Line 422-\u003E420, Type 68-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\observer_sock_wx.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\observer_sock_wx.erl",
+      "Detail": "Original length 40832, generated length 41604. AtU8 2451-\u003E2491, Code 6595-\u003E7445, ImpT 1000-\u003E1012, ExpT 136-\u003E136, FunT 124-\u003E124, LitT 2840-\u003E2743, LocT 436-\u003E436, Attr 69-\u003E69, Line 394-\u003E412, Type 70-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\leex.beam",
+      "Status": "Different",
+      "Source": "lib\\parsetools-2.8\\src\\leex.erl",
+      "Detail": "Original length 92148, generated length 95640. AtU8 4140-\u003E3938, Code 24767-\u003E28670, ImpT 1096-\u003E1156, ExpT 148-\u003E148, FunT 556-\u003E556, LitT 4560-\u003E4590, LocT 2236-\u003E2140, Attr 39-\u003E39, Line 1355-\u003E1347, Type 220-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_lint.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_lint.erl",
+      "Detail": "Original length 289396, generated length 305012. AtU8 18420-\u003E15825, Code 86603-\u003E105909, ImpT 1564-\u003E1564, ExpT 232-\u003E232, FunT 3028-\u003E3028, LitT 13769-\u003E13635, LocT 7120-\u003E6184, Attr 314-\u003E314, Line 4535-\u003E4616, Type 190-\u003E82",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\cover.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\cover.erl",
+      "Detail": "Original length 111280, generated length 114828. AtU8 6710-\u003E6586, Code 29208-\u003E32991, ImpT 1708-\u003E1720, ExpT 652-\u003E652, FunT 1084-\u003E1084, LitT 2614-\u003E2593, LocT 2692-\u003E2644, Attr 249-\u003E249, Line 1965-\u003E2034, Type 187-\u003E62",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

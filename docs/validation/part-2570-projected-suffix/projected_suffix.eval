@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=projected_suffix,{module,M}=code:load_abs(filename:rootname(File)),
+{a,b}=M:pair({a,b}), {x,a,b}=M:outer(x,{a,b}), {x,a,b,c}=M:triple(x,{a,b,c}),
+{a,b,{a,b}}=M:live({a,b}), {b,a}=M:reverse({a,b}), {{a,b},v}=M:save(v,{a,b}),
+{{a,b},v}=M:first({a,b},v),[{1,2}]=M:cons([{1,2}]),
+{'EXIT',{function_clause,_}}=(catch M:pair(bad)),
+{b,a,c}=M:fold({a,b},c),{a,b,c}=M:forward({a,b},c),{b,c,c,a}=M:dup({a,b},c),
+{b,a,c}=M:acc([{a,b}],c),{a,b,c}=M:advance([{a,b}],c),
+io:format("ok~n"),halt().

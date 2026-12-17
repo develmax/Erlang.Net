@@ -1,0 +1,225 @@
+~ '-acc/2-fun-0-'/2
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,projected_suffix},{atom,'-acc/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{move,{x,1},{x,2}}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{call_only,3,{projected_suffix,pass,3}}
+~ '-advance/2-fun-0-'/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,projected_suffix},{atom,'-advance/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{swap,{x,0},{x,1}}
+{call_only,3,{projected_suffix,pass,3}}
+~ '-cons/1-fun-0-'/1
+{label,1}
+{line,[{location,[],14}]}
+{func_info,{atom,projected_suffix},{atom,'-cons/1-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{projected_suffix,pass,2}}
+~ acc/2
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,projected_suffix},{atom,acc},2}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},2}
+{make_fun3,{projected_suffix,'-acc/2-fun-0-',2},0,uniq,{x,2},{list,[]}}
+{swap,{x,0},{x,2}}
+{call_ext_only,3,{extfunc,lists,foldl,3}}
+~ advance/2
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,projected_suffix},{atom,advance},2}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},2}
+{make_fun3,{projected_suffix,'-advance/2-fun-0-',2},1,uniq,{x,2},{list,[]}}
+{swap,{x,0},{x,2}}
+{call_ext_only,3,{extfunc,lists,foldl,3}}
+~ cons/1
+{label,1}
+{line,[{location,[],14}]}
+{func_info,{atom,projected_suffix},{atom,cons},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{move,{x,0},{x,1}}
+{make_fun3,{projected_suffix,'-cons/1-fun-0-',1},2,uniq,{x,0},{list,[]}}
+{call_ext_only,2,{extfunc,lists,map,2}}
+~ dup/2
+{label,1}
+{line,[{location,[],7}]}
+{func_info,{atom,projected_suffix},{atom,dup},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{move,{x,2},{x,3}}
+{move,{x,1},{x,2}}
+{call_only,4,{projected_suffix,pass,4}}
+~ first/2
+{label,1}
+{line,[{location,[],13}]}
+{func_info,{atom,projected_suffix},{atom,first},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call,2,{projected_suffix,pass,2}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{x,0},{y,0}]}}
+{deallocate,1}
+return
+~ fold/2
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,projected_suffix},{atom,fold},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{call_only,3,{projected_suffix,pass,3}}
+~ forward/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,projected_suffix},{atom,forward},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,2}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,1},{x,2}}
+{swap,{x,0},{x,1}}
+{call_only,3,{projected_suffix,pass,3}}
+~ live/1
+{label,1}
+{line,[{location,[],11}]}
+{func_info,{atom,projected_suffix},{atom,live},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,3}}
+{get_tuple_element,{x,0},1,{x,1}}
+{move,{x,0},{x,2}}
+{move,{x,3},{x,0}}
+{call_only,3,{projected_suffix,pass,3}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,projected_suffix},{atom,module_info},0}
+{label,2}
+{move,{atom,projected_suffix},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,projected_suffix},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,projected_suffix},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ outer/2
+{label,1}
+{line,[{location,[],9}]}
+{func_info,{atom,projected_suffix},{atom,outer},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,1}}
+{swap,{x,1},{x,2}}
+{call_only,3,{projected_suffix,pass,3}}
+~ pair/1
+{label,1}
+{line,[{location,[],8}]}
+{func_info,{atom,projected_suffix},{atom,pair},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,0},{x,1}}
+{call_only,2,{projected_suffix,pass,2}}
+~ pass/2
+{label,1}
+{line,[{location,[],16}]}
+{func_info,{atom,projected_suffix},{atom,pass},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,0},{x,1}]}}
+return
+~ pass/3
+{label,1}
+{line,[{location,[],17}]}
+{func_info,{atom,projected_suffix},{atom,pass},3}
+{label,2}
+{test_heap,4,3}
+{put_tuple2,{x,0},{list,[{x,0},{x,1},{x,2}]}}
+return
+~ pass/4
+{label,1}
+{line,[{location,[],18}]}
+{func_info,{atom,projected_suffix},{atom,pass},4}
+{label,2}
+{test_heap,5,4}
+{put_tuple2,{x,0},{list,[{x,0},{x,1},{x,2},{x,3}]}}
+return
+~ reverse/1
+{label,1}
+{line,[{location,[],12}]}
+{func_info,{atom,projected_suffix},{atom,reverse},1}
+{label,2}
+{test,is_tuple,{f,1},[{x,0}]}
+{test,test_arity,{f,1},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,1}}
+{get_tuple_element,{x,0},1,{x,0}}
+{call_only,2,{projected_suffix,pass,2}}
+~ save/2
+{label,1}
+{line,[{location,[],15}]}
+{func_info,{atom,projected_suffix},{atom,save},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},2]}
+{allocate,1,2}
+{move,{x,0},{y,0}}
+{get_tuple_element,{x,1},0,{x,0}}
+{get_tuple_element,{x,1},1,{x,1}}
+{call,2,{projected_suffix,pass,2}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{x,0},{y,0}]}}
+{deallocate,1}
+return
+~ triple/2
+{label,1}
+{line,[{location,[],10}]}
+{func_info,{atom,projected_suffix},{atom,triple},2}
+{label,2}
+{test,is_tuple,{f,1},[{x,1}]}
+{test,test_arity,{f,1},[{x,1},3]}
+{get_tuple_element,{x,1},0,{x,2}}
+{get_tuple_element,{x,1},1,{x,3}}
+{get_tuple_element,{x,1},2,{x,1}}
+{swap,{x,3},{x,2}}
+{swap,{x,1},{x,3}}
+{call_only,4,{projected_suffix,pass,4}}

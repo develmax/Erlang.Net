@@ -1,6 +1,6 @@
 # Next steps
 
-Check last-use slot reuse when extracting consecutive tuple fields for tail calls. [Validation](validation/part-2569-shared-environment/README.md).
+Extend the register proof to saved parameters that re-enter the call after projection. [Validation](validation/part-2570-projected-suffix/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

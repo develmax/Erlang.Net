@@ -56,7 +56,11 @@ internal sealed partial class BeamModuleCompiler
                 output.Write(code.Span[copied..body[index].Offset]);
                 WriteProjection(fields.First, fields.Next, fields.Tuple);
                 WriteProjection(fields.Second, fields.Last, fields.Tuple);
-                WriteCallArgumentCycle(output, fields.Registers);
+                if (fields.Registers.Count > 0)
+                {
+                    WriteCallArgumentCycle(output, fields.Registers);
+                }
+
                 index = fields.End - 1;
                 copied = body[fields.End].Offset;
             }
@@ -388,9 +392,58 @@ internal sealed partial class BeamModuleCompiler
         // tuple before register allocation. An early destructive read of
         // the low field can therefore induce an outgoing exchange.
         bool reversed = b == input;
-        if (reversed)
+        bool displaced = false;
+        bool forward = false;
+        bool direct = false;
+        bool retainedAfterReads = false;
+        if (reversed && retained)
         {
-            if (retained || left.Value <= right.Value)
+            // The move protects an argument from the first projection.
+            // Keep it in place while the tuple is live. Its backup is the
+            // first free X register and the last read consumes the tuple.
+            if (body[start].Operands is not [var original, var backup] || original != a
+                || !IsX(backup) || backup.Value != a.Value + 1 || input.Value >= a.Value
+                || left.Value >= right.Value)
+            {
+                return null;
+            }
+
+            displaced = true;
+            next = backup;
+            if (body[end] is { Definition.Opcode: Swap, Operands: [var x, var y] }
+                && (x == tuple && y == a || y == tuple && x == a))
+            {
+                forward = true;
+                end++;
+            }
+        }
+        else if (reversed && left.Value < right.Value && end + 1 < body.Count
+            && body[end] is { Definition.Opcode: Move, Operands: [var result, var destination] }
+            && result == a && IsX(destination) && destination != tuple && destination != a
+            && body[end + 1] is { Definition.Opcode: Move, Operands: [var repeated, var replaced] }
+            && replaced == a && IsX(repeated) && repeated != a && repeated != destination && repeated != tuple)
+        {
+            // The first field is forwarded once and its register is then
+            // overwritten. Prefer the final destination from the outset.
+            direct = true;
+            next = destination;
+            end += 2;
+        }
+        else if (!reversed && !retained && end + 1 < body.Count
+            && body[end] is { Definition.Opcode: Move, Operands: [var keptSource, var retainedTuple] }
+            && keptSource == tuple && IsX(retainedTuple) && retainedTuple.Value == b.Value + 1
+            && b.Value == tuple.Value + 1 && a.Value > retainedTuple.Value && left.Value < right.Value
+            && body[end + 1] is { Definition.Opcode: Move, Operands: [var field, var targetRegister] }
+            && field == a && targetRegister == tuple)
+        {
+            // Both fields and the original tuple are live at the call.
+            retainedAfterReads = true;
+            last = retainedTuple;
+            end += 2;
+        }
+        else if (reversed)
+        {
+            if (left.Value <= right.Value)
             {
                 return null;
             }
@@ -442,7 +495,7 @@ internal sealed partial class BeamModuleCompiler
         // All untouched X arguments are still live at the call. This
         // includes any registers between the carrier and the second field.
         if (tuple.Value >= arity || next.Value >= arity
-            || (retained ? last.Value >= arity || next.Value != tuple.Value + 1
+            || (retained && !displaced ? last.Value >= arity || next.Value != tuple.Value + 1
                 : !reversed && (scratch.Value < arity || next.Value < tuple.Value)))
         {
             return null;
@@ -472,8 +525,28 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        if (direct)
+        {
+            return a.Value < arity ? (first, first + 1, end - 1, tuple, next, tuple, []) : null;
+        }
+
+        if (retainedAfterReads && last.Value >= arity)
+        {
+            return null;
+        }
+
+        if (displaced)
+        {
+            // Compose the final argument permutation before breaking cycles.
+            List<int> moves = forward
+                ? [(int)tuple.Value, (int)next.Value, (int)a.Value]
+                : [(int)a.Value, (int)next.Value];
+
+            return (first, first + 1, end, tuple, next, tuple, moves);
+        }
+
         List<int> cycle = [(int)tuple.Value, (int)next.Value];
-        if (retained)
+        if (retained || retainedAfterReads)
         {
             cycle.Add((int)last.Value);
         }
