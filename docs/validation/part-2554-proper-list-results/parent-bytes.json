@@ -1,0 +1,42 @@
+{
+  "lib\\edoc-1.5\\ebin\\edoc_layout.beam": {
+    "status": "Different",
+    "expected": "715271911ab8f29e9d1e7eb5c2df04be5d5201a9de55216aee4e6c99baffd626",
+    "actual": "b32dd8752219c05a92e12a58d67a7faa1546b665cfea436a6f620ecc630a2553"
+  },
+  "lib\\eunit-2.11\\ebin\\eunit_lib.beam": {
+    "status": "Different",
+    "expected": "e6798eed2d3c24bf9a86848f34b35617b674097744e63fcd33222cb917ee1be0",
+    "actual": "43f5a4a4ffb6c1099448be90f22563e869c9fb1780d2cd2ee9d7fd172ad3f043"
+  },
+  "lib\\observer-2.19\\ebin\\observer_tv_table.beam": {
+    "status": "Different",
+    "expected": "7f96c209ed889224a6347932dcdf4753887fb63bf7921b9bc45fbe4da7deb80a",
+    "actual": "026f65a05477d234a07e9c1e018d2073480c9b3e5e838a372ebb706dd01eb57e"
+  },
+  "lib\\parsetools-2.8\\ebin\\leex.beam": {
+    "status": "Different",
+    "expected": "4d81b4898393f20c826dd8a4c54525984d117bb246744e7dda77f0c139ce367c",
+    "actual": "182357e7968db2d2c756668666dadd2e22a78cb90218d2f30139229d6b32fbbc"
+  },
+  "lib\\reltool-1.1\\ebin\\reltool_target.beam": {
+    "status": "Different",
+    "expected": "5f05da9bf1c31e99c677f4c2635b038c8b757345b760686d379bd3622ee09961",
+    "actual": "932203bf3fbde3e6d6dd38e2994ea16316d63e9923719075358552bbdb77366b"
+  },
+  "lib\\runtime_tools-2.5\\ebin\\dbg.beam": {
+    "status": "Different",
+    "expected": "b186e1e8cbd2e2ef5a4b3f8df458d2d08a11e70daaf5bb887bbdf902caea1c19",
+    "actual": "dbc4c1e30e84ca973591d5b99db6948534f6bda32e36b033dafd5b6f97ac3194"
+  },
+  "lib\\sasl-4.4\\ebin\\systools_make.beam": {
+    "status": "Different",
+    "expected": "8b59ced67169800ebd77d48fe2eefe048d44047b5115f5f05a2007dc3e490182",
+    "actual": "abde5442d2e8782713c1ac05a0558e7bf2afb98ed86f73c3cbf184ad670457a5"
+  },
+  "lib\\ssl-11.7.7\\ebin\\ssl_certificate.beam": {
+    "status": "Different",
+    "expected": "b425352d2b479454c461a72aa3731c45befab6d9a392759f3696b9f5e7daec32",
+    "actual": "8cc558779066af5066c86a8ece17bca0e03d2dbbf95b7d7bc0dbf9ba3bf6ccdd"
+  }
+}

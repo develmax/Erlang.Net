@@ -42,6 +42,12 @@ internal sealed partial class BeamModuleCompiler
         }
 
         string[] atomNames = atoms.OrderBy(pair => pair.Value).Select(pair => pair.Key).ToArray();
+        var producers = imports.Where(pair =>
+                atomNames[pair.Key.Module - 1] == ListModuleNames.Module
+                && (atomNames[pair.Key.Function - 1], pair.Key.Arity) is
+                    (ListModuleNames.Reverse or ListModuleNames.Flatten, 1)
+                    or (ListModuleNames.Map or ListModuleNames.Filter, 2))
+            .Select(pair => pair.Value).ToHashSet();
         using var output = new MemoryStream();
         BeamProjectionFlow? flow = null;
         Dictionary<int, (string Name, int Arity)>? functionsByEntry = null;
@@ -146,12 +152,37 @@ internal sealed partial class BeamModuleCompiler
 
             if (entry >= 0 && prior == entry)
             {
-                return tested < signature.Arity && HasProperListEntryFact(signature, tested);
+                return tested < signature.Arity
+                    && (HasProperListEntryFact(signature, tested) || HasListEntryFactWithCallResults(signature, tested));
             }
 
-            if (tested == 0 && HasProvenLocalListResult(prior))
+            if (tested == 0 && HasProvenListResult(prior))
             {
                 return true;
+            }
+
+            // Tuple guards inspect the head without defining either
+            // register. Only propagate the tail fact on their success path.
+            int guardEnd = prior;
+            while (prior > 0 && body[prior].Definition.Opcode is IsTuple or IsTaggedTuple or TestArity)
+            {
+                prior--;
+            }
+
+            if (prior != guardEnd)
+            {
+                if (body[prior] is not { Definition.Opcode: GetList, Operands: [_, var head, _] })
+                {
+                    return false;
+                }
+
+                for (int guard = prior + 1; guard <= guardEnd; guard++)
+                {
+                    if (!SameProjectionRegister(body[guard].Operands[1], head))
+                    {
+                        return false;
+                    }
+                }
             }
 
             // A checked tail of a proper list is also proper. The head
@@ -180,11 +211,19 @@ internal sealed partial class BeamModuleCompiler
                 && body[prior - 1] is
                 {
                     Definition.Opcode: IsNonemptyList, Operands: [_, var checkedSource]
-                } && SameProjectionRegister(original, checkedSource) && HasProvenLocalListResult(prior - 2);
+                } && SameProjectionRegister(original, checkedSource) && HasProvenListResult(prior - 2);
         }
 
-        bool HasProvenLocalListResult(int call)
+        bool HasProvenListResult(int call)
         {
+            // beam_call_types guarantees a proper result on success,
+            // including when the external function has an error path.
+            // reverse/2 intentionally has no such unconditional guarantee.
+            if (call >= 0 && body[call] is { Definition.Opcode: ExternalCall, Operands: [_, var import] })
+            {
+                return producers.Contains((int)import.Value);
+            }
+
             if (call < 0 || body[call] is not { Definition.Opcode: LocalCall, Operands: [_, var callee] })
             {
                 return false;
@@ -198,7 +237,10 @@ internal sealed partial class BeamModuleCompiler
             functionsByEntry ??= IndexFunctionEntries();
 
             return functionsByEntry.TryGetValue((int)callee.Value, out var called)
-                && ReadPrivateEntryFacts()?.ProvesProperListResult(called) == true;
+                && (ReadPrivateEntryFacts()?.ProvesProperListResult(called) == true
+                    || ReadPrivateEntryFacts(includeListResults: true)?.ProvesProperListResult(called) == true
+                    || properListSourceFunctions.TryGetValue(called, out var function)
+                    && function.HasNilTerminatedMapperResult);
         }
 
         Dictionary<int, (string Name, int Arity)> IndexFunctionEntries()

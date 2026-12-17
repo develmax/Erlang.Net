@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2553. Four new matches in ct_snmp and diameter_service bring the cumulative gain to 83 distinct functions since Part 2536. The ct_netconfc callback still targets a differently numbered failure helper. No whole file gains or losses in this iteration. [Validation](validation/part-2553-nested-predicates/README.md).
+Part 2554. Three functions gained in edoc_layout and reltool_target. No whole file gains or losses. The .NET literal reader rejects the external fun in the original fixture. That separate loading defect remains open. [Validation](validation/part-2554-proper-list-results/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

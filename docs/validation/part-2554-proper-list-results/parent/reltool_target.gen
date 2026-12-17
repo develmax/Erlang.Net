@@ -1,0 +1,37 @@
+~ do_check_sys/2
+{label,1}
+{line,[{location,[114,101,108,116,111,111,108,95,116,97,114,103,101,116,46,101,114,108],954}]}
+{func_info,{atom,reltool_target},{atom,do_check_sys},2}
+{label,2}
+{allocate,1,2}
+{move,{x,0},{y,0}}
+{line,[{location,[114,101,108,116,111,111,108,95,116,97,114,103,101,116,46,101,114,108],955}]}
+{call,2,{reltool_target,lookup_spec,2}}
+{test,is_nil,{f,3},[{x,0}]}
+{test_heap,2,0}
+{put_list,{y,0},nil,{x,1}}
+{move,{literal,[77,97,110,100,97,116,111,114,121,32,115,121,115,116,101,109,32,100,105,114,101,99,116,111,114,121,32,126,116,115,32,105,115,32,110,111,116,32,105,110,99,108,117,100,101,100]},{x,0}}
+{line,[{location,[114,101,108,116,111,111,108,95,116,97,114,103,101,116,46,101,114,108],957}]}
+{call_ext_last,2,{extfunc,reltool_utils,throw_error,2},1}
+{label,3}
+{move,{atom,ok},{x,0}}
+{deallocate,1}
+return
+~ safe_lookup_spec/2
+{label,1}
+{line,[{location,[114,101,108,116,111,111,108,95,116,97,114,103,101,116,46,101,114,108],976}]}
+{func_info,{atom,reltool_target},{atom,safe_lookup_spec},2}
+{label,2}
+{allocate,1,2}
+{move,{x,0},{y,0}}
+{line,[{location,[114,101,108,116,111,111,108,95,116,97,114,103,101,116,46,101,114,108],977}]}
+{call,2,{reltool_target,lookup_spec,2}}
+{test,is_nil,{f,3},[{x,0}]}
+{test_heap,2,0}
+{put_list,{y,0},nil,{x,1}}
+{move,{literal,[77,97,110,100,97,116,111,114,121,32,115,121,115,116,101,109,32,102,105,108,101,32,126,116,115,32,105,115,32,110,111,116,32,105,110,99,108,117,100,101,100]},{x,0}}
+{line,[{location,[114,101,108,116,111,111,108,95,116,97,114,103,101,116,46,101,114,108],980}]}
+{call_ext_last,2,{extfunc,reltool_utils,throw_error,2},1}
+{label,3}
+{deallocate,1}
+return

@@ -1,6 +1,6 @@
 # Next steps
 
-Continue with producer result types and list tests. [Validation](validation/part-2553-nested-predicates/README.md).
+Trace the external fun literal rejection in the managed loader and continue frame placement for fallible BIFs. [Validation](validation/part-2554-proper-list-results/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

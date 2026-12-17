@@ -1,0 +1,11 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=list_evidence,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,b}=M:one([{k,b}]), error=M:one([{no,b}]),error=M:one([{k,a},{k,b}]),b=M:pair([{k,b}]),
+missing=M:pair([]),empty=M:filtered([1]),[a,b]=M:filtered([a,1,b]),
+missing=M:improper([{k,a}],not_a_list),a=M:improper([{k,a}],[]),
+try M:one([a|bad]) of V->error(V) catch error:badarg->ok end,
+io:format("ok~n"),halt().
+
+
+Runtime terminating during boot ({function_clause,[{lists,reverse,[[a|bad]],[{file,"lists.erl"},{line,292}]},{list_evidence,one,1,[{file,"artifacts/beam-local/part-2555/probe/list_evidence.erl"},{line,3}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,try_clauses,10,[{file,"erl_eval.erl"},{line,1690}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2555/probe/fixture-reference/erl_crash.dump...done

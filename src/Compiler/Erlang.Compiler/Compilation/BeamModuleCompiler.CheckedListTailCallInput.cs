@@ -416,7 +416,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         if (nil + 2 >= body.Count || body[nil] is not { Definition.Opcode: IsNil, Operands: [_, var rest] }
-            || rest != tail)
+            || !SameProjectionRegister(rest, tail))
         {
             return false;
         }
@@ -469,9 +469,17 @@ internal sealed partial class BeamModuleCompiler
             var cursor = new BeamCursor(code[(body[guard].Offset + 1)..]);
             _ = BeamCompactReader.Read(cursor);
             int start = body[guard].Offset + 1 + cursor.Position;
-            _ = BeamCompactReader.Read(cursor);
             output.Write(code.Span[body[guard].Offset..start]);
-            WriteRegister(output, guard == nil ? list : newHead);
+            if (guard == nil)
+            {
+                // The type describes the tested value and follows the tail
+                // into its new register. The nil test has no further inputs.
+                WriteMapJoinOperand(output, rest with { Value = list.Value });
+                continue;
+            }
+
+            _ = BeamCompactReader.Read(cursor);
+            WriteRegister(output, newHead);
             output.Write(code.Span[(body[guard].Offset + 1 + cursor.Position)..body[guard + 1].Offset]);
         }
 

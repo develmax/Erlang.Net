@@ -24621,6 +24621,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProducerTailProof = "Propagate proper list results to guarded tail tests.";
+
+    private static void VerifyProducerTailProof()
+    {
+        const string source = """
+            -module(list_evidence).
+            -export([one/1,pair/1,filtered/1,improper/2]).
+            one(X) -> case lists:reverse(X) of [{k,V}] -> {ok,V}; _ -> error end.
+            pair(X) -> case lists:reverse(X) of [{_,V}] -> V; _ -> missing end.
+            filtered(X) -> case select(X) of [] -> empty; Other -> Other end.
+            select(X) -> lists:filter(fun(V) -> is_atom(V) end,X).
+            improper(X,T) -> case lists:reverse(X,T) of [{k,V}] -> V; _ -> missing end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "list_evidence.erl"));
+
+        bool HasTypedNil(string name)
+        {
+            var guard = Body(name).Single(op => Opcode(op) == IsNil);
+            var operand = Items(guard, "Operands").Last();
+
+            return operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int;
+        }
+
+        if (!HasTypedNil("pair") || !HasTypedNil("one") || !HasTypedNil("filtered") || HasTypedNil("improper"))
+        {
+            throw new InvalidOperationException(WrongProducerTailProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProducerTailProof);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32574,6 +32613,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyConsMoves();
         VerifyCallBoolean();
         VerifyProjectedPredicateOperand();
+        VerifyProducerTailProof();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

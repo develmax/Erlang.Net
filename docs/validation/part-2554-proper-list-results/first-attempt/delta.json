@@ -1,0 +1,84 @@
+{
+  "dbg": {
+    "total": 187,
+    "equal": 83,
+    "old": 83,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 4
+  },
+  "edoc_layout": {
+    "total": 164,
+    "equal": 77,
+    "old": 76,
+    "gained": [
+      "params/1"
+    ],
+    "lost": [],
+    "changed": [
+      "params/1"
+    ],
+    "extra": 0
+  },
+  "eunit_lib": {
+    "total": 131,
+    "equal": 42,
+    "old": 42,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 5
+  },
+  "leex": {
+    "total": 198,
+    "equal": 67,
+    "old": 67,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "observer_tv_table": {
+    "total": 55,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "reltool_target": {
+    "total": 130,
+    "equal": 39,
+    "old": 37,
+    "gained": [
+      "do_check_sys/2",
+      "safe_lookup_spec/2"
+    ],
+    "lost": [],
+    "changed": [
+      "do_check_sys/2",
+      "safe_lookup_spec/2"
+    ],
+    "extra": 1
+  },
+  "ssl_certificate": {
+    "total": 80,
+    "equal": 25,
+    "old": 25,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "systools_make": {
+    "total": 217,
+    "equal": 71,
+    "old": 71,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  }
+}
