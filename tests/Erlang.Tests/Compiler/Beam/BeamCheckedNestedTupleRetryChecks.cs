@@ -71,6 +71,7 @@ internal static class BeamCheckedNestedTupleRetryChecks
         VerifyGuardedConstruction();
         VerifyConstructionHeap();
         VerifyResultAcrossFailure();
+        VerifyProjectedList();
 
         return Task.CompletedTask;
 
@@ -179,6 +180,32 @@ internal static class BeamCheckedNestedTupleRetryChecks
             .Where(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode") == Allocate)
             .Select(instruction => (int)(System.Numerics.BigInteger)Property(Items(instruction, "Operands").First(), "Value"));
         if (!frames.SequenceEqual([2]))
+        {
+            throw new InvalidOperationException(WrongValueRanges);
+        }
+    }
+
+    private static void VerifyProjectedList()
+    {
+        const string source = """
+            -module(live_result).
+            -export([run/3,read/1,finish/3]).
+            run(Input,B,C) ->
+                {Tag,[X]} = ?MODULE:read(Input),
+                Y = ?MODULE:finish(X,B,C),
+                Z = ?MODULE:finish(X,Y,C),
+                ?MODULE:finish(Tag,{X,Y,Z},{B,C}).
+            read(Input) -> Input.
+            finish(A,B,C) -> {A,B,C}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "live_result.erl"));
+        var instructions = Items(code, "Instructions").ToArray();
+        var list = instructions.Single(step => (byte)Property(Property(step, "Definition"), "Opcode") == GetList);
+        var operands = Items(list, "Operands").ToArray();
+        if ((string)Property(operands[0], "Kind") != "x"
+            || (System.Numerics.BigInteger)Property(operands[0], "Value") != 1
+            || !operands[0].Equals(operands[2])
+            || (string)Property(operands[1], "Kind") != "y")
         {
             throw new InvalidOperationException(WrongValueRanges);
         }

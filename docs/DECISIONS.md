@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Use distinct X lifetimes for projection inputs and outputs — 2026-12-17
+
+Protect the original X0 for failures. A temporary list tail can occupy the former cons register after the read. Check outstanding intervals, the other destination, live X operands and collection boundaries. [Validation](validation/part-2588-projections/README.md).
+
 ## Track saved call results through live edges — 2026-12-17
 
 A value used on the failure path can die earlier on the successful path. Prove X0 survives on every live edge before eliding a save or restore. Keep a promoted capture visible to GC and reject a conflicting X0 definition. [Validation](validation/part-2587-roots/README.md).

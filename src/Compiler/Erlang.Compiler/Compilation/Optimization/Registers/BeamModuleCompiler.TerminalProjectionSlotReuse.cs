@@ -255,6 +255,7 @@ internal sealed partial class BeamModuleCompiler
         // because the provisional emitter used one. Keep X0 from a save
         // through its last use, or reuse it for a constructor result. Inputs
         // are read before the destination is written at the same instruction.
+        bool promotedField = false;
         if (rewrites.Flow is { } graph)
         {
             var resultRegister = new BeamOperand(BeamOperandParameters.X, 0);
@@ -319,7 +320,7 @@ internal sealed partial class BeamModuleCompiler
                         continue;
                     }
 
-                    if (!sites.Any(at => IsConstructor(body[at].Definition.Opcode)
+                    if (!sites.Any(at => (IsConstructor(body[at].Definition.Opcode) || IsProjection(body[at].Definition.Opcode))
                             && operands.TryGetValue(at, out var inputs) && inputs.Contains(value))
                         || occupied.Any(range => range.First <= final && first <= range.Last))
                     {
@@ -408,7 +409,60 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
             }
+
+            // Allocate short-lived projections from the remaining X pool.
+            // The original X0 may still be required on a badmatch edge.
+            // Use half-open lifetimes so a destructive list read can leave
+            // the tail in the register that held the cons cell.
+            var claims = promoted.Where(pair => pair.Value.Register != 0)
+                .Select(pair => (Register: pair.Value.Register, First: sources[pair.Key].Definition,
+                    Last: pair.Value.Move!.Value)).ToList();
+            int limit = body.Skip(start).Take(end - start).SelectMany(step => step.Operands)
+                .Where(operand => operand.Kind == BeamOperandParameters.X)
+                .Select(operand => (int)operand.Value)
+                .DefaultIfEmpty().Max();
+            for (int value = 0; value < sources.Count; value++)
+            {
+                int first = sources[value].Definition;
+                var definition = body[first];
+                if (!IsProjection(definition.Definition.Opcode) || promoted.ContainsKey(value)
+                    || Root(value) != value || joins.Contains(value)
+                    || !liveSites.TryGetValue(value, out var sites))
+                {
+                    continue;
+                }
+
+                int final = sites[^1];
+                if (!operands.TryGetValue(final, out var uses) || !uses.Contains(value)
+                    || !IsProjection(body[final].Definition.Opcode) && !IsEntryFramePredicate(body[final].Definition.Opcode)
+                    || sites.Any(at => body[at].Definition.Opcode is Label or Jump or TestHeap
+                        || !IsProjection(body[at].Definition.Opcode) && !IsEntryFramePredicate(body[at].Definition.Opcode)
+                            && body[at].Definition.Opcode is not (Line or Move or InitYRegisters)))
+                {
+                    continue;
+                }
+
+                for (int register = 1; register <= limit; register++)
+                {
+                    var target = new BeamOperand(BeamOperandParameters.X, register);
+                    if (claims.Any(range => range.Register == register && range.First < final && first < range.Last)
+                        || definition.Definition.Opcode == GetList && definition.Operands.Skip(1)
+                            .Any(operand => SameProjectionRegister(target, operand))
+                        || sites.Any(at => at != final && !PreservesFrameCopyRegister(body[at], target))
+                        || !graph.Value.IsBranchTemporaryDead(first, target))
+                    {
+                        continue;
+                    }
+
+                    promoted.Add(value, (register, null));
+                    claims.Add((register, first, final));
+                    promotedField = true;
+                    break;
+                }
+            }
         }
+
+        static bool IsProjection(byte opcode) => opcode is GetTupleElement or GetList or GetHead or GetTail;
 
         static bool IsConstructor(byte opcode) => opcode is MakeFun or PutList or PutTuple;
 
@@ -425,7 +479,7 @@ internal sealed partial class BeamModuleCompiler
                     ? 0 : interval.Begin
             });
         var (count, homes) = BeamFrameValueLiveness.AllocateBranchedYSlots(ranges);
-        if (count == 0 || count >= width)
+        if (count == 0 || count > width || count == width && !promotedField)
         {
             return null;
         }

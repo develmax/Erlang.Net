@@ -1,6 +1,6 @@
 # Next steps
 
-Trace tuple element extraction from direct call results across shared failure paths in demo:init/1. Compare the X result and retained tuple carrier, then check tagged tuple dispatch. Preserve the 41 matching controls, closure capture order, live GC roots and failure edges. [Validation](validation/part-2587-roots/README.md).
+Follow the [three diagnostic groups](validation/part-2588-projections/triage.md). Investigate entry arguments that never cross a clobber before generalizing cold exits or trim epochs. Preserve the 41 matching controls, closure capture order, live GC roots and failure edges. [Validation](validation/part-2588-projections/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

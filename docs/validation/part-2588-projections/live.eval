@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),
+{beam_file,_,_,_,_,Fs}=beam_disasm:file(File),
+[io:format("~w~n",[I])||{function,run,_,_,Is}<-Fs,I<-Is],
+{module,live_result}=code:load_binary(live_result,File,element(2,file:read_file(File))),
+Results=[begin {key,{K,{K,a,b},{K,{K,a,b},b}},{a,b}}=live_result:run({key,[K]},a,b) end||K<-lists:seq(1,128)],
+[try live_result:run(T,a,b) of _->error(unexpected) catch error:{badmatch,T}->ok end || T<-[none,{bad},{k,[]},{k,[v|tail]},{k,[a,b]},{k,[v],b}]],
+io:format("~w ~w~n",[length(Results),erlang:md5(term_to_binary(Results))]),halt().
