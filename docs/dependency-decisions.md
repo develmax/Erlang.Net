@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2559 reuses the C# closure result proof and exchange planner following Apache-2.0 OTP beam_call_types:types/3, beam_ssa_type:opt_make_fun, beam_block:swap_opt_block. No new dependency. [Validation](validation/part-2559-closure-results/README.md).
+Part 2560 reuses the C# projection flow and argument cycle writer following Apache-2.0 OTP beam_ssa_pre_codegen:collect_available, beam_ssa_codegen:break_up_cycle, beam_ssa_type:argument_type and beam_types:limit_depth. No new dependency. [Validation](validation/part-2560-tuple-argument-cycles/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

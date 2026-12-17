@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(), code:unstick_mod(zip), {module,zip}=code:load_abs(filename:rootname(File)),
+Payload = <<0,1,2,3,255>>,
+{ok,{_,Bytes}}=zip:create("archive.zip",[{"entry.bin",Payload}],[memory]),
+{ok,[{"entry.bin",Payload}]}=zip:extract(Bytes,[memory]),
+{error,bad_eocd}=zip:extract(<<0,1,2,3>>,[memory]),
+io:format("roundtrip ~p and bad_eocd~n",[Payload]),halt().

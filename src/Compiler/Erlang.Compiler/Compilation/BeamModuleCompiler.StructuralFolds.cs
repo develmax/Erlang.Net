@@ -42,6 +42,42 @@ internal sealed partial class BeamModuleCompiler
 
         private sealed record MapShape : ShapeDemand;
 
+        // beam_ssa_type:argument_type limits the concrete type before
+        // passing it to another function. At depth zero the tuple has no
+        // exact width, the map has unknown values and the list has unknown
+        // elements. Do not hash a growing recursive demand before this test.
+        private const int MaximumArgumentTypeDepth = 4;
+
+        private static bool FitsArgumentType(ShapeDemand need)
+        {
+            for (int remaining = MaximumArgumentTypeDepth; ; remaining--)
+            {
+                if (need is AnyProjection or MapShape)
+                {
+                    return true;
+                }
+
+                if (remaining == 0)
+                {
+                    return need is RequiredList { Item: null or AnyProjection } or RequiredMap { Value: AnyProjection };
+                }
+
+                ShapeDemand? inner = need switch
+                {
+                    RequiredTuple tuple => tuple.Nested,
+                    RequiredList list => list.Item,
+                    RequiredMap map => map.Value,
+                    _ => null
+                };
+                if (inner is null)
+                {
+                    return true;
+                }
+
+                need = inner;
+            }
+        }
+
         private bool ProvesStructuralValue(FunctionDefinition root, int argument, ShapeDemand demand)
         {
             var proved = new HashSet<(string Name, int Arity, int Argument, ShapeDemand Demand)>();
@@ -61,7 +97,8 @@ internal sealed partial class BeamModuleCompiler
                 int depth
             )
             {
-                if (depth > localFunctions.Count * 4 + 4 || owner.IsDeclaredNative((target.Name, target.Arity)))
+                if (depth > localFunctions.Count * 4 + 4 || owner.IsDeclaredNative((target.Name, target.Arity))
+                    || slot >= 0 && !FitsArgumentType(need))
                 {
                     return false;
                 }

@@ -1,6 +1,6 @@
 # Next steps
 
-Compare the final tuple use with the lifetime of the outgoing field arguments before allocating copies. [Validation](validation/part-2559-closure-results/README.md).
+Follow checked field lifetimes across allocation, saved inputs and non-returning failure blocks. [Validation](validation/part-2560-tuple-argument-cycles/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

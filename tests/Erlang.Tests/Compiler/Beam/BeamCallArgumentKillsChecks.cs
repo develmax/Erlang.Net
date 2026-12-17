@@ -24912,6 +24912,62 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTupleArgumentCycles = "Assign projected arguments across the tuple last use and retain a live carrier.";
+
+    private static void VerifyTupleArgumentCycles()
+    {
+        const string source = """
+            -module(pair_slots).
+            -export([pair/1,shift/2,keep/2,wide/1,funpair/1,mixed/1,split/2,plain/1,wide2/1,recursive/1]).
+            pair({A,B}) -> join(A,B).
+            shift(P,{A,B}) -> join(P,A,B).
+            keep(P,{A,B}=T) -> join(P,A,B,T).
+            wide({rec,A,_,B}) -> join(A,B).
+            funpair(X) -> lists:map(fun({A,B}) -> join(A,B) end,X).
+            mixed({A,B}) -> join(A,B);
+            mixed(_) -> no.
+            split(P,{A,B}) -> join(P,A,B);
+            split(_,_) -> no.
+            plain({A,B}) -> lists:zip(A,B).
+            wide2({rec,A,_,B}) -> lists:zip(A,B);
+            wide2(_) -> no.
+            unwrap({_,Rest}) -> unwrap(Rest);
+            unwrap(Other) -> Other.
+            recursive(X) -> unwrap({start,X}).
+            join(A,B) -> {A,B}.
+            join(P,A,B) -> {P,A,B}.
+            join(P,A,B,T) -> {P,A,B,T}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "pair_slots.erl"));
+
+        bool Exchanges(string name, int count = 1)
+        {
+            var path = Body(name);
+            int projection = Array.FindIndex(path, op => Opcode(op) == GetTupleElement);
+
+            return projection >= 0 && projection + 1 + count < path.Length
+                && Opcode(path[projection + 1]) == GetTupleElement
+                && path.Skip(projection + 2).Take(count).All(op => Opcode(op) == Swap);
+        }
+
+        if (!Exchanges("split") || !Exchanges("plain") || !Exchanges("wide2")
+            || !Exchanges("keep", 2) || !Exchanges("shift") || !Exchanges("pair")
+            || !Body("unwrap").Any(op => Opcode(op) == TestArity))
+        {
+            throw new InvalidOperationException(WrongTupleArgumentCycles);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTupleArgumentCycles);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32872,6 +32928,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleOriginProof();
         VerifyConstructedArguments();
         VerifyClosureResults();
+        VerifyTupleArgumentCycles();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

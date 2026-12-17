@@ -1,0 +1,48 @@
+~ scan_exponent/6
+{label,1}
+{line,[{location,[101,114,108,95,115,99,97,110,46,101,114,108],2026}]}
+{func_info,{atom,erl_scan},{atom,scan_exponent},6}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,1},8,{atom,erl_scan}]}
+{test,is_tuple,{f,1},[{x,5}]}
+{test,test_arity,{f,1},[{x,5},2]}
+{get_tuple_element,{x,5},0,{x,6}}
+{get_tuple_element,{x,5},1,{x,5}}
+{swap,{x,5},{x,6}}
+{call_only,7,{erl_scan,scan_exponent,7}}
+~ scan_exponent_sign/6
+{label,1}
+{line,[{location,[101,114,108,95,115,99,97,110,46,101,114,108],2015}]}
+{func_info,{atom,erl_scan},{atom,scan_exponent_sign},6}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,1},8,{atom,erl_scan}]}
+{test,is_tuple,{f,1},[{x,5}]}
+{test,test_arity,{f,1},[{x,5},2]}
+{get_tuple_element,{x,5},0,{x,6}}
+{get_tuple_element,{x,5},1,{x,5}}
+{swap,{x,5},{x,6}}
+{call_only,7,{erl_scan,scan_exponent_sign,7}}
+~ scan_fraction/6
+{label,1}
+{line,[{location,[101,114,108,95,115,99,97,110,46,101,114,108],1996}]}
+{func_info,{atom,erl_scan},{atom,scan_fraction},6}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,1},8,{atom,erl_scan}]}
+{test,is_tuple,{f,1},[{x,5}]}
+{test,test_arity,{f,1},[{x,5},2]}
+{get_tuple_element,{x,5},0,{x,6}}
+{get_tuple_element,{x,5},1,{x,5}}
+{swap,{x,5},{x,6}}
+{call_only,7,{erl_scan,scan_fraction,7}}
+~ scan_number/6
+{label,1}
+{line,[{location,[101,114,108,95,115,99,97,110,46,101,114,108],1814}]}
+{func_info,{atom,erl_scan},{atom,scan_number},6}
+{label,2}
+{test,is_tagged_tuple,{f,1},[{x,1},8,{atom,erl_scan}]}
+{test,is_tuple,{f,1},[{x,5}]}
+{test,test_arity,{f,1},[{x,5},2]}
+{get_tuple_element,{x,5},0,{x,6}}
+{get_tuple_element,{x,5},1,{x,5}}
+{swap,{x,5},{x,6}}
+{call_only,7,{erl_scan,scan_number,7}}

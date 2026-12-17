@@ -51,6 +51,16 @@ internal sealed partial class BeamModuleCompiler
                 index = projected.End - 1;
                 copied = body[projected.End].Offset;
             }
+            else if (ReadTupleArgumentCycle(body, index, ref flow) is { } fields)
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                int first = fields.First;
+                WriteProjection(first, fields.Next, fields.Tuple);
+                WriteProjection(first + 1, fields.Last, fields.Tuple);
+                WriteCallArgumentCycle(output, fields.Registers);
+                index = fields.End - 1;
+                copied = body[fields.End].Offset;
+            }
             else if (ReadPureCallArgumentCycle(body, index) is { } plan)
             {
                 output.Write(code.Span[copied..body[index].Offset]);
@@ -80,11 +90,11 @@ internal sealed partial class BeamModuleCompiler
 
         return output.ToArray();
 
-        void WriteProjection(int index, BeamOperand destination)
+        void WriteProjection(int index, BeamOperand destination, BeamOperand? source = null)
         {
             IReadOnlyList<BeamOperand> operands = body[index].Operands;
             output.WriteByte(GetTupleElement);
-            WriteRegister(output, operands[0]);
+            WriteRegister(output, source ?? operands[0]);
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, operands[1].Value);
             WriteRegister(output, destination);
         }
@@ -343,6 +353,97 @@ internal sealed partial class BeamModuleCompiler
         }
 
         return null;
+    }
+
+    // reserve_xregs prefers the outgoing registers. While the tuple is
+    // still live the first field must use the next free X register. The
+    // second field can reuse the tuple unless it too is an argument.
+    private static (int First, int End, BeamOperand Tuple, BeamOperand Next, BeamOperand Last, List<int> Registers)?
+        ReadTupleArgumentCycle(IReadOnlyList<BeamInstruction> body, int start, ref BeamProjectionFlow? flow)
+    {
+        bool retained = body[start].Definition.Opcode == Move;
+        int first = retained ? start + 1 : start;
+        if (first + 2 >= body.Count
+            || body[first] is not
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [var input, var left, var a]
+            }
+            || body[first + 1] is not
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [var source, var right, var b]
+            }
+            || source != input || left == right || input == a || input == b || a == b
+            || !IsX(input) || !IsX(a) || !IsX(b))
+        {
+            return null;
+        }
+
+        int end = first + 2;
+        BeamOperand tuple = input;
+        BeamOperand next = b;
+        BeamOperand last = tuple;
+        BeamOperand scratch = a;
+        if (retained)
+        {
+            if (body[start].Operands is not [var original, var saved] || saved != input || original != a
+                || input.Value != b.Value + 1)
+            {
+                return null;
+            }
+
+            tuple = original;
+            last = input;
+        }
+        else
+        {
+            if (body[end] is not { Definition.Opcode: Move, Operands: [var projected, var target] }
+                || projected != a || target != tuple)
+            {
+                return null;
+            }
+
+            end++;
+            if (end < body.Count && body[end] is { Definition.Opcode: Move, Operands: [var from, var to] }
+                && from == b && to == a)
+            {
+                scratch = b;
+                next = a;
+                end++;
+            }
+        }
+
+        int call = end;
+        while (call < body.Count && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        if (call >= body.Count || body[call].Definition.Opcode is not
+            (LocalCall or ExternalCall or TailLocalCall or TailExternalCall or TailLocalCallWithFrame or TailExternalCallWithFrame))
+        {
+            return null;
+        }
+
+        var arity = body[call].Operands[0].Value;
+        if (next.Value != tuple.Value + 1 || next.Value >= arity
+            || (retained ? last.Value >= arity : scratch.Value < arity)
+            || !(flow ??= new BeamProjectionFlow(body)).HasCheckedTupleField(start, tuple, left)
+            || !flow.HasCheckedTupleField(start, tuple, right))
+        {
+            return null;
+        }
+
+        List<int> cycle = [(int)tuple.Value, (int)next.Value];
+        if (retained)
+        {
+            cycle.Add((int)last.Value);
+        }
+
+        return (first, end, tuple, next, last, cycle);
+
+        static bool IsX(BeamOperand operand) => operand is { Kind: BeamOperandParameters.X, TypeIndex: null };
     }
 
     private static (int End, List<int> Registers)? ReadPureCallArgumentCycle(
