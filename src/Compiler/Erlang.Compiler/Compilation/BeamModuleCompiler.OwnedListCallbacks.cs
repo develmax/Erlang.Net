@@ -6,6 +6,109 @@ internal sealed partial class BeamModuleCompiler
 {
     private byte[]? TypeOwnedListCallback(ReadOnlyMemory<byte> code, int labelCount)
     {
+        var owned = TypeRegisteredListCallback(code, labelCount);
+        code = owned ?? code;
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(CallFun)
+            || !code.Span.Contains(IsFunction) && !code.Span.Contains(IsFunctionWithArity)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return owned;
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 0; index + 1 < body.Count; index++)
+        {
+            if (body[index] is not { Definition.Opcode: CallFun, Operands: [var arity] }
+                || GeneralEmitter.GuardedCallTag(body, index, (int)arity.Value) is not { } tag)
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..body[index].Offset]);
+            output.WriteByte(CallFunTyped);
+            BeamCompactWriter.Write(output, AtomTag, Intern(tag));
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, arity.Value);
+            output.WriteByte(ExtendedTypedRegisterOperand);
+            BeamCompactWriter.Write(output, XRegisterTag, arity.Value);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, GetOperandTypeIndex((FunTypeBits, null, null, null)));
+            copied = body[index + 1].Offset;
+        }
+
+        if (copied == 0)
+        {
+            return owned;
+        }
+
+        highestOpcode = Math.Max(highestOpcode, CallFunTyped);
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        // beam_ssa_codegen:fun_call_tag uses safe only for a matching arity.
+        // Follow copies on the success edge, stopping at joins and clobbers.
+        internal static string? GuardedCallTag(IReadOnlyList<BeamInstruction> body, int call, int arity)
+        {
+            var callee = new BeamOperand(BeamOperandParameters.X, arity);
+            for (int index = call - 1; index >= 0; index--)
+            {
+                var instruction = body[index];
+                switch (instruction.Definition.Opcode)
+                {
+                    case Line:
+                        continue;
+                    case Move:
+                        if (instruction.Operands[1] == callee)
+                        {
+                            callee = instruction.Operands[0];
+                            if (callee.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
+                            {
+                                return null;
+                            }
+                        }
+
+                        continue;
+                    case Swap:
+                        if (instruction.Operands[0] == callee)
+                        {
+                            callee = instruction.Operands[1];
+                        }
+                        else if (instruction.Operands[1] == callee)
+                        {
+                            callee = instruction.Operands[0];
+                        }
+
+                        continue;
+                    case Allocate:
+                        if (callee.Kind != BeamOperandParameters.X || callee.Value >= instruction.Operands[1].Value)
+                        {
+                            return null;
+                        }
+
+                        continue;
+                    case IsFunction:
+                    case IsFunctionWithArity:
+                        if (instruction.Operands[1] != callee)
+                        {
+                            return null;
+                        }
+
+                        return instruction.Operands is [_, _, { Kind: BeamOperandParameters.Integer } expected] && expected.Value == arity
+                            ? SafeFunctionCallAtom : UncheckedArityCallAtom;
+                    default:
+                        return null;
+                }
+            }
+
+            return null;
+        }
+    }
+
+    private byte[]? TypeRegisteredListCallback(ReadOnlyMemory<byte> code, int labelCount)
+    {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || closures.Count == 0
             || !code.Span.Contains(CallFun) || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {

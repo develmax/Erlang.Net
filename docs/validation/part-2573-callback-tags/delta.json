@@ -1,0 +1,78 @@
+{
+  "asn1ct_parser2": {
+    "total": 206,
+    "equal": 62,
+    "old": 62,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "parse/2"
+    ],
+    "extra": 0
+  },
+  "erl_lint": {
+    "total": 612,
+    "equal": 142,
+    "old": 142,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "is_gexpr/2"
+    ],
+    "extra": 8
+  },
+  "qlc": {
+    "total": 398,
+    "equal": 141,
+    "old": 141,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "reply/4"
+    ],
+    "extra": 0
+  },
+  "snmpm_net_if_mt": {
+    "total": 97,
+    "equal": 38,
+    "old": 38,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "ssl_config": {
+    "total": 225,
+    "equal": 58,
+    "old": 58,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "group_pairs/1"
+    ],
+    "extra": 0
+  },
+  "test_server": {
+    "total": 212,
+    "equal": 87,
+    "old": 87,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "ttb": {
+    "total": 174,
+    "equal": 74,
+    "old": 73,
+    "gained": [
+      "show_trace/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handler2/2",
+      "show_trace/2"
+    ],
+    "extra": 1
+  }
+}

@@ -25513,6 +25513,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackTags = "Use guarded function arity only along a proven success path.";
+
+    private static void VerifyCallbackTags()
+    {
+        const string source = """
+            -module(callback_tags).
+            -export([copied/1,unrelated/2,arity/2,choose/3,remote/2,invoke/2,any/2,open/3,hidden/2,forward/1]).
+            choose(a,L,C) -> each(L,fun pair/2,C);
+            choose(b,L,C) -> each(L,fun reverse/2,C).
+            each(L,F,C) -> [F(I,C) || I <- L].
+            pair(I,C) -> {I,C}.
+            reverse(I,C) -> {C,I}.
+            remote(L,C) -> each_remote(L,fun copies/2,C).
+            each_remote(L,F,C) -> [F(I,C) || I <- L].
+            copied(F) when is_function(F,0) -> F();
+            copied(_) -> wrong.
+            unrelated(G,F) when is_function(G,1) -> F(G);
+            unrelated(_,_) -> wrong.
+            arity(V,F) when is_function(F,2) -> F(V);
+            arity(_,_) -> wrong.
+            invoke(V,F) when is_function(F,1) -> F(V);
+            invoke(_,_) -> wrong.
+            any(V,F) when is_function(F) -> F(V);
+            any(_,_) -> wrong.
+            open(L,F,C) -> [F(I,C) || I <- L].
+            hidden(L,K) -> apply_all(L,fun(I) -> {I,K} end).
+            apply_all(L,F) -> [F(I) || I <- L].
+            forward(L) -> through(fun atom_check/1,L).
+            copies(N,C) -> lists:duplicate(N,C).
+            atom_check(I) -> is_atom(I).
+            through(F,L) -> {ok,[F(I) || I <- L]}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "callback_tags.erl"));
+
+        var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+
+        bool Tagged(string name, string tag) => Body(name).Any(op =>
+            Opcode(op) == CallFunTyped && atoms[(int)Value(Items(op, "Operands").First())] == tag);
+
+        if (!Tagged("any", "unsafe") || !Tagged("invoke", "safe")
+            || !Tagged("copied", "safe") || !Tagged("arity", "unsafe")
+            || !Body("unrelated").Any(op => Opcode(op) == CallFun)
+            || !Body("-open/3-lc$^0/1-0-").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongCallbackTags);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCallbackTags);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33486,6 +33544,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedSuffix();
         VerifyProperSources();
         VerifyPrivateSources();
+        VerifyCallbackTags();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();
