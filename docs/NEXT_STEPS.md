@@ -1,6 +1,6 @@
 # Next steps
 
-Check when calls to captured lambdas may pass their environment directly. [Validation](validation/part-2568-later-lambdas/README.md).
+Check last-use slot reuse when extracting consecutive tuple fields for tail calls. [Validation](validation/part-2569-shared-environment/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

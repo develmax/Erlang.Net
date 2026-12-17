@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2568. 4 more normalized functions matched across 1 modules. No whole file gains or losses. [Validation](validation/part-2568-later-lambdas/README.md).
+Part 2569. 5 more normalized functions matched across 2 modules. No whole file gains or losses. [Validation](validation/part-2569-shared-environment/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

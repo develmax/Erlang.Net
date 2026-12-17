@@ -282,6 +282,23 @@ internal sealed partial class BeamModuleCompiler
                         && closure.CaptureCount == group.First().CaptureCount)
                         ? group.First().Arity - group.First().CaptureCount : -1
                 );
+            // A direct call removes the make_fun registration, but the
+            // lifted environment still precedes the formals in reserve_yregs.
+            // Read the current entry labels after any control-flow rewrites.
+            if (!shareReturns && directCaptureFormals.Count != 0)
+            {
+                closureEntries ??= [];
+                for (int index = 0; index + 1 < body.Count; index++)
+                {
+                    if (body[index] is { Definition.Opcode: FunctionInfo, Operands: [_, var name, var arity] }
+                        && body[index + 1] is { Definition.Opcode: Label, Operands: [var entry] }
+                        && directCaptureFormals.TryGetValue((atomNames[(int)name.Value - 1], (int)arity.Value), out int formals))
+                    {
+                        closureEntries.TryAdd((int)entry.Value, formals);
+                    }
+                }
+            }
+
             byte[]? simplified = SimplifyValueSelections(code, body, labelOperands)
                 ?? (shareReturns ? null : OrderSharedEntryAtomClauses(
                     code,

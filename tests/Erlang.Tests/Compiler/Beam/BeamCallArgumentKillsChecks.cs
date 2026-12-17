@@ -25323,6 +25323,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedEnvironment = "Pass shared captures after the explicit local arguments.";
+
+    private static void VerifySharedEnvironment()
+    {
+        const string source = """
+            -module(shared_environment).
+            -export([twice/2,prefix/2,leak/2,nested/2,wrong/1,frame/3]).
+            twice(A,V) -> F=fun(X) -> {A,X} end, {F(V),F(ok)}.
+            prefix(L,V) -> T=lists:last(L), F=fun(X)-> {T,X} end, {F(V),F(next)}.
+            leak(A,V) -> F=fun(X) -> {X,A} end, {F(V),F}.
+            nested(A,V) -> F=fun(X) -> {A,X} end, G=fun(Y)-> F(Y) end, {G(V),G(next)}.
+            frame(Key,V,W) ->
+                F=fun(Item,Action) ->
+                    Id=lists:last(Item),
+                    lists:keyfind(Key,1,[{id,Id},{data,Action}])
+                end,
+                {F(V,a),F(W,b)}.
+            wrong(A) -> F=fun(X) -> {A,X} end, F().
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "shared_environment.erl"));
+
+        var saves = Body("-frame/3-fun-0-").Where(op => Opcode(op) == Move).Take(2)
+            .Select(op => Items(op, "Operands").ToArray()).ToArray();
+        if (saves.Length != 2 || Value(saves[0][0]) != 1 || Value(saves[0][1]) != 0
+            || Value(saves[1][0]) != 2 || Value(saves[1][1]) != 1
+            || Body("frame").Count(op => Opcode(op) == LocalCall) != 2
+            || Body("twice").Count(op => Opcode(op) == LocalCall) != 2
+            || Body("twice").Any(op => Opcode(op) == MakeFun)
+            || Body("prefix").Count(op => Opcode(op) == LocalCall) != 2
+            || Body("prefix").Any(op => Opcode(op) == MakeFun)
+            || Body("nested").Count(op => Opcode(op) == LocalCall) != 2
+            || Body("nested").Count(op => Opcode(op) == MakeFun) != 1
+            || !Body("leak").Any(op => Opcode(op) == MakeFun)
+            || !Body("wrong").Any(op => Opcode(op) == MakeFun))
+        {
+            throw new InvalidOperationException(WrongSharedEnvironment);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSharedEnvironment);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33292,6 +33341,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClosureGroups();
         VerifyDirectLambdas();
         VerifyLaterLambdas();
+        VerifySharedEnvironment();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=shared_environment,{module,M}=code:load_abs(filename:rootname(File)),
+{{a,v},{a,ok}}=M:twice(a,v),{{b,v},{b,next}}=M:prefix([a,b],v),
+{{v,a},F}=M:leak(a,v),{z,a}=F(z),{{a,v},{a,next}}=M:nested(a,v),
+{'EXIT',{{badarity,_},_}}=(catch M:wrong(late)),
+{{data,a},{data,b}}=M:frame(data,[v],[w]),{{id,v},{id,w}}=M:frame(id,[v],[w]),
+io:format("ok~n"),halt().

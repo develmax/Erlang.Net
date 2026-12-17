@@ -3,9 +3,10 @@ namespace Erlang.Compiler;
 internal sealed partial class BeamModuleCompiler
 {
     private readonly Dictionary<(string Name, int Arity), FunctionDefinition> directLambdaOwners = [];
+    private readonly Dictionary<(string Name, int Arity), int> directCaptureFormals = [];
 
     // beam_ssa_type:opt_fun_call can call a local definition directly
-    // when its environment is empty. Remove the constructor only when
+    // by appending its environment. Remove the constructor only when
     // all uses consume that exact binding at its declared arity.
     private (FunctionDefinition Parent, FunctionDefinition Helper, BeamSourceLocation Location)? LiftClosedCallTarget(
         FunctionDefinition function,
@@ -15,14 +16,16 @@ internal sealed partial class BeamModuleCompiler
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || automaticCoreInlining || ErasesCoreClosureIds
             || OnLoadFunction is not null || function.IsInlineFailure
-            || function.Clauses is not [{ Body: Expr.Sequence sequence } entry])
+            || function.Clauses.All(row => row.Body is not Expr.Sequence))
         {
             return null;
         }
 
         // Preserve earlier evaluations and their bindings. A match on a
         // previously assigned name is an equality test, not a definition.
-        if (!sequence.Items.Any(item => item is Expr.Match { Value: Expr.Fun }))
+        var candidates = function.Clauses.Where(row => row.Body is Expr.Sequence items
+            && items.Items.Any(item => item is Expr.Match { Value: Expr.Fun })).ToArray();
+        if (candidates is not [{ Body: Expr.Sequence sequence } entry])
         {
             return null;
         }
@@ -37,7 +40,6 @@ internal sealed partial class BeamModuleCompiler
                     Value: Expr.Fun { SelfName: null, Clauses: [var head, ..] } lambda
                 }
                 && !bound.Contains(binding.Name)
-                && ClosureCaptures.Capture(lambda, bound.ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal)).Count == 0
                 && Lift(
                     position,
                     binding,
@@ -101,10 +103,23 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
+            // Keep the single-use capture for the ordinary inlining path.
+            // Partial applications must retain the original failure arity.
+            var bindings = bound.ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal);
+            var environment = ClosureCaptures.Capture(lambda, bindings).Keys.ToArray();
+            int liftedArity = arity + environment.Length;
+            if (liftedArity > BeamWire.MaximumArity
+                || function.Clauses.Count > 1 && lambda.CoreOrdinal is null
+                || environment.Length > 0 && (calls < 2 || !HasUnconditionalExit(lambda)
+                    || lambda.Clauses.Any(row => row.Patterns.SelectMany(Semantics.Variables).Any(environment.Contains))))
+            {
+                return null;
+            }
+
             int ordinal = lambda.CoreOrdinal ?? LocalFunctionEntries.ClauseExpressions(lambda.Clauses)
                 .SelectMany(LocalFunctionEntries.Walk).Count(node => node is Expr.Fun);
             string name = AnonymousClosureName(function, ordinal);
-            if (declared.Contains((name, arity)))
+            if (declared.Contains((name, liftedArity)))
             {
                 return null;
             }
@@ -119,7 +134,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         rewritten++;
 
-                        return new Expr.Call(null, name, apply.Arguments)
+                        return new Expr.Call(null, name, [.. apply.Arguments, .. environment.Select(value => new Expr.Variable(value))])
                         {
                             SourceLine = apply.SourceLine,
                             CanDiscardBifContinuation = apply.CanDiscardContinuation
@@ -141,11 +156,22 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
-            declared.Add((name, arity));
-            directLambdaOwners.Add((name, arity), function);
+            declared.Add((name, liftedArity));
+            directLambdaOwners.Add((name, liftedArity), function);
+            if (environment.Length != 0)
+            {
+                directCaptureFormals.Add((name, liftedArity), arity);
+            }
+
             var source = lambda.DeclarationLine == 0 ? location : new BeamSourceLocation(lambda.DeclarationFile, lambda.DeclarationLine);
 
-            return (function with { Clauses = [entry with { Body = body }] }, new FunctionDefinition(name, arity, lambda.Clauses), source);
+            var clauses = function.Clauses.Select(row => ReferenceEquals(row, entry) ? entry with { Body = body } : row).ToArray();
+            var lifted = lambda.Clauses.Select(row => row with
+            {
+                Patterns = [.. row.Patterns, .. environment.Select(value => new Erlang.Pattern.Variable(value))]
+            }).ToArray();
+
+            return (function with { Clauses = clauses }, new FunctionDefinition(name, liftedArity, lifted), source);
         }
     }
 
