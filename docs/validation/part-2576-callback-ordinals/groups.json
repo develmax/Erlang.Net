@@ -1,0 +1,7639 @@
+[
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 217,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-anonymous-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-lc$^2/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-call_cg/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-anonymous-8-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-2-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-5-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-6-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^0/1-7-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-lc$^1/1-3-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-expr/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-expr/3-lc$^2/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-expr/3-zlc$^1/2-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-zlc$^0/2-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-zlc$^2/2-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-anonymous-2-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-lc$^2/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_value/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-anonymous-4-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-inlined-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-atomic_vars/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-build_select/2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-clause_arg/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-drop_upto_label/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-inlined-ensure_fixed_size/1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-internal_cg/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-anonymous-4-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-inlined-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-anonymous-2-'/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-inlined-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-module/2-anonymous-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-anonymous-4-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-anonymous-5-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-inlined-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-lc$^0/1-2-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-partition_intersection/3-anonymous-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pat_mark_unused/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-record_defaults/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-record_defaults/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-reorder_bin_ints/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-reorder_bin_ints/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-inlined-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-strip_bs_construct_flags/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-test_cg/5-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-uexpr/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-uexpr/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-build_cost/2-anonymous-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-build_cost/2-anonymous-1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-build_cost/2-anonymous-2-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-c_rewrite_phi/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-cse_successor_fail/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-cse_successor_fail/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-dut_simplify/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-dut_simplify/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-fdb_fs/3-anonymous-2-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-fdb_fs/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-anonymous-4-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-inlined-2-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-lc$^1/1-1-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-lc$^3/1-3-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-are_map_keys_literals/1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-c_phis_args_1/2-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-def_blocks/1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-get_map_keys/1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-is_safe_sink_try/1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-merge_tuple_update_1/2-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-reduce_phis/1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inlined-replace_last/2-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-anonymous-5-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-anonymous-7-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-live_opt_phis/4-anonymous-4-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-live_opt_phis/4-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-live_opt_phis/4-lc$^2/1-2-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-live_opt_phis/4-lc$^3/1-3-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-map_module_instrs_f/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-opt_get_tuple_element_is/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-opt_get_tuple_element_is/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-opt_tail_phi/5-anonymous-1-'/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-opt_tail_phi/5-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-partition_deflocs/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-partition_deflocs/3-lc$^1/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-partition_deflocs_1/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-partition_deflocs_1/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-passes_1/2-anonymous-2-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-passes_1/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-passes_1/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-reduce_phis/1-lc$^0/1-0-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-restore_nifs/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-restore_nifs/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-run_phases/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-run_phases/3-lc$^0/1-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-sub_1/2-lc$^0/1-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-sub_1/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-trim_try/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contract/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contract/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contract/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-locate_invalid_elems/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-locate_invalid_elems/2-zlc$^0/2-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-inlined-2-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_arities/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_record_forms/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_features",
+        "'-long/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_deprecated/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-inlined-6-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^0/1-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^1/1-4-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^2/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^3/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-lc$^4/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/2-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^1/1-1-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^2/1-2-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_option_functions/4-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_removed/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-inlined-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-inlined-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^1/1-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_unsafe/2-lc$^2/1-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-check_untyped_records/2-lc$^1/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_functions/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^2/1-2-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^3/1-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-lc$^6/1-5-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-inlined-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_pattern/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-disallowed_compile_flags/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-disallowed_compile_flags/2-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_error/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_error/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-lc$^0/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-initially_reached_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_deprecated/2-lc$^5/1-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^2/1-2-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^3/1-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^4/1-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_unsafe/2-lc$^5/1-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-nowarn_function/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-nowarn_function/2-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^0/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^1/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-pack_warnings/1-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^1/1-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-reached_types/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_record_name/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_record_name/4-lc$^1/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_no_unsafe/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_redefined_builtin_type/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_redefined_builtin_type/3-lc$^1/1-1-'/2"
+      ],
+      [
+        "sofs",
+        "'-a_function/2-anonymous-1-'/1"
+      ],
+      [
+        "sofs",
+        "'-family/2-anonymous-1-'/1"
+      ],
+      [
+        "sofs",
+        "'-join/4-inlined-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 179,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-atomic_list/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-do_combine_lit_pat/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_goto/4-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_vars/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pattern_list/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_cg/6-anonymous-0-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_literal/5-anonymous-0-'/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-umatch_list/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "add_warning/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "atomic/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "catch_cg/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "cg_fun/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "combine_lit_pat/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expr_binary/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expr_record/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "group_keeping_order/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "internal_anno/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_exception_block/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_group_pairs/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_guard/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_value/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "partition/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record_defaults/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_cons/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_bin/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "squeeze_clauses/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_arg/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_map/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "translate_fc_args/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "translate_match_fail/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "try_cg/7"
+      ],
+      [
+        "beam_core_to_ssa",
+        "try_cg_guard/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "try_handler/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "variable/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_rewrite_phis/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "common_dominator/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_instr/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "dut_simplify/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "fixpoint/6"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_fixup_conv/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_opt_1/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "live_opt_blk/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "live_opt_phis/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "map_module_instrs_f/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "module/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_create_bin_is/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tail_phi/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_try/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "passes_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "redundant_br_safe_bool/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "remove_def/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "restore_nifs/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_type_continue/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_type_finish/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "unfold_call_args/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "will_gc/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_extraneous_1/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_missing/2-lc$^1/1-1-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contract_from_form/7-fun-0-'/8"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/2-fun-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "bad_extraneous_map/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "extra_contract_warning/6"
+      ],
+      [
+        "dialyzer_contracts",
+        "get_invalid_contract_warnings_modules/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "process_contract_remote_types_module/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "rcv_ext_types/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_cycles/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "solve_constraints/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "abstract_code/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "avp_arities/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_arity/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_arities/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_name/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_enumerated_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_imported_avp_header/3"
+      ],
+      [
+        "diameter_codegen",
+        "c_rec2msg/2"
+      ],
+      [
+        "diameter_codegen",
+        "enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_dict/1"
+      ],
+      [
+        "diameter_codegen",
+        "from_dict/4"
+      ],
+      [
+        "diameter_codegen",
+        "gen_hrl/2"
+      ],
+      [
+        "diameter_codegen",
+        "make_hrl_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "make_record_forms/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_header/2"
+      ],
+      [
+        "diameter_codegen",
+        "write/3"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-4-'/2"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-5-'/3"
+      ],
+      [
+        "erl_features",
+        "all/0"
+      ],
+      [
+        "erl_features",
+        "features_in/1"
+      ],
+      [
+        "erl_features",
+        "format_error/1"
+      ],
+      [
+        "erl_features",
+        "init_features/0"
+      ],
+      [
+        "erl_features",
+        "long/1"
+      ],
+      [
+        "erl_features",
+        "short/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_fields/8-fun-0-'/8"
+      ],
+      [
+        "erl_lint",
+        "'-check_imports/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_nn_fields/4-fun-0-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-comprehension_exprs/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-expr_list/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-format_fa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-format_mfa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-fun_clauses1/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr_list/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_fields/6-fun-1-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_list/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_native_record_fields/5-fun-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-type_def/6-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge_pat/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-vtupdate/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "add_usage_warning/6"
+      ],
+      [
+        "erl_lint",
+        "behaviour_check/2"
+      ],
+      [
+        "erl_lint",
+        "bin_element/4"
+      ],
+      [
+        "erl_lint",
+        "check_deprecated/2"
+      ],
+      [
+        "erl_lint",
+        "check_dialyzer_attribute/2"
+      ],
+      [
+        "erl_lint",
+        "check_field_default_1/1"
+      ],
+      [
+        "erl_lint",
+        "check_imports/2"
+      ],
+      [
+        "erl_lint",
+        "check_modifiers/2"
+      ],
+      [
+        "erl_lint",
+        "check_modifiers_1/4"
+      ],
+      [
+        "erl_lint",
+        "check_multi_field_init/4"
+      ],
+      [
+        "erl_lint",
+        "check_nifs/2"
+      ],
+      [
+        "erl_lint",
+        "check_option_functions/4"
+      ],
+      [
+        "erl_lint",
+        "check_removed/2"
+      ],
+      [
+        "erl_lint",
+        "check_type/2"
+      ],
+      [
+        "erl_lint",
+        "check_unexported_functions/1"
+      ],
+      [
+        "erl_lint",
+        "check_unsafe/2"
+      ],
+      [
+        "erl_lint",
+        "check_untyped_records/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_functions/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_records/2"
+      ],
+      [
+        "erl_lint",
+        "check_unused_types_1/2"
+      ],
+      [
+        "erl_lint",
+        "clause/2"
+      ],
+      [
+        "erl_lint",
+        "define_function/4"
+      ],
+      [
+        "erl_lint",
+        "disallowed_compile_flags/2"
+      ],
+      [
+        "erl_lint",
+        "do_expr_var/4"
+      ],
+      [
+        "erl_lint",
+        "exports/1"
+      ],
+      [
+        "erl_lint",
+        "extract_sequences/3"
+      ],
+      [
+        "erl_lint",
+        "format_error/1"
+      ],
+      [
+        "erl_lint",
+        "format_function/5"
+      ],
+      [
+        "erl_lint",
+        "format_mna/1"
+      ],
+      [
+        "erl_lint",
+        "forms/2"
+      ],
+      [
+        "erl_lint",
+        "fun_clause/3"
+      ],
+      [
+        "erl_lint",
+        "head/4"
+      ],
+      [
+        "erl_lint",
+        "icrt_clause/3"
+      ],
+      [
+        "erl_lint",
+        "icrt_export/4"
+      ],
+      [
+        "erl_lint",
+        "import/3"
+      ],
+      [
+        "erl_lint",
+        "includes_qlc_hrl/2"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/3"
+      ],
+      [
+        "erl_lint",
+        "keyword_warning/3"
+      ],
+      [
+        "erl_lint",
+        "loc/2"
+      ],
+      [
+        "erl_lint",
+        "not_deprecated/2"
+      ],
+      [
+        "erl_lint",
+        "not_removed/2"
+      ],
+      [
+        "erl_lint",
+        "not_unsafe/2"
+      ],
+      [
+        "erl_lint",
+        "nowarn_function/2"
+      ],
+      [
+        "erl_lint",
+        "optional_callbacks/3"
+      ],
+      [
+        "erl_lint",
+        "pack_warnings/1"
+      ],
+      [
+        "erl_lint",
+        "record_def_1/5"
+      ],
+      [
+        "erl_lint",
+        "shadow_vars/4"
+      ],
+      [
+        "erl_lint",
+        "spec_decl/4"
+      ],
+      [
+        "erl_lint",
+        "start/2"
+      ],
+      [
+        "erl_lint",
+        "suggest_field_name/6"
+      ],
+      [
+        "erl_lint",
+        "test_overriden_by_local/4"
+      ],
+      [
+        "erl_lint",
+        "try_clauses/6"
+      ],
+      [
+        "erl_lint",
+        "warn_redefined_builtin_type/3"
+      ],
+      [
+        "sofs",
+        "'-fam2digraph/2-fun-1-'/2"
+      ],
+      [
+        "sofs",
+        "'-join/4-fun-1-'/2"
+      ],
+      [
+        "sofs",
+        "'-relprod_n/4-fun-0-'/2"
+      ],
+      [
+        "sofs",
+        "a_function/1"
+      ],
+      [
+        "sofs",
+        "a_function/2"
+      ],
+      [
+        "sofs",
+        "create/4"
+      ],
+      [
+        "sofs",
+        "digraph_to_family/2"
+      ],
+      [
+        "sofs",
+        "family/1"
+      ],
+      [
+        "sofs",
+        "family/2"
+      ],
+      [
+        "sofs",
+        "from_term/1"
+      ],
+      [
+        "sofs",
+        "func_type/4"
+      ],
+      [
+        "sofs",
+        "relation/2"
+      ],
+      [
+        "sofs",
+        "setfun/4"
+      ],
+      [
+        "sofs",
+        "specification/2"
+      ],
+      [
+        "sofs",
+        "subst/5"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 102,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-arg_val/2-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-cg/2-fun-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-get_match/2-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-0-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_keeping_order_fun/1-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-fun-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-group_native_records/2-fun-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-anonymous-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-inlined-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-fun-2-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-letrec_local_function/5-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-make_vars/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-fun-0-'/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_cg/3-fun-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-fun-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_con/4-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_fun/1-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_fun/1-inlined-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-fun-0-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_var/4-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-module/2-fun-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-fun-2-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-fun-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-new_clauses/2-inlined-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-partition_intersection/3-fun-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_assert_match_possible/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-inlined-0-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-ssa_args/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_alias/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_arg/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "atomic_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "break_rets/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "bs_need_size/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_alt/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg_integer/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg_integer_recur/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_guard/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_map/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_select/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "clause_arg/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "clause_con/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "fix_count/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "flat_reverse/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "force_atomic/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_fsub/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_vsub/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_guard_cg_safe_list/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_true_guard/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "line_anno_1/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_fun/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_sub/0"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_var/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "opt_single_valued/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "primop_succeeded/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "squeeze_segments/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_args/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-are_all_literals/1-anonymous-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-c_rewrite_phi/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-fdb_fs/3-fun-0-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-fun-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-filter_deflocs/3-inlined-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-anonymous-3-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-fun-4-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-live_opt_phis/4-fun-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-opt_tail_phi/5-anonymous-0-'/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-partition_deflocs/3-fun-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-passes_1/2-fun-2-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-reduce_phis/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-restore_nifs/2-fun-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-skip_removed/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "are_all_literals/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "build_st_map/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "combine_put_map_args/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_number/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "gco_po/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_loop_header/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_safe_sink_try/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_suitable_tail_op/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "list_set_union/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "merge_tuple_update/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "non_guards/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "rel2fam/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "skip_removed/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "unsuitable_loop/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-inlined-0-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-inlined-1-'/1"
+      ],
+      [
+        "erl_features",
+        "'-long/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-inlined-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-inlined-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-import_native_record/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test/3-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "'-a_function/2-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "'-family/2-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "'-join/4-inlined-0-'/1"
+      ],
+      [
+        "sofs",
+        "unify_types/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 58,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-partition_keys/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "add_local_function/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ensure_fixed_size/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "format_error/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "function/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "internal_returns/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_suitable_bin_seg/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_label/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_var_name/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "partition_keys/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_int/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_val/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-inhibits_reuse/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_expr/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_maybe_flush/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "inhibits_reuse/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_ne_replace/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tail_phi_arg/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "update_size/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_contract/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-make_hrl_forms/1-fun-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-name2rec/1-fun-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_base_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "pp/2"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "catch_clause/3"
+      ],
+      [
+        "erl_lint",
+        "check_field/9"
+      ],
+      [
+        "erl_lint",
+        "check_field_default/3"
+      ],
+      [
+        "erl_lint",
+        "check_native_record_fields_usage/3"
+      ],
+      [
+        "erl_lint",
+        "check_undefined_types/1"
+      ],
+      [
+        "erl_lint",
+        "expr_var/4"
+      ],
+      [
+        "erl_lint",
+        "format_mfa/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_element_1/4"
+      ],
+      [
+        "erl_lint",
+        "reached_types/1"
+      ],
+      [
+        "erl_lint",
+        "track_doc/2"
+      ],
+      [
+        "erl_lint",
+        "used_record/2"
+      ],
+      [
+        "erl_lint",
+        "used_type/3"
+      ],
+      [
+        "sofs",
+        "canonical_relation/1"
+      ],
+      [
+        "sofs",
+        "converse/1"
+      ],
+      [
+        "sofs",
+        "domain/1"
+      ],
+      [
+        "sofs",
+        "family_domain/1"
+      ],
+      [
+        "sofs",
+        "family_intersection/1"
+      ],
+      [
+        "sofs",
+        "family_projection/2"
+      ],
+      [
+        "sofs",
+        "family_range/1"
+      ],
+      [
+        "sofs",
+        "family_specification/2"
+      ],
+      [
+        "sofs",
+        "family_to_digraph/1"
+      ],
+      [
+        "sofs",
+        "family_to_relation/1"
+      ],
+      [
+        "sofs",
+        "family_union/1"
+      ],
+      [
+        "sofs",
+        "intersection/1"
+      ],
+      [
+        "sofs",
+        "intersection_of_family/1"
+      ],
+      [
+        "sofs",
+        "inverse/1"
+      ],
+      [
+        "sofs",
+        "product/2"
+      ],
+      [
+        "sofs",
+        "range/1"
+      ],
+      [
+        "sofs",
+        "relation_to_family/1"
+      ],
+      [
+        "sofs",
+        "strict_relation/1"
+      ],
+      [
+        "sofs",
+        "union/1"
+      ],
+      [
+        "sofs",
+        "union_of_family/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 26,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "expr_map/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "find_key_intersection/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-changed/5-anonymous-0-'/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "fdb_exports/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "gco_rpo/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-constraints_fixpoint/9-fun-0-'/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contract_from_form/7-fun-1-'/9"
+      ],
+      [
+        "dialyzer_contracts",
+        "process_contract/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "store_tmp_contract/6"
+      ],
+      [
+        "diameter_codegen",
+        "'-cs_custom_avp/2-fun-0-'/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-m_enum/3-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-history/2-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-remove_feature_fun/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_missing_callbacks/2-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-feature_keywords/0-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-most_possible_string/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "bit_type/4"
+      ],
+      [
+        "erl_lint",
+        "check_undefined_functions/1"
+      ],
+      [
+        "erl_lint",
+        "exprs_opt/3"
+      ],
+      [
+        "erl_lint",
+        "handle_generators/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_field/4"
+      ],
+      [
+        "erl_lint",
+        "warn_underscore_match/3"
+      ],
+      [
+        "erl_lint",
+        "warn_underscore_match_pat/3"
+      ],
+      [
+        "sofs",
+        "'-fam2digraph/2-fun-0-'/3"
+      ],
+      [
+        "sofs",
+        "join_element/3"
+      ],
+      [
+        "sofs",
+        "mul_relprod/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 147,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bimap_update_lookup/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "combine/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "gen_phis/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "group_native_records/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "handle_bin_con_not_possible/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_defined/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "line_anno/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_remove_dup_keys/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_split_pairs_1/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "opt_single_valued/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_bin/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_int/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_map/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_record/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_extract_tuple/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "squeeze_clauses/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "are_map_keys_literals/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_coalesce_skips/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_positions/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_positions_is/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_shortcut/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_skip_is/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "build_st_map_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_fix_branches/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_phis_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_rewrite_phi/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "cannot_reuse/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "changed_types/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "changed_types_1/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "collect_arg_literals/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "collect_element_calls/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "combine_put_map_args_1/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_add_map_get/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_intersection_1/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_is/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_successors_1/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "deoptimize_update_tuple/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "deoptimize_update_tuple_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "do_reduce_try/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "dut_update_successors/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "fdb_fs/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "fdb_update_callees/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "filter_deflocs/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "finish_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_arg_types/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_conv/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_load/7"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_opt_is/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "get_map_keys/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "insert_def_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_bs_match_is/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_on_stack/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_on_stack_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "live_opt/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "live_opt_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "live_opt_succ/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "merge_updates_bs/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "new_def_locations/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "new_names/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_create_bin_args/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_get_tuple_element/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_get_tuple_element_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_ne/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_sw/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tail_literals/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tail_phis/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tup_size/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tup_size_1/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "partition_deflocs_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "partition_dl/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "partition_dl_1/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "phase/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "record_opt_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "reduce_try/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "reduce_try_is/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "redundant_br/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "remove_def_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "run_phases/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "sink_try_is_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_bs_ensure/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_is_between_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_no_reuse_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "swap_element_calls/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "swap_element_calls_1/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "trim_try/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "trim_try_is/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "unfold_lit_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "unfold_literals/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "unsuitable_1/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "unsuitable_recv/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "update_tuple_opt_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "will_gc_is/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_contract_list_1/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_extraneous/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraints_to_string/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "contract_from_form/7"
+      ],
+      [
+        "dialyzer_contracts",
+        "get_invalid_contract_warnings_funs/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "initialize_constraints/9"
+      ],
+      [
+        "dialyzer_contracts",
+        "is_overloaded/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "locate_invalid_elems/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_uses/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "t_from_forms_without_remote/4"
+      ],
+      [
+        "erl_features",
+        "'-approved/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "'-configurable/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "'-long/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-lc$^1/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-lc$^2/1-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_nifs/2-lc$^2/1-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-handle_generators/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-handle_generators/4-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-includes_qlc_hrl/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-init_fields/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-remove_non_visible/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_deprecated/5"
+      ],
+      [
+        "erl_lint",
+        "check_assoc_fields/2"
+      ],
+      [
+        "erl_lint",
+        "check_export_record_2/5"
+      ],
+      [
+        "erl_lint",
+        "check_record_types/6"
+      ],
+      [
+        "erl_lint",
+        "check_specs/4"
+      ],
+      [
+        "erl_lint",
+        "deprecated_desc/1"
+      ],
+      [
+        "erl_lint",
+        "exist_native_record_field/2"
+      ],
+      [
+        "erl_lint",
+        "extract_modifiers/4"
+      ],
+      [
+        "erl_lint",
+        "filter_generators/3"
+      ],
+      [
+        "erl_lint",
+        "func_location_error/4"
+      ],
+      [
+        "erl_lint",
+        "icrt_export/5"
+      ],
+      [
+        "erl_lint",
+        "ignore_predefined_funcs/1"
+      ],
+      [
+        "erl_lint",
+        "is_fa_list/1"
+      ],
+      [
+        "erl_lint",
+        "lc_quals/4"
+      ],
+      [
+        "erl_lint",
+        "optional_cbs/3"
+      ],
+      [
+        "erl_lint",
+        "parse_options/2"
+      ],
+      [
+        "erl_lint",
+        "pre_scan/2"
+      ],
+      [
+        "erl_lint",
+        "reached_functions/4"
+      ],
+      [
+        "erl_lint",
+        "removed_desc/1"
+      ],
+      [
+        "erl_lint",
+        "unsafe_desc/1"
+      ],
+      [
+        "sofs",
+        "difference/3"
+      ],
+      [
+        "sofs",
+        "domain_type/2"
+      ],
+      [
+        "sofs",
+        "fam_difference/3"
+      ],
+      [
+        "sofs",
+        "fam_intersect/3"
+      ],
+      [
+        "sofs",
+        "fam_union/3"
+      ],
+      [
+        "sofs",
+        "intersection/3"
+      ],
+      [
+        "sofs",
+        "ordset_of_sets/3"
+      ],
+      [
+        "sofs",
+        "range_type/2"
+      ],
+      [
+        "sofs",
+        "set_of_sets/3"
+      ],
+      [
+        "sofs",
+        "symdiff1/4"
+      ],
+      [
+        "sofs",
+        "symdiff2/4"
+      ],
+      [
+        "sofs",
+        "test_oset_args/3"
+      ],
+      [
+        "sofs",
+        "weak/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 59,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-pattern_map_pairs/3-anonymous-3-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-records/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-records/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_location/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_seg/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_binary/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_extracted/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_skip/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_phis_2/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "coalesce_skips/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "def_blocks/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "def_blocks_is/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_tagged_tuple_3/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_tagged_tuple_4/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_viable_match/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "non_guards_1/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_create_bin_fs/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tail_phis/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "record_opt/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_no_reuse_blks/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_unfold_literals/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "update_tuple_opt/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "get_contract_signature/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-2-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-2-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_custom_avp/4"
+      ],
+      [
+        "diameter_codegen",
+        "field/1"
+      ],
+      [
+        "diameter_codegen",
+        "imported_avp/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_specs/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_gexpr/2-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-unused_vars/3-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-vt_no_unused/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-warn_unused_vars/3-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-warn_unused_vars/3-fun-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "add_warning/3"
+      ],
+      [
+        "erl_lint",
+        "args_list/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_add_conflicts/2"
+      ],
+      [
+        "erl_lint",
+        "check_export_record_1/4"
+      ],
+      [
+        "erl_lint",
+        "check_nn_field/6"
+      ],
+      [
+        "erl_lint",
+        "exist_field/2"
+      ],
+      [
+        "erl_lint",
+        "find_field/2"
+      ],
+      [
+        "erl_lint",
+        "guard/3"
+      ],
+      [
+        "erl_lint",
+        "has_wildcard_field/1"
+      ],
+      [
+        "erl_lint",
+        "is_bit_size_illegal/1"
+      ],
+      [
+        "sofs",
+        "'-relprod_n/2-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "check_function/3"
+      ],
+      [
+        "sofs",
+        "converse/2"
+      ],
+      [
+        "sofs",
+        "dom/3"
+      ],
+      [
+        "sofs",
+        "fam2/4"
+      ],
+      [
+        "sofs",
+        "fam_partition/2"
+      ],
+      [
+        "sofs",
+        "family2rel/2"
+      ],
+      [
+        "sofs",
+        "func/4"
+      ],
+      [
+        "sofs",
+        "int_of_fam/1"
+      ],
+      [
+        "sofs",
+        "int_of_fam/2"
+      ],
+      [
+        "sofs",
+        "inverse/3"
+      ],
+      [
+        "sofs",
+        "inverse1/1"
+      ],
+      [
+        "sofs",
+        "is_a_func/2"
+      ],
+      [
+        "sofs",
+        "rel2family/1"
+      ],
+      [
+        "sofs",
+        "un_of_fam/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 53,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-handle_bin_con/1-anonymous-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-handle_bin_con_not_possible/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-map_split_pairs/5-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-match_pre/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-record_split_pairs/6-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-anonymous-3-'/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_con/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "arg_val/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "c_apply/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "clause_val/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expand_pat_lit_clause/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "iletrec_funs_gen/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_var_clause/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record_pairs_val/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ssa_native_record/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-anonymous-6-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_add_inferred_exprs/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_ne_single_use/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_tail_literals/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "sub_arg/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-get_invalid_contract_warnings_funs/4-fun-0-'/7"
+      ],
+      [
+        "dialyzer_contracts",
+        "form_vars/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_use/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_local_opaque_types/1-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_record_fields_usage/3-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-def_fields/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-import/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "attribute_state/2"
+      ],
+      [
+        "erl_lint",
+        "check_on_load/1"
+      ],
+      [
+        "erl_lint",
+        "check_unexported_functions_1/3"
+      ],
+      [
+        "erl_lint",
+        "fun_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "guard_test2/3"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test2/2"
+      ],
+      [
+        "erl_lint",
+        "no_guard_bif_clash/2"
+      ],
+      [
+        "erl_lint",
+        "pattern_element/4"
+      ],
+      [
+        "erl_lint",
+        "start_state/2"
+      ],
+      [
+        "sofs",
+        "difference/2"
+      ],
+      [
+        "sofs",
+        "drestriction/3"
+      ],
+      [
+        "sofs",
+        "fam2rel/1"
+      ],
+      [
+        "sofs",
+        "family_to_digraph/2"
+      ],
+      [
+        "sofs",
+        "intersection/2"
+      ],
+      [
+        "sofs",
+        "partition/3"
+      ],
+      [
+        "sofs",
+        "partition_family/2"
+      ],
+      [
+        "sofs",
+        "rel2fam/1"
+      ],
+      [
+        "sofs",
+        "relative_product/2"
+      ],
+      [
+        "sofs",
+        "restriction/3"
+      ],
+      [
+        "sofs",
+        "substitution/2"
+      ],
+      [
+        "sofs",
+        "symdiff/2"
+      ],
+      [
+        "sofs",
+        "symmetric_partition/2"
+      ],
+      [
+        "sofs",
+        "union/2"
+      ],
+      [
+        "sofs",
+        "weak_relation/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 50,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "collect_predecessors/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "fix_phis_1/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-annotate_match/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-get_call_order_po/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-used_blocks/3-lc$^0/1-0-'/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_tail_is_1/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "coalesce_skips_is/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_successors/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_optimizable_is/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "hoist_try_is/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_tail_literal/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "merge_tuple_update_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "merge_update_record_lists/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "shrink_try/3"
+      ],
+      [
+        "diameter_codegen",
+        "avp_info/1"
+      ],
+      [
+        "erl_features",
+        "'-format_error/1-F/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "add_ftr/2"
+      ],
+      [
+        "erl_lint",
+        "check_format_1/1"
+      ],
+      [
+        "erl_lint",
+        "check_qlc_hrl/5"
+      ],
+      [
+        "erl_lint",
+        "check_type_2/3"
+      ],
+      [
+        "erl_lint",
+        "comprehension_pattern/3"
+      ],
+      [
+        "erl_lint",
+        "format_fa/1"
+      ],
+      [
+        "erl_lint",
+        "is_map_fields/2"
+      ],
+      [
+        "erl_lint",
+        "map_fields/4"
+      ],
+      [
+        "sofs",
+        "diff_restrict_n/6"
+      ],
+      [
+        "sofs",
+        "fam_partition_n/5"
+      ],
+      [
+        "sofs",
+        "has_hole/2"
+      ],
+      [
+        "sofs",
+        "lintersection/2"
+      ],
+      [
+        "sofs",
+        "lunion/4"
+      ],
+      [
+        "sofs",
+        "make_oset/4"
+      ],
+      [
+        "sofs",
+        "make_tuple/3"
+      ],
+      [
+        "sofs",
+        "make_tuple/5"
+      ],
+      [
+        "sofs",
+        "partition3_n/7"
+      ],
+      [
+        "sofs",
+        "partition_n/5"
+      ],
+      [
+        "sofs",
+        "prod/3"
+      ],
+      [
+        "sofs",
+        "projection_n/3"
+      ],
+      [
+        "sofs",
+        "rel_type/3"
+      ],
+      [
+        "sofs",
+        "replace/3"
+      ],
+      [
+        "sofs",
+        "set/2"
+      ],
+      [
+        "sofs",
+        "setify/2"
+      ],
+      [
+        "sofs",
+        "subset/2"
+      ],
+      [
+        "sofs",
+        "substitute/3"
+      ],
+      [
+        "sofs",
+        "substitute_element/3"
+      ],
+      [
+        "sofs",
+        "sympart/6"
+      ],
+      [
+        "sofs",
+        "sympart1/7"
+      ],
+      [
+        "sofs",
+        "sympart2/7"
+      ],
+      [
+        "sofs",
+        "tuple_of_sets/3"
+      ],
+      [
+        "sofs",
+        "types/2"
+      ],
+      [
+        "sofs",
+        "unify_types1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 49,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-do_squeeze_clauses/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "handle_debug_line/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "same_args/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_int_1/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_tail/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_phis_args/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "collect_get_tuple_element/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_create_bin_endian/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "will_gc_1/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contracts_without_fun/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-process_contract_remote_types/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_features",
+        "adjust/3"
+      ],
+      [
+        "erl_lint",
+        "'-auto_import_suppressed/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_nifs/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_on_load/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-compiler_options/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-do_expr_var/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pat_binsize_var/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-suggest_field_name/6-lc$^0/1-0-'/1"
+      ],
+      [
+        "sofs",
+        "can_rel/2"
+      ],
+      [
+        "sofs",
+        "comp1/5"
+      ],
+      [
+        "sofs",
+        "comp2/6"
+      ],
+      [
+        "sofs",
+        "diff/4"
+      ],
+      [
+        "sofs",
+        "diff2/4"
+      ],
+      [
+        "sofs",
+        "diff_restrict/4"
+      ],
+      [
+        "sofs",
+        "diff_restrict/5"
+      ],
+      [
+        "sofs",
+        "diff_restrict_n/5"
+      ],
+      [
+        "sofs",
+        "diff_restrict_tail/2"
+      ],
+      [
+        "sofs",
+        "disjoint/3"
+      ],
+      [
+        "sofs",
+        "extc/4"
+      ],
+      [
+        "sofs",
+        "fam_partition_n/2"
+      ],
+      [
+        "sofs",
+        "intersection1/4"
+      ],
+      [
+        "sofs",
+        "intersection2/4"
+      ],
+      [
+        "sofs",
+        "join_element2/3"
+      ],
+      [
+        "sofs",
+        "partition3/5"
+      ],
+      [
+        "sofs",
+        "partition3/6"
+      ],
+      [
+        "sofs",
+        "partition3_n/6"
+      ],
+      [
+        "sofs",
+        "partition3_tail/3"
+      ],
+      [
+        "sofs",
+        "partition_n/2"
+      ],
+      [
+        "sofs",
+        "rearr/3"
+      ],
+      [
+        "sofs",
+        "relprod/8"
+      ],
+      [
+        "sofs",
+        "relprod1/2"
+      ],
+      [
+        "sofs",
+        "relprod1/5"
+      ],
+      [
+        "sofs",
+        "relprod2/5"
+      ],
+      [
+        "sofs",
+        "restrict/4"
+      ],
+      [
+        "sofs",
+        "restrict/5"
+      ],
+      [
+        "sofs",
+        "restrict_n/5"
+      ],
+      [
+        "sofs",
+        "restrict_n/6"
+      ],
+      [
+        "sofs",
+        "subset/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 42,
+    "modules": 6,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "atomic_list/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "atomic_list_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_pre/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pat_list_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_list/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_segs/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_literal/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "umatch_list/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "early_epilogue_passes/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "epilogue_module_passes/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_between_rewrite/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "late_epilogue_passes/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "module_passes/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "prologue_passes/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "repeated_passes/1"
+      ],
+      [
+        "diameter_codegen",
+        "encode_avp_flags/1"
+      ],
+      [
+        "diameter_codegen",
+        "encode_msg_flags/1"
+      ],
+      [
+        "erl_features",
+        "'-nqTeX/1-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "add_imports/3"
+      ],
+      [
+        "erl_lint",
+        "add_lint_error/3"
+      ],
+      [
+        "erl_lint",
+        "anno_set_file/2"
+      ],
+      [
+        "erl_lint",
+        "bool_option/4"
+      ],
+      [
+        "erl_lint",
+        "catch_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "check_imports/3"
+      ],
+      [
+        "erl_lint",
+        "check_nn_imports/4"
+      ],
+      [
+        "erl_lint",
+        "comprehension_exprs/3"
+      ],
+      [
+        "erl_lint",
+        "def_fields/4"
+      ],
+      [
+        "erl_lint",
+        "expr_bin/4"
+      ],
+      [
+        "erl_lint",
+        "expr_list/3"
+      ],
+      [
+        "erl_lint",
+        "func_location_warning/3"
+      ],
+      [
+        "erl_lint",
+        "gexpr_list/3"
+      ],
+      [
+        "erl_lint",
+        "icrt_clauses/3"
+      ],
+      [
+        "erl_lint",
+        "is_guard_expr/1"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_list/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_map/4"
+      ],
+      [
+        "erl_lint",
+        "update_fields/6"
+      ],
+      [
+        "erl_lint",
+        "value_option/7"
+      ],
+      [
+        "erl_lint",
+        "vtmerge/1"
+      ],
+      [
+        "sofs",
+        "family_difference/2"
+      ],
+      [
+        "sofs",
+        "family_intersection/2"
+      ],
+      [
+        "sofs",
+        "family_union/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 31,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "combine_bin_segs/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "find_loc/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_anno/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_match/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "gexpr_test/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "find_paths_to_check/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "sub_1/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-check_contracts/3-fun-0-'/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "contract_to_string_1/1"
+      ],
+      [
+        "diameter_codegen",
+        "filter/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-5-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-fun-4-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-export/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "depr_cat/3"
+      ],
+      [
+        "erl_lint",
+        "expr_check_match_zero/2"
+      ],
+      [
+        "erl_lint",
+        "gexpr/3"
+      ],
+      [
+        "erl_lint",
+        "is_autoimport_suppressed/2"
+      ],
+      [
+        "erl_lint",
+        "is_pattern_expr_1/1"
+      ],
+      [
+        "erl_lint",
+        "is_valid_record/1"
+      ],
+      [
+        "erl_lint",
+        "maps_prepend/3"
+      ],
+      [
+        "erl_lint",
+        "maybe_add_warning/3"
+      ],
+      [
+        "erl_lint",
+        "only_vars/1"
+      ],
+      [
+        "erl_lint",
+        "pattern/4"
+      ],
+      [
+        "erl_lint",
+        "removed_cat/3"
+      ],
+      [
+        "erl_lint",
+        "unsafe_cat/3"
+      ],
+      [
+        "sofs",
+        "extc/5"
+      ],
+      [
+        "sofs",
+        "fam_int/2"
+      ],
+      [
+        "sofs",
+        "fam_partition/5"
+      ],
+      [
+        "sofs",
+        "product/1"
+      ],
+      [
+        "sofs",
+        "rel2fam/4"
+      ],
+      [
+        "sofs",
+        "weak1/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 29,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "atomic_bin/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "attributes/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "build_graph_1/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "finish_bs_matching/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_ssa_function/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_guard_1/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pat_mark_unused/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "remove_unreachable/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "restore_vars/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-ssa_opt_split_blocks/1-anonymous-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "build_cost/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_tagged_tuple/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "unfold_arg/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraint_form_to_remote_modules/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "insert_constraints/2"
+      ],
+      [
+        "diameter_codegen",
+        "files/2"
+      ],
+      [
+        "diameter_codegen",
+        "include/2"
+      ],
+      [
+        "erl_features",
+        "collect_features/4"
+      ],
+      [
+        "erl_lint",
+        "check_remote_self_call/5"
+      ],
+      [
+        "erl_lint",
+        "check_type_1/3"
+      ],
+      [
+        "erl_lint",
+        "exist_any_record/3"
+      ],
+      [
+        "erl_lint",
+        "fun_clauses1/3"
+      ],
+      [
+        "erl_lint",
+        "handle_bitstring_gen_pat/2"
+      ],
+      [
+        "erl_lint",
+        "lc_quals/3"
+      ],
+      [
+        "erl_lint",
+        "obsolete_guard/2"
+      ],
+      [
+        "erl_lint",
+        "pat_binsize_var/5"
+      ],
+      [
+        "erl_lint",
+        "pat_var/5"
+      ],
+      [
+        "erl_lint",
+        "record_def/5"
+      ],
+      [
+        "erl_lint",
+        "taint_stack_var/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 32,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-atomic_list_vars/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs_gen/3-anonymous-1-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "bimap_rename/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "call_type/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_val_cg/7"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ubody/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "uexpr/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-process_contract_remote_types_module/2-fun-1-'/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "from_form_with_check/8"
+      ],
+      [
+        "diameter_codegen",
+        "'-enumerated_avp/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_id/1"
+      ],
+      [
+        "diameter_codegen",
+        "b_vendor_name/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-7-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_specs_without_function/1-fun-0-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-check_type/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_types_1/2-fun-1-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-export_type/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-4-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-pattern_map/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-vtmerge_pat/3-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "callback_decl/4"
+      ],
+      [
+        "erl_lint",
+        "check_format_2/2"
+      ],
+      [
+        "erl_lint",
+        "check_record/4"
+      ],
+      [
+        "erl_lint",
+        "check_record_types/5"
+      ],
+      [
+        "erl_lint",
+        "comprehension_expr/3"
+      ],
+      [
+        "erl_lint",
+        "form/2"
+      ],
+      [
+        "erl_lint",
+        "is_valid_call/1"
+      ],
+      [
+        "erl_lint",
+        "on_load/3"
+      ],
+      [
+        "erl_lint",
+        "pat_bit_size/4"
+      ],
+      [
+        "sofs",
+        "is_equal/2"
+      ],
+      [
+        "sofs",
+        "no_elements/1"
+      ],
+      [
+        "sofs",
+        "number_tuples/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 25,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "letrec_local_function/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "map_split_pairs/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_map_pairs/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pattern_record_pairs/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record_split_pairs/6"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_map/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "ubody_used_vars/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_split_conv/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_on_stack/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "partition_deflocs/3"
+      ],
+      [
+        "diameter_codegen",
+        "empty_value/1"
+      ],
+      [
+        "diameter_codegen",
+        "msg_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "vendor_id_map/1"
+      ],
+      [
+        "erl_features",
+        "feature_error/1"
+      ],
+      [
+        "erl_lint",
+        "check_fields/8"
+      ],
+      [
+        "erl_lint",
+        "check_nif_inline/2"
+      ],
+      [
+        "erl_lint",
+        "check_nn_fields/4"
+      ],
+      [
+        "erl_lint",
+        "function/5"
+      ],
+      [
+        "erl_lint",
+        "ginit_fields/6"
+      ],
+      [
+        "erl_lint",
+        "pack_errors/1"
+      ],
+      [
+        "erl_lint",
+        "pattern_bin/4"
+      ],
+      [
+        "erl_lint",
+        "pattern_fields/6"
+      ],
+      [
+        "erl_lint",
+        "pattern_native_record_fields/5"
+      ],
+      [
+        "erl_lint",
+        "unused_vars/3"
+      ],
+      [
+        "erl_lint",
+        "vtmerge_pat/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 21,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-record_group_pairs/6-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "flatten_alias/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "flatten_seq/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pre_seq/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_phis_args_1/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_opt/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "reduce_phis/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "used_blocks/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "general_domain/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_uses/2"
+      ],
+      [
+        "erl_lint",
+        "'-bif_clashes/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-local_functions/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-vt_mark_new/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "all_behaviour_callbacks/3"
+      ],
+      [
+        "erl_lint",
+        "eval_file_attr/2"
+      ],
+      [
+        "erl_lint",
+        "record_field/5"
+      ],
+      [
+        "sofs",
+        "fam_dom/2"
+      ],
+      [
+        "sofs",
+        "fam_proj/5"
+      ],
+      [
+        "sofs",
+        "fam_ran/2"
+      ],
+      [
+        "sofs",
+        "fam_specification/3"
+      ],
+      [
+        "sofs",
+        "fam_un/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-partition/1-anonymous-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "annotate_match/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "c_get_pred_vars/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_bs_match_blk/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "redundant_br_phi/4"
+      ],
+      [
+        "erl_features",
+        "keywords/2"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_conflicting/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_callback_information/1-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-check_nn_imports/4-fun-0-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-depr_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-removed_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-unsafe_fa/4-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "is_obsolete_builtin_type/1"
+      ],
+      [
+        "sofs",
+        "raise_element/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 14,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "primop/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraints_fixpoint/9"
+      ],
+      [
+        "diameter_codegen",
+        "v/4"
+      ],
+      [
+        "erl_lint",
+        "add_missing_spec_warnings/3"
+      ],
+      [
+        "erl_lint",
+        "arguments/1"
+      ],
+      [
+        "erl_lint",
+        "depr_fa/4"
+      ],
+      [
+        "erl_lint",
+        "elemtype_check/4"
+      ],
+      [
+        "erl_lint",
+        "good_string_size_type/2"
+      ],
+      [
+        "erl_lint",
+        "unsafe_fa/4"
+      ],
+      [
+        "sofs",
+        "flat/3"
+      ],
+      [
+        "sofs",
+        "is_no_lists/4"
+      ],
+      [
+        "sofs",
+        "is_types/2"
+      ],
+      [
+        "sofs",
+        "match_typesl/3"
+      ],
+      [
+        "sofs",
+        "unify_typesl/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 13,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "build_bin_seg_integer_recur_1/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "call_cg/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "letrec_goto/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_fmf/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record_id/5"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_record_pairs/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_tail_match_tag/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_update_bits/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_tup_size_is/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_domains/1"
+      ],
+      [
+        "erl_lint",
+        "check_record_info_call/4"
+      ],
+      [
+        "sofs",
+        "lunion/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bm_update_inv_lookup/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "module/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_fun_name/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_types/11"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_extraneous_1/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "picky_contract_check/7"
+      ],
+      [
+        "dialyzer_contracts",
+        "remove_cycles/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_avp_header/3"
+      ],
+      [
+        "erl_features",
+        "init_parse_state/2"
+      ],
+      [
+        "erl_lint",
+        "behaviour_callbacks/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "is_guard_bif/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "bsm_tail_update_target/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "opt_create_bin_arg/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraint_to_string/2"
+      ],
+      [
+        "erl_lint",
+        "check_call/5"
+      ],
+      [
+        "erl_lint",
+        "check_load_nif/5"
+      ],
+      [
+        "erl_lint",
+        "init_fields/7"
+      ],
+      [
+        "erl_lint",
+        "removed_fa/4"
+      ],
+      [
+        "sofs",
+        "check_for_sort/2"
+      ],
+      [
+        "sofs",
+        "make_element/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 9,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "handle_bin_con/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "iletrec_funs/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "isolate_nifs/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "rcv_ext_types/0"
+      ],
+      [
+        "diameter_codegen",
+        "cs_imported_avp/3"
+      ],
+      [
+        "erl_lint",
+        "'-pack_errors/1-fun-2-'/1"
+      ],
+      [
+        "erl_lint",
+        "check_callback_information/1"
+      ],
+      [
+        "erl_lint",
+        "export/3"
+      ],
+      [
+        "erl_lint",
+        "export_type/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "group_keeping_order_fun/1"
+      ],
+      [
+        "diameter_codegen",
+        "wrap/3"
+      ],
+      [
+        "erl_features",
+        "update_parse_state/4"
+      ],
+      [
+        "erl_lint",
+        "get_doc_attr/2"
+      ],
+      [
+        "erl_lint",
+        "is_pattern_expr/1"
+      ],
+      [
+        "erl_lint",
+        "update_doc_attr/4"
+      ],
+      [
+        "sofs",
+        "from_term/2"
+      ],
+      [
+        "sofs",
+        "sort/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "ssa_bin_segment/6"
+      ],
+      [
+        "beam_ssa_opt",
+        "cse_suitable/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_bs_ensure_collect/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "check_contract_list/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "process_contracts/3"
+      ],
+      [
+        "diameter_codegen",
+        "mod/2"
+      ],
+      [
+        "erl_lint",
+        "bit_size/4"
+      ],
+      [
+        "erl_lint",
+        "format_error_1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 7,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "squeeze_segments/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "utf8_fits/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "unsuitable_loop/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "unsuitable_loop_1/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "warn_spec_missing_fun/2"
+      ],
+      [
+        "erl_lint",
+        "type_def/6"
+      ],
+      [
+        "sofs",
+        "projection1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 44,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "clause_count_segments/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "reorder_bin_int_sort_key/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_bin_end/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-lc$^2/1-2-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "combine_put_maps/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_can_optimize_blk/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_make_op/5"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_safe_to_skip_flush/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_blockify/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_bs_create_bin/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_bs_ensure/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_bsm/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_bsm_shortcut/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_coalesce_phis/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_cse/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_dead/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_deoptimize_update_tuple/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_element/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_float/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_get_tuple_element/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_is_between/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_linearize/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_live/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_merge_blocks/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_merge_updates/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_ne/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_no_reuse/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_ranges/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_record/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_redundant_br/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_sink/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_split_blocks/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_sw/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_tail_phis/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_trim_unreachable/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_try/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_tuple_size/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "ssa_opt_update_tuple/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_untyped_records/2-fun-2-'/3"
+      ],
+      [
+        "erl_lint",
+        "call_function/4"
+      ],
+      [
+        "erl_lint",
+        "import_native_record/3"
+      ],
+      [
+        "sofs",
+        "image/2"
+      ],
+      [
+        "sofs",
+        "inverse_image/2"
+      ],
+      [
+        "sofs",
+        "join/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 18,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-map_group_pairs/5-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-map_group_pairs/5-lc$^1/1-1-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pattern_map_pairs/3-anonymous-2-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-pattern_record_pairs/3-anonymous-1-'/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "kmatch/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "validate_bin_element_size/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contracts_without_fun/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-include/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-exprs_opt/3-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-fun_clauses/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-start/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "check_format_3/3"
+      ],
+      [
+        "erl_lint",
+        "exprs/3"
+      ],
+      [
+        "erl_lint",
+        "guard_tests/3"
+      ],
+      [
+        "erl_lint",
+        "handle_comprehension/4"
+      ],
+      [
+        "erl_lint",
+        "handle_generator/6"
+      ],
+      [
+        "erl_lint",
+        "icrt_clauses/4"
+      ],
+      [
+        "erl_lint",
+        "vtupd_export_expr_list/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 10,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-expand_pat_lit/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_blocks/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_labels/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "constraints_to_subs/10"
+      ],
+      [
+        "dialyzer_contracts",
+        "find_uses/1"
+      ],
+      [
+        "erl_lint",
+        "behaviour_deprecated/3"
+      ],
+      [
+        "erl_lint",
+        "behaviour_missing_callbacks/2"
+      ],
+      [
+        "sofs",
+        "fun_rearr/3"
+      ],
+      [
+        "sofs",
+        "spec/4"
+      ],
+      [
+        "sofs",
+        "specification/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_vars/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_clauses/2"
+      ],
+      [
+        "diameter_codegen",
+        "c_imported_avp_name/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_custom_avp/2"
+      ],
+      [
+        "diameter_codegen",
+        "cs_enumerated_avp/1"
+      ],
+      [
+        "erl_features",
+        "'-init_features/0-fun-3-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "canonicalize_string/1"
+      ],
+      [
+        "erl_lint",
+        "check_specs_without_function/1"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test2_info/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 7,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "filter_gc_deflocs/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "blame_remote_list/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "butlast/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "sequence/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-vendor_id_map/1-fun-0-'/1"
+      ],
+      [
+        "sofs",
+        "comp/2"
+      ],
+      [
+        "sofs",
+        "relation/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 5,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "sink_try_is/1"
+      ],
+      [
+        "dialyzer_contracts",
+        "is_remote_types_related/6"
+      ],
+      [
+        "diameter_codegen",
+        "eaf/2"
+      ],
+      [
+        "erl_lint",
+        "check_behaviour/1"
+      ],
+      [
+        "erl_lint",
+        "check_format_2a/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 15,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "'-do_ssa_opt_sink/2-anonymous-1-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-float_flush_regs/1-anonymous-1-'/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "insert_def/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "is_tagged_tuple_2/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "map_module_instrs/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "map_module_instrs_b/2"
+      ],
+      [
+        "erl_lint",
+        "'-add_missing_spec_warnings/3-fun-3-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_dialyzer_attribute/2-fun-6-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_native_records_header/2-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-check_unused_records/2-fun-7-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-func_location_warning/3-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-1-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-not_removed/2-fun-5-'/2"
+      ],
+      [
+        "erl_lint",
+        "obsolete_builtin_type/1"
+      ],
+      [
+        "sofs",
+        "partition/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 14,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_id/1"
+      ],
+      [
+        "erl_lint",
+        "'-check_type_2/3-fun-3-'/4"
+      ],
+      [
+        "erl_lint",
+        "'-normalise_fields/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-normalise_fields/2-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr_fields/4"
+      ],
+      [
+        "erl_lint",
+        "is_inline_opt/1"
+      ],
+      [
+        "erl_lint",
+        "pat_bit_expr/4"
+      ],
+      [
+        "sofs",
+        "constant_function/2"
+      ],
+      [
+        "sofs",
+        "is_empty_set/1"
+      ],
+      [
+        "sofs",
+        "is_set/1"
+      ],
+      [
+        "sofs",
+        "is_sofs_set/1"
+      ],
+      [
+        "sofs",
+        "to_external/1"
+      ],
+      [
+        "sofs",
+        "to_sets/1"
+      ],
+      [
+        "sofs",
+        "type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "make_fun3",
+    "functions": 12,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "gc_update_successors/3"
+      ],
+      [
+        "erl_lint",
+        "any_control_characters/1"
+      ],
+      [
+        "erl_lint",
+        "copy_expr/2"
+      ],
+      [
+        "erl_lint",
+        "feature_keywords/0"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr_list/2"
+      ],
+      [
+        "erl_lint",
+        "is_guard_test/2"
+      ],
+      [
+        "erl_lint",
+        "normalise_fields/2"
+      ],
+      [
+        "erl_lint",
+        "vtmerge/2"
+      ],
+      [
+        "erl_lint",
+        "vtnew/2"
+      ],
+      [
+        "erl_lint",
+        "vtold/2"
+      ],
+      [
+        "erl_lint",
+        "vtupdate/2"
+      ],
+      [
+        "sofs",
+        "fam2digraph/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "move",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-select_map/5-anonymous-1-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "'-select_record_pairs/4-anonymous-1-'/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "count_segments/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "record_split_pairs_1/6"
+      ],
+      [
+        "erl_lint",
+        "add_error/2"
+      ],
+      [
+        "erl_lint",
+        "add_warning/2"
+      ],
+      [
+        "sofs",
+        "is_a_function/1"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "swap",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-process_contract_remote_types_module/2-fun-0-'/4"
+      ],
+      [
+        "diameter_codegen",
+        "'-cs_imported_avp/3-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-3-'/7"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-4-'/5"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-5-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-1-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "contract_opaque_warning/5"
+      ],
+      [
+        "dialyzer_contracts",
+        "extra_range_warning/4"
+      ],
+      [
+        "dialyzer_contracts",
+        "invalid_contract_warning/6"
+      ],
+      [
+        "dialyzer_contracts",
+        "missing_range_warning/4"
+      ],
+      [
+        "diameter_codegen",
+        "a_record/2"
+      ],
+      [
+        "erl_lint",
+        "vtexport/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "line",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-iletrec_funs/2-anonymous-3-'/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "force_variable/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-isolate_nifs/1-anonymous-4-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-inlined-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "group_value/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "primop/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "select_cg/6"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_load_reg/3"
+      ],
+      [
+        "erl_lint",
+        "extract_sequence/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_features",
+        "history/2"
+      ],
+      [
+        "erl_lint",
+        "return_status/1"
+      ],
+      [
+        "erl_lint",
+        "used_vars/2"
+      ],
+      [
+        "sofs",
+        "check_fun/3"
+      ],
+      [
+        "sofs",
+        "relprod_n/2"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-partition_intersection/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-fixpoint/6-lc$^0/1-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-opt_tail_phi_arg/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "'-contracts_without_fun/3-lc$^2/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "make_fun3",
+    "generated": "move",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "suitable_tail_ops/1"
+      ],
+      [
+        "diameter_codegen",
+        "'-empty_value/1-fun-2-'/2"
+      ],
+      [
+        "erl_features",
+        "add_features_fun/2"
+      ],
+      [
+        "erl_features",
+        "remove_features_fun/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "bad_extraneous_list/2"
+      ],
+      [
+        "erl_features",
+        "'-add_feature_fun/2-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-feature_error/1-fun-1-'/1"
+      ],
+      [
+        "erl_lint",
+        "warn_if_literal_update/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_clause/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_number/2"
+      ],
+      [
+        "sofs",
+        "relprod_n/1"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "'-map_module_instrs_b/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-a_record/3-fun-0-'/3"
+      ],
+      [
+        "erl_features",
+        "'-history/2-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 10,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "build_match/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "cg/2"
+      ],
+      [
+        "beam_core_to_ssa",
+        "expr/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "guard_cg/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "is_guard_cg_safe/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "match_cg/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "pat_vars/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "umatch/3"
+      ],
+      [
+        "erl_lint",
+        "expr/3"
+      ],
+      [
+        "erl_lint",
+        "is_gexpr/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 8,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "fdb_is/2"
+      ],
+      [
+        "erl_lint",
+        "'-expr/3-fun-2-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "'-gexpr/3-fun-2-'/7"
+      ],
+      [
+        "erl_lint",
+        "'-good_string_size_type/2-fun-0-'/1"
+      ],
+      [
+        "erl_lint",
+        "'-pattern/4-fun-0-'/6"
+      ],
+      [
+        "erl_lint",
+        "bit_size_check/4"
+      ],
+      [
+        "erl_lint",
+        "is_format_function/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "move",
+    "functions": 8,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_name/1"
+      ],
+      [
+        "diameter_codegen",
+        "c_name2rec/2"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_arity_1/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_avp_header/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_enumerated_avp/1"
+      ],
+      [
+        "diameter_codegen",
+        "f_msg_header/1"
+      ],
+      [
+        "erl_lint",
+        "'-is_guard_test2_info/1-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tagged_tuple",
+    "functions": 8,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "check_native_records_header/2"
+      ],
+      [
+        "erl_lint",
+        "initially_reached/1"
+      ],
+      [
+        "erl_lint",
+        "suggest_record_name/4"
+      ],
+      [
+        "sofs",
+        "composite/2"
+      ],
+      [
+        "sofs",
+        "extension/3"
+      ],
+      [
+        "sofs",
+        "is_disjoint/2"
+      ],
+      [
+        "sofs",
+        "is_subset/2"
+      ],
+      [
+        "sofs",
+        "relative_product1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "move",
+    "functions": 7,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "m_enum/3"
+      ],
+      [
+        "diameter_codegen",
+        "msg2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "name2rec/1"
+      ],
+      [
+        "diameter_codegen",
+        "rec2msg/1"
+      ],
+      [
+        "sofs",
+        "digraph_to_family/1"
+      ],
+      [
+        "sofs",
+        "set/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "dut_simplify_1/2"
+      ],
+      [
+        "sofs",
+        "diff_restrict/2"
+      ],
+      [
+        "sofs",
+        "partition3/2"
+      ],
+      [
+        "sofs",
+        "rel/4"
+      ],
+      [
+        "sofs",
+        "restrict/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "strip_bs_construct_flags/1"
+      ],
+      [
+        "erl_lint",
+        "'-behaviour_check/2-fun-1-'/3"
+      ],
+      [
+        "erl_lint",
+        "initially_reached_types/1"
+      ],
+      [
+        "erl_lint",
+        "vt_no_unsafe/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "cse_intersection/2"
+      ],
+      [
+        "erl_lint",
+        "args_length/1"
+      ],
+      [
+        "erl_lint",
+        "deprecated_function/5"
+      ],
+      [
+        "erl_lint",
+        "deprecated_type/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_map",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bimap_get/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "get_free/3"
+      ],
+      [
+        "beam_ssa_opt",
+        "unsuitable/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tuple",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "body/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "make_succeeded/3"
+      ],
+      [
+        "dialyzer_contracts",
+        "overlapping_contract_warning/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "fail_context/1"
+      ],
+      [
+        "erl_lint",
+        "function_state/2"
+      ],
+      [
+        "erl_lint",
+        "set_form_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_avp_arity/1"
+      ],
+      [
+        "diameter_codegen",
+        "remod/2"
+      ],
+      [
+        "sofs",
+        "make_element/1"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "move",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "do_write/3"
+      ],
+      [
+        "erl_lint",
+        "gen_type_paren_1/2"
+      ],
+      [
+        "erl_lint",
+        "warn_obsolete_op/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "test,is_nil",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "check_format_4/3"
+      ],
+      [
+        "erl_lint",
+        "most_possible_string/2"
+      ],
+      [
+        "sofs",
+        "relprod_n/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-pat_list_vars/1-anonymous-1-'/2"
+      ],
+      [
+        "diameter_codegen",
+        "'-gen_hrl/2-fun-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_integer",
+    "generated": "test,is_integer",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "integer_fits_and_is_expandable/2"
+      ],
+      [
+        "erl_lint",
+        "'-any_control_characters/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "call_only",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "op_vars/1"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-suitable_tail_ops/1-anonymous-1-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "set_ssa_var/3"
+      ],
+      [
+        "erl_lint",
+        "format_record_name/1"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "test_cg/5"
+      ],
+      [
+        "sofs",
+        "projection1/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "'-collect_arg_literals/4-anonymous-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_undefined_types/1-fun-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "'-unfold_update_succ/3-anonymous-0-'/2"
+      ],
+      [
+        "dialyzer_contracts",
+        "is_not_nil_list/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "float_flush_regs/1"
+      ],
+      [
+        "erl_lint",
+        "check_local_opaque_types/1"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "put_tuple2",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-c_imported_avp_name/2-fun-0-'/3"
+      ],
+      [
+        "erl_lint",
+        "'-check_unexported_functions_1/3-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_empty_value/1"
+      ],
+      [
+        "erl_lint",
+        "untrack_doc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "diameter_codegen",
+        "to_upper/1"
+      ],
+      [
+        "erl_lint",
+        "clauses/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_atom",
+    "generated": "test,is_atom",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "used/1"
+      ],
+      [
+        "erl_lint",
+        "check_module_name/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "move",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "'-shadow_vars/4-fun-0-'/3"
+      ],
+      [
+        "sofs",
+        "test_oset/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "behaviour_add_conflict/5"
+      ],
+      [
+        "sofs",
+        "fam_spec/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "bif_clash_specifically_disabled/2"
+      ],
+      [
+        "sofs",
+        "multiple_relative_product/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "warn_unused_vars/3"
+      ],
+      [
+        "sofs",
+        "fam2/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate_heap",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "new_bool_value/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_ssa_var/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_succeeded_value/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "store_free/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 4,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "add_error/3"
+      ],
+      [
+        "erl_lint",
+        "check_existing_field/11"
+      ],
+      [
+        "erl_lint",
+        "is_imported_from_erlang/2"
+      ],
+      [
+        "erl_lint",
+        "is_imported_function/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "expand_pat_lit/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "extract_vars/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "set_unused/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "cse_successor_fail/4"
+      ],
+      [
+        "beam_ssa_opt",
+        "float_reg_arg/6"
+      ],
+      [
+        "beam_ssa_opt",
+        "update_tuple_merge/4"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "call_only",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-0-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-2-'/2"
+      ],
+      [
+        "erl_lint",
+        "'-icrt_export/5-fun-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bin_seg_val/1"
+      ],
+      [
+        "beam_core_to_ssa",
+        "partition_intersection/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "do_squeeze_clauses/3"
+      ],
+      [
+        "beam_core_to_ssa",
+        "new_vars/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_hd",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_varcon/4"
+      ],
+      [
+        "beam_core_to_ssa",
+        "maybe_add_warning/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "'-bsm_tail_is_1/4-anonymous-0-'/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "'-gc_update_successors/3-anonymous-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_map",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "do_ssa_opt_sink/2"
+      ],
+      [
+        "beam_ssa_opt",
+        "get_call_order_po/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "call_only",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "'-avp_name/1-fun-1-'/3"
+      ],
+      [
+        "diameter_codegen",
+        "'-c_avp_header/3-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "info/1"
+      ],
+      [
+        "erl_features",
+        "keywords/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "add_lint_warning/3"
+      ],
+      [
+        "erl_lint",
+        "imported/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,test_arity",
+    "generated": "test,is_tagged_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "from_sets/1"
+      ],
+      [
+        "sofs",
+        "relative_product/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_integer",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "partition/2"
+      ],
+      [
+        "sofs",
+        "projection/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test,test_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-select_record_id/5-anonymous-2-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "call_only",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "'-select_types/11-anonymous-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "add_vls/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bimap_set/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "bm_cleanup_inv_lookup/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "do_combine_lit_pat/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "drop_upto_label/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "get_con/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "gexpr_test_add/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "guard_clause_cg/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "internal_cg/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "make_fun/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_con/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "match_var/4"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "new_vars/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "record_field/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tl",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "reorder_bin_ints/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_integer",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "select_assert_match_possible/3"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "select_map_val/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_core_to_ssa",
+        "set_vsub/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "build_bs_ensure_match/4"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "collect_chains/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "is_tagged_tuple_1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "move_defs/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "opt_bs_put_split_int/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "opt_bs_put_split_int_1/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "opt_tup_size_2/8"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "beam_ssa_opt",
+        "unfold_update_succ/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "'-remove_cycles/1-fun-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "process_contract_remote_types/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "dialyzer_contracts",
+        "strip_fun/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "arity/2"
+      ]
+    ]
+  },
+  {
+    "reference": "swap",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "c_msg_header/4"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "getr/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "diameter_codegen",
+        "tu/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_features",
+        "format_error/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "jump",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_features",
+        "init_specs/0"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "'-pack_errors/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_only",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "add_behaviour_warning/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "auto_import_suppressed/1"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "is_gexpr_op/2"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "is_literal_update/1"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "merge_state/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "return",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erl_lint",
+        "merge_used/2"
+      ]
+    ]
+  },
+  {
+    "reference": "put_tuple2",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erl_lint",
+        "rewrite_compr_assign/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "sofs",
+        "atoms_only/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne",
+    "generated": "test,is_ne",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "digraph_fam/4"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "is_no_lists/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "is_type/1"
+      ]
+    ]
+  },
+  {
+    "reference": "badmatch",
+    "generated": "badmatch",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "join_element/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "sofs",
+        "match_types1/2"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.GeneralClosures.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.GeneralClosures.cs" Link="Compilation/BeamModuleCompiler.GeneralClosures.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.ClosureFailureReservations.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ClosureFailureReservations.cs" Link="Compilation/BeamModuleCompiler.ClosureFailureReservations.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+{
+  "lib\\compiler-10.0.6\\ebin\\beam_core_to_ssa.beam": {
+    "status": "Different",
+    "expected": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+    "actual": "1cbe0a723ee68ee42bbdbb551770f9853942c1c373f3209fe11f199c721111fe"
+  },
+  "lib\\compiler-10.0.6\\ebin\\beam_ssa_opt.beam": {
+    "status": "Different",
+    "expected": "c293abe739a514a78bcd7c904fd4d53e61957099c413cdad04ef013d9d5d3721",
+    "actual": "ff40b357c6f9e6a5098554413d009a2d4e624f8ba41c8d015cdd6979f66c1baf"
+  },
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_contracts.beam": {
+    "status": "Different",
+    "expected": "0271ff65ebfc384c1ce0e8d3d74d1bd6ae64b93df01349a361e79484fbf9dbff",
+    "actual": "b7ad4bc8d0182cbb083a987010a8e87eb623fe1f4a3825d0e1b18e0cb652d3fd"
+  },
+  "lib\\diameter-2.7.2\\ebin\\diameter_codegen.beam": {
+    "status": "Different",
+    "expected": "afecb6bc42661d2509a339f7665f1497252df8ffee2d455a533b71162225ad0a",
+    "actual": "2d9b255d0da39a0b022803b0e64cee26b6c52c9b7c114109bb462eb0d9ebf852"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_features.beam": {
+    "status": "Different",
+    "expected": "b1ee6497358fd19fa37a796673e2af148f27e2848396f16fd139fdca1364454e",
+    "actual": "d968eaa4fdf7417cfecf1ad48b20ec0d3c18507e0d0b68a2d03e1b82d4ab42c6"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_lint.beam": {
+    "status": "Different",
+    "expected": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+    "actual": "e0f1f5c418a179f73503ec84783e24f8dfe9f057646351a295646fd2fecf9263"
+  },
+  "lib\\stdlib-8.1\\ebin\\sofs.beam": {
+    "status": "Different",
+    "expected": "8af8174f52b7c5fe951bed82495331f9189c261bebbaa970307f49ac7c3b66c8",
+    "actual": "f12eca98b6a0df8a85cc7435a3548a02fa77840ca9e4bdb72e956dca0b64fa14"
+  }
+}

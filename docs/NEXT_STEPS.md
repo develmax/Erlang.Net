@@ -1,6 +1,6 @@
 # Next steps
 
-Track the shared failure and letrec name counter through nested and branching expressions. [Validation](validation/part-2575-partial-callbacks/README.md).
+Track the shared failure and letrec name counter through nested and branching expressions. [Validation](validation/part-2576-callback-ordinals/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

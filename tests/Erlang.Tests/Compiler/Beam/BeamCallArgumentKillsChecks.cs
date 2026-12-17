@@ -25642,6 +25642,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackOrdinals = "Count all preceding partial functions before lifting.";
+
+    private static void VerifyCallbackOrdinals()
+    {
+        const string source = """
+            -module(callback_ordinals).
+            -export([chain/2,prefix/2,late/2,plain/2]).
+            chain(L,K) ->
+             A=lists:map(fun({X,Y})-> {Y,X} end,L),
+             B=lists:filter(fun({X,_})-> X =/= skip end,A),
+             lists:map(fun({X,Y})-> {X,Y,K} end,B).
+            prefix(L,K) ->
+             A=[{Y,X} || {X,Y} <- L],
+             lists:map(fun({X,Y})-> {X,Y,K} end,A).
+            late(L,K) ->
+             A=lists:map(fun({X,Y})-> {X,Y,K} end,L),
+             [{Y,X,Z} || {X,Y,Z} <- A].
+            plain(L,K) ->
+             A=lists:map(fun(X)-> {X,X} end,L),
+             B=lists:map(fun(X)-> X end,A),
+             lists:map(fun({X,Y})-> {X,Y,K} end,B).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "callback_ordinals.erl"));
+
+        if (Body("-chain/2-inlined-2-").Length == 0
+            || Body("-prefix/2-inlined-1-").Length == 0
+            || Body("-late/2-inlined-0-").Length == 0
+            || Body("-plain/2-inlined-0-").Length == 0)
+        {
+            throw new InvalidOperationException(WrongCallbackOrdinals);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCallbackOrdinals);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33618,6 +33661,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackTags();
         VerifyStackCallback();
         VerifyPartialCallbacks();
+        VerifyCallbackOrdinals();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

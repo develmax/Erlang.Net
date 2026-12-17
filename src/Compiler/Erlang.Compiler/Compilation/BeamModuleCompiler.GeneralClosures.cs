@@ -2060,14 +2060,14 @@ internal sealed partial class BeamModuleCompiler
                     Function: Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Variable input],
+                            Body: Expr.Binary
                             {
-                                Guard: null, Patterns: [Pattern.Variable input],
-                                Body: Expr.Binary
-                                {
-                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
-                                    Left: Expr.Variable variable
-                                } operation
-                            }]
+                                Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                                Left: Expr.Variable variable
+                            } operation
+                        }]
                     } fun
                 } apply
                 || IsWildcard(input) || input.Name != variable.Name
@@ -3918,12 +3918,12 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var pattern], Body: Expr.Call
                     {
-                        Guard: null, Patterns: [var pattern], Body: Expr.Call
-                        {
-                            Arguments: [var first, Expr.FunctionReference reference, ..]
-                        } call
-                    }]
+                        Arguments: [var first, Expr.FunctionReference reference, ..]
+                    } call
+                }]
                 || call.Arguments.Count >= FirstReservedXRegister
                 || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
                 || !TryResolveOrdinaryCallTarget(call, out string? module) || module == ErlangModuleNames.Module)
@@ -4322,8 +4322,15 @@ internal sealed partial class BeamModuleCompiler
                 }
                 else if (owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
                     && !owner.UsesSourceInlining
-                    && (HasEarlierClosureFailureReservation(lexicalOwner, function, ordinal)
-                        || HasPriorListCallbackFailureReservation(lexicalOwner, function, ordinal)))
+                    && ReadCallbackFailureOrdinal(lexicalOwner, function) is int reserved)
+                {
+                    failure = FormattableString.Invariant(
+                        $"-{lexicalOwner.Name}/{lexicalOwner.Arity}-inlined-{reserved}-"
+                    );
+                }
+                else if (owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                    && !owner.UsesSourceInlining
+                    && HasEarlierClosureFailureReservation(lexicalOwner, function, ordinal))
                 {
                     const int reservedAfterFirstFailure = 1;
                     failure = FormattableString.Invariant(
@@ -4523,16 +4530,16 @@ internal sealed partial class BeamModuleCompiler
             if (recursiveClosure is not { SelfName: null, GuardFailure: null, CaptureCount: 2 }
                 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
-                        Pattern.Variable captureA, Pattern.Variable captureB],
-                    Body: Expr.Call
                     {
-                        Arguments: [Expr.Variable first,
+                        Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
+                        Pattern.Variable captureA, Pattern.Variable captureB],
+                        Body: Expr.Call
+                        {
+                            Arguments: [Expr.Variable first,
                         Expr.Binary { Operator: ErlangOperators.SubtractList, Left: Expr.Variable source, Right: Expr.Variable excluded },
                         Expr.Variable retained, Expr.Variable last]
-                    } tail
-                }]
+                        } tail
+                    }]
                 || !DistinctBindings(
                     key,
                     items,

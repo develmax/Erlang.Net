@@ -1,0 +1,26 @@
+{
+  "same": [
+    "'-chain/2-fun-0-'/1",
+    "'-chain/2-fun-1-'/1",
+    "'-chain/2-fun-2-'/2",
+    "'-chain/2-inlined-2-'/1",
+    "'-late/2-fun-0-'/2",
+    "'-late/2-inlined-0-'/1",
+    "'-plain/2-fun-0-'/1",
+    "'-plain/2-fun-1-'/1",
+    "'-plain/2-fun-2-'/2",
+    "'-plain/2-inlined-0-'/1",
+    "'-prefix/2-fun-1-'/2",
+    "'-prefix/2-inlined-1-'/1",
+    "'-prefix/2-lc$^0/1-0-'/1",
+    "module_info/0",
+    "module_info/1",
+    "prefix/2"
+  ],
+  "different": [
+    "'-late/2-lc$^1/1-1-'/1",
+    "chain/2",
+    "late/2",
+    "plain/2"
+  ]
+}

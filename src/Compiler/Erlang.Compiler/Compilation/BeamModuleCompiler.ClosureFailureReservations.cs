@@ -11,73 +11,92 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
-        private bool HasPriorListCallbackFailureReservation(
-            FunctionDefinition lexicalOwner,
-            Expr.Fun selected,
-            int ordinal
-        )
+        private int? ReadCallbackFailureOrdinal(FunctionDefinition lexicalOwner, Expr.Fun selected)
         {
-            if (ordinal is not (0 or 1) || !owner.HasStableListCallbackOrder || selected.SelfName is not null)
+            if (!owner.HasStableListCallbackOrder || selected.SelfName is not null)
             {
-                return false;
+                return null;
             }
 
-            // beam_core_to_ssa:translate_fc_args reserves the name during
-            // translation. A later lift may remove the first failure stub.
-            // Follow evaluation order, independent of v3_core's fun numbers.
-            Expr.Fun? first = null;
-            Clause? containing = null;
-            bool seen = false;
+            // beam_core_to_ssa:translate_fc_args allocates the inlined name
+            // after translating the clause bodies. A closed fun can consume
+            // a name even if its eventual entry handles the failure itself.
+            int counter = 0;
+            int? result = null;
+            bool foundClause = false;
             foreach (Clause clause in lexicalOwner.Clauses)
             {
-                foreach (Expr expression in LocalFunctionEntries.ClauseExpressions([clause]).SelectMany(LocalFunctionEntries.Walk))
+                int before = counter;
+                if (!Visit(clause.Body, true))
                 {
-                    if (expression is Expr.Fun callback)
+                    return null;
+                }
+
+                if (before != counter)
+                {
+                    if (foundClause)
                     {
-                        if (first is null)
-                        {
-                            first = callback;
-                            containing = clause;
-                        }
-                        else if (seen || !ReferenceEquals(containing, clause) || !ReferenceEquals(callback, selected))
-                        {
-                            return false;
-                        }
-                        else
-                        {
-                            seen = true;
-                        }
+                        return null;
                     }
-                    else if (expression is Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
-                        or Expr.Receive or Expr.FunctionReference)
-                    {
-                        // letrec_local_function and anonymous references can
-                        // consume the same counter before the next failure.
-                        return false;
-                    }
+
+                    foundClause = true;
                 }
             }
 
-            if (!seen || first is not { SelfName: null } || !first.Clauses.All(HasRejectingHead))
+            return counter > 1 ? result : null;
+
+            bool Visit(Expr expression, bool linear)
             {
-                return false;
+                if (expression is Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
+                    or Expr.Receive or Expr.Try { After: not null })
+                {
+                    // Recursive lowering shares the name counter. Leave such
+                    // trees to the plans built while lifting their helpers.
+                    return false;
+                }
+
+                if (expression is Expr.Fun callback)
+                {
+                    if (!linear || callback.SelfName is not null)
+                    {
+                        return false;
+                    }
+
+                    foreach (Clause row in callback.Clauses)
+                    {
+                        if (!Visit(row.Body, callback.Clauses.Count == 1))
+                        {
+                            return false;
+                        }
+                    }
+
+                    if (callback.Clauses.Any(row => row.Guard is null && HasUnconditionalParameters(row)))
+                    {
+                        return true;
+                    }
+
+                    if (ReferenceEquals(callback, selected))
+                    {
+                        result = counter;
+                    }
+
+                    counter++;
+
+                    return true;
+                }
+
+                bool ordered = linear && expression is Expr.Call { DynamicRemote: false } or Expr.Sequence
+                    or Expr.List or Expr.Tuple or Expr.Block or Expr.Match or Expr.Binary;
+                foreach (Expr child in LocalFunctionEntries.Children(expression))
+                {
+                    if (!Visit(child, ordered))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
             }
-
-            return containing is not null && LinearClosures(containing.Body).SequenceEqual(
-                new[] { first, selected }, ReferenceEqualityComparer.Instance
-            );
-
-            static bool HasRejectingHead(Clause clause) =>
-                clause.Patterns.Any(pattern => pattern is AstPattern.Tuple or MapPattern);
-
-            static IEnumerable<Expr.Fun> LinearClosures(Expr expression) => expression switch
-            {
-                Expr.Fun callback => [callback],
-                Expr.Call { DynamicRemote: false } or Expr.Sequence or Expr.List or Expr.Tuple or Expr.Block =>
-                    LocalFunctionEntries.Children(expression).SelectMany(LinearClosures),
-                Expr.Match { Value: var value } => LinearClosures(value),
-                _ => []
-            };
         }
 
         private static bool HasEarlierClosureFailureReservation(
