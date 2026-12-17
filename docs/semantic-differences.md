@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2585 reaches OTP frame sizes for demo:init/1, snmpm_usm:authenticate_incoming/4 and dets_server:do_internal_open/3. Register lifetimes, heap reservations and tuple dispatch still differ. The selected 24 differing releases retain 958/2549 normalized OTP function matches. [Validation](validation/part-2585-frame-values/README.md).
+Part 2586 combined 85 heap checks across the selected changed bodies. The probe still differs in frame placement and X roots. Normalized release matches cover 958/2549 functions among the 24 different files. [Validation](validation/part-2586-heap/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

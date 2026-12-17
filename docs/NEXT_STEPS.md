@@ -1,6 +1,6 @@
 # Next steps
 
-Check allocation and projection ordering at the first remaining divergence in demo:init/1. Inspect the constructor partition before allocation in handle_event/2. Preserve all 41 equal release controls and verify negative failure edges. Recompute the full release total only from a fresh run. [Validation](validation/part-2585-frame-values/README.md).
+Compare temporary register choices for closures and captured call results before Y allocation. Start from demo:init/1, which now has the same number of reservations as OTP. Preserve the 41 matching controls, closure capture order, live GC roots and failure edges. [Validation](validation/part-2586-heap/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

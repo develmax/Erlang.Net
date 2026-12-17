@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2585 allocates individual definitions across ordinary forward branches and clears dead homes at calls. The Windows release selection retained 41 of 65 whole files. The historical 855/1,366 combines separate checkpoints and has no new full measurement. [Validation](validation/part-2585-frame-values/README.md).
+Part 2586 combines adjacent closure and data reservations in the direct compiler. The selected 65 releases retained 41 whole-file matches and 24 differences. The historical 855/1,366 combines previous measurements and is not a fresh census. [Validation](validation/part-2586-heap/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 

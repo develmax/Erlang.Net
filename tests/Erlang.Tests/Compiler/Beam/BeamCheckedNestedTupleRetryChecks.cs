@@ -10,6 +10,8 @@ internal static class BeamCheckedNestedTupleRetryChecks
     internal const string TestName = "compiler/beam/shares-checked-prefix-before-nested-tuple-retry";
     private const string WrongLayout = "Only the nested pair checks should enter the retry after its common prefix is shared.";
 
+    private const string WrongHeap = "Combine construction needs within a block and keep call and branch boundaries.";
+
     private const string WrongValueRanges = "Allocate separate definitions by lifetime and preserve values on every failure edge.";
 
     internal static Task Run()
@@ -59,6 +61,7 @@ internal static class BeamCheckedNestedTupleRetryChecks
         }
 
         VerifyGuardedConstruction();
+        VerifyConstructionHeap();
 
         return Task.CompletedTask;
 
@@ -103,9 +106,38 @@ internal static class BeamCheckedNestedTupleRetryChecks
         {
             throw new InvalidOperationException(WrongValueRanges);
         }
+    }
 
-        static IEnumerable<object> Items(object owner, string name) =>
-            ((System.Collections.IEnumerable)Property(owner, name)).Cast<object>();
+    private static IEnumerable<object> Items(object owner, string name) =>
+        ((System.Collections.IEnumerable)Property(owner, name)).Cast<object>();
+
+    private static void VerifyConstructionHeap()
+    {
+        const string source = """
+            -module(heap_probe).
+            -export([bundle/1, nested/2, barrier/1, fork/2]).
+            bundle(X) -> [fun() -> X end].
+            nested(X,Y) -> {fun() -> X end,[fun() -> Y end]}.
+            barrier(X) -> F = fun() -> X end, N = erlang:phash2(X), {F,N}.
+            fork(B,X) -> F = fun() -> X end, case B of true -> [F]; false -> {F,no} end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "heap_probe.erl"));
+        object[] instructions = Items(code, "Instructions").ToArray();
+        if (Reservations("bundle") != 1 || Reservations("nested") != 1
+            || Reservations("barrier") != 2 || Reservations("fork") != 3)
+        {
+            throw new InvalidOperationException(WrongHeap);
+        }
+
+        int Reservations(string name)
+        {
+            object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int start = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return instructions[start..end].Count(instruction =>
+                (byte)Property(Property(instruction, "Definition"), "Opcode") is TestHeap or AllocateHeap);
+        }
     }
 
     private static byte[] ProjectedArgument(

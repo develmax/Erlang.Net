@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Accumulate construction requirements within a basic block — 2026-12-17
+
+Keep the first reservation and root prefix. Sum words, floats and functions separately. End the scan on control flow, potential GC, unsupported allocations or overflow. A later check can be removed only after intervening construction. [Validation](validation/part-2586-heap/README.md).
+
 ## Keep definition identities through branch allocation — 2026-12-17
 
 Separate the legality of removing a copy from the legality of assigning its stack home. Discard tentative substitutions on rejection. Propagate the pre-write state on failure, constrain joins only for live values, and intersect definite definitions before placing call kills. Leave handlers, receive loops and trim epochs to their current owners. [Validation](validation/part-2585-frame-values/README.md).

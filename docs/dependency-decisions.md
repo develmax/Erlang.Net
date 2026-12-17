@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2586 compared the Apache-2.0 OTP 29.1.1 beam_ssa_codegen heap analysis and compact allocation encoding with the existing .NET heap scan. Extended BeamCompactReader and BeamCompactWriter usage within the existing optimizer, with no new library dependency. [Validation](validation/part-2586-heap/README.md).
+
 Part 2585 reviewed OTP 29.1.1 beam_ssa_pre_codegen and beam_ssa_codegen under Apache-2.0. The existing C# BeamFrameValueLiveness, BeamProjectionFlow, branch effects and compact writer already expose the required interval and register operations. Reused those components without a new package or runtime dependency. [Validation](validation/part-2585-frame-values/README.md).
 
 Part 2584 inspected the Apache-2.0 OTP 29.1.1 beam_ssa_dead, beam_ssa_opt and beam_ssa_pre_codegen passes. Reused BeamProjectionFlow, the leaf frame allocator and .NET collections. Existing C# liveness and interference analysis can validate machine operands after SSA lowering. No additional package, copied BEAM or license change. [Validation](validation/part-2584-match-retries/README.md).
