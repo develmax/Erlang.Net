@@ -1,0 +1,15 @@
+~ '-collect_files/1-fun-1-'/1
+{label,1}
+{line,[{location,[116,116,98,46,101,114,108],1614}]}
+{func_info,{atom,ttb},{atom,'-collect_files/1-fun-1-'},1}
+{label,2}
+{allocate,0,1}
+{move,{literal,[42,46,116,105]},{x,1}}
+{line,[{location,[116,116,98,46,101,114,108],1615}]}
+{call_ext,2,{extfunc,filename,join,2}}
+{call_ext,1,{extfunc,filelib,wildcard,1}}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{ttb,'-collect_files/1-fun-0-',1},29,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{line,[{location,[116,116,98,46,101,114,108],1616}]}
+{call_ext_last,2,{extfunc,lists,map,2},0}

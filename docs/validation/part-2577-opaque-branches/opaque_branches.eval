@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=opaque_branches,{module,M}=code:load_abs(filename:rootname(File)),
+[65,foo,0]=M:upper([97,foo,0]),["never_here.ok"]=M:pick(["never_here.txt"]),
+[]=M:choose(["never_here"]),[{x}]=M:typed([x]),[none]=M:keep(["never_here"]),
+io:format("ok~n"),halt().

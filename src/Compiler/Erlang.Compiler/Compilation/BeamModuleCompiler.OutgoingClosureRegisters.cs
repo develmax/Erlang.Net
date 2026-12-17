@@ -490,6 +490,8 @@ internal sealed partial class BeamModuleCompiler
                 || atomNames[pair.Key.Module - 1] == ListModuleNames.Module
                 && !HasListCallType(atomNames[pair.Key.Function - 1], pair.Key.Arity))
             .Select(pair => pair.Value).ToHashSet();
+        var explicitArities = closures.GroupBy(item => MapClosureEntryLabel(item.Entry))
+            .ToDictionary(group => group.Key, group => group.Min(item => item.Arity - item.CaptureCount));
         var callers = new Dictionary<int, HashSet<int>>();
         var opaqueResults = new HashSet<int>();
         var entries = new HashSet<int>();
@@ -549,6 +551,20 @@ internal sealed partial class BeamModuleCompiler
                 producer--;
             }
 
+            if (explicitArities.TryGetValue(entry, out int arity)
+                && HasUnrestrictedBranchReturn(
+                    body,
+                    start,
+                    index,
+                    arity,
+                    opaqueImports
+                ))
+            {
+                // A callback argument starts as any. Keep this proof local:
+                // a direct caller of the same function can specialize it.
+                entries.Add(entry);
+            }
+
             // Ending a successful try does not change the call result in X0.
             if (producer > start && body[producer].Definition.Opcode == TryEnd
                 && body[producer - 1] is { Definition.Opcode: ExternalCall, Operands: [_, var imported] }
@@ -598,6 +614,112 @@ internal sealed partial class BeamModuleCompiler
         entries.UnionWith(opaqueResults);
 
         return entries;
+    }
+
+    // beam_ssa_type:opt_make_fun gives explicit parameters type any, while
+    // captured values keep their own types. A single unrestricted exit makes
+    // the join any and leaves no fun_type annotation before a following swap.
+    private static bool HasUnrestrictedBranchReturn(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int exit,
+        int arity,
+        IReadOnlySet<int> opaqueImports
+    )
+    {
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        int path = exit - 1;
+        if (path >= start && body[path].Definition.Opcode == Deallocate)
+        {
+            path--;
+        }
+
+        var result = x0;
+        if (path >= start && body[path] is { Definition.Opcode: Move, Operands: [var source, var target] }
+            && target == x0 && source.Kind == BeamOperandParameters.Y)
+        {
+            result = source;
+            path--;
+        }
+
+        if (path < start || body[path] is not { Definition.Opcode: Label, Operands: [var destination] })
+        {
+            return false;
+        }
+
+        // A failed range test with an integer left operand includes all
+        // non-numeric terms and larger numbers. No write has changed X0.
+        if (result == x0)
+        {
+            for (int index = start; index < path; index++)
+            {
+                if (body[index] is not
+                    { Definition.Opcode: IsGreaterOrEqual, Operands: [var failure, var left, var right] })
+                {
+                    return false;
+                }
+
+                if (failure.Value != destination.Value || arity == 0)
+                {
+                    return false;
+                }
+
+                if (left.Kind == BeamOperandParameters.Integer && right == x0)
+                {
+                    return true;
+                }
+
+                if (left != x0 || right.Kind != BeamOperandParameters.Integer)
+                {
+                    return false;
+                }
+            }
+
+            return false;
+        }
+
+        // Trace a saved value across the call whose result is dispatched.
+        // An opaque result is independent of the saved Y register's type.
+        int select = path - 1;
+        while (select >= start && body[select].Definition.Opcode != SelectValue)
+        {
+            select--;
+        }
+
+        if (select <= start || body[select].Operands[0] != x0
+            || !body[select].Operands.Any(operand => operand.Kind == BeamOperandParameters.Label
+                && operand.Value == destination.Value)
+            || body[select - 1].Definition.Opcode != ExternalCall)
+        {
+            return false;
+        }
+
+        for (int index = select - 2; index >= start; index--)
+        {
+            BeamInstruction instruction = body[index];
+            switch (instruction.Definition.Opcode)
+            {
+                case Line:
+                    continue;
+                case Move:
+                case Swap:
+                    if (!TraceCallbackCopy(instruction, ref result))
+                    {
+                        return false;
+                    }
+
+                    continue;
+                case Allocate:
+                    return index == start && result.Kind == BeamOperandParameters.X
+                        && result.Value < arity && result.Value < instruction.Operands[1].Value;
+                case ExternalCall:
+                    return result == x0 && opaqueImports.Contains((int)instruction.Operands[1].Value);
+                default:
+                    return false;
+            }
+        }
+
+        return false;
     }
 
     private static int? ReadOutgoingClosureCopy(

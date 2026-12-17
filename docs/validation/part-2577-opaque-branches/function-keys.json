@@ -1,0 +1,162 @@
+{
+  "dialyzer_dep": {
+    "parent": {
+      "missing": [
+        "'-merge_outs/2-zlc$^0/2-0-'/2"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-merge_outs/2-zlc$^0/2-0-'/2"
+      ],
+      "extra": []
+    }
+  },
+  "diameter_codegen": {
+    "parent": {
+      "missing": [
+        "'-c_avp_arities/2-lc$^0/1-0-'/1",
+        "'-empty_value/1-inlined-1-'/1",
+        "'-empty_value/1-lc$^0/1-0-'/2",
+        "'-enumerated_avp/1-inlined-2-'/1",
+        "'-make_record_forms/1-lc$^0/1-0-'/2",
+        "'-vendor_id_map/1-lc$^1/1-1-'/2"
+      ],
+      "extra": [
+        "'-empty_value/1-inlined-0-'/1",
+        "'-enumerated_avp/1-inlined-1-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-c_avp_arities/2-lc$^0/1-0-'/1",
+        "'-empty_value/1-inlined-1-'/1",
+        "'-empty_value/1-lc$^0/1-0-'/2",
+        "'-enumerated_avp/1-inlined-2-'/1",
+        "'-make_record_forms/1-lc$^0/1-0-'/2",
+        "'-vendor_id_map/1-lc$^1/1-1-'/2"
+      ],
+      "extra": [
+        "'-empty_value/1-inlined-0-'/1",
+        "'-enumerated_avp/1-inlined-1-'/1"
+      ]
+    }
+  },
+  "diameter_service": {
+    "parent": {
+      "missing": [
+        "'-all_peers/2-lc$^0/1-0-'/1",
+        "'-caps/2-lc$^0/1-0-'/1",
+        "'-complete/1-lc$^0/1-0-'/2",
+        "'-info_connections/1-lc$^0/1-0-'/1",
+        "'-info_connections/1-lc$^1/1-1-'/2",
+        "'-info_connections/1-lc$^2/1-2-'/2",
+        "'-info_connections/1-lc$^3/1-3-'/4",
+        "'-insert_peer/4-lc$^0/1-0-'/2",
+        "'-insert_peer/4-lc$^1/1-1-'/3",
+        "'-insert_peer/4-lc$^2/1-2-'/5",
+        "'-merge_opts/2-lc$^0/1-0-'/1",
+        "'-merge_opts/2-lc$^1/1-1-'/2",
+        "'-merge_opts/2-lc$^2/1-2-'/2",
+        "'-merge_opts/2-lc$^3/1-4-'/2",
+        "'-merge_opts/2-lc$^4/1-3-'/3",
+        "'-rpu/4-fun-0-'/2",
+        "'-tagged_info/2-lc$^0/1-0-'/2",
+        "'-which_watchdogs/1-lc$^0/1-0-'/1",
+        "'-which_watchdogs/2-lc$^0/1-0-'/2"
+      ],
+      "extra": [
+        "'-rpu/4-fun-0-'/3",
+        "'-transport/1-lc$^0/1-0-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-all_peers/2-lc$^0/1-0-'/1",
+        "'-caps/2-lc$^0/1-0-'/1",
+        "'-complete/1-lc$^0/1-0-'/2",
+        "'-info_connections/1-lc$^0/1-0-'/1",
+        "'-info_connections/1-lc$^1/1-1-'/2",
+        "'-info_connections/1-lc$^2/1-2-'/2",
+        "'-info_connections/1-lc$^3/1-3-'/4",
+        "'-insert_peer/4-lc$^0/1-0-'/2",
+        "'-insert_peer/4-lc$^1/1-1-'/3",
+        "'-insert_peer/4-lc$^2/1-2-'/5",
+        "'-merge_opts/2-lc$^0/1-0-'/1",
+        "'-merge_opts/2-lc$^1/1-1-'/2",
+        "'-merge_opts/2-lc$^2/1-2-'/2",
+        "'-merge_opts/2-lc$^3/1-4-'/2",
+        "'-merge_opts/2-lc$^4/1-3-'/3",
+        "'-rpu/4-fun-0-'/2",
+        "'-tagged_info/2-lc$^0/1-0-'/2",
+        "'-which_watchdogs/1-lc$^0/1-0-'/1",
+        "'-which_watchdogs/2-lc$^0/1-0-'/2"
+      ],
+      "extra": [
+        "'-rpu/4-fun-0-'/3",
+        "'-transport/1-lc$^0/1-0-'/1"
+      ]
+    }
+  },
+  "erl_pp": {
+    "parent": {
+      "missing": [],
+      "extra": []
+    },
+    "package": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "pubkey_cert_records": {
+    "parent": {
+      "missing": [
+        "'-dec_transform/1-lc$^2/1-1-'/1",
+        "'-dec_transform/1-lc$^3/1-0-'/1",
+        "'-enc_transform/1-lc$^0/1-0-'/1"
+      ],
+      "extra": []
+    },
+    "package": {
+      "missing": [
+        "'-dec_transform/1-lc$^2/1-1-'/1",
+        "'-dec_transform/1-lc$^3/1-0-'/1",
+        "'-enc_transform/1-lc$^0/1-0-'/1"
+      ],
+      "extra": []
+    }
+  },
+  "snmpa_target_cache": {
+    "parent": {
+      "missing": [],
+      "extra": []
+    },
+    "package": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "ttb": {
+    "parent": {
+      "missing": [
+        "'-do_stop/4-inlined-1-'/1",
+        "'-loop/2-lc$^2/1-1-'/1",
+        "'-start_trace/4-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-do_stop/4-inlined-0-'/1"
+      ]
+    },
+    "package": {
+      "missing": [
+        "'-do_stop/4-inlined-1-'/1",
+        "'-loop/2-lc$^2/1-1-'/1",
+        "'-start_trace/4-lc$^0/1-0-'/1"
+      ],
+      "extra": [
+        "'-do_stop/4-inlined-0-'/1"
+      ]
+    }
+  }
+}

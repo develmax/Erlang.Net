@@ -1,6 +1,6 @@
 # Next steps
 
-Track the shared failure and letrec name counter through nested and branching expressions. [Validation](validation/part-2576-callback-ordinals/README.md).
+Extend the return proof to shared fallback paths with tagged tests. [Validation](validation/part-2577-opaque-branches/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
