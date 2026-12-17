@@ -1,0 +1,37 @@
+{
+  "lib\\asn1-5.5.2\\ebin\\asn1ct_check.beam": {
+    "status": "Different",
+    "expected": "6e63abec1a97a8e971331bbb4dd978e2ea5f7d6ebaeea268c41ff0c4db7a4f7a",
+    "actual": "dbd97085618c653599ed15a8b7c823eb8d132cfe60addb89ec03f829bc9c0fc1"
+  },
+  "lib\\dialyzer-6.0.3\\ebin\\dialyzer_utils.beam": {
+    "status": "Different",
+    "expected": "39bc6fdd722ff49b6f98b0124aa3f3af79edaced36a575735d07456dbe7ec55f",
+    "actual": "04496df6eb6bd15876b606a64653dc7e933faed8661e57f3002167a6e015cdb6"
+  },
+  "lib\\mnesia-4.27\\ebin\\mnesia_frag.beam": {
+    "status": "Different",
+    "expected": "eef27a37596b6c30d57af006662b02a0d1d967dda8f08427906dff02a06016ae",
+    "actual": "947158de623f8f31734be929ff55108e574a7625b81090e9a08bf1eb0979a4d3"
+  },
+  "lib\\reltool-1.1\\ebin\\reltool_mod_win.beam": {
+    "status": "Different",
+    "expected": "13ebbf35d050ba54450d9ec6b39cd258bd110a1c7dd8d51bc5835c7b5edd1319",
+    "actual": "3567a3c0181f6905a738a978661cb7c158e3bc29629055e62a75d624ab9090fe"
+  },
+  "lib\\stdlib-8.1\\ebin\\erl_features.beam": {
+    "status": "Different",
+    "expected": "b1ee6497358fd19fa37a796673e2af148f27e2848396f16fd139fdca1364454e",
+    "actual": "6f5f6897f79c352b93b5bc1d2a7a31970109e04d771e1d7948cf50fbe3a92567"
+  },
+  "lib\\stdlib-8.1\\ebin\\supervisor.beam": {
+    "status": "Different",
+    "expected": "7ae065d34f2b1dec6e98631cee9ae0d42eb68e38ce61180b06bb1fddf5322482",
+    "actual": "5a3c77aceaa0bebdd1d1a56b57f6cb64c15e2aa3929101917146b2ea7a4fe452"
+  },
+  "lib\\tools-4.2.3\\ebin\\cover.beam": {
+    "status": "Different",
+    "expected": "bd91407b40761a38591a284a78cf93f4cf69762071f737315e0287fc51900e2d",
+    "actual": "8cc6d611763c947b39adad7f885685723f67d09d8b655e40cbe7421e4ef7cc86"
+  }
+}

@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2564. Sixteen modules were loaded under Windows ERTS and returned their identities. The fixture checks uncaptured, captured and alternative patterns, a catch-all, two sibling lambdas and function_clause errors. [Validation](validation/part-2564-residual-ids/README.md).
+Part 2565. Seven modules were loaded under Windows ERTS and returned their identities. The fixture checks direct and relayed callbacks, a captured sibling, two alternative callees, badfun and badarity. [Validation](validation/part-2565-known-targets/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

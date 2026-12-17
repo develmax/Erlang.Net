@@ -25165,6 +25165,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKnownTargets = "Use typed callback targets only with closed inputs and a proven environment.";
+
+    private static void VerifyKnownTargets()
+    {
+        const string source = """
+            -module(known_targets).
+            -export([apply_value/2,split/2,through/2,dynamic/2,bad/1,wrap/1]).
+            apply_value(A,B) -> single(fun(X) -> {A,X} end,B).
+            single(F,B) -> F(B).
+            through(A,B) -> relay(fun(X) -> {A,X} end,B).
+            relay(F,B) -> inner(F,B).
+            inner(F,B) -> F(B).
+            split(a,B) -> multi(fun(X) -> {a,X} end,B);
+            split(b,B) -> multi(fun(X) -> {b,X} end,B).
+            multi(F,B) -> F(B).
+            dynamic(F,B) -> F(B).
+            bad(A) -> arity(fun() -> A end).
+            arity(F) -> F(key).
+            wrap(T) -> F=fun(K) -> {T,K} end, lists:map(fun(X) -> F(X) end,[1,2]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "known_targets.erl"));
+
+        if (!Body("single").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("-wrap/1-fun-1-").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("inner").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("multi").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("arity").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("dynamic").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongKnownTargets);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongKnownTargets);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -33130,6 +33173,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTerminalFunArguments();
         VerifyGuardResults();
         VerifyResidualIds();
+        VerifyKnownTargets();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

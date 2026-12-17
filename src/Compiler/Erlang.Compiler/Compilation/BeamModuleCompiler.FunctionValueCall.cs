@@ -92,17 +92,18 @@ internal sealed partial class BeamModuleCompiler
             ReleaseOperandSlots(operandBase);
         }
 
-        // beam_ssa_codegen:fun_call_tag uses 'safe' when the arity is
-        // fixed but the target is not. A single target may instead carry
-        // a local label. Keep that case in the existing call path.
-        private bool HasMultipleKnownCallbackTargets(Expr.Apply apply)
+        // Join only proven local inputs. Unknown callers and shadowing
+        // prevent both an arity proof and a static target.
+        private HashSet<Expr.Fun>? KnownCallbackTargets(Expr.Apply apply)
         {
-            if (parentFunction is not { } parent || recursiveClosure is not null
+            if ((recursiveClosure?.General ?? parentFunction) is not { } parent
+                || recursiveClosure is { SelfName: not null } or { General: null }
                 || apply.Function is not Expr.Variable parameter || !CanUseEntryTypeFacts())
             {
-                return false;
+                return null;
             }
 
+            var targets = new HashSet<Expr.Fun>(ReferenceEqualityComparer.Instance);
             foreach (var clause in parent.Clauses)
             {
                 int input = FindAtomParameter(clause.Patterns, parameter.Name);
@@ -115,40 +116,102 @@ internal sealed partial class BeamModuleCompiler
                     node is Expr.Fun or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
                     && LocalFunctionEntries.Walk(node).Any(nested => ReferenceEquals(nested, apply))))
                 {
+                    return null;
+                }
+
+                // Lifted parameters follow explicit arguments. Resolve only
+                // a free name bound before creation in this lexical clause.
+                var lifted = recursiveClosure;
+                if (lifted is { SourceLambda: { SelfName: null } lambda, LexicalOwner: { } outer }
+                    && input >= parent.Arity - lifted.CaptureCount)
+                {
+                    foreach (var row in outer.Clauses)
+                    {
+                        if (!LocalFunctionEntries.Walk(row.Body).Any(node => ReferenceEquals(node, lambda))
+                            || LocalFunctionEntries.Walk(row.Body).Any(node => !ReferenceEquals(node, lambda)
+                                && node is Expr.Fun or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
+                                && LocalFunctionEntries.Walk(node).Any(child => ReferenceEquals(child, lambda))))
+                        {
+                            continue;
+                        }
+
+                        if (row.Body is Expr.Sequence sequence && sequence.Items
+                            .TakeWhile(item => !LocalFunctionEntries.Walk(item).Any(node => ReferenceEquals(node, lambda)))
+                            .Any(item => item is Expr.Match { Pattern: Pattern.Variable bound, Value: var source }
+                                && bound.Name == parameter.Name && Accept(source)))
+                        {
+                            return targets;
+                        }
+
+                        int captured = FindAtomParameter(row.Patterns, parameter.Name);
+
+                        return captured >= 0 && Closed(outer, captured) ? targets : null;
+                    }
+                }
+
+                return lifted is null && Closed(parent, input) ? targets : null;
+            }
+
+            return null;
+
+            bool Closed(FunctionDefinition function, int argument) =>
+                HasClosedRelayedInputs(function, argument, (caller, site, column) =>
+                    HasKnownArgumentBinding(
+                        caller,
+                        site,
+                        column,
+                        Accept
+                    ));
+
+            bool Accept(Expr expression)
+            {
+                if (expression is not Expr.Fun { Clauses.Count: > 0 } literal)
+                {
                     return false;
                 }
 
-                var targets = new HashSet<Expr.Fun>(ReferenceEqualityComparer.Instance);
+                targets.Add(literal);
 
-                return HasClosedRelayedInputs(
-                    parent,
-                    input,
-                    (_, site, column) =>
-                {
-                    if (site.Arguments[column] is not Expr.Fun { Clauses.Count: > 0 } literal
-                        || literal.Clauses.Any(row => row.Patterns.Count != apply.Arguments.Count))
-                    {
-                        return false;
-                    }
-
-                    targets.Add(literal);
-
-                    return true;
-                }
-                ) && targets.Count > 1;
+                return true;
             }
-
-            return false;
         }
 
         private void EmitFunctionValueCallOpcode(Expr.Apply apply)
         {
             var previous = location;
             owner.EmitArithmeticLine(apply.SourceLine, ref previous);
-            bool safe = owner.provenCallbackSites.Contains(apply) || HasMultipleKnownCallbackTargets(apply);
-            if (safe || owner.functionOnlyCallbackSites.Contains(apply))
+            // beam_ssa_type:opt_fun_call and beam_ssa_codegen:fun_call_tag.
+            // A known closure with an environment needs the actual lambda
+            // table entry. A join of different callees can prove just arity.
+            var targets = KnownCallbackTargets(apply);
+            bool sameArity = targets is { Count: > 0 }
+                && targets.All(fun => fun.Clauses.All(row => row.Patterns.Count == apply.Arguments.Count));
+            int target = -1;
+            if (sameArity && targets is { Count: 1 })
             {
-                owner.Op(CallFunTyped, AtomTag, owner.Intern(safe ? SafeFunctionCallAtom : UncheckedArityCallAtom));
+                var definition = targets.Single();
+                int first = owner.closures.FindIndex(entry => ReferenceEquals(entry.SourceLambda, definition));
+                if (first >= 0 && owner.closures.FindLastIndex(entry => ReferenceEquals(entry.SourceLambda, definition)) == first
+                    && owner.closures[first] is { CaptureCount: > 0 } lifted
+                    && lifted.Arity == apply.Arguments.Count + lifted.CaptureCount)
+                {
+                    target = first;
+                }
+            }
+
+            bool safe = owner.provenCallbackSites.Contains(apply) || sameArity && targets is { Count: > 1 };
+            if (target >= 0 || safe || owner.functionOnlyCallbackSites.Contains(apply)
+                || !sameArity && targets is { Count: > 0 })
+            {
+                if (target >= 0)
+                {
+                    owner.Op(CallFunTyped, BeamWire.UnsignedTag, target);
+                }
+                else
+                {
+                    owner.Op(CallFunTyped, AtomTag, owner.Intern(safe ? SafeFunctionCallAtom : UncheckedArityCallAtom));
+                }
+
                 owner.Operand(BeamWire.UnsignedTag, apply.Arguments.Count);
                 owner.EmitTypedRegister(apply.Arguments.Count, FunTypeBits);
 

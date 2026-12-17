@@ -1,6 +1,6 @@
 # Next steps
 
-Check closed callback transfers, including arity, captures and the lambda operand of call_fun2. [Validation](validation/part-2564-residual-ids/README.md).
+Follow construction and lifetime of a callback captured inside another closure. [Validation](validation/part-2565-known-targets/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

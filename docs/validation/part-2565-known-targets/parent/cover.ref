@@ -1,0 +1,8 @@
+~ '-spawn_job_r/1-fun-0-'/1
+{label,1}
+{line,[{location,[99,111,118,101,114,46,101,114,108],1754}]}
+{func_info,{atom,cover},{atom,'-spawn_job_r/1-fun-0-'},1}
+{label,2}
+{allocate,0,1}
+{call_fun2,{f,1040},0,{tr,{x,0},{t_fun,any,any,any}}}
+{call_ext_last,1,{extfunc,erlang,exit,1},0}
