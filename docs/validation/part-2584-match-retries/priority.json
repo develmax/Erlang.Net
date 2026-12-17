@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/retains-a-tuple-field-on-exclusive-literal-and-nil-retries",
+    "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+    "compiler/beam/shares-checked-prefix-before-nested-tuple-retry"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 679
+    },
+    {
+      "Name": "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/retains-a-tuple-field-on-exclusive-literal-and-nil-retries",
+      "Status": "Passed",
+      "Milliseconds": 6232
+    }
+  ]
+}

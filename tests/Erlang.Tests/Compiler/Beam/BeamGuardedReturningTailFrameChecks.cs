@@ -44,7 +44,9 @@ internal static class BeamGuardedReturningTailFrameChecks
                 tail
             ) is not null
             || RewriteFrame(Image(ordered: true, liveStore: true)) is not null
-            || RewriteFrame(Image(ordered: true)) is not { } rewritten)
+            || RewriteFrame(Image(ordered: true)) is not { } rewritten
+            || RewriteFrame(Image(ordered: true, liveStore: true), projectedCallsOnly: true) is not null
+            || RewriteFrame(Image(ordered: true), projectedCallsOnly: true) is not { } promoted)
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -53,6 +55,14 @@ internal static class BeamGuardedReturningTailFrameChecks
         if (Value(Operands(result.Single(operation => Opcode(operation) == Allocate))[0]) != 0
             || Value(Operands(result.Single(operation => Opcode(operation) == TailExternalCallWithFrame))[^1]) != 0
             || result.Any(operation => Opcode(operation) == InitYRegisters
+                || Operands(operation).Any(operand => (string)Property(operand, "Kind") == "y")))
+        {
+            throw new InvalidOperationException(WrongLayout);
+        }
+
+        object[] projected = Items(Decode(promoted));
+        if (Value(Operands(projected.Single(operation => Opcode(operation) == Allocate))[0]) != 0
+            || projected.Any(operation => Opcode(operation) == InitYRegisters
                 || Operands(operation).Any(operand => (string)Property(operand, "Kind") == "y")))
         {
             throw new InvalidOperationException(WrongLayout);
@@ -93,7 +103,7 @@ internal static class BeamGuardedReturningTailFrameChecks
         ];
     }
 
-    private static byte[]? RewriteFrame(byte[] bytes)
+    private static byte[]? RewriteFrame(byte[] bytes, bool projectedCallsOnly = false)
     {
         var state = new BeamModuleCompiler(Fixture);
         var operands = new List<(int Start, int End, int Slot)>();
@@ -112,7 +122,8 @@ internal static class BeamGuardedReturningTailFrameChecks
             null,
             null,
             false,
-            new HashSet<int> { 2 }
+            projectedCallsOnly ? null : new HashSet<int> { 2 },
+            projectedCallsOnly
         );
     }
 

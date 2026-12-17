@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Schedule register promotion after sharing failure paths — 2026-12-17
+
+Share predicates and available field definitions only with a proof on every incoming edge. Delay post-call field promotion until the retry graph is simplified. Reuse liveness and interference over the whole continuation, preserving the frame for the return address. Keep early guard arithmetic, collection and protected regions outside this late proof. [Validation](validation/part-2584-match-retries/README.md).
+
 ## Share values before register allocation — 2026-12-17
 
 Keep a separate continuation for each constructor partition and guard retry. Use the original row emitter for repeated bindings and results. Carry successful integer bounds to arithmetic only within their proven block. Preserve independent call-frame planning until ownership is established. [Validation](validation/part-2583-match-columns/README.md).

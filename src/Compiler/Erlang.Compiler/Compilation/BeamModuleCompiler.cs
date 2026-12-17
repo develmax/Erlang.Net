@@ -1947,10 +1947,10 @@ internal sealed partial class BeamModuleCompiler(
             (code, labelCount) = delimiterSelection;
         }
 
-        code = ShareCheckedTaggedTupleGuardRetries(code, labelCount) ?? code;
-        // Removing the repeated tag check can leave one qualifying literal-failure edge.
-        code = ReuseInterleavedRetryTupleProjections(code, labelCount) ?? code;
-        code = ShareCheckedNestedTupleRetryPrefix(code, labelCount) ?? code;
+        code = ShareMatchFailurePrefixes(code, labelCount) ?? code;
+        // Removing a common test exposes projections shared by the remaining guard edges.
+        code = ReuseStableRetryTupleProjections(code, labelCount) ?? code;
+        code = ReallocateProjectedCallResults(code, labelCount) ?? code;
         if (SelectClosedTaggedAtomGuards(code, labelCount) is { } groupedTaggedGuards)
         {
             (code, labelCount) = groupedTaggedGuards;

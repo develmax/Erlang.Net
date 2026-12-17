@@ -1,0 +1,965 @@
+{
+  "base": "c3d7701b12682f81207e4fd653876e819d999028",
+  "behavior": "8d33077992d1640ab283e7628aeddd623ff683bab0aea195613790144ce797c3",
+  "early": {
+    "Different": 17,
+    "Equal": 41,
+    "SourceRejected": 0,
+    "Unsupported": 0,
+    "changed": [
+      "lib/common_test-1.31.2/ebin/ct_ssh.beam",
+      "lib/compiler-10.0.6/ebin/beam_core_to_ssa.beam",
+      "lib/compiler-10.0.6/ebin/beam_types.beam",
+      "lib/compiler-10.0.6/ebin/v3_core.beam",
+      "lib/debugger-7.0/ebin/dbg_wx_win.beam",
+      "lib/megaco-4.9.2/ebin/megaco_filter.beam",
+      "lib/mnesia-4.27/ebin/mnesia_index.beam",
+      "lib/stdlib-8.1/ebin/erl_lint.beam",
+      "lib/tools-4.2.3/ebin/xref_base.beam"
+    ],
+    "gained": [],
+    "lost": []
+  },
+  "final": {
+    "Different": 17,
+    "Equal": 41,
+    "SourceRejected": 0,
+    "Unsupported": 0,
+    "changed": [
+      "lib/common_test-1.31.2/ebin/ct_ssh.beam",
+      "lib/compiler-10.0.6/ebin/beam_core_to_ssa.beam",
+      "lib/compiler-10.0.6/ebin/beam_types.beam",
+      "lib/compiler-10.0.6/ebin/v3_core.beam",
+      "lib/debugger-7.0/ebin/dbg_wx_win.beam",
+      "lib/megaco-4.9.2/ebin/megaco_filter.beam",
+      "lib/mnesia-4.27/ebin/mnesia_index.beam",
+      "lib/stdlib-8.1/ebin/erl_lint.beam",
+      "lib/tools-4.2.3/ebin/xref_base.beam"
+    ],
+    "gained": [],
+    "lost": []
+  },
+  "finalCompiler": "bc15e0ce75dc45587bf8b2dfdc999bb976ab16d64fb13cc1489da557ec60e876",
+  "functions": {
+    "alder_6713:'-keep/2-fun-0-'/2": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          1
+        ],
+        "otp": [
+          0,
+          1
+        ],
+        "parent": [
+          0,
+          1
+        ]
+      }
+    },
+    "alder_6713:'-keep/2-inlined-0-'/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "alder_6713:calc/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "alder_6713:keep/2": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "alder_6713:module_info/0": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "alder_6713:module_info/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "hazel_4186:'-keep/2-fun-0-'/2": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          1
+        ],
+        "otp": [
+          0,
+          1
+        ],
+        "parent": [
+          0,
+          1
+        ]
+      }
+    },
+    "hazel_4186:'-keep/2-inlined-0-'/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "hazel_4186:calc/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "hazel_4186:keep/2": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "hazel_4186:module_info/0": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "hazel_4186:module_info/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "matching_paths:avoid/1": {
+      "after": false,
+      "before": false,
+      "changed": true,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "matching_paths:guarded/2": {
+      "after": false,
+      "before": false,
+      "changed": true,
+      "counts": {
+        "candidate": [
+          1,
+          2
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          2,
+          2
+        ]
+      }
+    },
+    "matching_paths:module_info/0": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "matching_paths:module_info/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "matching_paths:range/1": {
+      "after": false,
+      "before": false,
+      "changed": true,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          2,
+          2
+        ]
+      }
+    },
+    "matching_paths:sizes/1": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          4
+        ],
+        "otp": [
+          0,
+          4
+        ],
+        "parent": [
+          0,
+          4
+        ]
+      }
+    },
+    "matching_paths:stale/2": {
+      "after": false,
+      "before": false,
+      "changed": true,
+      "counts": {
+        "candidate": [
+          1,
+          2
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          2,
+          2
+        ]
+      }
+    },
+    "matching_paths:typed/1": {
+      "after": false,
+      "before": false,
+      "changed": true,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          2,
+          2
+        ]
+      }
+    },
+    "pattern_matrix:both/2": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:choose/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:exception/1": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:free/1": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:limit/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:module_info/0": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "pattern_matrix:module_info/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "pattern_matrix:nested/1": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          2,
+          2
+        ],
+        "otp": [
+          2,
+          2
+        ],
+        "parent": [
+          2,
+          2
+        ]
+      }
+    },
+    "pattern_matrix:overlap/1": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          2,
+          2
+        ],
+        "otp": [
+          2,
+          2
+        ],
+        "parent": [
+          2,
+          2
+        ]
+      }
+    },
+    "pattern_matrix:owner/1": {
+      "after": true,
+      "before": false,
+      "changed": true,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          2,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:reject/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "pattern_matrix:same/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          2
+        ],
+        "otp": [
+          1,
+          2
+        ],
+        "parent": [
+          1,
+          2
+        ]
+      }
+    },
+    "pattern_matrix:split/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          2
+        ],
+        "otp": [
+          0,
+          2
+        ],
+        "parent": [
+          0,
+          2
+        ]
+      }
+    },
+    "pattern_matrix:tag/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          2
+        ],
+        "otp": [
+          0,
+          2
+        ],
+        "parent": [
+          0,
+          2
+        ]
+      }
+    },
+    "pattern_matrix:tuple/1": {
+      "after": false,
+      "before": false,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          2
+        ],
+        "otp": [
+          0,
+          2
+        ],
+        "parent": [
+          0,
+          2
+        ]
+      }
+    },
+    "rowan_9041:'-keep/2-fun-0-'/2": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          1
+        ],
+        "otp": [
+          0,
+          1
+        ],
+        "parent": [
+          0,
+          1
+        ]
+      }
+    },
+    "rowan_9041:'-keep/2-inlined-0-'/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "rowan_9041:calc/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          1,
+          1
+        ],
+        "otp": [
+          1,
+          1
+        ],
+        "parent": [
+          1,
+          1
+        ]
+      }
+    },
+    "rowan_9041:keep/2": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "rowan_9041:module_info/0": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    },
+    "rowan_9041:module_info/1": {
+      "after": true,
+      "before": true,
+      "changed": false,
+      "counts": {
+        "candidate": [
+          0,
+          0
+        ],
+        "otp": [
+          0,
+          0
+        ],
+        "parent": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "interim": {
+    "Different": 17,
+    "Equal": 41,
+    "SourceRejected": 0,
+    "Unsupported": 0,
+    "changed": [
+      "lib/common_test-1.31.2/ebin/ct_ssh.beam",
+      "lib/compiler-10.0.6/ebin/beam_core_to_ssa.beam",
+      "lib/compiler-10.0.6/ebin/beam_types.beam",
+      "lib/compiler-10.0.6/ebin/v3_core.beam",
+      "lib/debugger-7.0/ebin/dbg_wx_win.beam",
+      "lib/megaco-4.9.2/ebin/megaco_filter.beam",
+      "lib/mnesia-4.27/ebin/mnesia_index.beam",
+      "lib/stdlib-8.1/ebin/erl_lint.beam",
+      "lib/tools-4.2.3/ebin/xref_base.beam"
+    ],
+    "gained": [],
+    "lost": []
+  },
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "parent": {
+    "Different": 17,
+    "Equal": 41,
+    "SourceRejected": 0,
+    "Unsupported": 0,
+    "changed": [],
+    "gained": [],
+    "lost": []
+  },
+  "parentCompiler": "45153e142748bfdc47dd61876bd0d2e24607cdf0d9db8e54a24dd8c7d485271e",
+  "probeImages": {
+    "alder_6713.beam": {
+      "after": "7f898ca341d0280c0302715902a082f9456f069a2fe8595a1708a7cef3a48de0",
+      "afterEqual": true,
+      "before": "7f898ca341d0280c0302715902a082f9456f069a2fe8595a1708a7cef3a48de0",
+      "beforeEqual": true,
+      "chunks": {
+        "AtU8": true,
+        "Attr": true,
+        "CInf": true,
+        "Code": true,
+        "Dbgi": true,
+        "ExpT": true,
+        "FunT": true,
+        "ImpT": true,
+        "Line": true,
+        "LocT": true,
+        "Meta": true,
+        "StrT": true,
+        "Type": true
+      },
+      "otp": "7f898ca341d0280c0302715902a082f9456f069a2fe8595a1708a7cef3a48de0"
+    },
+    "hazel_4186.beam": {
+      "after": "32027117386cf988512c14b07be14bbe1b349a46661976847f13df83beca55aa",
+      "afterEqual": true,
+      "before": "32027117386cf988512c14b07be14bbe1b349a46661976847f13df83beca55aa",
+      "beforeEqual": true,
+      "chunks": {
+        "AtU8": true,
+        "Attr": true,
+        "CInf": true,
+        "Code": true,
+        "Dbgi": true,
+        "ExpT": true,
+        "FunT": true,
+        "ImpT": true,
+        "Line": true,
+        "LocT": true,
+        "Meta": true,
+        "StrT": true,
+        "Type": true
+      },
+      "otp": "32027117386cf988512c14b07be14bbe1b349a46661976847f13df83beca55aa"
+    },
+    "matching_paths.beam": {
+      "after": "e483ffec20b2664601d3cdf8de88e2e2c4ba0833e413e89c6e86f06e7603bef6",
+      "afterEqual": false,
+      "before": "2b523ffeeab81143a94c9a99bd6ec776368424ceb3709bd444a2baec9ebb5180",
+      "beforeEqual": false,
+      "chunks": {
+        "AtU8": true,
+        "Attr": false,
+        "CInf": true,
+        "Code": false,
+        "Dbgi": true,
+        "ExpT": false,
+        "ImpT": true,
+        "Line": false,
+        "LocT": true,
+        "Meta": true,
+        "StrT": true,
+        "Type": true
+      },
+      "otp": "34d7cd5d2a0788fb7f604fdcb0ee75f3c0cb9df0000bca869909eb09dbc14d15"
+    },
+    "pattern_matrix.beam": {
+      "after": "29b7f3ca8f6cab7b81eecdc129f602642ff90ad345a452cc91a7201613d89629",
+      "afterEqual": false,
+      "before": "1c36dbfe5a00a421df966d9df99bdbc212526b08f469ea59a77633dcd43b96b8",
+      "beforeEqual": false,
+      "chunks": {
+        "AtU8": true,
+        "Attr": false,
+        "CInf": true,
+        "Code": false,
+        "Dbgi": true,
+        "ExpT": true,
+        "ImpT": true,
+        "Line": true,
+        "LocT": true,
+        "Meta": true,
+        "StrT": true,
+        "Type": false
+      },
+      "otp": "932a22b0d7eaee18812814108a4f4f52b14b9d21ddfa1c6ccc958584c66f000d"
+    },
+    "rowan_9041.beam": {
+      "after": "221b3215f9c317f856b8dbb9a837ad91b26e775eb4030c44a27f2c441fc33544",
+      "afterEqual": true,
+      "before": "221b3215f9c317f856b8dbb9a837ad91b26e775eb4030c44a27f2c441fc33544",
+      "beforeEqual": true,
+      "chunks": {
+        "AtU8": true,
+        "Attr": true,
+        "CInf": true,
+        "Code": true,
+        "Dbgi": true,
+        "ExpT": true,
+        "FunT": true,
+        "ImpT": true,
+        "Line": true,
+        "LocT": true,
+        "Meta": true,
+        "StrT": true,
+        "Type": true
+      },
+      "otp": "221b3215f9c317f856b8dbb9a837ad91b26e775eb4030c44a27f2c441fc33544"
+    }
+  },
+  "testAssembly": "951b294841d27af50b2455a42919b67792d0de46b5c89fd1543f18733dba4854"
+}

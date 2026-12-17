@@ -32,6 +32,32 @@ internal sealed partial class BeamModuleCompiler
         );
 
 
+    private byte[]? ReallocateProjectedCallResults(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(GetTupleElement)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body, StackOperands: var operands })
+        {
+            return null;
+        }
+
+        // Only now are common failure tests and the uses of their fields final.
+        // Keep the continuation frame and re-run the ordinary interference proof.
+        return ReallocateLeafFrameRegistersCore(
+            code,
+            body,
+            operands,
+            afterCanonicalization: true,
+            isArithmetic: null,
+            canDiscardExternalTailFrame: null,
+            ownedBranchesOnly: false,
+            isBodyProjection: null,
+            isColdMapErrorTail: null,
+            ownedMapIteratorsOnly: false,
+            guardedReturningEntries: null,
+            projectedCallsOnly: true
+        );
+    }
+
     private byte[]? ReallocateLeafFrameRegistersCore(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,
@@ -43,7 +69,8 @@ internal sealed partial class BeamModuleCompiler
         Func<BeamInstruction, bool>? isBodyProjection,
         Func<BeamInstruction, bool>? isColdMapErrorTail,
         bool ownedMapIteratorsOnly,
-        IReadOnlySet<int>? guardedReturningEntries
+        IReadOnlySet<int>? guardedReturningEntries,
+        bool projectedCallsOnly = false
     )
     {
         using var output = new MemoryStream();
@@ -69,12 +96,19 @@ internal sealed partial class BeamModuleCompiler
             bool guardedReturning = guardedReturningEntries is not null
                 && start < end && body[start].Definition.Opcode == Label
                 && guardedReturningEntries.Contains((int)body[start].Operands[0].Value);
-            int? returningCall = guardedReturning
+            int? returningCall = projectedCallsOnly
+                ? FindSingleFrameBranchCall(
+                    body,
+                    start,
+                    end,
+                    afterProjectionSharing: true
+                )
+                : guardedReturning
                 ? FindGuardedReturningSelector(body, start, end)
                 : guardedReturningEntries is null && planLeaves && afterCanonicalization && !ModuleOptimizationDisabled
                     ? FindSingleFrameOnlyCall(body, start, end) ?? FindSingleFrameBranchCall(body, start, end)
                     : null;
-            bool tryLeaf = guardedReturningEntries is null ? planLeaves : returningCall.HasValue;
+            bool tryLeaf = guardedReturningEntries is null && !projectedCallsOnly ? planLeaves : returningCall.HasValue;
             int?[]? registers = !tryLeaf ? null : PlanLeafFrameRegisters(
                 body,
                 start,
@@ -292,7 +326,8 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 byte opcode = instruction.Definition.Opcode;
-                if (ownedMapIteratorsOnly && opcode == Move && instruction.Operands is [var source, var destination]
+                if ((ownedMapIteratorsOnly || projectedCallsOnly) && opcode == Move
+                    && instruction.Operands is [var source, var destination]
                     && PromotedRegister(source, slots) is int register
                     && PromotedRegister(destination, slots) == register)
                 {
@@ -471,7 +506,12 @@ internal sealed partial class BeamModuleCompiler
         return finished ? call : null;
     }
 
-    private static int? FindSingleFrameBranchCall(IReadOnlyList<BeamInstruction> body, int start, int end)
+    private static int? FindSingleFrameBranchCall(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int end,
+        bool afterProjectionSharing = false
+    )
     {
         int allocation = FindEntryFrameAllocation(
             body,
@@ -487,6 +527,7 @@ internal sealed partial class BeamModuleCompiler
         int call = -1;
         int failure = EntryFrameFailureLabel(body, start);
         bool checkedResult = false;
+        bool projectedResult = false;
         for (int index = start + 1; index < end; index++)
         {
             BeamInstruction instruction = body[index];
@@ -504,7 +545,7 @@ internal sealed partial class BeamModuleCompiler
 
             if (opcode is Allocate or AllocateHeap && index != allocation
                 || instruction.Operands.Any(operand => operand.Kind == BeamOperandParameters.Y
-                    && (operand.TypeIndex is not null || call >= 0))
+                    && (operand.TypeIndex is not null || call >= 0 && !afterProjectionSharing))
                 || (!IsFramelessInstruction(instruction) && opcode is not (TailLocalCallWithFrame or TailExternalCallWithFrame)))
             {
                 return null;
@@ -522,19 +563,33 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
+                // A late pass must not reschedule a collection, a guarded BIF
+                // or an allocation. Those require the earlier root calculation.
+                if (afterProjectionSharing && !IsEntryFramePredicate(opcode)
+                    && opcode is not (Label or Line or Jump or SelectValue or SelectTupleArity
+                        or GetTupleElement or Move or Deallocate or Return
+                        or TailLocalCallWithFrame or TailExternalCallWithFrame
+                        or BadMatch or BadRecord or CaseEnd or IfEnd))
+                {
+                    return null;
+                }
+
+                projectedResult |= opcode == GetTupleElement && instruction.Operands[^1].Kind == BeamOperandParameters.Y;
                 checkedResult |= IsTrimTest(opcode);
             }
         }
 
-        if (!checkedResult || ReadDisjointFrameOwnership(body, start, end) is not { } ownership
+        if (!checkedResult || afterProjectionSharing && !projectedResult
+            || ReadDisjointFrameOwnership(body, start, end) is not { } ownership
             || ownership.Owners[call - start] != allocation)
         {
             return null;
         }
 
-        // The ordinary call needs its continuation frame. The successor graph
-        // contains no Y reads or writes, so only values used before the call
-        // need registers. The existing planner checks the X clobber and GC roots.
+        // As in beam_ssa_pre_codegen:find_yregs_is, only a use of a value
+        // killed by the call requires a stack slot. Definitions on its success
+        // path can use X. PlanLeafFrameRegisters computes liveOut over all
+        // successors and rejects anything except X0 live across this call.
         return call;
     }
 

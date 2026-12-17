@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2583 passed 364 focused tests with one isolated recovery. The release sample retained 41 Equal and 17 Different. The independent deterministic images improved from 0/4 to 3/4 and the default erlc comparison remains 0/4. [Validation](validation/part-2583-match-columns/README.md).
+Part 2584 passed 364 distinct focused tests with one test-only recovery on the final compiler. The release runs retained 41 Equal and 17 Different plus four separate Different images. The five deterministic fixtures retained three matches. The independent nested_reference control matched OTP in full. [Validation](validation/part-2584-match-retries/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

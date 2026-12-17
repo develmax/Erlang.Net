@@ -1,0 +1,231 @@
+{
+  "beam_core_to_ssa": {
+    "after": 47,
+    "before": 47,
+    "candidate": 337,
+    "changed": [
+      "arg_con/1",
+      "select_record_pairs_val/6",
+      "select_val_cg/7"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 343,
+    "parent": 337
+  },
+  "beam_types": {
+    "after": 26,
+    "before": 26,
+    "candidate": 128,
+    "changed": [
+      "glb/2",
+      "jnrs_merge/3",
+      "join/2",
+      "join_native_record_sets/2",
+      "join_tuple_sets/2",
+      "lub/2",
+      "meet_native_record_sets/2",
+      "meet_tuple_sets/2",
+      "number_to_float_range/1"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 126,
+    "parent": 128
+  },
+  "ct_ssh": {
+    "after": 91,
+    "before": 91,
+    "candidate": 95,
+    "changed": [
+      "connect/3"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 95,
+    "parent": 95
+  },
+  "dbg_wx_win": {
+    "after": 12,
+    "before": 12,
+    "candidate": 22,
+    "changed": [
+      "verify/2"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 22,
+    "parent": 22
+  },
+  "demo": {
+    "after": 30,
+    "before": 30,
+    "candidate": 32,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 32,
+    "parent": 32
+  },
+  "erl_lint": {
+    "after": 146,
+    "before": 146,
+    "candidate": 534,
+    "changed": [
+      "'-check_dialyzer_attribute/2-fun-5-'/1",
+      "'-check_type_2/3-fun-3-'/4",
+      "'-def_fields/4-fun-0-'/4",
+      "'-normalise_fields/2-fun-0-'/1",
+      "'-normalise_fields/2-fun-1-'/1",
+      "'-vtmerge_pat/3-fun-0-'/3",
+      "attribute_state/2",
+      "check_existing_field/11",
+      "check_type_2/3",
+      "depr_cat/3",
+      "do_expr_var/4",
+      "elemtype_check/4",
+      "format_error/1",
+      "func_location_error/4",
+      "good_string_size_type/2",
+      "is_format_function/2",
+      "is_guard_test2/2",
+      "pat_binsize_var/5",
+      "pat_var/5",
+      "record_field/5",
+      "removed_cat/3",
+      "unsafe_cat/3"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 612,
+    "parent": 534
+  },
+  "ex_webview": {
+    "after": 23,
+    "before": 23,
+    "candidate": 29,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 29,
+    "parent": 29
+  },
+  "megaco_erl_dist_encoder_mc": {
+    "after": 14,
+    "before": 14,
+    "candidate": 16,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 16,
+    "parent": 16
+  },
+  "megaco_filter": {
+    "after": 11,
+    "before": 11,
+    "candidate": 21,
+    "changed": [
+      "do_filter_contents/4"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 21,
+    "parent": 21
+  },
+  "mnesia_index": {
+    "after": 25,
+    "before": 25,
+    "candidate": 77,
+    "changed": [
+      "add_index2/7",
+      "read/5"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 79,
+    "parent": 77
+  },
+  "mod_dir": {
+    "after": 12,
+    "before": 12,
+    "candidate": 19,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 19,
+    "parent": 19
+  },
+  "snmpa": {
+    "after": 116,
+    "before": 116,
+    "candidate": 148,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 150,
+    "parent": 148
+  },
+  "snmpm_usm": {
+    "after": 35,
+    "before": 35,
+    "candidate": 41,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 41,
+    "parent": 41
+  },
+  "ssh_fsm_kexinit": {
+    "after": 12,
+    "before": 12,
+    "candidate": 16,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 16,
+    "parent": 16
+  },
+  "sudoku_gui": {
+    "after": 15,
+    "before": 15,
+    "candidate": 22,
+    "changed": [],
+    "gained": [],
+    "lost": [],
+    "otp": 22,
+    "parent": 22
+  },
+  "v3_core": {
+    "after": 37,
+    "before": 37,
+    "candidate": 315,
+    "changed": [
+      "expr_record_id/5",
+      "skip_segments/3",
+      "split_letify/5",
+      "uexprs/3",
+      "upat_element/4"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 313,
+    "parent": 315
+  },
+  "xref_base": {
+    "after": 72,
+    "before": 72,
+    "candidate": 215,
+    "changed": [
+      "analysis/2",
+      "depr_cat/3",
+      "ignores/2",
+      "make_libs/5",
+      "normalize_ignores/2",
+      "unsafe_cat/3"
+    ],
+    "gained": [],
+    "lost": [],
+    "otp": 215,
+    "parent": 215
+  }
+}

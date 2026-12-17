@@ -1,0 +1,4 @@
+Cases = [{a,{node,stop,x}},{a,{node,{next,m,ok,{node,done,y}},x}},{missing,ignored},{a,wrong},{a,{node,{next,m,missing,error},x}}],
+Expected = [{ok,{node,stop,x}},{ok,{node,done,y}},{error,{badmatch,missing}},{error,{case_clause,wrong}},{error,{badmatch,missing}}],
+Results = [try {ok,nested_reference:run(A,B)} catch C:R -> {C,R} end || {A,B} <- Cases],
+io:format("~p~n",[Results]),Expected=Results,halt().

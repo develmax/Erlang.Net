@@ -52,11 +52,49 @@ internal static class BeamTaggedGuardRetryChecks
             throw new InvalidOperationException(Failure);
         }
 
+        byte[] sharedHead = [IsTaggedTuple, F(3), X(0), U(3), A(1)];
+        byte[] retryHead = [IsTaggedTuple, F(4), X(0), U(3), A(1)];
+        byte[] guards =
+        [
+            GetTupleElement, X(0), U(1), X(2), IsInteger, F(3), X(2),
+            IsGreaterOrEqual, F(3), X(2), I(2), IsAtom, F(3), X(1),
+            Move, X(2), X(0), Return, Label, U(3)
+        ];
+        byte[] many = [.. prefix, .. sharedHead, .. guards, .. retryHead, .. second, .. fallback];
+        byte[] factored = [.. prefix, .. retryHead, .. guards, .. second, .. fallback];
+        byte[] unknown = [.. prefix, .. sharedHead, TestHeap, U(2), U(2), .. guards, .. retryHead, .. second, .. fallback];
+        byte[] wrongWidth = [.. prefix, .. sharedHead, .. guards, IsTaggedTuple, F(4), X(0), U(2), A(1), .. second, .. fallback];
+        byte[] differentSource = [.. prefix, .. sharedHead, .. guards, IsTaggedTuple, F(4), X(1), U(3), A(1), .. second, .. fallback];
+        if (Rewrite(many) is not { } common || !common.SequenceEqual(factored) || Rewrite(common) is not null
+            || Rewrite(unknown) is not null || Rewrite(wrongWidth) is not null || Rewrite(differentSource) is not null)
+        {
+            throw new InvalidOperationException(Failure);
+        }
+
+        byte[] reads = [GetTupleElement, X(0), U(2), X(2)];
+        byte[] tests =
+        [
+            IsAtom, F(3), X(1), .. sharedHead, .. reads, IsTuple, F(3), X(2),
+            TestArity, F(3), X(2), U(3), ExactNotEqualTest, F(3), X(2), X(0), Move, X(2), X(0), Return, Label, U(3)
+        ];
+        byte[] duplicate = [IsAtom, F(4), X(1), .. retryHead, .. reads, IsTuple, F(4), X(2)];
+        byte[] nested = [.. prefix, .. tests, .. duplicate, .. second, .. fallback];
+        byte[] nestedShared =
+        [
+            .. prefix, .. duplicate, TestArity, F(3), X(2), U(3), ExactNotEqualTest, F(3), X(2), X(0),
+            Move, X(2), X(0), Return, Label, U(3), .. second, .. fallback
+        ];
+        if (Rewrite(nested) is not { } proof || !proof.SequenceEqual(nestedShared) || Rewrite(proof) is not null)
+        {
+            throw new InvalidOperationException(Failure);
+        }
+
+
         return Task.CompletedTask;
 
         byte[]? Rewrite(ReadOnlyMemory<byte> input) => (byte[]?)Call(
             compiler,
-            "ShareCheckedTaggedTupleGuardRetries",
+            "ShareMatchFailurePrefixes",
             input,
             5
         );
