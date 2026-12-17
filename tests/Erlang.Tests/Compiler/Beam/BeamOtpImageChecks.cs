@@ -25,7 +25,7 @@ internal static class BeamOtpImageChecks
 
     internal static async Task Run()
     {
-        static BeamModule Compile(string source) => BeamModule.Prepare(CodeGeneration.CompileBeamModule(
+        static BeamModule Compile(string source) => BeamModule.PrepareWithDeferredExports(CodeGeneration.CompileBeamModule(
             Encoding.UTF8.GetString(BeamModuleEmissionChecks.Read(source)),
             source
         ));

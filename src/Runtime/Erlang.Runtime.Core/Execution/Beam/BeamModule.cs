@@ -44,10 +44,22 @@ public sealed partial class BeamModule
     {
         ArgumentNullException.ThrowIfNull(dependencies);
         byte[] owned = bytes.ToArray();
-        BeamLinkedCode linked = BeamLinkedCodeReader.ReadUnbound(owned) with
+        BeamLinkedCode linked = BeamLinkedCodeReader.Read(BeamStructureReader.Read(owned)) with
         {
             RegistryModuleDependencies = dependencies.RegistryModules
         };
+
+        return new(linked, Convert.ToHexString(SHA256.HashData(owned)));
+    }
+
+    /// <summary>
+    /// Prepare an executable image with external fun literals resolved by the invoking runtime.
+    /// Ordinary preparation retains the standalone ETF decoder's strict policy.
+    /// </summary>
+    public static BeamModule PrepareWithDeferredExports(ReadOnlyMemory<byte> bytes)
+    {
+        byte[] owned = bytes.ToArray();
+        BeamLinkedCode linked = BeamLinkedCodeReader.ReadUnbound(owned);
 
         return new(linked, Convert.ToHexString(SHA256.HashData(owned)));
     }
