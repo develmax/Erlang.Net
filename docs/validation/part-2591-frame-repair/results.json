@@ -1,0 +1,48 @@
+{
+  "baseline": "65ed83f289993d3f8094d8a3c6ebb4b4640799f8",
+  "historicalFailures": {
+    "compiler/beam/checked-list-decoder-tail": "Failed",
+    "compiler/beam/keeps-checked-record-callback-protection": "Failed",
+    "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers": "Failed",
+    "compiler/beam/keeps-interleaved-named-sequence-frames-compact": "Failed",
+    "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots": "Failed",
+    "compiler/beam/keeps-required-prefix-fields-through-optional-join": "Failed",
+    "compiler/beam/packs-the-terminal-header-list-heap": "Failed",
+    "compiler/beam/reserves-the-projected-list-return-heap-once": "Failed",
+    "compiler/beam/retains-two-required-sized-string-reads": "Failed",
+    "compiler/beam/trims-owned-terminal-construction-frames": "Failed"
+  },
+  "identity": "345ada6c8b78b91124bbddd322bd280871f2f785",
+  "integrated": {
+    "compiler/beam/checked-list-decoder-tail": "Passed",
+    "compiler/beam/keeps-checked-record-callback-protection": "Passed",
+    "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers": "Passed",
+    "compiler/beam/keeps-interleaved-named-sequence-frames-compact": "Passed",
+    "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots": "Passed",
+    "compiler/beam/keeps-required-prefix-fields-through-optional-join": "Passed",
+    "compiler/beam/packs-the-terminal-header-list-heap": "Passed",
+    "compiler/beam/reserves-the-projected-list-return-heap-once": "Passed",
+    "compiler/beam/retains-two-required-sized-string-reads": "Passed",
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies": "Passed",
+    "compiler/beam/trims-owned-terminal-construction-frames": "Passed"
+  },
+  "main": "f53eadd0b6e86699a92281d712192473b9f74842",
+  "originalJob": 154319570781,
+  "originalValidation": 50057546186,
+  "scanner": {
+    "Admission": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+    "Exit": 0,
+    "Runtime": "372DE6F021D7A0B01087CAD2E008ED2EA28DA5C7A3905FEC9153985836C98EFA",
+    "Seconds": 43.300903,
+    "Suite": "472D77A071C99EDFDB8CD639144E7C93E2A09F36768465D5EEF1DC61C900F51B"
+  },
+  "scannerResult": "32 successful OTP-file-service comparisons.",
+  "tests": {
+    "Compiler": "10670329F998D3074DEE74FAA9A118AB443263DEA57C5FFB693BA0396E4AB99D",
+    "Exit": 0,
+    "Runtime": "372DE6F021D7A0B01087CAD2E008ED2EA28DA5C7A3905FEC9153985836C98EFA",
+    "Scope": "D10A20CA45CDF5CEEAABBA0A0A86834AFF40898C73860F92D44E622513F373E3",
+    "Seconds": 13.0998278,
+    "Suite": "472D77A071C99EDFDB8CD639144E7C93E2A09F36768465D5EEF1DC61C900F51B"
+  }
+}

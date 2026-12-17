@@ -1,0 +1,25 @@
+{
+  "base": "4e8aaf93e5454242fc3039dd4b5d3580af98d466",
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "sources": {
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Registers/BeamModuleCompiler.TerminalProjectionSlotReuse.cs": "aedde44773b37590f7d30eea8d9ba707c75f8b481f6249637ba57e4f78ebf4ab",
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Frames/BeamModuleCompiler.BranchStackSlots.cs": "137a5f87a95a22f1377fa4f9d420d035a3fad903f6a65aa5cad140e1569a5080",
+    "tests/Erlang.Tests/Compiler/Beam/BeamCheckedNestedTupleRetryChecks.cs": "745475093d5edd9193a73bfc65cfd4e6ad55b09eb5b444dd470719d39378008e"
+  },
+  "compiler": "e2100ffa52d46c24f5ca9f309aabf56b65532e2773e03b01228f28421b821ddf",
+  "tests": "066ecd12112970ba5b3f6ffc73a43c944a76fc9ac3effb096ef70ff6ae678138",
+  "parent": "79d26a3eca129d67abc6310862675efe069258662a8e38d3c676637c55f1bcc7",
+  "corpus": "d76fc5acbe37fadaaac58230d8b4c9564e4c527f6b21edf88fa735dfc76350ef",
+  "probe": {
+    "join-old": "ca79557ccbb908d5ee7e840803cf60c77cdbc1a71abcb4cc53fff0bfb5edd98a",
+    "join-new": "ce5be1bcad95419ddf25b5bca890ff4bc3e53ea7f51dbdfdb86d3e0688dd30e8",
+    "join-fixed": "ca79557ccbb908d5ee7e840803cf60c77cdbc1a71abcb4cc53fff0bfb5edd98a",
+    "beam_branch_join": "a4e3b1157e8b1858b78e8b11524b2f95270a42afe244a73a6b4365f27994d7bb",
+    "guard_result": "364505d5315081ee89dfa8ea4446bb914bc8b2f2f9b78b771600ec4b13f6e3b0",
+    "guard_logic": "5cde83422d300e1b1e2cc4d19219f5d0c50d130c581d7198ed83b404104894dc",
+    "before": "7071f11fd16accba0feebaf8b3f6fc981a1945cab06fed2c71eabe2534b26bba",
+    "logical-before": "a9cbbd377ae9a9e2111a2f57e8c681d3c38a2d2a8de881c797b74cb8a3551e89",
+    "candidate": "7071f11fd16accba0feebaf8b3f6fc981a1945cab06fed2c71eabe2534b26bba",
+    "logical-after": "ab7a93d757da77c98270cda03a53670e2f92ed9006e9885cfc89c3c50292ab46"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/shares-checked-prefix-before-nested-tuple-retry"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Allocate separate definitions by lifetime and preserve values on every failure edge.\r\n   at Erlang.Tests.BeamCheckedNestedTupleRetryChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedNestedTupleRetryChecks.cs:line 68\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 514
+    }
+  ]
+}

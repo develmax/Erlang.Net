@@ -1,0 +1,83 @@
+lib/common_test/src/Makefile
+64 ct_event \
+77 cte_track\
+109 ../include/ct_event.hrl \
+120 ERL_COMPILE_FLAGS += -pa ../ebin -I../include -I $(ERL_TOP)/lib/snmp/include/ \
+lib/ssl/src/Makefile
+59 dtls_server_session_cache_sup\
+63 inet_epmd_tls_socket \
+93 ssl_server_session_cache_sup \
+94 ssl_upgrade_server_session_cache_sup \
+167 ERL_COMPILE_FLAGS += -I$(ERL_TOP)/lib/kernel/src \
+lib/compiler/src/Makefile
+90 cerl_inline \
+95 core_parse \
+104 sys_core_inline \
+120 core_parse.hrl
+122 YRL_FILE = core_parse.yrl
+143 ERL_COMPILE_FLAGS += +inline +warn_unused_import \
+148 DEP_SKIP_FILES = core_parse.erl
+164 rm -f $(EGEN)/core_parse.erl
+185 # Inlining core_parse is slow and has no benefit.
+186 $(EBIN)/core_parse.beam: $(EGEN)/core_parse.erl
+187 $(V_ERLC) $(subst +inline,,$(ERL_COMPILE_FLAGS)) -o$(EBIN) $<
+lib/wx/examples/demo/Makefile
+23 include ../../vsn.mk
+24 include ../../config.mk
+29 ERLINC = $(TOPDIR)/include
+34 ex_aui \
+45 ex_htmlWindow \
+66 ERL_COMPILE_FLAGS += +nowarn_missing_doc +nowarn_missing_spec_documented +nowarn_deprecated_catch \
+81 include $(ERL_TOP)/make/otp_release_targets.mk
+89 $(INSTALL_DATA) image.jpg erlang.png ex_htmlWindow.html $(EXRELSYSDIR)
+lib/asn1/src/Makefile
+57 asn1ct_func \
+103 ERL_COMPILE_FLAGS += \
+136 $(EBIN)/asn1ct.$(EMULATOR):asn1ct.erl
+137 $(V_ERLC) -b$(EMULATOR) -o$(EBIN) $(ERL_COMPILE_FLAGS) -Dvsn=\"$(VSN)\" $<
+139 $(EBIN)/asn1ct_func.$(EMULATOR): asn1ct_func.erl
+140 $(V_ERLC) -o$(EBIN) $(ERL_COMPILE_FLAGS) -I../rt_templates $<
+201 $(EBIN)/asn1ct_func.$(EMULATOR) \
+lib/dialyzer/src/Makefile
+58 dialyzer_cl_parse \
+79 typer \
+80 typer_core
+99 ERL_COMPILE_FLAGS += -Werror
+100 ERL_COMPILE_FLAGS += +warn_export_vars +warn_unused_import +warn_missing_spec +warn_obsolete_bool_op
+118 $(EBIN)/dialyzer_cl_parse.$(EMULATOR): dialyzer_cl_parse.erl ../vsn.mk
+119 $(erlc_verbose)erlc -W  $(ERL_COMPILE_FLAGS) -DVSN="\"v$(VSN)\"" -o$(EBIN) dialyzer_cl_parse.erl
+122 $(erlc_verbose)erlc -W  $(ERL_COMPILE_FLAGS) -DVSN="\"v$(VSN)\"" -o$(EBIN) dialyzer_plt.erl
+125 $(erlc_verbose)erlc -W  $(ERL_COMPILE_FLAGS) -DVSN="\"v$(VSN)\"" -o$(EBIN) dialyzer_cplt.erl
+128 $(erlc_verbose)erlc -W  $(ERL_COMPILE_FLAGS) -DVSN="\"v$(VSN)\"" -o$(EBIN) dialyzer_iplt.erl
+130 $(EBIN)/typer.$(EMULATOR): typer.erl ../vsn.mk
+131 $(erlc_verbose)erlc -W  $(ERL_COMPILE_FLAGS) -DVSN="\"v$(VSN)\"" -o$(EBIN) typer.erl
+lib/syntax_tools/src/Makefile
+60 prettypr.erl merl.erl merl_transform.erl
+86 rm -f ./merl_transform.beam
+100 $(EBIN)/merl_transform.beam: $(EBIN)/merl.beam ./merl_transform.beam \
+103 $(V_ERLC) -pa $(ERL_TOP)/lib/syntax_tools/src $(ERL_COMPILE_FLAGS) -o $(EBIN) merl_transform.erl
+104 ./merl_transform.beam: ./merl_transform.erl $(EBIN)/merl.beam \
+106 $(V_ERLC) -DMERL_NO_TRANSFORM $(ERL_COMPILE_FLAGS) -o ./ $<
+137 EXTRA_DEP_DEPENDENCIES=$(EBIN)/merl_transform.beam
+lib/stdlib/src/erl_eval.erl
+217 exprs(Exprs, Bs) ->
+233 exprs(Exprs, Bs, Lf) ->
+258 exprs(Exprs, Bs, Lf, Ef) ->
+272 exprs([E], Bs0, Lf, Ef, RBs, FUVs) ->
+274 exprs([E|Es], Bs0, Lf, Ef, RBs, FUVs) ->
+2398 partial_eval(Expr) ->
+lib/compiler/src/beam_ssa_pre_codegen.erl
+2417 opt_get_list_is([#b_set{op=get_hd,dst=Hd,
+2436 opt_get_list_is([I|Is], Res, Acc, Changed) ->
+2438 opt_get_list_is([], _Res, Acc, Changed) ->
+lib/compiler/src/beam_ssa_codegen.erl
+296 need_heap_is([#cg_alloc{words=Words}=Alloc0|Is], N, Acc) ->
+299 need_heap_is([#cg_set{anno=Anno,op=bs_create_bin}=I0|Is], N, Acc) ->
+306 need_heap_is([#cg_set{op=Op,args=Args}=I|Is], N, Acc) ->
+320 need_heap_is([], N, Acc) ->
+lib/compiler/src/compile.erl
+1152 expand_opts(Opts0) ->
+1795 core_passes(CoreStatus) ->
+1824 kernel_passes() ->
+1871 asm_passes() ->
+2156 transforms(Os) -> [ M || {parse_transform,M} <- Os ].

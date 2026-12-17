@@ -1,0 +1,1594 @@
+[
+  [
+    "ct_ssh",
+    "handle_msg/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "demo",
+    "init/1",
+    160,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "sudoku_gui",
+    "handle_info/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "dbg_wx_win",
+    "create_menu_item/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "dbg_wx_win",
+    "delete_break/1",
+    4,
+    "different prefix",
+    1,
+    2
+  ],
+  [
+    "dbg_wx_win",
+    "verify/2",
+    14,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "megaco_erl_dist_encoder_mc",
+    "d/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "megaco_erl_dist_encoder_mc",
+    "e/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_partial_decode",
+    "exclusive_decode_1/2",
+    6,
+    "different prefix",
+    3,
+    1
+  ],
+  [
+    "asn1ct_partial_decode",
+    "get_components/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "dbg_iserver",
+    "auto_attach/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "tls_handshake",
+    "enc_handshake/2",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "'-add_nodes/1-lc$^0/1-0-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "'-remove_excludes_and_dups/1-lc$^0/1-0-'/2",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "'-remove_nodes/1-lc$^0/1-0-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "analyse_files/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "collect_apps/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "files2mods1/1",
+    17,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "ct_cover",
+    "get_files/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "ct_cover",
+    "test_files/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "dtls_packet_demux",
+    "do_set_emulated_opts/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "dtls_packet_demux",
+    "handle_call/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "httpd_response",
+    "split_header/2",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "xref_reader",
+    "clauses/4",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "xref_reader",
+    "form/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "snmpc_mib_to_hrl",
+    "ins_mes/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "snmpc_mib_to_hrl",
+    "ins_types/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "snmpc_mib_to_hrl",
+    "insert_defvals2/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "snmpc_mib_to_hrl",
+    "insert_oids2/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "snmpc_mib_to_hrl",
+    "insert_range2/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "dets_server",
+    "handle_info/2",
+    4,
+    "identical prefix",
+    3,
+    3
+  ],
+  [
+    "dets_server",
+    "request/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-add_missing_spec_warnings/3-lc$^1/1-2-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-add_missing_spec_warnings/3-lc$^2/1-1-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-any_control_characters/1-fun-0-'/1",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-check_nifs/2-lc$^2/1-2-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-check_type_2/3-fun-4-'/3",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-export/3-fun-0-'/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-handle_generators/4-lc$^0/1-0-'/1",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-handle_generators/4-lc$^1/1-1-'/1",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-includes_qlc_hrl/2-lc$^0/1-0-'/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-init_fields/3-lc$^0/1-0-'/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "'-remove_non_visible/1-lc$^0/1-0-'/1",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "behaviour_deprecated/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "check_assoc_fields/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "check_export_record_2/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "check_module_name/3",
+    4,
+    "identical prefix",
+    3,
+    3
+  ],
+  [
+    "erl_lint",
+    "check_record_types/6",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "check_remote_self_call/5",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "check_specs/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "check_type_1/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "depr_fa/4",
+    5,
+    "different prefix",
+    1,
+    6
+  ],
+  [
+    "erl_lint",
+    "deprecated_desc/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "exist_any_record/3",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "exist_native_record_field/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "expr_check_match_zero/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "extract_modifiers/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "filter_generators/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "fun_clauses1/3",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "func_location_error/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "gexpr/3",
+    4,
+    "different prefix",
+    9,
+    12
+  ],
+  [
+    "erl_lint",
+    "handle_bitstring_gen_pat/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "icrt_export/5",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "ignore_predefined_funcs/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "is_fa_list/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "is_pattern_expr_1/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "is_valid_record/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "lc_quals/3",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "lc_quals/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "obsolete_guard/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "only_vars/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "optional_cbs/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "parse_options/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "pat_binsize_var/5",
+    14,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "pat_var/5",
+    14,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "pattern/4",
+    4,
+    "different prefix",
+    6,
+    7
+  ],
+  [
+    "erl_lint",
+    "pre_scan/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "reached_functions/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_lint",
+    "record_def/5",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "removed_desc/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "taint_stack_var/3",
+    4,
+    "identical prefix",
+    3,
+    3
+  ],
+  [
+    "erl_lint",
+    "unsafe_desc/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_lint",
+    "unsafe_fa/4",
+    5,
+    "different prefix",
+    1,
+    6
+  ],
+  [
+    "asn1ct_check",
+    "categorize_arg/3",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "check_class/2",
+    4,
+    "different prefix",
+    1,
+    5
+  ],
+  [
+    "asn1ct_check",
+    "check_class_fields/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "check_defaultfields/3",
+    24,
+    "different prefix",
+    2,
+    3
+  ],
+  [
+    "asn1ct_check",
+    "check_each_alternative2/3",
+    4,
+    "different prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "check_each_alternative2/4",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "check_each_component2/4",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "check_enum_ext/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "check_enum_number_root/4",
+    4,
+    "identical prefix",
+    11,
+    11
+  ],
+  [
+    "asn1ct_check",
+    "check_fieldname_element/3",
+    15,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "check_unique_sequence_tags0/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "componentlist_comprel/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "componentrelation_leadingattr/5",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "convert_back/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "expand_valuedef_type/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "filter_extensions/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "format_error/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "gen_incl1/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "generate_automatic_tags1/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "get_OCFType/3",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "get_ObjectClassFieldType_classdef/2",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "get_canonic_type/3",
+    4,
+    "different prefix",
+    1,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "get_class_def/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "get_components/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "get_fieldname_element/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "get_referenced_fieldname/1",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "get_referenced_type/3",
+    10,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "hex_to_int/1",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "imported1/2",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "include_default_type1/2",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "instance_of_constraints/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "is_mandatory_class_field/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "leading_attr_index1/5",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "match_args/4",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "match_syntax/4",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "maybe_open_type/4",
+    10,
+    "different prefix",
+    2,
+    11
+  ],
+  [
+    "asn1ct_check",
+    "normalize_seq_or_set/6",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "notify_if_not_ptype/2",
+    4,
+    "identical prefix",
+    9,
+    9
+  ],
+  [
+    "asn1ct_check",
+    "parse_objectset/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "preprocess_syntax_1/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "range_union_1/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "remove_duplicate_objects_1/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "resolve_value1/3",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "simplify_element_set_type/3",
+    5,
+    "different prefix",
+    2,
+    5
+  ],
+  [
+    "asn1ct_check",
+    "simplify_element_sets/3",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "asn1ct_check",
+    "single_value_collapse_1/1",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "smart_collapse/1",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "sortable_type/2",
+    4,
+    "identical prefix",
+    3,
+    3
+  ],
+  [
+    "asn1ct_check",
+    "tag_untagged_choice/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "textual_order/3",
+    10,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "tuple2complist/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "untagged_choice/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "asn1ct_check",
+    "validate_oid/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "'-is_limited/2-fun-0-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "'-map_put/2-lc$^0/1-0-'/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "'-separate_key/1-lc$^1/1-1-'/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "'-set_filter/2-lc$^0/1-0-'/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "'-set_to_string/1-lc$^0/1-0-'/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "are_all_limited/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "build_field_dict/6",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "field_diffs/5",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "get_mod_record_types/3",
+    6,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "inf_record_elements/4",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "inf_tuple_sets/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "inf_tuples_in_sets2/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "is_binary/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_types",
+    "is_boolean/1",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_types",
+    "lookup_native_record_mod/3",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "lookup_record/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "lookup_record/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "map_from_form/6",
+    4,
+    "different prefix",
+    19,
+    1
+  ],
+  [
+    "erl_types",
+    "nominal_set_absorb/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "normalise_map_optionals/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "promote_to_mand/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "record_fields_to_string/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "site_module/1",
+    7,
+    "different prefix",
+    2,
+    2
+  ],
+  [
+    "erl_types",
+    "subtract_union/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "erl_types",
+    "subtract_union/4",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "sup_record_fields/4",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "sup_tuple_sets/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "t_has_var_list/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "t_inf/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "erl_types",
+    "t_inf_lists_strict/3",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "t_var_names/1",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "unify_lists_table_only/3",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "erl_types",
+    "validate_map_elements/1",
+    4,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "atomic_bin/3",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "attributes/1",
+    9,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "bimap_get/3",
+    7,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "bimap_update_lookup/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "combine/1",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "combine_bin_segs/1",
+    4,
+    "identical prefix",
+    5,
+    5
+  ],
+  [
+    "beam_core_to_ssa",
+    "find_loc/3",
+    10,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "gen_phis/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "get_free/3",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "get_match/2",
+    4,
+    "different prefix",
+    3,
+    6
+  ],
+  [
+    "beam_core_to_ssa",
+    "gexpr_test/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "group_native_records/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "handle_bin_con_not_possible/1",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "integer_fits_and_is_expandable/2",
+    4,
+    "identical prefix",
+    2,
+    2
+  ],
+  [
+    "beam_core_to_ssa",
+    "is_defined/2",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "line_anno/1",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "map_remove_dup_keys/2",
+    4,
+    "different prefix",
+    5,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "map_split_pairs_1/5",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "match_guard_1/3",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "opt_single_valued/3",
+    4,
+    "different prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "pat_mark_unused/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "pattern_bin/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "primop/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "remove_unreachable/2",
+    6,
+    "different prefix",
+    2,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "restore_vars/2",
+    4,
+    "different prefix",
+    1,
+    2
+  ],
+  [
+    "beam_core_to_ssa",
+    "select_bin_int/1",
+    4,
+    "identical prefix",
+    5,
+    5
+  ],
+  [
+    "beam_core_to_ssa",
+    "select_extract_map/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "select_extract_record/4",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "select_extract_tuple/3",
+    4,
+    "identical prefix",
+    1,
+    1
+  ],
+  [
+    "beam_core_to_ssa",
+    "squeeze_clauses/5",
+    4,
+    "different prefix",
+    3,
+    1
+  ]
+]

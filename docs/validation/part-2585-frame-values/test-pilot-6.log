@@ -1,0 +1,15 @@
+{"Partial":true,"SelectedCount":13,"TotalCount":10718}
+PASS compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames
+PASS compiler/beam/allocates-frames-only-on-the-required-part-of-a-tagged-choice
+PASS compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler
+PASS compiler/beam/reuses-disjoint-try-tag-stack-slots
+PASS compiler/beam/places-independent-protected-frames-after-literal-entry-guard
+PASS compiler/beam/shares-checked-prefix-before-nested-tuple-retry
+PASS compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless
+PASS compiler/beam/allocates-catch-frame-only-on-protected-branch
+PASS compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result
+PASS compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection
+PASS compiler/beam/localizes-guarded-receive-recurrence-frames
+PASS compiler/beam/reuses-a-retired-slot-only-on-the-owned-checked-call-path
+PASS compiler/beam/reuses-retired-entry-slot-before-following-call
+13/13 passed

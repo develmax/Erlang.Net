@@ -7,6 +7,16 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed class BranchStackRewrites
     {
+        internal bool ValuesOnly { get; init; }
+
+        internal Lazy<BeamProjectionFlow>? Flow { get; init; }
+
+        internal Dictionary<(int Index, int Ordinal), int> XOperands { get; } = [];
+
+        internal Dictionary<int, int[]> CallKills { get; } = [];
+
+        internal Dictionary<int, int[]> ValueSites { get; } = [];
+
         internal HashSet<int> Removed { get; } = [];
 
         internal Dictionary<(int Index, int Slot), BeamOperand> Reads { get; } = [];
@@ -16,7 +26,10 @@ internal sealed partial class BeamModuleCompiler
         internal HashSet<int> ExtraHeapRoots { get; } = [];
     }
 
-    private byte[]? ReallocateComplexBranchFrames(ReadOnlyMemory<byte> code, int labelCount)
+    private byte[]? ReallocateComplexBranchFrames(ReadOnlyMemory<byte> code, int labelCount) =>
+        RewriteBranchFrames(code, labelCount, valuesOnly: true);
+
+    private byte[]? RewriteBranchFrames(ReadOnlyMemory<byte> code, int labelCount, bool valuesOnly)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
@@ -27,6 +40,7 @@ internal sealed partial class BeamModuleCompiler
         var (body, operands) = decoded;
         var layouts = new Dictionary<int, (int Count, int[] Slots)>();
         var rewrites = new BranchStackRewrites();
+        var flow = new Lazy<BeamProjectionFlow>(() => new BeamProjectionFlow(body));
         int start = 0;
         for (int end = 0; end < body.Count; end++)
         {
@@ -55,20 +69,37 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            var changes = new BranchStackRewrites();
-            if (PlanBranchStackSlots(
+            var changes = new BranchStackRewrites { ValuesOnly = valuesOnly, Flow = flow };
+            var planned = PlanBranchStackSlots(
                 body,
                 entry,
                 end,
                 allowGcBifExceptionExit: true,
                 allowAtomicProjectionAliasing: true,
                 rewrites: changes
-            ) is not { Trim: null } layout)
+            );
+
+            if (planned is not { Trim: null } layout)
             {
                 continue;
             }
 
             layouts.Add((int)label.Value, (layout.Count, layout.Slots));
+            foreach (var (index, killed) in changes.CallKills)
+            {
+                rewrites.CallKills.Add(index, killed);
+            }
+
+            foreach (var (index, registers) in changes.ValueSites)
+            {
+                rewrites.ValueSites.Add(index, registers);
+            }
+
+            foreach (var (site, register) in changes.XOperands)
+            {
+                rewrites.XOperands.Add(site, register);
+            }
+
             rewrites.Removed.UnionWith(changes.Removed);
             rewrites.ExtraHeapRoots.UnionWith(changes.ExtraHeapRoots);
             foreach (var (use, operand) in changes.Reads)

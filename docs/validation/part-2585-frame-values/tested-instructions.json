@@ -1,0 +1,481 @@
+{
+  "asn1ct_check": {
+    "after": 144,
+    "before": 144,
+    "changedFrameWidths": {
+      "call_Func/5": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ]
+      ],
+      "check_object/3": [
+        [
+          7,
+          6
+        ],
+        [
+          9
+        ],
+        [
+          7
+        ]
+      ],
+      "check_valuedef/2": [
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          10
+        ]
+      ],
+      "duplicate_def/3": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "get_canonic_type/3": [
+        [
+          1
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ]
+      ],
+      "instantiate_ptype/3": [
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ]
+      ],
+      "match_syntax_objset/3": [
+        [
+          0,
+          0
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "maybe_illicit_implicit_tag/3": [
+        [],
+        [
+          5
+        ],
+        [
+          4
+        ]
+      ],
+      "normalize_bitstring/3": [
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 451
+  },
+  "asn1ct_partial_decode": {
+    "after": 13,
+    "before": 13,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 27
+  },
+  "beam_core_to_ssa": {
+    "after": 47,
+    "before": 47,
+    "changedFrameWidths": {
+      "build_bin_seg/6": [
+        [
+          7,
+          5
+        ],
+        [
+          10
+        ],
+        [
+          9
+        ]
+      ],
+      "try_cg_guard/6": [
+        [
+          9
+        ],
+        [
+          14
+        ],
+        [
+          12
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 343
+  },
+  "cdv_wx": {
+    "after": 17,
+    "before": 17,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 29
+  },
+  "ct_cover": {
+    "after": 7,
+    "before": 7,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  },
+  "ct_ssh": {
+    "after": 91,
+    "before": 91,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 95
+  },
+  "dbg_iserver": {
+    "after": 24,
+    "before": 24,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 39
+  },
+  "dbg_wx_win": {
+    "after": 12,
+    "before": 12,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  },
+  "demo": {
+    "after": 30,
+    "before": 30,
+    "changedFrameWidths": {
+      "init/1": [
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          9
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 32
+  },
+  "dets_server": {
+    "after": 24,
+    "before": 24,
+    "changedFrameWidths": {
+      "do_internal_open/3": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ]
+      ],
+      "do_link/2": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 36
+  },
+  "dtls_packet_demux": {
+    "after": 34,
+    "before": 34,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 45
+  },
+  "erl_lint": {
+    "after": 146,
+    "before": 146,
+    "changedFrameWidths": {
+      "fun_clauses/3": [
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ]
+      ],
+      "ginit_fields/6": [
+        [
+          4
+        ],
+        [
+          9
+        ],
+        [
+          6
+        ]
+      ],
+      "is_guard_test2/2": [
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ]
+      ],
+      "start_state/2": [
+        [
+          1,
+          2
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 612
+  },
+  "erl_types": {
+    "after": 205,
+    "before": 205,
+    "changedFrameWidths": {
+      "get_modules_mentioned/4": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ]
+      ],
+      "map_pairwise_merge/3": [
+        [],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "map_pairwise_merge_foldr/4": [
+        [],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "remote_from_form/8": [
+        [
+          2,
+          13
+        ],
+        [
+          15
+        ],
+        [
+          14
+        ]
+      ],
+      "subtract_nominal_sets/2": [
+        [],
+        [
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 540
+  },
+  "ex_webview": {
+    "after": 23,
+    "before": 23,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 29
+  },
+  "httpd_response": {
+    "after": 17,
+    "before": 17,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 28
+  },
+  "megaco_erl_dist_encoder_mc": {
+    "after": 14,
+    "before": 14,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 16
+  },
+  "megaco_filter": {
+    "after": 11,
+    "before": 11,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 21
+  },
+  "mod_dir": {
+    "after": 12,
+    "before": 12,
+    "changedFrameWidths": {
+      "format/4": [
+        [
+          12
+        ],
+        [
+          16
+        ],
+        [
+          13
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 19
+  },
+  "snmpc_mib_to_hrl": {
+    "after": 14,
+    "before": 14,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 26
+  },
+  "snmpm_usm": {
+    "after": 35,
+    "before": 35,
+    "changedFrameWidths": {
+      "authenticate_incoming/4": [
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    "gained": [],
+    "lost": [],
+    "otp": 41
+  },
+  "ssh_fsm_kexinit": {
+    "after": 12,
+    "before": 12,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 16
+  },
+  "sudoku_gui": {
+    "after": 15,
+    "before": 15,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  },
+  "tls_handshake": {
+    "after": 3,
+    "before": 3,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 16
+  },
+  "xref_reader": {
+    "after": 8,
+    "before": 8,
+    "changedFrameWidths": {},
+    "gained": [],
+    "lost": [],
+    "otp": 22
+  }
+}

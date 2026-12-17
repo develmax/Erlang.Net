@@ -1,0 +1,17 @@
+{
+  "base": "34afb38e548e22505bfe79470035ef9bfc9e4903",
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "sources": {
+    "src/Compiler/Erlang.Compiler/Compilation/Optimization/Construction/BeamModuleCompiler.HeapAllocation.cs": "ee6cb8e2c1ac032995d72efddbb728e85686fb91a0dd0ec72da7f0383f8b826a",
+    "tests/Erlang.Tests/Compiler/Beam/BeamCheckedNestedTupleRetryChecks.cs": "18a1b1fed5dbd5b3781ecde83938330fda707146225bb9328e98860e28bb2100"
+  },
+  "compiler": "4fd3470b638e592452daf0e764e831d32bb4e618af8ce1261f119928860067d6",
+  "tests": "24473525f42f538f95c63562943c4381707253b2b44010e053bc80495a320271",
+  "parent": "de74f984ce9f94e08138b433b0832b45d8ae0e10ce4e999ad48bedf30c4baea8",
+  "corpus": "d76fc5acbe37fadaaac58230d8b4c9564e4c527f6b21edf88fa735dfc76350ef",
+  "probe": {
+    "before": "4754432e04c8bf6dcf7beb6731b6aca74b3eed3d603e6a74b0ec82bbebec77d3",
+    "after": "c9e9c579878ea8f420b24c4232aa19644fd90295e297c4d898a2b8415037d2b8",
+    "heap_probe": "b9d040b39beb902983b108dba0de86c4d53290a72b615b187ae9749989d704cf"
+  }
+}

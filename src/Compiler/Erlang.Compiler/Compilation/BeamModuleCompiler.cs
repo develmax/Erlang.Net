@@ -2074,7 +2074,9 @@ internal sealed partial class BeamModuleCompiler(
         code = RemoveRepeatedFallthroughFrameWrites(code, labelCount) ?? code;
         code = ClearProtectedSendArgumentRoots(code, labelCount) ?? code;
         code = CompactDisjointTrySlotLifetimes(code, labelCount) ?? code;
-        code = ReallocateComplexBranchFrames(code, labelCount) ?? code;
+        // Propagate copies before typed guard operands constrain their inputs.
+        // Stack allocation runs separately once projection simplification ends.
+        code = RewriteBranchFrames(code, labelCount, valuesOnly: false) ?? code;
         code = PlaceGuardedEffectFrames(code, labelCount) ?? code;
         code = AnnotateSavedConsRecordFields(code, labelCount) ?? code;
         code = ScheduleDeclaredNativeFrameEntry(code, labelCount) ?? code;
@@ -2234,6 +2236,9 @@ internal sealed partial class BeamModuleCompiler(
 
         code = CompactConsSendInputs(code, labelCount) ?? code;
         code = ScheduleClosedCallProjections(code, ref labelCount);
+        // Simplify projections and their failure paths before fixing the
+        // homes of temporary values that those simplifications can remove.
+        code = ReallocateComplexBranchFrames(code, labelCount) ?? code;
         // Calls in independent arms now have their final trim epochs.
         code = SinkLinearTupleCalls(code, labelCount) ?? code;
         code = ScheduleCopiedTupleInputs(code, labelCount) ?? code;
@@ -2245,6 +2250,15 @@ internal sealed partial class BeamModuleCompiler(
         // A capture may become the final use of its X argument only
         // after frame compaction and argument copies have settled.
         code = FoldTerminalClosureFrames(code, labelCount, retiredCaptureOnly: true) ?? code;
+        // need_heap_is runs on scheduled instructions. Until the projection
+        // registers are final a separate check marks the live X prefix at a
+        // construction boundary used by call-result forwarding and trimming.
+        if (code.Span.Contains(TestHeap)
+            && DecodeLateAtomicProjectionSlots(code, labelCount) is { } scheduledHeap)
+        {
+            code = CombineConstructionHeapChecks(code, scheduledHeap.Body, projectionsScheduled: true) ?? code;
+        }
+
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

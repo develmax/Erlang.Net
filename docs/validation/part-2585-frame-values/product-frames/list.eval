@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),
+{beam_file,_,_,_,_,Fs}=beam_disasm:file(File),
+[io:format("~p ~w~n",[F,[N || {allocate,N,_}<-Is]])||{function,F,_,_,Is}<-Fs],
+halt().

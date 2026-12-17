@@ -61,7 +61,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         int frame = (int)body[allocation].Operands[0].Value;
-        if (frame < 2 || frame > BeamOperandParameters.MaximumRegister)
+        if (frame < (rewrites?.ValuesOnly == true ? 1 : 2) || frame > BeamOperandParameters.MaximumRegister)
         {
             return null;
         }
@@ -349,14 +349,34 @@ internal sealed partial class BeamModuleCompiler
         ComputeLive();
         if (rewrites is not null)
         {
-            if (!TryPlanBranchStackCopies(
+            if (!rewrites.ValuesOnly && !TryPlanBranchStackCopies(
                 body,
                 start,
                 effects,
                 live,
                 exceptional,
                 rewrites
-            ) || rewrites.Removed.Count == 0)
+            ))
+            {
+                return null;
+            }
+
+            if (rewrites.ValuesOnly)
+            {
+                return hasBackEdge || trim != end || exceptional is not null
+                    ? null
+                    : AllocateFrameValues(
+                        body,
+                        entry,
+                        allocation,
+                        end,
+                        effects,
+                        live,
+                        rewrites
+                    );
+            }
+
+            if (rewrites.Removed.Count == 0)
             {
                 return null;
             }

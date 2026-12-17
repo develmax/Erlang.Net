@@ -1,8 +1,32 @@
 # Architecture decisions
 
+## Keep folded list reads live until scheduling is final — 2026-12-17
+
+Part 2591 treats both destinations of a fused list read as consumers of one input interval. Preserve the post-kill X0 reload and combine heap reservations across non-collecting projections after register assignment. [Validation](validation/part-2591-frame-repair/README.md).
+
 ## Keep parse-transform provider selection explicit — 2026-12-17
 
 Use an explicitly selected BEAM image in a fresh runtime or an already prepared and published BEAM image in a caller-owned host. Verify provider ownership and reject unknown transformed form changes. Use OTP-compatible string and file services for the comment scanner. Do not loosen loader admission or equate transformed form equality with binary equality. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
+## Preserve a call result until a live edge crosses a clobber — 2026-12-17
+
+Prove availability of X0 through live successor paths. Keep the continuation at width zero after the last spill disappears. Calls on cold branches still require a save when a later restore reads the value. [Validation](validation/part-2589-yregs/README.md).
+
+## Use distinct X lifetimes for projection inputs and outputs — 2026-12-17
+
+Protect the original X0 for failures. A temporary list tail can occupy the former cons register after the read. Check outstanding intervals, the other destination, live X operands and collection boundaries. [Validation](validation/part-2588-projections/README.md).
+
+## Track saved call results through live edges — 2026-12-17
+
+A value used on the failure path can die earlier on the successful path. Prove X0 survives on every live edge before eliding a save or restore. Keep a promoted capture visible to GC and reject a conflicting X0 definition. [Validation](validation/part-2587-roots/README.md).
+
+## Accumulate construction requirements within a basic block — 2026-12-17
+
+Keep the first reservation and root prefix. Sum words, floats and functions separately. End the scan on control flow, potential GC, unsupported allocations or overflow. A later check can be removed only after intervening construction. [Validation](validation/part-2586-heap/README.md).
+
+## Keep definition identities through branch allocation — 2026-12-17
+
+Separate the legality of removing a copy from the legality of assigning its stack home. Discard tentative substitutions on rejection. Propagate the pre-write state on failure, constrain joins only for live values, and intersect definite definitions before placing call kills. Leave handlers, receive loops and trim epochs to their current owners. [Validation](validation/part-2585-frame-values/README.md).
 
 ## Schedule register promotion after sharing failure paths — 2026-12-17
 

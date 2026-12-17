@@ -1,0 +1,45 @@
+2026-12-17T13:04:45.6619878Z FAIL compiler/beam/checked-list-decoder-tail: System.InvalidOperationException: The checked decoder did not retain its required fields and final tail in the expected registers.
+2026-12-17T13:04:45.6621374Z    at Erlang.Tests.BeamCheckedListDecoderChecks.CheckFields(Byte[] beam, String function, Int32[] tailRegisters, Int32 tailRegister, Int32 expectedSizedFields) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCheckedListDecoderChecks.cs:line 351
+2026-12-17T13:04:45.6622797Z    at Erlang.Tests.BeamCheckedListDecoderChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCheckedListDecoderChecks.cs:line 153
+2026-12-17T13:04:45.6623667Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:04:53.9035392Z FAIL compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots: System.InvalidOperationException: The required inputs and optional remainders were staged in the wrong registers.
+2026-12-17T13:04:53.9036319Z    at Erlang.Tests.BeamRequiredOptionalSequenceDecoderChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamRequiredOptionalSequenceDecoderChecks.cs:line 81
+2026-12-17T13:04:53.9037014Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:04:54.2208239Z FAIL compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers: System.InvalidOperationException: A required sequence spilled a completed field or lost a malformed remainder.
+2026-12-17T13:04:54.2210162Z    at Erlang.Tests.BeamRequiredTableSequenceDecoderChecks.<>c__DisplayClass6_0.<Run>g__Check|1(String function, Int32 frameSize, Int32 splits) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamRequiredTableSequenceDecoderChecks.cs:line 132
+2026-12-17T13:04:54.2211818Z    at Erlang.Tests.BeamRequiredTableSequenceDecoderChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamRequiredTableSequenceDecoderChecks.cs:line 70
+2026-12-17T13:04:54.2212850Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:07.8425820Z FAIL compiler/beam/retains-two-required-sized-string-reads: System.InvalidOperationException: Two proven sized reads did not share the expected frame and error branches.
+2026-12-17T13:05:07.8426635Z    at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamSizedRequiredDecoderPairChecks.cs:line 105
+2026-12-17T13:05:07.8427337Z    at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamSizedRequiredDecoderPairChecks.cs:line 105
+2026-12-17T13:05:07.8428021Z    at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamSizedRequiredDecoderPairChecks.cs:line 105
+2026-12-17T13:05:07.8428570Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:11.1425132Z FAIL compiler/beam/keeps-checked-record-callback-protection: System.InvalidOperationException: A checked record decoder did not retain the expected callback protection. (3, 3, False, False, False, x, 1), (5, 3, True, True, True, x, 0), (4, 3, False, False, False, y, 3), (6, 3, True, True, True, y, 3)
+2026-12-17T13:05:11.1426620Z    at Erlang.Tests.BeamEnrollmentObjectDecoderChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamEnrollmentObjectDecoderChecks.cs:line 186
+2026-12-17T13:05:11.1427410Z    at Erlang.Tests.BeamEnrollmentObjectDecoderChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamEnrollmentObjectDecoderChecks.cs:line 186
+2026-12-17T13:05:11.1428172Z    at Erlang.Tests.BeamEnrollmentObjectDecoderChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamEnrollmentObjectDecoderChecks.cs:line 186
+2026-12-17T13:05:11.1428784Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:12.6508575Z FAIL compiler/beam/keeps-required-prefix-fields-through-optional-join: System.InvalidOperationException: Required fields and the optional value should use the compact join layout.
+2026-12-17T13:05:12.6509988Z    at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168
+2026-12-17T13:05:12.6510768Z    at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168
+2026-12-17T13:05:12.6511520Z    at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168
+2026-12-17T13:05:12.6512131Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:15.0817001Z FAIL compiler/beam/trims-owned-terminal-construction-frames: System.InvalidOperationException: A terminal construction retained dead slots across a call or dropped a used slot.
+2026-12-17T13:05:15.0818013Z    at Erlang.Tests.BeamCheckedResultPayloadChecks.CheckConstructionTrim() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCheckedResultPayloadChecks.cs:line 102
+2026-12-17T13:05:15.0818652Z    at Program.<>c.<<Main>$>b__0_486() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 14014
+2026-12-17T13:05:15.0819316Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:15.6995351Z FAIL compiler/beam/packs-the-terminal-header-list-heap: System.InvalidOperationException: The terminal header list did not use its single live heap reservation.
+2026-12-17T13:05:15.6996838Z    at Erlang.Tests.BeamCheckedResultPayloadChecks.CheckHeaderHeap() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCheckedResultPayloadChecks.cs:line 120
+2026-12-17T13:05:15.6997460Z    at Program.<>c.<<Main>$>b__0_492() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 14075
+2026-12-17T13:05:15.6997934Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:16.3302581Z FAIL compiler/beam/reserves-the-projected-list-return-heap-once: System.InvalidOperationException: The tagged list return split its heap check or lost its live call result.
+2026-12-17T13:05:16.3303485Z    at Erlang.Tests.BeamTerminalProjectedListHeapChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamTerminalProjectedListHeapChecks.cs:line 45
+2026-12-17T13:05:16.3304137Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:05:39.4573778Z FAIL compiler/beam/keeps-interleaved-named-sequence-frames-compact: System.InvalidOperationException: The named sequence did not preserve its compact continuation layout.
+2026-12-17T13:05:39.4575059Z    at Erlang.Tests.BeamInterleavedNamedSequenceChecks.<>c__DisplayClass6_0.<Run>g__Check|1(String name, Int32 frame, Int32 getHeadCount, Int32 exitTailCount) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamInterleavedNamedSequenceChecks.cs:line 201
+2026-12-17T13:05:39.4576359Z    at Erlang.Tests.BeamInterleavedNamedSequenceChecks.Run() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamInterleavedNamedSequenceChecks.cs:line 73
+2026-12-17T13:05:39.4576990Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-12-17T13:10:50.0235706Z 7835/7845 passed
+2026-12-17T13:10:50.3448072Z ##[error]Process completed with exit code 1.
+2026-12-17T13:13:37.9895860Z ##[error]Windows validation matrix finished with failure, runtime evidence with skipped
+2026-12-17T13:13:37.9911723Z ##[error]Process completed with exit code 1.

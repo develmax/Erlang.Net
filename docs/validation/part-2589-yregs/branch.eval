@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),
+{beam_file,_,_,_,_,Fs}=beam_disasm:file(File),
+[io:format("~w~n",[I])||{function,run,_,_,Is}<-Fs,I<-Is],
+{module,beam_branch_join}=code:load_binary(beam_branch_join,File,element(2,file:read_file(File))),
+Results=[begin [V|Vs]=filename:split(Dir),
+ Name=case V of "ebin"->hd(filename:split(filename:absname(Dir))); "."->hd(filename:split(filename:absname(Dir)));_->V end,
+ Expected={Name,filename:join(Vs),db},Expected=beam_branch_join:run(Dir,db) end||Dir<-["a/b","./q","ebin/a","first/second/third"]],
+io:format("~w ~w~n",[length(Results),erlang:md5(term_to_binary(Results))]),halt().

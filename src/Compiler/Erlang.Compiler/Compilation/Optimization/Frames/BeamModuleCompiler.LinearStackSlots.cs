@@ -108,12 +108,22 @@ internal sealed partial class BeamModuleCompiler
                 );
             }
 
-            (int Definition, int Read, int Slot, int Replacement)? split = null;
-            if (nestedCheckedEntriesOnly && allocation is null
-                && PlanTerminalProjectionSlotReuse(body, entry, end) is { } reuse)
+            var sites = branchRewrites?.ValueSites;
+            var callKills = branchRewrites?.CallKills;
+            if (nestedCheckedEntriesOnly && allocation is null)
             {
-                allocation = reuse.Layout;
-                split = (reuse.Definition, reuse.Read, reuse.Slot, reuse.Replacement);
+                var values = new BranchStackRewrites { ValuesOnly = true };
+                allocation = PlanBranchStackSlots(
+                    body,
+                    entry,
+                    end,
+                    linearAllocation: FindEntryFrameAllocation(body, entry, end),
+                    allowGcBifExceptionExit: true,
+                    allowAtomicProjectionAliasing: true,
+                    rewrites: values
+                );
+                sites = values.ValueSites;
+                callKills = values.CallKills;
             }
 
             if (!atomicOnly && useValueLiveness && allocation is null && linear is { } ordered
@@ -166,6 +176,13 @@ internal sealed partial class BeamModuleCompiler
             {
                 BeamInstruction instruction = body[index];
                 int next = body[index + 1].Offset;
+                if (callKills?.TryGetValue(index, out int[]? killed) == true)
+                {
+                    output.Write(code.Span[copied..instruction.Offset]);
+                    WriteFrameInitialization(output, killed);
+                    copied = instruction.Offset;
+                }
+
                 if (branchRewrites?.Removed.Contains(index) == true)
                 {
                     output.Write(code.Span[copied..instruction.Offset]);
@@ -205,6 +222,18 @@ internal sealed partial class BeamModuleCompiler
 
                 if (instruction.Definition.Opcode == InitYRegisters)
                 {
+                    if (sites?.TryGetValue(index, out int[]? initialized) == true)
+                    {
+                        output.Write(code.Span[copied..instruction.Offset]);
+                        if (initialized.Length > 0)
+                        {
+                            WriteFrameInitialization(output, initialized);
+                        }
+
+                        copied = next;
+                        continue;
+                    }
+
                     // Clearing an old slot must leave its live alias intact.
                     int[] cleared = instruction.Operands.Skip(1)
                         .Where(slot => branchRewrites?.Clears.GetValueOrDefault(index)?.Contains((int)slot.Value) != false)
@@ -244,7 +273,17 @@ internal sealed partial class BeamModuleCompiler
                     BeamCompactWriter.Write(output, BeamWire.UnsignedTag, plan.Count - allocatedShift);
                     _ = BeamCompactReader.Read(cursor);
                     copied = offset + cursor.Position;
-                    if (branchRewrites is not null && instruction.Definition.Opcode is Allocate or AllocateHeap)
+                    if (sites?.TryGetValue(index, out int[]? initial) == true)
+                    {
+                        output.Write(code.Span[copied..next]);
+                        if (initial.Length > 0)
+                        {
+                            WriteFrameInitialization(output, initial);
+                        }
+
+                        copied = next;
+                    }
+                    else if (branchRewrites is not null && instruction.Definition.Opcode is Allocate or AllocateHeap)
                     {
                         int[] additional = branchRewrites.Removed.Where(at => entry < at && at < end)
                             .Select(at => plan.Slots[(int)body[at].Operands[1].Value])
@@ -266,19 +305,31 @@ internal sealed partial class BeamModuleCompiler
                     operand++;
                 }
 
+                int ordinal = 0;
                 while (operand < stackOperands.Count && stackOperands[operand].Start < next)
                 {
                     var (from, to, slot) = stackOperands[operand++];
-                    int logicalSlot = split is { } renamed && slot == renamed.Slot
-                        && (index == renamed.Definition || index == renamed.Read) ? renamed.Replacement : slot;
                     output.Write(code.Span[copied..from]);
-                    if (branchRewrites?.Reads.TryGetValue((index, slot), out BeamOperand? replacement) == true)
+                    if (sites?.TryGetValue(index, out int[]? registers) == true)
+                    {
+                        if (branchRewrites?.XOperands.TryGetValue((index, ordinal), out int register) == true)
+                        {
+                            BeamCompactWriter.Write(output, XRegisterTag, register);
+                        }
+                        else
+                        {
+                            BeamCompactWriter.Write(output, YRegisterTag, registers[ordinal]);
+                        }
+
+                        ordinal++;
+                    }
+                    else if (branchRewrites?.Reads.TryGetValue((index, slot), out BeamOperand? replacement) == true)
                     {
                         WriteTupleJoinOperand(output, replacement);
                     }
                     else
                     {
-                        BeamCompactWriter.Write(output, YRegisterTag, plan.Slots[logicalSlot + originalShift] - allocatedShift);
+                        BeamCompactWriter.Write(output, YRegisterTag, plan.Slots[slot + originalShift] - allocatedShift);
                     }
 
                     copied = to;

@@ -1,8 +1,10 @@
 # Semantic differences
 
+Part 2591 restores the decoder and constructor placement contracts in the unprofiled emitter. The independent release pass experiment has a different compiler identity. Branch release equality still needs measurement after the merge. [Validation](validation/part-2591-frame-repair/README.md).
+
 Part 2590 removes the witnessed source-form blocker for the prepared-host merl_transform path. The annotated forms match, but the release image differs: 17,852 bytes versus the 17,592-byte Windows reference. Code differs (4,487 versus 4,103 bytes); the remaining work includes allocation and flow. [Scoped validation](validation/part-2590-merl-transform/README.md).
 
-Part 2584 removed duplicate tag tests in four matching_paths functions and duplicate field reads in two. Result register selection and heap-root changes still prevent the other reads from being shared. The general constructor matrix remains limited to eligible entry clauses. Six pattern_matrix functions still differ after source-path normalization. [Validation](validation/part-2584-match-retries/README.md).
+Part 2589 removed 142 normalized Y references. The direct emitter still materializes some short-circuit booleans where OTP emits a branch. Matching normalized functions cover 958/2549 across 24 differing modules. [Validation](validation/part-2589-yregs/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

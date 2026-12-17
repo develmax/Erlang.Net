@@ -1,0 +1,13 @@
+{"Partial":true,"SelectedCount":11,"TotalCount":10718}
+PASS compiler/beam/runs-generated-parse-transform-with-selected-dependencies
+PASS compiler/beam/checked-list-decoder-tail
+PASS compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots
+PASS compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers
+PASS compiler/beam/retains-two-required-sized-string-reads
+PASS compiler/beam/keeps-checked-record-callback-protection
+PASS compiler/beam/keeps-required-prefix-fields-through-optional-join
+PASS compiler/beam/trims-owned-terminal-construction-frames
+PASS compiler/beam/packs-the-terminal-header-list-heap
+PASS compiler/beam/reserves-the-projected-list-return-heap-once
+PASS compiler/beam/keeps-interleaved-named-sequence-frames-compact
+11/11 passed

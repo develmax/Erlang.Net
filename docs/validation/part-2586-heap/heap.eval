@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),
+{beam_file,_,_,_,_,Fs}=beam_disasm:file(File),
+[io:format("~w ~w~n",[F,[I||I<-Is, is_tuple(I),lists:member(element(1,I),[test_heap,allocate_heap,make_fun3])]])||{function,F,_,_,Is}<-Fs],
+{module,heap_probe}=code:load_binary(heap_probe,File,element(2,file:read_file(File))),
+[H]=heap_probe:bundle(key),key=H(),
+{A,[B]}=heap_probe:nested(first,second),first=A(),second=B(),
+{C,N}=heap_probe:barrier(77),77=C(),N=erlang:phash2(77),
+[D]=heap_probe:fork(true,yes),yes=D(),{E,no}=heap_probe:fork(false,skip),skip=E(),io:format("execution OK~n"),halt().

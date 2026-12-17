@@ -1,0 +1,13 @@
+{
+  "Command": "pwsh -NoProfile -File tools/validate.ps1 -Part All -TestRuntimeVersion 10.0.11",
+  "PackageInputs": "8D97E72ACE191F33FBC278DD5C015AC010CE073A8082C86503BC710FCADD1261",
+  "Previous": "F96831EF78A27C55E72D2904C1EB0019DF66730ABD00C8B8A58851EBDE9F4627",
+  "Parent": "65ed83f289993d3f8094d8a3c6ebb4b4640799f8",
+  "ValidationScript": "3EEFBF3AB54907AE8DE75E074C2317FDF37F68614F20096CB851113D37B18273",
+  "Start": "2026-12-17T15:17:18.7158505+00:00",
+  "SDK": "10.0.400",
+  "Runtime": "10.0.11",
+  "Python": "Python 3.12.3",
+  "ProcessorCount": "3",
+  "FreeBytesAtStart": 10745102336
+}

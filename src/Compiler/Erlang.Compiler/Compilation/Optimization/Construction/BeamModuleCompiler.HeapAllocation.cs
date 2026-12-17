@@ -6,7 +6,8 @@ internal sealed partial class BeamModuleCompiler
 {
     private static byte[]? CombineConstructionHeapChecks(
         ReadOnlyMemory<byte> code,
-        IReadOnlyList<BeamInstruction> body
+        IReadOnlyList<BeamInstruction> body,
+        bool projectionsScheduled = false
     )
     {
         using var output = new MemoryStream();
@@ -15,30 +16,33 @@ internal sealed partial class BeamModuleCompiler
         {
             BeamInstruction first = body[start];
             if (first.Definition.Opcode is not (TestHeap or AllocateHeap)
-                || ReadHeapWords(code, first) is not { } allocation)
+                || ReadConstructionHeap(code, first) is not { } allocation)
             {
                 continue;
             }
 
-            int total = allocation.Words;
+            // beam_ssa_codegen:need_heap_is keeps separate counts for
+            // ordinary words, floating point values and function objects.
+            var total = allocation.Need;
             bool constructed = false;
             List<int>? checks = null;
             for (int index = start + 1; index + 1 < body.Count; index++)
             {
                 BeamInstruction instruction = body[index];
                 byte opcode = instruction.Definition.Opcode;
-                if (opcode is PutTuple or PutList or UpdateRecord)
+                if (opcode is PutTuple or PutList or UpdateRecord or MakeFun)
                 {
                     constructed = true;
                 }
-                else if (opcode == TestHeap && constructed && ReadHeapWords(code, instruction) is { } next
-                    && total <= int.MaxValue - next.Words)
+                else if (opcode == TestHeap && constructed && ReadConstructionHeap(code, instruction) is { } next
+                    && total.TryAdd(next.Need) is { } combined)
                 {
-                    total += next.Words;
+                    total = combined;
                     constructed = false;
                     (checks ??= []).Add(index);
                 }
-                else if (opcode is not (Move or Swap or Line or InitYRegisters))
+                else if (opcode is not (Move or Swap or Line or InitYRegisters)
+                    && !(projectionsScheduled && opcode is GetTupleElement or GetHead or GetTail or GetList))
                 {
                     break;
                 }
@@ -52,7 +56,7 @@ internal sealed partial class BeamModuleCompiler
             // No instruction can collect or enter this sequence between the checks.
             // The initial X roots still suffice, and the constructors define the later values.
             output.Write(code.Span[copied..allocation.Start]);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, total);
+            total.Write(output);
             copied = allocation.End;
             foreach (int redundant in checks)
             {
@@ -71,6 +75,79 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private readonly record struct ConstructionHeapNeed(int Words, int Floats, int Funs)
+    {
+        internal ConstructionHeapNeed? TryAdd(ConstructionHeapNeed other)
+        {
+            if (Words > int.MaxValue - other.Words || Floats > int.MaxValue - other.Floats
+                || Funs > int.MaxValue - other.Funs)
+            {
+                return null;
+            }
+
+            return new(Words + other.Words, Floats + other.Floats, Funs + other.Funs);
+        }
+
+        internal void Write(MemoryStream output)
+        {
+            if (Floats == 0 && Funs == 0)
+            {
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, Words);
+
+                return;
+            }
+
+            BeamCompactWriter.Write(output, ExtendedTag, AllocationList);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, AllocationKinds);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, AllocationWords);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, Words);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, AllocationFloats);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, Floats);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, AllocationFuns);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, Funs);
+        }
+    }
+
+    private static (int Start, int End, ConstructionHeapNeed Need)? ReadConstructionHeap(
+        ReadOnlyMemory<byte> code,
+        BeamInstruction instruction
+    )
+    {
+        int offset = instruction.Offset + 1;
+        var cursor = new BeamCursor(code[offset..]);
+        if (instruction.Definition.Opcode == AllocateHeap)
+        {
+            _ = BeamCompactReader.Read(cursor);
+        }
+
+        int start = offset + cursor.Position;
+        BeamCompactValue first = BeamCompactReader.Read(cursor);
+        if (first.WireTag == BeamWire.UnsignedTag && first.Value > 0 && first.Value <= int.MaxValue)
+        {
+            return (start, offset + cursor.Position, new((int)first.Value, 0, 0));
+        }
+
+        // The emitter uses the canonical three-kind form of beam_asm.
+        // Never discard an unrecognized allocation component.
+        if (first.WireTag != ExtendedTag || first.Value != AllocationList || ReadUnsigned() != AllocationKinds
+            || ReadUnsigned() != AllocationWords || ReadUnsigned() is not { } words
+            || ReadUnsigned() != AllocationFloats || ReadUnsigned() is not { } floats
+            || ReadUnsigned() != AllocationFuns || ReadUnsigned() is not { } funs)
+        {
+            return null;
+        }
+
+        return (start, offset + cursor.Position, new(words, floats, funs));
+
+        int? ReadUnsigned()
+        {
+            var item = BeamCompactReader.Read(cursor);
+
+            return item.WireTag == BeamWire.UnsignedTag && item.Value >= 0 && item.Value <= int.MaxValue
+                ? (int)item.Value : null;
+        }
     }
 
     private static (int Start, int End, int Words)? ReadHeapWords(ReadOnlyMemory<byte> code, BeamInstruction instruction)
