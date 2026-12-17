@@ -661,21 +661,21 @@ internal sealed partial class BeamModuleCompiler
             && mapper is
             {
                 SelfName: null, Clauses: [
+                {
+                    Guard: null, Patterns: [Pattern.Variable source],
+                    Body: Expr.Call
                     {
-                        Guard: null, Patterns: [Pattern.Variable source],
-                        Body: Expr.Call
+                        DynamicRemote: false, Arguments: [Expr.ListComprehension
                         {
-                            DynamicRemote: false, Arguments: [Expr.ListComprehension
+                            Items: [Expr.Tuple output],
+                            Qualifiers: [ComprehensionQualifier.Generator
                             {
-                                Items: [Expr.Tuple output],
-                                Qualifiers: [ComprehensionQualifier.Generator
-                                {
-                                    Strict: false,
-                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
-                                }]
-                            } nested]
-                        }
-                    }]
+                                Strict: false,
+                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                            }]
+                        } nested]
+                    }
+                }]
             }
             && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
             && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
@@ -758,11 +758,27 @@ internal sealed partial class BeamModuleCompiler
         }
         else if (independent)
         {
-            if (LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk)
-                .Any(expression => expression is Expr.Try or Expr.Receive or Expr.Maybe
-                    or Expr.BinaryComprehension or Expr.MapComprehension))
+            // v3_core:expr and beam_core_to_ssa:try_cg can introduce
+            // local definitions within a protected region. A region that
+            // owns none and has no after clause cannot reorder its siblings.
+            bool hasProtectedRegion = false;
+            foreach (var candidateExpression in LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk))
             {
-                return null;
+                if (candidateExpression is Expr.Receive or Expr.Maybe or Expr.BinaryComprehension or Expr.MapComprehension)
+                {
+                    return null;
+                }
+
+                if (candidateExpression is Expr.Try attempt)
+                {
+                    if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || attempt.After is not null
+                        || LocalFunctionEntries.Walk(attempt).Any(child => child is Expr.Fun or Expr.ListComprehension))
+                    {
+                        return null;
+                    }
+
+                    hasProtectedRegion = true;
+                }
             }
 
             core = WithNestedList(OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Core)).ToArray();
@@ -774,6 +790,33 @@ internal sealed partial class BeamModuleCompiler
                     ? ReadConstructorColumnComprehensionOrder(function.Clauses) : null;
             var ssaDefinitions = Ordered(ListComprehensionOrder.Ssa).ToArray();
             definitions = Ordered(ListComprehensionOrder.Definition).ToArray();
+
+            // If a single sequence contains every definition, dispatch
+            // outside it cannot interleave them. Verify identity as well as
+            // cardinality before reusing its Core and SSA traversal.
+            if (hasProtectedRegion && owners.Count == 0 && core.Length == comprehensions.Length + anonymous.Length
+                && (ssaDefinitions.Length != core.Length || definitions.Length != core.Length))
+            {
+                foreach (var definitionSequence in expressions.OfType<Expr.Sequence>())
+                {
+                    if (!OrderedLocalDefinitions(definitionSequence, ListComprehensionOrder.Core)
+                        .SequenceEqual(core, ReferenceEqualityComparer.Instance))
+                    {
+                        continue;
+                    }
+
+                    var localSsa = OrderedLocalDefinitions(definitionSequence, ListComprehensionOrder.Ssa).ToArray();
+                    var localDefinitions = OrderedLocalDefinitions(definitionSequence, ListComprehensionOrder.Definition).ToArray();
+                    if (localSsa.Length == core.Length && localDefinitions.Length == core.Length
+                        && core.ToHashSet(ReferenceEqualityComparer.Instance).SetEquals(localSsa)
+                        && core.ToHashSet(ReferenceEqualityComparer.Instance).SetEquals(localDefinitions))
+                    {
+                        ssaDefinitions = localSsa;
+                        definitions = localDefinitions;
+                        break;
+                    }
+                }
+            }
 
             // Constructor reordering cannot interleave definitions from source clauses that have none.
             if (comprehensions is [{ Qualifiers: [ComprehensionQualifier.Zip] } zip]
@@ -2846,7 +2889,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -2881,13 +2924,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle

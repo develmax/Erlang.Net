@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Spec=#{arguments=>[#{name=>count,long=>"count",type=>integer},#{name=>input,nargs=>list}]},
+Opts=#{progname=>"tool"},
+lists:foreach(fun(Args)->try M:parse(Args,Spec,Opts) of
+ {ok,Values,Commands,_}->io:format("~w~n",[{ok,Values,Commands}]);
+ {error,{Path,Arg,Value,_}}->io:format("~w~n",[{error,Path,Arg,Value}]);
+ Other->io:format("~w~n",[Other]) catch C:E->io:format("~w~n",[{C,E}]) end end,
+ [["-count","3","foo"],[<<"-count">>,<<"9">>,"bar"],["-count","invalid"],["foo"],["foo","bar"]]),
+halt().

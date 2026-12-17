@@ -1,0 +1,42 @@
+{
+  "lib\\edoc-1.5\\ebin\\edoc_tags.beam": {
+    "status": "Different",
+    "expected": "1ad6fade3da5149abd0e2742440a85e5815cb39b22d1c9a86fe848c8582a826e",
+    "actual": "6d30b7ab80b89ca5b84f8d0d5aa9328f16550069fcf55ede81959828cff15a5c"
+  },
+  "lib\\kernel-11.0.4\\ebin\\erts_debug.beam": {
+    "status": "Different",
+    "expected": "5719e86be4f4d86264bed95d57975c17a003842df471cd92cd7d56aadba51d28",
+    "actual": "521cb4e0db031967516717254438cb88b6b0d7e943a1fd99c5cbeb5f68d9b7c4"
+  },
+  "lib\\observer-2.19\\ebin\\observer_app_wx.beam": {
+    "status": "Different",
+    "expected": "6a01d2bf9fd4b0f8be2331eeb81ba1b952e99d8d4dced380f46d6187fd1d9301",
+    "actual": "58e66b355713de4403f9bc3004265a8e3017709d9d04f6ead0fd17d546f1984d"
+  },
+  "lib\\observer-2.19\\ebin\\observer_perf_wx.beam": {
+    "status": "Different",
+    "expected": "8b74e0e18e003c06dadfcdfe50d8395f2b3721feb903eff0a3d2c446faf9d9dd",
+    "actual": "95afbb2c6d17f1903fd2a653d062830510786e7509e6453a226204908c300c8a"
+  },
+  "lib\\observer-2.19\\ebin\\observer_wx.beam": {
+    "status": "Different",
+    "expected": "ee5da51702b973aef817c2b84b0da93970c4128d84542a63f7962f41cacfe0eb",
+    "actual": "1f2db8122176b1e4c3cff1525b8019a1ca8ef09d06cd34567dfedb42402d2a52"
+  },
+  "lib\\ssl-11.7.7\\ebin\\ssl_config.beam": {
+    "status": "Different",
+    "expected": "96287c7d15e5e3ef17bdd5dc01ae6e7ff7d39831bd569b6fed89c22095e455e2",
+    "actual": "533d4222f50779fc4a1fa54f431bb77ff3f9119deba691272e5122258892ef9f"
+  },
+  "lib\\stdlib-8.1\\ebin\\argparse.beam": {
+    "status": "Different",
+    "expected": "9af785c966f3916070be17f3b42b39c59bf6c49633e06d245731f1bdc94736c5",
+    "actual": "7f1ea5aef0730353bf145ef08d31496de821dd7a69670e7edc2e3167c588c11b"
+  },
+  "lib\\wx-2.7\\ebin\\wxe_server.beam": {
+    "status": "Different",
+    "expected": "2a9872dffbeaa2bb6e7f0eeab93a8eb7d087574ca75f32fa75b85de1b0828ceb",
+    "actual": "b30d245e7abac8520ec975159eba0f77d4c4c64f2d3e7c38be337bd6f601b061"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "argparse": {
+    "total": 87,
+    "equal": 16,
+    "old": 14,
+    "gained": [
+      "'-parse/3-lc$^0/1-0-'/1",
+      "'-parse/3-lc$^1/1-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse/3-lc$^0/1-0-'/1",
+      "'-parse/3-lc$^1/1-1-'/1",
+      "parse/3"
+    ],
+    "extra": 0
+  },
+  "edoc_tags": {
+    "total": 49,
+    "equal": 19,
+    "old": 19,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "erts_debug": {
+    "total": 83,
+    "equal": 44,
+    "old": 44,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "observer_app_wx": {
+    "total": 50,
+    "equal": 21,
+    "old": 18,
+    "gained": [
+      "'-build_tree/2-inlined-1-'/2",
+      "'-build_tree/2-lc$^0/1-0-'/1",
+      "'-handle_info/2-lc$^1/1-1-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-build_tree/2-fun-1-'/4",
+      "'-build_tree/2-inlined-0-'/2",
+      "'-build_tree/2-inlined-1-'/2",
+      "'-build_tree/2-lc$^0/1-0-'/1",
+      "'-handle_info/2-lc$^0/1-0-'/1",
+      "'-handle_info/2-lc$^1/1-1-'/1",
+      "build_tree/2",
+      "handle_info/2"
+    ],
+    "extra": 0
+  },
+  "observer_perf_wx": {
+    "total": 101,
+    "equal": 23,
+    "old": 22,
+    "gained": [
+      "'-precalc/4-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-precalc/4-lc$^0/1-0-'/2",
+      "'-precalc/4-lc$^2/1-1-'/4",
+      "precalc/4"
+    ],
+    "extra": 0
+  },
+  "observer_wx": {
+    "total": 63,
+    "equal": 25,
+    "old": 25,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 2
+  },
+  "ssl_config": {
+    "total": 225,
+    "equal": 58,
+    "old": 58,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-validate_versions/2-lc$^1/1-0-'/2",
+      "'-validate_versions/2-lc$^3/1-1-'/2",
+      "group_pairs/1",
+      "validate_versions/2"
+    ],
+    "extra": 0
+  },
+  "wxe_server": {
+    "total": 42,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  }
+}

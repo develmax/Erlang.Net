@@ -24293,6 +24293,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSiblingLists = "Keep recursive list helpers outside a separate protected region.";
+
+    private static void VerifySiblingLists()
+    {
+        const string source = """
+            -module(sibling_lists).
+            -export([read/2,nested/2,inside/1]).
+            read(Names, Values) ->
+                Keys=[{K,true} || K <- Names],
+                Reversed=[lists:reverse(V) || V <- Values],
+                try lists:zip(Keys, Reversed) catch error:function_clause -> length_mismatch end.
+            nested(Rows,Key) ->
+                case Rows of
+                    {values,Xs} ->
+                        Vs=[V || #{Key:=V} <- Xs],
+                        Total=lists:foldl(fun(V,Acc) -> V+Acc end,0,Vs),
+                        N=try length(hd(Xs)) catch _:_ -> 0 end,
+                        {Total,N,[{X,Total} || X <- Vs]};
+                    _ -> none
+                end.
+            inside(Xs) ->
+                try [lists:reverse(X) || X <- Xs] catch error:_ -> bad end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "sibling_lists.erl"));
+        if (!Body("-read/2-lc$^0/1-0-").Any(item => Opcode(item) == GetList)
+            || !Body("-read/2-lc$^1/1-1-").Any(item => Opcode(item) == GetList)
+            || !Body("-nested/2-lc$^0/1-0-").Any(item => Opcode(item) == GetMapElements)
+            || !Body("-nested/2-lc$^2/1-1-").Any(item => Opcode(item) == GetList))
+        {
+            throw new InvalidOperationException(WrongSiblingLists);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSiblingLists);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32238,6 +32281,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();
         VerifyForwardArgs();

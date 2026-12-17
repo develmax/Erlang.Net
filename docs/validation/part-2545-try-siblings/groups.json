@@ -1,0 +1,2777 @@
+[
+  {
+    "reference": "allocate",
+    "generated": "allocate",
+    "functions": 95,
+    "modules": 8,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "arg_map_to_arg_list/4"
+      ],
+      [
+        "argparse",
+        "get_float/3"
+      ],
+      [
+        "argparse",
+        "is_digits/1"
+      ],
+      [
+        "argparse",
+        "match_long/2"
+      ],
+      [
+        "argparse",
+        "run/3"
+      ],
+      [
+        "argparse",
+        "validate_command/2"
+      ],
+      [
+        "argparse",
+        "wrap_line/3"
+      ],
+      [
+        "edoc_tags",
+        "check_types/3"
+      ],
+      [
+        "edoc_tags",
+        "parse_file/4"
+      ],
+      [
+        "edoc_tags",
+        "parse_header/4"
+      ],
+      [
+        "edoc_tags",
+        "parse_spec/4"
+      ],
+      [
+        "edoc_tags",
+        "parse_typedef/4"
+      ],
+      [
+        "erts_debug",
+        "fun_size/3"
+      ],
+      [
+        "erts_debug",
+        "lc_graph_merge/2"
+      ],
+      [
+        "erts_debug",
+        "lc_graph_to_dot/2"
+      ],
+      [
+        "erts_debug",
+        "lcg_demote_indirects/2"
+      ],
+      [
+        "erts_debug",
+        "lcg_locked_before/4"
+      ],
+      [
+        "erts_debug",
+        "map_size/3"
+      ],
+      [
+        "observer_app_wx",
+        "box/3"
+      ],
+      [
+        "observer_app_wx",
+        "build_tree/2"
+      ],
+      [
+        "observer_app_wx",
+        "build_tree2/4"
+      ],
+      [
+        "observer_app_wx",
+        "calc_tree_sizes/6"
+      ],
+      [
+        "observer_app_wx",
+        "init/1"
+      ],
+      [
+        "observer_app_wx",
+        "tree_map/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-fun-0-'/7"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-1-'/9"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-2-'/7"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-4-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-5-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-6-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-7-'/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_2/3"
+      ],
+      [
+        "observer_perf_wx",
+        "destroy_gc/1"
+      ],
+      [
+        "observer_perf_wx",
+        "interval_dialog/2"
+      ],
+      [
+        "observer_perf_wx",
+        "lmax/3"
+      ],
+      [
+        "observer_perf_wx",
+        "make_win/4"
+      ],
+      [
+        "observer_perf_wx",
+        "precalc/4"
+      ],
+      [
+        "observer_perf_wx",
+        "slider/5"
+      ],
+      [
+        "observer_perf_wx",
+        "to_string/1"
+      ],
+      [
+        "observer_wx",
+        "'-stop_servers/1-fun-1-'/4"
+      ],
+      [
+        "observer_wx",
+        "change_node_view/2"
+      ],
+      [
+        "observer_wx",
+        "ensure_mf_h_handler_used/1"
+      ],
+      [
+        "observer_wx",
+        "ensure_rb_module_loaded/1"
+      ],
+      [
+        "observer_wx",
+        "epmd_nodes/1"
+      ],
+      [
+        "observer_wx",
+        "get_nodes/0"
+      ],
+      [
+        "observer_wx",
+        "get_scale/0"
+      ],
+      [
+        "observer_wx",
+        "init/1"
+      ],
+      [
+        "observer_wx",
+        "try_rpc/4"
+      ],
+      [
+        "ssl_config",
+        "'-opt_certs/3-fun-0-'/4"
+      ],
+      [
+        "ssl_config",
+        "'-prio_ecdsa/2-fun-2-'/5"
+      ],
+      [
+        "ssl_config",
+        "'-validate_cert_keys_pems/2-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-fun-2-'/2"
+      ],
+      [
+        "ssl_config",
+        "dh_file/2"
+      ],
+      [
+        "ssl_config",
+        "disable_insecure_fallback/2"
+      ],
+      [
+        "ssl_config",
+        "get_opt_bin/4"
+      ],
+      [
+        "ssl_config",
+        "get_opt_bool/4"
+      ],
+      [
+        "ssl_config",
+        "get_opt_fun/5"
+      ],
+      [
+        "ssl_config",
+        "get_opt_int/6"
+      ],
+      [
+        "ssl_config",
+        "get_opt_list/4"
+      ],
+      [
+        "ssl_config",
+        "get_opt_map/4"
+      ],
+      [
+        "ssl_config",
+        "handle_cipher_option/2"
+      ],
+      [
+        "ssl_config",
+        "handle_dh_file/2"
+      ],
+      [
+        "ssl_config",
+        "handle_eccs_option/1"
+      ],
+      [
+        "ssl_config",
+        "handle_hashsigns_option/2"
+      ],
+      [
+        "ssl_config",
+        "handle_legacy_cert_opt/3"
+      ],
+      [
+        "ssl_config",
+        "handle_legacy_key_opt/3"
+      ],
+      [
+        "ssl_config",
+        "handle_options/5"
+      ],
+      [
+        "ssl_config",
+        "handle_possible_legacy_key_password/2"
+      ],
+      [
+        "ssl_config",
+        "handle_signature_algorithms_option/2"
+      ],
+      [
+        "ssl_config",
+        "handle_supported_groups_option/1"
+      ],
+      [
+        "ssl_config",
+        "mldsa_priv_key_dec/3"
+      ],
+      [
+        "ssl_config",
+        "opt_crl/3"
+      ],
+      [
+        "ssl_config",
+        "opt_extend_keyusage/2"
+      ],
+      [
+        "ssl_config",
+        "opt_handshake/3"
+      ],
+      [
+        "ssl_config",
+        "opt_identity/3"
+      ],
+      [
+        "ssl_config",
+        "opt_keep_secrets/2"
+      ],
+      [
+        "ssl_config",
+        "opt_old_certs/4"
+      ],
+      [
+        "ssl_config",
+        "opt_policies/2"
+      ],
+      [
+        "ssl_config",
+        "opt_protocol_versions/3"
+      ],
+      [
+        "ssl_config",
+        "opt_verify_fun/3"
+      ],
+      [
+        "ssl_config",
+        "pre_1_3_session_opts/1"
+      ],
+      [
+        "ssl_config",
+        "prio_ecdsa/2"
+      ],
+      [
+        "ssl_config",
+        "prio_eddsa/1"
+      ],
+      [
+        "ssl_config",
+        "prio_mldsa/1"
+      ],
+      [
+        "ssl_config",
+        "prio_slhdsa/1"
+      ],
+      [
+        "ssl_config",
+        "prioritize_groups/2"
+      ],
+      [
+        "ssl_config",
+        "split_options/2"
+      ],
+      [
+        "ssl_config",
+        "tuple_to_map/1"
+      ],
+      [
+        "ssl_config",
+        "update_options/3"
+      ],
+      [
+        "wxe_server",
+        "attach_fun/2"
+      ],
+      [
+        "wxe_server",
+        "cleanup/2"
+      ],
+      [
+        "wxe_server",
+        "handle_disconnect/4"
+      ],
+      [
+        "wxe_server",
+        "match_handler/2"
+      ]
+    ]
+  },
+  {
+    "reference": "label",
+    "generated": "absent",
+    "functions": 32,
+    "modules": 7,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "argparse",
+        "'-arg_map_to_arg_list/4-lc$^0/1-0-'/3"
+      ],
+      [
+        "argparse",
+        "'-format_type/1-lc$^0/1-1-'/1"
+      ],
+      [
+        "argparse",
+        "'-format_type/1-lc$^1/1-2-'/1"
+      ],
+      [
+        "argparse",
+        "'-format_type/1-lc$^2/1-0-'/1"
+      ],
+      [
+        "argparse",
+        "'-parse_impl/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "argparse",
+        "'-validate_command/2-lc$^0/1-0-'/2"
+      ],
+      [
+        "argparse",
+        "'-validate_type/3-lc$^0/1-0-'/3"
+      ],
+      [
+        "argparse",
+        "'-validate_type/3-lc$^1/1-1-'/3"
+      ],
+      [
+        "argparse",
+        "'-validate_type/3-lc$^2/1-2-'/3"
+      ],
+      [
+        "edoc_tags",
+        "'-check_types/3-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_tags",
+        "'-check_types/3-lc$^1/1-1-'/1"
+      ],
+      [
+        "edoc_tags",
+        "'-check_types/3-lc$^2/1-2-'/3"
+      ],
+      [
+        "erts_debug",
+        "'-lc_graph_merge/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "erts_debug",
+        "'-lcg_expand_lock_names/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "erts_debug",
+        "'-lcg_expand_lock_names/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "erts_debug",
+        "'-lcg_expand_lock_names/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "erts_debug",
+        "'-lcg_expand_lock_names/1-lc$^3/1-3-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-lc$^1/1-1-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_1/6-lc$^2/1-0-'/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-restart_fetcher/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_wx",
+        "'-epmd_nodes/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_wx",
+        "'-get_nodes/0-fun-0-'/2"
+      ],
+      [
+        "observer_wx",
+        "'-stop_servers/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-opt_sni/3-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-prio_ecdsa/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_ecdsa/2-lc$^1/1-1-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_eddsa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_mldsa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-prio_slhdsa/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "'-update_options/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-inlined-1-'/1"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-lc$^1/1-2-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 22,
+    "modules": 7,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "minimax/5"
+      ],
+      [
+        "edoc_tags",
+        "'-tag_parsers/0-lc$^0/1-0-'/1"
+      ],
+      [
+        "edoc_tags",
+        "'-tags/1-lc$^0/1-0-'/2"
+      ],
+      [
+        "edoc_tags",
+        "check_tags/6"
+      ],
+      [
+        "edoc_tags",
+        "filter_tags/4"
+      ],
+      [
+        "edoc_tags",
+        "scan_lines/4"
+      ],
+      [
+        "edoc_tags",
+        "scan_tag/5"
+      ],
+      [
+        "erts_debug",
+        "is_term_seen/2"
+      ],
+      [
+        "erts_debug",
+        "lcg_expand_lock_names/1"
+      ],
+      [
+        "observer_app_wx",
+        "locate_node/3"
+      ],
+      [
+        "observer_app_wx",
+        "middle/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-add_data_3/5-lc$^0/1-0-'/5"
+      ],
+      [
+        "observer_perf_wx",
+        "'-collect_data/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "strip/3"
+      ],
+      [
+        "observer_wx",
+        "remove_menu_items/2"
+      ],
+      [
+        "ssl_config",
+        "'-binary_cipher_suites/2-lc$^2/1-3-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-ciphers_for_version/3-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-opt_psk_groups/4-lc$^0/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "all_suites/1"
+      ],
+      [
+        "ssl_config",
+        "group_pairs/2"
+      ],
+      [
+        "ssl_config",
+        "handle_option_format/2"
+      ],
+      [
+        "ssl_config",
+        "validate_updated_versions/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "allocate",
+    "functions": 14,
+    "modules": 7,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-validate_command/2-fun-2-'/3"
+      ],
+      [
+        "argparse",
+        "convert_type/4"
+      ],
+      [
+        "argparse",
+        "format_width/3"
+      ],
+      [
+        "erts_debug",
+        "lcg_merge_locks/2"
+      ],
+      [
+        "observer_app_wx",
+        "handle_info/2"
+      ],
+      [
+        "observer_app_wx",
+        "handle_mouse_click/3"
+      ],
+      [
+        "observer_app_wx",
+        "setup_scrollbar/3"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_info/2"
+      ],
+      [
+        "observer_wx",
+        "handle_call/3"
+      ],
+      [
+        "ssl_config",
+        "init_private_key/3"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup_evt_listener/3-fun-0-'/3"
+      ],
+      [
+        "wxe_server",
+        "handle_call/3"
+      ],
+      [
+        "wxe_server",
+        "handle_cast/2"
+      ],
+      [
+        "wxe_server",
+        "start/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "get_tuple_element",
+    "functions": 12,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "get_int/3"
+      ],
+      [
+        "argparse",
+        "parse_positional/3"
+      ],
+      [
+        "edoc_tags",
+        "'-check_type/4-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_app_wx",
+        "'-handle_info/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_app_wx",
+        "box_to_reg/1"
+      ],
+      [
+        "observer_perf_wx",
+        "precalc/1"
+      ],
+      [
+        "observer_wx",
+        "filter_nodedown_messages/1"
+      ],
+      [
+        "ssl_config",
+        "'-opt_sni/3-fun-0-'/1"
+      ],
+      [
+        "ssl_config",
+        "application_atom/2"
+      ],
+      [
+        "ssl_config",
+        "application_int/2"
+      ],
+      [
+        "ssl_config",
+        "application_list/2"
+      ],
+      [
+        "ssl_config",
+        "unambiguous_path/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_eq_exact",
+    "functions": 9,
+    "modules": 6,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "try_global_default/3"
+      ],
+      [
+        "argparse",
+        "validate_action/3"
+      ],
+      [
+        "erts_debug",
+        "cont_dis/3"
+      ],
+      [
+        "observer_app_wx",
+        "draw/4"
+      ],
+      [
+        "observer_wx",
+        "ensure_sasl_started/1"
+      ],
+      [
+        "observer_wx",
+        "pid2panel/2"
+      ],
+      [
+        "ssl_config",
+        "make_next_protocol_selector/1"
+      ],
+      [
+        "ssl_config",
+        "opt_psk_groups/4"
+      ],
+      [
+        "wxe_server",
+        "match_cb/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "move",
+    "functions": 17,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-convert_type/4-lc$^0/1-0-'/4"
+      ],
+      [
+        "argparse",
+        "wrap_text/3"
+      ],
+      [
+        "erts_debug",
+        "'-alloc_blocks_size_1/3-fun-0-'/3"
+      ],
+      [
+        "erts_debug",
+        "size/1"
+      ],
+      [
+        "erts_debug",
+        "sum_block_sizes/3"
+      ],
+      [
+        "observer_perf_wx",
+        "'-draw_borders/4-fun-3-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-precalc/1-lc$^0/1-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-precalc/4-lc$^2/1-1-'/4"
+      ],
+      [
+        "observer_wx",
+        "'-handle_call/3-fun-0-'/3"
+      ],
+      [
+        "observer_wx",
+        "is_rb_compatible/1"
+      ],
+      [
+        "observer_wx",
+        "save_config/1"
+      ],
+      [
+        "ssl_config",
+        "'-emulated_options/4-fun-0-'/3"
+      ],
+      [
+        "ssl_config",
+        "cert_file_error/1"
+      ],
+      [
+        "ssl_config",
+        "get_opt_pos_int/4"
+      ],
+      [
+        "ssl_config",
+        "handle_key/4"
+      ],
+      [
+        "ssl_config",
+        "handle_options/3"
+      ],
+      [
+        "ssl_config",
+        "validate_anon_ciphers/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "allocate",
+    "functions": 17,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "catch_all_positional/2"
+      ],
+      [
+        "argparse",
+        "format_error/1"
+      ],
+      [
+        "edoc_tags",
+        "check_used_type/4"
+      ],
+      [
+        "edoc_tags",
+        "parse_tag/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-slider/5-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data/6"
+      ],
+      [
+        "observer_perf_wx",
+        "add_data_3/5"
+      ],
+      [
+        "observer_perf_wx",
+        "drawRoundedRectangle/6"
+      ],
+      [
+        "observer_perf_wx",
+        "drawText/4"
+      ],
+      [
+        "observer_perf_wx",
+        "draw_borders/4"
+      ],
+      [
+        "observer_perf_wx",
+        "draw_win/4"
+      ],
+      [
+        "observer_perf_wx",
+        "step/3"
+      ],
+      [
+        "observer_perf_wx",
+        "strokeLine/5"
+      ],
+      [
+        "observer_perf_wx",
+        "terminate/2"
+      ],
+      [
+        "ssl_config",
+        "file_error/2"
+      ],
+      [
+        "ssl_config",
+        "handle_trace/3"
+      ],
+      [
+        "wxe_server",
+        "handle_connect/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "allocate",
+    "functions": 10,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "collect_arguments/3"
+      ],
+      [
+        "argparse",
+        "collect_options/4"
+      ],
+      [
+        "argparse",
+        "parse_impl/2"
+      ],
+      [
+        "edoc_tags",
+        "scan_tag_lines/5"
+      ],
+      [
+        "edoc_tags",
+        "scan_tag_lines/7"
+      ],
+      [
+        "observer_app_wx",
+        "'-build_tree2/4-fun-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "strokeLines/2"
+      ],
+      [
+        "ssl_config",
+        "group_pairs/1"
+      ],
+      [
+        "ssl_config",
+        "handle_possible_version_change/4"
+      ],
+      [
+        "ssl_config",
+        "using_curve/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tuple",
+    "functions": 8,
+    "modules": 5,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_tags",
+        "check_type/4"
+      ],
+      [
+        "observer_app_wx",
+        "'-build_tree/2-fun-1-'/4"
+      ],
+      [
+        "observer_app_wx",
+        "draw_link/3"
+      ],
+      [
+        "observer_app_wx",
+        "locate_box/2"
+      ],
+      [
+        "observer_wx",
+        "connect2/3"
+      ],
+      [
+        "observer_wx",
+        "handle_info/2"
+      ],
+      [
+        "ssl_config",
+        "handle_cb_info/1"
+      ],
+      [
+        "wxe_server",
+        "handle_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "allocate",
+    "functions": 6,
+    "modules": 5,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_app_wx",
+        "handle_event/2"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_event/2"
+      ],
+      [
+        "observer_wx",
+        "handle_event/2"
+      ],
+      [
+        "ssl_config",
+        "private_key/1"
+      ],
+      [
+        "wxe_server",
+        "invoke_cb/2"
+      ],
+      [
+        "wxe_server",
+        "terminate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "get_list",
+    "functions": 12,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_tags",
+        "check_types3/3"
+      ],
+      [
+        "edoc_tags",
+        "scan_lines/3"
+      ],
+      [
+        "erts_debug",
+        "'-df/2-lc$^0/1-0-'/3"
+      ],
+      [
+        "erts_debug",
+        "'-df/3-lc$^0/1-0-'/4"
+      ],
+      [
+        "erts_debug",
+        "'-ic/1-lc$^1/1-1-'/1"
+      ],
+      [
+        "erts_debug",
+        "lcg_print_locks/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-handle_event/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "calc_delta/2"
+      ],
+      [
+        "observer_perf_wx",
+        "uppercase/1"
+      ],
+      [
+        "observer_wx",
+        "'-pid2panel/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_wx",
+        "'-remove_menu_items/2-lc$^0/1-1-'/2"
+      ],
+      [
+        "observer_wx",
+        "'-save_config/1-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tuple",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "clean_path/1"
+      ],
+      [
+        "erts_debug",
+        "'-ic/1-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_app_wx",
+        "calc_tree_size/1"
+      ],
+      [
+        "observer_perf_wx",
+        "getSize/1"
+      ],
+      [
+        "observer_perf_wx",
+        "translate/6"
+      ],
+      [
+        "observer_perf_wx",
+        "window_geom/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 6,
+    "modules": 4,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_tags",
+        "throw_error/2"
+      ],
+      [
+        "erts_debug",
+        "'-sum_block_sizes_1/3-fun-0-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "getTextExtent/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setFont/3"
+      ],
+      [
+        "ssl_config",
+        "'-convert_verify_fun/0-fun-0-'/3"
+      ],
+      [
+        "ssl_config",
+        "'-none_verify_fun/0-fun-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 4,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "abbreviated/3"
+      ],
+      [
+        "observer_perf_wx",
+        "init/1"
+      ],
+      [
+        "ssl_config",
+        "filter_for_versions/2"
+      ],
+      [
+        "wxe_server",
+        "init/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 7,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "no_digits/4"
+      ],
+      [
+        "observer_wx",
+        "erl_dist_port/0"
+      ],
+      [
+        "observer_wx",
+        "is_rb_server_running/2"
+      ],
+      [
+        "ssl_config",
+        "assert_version_dep/4"
+      ],
+      [
+        "ssl_config",
+        "session_cb_init_args/1"
+      ],
+      [
+        "ssl_config",
+        "set_opt_new/5"
+      ],
+      [
+        "ssl_config",
+        "tls_validate_version_gap/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate_heap",
+    "functions": 6,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-validate_command/2-fun-3-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "setup_graph_drawing/1"
+      ],
+      [
+        "ssl_config",
+        "'-make_next_protocol_selector/1-fun-1-'/3"
+      ],
+      [
+        "ssl_config",
+        "'-make_next_protocol_selector/1-fun-3-'/3"
+      ],
+      [
+        "ssl_config",
+        "validate_certs_or_anon_ciphers/3"
+      ],
+      [
+        "ssl_config",
+        "warn_override/5"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_eq_exact",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "'-is_valid_option_help/1-fun-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "init_data/2"
+      ],
+      [
+        "ssl_config",
+        "get_internal_active_n/1"
+      ],
+      [
+        "ssl_config",
+        "init_diffie_hellman/3"
+      ],
+      [
+        "ssl_config",
+        "role_error/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_nil",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "add_args/2"
+      ],
+      [
+        "argparse",
+        "wordwrap/5"
+      ],
+      [
+        "erts_debug",
+        "alloc_blocks_size_1/3"
+      ],
+      [
+        "ssl_config",
+        "validate_policy_opts/1"
+      ],
+      [
+        "ssl_config",
+        "verify_use_tickets/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "allocate",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "format_required/3"
+      ],
+      [
+        "observer_perf_wx",
+        "collect_data/3"
+      ],
+      [
+        "observer_perf_wx",
+        "info/3"
+      ],
+      [
+        "ssl_config",
+        "emulated_options/4"
+      ],
+      [
+        "ssl_config",
+        "session_cb_opts/1"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "init_yregs",
+    "functions": 5,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "parse/3"
+      ],
+      [
+        "observer_wx",
+        "setup/1"
+      ],
+      [
+        "observer_wx",
+        "update_node_list/1"
+      ],
+      [
+        "ssl_config",
+        "do_handle_cert_file/2"
+      ],
+      [
+        "ssl_config",
+        "get_opt_of/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_tags",
+        "parse_tags/5"
+      ],
+      [
+        "observer_perf_wx",
+        "restart_fetcher/2"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-fun-2-'/2"
+      ],
+      [
+        "wxe_server",
+        "stop/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_tagged_tuple",
+    "functions": 4,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_app_wx",
+        "draw_tree/3"
+      ],
+      [
+        "observer_app_wx",
+        "handle_sync_event/3"
+      ],
+      [
+        "observer_perf_wx",
+        "handle_sync_event/3"
+      ],
+      [
+        "ssl_config",
+        "prio_params_1/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_eq_exact",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "is_valid_option_help/1"
+      ],
+      [
+        "observer_wx",
+        "terminate/2"
+      ],
+      [
+        "wxe_server",
+        "delete_fun/2"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "move",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_tags",
+        "type_warning/5"
+      ],
+      [
+        "observer_perf_wx",
+        "refresh_panel/4"
+      ],
+      [
+        "ssl_config",
+        "validate_versions/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 3,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_app_wx",
+        "tree_map/3"
+      ],
+      [
+        "observer_wx",
+        "handle_cast/2"
+      ],
+      [
+        "wxe_server",
+        "find_handler/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "allocate",
+    "functions": 30,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "format_default/1"
+      ],
+      [
+        "argparse",
+        "format_description/1"
+      ],
+      [
+        "argparse",
+        "format_type/1"
+      ],
+      [
+        "argparse",
+        "requires_argument/1"
+      ],
+      [
+        "ssl_config",
+        "check_key_legacy_version_dep/2"
+      ],
+      [
+        "ssl_config",
+        "ecdsa_support/1"
+      ],
+      [
+        "ssl_config",
+        "handle_psk/2"
+      ],
+      [
+        "ssl_config",
+        "handle_srp/3"
+      ],
+      [
+        "ssl_config",
+        "handle_user_lookup/2"
+      ],
+      [
+        "ssl_config",
+        "opt_alpn/3"
+      ],
+      [
+        "ssl_config",
+        "opt_cacerts/3"
+      ],
+      [
+        "ssl_config",
+        "opt_certs/3"
+      ],
+      [
+        "ssl_config",
+        "opt_client/3"
+      ],
+      [
+        "ssl_config",
+        "opt_mitigation/3"
+      ],
+      [
+        "ssl_config",
+        "opt_renegotiate/3"
+      ],
+      [
+        "ssl_config",
+        "opt_reuse_sessions/3"
+      ],
+      [
+        "ssl_config",
+        "opt_server/3"
+      ],
+      [
+        "ssl_config",
+        "opt_signature_algs/3"
+      ],
+      [
+        "ssl_config",
+        "opt_signature_algs_not_valid/2"
+      ],
+      [
+        "ssl_config",
+        "opt_supported_groups/3"
+      ],
+      [
+        "ssl_config",
+        "opt_tickets/3"
+      ],
+      [
+        "ssl_config",
+        "opt_use_srtp/3"
+      ],
+      [
+        "ssl_config",
+        "opt_verification/3"
+      ],
+      [
+        "ssl_config",
+        "opt_versions/3"
+      ],
+      [
+        "ssl_config",
+        "valid_signature_algs_cert/3"
+      ],
+      [
+        "ssl_config",
+        "validate_cacerts_pem/2"
+      ],
+      [
+        "ssl_config",
+        "validate_cert_keys_pems/2"
+      ],
+      [
+        "ssl_config",
+        "validate_dh_pem/2"
+      ],
+      [
+        "ssl_config",
+        "validate_present_pem_files/2"
+      ],
+      [
+        "ssl_config",
+        "validate_server_cert_opts/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "allocate",
+    "functions": 22,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-fold_args_map/5-fun-0-'/5"
+      ],
+      [
+        "argparse",
+        "'-validate_command/2-fun-1-'/3"
+      ],
+      [
+        "argparse",
+        "action/4"
+      ],
+      [
+        "argparse",
+        "consume/3"
+      ],
+      [
+        "argparse",
+        "executable/1"
+      ],
+      [
+        "argparse",
+        "format_opt_help/2"
+      ],
+      [
+        "argparse",
+        "get_help/2"
+      ],
+      [
+        "argparse",
+        "handle/4"
+      ],
+      [
+        "argparse",
+        "merge_arguments/3"
+      ],
+      [
+        "argparse",
+        "validate_option/2"
+      ],
+      [
+        "ssl_config",
+        "'-prio_rsa_pss/1-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "assert_client_only/2"
+      ],
+      [
+        "ssl_config",
+        "assert_server_only/2"
+      ],
+      [
+        "ssl_config",
+        "format_ocsp_params/1"
+      ],
+      [
+        "ssl_config",
+        "get_opt/4"
+      ],
+      [
+        "ssl_config",
+        "handle_cert_file/2"
+      ],
+      [
+        "ssl_config",
+        "handle_key_file/2"
+      ],
+      [
+        "ssl_config",
+        "init/2"
+      ],
+      [
+        "ssl_config",
+        "init_certificates/2"
+      ],
+      [
+        "ssl_config",
+        "set_opt_int/6"
+      ],
+      [
+        "ssl_config",
+        "set_opt_list/4"
+      ],
+      [
+        "ssl_config",
+        "validate_use_srtp/1"
+      ]
+    ]
+  },
+  {
+    "reference": "'try'",
+    "generated": "'try'",
+    "functions": 5,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "df/1"
+      ],
+      [
+        "erts_debug",
+        "df/2"
+      ],
+      [
+        "erts_debug",
+        "df/3"
+      ],
+      [
+        "erts_debug",
+        "dis_to_file/2"
+      ],
+      [
+        "wxe_server",
+        "'-invoke_callback_obj/4-fun-0-'/5"
+      ]
+    ]
+  },
+  {
+    "reference": "test,has_map_fields",
+    "generated": "allocate",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "continue_parser/3"
+      ],
+      [
+        "argparse",
+        "maybe_validate/4"
+      ],
+      [
+        "ssl_config",
+        "opt_sni/3"
+      ],
+      [
+        "ssl_config",
+        "opt_stapling/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "move",
+    "functions": 4,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_app_wx",
+        "draw_str/4"
+      ],
+      [
+        "observer_app_wx",
+        "draw_xlink/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setBrush/2"
+      ],
+      [
+        "observer_perf_wx",
+        "setPen/2"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "'-format_width/3-lc$^0/1-0-'/4"
+      ],
+      [
+        "observer_perf_wx",
+        "'-collect_data/3-lc$^2/1-2-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-strokeLines/2-lc$^0/1-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "gc_bif",
+    "generated": "gc_bif",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_tags",
+        "add_type/5"
+      ],
+      [
+        "observer_perf_wx",
+        "make_splines/7"
+      ],
+      [
+        "observer_perf_wx",
+        "spline_tan/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_tuple_element",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erts_debug",
+        "sum_block_sizes_1/3"
+      ],
+      [
+        "observer_wx",
+        "'-epmd_nodes/1-lc$^1/1-1-'/2"
+      ],
+      [
+        "observer_wx",
+        "create_connect_dialog/2"
+      ]
+    ]
+  },
+  {
+    "reference": "absent",
+    "generated": "label",
+    "functions": 3,
+    "modules": 2,
+    "candidate": "v3_core / sys_core_fold",
+    "entries": [
+      [
+        "observer_wx",
+        "'-get_nodes/0-fun-0-'/3"
+      ],
+      [
+        "observer_wx",
+        "'-get_nodes/0-inlined-0-'/2"
+      ],
+      [
+        "wxe_server",
+        "'-cleanup/2-inlined-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate_heap",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "fold_args_map/5"
+      ],
+      [
+        "edoc_tags",
+        "tags/0"
+      ]
+    ]
+  },
+  {
+    "reference": "get_list",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "edoc_tags",
+        "append_lines/1"
+      ],
+      [
+        "observer_perf_wx",
+        "make_lines/6"
+      ]
+    ]
+  },
+  {
+    "reference": "init_yregs",
+    "generated": "line",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "ic/1"
+      ],
+      [
+        "wxe_server",
+        "invoke_callback_fun/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "test,is_lt",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "tuple_size/5"
+      ],
+      [
+        "observer_perf_wx",
+        "splines/7"
+      ]
+    ]
+  },
+  {
+    "reference": "get_hd",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_app_wx",
+        "calc_row_start/3"
+      ],
+      [
+        "observer_perf_wx",
+        "make_lines/4"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "select_val",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "bytes/2"
+      ],
+      [
+        "ssl_config",
+        "check_key_algo_version_dep/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "handle_call/3"
+      ],
+      [
+        "ssl_config",
+        "init_certificate_file/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_wx",
+        "return_to_localnode/2"
+      ],
+      [
+        "ssl_config",
+        "'-is_dtls_configured/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_wx",
+        "stop_servers/1"
+      ],
+      [
+        "wxe_server",
+        "'-handle_call/3-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_lt",
+    "functions": 2,
+    "modules": 2,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "get_ticket_lifetime/0"
+      ],
+      [
+        "wxe_server",
+        "get_wx_object_state/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "get_list",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-handle_info/2-lc$^0/1-0-'/1"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^2/1-2-'/2"
+      ],
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^3/1-3-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "call_fun2",
+    "generated": "call_fun",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "'-emulated_options/4-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-lc$^1/1-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-validate_versions/2-lc$^3/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "move",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-prio_dsa/1-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "'-prio_rsa/1-fun-0-'/2"
+      ],
+      [
+        "ssl_config",
+        "init_cert_key_pair/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "select_val",
+    "functions": 3,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "map_log_level/1"
+      ],
+      [
+        "ssl_config",
+        "option_error/3"
+      ],
+      [
+        "ssl_config",
+        "validate_protocols/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_tuple",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "'-format_help/2-fun-0-'/3"
+      ],
+      [
+        "argparse",
+        "format_help/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "move",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "edoc_tags",
+        "scan_tag_1/5"
+      ],
+      [
+        "edoc_tags",
+        "scan_tag_2/5"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "test,is_nonempty_list",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_app_wx",
+        "calc_col_start/2"
+      ],
+      [
+        "observer_app_wx",
+        "calc_tree_size/4"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "allocate",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "calc_max1/1"
+      ],
+      [
+        "observer_perf_wx",
+        "get_dirty_cpu/1"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "test,is_map",
+    "functions": 2,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "init_cacerts/2"
+      ],
+      [
+        "ssl_config",
+        "init_certs_keys/2"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-format_description/1-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "init_yregs",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "'-format_help/2-lc$^1/1-1-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "default/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_tagged_tuple",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "format_error/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "test,is_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "is_valid_command_help/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "maybe_concat/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nil",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "argparse",
+        "split_to_option/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_list",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "validate/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ge",
+    "generated": "test,is_ge",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "validate_args/3"
+      ]
+    ]
+  },
+  {
+    "reference": "select_val",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "argparse",
+        "validate_type/3"
+      ]
+    ]
+  },
+  {
+    "reference": "return",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "'-dot_print_lock/2-lc$^0/1-0-'/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "select_val",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "dff/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erts_debug",
+        "dot_print_lock/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test_heap",
+    "generated": "test,is_nil",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "fold_size/3"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "erts_debug",
+        "lcg_merge/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_map",
+    "generated": "test,is_tagged_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "remember_term/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "erts_debug",
+        "size/3"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_lt",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_app_wx",
+        "draw_xlink/6"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-draw_win/4-fun-0-'/14"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "get_tuple_element",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "'-setup_graph_drawing/1-lc$^1/1-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_nonempty_list",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "add_data_1/6"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "swap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "add_lines/6"
+      ]
+    ]
+  },
+  {
+    "reference": "jump",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "make_gc/2"
+      ]
+    ]
+  },
+  {
+    "reference": "fmove",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_perf_wx",
+        "spline/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "allocate_heap",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_wx",
+        "default_menus/1"
+      ]
+    ]
+  },
+  {
+    "reference": "move",
+    "generated": "test,is_eq_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "observer_wx",
+        "ensure_rb_mode/2"
+      ]
+    ]
+  },
+  {
+    "reference": "bif",
+    "generated": "bif",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "'-update_options/3-fun-1-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-validate_certs_or_anon_ciphers/3-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_binary",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-validate_protocols/3-fun-0-'/2"
+      ]
+    ]
+  },
+  {
+    "reference": "test,bs_start_match3",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "'-validate_use_srtp/1-fun-0-'/1"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_eq_exact",
+    "generated": "test,is_tuple",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "binary_cipher_suites/2"
+      ]
+    ]
+  },
+  {
+    "reference": "select_tuple_arity",
+    "generated": "select_tuple_arity",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "check_key/1"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "get_hd",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "ciphers_for_version/3"
+      ]
+    ]
+  },
+  {
+    "reference": "trim",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "handle_option_cb_info/2"
+      ]
+    ]
+  },
+  {
+    "reference": "get_tuple_element",
+    "generated": "line",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "handle_options/4"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "opt_signature_algs_valid/3"
+      ]
+    ]
+  },
+  {
+    "reference": "line",
+    "generated": "move",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "ssl_config",
+        "process_options/3"
+      ]
+    ]
+  },
+  {
+    "reference": "get_map_elements",
+    "generated": "test,is_nonempty_list",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "valid_signature_algs/4"
+      ]
+    ]
+  },
+  {
+    "reference": "test,is_ne_exact",
+    "generated": "test,is_ne_exact",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_type / beam_ssa_opt / beam_jump",
+    "entries": [
+      [
+        "ssl_config",
+        "validate_filename/2"
+      ]
+    ]
+  },
+  {
+    "reference": "allocate_heap",
+    "generated": "allocate",
+    "functions": 1,
+    "modules": 1,
+    "candidate": "beam_ssa_pre_codegen / beam_ssa_codegen",
+    "entries": [
+      [
+        "wxe_server",
+        "cleanup_evt_listener/3"
+      ]
+    ]
+  }
+]

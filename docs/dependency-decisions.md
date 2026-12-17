@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2544 reuses the C# list helper builder and map emitter following Apache-2.0 OTP v3_core:lc_tq/5, beam_ssa_codegen and the pinned release list generator instructions. No new dependency. [Validation](validation/part-2544-map-generators/README.md).
+Part 2545 reuses the C# local definition ordering and list helper builder following Apache-2.0 OTP v3_core:expr/2, lc_tq/5 and beam_core_to_ssa:try_cg/7. No new dependency. [Validation](validation/part-2545-try-siblings/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

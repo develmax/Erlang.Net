@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2544. Five new helpers and two callers now agree across edlin_expand, inet, msacc and net. No whole file gains or losses. [Validation](validation/part-2544-map-generators/README.md).
+Part 2545. Six more match including both argparse:parse/3 helpers, the captured map key helper in observer_perf_wx and three functions in observer_app_wx. No whole file gains or losses. [Validation](validation/part-2545-try-siblings/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 
