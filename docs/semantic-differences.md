@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2537. 4 additional functions agree in snmpa_conf, now 113/117. No whole BEAM gains or losses. [Validation](validation/part-2537-projected-masks/README.md).
+Part 2538. 4 additional functions agree in snmpa_conf, now 117/117. Its entire BEAM matches. One new file and zero observed losses. [Validation](validation/part-2538-projected-tails/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

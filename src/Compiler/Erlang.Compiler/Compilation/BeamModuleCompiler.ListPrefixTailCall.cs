@@ -616,7 +616,7 @@ internal sealed partial class BeamModuleCompiler
         // failed shape or key test the original selector must still be live.
         private bool TryEmitProjectedListDispatch(FunctionDefinition function)
         {
-            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not (null or { SelfName: null, CaptureCount: 1, GuardFailure: null })
                 || function.Arity is not (2 or 3) || function.Clauses is not [var first, .., { Guard: null } fallback]
                 || !HasUnconditionalParameters(fallback))
             {
@@ -626,7 +626,7 @@ internal sealed partial class BeamModuleCompiler
             bool separate = function.Arity == 3;
             int selector = !separate && first.Patterns[0] is Pattern.Tuple ? 0 : 1;
             var original = (Pattern.Variable)fallback.Patterns[selector];
-            if (IsWildcard(original) || fallback.Body is not Expr.Call
+            if (recursiveClosure is not null && (selector != 0 || separate) || IsWildcard(original) || fallback.Body is not Expr.Call
                 {
                     Module: null, DynamicRemote: false,
                     Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom reason }, var rejected] }]

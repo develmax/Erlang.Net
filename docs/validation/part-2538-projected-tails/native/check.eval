@@ -1,0 +1,24 @@
+[File,Dir]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+case M of
+ snmpa_conf ->
+  {n,v1,v1,s,l}=M:target_params_entry(n,v1,s,l),
+  {n,v2c,v2c,s,l}=M:target_params_entry(n,v2,s,l),
+  {n,v3,usm,s,l}=M:target_params_entry(n,v3,s,l),
+  try M:target_params_entry(n,bad,s,l) of Z->error(Z) catch error:if_clause->ok end,
+  {"all-rights","all-rights","all-rights",[],[]}=M:community_entry("all-rights"),
+  IP={127,0,0,1}, V6={65535,1,2,3,4,5,6,7},
+  {n,transportDomainUdpIpv4,{IP,162},1500,3,t,p,e,m,2048}=M:target_addr_entry(n,IP,t,p,e,m),
+  {n,transportDomainUdpIpv6,{V6,65535},1500,3,t,p,e,m,2048}=M:target_addr_entry(n,V6,65535,t,p,e,m),
+  {n,transportDomainUdpIpv4,{IP,0},1500,3,t,p,e,m,77}=M:target_addr_entry(n,IP,0,t,p,e,m,77),
+  {n,domain,address,1500,3,t,p,e,[],2048}=M:target_addr_entry(n,domain,address,t,p,e),
+  lists:foreach(fun({I,N})->try M:target_addr_entry(n,I,N,t,p,e,m) of X->error({unexpected,X}) catch error:function_clause->ok end end,
+    [{{1,2,3},0},{{1,2,3,256},0},{{1,2,a,3},0},{V6,65536},{V6,bad},{IP,-1}]),
+  ok=M:write_context_config(Dir,[],["test","other"]),
+  ok=M:write_community_config(Dir,[],[M:community_entry("public")]),
+  ok=M:write_standard_config(Dir,[],[{sysDescr,"hello"},{sysServices,12}]),
+  ok=M:write_agent_config(Dir,[],[{snmpEngineID,"example"},{snmpEngineMaxMessageSize,1024}]),
+  ok=M:write_vacm_config(Dir,[],[{vacmSecurityToGroup,v2c,"public","group"}]),
+  io:format("~w~n",[[begin {ok,B}=file:read_file(filename:join(Dir,F)),{F,B} end || F <- ["context.conf","community.conf","standard.conf","agent.conf","vacm.conf"]]]);
+ _ -> io:format("~w~n",[M])
+end,halt().

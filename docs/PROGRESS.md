@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2537 matched 845/1455 normalized functions, 0/14 candidate files and 8/8 controls. The last corpus inventory remains 854/1366 at Part 2507. [Validation](validation/part-2537-projected-masks/README.md).
+Part 2538 matched 849/1455 normalized functions, 1/14 candidate files and 90/90 controls. snmpa_conf is new since the 854/1366 Part 2507 inventory. The combined 855 is provisional. [Validation](validation/part-2538-projected-tails/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -23946,6 +23946,7 @@ internal static class BeamCallArgumentKillsChecks
             """;
         var code = Code(CodeGeneration.CompileBeamModule(source, "projected_mask.erl"));
         if (Body("dispatch").Count(op => Opcode(op) == TestArity) != 2
+            || Body("closed").Count(op => Opcode(op) == Line) < 4
             || !Body("dispatch").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
             || Body("closed").Any(op => Opcode(op) == IsTuple)
             || Body("closed").Count(op => Opcode(op) == TestArity) != 2
@@ -23958,6 +23959,61 @@ internal static class BeamCallArgumentKillsChecks
         {
             var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
                 ?? throw new InvalidOperationException(WrongProjectedMask);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedFlow = "Preserve alias moves, captured values and guarded retry fields through tail dispatch.";
+
+    private static void VerifyProjectedFlow()
+    {
+        const string source = """
+            -module(projected_flow).
+            -export([table/4,miss/1,alias/1,each/2,fold/2]).
+            table(A,K,B,C) ->
+                X = if K =:= a -> a; K =:= b -> d; K =:= c -> c end,
+                Y = if K =:= a -> a; K =:= b -> d; K =:= c -> e end,
+                finish(A,X,Y,B,C).
+            miss(K) ->
+                X = if K =:= a -> a; K =:= b -> d; K =:= c -> c end,
+                Y = if K =:= a -> a; K =:= b -> d end,
+                finish(X,Y,X,Y,X).
+            alias(K) when K =:= "x" ->
+                A=K, B="first", C="", D="", finish(K,A,B,C,D);
+            alias(K) when K =:= "y" ->
+                A=K, B=K, C="", D="", finish(K,A,B,C,D).
+            each(F,Rows) ->
+                G=fun({A,B,C})-> lists:foldl(F,none,[A,B,C]);
+                     (Bad)-> fail({wrong,Bad}) end,
+                lists:map(G,Rows).
+            fold(F,{A,B,C,D}) when is_atom(B) -> lists:foldl(F,none,[A,B,C,D]);
+            fold(F,{A,B,C,D}) when is_integer(C) ->
+                E=code:get_mode(), P={B,C}, fold(F,{A,E,P,D});
+            fold(_F,{_A,B,C,_D}) -> fail({bad,{B,C}});
+            fold(F,{A,B,C,D,E}) ->
+                P={C,D}, fold(F,{A,B,P,E});
+            fold(_F,Bad) -> fail({wrong,Bad}).
+            finish(A,B,C,D,E) -> {A,B,C,D,E}.
+            fail(X) -> X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_flow.erl"));
+        if (Body("table").Count(op => Opcode(op) == Swap) != 3
+            || Body("table").Count(op => Opcode(op) == SelectValue) != 2
+            || !Body("fold").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || Body("-each/2-fun-0-").TakeWhile(op => Opcode(op) != IsTuple).Any(op => Opcode(op) == Move)
+            || !Body("alias").Where(op => Opcode(op) == Move).Take(4)
+                .Select(op => Value(Items(op, "Operands").Last())).SequenceEqual(new BigInteger[] { 3, 2, 4, 1 }))
+        {
+            throw new InvalidOperationException(WrongProjectedFlow);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedFlow);
             int first = (int)Property(fn, "FirstInstructionIndex");
             int end = (int)Property(fn, "EndInstructionIndex");
 
@@ -31910,6 +31966,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyProjectedFlow();
         VerifyProjectedMask();
         VerifyCheckedBits();
         VerifyCheckedOctets();

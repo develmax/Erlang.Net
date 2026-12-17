@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2537 reuses the C# tuple mask planner following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen:setup_args and beam_block:sort_moves. No new dependency. [Validation](validation/part-2537-projected-masks/README.md).
+Part 2538 reuses the C# tuple mask planner following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen:order_moves and beam_block:sort_moves. No new dependency. [Validation](validation/part-2538-projected-tails/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=projected_flow,{module,M}=code:load_abs(filename:rootname(File)),
+{x,a,a,y,z}=M:table(x,a,y,z),{x,d,d,y,z}=M:table(x,b,y,z),{x,c,e,y,z}=M:table(x,c,y,z),
+try M:table(x,g,y,z) of R->error(R) catch error:if_clause->ok end,
+try M:miss(c) of V->error(V) catch error:if_clause->ok end,
+{"x","x","first",[],[]}=M:alias("x"),{"y","y","y",[],[]}=M:alias("y"),
+F=fun(X,T)->{X,T} end,
+[{c,{b,{a,none}}},{wrong,x}]=M:each(F,[{a,b,c},x]),
+{d,{c,{b,{a,none}}}}=M:fold(F,{a,b,c,d}),
+{d,{{1,2},{b,{a,none}}}}=M:fold(F,{a,b,1,2,d}),
+Mode=code:get_mode(),{d,{{1,2},{Mode,{a,none}}}}=M:fold(F,{a,1,2,d}),
+{bad,{1,c}}=M:fold(F,{a,1,c,d}),{wrong,other}=M:fold(F,other),
+io:format("ok~n"),halt().

@@ -666,7 +666,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            var arms = new List<(ProjectedMask Plan, Integer Mask, Atom Tag)>();
+            var arms = new List<(ProjectedMask Plan, Integer Mask, Atom Tag, Expr Check)>();
             foreach (var clause in function.Clauses)
             {
                 if (clause.Patterns is not [Pattern.Variable input, Pattern.Variable argument]
@@ -678,7 +678,7 @@ internal sealed partial class BeamModuleCompiler
                     return false;
                 }
 
-                arms.Add((tuple, mask.Mask, tag));
+                arms.Add((tuple, mask.Mask, tag, guard.Right));
             }
 
             // A private helper can omit both type checks only when every
@@ -723,6 +723,15 @@ internal sealed partial class BeamModuleCompiler
                     next,
                     next
                 );
+                if (proven && arm.Check is Expr.Binary { SourceLine: > 0 } comparison)
+                {
+                    var line = new BeamSourceLocation(comparison.PreprocessorFile ?? location.File, comparison.SourceLine);
+                    if (owner.lastEmittedLine != line)
+                    {
+                        owner.EmitLine(line);
+                    }
+                }
+
                 EmitScalarMask(
                     1,
                     2,

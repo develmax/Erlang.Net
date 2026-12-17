@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2537. Windows ERTS loaded 14 modules as original, parent and candidate. The public target address constructors passed for IPv4, IPv6, the direct atom path, invalid types, tuple lengths and out-of-range ports. The fixture covers a private helper and its exported counterpart. The private helper still lacks two line annotations when the scalar mask starts on a separate line. [Validation](validation/part-2537-projected-masks/README.md).
+Part 2538. Windows ERTS loaded 14 modules as original, parent and candidate. The address and parameter constructors, invalid input, both community aliases and five configuration files agree. The new fixture covers two distinct tuple arities, retry, malformed inputs, captures and correlated branches. The deliberately incomplete second if retains if_clause and has a different instruction stream. All six projected_mask functions agree after normalizing source paths. Raw diagnostic text differs because erlc records an absolute fixture path. Both listings are retained. The release comparison used raw BEAM bytes throughout. [Validation](validation/part-2538-projected-tails/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

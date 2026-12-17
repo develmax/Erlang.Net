@@ -1,6 +1,6 @@
 # Next steps
 
-Preserve distinct line annotations on proven scalar tests and lower guarded calls with correlated tuple fields and atom tables. [Validation](validation/part-2537-projected-masks/README.md).
+Prioritize frame placement, trimmed stack slots and delayed projections in wx callbacks. Recheck snmpa_conf when touching these paths. [Validation](validation/part-2538-projected-tails/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
