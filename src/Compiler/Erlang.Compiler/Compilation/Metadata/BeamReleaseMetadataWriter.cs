@@ -30,7 +30,8 @@ internal static class BeamReleaseMetadataWriter
         IReadOnlyDictionary<int, Parser.ReleaseSpec> specs,
         IReadOnlyList<BeamFileTransition> fileTransitions,
         Parser parser,
-        bool prepareForms = false
+        bool prepareForms = false,
+        Dictionary<Term, Expr>? expressionForms = null
     )
     {
         try
@@ -44,7 +45,8 @@ internal static class BeamReleaseMetadataWriter
                 specs,
                 fileTransitions,
                 parser,
-                prepareForms: prepareForms
+                prepareForms: prepareForms,
+                expressionForms: expressionForms
             );
         }
         catch (NotSupportedException) when (profile.AllowIncompleteAbstractCode)
@@ -67,7 +69,8 @@ internal static class BeamReleaseMetadataWriter
         IReadOnlyList<BeamFileTransition> fileTransitions,
         Parser parser,
         bool assemblyCompanion = false,
-        bool prepareForms = false
+        bool prepareForms = false,
+        Dictionary<Term, Expr>? expressionForms = null
     )
     {
         if (!profile.EmitAbstractCode && !assemblyCompanion)
@@ -150,7 +153,8 @@ internal static class BeamReleaseMetadataWriter
                         tokens,
                         index,
                         source,
-                        parser
+                        parser,
+                        expressionForms
                     ));
                 }
                 catch (NotSupportedException error)

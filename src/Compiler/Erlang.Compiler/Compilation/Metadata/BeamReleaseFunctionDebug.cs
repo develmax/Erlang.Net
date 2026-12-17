@@ -152,7 +152,8 @@ internal static class BeamReleaseFunctionDebug
         IReadOnlyList<Token> tokens,
         int start,
         string source,
-        Parser parser
+        Parser parser,
+        Dictionary<Term, Expr>? expressionForms = null
     )
     {
         var clauses = new List<Term>();
@@ -181,7 +182,8 @@ internal static class BeamReleaseFunctionDebug
                 tokens,
                 cursor + 1,
                 source,
-                parser
+                parser,
+                expressionForms
             );
             Term guards = body.WriteOptionalGuard(clause.Guard);
             Term expressions = body.WriteClauseBody(clause.Body);
@@ -223,7 +225,8 @@ internal static class BeamReleaseFunctionDebug
         IReadOnlyList<Token> tokens,
         int start,
         string source,
-        Parser parser
+        Parser parser,
+        Dictionary<Term, Expr>? expressionForms = null
     )
     {
         private int cursor = start;
@@ -335,6 +338,14 @@ internal static class BeamReleaseFunctionDebug
         }
 
         internal Term Write(Expr expression)
+        {
+            Term form = WriteExpression(expression);
+            expressionForms?.TryAdd(form, expression);
+
+            return form;
+        }
+
+        private Term WriteExpression(Expr expression)
         {
             Token token = tokens[cursor];
             Term location = Annotation(token);

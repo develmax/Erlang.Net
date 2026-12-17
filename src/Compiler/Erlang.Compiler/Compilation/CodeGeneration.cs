@@ -213,6 +213,21 @@ public static partial class CodeGeneration
         string source = preprocessor.CombinedSource;
         var parser = new Parser(source, tokens, allowBeamOnLoad: true);
         var module = parser.ParseModule();
+
+        return EmitParsedBeam(sourcePath, preprocessor, buildProfile, tokens, source, parser, module);
+    }
+
+    private static byte[] EmitParsedBeam(
+        string sourcePath,
+        BeamMacroPreprocessor preprocessor,
+        BeamReleaseBuildProfile? buildProfile,
+        IReadOnlyList<Token> tokens,
+        string source,
+        Parser parser,
+        ModuleDefinition module,
+        BeamModuleMetadata? importedMetadata = null
+    )
+    {
         if (!string.Equals(Path.GetFileNameWithoutExtension(sourcePath), module.Name, StringComparison.Ordinal))
         {
             throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
@@ -292,7 +307,7 @@ public static partial class CodeGeneration
                 || module.DeclaredNifs?.Contains(signature) == true;
         }
 
-        BeamModuleMetadata metadata = BuildBeamMetadata(
+        BeamModuleMetadata metadata = importedMetadata ?? BuildBeamMetadata(
             module,
             tokens,
             source,
@@ -383,7 +398,8 @@ public static partial class CodeGeneration
         BeamMacroPreprocessor preprocessor,
         Parser parser,
         BeamReleaseBuildProfile? buildProfile,
-        bool prepareForms = false
+        bool prepareForms = false,
+        Dictionary<Term, Expr>? expressionForms = null
     )
     {
         var specs = buildProfile is null && module.Documentation.Count == 0 && !module.HasGeneratedEunitTest
@@ -418,7 +434,8 @@ public static partial class CodeGeneration
                 specs,
                 preprocessor.FileTransitions,
                 parser,
-                prepareForms
+                prepareForms,
+                expressionForms
             );
     }
 

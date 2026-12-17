@@ -24,11 +24,35 @@ internal static class BeamParseTransformRunner
 
         await using var runtime = await ProcessRuntime.CreateAsync(selection, nativePrimitives, cancellation)
             .ConfigureAwait(false);
+        var image = runtime.Modules.SourceOwner(module, EntryPoint, 2) as PreparedBeamImage
+            ?? throw new InvalidOperationException(CodeGenerationDiagnostics.ParseTransformRequiresBeam(module));
+        return await InvokePreparedAsync(runtime, image, forms, options, cancellation)
+            .ConfigureAwait(false);
+    }
+
+    internal static async Task<Term> InvokePreparedAsync(
+        ProcessRuntime runtime, PreparedBeamImage image, Term forms, Term options,
+        CancellationToken cancellation)
+    {
+        ArgumentNullException.ThrowIfNull(runtime);
+        ArgumentNullException.ThrowIfNull(image);
+        ArgumentNullException.ThrowIfNull(forms);
+        ArgumentNullException.ThrowIfNull(options);
+        cancellation.ThrowIfCancellationRequested();
+        string module = image.Name;
+        void RequireExpectedImage()
+        {
+            if (!ReferenceEquals(runtime.Modules.SourceOwner(module, EntryPoint, 2), image))
+                throw new InvalidOperationException(CodeGenerationDiagnostics.ParseTransformRequiresBeam(module));
+        }
+
+        RequireExpectedImage();
         var result = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
         ProcessHandle worker = runtime.Spawn(async context =>
         {
             try
             {
+                RequireExpectedImage();
                 Term value = await runtime.Modules.Call(
                     context,
                     module,
@@ -36,6 +60,7 @@ internal static class BeamParseTransformRunner
                     forms,
                     options
                 );
+                RequireExpectedImage();
                 result.TrySetResult(value);
             }
             catch (Exception error) when (error is not IOwnedControlTransfer506 and not OperationCanceledException)

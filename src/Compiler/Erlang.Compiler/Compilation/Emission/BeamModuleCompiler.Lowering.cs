@@ -854,11 +854,7 @@ internal sealed partial class BeamModuleCompiler
 
         if (ordinary || call.Module is not null)
         {
-            var callLocation = new BeamSourceLocation(call.PreprocessorFile, call.SourceLine);
-            if (callLocation.Line != 0 && callLocation != functionLocation)
-            {
-                EmitLine(callLocation);
-            }
+            EmitCallLine(call, functionLocation);
         }
         if (call.DynamicRemote)
         {
