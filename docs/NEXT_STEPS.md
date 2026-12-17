@@ -1,6 +1,6 @@
 # Next steps
 
-Check recursive callback forwarding and the lifetime of projected fields across multiple calls. [Validation](validation/part-2540-guarded-closures/README.md).
+Check stack slot allocation and argument ordering within long call sequences. [Validation](validation/part-2541-deferred-apply/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

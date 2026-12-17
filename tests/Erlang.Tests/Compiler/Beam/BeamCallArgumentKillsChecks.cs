@@ -24129,6 +24129,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDelayedFields = "Retain the carrier until the last projected field and check nested tuple shape before allocating.";
+
+    private static void VerifyDelayedFields()
+    {
+        const string source = """
+            -module(delayed_fields).
+            -export([run/4,open/2]).
+            -record(ctx,{pair,other,log}).
+            run(Suffix,P,V,L) -> invoke(Suffix,#ctx{pair=P,other=V,log=L}).
+            invoke(Suffix,#ctx{pair={A,B},other=V,log=L}) ->
+                Prefix="lis" ++ Suffix,
+                Target=list_to_atom(Prefix),
+                Path=Prefix ++ ".dat",
+                lists:append(L,lists:reverse(Path)),
+                lists:reverse(L),
+                Target:reverse([{a,A},{b,B},{v,V}]).
+            open(Suffix,#ctx{pair={A,B},other=V,log=L}) ->
+                Prefix="lis" ++ Suffix,
+                Target=list_to_atom(Prefix),
+                Path=Prefix ++ ".dat",
+                lists:append(L,lists:reverse(Path)),
+                lists:reverse(L),
+                Target:reverse([{a,A},{b,B},{v,V}]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "delayed_fields.erl"));
+        if (!Body("invoke").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 4)
+            || !Body("invoke").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 3)
+            || !Body("invoke").Any(op => Opcode(op) == TailDynamicApply)
+            || !Body("open").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongDelayedFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDelayedFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32074,6 +32118,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredPayload();
         VerifyLocalRows();
         VerifyProjectedSelect();
+        VerifyDelayedFields();
         VerifyGuardedFun();
         VerifyKnownFun();
         VerifyProjectedFlow();

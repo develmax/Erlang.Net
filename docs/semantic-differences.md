@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2540. 3 more normalized bodies agree. ct_property_test:traverse_commands/3, pubkey_cert:validity_format/3 and snmpa_supervisor:get_option/4 now match. No whole image gains or losses. [Validation](validation/part-2540-guarded-closures/README.md).
+Part 2541. demo:load_example/2 now agrees. No whole image gains or losses. [Validation](validation/part-2541-deferred-apply/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

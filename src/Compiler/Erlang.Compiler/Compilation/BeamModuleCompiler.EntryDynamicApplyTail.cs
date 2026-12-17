@@ -497,16 +497,16 @@ internal sealed partial class BeamModuleCompiler
 
         private bool IsZipColumnSeed(FunctionDefinition caller, Expr.Call edge) =>
             caller.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [.., Expr.Match
+                    Body: Expr.Sequence
                     {
-                        Pattern: Pattern.Variable pairs,
-                        Value: Expr.Call { Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Zip, Arguments.Count: 2 }
-                    }, Expr.Call final]
-                }
-            }]
+                        Items: [.., Expr.Match
+                        {
+                            Pattern: Pattern.Variable pairs,
+                            Value: Expr.Call { Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Zip, Arguments.Count: 2 }
+                        }, Expr.Call final]
+                    }
+                }]
             && edge.Arguments[0] is Expr.Variable input && input.Name == pairs.Name
             && ReadFixedApply(final) is { } apply && apply.Arguments.Any(arg => ReferenceEquals(arg, edge));
 
@@ -532,10 +532,10 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Body: Expr.Call invoke, Clauses: [], After: null,
                         Catches: [
-                        {
-                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom kind }, AliasPattern alias, var trace] }],
-                            Body: Expr.Call rethrow
-                        }]
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom kind }, AliasPattern alias, var trace] }],
+                                Body: Expr.Call rethrow
+                            }]
                     }
                 }]
                 || !TryReadPatternAlias(alias, out var reason, out var shape)
@@ -2620,8 +2620,202 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // Extract only the nested carrier that the head must check. Keep
+        // both tuples live until a field is actually needed across calls.
+        private bool TryEmitProjectedApplyTail(FunctionDefinition function)
+        {
+            if (recursiveClosure is not null || !CanUseEntryTypeFacts() || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null,
+                        Patterns: [Erlang.Pattern.Variable suffix, Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom tag }, ..] } row],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable combined, Value: Expr.Binary
+                                { Operator: ErlangOperators.Append, Left: var prefix, Right: Expr.Variable tail }
+                            },
+                        Expr.Match { Pattern: Erlang.Pattern.Variable module, Value: Expr.Call create },
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable appended, Value: Expr.Binary
+                                { Operator: ErlangOperators.Append, Left: Expr.Variable start, Right: var ending } append
+                            },
+                        Expr.Call { Arguments: [Expr.Variable selected, Expr.Call nested] } consume,
+                        Expr.Call repeat,
+                        Expr.Call finish]
+                        }
+                    }]
+                || !DistinctBindings(
+                    suffix,
+                    combined,
+                    module,
+                    appended
+                )
+                || suffix.Name != tail.Name || !MatchesVariables(create.Arguments, combined)
+                || start.Name != combined.Name || !MatchesVariables(nested.Arguments, appended)
+                || !TryResolveOrdinaryCallTarget(create, out _) || !TryResolveOrdinaryCallTarget(nested, out _)
+                || !TryResolveOrdinaryCallTarget(consume, out _) || !TryResolveOrdinaryCallTarget(repeat, out _)
+                || !AttributeLiteral.TryNormalizeConstant(ending, out var end)
+                || AttributeLiteral.TryNormalizeConstant(prefix, out var list) is false || list is not Cons
+                || ReadFixedApply(finish) is not
+                {
+                    Module: Expr.Variable receiver, Function: Expr.Literal { Value: Atom member },
+                    Arguments: [Expr.List { Tail: null, Items: var properties }]
+                }
+                || receiver.Name != module.Name || properties.Count < 3 || properties.Count + 1 >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            var heads = new List<Term>();
+            while (list is Cons cell)
+            {
+                heads.Add(cell.Head);
+                list = cell.Tail;
+            }
+
+            var fields = row.Items.ToArray();
+            int carrier = Array.FindIndex(fields, field => field is Erlang.Pattern.Tuple);
+            int shared = Array.FindIndex(fields, field => field is Erlang.Pattern.Variable v && v.Name == selected.Name);
+            if (list is not Nil || shared < 1 || carrier < 1 || fields[carrier] is not Erlang.Pattern.Tuple product
+                || product.Items.Count < 2 || product.Items.Count >= properties.Count
+                || product.Items.Any(item => item is not Erlang.Pattern.Variable { })
+                || fields[shared] is not Erlang.Pattern.Variable value || !MatchesVariables(repeat.Arguments, value))
+            {
+                return false;
+            }
+
+            var projected = new List<(Erlang.Pattern.Variable Name, int Slot, int Index)>();
+            for (int i = 0; i < product.Items.Count; i++)
+            {
+                projected.Add(((Erlang.Pattern.Variable)product.Items[i], 1, i));
+            }
+
+            for (int i = 1; i < fields.Length; i++)
+            {
+                if (i == carrier || i == shared || IsWildcard(fields[i]))
+                {
+                    continue;
+                }
+
+                if (fields[i] is not Erlang.Pattern.Variable bound)
+                {
+                    return false;
+                }
+
+                projected.Add((bound, 2, i));
+            }
+
+            if (properties.Count != projected.Count
+                || !DistinctBindings([suffix, combined, module, appended, value, .. projected.Select(p => p.Name)]))
+            {
+                return false;
+            }
+
+            var keys = new List<Atom>();
+            for (int i = 0; i < properties.Count; i++)
+            {
+                if (properties[i] is not Expr.Tuple { Items: [Expr.Literal { Value: Atom key }, Expr.Variable field] }
+                    || field.Name != projected[i].Name.Name)
+                {
+                    return false;
+                }
+
+                keys.Add(key);
+            }
+
+            if (!HasProvenRecordInput(
+                function,
+                1,
+                tag.Name,
+                fields.Length
+            ))
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            owner.EmitTuplePart(1, carrier, 2);
+            owner.EmitTupleCheck(2, product.Items.Count, failure);
+            EmitFrameAllocation(3, 4, heads.Count * ConsHeapWords);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(1, 3);
+            for (int i = heads.Count - 1; i >= 0; i--)
+            {
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(heads[i]);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(i == 0 ? YRegisterTag : XRegisterTag, i == 0 ? 1 : 0);
+            }
+
+            owner.MoveToX0(YRegisterTag, 1);
+            var previous = EmitBranchCall(create, location);
+            owner.Op(Swap, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(end, 1);
+            var concatenate = new Expr.Call(ErlangModuleNames.Module, ErlangOperators.Append, [start, ending]) { SourceLine = append.SourceLine };
+            previous = EmitBranchCall(concatenate, previous);
+            previous = EmitBranchCall(nested, previous);
+            owner.EmitTuplePart(
+                3,
+                shared,
+                0,
+                YRegisterTag,
+                YRegisterTag
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.MoveToX0(YRegisterTag, 0);
+            previous = EmitBranchCall(consume, previous);
+            owner.MoveToX0(YRegisterTag, 0);
+            EmitRangeTrim(1, 3);
+            previous = EmitBranchCall(repeat, previous);
+
+            EmitOwnedRecordHeap(keys.Count * (3 + ConsHeapWords), 0);
+            for (int i = 0; i < projected.Count; i++)
+            {
+                owner.EmitTuplePart(
+                    projected[i].Slot,
+                    projected[i].Index,
+                    i,
+                    YRegisterTag
+                );
+            }
+
+            int? rest = null;
+            for (int i = keys.Count - 1; i >= 0; i--)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2, i);
+                owner.LiteralOperand(keys[i]);
+                owner.Operand(XRegisterTag, i);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, i), rest, i);
+                rest = i;
+            }
+
+            owner.EmitConstant(member, 2);
+            ReloadOutgoingY(0, 1);
+            owner.EmitCallLine(finish, previous);
+            owner.Op(TailDynamicApply, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+
+            return true;
+        }
+
         private bool TryEmitGuardedDynamicTail(FunctionDefinition function)
         {
+            if (TryEmitProjectedApplyTail(function))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
                 || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [
