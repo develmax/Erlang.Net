@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=proper_sources,{module,M}=code:load_abs(filename:rootname(File)),
+[a,b]=M:direct([a,b]),[v]=M:prior([v]),[v]=get(seen),[w]=M:mixed([w]),
+[a]=M:leaf(a),[b]=M:leaf(b),[]=M:guarded([]),[m]=M:guarded([m]),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:mixed(skip)),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:direct(bad)),
+{tag,[{value,{a,ok}}]}=M:tag([a]),[k,{k,{b,ok}}]=M:wrap([b],k),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:via(skip,k)),
+io:format("ok~n"),halt().

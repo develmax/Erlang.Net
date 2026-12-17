@@ -2077,26 +2077,41 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        // A closed nullary call with a proper list as its only result
-        // cannot reach bad_generator. Keep the call and its failure edge.
+        // beam_ssa_type joins the normal returns of a local callee. The
+        // generator may skip bad_generator only if every possible result
+        // has a nil tail. The call itself, its effects and any failure stay.
         static bool IsProperProducerBody(Expr expression)
         {
+            while (expression is Expr.Sequence { Items: [.., var final] })
+            {
+                expression = final;
+            }
+
+            if (expression is Expr.Case choice)
+            {
+                return choice.Clauses.Count > 0 && choice.Clauses.All(row => IsProperProducerBody(row.Body));
+            }
+
             if (expression is not Expr.Literal literal)
-                return expression is Expr.List { Tail: null or Expr.Literal { Value: Nil } };
+            {
+                return IsProperListValue(expression, []) || IsProperListGeneratorCall(expression);
+            }
 
             Term rest = literal.Value;
             while (rest is Cons cell)
+            {
                 rest = cell.Tail;
+            }
 
             return rest is Nil;
         }
 
         bool closedListSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
-            && source is Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 0 } factory
-            && !IsDeclaredNative((factory.Function, 0))
-            && localFunctions.TryGetValue((factory.Function, 0), out var producerDefinition)
-            && producerDefinition.Clauses is [{ Guard: null, Patterns: [], Body: var literalList }]
-            && IsProperProducerBody(literalList);
+            && source is Expr.Call { Module: null, DynamicRemote: false } factory
+            && !IsDeclaredNative((factory.Function, factory.Arguments.Count))
+            && localFunctions.TryGetValue((factory.Function, factory.Arguments.Count), out var producerDefinition)
+            && producerDefinition.Clauses.Count > 0
+            && producerDefinition.Clauses.All(row => IsProperProducerBody(row.Body));
         // In a guard conjunction the right-hand test must have succeeded.
         // A successful length/1, unlike is_list/1, rules out improper tails.
         bool measuredSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
@@ -3032,13 +3047,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle

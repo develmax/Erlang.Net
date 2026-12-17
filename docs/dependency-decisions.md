@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2570 reuses the C# tuple shape proof and parallel move writer following Apache-2.0 OTP beam_ssa_pre_codegen:reserve_xreg and expire_active, beam_ssa_codegen:order_moves and collect_chain. No new dependency. [Validation](validation/part-2570-projected-suffix/README.md).
+Part 2571 reuses the C# proper-list predicates and recursive mapper builder following Apache-2.0 OTP beam_ssa_type:infer_type for is_nonempty_list and beam_ssa_type:simplify. No new dependency. [Validation](validation/part-2571-proper-sources/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

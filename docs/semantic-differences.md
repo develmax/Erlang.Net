@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2570. 6 more normalized functions matched across 3 modules. No whole file gains or losses. [Validation](validation/part-2570-projected-suffix/README.md).
+Part 2571. 9 more normalized functions matched across 3 modules. No whole file gains or losses. [Validation](validation/part-2571-proper-sources/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

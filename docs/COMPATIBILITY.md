@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2570. Seven module identities were checked on Windows ERTS. The fixture checks tuple permutations in folds and ordinary calls, a retained input, a repeated argument, a nested call, three fields and a failed pattern. [Validation](validation/part-2570-projected-suffix/README.md).
+Part 2571. Seven module identities were checked on Windows ERTS. The fixture checks results and process dictionary effects, multiple clauses, malformed generator inputs and a producer with an improper tail. [Validation](validation/part-2571-proper-sources/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 
