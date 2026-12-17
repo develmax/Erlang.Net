@@ -94,7 +94,11 @@ internal sealed partial class BeamModuleCompiler
 
             int read = position++;
             int write = position++;
-            bool atomic = IsAtomicStackProjection(instruction) || opcode is GetHead or GetTail
+            // beam_ssa_pre_codegen:opt_get_list_is orders the Y projection
+            // first. The other projection still reads the cons at that point.
+            // The fused get_list no longer exposes that second use, so keep
+            // the input live through the definitions in the Y scan.
+            bool atomic = opcode is GetTupleElement or GetHead or GetTail
                 or BifOne or BifTwo or BifThree or GcBifOne or GcBifTwo or GcBifThree;
             if (before is not null)
             {
@@ -236,7 +240,11 @@ internal sealed partial class BeamModuleCompiler
             for (int step = first + 1; step < at; step++)
             {
                 byte opcode = body[step].Definition.Opcode;
+                // opt_move_to_x0 has already placed an independent reload
+                // after the kills. Folding it into an earlier projection
+                // would undo the final move/call scheduling decision.
                 if (opcode is Label or Jump or TestHeap or SelectValue or SelectTupleArity
+                    || register == 0 && opcode == InitYRegisters
                     || !PreservesFrameCopyRegister(body[step], target))
                 {
                     stable = false;

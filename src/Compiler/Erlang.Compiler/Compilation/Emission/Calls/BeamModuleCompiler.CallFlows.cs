@@ -368,5 +368,6 @@ internal sealed partial class BeamModuleCompiler
     }
 
     private static BeamSourceLocation CallLocation(Expr.Call call, BeamSourceLocation previous) =>
-        call.SourceLine == 0 ? previous : new(call.PreprocessorFile, call.SourceLine);
+        call.HasExplicitEmptySourceLocation ? default
+            : call.SourceLine == 0 ? previous : new(call.PreprocessorFile, call.SourceLine);
 }

@@ -2250,6 +2250,15 @@ internal sealed partial class BeamModuleCompiler(
         // A capture may become the final use of its X argument only
         // after frame compaction and argument copies have settled.
         code = FoldTerminalClosureFrames(code, labelCount, retiredCaptureOnly: true) ?? code;
+        // need_heap_is runs on scheduled instructions. Until the projection
+        // registers are final a separate check marks the live X prefix at a
+        // construction boundary used by call-result forwarding and trimming.
+        if (code.Span.Contains(TestHeap)
+            && DecodeLateAtomicProjectionSlots(code, labelCount) is { } scheduledHeap)
+        {
+            code = CombineConstructionHeapChecks(code, scheduledHeap.Body, projectionsScheduled: true) ?? code;
+        }
+
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

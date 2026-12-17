@@ -4,6 +4,7 @@ internal static class LibrarySelectionNames
 {
     internal static readonly string[] ManagedModules =
     [
+        ErlCommentScan.Module,
         ErrorLoggerLibraryNames.Module,
         LoggerLibraryNames.Module,
         ErlangModuleNames.Module,

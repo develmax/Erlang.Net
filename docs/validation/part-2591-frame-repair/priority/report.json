@@ -1,0 +1,78 @@
+{
+  "Partial": true,
+  "SelectedCount": 11,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-list-decoder-tail",
+    "compiler/beam/keeps-checked-record-callback-protection",
+    "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers",
+    "compiler/beam/keeps-interleaved-named-sequence-frames-compact",
+    "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots",
+    "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+    "compiler/beam/packs-the-terminal-header-list-heap",
+    "compiler/beam/reserves-the-projected-list-return-heap-once",
+    "compiler/beam/retains-two-required-sized-string-reads",
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+    "compiler/beam/trims-owned-terminal-construction-frames"
+  ],
+  "Passed": 11,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 7774
+    },
+    {
+      "Name": "compiler/beam/checked-list-decoder-tail",
+      "Status": "Passed",
+      "Milliseconds": 699
+    },
+    {
+      "Name": "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 301
+    },
+    {
+      "Name": "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/retains-two-required-sized-string-reads",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-record-callback-protection",
+      "Status": "Passed",
+      "Milliseconds": 965
+    },
+    {
+      "Name": "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Passed",
+      "Milliseconds": 215
+    },
+    {
+      "Name": "compiler/beam/packs-the-terminal-header-list-heap",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "compiler/beam/reserves-the-projected-list-return-heap-once",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/keeps-interleaved-named-sequence-frames-compact",
+      "Status": "Passed",
+      "Milliseconds": 103
+    }
+  ]
+}

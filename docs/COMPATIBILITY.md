@@ -1,5 +1,9 @@
 # Compatibility overview
 
+Part 2591 preserves fused list input lifetimes, the final X0 reload and the scheduled heap reservation across checked decoding and construction. The scanner and explicitly selected transform remain available. Registered MFAs are unchanged. [Validation](validation/part-2591-frame-repair/README.md).
+
+Part 2590 exercised four erl_comment_scan APIs against 88 native in-memory and 32 native file cases. The file cases also matched using actual OTP services in the managed host. A real quote/qquote fixture matched three native execution results. Complete stacks, additional platforms, arbitrary transforms and release binary parity remain unproved. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 Part 2589 passed 364 focused tests. Three probes checked 275 inputs on each of three builds. All 24 differing modules loaded and answered module_info. No registered MFA changed. [Validation](validation/part-2589-yregs/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).

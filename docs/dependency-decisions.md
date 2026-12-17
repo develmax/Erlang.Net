@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+Part 2591 checked OTP 29.1.1 beam_ssa_pre_codegen and beam_ssa_codegen at ad05823719d77c8faee87348ea39513d4e2f99c5 under Apache-2.0. Reuse the C# projection interval scan, post-kill move scheduling and construction heap combination. No external allocator, compiler package or new runtime dependency. [Validation](validation/part-2591-frame-repair/README.md).
+
+Part 2590 inspected pinned erl_comment_scan and the relevant epp encoding reader. The managed scanner elects Apache-2.0 and retains upstream notices. It reuses the OTP-compatible string and file/logging boundaries rather than introducing a dependency or copying a BEAM. The compiler reuses the BEAM interpreter and direct emitter. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 Part 2589 compared the Apache-2.0 OTP 29.1.1 beam_ssa_pre_codegen find_yregs_is and beam_ssa_codegen prefer_xregs with the existing C# value identities and register preservation logic. Reused BeamFrameValueLiveness and the branch writer without additional dependencies. [Validation](validation/part-2589-yregs/README.md).
 
 Part 2588 compared the Apache-2.0 OTP 29.1.1 beam_ssa_codegen register preferences and beam_ssa_pre_codegen live intervals with the existing .NET value intervals. Reused BeamProjectionFlow and the compact frame writer, with no new library dependency. [Validation](validation/part-2588-projections/README.md).

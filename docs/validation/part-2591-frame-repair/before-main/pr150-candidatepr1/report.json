@@ -1,0 +1,73 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 10721,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-list-decoder-tail",
+    "compiler/beam/keeps-checked-record-callback-protection",
+    "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers",
+    "compiler/beam/keeps-interleaved-named-sequence-frames-compact",
+    "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots",
+    "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+    "compiler/beam/packs-the-terminal-header-list-heap",
+    "compiler/beam/reserves-the-projected-list-return-heap-once",
+    "compiler/beam/retains-two-required-sized-string-reads",
+    "compiler/beam/trims-owned-terminal-construction-frames"
+  ],
+  "Passed": 9,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/checked-list-decoder-tail",
+      "Status": "Passed",
+      "Milliseconds": 9437
+    },
+    {
+      "Name": "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots",
+      "Status": "Passed",
+      "Milliseconds": 842
+    },
+    {
+      "Name": "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers",
+      "Status": "Passed",
+      "Milliseconds": 267
+    },
+    {
+      "Name": "compiler/beam/retains-two-required-sized-string-reads",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-record-callback-protection",
+      "Status": "Passed",
+      "Milliseconds": 1124
+    },
+    {
+      "Name": "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Required fields and the optional value should use the compact join layout.\r\n   at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168\r\n   at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168\r\n   at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18424",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Passed",
+      "Milliseconds": 249
+    },
+    {
+      "Name": "compiler/beam/packs-the-terminal-header-list-heap",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/reserves-the-projected-list-return-heap-once",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/keeps-interleaved-named-sequence-frames-compact",
+      "Status": "Passed",
+      "Milliseconds": 110
+    }
+  ]
+}

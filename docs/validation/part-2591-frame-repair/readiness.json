@@ -1,0 +1,32 @@
+{
+  "ComparisonTestReport": "validation/part-2129-connected-windows-gate/regression/full-managed.json",
+  "KnownDifferenceMfas": 39,
+  "LocalPassedTests": 10718,
+  "NeedsVerificationMfas": 514,
+  "RegisteredMfaDelta": 0,
+  "RegisteredMfas": 733,
+  "VerifiedCompatibleMfas": 180,
+  "modules": {
+    "application": 4,
+    "binary": 31,
+    "erlang": 351,
+    "erpc": 3,
+    "error_logger": 2,
+    "erts_internal": 7,
+    "gen_server": 10,
+    "io": 1,
+    "lists": 91,
+    "logger": 26,
+    "maps": 34,
+    "math": 26,
+    "ordsets": 21,
+    "proc_lib": 39,
+    "proplists": 22,
+    "queue": 38,
+    "records": 8,
+    "rpc": 2,
+    "string": 1,
+    "supervisor": 14,
+    "sys": 2
+  }
+}

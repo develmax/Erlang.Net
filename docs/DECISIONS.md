@@ -1,5 +1,13 @@
 # Architecture decisions
 
+## Keep folded list reads live until scheduling is final — 2026-12-17
+
+Part 2591 treats both destinations of a fused list read as consumers of one input interval. Preserve the post-kill X0 reload and combine heap reservations across non-collecting projections after register assignment. [Validation](validation/part-2591-frame-repair/README.md).
+
+## Keep parse-transform provider selection explicit — 2026-12-17
+
+Use an explicitly selected BEAM image in a fresh runtime or an already prepared and published BEAM image in a caller-owned host. Verify provider ownership and reject unknown transformed form changes. Use OTP-compatible string and file services for the comment scanner. Do not loosen loader admission or equate transformed form equality with binary equality. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 ## Preserve a call result until a live edge crosses a clobber — 2026-12-17
 
 Prove availability of X0 through live successor paths. Keep the continuation at width zero after the last spill disappears. Calls on cold branches still require a save when a later restore reads the value. [Validation](validation/part-2589-yregs/README.md).

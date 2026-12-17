@@ -6,7 +6,8 @@ internal sealed partial class BeamModuleCompiler
 {
     private static byte[]? CombineConstructionHeapChecks(
         ReadOnlyMemory<byte> code,
-        IReadOnlyList<BeamInstruction> body
+        IReadOnlyList<BeamInstruction> body,
+        bool projectionsScheduled = false
     )
     {
         using var output = new MemoryStream();
@@ -40,8 +41,8 @@ internal sealed partial class BeamModuleCompiler
                     constructed = false;
                     (checks ??= []).Add(index);
                 }
-                else if (opcode is not (Move or Swap or Line or InitYRegisters or GetTupleElement
-                    or GetHead or GetTail or GetList))
+                else if (opcode is not (Move or Swap or Line or InitYRegisters)
+                    && !(projectionsScheduled && opcode is GetTupleElement or GetHead or GetTail or GetList))
                 {
                     break;
                 }

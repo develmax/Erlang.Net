@@ -1,5 +1,9 @@
 # Project progress
 
+Part 2591 integrates main f53eadd0b and repairs the ten Windows PR 150 regressions in the direct emitter. After integrating main, 11/11 targeted tests passed in 13.100 seconds, including all ten original failures and the selected parse transform. The standard boot child passed 32 file-service comparisons in 43.301 seconds. [Validation](validation/part-2591-frame-repair/README.md).
+
+Part 2590 adds managed OTP 29.1.1 comment scanning and executes a source-built BEAM parse transform before direct emission in an explicit prepared host. The genuine merl_transform stage matched 32 annotated native forms, not the complete release image. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 Part 2589 keeps saved results in X0 across proven live edges. The 65 selected releases retained 41 whole-file matches and 24 differences. The historical 855/1,366 combines earlier measurements. Full fresh acceptance is outstanding. [Validation](validation/part-2589-yregs/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).

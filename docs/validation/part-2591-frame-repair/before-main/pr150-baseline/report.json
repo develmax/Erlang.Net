@@ -1,0 +1,82 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-list-decoder-tail",
+    "compiler/beam/keeps-checked-record-callback-protection",
+    "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers",
+    "compiler/beam/keeps-interleaved-named-sequence-frames-compact",
+    "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots",
+    "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+    "compiler/beam/packs-the-terminal-header-list-heap",
+    "compiler/beam/reserves-the-projected-list-return-heap-once",
+    "compiler/beam/retains-two-required-sized-string-reads",
+    "compiler/beam/trims-owned-terminal-construction-frames"
+  ],
+  "Passed": 0,
+  "Failed": 10,
+  "Tests": [
+    {
+      "Name": "compiler/beam/checked-list-decoder-tail",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The checked decoder did not retain its required fields and final tail in the expected registers.\r\n   at Erlang.Tests.BeamCheckedListDecoderChecks.CheckFields(Byte[] beam, String function, Int32[] tailRegisters, Int32 tailRegister, Int32 expectedSizedFields) in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedListDecoderChecks.cs:line 351\r\n   at Erlang.Tests.BeamCheckedListDecoderChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedListDecoderChecks.cs:line 153\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 6630
+    },
+    {
+      "Name": "compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The required inputs and optional remainders were staged in the wrong registers.\r\n   at Erlang.Tests.BeamRequiredOptionalSequenceDecoderChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRequiredOptionalSequenceDecoderChecks.cs:line 81\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 523
+    },
+    {
+      "Name": "compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: A required sequence spilled a completed field or lost a malformed remainder.\r\n   at Erlang.Tests.BeamRequiredTableSequenceDecoderChecks.\u003C\u003Ec__DisplayClass6_0.\u003CRun\u003Eg__Check|1(String function, Int32 frameSize, Int32 splits) in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRequiredTableSequenceDecoderChecks.cs:line 132\r\n   at Erlang.Tests.BeamRequiredTableSequenceDecoderChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRequiredTableSequenceDecoderChecks.cs:line 70\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "compiler/beam/retains-two-required-sized-string-reads",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Two proven sized reads did not share the expected frame and error branches.\r\n   at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSizedRequiredDecoderPairChecks.cs:line 105\r\n   at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSizedRequiredDecoderPairChecks.cs:line 105\r\n   at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSizedRequiredDecoderPairChecks.cs:line 105\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 1798
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-record-callback-protection",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: A checked record decoder did not retain the expected callback protection. (3, 3, False, False, False, x, 1), (5, 3, True, True, True, x, 0), (4, 3, False, False, False, y, 3), (6, 3, True, True, True, y, 3)\r\n   at Erlang.Tests.BeamEnrollmentObjectDecoderChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamEnrollmentObjectDecoderChecks.cs:line 186\r\n   at Erlang.Tests.BeamEnrollmentObjectDecoderChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamEnrollmentObjectDecoderChecks.cs:line 186\r\n   at Erlang.Tests.BeamEnrollmentObjectDecoderChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamEnrollmentObjectDecoderChecks.cs:line 186\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 1087
+    },
+    {
+      "Name": "compiler/beam/keeps-required-prefix-fields-through-optional-join",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Required fields and the optional value should use the compact join layout.\r\n   at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168\r\n   at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168\r\n   at Erlang.Tests.BeamPrefixedTaggedFieldLifetimeChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamPrefixedTaggedFieldLifetimeChecks.cs:line 168\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: A terminal construction retained dead slots across a call or dropped a used slot.\r\n   at Erlang.Tests.BeamCheckedResultPayloadChecks.CheckConstructionTrim() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedResultPayloadChecks.cs:line 102\r\n   at Program.\u003C\u003Ec.\u003C\u003CMain\u003E$\u003Eb__0_486() in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 14014\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "compiler/beam/packs-the-terminal-header-list-heap",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The terminal header list did not use its single live heap reservation.\r\n   at Erlang.Tests.BeamCheckedResultPayloadChecks.CheckHeaderHeap() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedResultPayloadChecks.cs:line 120\r\n   at Program.\u003C\u003Ec.\u003C\u003CMain\u003E$\u003Eb__0_492() in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 14075\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/reserves-the-projected-list-return-heap-once",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The tagged list return split its heap check or lost its live call result.\r\n   at Erlang.Tests.BeamTerminalProjectedListHeapChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamTerminalProjectedListHeapChecks.cs:line 45\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/keeps-interleaved-named-sequence-frames-compact",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The named sequence did not preserve its compact continuation layout.\r\n   at Erlang.Tests.BeamInterleavedNamedSequenceChecks.\u003C\u003Ec__DisplayClass6_0.\u003CRun\u003Eg__Check|1(String name, Int32 frame, Int32 getHeadCount, Int32 exitTailCount) in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamInterleavedNamedSequenceChecks.cs:line 201\r\n   at Erlang.Tests.BeamInterleavedNamedSequenceChecks.Run() in [checkout]\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamInterleavedNamedSequenceChecks.cs:line 73\r\n   at Program.\u003CMain\u003E$(String[] args) in [checkout]\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 42
+    }
+  ]
+}

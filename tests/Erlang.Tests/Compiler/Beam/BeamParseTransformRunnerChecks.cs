@@ -104,6 +104,8 @@ internal static class BeamParseTransformRunnerChecks
         {
         }
 
+        await VerifyDirectEmission(deadline.Token);
+
         Task<Term> Invoke(RuntimeLibrarySelection selection, Term transformOptions, CancellationToken cancellation) =>
             BeamParseTransformRunner.InvokeAsync(
                 selection,
@@ -113,6 +115,121 @@ internal static class BeamParseTransformRunnerChecks
                 RuntimeNativePrimitives.None,
                 cancellation
             );
+    }
+
+    private static async Task VerifyDirectEmission(CancellationToken cancellation)
+    {
+        const string name = "direct_transform_subject";
+        const string source = """
+            -module(direct_transform_subject).
+            -compile({parse_transform,beam_fixture_transform}).
+            -export([value/0]).
+            value() -> 1.
+            """;
+        const string rewrite = """
+            -module(beam_fixture_transform).
+            -export([parse_transform/2]).
+            parse_transform([{function,F,value,0,[{clause,C,[],[],[{integer,I,1}]}]}|T], []) ->
+                [{function,F,value,0,[{clause,C,[],[],[{integer,I,42}]}]}|T];
+            parse_transform(Forms, [reject]) -> [{attribute,1,extra,true}|Forms];
+            parse_transform([{attribute,_,compile,{parse_transform,_}}|_], []) -> erlang:error(unclean_transform);
+            parse_transform([H|T], Options) -> [H|parse_transform(T, Options)];
+            parse_transform([], _) -> [].
+            """;
+        var directory = Directory.CreateTempSubdirectory("erlang-direct-transform-");
+        try
+        {
+            string path = Path.Combine(directory.FullName, name + ".erl");
+            File.WriteAllText(path, source + "\n");
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.4",
+                path,
+                directory.FullName,
+                [],
+                [],
+                EmitDocumentation: false
+            );
+            byte[] transformer = CodeGeneration.CompileBeamModule(rewrite, Transformer + ".erl");
+            var selection = new RuntimeLibrarySelection([
+                RuntimeModuleSelection.Managed("erlang"),
+                RuntimeModuleSelection.Beam(Transformer, transformer, ["erlang"])
+            ]);
+            byte[] actual = await CodeGeneration.CompileBeamFileWithParseTransformAsync(
+                path,
+                profile,
+                selection,
+                Transformer,
+                Nil.Value,
+                RuntimeNativePrimitives.None,
+                cancellation: cancellation
+            );
+            await using var host = await ProcessRuntime.CreateAsync(selection, RuntimeNativePrimitives.None, cancellation);
+            var image = host.Modules.SourceOwner(Transformer, "parse_transform", 2) as PreparedBeamImage
+                ?? throw new InvalidOperationException("The host did not publish the selected transform image.");
+            byte[] hosted = await CodeGeneration.CompileBeamFileWithPreparedParseTransformAsync(
+                path,
+                profile,
+                host,
+                image,
+                Nil.Value,
+                cancellation: cancellation
+            );
+            if (!hosted.AsSpan().SequenceEqual(actual))
+                throw new InvalidOperationException("The prepared host and fresh selection must emit the same BEAM.");
+            using var unpublished = host.Modules.PrepareBeam(transformer, new BeamDependencySelection(["erlang"]));
+            try
+            {
+                _ = await CodeGeneration.CompileBeamFileWithPreparedParseTransformAsync(
+                    path,
+                    profile,
+                    host,
+                    unpublished,
+                    Nil.Value,
+                    cancellation: cancellation
+                );
+                throw new InvalidOperationException("An unpublished replacement transform was accepted.");
+            }
+            catch (InvalidOperationException error) when (error.Message == CodeGenerationDiagnostics.ParseTransformRequiresBeam(Transformer))
+            {
+            }
+            try
+            {
+                _ = await CodeGeneration.CompileBeamFileWithParseTransformAsync(
+                    path,
+                    profile,
+                    selection,
+                    Transformer,
+                    Term.List(Term.A("reject")),
+                    RuntimeNativePrimitives.None,
+                    cancellation: cancellation
+                );
+                throw new InvalidOperationException("Expected unsupported form changes to be rejected.");
+            }
+            catch (NotSupportedException error) when (error.Message.Contains("annotation-preserving", StringComparison.Ordinal))
+            {
+            }
+            // Compare executable instructions against independent direct emission
+            // of the rewritten source, not only the debug chunk.
+            byte[] expected = CodeGeneration.CompileBeamModule(
+                "-module(direct_transform_subject).\n-export([value/0]).\nvalue() -> 42.\n",
+                name + ".erl"
+            );
+            byte[] old = CodeGeneration.CompileBeamModule(
+                "-module(direct_transform_subject).\n-export([value/0]).\nvalue() -> 1.\n",
+                name + ".erl"
+            );
+
+            byte[] Code(byte[] image) => Chunks(image).Single(section => section.Id == "Code").Data;
+            if (!Code(actual).AsSpan().SequenceEqual(Code(expected))
+                || Code(actual).AsSpan().SequenceEqual(Code(old)))
+            {
+                throw new InvalidOperationException("Expected the direct executable code to return the transformed literal.");
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
     }
 
     private static Term ReadSubjectForms()

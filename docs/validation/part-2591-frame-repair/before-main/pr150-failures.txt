@@ -1,0 +1,10 @@
+compiler/beam/checked-list-decoder-tail
+compiler/beam/keeps-required-and-optional-decoder-values-in-live-frame-slots
+compiler/beam/keeps-decoded-fields-and-remainders-in-their-live-registers
+compiler/beam/retains-two-required-sized-string-reads
+compiler/beam/keeps-checked-record-callback-protection
+compiler/beam/keeps-required-prefix-fields-through-optional-join
+compiler/beam/trims-owned-terminal-construction-frames
+compiler/beam/packs-the-terminal-header-list-heap
+compiler/beam/reserves-the-projected-list-return-heap-once
+compiler/beam/keeps-interleaved-named-sequence-frames-compact

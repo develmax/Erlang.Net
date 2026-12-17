@@ -139,6 +139,8 @@ public sealed partial class ProcessRuntime
                 {
                     RuntimeManagedLibraries456.Register(registry, RuntimeManagedLibraryStage456.Erpc);
                 }
+                if (libraries.Modules.Any(choice => choice.Module == ErlCommentScan.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    ErlCommentScan.Register(registry);
                 if (options.BootstrapFileSystem)
                     RuntimeBootstrapFileSystem.Register(runtime, registry);
                 observer?.Invoke(LibraryStartupObservationNames.SetupBeforePrepare, runtime, null);

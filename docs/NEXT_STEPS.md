@@ -1,5 +1,9 @@
 # Next steps
 
+Complete the remaining Part 2591 controls and the project gate. Compare the integrated release selection with the prior 65-path report. Keep the independent release pass translation and its full corpus evidence separate. [Validation](validation/part-2591-frame-repair/README.md).
+
+Run the remaining current-head package gates for Part 2590, then apply common OTP register and control-flow analysis to the matching merl_transform forms. Check source-justified guards and operands before the final unnormalized Windows release SHA. Do not introduce per-module instruction rules. [Scoped validation](validation/part-2590-merl-transform/README.md).
+
 Use the [ranked observations](validation/part-2589-yregs/triage.md). Trace earlier frame placement and the control blocks reached by boolean short circuits. Retain the exact controls and failure probes. [Validation](validation/part-2589-yregs/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
