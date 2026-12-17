@@ -24549,6 +24549,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallBoolean = "Negate only proven boolean call results with an exact comparison.";
+
+    private static void VerifyCallBoolean()
+    {
+        const string source = """
+            -module(call_boolean).
+            -export([member/2,has_key/2,opaque/1,checked/1,keep/2,filtered/2]).
+            member(L,X) -> not lists:member(X,L).
+            has_key(K,L) -> not lists:keymember(K,1,L).
+            filtered(Items,Keys) -> lists:filter(fun(X) -> not lists:member(X,Keys) end, Items).
+            checked(X) -> not known(X).
+            known(on) -> true;
+            known(_) -> false.
+            opaque(X) -> not unknown(X).
+            unknown(on) -> true;
+            unknown(_) -> undecided.
+            keep(A,B) -> not lists:keyfind(A,1,B).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "call_boolean.erl"));
+        if (!Body("member").Any(op => Opcode(op) == BifTwo)
+            || !Body("has_key").Any(op => Opcode(op) == BifTwo)
+            || !Body("checked").Any(op => Opcode(op) == BifTwo)
+            || !Body("-filtered/2-fun-0-").Any(op => Opcode(op) == BifTwo)
+            || !Body("opaque").Any(op => Opcode(op) == BifOne)
+            || !Body("keep").Any(op => Opcode(op) == BifOne))
+        {
+            throw new InvalidOperationException(WrongCallBoolean);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCallBoolean);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32500,6 +32540,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClosureExchange();
         VerifyListSplit();
         VerifyConsMoves();
+        VerifyCallBoolean();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();

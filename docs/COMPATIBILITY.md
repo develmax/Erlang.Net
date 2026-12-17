@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2551. Eight candidate modules loaded and returned their identities in three builds under Windows ERTS. The fixture covered arguments retained across both constructors, an improper tail and erlang:error/2 with both original arguments present in the exception stack. [Validation](validation/part-2551-cons-moves/README.md).
+Part 2552. Eight modules loaded and returned their identities on three builds under Windows ERTS. The fixture exercises member and keymember, a captured predicate, a private predicate, short-circuit membership on an improper list, and badarg from invalid input, an arbitrary atom or a returned keyfind tuple. [Validation](validation/part-2552-boolean-calls/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

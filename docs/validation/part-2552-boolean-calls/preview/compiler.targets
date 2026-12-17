@@ -1,0 +1,24 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ScalarPredicates.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ScalarPredicates.cs" Link="Compilation/BeamModuleCompiler.ScalarPredicates.cs" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

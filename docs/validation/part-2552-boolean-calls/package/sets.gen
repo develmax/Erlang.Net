@@ -1,0 +1,10 @@
+~ '-subtract/2-fun-0-'/2
+{label,1}
+{line,[{location,[115,101,116,115,46,101,114,108],742}]}
+{func_info,{atom,sets},{atom,'-subtract/2-fun-0-'},2}
+{label,2}
+{allocate,0,2}
+{call,2,{sets,is_element,2}}
+{bif,'=:=',{f,0},[{tr,{x,0},{t_atom,any}},{atom,false}],{x,0}}
+{deallocate,0}
+return

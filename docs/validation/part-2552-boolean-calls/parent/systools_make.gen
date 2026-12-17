@@ -1,0 +1,20 @@
+~ '-load_appl_mods/4-fun-0-'/2
+{label,1}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],1499}]}
+{func_info,{atom,systools_make},{atom,'-load_appl_mods/4-fun-0-'},2}
+{label,2}
+{allocate,0,2}
+{call_ext,2,{extfunc,lists,member,2}}
+{bif,'not',{f,0},[{x,0}],{x,0}}
+{deallocate,0}
+return
+~ '-undefined_applications/1-fun-2-'/2
+{label,1}
+{line,[{location,[115,121,115,116,111,111,108,115,95,109,97,107,101,46,101,114,108],928}]}
+{func_info,{atom,systools_make},{atom,'-undefined_applications/1-fun-2-'},2}
+{label,2}
+{allocate,0,2}
+{call_ext,2,{extfunc,lists,member,2}}
+{bif,'not',{f,0},[{x,0}],{x,0}}
+{deallocate,0}
+return

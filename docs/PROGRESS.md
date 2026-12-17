@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2551 matched 328/817 normalized functions, 0/8 candidate files and 41/41 controls. The last full inventory was 854/1366 at Part 2507. Part 2538 gained snmpa_conf and this control remains equal. The cumulative 855 is provisional. [Validation](validation/part-2551-cons-moves/README.md).
+Part 2552 matched 452/1183 normalized functions, 0/8 candidate files and 41/41 controls. The last full inventory was 854/1366 at Part 2507. Part 2538 gained snmpa_conf and this control remains equal. The cumulative 855 is provisional. [Validation](validation/part-2552-boolean-calls/README.md).
 
 Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
 

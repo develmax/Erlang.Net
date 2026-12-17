@@ -1,0 +1,8 @@
+artifacts/beam-local/part-2553/probe/call_boolean.erl:11:20: syntax error before: '.'
+%   11| unknown(_) -> maybe.
+%     |                    ^
+
+artifacts/beam-local/part-2553/probe/call_boolean.erl:9:18: function unknown/1 undefined, did you mean known/1?
+%    9| opaque(X) -> not unknown(X).
+%     |                  ^
+
