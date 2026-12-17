@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2560. The 17 reference and candidate modules and 16 available parent images ran module identity probes. The fixture checks direct, shifted and retained tuple fields, fallbacks and a recursive descent. Module identity tests do not establish full behavior. [Validation](validation/part-2560-tuple-argument-cycles/README.md).
+Part 2561. Nine modules ran module identity probes under Windows ERTS on the installed, parent and candidate images. The fixture also checks a live middle argument, saved root, tagged tuple and failed pattern. [Validation](validation/part-2561-ordered-field-cycles/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

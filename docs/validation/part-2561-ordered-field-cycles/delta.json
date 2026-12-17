@@ -1,0 +1,103 @@
+{
+  "asn1ct_check": {
+    "total": 451,
+    "equal": 143,
+    "old": 142,
+    "gained": [
+      "'-smart_collapse/1-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-smart_collapse/1-fun-0-'/2"
+    ],
+    "extra": 1
+  },
+  "auth": {
+    "total": 37,
+    "equal": 16,
+    "old": 15,
+    "gained": [
+      "handle_cast/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_cast/2"
+    ],
+    "extra": 0
+  },
+  "dets_v9": {
+    "total": 184,
+    "equal": 36,
+    "old": 35,
+    "gained": [
+      "'-prepare_file_init/5-fun-2-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-prepare_file_init/5-fun-2-'/2"
+    ],
+    "extra": 0
+  },
+  "leex": {
+    "total": 198,
+    "equal": 68,
+    "old": 68,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 1
+  },
+  "observer_port_wx": {
+    "total": 47,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "observer_sock_wx": {
+    "total": 47,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "rb": {
+    "total": 81,
+    "equal": 40,
+    "old": 40,
+    "gained": [],
+    "lost": [],
+    "changed": [],
+    "extra": 0
+  },
+  "supervisor": {
+    "total": 140,
+    "equal": 51,
+    "old": 50,
+    "gained": [
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "terminate/2"
+    ],
+    "extra": 0
+  },
+  "ttb": {
+    "total": 174,
+    "equal": 73,
+    "old": 72,
+    "gained": [
+      "'-do_format/4-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_format/4-fun-0-'/2"
+    ],
+    "extra": 1
+  }
+}

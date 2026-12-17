@@ -1,6 +1,6 @@
 # Next steps
 
-Follow checked field lifetimes across allocation, saved inputs and non-returning failure blocks. [Validation](validation/part-2560-tuple-argument-cycles/README.md).
+Check whether the heap reservation for a closure tail argument requires a stack frame. [Validation](validation/part-2561-ordered-field-cycles/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

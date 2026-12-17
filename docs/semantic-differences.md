@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2560. Nineteen functions gained across ten modules. The fixture still differs at funpair/1 on the closure exchange. No whole file gains or losses in the comparable set. The compiler again produces a different zip image. [Validation](validation/part-2560-tuple-argument-cycles/README.md).
+Part 2561. Five functions gained in asn1ct_check, auth, dets_v9, supervisor and ttb. No whole file gains or losses. [Validation](validation/part-2561-ordered-field-cycles/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

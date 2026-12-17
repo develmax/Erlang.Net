@@ -54,9 +54,8 @@ internal sealed partial class BeamModuleCompiler
             else if (ReadTupleArgumentCycle(body, index, ref flow) is { } fields)
             {
                 output.Write(code.Span[copied..body[index].Offset]);
-                int first = fields.First;
-                WriteProjection(first, fields.Next, fields.Tuple);
-                WriteProjection(first + 1, fields.Last, fields.Tuple);
+                WriteProjection(fields.First, fields.Next, fields.Tuple);
+                WriteProjection(fields.Second, fields.Last, fields.Tuple);
                 WriteCallArgumentCycle(output, fields.Registers);
                 index = fields.End - 1;
                 copied = body[fields.End].Offset;
@@ -358,7 +357,7 @@ internal sealed partial class BeamModuleCompiler
     // reserve_xregs prefers the outgoing registers. While the tuple is
     // still live the first field must use the next free X register. The
     // second field can reuse the tuple unless it too is an argument.
-    private static (int First, int End, BeamOperand Tuple, BeamOperand Next, BeamOperand Last, List<int> Registers)?
+    private static (int First, int Second, int End, BeamOperand Tuple, BeamOperand Next, BeamOperand Last, List<int> Registers)?
         ReadTupleArgumentCycle(IReadOnlyList<BeamInstruction> body, int start, ref BeamProjectionFlow? flow)
     {
         bool retained = body[start].Definition.Opcode == Move;
@@ -374,7 +373,7 @@ internal sealed partial class BeamModuleCompiler
                 Definition.Opcode: GetTupleElement,
                 Operands: [var source, var right, var b]
             }
-            || source != input || left == right || input == a || input == b || a == b
+            || source != input || left == right || input == a || a == b
             || !IsX(input) || !IsX(a) || !IsX(b))
         {
             return null;
@@ -385,7 +384,20 @@ internal sealed partial class BeamModuleCompiler
         BeamOperand next = b;
         BeamOperand last = tuple;
         BeamOperand scratch = a;
-        if (retained)
+        // ssa_opt_get_tuple_element sorts consecutive reads of the same
+        // tuple before register allocation. An early destructive read of
+        // the low field can therefore induce an outgoing exchange.
+        bool reversed = b == input;
+        if (reversed)
+        {
+            if (retained || left.Value <= right.Value)
+            {
+                return null;
+            }
+
+            next = a;
+        }
+        else if (retained)
         {
             if (body[start].Operands is not [var original, var saved] || saved != input || original != a
                 || input.Value != b.Value + 1)
@@ -427,10 +439,35 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var arity = body[call].Operands[0].Value;
-        if (next.Value != tuple.Value + 1 || next.Value >= arity
-            || (retained ? last.Value >= arity : scratch.Value < arity)
-            || !(flow ??= new BeamProjectionFlow(body)).HasCheckedTupleField(start, tuple, left)
-            || !flow.HasCheckedTupleField(start, tuple, right))
+        // All untouched X arguments are still live at the call. This
+        // includes any registers between the carrier and the second field.
+        if (tuple.Value >= arity || next.Value >= arity
+            || (retained ? last.Value >= arity || next.Value != tuple.Value + 1
+                : !reversed && (scratch.Value < arity || next.Value < tuple.Value)))
+        {
+            return null;
+        }
+
+        int checkedAt = start;
+        while (checkedAt > 0 && body[checkedAt - 1] is
+            {
+                Definition.Opcode: Move,
+                Operands: [{ Kind: BeamOperandParameters.X }, { Kind: BeamOperandParameters.Y }]
+            })
+        {
+            checkedAt--;
+        }
+
+        // Allocation preserves precisely the live X prefix. Y saves do
+        // not modify it and no labels or other instructions may intervene.
+        if (checkedAt > 0 && body[checkedAt - 1] is { Definition.Opcode: Allocate, Operands: [_, var live] }
+            && tuple.Value < live.Value)
+        {
+            checkedAt--;
+        }
+
+        if (!(flow ??= new BeamProjectionFlow(body)).HasCheckedTupleField(checkedAt, tuple, left)
+            || !flow.HasCheckedTupleField(checkedAt, tuple, right))
         {
             return null;
         }
@@ -441,7 +478,9 @@ internal sealed partial class BeamModuleCompiler
             cycle.Add((int)last.Value);
         }
 
-        return (first, end, tuple, next, last, cycle);
+        return reversed
+            ? (first + 1, first, end, tuple, next, last, cycle)
+            : (first, first + 1, end, tuple, next, last, cycle);
 
         static bool IsX(BeamOperand operand) => operand is { Kind: BeamOperandParameters.X, TypeIndex: null };
     }

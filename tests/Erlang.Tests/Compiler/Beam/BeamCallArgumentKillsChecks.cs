@@ -24968,6 +24968,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrderedFieldCycles = "Order fields across live argument gaps and tuple-preserving frame allocation.";
+
+    private static void VerifyOrderedFieldCycles()
+    {
+        const string source = """
+            -module(live_pair).
+            -export([gap/2,saved/2,with_tag/2,reject/2]).
+            gap({A,B,_,_},T) -> setelement(A,T,B).
+            saved({A,B},S) -> {join(A,B),S}.
+            with_tag({row,A,B},S) -> {join(A,B),S}.
+            reject({row,A,B},S) -> {join(A,B),S};
+            reject(_,S) -> {error,S}.
+            join(A,B) -> {A,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "live_pair.erl"));
+
+        bool Ordered(string name)
+        {
+            var path = Body(name);
+            int first = Array.FindIndex(path, op => Opcode(op) == GetTupleElement);
+
+            return first >= 0 && first + 2 < path.Length
+                && Opcode(path[first + 1]) == GetTupleElement
+                && Value(Items(path[first], "Operands").Skip(1).First())
+                    < Value(Items(path[first + 1], "Operands").Skip(1).First())
+                && Opcode(path[first + 2]) == Swap;
+        }
+
+        if (!Ordered("gap") || !Ordered("saved") || !Ordered("with_tag") || !Ordered("reject"))
+        {
+            throw new InvalidOperationException(WrongOrderedFieldCycles);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongOrderedFieldCycles);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedBits = "Keep the measured binary live in X0 through guarded bit construction.";
 
     private static void VerifyCheckedBits()
@@ -32929,6 +32973,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyConstructedArguments();
         VerifyClosureResults();
         VerifyTupleArgumentCycles();
+        VerifyOrderedFieldCycles();
         VerifySiblingLists();
         VerifySelectMaps();
         VerifyBifOrder();
