@@ -202,7 +202,8 @@ internal sealed partial class BeamModuleCompiler
                                 start,
                                 end,
                                 allocation,
-                                branchOwnership.Owners
+                                branchOwnership.Owners,
+                                isArithmetic: afterCanonicalization ? isArithmetic : null
                             );
                         }
                     }
@@ -656,7 +657,8 @@ internal sealed partial class BeamModuleCompiler
         int end,
         int allocation,
         IReadOnlyList<int> owners,
-        int sharedExit = -1
+        int sharedExit = -1,
+        Func<BeamInstruction, bool>? isArithmetic = null
     )
     {
         int limit = allocation + 1;
@@ -674,7 +676,7 @@ internal sealed partial class BeamModuleCompiler
 
         var labels = new HashSet<int>();
         bool returns = false;
-        bool constructs = false;
+        bool needsRegisters = false;
         for (int index = allocation + 1; index < limit; index++)
         {
             BeamInstruction instruction = body[index];
@@ -686,8 +688,12 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            // The same arithmetic proof applies to straight-line and branching leaves.
+            // PlanLeafFrameRegisters computes roots from both edges and kills the
+            // result only on success. The label check below closes the failure path.
+            bool arithmetic = opcode == GcBifTwo && isArithmetic?.Invoke(instruction) == true;
             if (owners[index - start] != allocation || opcode is Allocate or AllocateHeap
-                || opcode != UpdateRecord && (!IsFramelessInstruction(instruction)
+                || !arithmetic && opcode != UpdateRecord && (!IsFramelessInstruction(instruction)
                     || IsTrimTest(opcode) && !IsEntryFramePredicate(opcode))
                 || opcode == Deallocate && (index + 1 >= limit || body[index + 1].Definition.Opcode != Return))
             {
@@ -699,11 +705,11 @@ internal sealed partial class BeamModuleCompiler
                 labels.Add((int)instruction.Operands[0].Value);
             }
 
-            constructs |= opcode is PutTuple or PutList or UpdateRecord;
+            needsRegisters |= arithmetic || opcode is PutTuple or PutList or UpdateRecord;
         }
 
         // A branch may leave the owner only through an independently proved shared exit.
-        if (!returns || !constructs || body[limit - 1].Definition.Opcode is not (Return or BadMatch or BadRecord or CaseEnd or IfEnd))
+        if (!returns || !needsRegisters || body[limit - 1].Definition.Opcode is not (Return or BadMatch or BadRecord or CaseEnd or IfEnd))
         {
             return -1;
         }

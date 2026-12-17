@@ -1,0 +1,64 @@
+~ '-keep/2-fun-0-'/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,rowan_9041},{atom,'-keep/2-fun-0-'},2}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,0}}
+{bif,'=:=',{f,0},[{x,0},{tr,{x,1},{t_atom,any}}],{x,0}}
+return
+{label,3}
+{call_only,1,{rowan_9041,'-keep/2-inlined-0-',1}}
+~ '-keep/2-inlined-0-'/1
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,rowan_9041},{atom,'-keep/2-inlined-0-'},1}
+{label,2}
+{jump,{f,1}}
+~ calc/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,rowan_9041},{atom,calc},1}
+{label,2}
+{test,is_tagged_tuple,{f,3},[{x,0},2,{atom,go}]}
+{get_tuple_element,{x,0},1,{x,1}}
+{test,is_integer,{f,3},[{x,1}]}
+{test,is_ge,{f,3},[{tr,{x,1},{t_integer,any}},{integer,14}]}
+{gc_bif,'+',{f,0},2,[{x,1},{integer,37}],{x,0}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,yes},{x,0}]}}
+return
+{label,3}
+{test,is_tagged_tuple,{f,4},[{x,0},2,{atom,go}]}
+{test_heap,3,1}
+{get_tuple_element,{x,0},1,{x,1}}
+{put_tuple2,{x,0},{list,[{atom,no},{x,1}]}}
+return
+{label,4}
+{move,{atom,other},{x,0}}
+return
+~ keep/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,rowan_9041},{atom,keep},2}
+{label,2}
+{test,is_atom,{f,1},[{x,0}]}
+{test_heap,{alloc,[{words,1},{floats,0},{funs,1}]},2}
+{make_fun3,{rowan_9041,'-keep/2-fun-0-',2},0,uniq,{x,0},{list,[{x,0}]}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,rowan_9041},{atom,module_info},0}
+{label,2}
+{move,{atom,rowan_9041},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,rowan_9041},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,rowan_9041},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}

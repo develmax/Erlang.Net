@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/canonicalizes-proven-integer-order-comparisons",
+    "compiler/beam/dispatches-atom-only-guard-alternatives",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 41027
+    },
+    {
+      "Name": "compiler/beam/canonicalizes-proven-integer-order-comparisons",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/dispatches-atom-only-guard-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 109
+    }
+  ]
+}

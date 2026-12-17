@@ -1,0 +1,17 @@
+[File]=init:get_plain_arguments(),
+code:unstick_mod(xref_base),
+{module,xref_base}=code:load_abs(filename:rootname(File)),
+{ok,S}=xref_base:new(),
+Opts=xref_base:get_default(S),
+[builtins,recurse,verbose,warnings]=[K||{K,_}<-Opts],
+Changes=[begin
+ {ok,Old}=xref_base:get_default(S,K),
+ {ok,Old,N}=xref_base:set_default(S,K,not Old),
+ {ok,New}=xref_base:get_default(N,K),
+ true=New=/=Old,
+ {ok,Old}=xref_base:get_default(S,K),
+ {K,Old,New}
+end || {K,Old}<-Opts],
+Error=xref_base:get_default(S,no_such_option),
+{error,xref_base,{invalid_options,[no_such_option]}}=Error,
+io:format("~w~n",[{Opts,Changes,Error}]),halt().

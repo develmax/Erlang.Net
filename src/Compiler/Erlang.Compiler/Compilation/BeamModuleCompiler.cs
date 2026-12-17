@@ -1699,11 +1699,6 @@ internal sealed partial class BeamModuleCompiler(
         code = ClearDeadProjectedBranchRoots(code, labelCount) ?? code;
         code = ScheduleNestedRecordBranchCopies(code, labelCount) ?? code;
 
-        if (CanonicalizeCheckedIntegerOrderTests(code, labelCount) is { } integerOrder)
-        {
-            code = OrderTypeOperandsByFirstUse(integerOrder, labelCount);
-        }
-
         code = OrderCheckedEntryFrameRoots(code, labelCount) ?? code;
         code = MoveColdExactMatchFailures(code, labelCount) ?? code;
         code = ReturnExactMatchPredicates(code, labelCount) ?? code;
@@ -2158,7 +2153,11 @@ internal sealed partial class BeamModuleCompiler(
         code = ForwardClosureResultToCheckedArguments(code, labelCount) ?? code;
         code = SinkCheckedTupleFieldAcrossAllocation(code, labelCount) ?? code;
         code = ReserveComparedFieldSlot(code, labelCount) ?? code;
-        code = AnnotateCheckedIntegerOrderInputs(code, labelCount) ?? code;
+        if (AnnotateCheckedIntegerOrderInputs(code, labelCount) is { } integerOrder)
+        {
+            code = OrderTypeOperandsByFirstUse(integerOrder, labelCount);
+        }
+
         code = DelayCheckedEntryCarrierFrames(code, labelCount) ?? code;
         code = TrimClosedCatchListJoins(code, labelCount) ?? code;
         code = PlaceJoinedCallResults(code, labelCount) ?? code;

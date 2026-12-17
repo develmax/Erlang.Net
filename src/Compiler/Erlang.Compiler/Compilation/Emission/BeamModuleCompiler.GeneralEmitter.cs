@@ -4052,68 +4052,45 @@ internal sealed partial class BeamModuleCompiler
                 // Every rejection edge targets function_info before allocation.
                 hasFailureEpilogue = false;
             }
-            int clauseBase = nextSlot;
             var listFailures = new List<(int Label, int? Slot, Expr.Match Match)>();
             var tupleMatchFailures = new List<(int Label, BeamSourceLocation Location)>();
             var checkedStringFailures = new List<(int Label, BeamSourceLocation Location)>();
             int framedClauses = tupleFallback is null ? clauses.Count : 1;
-            for (int clauseIndex = 0; clauseIndex < framedClauses; clauseIndex++)
+            bool partition = recursiveClosure is null && !owner.ModuleOptimizationDisabled
+                && owner.receiveScratchRegisters is null && listFallback is null && tupleFallback is null
+                && sharedConsInput < 0 && sharedEntryTests is not null && sharedEntryTests.All(test => !test.Shape);
+            foreach (var (clauseIndex, failure, inputs, markFailure) in EntryMatches(
+                clauses,
+                arguments,
+                framedClauses,
+                hasFailureEpilogue,
+                partition
+            ))
             {
                 Clause clause = clauses[clauseIndex];
-                nextSlot = clauseBase;
                 variables = new(StringComparer.Ordinal);
                 checkedRecordBindings.Clear();
-                int failure = hasFailureEpilogue || clauseIndex < framedClauses - 1 ? Label() : 0;
-                for (int index = 0; index < arguments.Length; index++)
+                if (inputs is null)
                 {
-                    if (index == sharedConsInput && directConsHead is not null)
-                    {
-                        foreach (var (field, name, slot) in directFields)
-                        {
-                            owner.Op(GetTupleElement, XRegisterTag, headRegister);
-                            owner.Operand(BeamWire.UnsignedTag, field);
-                            owner.Operand(YRegisterTag, slot);
-                            variables.Add(name, slot);
-                        }
-
-                        if (sharedTail >= 0)
-                        {
-                            Pattern(((Pattern.List)clause.Patterns[index]).Tail!, sharedTail, failure);
-                        }
-                        continue;
-                    }
-
-                    if (arguments[index] < 0)
-                    {
-                        continue;
-                    }
-
-                    Pattern pattern = clause.Patterns[index];
-                    if (index == sharedConsInput && pattern is Pattern.List { Items: [var head], Tail: { } tail })
-                    {
-                        Pattern(
-                            head,
-                            sharedHead,
-                            failure,
-                            checkedConsHead ? EntryShape(head) : null
-                        );
-                        Pattern(tail, sharedTail, failure);
-                        continue;
-                    }
-
-                    Pattern? checkedShape = sharedEntryTests?[index].Shape == true ? EntryShape(pattern) : entryPatterns?[index];
-                    Pattern(
-                        pattern,
-                        arguments[index],
-                        failure,
-                        checkedShape,
-                        sharedEntryTests?[index].Tag ?? true,
-                        sharedEntryTests?[index].Arity ?? true,
-                        entryPatternScratch: recursiveClosure is null,
-                        checkedTupleLiterals: entryTupleLiterals?[index]
-                    );
-                    RememberCheckedRecord(pattern);
+                    EmitPrecheckedPatterns(clause, failure);
                 }
+                else
+                {
+                    foreach (var input in inputs)
+                    {
+                        if (input.Slot >= 0)
+                        {
+                            Pattern(
+                                input.Pattern,
+                                input.Slot,
+                                failure,
+                                entryPatternScratch: true
+                            );
+                            RememberCheckedRecord(input.Pattern);
+                        }
+                    }
+                }
+
                 if (selfSlot >= 0 && recursiveClosure?.SelfName is { } self)
                 {
                     variables.TryAdd(self, selfSlot);
@@ -4185,7 +4162,7 @@ internal sealed partial class BeamModuleCompiler
                         clause.Patterns
                     ))
                 {
-                    if (failure != 0)
+                    if (markFailure && failure != 0)
                     {
                         Mark(failure);
                     }
@@ -4354,9 +4331,63 @@ internal sealed partial class BeamModuleCompiler
                         owner.EmitFrameReturn(remainingFrame);
                     }
                 }
-                if (failure != 0)
+                if (markFailure && failure != 0)
                 {
                     Mark(failure);
+                }
+            }
+
+            void EmitPrecheckedPatterns(Clause clause, int failure)
+            {
+                for (int index = 0; index < arguments.Length; index++)
+                {
+                    if (index == sharedConsInput && directConsHead is not null)
+                    {
+                        foreach (var (field, name, slot) in directFields)
+                        {
+                            owner.Op(GetTupleElement, XRegisterTag, headRegister);
+                            owner.Operand(BeamWire.UnsignedTag, field);
+                            owner.Operand(YRegisterTag, slot);
+                            variables.Add(name, slot);
+                        }
+
+                        if (sharedTail >= 0)
+                        {
+                            Pattern(((Pattern.List)clause.Patterns[index]).Tail!, sharedTail, failure);
+                        }
+                        continue;
+                    }
+
+                    if (arguments[index] < 0)
+                    {
+                        continue;
+                    }
+
+                    Pattern pattern = clause.Patterns[index];
+                    if (index == sharedConsInput && pattern is Pattern.List { Items: [var head], Tail: { } tail })
+                    {
+                        Pattern(
+                            head,
+                            sharedHead,
+                            failure,
+                            checkedConsHead ? EntryShape(head) : null
+                        );
+                        Pattern(tail, sharedTail, failure);
+                        continue;
+                    }
+
+                    Pattern? checkedShape = sharedEntryTests?[index].Shape == true ? EntryShape(pattern) : entryPatterns?[index];
+                    Pattern(
+                        pattern,
+                        arguments[index],
+                        failure,
+                        checkedShape,
+                        sharedEntryTests?[index].Tag ?? true,
+                        sharedEntryTests?[index].Arity ?? true,
+                        entryPatternScratch: recursiveClosure is null,
+                        checkedTupleLiterals: entryTupleLiterals?[index]
+                    );
+                    RememberCheckedRecord(pattern);
                 }
             }
 
@@ -19110,19 +19141,19 @@ internal sealed partial class BeamModuleCompiler
                 && owner.receiveScratchRegisters is null
                 && expression.Catches is
                 [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Tuple
                     {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
-                        {
-                            Items:
+                        Items:
                             [
                                 Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                 Pattern.Variable { Name: not VariableScopeNames.Wildcard } reasonBinding,
                                 Pattern.Variable { Name: VariableScopeNames.Wildcard }
                             ]
-                        }],
-                        Body: Expr.Tuple reasonTuple
-                    }
+                    }],
+                    Body: Expr.Tuple reasonTuple
+                }
                 ]
                 && !original.ContainsKey(reasonBinding.Name) && !deferredPairMembers.ContainsKey(reasonBinding.Name)
                 && ReadCaseTuple(

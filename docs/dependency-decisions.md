@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2582 retained the SDK compile glob, compiler dependencies, pinned OTP 29.1.1 reference and Apache-2.0 notices. No library or external implementation was added. [Validation](validation/part-2582-compiler-layout/README.md).
+Part 2583 reused the existing C# pattern emitter, selection tables, operand interning, CFG liveness and .NET 10 collections. Compared the Apache-2.0 OTP 29.1.1 beam_core_to_ssa, beam_ssa_type, beam_bounds, beam_jump and beam_ssa_pre_codegen sources at the pinned revision. No external implementation, new package or license change. [Validation](validation/part-2583-match-columns/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 
