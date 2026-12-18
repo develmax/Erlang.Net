@@ -1,0 +1,11 @@
+2026-12-18T02:37:00.2145852Z snapshot601 actual flat_size binding before=False, after=True
+2026-12-18T02:37:15.6340793Z FAIL runtime/mailbox601/source-remote-process-info-roots-native-messages: System.TimeoutException: The operation has timed out.
+2026-12-18T02:37:15.6342106Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18384
+2026-12-18T02:37:15.6422832Z snapshot601 actual flat_size binding before=False, after=True
+2026-12-18T02:37:19.0819687Z snapshot601 actual source scalar returned: self_run=3
+2026-12-18T02:37:19.0820210Z snapshot601 actual source scalar returned: run=3
+2026-12-18T02:37:19.0824545Z snapshot601 actual post-return major collection: run
+2026-12-18T02:37:19.0824960Z snapshot601 actual post-return major collection: self_run
+2026-12-18T02:37:19.0851114Z PASS runtime/mailbox601/source-self-process-info-and-trusted-receive
+2026-12-18T02:37:19.0951924Z snapshot601 actual flat_size binding before=False, after=True
+2026-12-18T02:37:19.1262729Z PASS runtime/mailbox601/public-reregister-process-info-stays-opaque

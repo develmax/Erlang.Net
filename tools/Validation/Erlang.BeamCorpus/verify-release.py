@@ -1,6 +1,7 @@
 """Pin the complete OTP file set before compilation and compare fresh output."""
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -24,7 +25,30 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify(reference, work, before):
+SHARDS = 4
+TIMINGS = SCOPE.parents[1] / "part-2595-otp-inputs/corpus/report.json.timings.json"
+
+
+def queues(names, history):
+    costs = {}
+    for item in history:
+        key = item["Beam"].replace(chr(92), "/")
+        value = item["Milliseconds"]
+        require(key not in costs and math.isfinite(value) and value > 0, "Invalid timing: " + key)
+        costs[key] = value
+    require(set(costs) == set(names) and len(names) == len(costs), "Timing scope differs")
+    ordered = sorted(names, key=lambda name: (-costs[name], name))
+    parts = [[] for _ in range(SHARDS)]
+    loads = [0.0] * SHARDS
+    for name in ordered:
+        index = min(range(SHARDS), key=loads.__getitem__)
+        parts[index].append(name)
+        loads[index] += costs[name]
+    require(all(parts) and sorted(sum(parts, [])) == sorted(names), "Invalid partition")
+    return [ordered, *parts]
+
+
+def verify(reference, work, before, shard=None):
     names = (SCOPE / "all.txt").read_text(encoding="utf-8-sig").splitlines()
     pins = json.loads((SCOPE / "independent-images.json").read_bytes())
     require(len(names) == len(set(names)) == SIZE, "Incomplete or duplicate scope")
@@ -32,6 +56,17 @@ def verify(reference, work, before):
     actual = {name: sha((reference / name).read_bytes()) for name in names}
     for name in names:
         require(actual[name] == pins[name]["otp"], "Reference changed: " + name)
+    if shard is not None:
+        require(0 <= shard <= SHARDS, "Invalid shard")
+        history = json.loads(TIMINGS.read_bytes())["Modules"]
+        names = queues(names, history)[shard]
+        actual = {name: actual[name] for name in names}
+        queue = work / "queue.txt"
+        if before:
+            with queue.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.writelines(name + "\n" for name in names)
+        else:
+            require(queue.read_text(encoding="utf-8").splitlines() == names, "Queue changed")
     frozen = work / "reference-sha256.json"
     generated = work / "report.json.generated"
     report = work / "report.json"
@@ -60,17 +95,17 @@ def verify(reference, work, before):
     failed = [name for name, row in rows.items() if not row["equal"]]
     with (work / "comparison.json").open("x", encoding="utf-8") as stream:
         json.dump(rows, stream, indent=2)
-    print(f"Equal {len(rows)-len(failed)}/{SIZE}, mismatched paths {len(failed)}")
+    print(f"Equal {len(rows)-len(failed)}/{len(names)}, mismatched paths {len(failed)}")
     require(not failed, "Missing, extra or different BEAM files: " + str(failed[:20]))
     result = json.loads(report.read_bytes())
     items = result["Modules"]
-    require(result["OtpVersion"] == "29.1.1" and result["Total"] == len(items) == SIZE
-            and result["Counts"] == {"Equal": SIZE}
+    require(result["OtpVersion"] == "29.1.1" and result["Total"] == len(items) == len(names)
+            and result["Counts"] == {"Equal": len(names)}
             and {row["Beam"].replace(chr(92), "/") for row in items} == set(names)
             and all(row["Status"] == "Equal" for row in items), "Compiler report disagrees")
 
 
 if __name__ == "__main__":
-    mode, installation, directory = sys.argv[1:]
+    mode, installation, directory, shard = sys.argv[1:]
     require(mode in ("before", "after"), "Expected before or after")
-    verify(Path(installation), Path(directory), mode == "before")
+    verify(Path(installation), Path(directory), mode == "before", int(shard))

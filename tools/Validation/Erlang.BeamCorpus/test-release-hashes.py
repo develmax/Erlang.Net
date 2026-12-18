@@ -11,7 +11,24 @@ spec.loader.exec_module(release)
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_complete_balanced_queues(self):
+        names = (release.SCOPE / "all.txt").read_text(encoding="utf-8-sig").splitlines()
+        timings = json.loads(release.TIMINGS.read_bytes())["Modules"]
+        ordered, *groups = release.queues(names, timings)
+        self.assertEqual(len(groups), 4)
+        self.assertEqual(len(names), 1366)
+        self.assertEqual(sorted(sum(groups, [])), sorted(names))
+        self.assertEqual([group[0] for group in groups], ordered[:4])
+        for group in groups:
+            self.assertEqual(group, sorted(group, key=ordered.index))
+        with self.assertRaises(ValueError):
+            release.queues(names, timings[:-1] + timings[:1])
+        with self.assertRaises(ValueError):
+            release.queues(names[:-1], timings)
+
     def test_sets_bytes_and_report(self):
+        self.addCleanup(setattr, release, "SIZE", release.SIZE)
+        self.addCleanup(setattr, release, "SCOPE", release.SCOPE)
         for fault in ("control", "changed", "missing", "extra", "alias", "rejected", "oracle", "stale"):
             with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
                 work = Path(folder)

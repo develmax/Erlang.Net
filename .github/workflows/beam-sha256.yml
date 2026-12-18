@@ -11,6 +11,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   compare-release:
+    name: BEAM SHA-256 (${{ matrix.shard }}/4)
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
     runs-on: windows-latest
     timeout-minutes: 120
     env:
@@ -37,15 +43,16 @@ jobs:
           if ($LASTEXITCODE) { throw 'Cannot initialize reference repository' }
           git -C artifacts/otp-source fetch --depth 1 --no-tags https://github.com/erlang/otp.git $pin
           if ($LASTEXITCODE) { throw 'Cannot fetch pinned OTP source' }
-      - name: Rebuild 1366 modules and compare SHA-256 and complete bytes
+      - name: Rebuild assigned modules and compare SHA-256 and complete bytes
         shell: pwsh
         run: |
-          ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation artifacts/library376-official-compiler/installed -OtpRepository artifacts/otp-source -Work artifacts/beam-regression
+          ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation artifacts/library376-official-compiler/installed -OtpRepository artifacts/otp-source -Work artifacts/beam-regression -Shard ${{ matrix.shard }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: windows-otp-beam-sha256
+          name: windows-otp-beam-sha256-${{ matrix.shard }}
           path: |
             artifacts/beam-regression/*.json
             artifacts/beam-regression/*.jsonl
+            artifacts/beam-regression/queue.txt
           retention-days: 14

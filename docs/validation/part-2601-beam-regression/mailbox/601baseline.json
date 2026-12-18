@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/mailbox601/public-reregister-process-info-stays-opaque",
+    "runtime/mailbox601/source-remote-process-info-roots-native-messages",
+    "runtime/mailbox601/source-self-process-info-and-trusted-receive"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/mailbox601/source-remote-process-info-roots-native-messages",
+      "Status": "Passed",
+      "Milliseconds": 1760
+    },
+    {
+      "Name": "runtime/mailbox601/source-self-process-info-and-trusted-receive",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "runtime/mailbox601/public-reregister-process-info-stays-opaque",
+      "Status": "Passed",
+      "Milliseconds": 64
+    }
+  ]
+}

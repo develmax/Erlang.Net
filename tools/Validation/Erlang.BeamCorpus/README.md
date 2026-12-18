@@ -32,3 +32,9 @@ The independent verifier requires exactly the 1,366 release paths. Use it only w
 ## Build settings
 
 [Release profiles](OtpWindowsReleaseProfiles.cs) describe the application build, including version macros, source identities, prebuild exclusions, include order and flags. [ASN.1 source generation](OtpAsn1Source.cs) writes missing BER input under a private directory next to the report. The BER generator supports the exercised schema constructs. Keep generator coverage separate from language and VM coverage. A new Erlang module can also use the compiler directly with its own options.
+
+## GitHub Actions
+
+[Windows OTP BEAM SHA-256](../../../.github/workflows/beam-sha256.yml) runs alongside the other workflows. Four independent jobs use longest-first scheduling by recorded compiler time, balancing the least loaded queue first. Each runner uses three workers. The schedule cannot change membership. Each job publishes its exact queue, reference and candidate hashes, progress and timings.
+
+For an uncached local run use PowerShell 7 on Windows with the pinned .NET SDK, Python launcher, official installation and Git objects for OTP-29.1.1. Run ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation $otp -OtpRepository ../otp -Work $work with a new output directory. Use -Shard 1 through -Shard 4 to reproduce one job. Omitting the parameter selects all 1,366 files.
