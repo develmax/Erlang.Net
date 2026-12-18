@@ -28,6 +28,40 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_beam_core_to_ssa
 {
+    // beam_core_to_ssa:match_varcon/4
+    internal static object Run_match_varcon_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        if (arg1 is Link cons2)
+        {
+            object temp3 = Pass_beam_core_to_ssa.Run_is_var_clause_1(cons2.Head);
+            if (temp3 is "true")
+            {
+                return Pass_beam_core_to_ssa.Run_match_var_4(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3
+                );
+            }
+            if (temp3 is "false")
+            {
+                return Pass_beam_core_to_ssa.Run_match_con_4(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3
+                );
+            }
+            throw Failure("case_clause", temp3);
+        }
+        throw NoClause("beam_core_to_ssa", "match_varcon", new object[] { arg0, arg1, arg2, arg3 });
+    }
+
     // beam_core_to_ssa:match_var/4
     internal static object Run_match_var_4(
         object arg0,
@@ -851,6 +885,11 @@ internal static partial class Pass_beam_core_to_ssa
     // beam_core_to_ssa:handle_bin_con_not_possible/1
     internal static object Run_handle_bin_con_not_possible_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_handle_bin_con_not_possible_1(arg0));
+    }
+
+    internal static object Step_Run_handle_bin_con_not_possible_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_beam_core_to_ssa.Run_clause_con_1(cons2.Head);
@@ -876,9 +915,8 @@ internal static partial class Pass_beam_core_to_ssa
             _ = temp10;
             object temp12 = new Link(cons2.Head, tuple11[0]);
             object temp13 = new object[] { temp3, temp12 };
-            object temp14 = Pass_beam_core_to_ssa.Run_handle_bin_con_not_possible_1(tuple11[1]);
 
-            return new Link(temp13, temp14);
+            return TransferCons(temp13, () => Pass_beam_core_to_ssa.Step_Run_handle_bin_con_not_possible_1(tuple11[1]));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -971,6 +1009,21 @@ internal static partial class Pass_beam_core_to_ssa
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_select_bin_int_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_select_bin_int_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 6 } tuple3 && tuple3[0] is "iclause" && tuple3[3] is Link cons4 && cons4.Head is object[] { Length: 7 } tuple5 && tuple5[0] is "cg_bin_seg" && tuple5[1] is object[] { Length: 2 } tuple6 && tuple6[0] is "b_literal" && tuple5[3] is "integer" && tuple5[5] is object[] { Length: 2 } tuple7 && tuple7[0] is "b_literal" && Same(arg2, tuple5[4]) && Same(arg3, tuple7[1]) && Guard(() =>
         {
             return Builtin("erlang", "is_integer", new object[] { tuple7[1] });
@@ -1005,14 +1058,13 @@ internal static partial class Pass_beam_core_to_ssa
             var record13 = (object[])Record(temp11, "iclause", 6).Clone();
             record13[3] = temp12;
             object temp14 = record13;
-            object temp15 = Pass_beam_core_to_ssa.Run_select_bin_int_1_4(
+
+            return TransferCons(temp14, () => Pass_beam_core_to_ssa.Step_Run_select_bin_int_1_4(
                 cons2.Tail,
                 arg1,
                 tuple5[4],
                 tuple7[1]
-            );
-
-            return new Link(temp14, temp15);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1728,6 +1780,11 @@ internal static partial class Pass_beam_core_to_ssa
     // beam_core_to_ssa:group_keeping_order/2
     internal static object Run_group_keeping_order_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_group_keeping_order_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_group_keeping_order_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2)
         {
             object temp3 = Pass_beam_core_to_ssa.Run_group_keeping_order_fun_1(cons2.Head);
@@ -1740,9 +1797,8 @@ internal static partial class Pass_beam_core_to_ssa
             _ = temp4;
             object temp6 = new Link(cons2.Head, tuple5[0]);
             object temp7 = new object[] { arg0, temp6 };
-            object temp8 = Pass_beam_core_to_ssa.Run_group_keeping_order_2(arg0, tuple5[1]);
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_beam_core_to_ssa.Step_Run_group_keeping_order_2(arg0, tuple5[1]));
         }
         if (ReferenceEquals(arg1, Empty))
         {

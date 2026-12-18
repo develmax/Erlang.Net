@@ -354,12 +354,17 @@ internal static partial class Pass_asn1ct_value
     // asn1ct_value:get_components/3
     internal static object Run_get_components_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_get_components_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_get_components_3(object arg0, object arg1, object arg2)
+    {
         if (arg2 is object[] { Length: 2 } tuple2)
         {
             object temp3 = Binary("\u002B\u002B", tuple2[0], tuple2[1]);
             object temp4 = Pass_asn1ct_value.Run_filter_complist_1(temp3);
 
-            return Pass_asn1ct_value.Run_get_components2_3(arg0, arg1, temp4);
+            return Transfer(() => Pass_asn1ct_value.Step_Run_get_components2_3(arg0, arg1, temp4));
         }
         if (arg2 is object[] { Length: 3 } tuple5)
         {
@@ -367,14 +372,19 @@ internal static partial class Pass_asn1ct_value
             object temp7 = Binary("\u002B\u002B", tuple5[0], temp6);
             object temp8 = Pass_asn1ct_value.Run_filter_complist_1(temp7);
 
-            return Pass_asn1ct_value.Run_get_components2_3(arg0, arg1, temp8);
+            return Transfer(() => Pass_asn1ct_value.Step_Run_get_components2_3(arg0, arg1, temp8));
         }
 
-        return Pass_asn1ct_value.Run_get_components2_3(arg0, arg1, arg2);
+        return Transfer(() => Pass_asn1ct_value.Step_Run_get_components2_3(arg0, arg1, arg2));
     }
 
     // asn1ct_value:get_components2/3
     internal static object Run_get_components2_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_get_components2_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_get_components2_3(object arg0, object arg1, object arg2)
     {
         if (arg2 is Link cons2)
         {
@@ -386,9 +396,8 @@ internal static partial class Pass_asn1ct_value
             _ = temp3;
             object temp5 = Pass_asn1ct_value.Run_from_type_3(arg0, arg1, cons2.Head);
             object temp6 = new object[] { tuple4[2], temp5 };
-            object temp7 = Pass_asn1ct_value.Run_get_components_3(arg0, arg1, cons2.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_asn1ct_value.Step_Run_get_components_3(arg0, arg1, cons2.Tail));
         }
         if (ReferenceEquals(arg2, Empty))
         {
@@ -513,20 +522,34 @@ internal static partial class Pass_asn1ct_value
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_gen_list_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_gen_list_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (Same(arg3, 0L))
         {
             return ListOn(Empty, new object[] { });
         }
         object temp2 = Pass_asn1ct_value.Run_from_type_3(arg0, arg1, arg2);
         object temp3 = Binary("-", arg3, 1L);
-        object temp4 = Pass_asn1ct_value.Run_gen_list_4(
+
+        return TransferCons(temp2, () => Pass_asn1ct_value.Step_Run_gen_list_4(
             arg0,
             arg1,
             arg2,
             temp3
-        );
-
-        return new Link(temp2, temp4);
+        ));
     }
 
     // asn1ct_value:from_type_prim/2

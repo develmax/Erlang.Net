@@ -4180,7 +4180,12 @@ internal static partial class Pass_beam_ssa_type
     }
 
     // beam_ssa_type:sur_skip/2
-    internal static object Run_sur_skip_2(object next0, object next1)
+    internal static object Run_sur_skip_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_sur_skip_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_sur_skip_2(object next0, object next1)
     {
         while (true)
         {
@@ -4194,9 +4199,7 @@ internal static partial class Pass_beam_ssa_type
             }
             if (arg0 is Link cons5 && cons5.Tail is Link cons6)
             {
-                object temp7 = Pass_beam_ssa_type.Run_sur_skip_2(cons6.Tail, arg1);
-
-                return ListOn(temp7, new object[] { cons5.Head, cons6.Head });
+                return TransferCons(cons5.Head, () => TransferCons(cons6.Head, () => Pass_beam_ssa_type.Step_Run_sur_skip_2(cons6.Tail, arg1)));
             }
             if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
             {

@@ -1255,9 +1255,8 @@ internal static partial class Pass_erl_pp
         if (arg0 is Link cons5)
         {
             object temp6 = Pass_io_lib.Run_write_1(cons5.Head);
-            object temp7 = Pass_erl_pp.Run_pname_1(cons5.Tail);
 
-            return ListOn(temp7, new object[] { temp6, 46L });
+            return TransferCons(temp6, () => TransferCons(46L, () => Pass_erl_pp.Step_Run_pname_1(cons5.Tail)));
         }
         if (Guard(() =>
         {
@@ -2378,6 +2377,11 @@ internal static partial class Pass_erl_pp
     // erl_pp:bit_elem_types/1
     internal static object Run_bit_elem_types_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_bit_elem_types_1(arg0));
+    }
+
+    internal static object Step_Run_bit_elem_types_1(object arg0)
+    {
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             object temp3 = Pass_erl_pp.Run_bit_elem_type_1(cons2.Head);
@@ -2387,9 +2391,8 @@ internal static partial class Pass_erl_pp
         if (arg0 is Link cons4)
         {
             object temp5 = Pass_erl_pp.Run_bit_elem_type_1(cons4.Head);
-            object temp6 = Pass_erl_pp.Run_bit_elem_types_1(cons4.Tail);
 
-            return ListOn(temp6, new object[] { temp5, 45L });
+            return TransferCons(temp5, () => TransferCons(45L, () => Pass_erl_pp.Step_Run_bit_elem_types_1(cons4.Tail)));
         }
         throw NoClause("erl_pp", "bit_elem_types", new object[] { arg0 });
     }
@@ -3697,6 +3700,23 @@ internal static partial class Pass_erl_pp
         object arg4
     )
     {
+        return CompleteTransfers(Step_Run_fl1_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_fl1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             object temp3 = arg1;
@@ -3717,15 +3737,14 @@ internal static partial class Pass_erl_pp
         {
             object temp12 = arg1;
             object temp13 = Apply(temp12, new object[] { cons11.Head, arg2 });
-            object temp14 = Pass_erl_pp.Run_fl1_5(
+
+            return TransferCons(temp13, () => Pass_erl_pp.Step_Run_fl1_5(
                 cons11.Tail,
                 arg1,
                 arg2,
                 arg3,
                 arg4
-            );
-
-            return new Link(temp13, temp14);
+            ));
         }
         throw NoClause("erl_pp", "fl1", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
@@ -4418,6 +4437,21 @@ internal static partial class Pass_erl_pp
 
     // erl_pp:write_a_string/4
     internal static object Run_write_a_string_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        return CompleteTransfers(Step_Run_write_a_string_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_write_a_string_4(
         object next0,
         object next1,
         object next2,
@@ -4458,14 +4492,13 @@ internal static partial class Pass_erl_pp
                 object temp9 = Pass_erl_pp.Run_flat_leaf_1(temp3);
                 object temp10 = Pass_string.Run_length_1(temp2);
                 object temp11 = Pass_string.Run_slice_2(arg0, temp10);
-                object temp12 = Pass_erl_pp.Run_write_a_string_4(
+
+                return TransferCons(temp9, () => Pass_erl_pp.Step_Run_write_a_string_4(
                     temp11,
                     arg2,
                     arg2,
                     arg3
-                );
-
-                return new Link(temp9, temp12);
+                ));
             }
             throw Failure("case_clause", temp6);
         }
@@ -4479,22 +4512,6 @@ internal static partial class Pass_erl_pp
         object temp3 = Pass_string.Run_length_1(temp2);
 
         return new object[] { "leaf", temp3, temp2 };
-    }
-
-    // erl_pp:write_value/2
-    internal static object Run_write_value_2(object arg0, object arg1)
-    {
-        object temp2 = Record(arg1, "pp", 7)[1];
-
-        return Apply(temp2, new object[] { arg0 });
-    }
-
-    // erl_pp:write_atom/2
-    internal static object Run_write_atom_2(object arg0, object arg1)
-    {
-        object temp2 = Record(arg1, "pp", 7)[1];
-
-        return Apply(temp2, new object[] { arg0 });
     }
 
 }

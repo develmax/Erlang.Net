@@ -765,7 +765,12 @@ internal static partial class Pass_proplists
     }
 
     // proplists:key_uniq_1/2
-    internal static object Run_key_uniq_1_2(object next0, object next1)
+    internal static object Run_key_uniq_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_key_uniq_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_key_uniq_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -788,9 +793,8 @@ internal static partial class Pass_proplists
                 }))
                 {
                     object temp5 = new object[] { tuple3[0], tuple3[1] };
-                    object temp6 = Pass_proplists.Run_key_uniq_1_2(tuple3[0], cons2.Tail);
 
-                    return new Link(temp5, temp6);
+                    return TransferCons(temp5, () => Pass_proplists.Step_Run_key_uniq_1_2(tuple3[0], cons2.Tail));
                 }
                 throw Failure("if_clause");
             }

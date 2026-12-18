@@ -609,6 +609,23 @@ internal static partial class Pass_erl_comment_scan
 
     // erl_comment_scan:join_lines/5
     internal static object Run_join_lines_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        return CompleteTransfers(Step_Run_join_lines_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_join_lines_5(
         object next0,
         object next1,
         object next2,
@@ -657,23 +674,22 @@ internal static partial class Pass_erl_comment_scan
                 {
                     object temp10 = new object[] { arg2, arg3, arg4, arg1 };
                     object temp11 = new Link(tuple3[3], Empty);
-                    object temp12 = Pass_erl_comment_scan.Run_join_lines_5(
+
+                    return TransferCons(temp10, () => Pass_erl_comment_scan.Step_Run_join_lines_5(
                         cons2.Tail,
                         temp11,
                         tuple3[0],
                         tuple3[1],
                         tuple3[2]
-                    );
-
-                    return new Link(temp10, temp12);
+                    ));
                 }
                 throw Failure("if_clause");
             }
             if (ReferenceEquals(arg0, Empty))
             {
-                object temp13 = new object[] { arg2, arg3, arg4, arg1 };
+                object temp12 = new object[] { arg2, arg3, arg4, arg1 };
 
-                return new Link(temp13, Empty);
+                return new Link(temp12, Empty);
             }
             throw NoClause("erl_comment_scan", "join_lines", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }

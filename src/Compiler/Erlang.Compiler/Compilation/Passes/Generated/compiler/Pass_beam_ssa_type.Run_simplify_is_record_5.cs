@@ -2141,13 +2141,17 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:update_tuple_type_1/2
     internal static object Run_update_tuple_type_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_update_tuple_type_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_update_tuple_type_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
         {
             object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(cons4.Head, arg1);
             object temp6 = new object[] { tuple3[1], temp5 };
-            object temp7 = Pass_beam_ssa_type.Run_update_tuple_type_1_2(cons4.Tail, arg1);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_beam_ssa_type.Step_Run_update_tuple_type_1_2(cons4.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

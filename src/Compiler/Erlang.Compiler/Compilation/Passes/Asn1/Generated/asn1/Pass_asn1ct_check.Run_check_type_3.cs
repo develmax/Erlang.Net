@@ -1729,16 +1729,20 @@ internal static partial class Pass_asn1ct_check
     // asn1ct_check:top_level_intersections_1/1
     internal static object Run_top_level_intersections_1_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_top_level_intersections_1_1(arg0));
+    }
+
+    internal static object Step_Run_top_level_intersections_1_1(object arg0)
+    {
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "intersection")
         {
             object temp3 = new object[] { "element_set", tuple2[1], "none" };
-            object temp4 = Pass_asn1ct_check.Run_top_level_intersections_1_1(tuple2[2]);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_asn1ct_check.Step_Run_top_level_intersections_1_1(tuple2[2]));
         }
-        object temp5 = new object[] { "element_set", arg0, "none" };
+        object temp4 = new object[] { "element_set", arg0, "none" };
 
-        return new Link(temp5, Empty);
+        return new Link(temp4, Empty);
     }
 
     // asn1ct_check:coalesce_constraints/1
@@ -2393,61 +2397,59 @@ internal static partial class Pass_asn1ct_check
                     object temp28 = Binary("\u002B", tuple25[1], 1L);
                     object temp29 = new object[] { "range", temp28, tuple26[2] };
                     object temp30 = new Link(temp29, cons7.Tail);
-                    object temp31 = Pass_asn1ct_check.Run_range_intersection_2(cons6.Tail, temp30);
 
-                    return new Link(temp27, temp31);
+                    return TransferCons(temp27, () => Pass_asn1ct_check.Step_Run_range_intersection_2(cons6.Tail, temp30));
                 }
-                if (temp8 is object[] { Length: 2 } tuple32 && tuple32[0] is object[] { Length: 2 } tuple33 && tuple33[0] is "a_range" && tuple32[1] is object[] { Length: 3 } tuple34 && tuple34[0] is "range" && Same(tuple34[2], tuple33[1]))
+                if (temp8 is object[] { Length: 2 } tuple31 && tuple31[0] is object[] { Length: 2 } tuple32 && tuple32[0] is "a_range" && tuple31[1] is object[] { Length: 3 } tuple33 && tuple33[0] is "range" && Same(tuple33[2], tuple32[1]))
                 {
-                    object temp35 = cons7.Head;
+                    object temp34 = cons7.Head;
 
-                    return TransferCons(temp35, () => Pass_asn1ct_check.Step_Run_range_intersection_2(cons6.Tail, cons7.Tail));
+                    return TransferCons(temp34, () => Pass_asn1ct_check.Step_Run_range_intersection_2(cons6.Tail, cons7.Tail));
                 }
-                if (temp8 is object[] { Length: 2 } tuple36 && tuple36[0] is object[] { Length: 2 } tuple37 && tuple37[0] is "a_range" && tuple36[1] is object[] { Length: 3 } tuple38 && tuple38[0] is "range")
+                if (temp8 is object[] { Length: 2 } tuple35 && tuple35[0] is object[] { Length: 2 } tuple36 && tuple36[0] is "a_range" && tuple35[1] is object[] { Length: 3 } tuple37 && tuple37[0] is "range")
                 {
-                    object temp39 = cons7.Head;
-                    object temp40 = Binary("\u002B", tuple38[2], 1L);
-                    object temp41 = new object[] { "range", temp40, tuple37[1] };
-                    object temp42 = new Link(temp41, cons6.Tail);
+                    object temp38 = cons7.Head;
+                    object temp39 = Binary("\u002B", tuple37[2], 1L);
+                    object temp40 = new object[] { "range", temp39, tuple36[1] };
+                    object temp41 = new Link(temp40, cons6.Tail);
 
-                    return TransferCons(temp39, () => Pass_asn1ct_check.Step_Run_range_intersection_2(temp42, cons7.Tail));
+                    return TransferCons(temp38, () => Pass_asn1ct_check.Step_Run_range_intersection_2(temp41, cons7.Tail));
                 }
-                if (temp8 is object[] { Length: 2 } tuple43 && tuple43[0] is object[] { Length: 3 } tuple44 && tuple44[0] is "range" && tuple43[1] is object[] { Length: 3 } tuple45 && tuple45[0] is "range" && Guard(() =>
+                if (temp8 is object[] { Length: 2 } tuple42 && tuple42[0] is object[] { Length: 3 } tuple43 && tuple43[0] is "range" && tuple42[1] is object[] { Length: 3 } tuple44 && tuple44[0] is "range" && Guard(() =>
                 {
-                    return Binary("\u003C", tuple44[2], tuple45[1]);
+                    return Binary("\u003C", tuple43[2], tuple44[1]);
                 }))
                 {
                     next0 = cons6.Tail;
                     next1 = arg1;
                     continue;
                 }
-                if (temp8 is object[] { Length: 2 } tuple46 && tuple46[0] is object[] { Length: 3 } tuple47 && tuple47[0] is "range" && tuple46[1] is object[] { Length: 3 } tuple48 && tuple48[0] is "range" && Guard(() =>
+                if (temp8 is object[] { Length: 2 } tuple45 && tuple45[0] is object[] { Length: 3 } tuple46 && tuple46[0] is "range" && tuple45[1] is object[] { Length: 3 } tuple47 && tuple47[0] is "range" && Guard(() =>
                 {
-                    return Binary("\u003C", tuple47[2], tuple48[2]);
+                    return Binary("\u003C", tuple46[2], tuple47[2]);
                 }))
                 {
-                    object temp49 = new object[] { "range", tuple48[1], tuple47[2] };
-                    object temp50 = Binary("\u002B", tuple47[2], 1L);
-                    object temp51 = new object[] { "range", temp50, tuple48[2] };
-                    object temp52 = new Link(temp51, cons7.Tail);
-                    object temp53 = Pass_asn1ct_check.Run_range_intersection_2(cons6.Tail, temp52);
+                    object temp48 = new object[] { "range", tuple47[1], tuple46[2] };
+                    object temp49 = Binary("\u002B", tuple46[2], 1L);
+                    object temp50 = new object[] { "range", temp49, tuple47[2] };
+                    object temp51 = new Link(temp50, cons7.Tail);
 
-                    return new Link(temp49, temp53);
+                    return TransferCons(temp48, () => Pass_asn1ct_check.Step_Run_range_intersection_2(cons6.Tail, temp51));
                 }
-                if (temp8 is object[] { Length: 2 } tuple54 && tuple54[0] is object[] { Length: 3 } tuple55 && tuple55[0] is "range" && tuple54[1] is object[] { Length: 3 } tuple56 && tuple56[0] is "range" && Same(tuple56[2], tuple55[2]))
+                if (temp8 is object[] { Length: 2 } tuple52 && tuple52[0] is object[] { Length: 3 } tuple53 && tuple53[0] is "range" && tuple52[1] is object[] { Length: 3 } tuple54 && tuple54[0] is "range" && Same(tuple54[2], tuple53[2]))
                 {
-                    object temp57 = cons7.Head;
+                    object temp55 = cons7.Head;
 
-                    return TransferCons(temp57, () => Pass_asn1ct_check.Step_Run_range_intersection_2(cons6.Tail, cons7.Tail));
+                    return TransferCons(temp55, () => Pass_asn1ct_check.Step_Run_range_intersection_2(cons6.Tail, cons7.Tail));
                 }
-                if (temp8 is object[] { Length: 2 } tuple58 && tuple58[0] is object[] { Length: 3 } tuple59 && tuple59[0] is "range" && tuple58[1] is object[] { Length: 3 } tuple60 && tuple60[0] is "range")
+                if (temp8 is object[] { Length: 2 } tuple56 && tuple56[0] is object[] { Length: 3 } tuple57 && tuple57[0] is "range" && tuple56[1] is object[] { Length: 3 } tuple58 && tuple58[0] is "range")
                 {
-                    object temp61 = cons7.Head;
-                    object temp62 = Binary("\u002B", tuple60[2], 1L);
-                    object temp63 = new object[] { "range", temp62, tuple59[2] };
-                    object temp64 = new Link(temp63, cons6.Tail);
+                    object temp59 = cons7.Head;
+                    object temp60 = Binary("\u002B", tuple58[2], 1L);
+                    object temp61 = new object[] { "range", temp60, tuple57[2] };
+                    object temp62 = new Link(temp61, cons6.Tail);
 
-                    return TransferCons(temp61, () => Pass_asn1ct_check.Step_Run_range_intersection_2(temp64, cons7.Tail));
+                    return TransferCons(temp59, () => Pass_asn1ct_check.Step_Run_range_intersection_2(temp62, cons7.Tail));
                 }
                 throw Failure("case_clause", temp8);
             }
@@ -2592,47 +2594,46 @@ internal static partial class Pass_asn1ct_check
                 if (temp17 is Link cons19 && ReferenceEquals(cons19.Tail, Empty))
                 {
                     object temp20 = new object[] { tuple13[0], cons19.Head };
-                    object temp21 = Pass_asn1ct_check.Run_finish_constraints_1_2(cons11.Tail, arg1);
 
-                    return new Link(temp20, temp21);
+                    return TransferCons(temp20, () => Pass_asn1ct_check.Step_Run_finish_constraints_1_2(cons11.Tail, arg1));
                 }
                 throw Failure("case_clause", temp17);
             }
-            if (arg0 is Link cons22 && cons22.Head is object[] { Length: 3 } tuple23 && tuple23[0] is "element_set" && tuple23[1] is object[] { Length: 2 } tuple24 && tuple24[0] is "set" && tuple24[1] is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[0] is "a_range" && tuple26[1] is "MAX" && ReferenceEquals(cons25.Tail, Empty))
+            if (arg0 is Link cons21 && cons21.Head is object[] { Length: 3 } tuple22 && tuple22[0] is "element_set" && tuple22[1] is object[] { Length: 2 } tuple23 && tuple23[0] is "set" && tuple23[1] is Link cons24 && cons24.Head is object[] { Length: 2 } tuple25 && tuple25[0] is "a_range" && tuple25[1] is "MAX" && ReferenceEquals(cons24.Tail, Empty))
             {
-                next0 = cons22.Tail;
+                next0 = cons21.Tail;
                 next1 = arg1;
                 continue;
             }
-            if (arg0 is Link cons27 && cons27.Head is object[] { Length: 3 } tuple28 && tuple28[0] is "element_set" && tuple28[1] is object[] { Length: 3 } tuple29 && tuple29[0] is "intersection" && tuple28[2] is "none")
+            if (arg0 is Link cons26 && cons26.Head is object[] { Length: 3 } tuple27 && tuple27[0] is "element_set" && tuple27[1] is object[] { Length: 3 } tuple28 && tuple28[0] is "intersection" && tuple27[2] is "none")
             {
-                object temp30 = new object[] { "element_set", tuple29[1], "none" };
+                object temp29 = new object[] { "element_set", tuple28[1], "none" };
+                _ = temp29;
+                object temp30 = new object[] { "element_set", tuple28[2], "none" };
                 _ = temp30;
-                object temp31 = new object[] { "element_set", tuple29[2], "none" };
-                _ = temp31;
-                object temp32 = ListOn(cons27.Tail, new object[] { temp30, temp31 });
-                next0 = temp32;
+                object temp31 = ListOn(cons26.Tail, new object[] { temp29, temp30 });
+                next0 = temp31;
                 next1 = arg1;
                 continue;
             }
-            if (arg0 is Link cons33 && cons33.Head is object[] { Length: 3 } tuple34 && tuple34[0] is "element_set")
+            if (arg0 is Link cons32 && cons32.Head is object[] { Length: 3 } tuple33 && tuple33[0] is "element_set")
             {
-                object temp35 = Pass_asn1ct_check.Run_finish_constraint_3(tuple34[1], tuple34[2], arg1);
-                if (temp35 is "none")
+                object temp34 = Pass_asn1ct_check.Run_finish_constraint_3(tuple33[1], tuple33[2], arg1);
+                if (temp34 is "none")
                 {
-                    next0 = cons33.Tail;
+                    next0 = cons32.Tail;
                     next1 = arg1;
                     continue;
                 }
-                object temp37 = temp35;
+                object temp36 = temp34;
 
-                return TransferCons(temp37, () => Pass_asn1ct_check.Step_Run_finish_constraints_1_2(cons33.Tail, arg1));
+                return TransferCons(temp36, () => Pass_asn1ct_check.Step_Run_finish_constraints_1_2(cons32.Tail, arg1));
             }
-            if (arg0 is Link cons38)
+            if (arg0 is Link cons37)
             {
-                object temp39 = cons38.Head;
+                object temp38 = cons37.Head;
 
-                return TransferCons(temp39, () => Pass_asn1ct_check.Step_Run_finish_constraints_1_2(cons38.Tail, arg1));
+                return TransferCons(temp38, () => Pass_asn1ct_check.Step_Run_finish_constraints_1_2(cons37.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {

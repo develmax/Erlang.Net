@@ -28,6 +28,35 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_erl_eval
 {
+    // erl_eval:do_apply/4
+    internal static object Run_do_apply_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_function", new object[] { arg0, 3L });
+        }))
+        {
+            object temp2 = arg0;
+
+            return Apply(temp2, new object[] { arg1, arg2, arg3 });
+        }
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_function", new object[] { arg0, 2L });
+        }))
+        {
+            object temp3 = arg0;
+
+            return Apply(temp3, new object[] { arg2, arg3 });
+        }
+        throw NoClause("erl_eval", "do_apply", new object[] { arg0, arg1, arg2, arg3 });
+    }
+
     // erl_eval:eval_lc/7
     internal static object Run_eval_lc_7(
         object next0,
@@ -5427,6 +5456,11 @@ internal static partial class Pass_erl_eval
     // erl_eval:ev_expr/1
     internal static object Run_ev_expr_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_ev_expr_1(arg0));
+    }
+
+    internal static object Step_Run_ev_expr_1(object arg0)
+    {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "op")
         {
             object temp3 = Pass_erl_eval.Run_ev_expr_1(tuple2[3]);
@@ -5477,9 +5511,8 @@ internal static partial class Pass_erl_eval
         if (arg0 is object[] { Length: 4 } tuple19 && tuple19[0] is "cons")
         {
             object temp20 = Pass_erl_eval.Run_ev_expr_1(tuple19[2]);
-            object temp21 = Pass_erl_eval.Run_ev_expr_1(tuple19[3]);
 
-            return new Link(temp20, temp21);
+            return TransferCons(temp20, () => Pass_erl_eval.Step_Run_ev_expr_1(tuple19[3]));
         }
         throw NoClause("erl_eval", "ev_expr", new object[] { arg0 });
     }

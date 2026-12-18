@@ -28,6 +28,33 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_beam_ssa_codegen
 {
+    // beam_ssa_codegen:kill_regs/3
+    internal static object Run_kill_regs_3(object arg0, object arg1, object arg2)
+    {
+        var items2 = new List<object>();
+        object temp3 = arg1;
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Builtin("erlang", "map_get", new object[] { item4, arg2 });
+            object temp6 = ListOn(Empty, new object[] { });
+            items2.Add(new object[] { temp5, temp6 });
+        }
+        object temp7 = MapFromPairs(items2);
+        _ = temp7;
+        var items8 = new List<object>();
+        object temp9 = arg0;
+        foreach (object item10 in Each(temp9))
+        {
+            object temp11 = Builtin("erlang", "map_get", new object[] { item10, arg2 });
+            if (Truth(Unary("not", Builtin("erlang", "is_map_key", new object[] { temp11, temp7 }))))
+            {
+                items8.Add(item10);
+            }
+        }
+
+        return From(items8);
+    }
+
     // beam_ssa_codegen:cg_linear/2
     internal static object Run_cg_linear_2(object arg0, object arg1)
     {
@@ -1536,7 +1563,12 @@ internal static partial class Pass_beam_ssa_codegen
     }
 
     // beam_ssa_codegen:bs_args/1
-    internal static object Run_bs_args_1(object next0)
+    internal static object Run_bs_args_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_bs_args_1(arg0));
+    }
+
+    internal static object Step_Run_bs_args_1(object next0)
     {
         while (true)
         {
@@ -1567,72 +1599,91 @@ internal static partial class Pass_beam_ssa_codegen
                     object temp26 = new object[] { "string", tuple18[1] };
                     object temp27 = Builtin("erlang", "byte_size", new object[] { tuple18[1] });
                     object temp28 = new object[] { "integer", temp27 };
-                    object temp29 = Pass_beam_ssa_codegen.Run_bs_args_1(cons19.Tail);
 
-                    return ListOn(temp29, new object[] { temp25, 0L, 8L, "nil", temp26, temp28 });
+                    return TransferCons(
+                        temp25,
+                        () => TransferCons(
+                            0L,
+                            () => TransferCons(
+                                8L,
+                                () => TransferCons("nil", () => TransferCons(temp26, () => TransferCons(temp28, () => Pass_beam_ssa_codegen.Step_Run_bs_args_1(cons19.Tail))))
+                            )
+                        )
+                    );
                 }
-                object temp30 = tuple18[1];
-                if (!(temp30 is BitString bits31 && StartBits(out var offset32) && ReadBits(
-                    bits31,
-                    ref offset32,
+                object temp29 = tuple18[1];
+                if (!(temp29 is BitString bits30 && StartBits(out var offset31) && ReadBits(
+                    bits30,
+                    ref offset31,
                     "binary",
                     temp22,
                     8,
                     "big",
                     false,
-                    out var field33
+                    out var field32
                 ) && ReadBits(
-                    bits31,
-                    ref offset32,
+                    bits30,
+                    ref offset31,
                     "integer",
                     temp23,
                     1,
                     "big",
                     false,
-                    out var field34
-                ) && offset32 == bits31.BitLength))
+                    out var field33
+                ) && offset31 == bits30.BitLength))
                 {
-                    throw Failure("badmatch", temp30);
+                    throw Failure("badmatch", temp29);
                 }
-                _ = temp30;
-                object temp35 = new object[] { "atom", "binary" };
-                object temp36 = new object[] { "literal", field33 };
-                object temp37 = new object[] { "atom", "all" };
-                object temp38 = new object[] { "atom", "integer" };
-                object temp39 = new Link(1L, Empty);
-                object temp40 = new object[] { "literal", temp39 };
-                object temp41 = new object[] { "integer", field34 };
-                object temp42 = new object[] { "integer", temp23 };
-                object temp43 = ListOn(cons19.Tail, new object[] { temp35, cons14.Head, temp36, temp37, temp38, temp40, temp41, temp42 });
-                _ = temp43;
-                next0 = temp43;
+                _ = temp29;
+                object temp34 = new object[] { "atom", "binary" };
+                object temp35 = new object[] { "literal", field32 };
+                object temp36 = new object[] { "atom", "all" };
+                object temp37 = new object[] { "atom", "integer" };
+                object temp38 = new Link(1L, Empty);
+                object temp39 = new object[] { "literal", temp38 };
+                object temp40 = new object[] { "integer", field33 };
+                object temp41 = new object[] { "integer", temp23 };
+                object temp42 = ListOn(cons19.Tail, new object[] { temp34, cons14.Head, temp35, temp36, temp37, temp39, temp40, temp41 });
+                _ = temp42;
+                next0 = temp42;
                 continue;
             }
-            if (arg0 is Link cons44 && cons44.Tail is Link cons45 && cons45.Head is object[] { Length: 2 } tuple46 && tuple46[0] is "literal" && tuple46[1] is Link cons47 && cons45.Tail is Link cons48 && cons48.Tail is Link cons49)
+            if (arg0 is Link cons43 && cons43.Tail is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45 && tuple45[0] is "literal" && tuple45[1] is Link cons46 && cons44.Tail is Link cons47 && cons47.Tail is Link cons48)
             {
-                object temp50 = Pass_proplists.Run_get_value_3("segment", cons47.Tail, 0L);
+                object temp49 = Pass_proplists.Run_get_value_3("segment", cons46.Tail, 0L);
+                _ = temp49;
+                object temp50 = Pass_proplists.Run_delete_2("segment", cons46.Tail);
                 _ = temp50;
-                object temp51 = Pass_proplists.Run_delete_2("segment", cons47.Tail);
-                _ = temp51;
-                object temp52 = temp51;
-                object result53;
-                if (ReferenceEquals(temp52, Empty))
+                object temp51 = temp50;
+                object result52;
+                if (ReferenceEquals(temp51, Empty))
                 {
-                    result53 = "nil";
+                    result52 = "nil";
                 }
-                else if (temp52 is Link cons54)
+                else if (temp51 is Link cons53)
                 {
-                    result53 = new object[] { "literal", temp51 };
+                    result52 = new object[] { "literal", temp50 };
                 }
                 else
                 {
-                    throw Failure("case_clause", temp52);
+                    throw Failure("case_clause", temp51);
                 }
-                object temp55 = result53;
-                _ = temp55;
-                object temp56 = Pass_beam_ssa_codegen.Run_bs_args_1(cons49.Tail);
+                object temp54 = result52;
+                _ = temp54;
 
-                return ListOn(temp56, new object[] { cons44.Head, temp50, cons47.Head, temp55, cons48.Head, cons49.Head });
+                return TransferCons(
+                    cons43.Head,
+                    () => TransferCons(
+                        temp49,
+                        () => TransferCons(
+                            cons46.Head,
+                            () => TransferCons(
+                                temp54,
+                                () => TransferCons(cons47.Head, () => TransferCons(cons48.Head, () => Pass_beam_ssa_codegen.Step_Run_bs_args_1(cons48.Tail)))
+                            )
+                        )
+                    )
+                );
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -2136,24 +2187,23 @@ internal static partial class Pass_beam_ssa_codegen
                 if (temp23 is "true")
                 {
                     object temp25 = new object[] { "move", tuple19[1], tuple22[2] };
-                    object temp26 = Pass_beam_ssa_codegen.Run_opt_call_moves_1_2(cons21.Tail, arg1);
 
-                    return new Link(temp25, temp26);
+                    return TransferCons(temp25, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(cons21.Tail, arg1));
                 }
                 if (temp23 is "false")
                 {
-                    object temp27 = cons18.Head;
-                    object temp28 = new Link(cons21.Head, cons21.Tail);
+                    object temp26 = cons18.Head;
+                    object temp27 = new Link(cons21.Head, cons21.Tail);
 
-                    return TransferCons(temp27, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(temp28, arg1));
+                    return TransferCons(temp26, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(temp27, arg1));
                 }
                 throw Failure("case_clause", temp23);
             }
-            if (arg0 is Link cons29)
+            if (arg0 is Link cons28)
             {
-                object temp30 = cons29.Head;
+                object temp29 = cons28.Head;
 
-                return TransferCons(temp30, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(cons29.Tail, arg1));
+                return TransferCons(temp29, () => Pass_beam_ssa_codegen.Step_Run_opt_call_moves_1_2(cons28.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -3355,84 +3405,6 @@ internal static partial class Pass_beam_ssa_codegen
             }
             throw NoClause("beam_ssa_codegen", "cg_update_record_list_1", new object[] { arg0, arg1 });
         }
-    }
-
-    // beam_ssa_codegen:cg_bs_get/3
-    internal static object Run_cg_bs_get_3(object arg0, object arg1, object arg2)
-    {
-        if (arg1 is object[] { Length: 5 } tuple2 && tuple2[0] is "cg_set")
-        {
-            object temp3 = Pass_beam_ssa_codegen.Run_typed_args_3(tuple2[4], tuple2[1], arg2);
-            if (!(temp3 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "atom"))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp6 = Pass_beam_ssa_codegen.Run_beam_arg_2(tuple2[2], arg2);
-            _ = temp6;
-            object temp7 = tuple5[1];
-            object result8;
-            if (temp7 is "integer")
-            {
-                result8 = "bs_get_integer2";
-            }
-            else if (temp7 is "float")
-            {
-                result8 = "bs_get_float2";
-            }
-            else if (temp7 is "binary")
-            {
-                result8 = "bs_get_binary2";
-            }
-            else if (temp7 is "utf8")
-            {
-                result8 = "bs_get_utf8";
-            }
-            else if (temp7 is "utf16")
-            {
-                result8 = "bs_get_utf16";
-            }
-            else if (temp7 is "utf32")
-            {
-                result8 = "bs_get_utf32";
-            }
-            else
-            {
-                throw Failure("case_clause", temp7);
-            }
-            object temp9 = result8;
-            _ = temp9;
-            object temp10 = cons4.Tail;
-            object result11;
-            object merged_Ctx_23;
-            object merged_Flags_24;
-            if (temp10 is Link cons12 && cons12.Tail is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "literal" && cons13.Tail is Link cons15 && cons15.Tail is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "integer" && ReferenceEquals(cons16.Tail, Empty))
-            {
-                object temp18 = Pass_beam_ssa_codegen.Run_field_flags_2(tuple14[1], arg1);
-                result11 = ListOn(Empty, new object[] { cons12.Head, cons15.Head, tuple17[1], temp18 });
-                merged_Ctx_23 = cons12.Head;
-                merged_Flags_24 = tuple14[1];
-            }
-            else if (temp10 is Link cons19 && cons19.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "literal" && ReferenceEquals(cons20.Tail, Empty))
-            {
-                object temp22 = Pass_beam_ssa_codegen.Run_field_flags_2(tuple21[1], arg1);
-                result11 = ListOn(Empty, new object[] { cons19.Head, temp22 });
-                merged_Ctx_23 = cons19.Head;
-                merged_Flags_24 = tuple21[1];
-            }
-            else
-            {
-                throw Failure("case_clause", temp10);
-            }
-            object temp25 = result11;
-            _ = temp25;
-            object temp26 = Pass_beam_ssa_codegen.Run_get_live_1(arg1);
-            _ = temp26;
-            object temp27 = new object[] { "test", temp9, arg0, temp26, temp25, temp6 };
-
-            return new Link(temp27, Empty);
-        }
-        throw NoClause("beam_ssa_codegen", "cg_bs_get", new object[] { arg0, arg1, arg2 });
     }
 
 }

@@ -1393,20 +1393,23 @@ internal static partial class Pass_beam_asm
     // beam_asm:encode_line_items/2
     internal static object Run_encode_line_items_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_encode_line_items_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_encode_line_items_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Same(arg1, tuple3[0]))
         {
             object temp4 = Pass_beam_asm.Run_encode_2(1L, tuple3[1]);
-            object temp5 = Pass_beam_asm.Run_encode_line_items_2(cons2.Tail, tuple3[0]);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_beam_asm.Step_Run_encode_line_items_2(cons2.Tail, tuple3[0]));
         }
-        if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7)
+        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6)
         {
-            object temp8 = Pass_beam_asm.Run_encode_2(2L, tuple7[0]);
-            object temp9 = Pass_beam_asm.Run_encode_2(1L, tuple7[1]);
-            object temp10 = Pass_beam_asm.Run_encode_line_items_2(cons6.Tail, tuple7[0]);
+            object temp7 = Pass_beam_asm.Run_encode_2(2L, tuple6[0]);
+            object temp8 = Pass_beam_asm.Run_encode_2(1L, tuple6[1]);
 
-            return ListOn(temp10, new object[] { temp8, temp9 });
+            return TransferCons(temp7, () => TransferCons(temp8, () => Pass_beam_asm.Step_Run_encode_line_items_2(cons5.Tail, tuple6[0])));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1920,36 +1923,34 @@ internal static partial class Pass_beam_asm
             _ = temp5;
             object temp6 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(tuple3[2]);
             _ = temp6;
-            object temp7 = Pass_beam_asm.Run_bdi_encode_calls_1(cons2.Tail);
 
-            return ListOn(temp7, new object[] { tuple3[3], temp5, temp6 });
+            return TransferCons(tuple3[3], () => TransferCons(temp5, () => TransferCons(temp6, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons2.Tail))));
         }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "local" && Guard(() =>
+        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 3 } tuple8 && tuple8[0] is "local" && Guard(() =>
         {
-            object temp10 = Binary("\u003E=", tuple9[2], 0L);
+            object temp9 = Binary("\u003E=", tuple8[2], 0L);
 
-            return (Truth(temp10) ? Evaluate(() =>
+            return (Truth(temp9) ? Evaluate(() =>
             {
-                return Binary("=\u003C", tuple9[2], 255L);
+                return Binary("=\u003C", tuple8[2], 255L);
             }) : "false");
         }))
         {
-            object temp11 = Binary("\u002B", 255L, 1L);
-            object temp12 = Binary("\u002B", tuple9[2], temp11);
+            object temp10 = Binary("\u002B", 255L, 1L);
+            object temp11 = Binary("\u002B", tuple8[2], temp10);
+            _ = temp11;
+            object temp12 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(tuple8[1]);
             _ = temp12;
-            object temp13 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(tuple9[1]);
-            _ = temp13;
-            object temp14 = Pass_beam_asm.Run_bdi_encode_calls_1(cons8.Tail);
 
-            return ListOn(temp14, new object[] { temp12, temp13 });
+            return TransferCons(temp11, () => TransferCons(temp12, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons7.Tail)));
         }
-        if (arg0 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && tuple16[0] is "var")
+        if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "var")
         {
-            object temp17 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(cons15.Head);
-            _ = temp17;
-            object temp18 = temp17;
+            object temp15 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(cons13.Head);
+            _ = temp15;
+            object temp16 = temp15;
 
-            return TransferCons(temp18, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons15.Tail));
+            return TransferCons(temp16, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons13.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2104,6 +2105,11 @@ internal static partial class Pass_beam_asm
     // beam_asm:build_record_def_fs/1
     internal static object Run_build_record_def_fs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_build_record_def_fs_1(arg0));
+    }
+
+    internal static object Step_Run_build_record_def_fs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
         {
             return Builtin("erlang", "is_atom", new object[] { tuple3[0] });
@@ -2111,19 +2117,17 @@ internal static partial class Pass_beam_asm
         {
             object temp4 = new object[] { "atom", tuple3[0] };
             object temp5 = new object[] { "literal", tuple3[1] };
-            object temp6 = Pass_beam_asm.Run_build_record_def_fs_1(cons2.Tail);
 
-            return ListOn(temp6, new object[] { temp4, temp5 });
+            return TransferCons(temp4, () => TransferCons(temp5, () => Pass_beam_asm.Step_Run_build_record_def_fs_1(cons2.Tail)));
         }
-        if (arg0 is Link cons7 && Guard(() =>
+        if (arg0 is Link cons6 && Guard(() =>
         {
-            return Builtin("erlang", "is_atom", new object[] { cons7.Head });
+            return Builtin("erlang", "is_atom", new object[] { cons6.Head });
         }))
         {
-            object temp8 = new object[] { "atom", cons7.Head };
-            object temp9 = Pass_beam_asm.Run_build_record_def_fs_1(cons7.Tail);
+            object temp7 = new object[] { "atom", cons6.Head };
 
-            return ListOn(temp9, new object[] { temp8, 0L });
+            return TransferCons(temp7, () => TransferCons(0L, () => Pass_beam_asm.Step_Run_build_record_def_fs_1(cons6.Tail)));
         }
         if (ReferenceEquals(arg0, Empty))
         {

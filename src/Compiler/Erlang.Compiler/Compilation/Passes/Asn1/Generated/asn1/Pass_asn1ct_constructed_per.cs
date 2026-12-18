@@ -369,23 +369,22 @@ internal static partial class Pass_asn1ct_constructed_per
             object temp8 = Pass_asn1ct_imm.Run_per_enc_optional_2(tuple7[1], tuple4[1]);
             _ = temp8;
             object temp9 = Binary("\u002B\u002B", tuple7[0], temp8);
-            object temp10 = Pass_asn1ct_constructed_per.Run_enc_optionals_1_3(arg0, cons3.Tail, arg2);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_asn1ct_constructed_per.Step_Run_enc_optionals_1_3(arg0, cons3.Tail, arg2));
         }
-        if (arg0 is object[] { Length: 9 } tuple11 && tuple11[0] is "gen" && tuple11[7] is "map" && arg1 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13)
+        if (arg0 is object[] { Length: 9 } tuple10 && tuple10[0] is "gen" && tuple10[7] is "map" && arg1 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12)
         {
-            object temp14 = ListOn(Empty, new object[] { Text("Input@"), tuple13[0] });
-            object temp15 = Asn1Services.Call("lists", "concat", new object[] { temp14 });
-            object temp16 = new object[] { "var", temp15 };
+            object temp13 = ListOn(Empty, new object[] { Text("Input@"), tuple12[0] });
+            object temp14 = Asn1Services.Call("lists", "concat", new object[] { temp13 });
+            object temp15 = new object[] { "var", temp14 };
+            _ = temp15;
+            object temp16 = Pass_asn1ct_constructed_per.Run_translate_missing_value_2(arg0, tuple12[1]);
             _ = temp16;
-            object temp17 = Pass_asn1ct_constructed_per.Run_translate_missing_value_2(arg0, tuple13[1]);
+            object temp17 = Pass_asn1ct_imm.Run_per_enc_optional_2(temp15, temp16);
             _ = temp17;
-            object temp18 = Pass_asn1ct_imm.Run_per_enc_optional_2(temp16, temp17);
-            _ = temp18;
-            object temp19 = temp18;
+            object temp18 = temp17;
 
-            return TransferCons(temp19, () => Pass_asn1ct_constructed_per.Step_Run_enc_optionals_1_3(arg0, cons12.Tail, arg2));
+            return TransferCons(temp18, () => Pass_asn1ct_constructed_per.Step_Run_enc_optionals_1_3(arg0, cons11.Tail, arg2));
         }
         if (ReferenceEquals(arg1, Empty))
         {
@@ -707,6 +706,11 @@ internal static partial class Pass_asn1ct_constructed_per
     // asn1ct_constructed_per:any_non_value_1/3
     internal static object Run_any_non_value_1_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_any_non_value_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_any_non_value_1_3(object arg0, object arg1, object arg2)
+    {
         if (Same(arg2, 0L))
         {
             return ListOn(Empty, new object[] { });
@@ -716,9 +720,8 @@ internal static partial class Pass_asn1ct_constructed_per
         object temp3 = Binary("\u002B\u002B", temp2, Text(" =/= asn1_NOVALUE"));
         object temp4 = Binary("\u002B", arg1, 1L);
         object temp5 = Binary("-", arg2, 1L);
-        object temp6 = Pass_asn1ct_constructed_per.Run_any_non_value_1_3(arg0, temp4, temp5);
 
-        return new Link(temp3, temp6);
+        return TransferCons(temp3, () => Pass_asn1ct_constructed_per.Step_Run_any_non_value_1_3(arg0, temp4, temp5));
     }
 
     // asn1ct_constructed_per:gen_decode_set/3
@@ -1592,7 +1595,12 @@ internal static partial class Pass_asn1ct_constructed_per
     }
 
     // asn1ct_constructed_per:zip_components_1/2
-    internal static object Run_zip_components_1_2(object next0, object next1)
+    internal static object Run_zip_components_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_zip_components_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_zip_components_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -1601,13 +1609,12 @@ internal static partial class Pass_asn1ct_constructed_per
             if (arg0 is Link cons2 && cons2.Head is object[] { Length: 7 } tuple3 && tuple3[0] is "ComponentType" && arg1 is Link cons4)
             {
                 object temp5 = new object[] { cons2.Head, cons4.Head };
-                object temp6 = Pass_asn1ct_constructed_per.Run_zip_components_1_2(cons2.Tail, cons4.Tail);
 
-                return new Link(temp5, temp6);
+                return TransferCons(temp5, () => Pass_asn1ct_constructed_per.Step_Run_zip_components_1_2(cons2.Tail, cons4.Tail));
             }
-            if (arg0 is Link cons7)
+            if (arg0 is Link cons6)
             {
-                next0 = cons7.Tail;
+                next0 = cons6.Tail;
                 next1 = arg1;
                 continue;
             }
@@ -3011,7 +3018,12 @@ internal static partial class Pass_asn1ct_constructed_per
     }
 
     // asn1ct_constructed_per:optionals/2
-    internal static object Run_optionals_2(object next0, object next1)
+    internal static object Run_optionals_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_optionals_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_optionals_2(object next0, object next1)
     {
         while (true)
         {
@@ -3022,25 +3034,23 @@ internal static partial class Pass_asn1ct_constructed_per
                 object temp4 = new Link("asn1_NOVALUE", Empty);
                 object temp5 = new object[] { arg1, temp4 };
                 object temp6 = Binary("\u002B", arg1, 1L);
-                object temp7 = Pass_asn1ct_constructed_per.Run_optionals_2(cons2.Tail, temp6);
 
-                return new Link(temp5, temp7);
+                return TransferCons(temp5, () => Pass_asn1ct_constructed_per.Step_Run_optionals_2(cons2.Tail, temp6));
             }
-            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 7 } tuple9 && tuple9[0] is "ComponentType" && tuple9[4] is object[] { Length: 2 } tuple10 && tuple10[0] is "DEFAULT")
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 7 } tuple8 && tuple8[0] is "ComponentType" && tuple8[4] is object[] { Length: 2 } tuple9 && tuple9[0] is "DEFAULT")
             {
-                object temp11 = Pass_asn1ct_constructed_per.Run_def_values_2(tuple9[3], tuple10[1]);
-                _ = temp11;
-                object temp12 = new object[] { arg1, temp11 };
-                object temp13 = Binary("\u002B", arg1, 1L);
-                object temp14 = Pass_asn1ct_constructed_per.Run_optionals_2(cons8.Tail, temp13);
+                object temp10 = Pass_asn1ct_constructed_per.Run_def_values_2(tuple8[3], tuple9[1]);
+                _ = temp10;
+                object temp11 = new object[] { arg1, temp10 };
+                object temp12 = Binary("\u002B", arg1, 1L);
 
-                return new Link(temp12, temp14);
+                return TransferCons(temp11, () => Pass_asn1ct_constructed_per.Step_Run_optionals_2(cons7.Tail, temp12));
             }
-            if (arg0 is Link cons15 && cons15.Head is object[] { Length: 7 } tuple16 && tuple16[0] is "ComponentType")
+            if (arg0 is Link cons13 && cons13.Head is object[] { Length: 7 } tuple14 && tuple14[0] is "ComponentType")
             {
-                object temp17 = Binary("\u002B", arg1, 1L);
-                next0 = cons15.Tail;
-                next1 = temp17;
+                object temp15 = Binary("\u002B", arg1, 1L);
+                next0 = cons13.Tail;
+                next1 = temp15;
                 continue;
             }
             if (ReferenceEquals(arg0, Empty))
@@ -4043,7 +4053,12 @@ internal static partial class Pass_asn1ct_constructed_per
     }
 
     // asn1ct_constructed_per:index_object_set_1/3
-    internal static object Run_index_object_set_1_3(object next0, object next1, object next2)
+    internal static object Run_index_object_set_1_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_index_object_set_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_index_object_set_1_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -4061,14 +4076,13 @@ internal static partial class Pass_asn1ct_constructed_per
                     continue;
                 }
                 object temp6 = new object[] { tuple3[1], temp4 };
-                object temp7 = Pass_asn1ct_constructed_per.Run_index_object_set_1_3(arg0, cons2.Tail, arg2);
 
-                return new Link(temp6, temp7);
+                return TransferCons(temp6, () => Pass_asn1ct_constructed_per.Step_Run_index_object_set_1_3(arg0, cons2.Tail, arg2));
             }
-            if (arg1 is Link cons8)
+            if (arg1 is Link cons7)
             {
                 next0 = arg0;
-                next1 = cons8.Tail;
+                next1 = cons7.Tail;
                 next2 = arg2;
                 continue;
             }
@@ -4134,96 +4148,6 @@ internal static partial class Pass_asn1ct_constructed_per
             }
             throw NoClause("asn1ct_constructed_per", "index_object_set_2", new object[] { arg0, arg1, arg2 });
         }
-    }
-
-    // asn1ct_constructed_per:enc_objset_imm/6
-    internal static object Run_enc_objset_imm_6(
-        object arg0,
-        object arg1,
-        object arg2,
-        object arg3,
-        object arg4,
-        object arg5
-    )
-    {
-        object temp2 = Pass_asn1ct_constructed_per.Run_is_aligned_1(arg0);
-        _ = temp2;
-        object temp8 = new Closure(
-            0,
-            args3 =>
-        {
-            object result5;
-            object temp6 = new object[] { "asis", arg2 };
-            object temp7 = ListOn(
-                Empty,
-                new object[] { Text("exit({\u0027Type not compatible with table constraint\u0027,{component,"), temp6, Text("},{value,Val},{unique_name_and_value,\u0027_\u0027}})"), "nl" }
-            );
-            result5 = Pass_asn1ct_gen.Run_emit_1(temp7);
-
-            return result5;
-        }
-        );
-        object temp9 = new object[] { "error", temp8 };
-        _ = temp9;
-        var items10 = new List<object>();
-        object temp11 = arg3;
-        foreach (object item12 in Each(temp11))
-        {
-            if (!(item12 is object[] { Length: 2 } tuple13))
-            {
-                continue;
-            }
-            object temp14 = new object[] { "var", Text("Id") };
-            object temp15 = new object[] { "eq", temp14, tuple13[0] };
-            object temp16 = Pass_asn1ct_constructed_per.Run_enc_obj_5(
-                arg0,
-                tuple13[1],
-                arg1,
-                arg4,
-                temp2
-            );
-            items10.Add(new Link(temp15, temp16));
-        }
-        object temp17 = From(items10);
-        object temp18 = arg5;
-        object result19;
-        if (temp18 is "false")
-        {
-            result19 = temp9;
-        }
-        else if (temp18 is "true")
-        {
-            object temp20 = Pass_asn1ct.Run_use_legacy_types_0();
-            object result21;
-            if (temp20 is "false")
-            {
-                object temp22 = new object[] { "var", Text("Val") };
-                object temp23 = new Link(temp22, Empty);
-                result21 = new object[] { "call", "per_common", "open_type_to_binary", temp23 };
-            }
-            else if (temp20 is "true")
-            {
-                object temp24 = new object[] { "var", Text("Val") };
-                object temp25 = new Link(temp24, Empty);
-                result21 = new object[] { "call", "per_common", "legacy_open_type_to_binary", temp25 };
-            }
-            else
-            {
-                throw Failure("case_clause", temp20);
-            }
-            result19 = result21;
-        }
-        else
-        {
-            throw Failure("case_clause", temp18);
-        }
-        object temp26 = result19;
-        object temp27 = ListOn(Empty, new object[] { "_", temp26 });
-        object temp28 = new Link(temp27, Empty);
-        object temp29 = Binary("\u002B\u002B", temp17, temp28);
-        object temp30 = new object[] { "cond", temp29 };
-
-        return new Link(temp30, Empty);
     }
 
 }

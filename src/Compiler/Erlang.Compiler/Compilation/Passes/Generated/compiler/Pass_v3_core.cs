@@ -2596,16 +2596,20 @@ internal static partial class Pass_v3_core
     // v3_core:blockify/3
     internal static object Run_blockify_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_blockify_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_blockify_3(object arg0, object arg1, object arg2)
+    {
         if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "sequential_match")
         {
             object temp3 = new object[] { "single_match", arg0, tuple2[2], arg2 };
-            object temp4 = Pass_v3_core.Run_blockify_3(arg0, tuple2[3], arg2);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_v3_core.Step_Run_blockify_3(arg0, tuple2[3], arg2));
         }
-        object temp5 = new object[] { "single_match", arg0, arg1, arg2 };
+        object temp4 = new object[] { "single_match", arg0, arg1, arg2 };
 
-        return new Link(temp5, Empty);
+        return new Link(temp4, Empty);
     }
 
     // v3_core:single_match/4

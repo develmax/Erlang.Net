@@ -1330,7 +1330,12 @@ internal static partial class Pass_asn1ct_imm
     }
 
     // asn1ct_imm:enc_append/1
-    internal static object Run_enc_append_1(object next0)
+    internal static object Run_enc_append_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_enc_append_1(arg0));
+    }
+
+    internal static object Step_Run_enc_append_1(object next0)
     {
         while (true)
         {
@@ -1347,43 +1352,40 @@ internal static partial class Pass_asn1ct_imm
                 if (temp8 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "put_bits")
                 {
                     object temp12 = new object[] { "block", cons3.Head };
-                    object temp13 = Pass_asn1ct_imm.Run_enc_append_1(cons3.Tail);
 
-                    return new Link(temp12, temp13);
+                    return TransferCons(temp12, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons3.Tail));
                 }
-                object temp14 = new Link(temp8, cons6.Tail);
-                next0 = temp14;
+                object temp13 = new Link(temp8, cons6.Tail);
+                next0 = temp13;
                 continue;
             }
-            if (arg0 is Link cons15 && cons15.Tail is Link cons16)
+            if (arg0 is Link cons14 && cons14.Tail is Link cons15)
             {
-                object tried17;
+                object tried16;
                 try
                 {
-                    tried17 = Pass_asn1ct_imm.Run_combine_imms_2(cons15.Head, cons16.Head);
+                    tried16 = Pass_asn1ct_imm.Run_combine_imms_2(cons14.Head, cons15.Head);
                 }
-                catch (Fault exc18)
+                catch (Fault exc17)
                 {
-                    object temp19 = exc18.Triple;
-                    if (temp19 is object[] { Length: 3 } tuple21 && tuple21[0] is "throw" && tuple21[1] is "impossible")
+                    object temp18 = exc17.Triple;
+                    if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "throw" && tuple20[1] is "impossible")
                     {
-                        object temp22 = new object[] { "block", cons15.Head };
-                        object temp23 = Pass_asn1ct_imm.Run_enc_append_1(cons15.Tail);
+                        object temp21 = new object[] { "block", cons14.Head };
 
-                        return new Link(temp22, temp23);
+                        return TransferCons(temp21, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons14.Tail));
                     }
                     throw;
                 }
-                object temp25 = new Link(tried17, cons16.Tail);
-                next0 = temp25;
+                object temp23 = new Link(tried16, cons15.Tail);
+                next0 = temp23;
                 continue;
             }
-            if (arg0 is Link cons26)
+            if (arg0 is Link cons24)
             {
-                object temp27 = new object[] { "block", cons26.Head };
-                object temp28 = Pass_asn1ct_imm.Run_enc_append_1(cons26.Tail);
+                object temp25 = new object[] { "block", cons24.Head };
 
-                return new Link(temp27, temp28);
+                return TransferCons(temp25, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons24.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -1642,13 +1644,17 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:per_dec_enumerated_fix_list/3
     internal static object Run_per_dec_enumerated_fix_list_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_per_dec_enumerated_fix_list_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_per_dec_enumerated_fix_list_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new object[] { arg2, tuple3[0] };
             object temp5 = Binary("\u002B", arg2, 1L);
-            object temp6 = Pass_asn1ct_imm.Run_per_dec_enumerated_fix_list_3(cons2.Tail, arg1, temp5);
 
-            return new Link(temp4, temp6);
+            return TransferCons(temp4, () => Pass_asn1ct_imm.Step_Run_per_dec_enumerated_fix_list_3(cons2.Tail, arg1, temp5));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2976,34 +2982,38 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:flatten_map_cs_1/2
     internal static object Run_flatten_map_cs_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_flatten_map_cs_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_flatten_map_cs_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new object[] { "asis", tuple3[0] };
             object temp5 = new object[] { "asis", tuple3[1] };
             object temp6 = new object[] { temp4, temp5 };
-            object temp7 = Pass_asn1ct_imm.Run_flatten_map_cs_1_2(cons2.Tail, arg1);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_asn1ct_imm.Step_Run_flatten_map_cs_1_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons8 && cons8.Head is "integer_default" && ReferenceEquals(cons8.Tail, Empty) && arg1 is object[] { Length: 2 } tuple9)
+        if (arg0 is Link cons7 && cons7.Head is "integer_default" && ReferenceEquals(cons7.Tail, Empty) && arg1 is object[] { Length: 2 } tuple8)
         {
-            object temp10 = new object[] { "_", tuple9[0] };
+            object temp9 = new object[] { "_", tuple8[0] };
 
-            return new Link(temp10, Empty);
+            return new Link(temp9, Empty);
         }
-        if (arg0 is Link cons11 && cons11.Head is "enum_default" && ReferenceEquals(cons11.Tail, Empty) && arg1 is object[] { Length: 2 } tuple12)
+        if (arg0 is Link cons10 && cons10.Head is "enum_default" && ReferenceEquals(cons10.Tail, Empty) && arg1 is object[] { Length: 2 } tuple11)
         {
-            object temp13 = ListOn(Empty, new object[] { Text("{asn1_enum,"), tuple12[0], Text("}") });
-            object temp14 = new object[] { "_", temp13 };
+            object temp12 = ListOn(Empty, new object[] { Text("{asn1_enum,"), tuple11[0], Text("}") });
+            object temp13 = new object[] { "_", temp12 };
 
-            return new Link(temp14, Empty);
+            return new Link(temp13, Empty);
         }
-        if (arg0 is Link cons15 && cons15.Head is "enum_error" && ReferenceEquals(cons15.Tail, Empty) && arg1 is object[] { Length: 2 } tuple16)
+        if (arg0 is Link cons14 && cons14.Head is "enum_error" && ReferenceEquals(cons14.Tail, Empty) && arg1 is object[] { Length: 2 } tuple15)
         {
-            object temp17 = ListOn(Empty, new object[] { Text("exit({error,{asn1,{decode_enumerated,"), tuple16[0], Text("}}})") });
-            object temp18 = new object[] { "_", temp17 };
+            object temp16 = ListOn(Empty, new object[] { Text("exit({error,{asn1,{decode_enumerated,"), tuple15[0], Text("}}})") });
+            object temp17 = new object[] { "_", temp16 };
 
-            return new Link(temp18, Empty);
+            return new Link(temp17, Empty);
         }
         if (ReferenceEquals(arg0, Empty))
         {

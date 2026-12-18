@@ -3991,6 +3991,11 @@ internal static partial class Pass_erl_eval
     // erl_eval:unhide_calls/3
     internal static object Run_unhide_calls_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_unhide_calls_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_unhide_calls_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "call" && tuple2[2] is object[] { Length: 4 } tuple3 && tuple3[0] is "remote" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom" && Same(tuple4[1], tuple3[1]) && tuple4[2] is "m" && tuple3[3] is object[] { Length: 3 } tuple5 && tuple5[0] is "atom" && Same(tuple5[1], tuple3[1]) && tuple5[2] is "f")
         {
             object temp6 = Pass_erl_anno.Run_line_1(tuple2[1]);
@@ -4034,9 +4039,8 @@ internal static partial class Pass_erl_eval
         if (arg0 is Link cons14)
         {
             object temp15 = Pass_erl_eval.Run_unhide_calls_3(cons14.Head, arg1, arg2);
-            object temp16 = Pass_erl_eval.Run_unhide_calls_3(cons14.Tail, arg1, arg2);
 
-            return new Link(temp15, temp16);
+            return TransferCons(temp15, () => Pass_erl_eval.Step_Run_unhide_calls_3(cons14.Tail, arg1, arg2));
         }
 
         return arg0;
@@ -4596,35 +4600,6 @@ internal static partial class Pass_erl_eval
             return Pass_erl_eval.Run_ret_expr_3(temp9, arg4, arg6);
         }
         throw Failure("case_clause", temp2);
-    }
-
-    // erl_eval:do_apply/4
-    internal static object Run_do_apply_4(
-        object arg0,
-        object arg1,
-        object arg2,
-        object arg3
-    )
-    {
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_function", new object[] { arg0, 3L });
-        }))
-        {
-            object temp2 = arg0;
-
-            return Apply(temp2, new object[] { arg1, arg2, arg3 });
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_function", new object[] { arg0, 2L });
-        }))
-        {
-            object temp3 = arg0;
-
-            return Apply(temp3, new object[] { arg2, arg3 });
-        }
-        throw NoClause("erl_eval", "do_apply", new object[] { arg0, arg1, arg2, arg3 });
     }
 
 }

@@ -176,6 +176,11 @@ internal static partial class Pass_asn1ct_partial_decode
     // asn1ct_partial_decode:exclusive_decode_1/2
     internal static object Run_exclusive_decode_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_exclusive_decode_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_exclusive_decode_1_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty) && Guard(() =>
         {
             object temp6 = Asn1Services.Call("erlang", "is_atom", new object[] { tuple3[0] });
@@ -194,17 +199,16 @@ internal static partial class Pass_asn1ct_partial_decode
             _ = temp8;
             object temp9 = Pass_asn1ct_partial_decode.Run_exclusive_decode_2_3(arg0, cons4.Head, temp8);
             object temp10 = new object[] { tuple3[0], cons4.Head, temp9 };
-            object temp11 = Pass_asn1ct_partial_decode.Run_exclusive_decode_1_2(arg0, cons2.Tail);
 
-            return new Link(temp10, temp11);
+            return TransferCons(temp10, () => Pass_asn1ct_partial_decode.Step_Run_exclusive_decode_1_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
             return ListOn(Empty, new object[] { });
         }
-        object temp12 = new object[] { "bad_exclusive_decode", arg1 };
+        object temp11 = new object[] { "bad_exclusive_decode", arg1 };
 
-        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp12);
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp11);
     }
 
     // asn1ct_partial_decode:exclusive_decode_2/3
@@ -662,20 +666,24 @@ internal static partial class Pass_asn1ct_partial_decode
     // asn1ct_partial_decode:selective_decode1/2
     internal static object Run_selective_decode1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_selective_decode1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_selective_decode1_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2)
         {
             object temp3 = Pass_asn1ct_partial_decode.Run_selective_decode2_2(arg0, cons2.Head);
-            object temp4 = Pass_asn1ct_partial_decode.Run_selective_decode1_2(arg0, cons2.Tail);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_asn1ct_partial_decode.Step_Run_selective_decode1_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
             return ListOn(Empty, new object[] { });
         }
-        object temp5 = new object[] { "bad_selective_decode", arg1 };
+        object temp4 = new object[] { "bad_selective_decode", arg1 };
 
-        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp5);
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp4);
     }
 
     // asn1ct_partial_decode:selective_decode2/2

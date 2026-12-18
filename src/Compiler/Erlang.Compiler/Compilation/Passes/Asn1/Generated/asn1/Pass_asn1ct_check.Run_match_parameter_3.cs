@@ -2308,21 +2308,20 @@ internal static partial class Pass_asn1ct_check
             object temp14 = record13;
             object temp15 = Binary("\u002B", cons3.Head, 1L);
             object temp16 = new Link(temp15, cons3.Tail);
-            object temp17 = Pass_asn1ct_check.Run_generate_automatic_tags1_2(cons2.Tail, temp16);
 
-            return new Link(temp14, temp17);
+            return TransferCons(temp14, () => Pass_asn1ct_check.Step_Run_generate_automatic_tags1_2(cons2.Tail, temp16));
         }
-        if (arg0 is Link cons18 && cons18.Head is object[] { Length: 3 } tuple19 && tuple19[0] is "EXTENSIONMARK" && arg1 is Link cons20)
+        if (arg0 is Link cons17 && cons17.Head is object[] { Length: 3 } tuple18 && tuple18[0] is "EXTENSIONMARK" && arg1 is Link cons19)
         {
-            object temp21 = cons18.Head;
+            object temp20 = cons17.Head;
 
-            return TransferCons(temp21, () => Pass_asn1ct_check.Step_Run_generate_automatic_tags1_2(cons18.Tail, cons20.Tail));
+            return TransferCons(temp20, () => Pass_asn1ct_check.Step_Run_generate_automatic_tags1_2(cons17.Tail, cons19.Tail));
         }
-        if (arg0 is Link cons22)
+        if (arg0 is Link cons21)
         {
-            object temp23 = cons22.Head;
+            object temp22 = cons21.Head;
 
-            return TransferCons(temp23, () => Pass_asn1ct_check.Step_Run_generate_automatic_tags1_2(cons22.Tail, arg1));
+            return TransferCons(temp22, () => Pass_asn1ct_check.Step_Run_generate_automatic_tags1_2(cons21.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

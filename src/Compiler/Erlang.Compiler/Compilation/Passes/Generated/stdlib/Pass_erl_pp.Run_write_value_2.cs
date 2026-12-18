@@ -28,6 +28,22 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_erl_pp
 {
+    // erl_pp:write_value/2
+    internal static object Run_write_value_2(object arg0, object arg1)
+    {
+        object temp2 = Record(arg1, "pp", 7)[1];
+
+        return Apply(temp2, new object[] { arg0 });
+    }
+
+    // erl_pp:write_atom/2
+    internal static object Run_write_atom_2(object arg0, object arg1)
+    {
+        object temp2 = Record(arg1, "pp", 7)[1];
+
+        return Apply(temp2, new object[] { arg0 });
+    }
+
     // erl_pp:write_singleton_atom_type/2
     internal static object Run_write_singleton_atom_type_2(object arg0, object arg1)
     {
@@ -89,6 +105,11 @@ internal static partial class Pass_erl_pp
     // erl_pp:spaces/2
     internal static object Run_spaces_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_spaces_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_spaces_2(object arg0, object arg1)
+    {
         if (Guard(() =>
         {
             return Binary("=\u003C", arg0, 30L);
@@ -98,9 +119,8 @@ internal static partial class Pass_erl_pp
         }
         object temp2 = Builtin("erlang", "element", new object[] { 30L, arg1 });
         object temp3 = Binary("-", arg0, 30L);
-        object temp4 = Pass_erl_pp.Run_spaces_2(temp3, arg1);
 
-        return new Link(temp2, temp4);
+        return TransferCons(temp2, () => Pass_erl_pp.Step_Run_spaces_2(temp3, arg1));
     }
 
     // erl_pp:wordtable/0

@@ -237,14 +237,18 @@ internal static partial class Pass_beam_clean
     // beam_clean:move_out_funs/1
     internal static object Run_move_out_funs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_move_out_funs_1(arg0));
+    }
+
+    internal static object Step_Run_move_out_funs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "function")
         {
             object temp4 = Pass_beam_clean.Run_move_out_funs_is_1(tuple3[4]);
             _ = temp4;
             object temp5 = new object[] { "function", tuple3[1], tuple3[2], tuple3[3], temp4 };
-            object temp6 = Pass_beam_clean.Run_move_out_funs_1(cons2.Tail);
 
-            return new Link(temp5, temp6);
+            return TransferCons(temp5, () => Pass_beam_clean.Step_Run_move_out_funs_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -582,15 +586,14 @@ internal static partial class Pass_beam_clean
                 object temp6 = Pass_beam_clean.Run_remove_lines_block_1(tuple5[1]);
                 _ = temp6;
                 object temp7 = new object[] { "block", temp6 };
-                object temp8 = Pass_beam_clean.Run_remove_lines_1(cons4.Tail);
 
-                return new Link(temp7, temp8);
+                return TransferCons(temp7, () => Pass_beam_clean.Step_Run_remove_lines_1(cons4.Tail));
             }
-            if (arg0 is Link cons9)
+            if (arg0 is Link cons8)
             {
-                object temp10 = cons9.Head;
+                object temp9 = cons8.Head;
 
-                return TransferCons(temp10, () => Pass_beam_clean.Step_Run_remove_lines_1(cons9.Tail));
+                return TransferCons(temp9, () => Pass_beam_clean.Step_Run_remove_lines_1(cons8.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -633,15 +636,19 @@ internal static partial class Pass_beam_clean
     // beam_clean:fold_functions/2
     internal static object Run_fold_functions_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_fold_functions_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_fold_functions_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "function")
         {
             object temp4 = arg0;
             object temp5 = Apply(temp4, new object[] { tuple3[4] });
             _ = temp5;
             object temp6 = new object[] { "function", tuple3[1], tuple3[2], tuple3[3], temp5 };
-            object temp7 = Pass_beam_clean.Run_fold_functions_2(arg0, cons2.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_beam_clean.Step_Run_fold_functions_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {

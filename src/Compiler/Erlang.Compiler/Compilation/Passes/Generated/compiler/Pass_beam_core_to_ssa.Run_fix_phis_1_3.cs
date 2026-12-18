@@ -129,24 +129,23 @@ internal static partial class Pass_beam_core_to_ssa
                 record47[2] = temp46;
                 object temp48 = record47;
                 _ = temp48;
-                object temp49 = Pass_beam_core_to_ssa.Run_fix_phis_1_3(cons43.Tail, arg1, arg2);
 
-                return ListOn(temp49, new object[] { cons41.Head, temp48 });
+                return TransferCons(cons41.Head, () => TransferCons(temp48, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons43.Tail, arg1, arg2)));
             }
-            if (arg0 is Link cons50)
+            if (arg0 is Link cons49)
             {
-                object temp51 = cons50.Head;
+                object temp50 = cons49.Head;
 
-                return TransferCons(temp51, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons50.Tail, arg1, arg2));
+                return TransferCons(temp50, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons49.Tail, arg1, arg2));
             }
             if (ReferenceEquals(arg0, Empty))
             {
-                object temp52 = Builtin("erlang", "map_size", new object[] { arg2 });
-                if (!(Same(temp52, 0L)))
+                object temp51 = Builtin("erlang", "map_size", new object[] { arg2 });
+                if (!(Same(temp51, 0L)))
                 {
-                    throw Failure("badmatch", temp52);
+                    throw Failure("badmatch", temp51);
                 }
-                _ = temp52;
+                _ = temp51;
 
                 return ListOn(Empty, new object[] { });
             }
@@ -156,6 +155,11 @@ internal static partial class Pass_beam_core_to_ssa
 
     // beam_core_to_ssa:gen_phis/2
     internal static object Run_gen_phis_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_gen_phis_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_gen_phis_2(object arg0, object arg1)
     {
         if (arg0 is Link cons2)
         {
@@ -175,9 +179,8 @@ internal static partial class Pass_beam_core_to_ssa
             _ = temp7;
             object temp9 = Table.Empty;
             object temp10 = new object[] { "b_set", temp9, cons2.Head, "phi", tuple6[0] };
-            object temp11 = Pass_beam_core_to_ssa.Run_gen_phis_2(cons2.Tail, tuple6[1]);
 
-            return new Link(temp10, temp11);
+            return TransferCons(temp10, () => Pass_beam_core_to_ssa.Step_Run_gen_phis_2(cons2.Tail, tuple6[1]));
         }
         if (ReferenceEquals(arg0, Empty))
         {

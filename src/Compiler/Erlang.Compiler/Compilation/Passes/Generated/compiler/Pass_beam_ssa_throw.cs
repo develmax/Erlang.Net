@@ -795,6 +795,11 @@ internal static partial class Pass_beam_ssa_throw
     // beam_ssa_throw:opt/3
     internal static object Run_opt_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_opt_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_opt_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_function")
         {
             object temp4 = Pass_beam_ssa_throw.Run_get_func_id_1(cons2.Head);
@@ -820,9 +825,8 @@ internal static partial class Pass_beam_ssa_throw
             var record14 = (object[])Record(temp13, "b_function", 5).Clone();
             record14[3] = temp12;
             object temp15 = record14;
-            object temp16 = Pass_beam_ssa_throw.Run_opt_3(cons2.Tail, arg1, arg2);
 
-            return new Link(temp15, temp16);
+            return TransferCons(temp15, () => Pass_beam_ssa_throw.Step_Run_opt_3(cons2.Tail, arg1, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -873,6 +877,11 @@ internal static partial class Pass_beam_ssa_throw
     // beam_ssa_throw:opt_bs/2
     internal static object Run_opt_bs_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_opt_bs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_opt_bs_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "b_blk")
         {
             object temp5 = Pass_beam_ssa_throw.Run_opt_is_3(tuple4[2], tuple4[3], arg1);
@@ -882,9 +891,8 @@ internal static partial class Pass_beam_ssa_throw
             record7[2] = temp5;
             object temp8 = record7;
             object temp9 = new object[] { tuple3[0], temp8 };
-            object temp10 = Pass_beam_ssa_throw.Run_opt_bs_2(cons2.Tail, arg1);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_beam_ssa_throw.Step_Run_opt_bs_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

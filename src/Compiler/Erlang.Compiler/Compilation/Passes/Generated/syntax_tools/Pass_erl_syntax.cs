@@ -2434,12 +2434,16 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:conjunction_list/1
     internal static object Run_conjunction_list_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_conjunction_list_1(arg0));
+    }
+
+    internal static object Step_Run_conjunction_list_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_erl_syntax.Run_conjunction_1(cons2.Head);
-            object temp4 = Pass_erl_syntax.Run_conjunction_list_1(cons2.Tail);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_erl_syntax.Step_Run_conjunction_list_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

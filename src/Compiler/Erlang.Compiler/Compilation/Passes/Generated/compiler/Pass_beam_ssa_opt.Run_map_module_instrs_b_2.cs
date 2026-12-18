@@ -28,6 +28,28 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_beam_ssa_opt
 {
+    // beam_ssa_opt:map_module_instrs_b/2
+    internal static object Run_map_module_instrs_b_2(object arg0, object arg1)
+    {
+        if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "b_blk")
+        {
+            object temp3 = arg1;
+            var items4 = new List<object>();
+            object temp5 = tuple2[2];
+            foreach (object item6 in Each(temp5))
+            {
+                object temp7 = arg0;
+                items4.Add(Apply(temp7, new object[] { item6 }));
+            }
+            object temp8 = From(items4);
+            var record9 = (object[])Record(temp3, "b_blk", 4).Clone();
+            record9[2] = temp8;
+
+            return record9;
+        }
+        throw NoClause("beam_ssa_opt", "map_module_instrs_b", new object[] { arg0, arg1 });
+    }
+
     // beam_ssa_opt:restore_nifs/2
     internal static object Run_restore_nifs_2(object arg0, object arg1)
     {

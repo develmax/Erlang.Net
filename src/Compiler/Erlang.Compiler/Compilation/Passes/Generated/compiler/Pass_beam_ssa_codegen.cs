@@ -421,6 +421,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:need_heap_allocs/2
     internal static object Run_need_heap_allocs_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_need_heap_allocs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_need_heap_allocs_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "cg_blk")
         {
             object temp5 = Pass_beam_ssa_codegen.Run_next_block_1(cons2.Tail);
@@ -472,48 +477,45 @@ internal static partial class Pass_beam_ssa_codegen
             if (temp24 is Table map26 && map26.Find(tuple3[0], out var entry27) && Same(entry27, 1L))
             {
                 object temp28 = new object[] { tuple3[0], tuple3[1] };
-                object temp29 = Pass_beam_ssa_codegen.Run_need_heap_allocs_2(cons2.Tail, temp23);
 
-                return new Link(temp28, temp29);
+                return TransferCons(temp28, () => Pass_beam_ssa_codegen.Step_Run_need_heap_allocs_2(cons2.Tail, temp23));
             }
-            if (temp24 is Table map30 && map30.Find(tuple3[0], out var entry31))
+            if (temp24 is Table map29 && map29.Find(tuple3[0], out var entry30))
             {
-                object temp32 = Pass_beam_ssa_codegen.Run_need_heap_never_1(tuple4[2]);
-                object result33;
-                if (temp32 is "true")
+                object temp31 = Pass_beam_ssa_codegen.Run_need_heap_never_1(tuple4[2]);
+                object result32;
+                if (temp31 is "true")
                 {
-                    result33 = tuple4[2];
+                    result32 = tuple4[2];
                 }
-                else if (temp32 is "false")
+                else if (temp31 is "false")
                 {
-                    object temp34 = Table.Empty;
-                    object temp35 = new object[] { "need", 0L, 0L, 0L };
-                    object temp36 = ListOn(Empty, new object[] { });
-                    object temp37 = new object[] { "cg_alloc", temp34, "none", temp35, "undefined", temp36 };
-                    result33 = new Link(temp37, tuple4[2]);
+                    object temp33 = Table.Empty;
+                    object temp34 = new object[] { "need", 0L, 0L, 0L };
+                    object temp35 = ListOn(Empty, new object[] { });
+                    object temp36 = new object[] { "cg_alloc", temp33, "none", temp34, "undefined", temp35 };
+                    result32 = new Link(temp36, tuple4[2]);
                 }
                 else
                 {
-                    throw Failure("case_clause", temp32);
+                    throw Failure("case_clause", temp31);
                 }
-                object temp38 = result33;
-                _ = temp38;
-                object temp39 = tuple3[1];
-                var record40 = (object[])Record(temp39, "cg_blk", 4).Clone();
-                record40[2] = temp38;
-                object temp41 = record40;
-                _ = temp41;
-                object temp42 = new object[] { tuple3[0], temp41 };
-                object temp43 = Pass_beam_ssa_codegen.Run_need_heap_allocs_2(cons2.Tail, temp23);
+                object temp37 = result32;
+                _ = temp37;
+                object temp38 = tuple3[1];
+                var record39 = (object[])Record(temp38, "cg_blk", 4).Clone();
+                record39[2] = temp37;
+                object temp40 = record39;
+                _ = temp40;
+                object temp41 = new object[] { tuple3[0], temp40 };
 
-                return new Link(temp42, temp43);
+                return TransferCons(temp41, () => Pass_beam_ssa_codegen.Step_Run_need_heap_allocs_2(cons2.Tail, temp23));
             }
-            if (temp24 is Table map44)
+            if (temp24 is Table map42)
             {
-                object temp45 = new object[] { tuple3[0], tuple3[1] };
-                object temp46 = Pass_beam_ssa_codegen.Run_need_heap_allocs_2(cons2.Tail, temp23);
+                object temp43 = new object[] { tuple3[0], tuple3[1] };
 
-                return new Link(temp45, temp46);
+                return TransferCons(temp43, () => Pass_beam_ssa_codegen.Step_Run_need_heap_allocs_2(cons2.Tail, temp23));
             }
             throw Failure("case_clause", temp24);
         }
@@ -2086,6 +2088,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:def/3
     internal static object Run_def_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_def_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_def_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "cg_blk")
         {
             object temp5 = Pass_beam_ssa_codegen.Run_def_get_2(tuple3[0], arg1);
@@ -2115,9 +2122,8 @@ internal static partial class Pass_beam_ssa_codegen
             object temp12 = record11;
             _ = temp12;
             object temp13 = new object[] { tuple3[0], temp12 };
-            object temp14 = Pass_beam_ssa_codegen.Run_def_3(cons2.Tail, temp9, arg2);
 
-            return new Link(temp13, temp14);
+            return TransferCons(temp13, () => Pass_beam_ssa_codegen.Step_Run_def_3(cons2.Tail, temp9, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2528,36 +2534,34 @@ internal static partial class Pass_beam_ssa_codegen
                 record16[2] = temp15;
                 object temp17 = record16;
                 object temp18 = new object[] { tuple3[0], temp17 };
-                object temp19 = Pass_beam_ssa_codegen.Run_opt_allocate_1_2(cons2.Tail, arg1);
 
-                return new Link(temp18, temp19);
+                return TransferCons(temp18, () => Pass_beam_ssa_codegen.Step_Run_opt_allocate_1_2(cons2.Tail, arg1));
             }
-            object temp20 = Pass_gb_sets.Run_singleton_1(tuple3[0]);
-            object temp21 = ListOn(Empty, new object[] { });
-            object temp22 = Pass_beam_ssa_codegen.Run_opt_alloc_def_3(arg0, temp20, temp21);
+            object temp19 = Pass_gb_sets.Run_singleton_1(tuple3[0]);
+            object temp20 = ListOn(Empty, new object[] { });
+            object temp21 = Pass_beam_ssa_codegen.Run_opt_alloc_def_3(arg0, temp19, temp20);
+            _ = temp21;
+            object temp22 = Pass_ordsets.Run_union_2(temp8, temp21);
             _ = temp22;
-            object temp23 = Pass_ordsets.Run_union_2(temp8, temp22);
-            _ = temp23;
-            object temp24 = cons5.Head;
-            var record25 = (object[])Record(temp24, "cg_alloc", 6).Clone();
-            record25[5] = temp23;
-            object temp26 = record25;
-            _ = temp26;
-            object temp27 = tuple3[1];
-            object temp28 = new Link(temp26, cons5.Tail);
-            var record29 = (object[])Record(temp27, "cg_blk", 4).Clone();
-            record29[2] = temp28;
-            object temp30 = record29;
-            object temp31 = new object[] { tuple3[0], temp30 };
-            object temp32 = Pass_beam_ssa_codegen.Run_opt_allocate_1_2(cons2.Tail, arg1);
+            object temp23 = cons5.Head;
+            var record24 = (object[])Record(temp23, "cg_alloc", 6).Clone();
+            record24[5] = temp22;
+            object temp25 = record24;
+            _ = temp25;
+            object temp26 = tuple3[1];
+            object temp27 = new Link(temp25, cons5.Tail);
+            var record28 = (object[])Record(temp26, "cg_blk", 4).Clone();
+            record28[2] = temp27;
+            object temp29 = record28;
+            object temp30 = new object[] { tuple3[0], temp29 };
 
-            return new Link(temp31, temp32);
+            return TransferCons(temp30, () => Pass_beam_ssa_codegen.Step_Run_opt_allocate_1_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons33)
+        if (arg0 is Link cons31)
         {
-            object temp34 = cons33.Head;
+            object temp32 = cons31.Head;
 
-            return TransferCons(temp34, () => Pass_beam_ssa_codegen.Step_Run_opt_allocate_1_2(cons33.Tail, arg1));
+            return TransferCons(temp32, () => Pass_beam_ssa_codegen.Step_Run_opt_allocate_1_2(cons31.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2781,29 +2785,27 @@ internal static partial class Pass_beam_ssa_codegen
             {
                 object temp14 = new object[] { tuple3[0], tuple3[1] };
                 object temp15 = new object[] { tuple5[2], tuple8[1] };
-                object temp16 = Pass_beam_ssa_codegen.Run_fix_wait_timeout_1(cons7.Tail);
 
-                return ListOn(temp16, new object[] { temp14, temp15 });
+                return TransferCons(temp14, () => TransferCons(temp15, () => Pass_beam_ssa_codegen.Step_Run_fix_wait_timeout_1(cons7.Tail)));
             }
-            if (temp12 is object[] { Length: 2 } tuple17 && tuple17[0] is "yes")
+            if (temp12 is object[] { Length: 2 } tuple16 && tuple16[0] is "yes")
             {
-                object temp18 = tuple3[1];
-                var record19 = (object[])Record(temp18, "cg_blk", 4).Clone();
-                record19[2] = tuple17[1];
-                record19[3] = tuple9[3];
-                object temp20 = record19;
-                object temp21 = new object[] { tuple3[0], temp20 };
-                object temp22 = Pass_beam_ssa_codegen.Run_fix_wait_timeout_1(cons7.Tail);
+                object temp17 = tuple3[1];
+                var record18 = (object[])Record(temp17, "cg_blk", 4).Clone();
+                record18[2] = tuple16[1];
+                record18[3] = tuple9[3];
+                object temp19 = record18;
+                object temp20 = new object[] { tuple3[0], temp19 };
 
-                return new Link(temp21, temp22);
+                return TransferCons(temp20, () => Pass_beam_ssa_codegen.Step_Run_fix_wait_timeout_1(cons7.Tail));
             }
             throw Failure("case_clause", temp12);
         }
-        if (arg0 is Link cons23)
+        if (arg0 is Link cons21)
         {
-            object temp24 = cons23.Head;
+            object temp22 = cons21.Head;
 
-            return TransferCons(temp24, () => Pass_beam_ssa_codegen.Step_Run_fix_wait_timeout_1(cons23.Tail));
+            return TransferCons(temp22, () => Pass_beam_ssa_codegen.Step_Run_fix_wait_timeout_1(cons21.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2882,6 +2884,23 @@ internal static partial class Pass_beam_ssa_codegen
         object arg4
     )
     {
+        return CompleteTransfers(Step_Run_add_debug_info_blk_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_add_debug_info_blk_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "cg_blk")
         {
             object temp5 = Builtin("erlang", "map_get", new object[] { tuple3[0], arg3 });
@@ -2925,15 +2944,14 @@ internal static partial class Pass_beam_ssa_codegen
             object temp20 = record19;
             _ = temp20;
             object temp21 = new object[] { tuple3[0], temp20 };
-            object temp22 = Pass_beam_ssa_codegen.Run_add_debug_info_blk_5(
+
+            return TransferCons(temp21, () => Pass_beam_ssa_codegen.Step_Run_add_debug_info_blk_5(
                 cons2.Tail,
                 arg1,
                 arg2,
                 temp17,
                 tuple8[1]
-            );
-
-            return new Link(temp21, temp22);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3757,6 +3775,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:def_regs/3
     internal static object Run_def_regs_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_def_regs_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_def_regs_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "cg_blk")
         {
             object temp5 = Builtin("erlang", "map_get", new object[] { tuple3[0], arg1 });
@@ -3786,9 +3809,8 @@ internal static partial class Pass_beam_ssa_codegen
             object temp12 = record11;
             _ = temp12;
             object temp13 = new object[] { tuple3[0], temp12 };
-            object temp14 = Pass_beam_ssa_codegen.Run_def_regs_3(cons2.Tail, temp9, arg2);
 
-            return new Link(temp13, temp14);
+            return TransferCons(temp13, () => Pass_beam_ssa_codegen.Step_Run_def_regs_3(cons2.Tail, temp9, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4173,33 +4195,6 @@ internal static partial class Pass_beam_ssa_codegen
             }
             throw NoClause("beam_ssa_codegen", "kill_reg", new object[] { arg0, arg1, arg2 });
         }
-    }
-
-    // beam_ssa_codegen:kill_regs/3
-    internal static object Run_kill_regs_3(object arg0, object arg1, object arg2)
-    {
-        var items2 = new List<object>();
-        object temp3 = arg1;
-        foreach (object item4 in Each(temp3))
-        {
-            object temp5 = Builtin("erlang", "map_get", new object[] { item4, arg2 });
-            object temp6 = ListOn(Empty, new object[] { });
-            items2.Add(new object[] { temp5, temp6 });
-        }
-        object temp7 = MapFromPairs(items2);
-        _ = temp7;
-        var items8 = new List<object>();
-        object temp9 = arg0;
-        foreach (object item10 in Each(temp9))
-        {
-            object temp11 = Builtin("erlang", "map_get", new object[] { item10, arg2 });
-            if (Truth(Unary("not", Builtin("erlang", "is_map_key", new object[] { temp11, temp7 }))))
-            {
-                items8.Add(item10);
-            }
-        }
-
-        return From(items8);
     }
 
 }

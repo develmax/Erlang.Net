@@ -942,6 +942,31 @@ internal static partial class Pass_io_lib_pretty
         object arg8
     )
     {
+        return CompleteTransfers(Step_Run_pp_pairs_tail_9(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8
+        ));
+    }
+
+    internal static object Step_Run_pp_pairs_tail_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return Empty;
@@ -1061,26 +1086,28 @@ internal static partial class Pass_io_lib_pretty
                 object temp52 = Pass_io_lib_pretty.Run_write_pair_1(cons3.Head);
                 object temp53 = Binary("\u002B", arg2, temp6);
                 object temp54 = Binary("\u002B", arg8, temp6);
-                object temp55 = Pass_io_lib_pretty.Run_pp_pairs_tail_9(
-                    cons3.Tail,
-                    arg1,
-                    temp53,
-                    arg3,
-                    arg4,
-                    arg5,
-                    arg6,
-                    arg7,
-                    temp54
-                );
 
-                return ListOn(temp55, new object[] { 44L, temp52 });
+                return TransferCons(
+                    44L,
+                    () => TransferCons(temp52, () => Pass_io_lib_pretty.Step_Run_pp_pairs_tail_9(
+                        cons3.Tail,
+                        arg1,
+                        temp53,
+                        arg3,
+                        arg4,
+                        arg5,
+                        arg6,
+                        arg7,
+                        temp54
+                    ))
+                );
             }
             if (Guard(() =>
             {
                 return "true";
             }))
             {
-                object temp56 = Pass_io_lib_pretty.Run_pp_pair_8(
+                object temp55 = Pass_io_lib_pretty.Run_pp_pair_8(
                     cons3.Head,
                     arg1,
                     arg3,
@@ -1090,25 +1117,33 @@ internal static partial class Pass_io_lib_pretty
                     temp5,
                     0L
                 );
-                if (!(temp56 is object[] { Length: 2 } tuple57))
+                if (!(temp55 is object[] { Length: 2 } tuple56))
                 {
-                    throw Failure("badmatch", temp56);
+                    throw Failure("badmatch", temp55);
                 }
-                _ = temp56;
-                object temp58 = Binary("\u002B", arg1, tuple57[1]);
-                object temp59 = Pass_io_lib_pretty.Run_pp_pairs_tail_9(
-                    cons3.Tail,
-                    arg1,
-                    temp58,
-                    arg3,
-                    arg4,
-                    arg5,
-                    arg6,
-                    arg7,
-                    tuple57[1]
-                );
+                _ = temp55;
+                object temp57 = Binary("\u002B", arg1, tuple56[1]);
 
-                return ListOn(temp59, new object[] { 44L, 10L, arg6, tuple57[0] });
+                return TransferCons(
+                    44L,
+                    () => TransferCons(
+                        10L,
+                        () => TransferCons(
+                            arg6,
+                            () => TransferCons(tuple56[0], () => Pass_io_lib_pretty.Step_Run_pp_pairs_tail_9(
+                                cons3.Tail,
+                                arg1,
+                                temp57,
+                                arg3,
+                                arg4,
+                                arg5,
+                                arg6,
+                                arg7,
+                                tuple56[1]
+                            ))
+                        )
+                    )
+                );
             }
             throw Failure("if_clause");
         }
@@ -1313,6 +1348,31 @@ internal static partial class Pass_io_lib_pretty
         object arg8
     )
     {
+        return CompleteTransfers(Step_Run_pp_fields_tail_9(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8
+        ));
+    }
+
+    internal static object Step_Run_pp_fields_tail_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return Empty;
@@ -1400,26 +1460,28 @@ internal static partial class Pass_io_lib_pretty
                 object temp36 = Pass_io_lib_pretty.Run_write_field_1(cons3.Head);
                 object temp37 = Binary("\u002B", arg2, temp6);
                 object temp38 = Binary("\u002B", arg8, temp6);
-                object temp39 = Pass_io_lib_pretty.Run_pp_fields_tail_9(
-                    cons3.Tail,
-                    arg1,
-                    temp37,
-                    arg3,
-                    arg4,
-                    arg5,
-                    arg6,
-                    arg7,
-                    temp38
-                );
 
-                return ListOn(temp39, new object[] { 44L, temp36 });
+                return TransferCons(
+                    44L,
+                    () => TransferCons(temp36, () => Pass_io_lib_pretty.Step_Run_pp_fields_tail_9(
+                        cons3.Tail,
+                        arg1,
+                        temp37,
+                        arg3,
+                        arg4,
+                        arg5,
+                        arg6,
+                        arg7,
+                        temp38
+                    ))
+                );
             }
             if (Guard(() =>
             {
                 return "true";
             }))
             {
-                object temp40 = Pass_io_lib_pretty.Run_pp_field_8(
+                object temp39 = Pass_io_lib_pretty.Run_pp_field_8(
                     cons3.Head,
                     arg1,
                     arg3,
@@ -1429,25 +1491,36 @@ internal static partial class Pass_io_lib_pretty
                     temp5,
                     0L
                 );
-                if (!(temp40 is object[] { Length: 2 } tuple41))
+                if (!(temp39 is object[] { Length: 2 } tuple40))
                 {
-                    throw Failure("badmatch", temp40);
+                    throw Failure("badmatch", temp39);
                 }
-                _ = temp40;
-                object temp42 = Binary("\u002B", arg1, tuple41[1]);
-                object temp43 = Pass_io_lib_pretty.Run_pp_fields_tail_9(
-                    cons3.Tail,
-                    arg1,
-                    temp42,
-                    arg3,
-                    arg4,
-                    arg5,
-                    arg6,
-                    arg7,
-                    tuple41[1]
-                );
+                _ = temp39;
+                object temp41 = Binary("\u002B", arg1, tuple40[1]);
 
-                return ListOn(temp43, new object[] { 44L, 10L, arg6, tuple41[0] });
+                return TransferCons(
+                    44L,
+                    () => TransferCons(
+                        10L,
+                        () => TransferCons(
+                            arg6,
+                            () => TransferCons(
+                                tuple40[0],
+                                () => Pass_io_lib_pretty.Step_Run_pp_fields_tail_9(
+                                    cons3.Tail,
+                                    arg1,
+                                    temp41,
+                                    arg3,
+                                    arg4,
+                                    arg5,
+                                    arg6,
+                                    arg7,
+                                    tuple40[1]
+                                )
+                            )
+                        )
+                    )
+                );
             }
             throw Failure("if_clause");
         }
@@ -1701,6 +1774,33 @@ internal static partial class Pass_io_lib_pretty
         object arg9
     )
     {
+        return CompleteTransfers(Step_Run_pp_tail_10(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8,
+            arg9
+        ));
+    }
+
+    internal static object Step_Run_pp_tail_10(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8,
+        object arg9
+    )
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -1776,27 +1876,29 @@ internal static partial class Pass_io_lib_pretty
                 object temp27 = Pass_io_lib_pretty.Run_write_1(cons2.Head);
                 object temp28 = Binary("\u002B", arg2, temp5);
                 object temp29 = Binary("\u002B", arg9, temp5);
-                object temp30 = Pass_io_lib_pretty.Run_pp_tail_10(
-                    cons2.Tail,
-                    arg1,
-                    temp28,
-                    arg3,
-                    arg4,
-                    arg5,
-                    arg6,
-                    arg7,
-                    arg8,
-                    temp29
-                );
 
-                return ListOn(temp30, new object[] { 44L, temp27 });
+                return TransferCons(
+                    44L,
+                    () => TransferCons(temp27, () => Pass_io_lib_pretty.Step_Run_pp_tail_10(
+                        cons2.Tail,
+                        arg1,
+                        temp28,
+                        arg3,
+                        arg4,
+                        arg5,
+                        arg6,
+                        arg7,
+                        arg8,
+                        temp29
+                    ))
+                );
             }
             if (Guard(() =>
             {
                 return "true";
             }))
             {
-                object temp31 = Pass_io_lib_pretty.Run_pp_element_8(
+                object temp30 = Pass_io_lib_pretty.Run_pp_element_8(
                     cons2.Head,
                     arg1,
                     arg3,
@@ -1806,81 +1908,89 @@ internal static partial class Pass_io_lib_pretty
                     temp4,
                     0L
                 );
-                if (!(temp31 is object[] { Length: 2 } tuple32))
+                if (!(temp30 is object[] { Length: 2 } tuple31))
                 {
-                    throw Failure("badmatch", temp31);
+                    throw Failure("badmatch", temp30);
                 }
-                _ = temp31;
-                object temp33 = Binary("\u002B", arg1, tuple32[1]);
-                object temp34 = Pass_io_lib_pretty.Run_pp_tail_10(
-                    cons2.Tail,
-                    arg1,
-                    temp33,
-                    arg3,
-                    arg4,
-                    arg5,
-                    arg6,
-                    arg7,
-                    arg8,
-                    tuple32[1]
-                );
+                _ = temp30;
+                object temp32 = Binary("\u002B", arg1, tuple31[1]);
 
-                return ListOn(temp34, new object[] { 44L, 10L, arg6, tuple32[0] });
+                return TransferCons(
+                    44L,
+                    () => TransferCons(
+                        10L,
+                        () => TransferCons(
+                            arg6,
+                            () => TransferCons(tuple31[0], () => Pass_io_lib_pretty.Step_Run_pp_tail_10(
+                                cons2.Tail,
+                                arg1,
+                                temp32,
+                                arg3,
+                                arg4,
+                                arg5,
+                                arg6,
+                                arg7,
+                                arg8,
+                                tuple31[1]
+                            ))
+                        )
+                    )
+                );
             }
             throw Failure("if_clause");
         }
-        if (arg0 is object[] { Length: 4 } tuple35 && tuple35[0] is "dots")
+        if (arg0 is object[] { Length: 4 } tuple33 && tuple33[0] is "dots")
         {
             return new Link(arg8, Text("..."));
         }
-        if (arg0 is object[] { Length: 4 } tuple36 && Guard(() =>
+        if (arg0 is object[] { Length: 4 } tuple34 && Guard(() =>
         {
-            object temp37 = Binary("\u002B", tuple36[1], 1L);
-            object temp38 = Binary("-", arg3, arg2);
-            object temp39 = Binary("\u002B", arg7, 1L);
-            object temp40 = Binary("-", temp38, temp39);
-            object temp41 = Binary("\u003C", temp37, temp40);
-            object temp46 = (Truth(temp41) ? Evaluate(() =>
+            object temp35 = Binary("\u002B", tuple34[1], 1L);
+            object temp36 = Binary("-", arg3, arg2);
+            object temp37 = Binary("\u002B", arg7, 1L);
+            object temp38 = Binary("-", temp36, temp37);
+            object temp39 = Binary("\u003C", temp35, temp38);
+            object temp44 = (Truth(temp39) ? Evaluate(() =>
             {
-                object temp42 = Binary("\u002B", tuple36[1], 1L);
-                object temp43 = Binary("\u002B", temp42, arg9);
-                object temp44 = Binary("\u002B", arg7, 1L);
-                object temp45 = Binary("\u002B", temp43, temp44);
+                object temp40 = Binary("\u002B", tuple34[1], 1L);
+                object temp41 = Binary("\u002B", temp40, arg9);
+                object temp42 = Binary("\u002B", arg7, 1L);
+                object temp43 = Binary("\u002B", temp41, temp42);
 
-                return Binary("=\u003C", temp45, arg4);
+                return Binary("=\u003C", temp43, arg4);
             }) : "false");
 
-            return (Truth(temp46) ? Evaluate(() =>
+            return (Truth(temp44) ? Evaluate(() =>
             {
-                object temp47 = Builtin("erlang", "element", new object[] { 1L, arg0 });
-                object temp48 = Builtin("erlang", "is_list", new object[] { temp47 });
+                object temp45 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+                object temp46 = Builtin("erlang", "is_list", new object[] { temp45 });
 
-                return (Truth(temp48) ? "true" : Evaluate(() =>
+                return (Truth(temp46) ? "true" : Evaluate(() =>
                 {
-                    object temp49 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+                    object temp47 = Builtin("erlang", "element", new object[] { 1L, arg0 });
 
-                    return Builtin("erlang", "is_binary", new object[] { temp49 });
+                    return Builtin("erlang", "is_binary", new object[] { temp47 });
                 }));
             }) : "false");
         }))
         {
-            object temp50 = Pass_io_lib_pretty.Run_write_1(arg0);
+            object temp48 = Pass_io_lib_pretty.Run_write_1(arg0);
 
-            return new Link(arg8, temp50);
+            return new Link(arg8, temp48);
         }
-        object temp51 = Binary("\u002B", arg7, 1L);
-        object temp52 = Pass_io_lib_pretty.Run_pp_8(
+        object temp49 = Binary("\u002B", arg7, 1L);
+        object temp50 = Pass_io_lib_pretty.Run_pp_8(
             arg0,
             arg1,
             arg3,
             arg4,
             arg5,
             arg6,
-            temp51,
+            temp49,
             0L
         );
 
-        return ListOn(temp52, new object[] { arg8, 10L, arg6 });
+        return ListOn(temp50, new object[] { arg8, 10L, arg6 });
     }
 
     // io_lib_pretty:pp_element/8
@@ -1980,6 +2090,21 @@ internal static partial class Pass_io_lib_pretty
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_pp_binary_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_pp_binary_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3 && Same(cons3.Head, 44L))
         {
             object temp4 = Builtin("erlang", "length", new object[] { cons2.Head });
@@ -1992,47 +2117,51 @@ internal static partial class Pass_io_lib_pretty
             }))
             {
                 object temp8 = Binary("-", arg2, temp5);
-                object temp9 = Pass_io_lib_pretty.Run_pp_binary_4(
-                    cons3.Tail,
-                    temp8,
-                    arg2,
-                    arg3
-                );
 
-                return ListOn(temp9, new object[] { 10L, arg3, cons2.Head, 44L });
+                return TransferCons(
+                    10L,
+                    () => TransferCons(
+                        arg3,
+                        () => TransferCons(cons2.Head, () => TransferCons(44L, () => Pass_io_lib_pretty.Step_Run_pp_binary_4(
+                            cons3.Tail,
+                            temp8,
+                            arg2,
+                            arg3
+                        )))
+                    )
+                );
             }
-            object temp10 = Pass_io_lib_pretty.Run_pp_binary_4(
+
+            return TransferCons(cons2.Head, () => TransferCons(44L, () => Pass_io_lib_pretty.Step_Run_pp_binary_4(
                 cons3.Tail,
                 temp6,
                 arg2,
                 arg3
-            );
-
-            return ListOn(temp10, new object[] { cons2.Head, 44L });
+            )));
         }
-        if (arg0 is Link cons11 && cons11.Tail is Link cons12 && Same(cons12.Head, 58L) && cons12.Tail is Link cons13 && ReferenceEquals(cons13.Tail, Empty) && Guard(() =>
+        if (arg0 is Link cons9 && cons9.Tail is Link cons10 && Same(cons10.Head, 58L) && cons10.Tail is Link cons11 && ReferenceEquals(cons11.Tail, Empty) && Guard(() =>
         {
-            object temp14 = Builtin("erlang", "length", new object[] { cons11.Head });
-            object temp15 = Builtin("erlang", "length", new object[] { cons13.Head });
-            object temp16 = Binary("\u002B", temp14, temp15);
-            object temp17 = Binary("\u002B", temp16, 1L);
+            object temp12 = Builtin("erlang", "length", new object[] { cons9.Head });
+            object temp13 = Builtin("erlang", "length", new object[] { cons11.Head });
+            object temp14 = Binary("\u002B", temp12, temp13);
+            object temp15 = Binary("\u002B", temp14, 1L);
 
-            return Binary("\u003E", temp17, arg1);
+            return Binary("\u003E", temp15, arg1);
         }))
         {
             return ListOn(Empty, new object[] { 10L, arg3, arg0 });
         }
-        object temp18 = Builtin("erlang", "iolist_size", new object[] { arg0 });
-        object temp19 = Binary("\u003E", temp18, arg1);
-        if (temp19 is "true")
+        object temp16 = Builtin("erlang", "iolist_size", new object[] { arg0 });
+        object temp17 = Binary("\u003E", temp16, arg1);
+        if (temp17 is "true")
         {
             return ListOn(Empty, new object[] { 10L, arg3, arg0 });
         }
-        if (temp19 is "false")
+        if (temp17 is "false")
         {
             return arg0;
         }
-        throw Failure("case_clause", temp19);
+        throw Failure("case_clause", temp17);
     }
 
     // io_lib_pretty:pp_bin/11
@@ -5267,6 +5396,11 @@ internal static partial class Pass_io_lib_pretty
     // io_lib_pretty:write_fields_tail/1
     internal static object Run_write_fields_tail_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_write_fields_tail_1(arg0));
+    }
+
+    internal static object Step_Run_write_fields_tail_1(object arg0)
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return Empty;
@@ -5278,9 +5412,8 @@ internal static partial class Pass_io_lib_pretty
         if (arg0 is Link cons3)
         {
             object temp4 = Pass_io_lib_pretty.Run_write_field_1(cons3.Head);
-            object temp5 = Pass_io_lib_pretty.Run_write_fields_tail_1(cons3.Tail);
 
-            return ListOn(temp5, new object[] { 44L, temp4 });
+            return TransferCons(44L, () => TransferCons(temp4, () => Pass_io_lib_pretty.Step_Run_write_fields_tail_1(cons3.Tail)));
         }
         throw NoClause("io_lib_pretty", "write_fields_tail", new object[] { arg0 });
     }
@@ -5317,6 +5450,11 @@ internal static partial class Pass_io_lib_pretty
     // io_lib_pretty:write_tail/2
     internal static object Run_write_tail_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_write_tail_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_write_tail_2(object arg0, object arg1)
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -5324,17 +5462,16 @@ internal static partial class Pass_io_lib_pretty
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_io_lib_pretty.Run_write_1(cons2.Head);
-            object temp4 = Pass_io_lib_pretty.Run_write_tail_2(cons2.Tail, arg1);
 
-            return ListOn(temp4, new object[] { 44L, temp3 });
+            return TransferCons(44L, () => TransferCons(temp3, () => Pass_io_lib_pretty.Step_Run_write_tail_2(cons2.Tail, arg1)));
         }
-        if (arg0 is object[] { Length: 4 } tuple5 && tuple5[0] is "dots")
+        if (arg0 is object[] { Length: 4 } tuple4 && tuple4[0] is "dots")
         {
             return new Link(arg1, Text("..."));
         }
-        object temp6 = Pass_io_lib_pretty.Run_write_1(arg0);
+        object temp5 = Pass_io_lib_pretty.Run_write_1(arg0);
 
-        return new Link(arg1, temp6);
+        return new Link(arg1, temp5);
     }
 
     // io_lib_pretty:write_bin/2

@@ -28,6 +28,84 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_beam_ssa_codegen
 {
+    // beam_ssa_codegen:cg_bs_get/3
+    internal static object Run_cg_bs_get_3(object arg0, object arg1, object arg2)
+    {
+        if (arg1 is object[] { Length: 5 } tuple2 && tuple2[0] is "cg_set")
+        {
+            object temp3 = Pass_beam_ssa_codegen.Run_typed_args_3(tuple2[4], tuple2[1], arg2);
+            if (!(temp3 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "atom"))
+            {
+                throw Failure("badmatch", temp3);
+            }
+            _ = temp3;
+            object temp6 = Pass_beam_ssa_codegen.Run_beam_arg_2(tuple2[2], arg2);
+            _ = temp6;
+            object temp7 = tuple5[1];
+            object result8;
+            if (temp7 is "integer")
+            {
+                result8 = "bs_get_integer2";
+            }
+            else if (temp7 is "float")
+            {
+                result8 = "bs_get_float2";
+            }
+            else if (temp7 is "binary")
+            {
+                result8 = "bs_get_binary2";
+            }
+            else if (temp7 is "utf8")
+            {
+                result8 = "bs_get_utf8";
+            }
+            else if (temp7 is "utf16")
+            {
+                result8 = "bs_get_utf16";
+            }
+            else if (temp7 is "utf32")
+            {
+                result8 = "bs_get_utf32";
+            }
+            else
+            {
+                throw Failure("case_clause", temp7);
+            }
+            object temp9 = result8;
+            _ = temp9;
+            object temp10 = cons4.Tail;
+            object result11;
+            object merged_Ctx_23;
+            object merged_Flags_24;
+            if (temp10 is Link cons12 && cons12.Tail is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "literal" && cons13.Tail is Link cons15 && cons15.Tail is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "integer" && ReferenceEquals(cons16.Tail, Empty))
+            {
+                object temp18 = Pass_beam_ssa_codegen.Run_field_flags_2(tuple14[1], arg1);
+                result11 = ListOn(Empty, new object[] { cons12.Head, cons15.Head, tuple17[1], temp18 });
+                merged_Ctx_23 = cons12.Head;
+                merged_Flags_24 = tuple14[1];
+            }
+            else if (temp10 is Link cons19 && cons19.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "literal" && ReferenceEquals(cons20.Tail, Empty))
+            {
+                object temp22 = Pass_beam_ssa_codegen.Run_field_flags_2(tuple21[1], arg1);
+                result11 = ListOn(Empty, new object[] { cons19.Head, temp22 });
+                merged_Ctx_23 = cons19.Head;
+                merged_Flags_24 = tuple21[1];
+            }
+            else
+            {
+                throw Failure("case_clause", temp10);
+            }
+            object temp25 = result11;
+            _ = temp25;
+            object temp26 = Pass_beam_ssa_codegen.Run_get_live_1(arg1);
+            _ = temp26;
+            object temp27 = new object[] { "test", temp9, arg0, temp26, temp25, temp6 };
+
+            return new Link(temp27, Empty);
+        }
+        throw NoClause("beam_ssa_codegen", "cg_bs_get", new object[] { arg0, arg1, arg2 });
+    }
+
     // beam_ssa_codegen:cg_bs_skip/3
     internal static object Run_cg_bs_skip_3(object arg0, object arg1, object arg2)
     {
@@ -309,7 +387,12 @@ internal static partial class Pass_beam_ssa_codegen
     }
 
     // beam_ssa_codegen:linearize_1/2
-    internal static object Run_linearize_1_2(object next0, object next1)
+    internal static object Run_linearize_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_linearize_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_linearize_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -326,9 +409,8 @@ internal static partial class Pass_beam_ssa_codegen
                 object temp6 = Pass_beam_ssa_codegen.Run_translate_block_3(tuple5[0], tuple5[1], arg1);
                 _ = temp6;
                 object temp7 = new object[] { tuple5[0], temp6 };
-                object temp8 = Pass_beam_ssa_codegen.Run_linearize_1_2(cons4.Tail, arg1);
 
-                return new Link(temp7, temp8);
+                return TransferCons(temp7, () => Pass_beam_ssa_codegen.Step_Run_linearize_1_2(cons4.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -377,7 +459,12 @@ internal static partial class Pass_beam_ssa_codegen
     }
 
     // beam_ssa_codegen:translate_is/2
-    internal static object Run_translate_is_2(object next0, object next1)
+    internal static object Run_translate_is_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_translate_is_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_translate_is_2(object next0, object next1)
     {
         while (true)
         {
@@ -411,9 +498,8 @@ internal static partial class Pass_beam_ssa_codegen
                 object temp10 = Pass_beam_ssa_codegen.Run_prune_arg_types_2(temp9, tuple5[4]);
                 _ = temp10;
                 object temp11 = new object[] { "cg_set", temp10, tuple5[2], tuple5[3], tuple5[4] };
-                object temp12 = Pass_beam_ssa_codegen.Run_translate_is_2(cons4.Tail, arg1);
 
-                return new Link(temp11, temp12);
+                return TransferCons(temp11, () => Pass_beam_ssa_codegen.Step_Run_translate_is_2(cons4.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -586,6 +672,11 @@ internal static partial class Pass_beam_ssa_codegen
     // beam_ssa_codegen:phi_copies/2
     internal static object Run_phi_copies_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_phi_copies_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_phi_copies_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set")
         {
             var items4 = new List<object>();
@@ -607,9 +698,8 @@ internal static partial class Pass_beam_ssa_codegen
             object temp10 = ExpectMap(temp9).Set("was_phi", "true", false);
             _ = temp10;
             object temp11 = new object[] { "cg_set", temp10, tuple3[2], "copy", temp8 };
-            object temp12 = Pass_beam_ssa_codegen.Run_phi_copies_2(cons2.Tail, arg1);
 
-            return new Link(temp11, temp12);
+            return TransferCons(temp11, () => Pass_beam_ssa_codegen.Step_Run_phi_copies_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -977,9 +1067,8 @@ internal static partial class Pass_beam_ssa_codegen
                 _ = temp14;
                 object temp15 = new object[] { "commands", temp14 };
                 object temp16 = new object[] { "bs_match", tuple12[1], tuple9[0], temp15 };
-                object temp17 = Pass_beam_ssa_codegen.Run_bs_translate_1(tuple12[2]);
 
-                return new Link(temp16, temp17);
+                return TransferCons(temp16, () => Pass_beam_ssa_codegen.Step_Run_bs_translate_1(tuple12[2]));
             }
             throw Failure("case_clause", temp6);
         }
@@ -1083,39 +1172,36 @@ internal static partial class Pass_beam_ssa_codegen
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "test_tail" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "ensure_exactly" && Same(tuple5[1], tuple3[1]))
         {
             object temp6 = new object[] { "ensure_exactly", tuple3[1] };
-            object temp7 = Pass_beam_ssa_codegen.Run_bs_seq_match_fixup_1(cons4.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_beam_ssa_codegen.Step_Run_bs_seq_match_fixup_1(cons4.Tail));
         }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "test_tail" && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 3 } tuple11 && tuple11[0] is "ensure_at_least" && Guard(() =>
+        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "test_tail" && cons7.Tail is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "ensure_at_least" && Guard(() =>
         {
-            object temp12 = Binary("\u003E=", tuple9[1], tuple11[1]);
+            object temp11 = Binary("\u003E=", tuple8[1], tuple10[1]);
 
-            return (Truth(temp12) ? Evaluate(() =>
+            return (Truth(temp11) ? Evaluate(() =>
             {
-                object temp13 = Binary("rem", tuple9[1], tuple11[2]);
+                object temp12 = Binary("rem", tuple8[1], tuple10[2]);
 
-                return Binary("=:=", temp13, 0L);
+                return Binary("=:=", temp12, 0L);
             }) : "false");
         }))
         {
-            object temp14 = new object[] { "ensure_exactly", tuple9[1] };
-            object temp15 = Pass_beam_ssa_codegen.Run_bs_seq_match_fixup_1(cons10.Tail);
+            object temp13 = new object[] { "ensure_exactly", tuple8[1] };
 
-            return new Link(temp14, temp15);
+            return TransferCons(temp13, () => Pass_beam_ssa_codegen.Step_Run_bs_seq_match_fixup_1(cons9.Tail));
         }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "test_tail")
+        if (arg0 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "test_tail")
         {
-            object temp18 = new object[] { "ensure_exactly", tuple17[1] };
-            object temp19 = Pass_beam_ssa_codegen.Run_bs_seq_match_fixup_1(cons16.Tail);
+            object temp16 = new object[] { "ensure_exactly", tuple15[1] };
 
-            return new Link(temp18, temp19);
+            return TransferCons(temp16, () => Pass_beam_ssa_codegen.Step_Run_bs_seq_match_fixup_1(cons14.Tail));
         }
-        if (arg0 is Link cons20)
+        if (arg0 is Link cons17)
         {
-            object temp21 = cons20.Head;
+            object temp18 = cons17.Head;
 
-            return TransferCons(temp21, () => Pass_beam_ssa_codegen.Step_Run_bs_seq_match_fixup_1(cons20.Tail));
+            return TransferCons(temp18, () => Pass_beam_ssa_codegen.Step_Run_bs_seq_match_fixup_1(cons17.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1165,6 +1251,11 @@ internal static partial class Pass_beam_ssa_codegen
 
     // beam_ssa_codegen:bs_eq_fixup_split/2
     internal static object Run_bs_eq_fixup_split_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_bs_eq_fixup_split_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_bs_eq_fixup_split_2(object arg0, object arg1)
     {
         if (Guard(() =>
         {
@@ -1216,9 +1307,8 @@ internal static partial class Pass_beam_ssa_codegen
         _ = temp7;
         object temp12 = new object[] { "=:=", "nil", 31L, field10 };
         object temp13 = Binary("-", arg0, 31L);
-        object temp14 = Pass_beam_ssa_codegen.Run_bs_eq_fixup_split_2(temp13, field11);
 
-        return new Link(temp12, temp14);
+        return TransferCons(temp12, () => Pass_beam_ssa_codegen.Step_Run_bs_eq_fixup_split_2(temp13, field11));
     }
 
     // beam_ssa_codegen:bs_translate_fixup_tail/2
@@ -1428,14 +1518,13 @@ internal static partial class Pass_beam_ssa_codegen
             {
                 object temp14 = Pass_beam_ssa_codegen.Run_beam_arg_2(cons2.Head, arg2);
                 object temp15 = Binary("\u002B", arg3, 1L);
-                object temp16 = Pass_beam_ssa_codegen.Run_typed_args_1_4(
+
+                return TransferCons(temp14, () => Pass_beam_ssa_codegen.Step_Run_typed_args_1_4(
                     cons2.Tail,
                     arg1,
                     arg2,
                     temp15
-                );
-
-                return new Link(temp14, temp16);
+                ));
             }
             throw Failure("case_clause", temp3);
         }

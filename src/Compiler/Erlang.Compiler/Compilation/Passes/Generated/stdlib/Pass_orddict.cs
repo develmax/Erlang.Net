@@ -242,9 +242,8 @@ internal static partial class Pass_orddict
             object temp18 = arg0;
             object temp19 = Apply(temp18, new object[] { tuple15[0], tuple15[1], tuple17[1] });
             object temp20 = new object[] { tuple15[0], temp19 };
-            object temp21 = Pass_orddict.Run_merge_3(arg0, cons14.Tail, cons16.Tail);
 
-            return new Link(temp20, temp21);
+            return TransferCons(temp20, () => Pass_orddict.Step_Run_merge_3(arg0, cons14.Tail, cons16.Tail));
         }
         if (ReferenceEquals(arg1, Empty) && Guard(() =>
         {

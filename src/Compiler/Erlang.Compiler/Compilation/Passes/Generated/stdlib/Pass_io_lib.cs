@@ -2605,6 +2605,21 @@ internal static partial class Pass_io_lib
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_write_tail_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_write_tail_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return Empty;
@@ -2623,24 +2638,23 @@ internal static partial class Pass_io_lib
                 arg3
             );
             object temp5 = Binary("-", arg1, 1L);
-            object temp6 = Pass_io_lib.Run_write_tail_4(
+
+            return TransferCons(44L, () => TransferCons(temp4, () => Pass_io_lib.Step_Run_write_tail_4(
                 cons2.Tail,
                 temp5,
                 arg2,
                 arg3
-            );
-
-            return ListOn(temp6, new object[] { 44L, temp4 });
+            )));
         }
-        object temp7 = Binary("-", arg1, 1L);
-        object temp8 = Pass_io_lib.Run_write1_4(
+        object temp6 = Binary("-", arg1, 1L);
+        object temp7 = Pass_io_lib.Run_write1_4(
             arg0,
-            temp7,
+            temp6,
             arg2,
             arg3
         );
 
-        return ListOn(Empty, new object[] { 124L, temp8 });
+        return ListOn(Empty, new object[] { 124L, temp7 });
     }
 
     // io_lib:write_record/4
@@ -2680,6 +2694,23 @@ internal static partial class Pass_io_lib
 
     // io_lib:write_record_1/5
     internal static object Run_write_record_1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        return CompleteTransfers(Step_Run_write_record_1_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_write_record_1_5(
         object arg0,
         object arg1,
         object arg2,
@@ -2731,21 +2762,43 @@ internal static partial class Pass_io_lib
                 arg4
             );
             object temp12 = Binary("-", arg2, 1L);
-            object temp13 = Pass_io_lib.Run_write_record_1_5(
-                cons7.Tail,
-                arg1,
-                temp12,
-                arg3,
-                arg4
-            );
 
-            return ListOn(temp13, new object[] { temp8, Text(" = "), temp11, Text(",") });
+            return TransferCons(
+                temp8,
+                () => TransferCons(
+                    Text(" = "),
+                    () => TransferCons(temp11, () => TransferCons(Text(","), () => Pass_io_lib.Step_Run_write_record_1_5(
+                        cons7.Tail,
+                        arg1,
+                        temp12,
+                        arg3,
+                        arg4
+                    )))
+                )
+            );
         }
         throw NoClause("io_lib", "write_record_1", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
 
     // io_lib:write_tuple/5
     internal static object Run_write_tuple_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        return CompleteTransfers(Step_Run_write_tuple_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_write_tuple_5(
         object arg0,
         object arg1,
         object arg2,
@@ -2776,15 +2829,14 @@ internal static partial class Pass_io_lib
         );
         object temp6 = Binary("\u002B", arg1, 1L);
         object temp7 = Binary("-", arg2, 1L);
-        object temp8 = Pass_io_lib.Run_write_tuple_5(
+
+        return TransferCons(44L, () => TransferCons(temp5, () => Pass_io_lib.Step_Run_write_tuple_5(
             arg0,
             temp6,
             temp7,
             arg3,
             arg4
-        );
-
-        return ListOn(temp8, new object[] { 44L, temp5 });
+        )));
     }
 
     // io_lib:write_map/4
@@ -2848,6 +2900,23 @@ internal static partial class Pass_io_lib
         object arg4
     )
     {
+        return CompleteTransfers(Step_Run_write_map_body_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_write_map_body_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
         if (Same(arg1, 1L))
         {
             return Text(",...");
@@ -2864,15 +2933,14 @@ internal static partial class Pass_io_lib
             );
             _ = temp5;
             object temp6 = Binary("-", arg1, 1L);
-            object temp7 = Pass_io_lib.Run_write_map_body_5(
+
+            return TransferCons(44L, () => TransferCons(temp5, () => Pass_io_lib.Step_Run_write_map_body_5(
                 tuple4[2],
                 temp6,
                 arg2,
                 arg3,
                 arg4
-            );
-
-            return ListOn(temp7, new object[] { 44L, temp5 });
+            )));
         }
         if (temp2 is "none")
         {

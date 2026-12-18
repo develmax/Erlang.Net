@@ -875,6 +875,11 @@ internal static partial class Pass_beam_validator
     // beam_validator:merge_ct_1/2
     internal static object Run_merge_ct_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_merge_ct_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_merge_ct_1_2(object arg0, object arg1)
+    {
         if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -883,17 +888,15 @@ internal static partial class Pass_beam_validator
         {
             object temp6 = Pass_ordsets.Run_union_2(tuple3[1], tuple5[1]);
             object temp7 = new object[] { "trytag", temp6 };
-            object temp8 = Pass_beam_validator.Run_merge_ct_1_2(cons2.Tail, cons4.Tail);
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_beam_validator.Step_Run_merge_ct_1_2(cons2.Tail, cons4.Tail));
         }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "catchtag" && arg1 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "catchtag")
+        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "catchtag" && arg1 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "catchtag")
         {
-            object temp13 = Pass_ordsets.Run_union_2(tuple10[1], tuple12[1]);
-            object temp14 = new object[] { "catchtag", temp13 };
-            object temp15 = Pass_beam_validator.Run_merge_ct_1_2(cons9.Tail, cons11.Tail);
+            object temp12 = Pass_ordsets.Run_union_2(tuple9[1], tuple11[1]);
+            object temp13 = new object[] { "catchtag", temp12 };
 
-            return new Link(temp14, temp15);
+            return TransferCons(temp13, () => Pass_beam_validator.Step_Run_merge_ct_1_2(cons8.Tail, cons10.Tail));
         }
 
         return "undecided";

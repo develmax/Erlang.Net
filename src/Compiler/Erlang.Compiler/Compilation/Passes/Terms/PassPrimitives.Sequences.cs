@@ -101,6 +101,19 @@ internal static partial class PassPrimitives
                 return args.Length == 1 ? From(Flatten(a)) : ListOn(b, Flatten(a).ToArray());
             case "flatlength":
                 return (long)Flatten(a).Count();
+            case "prefix":
+                while (a is Link preTail && b is Link sequence && Same(preTail.Head, sequence.Head))
+                {
+                    a = preTail.Tail;
+                    b = sequence.Tail;
+                }
+
+                if ((a != Empty && a is not Link) || (b != Empty && b is not Link))
+                {
+                    throw Failure(ErlangErrorReasons.FunctionClause);
+                }
+
+                return Bool(a == Empty);
             case "suffix":
                 var pattern = Each(a).ToArray();
                 var text = Each(b).ToArray();

@@ -1993,13 +1993,17 @@ internal static partial class Pass_beam_ssa
     // beam_ssa:number/2
     internal static object Run_number_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_number_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_number_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = new object[] { cons2.Head, arg1 };
             object temp4 = Binary("\u002B", arg1, 1L);
-            object temp5 = Pass_beam_ssa.Run_number_2(cons2.Tail, temp4);
 
-            return new Link(temp3, temp5);
+            return TransferCons(temp3, () => Pass_beam_ssa.Step_Run_number_2(cons2.Tail, temp4));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2208,6 +2212,11 @@ internal static partial class Pass_beam_ssa
     // beam_ssa:fix_phis/2
     internal static object Run_fix_phis_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_fix_phis_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_fix_phis_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = tuple3[1];
@@ -2232,9 +2241,8 @@ internal static partial class Pass_beam_ssa
             object temp13 = result5;
             _ = temp13;
             object temp14 = new object[] { tuple3[0], temp13 };
-            object temp15 = Pass_beam_ssa.Run_fix_phis_2(cons2.Tail, arg1);
 
-            return new Link(temp14, temp15);
+            return TransferCons(temp14, () => Pass_beam_ssa.Step_Run_fix_phis_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2245,6 +2253,11 @@ internal static partial class Pass_beam_ssa
 
     // beam_ssa:fix_phis_1/3
     internal static object Run_fix_phis_1_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_fix_phis_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_fix_phis_1_3(object arg0, object arg1, object arg2)
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "phi")
         {
@@ -2267,9 +2280,8 @@ internal static partial class Pass_beam_ssa
             var record10 = (object[])Record(temp9, "b_set", 5).Clone();
             record10[4] = temp8;
             object temp11 = record10;
-            object temp12 = Pass_beam_ssa.Run_fix_phis_1_3(cons2.Tail, arg1, arg2);
 
-            return new Link(temp11, temp12);
+            return TransferCons(temp11, () => Pass_beam_ssa.Step_Run_fix_phis_1_3(cons2.Tail, arg1, arg2));
         }
 
         return arg0;
@@ -2301,7 +2313,12 @@ internal static partial class Pass_beam_ssa
     }
 
     // beam_ssa:trim_unreachable_1/2
-    internal static object Run_trim_unreachable_1_2(object next0, object next1)
+    internal static object Run_trim_unreachable_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_trim_unreachable_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_trim_unreachable_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -2324,28 +2341,25 @@ internal static partial class Pass_beam_ssa
                     if (ReferenceEquals(temp7, Empty))
                     {
                         object temp9 = new object[] { tuple3[0], temp4 };
-                        object temp10 = Pass_beam_ssa.Run_trim_unreachable_1_2(cons2.Tail, arg1);
 
-                        return new Link(temp9, temp10);
+                        return TransferCons(temp9, () => Pass_beam_ssa.Step_Run_trim_unreachable_1_2(cons2.Tail, arg1));
                     }
-                    if (temp7 is Link cons11 && ReferenceEquals(cons11.Tail, Empty))
+                    if (temp7 is Link cons10 && ReferenceEquals(cons10.Tail, Empty))
                     {
-                        object temp12 = Pass_sets.Run_add_element_2(cons11.Head, arg1);
-                        _ = temp12;
-                        object temp13 = new object[] { tuple3[0], temp4 };
-                        object temp14 = Pass_beam_ssa.Run_trim_unreachable_1_2(cons2.Tail, temp12);
+                        object temp11 = Pass_sets.Run_add_element_2(cons10.Head, arg1);
+                        _ = temp11;
+                        object temp12 = new object[] { tuple3[0], temp4 };
 
-                        return new Link(temp13, temp14);
+                        return TransferCons(temp12, () => Pass_beam_ssa.Step_Run_trim_unreachable_1_2(cons2.Tail, temp11));
                     }
-                    if (temp7 is Link cons15)
+                    if (temp7 is Link cons13)
                     {
-                        object temp16 = Pass_sets.Run_from_list_1(temp7);
-                        object temp17 = Pass_sets.Run_union_2(arg1, temp16);
-                        _ = temp17;
-                        object temp18 = new object[] { tuple3[0], temp4 };
-                        object temp19 = Pass_beam_ssa.Run_trim_unreachable_1_2(cons2.Tail, temp17);
+                        object temp14 = Pass_sets.Run_from_list_1(temp7);
+                        object temp15 = Pass_sets.Run_union_2(arg1, temp14);
+                        _ = temp15;
+                        object temp16 = new object[] { tuple3[0], temp4 };
 
-                        return new Link(temp18, temp19);
+                        return TransferCons(temp16, () => Pass_beam_ssa.Step_Run_trim_unreachable_1_2(cons2.Tail, temp15));
                     }
                     throw Failure("case_clause", temp7);
                 }
@@ -2379,6 +2393,11 @@ internal static partial class Pass_beam_ssa
     // beam_ssa:trim_phis_1/2
     internal static object Run_trim_phis_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_trim_phis_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_trim_phis_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "phi")
         {
             var items4 = new List<object>();
@@ -2400,9 +2419,8 @@ internal static partial class Pass_beam_ssa
             var record10 = (object[])Record(temp9, "b_set", 5).Clone();
             record10[4] = temp8;
             object temp11 = record10;
-            object temp12 = Pass_beam_ssa.Run_trim_phis_1_2(cons2.Tail, arg1);
 
-            return new Link(temp11, temp12);
+            return TransferCons(temp11, () => Pass_beam_ssa.Step_Run_trim_phis_1_2(cons2.Tail, arg1));
         }
 
         return arg0;
@@ -2607,6 +2625,11 @@ internal static partial class Pass_beam_ssa
     // beam_ssa:rename_phi_vars/3
     internal static object Run_rename_phi_vars_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_rename_phi_vars_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_rename_phi_vars_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = Pass_sets.Run_is_element_2(tuple3[1], arg1);
@@ -2614,16 +2637,14 @@ internal static partial class Pass_beam_ssa
             {
                 object temp6 = Pass_beam_ssa.Run_rename_var_2(tuple3[0], arg2);
                 object temp7 = new object[] { temp6, tuple3[1] };
-                object temp8 = Pass_beam_ssa.Run_rename_phi_vars_3(cons2.Tail, arg1, arg2);
 
-                return new Link(temp7, temp8);
+                return TransferCons(temp7, () => Pass_beam_ssa.Step_Run_rename_phi_vars_3(cons2.Tail, arg1, arg2));
             }
             if (temp4 is "false")
             {
-                object temp9 = new object[] { tuple3[0], tuple3[1] };
-                object temp10 = Pass_beam_ssa.Run_rename_phi_vars_3(cons2.Tail, arg1, arg2);
+                object temp8 = new object[] { tuple3[0], tuple3[1] };
 
-                return new Link(temp9, temp10);
+                return TransferCons(temp8, () => Pass_beam_ssa.Step_Run_rename_phi_vars_3(cons2.Tail, arg1, arg2));
             }
             throw Failure("case_clause", temp4);
         }

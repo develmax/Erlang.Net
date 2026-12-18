@@ -216,6 +216,11 @@ internal static partial class Pass_merl
     // merl:pp_1/2
     internal static object Run_pp_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_pp_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_pp_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             return Pass_merl.Run_pp_2_2(cons2.Head, arg1);
@@ -224,9 +229,8 @@ internal static partial class Pass_merl
         {
             object temp4 = Pass_merl.Run_pp_2_2(cons3.Head, arg1);
             object temp5 = Builtin("lists", "duplicate", new object[] { arg1, 32L });
-            object temp6 = Pass_merl.Run_pp_1_2(cons3.Tail, arg1);
 
-            return ListOn(temp6, new object[] { temp4, temp5, Text("\u002B\n") });
+            return TransferCons(temp4, () => TransferCons(temp5, () => TransferCons(Text("\u002B\n"), () => Pass_merl.Step_Run_pp_1_2(cons3.Tail, arg1))));
         }
         if (ReferenceEquals(arg0, Empty))
         {

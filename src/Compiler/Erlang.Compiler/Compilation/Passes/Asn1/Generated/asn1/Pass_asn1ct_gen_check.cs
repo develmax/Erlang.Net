@@ -687,30 +687,33 @@ internal static partial class Pass_asn1ct_gen_check
     // asn1ct_gen_check:gen_cs_1/3
     internal static object Run_gen_cs_1_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_gen_cs_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_gen_cs_1_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "literal")
         {
             object temp4 = Pass_asn1ct_gen_check.Run_term2str_1(tuple3[1]);
-            object temp5 = Pass_asn1ct_gen_check.Run_gen_cs_1_3(cons2.Tail, arg1, arg2);
 
-            return ListOn(temp5, new object[] { Text(",\n"), temp4 });
+            return TransferCons(Text(",\n"), () => TransferCons(temp4, () => Pass_asn1ct_gen_check.Step_Run_gen_cs_1_3(cons2.Tail, arg1, arg2)));
         }
-        if (arg0 is Link cons6)
+        if (arg0 is Link cons5)
         {
-            object temp7 = Asn1Services.Call("erlang", "integer_to_list", new object[] { arg1 });
-            object temp8 = Binary("\u002B\u002B", Text("E"), temp7);
-            _ = temp8;
-            object temp9 = Binary("\u002B", arg1, 1L);
-            object temp10 = new object[] { temp8, cons6.Head };
-            object temp11 = new Link(temp10, arg2);
-            object temp12 = Pass_asn1ct_gen_check.Run_gen_cs_1_3(cons6.Tail, temp9, temp11);
+            object temp6 = Asn1Services.Call("erlang", "integer_to_list", new object[] { arg1 });
+            object temp7 = Binary("\u002B\u002B", Text("E"), temp6);
+            _ = temp7;
+            object temp8 = Binary("\u002B", arg1, 1L);
+            object temp9 = new object[] { temp7, cons5.Head };
+            object temp10 = new Link(temp9, arg2);
 
-            return ListOn(temp12, new object[] { Text(",\n"), temp8 });
+            return TransferCons(Text(",\n"), () => TransferCons(temp7, () => Pass_asn1ct_gen_check.Step_Run_gen_cs_1_3(cons5.Tail, temp8, temp10)));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp13 = Pass_asn1ct_gen_check.Run_gen_cs_2_2(arg2, Empty);
+            object temp11 = Pass_asn1ct_gen_check.Run_gen_cs_2_2(arg2, Empty);
 
-            return new Link(Text("} -\u003E\n"), temp13);
+            return new Link(Text("} -\u003E\n"), temp11);
         }
         throw NoClause("asn1ct_gen_check", "gen_cs_1", new object[] { arg0, arg1, arg2 });
     }
@@ -718,12 +721,28 @@ internal static partial class Pass_asn1ct_gen_check
     // asn1ct_gen_check:gen_cs_2/2
     internal static object Run_gen_cs_2_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_gen_cs_2_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_gen_cs_2_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 3 } tuple4 && tuple4[0] is "exception")
         {
             object temp5 = Pass_asn1ct_gen_check.Run_arg2str_1(tuple4[2]);
-            object temp6 = Pass_asn1ct_gen_check.Run_gen_cs_2_2(cons2.Tail, Text(",\n"));
 
-            return ListOn(temp6, new object[] { arg1, tuple4[1], Text("("), tuple3[0], temp5, Text(")") });
+            return TransferCons(
+                arg1,
+                () => TransferCons(
+                    tuple4[1],
+                    () => TransferCons(
+                        Text("("),
+                        () => TransferCons(
+                            tuple3[0],
+                            () => TransferCons(temp5, () => TransferCons(Text(")"), () => Pass_asn1ct_gen_check.Step_Run_gen_cs_2_2(cons2.Tail, Text(",\n"))))
+                        )
+                    )
+                )
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -755,6 +774,21 @@ internal static partial class Pass_asn1ct_gen_check
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_gen_map_cs_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_gen_map_cs_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 2 } tuple4 && tuple4[0] is "literal")
         {
             object temp5 = Asn1Services.Call("erlang", "integer_to_list", new object[] { arg1 });
@@ -768,73 +802,89 @@ internal static partial class Pass_asn1ct_gen_check
             object temp11 = Binary("\u002B", arg1, 1L);
             object temp12 = new object[] { "guard", temp9 };
             object temp13 = new Link(temp12, arg3);
-            object temp14 = Pass_asn1ct_gen_check.Run_gen_map_cs_1_4(
-                cons2.Tail,
-                temp11,
-                Text(",\n"),
-                temp13
-            );
 
-            return ListOn(temp14, new object[] { arg2, temp10, Text(":="), temp6 });
+            return TransferCons(
+                arg2,
+                () => TransferCons(
+                    temp10,
+                    () => TransferCons(
+                        Text(":="),
+                        () => TransferCons(temp6, () => Pass_asn1ct_gen_check.Step_Run_gen_map_cs_1_4(
+                            cons2.Tail,
+                            temp11,
+                            Text(",\n"),
+                            temp13
+                        ))
+                    )
+                )
+            );
         }
-        if (arg0 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16)
+        if (arg0 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15)
         {
-            object temp17 = Asn1Services.Call("erlang", "integer_to_list", new object[] { arg1 });
-            object temp18 = Binary("\u002B\u002B", Text("E"), temp17);
-            _ = temp18;
-            object temp19 = Pass_asn1ct_gen_check.Run_term2str_1(tuple16[0]);
-            object temp20 = Binary("\u002B", arg1, 1L);
-            object temp21 = new object[] { temp18, tuple16[1] };
-            object temp22 = new object[] { "exc", temp21 };
-            object temp23 = new Link(temp22, arg3);
-            object temp24 = Pass_asn1ct_gen_check.Run_gen_map_cs_1_4(
-                cons15.Tail,
-                temp20,
-                Text(",\n"),
-                temp23
-            );
+            object temp16 = Asn1Services.Call("erlang", "integer_to_list", new object[] { arg1 });
+            object temp17 = Binary("\u002B\u002B", Text("E"), temp16);
+            _ = temp17;
+            object temp18 = Pass_asn1ct_gen_check.Run_term2str_1(tuple15[0]);
+            object temp19 = Binary("\u002B", arg1, 1L);
+            object temp20 = new object[] { temp17, tuple15[1] };
+            object temp21 = new object[] { "exc", temp20 };
+            object temp22 = new Link(temp21, arg3);
 
-            return ListOn(temp24, new object[] { arg2, temp19, Text(":="), temp18 });
+            return TransferCons(
+                arg2,
+                () => TransferCons(
+                    temp18,
+                    () => TransferCons(
+                        Text(":="),
+                        () => TransferCons(temp17, () => Pass_asn1ct_gen_check.Step_Run_gen_map_cs_1_4(
+                            cons14.Tail,
+                            temp19,
+                            Text(",\n"),
+                            temp22
+                        ))
+                    )
+                )
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            var items25 = new List<object>();
-            object temp26 = arg3;
-            foreach (object item27 in Each(temp26))
+            var items23 = new List<object>();
+            object temp24 = arg3;
+            foreach (object item25 in Each(temp24))
             {
-                if (!(item27 is object[] { Length: 2 } tuple28 && tuple28[0] is "guard"))
+                if (!(item25 is object[] { Length: 2 } tuple26 && tuple26[0] is "guard"))
                 {
                     continue;
                 }
-                items25.Add(tuple28[1]);
+                items23.Add(tuple26[1]);
             }
-            object temp29 = From(items25);
-            object temp30 = Asn1Services.Call("lists", "join", new object[] { Text(", "), temp29 });
-            _ = temp30;
-            var items31 = new List<object>();
-            object temp32 = arg3;
-            foreach (object item33 in Each(temp32))
+            object temp27 = From(items23);
+            object temp28 = Asn1Services.Call("lists", "join", new object[] { Text(", "), temp27 });
+            _ = temp28;
+            var items29 = new List<object>();
+            object temp30 = arg3;
+            foreach (object item31 in Each(temp30))
             {
-                if (!(item33 is object[] { Length: 2 } tuple34 && tuple34[0] is "exc"))
+                if (!(item31 is object[] { Length: 2 } tuple32 && tuple32[0] is "exc"))
                 {
                     continue;
                 }
-                items31.Add(tuple34[1]);
+                items29.Add(tuple32[1]);
             }
-            object temp35 = From(items31);
-            _ = temp35;
-            object temp36 = Pass_asn1ct_gen_check.Run_gen_map_cs_2_2(temp35, Empty);
-            _ = temp36;
-            object temp37 = temp30;
-            if (ReferenceEquals(temp37, Empty))
+            object temp33 = From(items29);
+            _ = temp33;
+            object temp34 = Pass_asn1ct_gen_check.Run_gen_map_cs_2_2(temp33, Empty);
+            _ = temp34;
+            object temp35 = temp28;
+            if (ReferenceEquals(temp35, Empty))
             {
-                return new Link(Text("} -\u003E\n"), temp36);
+                return new Link(Text("} -\u003E\n"), temp34);
             }
-            if (temp37 is Link cons39)
+            if (temp35 is Link cons37)
             {
-                return ListOn(temp36, new object[] { Text("} when "), temp30, Text(" -\u003E\n") });
+                return ListOn(temp34, new object[] { Text("} when "), temp28, Text(" -\u003E\n") });
             }
-            throw Failure("case_clause", temp37);
+            throw Failure("case_clause", temp35);
         }
         throw NoClause("asn1ct_gen_check", "gen_map_cs_1", new object[] { arg0, arg1, arg2, arg3 });
     }
@@ -842,12 +892,28 @@ internal static partial class Pass_asn1ct_gen_check
     // asn1ct_gen_check:gen_map_cs_2/2
     internal static object Run_gen_map_cs_2_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_gen_map_cs_2_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_gen_map_cs_2_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 3 } tuple4 && tuple4[0] is "exception")
         {
             object temp5 = Pass_asn1ct_gen_check.Run_arg2str_1(tuple4[2]);
-            object temp6 = Pass_asn1ct_gen_check.Run_gen_map_cs_2_2(cons2.Tail, Text(",\n"));
 
-            return ListOn(temp6, new object[] { arg1, tuple4[1], Text("("), tuple3[0], temp5, Text(")") });
+            return TransferCons(
+                arg1,
+                () => TransferCons(
+                    tuple4[1],
+                    () => TransferCons(
+                        Text("("),
+                        () => TransferCons(
+                            tuple3[0],
+                            () => TransferCons(temp5, () => TransferCons(Text(")"), () => Pass_asn1ct_gen_check.Step_Run_gen_map_cs_2_2(cons2.Tail, Text(",\n"))))
+                        )
+                    )
+                )
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -872,6 +938,11 @@ internal static partial class Pass_asn1ct_gen_check
 
     // asn1ct_gen_check:gen_sof_1/2
     internal static object Run_gen_sof_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_gen_sof_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_gen_sof_1_2(object arg0, object arg1)
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "exception")
         {
@@ -902,11 +973,37 @@ internal static partial class Pass_asn1ct_gen_check
             object temp13 = result11;
             object temp14 = Pass_asn1ct_gen_check.Run_arg2str_1(tuple3[2]);
             object temp15 = Binary("\u002B", arg1, 1L);
-            object temp16 = Pass_asn1ct_gen_check.Run_gen_sof_1_2(cons2.Tail, temp15);
 
-            return ListOn(
-                temp16,
-                new object[] { Text(",\n"), Text("["), temp5, temp13, Text("] = "), temp9, Text(",\n"), tuple3[1], Text("("), temp5, temp14, Text(")") }
+            return TransferCons(
+                Text(",\n"),
+                () => TransferCons(
+                    Text("["),
+                    () => TransferCons(
+                        temp5,
+                        () => TransferCons(
+                            temp13,
+                            () => TransferCons(
+                                Text("] = "),
+                                () => TransferCons(
+                                    temp9,
+                                    () => TransferCons(
+                                        Text(",\n"),
+                                        () => TransferCons(
+                                            tuple3[1],
+                                            () => TransferCons(
+                                                Text("("),
+                                                () => TransferCons(
+                                                    temp5,
+                                                    () => TransferCons(temp14, () => TransferCons(Text(")"), () => Pass_asn1ct_gen_check.Step_Run_gen_sof_1_2(cons2.Tail, temp15)))
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                )
             );
         }
         if (ReferenceEquals(arg0, Empty))
@@ -919,12 +1016,16 @@ internal static partial class Pass_asn1ct_gen_check
     // asn1ct_gen_check:components/3
     internal static object Run_components_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_components_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_components_3(object arg0, object arg1, object arg2)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 6 } tuple3 && tuple3[0] is "type" && arg2 is Link cons4)
         {
             object temp5 = Pass_asn1ct_gen_check.Run_do_gen_3(arg0, tuple3[2], cons4.Head);
-            object temp6 = Pass_asn1ct_gen_check.Run_components_3(arg0, cons2.Tail, cons4.Tail);
 
-            return new Link(temp5, temp6);
+            return TransferCons(temp5, () => Pass_asn1ct_gen_check.Step_Run_components_3(arg0, cons2.Tail, cons4.Tail));
         }
         if (ReferenceEquals(arg1, Empty) && ReferenceEquals(arg2, Empty))
         {
@@ -934,7 +1035,12 @@ internal static partial class Pass_asn1ct_gen_check
     }
 
     // asn1ct_gen_check:map_components/3
-    internal static object Run_map_components_3(object next0, object next1, object next2)
+    internal static object Run_map_components_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_map_components_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_map_components_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -948,9 +1054,8 @@ internal static partial class Pass_asn1ct_gen_check
                 {
                     object temp8 = Pass_asn1ct_gen_check.Run_do_gen_3(arg0, tuple4[2], tuple7[1]);
                     object temp9 = new object[] { tuple3[0], temp8 };
-                    object temp10 = Pass_asn1ct_gen_check.Run_map_components_3(arg0, cons2.Tail, arg2);
 
-                    return new Link(temp9, temp10);
+                    return TransferCons(temp9, () => Pass_asn1ct_gen_check.Step_Run_map_components_3(arg0, cons2.Tail, arg2));
                 }
                 if (temp5 is "error")
                 {

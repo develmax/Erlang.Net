@@ -823,12 +823,16 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:prepend_to_cond/2
     internal static object Run_prepend_to_cond_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_prepend_to_cond_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_prepend_to_cond_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_asn1ct_imm.Run_prepend_to_cond_1_2(cons2.Head, arg1);
-            object temp4 = Pass_asn1ct_imm.Run_prepend_to_cond_2(cons2.Tail, arg1);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_asn1ct_imm.Step_Run_prepend_to_cond_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -955,6 +959,25 @@ internal static partial class Pass_asn1ct_imm
         object arg5
     )
     {
+        return CompleteTransfers(Step_Run_per_enc_enumerated_root_1_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
+    }
+
+    internal static object Step_Run_per_enc_enumerated_root_1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new object[] { "eq", arg2, tuple3[0] };
@@ -962,16 +985,15 @@ internal static partial class Pass_asn1ct_imm
             object temp6 = Binary("\u002B\u002B", arg1, temp5);
             object temp7 = new Link(temp4, temp6);
             object temp8 = Binary("\u002B", arg5, 1L);
-            object temp9 = Pass_asn1ct_imm.Run_per_enc_enumerated_root_1_6(
+
+            return TransferCons(temp7, () => Pass_asn1ct_imm.Step_Run_per_enc_enumerated_root_1_6(
                 cons2.Tail,
                 arg1,
                 arg2,
                 arg3,
                 arg4,
                 temp8
-            );
-
-            return new Link(temp7, temp9);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -999,6 +1021,21 @@ internal static partial class Pass_asn1ct_imm
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_per_enc_enumerated_ext_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_per_enc_enumerated_ext_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new object[] { "eq", arg1, tuple3[0] };
@@ -1007,14 +1044,13 @@ internal static partial class Pass_asn1ct_imm
             object temp7 = Pass_asn1ct_imm.Run_per_enc_small_number_2(arg3, arg2);
             object temp8 = ListOn(temp7, new object[] { temp4, temp6 });
             object temp9 = Binary("\u002B", arg3, 1L);
-            object temp10 = Pass_asn1ct_imm.Run_per_enc_enumerated_ext_1_4(
+
+            return TransferCons(temp8, () => Pass_asn1ct_imm.Step_Run_per_enc_enumerated_ext_1_4(
                 cons2.Tail,
                 arg1,
                 arg2,
                 temp9
-            );
-
-            return new Link(temp8, temp10);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1238,17 +1274,16 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp6 = Binary("\u002B\u002B", arg1, cons3.Tail);
             object temp7 = new Link(cons3.Head, temp6);
-            object temp8 = Pass_asn1ct_imm.Run_opt_choice_2_2(cons2.Tail, arg1);
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_asn1ct_imm.Step_Run_opt_choice_2_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons9 && cons9.Head is Link cons10 && cons10.Tail is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "error" && ReferenceEquals(cons11.Tail, Empty))
+        if (arg0 is Link cons8 && cons8.Head is Link cons9 && cons9.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "error" && ReferenceEquals(cons10.Tail, Empty))
         {
-            object temp13 = cons9.Head;
+            object temp12 = cons8.Head;
 
-            return TransferCons(temp13, () => Pass_asn1ct_imm.Step_Run_opt_choice_2_2(cons9.Tail, arg1));
+            return TransferCons(temp12, () => Pass_asn1ct_imm.Step_Run_opt_choice_2_2(cons8.Tail, arg1));
         }
-        if (arg0 is Link cons14)
+        if (arg0 is Link cons13)
         {
             return Asn1Services.Call("erlang", "throw", new object[] { "impossible" });
         }
@@ -1666,23 +1701,21 @@ internal static partial class Pass_asn1ct_imm
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "call" && tuple3[1] is "erlang" && tuple3[2] is "element" && Same(arg1, tuple3[3]))
         {
             object temp4 = new object[] { "set", arg2, tuple3[4] };
-            object temp5 = Pass_asn1ct_imm.Run_enc_cse_1_3(cons2.Tail, tuple3[3], arg2);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_asn1ct_imm.Step_Run_enc_cse_1_3(cons2.Tail, tuple3[3], arg2));
         }
-        if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "block")
+        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "block")
         {
-            object temp8 = Pass_asn1ct_imm.Run_enc_cse_1_3(tuple7[1], arg1, arg2);
-            object temp9 = new object[] { "block", temp8 };
-            object temp10 = Pass_asn1ct_imm.Run_enc_cse_1_3(cons6.Tail, arg1, arg2);
+            object temp7 = Pass_asn1ct_imm.Run_enc_cse_1_3(tuple6[1], arg1, arg2);
+            object temp8 = new object[] { "block", temp7 };
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp8, () => Pass_asn1ct_imm.Step_Run_enc_cse_1_3(cons5.Tail, arg1, arg2));
         }
-        if (arg0 is Link cons11)
+        if (arg0 is Link cons9)
         {
-            object temp12 = cons11.Head;
+            object temp10 = cons9.Head;
 
-            return TransferCons(temp12, () => Pass_asn1ct_imm.Step_Run_enc_cse_1_3(cons11.Tail, arg1, arg2));
+            return TransferCons(temp10, () => Pass_asn1ct_imm.Step_Run_enc_cse_1_3(cons9.Tail, arg1, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2976,7 +3009,12 @@ internal static partial class Pass_asn1ct_imm
     }
 
     // asn1ct_imm:enc_opt_cs/2
-    internal static object Run_enc_opt_cs_2(object next0, object next1)
+    internal static object Run_enc_opt_cs_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_enc_opt_cs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_enc_opt_cs_2(object next0, object next1)
     {
         while (true)
         {
@@ -3014,9 +3052,8 @@ internal static partial class Pass_asn1ct_imm
                     }
                     _ = temp11;
                     object temp14 = new object[] { tuple3[0], tuple12[0], tuple13[2] };
-                    object temp15 = Pass_asn1ct_imm.Run_enc_opt_cs_2(cons2.Tail, arg1);
 
-                    return new Link(temp14, temp15);
+                    return TransferCons(temp14, () => Pass_asn1ct_imm.Step_Run_enc_opt_cs_2(cons2.Tail, arg1));
                 }
                 throw Failure("case_clause", temp4);
             }
@@ -4018,12 +4055,16 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:enc_call_args/2
     internal static object Run_enc_call_args_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_enc_call_args_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_enc_call_args_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_asn1ct_imm.Run_mk_val_1(cons2.Head);
-            object temp4 = Pass_asn1ct_imm.Run_enc_call_args_2(cons2.Tail, Text(", "));
 
-            return ListOn(temp4, new object[] { arg1, temp3 });
+            return TransferCons(arg1, () => TransferCons(temp3, () => Pass_asn1ct_imm.Step_Run_enc_call_args_2(cons2.Tail, Text(", "))));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4078,58 +4119,6 @@ internal static partial class Pass_asn1ct_imm
             return Pass_asn1ct_imm.Run_enc_cg_1(tuple2[1]);
         }
         throw NoClause("asn1ct_imm", "enc_cg_cond_1", new object[] { arg0 });
-    }
-
-    // asn1ct_imm:enc_cond_term/1
-    internal static object Run_enc_cond_term_1(object arg0)
-    {
-        if (arg0 is "_")
-        {
-            return Pass_asn1ct_gen.Run_emit_1(Text("true"));
-        }
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "ult")
-        {
-            object temp3 = Pass_asn1ct_imm.Run_mk_val_1(tuple2[1]);
-            _ = temp3;
-            object temp4 = Pass_asn1ct_imm.Run_uper_num_bits_1(tuple2[2]);
-            _ = temp4;
-            object temp5 = Binary("bsl", 1L, temp4);
-            if (Same(temp5, tuple2[2]))
-            {
-                object temp7 = ListOn(Empty, new object[] { temp3, Text(" bsr "), temp4, Text(" =:= 0") });
-
-                return Pass_asn1ct_gen.Run_emit_1(temp7);
-            }
-            object temp8 = ListOn(Empty, new object[] { Text("0 =\u003C "), temp3, Text(", "), temp3, Text(" \u003C "), tuple2[2] });
-
-            return Pass_asn1ct_gen.Run_emit_1(temp8);
-        }
-        if (arg0 is object[] { Length: 3 } tuple9 && tuple9[0] is "eq")
-        {
-            object temp10 = Pass_asn1ct_imm.Run_mk_val_1(tuple9[1]);
-            _ = temp10;
-            object temp11 = new object[] { "asis", tuple9[2] };
-            object temp12 = ListOn(Empty, new object[] { temp10, Text(" =:= "), temp11 });
-
-            return Pass_asn1ct_gen.Run_emit_1(temp12);
-        }
-        if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "ge")
-        {
-            object temp14 = Pass_asn1ct_imm.Run_mk_val_1(tuple13[1]);
-            _ = temp14;
-            object temp15 = ListOn(Empty, new object[] { temp14, Text(" \u003E= "), tuple13[2] });
-
-            return Pass_asn1ct_gen.Run_emit_1(temp15);
-        }
-        if (arg0 is object[] { Length: 3 } tuple16 && tuple16[0] is "lt")
-        {
-            object temp17 = Pass_asn1ct_imm.Run_mk_val_1(tuple16[1]);
-            _ = temp17;
-            object temp18 = ListOn(Empty, new object[] { temp17, Text(" \u003C "), tuple16[2] });
-
-            return Pass_asn1ct_gen.Run_emit_1(temp18);
-        }
-        throw NoClause("asn1ct_imm", "enc_cond_term", new object[] { arg0 });
     }
 
 }

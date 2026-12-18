@@ -152,6 +152,126 @@ internal static class BeamParseTransformRunnerChecks
             }
         }
 
+        const string sharedFirst = """
+            -module(path_first).
+            -export([parse_transform/2]).
+            parse_transform(Forms, Opts) ->
+                undefined = put(first, self()),
+                self() ! first,
+                path_helper:rewrite(Forms, Opts).
+            """;
+        const string sharedLast = """
+            -module(path_last).
+            -export([parse_transform/2]).
+            parse_transform(F, O) ->
+                P = self(), P = erase(first),
+                receive first -> rewrite(F, O) after 0 -> error(no_message) end.
+            rewrite([{function,F,value,0,[{clause,C,[],[],[{integer,I,41}]}]}|T], _) ->
+                [{function,F,value,0,[{clause,C,[],[],[{integer,I,42}]}]}|T];
+            rewrite([H|T], O) -> [H|rewrite(T,O)];
+            rewrite([], _) -> [].
+            """;
+        Put("path_helper", HelperSource);
+        Put("path_first", sharedFirst);
+        Put("path_last", sharedLast);
+        await RequireSame();
+        await RequireSame();
+
+        Put("path_last", LastSource);
+        Put(
+            "path_first",
+            OnLoad(
+                FirstSource.Replace("parse_transform/2", "parse_transform/2,ready/0", StringComparison.Ordinal) + "\nready() -> ok.",
+                "try ?MODULE:ready() of _ -> failed catch error:undef -> ok end"
+            )
+        );
+        await RequireSame();
+
+        Put(
+            "path_first",
+            """
+            -module(path_first).
+            -export([parse_transform/2]).
+            parse_transform(F, O) ->
+                Parent = self(),
+                spawn(fun() -> Parent ! {first, path_helper:rewrite(F,O)} end),
+                R = path_helper:rewrite(F,O),
+                receive {first,R} -> R after 2000 -> error(timeout) end.
+            """
+        );
+        Put("path_helper", OnLoad(HelperSource, "receive after 50 -> ok end"));
+        await RequireSame();
+
+        Put("path_first", OnLoad(FirstSource, "{error,deadlock}=code:ensure_loaded(?MODULE),ok"));
+        Put("path_helper", HelperSource);
+        await RequireSame();
+
+        Put(
+            "path_first",
+            FirstSource.Replace("parse_transform/2", "parse_transform/2,ready/0", StringComparison.Ordinal)
+            + "\nready() -> ok."
+        );
+        Put("path_helper", OnLoad(HelperSource, "path_first:ready()"));
+        await RequireSame();
+
+        Put("path_first", FirstSource);
+        Put(
+            "path_helper",
+            OnLoad(
+                HelperSource,
+                """
+            Parent = self(),
+            spawn(fun() -> Parent ! {reply,code:ensure_loaded(?MODULE)} end),
+            receive {reply,_} -> failed after 100 -> ok end
+            """
+            )
+        );
+        await RequireSame();
+
+        Put("path_helper", HelperSource);
+        Put(
+            "path_first",
+            FirstSource.Replace(
+                "path_helper:rewrite",
+                """
+            {error,badfile} = code:load_binary(path_helper, "bad", <<1,2>>),
+            {module,path_helper} = code:ensure_loaded(path_helper),
+            {module,path_helper} = code:load_file(path_helper),
+            {error,not_purged} = code:load_file(path_helper),
+            path_helper:rewrite
+            """,
+                StringComparison.Ordinal
+            )
+        );
+        await RequireSame();
+
+        foreach (bool fail in new[] { false, true })
+        {
+            string next = HelperSource.Replace("rewrite/2", "rewrite/2,version/0", StringComparison.Ordinal)
+                + "\nversion() -> new.";
+            byte[] version = CodeGeneration.CompileBeamModule(fail ? OnLoad(next, "failed") : next, "path_helper.erl");
+            string result = fail ? "{error,on_load_failure}" : "{module,path_helper}";
+            string visible = fail ? "old" : "new";
+            string original = HelperSource.Replace("rewrite/2", "rewrite/2,version/0,change/0", StringComparison.Ordinal);
+            Put(
+                "path_helper",
+                original + $$"""
+
+                version() -> old.
+                change() ->
+                    {{result}} = code:load_binary(?MODULE, "next.beam", <<{{string.Join(",", version)}}>>),
+                    old = version(),
+                    {{visible}} = ?MODULE:version().
+                """
+            );
+            Put(
+                "path_first",
+                FirstSource.Replace("path_helper:rewrite", "path_helper:change(),path_helper:rewrite", StringComparison.Ordinal)
+            );
+            await RequireSame();
+        }
+
+        Put("path_helper", HelperSource);
         const string dynamicSource = """
             -module(path_first).
             -export([parse_transform/2]).

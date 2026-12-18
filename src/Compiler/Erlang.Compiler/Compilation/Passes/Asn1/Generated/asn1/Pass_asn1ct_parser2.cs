@@ -1042,15 +1042,14 @@ internal static partial class Pass_asn1ct_parser2
         {
             object temp3 = cons2.Head;
             object temp4 = Apply(temp3, new object[] { });
-            object temp5 = Pass_asn1ct_parser2.Run_prioritize_error_1_1(cons2.Tail);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_asn1ct_parser2.Step_Run_prioritize_error_1_1(cons2.Tail));
         }
-        if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "parse_error")
+        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "parse_error")
         {
-            object temp8 = tuple7[1];
+            object temp7 = tuple6[1];
 
-            return TransferCons(temp8, () => Pass_asn1ct_parser2.Step_Run_prioritize_error_1_1(cons6.Tail));
+            return TransferCons(temp7, () => Pass_asn1ct_parser2.Step_Run_prioritize_error_1_1(cons5.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

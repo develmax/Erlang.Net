@@ -2019,7 +2019,12 @@ internal static partial class Pass_beam_types
     }
 
     // beam_types:update_tuple_set/2
-    internal static object Run_update_tuple_set_2(object next0, object next1)
+    internal static object Run_update_tuple_set_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_update_tuple_set_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_update_tuple_set_2(object next0, object next1)
     {
         while (true)
         {
@@ -2037,9 +2042,8 @@ internal static partial class Pass_beam_types
                 if (temp4 is object[] { Length: 4 } tuple6 && tuple6[0] is "t_tuple")
                 {
                     object temp7 = new object[] { tuple3[0], temp4 };
-                    object temp8 = Pass_beam_types.Run_update_tuple_set_2(cons2.Tail, arg1);
 
-                    return new Link(temp7, temp8);
+                    return TransferCons(temp7, () => Pass_beam_types.Step_Run_update_tuple_set_2(cons2.Tail, arg1));
                 }
                 throw Failure("case_clause", temp4);
             }
@@ -2741,6 +2745,11 @@ internal static partial class Pass_beam_types
     // beam_types:limit_depth_tuple/2
     internal static object Run_limit_depth_tuple_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_limit_depth_tuple_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_limit_depth_tuple_2(object arg0, object arg1)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "t_tuple")
         {
             if (Guard(() =>
@@ -2809,9 +2818,8 @@ internal static partial class Pass_beam_types
         {
             object temp26 = Pass_beam_types.Run_limit_depth_tuple_2(tuple25[1], arg1);
             object temp27 = new object[] { tuple25[0], temp26 };
-            object temp28 = Pass_beam_types.Run_limit_depth_tuple_2(cons24.Tail, arg1);
 
-            return new Link(temp27, temp28);
+            return TransferCons(temp27, () => Pass_beam_types.Step_Run_limit_depth_tuple_2(cons24.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

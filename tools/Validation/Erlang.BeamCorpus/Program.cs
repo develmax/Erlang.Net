@@ -1,25 +1,16 @@
-using Erlang;
 using System.Text.Json;
 using System.Diagnostics;
 using Erlang.Compiler;
 
-if (args is ["--generate-asn1", var schemaPath, var outputDirectory])
+if (args is ["--generate-asn1", var schemaPath, var outputDirectory, .. var asnOptions])
 {
     try
     {
-        string directory = Path.GetDirectoryName(Path.GetFullPath(schemaPath))!;
-        var inputs = Directory.EnumerateFiles(directory, "*.asn*")
-            .ToDictionary(path => Path.GetFileName(path), File.ReadAllText);
-        OtpAsn1Source.Write(
-            Path.GetFileName(schemaPath),
-            inputs,
-            outputDirectory,
-            [Term.A("ber"), Term.A("legacy_erlang_types"), Term.A("noobj"), Term.Tuple(Term.A("outdir"), Term.String("."))]
-        );
+        OtpAsn1Source.GenerateFiles(schemaPath, outputDirectory, asnOptions);
 
         return 0;
     }
-    catch (Exception error) when (error is InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException)
+    catch (Exception error) when (error is ArgumentException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException)
     {
         Console.Error.WriteLine(error.Message);
 

@@ -1,3 +1,4 @@
+using System.Threading.Channels;
 using System.Collections.Concurrent;
 using Erlang.Compiler.Passes;
 
@@ -10,9 +11,21 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
     private const string ErrorHandler = "error_handler";
     private const string UndefinedFunction = "undefined_function";
     private const string MissingExportHandler = "$handle_undefined_function";
-    private readonly ConcurrentDictionary<string, Lazy<Task<PreparedBeamImage?>>> loads = new(StringComparer.Ordinal);
-    private readonly AsyncLocal<HashSet<string>?> initializing = new();
+    private const string Code = "code";
+    private const string LoadBinary = "load_binary";
+    private const string LoadFile = "load_file";
+    private const string Ensure = "ensure_loaded";
+    private readonly ConcurrentDictionary<string, SemaphoreSlim> gates = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, PreparedBeamImage> current = new(StringComparer.Ordinal);
     private ProcessRuntime? runtime;
+    private ProcessHandle? worker;
+    private readonly Channel<Request> requests = Channel.CreateUnbounded<Request>(
+        new UnboundedChannelOptions { SingleReader = true });
+
+    private sealed record Request(PreparedBeamImage Provider, Term Forms, Term Options)
+    {
+        internal TaskCompletionSource<Term> Result { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    }
 
     internal BeamTransformCodePath(IReadOnlyList<string> codePath, CancellationToken cancellation)
     {
@@ -24,7 +37,7 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
     {
         cancellation.ThrowIfCancellationRequested();
         string? file = Find(module);
-        if (file is null)
+        if (file is null && !current.ContainsKey(module))
         {
             return null;
         }
@@ -32,6 +45,24 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
         if (runtime is null)
         {
             runtime = new ProcessRuntime();
+            runtime.Modules.Register(
+                Code,
+                Ensure,
+                1,
+                (context, args) => CodeLoad(context, Ensure, args)
+            );
+            runtime.Modules.Register(
+                Code,
+                LoadFile,
+                1,
+                (context, args) => CodeLoad(context, LoadFile, args)
+            );
+            runtime.Modules.Register(
+                Code,
+                LoadBinary,
+                3,
+                (context, args) => CodeLoad(context, LoadBinary, args)
+            );
             runtime.Modules.Register(
                 ErrorHandler,
                 UndefinedFunction,
@@ -42,7 +73,7 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
 
         return InvokeProvider(
             module,
-            file,
+            file!,
             forms,
             options
         );
@@ -63,13 +94,19 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
 
         try
         {
-            return await BeamParseTransformRunner.InvokePreparedAsync(
-                runtime!,
-                provider,
-                forms,
-                options,
-                cancellation
-            ).ConfigureAwait(false);
+            // compile:foldl_transform/3 calls each provider in the same
+            // compiler process. Keep its mailbox and process dictionary.
+            worker ??= runtime.Spawn(RunTransforms);
+            var request = new Request(provider, forms, options);
+            await requests.Writer.WriteAsync(request, cancellation).ConfigureAwait(false);
+            var reply = request.Result.Task;
+            var completed = await Task.WhenAny(reply, worker.Completion).WaitAsync(cancellation).ConfigureAwait(false);
+            if (completed != reply)
+            {
+                throw new ErlangException(await worker.Completion.ConfigureAwait(false), ErlangExceptionClasses.Exit);
+            }
+
+            return await reply.ConfigureAwait(false);
         }
         catch (ErlangException exception)
         {
@@ -77,6 +114,31 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
                 PassDiagnostics.TransformFailed(provider.Name + " " + exception.Message),
                 exception);
         }
+    }
+
+    private async ValueTask<Term> RunTransforms(ProcessContext context)
+    {
+        await foreach (var request in requests.Reader.ReadAllAsync(cancellation))
+        {
+            try
+            {
+                Term result = await BeamParseTransformRunner.InvokeInContextAsync(
+                    runtime!,
+                    context,
+                    request.Provider.Name,
+                    request.Forms,
+                    request.Options
+                );
+                request.Result.TrySetResult(result);
+            }
+            catch (Exception error) when (error is not IOwnedControlTransfer506 and not OperationCanceledException)
+            {
+                request.Result.TrySetException(error);
+                _ = request.Result.Task.Exception;
+            }
+        }
+
+        return Nil.Value;
     }
 
     private string? Find(string module)
@@ -107,7 +169,7 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
         string function = ((Atom)request[1]).Name;
         Term[] arguments = Cons.Items(request[2]).ToArray();
         var registry = runtime!.Modules;
-        if (!registry.IsModuleLoaded(module) && Find(module) is string path)
+        if (!registry.IsModuleLoaded(module) && !registry.IsOnLoadCaller(module, context.Self) && Find(module) is string path)
         {
             await EnsureLoaded(module, path).ConfigureAwait(false);
         }
@@ -139,32 +201,100 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
     private async Task<PreparedBeamImage?> EnsureLoaded(string module, string file)
     {
         cancellation.ThrowIfCancellationRequested();
-        if (initializing.Value?.Contains(module) == true)
-        {
-            return null;
-        }
 
-        var pending = loads.GetOrAdd(module, name => new Lazy<Task<PreparedBeamImage?>>(() => Load(name, file)));
+        var gate = gates.GetOrAdd(module, _ => new SemaphoreSlim(1, 1));
+        await gate.WaitAsync(cancellation).ConfigureAwait(false);
         try
         {
-            var image = await pending.Value.WaitAsync(cancellation).ConfigureAwait(false);
-            if (image is null)
+            if (current.TryGetValue(module, out var loaded))
             {
-                loads.TryRemove(new(module, pending));
+                return loaded;
             }
 
-            return image;
+            byte[] bytes = await File.ReadAllBytesAsync(file, cancellation).ConfigureAwait(false);
+
+            return await Load(module, bytes).ConfigureAwait(false);
         }
-        catch
+        finally
         {
-            loads.TryRemove(new(module, pending));
-            throw;
+            gate.Release();
         }
     }
 
-    private async Task<PreparedBeamImage?> Load(string module, string file)
+    private async ValueTask<Term> CodeLoad(ProcessContext context, string operation, IReadOnlyList<Term> args)
     {
-        byte[] bytes = await File.ReadAllBytesAsync(file, cancellation).ConfigureAwait(false);
+        static Term Error(string reason) => Term.Tuple(Term.A("error"), Term.A(reason));
+
+        if (args[0] is not Atom name || operation == LoadBinary &&
+            (args[1] is not (Atom or Cons or Nil) || args[2] is not BitString { IsBinary: true }))
+        {
+            throw new ErlangException("function_clause");
+        }
+
+        var registry = runtime!.Modules;
+        string module = name.Name;
+        Term success = Term.Tuple(Term.A("module"), name);
+        if (operation == Ensure && registry.IsModuleLoaded(module))
+        {
+            return success;
+        }
+
+        if (registry.IsOnLoadCaller(module, context.Self))
+        {
+            return Error("deadlock");
+        }
+
+        string? path = operation == LoadBinary ? null : Find(module);
+        if (path is null && operation != LoadBinary)
+        {
+            return Error("nofile");
+        }
+
+        var gate = gates.GetOrAdd(module, _ => new SemaphoreSlim(1, 1));
+        await gate.WaitAsync(cancellation).ConfigureAwait(false);
+        try
+        {
+            if (operation == Ensure && registry.IsModuleLoaded(module))
+            {
+                return success;
+            }
+
+            byte[] bytes = path is null
+                ? ((BitString)args[2]).ToArray()
+                : await File.ReadAllBytesAsync(path, cancellation).ConfigureAwait(false);
+            try
+            {
+                var image = await Load(
+                    module,
+                    bytes,
+                    context,
+                    operation == LoadBinary
+                ).ConfigureAwait(false);
+
+                return image is null ? Error("on_load_failure") : success;
+            }
+            catch (ErlangException error) when (error.Reason.Equals(Term.A("not_purged")))
+            {
+                return Error("not_purged");
+            }
+            catch (Exception error) when (error is InvalidDataException or NotSupportedException or BadImageFormatException or CompileException)
+            {
+                return Error("badfile");
+            }
+        }
+        finally
+        {
+            gate.Release();
+        }
+    }
+
+    private async Task<PreparedBeamImage?> Load(
+        string module,
+        byte[] bytes,
+        ProcessContext? context = null,
+        bool purge = false
+    )
+    {
         BeamStructure structure = BeamLinkedCodeReader.ReadUnbound(bytes).Structure;
         if (structure.Atoms[1] != module)
         {
@@ -181,28 +311,31 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
         var image = registry.PrepareBeam(bytes, new BeamDependencySelection(dependencies));
         try
         {
-            if (image.HasOnLoad)
+            if (context is not null && registry.HasOldCode(module))
             {
-                var previous = initializing.Value;
-                initializing.Value = new HashSet<string>(previous ?? [], StringComparer.Ordinal) { module };
-                try
+                if (!purge)
                 {
-                    // code_server:finish_on_load publishes only after the
-                    // callback process has terminated with reason ok.
-                    var result = await registry.LoadPreparedOnLoadAsync(runtime, image).ConfigureAwait(false);
+                    throw new ErlangException("not_purged");
+                }
 
-                    return result.Published ? image : null;
-                }
-                finally
-                {
-                    initializing.Value = previous;
-                }
+                await runtime.PurgeModule(context, module);
             }
 
-            if (registry.PublishPreparedBeam(image).Status != BeamPublicationStatus.Published)
+            if (image.HasOnLoad)
+            {
+                // Publish only after the callback process has terminated with reason ok.
+                var result = await registry.LoadPreparedOnLoadAsync(runtime, image).ConfigureAwait(false);
+                if (!result.Published)
+                {
+                    return null;
+                }
+            }
+            else if (registry.PublishPreparedBeam(image).Status != BeamPublicationStatus.Published)
             {
                 throw PassDiagnostics.UnsupportedTransform(module);
             }
+
+            current[module] = image;
 
             return image;
         }
@@ -215,5 +348,12 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
         }
     }
 
-    public ValueTask DisposeAsync() => runtime?.DisposeAsync() ?? ValueTask.CompletedTask;
+    public async ValueTask DisposeAsync()
+    {
+        requests.Writer.TryComplete();
+        if (runtime is not null)
+        {
+            await runtime.DisposeAsync().ConfigureAwait(false);
+        }
+    }
 }

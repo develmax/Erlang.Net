@@ -2874,6 +2874,11 @@ internal static partial class Pass_asn1ct_check
     // asn1ct_check:traverse_seq_set_1/2
     internal static object Run_traverse_seq_set_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_traverse_seq_set_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_traverse_seq_set_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 7 } tuple3 && tuple3[0] is "ComponentType")
         {
             object temp4 = arg1;
@@ -2890,25 +2895,23 @@ internal static partial class Pass_asn1ct_check
             var record10 = (object[])Record(temp9, "ComponentType", 7).Clone();
             record10[3] = temp8;
             object temp11 = record10;
-            object temp12 = Pass_asn1ct_check.Run_traverse_seq_set_1_2(cons2.Tail, arg1);
 
-            return new Link(temp11, temp12);
+            return TransferCons(temp11, () => Pass_asn1ct_check.Step_Run_traverse_seq_set_1_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "COMPONENTS OF")
+        if (arg0 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "COMPONENTS OF")
         {
-            object temp15 = arg1;
-            object temp16 = Apply(temp15, new object[] { cons13.Head });
-            if (!(temp16 is object[] { Length: 2 } tuple17 && tuple17[0] is "COMPONENTS OF"))
+            object temp14 = arg1;
+            object temp15 = Apply(temp14, new object[] { cons12.Head });
+            if (!(temp15 is object[] { Length: 2 } tuple16 && tuple16[0] is "COMPONENTS OF"))
             {
-                throw Failure("badmatch", temp16);
+                throw Failure("badmatch", temp15);
             }
-            _ = temp16;
-            object temp18 = Pass_asn1ct_check.Run_traverse_2(tuple17[1], arg1);
-            _ = temp18;
-            object temp19 = new object[] { "COMPONENTS OF", temp18 };
-            object temp20 = Pass_asn1ct_check.Run_traverse_seq_set_1_2(cons13.Tail, arg1);
+            _ = temp15;
+            object temp17 = Pass_asn1ct_check.Run_traverse_2(tuple16[1], arg1);
+            _ = temp17;
+            object temp18 = new object[] { "COMPONENTS OF", temp17 };
 
-            return new Link(temp19, temp20);
+            return TransferCons(temp18, () => Pass_asn1ct_check.Step_Run_traverse_seq_set_1_2(cons12.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3790,80 +3793,77 @@ internal static partial class Pass_asn1ct_check
                 "false"
             );
             object temp4 = new object[] { "optional", temp3 };
-            object temp5 = Pass_asn1ct_check.Run_preprocess_syntax_1_4(
+
+            return TransferCons(temp4, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
                 arg0,
                 cons2.Tail,
                 arg2,
                 arg3
-            );
-
-            return new Link(temp4, temp5);
+            ));
         }
-        if (arg1 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "valuefieldreference")
+        if (arg1 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "valuefieldreference")
         {
-            object temp8 = Pass_asn1ct_check.Run_preprocess_check_field_4(
+            object temp7 = Pass_asn1ct_check.Run_preprocess_check_field_4(
                 arg0,
-                tuple7[1],
+                tuple6[1],
                 arg2,
                 arg3
             );
-            _ = temp8;
-            object temp9 = temp8;
+            _ = temp7;
+            object temp8 = temp7;
 
-            return TransferCons(temp9, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
+            return TransferCons(temp8, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
                 arg0,
-                cons6.Tail,
+                cons5.Tail,
                 arg2,
                 arg3
             ));
         }
-        if (arg1 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "typefieldreference")
+        if (arg1 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "typefieldreference")
         {
-            object temp12 = Pass_asn1ct_check.Run_preprocess_check_field_4(
+            object temp11 = Pass_asn1ct_check.Run_preprocess_check_field_4(
                 arg0,
-                tuple11[1],
+                tuple10[1],
                 arg2,
                 arg3
             );
-            _ = temp12;
-            object temp13 = temp12;
+            _ = temp11;
+            object temp12 = temp11;
 
-            return TransferCons(temp13, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
+            return TransferCons(temp12, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
                 arg0,
-                cons10.Tail,
+                cons9.Tail,
                 arg2,
                 arg3
             ));
         }
-        if (arg1 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && Guard(() =>
+        if (arg1 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && Guard(() =>
         {
-            return Asn1Services.Call("erlang", "is_atom", new object[] { tuple15[0] });
+            return Asn1Services.Call("erlang", "is_atom", new object[] { tuple14[0] });
         }))
         {
-            object temp16 = new object[] { "token", tuple15[0] };
-            object temp17 = Pass_asn1ct_check.Run_preprocess_syntax_1_4(
+            object temp15 = new object[] { "token", tuple14[0] };
+
+            return TransferCons(temp15, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
                 arg0,
-                cons14.Tail,
+                cons13.Tail,
                 arg2,
                 arg3
-            );
-
-            return new Link(temp16, temp17);
+            ));
         }
-        if (arg1 is Link cons18 && Guard(() =>
+        if (arg1 is Link cons16 && Guard(() =>
         {
-            return Asn1Services.Call("erlang", "is_atom", new object[] { cons18.Head });
+            return Asn1Services.Call("erlang", "is_atom", new object[] { cons16.Head });
         }))
         {
-            object temp19 = new object[] { "token", cons18.Head };
-            object temp20 = Pass_asn1ct_check.Run_preprocess_syntax_1_4(
+            object temp17 = new object[] { "token", cons16.Head };
+
+            return TransferCons(temp17, () => Pass_asn1ct_check.Step_Run_preprocess_syntax_1_4(
                 arg0,
-                cons18.Tail,
+                cons16.Tail,
                 arg2,
                 arg3
-            );
-
-            return new Link(temp19, temp20);
+            ));
         }
         if (ReferenceEquals(arg1, Empty))
         {

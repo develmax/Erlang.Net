@@ -3621,16 +3621,15 @@ internal static partial class Pass_beam_validator
         })))
         {
             object temp4 = Pass_beam_validator.Run_get_reg_vref_2(cons2.Head, arg1);
-            object temp5 = Pass_beam_validator.Run_resolve_args_2(cons2.Tail, arg1);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_beam_validator.Step_Run_resolve_args_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons6)
+        if (arg0 is Link cons5)
         {
-            _ = Pass_beam_validator.Run_assert_literal_1(cons6.Head);
-            object temp7 = cons6.Head;
+            _ = Pass_beam_validator.Run_assert_literal_1(cons5.Head);
+            object temp6 = cons5.Head;
 
-            return TransferCons(temp7, () => Pass_beam_validator.Step_Run_resolve_args_2(cons6.Tail, arg1));
+            return TransferCons(temp6, () => Pass_beam_validator.Step_Run_resolve_args_2(cons5.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

@@ -3581,12 +3581,16 @@ internal static partial class Pass_beam_validator
     // beam_validator:extract_keys/2
     internal static object Run_extract_keys_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_extract_keys_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_extract_keys_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3)
         {
             object temp4 = Pass_beam_validator.Run_unpack_typed_arg_2(cons2.Head, arg1);
-            object temp5 = Pass_beam_validator.Run_extract_keys_2(cons3.Tail, arg1);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_beam_validator.Step_Run_extract_keys_2(cons3.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4167,13 +4171,17 @@ internal static partial class Pass_beam_validator
     // beam_validator:update_tuple_type_1/2
     internal static object Run_update_tuple_type_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_update_tuple_type_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_update_tuple_type_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3)
         {
             object temp4 = Pass_beam_validator.Run_get_term_type_2(cons3.Head, arg1);
             object temp5 = new object[] { cons2.Head, temp4 };
-            object temp6 = Pass_beam_validator.Run_update_tuple_type_1_2(cons3.Tail, arg1);
 
-            return new Link(temp5, temp6);
+            return TransferCons(temp5, () => Pass_beam_validator.Step_Run_update_tuple_type_1_2(cons3.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

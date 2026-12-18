@@ -1,6 +1,7 @@
 using Erlang;
 using System.Security.Cryptography;
 using Erlang.Compiler;
+using Erlang.Compiler.Passes;
 
 namespace Erlang.Tests;
 
@@ -26,6 +27,10 @@ internal static class BeamReleaseInputChecks
             CheckSchema(temporary.FullName);
             CheckBerVariants(temporary.FullName);
             CheckImports(temporary.FullName);
+            CheckEncodingRules(temporary.FullName);
+            CheckDatabases(temporary.FullName);
+            CheckLargeRecord();
+            CheckInstructionSpine();
         }
         finally
         {
@@ -165,6 +170,382 @@ internal static class BeamReleaseInputChecks
         );
 
         static string Hash(string file) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(file)));
+    }
+
+    private static void CheckEncodingRules(string root)
+    {
+        // OTP 29.1.1 asn1ct:compile with noobj followed by deterministic compile:file.
+        string schemas = Directory.CreateDirectory(Path.Combine(root, "schemas")).FullName;
+        string inputPacket = Path.Combine(schemas, "Packet.asn1");
+        File.WriteAllText(
+            inputPacket,
+            "Packet DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nEnvelope ::= SEQUENCE { version INTEGER (1..127) DEFAULT 1, kind CHOICE { data OCTET STRING, done NULL }, flags BIT STRING (SIZE (8)) OPTIONAL, entries SEQUENCE (SIZE(0..8)) OF INTEGER (0..255) }\nEND\n"
+        );
+        Verify(
+            inputPacket,
+            "Packet",
+            "ef23c59efe33ff3a227fac655e8454e92607fd734445048e2c4802e4702945c1",
+            ["ber"]
+        );
+        Verify(
+            inputPacket,
+            "Packet",
+            "ec73a8170bb33b5f90b3da719abd695f86bb6a5c1bee480938be67cdd8b00b41",
+            ["per"]
+        );
+        Verify(
+            inputPacket,
+            "Packet",
+            "8be4c53b6272b9bcf200c639d8f17a6ab537acd902f09155e53fbc6fb9a07b68",
+            ["uper"]
+        );
+        Verify(
+            inputPacket,
+            "Packet",
+            "fb9ded2a6ae27c387dc9299eaf2ec3cb88ea69c02d9e72828a98491e16b3af04",
+            ["jer"]
+        );
+
+        // Keep the logical include path identical to the native fixture.
+        void CheckOptions(string hash, params string[] settings)
+        {
+            string destination = Path.Combine(root, hash);
+            OtpAsn1Source.Write(
+                "Packet.asn1",
+                new Dictionary<string, string> { ["Packet.asn1"] = File.ReadAllText(inputPacket) },
+                destination,
+                [.. settings.Select(name => Term.A(name)), Term.A("noobj"), Term.Tuple(Term.A("outdir"), Term.String(".")), Term.Tuple(Term.A("i"), Term.String("inc"))]
+            );
+            BeamOtpImageChecks.Require(CodeGeneration.CompileBeamFile(Path.Combine(destination, "Packet.erl")), hash);
+        }
+
+        CheckOptions("248204814c3e0b36c4d5e8e2eb71957ade3699f90195d4ef9a4b7dc75c38191f", "ber", "der");
+        CheckOptions("4f656eaac2c03dff9a83ef5e9ec9f41927eb2c57143ae2953cbb210948f958d6", "per", "maps");
+        CheckOptions(
+            "23905a5cfa87d0753c36afaae38372981438d5b17f49c01ccb9dae59622f53a0",
+            "ber",
+            "undec_rest",
+            "no_ok_wrapper"
+        );
+        string inputLabels = Path.Combine(schemas, "Labels.asn1");
+        File.WriteAllText(
+            inputLabels,
+            "Labels DEFINITIONS EXPLICIT TAGS ::= BEGIN\nPacket ::= SET { id [2] INTEGER, name [1] UTF8String OPTIONAL, codes [0] SET OF OBJECT IDENTIFIER }\nEND\n"
+        );
+        Verify(
+            inputLabels,
+            "Labels",
+            "f376c791a5bc2b3a47af9868ec12c1406892abc6932c946f905c5f1fe22da42f",
+            ["ber"]
+        );
+        Verify(
+            inputLabels,
+            "Labels",
+            "f8f6701313390d2a1b614973b288c57f5cffa0ba8aa0b735d5d40d014e29e9c8",
+            ["per"]
+        );
+        Verify(
+            inputLabels,
+            "Labels",
+            "96c1c2042a008da38678da29963a9d7bed134a772db47940cd3495eda4c57d00",
+            ["uper"]
+        );
+        Verify(
+            inputLabels,
+            "Labels",
+            "5585630bea584a8396c65e00849de3db8d6674bf6b1c3cbf592be0332294c84d",
+            ["jer"]
+        );
+
+        string inputBundle = Path.Combine(schemas, "Bundle.set.asn");
+        File.WriteAllText(Path.Combine(schemas, "Base.asn1"), "Base DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nAmount ::= INTEGER (1..100)\nEND\n");
+        File.WriteAllText(inputBundle, "Base.asn1\nMiddle.asn1\nOuter.asn1\n");
+        File.WriteAllText(
+            Path.Combine(schemas, "Middle.asn1"),
+            "Middle DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Amount FROM Base;\nQuantity ::= SEQUENCE { count Amount }\nEND\n"
+        );
+        File.WriteAllText(
+            Path.Combine(schemas, "Outer.asn1"),
+            "Outer DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Quantity FROM Middle;\nMessage ::= SEQUENCE { item Quantity }\nEND\n"
+        );
+        Verify(
+            inputBundle,
+            "Bundle",
+            "b7cbf19d2b3226f4c562d4a1a858cfaa301306821a3a7e5839970b31d52489e9",
+            ["ber"]
+        );
+        File.Delete(Path.Combine(schemas, "Base.asn1"));
+        File.Delete(Path.Combine(schemas, "Middle.asn1"));
+        File.Delete(Path.Combine(schemas, "Outer.asn1"));
+
+        string inputOuter = Path.Combine(schemas, "Outer.asn1");
+        string includes = Directory.CreateDirectory(Path.Combine(schemas, "inc")).FullName;
+        File.WriteAllText(Path.Combine(includes, "Base.asn1"), "Base DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nAmount ::= INTEGER (1..100)\nEND\n");
+        File.WriteAllText(
+            Path.Combine(includes, "Middle.asn1"),
+            "Middle DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Amount FROM Base;\nQuantity ::= SEQUENCE { count Amount }\nEND\n"
+        );
+        File.WriteAllText(
+            inputOuter,
+            "Outer DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Quantity FROM Middle;\nMessage ::= SEQUENCE { item Quantity }\nEND\n"
+        );
+        string outer = Path.Combine(root, "Outer");
+        OtpAsn1Source.Write(
+            "Outer.asn1",
+            new Dictionary<string, string>
+            {
+                ["Outer.asn1"] = File.ReadAllText(inputOuter),
+                ["inc/Middle.asn1"] = File.ReadAllText(Path.Combine(includes, "Middle.asn1")),
+                ["inc/Base.asn1"] = File.ReadAllText(Path.Combine(includes, "Base.asn1"))
+            },
+            outer,
+            [Term.A("ber"), Term.A("noobj"), Term.Tuple(Term.A("outdir"), Term.String(".")), Term.Tuple(Term.A("i"), Term.String("inc"))]
+        );
+        BeamOtpImageChecks.Require(
+            CodeGeneration.CompileBeamFile(Path.Combine(outer, "Outer.erl")),
+            "893ad449be775506c20e63910f80b1e7a19432afded2e04eac0b4543a4e82277"
+        );
+
+        void Verify(
+            string input,
+            string name,
+            string hash,
+            string[] flags
+        )
+        {
+            string output = Path.Combine(root, name, flags[0]);
+            OtpAsn1Source.GenerateFiles(input, output, flags);
+            BeamOtpImageChecks.Require(CodeGeneration.CompileBeamFile(Path.Combine(output, name + ".erl")), hash);
+        }
+
+        try
+        {
+            OtpAsn1Source.GenerateFiles(inputPacket, root, ["ber", "-I"]);
+        }
+        catch (ArgumentException error) when (error.Message == BeamCorpusDiagnostics.GenerateAsn1Usage)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(WrongRule);
+    }
+
+    private static void CheckDatabases(string root)
+    {
+        string output = Directory.CreateDirectory(Path.Combine(root, "databases")).FullName;
+        var databases = new Dictionary<string, byte[]>();
+        var sources = new Dictionary<string, string>();
+        Term[] flags =
+        [
+            Term.A("ber"),
+            Term.A("noobj"),
+            Term.Tuple(Term.A("outdir"), Term.String(".")),
+            Term.Tuple(Term.A("i"), Term.String("inc"))
+        ];
+
+        void Compile(string name, string text, string expected)
+        {
+            sources.Clear();
+            string input = name + ".asn1";
+            sources.Add(input, text);
+            var generated = Asn1Compiler.Generate(
+                input,
+                sources,
+                flags,
+                databases,
+                null
+            );
+            foreach (var file in generated)
+            {
+                File.WriteAllBytes(Path.Combine(output, file.Key), file.Value);
+            }
+
+            string database = name + ".asn1db";
+            databases.Add("inc/" + database, File.ReadAllBytes(Path.Combine(output, database)));
+            BeamOtpImageChecks.Require(CodeGeneration.CompileBeamFile(Path.Combine(output, name + ".erl")), expected);
+        }
+
+        Compile(
+            "Objects",
+            "Objects DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nITEM ::= CLASS { &id INTEGER UNIQUE, &Type } WITH SYNTAX { &Type IDENTIFIED BY &id }\nItems ITEM ::= { { INTEGER IDENTIFIED BY 1 } | { UTF8String IDENTIFIED BY 2 }, ... }\nMessage ::= SEQUENCE { key ITEM.&id({Items}), value ITEM.&Type({Items}{@key}) }\nEND\n",
+            "f7b14a7e2894024b618034f681e62bb6646358e26123f8d820a41d37095a495b"
+        );
+        Compile(
+            "Catalog",
+            "Catalog DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nEntry {T} ::= SEQUENCE {id INTEGER (0..65535), payload T, ...}\nPage ::= SEQUENCE (SIZE(1..16)) OF Entry {UTF8String}\nFlag ::= BIT STRING {red(0),blue(1),green(7)} (SIZE (8))\nMessage ::= CHOICE { entries Page, flags Flag, ..., raw OCTET STRING }\nEND\n",
+            "d5185747506b6bcec280bbb367583e16c707fb9a65948bc773b6a89ae1a7e15f"
+        );
+        Compile(
+            "Tree",
+            "Tree DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nNode ::= SEQUENCE { key INTEGER, children SEQUENCE OF Node OPTIONAL, ..., version INTEGER DEFAULT 1 }\nEND\n",
+            "dbc5c81a4aa36488afe460ce4b408378752521188974b095aa9051d8be8fee51"
+        );
+        Compile(
+            "Base",
+            "Base DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nAmount ::= INTEGER (1..100)\nEND\n",
+            "c9a4e70e70373521096223676660ee80cca8804fdc311a9e495197b825317843"
+        );
+        Compile(
+            "Middle",
+            "Middle DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Amount FROM Base;\nQuantity ::= SEQUENCE { count Amount }\nEND\n",
+            "7de75311a8b835f7434603b2a89f35b9b6d29012b6026d7fc598a65298caf23c"
+        );
+        var modified = DateTime.UnixEpoch.AddDays(1);
+        sources["inc/Base.asn1"] = "Base DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nAmount ::= INTEGER (1..95)\nEND\n";
+        foreach (bool fresh in new[] { true, false })
+        {
+            var times = new Dictionary<string, DateTime>
+            {
+                ["inc/Base.asn1"] = modified,
+                ["inc/Base.asn1db"] = fresh ? modified : modified.AddSeconds(-1)
+            };
+            var selected = Asn1Compiler.Generate(
+                "Middle.asn1",
+                sources,
+                flags,
+                databases,
+                times
+            );
+            string expected = fresh
+                ? "0ed21f84600720bc6587418e5eab31e4ffb83ad4d434e0aa3a4c32659cb24071"
+                : "fc01f4c335ffffd994d69ceccc054b0720315a5adfb857e2ad0d74f0df8b36be";
+            BeamOtpImageChecks.Require(selected["Middle.erl"], expected);
+        }
+
+        Compile(
+            "Outer",
+            "Outer DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Quantity FROM Middle;\nMessage ::= SEQUENCE { item Quantity }\nEND\n",
+            "893ad449be775506c20e63910f80b1e7a19432afded2e04eac0b4543a4e82277"
+        );
+
+        // Read-only disk_log accepts both OPENED and CLOSED headers.
+        byte[] original = databases["inc/Middle.asn1db"];
+        byte[] opened = (byte[])original.Clone();
+        new byte[] { 6, 7, 8, 9 }.CopyTo(opened, 4);
+        databases["inc/Middle.asn1db"] = opened;
+        var openResult = Asn1Compiler.Generate(
+            "Outer.asn1",
+            sources,
+            flags,
+            databases,
+            null
+        );
+        BeamOtpImageChecks.Require(openResult["Outer.erl"], "a807f27d5fedfcfd5727f24cd54f60194ab0de153f7fc1f608b1d59994321a3b");
+        databases["inc/Middle.asn1db"] = original;
+
+        // OTP file2tab/1 keeps Quantity when only the final, unrelated
+        // record is truncated. A broken header still makes the import fail.
+        databases["inc/Middle.asn1db"] = databases["inc/Middle.asn1db"][..^1];
+        var partial = Asn1Compiler.Generate(
+            "Outer.asn1",
+            sources,
+            flags,
+            databases,
+            null
+        );
+        BeamOtpImageChecks.Require(partial["Outer.erl"], "a807f27d5fedfcfd5727f24cd54f60194ab0de153f7fc1f608b1d59994321a3b");
+        databases["inc/Middle.asn1db"][0] ^= 1;
+        try
+        {
+            _ = Asn1Compiler.Generate(
+                "Outer.asn1",
+                sources,
+                flags,
+                databases,
+                null
+            );
+        }
+        catch (InvalidDataException error) when (error.Message.Contains("undefined_import,Quantity,Middle", StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(WrongRule);
+    }
+
+    private static void CheckInstructionSpine()
+    {
+        // An imported ENUMERATED can expand into a long instruction list.
+        // Exercise beam_z directly to keep the regression small and ordered.
+        const int instructions = 50000;
+        object input = PassPrimitives.From(Enumerable.Range(0, instructions)
+            .Select(i => (object)new object[] { "label", (long)i }));
+        object output = Pass_beam_z.Run_undo_renames_1(input);
+        int expected = 0;
+        foreach (object instruction in PassPrimitives.Each(output))
+        {
+            if (instruction is not object[] { Length: 2 } label || label[0] is not "label" || !label[1].Equals((long)expected))
+            {
+                throw new InvalidOperationException(WrongRule);
+            }
+
+            expected++;
+        }
+
+        if (expected != instructions)
+        {
+            throw new InvalidOperationException(WrongRule);
+        }
+    }
+
+    private static void CheckLargeRecord()
+    {
+        const int entryCount = 4800;
+        string entries = string.Join(",", Enumerable.Range(0, entryCount).Select(i => $"entry{i}({i})"));
+        string schema = "Large DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nStates ::= ENUMERATED {" + entries + " }\nEND\n";
+        Term[] options =
+        [
+            Term.A("ber"),
+            Term.A("noobj"),
+            Term.Tuple(Term.A("outdir"), Term.String(".")),
+            Term.Tuple(Term.A("i"), Term.String("inc"))
+        ];
+        var generated = Asn1Compiler.Generate(
+            "Large.asn1",
+            new Dictionary<string, string> { ["Large.asn1"] = schema },
+            options,
+            new Dictionary<string, byte[]>(),
+            null
+        );
+        BeamOtpImageChecks.Require(generated["Large.erl"], "62dc3c9efdcd8b96aebb4ab84bcd18e9b373ec7daa4106ca40a28511f1ee1c00");
+        var database = generated["Large.asn1db"];
+        var inputs = new Dictionary<string, string>
+        {
+            ["Consumer.asn1"] = "Consumer DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS States FROM Large;\nResult ::= SEQUENCE { state States }\nEND\n"
+        };
+
+        byte[] Import() => Asn1Compiler.Generate(
+            "Consumer.asn1",
+            inputs,
+            options,
+            new Dictionary<string, byte[]> { ["inc/Large.asn1db"] = database },
+            null
+        )["Consumer.erl"];
+
+        BeamOtpImageChecks.Require(Import(), "cd1c27000d67367983399f1e23ac668c00214670fb5f0fc8f7137a9bcb4c8062");
+
+        // The pinned OTP dump contains an 84632-byte States term. disk_log
+        // protects its big-endian size, not the payload, with a digest.
+        const int statesSize = 84632;
+        Span<byte> length = stackalloc byte[sizeof(int)];
+        System.Buffers.Binary.BinaryPrimitives.WriteInt32BigEndian(length, statesSize);
+        int offset = database.AsSpan().IndexOf(MD5.HashData(length));
+        if (offset < 0)
+        {
+            throw new InvalidOperationException(WrongRule);
+        }
+
+        database[offset] ^= 1;
+        try
+        {
+            _ = Import();
+        }
+        catch (InvalidDataException error) when (error.Message.Contains("undefined_import,States,Large", StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(WrongRule);
     }
 
     private static void CheckImports(string root)

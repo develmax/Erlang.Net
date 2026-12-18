@@ -3557,6 +3557,11 @@ internal static partial class Pass_cerl_inline
     // cerl_inline:i_params/3
     internal static object Run_i_params_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_i_params_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_i_params_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_cerl.Run_var_name_1(cons2.Head);
@@ -3566,14 +3571,13 @@ internal static partial class Pass_cerl_inline
             if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "ok")
             {
                 object temp8 = Pass_cerl_inline.Run_ref_to_var_1(tuple7[1]);
-                object temp9 = Pass_cerl_inline.Run_i_params_3(cons2.Tail, arg1, arg2);
 
-                return new Link(temp8, temp9);
+                return TransferCons(temp8, () => Pass_cerl_inline.Step_Run_i_params_3(cons2.Tail, arg1, arg2));
             }
             if (temp5 is "error")
             {
-                object temp10 = new Link(temp4, Empty);
-                _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp10);
+                object temp9 = new Link(temp4, Empty);
+                _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp9);
 
                 return Builtin("erlang", "exit", new object[] { "error" });
             }

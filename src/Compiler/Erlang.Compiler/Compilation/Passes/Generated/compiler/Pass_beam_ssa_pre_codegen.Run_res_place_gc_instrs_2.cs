@@ -895,7 +895,12 @@ internal static partial class Pass_beam_ssa_pre_codegen
     }
 
     // beam_ssa_pre_codegen:init_free_1/1
-    internal static object Run_init_free_1_1(object next0)
+    internal static object Run_init_free_1_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_init_free_1_1(arg0));
+    }
+
+    internal static object Step_Run_init_free_1_1(object next0)
     {
         while (true)
         {
@@ -903,51 +908,45 @@ internal static partial class Pass_beam_ssa_pre_codegen
             if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 2 } tuple4 && tuple4[0] is "prefer" && tuple4[1] is object[] { Length: 2 } tuple5 && tuple5[0] is "x")
             {
                 object temp6 = new object[] { "x", tuple4[1] };
-                object temp7 = Pass_beam_ssa_pre_codegen.Run_init_free_1_1(cons2.Tail);
 
-                return new Link(temp6, temp7);
+                return TransferCons(temp6, () => Pass_beam_ssa_pre_codegen.Step_Run_init_free_1_1(cons2.Tail));
             }
-            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[1] is object[] { Length: 2 } tuple10 && tuple10[0] is "x")
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "x")
             {
-                object temp11 = new object[] { "x", tuple9[1] };
-                object temp12 = Pass_beam_ssa_pre_codegen.Run_init_free_1_1(cons8.Tail);
+                object temp10 = new object[] { "x", tuple8[1] };
 
-                return new Link(temp11, temp12);
+                return TransferCons(temp10, () => Pass_beam_ssa_pre_codegen.Step_Run_init_free_1_1(cons7.Tail));
             }
-            if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[1] is object[] { Length: 2 } tuple15 && tuple15[0] is "y")
+            if (arg0 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[1] is object[] { Length: 2 } tuple13 && tuple13[0] is "y")
             {
-                object temp16 = new object[] { "y", 0L };
-                object temp17 = new object[] { tuple15[1], temp16 };
-                object temp18 = Pass_beam_ssa_pre_codegen.Run_init_free_1_1(cons13.Tail);
+                object temp14 = new object[] { "y", 0L };
+                object temp15 = new object[] { tuple13[1], temp14 };
 
-                return new Link(temp17, temp18);
+                return TransferCons(temp15, () => Pass_beam_ssa_pre_codegen.Step_Run_init_free_1_1(cons11.Tail));
             }
-            if (arg0 is Link cons19 && cons19.Head is object[] { Length: 2 } tuple20 && tuple20[1] is object[] { Length: 2 } tuple21 && tuple21[0] is object[] { Length: 2 } tuple22 && tuple22[0] is "y")
+            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[1] is object[] { Length: 2 } tuple18 && tuple18[0] is object[] { Length: 2 } tuple19 && tuple19[0] is "y")
             {
-                object temp23 = new object[] { tuple21[1], tuple21[0] };
-                object temp24 = Pass_beam_ssa_pre_codegen.Run_init_free_1_1(cons19.Tail);
+                object temp20 = new object[] { tuple18[1], tuple18[0] };
 
-                return new Link(temp23, temp24);
+                return TransferCons(temp20, () => Pass_beam_ssa_pre_codegen.Step_Run_init_free_1_1(cons16.Tail));
             }
-            if (arg0 is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[1] is "z")
+            if (arg0 is Link cons21 && cons21.Head is object[] { Length: 2 } tuple22 && tuple22[1] is "z")
             {
-                object temp27 = new object[] { "z", 0L };
-                object temp28 = new object[] { "z", temp27 };
-                object temp29 = Pass_beam_ssa_pre_codegen.Run_init_free_1_1(cons25.Tail);
+                object temp23 = new object[] { "z", 0L };
+                object temp24 = new object[] { "z", temp23 };
 
-                return new Link(temp28, temp29);
+                return TransferCons(temp24, () => Pass_beam_ssa_pre_codegen.Step_Run_init_free_1_1(cons21.Tail));
             }
-            if (arg0 is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[1] is "fr")
+            if (arg0 is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[1] is "fr")
             {
-                object temp32 = new object[] { "fr", 0L };
-                object temp33 = new object[] { "fr", temp32 };
-                object temp34 = Pass_beam_ssa_pre_codegen.Run_init_free_1_1(cons30.Tail);
+                object temp27 = new object[] { "fr", 0L };
+                object temp28 = new object[] { "fr", temp27 };
 
-                return new Link(temp33, temp34);
+                return TransferCons(temp28, () => Pass_beam_ssa_pre_codegen.Step_Run_init_free_1_1(cons25.Tail));
             }
-            if (arg0 is Link cons35 && cons35.Head is object[] { Length: 2 } tuple36 && tuple36[1] is "x")
+            if (arg0 is Link cons29 && cons29.Head is object[] { Length: 2 } tuple30 && tuple30[1] is "x")
             {
-                next0 = cons35.Tail;
+                next0 = cons29.Tail;
                 continue;
             }
             if (ReferenceEquals(arg0, Empty))
@@ -961,6 +960,11 @@ internal static partial class Pass_beam_ssa_pre_codegen
     // beam_ssa_pre_codegen:init_xregs/1
     internal static object Run_init_xregs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_init_xregs_1(arg0));
+    }
+
+    internal static object Step_Run_init_xregs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "x" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "x" && Guard(() =>
         {
             object temp6 = Binary("\u002B", tuple3[1], 1L);
@@ -971,21 +975,19 @@ internal static partial class Pass_beam_ssa_pre_codegen
             object temp7 = new object[] { "x", tuple3[1] };
             object temp8 = new object[] { "x", tuple5[1] };
             object temp9 = new Link(temp8, cons4.Tail);
-            object temp10 = Pass_beam_ssa_pre_codegen.Run_init_xregs_1(temp9);
 
-            return new Link(temp7, temp10);
+            return TransferCons(temp7, () => Pass_beam_ssa_pre_codegen.Step_Run_init_xregs_1(temp9));
         }
-        if (arg0 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "x" && cons11.Tail is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "x")
+        if (arg0 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "x" && cons10.Tail is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "x")
         {
-            object temp15 = new object[] { "x", tuple12[1] };
-            object temp16 = Binary("\u002B", tuple12[1], 1L);
-            object temp17 = new object[] { "x", temp16 };
-            object temp18 = new Link(temp17, cons11.Tail);
-            object temp19 = Pass_beam_ssa_pre_codegen.Run_init_xregs_1(temp18);
+            object temp14 = new object[] { "x", tuple11[1] };
+            object temp15 = Binary("\u002B", tuple11[1], 1L);
+            object temp16 = new object[] { "x", temp15 };
+            object temp17 = new Link(temp16, cons10.Tail);
 
-            return new Link(temp15, temp19);
+            return TransferCons(temp14, () => Pass_beam_ssa_pre_codegen.Step_Run_init_xregs_1(temp17));
         }
-        if (arg0 is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "x" && ReferenceEquals(cons20.Tail, Empty))
+        if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "x" && ReferenceEquals(cons18.Tail, Empty))
         {
             return arg0;
         }

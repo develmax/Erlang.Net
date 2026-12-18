@@ -427,15 +427,45 @@ internal sealed class PassWriter(
                 Tail(b.Body, env);
 
                 return;
-            case Expr.List { Items: [Expr.Variable or Expr.Literal], Tail: Expr.Call call } list
+            case Expr.List { Items.Count: > 0, Tail: Expr.Call call } list
                 when tails.Transfers(Current, Target(call)):
-                // Only simple heads can be moved across the argument scope
-                // without introducing a binding. Force the head before the tail.
-                var head = Temp(Value(list.Items[0], env));
+                // List heads and the tail see the same incoming bindings.
+                // Force each head once before evaluating the call arguments.
+                var headsScope = new Env(env);
+                string[] heads = list.Items is [Expr.Variable or Expr.Literal]
+                    ? [Temp(Value(list.Items[0], headsScope))]
+                    : Args(list.Items, headsScope);
+                var tailScope = new Env(env);
+                var arguments = Args(call.Arguments, tailScope);
                 var destination = Target(call);
-                string method = Class(destination.Module) + ".Step_" + Name(destination.Name, destination.Arity);
-                var arguments = Args(call.Arguments, env);
-                Line("return TransferCons(" + head + ", () => " + method + "(" + Join(arguments) + "));");
+                string owner = Class(destination.Module);
+                string name = Name(destination.Name, destination.Arity);
+                string actuals = "(" + Join(arguments) + ")";
+                var shared = headsScope.Keys.Where(key => !env.ContainsKey(key) && tailScope.ContainsKey(key)).ToArray();
+                if (shared.Length != 0)
+                {
+                    // Repeated bindings are compared after the tail returns.
+                    string result = Temp(owner + "." + name + actuals);
+                    foreach (string key in shared)
+                    {
+                        Line("if (!Same(" + headsScope[key] + ", " + tailScope[key] + "))");
+                        Begin();
+                        Line("throw Failure(\"badmatch\", " + tailScope[key] + ");");
+                        End();
+                    }
+
+                    Line("return ListOn(" + result + ", new object[] { " + Join(heads) + " });");
+
+                    return;
+                }
+
+                string step = owner + ".Step_" + name + actuals;
+                foreach (string item in heads.Reverse())
+                {
+                    step = "TransferCons(" + item + ", () => " + step + ")";
+                }
+
+                Line("return " + step + ";");
 
                 return;
             case Expr.Call c when !inCallback && Target(c) == Current:

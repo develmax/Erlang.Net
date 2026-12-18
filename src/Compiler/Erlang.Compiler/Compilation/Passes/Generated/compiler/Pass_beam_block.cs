@@ -134,24 +134,23 @@ internal static partial class Pass_beam_block
                 if (temp22 is object[] { Length: 2 } tuple24 && tuple24[0] is "yes")
                 {
                     object temp25 = new object[] { "swap", tuple17[1], tuple20[1] };
-                    object temp26 = Pass_beam_block.Run_swap_opt_1(tuple24[1]);
 
-                    return new Link(temp25, temp26);
+                    return TransferCons(temp25, () => Pass_beam_block.Step_Run_swap_opt_1(tuple24[1]));
                 }
                 if (temp22 is "no")
                 {
-                    object temp27 = cons16.Head;
-                    object temp28 = new Link(cons19.Head, cons19.Tail);
+                    object temp26 = cons16.Head;
+                    object temp27 = new Link(cons19.Head, cons19.Tail);
 
-                    return TransferCons(temp27, () => Pass_beam_block.Step_Run_swap_opt_1(temp28));
+                    return TransferCons(temp26, () => Pass_beam_block.Step_Run_swap_opt_1(temp27));
                 }
                 throw Failure("case_clause", temp22);
             }
-            if (arg0 is Link cons29)
+            if (arg0 is Link cons28)
             {
-                object temp30 = cons29.Head;
+                object temp29 = cons28.Head;
 
-                return TransferCons(temp30, () => Pass_beam_block.Step_Run_swap_opt_1(cons29.Tail));
+                return TransferCons(temp29, () => Pass_beam_block.Step_Run_swap_opt_1(cons28.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {

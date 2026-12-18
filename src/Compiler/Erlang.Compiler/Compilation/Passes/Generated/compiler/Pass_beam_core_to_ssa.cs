@@ -119,7 +119,12 @@ internal static partial class Pass_beam_core_to_ssa
     }
 
     // beam_core_to_ssa:attributes/1
-    internal static object Run_attributes_1(object next0)
+    internal static object Run_attributes_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_attributes_1(arg0));
+    }
+
+    internal static object Step_Run_attributes_1(object next0)
     {
         while (true)
         {
@@ -135,9 +140,8 @@ internal static partial class Pass_beam_core_to_ssa
                 if (temp6 is "true")
                 {
                     object temp8 = new object[] { tuple4[2], tuple5[2] };
-                    object temp9 = Pass_beam_core_to_ssa.Run_attributes_1(cons2.Tail);
 
-                    return new Link(temp8, temp9);
+                    return TransferCons(temp8, () => Pass_beam_core_to_ssa.Step_Run_attributes_1(cons2.Tail));
                 }
                 throw Failure("case_clause", temp6);
             }
@@ -2402,12 +2406,16 @@ internal static partial class Pass_beam_core_to_ssa
     // beam_core_to_ssa:flatten_seq/1
     internal static object Run_flatten_seq_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_flatten_seq_1(arg0));
+    }
+
+    internal static object Step_Run_flatten_seq_1(object arg0)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "ilet")
         {
             object temp3 = new object[] { "iset", tuple2[1], tuple2[2] };
-            object temp4 = Pass_beam_core_to_ssa.Run_flatten_seq_1(tuple2[3]);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_beam_core_to_ssa.Step_Run_flatten_seq_1(tuple2[3]));
         }
 
         return new Link(arg0, Empty);
@@ -4192,6 +4200,11 @@ internal static partial class Pass_beam_core_to_ssa
     // beam_core_to_ssa:partition/1
     internal static object Run_partition_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_partition_1(arg0));
+    }
+
+    internal static object Step_Run_partition_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_beam_core_to_ssa.Run_is_var_clause_1(cons2.Head);
@@ -4216,49 +4229,14 @@ internal static partial class Pass_beam_core_to_ssa
             }
             _ = temp10;
             object temp12 = new Link(cons2.Head, tuple11[0]);
-            object temp13 = Pass_beam_core_to_ssa.Run_partition_1(tuple11[1]);
 
-            return new Link(temp12, temp13);
+            return TransferCons(temp12, () => Pass_beam_core_to_ssa.Step_Run_partition_1(tuple11[1]));
         }
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_core_to_ssa", "partition", new object[] { arg0 });
-    }
-
-    // beam_core_to_ssa:match_varcon/4
-    internal static object Run_match_varcon_4(
-        object arg0,
-        object arg1,
-        object arg2,
-        object arg3
-    )
-    {
-        if (arg1 is Link cons2)
-        {
-            object temp3 = Pass_beam_core_to_ssa.Run_is_var_clause_1(cons2.Head);
-            if (temp3 is "true")
-            {
-                return Pass_beam_core_to_ssa.Run_match_var_4(
-                    arg0,
-                    arg1,
-                    arg2,
-                    arg3
-                );
-            }
-            if (temp3 is "false")
-            {
-                return Pass_beam_core_to_ssa.Run_match_con_4(
-                    arg0,
-                    arg1,
-                    arg2,
-                    arg3
-                );
-            }
-            throw Failure("case_clause", temp3);
-        }
-        throw NoClause("beam_core_to_ssa", "match_varcon", new object[] { arg0, arg1, arg2, arg3 });
     }
 
 }

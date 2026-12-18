@@ -28,6 +28,96 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_asn1ct_constructed_per
 {
+    // asn1ct_constructed_per:enc_objset_imm/6
+    internal static object Run_enc_objset_imm_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
+        object temp2 = Pass_asn1ct_constructed_per.Run_is_aligned_1(arg0);
+        _ = temp2;
+        object temp8 = new Closure(
+            0,
+            args3 =>
+        {
+            object result5;
+            object temp6 = new object[] { "asis", arg2 };
+            object temp7 = ListOn(
+                Empty,
+                new object[] { Text("exit({\u0027Type not compatible with table constraint\u0027,{component,"), temp6, Text("},{value,Val},{unique_name_and_value,\u0027_\u0027}})"), "nl" }
+            );
+            result5 = Pass_asn1ct_gen.Run_emit_1(temp7);
+
+            return result5;
+        }
+        );
+        object temp9 = new object[] { "error", temp8 };
+        _ = temp9;
+        var items10 = new List<object>();
+        object temp11 = arg3;
+        foreach (object item12 in Each(temp11))
+        {
+            if (!(item12 is object[] { Length: 2 } tuple13))
+            {
+                continue;
+            }
+            object temp14 = new object[] { "var", Text("Id") };
+            object temp15 = new object[] { "eq", temp14, tuple13[0] };
+            object temp16 = Pass_asn1ct_constructed_per.Run_enc_obj_5(
+                arg0,
+                tuple13[1],
+                arg1,
+                arg4,
+                temp2
+            );
+            items10.Add(new Link(temp15, temp16));
+        }
+        object temp17 = From(items10);
+        object temp18 = arg5;
+        object result19;
+        if (temp18 is "false")
+        {
+            result19 = temp9;
+        }
+        else if (temp18 is "true")
+        {
+            object temp20 = Pass_asn1ct.Run_use_legacy_types_0();
+            object result21;
+            if (temp20 is "false")
+            {
+                object temp22 = new object[] { "var", Text("Val") };
+                object temp23 = new Link(temp22, Empty);
+                result21 = new object[] { "call", "per_common", "open_type_to_binary", temp23 };
+            }
+            else if (temp20 is "true")
+            {
+                object temp24 = new object[] { "var", Text("Val") };
+                object temp25 = new Link(temp24, Empty);
+                result21 = new object[] { "call", "per_common", "legacy_open_type_to_binary", temp25 };
+            }
+            else
+            {
+                throw Failure("case_clause", temp20);
+            }
+            result19 = result21;
+        }
+        else
+        {
+            throw Failure("case_clause", temp18);
+        }
+        object temp26 = result19;
+        object temp27 = ListOn(Empty, new object[] { "_", temp26 });
+        object temp28 = new Link(temp27, Empty);
+        object temp29 = Binary("\u002B\u002B", temp17, temp28);
+        object temp30 = new object[] { "cond", temp29 };
+
+        return new Link(temp30, Empty);
+    }
+
     // asn1ct_constructed_per:enc_obj/5
     internal static object Run_enc_obj_5(
         object next0,
@@ -1759,6 +1849,25 @@ internal static partial class Pass_asn1ct_constructed_per
         object arg5
     )
     {
+        return CompleteTransfers(Step_Run_gen_enc_choices_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
+    }
+
+    internal static object Step_Run_gen_enc_choices_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = cons2.Head;
@@ -1847,16 +1956,15 @@ internal static partial class Pass_asn1ct_constructed_per
             _ = temp35;
             object temp36 = new object[] { tuple4[2], temp35 };
             object temp37 = Binary("\u002B", arg3, 1L);
-            object temp38 = Pass_asn1ct_constructed_per.Run_gen_enc_choices_6(
+
+            return TransferCons(temp36, () => Pass_asn1ct_constructed_per.Step_Run_gen_enc_choices_6(
                 cons2.Tail,
                 arg1,
                 arg2,
                 temp37,
                 arg4,
                 arg5
-            );
-
-            return new Link(temp36, temp38);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2225,6 +2333,11 @@ internal static partial class Pass_asn1ct_constructed_per
     // asn1ct_constructed_per:get_input_vars_1/3
     internal static object Run_get_input_vars_1_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_get_input_vars_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_get_input_vars_1_3(object arg0, object arg1, object arg2)
+    {
         if (Same(arg2, 0L))
         {
             return ListOn(Empty, new object[] { });
@@ -2232,9 +2345,8 @@ internal static partial class Pass_asn1ct_constructed_per
         object temp2 = Pass_asn1ct_constructed_per.Run_get_input_var_2(arg0, arg1);
         object temp3 = Binary("\u002B", arg1, 1L);
         object temp4 = Binary("-", arg2, 1L);
-        object temp5 = Pass_asn1ct_constructed_per.Run_get_input_vars_1_3(arg0, temp3, temp4);
 
-        return new Link(temp2, temp5);
+        return TransferCons(temp2, () => Pass_asn1ct_constructed_per.Step_Run_get_input_vars_1_3(arg0, temp3, temp4));
     }
 
     // asn1ct_constructed_per:get_input_var/2

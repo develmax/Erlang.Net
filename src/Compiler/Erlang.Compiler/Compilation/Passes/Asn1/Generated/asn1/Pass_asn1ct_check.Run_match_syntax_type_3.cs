@@ -3375,6 +3375,11 @@ internal static partial class Pass_asn1ct_check
     // asn1ct_check:normalize_restrictedstring/3
     internal static object Run_normalize_restrictedstring_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_normalize_restrictedstring_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_normalize_restrictedstring_3(object arg0, object arg1, object arg2)
+    {
         if (arg1 is Link cons2 && (Guard(() =>
         {
             return Asn1Services.Call("erlang", "is_list", new object[] { cons2.Head });
@@ -3384,9 +3389,8 @@ internal static partial class Pass_asn1ct_check
         })))
         {
             object temp3 = Pass_asn1ct_check.Run_normalize_restrictedstring_3(arg0, cons2.Head, arg2);
-            object temp4 = Pass_asn1ct_check.Run_normalize_restrictedstring_3(arg0, cons2.Tail, arg2);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_asn1ct_check.Step_Run_normalize_restrictedstring_3(arg0, cons2.Tail, arg2));
         }
         if (Guard(() =>
         {
@@ -3400,20 +3404,20 @@ internal static partial class Pass_asn1ct_check
             return Asn1Services.Call("erlang", "is_record", new object[] { arg1, "Externalvaluereference", 4L });
         }))
         {
-            object temp6 = new Closure(
+            object temp5 = new Closure(
                 3,
-                args5 => Pass_asn1ct_check.Run_normalize_restrictedstring_3(args5[0], args5[1], args5[2]),
+                args4 => Pass_asn1ct_check.Run_normalize_restrictedstring_3(args4[0], args4[1], args4[2]),
                 "asn1ct_check",
                 "normalize_restrictedstring"
             );
-            object temp7 = ListOn(Empty, new object[] { });
+            object temp6 = ListOn(Empty, new object[] { });
 
             return Pass_asn1ct_check.Run_get_normalized_value_5(
                 arg0,
                 arg1,
                 arg2,
-                temp6,
-                temp7
+                temp5,
+                temp6
             );
         }
         throw NoClause("asn1ct_check", "normalize_restrictedstring", new object[] { arg0, arg1, arg2 });

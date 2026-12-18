@@ -682,6 +682,11 @@ internal static partial class Pass_v3_core
     // v3_core:bin_elements/2
     internal static object Run_bin_elements_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_bin_elements_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_bin_elements_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "bin_element")
         {
             object temp4 = Pass_v3_core.Run_make_bit_type_4(
@@ -698,9 +703,8 @@ internal static partial class Pass_v3_core
             object temp6 = new object[] { "sl", arg1, tuple3[1] };
             object temp7 = new object[] { "bin_element", temp6, tuple3[2], tuple5[0], tuple5[1] };
             object temp8 = Binary("\u002B", arg1, 1L);
-            object temp9 = Pass_v3_core.Run_bin_elements_2(cons2.Tail, temp8);
 
-            return new Link(temp7, temp9);
+            return TransferCons(temp7, () => Pass_v3_core.Step_Run_bin_elements_2(cons2.Tail, temp8));
         }
         if (ReferenceEquals(arg0, Empty))
         {

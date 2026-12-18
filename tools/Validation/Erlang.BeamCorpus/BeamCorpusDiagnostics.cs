@@ -3,7 +3,7 @@ internal static class BeamCorpusDiagnostics
     internal const string Usage =
         "Usage: Erlang.BeamCorpus <OTP-29.1.1 installation> <report.json> [public-key-asn1-headers [otp-source-headers]] [--modules-file <path>] [--jobs <count>]";
     internal const string GenerateAsn1Usage =
-        "       Erlang.BeamCorpus --generate-asn1 <schema.asn1> <output-directory>";
+        "       Erlang.BeamCorpus --generate-asn1 <schema> <output-directory> [ber|per|uper|jer] [option ...] [-I directory ...]";
     internal const string GeneratePassSourcesUsage =
         "       Erlang.BeamCorpus --generate-pass-sources <sources.txt> <output-directory> <otp-lib> <compiler-version> [include-directories...]";
     internal const string InvalidPassSourceManifest = "List distinct Erlang source filenames with optional tab-separated macro names in the pass source manifest.";

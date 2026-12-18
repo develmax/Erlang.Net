@@ -1663,6 +1663,11 @@ internal static partial class Pass_beam_ssa_opt
     // beam_ssa_opt:merge_updates_bs/1
     internal static object Run_merge_updates_bs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_merge_updates_bs_1(arg0));
+    }
+
+    internal static object Step_Run_merge_updates_bs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "b_blk" && tuple4[2] is Link cons5 && cons5.Head is object[] { Length: 5 } tuple6 && tuple6[0] is "b_set" && tuple6[3] is "update_record" && tuple6[4] is Link cons7 && cons7.Tail is Link cons8 && cons8.Tail is Link cons9 && ReferenceEquals(cons5.Tail, Empty) && tuple4[3] is object[] { Length: 5 } tuple10 && tuple10[0] is "b_br" && tuple10[2] is object[] { Length: 2 } tuple11 && tuple11[0] is "b_literal" && tuple11[1] is "true" && cons2.Tail is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && Same(tuple13[0], tuple10[3]) && tuple13[1] is object[] { Length: 4 } tuple14 && tuple14[0] is "b_blk" && tuple14[2] is Link cons15 && cons15.Head is object[] { Length: 5 } tuple16 && tuple16[0] is "b_set" && tuple16[3] is "update_record" && tuple16[4] is Link cons17 && cons17.Tail is Link cons18 && Same(cons18.Head, cons8.Head) && cons18.Tail is Link cons19 && Same(cons19.Head, tuple6[2]) && ReferenceEquals(cons15.Tail, Empty))
         {
             object temp20 = Binary("=:=", cons7.Head, cons17.Head);
@@ -1698,97 +1703,94 @@ internal static partial class Pass_beam_ssa_opt
             record33[2] = temp32;
             object temp34 = record33;
             object temp35 = new object[] { tuple10[3], temp34 };
-            object temp36 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(cons12.Tail);
 
-            return ListOn(temp36, new object[] { temp30, temp35 });
+            return TransferCons(temp30, () => TransferCons(temp35, () => Pass_beam_ssa_opt.Step_Run_merge_updates_bs_1(cons12.Tail)));
         }
-        if (arg0 is Link cons37 && cons37.Head is object[] { Length: 2 } tuple38 && tuple38[1] is object[] { Length: 4 } tuple39 && tuple39[0] is "b_blk" && tuple39[2] is Link cons40 && cons40.Head is object[] { Length: 5 } tuple41 && tuple41[0] is "b_set" && tuple41[3] is "update_record" && ReferenceEquals(cons40.Tail, Empty) && tuple39[3] is object[] { Length: 5 } tuple42 && tuple42[0] is "b_br" && tuple42[2] is object[] { Length: 2 } tuple43 && tuple43[0] is "b_literal" && tuple43[1] is "true" && cons37.Tail is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45 && Same(tuple45[0], tuple42[3]) && tuple45[1] is object[] { Length: 4 } tuple46 && tuple46[0] is "b_blk" && tuple46[2] is Link cons47 && cons47.Head is object[] { Length: 5 } tuple48 && tuple48[0] is "b_set" && tuple48[3] is "executable_line" && ReferenceEquals(cons47.Tail, Empty))
+        if (arg0 is Link cons36 && cons36.Head is object[] { Length: 2 } tuple37 && tuple37[1] is object[] { Length: 4 } tuple38 && tuple38[0] is "b_blk" && tuple38[2] is Link cons39 && cons39.Head is object[] { Length: 5 } tuple40 && tuple40[0] is "b_set" && tuple40[3] is "update_record" && ReferenceEquals(cons39.Tail, Empty) && tuple38[3] is object[] { Length: 5 } tuple41 && tuple41[0] is "b_br" && tuple41[2] is object[] { Length: 2 } tuple42 && tuple42[0] is "b_literal" && tuple42[1] is "true" && cons36.Tail is Link cons43 && cons43.Head is object[] { Length: 2 } tuple44 && Same(tuple44[0], tuple41[3]) && tuple44[1] is object[] { Length: 4 } tuple45 && tuple45[0] is "b_blk" && tuple45[2] is Link cons46 && cons46.Head is object[] { Length: 5 } tuple47 && tuple47[0] is "b_set" && tuple47[3] is "executable_line" && ReferenceEquals(cons46.Tail, Empty))
         {
-            object temp49 = tuple45[1];
-            var record50 = (object[])Record(temp49, "b_blk", 4).Clone();
-            record50[2] = tuple39[2];
-            object temp51 = record50;
-            object temp52 = new object[] { tuple42[3], temp51 };
-            object temp53 = new Link(temp52, cons44.Tail);
-            _ = temp53;
-            object temp54 = tuple38[1];
-            var record55 = (object[])Record(temp54, "b_blk", 4).Clone();
-            record55[2] = tuple46[2];
-            object temp56 = record55;
-            object temp57 = new object[] { tuple38[0], temp56 };
-            object temp58 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp53);
+            object temp48 = tuple44[1];
+            var record49 = (object[])Record(temp48, "b_blk", 4).Clone();
+            record49[2] = tuple38[2];
+            object temp50 = record49;
+            object temp51 = new object[] { tuple41[3], temp50 };
+            object temp52 = new Link(temp51, cons43.Tail);
+            _ = temp52;
+            object temp53 = tuple37[1];
+            var record54 = (object[])Record(temp53, "b_blk", 4).Clone();
+            record54[2] = tuple45[2];
+            object temp55 = record54;
+            object temp56 = new object[] { tuple37[0], temp55 };
 
-            return new Link(temp57, temp58);
+            return TransferCons(temp56, () => Pass_beam_ssa_opt.Step_Run_merge_updates_bs_1(temp52));
         }
-        if (arg0 is Link cons59 && cons59.Head is object[] { Length: 2 } tuple60 && cons59.Tail is Link cons61 && cons61.Head is object[] { Length: 2 } tuple62)
+        if (arg0 is Link cons57 && cons57.Head is object[] { Length: 2 } tuple58 && cons57.Tail is Link cons59 && cons59.Head is object[] { Length: 2 } tuple60)
         {
             return Evaluate(() =>
             {
-                object temp63 = tuple62[1];
-                if (!(temp63 is object[] { Length: 4 } tuple64 && tuple64[0] is "b_blk" && tuple64[2] is Link cons65 && cons65.Head is object[] { Length: 5 } tuple66 && tuple66[0] is "b_set" && tuple66[3] is "update_record" && tuple66[4] is Link cons67 && cons67.Tail is Link cons68 && cons68.Tail is Link cons69 && ReferenceEquals(cons65.Tail, Empty)))
+                object temp61 = tuple60[1];
+                if (!(temp61 is object[] { Length: 4 } tuple62 && tuple62[0] is "b_blk" && tuple62[2] is Link cons63 && cons63.Head is object[] { Length: 5 } tuple64 && tuple64[0] is "b_set" && tuple64[3] is "update_record" && tuple64[4] is Link cons65 && cons65.Tail is Link cons66 && cons66.Tail is Link cons67 && ReferenceEquals(cons63.Tail, Empty)))
                 {
-                    object result70;
-                    object temp71 = new object[] { tuple60[0], tuple60[1] };
-                    object temp72 = new object[] { tuple62[0], tuple62[1] };
-                    object temp73 = new Link(temp72, cons61.Tail);
-                    object temp74 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp73);
-                    result70 = new Link(temp71, temp74);
+                    object result68;
+                    object temp69 = new object[] { tuple58[0], tuple58[1] };
+                    object temp70 = new object[] { tuple60[0], tuple60[1] };
+                    object temp71 = new Link(temp70, cons59.Tail);
+                    object temp72 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp71);
+                    result68 = new Link(temp69, temp72);
 
-                    return result70;
+                    return result68;
                 }
-                _ = temp63;
-                object temp75 = tuple60[1];
-                if (!(temp75 is object[] { Length: 4 } tuple76 && tuple76[0] is "b_blk" && tuple76[2] is Link cons77 && tuple76[3] is object[] { Length: 5 } tuple78 && tuple78[0] is "b_br" && tuple78[2] is object[] { Length: 2 } tuple79 && tuple79[0] is "b_literal" && tuple79[1] is "true" && Same(tuple78[3], tuple62[0])))
+                _ = temp61;
+                object temp73 = tuple58[1];
+                if (!(temp73 is object[] { Length: 4 } tuple74 && tuple74[0] is "b_blk" && tuple74[2] is Link cons75 && tuple74[3] is object[] { Length: 5 } tuple76 && tuple76[0] is "b_br" && tuple76[2] is object[] { Length: 2 } tuple77 && tuple77[0] is "b_literal" && tuple77[1] is "true" && Same(tuple76[3], tuple60[0])))
                 {
-                    object result80;
-                    object temp81 = new object[] { tuple60[0], tuple60[1] };
-                    object temp82 = new object[] { tuple62[0], tuple62[1] };
-                    object temp83 = new Link(temp82, cons61.Tail);
-                    object temp84 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp83);
-                    result80 = new Link(temp81, temp84);
+                    object result78;
+                    object temp79 = new object[] { tuple58[0], tuple58[1] };
+                    object temp80 = new object[] { tuple60[0], tuple60[1] };
+                    object temp81 = new Link(temp80, cons59.Tail);
+                    object temp82 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp81);
+                    result78 = new Link(temp79, temp82);
 
-                    return result80;
+                    return result78;
                 }
-                _ = temp75;
-                object temp85 = Builtin("lists", "last", new object[] { tuple76[2] });
-                if (!(temp85 is object[] { Length: 5 } tuple86 && tuple86[0] is "b_set" && Same(tuple86[2], cons69.Head) && tuple86[3] is "put_tuple"))
+                _ = temp73;
+                object temp83 = Builtin("lists", "last", new object[] { tuple74[2] });
+                if (!(temp83 is object[] { Length: 5 } tuple84 && tuple84[0] is "b_set" && Same(tuple84[2], cons67.Head) && tuple84[3] is "put_tuple"))
                 {
-                    object result87;
-                    object temp88 = new object[] { tuple60[0], tuple60[1] };
-                    object temp89 = new object[] { tuple62[0], tuple62[1] };
-                    object temp90 = new Link(temp89, cons61.Tail);
-                    object temp91 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp90);
-                    result87 = new Link(temp88, temp91);
+                    object result85;
+                    object temp86 = new object[] { tuple58[0], tuple58[1] };
+                    object temp87 = new object[] { tuple60[0], tuple60[1] };
+                    object temp88 = new Link(temp87, cons59.Tail);
+                    object temp89 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(temp88);
+                    result85 = new Link(temp86, temp89);
 
-                    return result87;
+                    return result85;
                 }
-                _ = temp85;
-                object temp92 = Pass_beam_ssa_opt.Run_merge_tuple_update_2(cons69.Tail, tuple86[4]);
-                _ = temp92;
-                object temp93 = temp85;
-                var record94 = (object[])Record(temp93, "b_set", 5).Clone();
-                record94[2] = tuple66[2];
-                record94[4] = temp92;
-                object temp95 = record94;
-                _ = temp95;
-                object temp96 = new object[] { tuple60[0], tuple60[1] };
-                object temp97 = tuple62[1];
-                object temp98 = new Link(temp95, Empty);
-                var record99 = (object[])Record(temp97, "b_blk", 4).Clone();
-                record99[2] = temp98;
-                object temp100 = record99;
-                object temp101 = new object[] { tuple62[0], temp100 };
-                object temp102 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(cons61.Tail);
+                _ = temp83;
+                object temp90 = Pass_beam_ssa_opt.Run_merge_tuple_update_2(cons67.Tail, tuple84[4]);
+                _ = temp90;
+                object temp91 = temp83;
+                var record92 = (object[])Record(temp91, "b_set", 5).Clone();
+                record92[2] = tuple64[2];
+                record92[4] = temp90;
+                object temp93 = record92;
+                _ = temp93;
+                object temp94 = new object[] { tuple58[0], tuple58[1] };
+                object temp95 = tuple60[1];
+                object temp96 = new Link(temp93, Empty);
+                var record97 = (object[])Record(temp95, "b_blk", 4).Clone();
+                record97[2] = temp96;
+                object temp98 = record97;
+                object temp99 = new object[] { tuple60[0], temp98 };
+                object temp100 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(cons59.Tail);
 
-                return ListOn(temp102, new object[] { temp96, temp101 });
+                return ListOn(temp100, new object[] { temp94, temp99 });
             });
         }
-        if (arg0 is Link cons103 && cons103.Head is object[] { Length: 2 } tuple104)
+        if (arg0 is Link cons101 && cons101.Head is object[] { Length: 2 } tuple102)
         {
-            object temp105 = new object[] { tuple104[0], tuple104[1] };
-            object temp106 = Pass_beam_ssa_opt.Run_merge_updates_bs_1(cons103.Tail);
+            object temp103 = new object[] { tuple102[0], tuple102[1] };
 
-            return new Link(temp105, temp106);
+            return TransferCons(temp103, () => Pass_beam_ssa_opt.Step_Run_merge_updates_bs_1(cons101.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2233,6 +2235,11 @@ internal static partial class Pass_beam_ssa_opt
     // beam_ssa_opt:c_rewrite_phis/2
     internal static object Run_c_rewrite_phis_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_c_rewrite_phis_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_c_rewrite_phis_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "phi")
         {
             object temp4 = Pass_beam_ssa_opt.Run_c_rewrite_phi_2(tuple3[4], arg1);
@@ -2241,9 +2248,8 @@ internal static partial class Pass_beam_ssa_opt
             var record6 = (object[])Record(temp5, "b_set", 5).Clone();
             record6[4] = temp4;
             object temp7 = record6;
-            object temp8 = Pass_beam_ssa_opt.Run_c_rewrite_phis_2(cons2.Tail, arg1);
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_beam_ssa_opt.Step_Run_c_rewrite_phis_2(cons2.Tail, arg1));
         }
 
         return arg0;
@@ -3047,6 +3053,11 @@ internal static partial class Pass_beam_ssa_opt
     // beam_ssa_opt:record_opt/2
     internal static object Run_record_opt_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_record_opt_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_record_opt_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "b_blk")
         {
             object temp5 = Pass_beam_ssa_opt.Run_record_opt_is_3(tuple4[2], tuple4[3], arg1);
@@ -3057,9 +3068,8 @@ internal static partial class Pass_beam_ssa_opt
             object temp8 = record7;
             _ = temp8;
             object temp9 = new object[] { tuple3[0], temp8 };
-            object temp10 = Pass_beam_ssa_opt.Run_record_opt_2(cons2.Tail, arg1);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_beam_ssa_opt.Step_Run_record_opt_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3284,6 +3294,11 @@ internal static partial class Pass_beam_ssa_opt
     // beam_ssa_opt:update_tuple_opt/2
     internal static object Run_update_tuple_opt_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_update_tuple_opt_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_update_tuple_opt_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "b_blk")
         {
             object temp5 = ListOn(Empty, new object[] { });
@@ -3298,9 +3313,8 @@ internal static partial class Pass_beam_ssa_opt
             record9[2] = tuple7[0];
             object temp10 = record9;
             object temp11 = new object[] { tuple3[0], temp10 };
-            object temp12 = Pass_beam_ssa_opt.Run_update_tuple_opt_2(cons2.Tail, tuple7[1]);
 
-            return new Link(temp11, temp12);
+            return TransferCons(temp11, () => Pass_beam_ssa_opt.Step_Run_update_tuple_opt_2(cons2.Tail, tuple7[1]));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3475,7 +3489,12 @@ internal static partial class Pass_beam_ssa_opt
     }
 
     // beam_ssa_opt:cse/3
-    internal static object Run_cse_3(object next0, object next1, object next2)
+    internal static object Run_cse_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_cse_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_cse_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -3521,11 +3540,10 @@ internal static partial class Pass_beam_ssa_opt
                     record19[3] = temp12;
                     object temp20 = record19;
                     object temp21 = new object[] { tuple3[0], temp20 };
-                    object temp22 = Pass_beam_ssa_opt.Run_cse_3(cons2.Tail, tuple11[2], temp16);
 
-                    return new Link(temp21, temp22);
+                    return TransferCons(temp21, () => Pass_beam_ssa_opt.Step_Run_cse_3(cons2.Tail, tuple11[2], temp16));
                 }
-                if (temp5 is Table map23)
+                if (temp5 is Table map22)
                 {
                     next0 = cons2.Tail;
                     next1 = arg1;

@@ -677,6 +677,29 @@ internal static partial class Pass_io_lib_pretty
         object arg7
     )
     {
+        return CompleteTransfers(Step_Run_print_length_native_record_fields_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
+    }
+
+    internal static object Step_Run_print_length_native_record_fields_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
+    {
         if (ReferenceEquals(arg0, Empty))
         {
             return ListOn(Empty, new object[] { });
@@ -765,18 +788,20 @@ internal static partial class Pass_io_lib_pretty
             object temp26 = Binary("-", arg2, 1L);
             object temp27 = Binary("\u002B", temp16, tuple22[1]);
             object temp28 = Pass_io_lib_pretty.Run_tsub_2(temp13, temp27);
-            object temp29 = Pass_io_lib_pretty.Run_print_length_native_record_fields_8(
-                cons9.Tail,
-                arg1,
-                temp26,
-                temp28,
-                arg4,
-                arg5,
-                arg6,
-                arg7
-            );
 
-            return new Link(temp25, temp29);
+            return TransferCons(
+                temp25,
+                () => Pass_io_lib_pretty.Step_Run_print_length_native_record_fields_8(
+                    cons9.Tail,
+                    arg1,
+                    temp26,
+                    temp28,
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7
+                )
+            );
         }
         throw NoClause("io_lib_pretty", "print_length_native_record_fields", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
     }

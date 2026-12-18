@@ -97,121 +97,111 @@ internal static partial class Pass_beam_z
         if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "apply" && cons5.Tail is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "deallocate" && cons7.Tail is Link cons9 && cons9.Head is "return")
         {
             object temp10 = new object[] { "apply_last", tuple6[1], tuple8[1] };
-            object temp11 = Pass_beam_z.Run_undo_renames_1(cons9.Tail);
 
-            return new Link(temp10, temp11);
+            return TransferCons(temp10, () => Pass_beam_z.Step_Run_undo_renames_1(cons9.Tail));
         }
-        if (arg0 is Link cons12 && cons12.Head is object[] { Length: 3 } tuple13 && tuple13[0] is "call" && cons12.Tail is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "%" && tuple15[1] is object[] { Length: 3 } tuple16 && tuple16[0] is "var_info" && tuple16[1] is object[] { Length: 2 } tuple17 && tuple17[0] is "x" && Same(tuple17[1], 0L) && cons14.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "deallocate" && cons18.Tail is Link cons20 && cons20.Head is "return")
+        if (arg0 is Link cons11 && cons11.Head is object[] { Length: 3 } tuple12 && tuple12[0] is "call" && cons11.Tail is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "%" && tuple14[1] is object[] { Length: 3 } tuple15 && tuple15[0] is "var_info" && tuple15[1] is object[] { Length: 2 } tuple16 && tuple16[0] is "x" && Same(tuple16[1], 0L) && cons13.Tail is Link cons17 && cons17.Head is object[] { Length: 2 } tuple18 && tuple18[0] is "deallocate" && cons17.Tail is Link cons19 && cons19.Head is "return")
         {
-            object temp21 = new object[] { "call_last", tuple13[1], tuple13[2], tuple19[1] };
-            object temp22 = Pass_beam_z.Run_undo_renames_1(cons20.Tail);
+            object temp20 = new object[] { "call_last", tuple12[1], tuple12[2], tuple18[1] };
 
-            return new Link(temp21, temp22);
+            return TransferCons(temp20, () => Pass_beam_z.Step_Run_undo_renames_1(cons19.Tail));
         }
-        if (arg0 is Link cons23 && cons23.Head is object[] { Length: 3 } tuple24 && tuple24[0] is "call" && cons23.Tail is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[0] is "deallocate" && cons25.Tail is Link cons27 && cons27.Head is "return")
+        if (arg0 is Link cons21 && cons21.Head is object[] { Length: 3 } tuple22 && tuple22[0] is "call" && cons21.Tail is Link cons23 && cons23.Head is object[] { Length: 2 } tuple24 && tuple24[0] is "deallocate" && cons23.Tail is Link cons25 && cons25.Head is "return")
         {
-            object temp28 = new object[] { "call_last", tuple24[1], tuple24[2], tuple26[1] };
-            object temp29 = Pass_beam_z.Run_undo_renames_1(cons27.Tail);
+            object temp26 = new object[] { "call_last", tuple22[1], tuple22[2], tuple24[1] };
 
-            return new Link(temp28, temp29);
+            return TransferCons(temp26, () => Pass_beam_z.Step_Run_undo_renames_1(cons25.Tail));
         }
-        if (arg0 is Link cons30 && cons30.Head is object[] { Length: 3 } tuple31 && tuple31[0] is "call_ext" && cons30.Tail is Link cons32 && cons32.Head is object[] { Length: 2 } tuple33 && tuple33[0] is "%" && tuple33[1] is object[] { Length: 3 } tuple34 && tuple34[0] is "var_info" && tuple34[1] is object[] { Length: 2 } tuple35 && tuple35[0] is "x" && Same(tuple35[1], 0L) && cons32.Tail is Link cons36 && cons36.Head is object[] { Length: 2 } tuple37 && tuple37[0] is "deallocate" && cons36.Tail is Link cons38 && cons38.Head is "return")
+        if (arg0 is Link cons27 && cons27.Head is object[] { Length: 3 } tuple28 && tuple28[0] is "call_ext" && cons27.Tail is Link cons29 && cons29.Head is object[] { Length: 2 } tuple30 && tuple30[0] is "%" && tuple30[1] is object[] { Length: 3 } tuple31 && tuple31[0] is "var_info" && tuple31[1] is object[] { Length: 2 } tuple32 && tuple32[0] is "x" && Same(tuple32[1], 0L) && cons29.Tail is Link cons33 && cons33.Head is object[] { Length: 2 } tuple34 && tuple34[0] is "deallocate" && cons33.Tail is Link cons35 && cons35.Head is "return")
         {
-            object temp39 = new object[] { "call_ext_last", tuple31[1], tuple31[2], tuple37[1] };
-            object temp40 = Pass_beam_z.Run_undo_renames_1(cons38.Tail);
+            object temp36 = new object[] { "call_ext_last", tuple28[1], tuple28[2], tuple34[1] };
 
-            return new Link(temp39, temp40);
+            return TransferCons(temp36, () => Pass_beam_z.Step_Run_undo_renames_1(cons35.Tail));
         }
-        if (arg0 is Link cons41 && cons41.Head is object[] { Length: 3 } tuple42 && tuple42[0] is "call_ext" && cons41.Tail is Link cons43 && cons43.Head is object[] { Length: 2 } tuple44 && tuple44[0] is "deallocate" && cons43.Tail is Link cons45 && cons45.Head is "return")
+        if (arg0 is Link cons37 && cons37.Head is object[] { Length: 3 } tuple38 && tuple38[0] is "call_ext" && cons37.Tail is Link cons39 && cons39.Head is object[] { Length: 2 } tuple40 && tuple40[0] is "deallocate" && cons39.Tail is Link cons41 && cons41.Head is "return")
         {
-            object temp46 = new object[] { "call_ext_last", tuple42[1], tuple42[2], tuple44[1] };
-            object temp47 = Pass_beam_z.Run_undo_renames_1(cons45.Tail);
+            object temp42 = new object[] { "call_ext_last", tuple38[1], tuple38[2], tuple40[1] };
 
-            return new Link(temp46, temp47);
+            return TransferCons(temp42, () => Pass_beam_z.Step_Run_undo_renames_1(cons41.Tail));
         }
-        if (arg0 is Link cons48 && cons48.Head is object[] { Length: 3 } tuple49 && tuple49[0] is "call" && cons48.Tail is Link cons50 && cons50.Head is object[] { Length: 2 } tuple51 && tuple51[0] is "%" && tuple51[1] is object[] { Length: 3 } tuple52 && tuple52[0] is "var_info" && tuple52[1] is object[] { Length: 2 } tuple53 && tuple53[0] is "x" && Same(tuple53[1], 0L) && cons50.Tail is Link cons54 && cons54.Head is "return")
+        if (arg0 is Link cons43 && cons43.Head is object[] { Length: 3 } tuple44 && tuple44[0] is "call" && cons43.Tail is Link cons45 && cons45.Head is object[] { Length: 2 } tuple46 && tuple46[0] is "%" && tuple46[1] is object[] { Length: 3 } tuple47 && tuple47[0] is "var_info" && tuple47[1] is object[] { Length: 2 } tuple48 && tuple48[0] is "x" && Same(tuple48[1], 0L) && cons45.Tail is Link cons49 && cons49.Head is "return")
         {
-            object temp55 = new object[] { "call_only", tuple49[1], tuple49[2] };
-            object temp56 = Pass_beam_z.Run_undo_renames_1(cons54.Tail);
+            object temp50 = new object[] { "call_only", tuple44[1], tuple44[2] };
 
-            return new Link(temp55, temp56);
+            return TransferCons(temp50, () => Pass_beam_z.Step_Run_undo_renames_1(cons49.Tail));
         }
-        if (arg0 is Link cons57 && cons57.Head is object[] { Length: 3 } tuple58 && tuple58[0] is "call" && cons57.Tail is Link cons59 && cons59.Head is "return")
+        if (arg0 is Link cons51 && cons51.Head is object[] { Length: 3 } tuple52 && tuple52[0] is "call" && cons51.Tail is Link cons53 && cons53.Head is "return")
         {
-            object temp60 = new object[] { "call_only", tuple58[1], tuple58[2] };
-            object temp61 = Pass_beam_z.Run_undo_renames_1(cons59.Tail);
+            object temp54 = new object[] { "call_only", tuple52[1], tuple52[2] };
 
-            return new Link(temp60, temp61);
+            return TransferCons(temp54, () => Pass_beam_z.Step_Run_undo_renames_1(cons53.Tail));
         }
-        if (arg0 is Link cons62 && cons62.Head is object[] { Length: 3 } tuple63 && tuple63[0] is "call_ext" && cons62.Tail is Link cons64 && cons64.Head is object[] { Length: 2 } tuple65 && tuple65[0] is "%" && tuple65[1] is object[] { Length: 3 } tuple66 && tuple66[0] is "var_info" && tuple66[1] is object[] { Length: 2 } tuple67 && tuple67[0] is "x" && Same(tuple67[1], 0L) && cons64.Tail is Link cons68 && cons68.Head is "return")
+        if (arg0 is Link cons55 && cons55.Head is object[] { Length: 3 } tuple56 && tuple56[0] is "call_ext" && cons55.Tail is Link cons57 && cons57.Head is object[] { Length: 2 } tuple58 && tuple58[0] is "%" && tuple58[1] is object[] { Length: 3 } tuple59 && tuple59[0] is "var_info" && tuple59[1] is object[] { Length: 2 } tuple60 && tuple60[0] is "x" && Same(tuple60[1], 0L) && cons57.Tail is Link cons61 && cons61.Head is "return")
         {
-            object temp69 = new object[] { "call_ext_only", tuple63[1], tuple63[2] };
-            object temp70 = Pass_beam_z.Run_undo_renames_1(cons68.Tail);
+            object temp62 = new object[] { "call_ext_only", tuple56[1], tuple56[2] };
 
-            return new Link(temp69, temp70);
+            return TransferCons(temp62, () => Pass_beam_z.Step_Run_undo_renames_1(cons61.Tail));
         }
-        if (arg0 is Link cons71 && cons71.Head is object[] { Length: 3 } tuple72 && tuple72[0] is "call_ext" && cons71.Tail is Link cons73 && cons73.Head is "return")
+        if (arg0 is Link cons63 && cons63.Head is object[] { Length: 3 } tuple64 && tuple64[0] is "call_ext" && cons63.Tail is Link cons65 && cons65.Head is "return")
         {
-            object temp74 = new object[] { "call_ext_only", tuple72[1], tuple72[2] };
-            object temp75 = Pass_beam_z.Run_undo_renames_1(cons73.Tail);
+            object temp66 = new object[] { "call_ext_only", tuple64[1], tuple64[2] };
 
-            return new Link(temp74, temp75);
+            return TransferCons(temp66, () => Pass_beam_z.Step_Run_undo_renames_1(cons65.Tail));
         }
-        if (arg0 is Link cons76 && cons76.Head is object[] { Length: 5 } tuple77 && tuple77[0] is "bif" && tuple77[1] is "raise")
+        if (arg0 is Link cons67 && cons67.Head is object[] { Length: 5 } tuple68 && tuple68[0] is "bif" && tuple68[1] is "raise")
         {
-            object temp82 = new Closure(
+            object temp73 = new Closure(
                 1,
-                args78 =>
+                args69 =>
             {
-                object result80;
-                if (args78[0] is object[] { Length: 2 } tuple81 && tuple81[0] is "label")
+                object result71;
+                if (args69[0] is object[] { Length: 2 } tuple72 && tuple72[0] is "label")
                 {
-                    result80 = "false";
+                    result71 = "false";
                 }
                 else
                 {
-                    result80 = "true";
+                    result71 = "true";
                 }
 
-                return result80;
+                return result71;
             }
             );
-            object temp83 = Builtin("lists", "dropwhile", new object[] { temp82, cons76.Tail });
-            _ = temp83;
-            object temp84 = cons76.Head;
+            object temp74 = Builtin("lists", "dropwhile", new object[] { temp73, cons67.Tail });
+            _ = temp74;
+            object temp75 = cons67.Head;
 
-            return TransferCons(temp84, () => Pass_beam_z.Step_Run_undo_renames_1(temp83));
+            return TransferCons(temp75, () => Pass_beam_z.Step_Run_undo_renames_1(temp74));
         }
-        if (arg0 is Link cons85 && cons85.Head is object[] { Length: 3 } tuple86 && tuple86[0] is "get_hd" && cons85.Tail is Link cons87 && cons87.Head is object[] { Length: 3 } tuple88 && tuple88[0] is "get_tl" && Same(tuple88[1], tuple86[1]) && Guard(() =>
+        if (arg0 is Link cons76 && cons76.Head is object[] { Length: 3 } tuple77 && tuple77[0] is "get_hd" && cons76.Tail is Link cons78 && cons78.Head is object[] { Length: 3 } tuple79 && tuple79[0] is "get_tl" && Same(tuple79[1], tuple77[1]) && Guard(() =>
         {
-            return Binary("=/=", tuple86[1], tuple86[2]);
+            return Binary("=/=", tuple77[1], tuple77[2]);
         }))
         {
-            return Pass_beam_z.Run_get_list_4(
-                tuple86[1],
-                tuple86[2],
-                tuple88[2],
-                cons87.Tail
-            );
+            return Transfer(() => Pass_beam_z.Step_Run_get_list_4(
+                tuple77[1],
+                tuple77[2],
+                tuple79[2],
+                cons78.Tail
+            ));
         }
-        if (arg0 is Link cons89 && cons89.Head is object[] { Length: 3 } tuple90 && tuple90[0] is "get_tl" && cons89.Tail is Link cons91 && cons91.Head is object[] { Length: 3 } tuple92 && tuple92[0] is "get_hd" && Same(tuple92[1], tuple90[1]) && Guard(() =>
+        if (arg0 is Link cons80 && cons80.Head is object[] { Length: 3 } tuple81 && tuple81[0] is "get_tl" && cons80.Tail is Link cons82 && cons82.Head is object[] { Length: 3 } tuple83 && tuple83[0] is "get_hd" && Same(tuple83[1], tuple81[1]) && Guard(() =>
         {
-            return Binary("=/=", tuple90[1], tuple90[2]);
+            return Binary("=/=", tuple81[1], tuple81[2]);
         }))
         {
-            return Pass_beam_z.Run_get_list_4(
-                tuple90[1],
-                tuple92[2],
-                tuple90[2],
-                cons91.Tail
-            );
+            return Transfer(() => Pass_beam_z.Step_Run_get_list_4(
+                tuple81[1],
+                tuple83[2],
+                tuple81[2],
+                cons82.Tail
+            ));
         }
-        if (arg0 is Link cons93)
+        if (arg0 is Link cons84)
         {
-            object temp94 = Pass_beam_z.Run_undo_rename_1(cons93.Head);
-            object temp95 = Pass_beam_z.Run_undo_renames_1(cons93.Tail);
+            object temp85 = Pass_beam_z.Run_undo_rename_1(cons84.Head);
 
-            return new Link(temp94, temp95);
+            return TransferCons(temp85, () => Pass_beam_z.Step_Run_undo_renames_1(cons84.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -228,6 +218,21 @@ internal static partial class Pass_beam_z
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_get_list_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_get_list_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg3 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "swap")
         {
             object temp4 = ListOn(Empty, new object[] { arg1, arg2 });
@@ -238,23 +243,20 @@ internal static partial class Pass_beam_z
             if (temp8 is "true")
             {
                 object temp10 = new object[] { "get_list", arg0, arg2, arg1 };
-                object temp11 = Pass_beam_z.Run_undo_renames_1(cons2.Tail);
 
-                return new Link(temp10, temp11);
+                return TransferCons(temp10, () => Pass_beam_z.Step_Run_undo_renames_1(cons2.Tail));
             }
             if (temp8 is "false")
             {
-                object temp12 = new object[] { "get_list", arg0, arg1, arg2 };
-                object temp13 = Pass_beam_z.Run_undo_renames_1(arg3);
+                object temp11 = new object[] { "get_list", arg0, arg1, arg2 };
 
-                return new Link(temp12, temp13);
+                return TransferCons(temp11, () => Pass_beam_z.Step_Run_undo_renames_1(arg3));
             }
             throw Failure("case_clause", temp8);
         }
-        object temp14 = new object[] { "get_list", arg0, arg1, arg2 };
-        object temp15 = Pass_beam_z.Run_undo_renames_1(arg3);
+        object temp12 = new object[] { "get_list", arg0, arg1, arg2 };
 
-        return new Link(temp14, temp15);
+        return TransferCons(temp12, () => Pass_beam_z.Step_Run_undo_renames_1(arg3));
     }
 
     // beam_z:undo_rename/1

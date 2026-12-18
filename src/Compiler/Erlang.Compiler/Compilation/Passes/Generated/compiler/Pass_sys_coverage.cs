@@ -887,6 +887,11 @@ internal static partial class Pass_sys_coverage
     // sys_coverage:fix_expr/3
     internal static object Run_fix_expr_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_fix_expr_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_fix_expr_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "if")
         {
             object temp3 = Pass_sys_coverage.Run_fix_clauses_3(tuple2[2], arg1, arg2);
@@ -937,19 +942,18 @@ internal static partial class Pass_sys_coverage
         if (arg0 is Link cons18)
         {
             object temp19 = Pass_sys_coverage.Run_fix_expr_3(cons18.Head, arg1, arg2);
-            object temp20 = Pass_sys_coverage.Run_fix_expr_3(cons18.Tail, arg1, arg2);
 
-            return new Link(temp19, temp20);
+            return TransferCons(temp19, () => Pass_sys_coverage.Step_Run_fix_expr_3(cons18.Tail, arg1, arg2));
         }
         if (Guard(() =>
         {
             return Builtin("erlang", "is_tuple", new object[] { arg0 });
         }))
         {
-            object temp21 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
-            object temp22 = Pass_sys_coverage.Run_fix_expr_3(temp21, arg1, arg2);
+            object temp20 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
+            object temp21 = Pass_sys_coverage.Run_fix_expr_3(temp20, arg1, arg2);
 
-            return Builtin("erlang", "list_to_tuple", new object[] { temp22 });
+            return Builtin("erlang", "list_to_tuple", new object[] { temp21 });
         }
 
         return arg0;
@@ -977,6 +981,11 @@ internal static partial class Pass_sys_coverage
 
     // sys_coverage:fix_cls/3
     internal static object Run_fix_cls_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_fix_cls_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_fix_cls_3(object arg0, object arg1, object arg2)
     {
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1023,9 +1032,8 @@ internal static partial class Pass_sys_coverage
                 object temp19 = Builtin("lists", "reverse", new object[] { cons16.Tail, temp18 });
                 _ = temp19;
                 object temp20 = new object[] { "clause", tuple9[1], tuple9[2], tuple9[3], temp19 };
-                object temp21 = Pass_sys_coverage.Run_fix_cls_3(cons2.Tail, arg1, arg2);
 
-                return new Link(temp20, temp21);
+                return TransferCons(temp20, () => Pass_sys_coverage.Step_Run_fix_cls_3(cons2.Tail, arg1, arg2));
             }
             throw Failure("case_clause", temp3);
         }

@@ -28,8 +28,65 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class Pass_asn1ct_imm
 {
+    // asn1ct_imm:enc_cond_term/1
+    internal static object Run_enc_cond_term_1(object arg0)
+    {
+        if (arg0 is "_")
+        {
+            return Pass_asn1ct_gen.Run_emit_1(Text("true"));
+        }
+        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "ult")
+        {
+            object temp3 = Pass_asn1ct_imm.Run_mk_val_1(tuple2[1]);
+            _ = temp3;
+            object temp4 = Pass_asn1ct_imm.Run_uper_num_bits_1(tuple2[2]);
+            _ = temp4;
+            object temp5 = Binary("bsl", 1L, temp4);
+            if (Same(temp5, tuple2[2]))
+            {
+                object temp7 = ListOn(Empty, new object[] { temp3, Text(" bsr "), temp4, Text(" =:= 0") });
+
+                return Pass_asn1ct_gen.Run_emit_1(temp7);
+            }
+            object temp8 = ListOn(Empty, new object[] { Text("0 =\u003C "), temp3, Text(", "), temp3, Text(" \u003C "), tuple2[2] });
+
+            return Pass_asn1ct_gen.Run_emit_1(temp8);
+        }
+        if (arg0 is object[] { Length: 3 } tuple9 && tuple9[0] is "eq")
+        {
+            object temp10 = Pass_asn1ct_imm.Run_mk_val_1(tuple9[1]);
+            _ = temp10;
+            object temp11 = new object[] { "asis", tuple9[2] };
+            object temp12 = ListOn(Empty, new object[] { temp10, Text(" =:= "), temp11 });
+
+            return Pass_asn1ct_gen.Run_emit_1(temp12);
+        }
+        if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "ge")
+        {
+            object temp14 = Pass_asn1ct_imm.Run_mk_val_1(tuple13[1]);
+            _ = temp14;
+            object temp15 = ListOn(Empty, new object[] { temp14, Text(" \u003E= "), tuple13[2] });
+
+            return Pass_asn1ct_gen.Run_emit_1(temp15);
+        }
+        if (arg0 is object[] { Length: 3 } tuple16 && tuple16[0] is "lt")
+        {
+            object temp17 = Pass_asn1ct_imm.Run_mk_val_1(tuple16[1]);
+            _ = temp17;
+            object temp18 = ListOn(Empty, new object[] { temp17, Text(" \u003C "), tuple16[2] });
+
+            return Pass_asn1ct_gen.Run_emit_1(temp18);
+        }
+        throw NoClause("asn1ct_imm", "enc_cond_term", new object[] { arg0 });
+    }
+
     // asn1ct_imm:enc_cg_put_bits/2
     internal static object Run_enc_cg_put_bits_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_enc_cg_put_bits_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_enc_cg_put_bits_2(object arg0, object arg1)
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "put_bits" && tuple3[3] is Link cons4 && Same(cons4.Head, 1L) && ReferenceEquals(cons4.Tail, Empty))
         {
@@ -37,9 +94,8 @@ internal static partial class Pass_asn1ct_imm
             _ = temp5;
             object temp6 = Asn1Services.Call("erlang", "integer_to_list", new object[] { tuple3[2] });
             object temp7 = ListOn(Empty, new object[] { arg1, temp5, Text(":"), temp6 });
-            object temp8 = Pass_asn1ct_imm.Run_enc_cg_put_bits_2(cons2.Tail, Text(","));
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_asn1ct_imm.Step_Run_enc_cg_put_bits_2(cons2.Tail, Text(",")));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -117,6 +173,11 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:gen_name2pos_cs/2
     internal static object Run_gen_name2pos_cs_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_gen_name2pos_cs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_gen_name2pos_cs_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new object[] { "atom", 0L, tuple3[0] };
@@ -134,9 +195,8 @@ internal static partial class Pass_asn1ct_imm
             _ = temp14;
             object temp15 = ListOn(Empty, new object[] { });
             object temp16 = new object[] { "clause", 0L, temp7, temp15, temp14 };
-            object temp17 = Pass_asn1ct_imm.Run_gen_name2pos_cs_2(cons2.Tail, arg1);
 
-            return new Link(temp16, temp17);
+            return TransferCons(temp16, () => Pass_asn1ct_imm.Step_Run_gen_name2pos_cs_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -886,133 +946,126 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp7 = Pass_asn1ct_imm.Run_per_fixup_1(tuple6[1]);
             object temp8 = new object[] { "block", temp7 };
-            object temp9 = Pass_asn1ct_imm.Run_per_fixup_1(cons5.Tail);
 
-            return new Link(temp8, temp9);
+            return TransferCons(temp8, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons5.Tail));
         }
-        if (arg0 is Link cons10 && cons10.Head is object[] { Length: 3 } tuple11 && tuple11[0] is "assign")
+        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "assign")
         {
-            object temp12 = cons10.Head;
+            object temp11 = cons9.Head;
 
-            return TransferCons(temp12, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons10.Tail));
+            return TransferCons(temp11, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons9.Tail));
         }
-        if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "comment")
+        if (arg0 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "comment")
         {
-            object temp15 = cons13.Head;
+            object temp14 = cons12.Head;
 
-            return TransferCons(temp15, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons13.Tail));
+            return TransferCons(temp14, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons12.Tail));
         }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "cond")
+        if (arg0 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && tuple16[0] is "cond")
         {
-            var items18 = new List<object>();
-            object temp19 = tuple17[1];
-            foreach (object item20 in Each(temp19))
+            var items17 = new List<object>();
+            object temp18 = tuple16[1];
+            foreach (object item19 in Each(temp18))
             {
-                if (!(item20 is Link cons21))
+                if (!(item19 is Link cons20))
                 {
                     continue;
                 }
-                object temp22 = Pass_asn1ct_imm.Run_per_fixup_1(cons21.Tail);
-                items18.Add(new Link(cons21.Head, temp22));
+                object temp21 = Pass_asn1ct_imm.Run_per_fixup_1(cons20.Tail);
+                items17.Add(new Link(cons20.Head, temp21));
             }
-            object temp23 = From(items18);
-            _ = temp23;
-            object temp24 = new object[] { "cond", temp23 };
-            object temp25 = Pass_asn1ct_imm.Run_per_fixup_1(cons16.Tail);
+            object temp22 = From(items17);
+            _ = temp22;
+            object temp23 = new object[] { "cond", temp22 };
 
-            return new Link(temp24, temp25);
+            return TransferCons(temp23, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons15.Tail));
         }
-        if (arg0 is Link cons26 && cons26.Head is object[] { Length: 4 } tuple27 && tuple27[0] is "call")
+        if (arg0 is Link cons24 && cons24.Head is object[] { Length: 4 } tuple25 && tuple25[0] is "call")
         {
-            object temp28 = cons26.Head;
+            object temp26 = cons24.Head;
 
-            return TransferCons(temp28, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons26.Tail));
+            return TransferCons(temp26, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons24.Tail));
         }
-        if (arg0 is Link cons29 && cons29.Head is object[] { Length: 5 } tuple30 && tuple30[0] is "call")
+        if (arg0 is Link cons27 && cons27.Head is object[] { Length: 5 } tuple28 && tuple28[0] is "call")
         {
-            object temp31 = cons29.Head;
+            object temp29 = cons27.Head;
 
-            return TransferCons(temp31, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons29.Tail));
+            return TransferCons(temp29, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons27.Tail));
         }
-        if (arg0 is Link cons32 && cons32.Head is object[] { Length: 6 } tuple33 && tuple33[0] is "call_gen")
+        if (arg0 is Link cons30 && cons30.Head is object[] { Length: 6 } tuple31 && tuple31[0] is "call_gen")
         {
-            object temp34 = cons32.Head;
+            object temp32 = cons30.Head;
 
-            return TransferCons(temp34, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons32.Tail));
+            return TransferCons(temp32, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons30.Tail));
         }
-        if (arg0 is Link cons35 && cons35.Head is object[] { Length: 2 } tuple36 && tuple36[0] is "error")
+        if (arg0 is Link cons33 && cons33.Head is object[] { Length: 2 } tuple34 && tuple34[0] is "error")
         {
-            object temp37 = cons35.Head;
+            object temp35 = cons33.Head;
 
-            return TransferCons(temp37, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons35.Tail));
+            return TransferCons(temp35, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons33.Tail));
         }
-        if (arg0 is Link cons38 && cons38.Head is object[] { Length: 4 } tuple39 && tuple39[0] is "fun")
+        if (arg0 is Link cons36 && cons36.Head is object[] { Length: 4 } tuple37 && tuple37[0] is "fun")
         {
-            object temp40 = Pass_asn1ct_imm.Run_per_fixup_1(tuple39[2]);
-            object temp41 = new object[] { "fun", tuple39[1], temp40, tuple39[3] };
-            object temp42 = Pass_asn1ct_imm.Run_per_fixup_1(cons38.Tail);
+            object temp38 = Pass_asn1ct_imm.Run_per_fixup_1(tuple37[2]);
+            object temp39 = new object[] { "fun", tuple37[1], temp38, tuple37[3] };
 
-            return new Link(temp41, temp42);
+            return TransferCons(temp39, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons36.Tail));
         }
-        if (arg0 is Link cons43 && cons43.Head is object[] { Length: 4 } tuple44 && tuple44[0] is "lc")
+        if (arg0 is Link cons40 && cons40.Head is object[] { Length: 4 } tuple41 && tuple41[0] is "lc")
         {
-            object temp45 = Pass_asn1ct_imm.Run_per_fixup_1(tuple44[1]);
-            object temp46 = new object[] { "lc", temp45, tuple44[2], tuple44[3] };
-            object temp47 = Pass_asn1ct_imm.Run_per_fixup_1(cons43.Tail);
+            object temp42 = Pass_asn1ct_imm.Run_per_fixup_1(tuple41[1]);
+            object temp43 = new object[] { "lc", temp42, tuple41[2], tuple41[3] };
 
-            return new Link(temp46, temp47);
+            return TransferCons(temp43, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons40.Tail));
         }
-        if (arg0 is Link cons48 && cons48.Head is object[] { Length: 5 } tuple49 && tuple49[0] is "lc")
+        if (arg0 is Link cons44 && cons44.Head is object[] { Length: 5 } tuple45 && tuple45[0] is "lc")
+        {
+            object temp46 = Pass_asn1ct_imm.Run_per_fixup_1(tuple45[1]);
+            object temp47 = new object[] { "lc", temp46, tuple45[2], tuple45[3], tuple45[4] };
+
+            return TransferCons(temp47, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons44.Tail));
+        }
+        if (arg0 is Link cons48 && cons48.Head is object[] { Length: 3 } tuple49 && tuple49[0] is "list")
         {
             object temp50 = Pass_asn1ct_imm.Run_per_fixup_1(tuple49[1]);
-            object temp51 = new object[] { "lc", temp50, tuple49[2], tuple49[3], tuple49[4] };
-            object temp52 = Pass_asn1ct_imm.Run_per_fixup_1(cons48.Tail);
+            object temp51 = new object[] { "list", temp50, tuple49[2] };
 
-            return new Link(temp51, temp52);
+            return TransferCons(temp51, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons48.Tail));
         }
-        if (arg0 is Link cons53 && cons53.Head is object[] { Length: 3 } tuple54 && tuple54[0] is "list")
+        if (arg0 is Link cons52 && cons52.Head is object[] { Length: 3 } tuple53 && tuple53[0] is "set")
         {
-            object temp55 = Pass_asn1ct_imm.Run_per_fixup_1(tuple54[1]);
-            object temp56 = new object[] { "list", temp55, tuple54[2] };
-            object temp57 = Pass_asn1ct_imm.Run_per_fixup_1(cons53.Tail);
+            object temp54 = cons52.Head;
 
-            return new Link(temp56, temp57);
+            return TransferCons(temp54, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons52.Tail));
         }
-        if (arg0 is Link cons58 && cons58.Head is object[] { Length: 3 } tuple59 && tuple59[0] is "set")
+        if (arg0 is Link cons55 && cons55.Head is object[] { Length: 4 } tuple56 && tuple56[0] is "sub")
         {
-            object temp60 = cons58.Head;
+            object temp57 = cons55.Head;
 
-            return TransferCons(temp60, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons58.Tail));
+            return TransferCons(temp57, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons55.Tail));
         }
-        if (arg0 is Link cons61 && cons61.Head is object[] { Length: 4 } tuple62 && tuple62[0] is "sub")
+        if (arg0 is Link cons58 && cons58.Head is object[] { Length: 5 } tuple59 && tuple59[0] is "try" && tuple59[2] is object[] { Length: 2 } tuple60)
         {
-            object temp63 = cons61.Head;
+            object temp61 = Pass_asn1ct_imm.Run_per_fixup_1(tuple59[1]);
+            _ = temp61;
+            object temp62 = Pass_asn1ct_imm.Run_per_fixup_1(tuple60[1]);
+            _ = temp62;
+            object temp63 = Pass_asn1ct_imm.Run_per_fixup_1(tuple59[3]);
+            _ = temp63;
+            object temp64 = new object[] { tuple60[0], temp62 };
+            object temp65 = new object[] { "try", temp61, temp64, temp63, tuple59[4] };
 
-            return TransferCons(temp63, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons61.Tail));
+            return TransferCons(temp65, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons58.Tail));
         }
-        if (arg0 is Link cons64 && cons64.Head is object[] { Length: 5 } tuple65 && tuple65[0] is "try" && tuple65[2] is object[] { Length: 2 } tuple66)
-        {
-            object temp67 = Pass_asn1ct_imm.Run_per_fixup_1(tuple65[1]);
-            _ = temp67;
-            object temp68 = Pass_asn1ct_imm.Run_per_fixup_1(tuple66[1]);
-            _ = temp68;
-            object temp69 = Pass_asn1ct_imm.Run_per_fixup_1(tuple65[3]);
-            _ = temp69;
-            object temp70 = new object[] { tuple66[0], temp68 };
-            object temp71 = new object[] { "try", temp67, temp70, temp69, tuple65[4] };
-            object temp72 = Pass_asn1ct_imm.Run_per_fixup_1(cons64.Tail);
-
-            return new Link(temp71, temp72);
-        }
-        if (arg0 is Link cons73 && cons73.Head is object[] { Length: 4 } tuple74 && tuple74[0] is "put_bits")
+        if (arg0 is Link cons66 && cons66.Head is object[] { Length: 4 } tuple67 && tuple67[0] is "put_bits")
         {
             return Transfer(() => Pass_asn1ct_imm.Step_Run_fixup_put_bits_1(arg0));
         }
-        if (arg0 is Link cons75 && cons75.Head is object[] { Length: 2 } tuple76 && tuple76[0] is "var")
+        if (arg0 is Link cons68 && cons68.Head is object[] { Length: 2 } tuple69 && tuple69[0] is "var")
         {
-            object temp77 = cons75.Head;
+            object temp70 = cons68.Head;
 
-            return TransferCons(temp77, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons75.Tail));
+            return TransferCons(temp70, () => Pass_asn1ct_imm.Step_Run_per_fixup_1(cons68.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1047,15 +1100,14 @@ internal static partial class Pass_asn1ct_imm
             {
                 object temp13 = new Link(cons11.Head, Empty);
                 object temp14 = new object[] { "put_bits", tuple10[1], tuple10[2], temp13 };
-                object temp15 = Pass_asn1ct_imm.Run_fixup_put_bits_1(cons9.Tail);
 
-                return ListOn(temp15, new object[] { "align", temp14 });
+                return TransferCons("align", () => TransferCons(temp14, () => Pass_asn1ct_imm.Step_Run_fixup_put_bits_1(cons9.Tail)));
             }
-            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 4 } tuple17 && tuple17[0] is "put_bits")
+            if (arg0 is Link cons15 && cons15.Head is object[] { Length: 4 } tuple16 && tuple16[0] is "put_bits")
             {
-                object temp18 = cons16.Head;
+                object temp17 = cons15.Head;
 
-                return TransferCons(temp18, () => Pass_asn1ct_imm.Step_Run_fixup_put_bits_1(cons16.Tail));
+                return TransferCons(temp17, () => Pass_asn1ct_imm.Step_Run_fixup_put_bits_1(cons15.Tail));
             }
 
             return Transfer(() => Pass_asn1ct_imm.Step_Run_per_fixup_1(arg0));

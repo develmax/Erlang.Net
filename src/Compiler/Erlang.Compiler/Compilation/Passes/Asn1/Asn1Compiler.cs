@@ -15,6 +15,23 @@ public static class Asn1Compiler
         IReadOnlyDictionary<string, string> sources,
         IReadOnlyList<Term> options
     )
+        => Generate(
+            sourcePath,
+            sources,
+            options,
+            null,
+            null
+        );
+
+    /// <summary>Pass binary ETS inputs and comparable modification times for virtual files.
+    /// A non-null database map also requests the generated ASN.1 databases.</summary>
+    public static IReadOnlyDictionary<string, byte[]> Generate(
+        string sourcePath,
+        IReadOnlyDictionary<string, string> sources,
+        IReadOnlyList<Term> options,
+        IReadOnlyDictionary<string, byte[]>? databases,
+        IReadOnlyDictionary<string, DateTime>? modificationTimes
+    )
     {
         ArgumentException.ThrowIfNullOrEmpty(sourcePath);
         ArgumentNullException.ThrowIfNull(sources);
@@ -22,7 +39,7 @@ public static class Asn1Compiler
 
         return BeamPassCompiler.OnWorkerAsync(() =>
         {
-            using var services = new Asn1Services(sources);
+            using var services = new Asn1Services(sources, databases, modificationTimes);
             Current!.Asn1 = services;
             try
             {

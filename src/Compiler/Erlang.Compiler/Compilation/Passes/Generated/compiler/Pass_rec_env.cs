@@ -168,7 +168,7 @@ internal static partial class Pass_rec_env
             }
             if (temp4 is "error")
             {
-                return Pass_rec_env.Run_delete_1_3(arg0, cons2.Tail, cons2.Head);
+                return Transfer(() => Pass_rec_env.Step_Run_delete_1_3(arg0, cons2.Tail, cons2.Head));
             }
             throw Failure("case_clause", temp4);
         }
@@ -204,6 +204,11 @@ internal static partial class Pass_rec_env
     // rec_env:delete_1/3
     internal static object Run_delete_1_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_delete_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_delete_1_3(object arg0, object arg1, object arg2)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "rec")
         {
             object temp4 = Builtin("maps", "take", new object[] { arg0, tuple3[1] });
@@ -224,9 +229,7 @@ internal static partial class Pass_rec_env
             }
             if (temp4 is "error")
             {
-                object temp10 = Pass_rec_env.Run_delete_2(arg0, cons2.Tail);
-
-                return ListOn(temp10, new object[] { arg2, cons2.Head });
+                return TransferCons(arg2, () => TransferCons(cons2.Head, () => Pass_rec_env.Step_Run_delete_2(arg0, cons2.Tail)));
             }
             throw Failure("case_clause", temp4);
         }

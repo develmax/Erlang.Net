@@ -1293,20 +1293,24 @@ internal static partial class Pass_asn1ct_check
     // asn1ct_check:format_elements/1
     internal static object Run_format_elements_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_format_elements_1(arg0));
+    }
+
+    internal static object Step_Run_format_elements_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3)
         {
             object temp4 = new Link(cons2.Head, Empty);
             object temp5 = Asn1Services.Call("io_lib", "format", new object[] { Text("~p, "), temp4 });
             object temp6 = new Link(cons3.Head, cons3.Tail);
-            object temp7 = Pass_asn1ct_check.Run_format_elements_1(temp6);
 
-            return new Link(temp5, temp7);
+            return TransferCons(temp5, () => Pass_asn1ct_check.Step_Run_format_elements_1(temp6));
         }
-        if (arg0 is Link cons8 && ReferenceEquals(cons8.Tail, Empty))
+        if (arg0 is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
         {
-            object temp9 = new Link(cons8.Head, Empty);
+            object temp8 = new Link(cons7.Head, Empty);
 
-            return Asn1Services.Call("io_lib", "format", new object[] { Text("~p"), temp9 });
+            return Asn1Services.Call("io_lib", "format", new object[] { Text("~p"), temp8 });
         }
         throw NoClause("asn1ct_check", "format_elements", new object[] { arg0 });
     }

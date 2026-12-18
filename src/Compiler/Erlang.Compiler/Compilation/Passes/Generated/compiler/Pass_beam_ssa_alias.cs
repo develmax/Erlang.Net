@@ -3159,13 +3159,17 @@ internal static partial class Pass_beam_ssa_alias
     // beam_ssa_alias:aa_update_record_get_vars/1
     internal static object Run_aa_update_record_get_vars_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_aa_update_record_get_vars_1(arg0));
+    }
+
+    internal static object Step_Run_aa_update_record_get_vars_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
         {
             object temp5 = Binary("-", tuple3[1], 1L);
             object temp6 = new object[] { temp5, cons4.Head };
-            object temp7 = Pass_beam_ssa_alias.Run_aa_update_record_get_vars_1(cons4.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_beam_ssa_alias.Step_Run_aa_update_record_get_vars_1(cons4.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4369,6 +4373,11 @@ internal static partial class Pass_beam_ssa_alias
     // beam_ssa_alias:rur_blocks/2
     internal static object Run_rur_blocks_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_rur_blocks_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rur_blocks_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "b_blk")
         {
             object temp5 = tuple3[1];
@@ -4377,9 +4386,8 @@ internal static partial class Pass_beam_ssa_alias
             record7[2] = temp6;
             object temp8 = record7;
             object temp9 = new object[] { tuple3[0], temp8 };
-            object temp10 = Pass_beam_ssa_alias.Run_rur_blocks_2(cons2.Tail, arg1);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_beam_ssa_alias.Step_Run_rur_blocks_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4504,7 +4512,12 @@ internal static partial class Pass_beam_ssa_alias
     }
 
     // beam_ssa_alias:rur_args/2
-    internal static object Run_rur_args_2(object next0, object next1)
+    internal static object Run_rur_args_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_rur_args_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rur_args_2(object next0, object next1)
     {
         while (true)
         {
@@ -4526,9 +4539,7 @@ internal static partial class Pass_beam_ssa_alias
             }
             if (arg0 is Link cons6 && cons6.Tail is Link cons7)
             {
-                object temp8 = Pass_beam_ssa_alias.Run_rur_args_2(cons7.Tail, arg1);
-
-                return ListOn(temp8, new object[] { cons6.Head, cons7.Head });
+                return TransferCons(cons6.Head, () => TransferCons(cons7.Head, () => Pass_beam_ssa_alias.Step_Run_rur_args_2(cons7.Tail, arg1)));
             }
             if (ReferenceEquals(arg0, Empty))
             {

@@ -833,6 +833,11 @@ internal static partial class Pass_beam_ssa_share
     // beam_ssa_share:canonical_terminator_phis/2
     internal static object Run_canonical_terminator_phis_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_canonical_terminator_phis_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_canonical_terminator_phis_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "phi")
         {
             object temp4 = Builtin("lists", "keyfind", new object[] { arg1, 2L, tuple3[4] });
@@ -847,30 +852,29 @@ internal static partial class Pass_beam_ssa_share
             record8[3] = "copy";
             record8[4] = temp7;
             object temp9 = record8;
-            object temp10 = Pass_beam_ssa_share.Run_canonical_terminator_phis_2(cons2.Tail, arg1);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_beam_ssa_share.Step_Run_canonical_terminator_phis_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons11 && cons11.Head is object[] { Length: 5 } tuple12 && tuple12[0] is "b_set")
+        if (arg0 is Link cons10 && cons10.Head is object[] { Length: 5 } tuple11 && tuple11[0] is "b_set")
         {
-            object temp13 = Pass_beam_ssa.Run_is_loop_header_1(cons11.Head);
-            if (temp13 is "true")
+            object temp12 = Pass_beam_ssa.Run_is_loop_header_1(cons10.Head);
+            if (temp12 is "true")
             {
-                object temp15 = cons11.Head;
-                object temp16 = new object[] { "b_literal", arg1 };
-                object temp17 = new Link(temp16, Empty);
-                var record18 = (object[])Record(temp15, "b_set", 5).Clone();
-                record18[3] = "copy";
-                record18[4] = temp17;
-                object temp19 = record18;
+                object temp14 = cons10.Head;
+                object temp15 = new object[] { "b_literal", arg1 };
+                object temp16 = new Link(temp15, Empty);
+                var record17 = (object[])Record(temp14, "b_set", 5).Clone();
+                record17[3] = "copy";
+                record17[4] = temp16;
+                object temp18 = record17;
 
-                return new Link(temp19, Empty);
+                return new Link(temp18, Empty);
             }
-            if (temp13 is "false")
+            if (temp12 is "false")
             {
                 return ListOn(Empty, new object[] { });
             }
-            throw Failure("case_clause", temp13);
+            throw Failure("case_clause", temp12);
         }
 
         return ListOn(Empty, new object[] { });

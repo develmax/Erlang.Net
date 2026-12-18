@@ -3175,12 +3175,16 @@ internal static partial class Pass_asn1ct_gen
     // asn1ct_gen:call_args/2
     internal static object Run_call_args_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_call_args_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_call_args_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_asn1ct_gen.Run_do_emit_1(cons2.Head);
-            object temp4 = Pass_asn1ct_gen.Run_call_args_2(cons2.Tail, Text(", "));
 
-            return ListOn(temp4, new object[] { arg1, temp3 });
+            return TransferCons(arg1, () => TransferCons(temp3, () => Pass_asn1ct_gen.Step_Run_call_args_2(cons2.Tail, Text(", "))));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3736,6 +3740,11 @@ internal static partial class Pass_asn1ct_gen
     // asn1ct_gen:do_gen_record_1/1
     internal static object Run_do_gen_record_1_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_do_gen_record_1_1(arg0));
+    }
+
+    internal static object Step_Run_do_gen_record_1_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 7 } tuple3 && tuple3[0] is "ComponentType")
         {
             object temp4 = tuple3[4];
@@ -3771,15 +3780,21 @@ internal static partial class Pass_asn1ct_gen
             object temp10 = result9;
             _ = temp10;
             object temp11 = new object[] { "asis", tuple3[2] };
-            object temp12 = Pass_asn1ct_gen.Run_do_gen_record_1_1(cons2.Tail);
 
-            return ListOn(temp12, new object[] { "nl", Text("  "), temp11, temp7, temp10 });
+            return TransferCons(
+                "nl",
+                () => TransferCons(
+                    Text("  "),
+                    () => TransferCons(temp11, () => TransferCons(temp7, () => TransferCons(temp10, () => Pass_asn1ct_gen.Step_Run_do_gen_record_1_1(cons2.Tail))))
+                )
+            );
         }
-        if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "comment")
+        if (arg0 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "comment")
         {
-            object temp15 = Pass_asn1ct_gen.Run_do_gen_record_1_1(cons13.Tail);
-
-            return ListOn(temp15, new object[] { "nl", Text("  %% "), tuple14[1] });
+            return TransferCons(
+                "nl",
+                () => TransferCons(Text("  %% "), () => TransferCons(tuple13[1], () => Pass_asn1ct_gen.Step_Run_do_gen_record_1_1(cons12.Tail)))
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {

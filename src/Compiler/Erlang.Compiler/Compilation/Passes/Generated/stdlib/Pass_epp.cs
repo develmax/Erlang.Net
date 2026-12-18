@@ -185,22 +185,20 @@ internal static partial class Pass_epp
         if (temp2 is object[] { Length: 2 } tuple6 && tuple6[0] is "error")
         {
             object temp7 = new object[] { "error", tuple6[1] };
-            object temp8 = Pass_epp.Run_parse_file_1(arg0);
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_epp.Step_Run_parse_file_1(arg0));
         }
-        if (temp2 is object[] { Length: 2 } tuple9 && tuple9[0] is "warning")
+        if (temp2 is object[] { Length: 2 } tuple8 && tuple8[0] is "warning")
         {
-            object temp10 = new object[] { "warning", tuple9[1] };
-            object temp11 = Pass_epp.Run_parse_file_1(arg0);
+            object temp9 = new object[] { "warning", tuple8[1] };
 
-            return new Link(temp10, temp11);
+            return TransferCons(temp9, () => Pass_epp.Step_Run_parse_file_1(arg0));
         }
-        if (temp2 is object[] { Length: 2 } tuple12 && tuple12[0] is "eof")
+        if (temp2 is object[] { Length: 2 } tuple10 && tuple10[0] is "eof")
         {
-            object temp13 = new object[] { "eof", tuple12[1] };
+            object temp11 = new object[] { "eof", tuple10[1] };
 
-            return new Link(temp13, Empty);
+            return new Link(temp11, Empty);
         }
         throw Failure("case_clause", temp2);
     }
@@ -3419,7 +3417,12 @@ internal static partial class Pass_epp
     }
 
     // epp:macro_ref/1
-    internal static object Run_macro_ref_1(object next0)
+    internal static object Run_macro_ref_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_macro_ref_1(arg0));
+    }
+
+    internal static object Step_Run_macro_ref_1(object next0)
     {
         while (true)
         {
@@ -3440,24 +3443,22 @@ internal static partial class Pass_epp
                 object temp11 = Pass_epp.Run_count_args_3(cons8.Tail, temp10, tuple9[2]);
                 _ = temp11;
                 object temp12 = new object[] { tuple9[2], temp11 };
-                object temp13 = Pass_epp.Run_macro_ref_1(cons8.Tail);
 
-                return new Link(temp12, temp13);
+                return TransferCons(temp12, () => Pass_epp.Step_Run_macro_ref_1(cons8.Tail));
             }
-            if (arg0 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "?" && cons14.Tail is Link cons16 && cons16.Head is object[] { Length: 3 } tuple17 && tuple17[0] is "var")
+            if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "?" && cons13.Tail is Link cons15 && cons15.Head is object[] { Length: 3 } tuple16 && tuple16[0] is "var")
             {
-                object temp18 = Pass_epp.Run_loc_1(cons16.Head);
+                object temp17 = Pass_epp.Run_loc_1(cons15.Head);
+                _ = temp17;
+                object temp18 = Pass_epp.Run_count_args_3(cons15.Tail, temp17, tuple16[2]);
                 _ = temp18;
-                object temp19 = Pass_epp.Run_count_args_3(cons16.Tail, temp18, tuple17[2]);
-                _ = temp19;
-                object temp20 = new object[] { tuple17[2], temp19 };
-                object temp21 = Pass_epp.Run_macro_ref_1(cons16.Tail);
+                object temp19 = new object[] { tuple16[2], temp18 };
 
-                return new Link(temp20, temp21);
+                return TransferCons(temp19, () => Pass_epp.Step_Run_macro_ref_1(cons15.Tail));
             }
-            if (arg0 is Link cons22)
+            if (arg0 is Link cons20)
             {
-                next0 = cons22.Tail;
+                next0 = cons20.Tail;
                 continue;
             }
             throw NoClause("epp", "macro_ref", new object[] { arg0 });
@@ -4230,6 +4231,11 @@ internal static partial class Pass_epp
     // epp:evaluate_builtins/2
     internal static object Run_evaluate_builtins_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_evaluate_builtins_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_evaluate_builtins_2(object arg0, object arg1)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "call" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "atom" && tuple3[2] is "defined" && tuple2[3] is Link cons4 && ReferenceEquals(cons4.Tail, Empty) && arg1 is object[] { Length: 19 } tuple5 && tuple5[0] is "epp")
         {
             object temp6 = cons4.Head;
@@ -4257,19 +4263,18 @@ internal static partial class Pass_epp
         if (arg0 is Link cons14)
         {
             object temp15 = Pass_epp.Run_evaluate_builtins_2(cons14.Head, arg1);
-            object temp16 = Pass_epp.Run_evaluate_builtins_2(cons14.Tail, arg1);
 
-            return new Link(temp15, temp16);
+            return TransferCons(temp15, () => Pass_epp.Step_Run_evaluate_builtins_2(cons14.Tail, arg1));
         }
         if (Guard(() =>
         {
             return Builtin("erlang", "is_tuple", new object[] { arg0 });
         }))
         {
-            object temp17 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
-            object temp18 = Pass_epp.Run_evaluate_builtins_2(temp17, arg1);
+            object temp16 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
+            object temp17 = Pass_epp.Run_evaluate_builtins_2(temp16, arg1);
 
-            return Builtin("erlang", "list_to_tuple", new object[] { temp18 });
+            return Builtin("erlang", "list_to_tuple", new object[] { temp17 });
         }
 
         return arg0;

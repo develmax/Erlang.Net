@@ -85,7 +85,12 @@ internal static partial class Pass_beam_a
     }
 
     // beam_a:rename_instrs/1
-    internal static object Run_rename_instrs_1(object next0)
+    internal static object Run_rename_instrs_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_rename_instrs_1(arg0));
+    }
+
+    internal static object Step_Run_rename_instrs_1(object next0)
     {
         while (true)
         {
@@ -105,77 +110,69 @@ internal static partial class Pass_beam_a
             {
                 object temp15 = new object[] { "apply", tuple14[1] };
                 object temp16 = new object[] { "deallocate", tuple14[2] };
-                object temp17 = Pass_beam_a.Run_rename_instrs_1(cons13.Tail);
 
-                return ListOn(temp17, new object[] { temp15, temp16, "return" });
+                return TransferCons(temp15, () => TransferCons(temp16, () => TransferCons("return", () => Pass_beam_a.Step_Run_rename_instrs_1(cons13.Tail))));
             }
-            if (arg0 is Link cons18 && cons18.Head is object[] { Length: 4 } tuple19 && tuple19[0] is "call_last")
+            if (arg0 is Link cons17 && cons17.Head is object[] { Length: 4 } tuple18 && tuple18[0] is "call_last")
             {
-                object temp20 = new object[] { "call", tuple19[1], tuple19[2] };
-                object temp21 = new object[] { "deallocate", tuple19[3] };
-                object temp22 = Pass_beam_a.Run_rename_instrs_1(cons18.Tail);
+                object temp19 = new object[] { "call", tuple18[1], tuple18[2] };
+                object temp20 = new object[] { "deallocate", tuple18[3] };
 
-                return ListOn(temp22, new object[] { temp20, temp21, "return" });
+                return TransferCons(temp19, () => TransferCons(temp20, () => TransferCons("return", () => Pass_beam_a.Step_Run_rename_instrs_1(cons17.Tail))));
             }
-            if (arg0 is Link cons23 && cons23.Head is object[] { Length: 4 } tuple24 && tuple24[0] is "call_ext_last")
+            if (arg0 is Link cons21 && cons21.Head is object[] { Length: 4 } tuple22 && tuple22[0] is "call_ext_last")
             {
-                object temp25 = new object[] { "call_ext", tuple24[1], tuple24[2] };
-                object temp26 = new object[] { "deallocate", tuple24[3] };
-                object temp27 = Pass_beam_a.Run_rename_instrs_1(cons23.Tail);
+                object temp23 = new object[] { "call_ext", tuple22[1], tuple22[2] };
+                object temp24 = new object[] { "deallocate", tuple22[3] };
 
-                return ListOn(temp27, new object[] { temp25, temp26, "return" });
+                return TransferCons(temp23, () => TransferCons(temp24, () => TransferCons("return", () => Pass_beam_a.Step_Run_rename_instrs_1(cons21.Tail))));
             }
-            if (arg0 is Link cons28 && cons28.Head is object[] { Length: 3 } tuple29 && tuple29[0] is "call_only")
+            if (arg0 is Link cons25 && cons25.Head is object[] { Length: 3 } tuple26 && tuple26[0] is "call_only")
             {
-                object temp30 = new object[] { "call", tuple29[1], tuple29[2] };
-                object temp31 = Pass_beam_a.Run_rename_instrs_1(cons28.Tail);
+                object temp27 = new object[] { "call", tuple26[1], tuple26[2] };
 
-                return ListOn(temp31, new object[] { temp30, "return" });
+                return TransferCons(temp27, () => TransferCons("return", () => Pass_beam_a.Step_Run_rename_instrs_1(cons25.Tail)));
             }
-            if (arg0 is Link cons32 && cons32.Head is object[] { Length: 3 } tuple33 && tuple33[0] is "call_ext_only")
+            if (arg0 is Link cons28 && cons28.Head is object[] { Length: 3 } tuple29 && tuple29[0] is "call_ext_only")
             {
-                object temp34 = new object[] { "call_ext", tuple33[1], tuple33[2] };
-                object temp35 = Pass_beam_a.Run_rename_instrs_1(cons32.Tail);
+                object temp30 = new object[] { "call_ext", tuple29[1], tuple29[2] };
 
-                return ListOn(temp35, new object[] { temp34, "return" });
+                return TransferCons(temp30, () => TransferCons("return", () => Pass_beam_a.Step_Run_rename_instrs_1(cons28.Tail)));
             }
-            if (arg0 is Link cons36 && cons36.Head is object[] { Length: 2 } tuple37 && tuple37[0] is "%live")
+            if (arg0 is Link cons31 && cons31.Head is object[] { Length: 2 } tuple32 && tuple32[0] is "%live")
             {
-                next0 = cons36.Tail;
+                next0 = cons31.Tail;
                 continue;
             }
-            if (arg0 is Link cons38 && cons38.Head is object[] { Length: 4 } tuple39 && tuple39[0] is "get_list")
+            if (arg0 is Link cons33 && cons33.Head is object[] { Length: 4 } tuple34 && tuple34[0] is "get_list")
             {
                 if (Guard(() =>
                 {
-                    return Binary("=:=", tuple39[2], tuple39[1]);
+                    return Binary("=:=", tuple34[2], tuple34[1]);
                 }))
                 {
-                    object temp41 = new object[] { "get_tl", tuple39[1], tuple39[3] };
-                    object temp42 = new object[] { "get_hd", tuple39[1], tuple39[2] };
-                    object temp43 = Pass_beam_a.Run_rename_instrs_1(cons38.Tail);
+                    object temp36 = new object[] { "get_tl", tuple34[1], tuple34[3] };
+                    object temp37 = new object[] { "get_hd", tuple34[1], tuple34[2] };
 
-                    return ListOn(temp43, new object[] { temp41, temp42 });
+                    return TransferCons(temp36, () => TransferCons(temp37, () => Pass_beam_a.Step_Run_rename_instrs_1(cons33.Tail)));
                 }
                 if (Guard(() =>
                 {
                     return "true";
                 }))
                 {
-                    object temp44 = new object[] { "get_hd", tuple39[1], tuple39[2] };
-                    object temp45 = new object[] { "get_tl", tuple39[1], tuple39[3] };
-                    object temp46 = Pass_beam_a.Run_rename_instrs_1(cons38.Tail);
+                    object temp38 = new object[] { "get_hd", tuple34[1], tuple34[2] };
+                    object temp39 = new object[] { "get_tl", tuple34[1], tuple34[3] };
 
-                    return ListOn(temp46, new object[] { temp44, temp45 });
+                    return TransferCons(temp38, () => TransferCons(temp39, () => Pass_beam_a.Step_Run_rename_instrs_1(cons33.Tail)));
                 }
                 throw Failure("if_clause");
             }
-            if (arg0 is Link cons47)
+            if (arg0 is Link cons40)
             {
-                object temp48 = Pass_beam_a.Run_rename_instr_1(cons47.Head);
-                object temp49 = Pass_beam_a.Run_rename_instrs_1(cons47.Tail);
+                object temp41 = Pass_beam_a.Run_rename_instr_1(cons40.Head);
 
-                return new Link(temp48, temp49);
+                return TransferCons(temp41, () => Pass_beam_a.Step_Run_rename_instrs_1(cons40.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {

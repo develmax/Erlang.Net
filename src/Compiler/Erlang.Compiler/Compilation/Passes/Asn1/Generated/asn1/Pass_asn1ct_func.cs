@@ -307,11 +307,14 @@ internal static partial class Pass_asn1ct_func
     // asn1ct_func:call_args/2
     internal static object Run_call_args_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_call_args_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_call_args_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2)
         {
-            object temp3 = Pass_asn1ct_func.Run_call_args_2(cons2.Tail, Text(", "));
-
-            return ListOn(temp3, new object[] { arg1, cons2.Head });
+            return TransferCons(arg1, () => TransferCons(cons2.Head, () => Pass_asn1ct_func.Step_Run_call_args_2(cons2.Tail, Text(", "))));
         }
         if (ReferenceEquals(arg0, Empty))
         {

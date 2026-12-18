@@ -851,6 +851,11 @@ internal static partial class Pass_beam_trim
     // beam_trim:remap_block/2
     internal static object Run_remap_block_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_remap_block_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_remap_block_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && ReferenceEquals(tuple3[1], Empty) && tuple3[3] is object[] { Length: 5 } tuple4 && tuple4[0] is "debug_line")
         {
             object temp5 = Pass_beam_trim.Run_remap_args_2(tuple3[2], arg1);
@@ -867,29 +872,26 @@ internal static partial class Pass_beam_trim
             _ = temp9;
             object temp10 = ListOn(Empty, new object[] { });
             object temp11 = new object[] { "set", temp10, temp5, temp9 };
-            object temp12 = Pass_beam_trim.Run_remap_block_2(cons2.Tail, arg1);
 
-            return new Link(temp11, temp12);
+            return TransferCons(temp11, () => Pass_beam_trim.Step_Run_remap_block_2(cons2.Tail, arg1));
         }
-        if (arg0 is Link cons13 && cons13.Head is object[] { Length: 4 } tuple14 && tuple14[0] is "set" && tuple14[1] is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && tuple16[0] is "x" && ReferenceEquals(cons15.Tail, Empty))
+        if (arg0 is Link cons12 && cons12.Head is object[] { Length: 4 } tuple13 && tuple13[0] is "set" && tuple13[1] is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "x" && ReferenceEquals(cons14.Tail, Empty))
         {
-            object temp17 = Pass_beam_trim.Run_remap_args_2(tuple14[2], arg1);
-            _ = temp17;
-            object temp18 = new object[] { "set", tuple14[1], temp17, tuple14[3] };
-            object temp19 = Pass_beam_trim.Run_remap_block_2(cons13.Tail, arg1);
+            object temp16 = Pass_beam_trim.Run_remap_args_2(tuple13[2], arg1);
+            _ = temp16;
+            object temp17 = new object[] { "set", tuple13[1], temp16, tuple13[3] };
 
-            return new Link(temp18, temp19);
+            return TransferCons(temp17, () => Pass_beam_trim.Step_Run_remap_block_2(cons12.Tail, arg1));
         }
-        if (arg0 is Link cons20 && cons20.Head is object[] { Length: 4 } tuple21 && tuple21[0] is "set")
+        if (arg0 is Link cons18 && cons18.Head is object[] { Length: 4 } tuple19 && tuple19[0] is "set")
         {
-            object temp22 = Pass_beam_trim.Run_remap_args_2(tuple21[1], arg1);
-            _ = temp22;
-            object temp23 = Pass_beam_trim.Run_remap_args_2(tuple21[2], arg1);
-            _ = temp23;
-            object temp24 = new object[] { "set", temp22, temp23, tuple21[3] };
-            object temp25 = Pass_beam_trim.Run_remap_block_2(cons20.Tail, arg1);
+            object temp20 = Pass_beam_trim.Run_remap_args_2(tuple19[1], arg1);
+            _ = temp20;
+            object temp21 = Pass_beam_trim.Run_remap_args_2(tuple19[2], arg1);
+            _ = temp21;
+            object temp22 = new object[] { "set", temp20, temp21, tuple19[3] };
 
-            return new Link(temp24, temp25);
+            return TransferCons(temp22, () => Pass_beam_trim.Step_Run_remap_block_2(cons18.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

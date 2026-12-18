@@ -35,8 +35,17 @@ internal sealed class Asn1Services : IDisposable
     private readonly ConcurrentDictionary<string, SessionTable> databases = new(StringComparer.Ordinal);
     private long sequence;
 
-    internal Asn1Services(IReadOnlyDictionary<string, string> input)
+    private readonly Dictionary<string, byte[]>? files;
+    private readonly Dictionary<string, DateTime>? times;
+
+    internal Asn1Services(
+        IReadOnlyDictionary<string, string> input,
+        IReadOnlyDictionary<string, byte[]>? databaseFiles,
+        IReadOnlyDictionary<string, DateTime>? modificationTimes
+    )
     {
+        files = databaseFiles?.ToDictionary(pair => Normalize(pair.Key), pair => pair.Value, StringComparer.Ordinal);
+        times = modificationTimes?.ToDictionary(pair => Normalize(pair.Key), pair => pair.Value, StringComparer.Ordinal);
         foreach (var pair in input)
         {
             sources.Add(Normalize(pair.Key), pair.Value);
@@ -54,7 +63,20 @@ internal sealed class Asn1Services : IDisposable
             throw new InvalidDataException(PassDiagnostics.MissingAsnOutput);
         }
 
-        return outputs.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray(), StringComparer.Ordinal);
+        var result = outputs.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray(), StringComparer.Ordinal);
+        if (files is not null)
+        {
+            foreach (var entry in databases)
+            {
+                if (entry.Key.EndsWith(".asn1db", StringComparison.Ordinal))
+                {
+                    string name = Path.GetFileName(entry.Key);
+                    result.Add(name, Asn1Database.Write(name, entry.Value));
+                }
+            }
+        }
+
+        return result;
     }
 
     private object Open(string name, object flags)
@@ -84,6 +106,14 @@ internal sealed class Asn1Services : IDisposable
 
         return host.Invoke(module, method, args);
     }
+
+    // filelib:last_modified returns a calendar datetime. asn1_db:dbload/1
+    // compares this with {{0,0,0},{0,0,0}} when the source is unavailable.
+    private static object Timestamp(DateTime value) => new object[]
+    {
+        new object[] { (long)value.Year, (long)value.Month, (long)value.Day },
+        new object[] { (long)value.Hour, (long)value.Minute, (long)value.Second }
+    };
 
     private object Invoke(string module, string method, object[] args)
     {
@@ -128,15 +158,29 @@ internal sealed class Asn1Services : IDisposable
             case ("gen_server", "call" or "cast") when args[0] is Server server:
                 return server.Dispatch(method, args[1]);
             case ("filelib", "last_modified"):
-                // All sources predate all snapshots in this private compilation.
-                // asn1_db:path_find compares timestamps only for freshness.
                 string path = Normalize(Characters(args[0]));
-
-                return databases.ContainsKey(path) ? 2L : sources.ContainsKey(path) ? 1L : 0L;
-            case ("ets", "file2tab"):
-                if (!databases.TryGetValue(Normalize(Characters(args[0])), out var snapshot))
+                if (databases.ContainsKey(path))
                 {
-                    return new object[] { "error", "enoent" };
+                    return Timestamp(DateTime.MaxValue);
+                }
+
+                return sources.ContainsKey(path) || files?.ContainsKey(path) == true
+                    ? Timestamp(times?.GetValueOrDefault(path) ?? DateTime.MinValue)
+                    : 0L;
+            case ("ets", "file2tab"):
+                string file = Normalize(Characters(args[0]));
+                if (!databases.TryGetValue(file, out var snapshot))
+                {
+                    if (files is null || !files.TryGetValue(file, out var bytes))
+                    {
+                        return new object[] { "error", "enoent" };
+                    }
+
+                    snapshot = Asn1Database.Read(bytes);
+                    if (snapshot is null)
+                    {
+                        return new object[] { "error", "badfile" };
+                    }
                 }
 
                 object id = new object();

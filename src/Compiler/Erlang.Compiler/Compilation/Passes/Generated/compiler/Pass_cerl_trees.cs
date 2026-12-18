@@ -360,12 +360,16 @@ internal static partial class Pass_cerl_trees
     // cerl_trees:map_list/2
     internal static object Run_map_list_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_map_list_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_map_list_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2)
         {
             object temp3 = Pass_cerl_trees.Run_map_2(arg0, cons2.Head);
-            object temp4 = Pass_cerl_trees.Run_map_list_2(arg0, cons2.Tail);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_cerl_trees.Step_Run_map_list_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
@@ -377,14 +381,18 @@ internal static partial class Pass_cerl_trees
     // cerl_trees:map_pairs/2
     internal static object Run_map_pairs_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_map_pairs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_map_pairs_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = Pass_cerl_trees.Run_map_2(arg0, tuple3[0]);
             object temp5 = Pass_cerl_trees.Run_map_2(arg0, tuple3[1]);
             object temp6 = new object[] { temp4, temp5 };
-            object temp7 = Pass_cerl_trees.Run_map_pairs_2(arg0, cons2.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_cerl_trees.Step_Run_map_pairs_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {

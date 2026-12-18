@@ -296,6 +296,21 @@ internal static partial class Pass_beam_ssa_dead
         object arg3
     )
     {
+        return CompleteTransfers(Step_Run_shortcut_sw_list_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_shortcut_sw_list_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new object[] { "=:=", arg1, tuple3[0] };
@@ -323,14 +338,13 @@ internal static partial class Pass_beam_ssa_dead
             }
             _ = temp13;
             object temp16 = new object[] { tuple3[0], tuple14[3] };
-            object temp17 = Pass_beam_ssa_dead.Run_shortcut_sw_list_4(
+
+            return TransferCons(temp16, () => Pass_beam_ssa_dead.Step_Run_shortcut_sw_list_4(
                 cons2.Tail,
                 arg1,
                 arg2,
                 arg3
-            );
-
-            return new Link(temp16, temp17);
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2622,7 +2636,12 @@ internal static partial class Pass_beam_ssa_dead
     }
 
     // beam_ssa_dead:opt_redundant_tests/3
-    internal static object Run_opt_redundant_tests_3(object next0, object next1, object next2)
+    internal static object Run_opt_redundant_tests_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_opt_redundant_tests_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_opt_redundant_tests_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -2657,67 +2676,64 @@ internal static partial class Pass_beam_ssa_dead
                         object temp15 = Pass_beam_ssa_dead.Run_update_successors_3(temp9, entry6, arg2);
                         _ = temp15;
                         object temp16 = new object[] { cons2.Head, temp9 };
-                        object temp17 = Pass_beam_ssa_dead.Run_opt_redundant_tests_3(cons2.Tail, arg1, temp15);
 
-                        return new Link(temp16, temp17);
+                        return TransferCons(temp16, () => Pass_beam_ssa_dead.Step_Run_opt_redundant_tests_3(cons2.Tail, arg1, temp15));
                     }
-                    if (temp13 is object[] { Length: 4 } tuple18 && tuple18[0] is "new_test")
+                    if (temp13 is object[] { Length: 4 } tuple17 && tuple17[0] is "new_test")
                     {
-                        object temp19 = Pass_beam_ssa_dead.Run_update_successors_6(
+                        object temp18 = Pass_beam_ssa_dead.Run_update_successors_6(
                             temp9,
-                            tuple18[1],
-                            tuple18[2],
-                            tuple18[3],
+                            tuple17[1],
+                            tuple17[2],
+                            tuple17[3],
                             entry6,
                             arg2
                         );
-                        _ = temp19;
-                        object temp20 = new object[] { cons2.Head, temp9 };
-                        object temp21 = Pass_beam_ssa_dead.Run_opt_redundant_tests_3(cons2.Tail, arg1, temp19);
+                        _ = temp18;
+                        object temp19 = new object[] { cons2.Head, temp9 };
 
-                        return new Link(temp20, temp21);
+                        return TransferCons(temp19, () => Pass_beam_ssa_dead.Step_Run_opt_redundant_tests_3(cons2.Tail, arg1, temp18));
                     }
-                    if (temp13 is object[] { Length: 4 } tuple22 && tuple22[0] is "old_test")
+                    if (temp13 is object[] { Length: 4 } tuple20 && tuple20[0] is "old_test")
                     {
-                        object temp23 = temp9;
-                        object result24;
-                        if (temp23 is object[] { Length: 4 } tuple25 && tuple25[0] is "b_blk" && tuple25[3] is object[] { Length: 5 } tuple26 && tuple26[0] is "b_br" && Same(tuple26[2], tuple22[2]))
+                        object temp21 = temp9;
+                        object result22;
+                        if (temp21 is object[] { Length: 4 } tuple23 && tuple23[0] is "b_blk" && tuple23[3] is object[] { Length: 5 } tuple24 && tuple24[0] is "b_br" && Same(tuple24[2], tuple20[2]))
                         {
-                            object temp27 = tuple25[3];
-                            var record28 = (object[])Record(temp27, "b_br", 5).Clone();
-                            record28[2] = tuple22[3];
-                            object temp29 = record28;
-                            object temp30 = Pass_beam_ssa.Run_normalize_1(temp29);
-                            _ = temp30;
-                            object temp31 = temp9;
-                            var record32 = (object[])Record(temp31, "b_blk", 4).Clone();
-                            record32[2] = tuple22[1];
-                            record32[3] = temp30;
-                            result24 = record32;
+                            object temp25 = tuple23[3];
+                            var record26 = (object[])Record(temp25, "b_br", 5).Clone();
+                            record26[2] = tuple20[3];
+                            object temp27 = record26;
+                            object temp28 = Pass_beam_ssa.Run_normalize_1(temp27);
+                            _ = temp28;
+                            object temp29 = temp9;
+                            var record30 = (object[])Record(temp29, "b_blk", 4).Clone();
+                            record30[2] = tuple20[1];
+                            record30[3] = temp28;
+                            result22 = record30;
                         }
-                        else if (temp23 is object[] { Length: 4 } tuple33 && tuple33[0] is "b_blk")
+                        else if (temp21 is object[] { Length: 4 } tuple31 && tuple31[0] is "b_blk")
                         {
-                            object temp34 = temp23;
-                            var record35 = (object[])Record(temp34, "b_blk", 4).Clone();
-                            record35[2] = tuple22[1];
-                            result24 = record35;
+                            object temp32 = temp21;
+                            var record33 = (object[])Record(temp32, "b_blk", 4).Clone();
+                            record33[2] = tuple20[1];
+                            result22 = record33;
                         }
                         else
                         {
-                            throw Failure("case_clause", temp23);
+                            throw Failure("case_clause", temp21);
                         }
-                        object temp36 = result24;
-                        _ = temp36;
-                        object temp37 = Pass_beam_ssa_dead.Run_update_successors_3(temp36, entry6, arg2);
-                        _ = temp37;
-                        object temp38 = new object[] { cons2.Head, temp36 };
-                        object temp39 = Pass_beam_ssa_dead.Run_opt_redundant_tests_3(cons2.Tail, arg1, temp37);
+                        object temp34 = result22;
+                        _ = temp34;
+                        object temp35 = Pass_beam_ssa_dead.Run_update_successors_3(temp34, entry6, arg2);
+                        _ = temp35;
+                        object temp36 = new object[] { cons2.Head, temp34 };
 
-                        return new Link(temp38, temp39);
+                        return TransferCons(temp36, () => Pass_beam_ssa_dead.Step_Run_opt_redundant_tests_3(cons2.Tail, arg1, temp35));
                     }
                     throw Failure("case_clause", temp13);
                 }
-                if (temp3 is Table map40)
+                if (temp3 is Table map37)
                 {
                     next0 = cons2.Tail;
                     next1 = arg1;

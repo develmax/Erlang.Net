@@ -929,23 +929,22 @@ internal static partial class Pass_beam_jump
                 object temp6 = new object[] { "scope", arg1 };
                 object temp7 = new Link(temp6, tuple3[1]);
                 object temp8 = new object[] { "line", temp7 };
-                object temp9 = Pass_beam_jump.Run_add_scope_2(cons2.Tail, arg1);
 
-                return new Link(temp8, temp9);
+                return TransferCons(temp8, () => Pass_beam_jump.Step_Run_add_scope_2(cons2.Tail, arg1));
             }
             if (temp4 is "true")
             {
-                object temp10 = cons2.Head;
+                object temp9 = cons2.Head;
 
-                return TransferCons(temp10, () => Pass_beam_jump.Step_Run_add_scope_2(cons2.Tail, arg1));
+                return TransferCons(temp9, () => Pass_beam_jump.Step_Run_add_scope_2(cons2.Tail, arg1));
             }
             throw Failure("case_clause", temp4);
         }
-        if (arg0 is Link cons11)
+        if (arg0 is Link cons10)
         {
-            object temp12 = cons11.Head;
+            object temp11 = cons10.Head;
 
-            return TransferCons(temp12, () => Pass_beam_jump.Step_Run_add_scope_2(cons11.Tail, arg1));
+            return TransferCons(temp11, () => Pass_beam_jump.Step_Run_add_scope_2(cons10.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1676,7 +1675,12 @@ internal static partial class Pass_beam_jump
     }
 
     // beam_jump:prune_redundant_values/2
-    internal static object Run_prune_redundant_values_2(object next0, object next1)
+    internal static object Run_prune_redundant_values_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_prune_redundant_values_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_prune_redundant_values_2(object next0, object next1)
     {
         while (true)
         {
@@ -1690,9 +1694,7 @@ internal static partial class Pass_beam_jump
             }
             if (arg0 is Link cons4 && cons4.Tail is Link cons5)
             {
-                object temp6 = Pass_beam_jump.Run_prune_redundant_values_2(cons5.Tail, arg1);
-
-                return ListOn(temp6, new object[] { cons4.Head, cons5.Head });
+                return TransferCons(cons4.Head, () => TransferCons(cons5.Head, () => Pass_beam_jump.Step_Run_prune_redundant_values_2(cons5.Tail, arg1)));
             }
             if (ReferenceEquals(arg0, Empty))
             {
