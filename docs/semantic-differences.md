@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2598 - Source rules and job state
+
+The [build environment](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/windows.build.mk) supplies historical paths, seed compiler, target, wx availability and warning policy. The reader models selected make expressions without invoking a shell. Installation layout and generator staging still require source mapping.
+
 ## Part 2597 - Database and loader scope
 
 The trusted transform path implements selected code operations for one private runtime. The ASN.1 host exchanges the protected set files emitted by asn1_db. ETS owner metadata and row order are not reproducible file content. Other table kinds, extended verification modes and arbitrary log recovery are outside these checks.

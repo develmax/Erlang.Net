@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2598 - Windows build rules
+
+Reviewed pinned OTP make/otp.mk.in, application makefiles, vsn.mk and configure sources (Apache-2.0). Reuse OtpMakeTargets, BCL regular expressions and embedded resources. MSBuild evaluation does not implement GNU make semantics. Read the flag-bearing subset as inert data without shell calls or a new dependency.
+
 ## Part 2597 - ASN.1 database interchange
 
 Reviewed OTP-29.1.1 asn1_db.erl, ets.erl, disk_log.hrl and disk_log_1.erl (Apache-2.0).

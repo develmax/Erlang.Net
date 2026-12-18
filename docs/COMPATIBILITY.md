@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2598 - Windows release recipes
+
+The [focused sample](validation/part-2598-build-rules/README.md) covers 56 working directories. Matching profile values precede physical header binding. The reader supports the pinned recipe subset and requires six external job inputs.
+
 ## Part 2597 - ASN.1 and transform state
 
 The [BER comparison](validation/part-2597-compiler-inputs/comparison.json) covers five files and ten paired ERTS codec examples. The host shares one transform process per compilation and uses the runtime registry for explicit replacement. General code server equivalence and arbitrary ASN.1 options remain unverified.

@@ -1,0 +1,13 @@
+Unhandled exception. System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.IO.InvalidDataException: Unsupported or cyclic OTP build definition. /daily_build/otp_src/lib/asn1/src
+   at OtpWindowsReleaseProfiles.Profile(OtpBuildRules rules, String compiler, String directory, String source) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpWindowsReleaseProfiles.cs:line 148
+   at OtpWindowsReleaseProfiles.Build(String relative, String source, Boolean local) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpWindowsReleaseProfiles.cs:line 76
+   at OtpWindowsReleaseProfiles.FindForSource(String application, String relativeSource, String physicalSource) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpWindowsReleaseProfiles.cs:line 64
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+   at Program.<Main>$(String[] args) in <repository>\artifacts\beam-local\part-2593-integrated\phase74\part2598\profile\Program.cs:line 20

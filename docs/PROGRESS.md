@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2598 - Windows build inputs
+
+The [recipe comparison](validation/part-2598-build-rules/README.md) preserved 1,366 profiles across 34 applications. All 91 sampled files matched OTP, including the 11 rechecked targets. The full connected gate is pending.
+
 ## Part 2597 - Compiler input checkpoint
 
 [Five complete BEAM comparisons](validation/part-2597-compiler-inputs/README.md) passed for parameterized types, object classes, recursion, a large enumeration and its importing module. The independent focused run passed 8/8. The full project and Windows release checks are pending.

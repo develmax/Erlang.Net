@@ -1,0 +1,21 @@
+[
+  {
+    "equal": true,
+    "module": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "runs": {
+      "candidate": {
+        "codec": "bb769ac8b6540d812dff3fcea353e0ac71c33d4b076cb9df9f70794a9a2d571e",
+        "exit": 0,
+        "image": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+        "output": "a5ffe93c90323fcd49603af176514d0bd0cf34b15cc2f1a6957fcf6f590f601c"
+      },
+      "reference": {
+        "codec": "bb769ac8b6540d812dff3fcea353e0ac71c33d4b076cb9df9f70794a9a2d571e",
+        "exit": 0,
+        "image": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+        "output": "a5ffe93c90323fcd49603af176514d0bd0cf34b15cc2f1a6957fcf6f590f601c"
+      }
+    },
+    "script": "docs/validation/part-2119-shared-tuple-branches/native/asn.eval"
+  }
+]

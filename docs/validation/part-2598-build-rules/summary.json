@@ -1,0 +1,607 @@
+{
+  "Different": 0,
+  "Equal": 91,
+  "SourceRejected": 0,
+  "Unsupported": 0,
+  "applications": 34,
+  "base": "a87c40c840d00731a91125c6ce3a6871008940c5",
+  "before": "1597cf4003530d5dfea0207363475d46be313fb80c4da30abc1fc3c7921a3fd4",
+  "directories": 56,
+  "files": [
+    {
+      "bytes": 373708,
+      "module": "lib/wx-2.7/ebin/gl.beam",
+      "sha256": "a3e5d6ac464b8ecef44b6969492b46a5e93c6a198a5e98e3440d30145bcc70a0",
+      "source": "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/wx/src/gen/gl.erl"
+    },
+    {
+      "bytes": 340904,
+      "module": "lib/compiler-10.0.6/ebin/core_parse.beam",
+      "sha256": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37",
+      "source": "/daily_build/otp_src/lib/compiler/src/core_parse.erl"
+    },
+    {
+      "bytes": 249620,
+      "module": "lib/erts-17.1/ebin/erlang.beam",
+      "sha256": "f7cf9daa675da37cfeb5d03f685b3127a4b5d9b09350376d3fdfb55948b875bc",
+      "source": "/daily_build/otp_src/erts/preloaded/src/erlang.erl"
+    },
+    {
+      "bytes": 180548,
+      "module": "lib/mnesia-4.27/ebin/mnesia.beam",
+      "sha256": "c07107d8d1e39c5eb60b07bec91c620b0163189aca7edaef0586a126d9d1bcab",
+      "source": "/daily_build/otp_src/lib/mnesia/src/mnesia.erl"
+    },
+    {
+      "bytes": 168012,
+      "module": "lib/asn1-5.5.2/ebin/asn1ct_rtt.beam",
+      "sha256": "693c48b9b194544f2bef0e273dc2f7215c4d0499420f59543e15a69716bcc3d5",
+      "source": "/daily_build/otp_src/lib/asn1/src/asn1ct_rtt.erl"
+    },
+    {
+      "bytes": 126768,
+      "module": "lib/crypto-5.10/ebin/crypto.beam",
+      "sha256": "d0ff5973fead5133a5d7cce5ec75b1430e98634424ef46f3ddaa9bca7cd50cbf",
+      "source": "/daily_build/otp_src/lib/crypto/src/crypto.erl"
+    },
+    {
+      "bytes": 118192,
+      "module": "lib/public_key-1.21.7/ebin/public_key.beam",
+      "sha256": "13050fe3d7832004cb6385cce88281d08adaee0a444f24cf9547622d0c66dd21",
+      "source": "/daily_build/otp_src/lib/public_key/src/public_key.erl"
+    },
+    {
+      "bytes": 101952,
+      "module": "lib/diameter-2.7.2/ebin/diameter_gen_base_rfc3588.beam",
+      "sha256": "1037dcfc8443cd9784e004f32d52f95bf71a797db119c5013a3f558de602a908",
+      "source": "/daily_build/otp_src/lib/diameter/src/gen/diameter_gen_base_rfc3588.erl"
+    },
+    {
+      "bytes": 99008,
+      "module": "lib/eldap-1.3.1/ebin/ELDAPv3.beam",
+      "sha256": "f137904a4b15ce2fc382264b168b606ab9728b7a5a7c8d641c6937d87cb2ed9d",
+      "source": "/daily_build/otp_src/lib/eldap/src/../ebin/ELDAPv3.erl"
+    },
+    {
+      "bytes": 95008,
+      "module": "lib/ssl-11.7.7/ebin/ssl.beam",
+      "sha256": "baaae23899f632c60864fff57e81ae5fd68c3bda1c986ae9e5a48f3c15bb69da",
+      "source": "/daily_build/otp_src/lib/ssl/src/ssl.erl"
+    },
+    {
+      "bytes": 89632,
+      "module": "lib/asn1-5.5.2/ebin/asn1ct.beam",
+      "sha256": "5f769bd1605f0a2f19efc74fb93276c90e933340cd5ccb67516024589503f50f",
+      "source": "/daily_build/otp_src/lib/asn1/src/asn1ct.erl"
+    },
+    {
+      "bytes": 72184,
+      "module": "lib/ssh-6.0.6/ebin/ssh.beam",
+      "sha256": "78ee0f18fd5502f806725f05a0da0b3a61a3491a4fc53db6b65bf1c14be4de4b",
+      "source": "/daily_build/otp_src/lib/ssh/src/ssh.erl"
+    },
+    {
+      "bytes": 67400,
+      "module": "lib/eldap-1.3.1/ebin/eldap.beam",
+      "sha256": "598d516cc4eb0d41d413ff764554803199c8e6d231efd519d275182a1b45bffb",
+      "source": "/daily_build/otp_src/lib/eldap/src/eldap.erl"
+    },
+    {
+      "bytes": 66472,
+      "module": "lib/snmp-5.20.5/ebin/snmpc.beam",
+      "sha256": "623e6d0dfcbc26a8d869717ca8150f09d08018a24ab49de26588743701ac73f1",
+      "source": "/daily_build/otp_src/lib/snmp/src/compile/snmpc.erl"
+    },
+    {
+      "bytes": 66372,
+      "module": "lib/inets-9.8/ebin/httpc.beam",
+      "sha256": "8b7ca9137a007ffbdb8832a21c74b1aa829fdc8ae7794b39c7a009459429202e",
+      "source": "/daily_build/otp_src/lib/inets/src/http_client/httpc.erl"
+    },
+    {
+      "bytes": 62688,
+      "module": "lib/snmp-5.20.5/ebin/snmpa.beam",
+      "sha256": "4264b4f9f20771a10101f843a8d59dfb137b2b9b7e74cf256947709386870712",
+      "source": "/daily_build/otp_src/lib/snmp/src/agent/snmpa.erl"
+    },
+    {
+      "bytes": 55228,
+      "module": "lib/megaco-4.9.2/ebin/megaco.beam",
+      "sha256": "580c34ab5cc58b56e9b574ad20d4044315ea921189e5165dcbc22e59ee543310",
+      "source": "/daily_build/otp_src/lib/megaco/src/app/megaco.erl"
+    },
+    {
+      "bytes": 54484,
+      "module": "lib/observer-2.19/ebin/observer_wx.beam",
+      "sha256": "ee5da51702b973aef817c2b84b0da93970c4128d84542a63f7962f41cacfe0eb",
+      "source": "/daily_build/otp_src/lib/observer/src/observer_wx.erl"
+    },
+    {
+      "bytes": 45788,
+      "module": "lib/syntax_tools-4.1.1/ebin/merl.beam",
+      "sha256": "73c086806cce19f87073861bd599f90cf6dd0a9c4e6c2876ee96beb3f6bf9115",
+      "source": "/daily_build/otp_src/lib/syntax_tools/src/merl.erl"
+    },
+    {
+      "bytes": 45384,
+      "module": "lib/crypto-5.10/ebin/crypto_ec_curves.beam",
+      "sha256": "48d80123640f2e2eed5efa9a63d95bfcbc8e82056dccf4e85dd371ac891f9d15",
+      "source": "/daily_build/otp_src/lib/crypto/src/crypto_ec_curves.erl"
+    },
+    {
+      "bytes": 42296,
+      "module": "lib/compiler-10.0.6/ebin/beam_asm.beam",
+      "sha256": "88871a9c8e47ae6de75c8eaeb05a24150cc83abb62dd47bc2c59b75b7cea5879",
+      "source": "/daily_build/otp_src/lib/compiler/src/beam_asm.erl"
+    },
+    {
+      "bytes": 37964,
+      "module": "lib/wx-2.7/ebin/wx_object.beam",
+      "sha256": "55597dd65428c77bd9c1a4a1482d6e92314d1cceba1a441661064fd765667a87",
+      "source": "/daily_build/otp_src/lib/wx/src/wx_object.erl"
+    },
+    {
+      "bytes": 35812,
+      "module": "lib/dialyzer-6.0.3/ebin/dialyzer_iplt.beam",
+      "sha256": "bac58c12618b0f880b4f3c7d9afa33323ca87cd55821afab14bdae388137823e",
+      "source": "/daily_build/otp_src/lib/dialyzer/src/dialyzer_iplt.erl"
+    },
+    {
+      "bytes": 34288,
+      "module": "lib/dialyzer-6.0.3/ebin/dialyzer_cl_parse.beam",
+      "sha256": "53d041eeb350d89f6d333d757791e7196d8a69193279d07cf7a69e66d171f68d",
+      "source": "/daily_build/otp_src/lib/dialyzer/src/dialyzer_cl_parse.erl"
+    },
+    {
+      "bytes": 33724,
+      "module": "lib/os_mon-2.12/ebin/memsup.beam",
+      "sha256": "fc7dbf3334b2b38eac73bb263618539a97cb0f9fe020a6896726e532ece51871",
+      "source": "/daily_build/otp_src/lib/os_mon/src/memsup.erl"
+    },
+    {
+      "bytes": 32460,
+      "module": "lib/dialyzer-6.0.3/ebin/dialyzer_cplt.beam",
+      "sha256": "f5d516c0207e955909e6657e65856caa9e9c15dc765721539d16b1cedfa175d1",
+      "source": "/daily_build/otp_src/lib/dialyzer/src/dialyzer_cplt.erl"
+    },
+    {
+      "bytes": 28976,
+      "module": "lib/common_test-1.31.2/ebin/ct_property_test.beam",
+      "sha256": "e8b790ba37b239bcd71d304f1177c009dbd009c3438beaa5ea1cb8cab25123b3",
+      "source": "/daily_build/otp_src/lib/common_test/src/ct_property_test.erl"
+    },
+    {
+      "bytes": 24480,
+      "module": "lib/kernel-11.0.4/ebin/erl_epmd.beam",
+      "sha256": "a8dbb9fb248f17b85d30055d99393a5e2d7479a7d246b5aca7d20edd0ac8067e",
+      "source": "/daily_build/otp_src/lib/kernel/src/erl_epmd.erl"
+    },
+    {
+      "bytes": 20736,
+      "module": "lib/dialyzer-6.0.3/ebin/dialyzer_plt.beam",
+      "sha256": "9a2983a3439cd094d693aafd4de765336f1f9203dd0cd16d23bed6fd119d3c88",
+      "source": "/daily_build/otp_src/lib/dialyzer/src/dialyzer_plt.erl"
+    },
+    {
+      "bytes": 18484,
+      "module": "lib/edoc-1.5/ebin/edoc_doclet.beam",
+      "sha256": "391d65a69d9f327c0a1eb89cec179111dee0a2ce2624e8bc2ad04ecaa0c54fd8",
+      "source": "/daily_build/otp_src/lib/edoc/src/edoc_doclet.erl"
+    },
+    {
+      "bytes": 17592,
+      "module": "lib/syntax_tools-4.1.1/ebin/merl_transform.beam",
+      "sha256": "fb0f7a99ff86675ce3ed0e55bece960308b53fe61a1020e52d4f1de4c36a9994",
+      "source": "/daily_build/otp_src/lib/syntax_tools/src/merl_transform.erl"
+    },
+    {
+      "bytes": 15692,
+      "module": "lib/common_test-1.31.2/ebin/cte_track.beam",
+      "sha256": "609e78874ac8414b7f7d1ba90f97872f52452cb4ec486e81b89ec04ef151ee54",
+      "source": "/daily_build/otp_src/lib/common_test/src/cte_track.erl"
+    },
+    {
+      "bytes": 14760,
+      "module": "lib/snmp-5.20.5/doc/examples/ex2/snmp_ex2_manager.beam",
+      "sha256": "edd68ff859ef57bbf7f37ac5d64840b9a9495e394f2bbcae1131d18e05429100",
+      "source": "/daily_build/otp_src/lib/snmp/examples/ex2/snmp_ex2_manager.erl"
+    },
+    {
+      "bytes": 14460,
+      "module": "lib/sasl-4.4/doc/examples/ebin/target_system.beam",
+      "sha256": "01a6c1ba2cf99c1c48346e8dd227c46251b8e882748c14affb07e0927620e496",
+      "source": "/daily_build/otp_src/lib/sasl/examples/src/target_system.erl"
+    },
+    {
+      "bytes": 14336,
+      "module": "lib/snmp-5.20.5/doc/examples/ex2/snmp_ex2_simple_standard_test.beam",
+      "sha256": "d6c2ef1fdcd9578abe36b77a54caa34bd68f7e15af9d5b43ed2ea52978fd7d4a",
+      "source": "/daily_build/otp_src/lib/snmp/examples/ex2/snmp_ex2_simple_standard_test.erl"
+    },
+    {
+      "bytes": 12640,
+      "module": "lib/dialyzer-6.0.3/ebin/typer.beam",
+      "sha256": "7e17ecd1111578536cec2f3ce7a5944e75cf8c6b792c9f7ab00ffb51ec00a209",
+      "source": "/daily_build/otp_src/lib/dialyzer/src/typer.erl"
+    },
+    {
+      "bytes": 12480,
+      "module": "lib/wx-2.7/doc/examples/demo/ex_htmlWindow.beam",
+      "sha256": "317f2cc3648bf825fad37a39c638d8d43a0fd82b7fff858c7bb3c244f22931da",
+      "source": "/daily_build/otp_src/lib/wx/examples/demo/ex_htmlWindow.erl"
+    },
+    {
+      "bytes": 11216,
+      "module": "lib/public_key-1.21.7/ebin/pubkey_translation.beam",
+      "sha256": "e697b80a40875c243ba6146b33d3573d396d1aa79d7a755492c8204f7d6ec454",
+      "source": "/daily_build/otp_src/lib/public_key/src/pubkey_translation.erl"
+    },
+    {
+      "bytes": 10956,
+      "module": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_transform.beam",
+      "sha256": "0a549e89f65908b8dbc3d6c1d7167e95a4148e08df63b9e8226a192cabf6916c",
+      "source": "/daily_build/otp_src/lib/megaco/examples/meas/megaco_codec_transform.erl"
+    },
+    {
+      "bytes": 10668,
+      "module": "lib/wx-2.7/doc/examples/sudoku/sudoku.beam",
+      "sha256": "b0ef5d81d5e7938170238ebdfa109a559753dcd65556a867de161e9db58e0e1d",
+      "source": "/daily_build/otp_src/lib/wx/examples/sudoku/sudoku.erl"
+    },
+    {
+      "bytes": 10372,
+      "module": "lib/snmp-5.20.5/ebin/snmpc_misc.beam",
+      "sha256": "9f8acdc13ff54b0ee2171b1a05b9829234f50c11e119a2371dde620882410765",
+      "source": "/daily_build/otp_src/lib/snmp/src/compile/snmpc_misc.erl"
+    },
+    {
+      "bytes": 10008,
+      "module": "lib/syntax_tools-4.1.1/ebin/erl_comment_scan.beam",
+      "sha256": "a1ba02e377917b32572bd988fdadccbf219eaedef26c0b28befa0d6302946104",
+      "source": "/daily_build/otp_src/lib/syntax_tools/src/erl_comment_scan.erl"
+    },
+    {
+      "bytes": 9660,
+      "module": "lib/megaco-4.9.2/ebin/megaco_flex_scanner.beam",
+      "sha256": "2bebfcf847e40edaaa85647edd386b72eb13e2e815385be4e2dd7cd3e8b61028",
+      "source": "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/megaco/src/flex/megaco_flex_scanner.erl"
+    },
+    {
+      "bytes": 9588,
+      "module": "lib/reltool-1.1/ebin/reltool_fgraph.beam",
+      "sha256": "19fa2cc7fa7f9b7aaeca2f3d48a9cd9569b154759281d31bd0c8dd2047eb7b2f",
+      "source": "/daily_build/otp_src/lib/reltool/src/reltool_fgraph.erl"
+    },
+    {
+      "bytes": 9060,
+      "module": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+      "sha256": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+      "source": "/daily_build/otp_src/lib/asn1/src/asn1ct_func.erl"
+    },
+    {
+      "bytes": 8416,
+      "module": "lib/snmp-5.20.5/doc/examples/ex1/ex1.beam",
+      "sha256": "4421e4ea7846dd191bad4c0b7f09f2fab1b98ab5dcabef1a5d1031fee1b3e24f",
+      "source": "/daily_build/otp_src/lib/snmp/examples/ex1/ex1.erl"
+    },
+    {
+      "bytes": 7600,
+      "module": "lib/snmp-5.20.5/ebin/snmp_mini_mib.beam",
+      "sha256": "8da5fa83efbe393a437f7ba2323d7b992b02361d2d1f58ff1bd990b8b8349426",
+      "source": "/daily_build/otp_src/lib/snmp/src/misc/snmp_mini_mib.erl"
+    },
+    {
+      "bytes": 7336,
+      "module": "lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam",
+      "sha256": "204dd4f915c68e7244792db783d894d2f11399cd39714fbbb934f87119702855",
+      "source": "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/lib/megaco/src/flex/megaco_flex_scanner_handler.erl"
+    },
+    {
+      "bytes": 7004,
+      "module": "lib/megaco-4.9.2/ebin/megaco_ber_encoder.beam",
+      "sha256": "efed00e46ff0412ad3b7cda68f432faa1fd0540cb28632c4225a26a45390eb2a",
+      "source": "/daily_build/otp_src/lib/megaco/src/binary/megaco_ber_encoder.erl"
+    },
+    {
+      "bytes": 6556,
+      "module": "lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam",
+      "sha256": "8a84b907a1ebc02229cf006deeea2327f3a1d517791d6be9ea1630003d578260",
+      "source": "/daily_build/otp_src/lib/common_test/proper_ext/ct_quickcheck_ext.erl"
+    },
+    {
+      "bytes": 6324,
+      "module": "lib/tools-4.2.3/ebin/xref_scanner.beam",
+      "sha256": "f4255e3dfd2f2e575a955db60a761b440f0a35a434707cb3cd0c5b22fb66ff9a",
+      "source": "/daily_build/otp_src/lib/tools/src/xref_scanner.erl"
+    },
+    {
+      "bytes": 6100,
+      "module": "lib/megaco-4.9.2/ebin/megaco_per_encoder.beam",
+      "sha256": "a317b50c63aabe995cb9ccf23faad29218c3b27623a53c94e2e281f3399134c0",
+      "source": "/daily_build/otp_src/lib/megaco/src/binary/megaco_per_encoder.erl"
+    },
+    {
+      "bytes": 5888,
+      "module": "lib/common_test-1.31.2/ebin/ct_event.beam",
+      "sha256": "2399c2a849d7e97e993b7e01f81cf59d73a31fb22f9f59ca1529768a9197a29c",
+      "source": "/daily_build/otp_src/lib/common_test/src/ct_event.erl"
+    },
+    {
+      "bytes": 5480,
+      "module": "lib/compiler-10.0.6/ebin/beam_flatten.beam",
+      "sha256": "4c9ba7b55d71be71cb990df7ada1318b4a97c9c0c22daa264b0715b6aa9bfc46",
+      "source": "/daily_build/otp_src/lib/compiler/src/beam_flatten.erl"
+    },
+    {
+      "bytes": 5096,
+      "module": "lib/dialyzer-6.0.3/ebin/dialyzer_worker.beam",
+      "sha256": "46ff884be8a72ff325ac42f3f8330cef1c02a7d2b4ba07dfc1bb0d7d03fa4746",
+      "source": "/daily_build/otp_src/lib/dialyzer/src/dialyzer_worker.erl"
+    },
+    {
+      "bytes": 4896,
+      "module": "lib/ssl-11.7.7/doc/examples/ebin/client_server.beam",
+      "sha256": "c1441d324368ecd92f2d50162a06bde9e04ebd89c7f761b4531d926e3808f99c",
+      "source": "/daily_build/otp_src/lib/ssl/examples/src/client_server.erl"
+    },
+    {
+      "bytes": 4392,
+      "module": "lib/edoc-1.5/ebin/edoc_report.beam",
+      "sha256": "98698170ada02375b8a889d0b16bff3674ce4807853909b740912ea58a053d39",
+      "source": "/daily_build/otp_src/lib/edoc/src/edoc_report.erl"
+    },
+    {
+      "bytes": 4304,
+      "module": "lib/megaco-4.9.2/ebin/megaco_text_mini_decoder.beam",
+      "sha256": "71cfb6e1d58497208fafeb4561ecb58cea509d27973ae1bce781e53565c37444",
+      "source": "/daily_build/otp_src/lib/megaco/src/text/megaco_text_mini_decoder.erl"
+    },
+    {
+      "bytes": 4036,
+      "module": "lib/et-1.8/ebin/et.beam",
+      "sha256": "85378a2bec824f3db72e83579f6c3f18e88819861268894fca79a2d04f3ea367",
+      "source": "/daily_build/otp_src/lib/et/src/et.erl"
+    },
+    {
+      "bytes": 3920,
+      "module": "lib/snmp-5.20.5/ebin/snmp_app_sup.beam",
+      "sha256": "2dc31c9af98bd6770515cfa67550499f8b3c464e7430aa1ba025e46a5da050e8",
+      "source": "/daily_build/otp_src/lib/snmp/src/app/snmp_app_sup.erl"
+    },
+    {
+      "bytes": 3752,
+      "module": "lib/eunit-2.11/ebin/eunit_striptests.beam",
+      "sha256": "80973ff0c163df88e39a2325db8f888f2812cbddd08c887d4c502ca52d73d0d9",
+      "source": "/daily_build/otp_src/lib/eunit/src/eunit_striptests.erl"
+    },
+    {
+      "bytes": 3748,
+      "module": "lib/parsetools-2.8/ebin/yeccscan.beam",
+      "sha256": "63444c382ae6bfebd10e837af28b9d36527e9724f6e514a479ca7f9d733fc697",
+      "source": "/daily_build/otp_src/lib/parsetools/src/yeccscan.erl"
+    },
+    {
+      "bytes": 3732,
+      "module": "lib/observer-2.19/ebin/observer.beam",
+      "sha256": "9369ef88e9f9051bf602720b5f854ebfdd2b8431943bd7c7f9139cbda7ec2a08",
+      "source": "/daily_build/otp_src/lib/observer/src/observer.erl"
+    },
+    {
+      "bytes": 3480,
+      "module": "lib/inets-9.8/ebin/http_uri.beam",
+      "sha256": "7d7a512d72e116de1a9cd8e72338d2d4b03d56923783bce834b35c69da0a575e",
+      "source": "/daily_build/otp_src/lib/inets/src/http_lib/http_uri.erl"
+    },
+    {
+      "bytes": 3284,
+      "module": "lib/xmerl-2.2/ebin/xmerl_b64Bin_scan.beam",
+      "sha256": "7c507b90dfe7a42344201d9aa8e14b0d59c20c7ea6c4001107cda54c9092a6a7",
+      "source": "/daily_build/otp_src/lib/xmerl/src/xmerl_b64Bin_scan.erl"
+    },
+    {
+      "bytes": 2976,
+      "module": "lib/asn1-5.5.2/ebin/asn1ct_table.beam",
+      "sha256": "3d8d6c1404c3024075db71458ea6a965f72fe81c535d30114a056be788ab9872",
+      "source": "/daily_build/otp_src/lib/asn1/src/asn1ct_table.erl"
+    },
+    {
+      "bytes": 2928,
+      "module": "lib/megaco-4.9.2/ebin/megaco_udp_sup.beam",
+      "sha256": "21d37c273015f0dd03ca7d3f6feda600daada00542af3a8d625b7196c7c1a691",
+      "source": "/daily_build/otp_src/lib/megaco/src/udp/megaco_udp_sup.erl"
+    },
+    {
+      "bytes": 2788,
+      "module": "lib/common_test-1.31.2/ebin/ct_master_status.beam",
+      "sha256": "c7545d718ce34eae77ce852ffb3496430d61f84d589029d8cfde446c53443255",
+      "source": "/daily_build/otp_src/lib/common_test/src/ct_master_status.erl"
+    },
+    {
+      "bytes": 2776,
+      "module": "lib/public_key-1.21.7/ebin/KEMAlgorithmInformation-2023.beam",
+      "sha256": "66c42a9f6142df4209a2e27c0799a389a4ec3b71c2f12d92050b0a2c25561701",
+      "source": "/daily_build/otp_src/lib/public_key/asn1/../src/KEMAlgorithmInformation-2023.erl"
+    },
+    {
+      "bytes": 2616,
+      "module": "lib/ssh-6.0.6/ebin/ssh_lsocket_sup.beam",
+      "sha256": "dfea8d69b013de0d93abf4a5a9860526aad08003d2db81a627c3d09f75ecd799",
+      "source": "/daily_build/otp_src/lib/ssh/src/ssh_lsocket_sup.erl"
+    },
+    {
+      "bytes": 2600,
+      "module": "lib/wx-2.7/ebin/wxGraphicsFont.beam",
+      "sha256": "c8428932277bf66d37c1b54a763f13b24e8894e7b06bf077ee028c95dcb042b5",
+      "source": "/daily_build/otp_src/lib/wx/src/gen/wxGraphicsFont.erl"
+    },
+    {
+      "bytes": 2576,
+      "module": "lib/inets-9.8/ebin/httpc_handler_sup.beam",
+      "sha256": "1431e3acdd1c878750ec30f4acdf649db78a636c5ba578a2fa349e71b027884b",
+      "source": "/daily_build/otp_src/lib/inets/src/http_client/httpc_handler_sup.erl"
+    },
+    {
+      "bytes": 2488,
+      "module": "lib/megaco-4.9.2/ebin/megaco_tcp_accept_sup.beam",
+      "sha256": "7f28777f80b2a1a1ce30d2460a4ec8018c33d4febe1ca05b61655d5f46a098db",
+      "source": "/daily_build/otp_src/lib/megaco/src/tcp/megaco_tcp_accept_sup.erl"
+    },
+    {
+      "bytes": 2416,
+      "module": "lib/inets-9.8/ebin/httpd_custom_api.beam",
+      "sha256": "d489d6ad28588a02dc2192820738f5b15bd06cad724a6f20a5d6a55a4d38492e",
+      "source": "/daily_build/otp_src/lib/inets/src/http_server/httpd_custom_api.erl"
+    },
+    {
+      "bytes": 2384,
+      "module": "lib/diameter-2.7.2/ebin/diameter_transport_sup.beam",
+      "sha256": "3e526d8d8a57112ba09307efd6b55f98b57ed06a3062d0edbcab80bf8da30100",
+      "source": "/daily_build/otp_src/lib/diameter/src/transport/diameter_transport_sup.erl"
+    },
+    {
+      "bytes": 2316,
+      "module": "lib/ssl-11.7.7/ebin/ssl_server_session_cache_db.beam",
+      "sha256": "816be05a56af16edded175115d5119923581fca74ce5a8714c84fc8b3fb2cacc",
+      "source": "/daily_build/otp_src/lib/ssl/src/ssl_server_session_cache_db.erl"
+    },
+    {
+      "bytes": 2300,
+      "module": "lib/sasl-4.4/ebin/sasl_report_tty_h.beam",
+      "sha256": "38708e8d20deb3ebf4a05b7d97acf6d3a24254deca5fc038f8bba740c6c2657a",
+      "source": "/daily_build/otp_src/lib/sasl/src/sasl_report_tty_h.erl"
+    },
+    {
+      "bytes": 2248,
+      "module": "lib/debugger-7.0/ebin/dbg_idb.beam",
+      "sha256": "324e32cd6528f7c5ba0f1f63f2bc969fb3e57c95ff940016632227388e1d944e",
+      "source": "/daily_build/otp_src/lib/debugger/src/dbg_idb.erl"
+    },
+    {
+      "bytes": 2212,
+      "module": "lib/megaco-4.9.2/ebin/megaco_edist_compress.beam",
+      "sha256": "ee97d954f65964167c3bd3dd1365ba0de964a68b0487185ec2d12a55d077688b",
+      "source": "/daily_build/otp_src/lib/megaco/src/engine/megaco_edist_compress.erl"
+    },
+    {
+      "bytes": 2168,
+      "module": "lib/stdlib-8.1/ebin/dets_sup.beam",
+      "sha256": "3c7038374f1d535ad21aab990b7b6083e0619f5678fb898639ab41c38440d9d1",
+      "source": "/daily_build/otp_src/lib/stdlib/src/dets_sup.erl"
+    },
+    {
+      "bytes": 1992,
+      "module": "lib/erts-17.1/ebin/prim_eval.beam",
+      "sha256": "98d6e55b825361a4e2316bed02b97fd7506d57c34021ba95f4419fea8acc0936",
+      "source": "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/erts/preloaded/src/prim_eval.S"
+    },
+    {
+      "bytes": 1968,
+      "module": "lib/snmp-5.20.5/ebin/snmpm_user_old.beam",
+      "sha256": "7f1bad41cb75593175c637c8e56c74cc392b6c173e1f2b7e8f90d0c2c3ead0f0",
+      "source": "/daily_build/otp_src/lib/snmp/src/manager/snmpm_user_old.erl"
+    },
+    {
+      "bytes": 1956,
+      "module": "lib/snmp-5.20.5/ebin/snmpa_discovery_handler_default.beam",
+      "sha256": "a1ac4a686af4c73b027d32b269d65356ca80cb8a42dfc1307cb9e981392c1bf7",
+      "source": "/daily_build/otp_src/lib/snmp/src/agent/snmpa_discovery_handler_default.erl"
+    },
+    {
+      "bytes": 1848,
+      "module": "lib/tftp-1.3/ebin/tftp_app.beam",
+      "sha256": "c7fb31f910a45fc0e174e4fc970e2258069c1016806e320065a7617450fd4ce1",
+      "source": "/daily_build/otp_src/lib/tftp/src/tftp_app.erl"
+    },
+    {
+      "bytes": 1700,
+      "module": "lib/odbc-2.17.1/ebin/odbc_app.beam",
+      "sha256": "6b723c0d68d19037fa216599b9ae950f96a8f5000fae7e54d657fc11cc4b9844",
+      "source": "/daily_build/otp_src/lib/odbc/src/odbc_app.erl"
+    },
+    {
+      "bytes": 1576,
+      "module": "lib/inets-9.8/ebin/inets_app.beam",
+      "sha256": "e197b47ae4de9b3287e45d546a32343e64f44ad307d4b371452a14ecc1912bea",
+      "source": "/daily_build/otp_src/lib/inets/src/inets_app/inets_app.erl"
+    },
+    {
+      "bytes": 1504,
+      "module": "lib/ftp-1.2.6/ebin/ftp_app.beam",
+      "sha256": "a79ce9f5d2f125ec4f15a70442aed99968ed908000f80a888569ece93d1bab4b",
+      "source": "/daily_build/otp_src/lib/ftp/src/ftp_app.erl"
+    },
+    {
+      "bytes": 1420,
+      "module": "lib/runtime_tools-2.5/ebin/erts_alloc_config.beam",
+      "sha256": "560ad4e461dc9e89643e97e55594e5f60bdac33bcc92acc744bce44005a9dbbc",
+      "source": "/daily_build/otp_src/lib/runtime_tools/src/erts_alloc_config.erl"
+    },
+    {
+      "bytes": 1224,
+      "module": "lib/kernel-11.0.4/ebin/pg2.beam",
+      "sha256": "4cfbcf4a95c96f1dc23af5d93a0327a84ee5f34a15b96d33b0ebe3214bfbc171",
+      "source": "/daily_build/otp_src/lib/kernel/src/pg2.erl"
+    },
+    {
+      "bytes": 1144,
+      "module": "lib/os_mon-2.12/ebin/os_mon_mib.beam",
+      "sha256": "63b6eebc07a2f7fbd71fb2f3061f7eb13fa28d7b9ccc4ef7256323185514bbde",
+      "source": "/daily_build/otp_src/lib/os_mon/src/os_mon_mib.erl"
+    },
+    {
+      "bytes": 1100,
+      "module": "lib/mnesia-4.27/ebin/mnesia_registry.beam",
+      "sha256": "8e2d7611a6c621f1da794bf33f34e7cfcb123f8e21ab25623c919b4cc4a16bf2",
+      "source": "/daily_build/otp_src/lib/mnesia/src/mnesia_registry.erl"
+    }
+  ],
+  "functions": 5549,
+  "gained": [],
+  "instructionDigest": "d5bf96d6716dbebeaa6487ffffa6a71a910bb3c516c4c81abb5292fb65bedf69",
+  "instructions": 131657,
+  "lost": [],
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "profiles": {
+    "recipe102": {
+      "changed": 0,
+      "count": 1366,
+      "sha256": "1597cf4003530d5dfea0207363475d46be313fb80c4da30abc1fc3c7921a3fd4"
+    },
+    "recipe97": {
+      "changed": 301,
+      "count": 1366,
+      "sha256": "1b4cf938c79a7fef1e8c37f32e26499b28fa23b233e5f289c72baef6d57c39ce"
+    },
+    "recipe98": {
+      "changed": 0,
+      "count": 1366,
+      "sha256": "1597cf4003530d5dfea0207363475d46be313fb80c4da30abc1fc3c7921a3fd4"
+    }
+  },
+  "rules": 96,
+  "runs": [
+    {
+      "Cache": false,
+      "Compiler": "197D5C3AF0F696B7DF5947098C4E39B8FACE8D81518DBD8EE859EF9E8B163A05",
+      "Corpus": "4E2442AFF47B69ADB787FE1B85AC6488351D17BF83684529ECF2070019724737",
+      "Exit": 0,
+      "Head": "a87c40c840d00731a91125c6ce3a6871008940c5",
+      "Jobs": 3,
+      "Scope": "B884E82D36669243A6CC2DD99CF5026F1D350CBAFDB5EE776E89D0E9B504EA9C",
+      "Seconds": 51.6766633,
+      "Started": "2026-12-18T02:10:59.8179225+00:00"
+    },
+    {
+      "Cache": false,
+      "Compiler": "197D5C3AF0F696B7DF5947098C4E39B8FACE8D81518DBD8EE859EF9E8B163A05",
+      "Corpus": "1C589B014372AF52C1BB1D537FFFDE6ECEF7604C28D97A715DF988C5F111391F",
+      "Exit": 0,
+      "Head": "a87c40c840d00731a91125c6ce3a6871008940c5",
+      "Jobs": 3,
+      "Scope": "202A99E4F6F27D7BD4A776AD4CA537943BDCC81B2E35A9642ACBC5990ADF6A89",
+      "Seconds": 17.268464,
+      "Started": "2026-12-18T02:15:31.8102728+00:00"
+    }
+  ],
+  "sourceCommit": "6f6aaf2fd9e05fb84b80a090e5be4559e7af4607"
+}

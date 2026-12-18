@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2598 - Derive release flags from pinned make inputs
+
+Read [upstream rules](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/README.md) as data in C#. Keep configuration and workspace identities separate. Preserve the argument ordering observed by erl_compile. Never derive options from comparison binaries.
+
 ## Translate computed list heads and use ETS interchange - 2026-12-18
 
 Keep generated pass files reproducible from the pinned generator inputs. Evaluate head expressions before recursive arguments in independent binding scopes. Defer cons construction until the call chain succeeds. Use OTP file2tab/1 read-only semantics for ASN.1 imports and compare the resulting table rows independently from generated BEAM bytes.

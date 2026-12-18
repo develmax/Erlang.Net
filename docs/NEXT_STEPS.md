@@ -1,8 +1,8 @@
 # Next steps
 
-## After the Part 2597 focused comparison
+## After Part 2598
 
-Continue the Makefile input audit and complete independent Cowboy and Rebar3 builds. Run the connected full regression and uncached 1,366-file acceptance on final inputs, then refresh readiness from the full report. Keep the [five-file regression evidence](validation/part-2597-compiler-inputs/README.md) separate.
+Complete independent Cowboy and Rebar3 builds with dependencies. Run the connected full regression and uncached 1,366-file comparison on final inputs, then regenerate readiness. Keep the [recipe sample](validation/part-2598-build-rules/README.md) separate from full acceptance.
 
 ## After Part 2596
 
