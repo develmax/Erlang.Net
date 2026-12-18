@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2596 — Lazy loading in the transform host
+
+The trusted compiler code path now resolves computed module calls on first use. The runtime publishes an on_load module after successful callback termination and permits a fresh load after rejection. [Four successful compilations and two expected failures](validation/part-2596-transform-loading/cases/comparison.json) agree with OTP 29.1.1. The 1,366-file comparison below used the ordinary compiler path and preceded the host-only change.
+
 ## Part 2595 — External transforms and ASN.1
 
 External BEAM transform providers can be selected through an explicit code path. The translated ASN.1 compiler handles the six independent BER variants, the imported type example and ELDAPv3. The target adapter derives ten explicit target overrides from pinned Makefiles. After correcting constructor recursion in translated passes, [all 51 selected third-party files](validation/part-2595-otp-inputs/libraries/third2.json) and [all 1,366 release files](validation/part-2595-otp-inputs/corpus/report.json) match whole OTP images. [Evidence and scope](validation/part-2595-otp-inputs/README.md).

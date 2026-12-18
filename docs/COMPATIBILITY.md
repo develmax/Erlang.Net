@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2596 — Compiler code path
+
+Verified a computed remote call absent from the BEAM import table, on_load in a provider and a dependency, an unused import with a failing callback, and rejection on a non-ok return or exception. The [loader report](validation/part-2596-transform-loading/README.md) also covers retry in the same host. No managed MFA status changed.
+
 ## Part 2595 — Measured compiler compatibility
 
 Windows OTP 29.1.1 matched 1,366 of 1,366 files without a result cache. Deterministic compilation matched 51 of 51 JSX, Ranch and Cowlib source modules, including HPACK and QPACK. [Execution evidence](validation/part-2595-otp-inputs/native/summary.json) covers module_info on ERTS. This does not expand managed OTP exports or establish full application behavior. Use trusted transform directories only.

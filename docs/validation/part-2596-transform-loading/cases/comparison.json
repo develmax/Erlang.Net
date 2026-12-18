@@ -1,0 +1,44 @@
+[
+  {
+    "candidate": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "case": "dynamic",
+    "expectedUndef": false,
+    "initial": null,
+    "otp": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75"
+  },
+  {
+    "candidate": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "case": "provider",
+    "expectedUndef": false,
+    "initial": null,
+    "otp": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75"
+  },
+  {
+    "candidate": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "case": "dependency",
+    "expectedUndef": false,
+    "initial": null,
+    "otp": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75"
+  },
+  {
+    "candidate": null,
+    "case": "rejected",
+    "expectedUndef": true,
+    "initial": null,
+    "otp": null
+  },
+  {
+    "candidate": null,
+    "case": "raised",
+    "expectedUndef": true,
+    "initial": null,
+    "otp": null
+  },
+  {
+    "candidate": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "case": "unused",
+    "expectedUndef": false,
+    "initial": null,
+    "otp": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75"
+  }
+]

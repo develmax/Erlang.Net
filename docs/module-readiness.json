@@ -35,7 +35,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Sha256": "D2E2ACEED1C830FAAB9A89D2BD60FA39F74AC7FB68FF34C20C8D4780FA69FA01"
+      "Sha256": "CF46963C1632FCA796D385EE2C05B60DECF200DE817F5F3D1A5244DA81F04A5B"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Diagnostics/CompileException.cs",
@@ -35059,6 +35059,8 @@
         "Part 2068: large-root observation reuse preserves two exact trial outputs and native loading. The trial changes remain isolated and the original compiler continues the full acceptance.",
         "Part 2069: sixteen additional persisted files are exact and prepare in pinned Windows ERTS. Record expansion and graph outcomes agree. The historical worklist now records 170 exact source witnesses.",
         "Part 2594. Refreshed Windows source admissions. The compiler and runtime are unchanged. The previous 10,734-test snapshot remains the readiness input.",
+        "Part 2596. The trusted compiler code path loads computed module calls on demand, runs on_load before publication and permits retry after a failed initializer.",
+        "Part 2595. Explicit BEAM transform paths, translated ASN.1 generation and target-specific OTP recipe options. Deterministic whole-file equality on the 51 selected JSX, Ranch and Cowlib modules.",
         "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module)."
       ],
       "Remaining": [

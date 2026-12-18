@@ -1,0 +1,44 @@
+[
+  {
+    "error": "",
+    "exit": 0,
+    "hash": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "name": "dynamic",
+    "value": 42
+  },
+  {
+    "error": "",
+    "exit": 0,
+    "hash": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "name": "provider",
+    "value": 42
+  },
+  {
+    "error": "",
+    "exit": 0,
+    "hash": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "name": "dependency",
+    "value": 42
+  },
+  {
+    "error": "erlang: error ERL999: The transform did not return a valid annotation-preserving module: path_first undef",
+    "exit": 1,
+    "hash": null,
+    "name": "rejected",
+    "value": null
+  },
+  {
+    "error": "erlang: error ERL999: The transform did not return a valid annotation-preserving module: path_first undef",
+    "exit": 1,
+    "hash": null,
+    "name": "raised",
+    "value": null
+  },
+  {
+    "error": "",
+    "exit": 0,
+    "hash": "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75",
+    "name": "unused",
+    "value": 42
+  }
+]

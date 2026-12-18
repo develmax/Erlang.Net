@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Load compiler plugins at first call — 2026-12-18
+
+Use the private runtime error handler to resolve missing remote calls, then explicitly check the export before redispatch. Share a pending load among callers and discard failed entries. Use the registry on-load protocol for callback isolation, completion, publication and retirement. Neither discovery nor an unused import may execute module initialization.
+
 ## Compile outside the original closed source set — 2026-12-18
 
 Use trusted BEAM providers selected through the caller's code path before the translated transform fallback. Reuse the compiler translator for OTP ASN.1 and model its devices in a private session. Defer list construction across recursive pass calls to avoid consuming a CLR frame per source token. Read explicit OTP build targets in the validation adapter. Keep paths, target macros and installation versions outside the optimizer. See [Part 2595](validation/part-2595-otp-inputs/README.md).

@@ -1,8 +1,8 @@
 # Semantic differences
 
-## Part 2595 — Compiler host limits
+## Part 2596 — Compiler host limits
 
-The external code path resolves BEAM imports statically in a private .NET runtime. Computed targets absent from the import graph, on-load staging and cross-provider process state need explicit tests. The ASN.1 path uses private file devices and ETS snapshots. Persistent database compatibility, every backend and arbitrary schemas remain unverified. Target recipes cover explicit overrides in four applications. Shared Windows flags, generated input preparation and install locations still depend on a distribution profile. [Measurement details](validation/part-2595-otp-inputs/README.md).
+The compiler code path now handles late-bound remote module calls and successful and failed on-load callbacks. Cross-provider process dictionary state, cyclic initializer dependencies and hot replacement still need independent comparisons. This is a build-time loader in a private runtime. The ASN.1 path uses private file devices and ETS snapshots. Persistent database compatibility, every backend and arbitrary schemas remain unverified. Target recipes cover explicit overrides in four applications. Shared Windows flags, generated input preparation and install locations still depend on a distribution profile. [Measurement details](validation/part-2595-otp-inputs/README.md).
 
 ## Part 2594 — Source admission
 

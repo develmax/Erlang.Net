@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2596 — 2026-12-18 — Transform dependencies
+
+Reviewed OTP 29.1.1 lib/kernel/src/error_handler.erl and code_server.erl (Apache-2.0) and the existing ModuleRegistry.LoadPreparedOnLoadAsync protocol. Reuse the registry and System.Collections.Concurrent for per-compilation pending loads. AssemblyLoadContext has no Erlang callback or publication semantics. No external dependency added.
+
 ## Part 2595 — 2026-12-18 — Build-time transform resolution
 
 Use the existing module registry, BEAM reader and compiler worker for transforms on an explicitly supplied path. The reference is OTP 29.1.1 compile.erl transform_module and foldl_transform, with the code path ordering of code.erl (Apache-2.0). The .NET assembly loader resolves CLR assemblies and cannot resolve Erlang exports or preserve BEAM process state. Reuse System.IO for paths and bytes. No third-party package or external Erlang runtime is needed for this path.

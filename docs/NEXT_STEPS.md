@@ -1,8 +1,8 @@
 # Next steps
 
-## After Part 2595
+## After Part 2596
 
-1. Exercise a transform with a dynamic dependency, an on-load provider and process dictionary state shared across two providers. Compare failure paths with compile.erl on the same trusted plugin tree.
+1. Compare shared process dictionary state, cyclic on-load dependency handling and concurrent requests with the pinned OTP code server. Preserve the [single-session retry and lazy selection cases](validation/part-2596-transform-loading/README.md).
 2. Extend the [ASN.1 cases](validation/part-2595-otp-inputs/asn1/variants.json) with cross-directory import chains, set descriptors, repeated database reads and independent PER, UPER and JER checks.
 3. Derive application-wide flags from more build rules and compare new inputs before widening the pinned Makefile reader.
 4. Add independent libraries with their normal build configuration, include_lib dependencies and generated modules. Keep ordinary deterministic compilation distinct from application tests and full Windows release verification.
