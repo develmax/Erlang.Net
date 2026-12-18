@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2601 - Parallel Windows release comparison
+
+[Four GitHub jobs](https://github.com/develmax/Erlang.Net/actions/runs/50217554582) rebuilt and matched 1,366 complete files on b14b01523311c57cb003c85be3197675ea455c39. See the separate [local validation record](validation/part-2601-beam-regression/project/README.md).
+
 ## Part 2600 - External Rebar3 builds
 
 [85/85 BEAM files](validation/part-2600-rebar/README.md) matched across 76 modules and nine additional test builds. Two JSX signed-zero failures reproduced on both compilers.

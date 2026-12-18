@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2601 - Release comparison
+
+Reuse the repository C# BeamCorpus compiler, Python standard library hashing, PowerShell and the pinned upstream OTP 29.1.1 Windows archive under Apache-2.0. No new .NET library or NuGet dependency. The archived originals supply the comparison hashes. Checked-in BEAM assets alone lack complete path coverage.
+
 ## Part 2600 - Rebar3 validation
 
 Use the Rebar3 3.28.1 compiler callback interface (Apache-2.0) for graph scheduling and the existing C# compiler for emission. MSBuild does not evaluate Rebar dependency rules. Consult OTP compile.erl and code_server.erl (Apache-2.0). Cowboy, Ranch and Cowlib (ISC), JSX (MIT) and Rebar3 are external comparison inputs only. No additional product dependency.

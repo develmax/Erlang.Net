@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2601 - Timeout accounting
+
+The source-based mailbox checks include compilation in the outer time budget. The guest timeout and the cleanup assertions remain unchanged. Matching a release digest gives no additional runtime guarantees.
+
 ## Part 2600 - Signed zero in JSX
 
 Both compiler outputs preserve negative zero. The [two JSX expectations](validation/part-2600-rebar/jsx-test.txt) use exact equality against positive zero. Keep OTP semantics.

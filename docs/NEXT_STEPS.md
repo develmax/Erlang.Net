@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2601 - After release validation
+
+Keep the four independent partitions and their exact coverage checks. Extend third-party project validation to more compiler options and hosted transforms. Require separate loading and behavioral evidence.
+
 ## After Part 2600
 
 Run the connected project gate and uncached release comparison on final inputs. Keep [external project results](validation/part-2600-rebar/README.md) separate. Broader compiler options and third-party plugin coverage remain open.

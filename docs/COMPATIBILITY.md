@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2601 - Windows OTP release
+
+The [SHA-256 regression](validation/part-2601-beam-regression/README.md) covers 1,366 Windows OTP 29.1.1 BEAM paths with the pinned build inputs. Other release profiles and runtime behavior require separate checks.
+
 ## Part 2600 - Cowboy and JSX
 
 [Rebar3 comparison](validation/part-2600-rebar/README.md) covers real default builds and the JSX test profile on ERTS. It does not certify arbitrary Rebar plugins or the managed runtime.
