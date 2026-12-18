@@ -6,7 +6,7 @@ namespace Erlang.Tests;
 internal static class BeamPublicKeyIncludeProfileChecks
 {
     internal const string TestName = "compiler/beam/windows-public-key-source-overlay";
-    private const string Application = OtpWindowsPublicKeyIncludePaths.Application;
+    private const string Application = "public_key-1.21.7";
     private const string SourceFile = "beam_public_key_include_profile.erl";
 
     internal static Task Run()

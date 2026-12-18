@@ -2,9 +2,9 @@ using Erlang.Compiler;
 
 internal sealed class OtpWindowsPublicKeyIncludePaths(string library, DirectoryInfo generatedSource) : IDisposable
 {
-    internal const string Application = "public_key-1.21.7";
-    private const string SourceDirectory = "/daily_build/otp_src/lib/public_key/src";
-    private const string BootstrapKernel = "/daily_build/otp_src/bootstrap/lib/kernel";
+    internal static string Application => "public_key-" + OtpBuildRules.Version("public_key");
+    private static string SourceDirectory => OtpBuildRules.BuildTop(false) + "/lib/public_key/src";
+    private static string BootstrapKernel => OtpBuildRules.BuildTop(false) + "/bootstrap/lib/kernel";
 
     internal static OtpWindowsPublicKeyIncludePaths Create(string library, string generatedHeaders)
     {
@@ -60,7 +60,7 @@ internal sealed class OtpWindowsPublicKeyIncludePaths(string library, DirectoryI
         if (application == Application
             && profile.RecordedSourceFile is { } input
             && input == "../src/" + sourceArgument
-            && profile.WorkingDirectory == "/daily_build/otp_src/lib/public_key/asn1"
+            && profile.WorkingDirectory == OtpBuildRules.BuildTop(false) + "/lib/public_key/asn1"
             && profile.SourcePath == profile.WorkingDirectory + "/" + input
             && profile.IncludeDirectories.Count == 0)
         {
@@ -113,7 +113,7 @@ internal sealed class OtpWindowsPublicKeyIncludePaths(string library, DirectoryI
             ],
             new Dictionary<string, BeamIncludeSearchDirectory>(StringComparer.Ordinal)
             {
-                ["kernel"] = new(Path.Combine(library, "kernel-11.0.4"), BootstrapKernel)
+                ["kernel"] = new(Path.Combine(library, "kernel-" + OtpBuildRules.Version("kernel")), BootstrapKernel)
             }
         );
     }

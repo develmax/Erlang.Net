@@ -6,8 +6,9 @@
     <ProjectReference Include="../../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
     <None Update="bootstrap.defines" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="../../Validation/Erlang.BeamCorpus/OtpMakeTargets.cs" Link="Build/OtpMakeTargets.cs" />
+    <Compile Include="../../Validation/Erlang.BeamCorpus/OtpBuildRules.cs" Link="Build/OtpBuildRules.cs" />
     <Compile Include="../../Validation/Erlang.BeamCorpus/BeamCorpusDiagnostics.cs" Link="Build/BeamCorpusDiagnostics.cs" />
-    <EmbeddedResource Include="../../Validation/Erlang.BeamCorpus/Inputs/recipes/*.mk" LogicalName="OtpReleaseInputs.recipes.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../Validation/Erlang.BeamCorpus/Inputs/recipes/*.mk" WithCulture="false" LogicalName="OtpReleaseInputs.recipes.%(Filename)%(Extension)" />
     <None Update="asn1.sha256" CopyToOutputDirectory="PreserveNewest" />
     <None Update="inputs.sha256" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

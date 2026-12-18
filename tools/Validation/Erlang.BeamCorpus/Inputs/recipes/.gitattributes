@@ -1,0 +1,3 @@
+# Preserve the exact Apache-2.0 OTP make inputs, including upstream whitespace.
+*.mk -text -whitespace
+windows.build.mk text eol=lf whitespace

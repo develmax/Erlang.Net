@@ -5,7 +5,7 @@ using Erlang.Compiler.Passes;
 
 internal static class PassSources
 {
-    private const string CompilerVersion = "10.0.6";
+    private static string CompilerVersion => OtpBuildRules.Compiler(true);
     // The constant is an input to the build of the compiler itself. Keep
     // the macro distinct from identical string literals in upstream code.
     internal const string CompilerVersionParameter = "$otp_compiler_build_version";

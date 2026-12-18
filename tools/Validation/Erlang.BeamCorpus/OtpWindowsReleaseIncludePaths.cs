@@ -106,39 +106,41 @@ internal static class OtpWindowsReleaseIncludePaths
             applications[app] = new(Installed(app), recordedDirectory);
         }
 
-        // The source build runs with the bootstrap code path. The makefiles
-        // using -pa supply in-tree roots before their bootstrap versions.
-        foreach (string app in new[] { "kernel", "stdlib", "public_key" })
+        // The bootstrap code path is the default. A prepended application
+        // directory takes precedence over it, while -pz is searched last.
+        foreach (string app in installed.Keys)
         {
             AddLibrary(app, bootstrap + app);
         }
 
-        switch (name)
+        string relativeDirectory = directory[root.Length..];
+        var rules = OtpBuildRules.Load(relativeDirectory, root == OtpBuildRules.BuildTop(true) + "/");
+        string[] flags = rules.Flags;
+        for (int i = 0; i + 1 < flags.Length; i++)
         {
-            case "eunit":
-                AddLibrary("stdlib", "../../stdlib");
-                break;
-            case "common_test":
-                AddLibrary("common_test", bootstrap + "common_test");
-                AddLibrary("xmerl", bootstrap + "xmerl");
-                break;
-            case "wx":
-            case "debugger":
-                AddLibrary("wx", buildLibrary + "/wx");
-                break;
-            case "diameter":
-            case "inets":
-            case "syntax_tools":
-            case "snmp":
+            if (flags[i] != "-pa")
+            {
+                continue;
+            }
+
+            string path = flags[++i].TrimEnd('/');
+            if (path == ".")
+            {
                 AddLibrary(name, buildLibrary + "/" + name);
-                break;
-            case "megaco":
-                AddLibrary(name, buildLibrary + "/" + name);
-                if (directory.StartsWith(buildLibrary + "/megaco/src/", StringComparison.Ordinal))
-                {
-                    AddLibrary("et", buildLibrary + "/et");
-                }
-                break;
+                continue;
+            }
+
+            if (!path.EndsWith("/ebin", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            string parent = path[..^"/ebin".Length];
+            string app = parent[(parent.LastIndexOf('/') + 1)..];
+            if (installed.ContainsKey(app))
+            {
+                AddLibrary(app, parent);
+            }
         }
 
         BeamSourceRelocation? relocation = null;

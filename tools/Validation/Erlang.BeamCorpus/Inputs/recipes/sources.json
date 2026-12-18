@@ -1,0 +1,389 @@
+{
+  "inputs": {
+    "erts/epmd/epmd.mk": {
+      "file": "epmd.mk",
+      "sha256": "235d559748068ad771b7afd389ffd95a118b741205666b42917e4d6e2553b34b"
+    },
+    "erts/preloaded/src/Makefile": {
+      "file": "erts__preloaded__src__Makefile.mk",
+      "sha256": "befa8b3727c3b344ea6a4167172482feb003c8956d1eb7ee2a4d9f97e5664d03"
+    },
+    "erts/vsn.mk": {
+      "file": "erts__vsn.mk.mk",
+      "sha256": "b83e9c08208560405c8df6494fa564a5f9c126cd91e00e5fbd68338473cfbba6"
+    },
+    "lib/asn1/src/Makefile": {
+      "file": "asn1.mk",
+      "sha256": "f283e9b4e344458df565378467f18414021d74a15934bb9ae5a476d8deaf0bbb"
+    },
+    "lib/asn1/vsn.mk": {
+      "file": "asn1.vsn.mk",
+      "sha256": "237a986a33d8fa73061504026ee6882121ddd5cce820773fbda2b3a9a8fd7205"
+    },
+    "lib/common_test/proper_ext/Makefile": {
+      "file": "lib__common_test__proper_ext__Makefile.mk",
+      "sha256": "47550657569bab1386b1cbdb1b8cabb8f7db621f14ca168b141ba8069ce2f894"
+    },
+    "lib/common_test/src/Makefile": {
+      "file": "lib__common_test__src__Makefile.mk",
+      "sha256": "5415f5934824413d1ad8eca488575cc06a46fc11599da81e6ea2b62674881972"
+    },
+    "lib/common_test/vsn.mk": {
+      "file": "lib__common_test__vsn.mk.mk",
+      "sha256": "232dbbbd0f32de5c65760df80472f40b114b19c9b08e29997d485443bac8e458"
+    },
+    "lib/compiler/src/Makefile": {
+      "file": "compiler.mk",
+      "sha256": "41e633d023b8e70886e9bda1db95b963c96fc301e53d31730b75db28247a24f0"
+    },
+    "lib/compiler/vsn.mk": {
+      "file": "compiler.vsn.mk",
+      "sha256": "f16a5c211a93de51703db31315b7fffb8e1cf198ee70c6a685e0f23399fa9541"
+    },
+    "lib/crypto/src/Makefile": {
+      "file": "lib__crypto__src__Makefile.mk",
+      "sha256": "e82d050173d1b007979e295f7f284b3141af8b796adddf88ab28668190f94de8"
+    },
+    "lib/crypto/vsn.mk": {
+      "file": "lib__crypto__vsn.mk.mk",
+      "sha256": "ed93b86a8617486ab5ec692531373198e5ee8b2d8008dd28c1aca32bc69925d5"
+    },
+    "lib/debugger/src/Makefile": {
+      "file": "lib__debugger__src__Makefile.mk",
+      "sha256": "ad6b0485dd6c979bdc9399ee4e5c693105402fb0d43a50813971f2f48da900d7"
+    },
+    "lib/debugger/vsn.mk": {
+      "file": "lib__debugger__vsn.mk.mk",
+      "sha256": "313b6a87db225ad2ffb995c26ce051cecd0bcd2645aef379c4015b075cff970e"
+    },
+    "lib/dialyzer/src/Makefile": {
+      "file": "dialyzer.mk",
+      "sha256": "0d5c46f503f8d8e224873af80461a23b6272eb5e5fb2bd048bb9c29cf4c11e82"
+    },
+    "lib/dialyzer/vsn.mk": {
+      "file": "dialyzer.vsn.mk",
+      "sha256": "9387f460961ad9c9a149bee939b969ea74a93790396609796d74482b2bfba68a"
+    },
+    "lib/diameter/src/Makefile": {
+      "file": "lib__diameter__src__Makefile.mk",
+      "sha256": "979999905eb1ad7292ccfcbc955eb329ffc0d50e0a9f902b7cba3d7276182281"
+    },
+    "lib/diameter/vsn.mk": {
+      "file": "lib__diameter__vsn.mk.mk",
+      "sha256": "28a169293c26979626b2444c1aa8407982a03cf09f3f4da2b46db9fcde9113b6"
+    },
+    "lib/edoc/src/Makefile": {
+      "file": "lib__edoc__src__Makefile.mk",
+      "sha256": "68572f0f1f42dc5a4e13e17129acf618d3ff70ab1c8e2e632311ac3999f5f11f"
+    },
+    "lib/edoc/vsn.mk": {
+      "file": "lib__edoc__vsn.mk.mk",
+      "sha256": "4194679b79c7d4ea97b7cef3272cf922837c20515ef792d3c6e9427db0d7d932"
+    },
+    "lib/eldap/src/Makefile": {
+      "file": "lib__eldap__src__Makefile.mk",
+      "sha256": "cfc4579b4822f44c307fa65df18acc654269cc1978bd18c2d2f1e33b5d3f87b1"
+    },
+    "lib/eldap/vsn.mk": {
+      "file": "lib__eldap__vsn.mk.mk",
+      "sha256": "56b7091b2a86225a11ce6287c763f0f5ade83d240843f804b060a8e7643f878e"
+    },
+    "lib/et/src/Makefile": {
+      "file": "lib__et__src__Makefile.mk",
+      "sha256": "d30758bf7a0e1678b9fc8c94716e04d97244e6e0b21056a1f46406fe2a7e2d7c"
+    },
+    "lib/et/vsn.mk": {
+      "file": "lib__et__vsn.mk.mk",
+      "sha256": "ff8b11b69a00c513c4263b4a6ba230c2d761924951fc7147627db8f30994f5ca"
+    },
+    "lib/eunit/src/Makefile": {
+      "file": "lib__eunit__src__Makefile.mk",
+      "sha256": "b9446825a1f70c01a4de0a5f1076bf1bf6a3d377f036462f3ae36f6fd336dea5"
+    },
+    "lib/eunit/vsn.mk": {
+      "file": "lib__eunit__vsn.mk.mk",
+      "sha256": "bf6b8b2ed0985c4f2019e42542db00a6570a278389787ab14d615c0152e24ff3"
+    },
+    "lib/ftp/src/Makefile": {
+      "file": "lib__ftp__src__Makefile.mk",
+      "sha256": "17cfcdcbf2e1ba383440fecd7e646f3cf0c7eb6bc4e913fccffa29923feff780"
+    },
+    "lib/ftp/vsn.mk": {
+      "file": "lib__ftp__vsn.mk.mk",
+      "sha256": "84c392f029f4906abf7b3a4414cf1e7b92d8e33f4f52068988ffe07e67124434"
+    },
+    "lib/inets/src/http_client/Makefile": {
+      "file": "lib__inets__src__http_client__Makefile.mk",
+      "sha256": "9f7705cfb27702db52e41b6d58e4e404278d1bb826ec5529478e85524f45ba4c"
+    },
+    "lib/inets/src/http_lib/Makefile": {
+      "file": "lib__inets__src__http_lib__Makefile.mk",
+      "sha256": "2b990f8da7e772ae6279b18d10fa6e180a48180e86b645cc16fdfaa7a5d9a07c"
+    },
+    "lib/inets/src/http_server/Makefile": {
+      "file": "lib__inets__src__http_server__Makefile.mk",
+      "sha256": "d1ef8c3870b8e4fc9d12e11fd4f28bbb55fe0ae0a7ead36d70efbdaea6c41c6e"
+    },
+    "lib/inets/src/inets_app/Makefile": {
+      "file": "lib__inets__src__inets_app__Makefile.mk",
+      "sha256": "ac11c0e16aae9f505b6f696cd31004a28aa3469f6d3446e5258ea1c3314b348b"
+    },
+    "lib/inets/src/inets_app/inets.mk": {
+      "file": "lib__inets__src__inets_app__inets.mk.mk",
+      "sha256": "991e02f4097b3915255e5e709adc877fcea17922cd4e8dc636bae6a458dda16a"
+    },
+    "lib/inets/vsn.mk": {
+      "file": "lib__inets__vsn.mk.mk",
+      "sha256": "5ab377239efcb696902d2f926c1137d2b3f5d3337bb2b2cafe21f72f23f16465"
+    },
+    "lib/kernel/src/Makefile": {
+      "file": "kernel.mk",
+      "sha256": "205224489196a9d54e16953e1a12acc7d6fd11c678a6ed8e679a1d5df14815e0"
+    },
+    "lib/kernel/vsn.mk": {
+      "file": "kernel.vsn.mk",
+      "sha256": "b59945a1ee13c63dac4fc52b8019a3f9468bc26cbbb1463c9640ad9cebbc9762"
+    },
+    "lib/megaco/examples/meas/Makefile.in": {
+      "file": "lib__megaco__examples__meas__Makefile.in.mk",
+      "sha256": "7071045fed2129ec2d5b04dafcb8202f2291cb3defd246701e6db05174e70060"
+    },
+    "lib/megaco/src/app/Makefile": {
+      "file": "lib__megaco__src__app__Makefile.mk",
+      "sha256": "a2def591bef322be7fa7b4cb29a818cac4ed390d69b64983a9445f1d37f35ca7"
+    },
+    "lib/megaco/src/app/megaco.mk": {
+      "file": "lib__megaco__src__app__megaco.mk.mk",
+      "sha256": "ddd6dcb2e0732bfd82479b48967f035a4c15008c7e7e773a23041a5df3985b01"
+    },
+    "lib/megaco/src/binary/Makefile": {
+      "file": "lib__megaco__src__binary__Makefile.mk",
+      "sha256": "40e87023487b605f8295acb4d1313b6c11c493031816eabe5449972a930d9378"
+    },
+    "lib/megaco/src/engine/Makefile": {
+      "file": "lib__megaco__src__engine__Makefile.mk",
+      "sha256": "368d6d6b0d88716ef0d4b7d7d82510ae010a11650457251fc84d668716742abe"
+    },
+    "lib/megaco/src/flex/Makefile.in": {
+      "file": "lib__megaco__src__flex__Makefile.in.mk",
+      "sha256": "1a5443ba76315b955c1a1324e04d3fd497a72d56dc8a1179031a3c533fe89217"
+    },
+    "lib/megaco/src/tcp/Makefile": {
+      "file": "lib__megaco__src__tcp__Makefile.mk",
+      "sha256": "04d4c11bb336145add841d3928786e1bbce7eed0c4adbb5ac9916aae2c667b01"
+    },
+    "lib/megaco/src/text/Makefile": {
+      "file": "lib__megaco__src__text__Makefile.mk",
+      "sha256": "cd479f37ebd65d0eb6348e102de64853f6851fea9f296fbcf2ddf900094fcce5"
+    },
+    "lib/megaco/src/udp/Makefile": {
+      "file": "lib__megaco__src__udp__Makefile.mk",
+      "sha256": "de3aa8cd2c8ddf23cbe4a69c0f687a1088743a53075f97683497e5323158f046"
+    },
+    "lib/megaco/vsn.mk": {
+      "file": "lib__megaco__vsn.mk.mk",
+      "sha256": "93de3b45c011970cc9bf57f9c974870dcedd95fb6cfc08123148c2db194f6159"
+    },
+    "lib/mnesia/src/Makefile": {
+      "file": "lib__mnesia__src__Makefile.mk",
+      "sha256": "5f568692ff025286244ff0391d14c47333e12ffb93f1fbf3603c535c5007c7e1"
+    },
+    "lib/mnesia/vsn.mk": {
+      "file": "lib__mnesia__vsn.mk.mk",
+      "sha256": "ce5c1cba15762f434d8eb9fae45f2afc35bf1d5afe457780c76b24b1aac47756"
+    },
+    "lib/observer/src/Makefile": {
+      "file": "lib__observer__src__Makefile.mk",
+      "sha256": "1afbe76862a50e18ee571a701947402527ad0ec432faf72da5a21132d8eed320"
+    },
+    "lib/observer/vsn.mk": {
+      "file": "lib__observer__vsn.mk.mk",
+      "sha256": "85299be9b94eb0f6519590cc854d2460992327f38ee8f9ae0eb7bad4894fbeb7"
+    },
+    "lib/odbc/src/Makefile": {
+      "file": "lib__odbc__src__Makefile.mk",
+      "sha256": "535fe32a7b470b336511b2dc4b8c7548c91bd256eb3c329026f1c6aeb40afef4"
+    },
+    "lib/odbc/vsn.mk": {
+      "file": "lib__odbc__vsn.mk.mk",
+      "sha256": "2d32009464c9e558071e977f6c0f1bc8d398b31d577073c9b49a541ecca93ef3"
+    },
+    "lib/os_mon/src/Makefile": {
+      "file": "lib__os_mon__src__Makefile.mk",
+      "sha256": "17f467a40673bf6c50ff5ddfc7320a03b5d7d0a255397bec78c76fd215a99fd6"
+    },
+    "lib/os_mon/vsn.mk": {
+      "file": "lib__os_mon__vsn.mk.mk",
+      "sha256": "bdbf748e6309f9e7204cbdfc6361ea97c91626310e17bdfcbc55daa8c4a4b5e4"
+    },
+    "lib/parsetools/src/Makefile": {
+      "file": "lib__parsetools__src__Makefile.mk",
+      "sha256": "3247c7d192327044074195d6d54bbea084c5320e490fc85bf58e8fa13e95209f"
+    },
+    "lib/parsetools/vsn.mk": {
+      "file": "lib__parsetools__vsn.mk.mk",
+      "sha256": "c97c97f2ea42015f273319e6f41e0a7efe5bc8d957519511a2ed7470a6d61ed6"
+    },
+    "lib/public_key/asn1/Makefile": {
+      "file": "lib__public_key__asn1__Makefile.mk",
+      "sha256": "d7dbe49380fb031314d4795a5fae9df46a727e882ed92e630efd05078e6f14a6"
+    },
+    "lib/public_key/src/Makefile": {
+      "file": "lib__public_key__src__Makefile.mk",
+      "sha256": "b2a6f570a3c485b5c970e188bd7430658940fde51fc5f950d82a3f80ce639712"
+    },
+    "lib/public_key/vsn.mk": {
+      "file": "lib__public_key__vsn.mk.mk",
+      "sha256": "664af4b23ea38056eb9c8fd1d02dea89d25999bfb3cd44148b108928ce7d83b6"
+    },
+    "lib/reltool/src/Makefile": {
+      "file": "lib__reltool__src__Makefile.mk",
+      "sha256": "9bb088e21f54e897c052350e225c8e588472019d90a1ba0922144a53a4d3cf34"
+    },
+    "lib/reltool/vsn.mk": {
+      "file": "lib__reltool__vsn.mk.mk",
+      "sha256": "b2a4536400c21f244a859e7e2dfa5d2a592ff502a16aeddb8466923c286e206b"
+    },
+    "lib/runtime_tools/src/Makefile": {
+      "file": "lib__runtime_tools__src__Makefile.mk",
+      "sha256": "d7794a0c377ce6e12fccae738dc977fc96829f2852d850859f3944cf1c5644f9"
+    },
+    "lib/runtime_tools/vsn.mk": {
+      "file": "lib__runtime_tools__vsn.mk.mk",
+      "sha256": "771975ef1a0e9916c1681816e33e349fb19cb99c8c0d69995202ef8378b2a366"
+    },
+    "lib/sasl/examples/src/Makefile": {
+      "file": "lib__sasl__examples__src__Makefile.mk",
+      "sha256": "18298e011204be5c921280821cdb22b68731e56964ddb635a5ebcb067373de49"
+    },
+    "lib/sasl/src/Makefile": {
+      "file": "lib__sasl__src__Makefile.mk",
+      "sha256": "f0064045c849b96bdb0ceea13ab08b806e009fce04045e36f4098e454accc840"
+    },
+    "lib/sasl/vsn.mk": {
+      "file": "lib__sasl__vsn.mk.mk",
+      "sha256": "2c4cec57d4816804a067c0e0a89fed770a5286c6508868e92750fcd98485e916"
+    },
+    "lib/snmp/configure.ac": {
+      "file": "lib__snmp__configure.ac.mk",
+      "sha256": "b1a36c9820db4ba24d3ae5026a7b2ec4f51efe300f710ee6f4de826e6e68adcc"
+    },
+    "lib/snmp/examples/ex1/Makefile": {
+      "file": "lib__snmp__examples__ex1__Makefile.mk",
+      "sha256": "f438f36acacc1195e9b6876ea38013d0a0b663ab0fe35e600efc779f50a6a364"
+    },
+    "lib/snmp/examples/ex2/Makefile": {
+      "file": "lib__snmp__examples__ex2__Makefile.mk",
+      "sha256": "33c7c2cde7e0fb2b6033c109b233a56928868f3f49f9ec9f7db97ce36a9a63b9"
+    },
+    "lib/snmp/src/agent/Makefile.in": {
+      "file": "lib__snmp__src__agent__Makefile.in.mk",
+      "sha256": "45bfc818841b002f25a97a10e92797f45801eb1dee2d0b4192ef099f78ca92d7"
+    },
+    "lib/snmp/src/app/Makefile": {
+      "file": "lib__snmp__src__app__Makefile.mk",
+      "sha256": "0b410f2c4b3848b4fdfb3d89a5150cf186fe1d3722a1ba337c038de2fcf8bbaf"
+    },
+    "lib/snmp/src/compile/Makefile": {
+      "file": "lib__snmp__src__compile__Makefile.mk",
+      "sha256": "5adb84f0314d5ce4e58dba47bd7d78f9ad8ecc745f21e791c37c416051bcf06c"
+    },
+    "lib/snmp/src/manager/Makefile": {
+      "file": "lib__snmp__src__manager__Makefile.mk",
+      "sha256": "5c5be46907b07bc974a8cd5562cbb6dbb454f26f1c74728a871e9bde2bb80dae"
+    },
+    "lib/snmp/src/misc/Makefile": {
+      "file": "lib__snmp__src__misc__Makefile.mk",
+      "sha256": "1daca906eaaacfe8155d74c217e1024989a0d6de54232ccb6af630e9599eea49"
+    },
+    "lib/snmp/vsn.mk": {
+      "file": "lib__snmp__vsn.mk.mk",
+      "sha256": "a7a868205c19b6e9a285bbc433f33caf4a1ad36ac9c33cb2bce15cf78a55dcd7"
+    },
+    "lib/ssh/src/Makefile": {
+      "file": "lib__ssh__src__Makefile.mk",
+      "sha256": "c548428aee42dff2f210dcf3c285bd17cb496efec0eb7d68da8710b7ba502216"
+    },
+    "lib/ssh/vsn.mk": {
+      "file": "lib__ssh__vsn.mk.mk",
+      "sha256": "0562948f9fec57adf13896c410f5415822f8810a2831b5a90cafe2813885f64d"
+    },
+    "lib/ssl/examples/src/Makefile": {
+      "file": "lib__ssl__examples__src__Makefile.mk",
+      "sha256": "5a18bdeb389a851e9615506f8ff19e96b80e4de3f960891bbe9e50dcf66abef1"
+    },
+    "lib/ssl/src/Makefile": {
+      "file": "lib__ssl__src__Makefile.mk",
+      "sha256": "623cbcdbcb6f4ddee0f1372b7a2f6366047770f4065bbca4ce884d62da53843b"
+    },
+    "lib/ssl/vsn.mk": {
+      "file": "lib__ssl__vsn.mk.mk",
+      "sha256": "c6c0f0204c04d5ad46204ada4a8417f615e34939e779feb61c415c40187460ff"
+    },
+    "lib/stdlib/src/Makefile": {
+      "file": "lib__stdlib__src__Makefile.mk",
+      "sha256": "6ff344760c12836860304a1650d4c9223a9b58c780ce6938da335d43b8cf82da"
+    },
+    "lib/stdlib/vsn.mk": {
+      "file": "lib__stdlib__vsn.mk.mk",
+      "sha256": "12854e662e4c0c8415d8b132ad7122415f6e3b67d4b4ba09b8fa6c8c7f3335a3"
+    },
+    "lib/syntax_tools/src/Makefile": {
+      "file": "lib__syntax_tools__src__Makefile.mk",
+      "sha256": "23d8e2355b1bf153ab0a999f169f08fc1672c75e4c71b91aaf0cb79686e1cc40"
+    },
+    "lib/syntax_tools/vsn.mk": {
+      "file": "lib__syntax_tools__vsn.mk.mk",
+      "sha256": "068414f3ba3b8fa736935242c704961bdfb11e5bd203e327c2fe91f3548f2e63"
+    },
+    "lib/tftp/src/Makefile": {
+      "file": "lib__tftp__src__Makefile.mk",
+      "sha256": "197980f6580187ad7d8c25d308ddc341086acdbb9e255897cdc199f408a592ee"
+    },
+    "lib/tftp/vsn.mk": {
+      "file": "lib__tftp__vsn.mk.mk",
+      "sha256": "eb0629784d8012acd71557639583f32e891d67ba0808ea8fd2543d7473c70667"
+    },
+    "lib/tools/src/Makefile": {
+      "file": "lib__tools__src__Makefile.mk",
+      "sha256": "2272d3ba13e1a52e176761b1a37232a170db91f4b34f6062229d4d86df0cd73c"
+    },
+    "lib/tools/vsn.mk": {
+      "file": "lib__tools__vsn.mk.mk",
+      "sha256": "376d0e70cf6b45be74e0ce3a6e00d08aa8f0d5745ad1790df6cf7d2ce941cbf6"
+    },
+    "lib/wx/config.mk.in": {
+      "file": "lib__wx__config.mk.in.mk",
+      "sha256": "68e22dab77d6b02badbca7206120f6683c7b38642245caa1b33958773fed4807"
+    },
+    "lib/wx/examples/demo/Makefile": {
+      "file": "lib__wx__examples__demo__Makefile.mk",
+      "sha256": "37f5592e15e1fd1219e9c9db5c84a6c9dfc1b555978385ac823e89d277804653"
+    },
+    "lib/wx/examples/sudoku/Makefile": {
+      "file": "lib__wx__examples__sudoku__Makefile.mk",
+      "sha256": "b28a432578a36b8bf17508f33dbd52029de4821e675ff4a8d756163149f1be3a"
+    },
+    "lib/wx/src/Makefile": {
+      "file": "lib__wx__src__Makefile.mk",
+      "sha256": "7934250bee99c790865e50d3e8d5c47db1145bcda28b32166238f8bb18404d46"
+    },
+    "lib/wx/vsn.mk": {
+      "file": "lib__wx__vsn.mk.mk",
+      "sha256": "fef7f1cf1557e4b567d1a6725b95f4923f68107c6e7b4f12bacb56b35cc62af2"
+    },
+    "lib/xmerl/src/Makefile": {
+      "file": "lib__xmerl__src__Makefile.mk",
+      "sha256": "b6a2b18200b5047b72a2d286ab7336fce93428a4bc020b95dea066c2bbab852c"
+    },
+    "lib/xmerl/vsn.mk": {
+      "file": "lib__xmerl__vsn.mk.mk",
+      "sha256": "2d2d2f385bb986e17fca27c119001156dd05eb80596c366f61b9289c43477764"
+    },
+    "make/otp.mk.in": {
+      "file": "make__otp.mk.in.mk",
+      "sha256": "cdc399ca2bea6fb343d07c940588d133621c2a57691e1f41a87c753ace97126d"
+    }
+  },
+  "otp": "ad05823719d77c8faee87348ea39513d4e2f99c5"
+}

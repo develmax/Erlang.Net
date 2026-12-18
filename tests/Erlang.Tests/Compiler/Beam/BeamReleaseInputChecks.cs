@@ -24,6 +24,7 @@ internal static class BeamReleaseInputChecks
         {
             CheckErlangInputs(temporary.FullName);
             CheckMakeTargets();
+            CheckMakeVariables();
             CheckSchema(temporary.FullName);
             CheckBerVariants(temporary.FullName);
             CheckImports(temporary.FullName);
@@ -43,7 +44,7 @@ internal static class BeamReleaseInputChecks
     private static void CheckErlangInputs(string root)
     {
         const string preloaded = "erts-17.1";
-        const string certificates = OtpWindowsPublicKeyIncludePaths.Application;
+        string certificates = OtpWindowsPublicKeyIncludePaths.Application;
         foreach (string application in new[] { preloaded, certificates })
         {
             string app = Path.Combine(root, "lib", application);
@@ -80,6 +81,62 @@ internal static class BeamReleaseInputChecks
                 }
             }
         }
+    }
+
+    private static void CheckMakeVariables()
+    {
+        const string input = """
+            ERL_COMPILE_FLAGS += +warn_unused_vars
+            include $(ERL_TOP)/make/$(TARGET)/otp.mk
+            FLAVOR = release
+            LIB_VER = 3.2
+            INCLUDE = ../first
+            EXTRA = -I $(INCLUDE) -I../second/
+            ifeq ($(FLAVOR),release)
+              ERL_COMPILE_FLAGS += $(EXTRA) -DNUMBER=7 -DVERSION=\"$(LIB_VER)\"
+              ifneq ($(DISABLE_EXTRA),yes)
+                ERL_COMPILE_FLAGS += +warn_unused_import
+              endif
+            else
+              ERL_COMPILE_FLAGS += -Ddebug
+            endif
+            INCLUDE = ../renamed
+            """;
+        var build = new OtpBuildRules(input);
+        var profile = OtpWindowsReleaseProfiles.Profile(
+            build,
+            "1.0",
+            "/build/src",
+            "unrelated.erl"
+        );
+        if (!profile.IncludeDirectories.SequenceEqual(["/build/src/../renamed", "/build/src/../second"])
+            || profile.RecordedDefinitions is not { } defs
+            || !defs.Keys.SequenceEqual(["VERSION", "NUMBER"])
+            || !defs["NUMBER"].Equals(Term.I(7)) || !defs["VERSION"].Equals(Term.String("3.2"))
+            || profile.WarningOptions[0] != "warn_unused_vars"
+            || profile.WarningOptions[^1] != "warn_unused_import"
+            || profile.RecordedDebugOptions is null)
+        {
+            throw new InvalidOperationException(WrongRule);
+        }
+
+        var alternate = new OtpBuildRules(input.Replace("FLAVOR = release", "FLAVOR = debug", StringComparison.Ordinal));
+        if (!alternate.Flags.Contains("-Ddebug") || alternate.Flags.Contains("+warn_unused_import")
+            || alternate.Flags.Any(flag => flag.StartsWith("-I", StringComparison.Ordinal)))
+        {
+            throw new InvalidOperationException(WrongRule);
+        }
+
+        try
+        {
+            _ = new OtpBuildRules("A = $(B)\nB = $(A)\nERL_COMPILE_FLAGS = $(A)").Flags;
+        }
+        catch (InvalidDataException error) when (error.Message == BeamCorpusDiagnostics.InvalidRecipe)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(WrongRule);
     }
 
     private static void CheckMakeTargets()

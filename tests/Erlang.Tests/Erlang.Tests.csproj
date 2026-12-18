@@ -805,8 +805,9 @@
   <ItemGroup>
     <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/public_key/*.set.asn" LogicalName="OtpReleaseInputs.public_key.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/prebuild/*.skip" LogicalName="OtpReleaseInputs.prebuild.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/*.mk" LogicalName="OtpReleaseInputs.recipes.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/*.mk" WithCulture="false" LogicalName="OtpReleaseInputs.recipes.%(Filename)%(Extension)" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpMakeTargets.cs" Link="Compiler/Beam/OtpMakeTargets.cs" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpBuildRules.cs" Link="Compiler/Beam/OtpBuildRules.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpAsn1Source.cs" Link="Compiler/Beam/OtpAsn1Source.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/BeamCorpusDiagnostics.cs" Link="Compiler/Beam/BeamCorpusDiagnostics.cs" />
   </ItemGroup>

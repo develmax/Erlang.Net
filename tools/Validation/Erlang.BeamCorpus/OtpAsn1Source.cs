@@ -20,7 +20,7 @@ internal static class OtpAsn1Source
 
         var profile = OtpWindowsReleaseProfiles.LegacyBer(module, application);
         string output = Path.Combine(report + ".sources", Guid.NewGuid().ToString("N"));
-        string directory = profile.WorkingDirectory + "/../asn1/";
+        string directory = profile.IncludeDirectories[^1] + "/";
         var inputs = Directory.EnumerateFiles(Path.GetDirectoryName(input)!, "*.asn*")
             .ToDictionary(path => directory + Path.GetFileName(path), File.ReadAllText);
 

@@ -7,87 +7,17 @@ using Erlang.Compiler;
 // Read the pinned make inputs as data. No shell or Makefile code is run.
 internal sealed class OtpMakeTargets
 {
-    private static readonly Regex Variable = new(@"\$\((\w+)\)");
-    private static readonly Regex Assignment = new(@"^(\w+)\s*=\s*(.*)$");
     private static readonly Regex Removal = new(@"\$\(subst \+(\w+),,\$\(ERL_COMPILE_FLAGS\)\)");
-    private static readonly Lazy<Dictionary<string, OtpMakeTargets>> Recipes = new(Load);
-    private readonly Dictionary<string, string> rules = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, string> values = new(StringComparer.Ordinal)
-    {
-        ["EMULATOR"] = "beam"
-    };
-
-    private static Dictionary<string, OtpMakeTargets> Load()
-    {
-        var assembly = typeof(OtpMakeTargets).Assembly;
-        const string prefix = "OtpReleaseInputs.recipes.";
-
-        string Read(string name)
-        {
-            using var reader = new StreamReader(assembly.GetManifestResourceStream(prefix + name + ".mk")!);
-
-            return reader.ReadToEnd();
-        }
-
-        var result = new Dictionary<string, OtpMakeTargets>(StringComparer.Ordinal);
-        foreach (string resource in assembly.GetManifestResourceNames())
-        {
-            if (resource.StartsWith(prefix, StringComparison.Ordinal) && resource.EndsWith(".vsn.mk", StringComparison.Ordinal))
-            {
-                string app = resource[prefix.Length..^".vsn.mk".Length];
-                result.Add(app, new OtpMakeTargets(Read("epmd") + "\n" + Read(app + ".vsn") + "\n" + Read(app)));
-            }
-        }
-
-        return result;
-    }
+    private readonly OtpBuildRules rules;
 
     internal OtpMakeTargets(string makefile)
+        : this(new OtpBuildRules("include $(ERL_TOP)/make/$(TARGET)/otp.mk\n" + makefile))
     {
-        string? target = null;
-        foreach (string line in Regex.Replace(makefile.ReplaceLineEndings("\n"), @"\\\n\s*", " ").Split('\n'))
-        {
-            if (line.StartsWith('\t'))
-            {
-                if (target is not null)
-                {
-                    rules.Add(target, line.Trim());
-                    target = null;
-                }
-
-                continue;
-            }
-
-            target = null;
-            if (line.StartsWith("$(EBIN)/", StringComparison.Ordinal) && line.IndexOf(':') is int colon && colon > 0)
-            {
-                string file = Expand(line["$(EBIN)/".Length..colon]);
-                if (file.EndsWith(".beam", StringComparison.Ordinal))
-                {
-                    target = file[..^".beam".Length];
-                }
-            }
-            else if (Assignment.Match(line) is { Success: true } assignment)
-            {
-                values[assignment.Groups[1].Value] = assignment.Groups[2].Value.Trim();
-            }
-        }
     }
 
-    private string Expand(string text)
+    internal OtpMakeTargets(OtpBuildRules rules)
     {
-        for (int depth = 0; depth <= values.Count; depth++)
-        {
-            string expanded = Variable.Replace(text, m => values.GetValueOrDefault(m.Groups[1].Value, m.Value));
-            if (expanded == text)
-            {
-                return expanded;
-            }
-
-            text = expanded;
-        }
-
-        throw new InvalidDataException(BeamCorpusDiagnostics.InvalidRecipe);
+        this.rules = rules;
     }
 
     internal static BeamReleaseBuildProfile? Resolve(
@@ -96,17 +26,18 @@ internal sealed class OtpMakeTargets
         BeamReleaseBuildProfile? profile
     )
     {
-        if (profile is null || !Recipes.Value.TryGetValue(application.Split('-')[0], out var targets))
+        string directory = "lib/" + application.Split('-')[0] + "/src";
+        if (profile is null || !OtpBuildRules.Exists(directory))
         {
             return profile;
         }
 
-        return targets.Apply(module, profile);
+        return new OtpMakeTargets(OtpBuildRules.Load(directory, false)).Apply(module, profile);
     }
 
     internal BeamReleaseBuildProfile Apply(string module, BeamReleaseBuildProfile profile)
     {
-        if (!rules.TryGetValue(module, out string? command))
+        if (rules.Command(module) is not string command)
         {
             return profile;
         }
@@ -120,7 +51,7 @@ internal sealed class OtpMakeTargets
 
             return string.Empty;
         });
-        foreach (string token in Expand(command).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+        foreach (string token in rules.ExpandTarget(command).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
         {
             if (token.StartsWith("-I", StringComparison.Ordinal))
             {
