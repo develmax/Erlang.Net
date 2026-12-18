@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2599 - PR 153 source admission
+
+[All 5,401 bindings](validation/part-2599-onload-binding/after.json) passed locally after refreshing the on-load source digest. The current head still requires full validation.
+
 ## Part 2598 - Windows build inputs
 
 The [recipe comparison](validation/part-2598-build-rules/README.md) preserved 1,366 profiles across 34 applications. All 91 sampled files matched OTP, including the 11 rechecked targets. The full connected gate is pending.

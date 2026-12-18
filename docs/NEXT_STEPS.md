@@ -1,5 +1,9 @@
 # Next steps
 
+## After Part 2599
+
+Confirm the Windows source admission on PR 153 and resume Cowboy and Rebar3 dependency builds. The full connected gate remains pending.
+
 ## After Part 2598
 
 Complete independent Cowboy and Rebar3 builds with dependencies. Run the connected full regression and uncached 1,366-file comparison on final inputs, then regenerate readiness. Keep the [recipe sample](validation/part-2598-build-rules/README.md) separate from full acceptance.

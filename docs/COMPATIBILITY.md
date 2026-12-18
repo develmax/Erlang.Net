@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2599 - Raw source identity
+
+The on-load ledger refresh changes no runtime contracts. Readiness uses the Part 2595 regression snapshot and Part 2593 comparison.
+
 ## Part 2598 - Windows release recipes
 
 The [focused sample](validation/part-2598-build-rules/README.md) covers 56 working directories. Matching profile values precede physical header binding. The reader supports the pinned recipe subset and requires six external job inputs.
