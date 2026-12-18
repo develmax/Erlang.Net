@@ -1,0 +1,119 @@
+{
+  "Passed": false,
+  "Scope": "EARLY_CURRENT_MFA_AND_NATIVE_RAW_BINDINGS_ONLY",
+  "Mfa": {
+    "Passed": false,
+    "Scope": "EARLY_RAW_SOURCE_AND_EVIDENCE_BINDINGS_ONLY",
+    "VerifiedSourceFiles": 2270,
+    "AllSourceEvidenceRows": 5059,
+    "UniqueRawFiles": 2458,
+    "Failures": [
+      {
+        "Label": "VerifiedSourceFiles[448]",
+        "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
+        "Expected": "80DA3A3F7FD2E5BF08581C124A1D53638FF74DDC0E05D84833955E8EC5BB52F0",
+        "Actual": "2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B"
+      },
+      {
+        "Label": "VerifiedSourceFiles[1610]",
+        "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
+        "Expected": "819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A",
+        "Actual": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
+      },
+      {
+        "Label": "VerifiedSourceFiles[1624]",
+        "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
+        "Expected": "798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635",
+        "Actual": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
+      },
+      {
+        "Label": "VerifiedSourceFiles[2193]",
+        "Path": "src/Runtime/Erlang.Terms/Values/Atoms/AtomNameTable.cs",
+        "Expected": "E9239E7C212201F1970B2363948E762C17171EBBC99E6FAD688A0BDEB15B3885",
+        "Actual": "22F0AB1639FFD6AE086A71CE19AD05FA80D660916EAB95EEDCA27594CF9754EB"
+      },
+      {
+        "Label": "VerifiedSourceFiles[2197]",
+        "Path": "src/Runtime/Erlang.Terms/Values/Atoms/ErlangPrimordialAtomNames.cs",
+        "Expected": "BA1BE3FC26AEFA570B829068CAA2B98C9811E1B2DE0498876CFEC3D5818D8B94",
+        "Actual": "C0E57EC194D16369C56F23692251B1A96C69D084E74930EFFD40C171239A0CA2"
+      }
+    ],
+    "RawBytesOnly": true,
+    "TextNormalizationPerformed": false,
+    "ClassificationOrRegistryValidationPerformed": false,
+    "FullReadinessReplaced": false,
+    "BuildSdkOrProductVmExecuted": false
+  },
+  "Native": {
+    "Passed": false,
+    "AllSourceEvidenceRows": 342,
+    "UniqueRawFiles": 313,
+    "CurrentBoundSourceFiles": 295,
+    "Failures": [
+      {
+        "Label": "Entries[21].SourceBindings[127]",
+        "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
+        "Expected": "819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A",
+        "Actual": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
+      },
+      {
+        "Label": "Entries[21].SourceBindings[134]",
+        "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
+        "Expected": "798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635",
+        "Actual": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
+      }
+    ],
+    "HistoricalSourceEquivalenceValidatedAsCurrent": false
+  },
+  "AllSourceEvidenceRows": 5401,
+  "Failures": [
+    {
+      "Label": "VerifiedSourceFiles[448]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
+      "Expected": "80DA3A3F7FD2E5BF08581C124A1D53638FF74DDC0E05D84833955E8EC5BB52F0",
+      "Actual": "2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1610]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
+      "Expected": "819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A",
+      "Actual": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1624]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
+      "Expected": "798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635",
+      "Actual": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
+    },
+    {
+      "Label": "VerifiedSourceFiles[2193]",
+      "Path": "src/Runtime/Erlang.Terms/Values/Atoms/AtomNameTable.cs",
+      "Expected": "E9239E7C212201F1970B2363948E762C17171EBBC99E6FAD688A0BDEB15B3885",
+      "Actual": "22F0AB1639FFD6AE086A71CE19AD05FA80D660916EAB95EEDCA27594CF9754EB"
+    },
+    {
+      "Label": "VerifiedSourceFiles[2197]",
+      "Path": "src/Runtime/Erlang.Terms/Values/Atoms/ErlangPrimordialAtomNames.cs",
+      "Expected": "BA1BE3FC26AEFA570B829068CAA2B98C9811E1B2DE0498876CFEC3D5818D8B94",
+      "Actual": "C0E57EC194D16369C56F23692251B1A96C69D084E74930EFFD40C171239A0CA2"
+    },
+    {
+      "Label": "Entries[21].SourceBindings[127]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
+      "Expected": "819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A",
+      "Actual": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
+    },
+    {
+      "Label": "Entries[21].SourceBindings[134]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
+      "Expected": "798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635",
+      "Actual": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
+    }
+  ],
+  "RawBytesOnly": true,
+  "TextNormalizationPerformed": false,
+  "ClassificationOrRegistryValidationPerformed": false,
+  "FullReadinessReplaced": false,
+  "BuildSdkOrProductVmExecuted": false
+}

@@ -408,7 +408,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/BeamPassCompiler.cs",
       "HashMode": "Raw",
-      "Sha256": "C0215729F55493A8C3E3F04C4466C91FB68290D42897FA43FA5325A447E1B559"
+      "Sha256": "FFEE3A4C97F19BEA5BCE8B5E021BD99BC464927809CE45B0B74EC7693987D75F"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Asn1Compiler.cs",
@@ -643,7 +643,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Transforms/BeamTransformCodePath.cs",
       "HashMode": "Raw",
-      "Sha256": "199E20B4A97F95645134C3D10C7C2360D149C7EFF0CEEEEF185592622DA70FCF"
+      "Sha256": "A3BE1133A7B95CD4057EFBA4EB41870226AC15F77A409BCFE78A69AE981C1E01"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Asn1/Generated/asn1/Pass_asn1ct_constructed_per.Run_enc_objset_imm_6.cs",
@@ -689,6 +689,11 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_erl_pp.Run_write_value_2.cs",
       "HashMode": "Raw",
       "Sha256": "06AD88DC31CEEE885C3614ADC309CE3A878EA4872886AB0D1F0EC21890E77A5A"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/PassBootAtoms.g.cs",
+      "HashMode": "Raw",
+      "Sha256": "30FB98955706E9D007D64EF113659B8D890C21C436110CBFD895DCDE9423F656"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/PassExports.cs",
@@ -1268,7 +1273,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/stdlib/Pass_string.cs",
       "HashMode": "Raw",
-      "Sha256": "26C0C783013DC3314F19DC2978FAA314FFFA7F72EA6569C28C79AB858850670E"
+      "Sha256": "ADD6DA4D817E73EA2531A3D64FFF955D1753478E7F37E5A9D69EF946555CC69C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Generated/syntax_tools/Pass_erl_comment_scan.cs",
@@ -1303,12 +1308,12 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Bits.cs",
       "HashMode": "Raw",
-      "Sha256": "4A3E76709F511FA4988DF31CE0E62B13BA9D2621FE8C8C13A451777F340569EE"
+      "Sha256": "B7D0AF92A17B7298AD25B95816472BDAC908BBA77356662923EA3A9C0844947F"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Builtins.cs",
       "HashMode": "Raw",
-      "Sha256": "430A2F751896872C26238F001B119A05C6A266BA0375F39E8EB1BE17E1C04816"
+      "Sha256": "F122EA501EDFFCFF933C18DE9BB99DD2919DAB17058D691A6018033E366FC1A8"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Conversions.cs",
@@ -1328,7 +1333,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Processes.cs",
       "HashMode": "Raw",
-      "Sha256": "9763DD0692A8E9281E84DCC07B52030AF89ADC7B8E97A40309DFFE94CB028933"
+      "Sha256": "57CBE9BE3DD2945B9242B6F28BD05F6CE05FFC1C14375A8BF7C710667A5E622C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.Random.cs",
@@ -1348,7 +1353,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Passes/Terms/PassPrimitives.cs",
       "HashMode": "Raw",
-      "Sha256": "C329B7586731BF81065E0278EFA94BD0C852657A91FCA56908F0D01D2F75CBBC"
+      "Sha256": "26F5A50A4EC8607C287C87BC35A13BE2A6A77C9B2CD7997269E324774E8A0D3A"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Source/BeamSourceRelocation.cs",
@@ -6498,7 +6503,7 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
       "HashMode": "Raw",
-      "Sha256": "80DA3A3F7FD2E5BF08581C124A1D53638FF74DDC0E05D84833955E8EC5BB52F0"
+      "Sha256": "2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.DebugCode427.cs",
@@ -12473,7 +12478,7 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.CollectionRequests.cs",
       "HashMode": "Raw",
-      "Sha256": "8483CC5CC8A2E802CB400C9255D11DA6C8C9279BB1C6A213C297EB00BBA067C2"
+      "Sha256": "D619111C7BD2D56F2F41479C0535A773FECB3540288C16D8A48410463E4DD7E3"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Collectors413.cs",
@@ -14478,7 +14483,7 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
       "HashMode": "Raw",
-      "Sha256": "819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A"
+      "Sha256": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
@@ -14673,7 +14678,7 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
       "HashMode": "Raw",
-      "Sha256": "798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635"
+      "Sha256": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeapSnapshot506.cs",
@@ -19268,7 +19273,7 @@
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/AtomNameTable.cs",
       "HashMode": "Raw",
-      "Sha256": "E9239E7C212201F1970B2363948E762C17171EBBC99E6FAD688A0BDEB15B3885"
+      "Sha256": "22F0AB1639FFD6AE086A71CE19AD05FA80D660916EAB95EEDCA27594CF9754EB"
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/AtomNameValidation.cs",
@@ -19293,7 +19298,7 @@
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/ErlangPrimordialAtomNames.cs",
       "HashMode": "Raw",
-      "Sha256": "BA1BE3FC26AEFA570B829068CAA2B98C9811E1B2DE0498876CFEC3D5818D8B94"
+      "Sha256": "C0E57EC194D16369C56F23692251B1A96C69D084E74930EFFD40C171239A0CA2"
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Binary/BinaryBacking.cs",
@@ -23573,7 +23578,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Assembly/BeamOtpEtfCompression.cs",
       "HashMode": "Raw",
-      "Sha256": "BAE292570FE65CD9DE30BE490E2F72B00A45715FB729716C3ED257306AC78DE1"
+      "Sha256": "91C29716DA4967D4CE803F693D0A99EB9984E5FB901D1EB67566C22F62F37D57"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Transforms/BeamParseTransformRunner.cs",
@@ -23583,12 +23588,12 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Metadata/BeamReleaseBuildProfile.cs",
       "HashMode": "Raw",
-      "Sha256": "BBC09A9CA9FF4AAE139A8D0748C3FDEF48D37329BF6D2190B59D6406F2660BB0"
+      "Sha256": "BA58317FD603A919E46659383481957AF3BB8315638B50AA10AF789D64CA4508"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Metadata/BeamReleaseMetadataWriter.cs",
       "HashMode": "Raw",
-      "Sha256": "49FA5B209414D6FB8D9D48F9AAE5076AD4008871A7B0BDCEE40D5B00D6DEBA7A"
+      "Sha256": "5A0647748FBA977D15EB5EF037F03B9C0BC25AEB578A7354EE48ECD2E052699C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Assembly/CodeGeneration.Assembly.cs",
@@ -24483,7 +24488,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Transforms/CodeGeneration.ParseTransform.cs",
       "HashMode": "Raw",
-      "Sha256": "E69B878F09F253DE25A403983E7881ABC66196289FD7546EAA5E5388B574CF3F"
+      "Sha256": "871911438012F68A27C491AF0C710893D8A59D44BB2BF1A3017110563021E188"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/SyntaxTools/ErlCommentScan.cs",

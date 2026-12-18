@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2603 - Windows source admission
+
+Verify all independent groups on the new GitHub head. Keep passive source admission separate from execution results.
+
 ## Part 2602 - Compiler atom initialization
 
 Check alternative boot scripts and concurrent module loading. Review the four manual native observation plans before reuse. Run the full project gate before publication.

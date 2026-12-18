@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2603 - Windows source admission
+
+[Local source checks](changelog/0216.md) passed for all three Windows admission steps.
+
 ## Part 2602 - Compiler atom initialization
 
 Local comparisons matched 781/781 RabbitMQ files without an atom snapshot and 1,366/1,366 Windows OTP files. See [Part 2602](changelog/0216.md).
