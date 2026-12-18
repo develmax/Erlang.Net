@@ -1,0 +1,20 @@
+Failures:
+
+  1) jsx_decoder:-special_number_test_/0-fun-5-/0:1125: -0.0
+[0;31m     Failure/Error: ?assertEqual([{float,0.0},end_json], decode ( JSON ))
+       expected: [{float,0.0},end_json]
+            got: [{float,-0.0},end_json][0m
+[0;36m     %% <work>/jsx/src/jsx_decoder.erl:1125:in `jsx_decoder:-special_number_test_/0-fun-5-/2`[0m
+
+
+  2) jsx_decoder:-special_number_test_/0-fun-2-/0:1128: -0.0 (incremental)
+[0;31m     Failure/Error: ?assertEqual([{float,0.0},end_json], incremental_decode ( JSON ))
+       expected: [{float,0.0},end_json]
+            got: [{float,-0.0},end_json][0m
+[0;36m     %% <work>/jsx/src/jsx_decoder.erl:1128:in `jsx_decoder:-special_number_test_/0-fun-2-/2`[0m
+
+
+
+Finished in 129.131 seconds
+[0;31m8326 tests, 2 failures
+[0m===> Error running tests

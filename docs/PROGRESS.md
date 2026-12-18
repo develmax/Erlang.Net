@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2600 - External Rebar3 builds
+
+[85/85 BEAM files](validation/part-2600-rebar/README.md) matched across 76 modules and nine additional test builds. Two JSX signed-zero failures reproduced on both compilers.
+
 ## Part 2599 - PR 153 source admission
 
 [All 5,401 bindings](validation/part-2599-onload-binding/after.json) passed locally after refreshing the on-load source digest. The current head still requires full validation.

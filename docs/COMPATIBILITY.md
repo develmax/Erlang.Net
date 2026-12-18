@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2600 - Cowboy and JSX
+
+[Rebar3 comparison](validation/part-2600-rebar/README.md) covers real default builds and the JSX test profile on ERTS. It does not certify arbitrary Rebar plugins or the managed runtime.
+
 ## Part 2599 - Raw source identity
 
 The on-load ledger refresh changes no runtime contracts. Readiness uses the Part 2595 regression snapshot and Part 2593 comparison.

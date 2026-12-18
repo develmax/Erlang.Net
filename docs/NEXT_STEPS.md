@@ -1,5 +1,9 @@
 # Next steps
 
+## After Part 2600
+
+Run the connected project gate and uncached release comparison on final inputs. Keep [external project results](validation/part-2600-rebar/README.md) separate. Broader compiler options and third-party plugin coverage remain open.
+
 ## After Part 2599
 
 Confirm the Windows source admission on PR 153 and resume Cowboy and Rebar3 dependency builds. The full connected gate remains pending.

@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2600 - Rebar3 validation
+
+Use the Rebar3 3.28.1 compiler callback interface (Apache-2.0) for graph scheduling and the existing C# compiler for emission. MSBuild does not evaluate Rebar dependency rules. Consult OTP compile.erl and code_server.erl (Apache-2.0). Cowboy, Ranch and Cowlib (ISC), JSX (MIT) and Rebar3 are external comparison inputs only. No additional product dependency.
+
 ## Part 2598 - Windows build rules
 
 Reviewed pinned OTP make/otp.mk.in, application makefiles, vsn.mk and configure sources (Apache-2.0). Reuse OtpMakeTargets, BCL regular expressions and embedded resources. MSBuild evaluation does not implement GNU make semantics. Read the flag-bearing subset as inert data without shell calls or a new dependency.

@@ -1,0 +1,13 @@
+[Dir]=init:get_plain_arguments(),
+Files=filelib:wildcard(filename:join([Dir,"*","*","*","*.beam"])),
+true=Files=/=[],
+lists:foreach(fun(F)->
+    {ok,B}=file:read_file(F),
+    {beam_file,M,_,_,_,Fs}=beam_disasm:file(B),
+    {module,M}=code:load_binary(M,F,B),
+    M=M:module_info(module),
+    Is=lists:sum([length(Ops)||{function,_,_,_,Ops}<-Fs]),
+    Hash=binary:encode_hex(crypto:hash(sha256,term_to_binary(Fs))),
+    io:format("~s ~p ~p ~s~n",[M,length(Fs),Is,Hash])
+end,Files),
+halt().

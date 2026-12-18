@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2600 - Signed zero in JSX
+
+Both compiler outputs preserve negative zero. The [two JSX expectations](validation/part-2600-rebar/jsx-test.txt) use exact equality against positive zero. Keep OTP semantics.
+
 ## Part 2598 - Source rules and job state
 
 The [build environment](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/windows.build.mk) supplies historical paths, seed compiler, target, wx availability and warning policy. The reader models selected make expressions without invoking a shell. Installation layout and generator staging still require source mapping.
