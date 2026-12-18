@@ -116,6 +116,7 @@ internal sealed partial class ProcessTermHeap506
             highWaterIdentity508 = identity;
             minorCollections508 = nextMinor;
             completedCollections508 = completed;
+            nurseryWords = 0;
             reclaimedPayloadWords508 = totalReclaimed;
             reclaimedAllocationWords567 = totalReclaimedAllocation;
             runtime.Statistics.RecordVmCollection(reclaimedAllocation);

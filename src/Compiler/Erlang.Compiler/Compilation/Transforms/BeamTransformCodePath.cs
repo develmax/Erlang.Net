@@ -11,6 +11,9 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
     private const string ErrorHandler = "error_handler";
     private const string UndefinedFunction = "undefined_function";
     private const string MissingExportHandler = "$handle_undefined_function";
+    private const string Compiler = "compile";
+    private const string NoEnvForms = "noenv_forms";
+    private readonly bool managedCompiler;
     private const string Code = "code";
     private const string LoadBinary = "load_binary";
     private const string LoadFile = "load_file";
@@ -27,10 +30,15 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
         internal TaskCompletionSource<Term> Result { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 
-    internal BeamTransformCodePath(IReadOnlyList<string> codePath, CancellationToken cancellation)
+    internal BeamTransformCodePath(
+        IReadOnlyList<string> codePath,
+        CancellationToken cancellation,
+        bool managedCompiler = false
+    )
     {
         directories = codePath.Select(Path.GetFullPath).ToArray();
         this.cancellation = cancellation;
+        this.managedCompiler = managedCompiler;
     }
 
     internal Task<Term>? Invoke(string module, Term forms, Term options)
@@ -44,7 +52,19 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
 
         if (runtime is null)
         {
-            runtime = new ProcessRuntime();
+            runtime = new ProcessRuntime { CollectOnHeapPressure = true };
+            if (managedCompiler)
+            {
+                runtime.Modules.Register(
+                    Compiler,
+                    NoEnvForms,
+                    2,
+                    CompileForms
+                );
+            }
+
+            RuntimeBootstrapEtsLibrary.Register(runtime, runtime.Modules);
+            new ManagedStdlibRegistration456().Register(runtime.Modules, RuntimeManagedLibraryStage456.Ets);
             runtime.Modules.Register(
                 Code,
                 Ensure,
@@ -77,6 +97,27 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
             forms,
             options
         );
+    }
+
+    private async ValueTask<Term> CompileForms(ProcessContext context, IReadOnlyList<Term> arguments)
+    {
+        // A transform can enter the compiler again while the outer driver waits.
+        // Keep the nested driver and all of its linked workers in a fresh session.
+        return await BeamPassCompiler.OnWorkerAsync(() =>
+        {
+            context.Cancellation.ThrowIfCancellationRequested();
+            try
+            {
+                object forms = PassPrimitives.ToValue(arguments[0]);
+                object options = PassPrimitives.ToValue(arguments[1]);
+
+                return PassPrimitives.ToTerm(Pass_compile.Run_noenv_forms_2(forms, options));
+            }
+            catch (PassPrimitives.Fault fault)
+            {
+                throw new ErlangException(PassPrimitives.ToTerm(fault.Reason), fault.Kind);
+            }
+        }).ConfigureAwait(false);
     }
 
     private async Task<Term> InvokeProvider(

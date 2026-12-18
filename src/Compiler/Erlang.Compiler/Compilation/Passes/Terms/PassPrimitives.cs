@@ -15,9 +15,11 @@ internal static partial class PassPrimitives
     // This control value never crosses the pass boundary as an Erlang term.
     // Ordinary callers enter through CompleteTransfers; tail edges call the
     // next step directly to keep the CLR stack independent of the token count.
-    private sealed class TailTransfer(Func<object> invoke, object? head = null)
+    private sealed class TailTransfer(Func<object> invoke, object? head = null, Func<object, object>? resume = null)
     {
-        internal object? Head => head;
+        internal bool HasContinuation => head is not null || resume is not null;
+
+        internal object Resume(object value) => resume is null ? new Link(head!, value) : resume(value);
 
         internal object Invoke() => invoke();
     }
@@ -26,14 +28,17 @@ internal static partial class PassPrimitives
 
     internal static object TransferCons(object head, Func<object> invoke) => new TailTransfer(invoke, head);
 
+    internal static object TransferAfter(Func<object> invoke, Func<object, object> resume) =>
+        new TailTransfer(invoke, resume: resume);
+
     internal static object CompleteTransfers(object result)
     {
-        Stack<object>? pending = null;
+        Stack<TailTransfer>? pending = null;
         while (result is TailTransfer next)
         {
-            if (next.Head is { } head)
+            if (next.HasContinuation)
             {
-                (pending ??= new()).Push(head);
+                (pending ??= new()).Push(next);
             }
 
             result = next.Invoke();
@@ -41,9 +46,9 @@ internal static partial class PassPrimitives
 
         // Construct the spine only after a successful tail result. A fault
         // discards all pending constructors, as in the original expression.
-        while (pending is not null && pending.TryPop(out object? item))
+        while (pending is not null && pending.TryPop(out TailTransfer? item))
         {
-            result = new Link(item, result);
+            result = item.Resume(result);
         }
 
         return result;

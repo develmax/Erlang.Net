@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2602 - Compiler atom initialization
+
+Local comparisons matched 781/781 RabbitMQ files without an atom snapshot and 1,366/1,366 Windows OTP files. See [Part 2602](changelog/0216.md).
+
 ## Part 2601 - Parallel Windows release comparison
 
 [Four GitHub jobs](https://github.com/develmax/Erlang.Net/actions/runs/50217554582) rebuilt and matched 1,366 complete files on b14b01523311c57cb003c85be3197675ea455c39. See the separate [local validation record](validation/part-2601-beam-regression/project/README.md).

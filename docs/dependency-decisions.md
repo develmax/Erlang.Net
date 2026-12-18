@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2602 - Compiler atom initialization
+
+Reuse Erlang.Net AtomNameTable, OtpBuildRules and BeamLinkedCodeReader. Derive initial names from pinned OTP 29.1.1 make_tables inputs and compile boot modules with Erlang.Net. Upstream OTP source is Apache-2.0. No new dependency or third-party project input is needed at runtime.
+
 ## Part 2601 - Release comparison
 
 Reuse the repository C# BeamCorpus compiler, Python standard library hashing, PowerShell and the pinned upstream OTP 29.1.1 Windows archive under Apache-2.0. No new .NET library or NuGet dependency. The archived originals supply the comparison hashes. Checked-in BEAM assets alone lack complete path coverage.

@@ -1079,6 +1079,7 @@ internal static partial class BeamRegisterInterpreter
                         case BeamLinkNames.Allocate:
                         case BeamLinkNames.AllocateHeap:
                             registers.ApplyLiveHint507((int)operands[instruction.Definition.Name == BeamLinkNames.AllocateHeap ? 2 : 1].Value);
+                            context.Runtime.CheckBeamHeap(context);
                             continuations.TryPeek(out BeamCallContinuation? savedContinuation);
                             callFrames.Push(new(
                                 function.EntryLabel,
@@ -1409,6 +1410,7 @@ internal static partial class BeamRegisterInterpreter
                             break;
                         case BeamLinkNames.HeapTest:
                             registers.ApplyLiveHint507((int)operands[1].Value);
+                            context.Runtime.CheckBeamHeap(context);
                             break;
                         case BeamLinkNames.PutList:
                             Term head = Read(code, registers, operands[0]);

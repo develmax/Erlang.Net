@@ -242,6 +242,8 @@ internal static partial class PassPrimitives
                 return watched.Inbox.MonitorProcess(Local, watched);
             case "demonitor" when a is ProcessMonitor monitor:
                 return Bool(monitor.Target.Inbox.Demonitor(monitor, Each(b).Contains("flush")));
+            case "spawn_monitor" when args.Length == 1:
+                return Spawn(a, monitor: true);
             case "spawn" when args.Length == 1:
                 return Spawn(a);
             case "self":

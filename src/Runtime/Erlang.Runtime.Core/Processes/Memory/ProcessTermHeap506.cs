@@ -5,6 +5,10 @@ namespace Erlang;
 internal sealed partial class ProcessTermHeap506(ProcessRuntime runtime)
 {
     internal object Gate { get; } = new();
+    private long nurseryWords;
+
+    internal bool NurseryFull => Volatile.Read(ref nurseryWords) >= ProcessTerm506Names.LastFibonacciSlabWords;
+
     private readonly List<ProcessTermSlab506> slabs = new();
     private readonly Dictionary<long, ProcessTermSequence506> blocks = new();
     private readonly HashSet<ProcessTermFrame506> frames = new();
@@ -427,6 +431,7 @@ internal sealed partial class ProcessTermHeap506(ProcessRuntime runtime)
                 throw;
             }
             identity = id;
+            nurseryWords += physicalWords;
 
             return block;
         }

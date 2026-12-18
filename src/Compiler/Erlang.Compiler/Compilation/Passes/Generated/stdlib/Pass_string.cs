@@ -2200,24 +2200,32 @@ internal static partial class Pass_string
                     object temp8 = Builtin("lists", "member", new object[] { cons7.Head, tuple3[0] });
                     if (temp8 is "true")
                     {
-                        object temp10 = Pass_string.Run_trim_t_3(cons7.Tail, 0L, arg2);
-                        _ = temp10;
-                        object temp11 = Pass_string.Run_is_empty_1(temp10);
-                        if (temp11 is "true")
-                        {
-                            return ListOn(Empty, new object[] { });
-                        }
-                        if (temp11 is "false")
-                        {
-                            return Pass_string.Run_append_2(cons7.Head, temp10);
-                        }
-                        throw Failure("case_clause", temp11);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons7.Tail, 0L, arg2),
+                            temp10 =>
+                            {
+                                object temp11 = Pass_string.Run_is_empty_1(temp10);
+                                if (temp11 is "true")
+                                {
+                                    return ListOn(Empty, new object[] { });
+                                }
+                                if (temp11 is "false")
+                                {
+                                    return Pass_string.Run_append_2(cons7.Head, temp10);
+                                }
+                                throw Failure("case_clause", temp11);
+                            }
+                        );
                     }
                     if (temp8 is "false")
                     {
-                        object temp13 = Pass_string.Run_trim_t_3(cons7.Tail, 0L, arg2);
-
-                        return Pass_string.Run_append_2(cons7.Head, temp13);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons7.Tail, 0L, arg2),
+                            temp13 =>
+                            {
+                                return Pass_string.Run_append_2(cons7.Head, temp13);
+                            }
+                        );
                     }
                     throw Failure("case_clause", temp8);
                 }
@@ -2263,60 +2271,68 @@ internal static partial class Pass_string
                 object temp23 = Pass_string.Run_bin_search_3(field21, cons15.Tail, temp22);
                 if (temp23 is object[] { Length: 2 } tuple25 && tuple25[0] is "nomatch")
                 {
-                    object temp26 = Pass_string.Run_trim_t_3(cons15.Tail, 0L, temp22);
-
-                    return Pass_string.Run_stack_2(cons15.Head, temp26);
+                    return TransferAfter(
+                        () => Pass_string.Step_Run_trim_t_3(cons15.Tail, 0L, temp22),
+                        temp26 =>
+                        {
+                            return Pass_string.Run_stack_2(cons15.Head, temp26);
+                        }
+                    );
                 }
                 if (temp23 is Link cons27)
                 {
                     object temp28 = Pass_string.Run_bin_search_inv_3(cons27.Head, cons27.Tail, tuple16[0]);
                     if (temp28 is object[] { Length: 2 } tuple30 && tuple30[0] is "nomatch")
                     {
-                        object temp31 = Pass_string.Run_trim_t_3(tuple30[1], 0L, temp22);
-                        _ = temp31;
-                        object temp32 = Pass_string.Run_is_empty_1(temp31);
-                        if (temp32 is "true")
-                        {
-                            object temp34 = Builtin("erlang", "byte_size", new object[] { cons15.Head });
-                            object temp35 = Builtin("erlang", "byte_size", new object[] { cons27.Head });
-                            object temp36 = Binary("-", temp34, temp35);
-                            _ = temp36;
-                            object temp37 = cons15.Head;
-                            if (!(temp37 is BitString bits38 && StartBits(out var offset39) && ReadBits(
-                                bits38,
-                                ref offset39,
-                                "binary",
-                                temp36,
-                                8,
-                                "big",
-                                false,
-                                out var field40
-                            ) && ReadBits(
-                                bits38,
-                                ref offset39,
-                                "binary",
-                                null,
-                                8,
-                                "big",
-                                false,
-                                out var field41
-                            ) && offset39 == bits38.BitLength))
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(tuple30[1], 0L, temp22),
+                            temp31 =>
                             {
-                                throw Failure("badmatch", temp37);
+                                object temp32 = Pass_string.Run_is_empty_1(temp31);
+                                if (temp32 is "true")
+                                {
+                                    object temp34 = Builtin("erlang", "byte_size", new object[] { cons15.Head });
+                                    object temp35 = Builtin("erlang", "byte_size", new object[] { cons27.Head });
+                                    object temp36 = Binary("-", temp34, temp35);
+                                    _ = temp36;
+                                    object temp37 = cons15.Head;
+                                    if (!(temp37 is BitString bits38 && StartBits(out var offset39) && ReadBits(
+                                        bits38,
+                                        ref offset39,
+                                        "binary",
+                                        temp36,
+                                        8,
+                                        "big",
+                                        false,
+                                        out var field40
+                                    ) && ReadBits(
+                                        bits38,
+                                        ref offset39,
+                                        "binary",
+                                        null,
+                                        8,
+                                        "big",
+                                        false,
+                                        out var field41
+                                    ) && offset39 == bits38.BitLength))
+                                    {
+                                        throw Failure("badmatch", temp37);
+                                    }
+                                    _ = temp37;
+
+                                    return field40;
+                                }
+                                if (temp32 is "false")
+                                {
+                                    object temp42 = Pass_string.Run_cp_prefix_2(cons15.Tail, tuple30[1]);
+                                    _ = temp42;
+                                    object temp43 = Pass_string.Run_stack_2(temp42, temp31);
+
+                                    return Pass_string.Run_stack_2(cons15.Head, temp43);
+                                }
+                                throw Failure("case_clause", temp32);
                             }
-                            _ = temp37;
-
-                            return field40;
-                        }
-                        if (temp32 is "false")
-                        {
-                            object temp42 = Pass_string.Run_cp_prefix_2(cons15.Tail, tuple30[1]);
-                            _ = temp42;
-                            object temp43 = Pass_string.Run_stack_2(temp42, temp31);
-
-                            return Pass_string.Run_stack_2(cons15.Head, temp43);
-                        }
-                        throw Failure("case_clause", temp32);
+                        );
                     }
                     if (temp28 is Link cons44 && Guard(() =>
                     {
@@ -2348,24 +2364,32 @@ internal static partial class Pass_string
                     object temp53 = Builtin("lists", "member", new object[] { cons52.Head, tuple49[0] });
                     if (temp53 is "true")
                     {
-                        object temp55 = Pass_string.Run_trim_t_3(cons52.Tail, 0L, arg2);
-                        _ = temp55;
-                        object temp56 = Pass_string.Run_is_empty_1(temp55);
-                        if (temp56 is "true")
-                        {
-                            return ListOn(Empty, new object[] { });
-                        }
-                        if (temp56 is "false")
-                        {
-                            return Pass_string.Run_append_2(cons52.Head, temp55);
-                        }
-                        throw Failure("case_clause", temp56);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons52.Tail, 0L, arg2),
+                            temp55 =>
+                            {
+                                object temp56 = Pass_string.Run_is_empty_1(temp55);
+                                if (temp56 is "true")
+                                {
+                                    return ListOn(Empty, new object[] { });
+                                }
+                                if (temp56 is "false")
+                                {
+                                    return Pass_string.Run_append_2(cons52.Head, temp55);
+                                }
+                                throw Failure("case_clause", temp56);
+                            }
+                        );
                     }
                     if (temp53 is "false")
                     {
-                        object temp58 = Pass_string.Run_trim_t_3(cons52.Tail, 0L, arg2);
-
-                        return Pass_string.Run_append_2(cons52.Head, temp58);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons52.Tail, 0L, arg2),
+                            temp58 =>
+                            {
+                                return Pass_string.Run_append_2(cons52.Head, temp58);
+                            }
+                        );
                     }
                     throw Failure("case_clause", temp53);
                 }

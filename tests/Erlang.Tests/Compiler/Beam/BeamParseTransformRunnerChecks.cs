@@ -66,6 +66,92 @@ internal static class BeamParseTransformRunnerChecks
         rewrite(T, _) -> T.
         """;
 
+    private static void CheckProfileMetadata(string root)
+    {
+        const string fixture = """
+            -module(ordinal_probe).
+            -prim(#{normal => 1, timeout => 2, true => 3}).
+            -probe(#{zz_fixture_first_42 => 1, aa_fixture_second_42 => 2, desc => 3, callbacks => 4, messages => 5}).
+            -export([value/0]).
+            value() -> ok.
+            """;
+        string path = Path.Combine(root, "ordinal_probe.erl");
+        File.WriteAllText(path, fixture + "\n");
+        var profile = new BeamReleaseBuildProfile(
+            "10.0.6",
+            path,
+            root,
+            [],
+            []
+        );
+
+        byte[] Compile(params Term[] flags) =>
+            CodeGeneration.CompileBeamFile(
+                path,
+                buildProfile: profile with
+                {
+                    RecordedCompileOptions = [Term.A("debug_info"), .. flags],
+                    RecordedDebugOptions = [Term.A("debug_info"), .. flags]
+                }
+            );
+
+        static Term Info(byte[] image) => ExternalTermFormat.Decode(Chunks(image).Single(chunk => chunk.Id == "CInf").Data);
+
+        Term version = Term.Tuple(Term.A("version"), Term.String(profile.CompilerVersion));
+        Term extra = Term.Tuple(Term.A("extra"), Term.I(42));
+        Term deterministic = Term.A("deterministic");
+        byte[] regular = Compile();
+        byte[] stable = Compile(deterministic);
+        byte[] custom = Compile(deterministic, Term.Tuple(Term.A("compile_info"), Cons.From([extra])));
+        if (!Info(stable).Equals(Cons.From([version])) || !Info(custom).Equals(Cons.From([version, extra]))
+            || !Info(regular).Equals(Cons.From([
+                version,
+                Term.Tuple(Term.A("options"), Cons.From([Term.A("debug_info")])),
+                Term.Tuple(Term.A("source"), Term.String(path))
+            ])) || Chunks(Compile(Term.A("slim"))).Any(chunk => chunk.Id == "CInf"))
+        {
+            throw new InvalidOperationException("Unexpected compile_info properties for an explicit build profile.");
+        }
+
+        static bool FirstKeyPrecedesSecond(byte[] bytes)
+        {
+            int first = bytes.AsSpan().IndexOf("zz_fixture_first_42"u8);
+            int second = bytes.AsSpan().IndexOf("aa_fixture_second_42"u8);
+
+            return first >= 0 && first < second;
+        }
+
+        foreach (byte[] image in new[] { regular, stable })
+        {
+            byte[] attributes = Chunks(image).Single(chunk => chunk.Id == "Attr").Data;
+            byte[] debug = RawEtf(Chunks(image).Single(chunk => chunk.Id == "Dbgi").Data);
+            int truth = attributes.AsSpan().IndexOf("true"u8);
+            int timeout = attributes.AsSpan().IndexOf("timeout"u8);
+            int normal = attributes.AsSpan().IndexOf("normal"u8);
+            if (truth < 0 || timeout <= truth || normal <= timeout)
+            {
+                throw new InvalidOperationException("Primordial atom order differs from make_tables.");
+            }
+
+            // OTP loads these atoms before scanning the two new keys. Their
+            // relative order may already be fixed by another host module.
+            int first = attributes.AsSpan().IndexOf("zz_fixture_first_42"u8);
+            foreach (string key in new[] { "messages", "callbacks", "desc" })
+            {
+                int position = attributes.AsSpan().IndexOf(System.Text.Encoding.UTF8.GetBytes(key));
+                if (position < 0 || position >= first)
+                {
+                    throw new InvalidOperationException("Boot atom registered after source atoms.");
+                }
+            }
+
+            if (!FirstKeyPrecedesSecond(attributes) || FirstKeyPrecedesSecond(debug) != ReferenceEquals(image, regular))
+            {
+                throw new InvalidOperationException("Unexpected physical or deterministic map key order.");
+            }
+        }
+    }
+
     private static async Task CheckCodePath(CancellationToken cancellation)
     {
         var directory = Directory.CreateTempSubdirectory("erlang-transform-path-");
@@ -75,6 +161,7 @@ internal static class BeamParseTransformRunnerChecks
             string fallback = Directory.CreateDirectory(Path.Combine(root, "next")).FullName;
             string source = Path.Combine(root, "path_subject.erl");
             File.WriteAllText(source, PathSubject + "\n");
+            CheckProfileMetadata(root);
 
             static void Provider(string folder, string name, string body)
             {
@@ -150,6 +237,58 @@ internal static class BeamParseTransformRunnerChecks
             {
                 throw new InvalidOperationException(PathFailure);
             }
+        }
+
+        const string tableSource = """
+            -module(path_first).
+            -export([parse_transform/2]).
+            parse_transform(Forms, Options) ->
+                T = ets:new(marker_table, [set, private]),
+                true = ets:insert(T, {input, Forms}),
+                [{input, Forms}] = ets:lookup(T, input),
+                true = ets:delete_all_objects(T),
+                [] = ets:lookup(T, input),
+                true = ets:delete(T),
+                path_helper:rewrite(Forms, Options).
+            """;
+        Put("path_helper", HelperSource);
+        Put("path_first", tableSource);
+        Put("path_last", LastSource);
+        await RequireSame();
+
+        const string nestedSource = """
+            -module(path_first).
+            -export([parse_transform/2]).
+            parse_transform(Forms, Opts) ->
+                Flags = [strong_validation, return],
+                {ok, path_subject, _} = compile:noenv_forms(Forms, Flags),
+                Bad = [{attribute,1,module,invalid_nested},
+                       {attribute,2,export,[{absent,0}]},{eof,3}],
+                {error, [_|_], _} = compile:noenv_forms(Bad, Flags),
+                path_helper:rewrite(Forms, Opts).
+            """;
+        Put("path_first", nestedSource);
+        var nestedProfile = new BeamReleaseBuildProfile(
+            "10.0.6",
+            Path.GetFileName(source),
+            root,
+            [],
+            [],
+            RecordedCompileOptions: [Term.A("deterministic")],
+            EmitAbstractCode: false
+        )
+        {
+            UseManagedCompilerForTransforms = true
+        };
+        byte[] nested = await CodeGeneration.CompileBeamFileWithCodePathAsync(
+            source,
+            [folder],
+            buildProfile: nestedProfile,
+            cancellation: cancellation
+        );
+        if (!nested.AsSpan().SequenceEqual(expected))
+        {
+            throw new InvalidOperationException(PathFailure);
         }
 
         const string sharedFirst = """

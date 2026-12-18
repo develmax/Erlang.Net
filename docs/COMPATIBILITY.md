@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2602 - Compiler atom initialization
+
+The compiler registers primordial atoms and the default preload and mandatory module sequence before scanning source. Other loaded modules and scheduling can affect atom identities. RabbitMQ checks cover file identity, loading and module_info(module).
+
 ## Part 2601 - Windows OTP release
 
 The [SHA-256 regression](validation/part-2601-beam-regression/README.md) covers 1,366 Windows OTP 29.1.1 BEAM paths with the pinned build inputs. Other release profiles and runtime behavior require separate checks.

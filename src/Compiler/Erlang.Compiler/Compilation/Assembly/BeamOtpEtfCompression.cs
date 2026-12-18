@@ -15,11 +15,17 @@ internal static class BeamOtpEtfCompression
 
     internal static bool HasPinnedCompressor => OperatingSystem.IsWindows() && RuntimeInformation.ProcessArchitecture == Architecture.X64;
 
-    internal static byte[] Encode(Term document, bool debugInfo = false)
+    // external.c walks flat keys in physical atom-index order unless
+    // term_to_binary explicitly requests deterministic encoding.
+    internal static IReadOnlyList<KeyValuePair<Term, Term>> MapEntries(MapTerm map) =>
+        map.FlatKeys426 is null ? map.Entries : map.FlatPairs();
+
+    internal static byte[] Encode(Term document, bool debugInfo = false, bool deterministic = true)
     {
         var options = new EtfEncodingOptions
         {
-            Deterministic = true,
+            Deterministic = deterministic,
+            MapEntries = MapEntries,
             MaximumNestingDepth = debugInfo ? EtfResourceLimits.CompilerDebugNestingDepth : EtfResourceLimits.MaximumNestingDepth
         };
         if (!HasPinnedCompressor)

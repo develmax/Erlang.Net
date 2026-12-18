@@ -162,7 +162,7 @@ internal static partial class PassPrimitives
         process.Inbox.Post(message);
     }
 
-    private static object Spawn(object body)
+    private static object Spawn(object body, bool monitor = false)
     {
         if (body is not Closure { Arity: 0 })
         {
@@ -207,10 +207,14 @@ internal static partial class PassPrimitives
             BeamPassCompiler.CompilerStackBytes
         )
         { IsBackground = true };
+        // Install the monitor before the child can send a reply or exit.
+        object result = monitor
+            ? new object[] { child, child.Inbox.MonitorProcess(owner, child) }
+            : child;
         owner.Children.Add((child, worker));
         worker.Start();
 
-        return child;
+        return result;
     }
 
     internal static void JoinChildren(Session owner)

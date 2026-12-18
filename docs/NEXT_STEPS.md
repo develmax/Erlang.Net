@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2602 - Compiler atom initialization
+
+Check alternative boot scripts and concurrent module loading. Review the four manual native observation plans before reuse. Run the full project gate before publication.
+
 ## Part 2601 - After release validation
 
 Keep the four independent partitions and their exact coverage checks. Extend third-party project validation to more compiler options and hosted transforms. Require separate loading and behavioral evidence.

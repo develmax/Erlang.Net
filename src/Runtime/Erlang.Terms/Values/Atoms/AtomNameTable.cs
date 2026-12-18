@@ -16,8 +16,6 @@ internal sealed class AtomNameTable
     {
         Capacity = capacity;
         this.exhausted = exhausted;
-        names.TryAdd(ErlangBooleanAtoms.False, new(0, ErlangBooleanAtoms.False));
-        ObservedPayloadStorage.Atom(ErlangBooleanAtoms.False);
         foreach (string name in ErlangPrimordialAtomNames.All)
         {
             names.TryAdd(name, new(names.Count, name));

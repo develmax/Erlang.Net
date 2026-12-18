@@ -180,7 +180,7 @@ internal static partial class PassPrimitives
 
     public static object Encode(object t, object options)
     {
-        var opts = new EtfEncodingOptions();
+        var opts = new EtfEncodingOptions { MapEntries = BeamOtpEtfCompression.MapEntries };
         foreach (var o in Each(options))
         {
             opts = o is "deterministic" ? opts with

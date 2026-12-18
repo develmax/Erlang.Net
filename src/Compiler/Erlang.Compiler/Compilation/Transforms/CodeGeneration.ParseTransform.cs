@@ -17,7 +17,11 @@ public static partial class CodeGeneration
     {
         ArgumentNullException.ThrowIfNull(codePath);
         cancellation.ThrowIfCancellationRequested();
-        await using var host = new BeamTransformCodePath(codePath, cancellation);
+        await using var host = new BeamTransformCodePath(
+            codePath,
+            cancellation,
+            buildProfile?.UseManagedCompilerForTransforms == true
+        );
 
         return await CompileWithTransformsAsync(
             sourcePath,

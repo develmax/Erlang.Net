@@ -20,6 +20,9 @@ public sealed record BeamReleaseBuildProfile(
     bool EmitDocumentation = true
 )
 {
+    /// <summary>Select the translated compile backend (noenv_forms/2) for nested transform compilation.</summary>
+    public bool UseManagedCompilerForTransforms { get; init; }
+
     public BeamIncludePathMap? IncludePathMap { get; init; }
 
     /// <summary>Include names assigned by the build to executable source locations.</summary>
