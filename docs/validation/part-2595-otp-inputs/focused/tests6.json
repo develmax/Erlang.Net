@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+    "compiler/beam/source-passes-use-release-forms-and-metadata",
+    "compiler/beam/transform-export-dispatch-and-order",
+    "compiler/beam/transformed-forms-drive-both-backends",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 38177
+    },
+    {
+      "Name": "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 794
+    },
+    {
+      "Name": "compiler/beam/transform-export-dispatch-and-order",
+      "Status": "Passed",
+      "Milliseconds": 283
+    },
+    {
+      "Name": "compiler/beam/transformed-forms-drive-both-backends",
+      "Status": "Passed",
+      "Milliseconds": 466
+    },
+    {
+      "Name": "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+      "Status": "Passed",
+      "Milliseconds": 3502
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 1740
+    }
+  ]
+}

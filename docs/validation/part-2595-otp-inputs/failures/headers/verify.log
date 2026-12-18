@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\docs\validation\part-2593-compiler-passes\corpus\verify.py", line 68, in <module>
+    compare(Path(sys.argv[1]), Path(sys.argv[2]))
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\docs\validation\part-2593-compiler-passes\corpus\verify.py", line 46, in compare
+    require(set(scope) == images(reference) == images(generated), "Path set differs")
+                                               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\docs\validation\part-2593-compiler-passes\corpus\verify.py", line 20, in images
+    require(len(paths) == len({p.casefold() for p in paths}) == SIZE, root)
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\docs\validation\part-2593-compiler-passes\corpus\verify.py", line 15, in require
+    raise ValueError(message)
+ValueError: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2593-integrated\phase74\all77\report.json.generated

@@ -1,0 +1,46 @@
+{
+  "Passed": false,
+  "Scope": "EARLY_CURRENT_MFA_AND_NATIVE_RAW_BINDINGS_ONLY",
+  "Mfa": {
+    "Passed": false,
+    "Scope": "EARLY_RAW_SOURCE_AND_EVIDENCE_BINDINGS_ONLY",
+    "VerifiedSourceFiles": 2270,
+    "AllSourceEvidenceRows": 5059,
+    "UniqueRawFiles": 2458,
+    "Failures": [
+      {
+        "Label": "VerifiedSourceFiles[7]",
+        "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+        "Expected": "D2E2ACEED1C830FAAB9A89D2BD60FA39F74AC7FB68FF34C20C8D4780FA69FA01",
+        "Actual": "CF46963C1632FCA796D385EE2C05B60DECF200DE817F5F3D1A5244DA81F04A5B"
+      }
+    ],
+    "RawBytesOnly": true,
+    "TextNormalizationPerformed": false,
+    "ClassificationOrRegistryValidationPerformed": false,
+    "FullReadinessReplaced": false,
+    "BuildSdkOrProductVmExecuted": false
+  },
+  "Native": {
+    "Passed": true,
+    "AllSourceEvidenceRows": 342,
+    "UniqueRawFiles": 313,
+    "CurrentBoundSourceFiles": 295,
+    "Failures": [],
+    "HistoricalSourceEquivalenceValidatedAsCurrent": false
+  },
+  "AllSourceEvidenceRows": 5401,
+  "Failures": [
+    {
+      "Label": "VerifiedSourceFiles[7]",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+      "Expected": "D2E2ACEED1C830FAAB9A89D2BD60FA39F74AC7FB68FF34C20C8D4780FA69FA01",
+      "Actual": "CF46963C1632FCA796D385EE2C05B60DECF200DE817F5F3D1A5244DA81F04A5B"
+    }
+  ],
+  "RawBytesOnly": true,
+  "TextNormalizationPerformed": false,
+  "ClassificationOrRegistryValidationPerformed": false,
+  "FullReadinessReplaced": false,
+  "BuildSdkOrProductVmExecuted": false
+}

@@ -1,0 +1,1 @@
+Files=filelib:wildcard("*.beam"),lists:foreach(fun(F)->{module,M}=code:load_abs(filename:absname(filename:rootname(F))),M=M:module_info(module) end,Files),#{socket_opts:=[binary]}=ranch:normalize_opts([binary]),#{num_acceptors:=4}=ranch:normalize_opts(#{num_acceptors=>4}),io:format("~p loaded and behavior ok~n",[length(Files)]),halt().

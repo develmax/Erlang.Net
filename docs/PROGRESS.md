@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2595 — External transforms and ASN.1
+
+External BEAM transform providers can be selected through an explicit code path. The translated ASN.1 compiler handles the six independent BER variants, the imported type example and ELDAPv3. The target adapter derives ten explicit target overrides from pinned Makefiles. After correcting constructor recursion in translated passes, [all 51 selected third-party files](validation/part-2595-otp-inputs/libraries/third2.json) and [all 1,366 release files](validation/part-2595-otp-inputs/corpus/report.json) match whole OTP images. [Evidence and scope](validation/part-2595-otp-inputs/README.md).
+
 ## Part 2594 — Windows source admission
 
 All 13 source checks passed locally after refreshing the nested monitor and native manifests. [Part 2594 evidence](validation/part-2594-pr152-admission/after.json) covers preflight only.

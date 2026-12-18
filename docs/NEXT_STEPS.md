@@ -1,5 +1,12 @@
 # Next steps
 
+## After Part 2595
+
+1. Exercise a transform with a dynamic dependency, an on-load provider and process dictionary state shared across two providers. Compare failure paths with compile.erl on the same trusted plugin tree.
+2. Extend the [ASN.1 cases](validation/part-2595-otp-inputs/asn1/variants.json) with cross-directory import chains, set descriptors, repeated database reads and independent PER, UPER and JER checks.
+3. Derive application-wide flags from more build rules and compare new inputs before widening the pinned Makefile reader.
+4. Add independent libraries with their normal build configuration, include_lib dependencies and generated modules. Keep ordinary deterministic compilation distinct from application tests and full Windows release verification.
+
 ## Part 2594 — Check the PR 152 validation run
 
 Check each Windows job on the updated PR head. Use [the previous failure list](validation/part-2594-pr152-admission/ci.json) to distinguish admission failures from subsequent test failures.

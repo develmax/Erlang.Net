@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2595 — Compiler host limits
+
+The external code path resolves BEAM imports statically in a private .NET runtime. Computed targets absent from the import graph, on-load staging and cross-provider process state need explicit tests. The ASN.1 path uses private file devices and ETS snapshots. Persistent database compatibility, every backend and arbitrary schemas remain unverified. Target recipes cover explicit overrides in four applications. Shared Windows flags, generated input preparation and install locations still depend on a distribution profile. [Measurement details](validation/part-2595-otp-inputs/README.md).
+
 ## Part 2594 — Source admission
 
 The failed Windows jobs stopped before test execution. Updating input identities changes no Erlang semantics or runtime classifications.

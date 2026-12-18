@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Compile outside the original closed source set — 2026-12-18
+
+Use trusted BEAM providers selected through the caller's code path before the translated transform fallback. Reuse the compiler translator for OTP ASN.1 and model its devices in a private session. Defer list construction across recursive pass calls to avoid consuming a CLR frame per source token. Read explicit OTP build targets in the validation adapter. Keep paths, target macros and installation versions outside the optimizer. See [Part 2595](validation/part-2595-otp-inputs/README.md).
+
 ## Use the pinned Erlang compiler passes for every BEAM entry point — 2026-12-18
 
 Part 2593 translates a source-verified closure into checked-in C# at development time. The driver orders passes and applies the option gates in `compile.erl`. The build profile supplies source identity, macros and flags. The code generator derives instructions and the assembler builds chunks from the result. A missing provider yields a diagnostic. The separate managed output API keeps its own purpose. Test complete images with an independent oracle and verify execution separately. [Routes and limitations](validation/part-2593-compiler-passes/audit/README.md).

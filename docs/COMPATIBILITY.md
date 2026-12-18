@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2595 — Measured compiler compatibility
+
+Windows OTP 29.1.1 matched 1,366 of 1,366 files without a result cache. Deterministic compilation matched 51 of 51 JSX, Ranch and Cowlib source modules, including HPACK and QPACK. [Execution evidence](validation/part-2595-otp-inputs/native/summary.json) covers module_info on ERTS. This does not expand managed OTP exports or establish full application behavior. Use trusted transform directories only.
+
 ## Part 2594 — Validation scope
 
 No compiler or runtime changes. The 1,366 whole-file comparisons and 10,734 combined test passes belong to Part 2593. The [registration counts](validation/part-2594-pr152-admission/registered.json) are unchanged.
