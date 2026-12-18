@@ -90,6 +90,13 @@ internal static class BeamParseTransformRunnerChecks
 
             // Pinned erlc +deterministic -pa <providers> on the same subject.
             BeamOtpImageChecks.Require(actual, "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75");
+            await CheckLazyLoading(
+                root,
+                source,
+                actual,
+                cancellation
+            );
+
             Provider(root, "path_helper", HelperSource.Replace("41", "11", StringComparison.Ordinal));
             var shadowed = await CodeGeneration.CompileBeamFileWithCodePathAsync(
                 source, [root, fallback], cancellation: cancellation);
@@ -116,6 +123,123 @@ internal static class BeamParseTransformRunnerChecks
         {
             directory.Delete(recursive: true);
         }
+    }
+
+    private static async Task CheckLazyLoading(
+        string root,
+        string source,
+        byte[] expected,
+        CancellationToken cancellation
+    )
+    {
+        string folder = Directory.CreateDirectory(Path.Combine(root, "lazy")).FullName;
+
+        void Put(string name, string body) => File.WriteAllBytes(
+            Path.Combine(folder, name + ".beam"),
+            CodeGeneration.CompileBeamModule(body, name + ".erl")
+        );
+
+        static string OnLoad(string body, string function) =>
+            body.Replace("-export", "-on_load(init/0).\n-export", StringComparison.Ordinal) + "\ninit() -> " + function + ".\n";
+
+        async Task RequireSame()
+        {
+            byte[] output = await CodeGeneration.CompileBeamFileWithCodePathAsync(
+                source, [folder], cancellation: cancellation);
+            if (!output.AsSpan().SequenceEqual(expected))
+            {
+                throw new InvalidOperationException(PathFailure);
+            }
+        }
+
+        const string dynamicSource = """
+            -module(path_first).
+            -export([parse_transform/2]).
+            parse_transform(Forms, Opts) ->
+                M = case Forms of [] -> missing; _ -> path_helper end,
+                M:rewrite(Forms, Opts).
+            """;
+        Put("path_first", dynamicSource);
+        Put("path_last", LastSource);
+        Put("path_boot", "-module(path_boot). -export([ready/0]). ready() -> ok.");
+        Put("path_helper", HelperSource);
+        await RequireSame();
+
+        Put("path_helper", OnLoad(HelperSource, "path_boot:ready()"));
+        await RequireSame();
+        Put("path_first", OnLoad(FirstSource, "path_boot:ready()"));
+        await RequireSame();
+
+        // A syntactically referenced module in an untaken branch cannot
+        // reject compilation, even when its initializer fails.
+        Put(
+            "path_first",
+            FirstSource.Replace(
+                "path_helper:rewrite(Forms, Opts)",
+                "case Forms of [] -> unused:rewrite(Forms, Opts); _ -> path_helper:rewrite(Forms, Opts) end",
+                StringComparison.Ordinal
+            )
+        );
+        Put("unused", OnLoad("-module(unused). -export([rewrite/2]). rewrite(F,_) -> F.", "failed"));
+        await RequireSame();
+
+        Put("path_first", dynamicSource);
+        foreach (string failure in new[] { "failed", "erlang:error(rejected)" })
+        {
+            Put("path_helper", OnLoad(HelperSource, failure));
+            try
+            {
+                await RequireSame();
+            }
+            catch (NotSupportedException error) when (error.InnerException is ErlangException exception
+                && exception.Reason.Equals(Term.A(ErlangErrorReasons.UndefinedFunction)))
+            {
+                continue;
+            }
+
+            throw new InvalidOperationException(PathFailure);
+        }
+
+        // The same compiler session can retry a failed provider, and then
+        // a failed dynamic import, without retaining either failed image.
+        await using var host = new BeamTransformCodePath([folder], cancellation);
+        Term input = Term.String("retry");
+
+        Task<Term> Invoke() => host.Invoke("path_first", input, Nil.Value)
+            ?? throw new InvalidOperationException(PathFailure);
+
+        Put("path_first", OnLoad(dynamicSource, "failed"));
+        bool rejected = false;
+        try
+        {
+            _ = await Invoke();
+        }
+        catch (CompileException)
+        {
+            rejected = true;
+        }
+
+        if (!rejected)
+        {
+            throw new InvalidOperationException(PathFailure);
+        }
+
+        Put("path_first", OnLoad(dynamicSource, "ok"));
+        try
+        {
+            _ = await Invoke();
+        }
+        catch (NotSupportedException error) when (error.InnerException is ErlangException exception
+            && exception.Reason.Equals(Term.A(ErlangErrorReasons.UndefinedFunction)))
+        {
+            Put("path_helper", OnLoad(HelperSource, "ok"));
+            if ((await Invoke()).Equals(input))
+            {
+                return;
+            }
+        }
+
+        throw new InvalidOperationException(PathFailure);
     }
 
     internal static async Task Run()

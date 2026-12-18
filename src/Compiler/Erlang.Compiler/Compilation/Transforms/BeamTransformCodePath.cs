@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Erlang.Compiler.Passes;
 
 namespace Erlang.Compiler;
@@ -6,7 +7,11 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
 {
     private readonly string[] directories;
     private readonly CancellationToken cancellation;
-    private readonly Dictionary<string, PreparedBeamImage> images = new(StringComparer.Ordinal);
+    private const string ErrorHandler = "error_handler";
+    private const string UndefinedFunction = "undefined_function";
+    private const string MissingExportHandler = "$handle_undefined_function";
+    private readonly ConcurrentDictionary<string, Lazy<Task<PreparedBeamImage?>>> loads = new(StringComparer.Ordinal);
+    private readonly AsyncLocal<HashSet<string>?> initializing = new();
     private ProcessRuntime? runtime;
 
     internal BeamTransformCodePath(IReadOnlyList<string> codePath, CancellationToken cancellation)
@@ -18,29 +23,44 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
     internal Task<Term>? Invoke(string module, Term forms, Term options)
     {
         cancellation.ThrowIfCancellationRequested();
-        if (!images.TryGetValue(module, out var provider))
+        string? file = Find(module);
+        if (file is null)
         {
-            string? file = Find(module);
-            if (file is null)
-            {
-                return null;
-            }
-
-            runtime ??= new ProcessRuntime();
-            LoadImports(runtime.Modules, module, file);
-            provider = images[module];
+            return null;
         }
 
-        if (!runtime!.Modules.HasExport(module, CompilerOptionNames.ParseTransform, 2))
+        if (runtime is null)
+        {
+            runtime = new ProcessRuntime();
+            runtime.Modules.Register(
+                ErrorHandler,
+                UndefinedFunction,
+                3,
+                ResolveCall
+            );
+        }
+
+        return InvokeProvider(
+            module,
+            file,
+            forms,
+            options
+        );
+    }
+
+    private async Task<Term> InvokeProvider(
+        string module,
+        string file,
+        Term forms,
+        Term options
+    )
+    {
+        var provider = await EnsureLoaded(module, file).ConfigureAwait(false);
+        if (provider is null || !runtime!.Modules.HasExport(module, CompilerOptionNames.ParseTransform, 2))
         {
             throw PassDiagnostics.UnsupportedTransform(module);
         }
 
-        return InvokeProvider(provider, forms, options);
-    }
-
-    private async Task<Term> InvokeProvider(PreparedBeamImage provider, Term forms, Term options)
-    {
         try
         {
             return await BeamParseTransformRunner.InvokePreparedAsync(
@@ -79,61 +99,118 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
         return null;
     }
 
-    private void LoadImports(ModuleRegistry registry, string module, string path)
+    // error_handler:undefined_function/3 loads only when a call is made.
+    // In particular, an unused import must never run its on_load callback.
+    private async ValueTask<Term> ResolveCall(ProcessContext context, IReadOnlyList<Term> request)
     {
-        var pending = new Queue<(string Name, string Path)>();
-        var scheduled = new HashSet<string>(StringComparer.Ordinal) { module };
-        var batch = new List<PreparedBeamImage>();
-        pending.Enqueue((module, path));
+        string module = ((Atom)request[0]).Name;
+        string function = ((Atom)request[1]).Name;
+        Term[] arguments = Cons.Items(request[2]).ToArray();
+        var registry = runtime!.Modules;
+        if (!registry.IsModuleLoaded(module) && Find(module) is string path)
+        {
+            await EnsureLoaded(module, path).ConfigureAwait(false);
+        }
+
+        if (registry.HasExport(module, function, arguments.Length))
+        {
+            return await registry.Call(
+                context,
+                module,
+                function,
+                arguments
+            );
+        }
+
+        if (registry.HasExport(module, MissingExportHandler, 2))
+        {
+            return await registry.Call(
+                context,
+                module,
+                MissingExportHandler,
+                request[1],
+                request[2]
+            );
+        }
+
+        throw new ErlangException(ErlangErrorReasons.UndefinedFunction);
+    }
+
+    private async Task<PreparedBeamImage?> EnsureLoaded(string module, string file)
+    {
+        cancellation.ThrowIfCancellationRequested();
+        if (initializing.Value?.Contains(module) == true)
+        {
+            return null;
+        }
+
+        var pending = loads.GetOrAdd(module, name => new Lazy<Task<PreparedBeamImage?>>(() => Load(name, file)));
         try
         {
-            while (pending.TryDequeue(out var item))
+            var image = await pending.Value.WaitAsync(cancellation).ConfigureAwait(false);
+            if (image is null)
             {
-                cancellation.ThrowIfCancellationRequested();
-                byte[] bytes = File.ReadAllBytes(item.Path);
-                BeamStructure structure = BeamLinkedCodeReader.ReadUnbound(bytes).Structure;
-                if (structure.Atoms[1] != item.Name || registry.IsModuleLoaded(item.Name))
-                {
-                    throw PassDiagnostics.UnsupportedTransform(item.Name);
-                }
-
-                var dependencies = new HashSet<string>(StringComparer.Ordinal) { item.Name };
-                foreach (BeamImport import in structure.Imports)
-                {
-                    string dependency = structure.Atoms[import.ModuleAtomIndex]!;
-                    if (!dependencies.Add(dependency) || registry.IsModuleLoaded(dependency) || !scheduled.Add(dependency))
-                    {
-                        continue;
-                    }
-
-                    if (Find(dependency) is string file)
-                    {
-                        pending.Enqueue((dependency, file));
-                    }
-                }
-
-                batch.Add(registry.PrepareBeam(bytes, new BeamDependencySelection(dependencies)));
+                loads.TryRemove(new(module, pending));
             }
 
-            cancellation.ThrowIfCancellationRequested();
-            if (registry.PublishPreparedBeam(batch.ToArray()).Status != BeamPublicationStatus.Published)
+            return image;
+        }
+        catch
+        {
+            loads.TryRemove(new(module, pending));
+            throw;
+        }
+    }
+
+    private async Task<PreparedBeamImage?> Load(string module, string file)
+    {
+        byte[] bytes = await File.ReadAllBytesAsync(file, cancellation).ConfigureAwait(false);
+        BeamStructure structure = BeamLinkedCodeReader.ReadUnbound(bytes).Structure;
+        if (structure.Atoms[1] != module)
+        {
+            throw PassDiagnostics.UnsupportedTransform(module);
+        }
+
+        var dependencies = new HashSet<string>(StringComparer.Ordinal) { module };
+        foreach (BeamImport import in structure.Imports)
+        {
+            dependencies.Add(structure.Atoms[import.ModuleAtomIndex]!);
+        }
+
+        var registry = runtime!.Modules;
+        var image = registry.PrepareBeam(bytes, new BeamDependencySelection(dependencies));
+        try
+        {
+            if (image.HasOnLoad)
+            {
+                var previous = initializing.Value;
+                initializing.Value = new HashSet<string>(previous ?? [], StringComparer.Ordinal) { module };
+                try
+                {
+                    // code_server:finish_on_load publishes only after the
+                    // callback process has terminated with reason ok.
+                    var result = await registry.LoadPreparedOnLoadAsync(runtime, image).ConfigureAwait(false);
+
+                    return result.Published ? image : null;
+                }
+                finally
+                {
+                    initializing.Value = previous;
+                }
+            }
+
+            if (registry.PublishPreparedBeam(image).Status != BeamPublicationStatus.Published)
             {
                 throw PassDiagnostics.UnsupportedTransform(module);
             }
 
-            foreach (var image in batch)
-            {
-                images.Add(image.Name, image);
-            }
+            return image;
         }
         finally
         {
-            foreach (var image in batch)
+            if (!image.IsConsumed)
             {
-                if (!image.IsConsumed)
-                {
-                    image.Dispose();
-                }
+                image.Dispose();
             }
         }
     }
