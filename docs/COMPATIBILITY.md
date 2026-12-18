@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2597 - ASN.1 and transform state
+
+The [BER comparison](validation/part-2597-compiler-inputs/comparison.json) covers five files and ten paired ERTS codec examples. The host shares one transform process per compilation and uses the runtime registry for explicit replacement. General code server equivalence and arbitrary ASN.1 options remain unverified.
+
 ## Part 2596 — Compiler code path
 
 Verified a computed remote call absent from the BEAM import table, on_load in a provider and a dependency, an unused import with a failing callback, and rejection on a non-ok return or exception. The [loader report](validation/part-2596-transform-loading/README.md) also covers retry in the same host. No managed MFA status changed.

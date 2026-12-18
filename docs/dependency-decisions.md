@@ -1,5 +1,10 @@
 # Dependency and compatibility decisions
 
+## Part 2597 - ASN.1 database interchange
+
+Reviewed OTP-29.1.1 asn1_db.erl, ets.erl, disk_log.hrl and disk_log_1.erl (Apache-2.0).
+Reuse the project ETF codec and session tables with .NET BinaryPrimitives and MD5 for the OTP large-record size checksum. System.Formats.Asn1 implements value encodings, not the ETS disk log format. No package added.
+
 ## Part 2596 — 2026-12-18 — Transform dependencies
 
 Reviewed OTP 29.1.1 lib/kernel/src/error_handler.erl and code_server.erl (Apache-2.0) and the existing ModuleRegistry.LoadPreparedOnLoadAsync protocol. Reuse the registry and System.Collections.Concurrent for per-compilation pending loads. AssemblyLoadContext has no Erlang callback or publication semantics. No external dependency added.

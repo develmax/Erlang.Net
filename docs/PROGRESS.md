@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2597 - Compiler input checkpoint
+
+[Five complete BEAM comparisons](validation/part-2597-compiler-inputs/README.md) passed for parameterized types, object classes, recursion, a large enumeration and its importing module. The independent focused run passed 8/8. The full project and Windows release checks are pending.
+
 ## Part 2596 — Lazy loading in the transform host
 
 The trusted compiler code path now resolves computed module calls on first use. The runtime publishes an on_load module after successful callback termination and permits a fresh load after rejection. [Four successful compilations and two expected failures](validation/part-2596-transform-loading/cases/comparison.json) agree with OTP 29.1.1. The 1,366-file comparison below used the ordinary compiler path and preceded the host-only change.

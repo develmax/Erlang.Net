@@ -1,0 +1,14 @@
+Stack overflow.
+Repeated 34654 times:
+--------------------------------
+   at Erlang.Compiler.Passes.Pass_beam_z.Step_Run_undo_renames_1(System.Object)
+   at Erlang.Compiler.Passes.Pass_beam_z.Run_undo_renames_1(System.Object)
+--------------------------------
+   at Erlang.Compiler.Passes.Pass_beam_z.Run_function_1(System.Object)
+   at Erlang.Compiler.Passes.Pass_beam_z.Run_module_2(System.Object, System.Object)
+   at Erlang.Compiler.Passes.BeamPassCompiler.Run(System.Func`3<System.Object,System.Object,System.Object>)
+   at Erlang.Compiler.Passes.BeamPassCompiler.AssembleInstructions()
+   at Erlang.Compiler.Passes.BeamPassCompiler.CompileForms(Erlang.Compiler.BeamModuleMetadata, Erlang.Compiler.BeamReleaseBuildProfile, Boolean, System.String, System.Func`4<System.String,Erlang.Term,Erlang.Term,System.Threading.Tasks.Task`1<Erlang.Term>>)
+   at Erlang.Compiler.Passes.BeamPassCompiler+<>c__DisplayClass9_0.<Compile>b__0()
+   at Erlang.Compiler.Passes.BeamPassCompiler+<>c__DisplayClass14_0`1[[System.__Canon, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]].<OnWorkerAsync>g__CompileOnWorker|0()
+   at System.Threading.Thread.StartCallback()

@@ -1,0 +1,197 @@
+{
+  "Different": 0,
+  "Equal": 5,
+  "SourceRejected": 0,
+  "Unsupported": 0,
+  "base": "28926407a06ca6a9f2509a5a3637e763e1a9e098",
+  "cases": [
+    {
+      "checks": "M='Catalog',Cases=[{'Message',{entries,[{'Entry',3,<<\"abc\">>}]}},{'Message',{flags,[red,green]}},{'Message',{raw,<<42>>}}],Results=[begin {ok,B}=M:encode(T,V),{ok,Decoded}=M:decode(T,B),{B,Decoded} end || {T,V}<-Cases],ok=file:write_file(\"results.etf\",term_to_binary(Results)),io:format(\"~p~n\",[Results]),halt().",
+      "ets": true,
+      "files": {
+        "beam": {
+          "clr": "d5185747506b6bcec280bbb367583e16c707fb9a65948bc773b6a89ae1a7e15f",
+          "equal": true,
+          "otp": "d5185747506b6bcec280bbb367583e16c707fb9a65948bc773b6a89ae1a7e15f"
+        },
+        "erl": {
+          "clr": "a288e9e2504f81017243743b58b2d682da625b5f81570e07027a65f18bd4c428",
+          "equal": true,
+          "otp": "a288e9e2504f81017243743b58b2d682da625b5f81570e07027a65f18bd4c428"
+        },
+        "hrl": {
+          "clr": "cdcb3745dcaa7484018f516fdba59f5228453861d3d88423937a70b78f85ebdb",
+          "equal": true,
+          "otp": "cdcb3745dcaa7484018f516fdba59f5228453861d3d88423937a70b78f85ebdb"
+        }
+      },
+      "inputs": {
+        "Catalog.asn1": "2d78ab1bf953df91f0538848a7d0434df5b38f5f4b1f0745ae533ad7666405e3"
+      },
+      "module": "Catalog",
+      "resultSha256": "346bac823e0d2d3b8658747b83f150a7519dc02ae6c70c438dd2a369fa0fd9a6",
+      "results": "[{<<160,10,48,8,128,1,3,129,3,97,98,99>>,{entries,[{'Entry',3,<<\"abc\">>}]}},\n {<<129,2,0,129>>,{flags,[red,green]}},\n {<<130,1,42>>,{raw,<<\"*\">>}}]\n",
+      "run": true,
+      "seconds": 5.72,
+      "source": "Catalog DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nEntry {T} ::= SEQUENCE {id INTEGER (0..65535), payload T, ...}\nPage ::= SEQUENCE (SIZE(1..16)) OF Entry {UTF8String}\nFlag ::= BIT STRING {red(0),blue(1),green(7)} (SIZE (8))\nMessage ::= CHOICE { entries Page, flags Flag, ..., raw OCTET STRING }\nEND\n"
+    },
+    {
+      "checks": "M='Consumer',Cases=[{'Result',{'Result',entry4799}}],Results=[begin {ok,B}=M:encode(T,V),{ok,Decoded}=M:decode(T,B),{B,Decoded} end || {T,V}<-Cases],ok=file:write_file(\"results.etf\",term_to_binary(Results)),io:format(\"~p~n\",[Results]),halt().",
+      "ets": true,
+      "files": {
+        "beam": {
+          "clr": "2315be0551d94a91e95b6f357b9fefd80274319ded758de3d640759341b0a3b5",
+          "equal": true,
+          "otp": "2315be0551d94a91e95b6f357b9fefd80274319ded758de3d640759341b0a3b5"
+        },
+        "erl": {
+          "clr": "cd1c27000d67367983399f1e23ac668c00214670fb5f0fc8f7137a9bcb4c8062",
+          "equal": true,
+          "otp": "cd1c27000d67367983399f1e23ac668c00214670fb5f0fc8f7137a9bcb4c8062"
+        },
+        "hrl": {
+          "clr": "a6d1ad31db365f5f19773191decc06d0ad8b805f348c6ef5de34d5e74158b625",
+          "equal": true,
+          "otp": "a6d1ad31db365f5f19773191decc06d0ad8b805f348c6ef5de34d5e74158b625"
+        }
+      },
+      "inputs": {
+        "Consumer.asn1": "208ff029feb87bef2f21d63a22d5532b20598e3342c3d7e75e97a28981928479",
+        "Large.asn1db": "c24cc12d5830a61e6ef56adbc234e3e478668028326b860ccfcea24b8539fe58"
+      },
+      "module": "Consumer",
+      "resultSha256": "25d7818365525b77f48527dfa35abe53b070b24d263720d115edaedc179c6376",
+      "results": "[{<<48,4,128,2,18,191>>,{'Result',entry4799}}]\n",
+      "run": true,
+      "seconds": 56.24,
+      "source": "Consumer DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS States FROM Large;\nResult ::= SEQUENCE { state States }\nEND\n"
+    },
+    {
+      "checks": "M='Large',Cases=[{'States',entry0},{'States',entry4799}],Results=[begin {ok,B}=M:encode(T,V),{ok,Decoded}=M:decode(T,B),{B,Decoded} end || {T,V}<-Cases],ok=file:write_file(\"results.etf\",term_to_binary(Results)),io:format(\"~p~n\",[Results]),halt().",
+      "ets": true,
+      "files": {
+        "beam": {
+          "clr": "fcb03ed44ca5f0857bcf8d639ff09464003a704d27ad1d280bdb46206dddc4e8",
+          "equal": true,
+          "otp": "fcb03ed44ca5f0857bcf8d639ff09464003a704d27ad1d280bdb46206dddc4e8"
+        },
+        "erl": {
+          "clr": "62dc3c9efdcd8b96aebb4ab84bcd18e9b373ec7daa4106ca40a28511f1ee1c00",
+          "equal": true,
+          "otp": "62dc3c9efdcd8b96aebb4ab84bcd18e9b373ec7daa4106ca40a28511f1ee1c00"
+        }
+      },
+      "inputs": {
+        "Large.asn1": "c92406842ed7ad83dd0876aee9fc8fe55573eeeffb6129f205dec58194b1fb48"
+      },
+      "module": "Large",
+      "resultSha256": "baffb87332feaa92f6146239ee3b47926a1e626d9ac46391e2486f237118c26f",
+      "results": "[{<<10,1,0>>,entry0},{<<10,2,18,191>>,entry4799}]\n",
+      "run": true,
+      "seconds": 25.67,
+      "source": "Generate 4800 numbered entries as in CheckLargeRecord."
+    },
+    {
+      "checks": "M='Objects',Cases=[{'Message',{'Message',1,125}},{'Message',{'Message',2,<<\"xyz\">>}}],Results=[begin {ok,B}=M:encode(T,V),{ok,Decoded}=M:decode(T,B),{B,Decoded} end || {T,V}<-Cases],ok=file:write_file(\"results.etf\",term_to_binary(Results)),io:format(\"~p~n\",[Results]),halt().",
+      "ets": true,
+      "files": {
+        "beam": {
+          "clr": "f7b14a7e2894024b618034f681e62bb6646358e26123f8d820a41d37095a495b",
+          "equal": true,
+          "otp": "f7b14a7e2894024b618034f681e62bb6646358e26123f8d820a41d37095a495b"
+        },
+        "erl": {
+          "clr": "08998d448db75d2e199a540e468cf9b85a5f5504a5dd0a6ae3fb17ccd27f0947",
+          "equal": true,
+          "otp": "08998d448db75d2e199a540e468cf9b85a5f5504a5dd0a6ae3fb17ccd27f0947"
+        },
+        "hrl": {
+          "clr": "cd8a38a0e49d15bda84b640111ad6c4c03b8325487bbc319d5c0c023ea59674e",
+          "equal": true,
+          "otp": "cd8a38a0e49d15bda84b640111ad6c4c03b8325487bbc319d5c0c023ea59674e"
+        }
+      },
+      "inputs": {
+        "Objects.asn1": "fd140154a5be020f28ead9ec4896ab97fe0cafd19c9c900e87c03133c179370e"
+      },
+      "module": "Objects",
+      "resultSha256": "e0f5003b80caff9962ff6f2764cd450d18eca273328373440dd6d9ac05b8fe72",
+      "results": "[{<<48,8,128,1,1,129,3,2,1,125>>,{'Message',1,125}},\n {<<48,10,128,1,2,129,5,12,3,120,121,122>>,{'Message',2,<<\"xyz\">>}}]\n",
+      "run": true,
+      "seconds": 6.44,
+      "source": "Objects DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nITEM ::= CLASS { &id INTEGER UNIQUE, &Type } WITH SYNTAX { &Type IDENTIFIED BY &id }\nItems ITEM ::= { { INTEGER IDENTIFIED BY 1 } | { UTF8String IDENTIFIED BY 2 }, ... }\nMessage ::= SEQUENCE { key ITEM.&id({Items}), value ITEM.&Type({Items}{@key}) }\nEND\n"
+    },
+    {
+      "checks": "M='Tree',Cases=[{'Node',{'Node',1,[{'Node',2,asn1_NOVALUE,2}],2}},{'Node',{'Node',1,asn1_NOVALUE,1}}],Results=[begin {ok,B}=M:encode(T,V),{ok,Decoded}=M:decode(T,B),{B,Decoded} end || {T,V}<-Cases],ok=file:write_file(\"results.etf\",term_to_binary(Results)),io:format(\"~p~n\",[Results]),halt().",
+      "ets": true,
+      "files": {
+        "beam": {
+          "clr": "dbc5c81a4aa36488afe460ce4b408378752521188974b095aa9051d8be8fee51",
+          "equal": true,
+          "otp": "dbc5c81a4aa36488afe460ce4b408378752521188974b095aa9051d8be8fee51"
+        },
+        "erl": {
+          "clr": "440e416970b46f728eca284cd176bfef18ca0164843399daf206228c58044e1d",
+          "equal": true,
+          "otp": "440e416970b46f728eca284cd176bfef18ca0164843399daf206228c58044e1d"
+        },
+        "hrl": {
+          "clr": "96e05e6d5df847af95b8ffc56d044b20eefe9d362df92ed02cda991bf8294cce",
+          "equal": true,
+          "otp": "96e05e6d5df847af95b8ffc56d044b20eefe9d362df92ed02cda991bf8294cce"
+        }
+      },
+      "inputs": {
+        "Tree.asn1": "736cc1c4ea0c1d886cbb3ef54b9f47c8bc8fefefc057eb2aa9fe3f0d4320ed90"
+      },
+      "module": "Tree",
+      "resultSha256": "668d3e4c8b84c07d0b0bce4d472f373fcde08d818f8aaf794a3fe343340c1f7c",
+      "results": "[{<<48,16,128,1,1,161,8,48,6,128,1,2,130,1,2,130,1,2>>,\n  {'Node',1,[{'Node',2,asn1_NOVALUE,2}],2}},\n {<<48,3,128,1,1>>,{'Node',1,asn1_NOVALUE,1}}]\n",
+      "run": true,
+      "seconds": 5.75,
+      "source": "Tree DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nNode ::= SEQUENCE { key INTEGER, children SEQUENCE OF Node OPTIONAL, ..., version INTEGER DEFAULT 1 }\nEND\n"
+    }
+  ],
+  "commit": "d444da118a2e22022859650bbd7e912d650fc029",
+  "compilerSha256": "197d5c3af0f696b7df5947098c4e39b8face8d81518dbd8ee859ef9e8b163a05",
+  "controls": {
+    "bad/otp": {
+      "clr": "ASN.1 compilation failed: {error,[{structured_error,{Consumer,2},asn1ct_check,{undefined_import,States,Large}},{structured_error,{Large,3},asn1ct_check,{undefined,States}}]}\n",
+      "otp": "Consumer:2: 'States' is not exported from Large\nLarge:3: 'States' is referenced, but is not defined\n{error,[{structured_error,{'Consumer',2},\n                          asn1ct_check,\n                          {undefined_import,'States','Large'}},\n        {structured_error,{'Large',3},asn1ct_check,{undefined,'States'}}]}\n"
+    },
+    "future": {
+      "clr": "ASN.1 compilation failed: {error,[{structured_error,{Middle,2},asn1ct_check,{undefined_import,Amount,Base}},{structured_error,{Middle,3},asn1ct_check,{undefined_import,Amount,Base}}]}\n",
+      "otp": "Middle:2: 'Amount' is not exported from Base\nMiddle:3: 'Amount' is not exported from Base\n"
+    },
+    "legacy": {
+      "sourceSha256": "0ed21f84600720bc6587418e5eab31e4ffb83ad4d434e0aa3a4c32659cb24071"
+    },
+    "opened": {
+      "sourceSha256": "0ed21f84600720bc6587418e5eab31e4ffb83ad4d434e0aa3a4c32659cb24071"
+    },
+    "same/bad/otp": {
+      "clr": "ASN.1 compilation failed: {error,[{structured_error,{Consumer,2},asn1ct_check,{undefined_import,States,Large}},{structured_error,{Consumer,3},asn1ct_check,{undefined_import,States,Large}}]}\n",
+      "otp": "Consumer:2: 'States' is not exported from Large\nConsumer:3: 'States' is not exported from Large\n{error,[{structured_error,{'Consumer',2},\n                          asn1ct_check,\n                          {undefined_import,'States','Large'}},\n        {structured_error,{'Consumer',3},\n                          asn1ct_check,\n                          {undefined_import,'States','Large'}}]}\n"
+    },
+    "truncmanaged86": {
+      "sourceSha256": "a807f27d5fedfcfd5727f24cd54f60194ab0de153f7fc1f608b1d59994321a3b"
+    },
+    "truncotp": {
+      "sourceSha256": "a807f27d5fedfcfd5727f24cd54f60194ab0de153f7fc1f608b1d59994321a3b"
+    }
+  },
+  "corpusSha256": "99e5e75eb7d20859190d985190b6ae931ef81a3677832a99110f3a398a794ec5",
+  "gained": [
+    "Consumer"
+  ],
+  "lost": [],
+  "priorIntegrated": {
+    "Equal": 4,
+    "compilerCrash": [
+      "Consumer"
+    ]
+  },
+  "reference": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "utcEnd": "2026-12-18T01:56:39.143796+00:00",
+  "utcStart": "2026-12-18T01:55:42.918399+00:00"
+}

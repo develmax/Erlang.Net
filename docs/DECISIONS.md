@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Translate computed list heads and use ETS interchange - 2026-12-18
+
+Keep generated pass files reproducible from the pinned generator inputs. Evaluate head expressions before recursive arguments in independent binding scopes. Defer cons construction until the call chain succeeds. Use OTP file2tab/1 read-only semantics for ASN.1 imports and compare the resulting table rows independently from generated BEAM bytes.
+
 ## Load compiler plugins at first call — 2026-12-18
 
 Use the private runtime error handler to resolve missing remote calls, then explicitly check the export before redispatch. Share a pending load among callers and discard failed entries. Use the registry on-load protocol for callback isolation, completion, publication and retirement. Neither discovery nor an unused import may execute module initialization.

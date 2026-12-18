@@ -1,5 +1,9 @@
 # Next steps
 
+## After the Part 2597 focused comparison
+
+Continue the Makefile input audit and complete independent Cowboy and Rebar3 builds. Run the connected full regression and uncached 1,366-file acceptance on final inputs, then refresh readiness from the full report. Keep the [five-file regression evidence](validation/part-2597-compiler-inputs/README.md) separate.
+
 ## After Part 2596
 
 1. Compare shared process dictionary state, cyclic on-load dependency handling and concurrent requests with the pinned OTP code server. Preserve the [single-session retry and lazy selection cases](validation/part-2596-transform-loading/README.md).
