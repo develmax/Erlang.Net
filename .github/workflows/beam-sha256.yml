@@ -1,0 +1,58 @@
+name: Windows OTP BEAM SHA-256
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beam-sha256-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare-release:
+    name: BEAM SHA-256 (${{ matrix.shard }}/4)
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: '0'
+      DOTNET_PROCESSOR_COUNT: '3'
+      ERL_FLAGS: '+S 2:2 +A 2'
+      ERLC_USE_SERVER: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Verify official Windows ZIP and fetch pinned source objects
+        shell: pwsh
+        run: |
+          py -3 -B tools/Validation/Erlang.BeamCorpus/test-release-hashes.py
+          if ($LASTEXITCODE) { throw 'Comparator tests failed' }
+          ./tools/prepare-regex-provider.ps1 -Repository $PWD.Path
+          $pin = (Get-Content reference-baseline.json -Raw | ConvertFrom-Json).commit
+          git init -q artifacts/otp-source
+          if ($LASTEXITCODE) { throw 'Cannot initialize reference repository' }
+          git -C artifacts/otp-source fetch --depth 1 --no-tags https://github.com/erlang/otp.git $pin
+          if ($LASTEXITCODE) { throw 'Cannot fetch pinned OTP source' }
+      - name: Rebuild assigned modules and compare SHA-256 and complete bytes
+        shell: pwsh
+        run: |
+          ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation artifacts/library376-official-compiler/installed -OtpRepository artifacts/otp-source -Work artifacts/beam-regression -Shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-otp-beam-sha256-${{ matrix.shard }}
+          path: |
+            artifacts/beam-regression/*.json
+            artifacts/beam-regression/*.jsonl
+            artifacts/beam-regression/queue.txt
+          retention-days: 14

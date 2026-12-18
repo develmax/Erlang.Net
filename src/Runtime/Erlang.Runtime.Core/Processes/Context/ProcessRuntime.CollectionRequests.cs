@@ -87,6 +87,20 @@ public sealed partial class ProcessRuntime
         }
     }
 
+    internal bool CollectOnHeapPressure { get; init; }
+
+    internal void CheckBeamHeap(ProcessContext context)
+    {
+        // Only after applying the instruction's Live operand. The ordinary
+        // process collector owns all register, stack, message and native roots.
+        if (CollectOnHeapPressure && context.VmStorageBackingEnabled && context.TermHeap506.NurseryFull
+            && RuntimeActorExecutionTurn.IsOwnedBy(context) && !context.Mailbox.DeferredGateHeld
+            && !System.Threading.Monitor.IsEntered(gate))
+        {
+            CollectAtProcessSafePoint(context, true);
+        }
+    }
+
     private void CollectAtProcessSafePoint(ProcessContext target, bool major)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)

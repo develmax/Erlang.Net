@@ -4,6 +4,16 @@ public sealed partial class ModuleRegistry
 {
     private readonly Dictionary<string, BeamOnLoadTicket> pendingBeamImages = new(StringComparer.Ordinal);
 
+    internal bool IsOnLoadCaller(string module, Pid caller)
+    {
+        lock (gate)
+        {
+            return pendingBeamImages.TryGetValue(module, out var ticket)
+                && ticket.CurrentPhase == BeamOnLoadPhase.Running
+                && caller.Equals(ticket.ExecutingPid);
+        }
+    }
+
     public BeamOnLoadTicket StagePreparedOnLoad(PreparedBeamImage image)
     {
         using var source = EnterSourceMutation();
@@ -123,6 +133,8 @@ public sealed partial class ModuleRegistry
                 RequirePending(ticket);
                 if (ticket.CurrentPhase != BeamOnLoadPhase.Running)
                     throw new InvalidOperationException(BeamOnLoadDiagnostics.InvalidState);
+                // The callback can start before Spawn returns its handle.
+                ticket.ExecutingPid = context.Self;
                 code = context.EnterSourceCode(ticket.CodeImage, ticket);
             }
             try

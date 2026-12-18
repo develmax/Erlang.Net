@@ -1657,7 +1657,12 @@ internal static partial class Pass_beam_core_to_ssa
     }
 
     // beam_core_to_ssa:finish_bs_matching/1
-    internal static object Run_finish_bs_matching_1(object next0)
+    internal static object Run_finish_bs_matching_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_finish_bs_matching_1(arg0));
+    }
+
+    internal static object Step_Run_finish_bs_matching_1(object next0)
     {
         while (true)
         {
@@ -1682,9 +1687,9 @@ internal static partial class Pass_beam_core_to_ssa
             }
             if (arg0 is Link cons17)
             {
-                object temp18 = Pass_beam_core_to_ssa.Run_finish_bs_matching_1(cons17.Tail);
+                object temp18 = cons17.Head;
 
-                return new Link(cons17.Head, temp18);
+                return TransferCons(temp18, () => Pass_beam_core_to_ssa.Step_Run_finish_bs_matching_1(cons17.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -2079,7 +2084,12 @@ internal static partial class Pass_beam_core_to_ssa
     }
 
     // beam_core_to_ssa:select_extract_tuple/3
-    internal static object Run_select_extract_tuple_3(object next0, object next1, object next2)
+    internal static object Run_select_extract_tuple_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_select_extract_tuple_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_select_extract_tuple_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -2097,10 +2107,10 @@ internal static partial class Pass_beam_core_to_ssa
                     object temp8 = Table.Empty;
                     object temp9 = new object[] { "b_set", temp8, cons2.Head, "get_tuple_element", temp7 };
                     _ = temp9;
-                    object temp10 = Binary("\u002B", arg1, 1L);
-                    object temp11 = Pass_beam_core_to_ssa.Run_select_extract_tuple_3(cons2.Tail, temp10, arg2);
+                    object temp10 = temp9;
+                    object temp11 = Binary("\u002B", arg1, 1L);
 
-                    return new Link(temp9, temp11);
+                    return TransferCons(temp10, () => Pass_beam_core_to_ssa.Step_Run_select_extract_tuple_3(cons2.Tail, temp11, arg2));
                 }
                 if (temp3 is object[] { Length: 2 } tuple12 && tuple12[0] is "b_literal" && tuple12[1] is "unused")
                 {
@@ -3643,6 +3653,11 @@ internal static partial class Pass_beam_core_to_ssa
     // beam_core_to_ssa:extract_vars/3
     internal static object Run_extract_vars_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_extract_vars_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_extract_vars_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Table.Empty;
@@ -3650,10 +3665,10 @@ internal static partial class Pass_beam_core_to_ssa
             object temp5 = ListOn(Empty, new object[] { arg1, temp4 });
             object temp6 = new object[] { "b_set", temp3, cons2.Head, "extract", temp5 };
             _ = temp6;
-            object temp7 = Binary("\u002B", arg2, 1L);
-            object temp8 = Pass_beam_core_to_ssa.Run_extract_vars_3(cons2.Tail, arg1, temp7);
+            object temp7 = temp6;
+            object temp8 = Binary("\u002B", arg2, 1L);
 
-            return new Link(temp6, temp8);
+            return TransferCons(temp7, () => Pass_beam_core_to_ssa.Step_Run_extract_vars_3(cons2.Tail, arg1, temp8));
         }
         if (ReferenceEquals(arg0, Empty))
         {

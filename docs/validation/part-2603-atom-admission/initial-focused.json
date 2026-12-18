@@ -1,0 +1,90 @@
+{
+  "Passed": false,
+  "Checks": [
+    {
+      "Plan": "Erlang.NifMapFamily504Observations",
+      "Passed": false,
+      "Error": "RuntimeError('Dependency hash mismatch: src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs mode=TextLF expected=798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635 actual=D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04 raw=D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04')"
+    },
+    {
+      "Plan": "Erlang.NifMapMaterialized505Observations",
+      "Passed": false,
+      "Error": "RuntimeError('dependency seal: src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs')"
+    },
+    {
+      "Plan": "Erlang.NifMapReentry505Observations",
+      "Passed": false,
+      "Error": "RuntimeError(\"Independent dependency checks failed: RuntimeError('Dependency hash mismatch: src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs mode=TextLF expected=798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635 actual=D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04 raw=D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04'); RuntimeError('Dependency hash mismatch: src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs mode=TextLF expected=819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A actual=9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595 raw=9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595'); RuntimeError('Dependency hash mismatch: src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs mode=TextLF expected=80DA3A3F7FD2E5BF08581C124A1D53638FF74DDC0E05D84833955E8EC5BB52F0 actual=2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B raw=2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B')\")"
+    },
+    {
+      "Plan": "tools/Runtime/Erlang.OwnedGuest506Observations",
+      "Passed": false,
+      "Error": "RuntimeError('Source seal differs: src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs')"
+    },
+    {
+      "Plan": "tools/Native/Erlang.NifVariadic526Observations",
+      "Passed": false,
+      "Error": "RuntimeError('Source seal differs: src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs')"
+    },
+    {
+      "Plan": "Pending",
+      "Passed": false,
+      "Error": "ValueError('Pending source differs: src/Compiler/Erlang.Compiler/Compilation/Assembly/BeamOtpEtfCompression.cs')"
+    },
+    {
+      "Plan": "Reallocation",
+      "Passed": false,
+      "Error": "RuntimeError('Reviewed source changed: src/Compiler/Erlang.Compiler/Compilation/Passes/BeamPassCompiler.cs')"
+    },
+    {
+      "Plan": "Private557",
+      "Passed": false,
+      "Error": "RuntimeError('Source seal differs: src/Compiler/Erlang.Compiler/Compilation/Passes/BeamPassCompiler.cs')"
+    },
+    {
+      "Plan": "Erlang.Dictionary537Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "1B907F03F31FDBE47112A4E27BBA68E9581628911469970A82EDD025A171F5E6",
+        "VerifiedRows": 5,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.MatchSaved634Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "91D4BE4AA11F288FCF206DFB425549389EF6770A7D8DA639F4C73B09EE4C885D",
+        "VerifiedRows": 31,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.EtsDispatch540Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "A7D15D5DC3874067946CA149A268E8D3C749A2BA56C156A5AC4F7691D33621E9",
+        "VerifiedRows": 130,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.MonitorOriginal645Observations",
+      "Passed": false,
+      "Error": "ValueError('Focused frozen source differs: src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs')"
+    },
+    {
+      "Plan": "Erlang.BeamFunction542Observations",
+      "Passed": false,
+      "Error": "ValueError('Focused input differs: src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs')"
+    }
+  ],
+  "ExpectedPlans": 13,
+  "ExpectedNativePlans": 8,
+  "FocusedInputPlans": 5,
+  "BuildOrVmExecuted": false,
+  "NativeExecuted": false,
+  "SourceHeadAuthenticityClaimed": false,
+  "FullSourceMembershipClaimed": false,
+  "WholeContractsClosed": 0
+}

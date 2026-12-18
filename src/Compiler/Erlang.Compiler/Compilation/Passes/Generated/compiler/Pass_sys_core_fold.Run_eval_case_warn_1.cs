@@ -364,7 +364,12 @@ internal static partial class Pass_sys_core_fold
     }
 
     // sys_core_fold:case_opt_nomatch/3
-    internal static object Run_case_opt_nomatch_3(object next0, object next1, object next2)
+    internal static object Run_case_opt_nomatch_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_case_opt_nomatch_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_case_opt_nomatch_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -397,9 +402,9 @@ internal static partial class Pass_sys_core_fold
                     next2 = arg2;
                     continue;
                 }
-                object temp10 = Pass_sys_core_fold.Run_case_opt_nomatch_3(arg0, cons2.Tail, arg2);
+                object temp10 = cons2.Head;
 
-                return new Link(cons2.Head, temp10);
+                return TransferCons(temp10, () => Pass_sys_core_fold.Step_Run_case_opt_nomatch_3(arg0, cons2.Tail, arg2));
             }
             if (ReferenceEquals(arg1, Empty))
             {
@@ -434,6 +439,11 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:case_opt_lit_1/2
     internal static object Run_case_opt_lit_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_case_opt_lit_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_case_opt_lit_1_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is Link cons4)
         {
             object temp5 = Pass_cerl_clauses.Run_match_2(cons4.Head, arg0);
@@ -441,11 +451,10 @@ internal static partial class Pass_sys_core_fold
             {
                 object temp8 = Binary("\u002B\u002B", tuple7[1], tuple3[3]);
                 object temp9 = new object[] { cons4.Tail, tuple3[1], tuple3[2], temp8 };
-                object temp10 = Pass_sys_core_fold.Run_case_opt_lit_1_2(arg0, cons2.Tail);
 
-                return new Link(temp9, temp10);
+                return TransferCons(temp9, () => Pass_sys_core_fold.Step_Run_case_opt_lit_1_2(arg0, cons2.Tail));
             }
-            if (temp5 is object[] { Length: 2 } tuple11 && tuple11[0] is "false")
+            if (temp5 is object[] { Length: 2 } tuple10 && tuple10[0] is "false")
             {
                 return Builtin("erlang", "throw", new object[] { "impossible" });
             }
@@ -488,6 +497,11 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:case_opt_data_1/2
     internal static object Run_case_opt_data_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_case_opt_data_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_case_opt_data_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is Link cons4)
         {
             object temp5 = Pass_sys_core_fold.Run_case_opt_compiler_generated_1(cons4.Head);
@@ -500,9 +514,8 @@ internal static partial class Pass_sys_core_fold
             _ = temp6;
             object temp8 = Binary("\u002B\u002B", tuple7[0], cons4.Tail);
             object temp9 = new object[] { temp8, tuple3[1], tuple3[2], tuple7[1] };
-            object temp10 = Pass_sys_core_fold.Run_case_opt_data_1_2(cons2.Tail, arg1);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_sys_core_fold.Step_Run_case_opt_data_1_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -712,6 +725,11 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:make_vars/3
     internal static object Run_make_vars_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_make_vars_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_make_vars_3(object arg0, object arg1, object arg2)
+    {
         if (Guard(() =>
         {
             return Binary("=\u003C", arg1, arg2);
@@ -719,9 +737,8 @@ internal static partial class Pass_sys_core_fold
         {
             object temp2 = Pass_sys_core_fold.Run_make_var_1(arg0);
             object temp3 = Binary("\u002B", arg1, 1L);
-            object temp4 = Pass_sys_core_fold.Run_make_vars_3(arg0, temp3, arg2);
 
-            return new Link(temp2, temp4);
+            return TransferCons(temp2, () => Pass_sys_core_fold.Step_Run_make_vars_3(arg0, temp3, arg2));
         }
 
         return ListOn(Empty, new object[] { });
@@ -1879,6 +1896,11 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:delay_build_cs/2
     internal static object Run_delay_build_cs_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_delay_build_cs_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_delay_build_cs_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "c_clause")
         {
             object temp4 = Pass_sys_core_fold.Run_delay_build_expr_2(tuple3[4], arg1);
@@ -1888,9 +1910,9 @@ internal static partial class Pass_sys_core_fold
             record6[4] = temp4;
             object temp7 = record6;
             _ = temp7;
-            object temp8 = Pass_sys_core_fold.Run_delay_build_cs_2(cons2.Tail, arg1);
+            object temp8 = temp7;
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp8, () => Pass_sys_core_fold.Step_Run_delay_build_cs_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

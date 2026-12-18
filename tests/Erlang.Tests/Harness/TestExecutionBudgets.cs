@@ -6,6 +6,11 @@ internal static class TestExecutionBudgets
     {
         DetsBackendChecks.ManagedTest or DetsBackendChecks.OriginalTest
             or DetsBackendChecks.ManagedSuiteTest or DetsBackendChecks.OriginalSuiteTest => TimeSpan.FromSeconds(600),
+        // The 601 source cases compile a guest module before starting the
+        // mailbox exchange. Keep the fixture's own receive and retirement deadlines.
+        MailboxSnapshot601TestNames.SourceCase or MailboxSnapshot601TestNames.SelfCase
+            or MailboxSnapshot601TestNames.OverrideCase => MailboxSnapshot601TestNames.Deadline
+            + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
         // Cold native fixture/source compilation, the gated callback phase and
         // final physical drain need separate allowances. Phase watchdogs stay fixed.
         TimerCallback539Names.Cancel or TimerCallback539Names.Close => TimerCallback539Names.Deadline

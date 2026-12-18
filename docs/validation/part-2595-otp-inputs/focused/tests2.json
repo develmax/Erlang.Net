@@ -1,0 +1,43 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+    "compiler/beam/transform-export-dispatch-and-order",
+    "compiler/beam/transformed-forms-drive-both-backends",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 4,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 25588
+    },
+    {
+      "Name": "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 474
+    },
+    {
+      "Name": "compiler/beam/transform-export-dispatch-and-order",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "compiler/beam/transformed-forms-drive-both-backends",
+      "Status": "Passed",
+      "Milliseconds": 321
+    },
+    {
+      "Name": "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+      "Status": "Failed",
+      "Error": "Erlang.Compiler.CompileException: Source parsing failed: {error,{{9,10},epp,{include,file,[79,116,104,101,114,46,104,114,108]}}}\r\n   at Erlang.Compiler.Passes.BeamPassCompiler.ReadSource(String path, String source, BeamIncludeResolver resolver, BeamReleaseBuildProfile profile) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Compiler\\Erlang.Compiler\\Compilation\\Passes\\BeamPassCompiler.Source.cs:line 84\r\n   at Erlang.Compiler.Passes.BeamPassCompiler.\u003C\u003Ec__DisplayClass31_0.\u003CReadManagedModule\u003Eb__0() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Compiler\\Erlang.Compiler\\Compilation\\Passes\\BeamPassCompiler.Managed.cs:line 17\r\n   at Erlang.Compiler.Passes.BeamPassCompiler.\u003C\u003Ec__DisplayClass14_0\u00601.\u003COnWorkerAsync\u003Eg__CompileOnWorker|0() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Compiler\\Erlang.Compiler\\Compilation\\Passes\\BeamPassCompiler.cs:line 181\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Compiler.Passes.BeamPassCompiler.ReadManagedModule(String path, BeamIncludeResolver resolver, BeamReleaseBuildProfile buildProfile) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Compiler\\Erlang.Compiler\\Compilation\\Passes\\BeamPassCompiler.Managed.cs:line 14\r\n   at Erlang.Compiler.CodeGeneration.ReadModuleFile(String path, String otpLibraryDirectory, IReadOnlyList\u00601 includeDirectories, BeamReleaseBuildProfile buildProfile) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Compiler\\Erlang.Compiler\\Compilation\\Source\\CodeGeneration.SourceFile.cs:line 42\r\n   at OtpAsn1Source.Generate(String application, String applicationDirectory, String module, String report) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tools\\Validation\\Erlang.BeamCorpus\\OtpAsn1Source.cs:line 35\r\n   at Erlang.Tests.BeamReleaseInputChecks.CheckSchema(String root) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamReleaseInputChecks.cs:line 177\r\n   at Erlang.Tests.BeamReleaseInputChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamReleaseInputChecks.cs:line 26\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18384",
+      "Milliseconds": 783
+    }
+  ]
+}

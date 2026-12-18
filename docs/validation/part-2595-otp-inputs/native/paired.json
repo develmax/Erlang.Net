@@ -1,0 +1,325 @@
+[
+  {
+    "equal": true,
+    "module": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "runs": {
+      "candidate": {
+        "codec": "bb769ac8b6540d812dff3fcea353e0ac71c33d4b076cb9df9f70794a9a2d571e",
+        "exit": 0,
+        "image": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+        "output": "a5ffe93c90323fcd49603af176514d0bd0cf34b15cc2f1a6957fcf6f590f601c"
+      },
+      "reference": {
+        "codec": "bb769ac8b6540d812dff3fcea353e0ac71c33d4b076cb9df9f70794a9a2d571e",
+        "exit": 0,
+        "image": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+        "output": "a5ffe93c90323fcd49603af176514d0bd0cf34b15cc2f1a6957fcf6f590f601c"
+      }
+    },
+    "script": "docs/validation/part-2119-shared-tuple-branches/native/asn.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/compiler-10.0.6/ebin/sys_messages.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "c8c944ed8bde9d34ad7219a33e9b4bd8ce71cb2f26e59b8c4d764e551c946856",
+        "output": "548fbbe589ffeb4a55e76ac7e6a4bfe3129413a7e68785332354347b7d7afb1b"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "c8c944ed8bde9d34ad7219a33e9b4bd8ce71cb2f26e59b8c4d764e551c946856",
+        "output": "548fbbe589ffeb4a55e76ac7e6a4bfe3129413a7e68785332354347b7d7afb1b"
+      }
+    },
+    "script": "docs/validation/part-2128-source-range-folds/native/sys_messages.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/diameter-2.7.2/ebin/diameter_etcp.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+        "output": "dd27821fd6f98a923f6894f4dd23dc8d4606146b78af9df9e18c248f28916fcd"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+        "output": "dd27821fd6f98a923f6894f4dd23dc8d4606146b78af9df9e18c248f28916fcd"
+      }
+    },
+    "script": "docs/validation/part-2126-message-dispatch/native/diameter_etcp.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/eunit-2.11/ebin/eunit.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "e9305e6b8e3ea0e594db0872b16e840e7cde8497e1d9e804a02782aa328cf1f1",
+        "output": "fd6f23b2ea2b28e36798dc2615a7cf207e5ef91fffbbc6bacf87924180eae72f"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "e9305e6b8e3ea0e594db0872b16e840e7cde8497e1d9e804a02782aa328cf1f1",
+        "output": "fd6f23b2ea2b28e36798dc2615a7cf207e5ef91fffbbc6bacf87924180eae72f"
+      }
+    },
+    "script": "docs/validation/part-2129-connected-windows-gate/native/eunit.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/inets-9.8/ebin/httpd_script_env.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "6ce610706ef4e1633acce5e2fde583b6bd2a2b17bea257de7e5d4fe907e2e2a6",
+        "output": "8953d72885174f2674ed142608bc9f227d7ad8e0a87716c91eaca8835d44e960"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "6ce610706ef4e1633acce5e2fde583b6bd2a2b17bea257de7e5d4fe907e2e2a6",
+        "output": "8953d72885174f2674ed142608bc9f227d7ad8e0a87716c91eaca8835d44e960"
+      }
+    },
+    "script": "docs/validation/part-2127-checked-header-folds/native/httpd_script_env.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/kernel-11.0.4/ebin/net_adm.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "9016893e45cc2ac4151b6727fb836250530ca9f9e2c82d260982b8662b12ca50",
+        "output": "ce127123047f92c0d82a249e4840d39fadf4669f9d8082529b113fa446c7531f"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "9016893e45cc2ac4151b6727fb836250530ca9f9e2c82d260982b8662b12ca50",
+        "output": "ce127123047f92c0d82a249e4840d39fadf4669f9d8082529b113fa446c7531f"
+      }
+    },
+    "script": "docs/validation/part-2124-local-result-domains/native/net_adm.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/os_mon-2.12/ebin/os_mon.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1",
+        "output": "f596e254f7a8965a2bc2353e0c6c1878ad7906440cc2ee6a257fbf25791671ee"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1",
+        "output": "f596e254f7a8965a2bc2353e0c6c1878ad7906440cc2ee6a257fbf25791671ee"
+      }
+    },
+    "script": "docs/validation/part-2125-guarded-service-calls/native/os_mon.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/runtime_tools-2.5/ebin/scheduler.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "ff7c2aad938e6fef33b6b3a0eb93f090510d833a7b22a5f304bff4c72dfbdebe",
+        "output": "a6d7d86a3a699214906635685109816251affcaf6505d1fb6e26cbbf109d6a4c"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "ff7c2aad938e6fef33b6b3a0eb93f090510d833a7b22a5f304bff4c72dfbdebe",
+        "output": "a6d7d86a3a699214906635685109816251affcaf6505d1fb6e26cbbf109d6a4c"
+      }
+    },
+    "script": "docs/validation/part-2122-utilization-joins/native/scheduler.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/snmp-5.20.5/ebin/snmp_app.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "96236fb28abcbe47d044153155fd9b989dd592cc2db34c5336e19946c2828150",
+        "output": "8d6443e241f11f09200064bd61b84c846c5968bd1754ba7b05c718589965a322"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "96236fb28abcbe47d044153155fd9b989dd592cc2db34c5336e19946c2828150",
+        "output": "8d6443e241f11f09200064bd61b84c846c5968bd1754ba7b05c718589965a322"
+      }
+    },
+    "script": "docs/validation/part-2123-closed-list-domains/native/snmp_app.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/stdlib-8.1/ebin/log_mf_h.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349",
+        "output": "2da68624beaedff91b05928c63f7e6dd87d993208ec5bd13a6c92e9e4baaa04f"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349",
+        "output": "2da68624beaedff91b05928c63f7e6dd87d993208ec5bd13a6c92e9e4baaa04f"
+      }
+    },
+    "script": "docs/validation/part-2121-checked-call-results/native/log.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/tools-4.2.3/ebin/cprof.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8",
+        "output": "bf335b5ddba6d1feffe65bc4cef77d370805168b556b5720ece45068cc15a607"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8",
+        "output": "bf335b5ddba6d1feffe65bc4cef77d370805168b556b5720ece45068cc15a607"
+      }
+    },
+    "script": "docs/validation/part-2114-sibling-generators/native/cprof.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401",
+        "output": "68d822e37ddb12d7ba60ffcb39b0b914fc88fc9292bbfa6eb8328a9eb1867eda"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401",
+        "output": "68d822e37ddb12d7ba60ffcb39b0b914fc88fc9292bbfa6eb8328a9eb1867eda"
+      }
+    },
+    "script": "docs/validation/part-2120-delayed-record-fields/native/xml.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/compiler-10.0.6/ebin/beam_core_to_ssa.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "9a066464bf67386832ade592810aa7dff17f21d9193b14b2baf9684433b22685",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      }
+    },
+    "script": "compiler-driver.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/stdlib-8.1/ebin/erl_lint.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      }
+    },
+    "script": "compiler-driver.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/compiler-10.0.6/ebin/v3_core.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "868defdbed8248054c43cbd1ab213ef8b1b0e6fb7845398e374cb4cf06b837cb",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "868defdbed8248054c43cbd1ab213ef8b1b0e6fb7845398e374cb4cf06b837cb",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      }
+    },
+    "script": "compiler-driver.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/compiler-10.0.6/ebin/beam_types.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "5425632dba60a320b37fb15a1039d692bd267dcaa21b5030250fbd31e2690f19",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "5425632dba60a320b37fb15a1039d692bd267dcaa21b5030250fbd31e2690f19",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      }
+    },
+    "script": "compiler-driver.eval"
+  },
+  {
+    "equal": true,
+    "module": "lib/compiler-10.0.6/ebin/beam_ssa_dead.beam",
+    "runs": {
+      "candidate": {
+        "codec": null,
+        "exit": 0,
+        "image": "ae90f3f62e92810a2ab490bfa05958e00d875d61cfaaf8435b1349c3356d91ce",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      },
+      "reference": {
+        "codec": null,
+        "exit": 0,
+        "image": "ae90f3f62e92810a2ab490bfa05958e00d875d61cfaaf8435b1349c3356d91ce",
+        "output": "aaf9f182e8895207ff528f25ec62ba581bab695d4e68526168df0c2e5077f31a"
+      }
+    },
+    "script": "compiler-driver.eval"
+  }
+]

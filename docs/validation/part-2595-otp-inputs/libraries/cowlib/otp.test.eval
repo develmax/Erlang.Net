@@ -1,0 +1,1 @@
+Files=filelib:wildcard("*.beam"),lists:foreach(fun(F)->{module,M}=code:load_abs(filename:absname(filename:rootname(F))),M=M:module_info(module) end,Files),Raw = <<255,0,127>>,Raw=cow_base64url:decode(cow_base64url:encode(Raw)),{[{<<":method">>,<<"GET">>}],_}=cow_hpack:decode(<<130>>),_=cow_qpack:init(encoder),io:format("~p loaded and behavior ok~n",[length(Files)]),halt().

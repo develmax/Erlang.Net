@@ -298,23 +298,26 @@ internal static partial class Pass_sys_pre_attributes
     // sys_pre_attributes:attrs/3
     internal static object Run_attrs_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_attrs_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_attrs_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "replace")
         {
             object temp4 = ListOn(Empty, new object[] { tuple3[1], tuple3[2] });
             _ = Pass_sys_pre_attributes.Run_report_verbose_3(Text("Insert attribute ~p: ~p~n"), temp4, arg2);
             object temp5 = new object[] { "attribute", arg1, tuple3[1], tuple3[2] };
-            object temp6 = Pass_sys_pre_attributes.Run_attrs_3(cons2.Tail, arg1, arg2);
 
-            return new Link(temp5, temp6);
+            return TransferCons(temp5, () => Pass_sys_pre_attributes.Step_Run_attrs_3(cons2.Tail, arg1, arg2));
         }
-        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 3 } tuple8 && tuple8[0] is "insert")
+        if (arg0 is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "insert")
         {
-            object temp9 = ListOn(Empty, new object[] { tuple8[1], tuple8[2] });
-            _ = Pass_sys_pre_attributes.Run_report_verbose_3(Text("Insert attribute ~p: ~p~n"), temp9, arg2);
-            object temp10 = new object[] { "attribute", arg1, tuple8[1], tuple8[2] };
-            object temp11 = Pass_sys_pre_attributes.Run_attrs_3(cons7.Tail, arg1, arg2);
+            object temp8 = ListOn(Empty, new object[] { tuple7[1], tuple7[2] });
+            _ = Pass_sys_pre_attributes.Run_report_verbose_3(Text("Insert attribute ~p: ~p~n"), temp8, arg2);
+            object temp9 = new object[] { "attribute", arg1, tuple7[1], tuple7[2] };
 
-            return new Link(temp10, temp11);
+            return TransferCons(temp9, () => Pass_sys_pre_attributes.Step_Run_attrs_3(cons6.Tail, arg1, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {

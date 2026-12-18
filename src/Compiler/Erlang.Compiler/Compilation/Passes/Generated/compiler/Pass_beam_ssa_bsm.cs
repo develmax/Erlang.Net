@@ -470,26 +470,31 @@ internal static partial class Pass_beam_ssa_bsm
     // beam_ssa_bsm:context_chain_of/2
     internal static object Run_context_chain_of_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_context_chain_of_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_context_chain_of_2(object arg0, object arg1)
+    {
         if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "b_var")
         {
             object temp3 = Builtin("maps", "find", new object[] { arg0, arg1 });
             if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "ok" && tuple5[1] is object[] { Length: 5 } tuple6 && tuple6[0] is "b_set" && tuple6[3] is "bs_match" && tuple6[4] is Link cons7 && cons7.Tail is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "b_var")
             {
-                object temp10 = Pass_beam_ssa_bsm.Run_context_chain_of_2(cons8.Head, arg1);
+                object temp10 = cons8.Head;
 
-                return new Link(cons8.Head, temp10);
+                return TransferCons(temp10, () => Pass_beam_ssa_bsm.Step_Run_context_chain_of_2(cons8.Head, arg1));
             }
             if (temp3 is object[] { Length: 2 } tuple11 && tuple11[0] is "ok" && tuple11[1] is object[] { Length: 5 } tuple12 && tuple12[0] is "b_set" && tuple12[3] is "bs_get_tail" && tuple12[4] is Link cons13 && ReferenceEquals(cons13.Tail, Empty))
             {
-                object temp14 = Pass_beam_ssa_bsm.Run_context_chain_of_2(cons13.Head, arg1);
+                object temp14 = cons13.Head;
 
-                return new Link(cons13.Head, temp14);
+                return TransferCons(temp14, () => Pass_beam_ssa_bsm.Step_Run_context_chain_of_2(cons13.Head, arg1));
             }
             if (temp3 is object[] { Length: 2 } tuple15 && tuple15[0] is "ok" && tuple15[1] is object[] { Length: 5 } tuple16 && tuple16[0] is "b_set" && tuple16[3] is "bs_extract" && tuple16[4] is Link cons17 && ReferenceEquals(cons17.Tail, Empty))
             {
-                object temp18 = Pass_beam_ssa_bsm.Run_context_chain_of_2(cons17.Head, arg1);
+                object temp18 = cons17.Head;
 
-                return new Link(cons17.Head, temp18);
+                return TransferCons(temp18, () => Pass_beam_ssa_bsm.Step_Run_context_chain_of_2(cons17.Head, arg1));
             }
 
             return ListOn(Empty, new object[] { });
@@ -2113,7 +2118,12 @@ internal static partial class Pass_beam_ssa_bsm
     }
 
     // beam_ssa_bsm:aca_cs_args_phi/3
-    internal static object Run_aca_cs_args_phi_3(object next0, object next1, object next2)
+    internal static object Run_aca_cs_args_phi_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_aca_cs_args_phi_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_aca_cs_args_phi_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -2127,11 +2137,10 @@ internal static partial class Pass_beam_ssa_bsm
                 {
                     object temp8 = Pass_beam_ssa_bsm.Run_aca_cs_arg_2(tuple3[0], arg1);
                     object temp9 = new object[] { temp8, entry7 };
-                    object temp10 = Pass_beam_ssa_bsm.Run_aca_cs_args_phi_3(cons2.Tail, arg1, arg2);
 
-                    return new Link(temp9, temp10);
+                    return TransferCons(temp9, () => Pass_beam_ssa_bsm.Step_Run_aca_cs_args_phi_3(cons2.Tail, arg1, arg2));
                 }
-                if (temp4 is Table map11)
+                if (temp4 is Table map10)
                 {
                     next0 = cons2.Tail;
                     next1 = arg1;
@@ -2151,12 +2160,16 @@ internal static partial class Pass_beam_ssa_bsm
     // beam_ssa_bsm:aca_cs_args/2
     internal static object Run_aca_cs_args_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_aca_cs_args_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_aca_cs_args_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_beam_ssa_bsm.Run_aca_cs_arg_2(cons2.Head, arg1);
-            object temp4 = Pass_beam_ssa_bsm.Run_aca_cs_args_2(cons2.Tail, arg1);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_beam_ssa_bsm.Step_Run_aca_cs_args_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {

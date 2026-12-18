@@ -1377,11 +1377,16 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:cons_prefix/1
     internal static object Run_cons_prefix_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_cons_prefix_1(arg0));
+    }
+
+    internal static object Step_Run_cons_prefix_1(object arg0)
+    {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "cons")
         {
-            object temp3 = Pass_erl_syntax.Run_cons_prefix_1(tuple2[3]);
+            object temp3 = tuple2[2];
 
-            return new Link(tuple2[2], temp3);
+            return TransferCons(temp3, () => Pass_erl_syntax.Step_Run_cons_prefix_1(tuple2[3]));
         }
 
         return ListOn(Empty, new object[] { });
@@ -2429,12 +2434,16 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:conjunction_list/1
     internal static object Run_conjunction_list_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_conjunction_list_1(arg0));
+    }
+
+    internal static object Step_Run_conjunction_list_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_erl_syntax.Run_conjunction_1(cons2.Head);
-            object temp4 = Pass_erl_syntax.Run_conjunction_list_1(cons2.Tail);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_erl_syntax.Step_Run_conjunction_list_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4338,14 +4347,6 @@ internal static partial class Pass_erl_syntax
         }
 
         return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_generator", 3)[2];
-    }
-
-    // erl_syntax:strict_binary_generator/2
-    internal static object Run_strict_binary_generator_2(object arg0, object arg1)
-    {
-        object temp2 = new object[] { "strict_binary_generator", arg0, arg1 };
-
-        return Pass_erl_syntax.Run_tree_2("strict_binary_generator", temp2);
     }
 
 }

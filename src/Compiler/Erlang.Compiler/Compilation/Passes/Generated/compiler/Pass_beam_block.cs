@@ -87,7 +87,12 @@ internal static partial class Pass_beam_block
     }
 
     // beam_block:swap_opt/1
-    internal static object Run_swap_opt_1(object next0)
+    internal static object Run_swap_opt_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_swap_opt_1(arg0));
+    }
+
+    internal static object Step_Run_swap_opt_1(object next0)
     {
         while (true)
         {
@@ -129,24 +134,23 @@ internal static partial class Pass_beam_block
                 if (temp22 is object[] { Length: 2 } tuple24 && tuple24[0] is "yes")
                 {
                     object temp25 = new object[] { "swap", tuple17[1], tuple20[1] };
-                    object temp26 = Pass_beam_block.Run_swap_opt_1(tuple24[1]);
 
-                    return new Link(temp25, temp26);
+                    return TransferCons(temp25, () => Pass_beam_block.Step_Run_swap_opt_1(tuple24[1]));
                 }
                 if (temp22 is "no")
                 {
+                    object temp26 = cons16.Head;
                     object temp27 = new Link(cons19.Head, cons19.Tail);
-                    object temp28 = Pass_beam_block.Run_swap_opt_1(temp27);
 
-                    return new Link(cons16.Head, temp28);
+                    return TransferCons(temp26, () => Pass_beam_block.Step_Run_swap_opt_1(temp27));
                 }
                 throw Failure("case_clause", temp22);
             }
-            if (arg0 is Link cons29)
+            if (arg0 is Link cons28)
             {
-                object temp30 = Pass_beam_block.Run_swap_opt_1(cons29.Tail);
+                object temp29 = cons28.Head;
 
-                return new Link(cons29.Head, temp30);
+                return TransferCons(temp29, () => Pass_beam_block.Step_Run_swap_opt_1(cons28.Tail));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -667,6 +671,11 @@ internal static partial class Pass_beam_block
     // beam_block:sort_moves/1
     internal static object Run_sort_moves_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_sort_moves_1(arg0));
+    }
+
+    internal static object Step_Run_sort_moves_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "x" && ReferenceEquals(cons4.Tail, Empty) && tuple3[2] is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "y" && ReferenceEquals(cons6.Tail, Empty) && tuple3[3] is "move")
         {
             object temp8 = new Link(cons2.Head, Empty);
@@ -705,9 +714,9 @@ internal static partial class Pass_beam_block
         }
         if (arg0 is Link cons22)
         {
-            object temp23 = Pass_beam_block.Run_sort_moves_1(cons22.Tail);
+            object temp23 = cons22.Head;
 
-            return new Link(cons22.Head, temp23);
+            return TransferCons(temp23, () => Pass_beam_block.Step_Run_sort_moves_1(cons22.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

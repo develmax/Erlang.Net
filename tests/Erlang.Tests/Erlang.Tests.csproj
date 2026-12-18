@@ -13,10 +13,6 @@
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsPrebuild.cs" Link="Compiler/Beam/OtpWindowsPrebuild.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsPublicKeyIncludePaths.cs" Link="Compiler/Beam/OtpWindowsPublicKeyIncludePaths.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsReleaseIncludePaths.cs" Link="Compiler/Beam/OtpWindowsReleaseIncludePaths.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerSchema.cs" Link="Compiler/Beam/Asn1BerSchema.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerErlangWriter.cs" Link="Compiler/Beam/Asn1BerErlangWriter.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerCodecOrdering.cs" Link="Compiler/Beam/Asn1BerCodecOrdering.cs" />
-    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/Asn1BerErlangRuntime.cs" Link="Compiler/Beam/Asn1BerErlangRuntime.cs" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Sasl.Beam/Otp/src/sasl_report_tty_h.erl"
       LogicalName="Erlang.Tests.Resources.Beam.sasl_report_tty_h.erl" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Sasl.Beam/Otp/ebin/sasl_report_tty_h.beam"
@@ -809,6 +805,9 @@
   <ItemGroup>
     <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/public_key/*.set.asn" LogicalName="OtpReleaseInputs.public_key.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/prebuild/*.skip" LogicalName="OtpReleaseInputs.prebuild.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/*.mk" WithCulture="false" LogicalName="OtpReleaseInputs.recipes.%(Filename)%(Extension)" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpMakeTargets.cs" Link="Compiler/Beam/OtpMakeTargets.cs" />
+    <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpBuildRules.cs" Link="Compiler/Beam/OtpBuildRules.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpAsn1Source.cs" Link="Compiler/Beam/OtpAsn1Source.cs" />
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/BeamCorpusDiagnostics.cs" Link="Compiler/Beam/BeamCorpusDiagnostics.cs" />
   </ItemGroup>

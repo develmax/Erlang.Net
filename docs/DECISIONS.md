@@ -1,5 +1,21 @@
 # Architecture decisions
 
+## Part 2598 - Derive release flags from pinned make inputs
+
+Read [upstream rules](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/README.md) as data in C#. Keep configuration and workspace identities separate. Preserve the argument ordering observed by erl_compile. Never derive options from comparison binaries.
+
+## Translate computed list heads and use ETS interchange - 2026-12-18
+
+Keep generated pass files reproducible from the pinned generator inputs. Evaluate head expressions before recursive arguments in independent binding scopes. Defer cons construction until the call chain succeeds. Use OTP file2tab/1 read-only semantics for ASN.1 imports and compare the resulting table rows independently from generated BEAM bytes.
+
+## Load compiler plugins at first call — 2026-12-18
+
+Use the private runtime error handler to resolve missing remote calls, then explicitly check the export before redispatch. Share a pending load among callers and discard failed entries. Use the registry on-load protocol for callback isolation, completion, publication and retirement. Neither discovery nor an unused import may execute module initialization.
+
+## Compile outside the original closed source set — 2026-12-18
+
+Use trusted BEAM providers selected through the caller's code path before the translated transform fallback. Reuse the compiler translator for OTP ASN.1 and model its devices in a private session. Defer list construction across recursive pass calls to avoid consuming a CLR frame per source token. Read explicit OTP build targets in the validation adapter. Keep paths, target macros and installation versions outside the optimizer. See [Part 2595](validation/part-2595-otp-inputs/README.md).
+
 ## Use the pinned Erlang compiler passes for every BEAM entry point — 2026-12-18
 
 Part 2593 translates a source-verified closure into checked-in C# at development time. The driver orders passes and applies the option gates in `compile.erl`. The build profile supplies source identity, macros and flags. The code generator derives instructions and the assembler builds chunks from the result. A missing provider yields a diagnostic. The separate managed output API keeps its own purpose. Test complete images with an independent oracle and verify execution separately. [Routes and limitations](validation/part-2593-compiler-passes/audit/README.md).

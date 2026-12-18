@@ -1,6 +1,6 @@
 internal static class PassGenerationDiagnostics
 {
-    public const string Usage = "Usage: Erlang.CompilerPasses <source staging root> <empty output directory>";
+    public const string Usage = "Usage: Erlang.CompilerPasses <source staging root> <empty output directory> [--asn1]";
     public const string NonEmpty = "Pass generation requires an empty destination.";
     public const string IncompleteManifest = "The compiler source manifest is incomplete.";
     public const string InvalidArity = "An OTP compiler clause has inconsistent arity.";

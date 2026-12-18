@@ -1,0 +1,1 @@
+Files=filelib:wildcard("*.beam"),lists:foreach(fun(F)->{module,M}=code:load_abs(filename:absname(filename:rootname(F))),M=M:module_info(module) end,Files),Value=#{<<"id">>=>[true,false,null,42]},Value=jsx:decode(jsx:encode(Value),[return_maps]),io:format("~p loaded and behavior ok~n",[length(Files)]),halt().

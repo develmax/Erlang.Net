@@ -898,6 +898,11 @@ internal static partial class Pass_erl_features
     // erl_features:add_ftr/2
     internal static object Run_add_ftr_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_add_ftr_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_add_ftr_2(object arg0, object arg1)
+    {
         if (ReferenceEquals(arg1, Empty))
         {
             return new Link(arg0, Empty);
@@ -908,9 +913,9 @@ internal static partial class Pass_erl_features
         }
         if (arg1 is Link cons3)
         {
-            object temp4 = Pass_erl_features.Run_add_ftr_2(arg0, cons3.Tail);
+            object temp4 = cons3.Head;
 
-            return new Link(cons3.Head, temp4);
+            return TransferCons(temp4, () => Pass_erl_features.Step_Run_add_ftr_2(arg0, cons3.Tail));
         }
         throw NoClause("erl_features", "add_ftr", new object[] { arg0, arg1 });
     }

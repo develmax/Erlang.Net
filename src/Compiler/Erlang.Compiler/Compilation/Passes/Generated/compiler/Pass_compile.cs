@@ -298,6 +298,11 @@ internal static partial class Pass_compile
     // compile:expand_opt/2
     internal static object Run_expand_opt_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_expand_opt_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_expand_opt_2(object arg0, object arg1)
+    {
         if (arg0 is "basic_validation")
         {
             return ListOn(arg1, new object[] { "no_code_generation", "to_pp", "binary" });
@@ -316,9 +321,9 @@ internal static partial class Pass_compile
         }
         if (arg0 is "r26")
         {
-            object temp2 = Pass_compile.Run_expand_opt_2("r27", arg1);
+            object temp2 = "no_bsm_opt";
 
-            return new Link("no_bsm_opt", temp2);
+            return TransferCons(temp2, () => Pass_compile.Step_Run_expand_opt_2("r27", arg1));
         }
         if (arg0 is "r27")
         {
@@ -1702,151 +1707,149 @@ internal static partial class Pass_compile
                 );
                 _ = temp37;
                 object temp38 = new object[] { tuple3[1], temp37 };
-                object temp39 = Pass_compile.Run_select_passes_2(cons2.Tail, arg1);
 
-                return new Link(temp38, temp39);
+                return TransferCons(temp38, () => Pass_compile.Step_Run_select_passes_2(cons2.Tail, arg1));
             }
-            if (arg0 is Link cons40 && cons40.Head is object[] { Length: 2 } tuple41 && Guard(() =>
+            if (arg0 is Link cons39 && cons39.Head is object[] { Length: 2 } tuple40 && Guard(() =>
             {
-                return Builtin("erlang", "is_function", new object[] { tuple41[1] });
+                return Builtin("erlang", "is_function", new object[] { tuple40[1] });
             }))
             {
-                object temp42 = Pass_compile.Run_select_passes_2(cons40.Tail, arg1);
+                object temp41 = cons39.Head;
 
-                return new Link(cons40.Head, temp42);
+                return TransferCons(temp41, () => Pass_compile.Step_Run_select_passes_2(cons39.Tail, arg1));
             }
-            if (arg0 is Link cons43 && cons43.Head is object[] { Length: 3 } tuple44 && Guard(() =>
+            if (arg0 is Link cons42 && cons42.Head is object[] { Length: 3 } tuple43 && Guard(() =>
             {
-                object temp45 = Builtin("erlang", "is_function", new object[] { tuple44[1] });
+                object temp44 = Builtin("erlang", "is_function", new object[] { tuple43[1] });
 
-                return (Truth(temp45) ? Evaluate(() =>
+                return (Truth(temp44) ? Evaluate(() =>
                 {
-                    return Builtin("erlang", "is_function", new object[] { tuple44[2] });
+                    return Builtin("erlang", "is_function", new object[] { tuple43[2] });
                 }) : "false");
             }))
             {
-                object temp46 = Pass_compile.Run_select_passes_2(cons43.Tail, arg1);
+                object temp45 = cons42.Head;
 
-                return new Link(cons43.Head, temp46);
+                return TransferCons(temp45, () => Pass_compile.Step_Run_select_passes_2(cons42.Tail, arg1));
             }
-            if (arg0 is Link cons47 && cons47.Head is object[] { Length: 2 } tuple48 && tuple48[0] is "src_listing")
+            if (arg0 is Link cons46 && cons46.Head is object[] { Length: 2 } tuple47 && tuple47[0] is "src_listing")
             {
-                object temp54 = new Closure(
+                object temp53 = new Closure(
                     2,
-                    args49 =>
+                    args48 =>
                 {
-                    object result51;
-                    object merged_Code_52;
-                    object merged_St_53;
-                    result51 = Pass_compile.Run_src_listing_3(tuple48[1], args49[0], args49[1]);
-                    merged_Code_52 = args49[0];
-                    merged_St_53 = args49[1];
+                    object result50;
+                    object merged_Code_51;
+                    object merged_St_52;
+                    result50 = Pass_compile.Run_src_listing_3(tuple47[1], args48[0], args48[1]);
+                    merged_Code_51 = args48[0];
+                    merged_St_52 = args48[1];
 
-                    return result51;
+                    return result50;
                 }
                 );
-                object temp55 = new object[] { "listing", temp54 };
+                object temp54 = new object[] { "listing", temp53 };
 
-                return new Link(temp55, Empty);
+                return new Link(temp54, Empty);
             }
-            if (arg0 is Link cons56 && cons56.Head is object[] { Length: 2 } tuple57 && tuple57[0] is "listing")
+            if (arg0 is Link cons55 && cons55.Head is object[] { Length: 2 } tuple56 && tuple56[0] is "listing")
             {
-                object temp63 = new Closure(
+                object temp62 = new Closure(
                     2,
-                    args58 =>
+                    args57 =>
                 {
-                    object result60;
-                    object merged_Code_61;
-                    object merged_St_62;
-                    result60 = Pass_compile.Run_listing_3(tuple57[1], args58[0], args58[1]);
-                    merged_Code_61 = args58[0];
-                    merged_St_62 = args58[1];
+                    object result59;
+                    object merged_Code_60;
+                    object merged_St_61;
+                    result59 = Pass_compile.Run_listing_3(tuple56[1], args57[0], args57[1]);
+                    merged_Code_60 = args57[0];
+                    merged_St_61 = args57[1];
 
-                    return result60;
+                    return result59;
                 }
                 );
-                object temp64 = new object[] { "listing", temp63 };
+                object temp63 = new object[] { "listing", temp62 };
 
-                return new Link(temp64, Empty);
+                return new Link(temp63, Empty);
             }
-            if (arg0 is Link cons65 && cons65.Head is "done")
+            if (arg0 is Link cons64 && cons64.Head is "done")
             {
                 return ListOn(Empty, new object[] { });
             }
-            if (arg0 is Link cons66 && cons66.Head is object[] { Length: 2 } tuple67 && tuple67[0] is "done")
+            if (arg0 is Link cons65 && cons65.Head is object[] { Length: 2 } tuple66 && tuple66[0] is "done")
             {
-                object temp68 = new object[] { "listing", tuple67[1] };
-                object temp69 = new object[] { "unless", "binary", temp68 };
-                object temp70 = new Link(temp69, Empty);
-                next0 = temp70;
+                object temp67 = new object[] { "listing", tuple66[1] };
+                object temp68 = new object[] { "unless", "binary", temp67 };
+                object temp69 = new Link(temp68, Empty);
+                next0 = temp69;
                 next1 = arg1;
                 continue;
             }
-            if (arg0 is Link cons71 && cons71.Head is object[] { Length: 3 } tuple72 && tuple72[0] is "iff")
+            if (arg0 is Link cons70 && cons70.Head is object[] { Length: 3 } tuple71 && tuple71[0] is "iff")
             {
                 return Transfer(() => Pass_compile.Step_Run_select_cond_5(
-                    tuple72[1],
+                    tuple71[1],
                     "true",
-                    tuple72[2],
-                    cons71.Tail,
+                    tuple71[2],
+                    cons70.Tail,
                     arg1
                 ));
             }
-            if (arg0 is Link cons73 && cons73.Head is object[] { Length: 3 } tuple74 && tuple74[0] is "unless")
+            if (arg0 is Link cons72 && cons72.Head is object[] { Length: 3 } tuple73 && tuple73[0] is "unless")
             {
                 return Transfer(() => Pass_compile.Step_Run_select_cond_5(
-                    tuple74[1],
+                    tuple73[1],
                     "false",
-                    tuple74[2],
-                    cons73.Tail,
+                    tuple73[2],
+                    cons72.Tail,
                     arg1
                 ));
             }
-            if (arg0 is Link cons75 && cons75.Head is object[] { Length: 2 } tuple76 && tuple76[0] is "delay" && Guard(() =>
+            if (arg0 is Link cons74 && cons74.Head is object[] { Length: 2 } tuple75 && tuple75[0] is "delay" && Guard(() =>
             {
-                return Builtin("erlang", "is_list", new object[] { tuple76[1] });
+                return Builtin("erlang", "is_list", new object[] { tuple75[1] });
             }))
             {
-                object temp77 = Pass_compile.Run_select_list_passes_2(tuple76[1], arg1);
-                if (temp77 is object[] { Length: 2 } tuple79 && tuple79[0] is "done")
+                object temp76 = Pass_compile.Run_select_list_passes_2(tuple75[1], arg1);
+                if (temp76 is object[] { Length: 2 } tuple78 && tuple78[0] is "done")
                 {
-                    object temp80 = new object[] { "delay", tuple79[1] };
+                    object temp79 = new object[] { "delay", tuple78[1] };
 
-                    return new Link(temp80, Empty);
+                    return new Link(temp79, Empty);
                 }
-                if (temp77 is object[] { Length: 2 } tuple81 && tuple81[0] is "not_done")
+                if (temp76 is object[] { Length: 2 } tuple80 && tuple80[0] is "not_done")
                 {
-                    object temp82 = new object[] { "delay", tuple81[1] };
-                    object temp83 = Pass_compile.Run_select_passes_2(cons75.Tail, arg1);
+                    object temp81 = new object[] { "delay", tuple80[1] };
 
-                    return new Link(temp82, temp83);
+                    return TransferCons(temp81, () => Pass_compile.Step_Run_select_passes_2(cons74.Tail, arg1));
                 }
-                throw Failure("case_clause", temp77);
+                throw Failure("case_clause", temp76);
             }
             if (ReferenceEquals(arg0, Empty))
             {
                 return ListOn(Empty, new object[] { });
             }
-            if (arg0 is Link cons84 && Guard(() =>
+            if (arg0 is Link cons82 && Guard(() =>
             {
-                return Builtin("erlang", "is_list", new object[] { cons84.Head });
+                return Builtin("erlang", "is_list", new object[] { cons82.Head });
             }))
             {
-                object temp85 = Pass_compile.Run_select_passes_2(cons84.Head, arg1);
-                if (ReferenceEquals(temp85, Empty))
+                object temp83 = Pass_compile.Run_select_passes_2(cons82.Head, arg1);
+                if (ReferenceEquals(temp83, Empty))
                 {
-                    next0 = cons84.Tail;
+                    next0 = cons82.Tail;
                     next1 = arg1;
                     continue;
                 }
-                object temp87 = Builtin("lists", "last", new object[] { temp85 });
-                if (temp87 is object[] { Length: 2 } tuple89 && tuple89[0] is "listing")
+                object temp85 = Builtin("lists", "last", new object[] { temp83 });
+                if (temp85 is object[] { Length: 2 } tuple87 && tuple87[0] is "listing")
                 {
-                    return temp85;
+                    return temp83;
                 }
-                object temp90 = Pass_compile.Run_select_passes_2(cons84.Tail, arg1);
+                object temp88 = Pass_compile.Run_select_passes_2(cons82.Tail, arg1);
 
-                return Binary("\u002B\u002B", temp85, temp90);
+                return Binary("\u002B\u002B", temp83, temp88);
             }
             throw NoClause("compile", "select_passes", new object[] { arg0, arg1 });
         }
@@ -3190,7 +3193,12 @@ internal static partial class Pass_compile
     }
 
     // compile:compile_options/1
-    internal static object Run_compile_options_1(object next0)
+    internal static object Run_compile_options_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_compile_options_1(arg0));
+    }
+
+    internal static object Step_Run_compile_options_1(object next0)
     {
         while (true)
         {
@@ -3206,9 +3214,9 @@ internal static partial class Pass_compile
             }
             if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "attribute" && tuple6[2] is "compile")
             {
-                object temp7 = Pass_compile.Run_compile_options_1(cons5.Tail);
+                object temp7 = tuple6[3];
 
-                return new Link(tuple6[3], temp7);
+                return TransferCons(temp7, () => Pass_compile.Step_Run_compile_options_1(cons5.Tail));
             }
             if (arg0 is Link cons8)
             {

@@ -216,6 +216,11 @@ internal static partial class Pass_merl
     // merl:pp_1/2
     internal static object Run_pp_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_pp_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_pp_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             return Pass_merl.Run_pp_2_2(cons2.Head, arg1);
@@ -224,9 +229,8 @@ internal static partial class Pass_merl
         {
             object temp4 = Pass_merl.Run_pp_2_2(cons3.Head, arg1);
             object temp5 = Builtin("lists", "duplicate", new object[] { arg1, 32L });
-            object temp6 = Pass_merl.Run_pp_1_2(cons3.Tail, arg1);
 
-            return ListOn(temp6, new object[] { temp4, temp5, Text("\u002B\n") });
+            return TransferCons(temp4, () => TransferCons(temp5, () => TransferCons(Text("\u002B\n"), () => Pass_merl.Step_Run_pp_1_2(cons3.Tail, arg1))));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -249,7 +253,12 @@ internal static partial class Pass_merl
     }
 
     // merl:limit/2
-    internal static object Run_limit_2(object next0, object next1)
+    internal static object Run_limit_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_limit_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_limit_2(object next0, object next1)
     {
         while (true)
         {
@@ -304,10 +313,10 @@ internal static partial class Pass_merl
                 return Binary("\u003E", arg1, 3L);
             }))
             {
-                object temp15 = Binary("-", arg1, 1L);
-                object temp16 = Pass_merl.Run_limit_2(cons14.Tail, temp15);
+                object temp15 = cons14.Head;
+                object temp16 = Binary("-", arg1, 1L);
 
-                return new Link(cons14.Head, temp16);
+                return TransferCons(temp15, () => Pass_merl.Step_Run_limit_2(cons14.Tail, temp16));
             }
             if (arg0 is Link cons17 && cons17.Tail is Link cons18 && cons18.Tail is Link cons19 && cons19.Tail is Link cons20 && Same(arg1, 3L))
             {
@@ -501,14 +510,19 @@ internal static partial class Pass_merl
     // merl:parse_forms/1
     internal static object Run_parse_forms_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_parse_forms_1(arg0));
+    }
+
+    internal static object Step_Run_parse_forms_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_erl_parse.Run_parse_form_1(cons2.Head);
             if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "ok")
             {
-                object temp6 = Pass_merl.Run_parse_forms_1(cons2.Tail);
+                object temp6 = tuple5[1];
 
-                return new Link(tuple5[1], temp6);
+                return TransferCons(temp6, () => Pass_merl.Step_Run_parse_forms_1(cons2.Tail));
             }
             if (temp3 is object[] { Length: 2 } tuple7 && tuple7[0] is "error")
             {

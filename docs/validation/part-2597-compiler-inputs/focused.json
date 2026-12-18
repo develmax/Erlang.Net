@@ -1,0 +1,60 @@
+{
+  "Partial": true,
+  "SelectedCount": 8,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/compiled-otp-passes",
+    "compiler/beam/generator-follows-apply-and-make-fun-exports",
+    "compiler/beam/otp-exprs-carries-bindings-and-preserves-errors",
+    "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+    "compiler/beam/source-passes-use-release-forms-and-metadata",
+    "compiler/beam/transform-export-dispatch-and-order",
+    "compiler/beam/transformed-forms-drive-both-backends"
+  ],
+  "Passed": 8,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 4868
+    },
+    {
+      "Name": "compiler/beam/compiled-otp-passes",
+      "Status": "Passed",
+      "Milliseconds": 393
+    },
+    {
+      "Name": "compiler/beam/generator-follows-apply-and-make-fun-exports",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/transform-export-dispatch-and-order",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/transformed-forms-drive-both-backends",
+      "Status": "Passed",
+      "Milliseconds": 492
+    },
+    {
+      "Name": "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+      "Status": "Passed",
+      "Milliseconds": 13145
+    },
+    {
+      "Name": "compiler/beam/otp-exprs-carries-bindings-and-preserves-errors",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 1327
+    }
+  ]
+}

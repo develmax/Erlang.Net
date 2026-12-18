@@ -1,5 +1,41 @@
 # Project progress
 
+## Part 2603 - Windows source admission
+
+[Local source checks](changelog/0216.md) passed for all three Windows admission steps.
+
+## Part 2602 - Compiler atom initialization
+
+Local comparisons matched 781/781 RabbitMQ files without an atom snapshot and 1,366/1,366 Windows OTP files. See [Part 2602](changelog/0216.md).
+
+## Part 2601 - Parallel Windows release comparison
+
+[Four GitHub jobs](https://github.com/develmax/Erlang.Net/actions/runs/50217554582) rebuilt and matched 1,366 complete files on b14b01523311c57cb003c85be3197675ea455c39. See the separate [local validation record](validation/part-2601-beam-regression/project/README.md).
+
+## Part 2600 - External Rebar3 builds
+
+[85/85 BEAM files](validation/part-2600-rebar/README.md) matched across 76 modules and nine additional test builds. Two JSX signed-zero failures reproduced on both compilers.
+
+## Part 2599 - PR 153 source admission
+
+[All 5,401 bindings](validation/part-2599-onload-binding/after.json) passed locally after refreshing the on-load source digest. The current head still requires full validation.
+
+## Part 2598 - Windows build inputs
+
+The [recipe comparison](validation/part-2598-build-rules/README.md) preserved 1,366 profiles across 34 applications. All 91 sampled files matched OTP, including the 11 rechecked targets. The full connected gate is pending.
+
+## Part 2597 - Compiler input checkpoint
+
+[Five complete BEAM comparisons](validation/part-2597-compiler-inputs/README.md) passed for parameterized types, object classes, recursion, a large enumeration and its importing module. The independent focused run passed 8/8. The full project and Windows release checks are pending.
+
+## Part 2596 — Lazy loading in the transform host
+
+The trusted compiler code path now resolves computed module calls on first use. The runtime publishes an on_load module after successful callback termination and permits a fresh load after rejection. [Four successful compilations and two expected failures](validation/part-2596-transform-loading/cases/comparison.json) agree with OTP 29.1.1. The 1,366-file comparison below used the ordinary compiler path and preceded the host-only change.
+
+## Part 2595 — External transforms and ASN.1
+
+External BEAM transform providers can be selected through an explicit code path. The translated ASN.1 compiler handles the six independent BER variants, the imported type example and ELDAPv3. The target adapter derives ten explicit target overrides from pinned Makefiles. After correcting constructor recursion in translated passes, [all 51 selected third-party files](validation/part-2595-otp-inputs/libraries/third2.json) and [all 1,366 release files](validation/part-2595-otp-inputs/corpus/report.json) match whole OTP images. [Evidence and scope](validation/part-2595-otp-inputs/README.md).
+
 ## Part 2594 — Windows source admission
 
 All 13 source checks passed locally after refreshing the nested monitor and native manifests. [Part 2594 evidence](validation/part-2594-pr152-admission/after.json) covers preflight only.

@@ -1,0 +1,77 @@
+{
+  "cowlib": {
+    "commit": "d0ab49ed797e5bb48209825428d26947d74aabd5",
+    "files": {
+      "cow_base64url.erl": "b9055e3d4d156a49c26b0e780c9f5c2379b611a64c5a8d437cb323deb8fe1b53",
+      "cow_cookie.erl": "90963eecfea31eb75002a22594a38c98990e97a8a4441f23167b8654270a2d7d",
+      "cow_date.erl": "6f22428c9b1df2c59abe8b372f6a075c3d1b51ea6653cbf778a5bceeff813504",
+      "cow_deflate.erl": "ba3b1bf977f0fda687c12d7195b6f143bae4f7ce26437736077c7b180a1261e8",
+      "cow_hpack.erl": "ae77c26ce5bb349bb6c84db18c5de33a983ebb419feb06c7bb99ea70ad839d46",
+      "cow_hpack_common.hrl": "8f43c893b79b4cc2bb31809d48c959bcb32f8b9018cf99121e7ef825fcdafc00",
+      "cow_hpack_dec_huffman_lookup.hrl": "80fb656300ee1288bf34268e88c2b0886760ab6a794eeca60d84a94ae0f11652",
+      "cow_http.erl": "cf39ae8c6f0e26d4f6c5837f22980532c1b3fc4d57acab2f585a67b08b4a5f16",
+      "cow_http1.erl": "4b8ee842e492a264b2f75e03f1b7d90cd1834248f766b92cbda4e850c054a89a",
+      "cow_http2.erl": "6cb160be8f8f78f7f9a1afb111b3320f618dd55c654f67bc4620111d3ff00353",
+      "cow_http2_machine.erl": "b2179d414b304748ed9ea474498733755b410a8b9f110cdfc5cf1e06247504c6",
+      "cow_http3.erl": "1b3beb5468c0c26384a996bafb9e8ef494527d992b1589c6c1ee7dbd676a68a6",
+      "cow_http3_machine.erl": "125786f55f405850796f608f87042f42c9a4e03baf8417187cb51b1d5b8e4544",
+      "cow_http_hd.erl": "c06ba1aca1a7e13b82a7ad500eb7c48b35ee84c29f2fd8ec75d98811200f9dfe",
+      "cow_http_struct_hd.erl": "e1c112db839b8cbbea7c1458f32b45f9e61c136794ce0500c8d94b928884371e",
+      "cow_http_te.erl": "852f2b3c7545746268af48137d23e2b38025c4e101d74c8d4ee5561674c5519a",
+      "cow_inline.hrl": "b6734610786a2d10ae82d9b9513e72d7a67396e1c5c1f3d6faa19e6350d580b6",
+      "cow_iolists.erl": "ae976127c029af3e6a38dc5f406861a41f102c355d9077b1142abf3bba863df3",
+      "cow_link.erl": "16767a782cc53d92329cc7edd89df42c7cffd96fcb61abb76e89cf3d1d08a60f",
+      "cow_mimetypes.erl": "2b92a9fbae4646eec7dda88b2a2f7ac75cce8b4c67960ec5975a50a6d07f55f8",
+      "cow_multipart.erl": "52e1704e4c022049fab043d5e54376c096a56b3c139be275c59378b6b024f981",
+      "cow_parse.hrl": "e75edb1a383a334d99b49b2fd377bb8c8571fd8cce13bd07aa364666b508a369",
+      "cow_qpack.erl": "f07fcc32ab466fdc796f85e45669cfcd53f5aef5cc9279162125e30c3317fc33",
+      "cow_qs.erl": "692ae57352068a11d8adf9846171a54203d549bba11ac89c5c0cff1102a672c7",
+      "cow_spdy.erl": "2febb4f384aae9c52410c14a38d8642ce8748fd42853aeb95366e96381c439e7",
+      "cow_spdy.hrl": "0511af0d34a4bc29767925da624cd89b57d3dcb7725a169246384fccefe13043",
+      "cow_sse.erl": "a641a3c969ecb2485ae8d437f8585ca845281bfa89900e6554119dc732b5ba1a",
+      "cow_uri.erl": "8a8627ec975e5597499385ce481760b751f80888aa7c55e915eedd31481da664",
+      "cow_uri_template.erl": "156dc3ce96c98431d6e2557ce9b5004e2511cc97808924aba23d1c0407b4048a",
+      "cow_ws.erl": "dc679bc492db565ea1e292473c10074fe6e516e539b787625cf5551490647b95"
+    },
+    "license": "f46e642e696004e0225ed5f442fbb5333c47dc27a086cee56f6566d591a0a4a0"
+  },
+  "jsx": {
+    "commit": "bb9b3e570a7efe331eed0900c3a5188043a850d7",
+    "files": {
+      "jsx.erl": "bb7ffc9d623484af3ae4d336212492126b4a981437c9281d77d12d5196c71765",
+      "jsx_config.erl": "67d7bfcdfddb0811a0a091706e15bdec4f653ab06dc833c902dc8968b64407f3",
+      "jsx_config.hrl": "3998b2267303aaa9f41019208ba6f15acfd5c7a39f6c15df365121eafd62b240",
+      "jsx_consult.erl": "a62f7f807614f2e99d8b878c0f4a4a28d6499b5a7d9b741101f236d296f24937",
+      "jsx_decoder.erl": "e4e379466db287dfcb0a57a91f71e4372e3d4c3e9b05ff9ab49169350b296da9",
+      "jsx_encoder.erl": "0a0cff99e740c36a5754b08169e726fda28867d0176bb0b24897198941ffef1e",
+      "jsx_parser.erl": "08b459f1de4716511052f3a145606648ff54e3bfb0753dfb5ac02b3b11e84223",
+      "jsx_to_json.erl": "1a1d94be2d9b0f3a7584cf0669f0e694b3fe41fac9070aae903b80a450a2826d",
+      "jsx_to_term.erl": "d5412a0b93b132f809cbd5b7b07631d9d3a5957984717b0b17d2462d245a79d6",
+      "jsx_verify.erl": "9f9e3e581a2fbfc4669e2308fb6992c054631a193bb742ca247a2e73a5fb4170"
+    },
+    "license": "def2c6b505d5b36d7a9db990d2b261105be0761f5c92131054213bcd8f41a721"
+  },
+  "ranch": {
+    "commit": "9c8520ab8e9c6f3890ac3251d04fbe0b9514940f",
+    "files": {
+      "ranch.erl": "670c017fd5cb1ca3349515f49423e259f364270eeb3fb65f02e4f598d9dcf717",
+      "ranch_acceptor.erl": "9452600eb219391c9248d99801d07796acc3b505630fff6f65f859f0abd033ba",
+      "ranch_acceptors_sup.erl": "fa39ad331c10d7ef6c1c8b0ecd732ab2d0d7396c685f54dd379900dff4300168",
+      "ranch_app.erl": "8ac143ac5ce749a0c1f9a5ec69b002d664bf90d8800164ee92f21f49ca7abc18",
+      "ranch_conns_sup.erl": "582e1e9068878f2638bd9aa88c91bc4ebb7fa948d190c5406feecdbed7ce5eb9",
+      "ranch_conns_sup_sup.erl": "f72c12d1b6da13fc8d274f6da500244a842db4427213f2024b7bb78355640e68",
+      "ranch_crc32c.erl": "ecc1a907ecb3de98285208c7f7aa432544ee3ece5713b3a5337d81f50a6a429b",
+      "ranch_embedded_sup.erl": "a96be4b865c6838c8556c4c321ad6211b5f0a880907120dbc1da0ddaac0f6ce6",
+      "ranch_listener_sup.erl": "5cd6128aa1aa0b1d413b9b53564911b787b4748a4e8d906f62ba90290c4c66b0",
+      "ranch_protocol.erl": "c69c2823ad1312a3829383e2a4caa7bb1ce58c7962d6aa05775aa7073b06a3d4",
+      "ranch_proxy_header.erl": "548bb4f0b7e68943ecd70c0a32d5f50f84dcca1c05d6c263aca92154c2598d8f",
+      "ranch_server.erl": "c259a6934150045a317f561cf019facc83253dad9e7beadb176da088bf851cf3",
+      "ranch_server_proxy.erl": "0cbbfae830f93efb22f326175ba6c166bdc3a6b9d753d01ee93c6d9b8c95fb60",
+      "ranch_ssl.erl": "300f6c06e3f151e519ccd5c2f8b990b535d273d83eabdd8f5741f36386526c0e",
+      "ranch_sup.erl": "ae55270a03141199b93af328e715c55b0952c2200dbeaa8f72417e6250b756d4",
+      "ranch_tcp.erl": "b61566b54ae29db6461571f1f7514d7d1cabc0e128c20460b9705b38616ef280",
+      "ranch_transport.erl": "ba65f28b1f18a710a1a8dbbcb38c9c4f9448f60eaf3345dd8846f82c63348058"
+    },
+    "license": "928a3c3144938459f365c53759e58d366f88ba370ec8806df354bd8c832d9855"
+  }
+}

@@ -1,0 +1,17 @@
+Stack overflow.
+Repeated 49916 times:
+--------------------------------
+   at Erlang.Compiler.Passes.Pass_epp.Step_Run_expand_macros_2(System.Object, System.Object)
+   at Erlang.Compiler.Passes.Pass_epp.Run_expand_macros_2(System.Object, System.Object)
+--------------------------------
+   at Erlang.Compiler.Passes.Pass_epp.Step_Run_scan_toks_3(System.Object, System.Object, System.Object)
+   at Erlang.Compiler.Passes.Pass_epp+<>c__DisplayClass48_1.<Step_Run_scan_toks_2>b__0()
+   at Erlang.Compiler.Passes.PassPrimitives+TailTransfer.Invoke()
+   at Erlang.Compiler.Passes.PassPrimitives.CompleteTransfers(System.Object)
+   at Erlang.Compiler.Passes.Pass_epp.Run_wait_req_scan_1(System.Object)
+   at Erlang.Compiler.Passes.Pass_epp.Run_init_server_4(System.Object, System.Object, System.Object, System.Object)
+   at Erlang.Compiler.Passes.Pass_epp.Run_server_3(System.Object, System.Object, System.Object)
+   at Erlang.Compiler.Passes.Pass_epp+<>c__DisplayClass0_0.<Run_open_1>b__0(System.Object[])
+   at Erlang.Compiler.Passes.PassPrimitives.Apply(System.Object, System.Object[])
+   at Erlang.Compiler.Passes.PassPrimitives+<>c__DisplayClass75_0.<Spawn>b__0()
+   at System.Threading.Thread.StartCallback()

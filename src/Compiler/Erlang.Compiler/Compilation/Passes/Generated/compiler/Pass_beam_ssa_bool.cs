@@ -4288,7 +4288,12 @@ internal static partial class Pass_beam_ssa_bool
     }
 
     // beam_ssa_bool:digraph_roots_1/2
-    internal static object Run_digraph_roots_1_2(object next0, object next1)
+    internal static object Run_digraph_roots_1_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_digraph_roots_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_digraph_roots_1_2(object next0, object next1)
     {
         while (true)
         {
@@ -4299,9 +4304,9 @@ internal static partial class Pass_beam_ssa_bool
                 object temp3 = Pass_graph.Run_in_degree_2(arg1, cons2.Head);
                 if (Same(temp3, 0L))
                 {
-                    object temp5 = Pass_beam_ssa_bool.Run_digraph_roots_1_2(cons2.Tail, arg1);
+                    object temp5 = cons2.Head;
 
-                    return new Link(cons2.Head, temp5);
+                    return TransferCons(temp5, () => Pass_beam_ssa_bool.Step_Run_digraph_roots_1_2(cons2.Tail, arg1));
                 }
                 next0 = cons2.Tail;
                 next1 = arg1;

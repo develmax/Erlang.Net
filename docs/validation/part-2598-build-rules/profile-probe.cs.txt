@@ -1,0 +1,23 @@
+#nullable disable
+using System.Reflection;
+using System.Text.Json;
+using Erlang;
+using Erlang.Compiler;
+object Normalize(object obj) => obj switch {
+ Term term => Convert.ToHexString(ExternalTermFormat.Encode(term)),
+ IEnumerable<Term> terms => terms.Select(Normalize).ToArray(),
+ IEnumerable<KeyValuePair<string,Term>> pairs=>pairs.Select(p=>new object[]{p.Key,Normalize(p.Value)}).ToArray(),
+ _=>obj
+};
+var a=Assembly.LoadFrom(args[0]);
+var cls=a.GetType("OtpWindowsReleaseProfiles");
+var methods=BindingFlags.Static|BindingFlags.NonPublic;
+var result=new Dictionary<string,object>();
+foreach(var row in JsonDocument.Parse(File.ReadAllText(args[1])).RootElement.GetProperty("Modules").EnumerateArray()){
+ var key=row.GetProperty("Beam").GetString().Replace((char)92,'/');
+ var app=key.Split('/')[1];
+ var src=row.GetProperty("Source").GetString().Replace((char)92,'/');
+ var p=src.StartsWith("lib/")?cls.GetMethod("FindForSource",methods).Invoke(null,[app,src,Path.Combine(args[2],src)]):cls.GetMethod("LegacyBer",methods).Invoke(null,[Path.GetFileNameWithoutExtension(src),app]);
+ result.Add(key,p==null?null:p.GetType().GetProperties().ToDictionary(v=>v.Name,v=>Normalize(v.GetValue(p))));
+}
+File.WriteAllText(args[3],JsonSerializer.Serialize(result));

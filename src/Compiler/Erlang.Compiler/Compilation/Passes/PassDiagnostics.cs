@@ -3,6 +3,12 @@ namespace Erlang.Compiler.Passes;
 internal static class PassDiagnostics
 {
     public const string FunctionContext = "Erlang compiler function context";
+    public const string MissingAsnSession = "No active ASN.1 compiler session.";
+    public const string MissingAsnOutput = "The ASN.1 compiler did not emit an Erlang source file.";
+    public const string InvalidAsnOutput = "The ASN.1 compiler produced an invalid output path.";
+
+    public static string AsnFailed(string reason) => $"ASN.1 compilation failed: {reason}";
+
     public const string MissingSession = "The compiler process is not active on this thread.";
     public const string MissingForms = "The release compiler requires complete abstract forms.";
 

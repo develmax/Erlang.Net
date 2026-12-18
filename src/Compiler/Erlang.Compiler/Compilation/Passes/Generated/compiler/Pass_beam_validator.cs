@@ -126,6 +126,23 @@ internal static partial class Pass_beam_validator
 
     // beam_validator:validate_0/5
     internal static object Run_validate_0_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        return CompleteTransfers(Step_Run_validate_0_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_validate_0_5(
         object next0,
         object next1,
         object next2,
@@ -165,15 +182,15 @@ internal static partial class Pass_beam_validator
                     object temp7 = exc6.Triple;
                     if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw")
                     {
-                        object temp10 = Pass_beam_validator.Run_validate_0_5(
+                        object temp10 = tuple9[1];
+
+                        return TransferCons(temp10, () => Pass_beam_validator.Step_Run_validate_0_5(
                             cons2.Tail,
                             arg1,
                             arg2,
                             arg3,
                             arg4
-                        );
-
-                        return new Link(tuple9[1], temp10);
+                        ));
                     }
                     if (temp7 is object[] { Length: 3 } tuple11)
                     {
@@ -3564,12 +3581,16 @@ internal static partial class Pass_beam_validator
     // beam_validator:extract_keys/2
     internal static object Run_extract_keys_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_extract_keys_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_extract_keys_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3)
         {
             object temp4 = Pass_beam_validator.Run_unpack_typed_arg_2(cons2.Head, arg1);
-            object temp5 = Pass_beam_validator.Run_extract_keys_2(cons3.Tail, arg1);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_beam_validator.Step_Run_extract_keys_2(cons3.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4150,13 +4171,17 @@ internal static partial class Pass_beam_validator
     // beam_validator:update_tuple_type_1/2
     internal static object Run_update_tuple_type_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_update_tuple_type_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_update_tuple_type_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3)
         {
             object temp4 = Pass_beam_validator.Run_get_term_type_2(cons3.Head, arg1);
             object temp5 = new object[] { cons2.Head, temp4 };
-            object temp6 = Pass_beam_validator.Run_update_tuple_type_1_2(cons3.Tail, arg1);
 
-            return new Link(temp5, temp6);
+            return TransferCons(temp5, () => Pass_beam_validator.Step_Run_update_tuple_type_1_2(cons3.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4392,57 +4417,6 @@ internal static partial class Pass_beam_validator
         _ = Pass_beam_validator.Run_verify_no_ct_1(arg0);
 
         return Pass_beam_validator.Run_kill_state_1(arg0);
-    }
-
-    // beam_validator:validate_bif/7
-    internal static object Run_validate_bif_7(
-        object arg0,
-        object arg1,
-        object arg2,
-        object arg3,
-        object arg4,
-        object arg5,
-        object arg6
-    )
-    {
-        _ = Pass_beam_validator.Run_validate_bif_sources_3(arg1, arg3, arg6);
-        object temp2 = Pass_beam_validator.Run_will_bif_succeed_3(arg1, arg3, arg6);
-        if (temp2 is "yes")
-        {
-            return Pass_beam_validator.Run_validate_bif_1_7(
-                arg0,
-                arg1,
-                "cannot_fail",
-                arg3,
-                arg4,
-                arg5,
-                arg6
-            );
-        }
-        if (temp2 is "no")
-        {
-            object temp5 = new Closure(
-                1,
-                args4 => Pass_beam_validator.Run_kill_state_1(args4[0]),
-                "beam_validator",
-                "kill_state"
-            );
-
-            return Pass_beam_validator.Run_branch_3(arg2, arg6, temp5);
-        }
-        if (temp2 is "maybe")
-        {
-            return Pass_beam_validator.Run_validate_bif_1_7(
-                arg0,
-                arg1,
-                arg2,
-                arg3,
-                arg4,
-                arg5,
-                arg6
-            );
-        }
-        throw Failure("case_clause", temp2);
     }
 
 }

@@ -898,6 +898,11 @@ internal static partial class Pass_v3_core
     // v3_core:pat_alias_map_pairs_1/1
     internal static object Run_pat_alias_map_pairs_1_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_pat_alias_map_pairs_1_1(arg0));
+    }
+
+    internal static object Step_Run_pat_alias_map_pairs_1_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is Link cons4 && cons4.Head is object[] { Length: 5 } tuple5 && tuple5[0] is "imappair")
         {
             object temp12 = new Closure(
@@ -927,9 +932,8 @@ internal static partial class Pass_v3_core
             var record15 = (object[])Record(temp14, "imappair", 5).Clone();
             record15[4] = temp13;
             object temp16 = record15;
-            object temp17 = Pass_v3_core.Run_pat_alias_map_pairs_1_1(cons2.Tail);
 
-            return new Link(temp16, temp17);
+            return TransferCons(temp16, () => Pass_v3_core.Step_Run_pat_alias_map_pairs_1_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1388,12 +1392,16 @@ internal static partial class Pass_v3_core
     // v3_core:pat_alias_list/2
     internal static object Run_pat_alias_list_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_pat_alias_list_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_pat_alias_list_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && arg1 is Link cons3)
         {
             object temp4 = Pass_v3_core.Run_pat_alias_2(cons2.Head, cons3.Head);
-            object temp5 = Pass_v3_core.Run_pat_alias_list_2(cons2.Tail, cons3.Tail);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_v3_core.Step_Run_pat_alias_list_2(cons2.Tail, cons3.Tail));
         }
         if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
         {

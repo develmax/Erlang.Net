@@ -65,11 +65,16 @@ internal static class BeamReleaseMetadataWriter
         Term.Tuple(forms, options)
     );
 
-    internal static BeamModuleMetadata WithTransformedForms(BeamModuleMetadata metadata, Term forms, Term options)
+    internal static BeamModuleMetadata WithTransformedForms(
+        BeamModuleMetadata metadata,
+        Term forms,
+        Term options,
+        bool deterministic
+    )
     {
         return metadata with
         {
-            DebugInfo = BeamOtpEtfCompression.Encode(DebugTerm(forms, options), debugInfo: true),
+            DebugInfo = BeamOtpEtfCompression.Encode(DebugTerm(forms, options), debugInfo: true, deterministic: deterministic),
             AbstractForms = forms,
             TransformedDebugOptions = null
         };

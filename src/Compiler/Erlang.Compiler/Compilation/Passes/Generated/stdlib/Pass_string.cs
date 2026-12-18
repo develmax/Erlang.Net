@@ -1394,6 +1394,11 @@ internal static partial class Pass_string
     // string:slice_list/2
     internal static object Run_slice_list_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_slice_list_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_slice_list_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Tail is Link cons3 && Guard(() =>
         {
             object temp4 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
@@ -1428,10 +1433,10 @@ internal static partial class Pass_string
             }) : "false");
         }))
         {
-            object temp11 = Binary("-", arg1, 1L);
-            object temp12 = Pass_string.Run_slice_list_2(cons2.Tail, temp11);
+            object temp11 = cons2.Head;
+            object temp12 = Binary("-", arg1, 1L);
 
-            return new Link(cons2.Head, temp12);
+            return TransferCons(temp11, () => Pass_string.Step_Run_slice_list_2(cons2.Tail, temp12));
         }
         if (Guard(() =>
         {
@@ -1655,7 +1660,12 @@ internal static partial class Pass_string
     }
 
     // string:lowercase_list/2
-    internal static object Run_lowercase_list_2(object next0, object next1)
+    internal static object Run_lowercase_list_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_lowercase_list_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_lowercase_list_2(object next0, object next1)
     {
         while (true)
         {
@@ -1688,39 +1698,38 @@ internal static partial class Pass_string
             }))
             {
                 object temp9 = Binary("\u002B", cons2.Head, 32L);
-                object temp10 = Pass_string.Run_lowercase_list_2(cons2.Tail, "true");
 
-                return new Link(temp9, temp10);
+                return TransferCons(temp9, () => Pass_string.Step_Run_lowercase_list_2(cons2.Tail, "true"));
             }
-            if (arg0 is Link cons11 && cons11.Tail is Link cons12 && Guard(() =>
+            if (arg0 is Link cons10 && cons10.Tail is Link cons11 && Guard(() =>
             {
-                object temp13 = Builtin("erlang", "is_integer", new object[] { cons11.Head });
+                object temp12 = Builtin("erlang", "is_integer", new object[] { cons10.Head });
+                object temp13 = (Truth(temp12) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", 0L, cons10.Head);
+                }) : "false");
                 object temp14 = (Truth(temp13) ? Evaluate(() =>
                 {
-                    return Binary("=\u003C", 0L, cons11.Head);
+                    return Binary("\u003C", cons10.Head, 128L);
                 }) : "false");
                 object temp15 = (Truth(temp14) ? Evaluate(() =>
                 {
-                    return Binary("\u003C", cons11.Head, 128L);
+                    return Builtin("erlang", "is_integer", new object[] { cons11.Head });
                 }) : "false");
                 object temp16 = (Truth(temp15) ? Evaluate(() =>
                 {
-                    return Builtin("erlang", "is_integer", new object[] { cons12.Head });
-                }) : "false");
-                object temp17 = (Truth(temp16) ? Evaluate(() =>
-                {
-                    return Binary("=\u003C", 0L, cons12.Head);
+                    return Binary("=\u003C", 0L, cons11.Head);
                 }) : "false");
 
-                return (Truth(temp17) ? Evaluate(() =>
+                return (Truth(temp16) ? Evaluate(() =>
                 {
-                    return Binary("\u003C", cons12.Head, 256L);
+                    return Binary("\u003C", cons11.Head, 256L);
                 }) : "false");
             }))
             {
-                object temp18 = Pass_string.Run_lowercase_list_2(cons11.Tail, arg1);
+                object temp17 = cons10.Head;
 
-                return new Link(cons11.Head, temp18);
+                return TransferCons(temp17, () => Pass_string.Step_Run_lowercase_list_2(cons10.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty) && arg1 is "true")
             {
@@ -1730,37 +1739,42 @@ internal static partial class Pass_string
             {
                 return Builtin("erlang", "throw", new object[] { "unchanged" });
             }
-            object temp19 = Pass_unicode_util.Run_lowercase_1(arg0);
-            if (temp19 is Link cons21 && Guard(() =>
+            object temp18 = Pass_unicode_util.Run_lowercase_1(arg0);
+            if (temp18 is Link cons20 && Guard(() =>
             {
-                object temp22 = Builtin("erlang", "hd", new object[] { arg0 });
+                object temp21 = Builtin("erlang", "hd", new object[] { arg0 });
 
-                return Binary("=:=", cons21.Head, temp22);
+                return Binary("=:=", cons20.Head, temp21);
             }))
             {
-                object temp23 = Pass_string.Run_lowercase_list_2(cons21.Tail, arg1);
+                object temp22 = cons20.Head;
 
-                return new Link(cons21.Head, temp23);
+                return TransferCons(temp22, () => Pass_string.Step_Run_lowercase_list_2(cons20.Tail, arg1));
             }
-            if (temp19 is Link cons24)
+            if (temp18 is Link cons23)
             {
-                object temp25 = Pass_string.Run_lowercase_list_2(cons24.Tail, "true");
+                object temp24 = Pass_string.Run_lowercase_list_2(cons23.Tail, "true");
 
-                return Pass_string.Run_append_2(cons24.Head, temp25);
+                return Pass_string.Run_append_2(cons23.Head, temp24);
             }
-            if (ReferenceEquals(temp19, Empty))
+            if (ReferenceEquals(temp18, Empty))
             {
-                object temp26 = ListOn(Empty, new object[] { });
-                next0 = temp26;
+                object temp25 = ListOn(Empty, new object[] { });
+                next0 = temp25;
                 next1 = arg1;
                 continue;
             }
-            throw Failure("case_clause", temp19);
+            throw Failure("case_clause", temp18);
         }
     }
 
     // string:lowercase_bin/3
     internal static object Run_lowercase_bin_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_lowercase_bin_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_lowercase_bin_3(object arg0, object arg1, object arg2)
     {
         if (arg1 is BitString bits2 && StartBits(out var offset3) && ReadBits(
             bits2,
@@ -1799,118 +1813,117 @@ internal static partial class Pass_string
         }))
         {
             object temp9 = Binary("\u002B", arg0, 32L);
-            object temp10 = Pass_string.Run_lowercase_bin_3(field4, field5, "true");
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_string.Step_Run_lowercase_bin_3(field4, field5, "true"));
         }
-        if (arg1 is BitString bits11 && StartBits(out var offset12) && ReadBits(
-            bits11,
-            ref offset12,
+        if (arg1 is BitString bits10 && StartBits(out var offset11) && ReadBits(
+            bits10,
+            ref offset11,
             "utf8",
             null,
             1,
             "big",
             false,
-            out var field13
+            out var field12
         ) && ReadBits(
-            bits11,
-            ref offset12,
+            bits10,
+            ref offset11,
             "binary",
             null,
             8,
             "big",
             false,
-            out var field14
-        ) && offset12 == bits11.BitLength && Guard(() =>
+            out var field13
+        ) && offset11 == bits10.BitLength && Guard(() =>
         {
-            object temp15 = Builtin("erlang", "is_integer", new object[] { arg0 });
-            object temp16 = (Truth(temp15) ? Evaluate(() =>
+            object temp14 = Builtin("erlang", "is_integer", new object[] { arg0 });
+            object temp15 = (Truth(temp14) ? Evaluate(() =>
             {
                 return Binary("=\u003C", 0L, arg0);
             }) : "false");
-            object temp17 = (Truth(temp16) ? Evaluate(() =>
+            object temp16 = (Truth(temp15) ? Evaluate(() =>
             {
                 return Binary("\u003C", arg0, 128L);
             }) : "false");
 
-            return (Truth(temp17) ? Evaluate(() =>
+            return (Truth(temp16) ? Evaluate(() =>
             {
-                return Binary("\u003C", field13, 256L);
+                return Binary("\u003C", field12, 256L);
             }) : "false");
         }))
         {
-            object temp18 = Pass_string.Run_lowercase_bin_3(field13, field14, arg2);
+            object temp17 = arg0;
 
-            return new Link(arg0, temp18);
+            return TransferCons(temp17, () => Pass_string.Step_Run_lowercase_bin_3(field12, field13, arg2));
         }
-        object temp19 = new Link(arg0, arg1);
-        object temp20 = Pass_unicode_util.Run_lowercase_1(temp19);
-        if (temp20 is Link cons22 && Same(cons22.Head, arg0))
+        object temp18 = new Link(arg0, arg1);
+        object temp19 = Pass_unicode_util.Run_lowercase_1(temp18);
+        if (temp19 is Link cons21 && Same(cons21.Head, arg0))
         {
-            object temp23 = Pass_unicode_util.Run_cp_1(cons22.Tail);
-            if (temp23 is Link cons25 && Guard(() =>
+            object temp22 = Pass_unicode_util.Run_cp_1(cons21.Tail);
+            if (temp22 is Link cons24 && Guard(() =>
             {
-                object temp26 = Builtin("erlang", "is_integer", new object[] { cons25.Head });
+                object temp25 = Builtin("erlang", "is_integer", new object[] { cons24.Head });
 
-                return (Truth(temp26) ? Evaluate(() =>
+                return (Truth(temp25) ? Evaluate(() =>
                 {
-                    return Binary("\u003E=", cons25.Head, 0L);
+                    return Binary("\u003E=", cons24.Head, 0L);
                 }) : "false");
             }))
             {
-                object temp27 = Pass_string.Run_lowercase_bin_3(cons25.Head, cons25.Tail, arg2);
+                object temp26 = arg0;
 
-                return new Link(arg0, temp27);
+                return TransferCons(temp26, () => Pass_string.Step_Run_lowercase_bin_3(cons24.Head, cons24.Tail, arg2));
             }
-            if (ReferenceEquals(temp23, Empty) && Guard(() =>
+            if (ReferenceEquals(temp22, Empty) && Guard(() =>
             {
                 return arg2;
             }))
             {
                 return new Link(arg0, Empty);
             }
-            if (ReferenceEquals(temp23, Empty))
+            if (ReferenceEquals(temp22, Empty))
             {
                 return Builtin("erlang", "throw", new object[] { "unchanged" });
             }
-            if (temp23 is object[] { Length: 2 } tuple28 && tuple28[0] is "error")
+            if (temp22 is object[] { Length: 2 } tuple27 && tuple27[0] is "error")
             {
-                object temp29 = new object[] { "badarg", tuple28[1] };
+                object temp28 = new object[] { "badarg", tuple27[1] };
 
-                return Builtin("erlang", "error", new object[] { temp29 });
+                return Builtin("erlang", "error", new object[] { temp28 });
             }
-            throw Failure("case_clause", temp23);
+            throw Failure("case_clause", temp22);
         }
-        if (temp20 is Link cons30)
+        if (temp19 is Link cons29)
         {
-            object temp31 = Pass_unicode_util.Run_cp_1(cons30.Tail);
-            if (temp31 is Link cons33 && Guard(() =>
+            object temp30 = Pass_unicode_util.Run_cp_1(cons29.Tail);
+            if (temp30 is Link cons32 && Guard(() =>
             {
-                object temp34 = Builtin("erlang", "is_integer", new object[] { cons33.Head });
+                object temp33 = Builtin("erlang", "is_integer", new object[] { cons32.Head });
 
-                return (Truth(temp34) ? Evaluate(() =>
+                return (Truth(temp33) ? Evaluate(() =>
                 {
-                    return Binary("\u003E=", cons33.Head, 0L);
+                    return Binary("\u003E=", cons32.Head, 0L);
                 }) : "false");
             }))
             {
-                object temp35 = Pass_string.Run_lowercase_bin_3(cons33.Head, cons33.Tail, "true");
+                object temp34 = cons29.Head;
 
-                return new Link(cons30.Head, temp35);
+                return TransferCons(temp34, () => Pass_string.Step_Run_lowercase_bin_3(cons32.Head, cons32.Tail, "true"));
             }
-            if (ReferenceEquals(temp31, Empty))
+            if (ReferenceEquals(temp30, Empty))
             {
-                return new Link(cons30.Head, Empty);
+                return new Link(cons29.Head, Empty);
             }
-            if (temp31 is object[] { Length: 2 } tuple36 && tuple36[0] is "error")
+            if (temp30 is object[] { Length: 2 } tuple35 && tuple35[0] is "error")
             {
-                object temp37 = new object[] { "badarg", tuple36[1] };
+                object temp36 = new object[] { "badarg", tuple35[1] };
 
-                return Builtin("erlang", "error", new object[] { temp37 });
+                return Builtin("erlang", "error", new object[] { temp36 });
             }
-            throw Failure("case_clause", temp31);
+            throw Failure("case_clause", temp30);
         }
-        throw Failure("case_clause", temp20);
+        throw Failure("case_clause", temp19);
     }
 
     // string:trim_ls/2
@@ -2082,6 +2095,11 @@ internal static partial class Pass_string
     // string:trim_ts/2
     internal static object Run_trim_ts_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_trim_ts_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_trim_ts_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && Same(arg1, cons2.Head))
         {
             object temp3 = cons2.Tail;
@@ -2142,9 +2160,9 @@ internal static partial class Pass_string
             return Builtin("erlang", "is_integer", new object[] { cons17.Head });
         }))
         {
-            object temp18 = Pass_string.Run_trim_ts_2(cons17.Tail, arg1);
+            object temp18 = cons17.Head;
 
-            return new Link(cons17.Head, temp18);
+            return TransferCons(temp18, () => Pass_string.Step_Run_trim_ts_2(cons17.Tail, arg1));
         }
         object temp19 = new Link(arg1, Empty);
         object temp20 = Pass_string.Run_search_pattern_1(temp19);
@@ -2153,7 +2171,12 @@ internal static partial class Pass_string
     }
 
     // string:trim_t/3
-    internal static object Run_trim_t_3(object next0, object next1, object next2)
+    internal static object Run_trim_t_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_trim_t_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_trim_t_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -2177,32 +2200,40 @@ internal static partial class Pass_string
                     object temp8 = Builtin("lists", "member", new object[] { cons7.Head, tuple3[0] });
                     if (temp8 is "true")
                     {
-                        object temp10 = Pass_string.Run_trim_t_3(cons7.Tail, 0L, arg2);
-                        _ = temp10;
-                        object temp11 = Pass_string.Run_is_empty_1(temp10);
-                        if (temp11 is "true")
-                        {
-                            return ListOn(Empty, new object[] { });
-                        }
-                        if (temp11 is "false")
-                        {
-                            return Pass_string.Run_append_2(cons7.Head, temp10);
-                        }
-                        throw Failure("case_clause", temp11);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons7.Tail, 0L, arg2),
+                            temp10 =>
+                            {
+                                object temp11 = Pass_string.Run_is_empty_1(temp10);
+                                if (temp11 is "true")
+                                {
+                                    return ListOn(Empty, new object[] { });
+                                }
+                                if (temp11 is "false")
+                                {
+                                    return Pass_string.Run_append_2(cons7.Head, temp10);
+                                }
+                                throw Failure("case_clause", temp11);
+                            }
+                        );
                     }
                     if (temp8 is "false")
                     {
-                        object temp13 = Pass_string.Run_trim_t_3(cons7.Tail, 0L, arg2);
-
-                        return Pass_string.Run_append_2(cons7.Head, temp13);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons7.Tail, 0L, arg2),
+                            temp13 =>
+                            {
+                                return Pass_string.Run_append_2(cons7.Head, temp13);
+                            }
+                        );
                     }
                     throw Failure("case_clause", temp8);
                 }
                 if (temp4 is "false")
                 {
-                    object temp14 = Pass_string.Run_trim_t_3(cons2.Tail, 0L, arg2);
+                    object temp14 = cons2.Head;
 
-                    return new Link(cons2.Head, temp14);
+                    return TransferCons(temp14, () => Pass_string.Step_Run_trim_t_3(cons2.Tail, 0L, arg2));
                 }
                 throw Failure("case_clause", temp4);
             }
@@ -2240,60 +2271,68 @@ internal static partial class Pass_string
                 object temp23 = Pass_string.Run_bin_search_3(field21, cons15.Tail, temp22);
                 if (temp23 is object[] { Length: 2 } tuple25 && tuple25[0] is "nomatch")
                 {
-                    object temp26 = Pass_string.Run_trim_t_3(cons15.Tail, 0L, temp22);
-
-                    return Pass_string.Run_stack_2(cons15.Head, temp26);
+                    return TransferAfter(
+                        () => Pass_string.Step_Run_trim_t_3(cons15.Tail, 0L, temp22),
+                        temp26 =>
+                        {
+                            return Pass_string.Run_stack_2(cons15.Head, temp26);
+                        }
+                    );
                 }
                 if (temp23 is Link cons27)
                 {
                     object temp28 = Pass_string.Run_bin_search_inv_3(cons27.Head, cons27.Tail, tuple16[0]);
                     if (temp28 is object[] { Length: 2 } tuple30 && tuple30[0] is "nomatch")
                     {
-                        object temp31 = Pass_string.Run_trim_t_3(tuple30[1], 0L, temp22);
-                        _ = temp31;
-                        object temp32 = Pass_string.Run_is_empty_1(temp31);
-                        if (temp32 is "true")
-                        {
-                            object temp34 = Builtin("erlang", "byte_size", new object[] { cons15.Head });
-                            object temp35 = Builtin("erlang", "byte_size", new object[] { cons27.Head });
-                            object temp36 = Binary("-", temp34, temp35);
-                            _ = temp36;
-                            object temp37 = cons15.Head;
-                            if (!(temp37 is BitString bits38 && StartBits(out var offset39) && ReadBits(
-                                bits38,
-                                ref offset39,
-                                "binary",
-                                temp36,
-                                8,
-                                "big",
-                                false,
-                                out var field40
-                            ) && ReadBits(
-                                bits38,
-                                ref offset39,
-                                "binary",
-                                null,
-                                8,
-                                "big",
-                                false,
-                                out var field41
-                            ) && offset39 == bits38.BitLength))
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(tuple30[1], 0L, temp22),
+                            temp31 =>
                             {
-                                throw Failure("badmatch", temp37);
+                                object temp32 = Pass_string.Run_is_empty_1(temp31);
+                                if (temp32 is "true")
+                                {
+                                    object temp34 = Builtin("erlang", "byte_size", new object[] { cons15.Head });
+                                    object temp35 = Builtin("erlang", "byte_size", new object[] { cons27.Head });
+                                    object temp36 = Binary("-", temp34, temp35);
+                                    _ = temp36;
+                                    object temp37 = cons15.Head;
+                                    if (!(temp37 is BitString bits38 && StartBits(out var offset39) && ReadBits(
+                                        bits38,
+                                        ref offset39,
+                                        "binary",
+                                        temp36,
+                                        8,
+                                        "big",
+                                        false,
+                                        out var field40
+                                    ) && ReadBits(
+                                        bits38,
+                                        ref offset39,
+                                        "binary",
+                                        null,
+                                        8,
+                                        "big",
+                                        false,
+                                        out var field41
+                                    ) && offset39 == bits38.BitLength))
+                                    {
+                                        throw Failure("badmatch", temp37);
+                                    }
+                                    _ = temp37;
+
+                                    return field40;
+                                }
+                                if (temp32 is "false")
+                                {
+                                    object temp42 = Pass_string.Run_cp_prefix_2(cons15.Tail, tuple30[1]);
+                                    _ = temp42;
+                                    object temp43 = Pass_string.Run_stack_2(temp42, temp31);
+
+                                    return Pass_string.Run_stack_2(cons15.Head, temp43);
+                                }
+                                throw Failure("case_clause", temp32);
                             }
-                            _ = temp37;
-
-                            return field40;
-                        }
-                        if (temp32 is "false")
-                        {
-                            object temp42 = Pass_string.Run_cp_prefix_2(cons15.Tail, tuple30[1]);
-                            _ = temp42;
-                            object temp43 = Pass_string.Run_stack_2(temp42, temp31);
-
-                            return Pass_string.Run_stack_2(cons15.Head, temp43);
-                        }
-                        throw Failure("case_clause", temp32);
+                        );
                     }
                     if (temp28 is Link cons44 && Guard(() =>
                     {
@@ -2325,24 +2364,32 @@ internal static partial class Pass_string
                     object temp53 = Builtin("lists", "member", new object[] { cons52.Head, tuple49[0] });
                     if (temp53 is "true")
                     {
-                        object temp55 = Pass_string.Run_trim_t_3(cons52.Tail, 0L, arg2);
-                        _ = temp55;
-                        object temp56 = Pass_string.Run_is_empty_1(temp55);
-                        if (temp56 is "true")
-                        {
-                            return ListOn(Empty, new object[] { });
-                        }
-                        if (temp56 is "false")
-                        {
-                            return Pass_string.Run_append_2(cons52.Head, temp55);
-                        }
-                        throw Failure("case_clause", temp56);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons52.Tail, 0L, arg2),
+                            temp55 =>
+                            {
+                                object temp56 = Pass_string.Run_is_empty_1(temp55);
+                                if (temp56 is "true")
+                                {
+                                    return ListOn(Empty, new object[] { });
+                                }
+                                if (temp56 is "false")
+                                {
+                                    return Pass_string.Run_append_2(cons52.Head, temp55);
+                                }
+                                throw Failure("case_clause", temp56);
+                            }
+                        );
                     }
                     if (temp53 is "false")
                     {
-                        object temp58 = Pass_string.Run_trim_t_3(cons52.Tail, 0L, arg2);
-
-                        return Pass_string.Run_append_2(cons52.Head, temp58);
+                        return TransferAfter(
+                            () => Pass_string.Step_Run_trim_t_3(cons52.Tail, 0L, arg2),
+                            temp58 =>
+                            {
+                                return Pass_string.Run_append_2(cons52.Head, temp58);
+                            }
+                        );
                     }
                     throw Failure("case_clause", temp53);
                 }
@@ -3367,6 +3414,11 @@ internal static partial class Pass_string
     // string:cp_prefix_1/3
     internal static object Run_cp_prefix_1_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_cp_prefix_1_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_cp_prefix_1_3(object arg0, object arg1, object arg2)
+    {
         object temp2 = Pass_unicode_util.Run_cp_1(arg0);
         if (temp2 is Link cons4 && Same(cons4.Head, arg1))
         {
@@ -3377,17 +3429,17 @@ internal static partial class Pass_string
             }
             if (temp5 is "false")
             {
-                object temp7 = Pass_string.Run_cp_prefix_1_3(cons4.Tail, arg1, arg2);
+                object temp7 = arg1;
 
-                return new Link(arg1, temp7);
+                return TransferCons(temp7, () => Pass_string.Step_Run_cp_prefix_1_3(cons4.Tail, arg1, arg2));
             }
             throw Failure("case_clause", temp5);
         }
         if (temp2 is Link cons8)
         {
-            object temp9 = Pass_string.Run_cp_prefix_1_3(cons8.Tail, arg1, arg2);
+            object temp9 = cons8.Head;
 
-            return new Link(cons8.Head, temp9);
+            return TransferCons(temp9, () => Pass_string.Step_Run_cp_prefix_1_3(cons8.Tail, arg1, arg2));
         }
         throw Failure("case_clause", temp2);
     }
@@ -3441,14 +3493,19 @@ internal static partial class Pass_string
     // string:search_cp/1
     internal static object Run_search_cp_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_search_cp_1(arg0));
+    }
+
+    internal static object Step_Run_search_cp_1(object arg0)
+    {
         if (arg0 is Link cons2 && Guard(() =>
         {
             return Builtin("erlang", "is_integer", new object[] { cons2.Head });
         }))
         {
-            object temp3 = Pass_string.Run_search_cp_1(cons2.Tail);
+            object temp3 = cons2.Head;
 
-            return new Link(cons2.Head, temp3);
+            return TransferCons(temp3, () => Pass_string.Step_Run_search_cp_1(cons2.Tail));
         }
         if (arg0 is Link cons4)
         {
@@ -3458,9 +3515,9 @@ internal static partial class Pass_string
                 throw Failure("badmatch", temp5);
             }
             _ = temp5;
-            object temp7 = Pass_string.Run_search_cp_1(cons4.Tail);
+            object temp7 = cons6.Head;
 
-            return new Link(cons6.Head, temp7);
+            return TransferCons(temp7, () => Pass_string.Step_Run_search_cp_1(cons4.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3471,6 +3528,11 @@ internal static partial class Pass_string
 
     // string:bin_pattern/1
     internal static object Run_bin_pattern_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_bin_pattern_1(arg0));
+    }
+
+    internal static object Step_Run_bin_pattern_1(object arg0)
     {
         if (arg0 is Link cons2)
         {
@@ -3484,9 +3546,8 @@ internal static partial class Pass_string
                 false,
                 false
             ) });
-            object temp5 = Pass_string.Run_bin_pattern_1(cons2.Tail);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_string.Step_Run_bin_pattern_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4395,6 +4456,11 @@ internal static partial class Pass_string
     // string:add_rsorted/2
     internal static object Run_add_rsorted_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_add_rsorted_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_add_rsorted_2(object arg0, object arg1)
+    {
         if (arg1 is Link cons2 && Guard(() =>
         {
             return Binary("\u003E", arg0, cons2.Head);
@@ -4404,9 +4470,9 @@ internal static partial class Pass_string
         }
         if (arg1 is Link cons3)
         {
-            object temp4 = Pass_string.Run_add_rsorted_2(arg0, cons3.Tail);
+            object temp4 = cons3.Head;
 
-            return new Link(cons3.Head, temp4);
+            return TransferCons(temp4, () => Pass_string.Step_Run_add_rsorted_2(arg0, cons3.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {

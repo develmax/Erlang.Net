@@ -1410,6 +1410,11 @@ internal static partial class Pass_compile
     // compile:filter_warnings_1/2
     internal static object Run_filter_warnings_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_filter_warnings_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_filter_warnings_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             var items4 = new List<object>();
@@ -1424,9 +1429,8 @@ internal static partial class Pass_compile
             object temp7 = From(items4);
             _ = temp7;
             object temp8 = new object[] { tuple3[0], temp7 };
-            object temp9 = Pass_compile.Run_filter_warnings_1_2(cons2.Tail, arg1);
 
-            return new Link(temp8, temp9);
+            return TransferCons(temp8, () => Pass_compile.Step_Run_filter_warnings_1_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1580,7 +1584,12 @@ internal static partial class Pass_compile
     }
 
     // compile:pre_defs/1
-    internal static object Run_pre_defs_1(object next0)
+    internal static object Run_pre_defs_1(object arg0)
+    {
+        return CompleteTransfers(Step_Run_pre_defs_1(arg0));
+    }
+
+    internal static object Step_Run_pre_defs_1(object next0)
     {
         while (true)
         {
@@ -1588,19 +1597,18 @@ internal static partial class Pass_compile
             if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "d")
             {
                 object temp4 = new object[] { tuple3[1], tuple3[2] };
-                object temp5 = Pass_compile.Run_pre_defs_1(cons2.Tail);
 
-                return new Link(temp4, temp5);
+                return TransferCons(temp4, () => Pass_compile.Step_Run_pre_defs_1(cons2.Tail));
             }
-            if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "d")
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "d")
             {
-                object temp8 = Pass_compile.Run_pre_defs_1(cons6.Tail);
+                object temp7 = tuple6[1];
 
-                return new Link(tuple7[1], temp8);
+                return TransferCons(temp7, () => Pass_compile.Step_Run_pre_defs_1(cons5.Tail));
             }
-            if (arg0 is Link cons9)
+            if (arg0 is Link cons8)
             {
-                next0 = cons9.Tail;
+                next0 = cons8.Tail;
                 continue;
             }
             if (ReferenceEquals(arg0, Empty))

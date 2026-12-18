@@ -5,11 +5,12 @@ using Erlang.Compiler.Passes;
 
 internal static class PassSources
 {
-    private const string CompilerVersion = "10.0.6";
+    private static string CompilerVersion => OtpBuildRules.Compiler(true);
     // The constant is an input to the build of the compiler itself. Keep
     // the macro distinct from identical string literals in upstream code.
     internal const string CompilerVersionParameter = "$otp_compiler_build_version";
     private const string Manifest = "inputs.sha256";
+    private const string AsnManifest = "asn1.sha256";
     private const string BootstrapOptions = "bootstrap.defines";
 
     internal static IEnumerable<string> Notices(string path)
@@ -52,12 +53,12 @@ internal static class PassSources
         return Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text)));
     }
 
-    internal static IReadOnlyList<(ModuleDefinition Module, string Path, string[] Notices)> Read(string root)
+    internal static IReadOnlyList<(ModuleDefinition Module, string Path, string[] Notices)> Read(string root, bool asn1)
     {
-        var inputs = File.ReadLines(Path.Combine(AppContext.BaseDirectory, Manifest))
+        var inputs = File.ReadLines(Path.Combine(AppContext.BaseDirectory, asn1 ? AsnManifest : Manifest))
             .Select(row => row.Split("  ", StringSplitOptions.None))
             .ToDictionary(parts => parts[1], parts => parts[0], StringComparer.Ordinal);
-        var defines = File.ReadLines(Path.Combine(AppContext.BaseDirectory, BootstrapOptions))
+        var defines = (asn1 ? Enumerable.Empty<string>() : File.ReadLines(Path.Combine(AppContext.BaseDirectory, BootstrapOptions)))
             .Select(row => row.Split('\t'))
             .ToLookup(parts => parts[0], parts => parts[1], StringComparer.Ordinal);
 
@@ -103,6 +104,12 @@ internal static class PassSources
                 [],
                 PreprocessorDefinitions: macros
             );
+            if (asn1)
+            {
+                string app = relative.Split('/') is ["source", "lib", var owner, ..] ? owner : string.Empty;
+                profile = OtpMakeTargets.Resolve(app, Path.GetFileNameWithoutExtension(path), profile)!;
+            }
+
             var resolver = new BeamIncludeResolver(library, includes, mainPhysicalPath: path)
             {
                 VerifyInput = VerifyInput

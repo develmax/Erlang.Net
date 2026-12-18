@@ -3159,13 +3159,17 @@ internal static partial class Pass_beam_ssa_alias
     // beam_ssa_alias:aa_update_record_get_vars/1
     internal static object Run_aa_update_record_get_vars_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_aa_update_record_get_vars_1(arg0));
+    }
+
+    internal static object Step_Run_aa_update_record_get_vars_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
         {
             object temp5 = Binary("-", tuple3[1], 1L);
             object temp6 = new object[] { temp5, cons4.Head };
-            object temp7 = Pass_beam_ssa_alias.Run_aa_update_record_get_vars_1(cons4.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_beam_ssa_alias.Step_Run_aa_update_record_get_vars_1(cons4.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3934,6 +3938,21 @@ internal static partial class Pass_beam_ssa_alias
 
     // beam_ssa_alias:aa_reverse_post_order/4
     internal static object Run_aa_reverse_post_order_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        return CompleteTransfers(Step_Run_aa_reverse_post_order_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_aa_reverse_post_order_4(
         object next0,
         object next1,
         object next2,
@@ -3962,16 +3981,16 @@ internal static partial class Pass_beam_ssa_alias
                     object temp5 = arg3;
                     if (temp5 is Table map7 && map7.Find(cons2.Head, out var entry8) && entry8 is object[] { Length: 6 } tuple9 && tuple9[0] is "func_info")
                     {
-                        object temp10 = Binary("\u002B\u002B", tuple9[2], arg1);
-                        object temp11 = Pass_sets.Run_add_element_2(cons2.Head, arg2);
-                        object temp12 = Pass_beam_ssa_alias.Run_aa_reverse_post_order_4(
-                            cons2.Tail,
-                            temp10,
-                            temp11,
-                            arg3
-                        );
+                        object temp10 = cons2.Head;
+                        object temp11 = Binary("\u002B\u002B", tuple9[2], arg1);
+                        object temp12 = Pass_sets.Run_add_element_2(cons2.Head, arg2);
 
-                        return new Link(cons2.Head, temp12);
+                        return TransferCons(temp10, () => Pass_beam_ssa_alias.Step_Run_aa_reverse_post_order_4(
+                            cons2.Tail,
+                            temp11,
+                            temp12,
+                            arg3
+                        ));
                     }
                     if (temp5 is Table map13)
                     {
@@ -4354,6 +4373,11 @@ internal static partial class Pass_beam_ssa_alias
     // beam_ssa_alias:rur_blocks/2
     internal static object Run_rur_blocks_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_rur_blocks_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rur_blocks_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "b_blk")
         {
             object temp5 = tuple3[1];
@@ -4362,9 +4386,8 @@ internal static partial class Pass_beam_ssa_alias
             record7[2] = temp6;
             object temp8 = record7;
             object temp9 = new object[] { tuple3[0], temp8 };
-            object temp10 = Pass_beam_ssa_alias.Run_rur_blocks_2(cons2.Tail, arg1);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_beam_ssa_alias.Step_Run_rur_blocks_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4374,7 +4397,12 @@ internal static partial class Pass_beam_ssa_alias
     }
 
     // beam_ssa_alias:rur_is/2
-    internal static object Run_rur_is_2(object next0, object next1)
+    internal static object Run_rur_is_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_rur_is_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rur_is_2(object next0, object next1)
     {
         while (true)
         {
@@ -4409,15 +4437,15 @@ internal static partial class Pass_beam_ssa_alias
                 record17[1] = temp12;
                 object temp18 = record17;
                 _ = temp18;
-                object temp19 = Pass_beam_ssa_alias.Run_rur_is_2(cons6.Tail, arg1);
+                object temp19 = temp18;
 
-                return new Link(temp18, temp19);
+                return TransferCons(temp19, () => Pass_beam_ssa_alias.Step_Run_rur_is_2(cons6.Tail, arg1));
             }
             if (arg0 is Link cons20)
             {
-                object temp21 = Pass_beam_ssa_alias.Run_rur_is_2(cons20.Tail, arg1);
+                object temp21 = cons20.Head;
 
-                return new Link(cons20.Head, temp21);
+                return TransferCons(temp21, () => Pass_beam_ssa_alias.Step_Run_rur_is_2(cons20.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -4444,7 +4472,12 @@ internal static partial class Pass_beam_ssa_alias
     }
 
     // beam_ssa_alias:rur_filter_synthetic/2
-    internal static object Run_rur_filter_synthetic_2(object next0, object next1)
+    internal static object Run_rur_filter_synthetic_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_rur_filter_synthetic_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rur_filter_synthetic_2(object next0, object next1)
     {
         while (true)
         {
@@ -4466,9 +4499,9 @@ internal static partial class Pass_beam_ssa_alias
             }
             if (arg0 is Link cons5)
             {
-                object temp6 = Pass_beam_ssa_alias.Run_rur_filter_synthetic_2(cons5.Tail, arg1);
+                object temp6 = cons5.Head;
 
-                return new Link(cons5.Head, temp6);
+                return TransferCons(temp6, () => Pass_beam_ssa_alias.Step_Run_rur_filter_synthetic_2(cons5.Tail, arg1));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -4479,7 +4512,12 @@ internal static partial class Pass_beam_ssa_alias
     }
 
     // beam_ssa_alias:rur_args/2
-    internal static object Run_rur_args_2(object next0, object next1)
+    internal static object Run_rur_args_2(object arg0, object arg1)
+    {
+        return CompleteTransfers(Step_Run_rur_args_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_rur_args_2(object next0, object next1)
     {
         while (true)
         {
@@ -4501,9 +4539,7 @@ internal static partial class Pass_beam_ssa_alias
             }
             if (arg0 is Link cons6 && cons6.Tail is Link cons7)
             {
-                object temp8 = Pass_beam_ssa_alias.Run_rur_args_2(cons7.Tail, arg1);
-
-                return ListOn(temp8, new object[] { cons6.Head, cons7.Head });
+                return TransferCons(cons6.Head, () => TransferCons(cons7.Head, () => Pass_beam_ssa_alias.Step_Run_rur_args_2(cons7.Tail, arg1)));
             }
             if (ReferenceEquals(arg0, Empty))
             {
@@ -4575,100 +4611,6 @@ internal static partial class Pass_beam_ssa_alias
                 return arg2;
             }
             throw NoClause("beam_ssa_alias", "forced_aliasing", new object[] { arg0, arg1, arg2 });
-        }
-    }
-
-    // beam_ssa_alias:forced_aliasing_is/3
-    internal static object Run_forced_aliasing_is_3(object next0, object next1, object next2)
-    {
-        while (true)
-        {
-            object arg0 = next0;
-            object arg1 = next1;
-            object arg2 = next2;
-            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "get_tuple_element" && tuple3[4] is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
-            {
-                object temp6 = Pass_beam_ssa_alias.Run_forced_aliasing_get_aliases_3(cons4.Head, cons5.Head, arg1);
-                _ = temp6;
-                object temp7 = Pass_beam_ssa_alias.Run_forced_aliasing_extend_to_3(tuple3[2], temp6, arg2);
-                _ = temp7;
-                object temp8 = Pass_beam_ssa_alias.Run_forced_aliasing_add_seen_4(
-                    cons4.Head,
-                    cons5.Head,
-                    tuple3[2],
-                    arg1
-                );
-                next0 = cons2.Tail;
-                next1 = temp8;
-                next2 = temp7;
-                continue;
-            }
-            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 5 } tuple10 && tuple10[0] is "b_set" && tuple10[3] is "phi")
-            {
-                object temp26 = new Closure(
-                    2,
-                    args11 =>
-                {
-                    object result13;
-                    object merged_Src_23;
-                    object merged_Acc0_24;
-                    object merged_ExtractedIdxs_25;
-                    if (args11[0] is object[] { Length: 2 } tuple14)
-                    {
-                        object temp15 = ListOn(Empty, new object[] { });
-                        object temp16 = Builtin("maps", "get", new object[] { tuple14[0], args11[1], temp15 });
-                        _ = temp16;
-                        object temp22 = new Closure(
-                            2,
-                            args17 =>
-                        {
-                            object result19;
-                            object merged_Idx_20;
-                            object merged_Acc1_21;
-                            result19 = Pass_beam_ssa_alias.Run_forced_aliasing_add_seen_4(
-                                tuple14[0],
-                                args17[0],
-                                tuple10[2],
-                                args17[1]
-                            );
-                            merged_Idx_20 = args17[0];
-                            merged_Acc1_21 = args17[1];
-
-                            return result19;
-                        }
-                        );
-                        result13 = Builtin("lists", "foldl", new object[] { temp22, args11[1], temp16 });
-                        merged_Src_23 = tuple14[0];
-                        merged_Acc0_24 = args11[1];
-                        merged_ExtractedIdxs_25 = temp16;
-                    }
-                    else
-                    {
-                        throw Failure("function_clause");
-                    }
-
-                    return result13;
-                }
-                );
-                object temp27 = Builtin("lists", "foldl", new object[] { temp26, arg1, tuple10[4] });
-                _ = temp27;
-                next0 = cons9.Tail;
-                next1 = temp27;
-                next2 = arg2;
-                continue;
-            }
-            if (arg0 is Link cons28)
-            {
-                next0 = cons28.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                continue;
-            }
-            if (ReferenceEquals(arg0, Empty))
-            {
-                return new object[] { arg1, arg2 };
-            }
-            throw NoClause("beam_ssa_alias", "forced_aliasing_is", new object[] { arg0, arg1, arg2 });
         }
     }
 

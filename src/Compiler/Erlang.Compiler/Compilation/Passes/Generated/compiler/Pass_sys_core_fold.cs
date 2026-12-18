@@ -1265,6 +1265,11 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:bin_un_utf_1/2
     internal static object Run_bin_un_utf_1_2(object arg0, object arg1)
     {
+        return CompleteTransfers(Step_Run_bin_un_utf_1_2(arg0, arg1));
+    }
+
+    internal static object Step_Run_bin_un_utf_1_2(object arg0, object arg1)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 7 } tuple3 && tuple3[0] is "c_bitstr" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "c_literal" && tuple3[5] is object[] { Length: 3 } tuple5 && tuple5[0] is "c_literal" && tuple5[2] is "utf8")
         {
             object temp6 = Pass_sys_core_fold.Run_bin_un_utf_eval_2(cons2.Head, arg1);
@@ -1288,9 +1293,9 @@ internal static partial class Pass_sys_core_fold
         }
         if (arg0 is Link cons20)
         {
-            object temp21 = Pass_sys_core_fold.Run_bin_un_utf_1_2(cons20.Tail, arg1);
+            object temp21 = cons20.Head;
 
-            return new Link(cons20.Head, temp21);
+            return TransferCons(temp21, () => Pass_sys_core_fold.Step_Run_bin_un_utf_1_2(cons20.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -4025,6 +4030,25 @@ internal static partial class Pass_sys_core_fold
 
     // sys_core_fold:clauses/6
     internal static object Run_clauses_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
+        return CompleteTransfers(Step_Run_clauses_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
+    }
+
+    internal static object Step_Run_clauses_6(
         object next0,
         object next1,
         object next2,
@@ -4095,16 +4119,16 @@ internal static partial class Pass_sys_core_fold
                 }
                 if (temp8 is object[] { Length: 2 } tuple17)
                 {
-                    object temp18 = Pass_sys_core_fold.Run_clauses_6(
+                    object temp18 = temp3;
+
+                    return TransferCons(temp18, () => Pass_sys_core_fold.Step_Run_clauses_6(
                         arg0,
                         cons2.Tail,
                         arg2,
                         arg3,
                         arg4,
                         arg5
-                    );
-
-                    return new Link(temp3, temp18);
+                    ));
                 }
                 throw Failure("case_clause", temp8);
             }
@@ -4265,7 +4289,12 @@ internal static partial class Pass_sys_core_fold
     }
 
     // sys_core_fold:opt_bool_clauses/3
-    internal static object Run_opt_bool_clauses_3(object next0, object next1, object next2)
+    internal static object Run_opt_bool_clauses_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_opt_bool_clauses_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_opt_bool_clauses_3(object next0, object next1, object next2)
     {
         while (true)
         {
@@ -4305,15 +4334,15 @@ internal static partial class Pass_sys_core_fold
                     object temp14 = new object[] { tuple9[2], arg1, arg2 };
                     if (temp14 is object[] { Length: 3 } tuple16 && tuple16[0] is "false" && tuple16[2] is "false")
                     {
-                        object temp17 = Pass_sys_core_fold.Run_opt_bool_clauses_3(cons6.Tail, arg1, "true");
+                        object temp17 = cons6.Head;
 
-                        return new Link(cons6.Head, temp17);
+                        return TransferCons(temp17, () => Pass_sys_core_fold.Step_Run_opt_bool_clauses_3(cons6.Tail, arg1, "true"));
                     }
                     if (temp14 is object[] { Length: 3 } tuple18 && tuple18[0] is "true" && tuple18[1] is "false")
                     {
-                        object temp19 = Pass_sys_core_fold.Run_opt_bool_clauses_3(cons6.Tail, "true", arg2);
+                        object temp19 = cons6.Head;
 
-                        return new Link(cons6.Head, temp19);
+                        return TransferCons(temp19, () => Pass_sys_core_fold.Step_Run_opt_bool_clauses_3(cons6.Tail, "true", arg2));
                     }
                     object temp20 = new object[] { "nomatch", "shadow" };
                     _ = Pass_sys_core_fold.Run_add_warning_2(cons6.Head, temp20);

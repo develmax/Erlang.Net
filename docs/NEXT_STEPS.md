@@ -1,5 +1,36 @@
 # Next steps
 
+## Part 2603 - Windows source admission
+
+Verify all independent groups on the new GitHub head. Keep passive source admission separate from execution results.
+
+## Part 2602 - Compiler atom initialization
+
+Check alternative boot scripts and concurrent module loading. Review the four manual native observation plans before reuse. Run the full project gate before publication.
+
+## Part 2601 - After release validation
+
+Keep the four independent partitions and their exact coverage checks. Extend third-party project validation to more compiler options and hosted transforms. Require separate loading and behavioral evidence.
+
+## After Part 2600
+
+Run the connected project gate and uncached release comparison on final inputs. Keep [external project results](validation/part-2600-rebar/README.md) separate. Broader compiler options and third-party plugin coverage remain open.
+
+## After Part 2599
+
+Confirm the Windows source admission on PR 153 and resume Cowboy and Rebar3 dependency builds. The full connected gate remains pending.
+
+## After Part 2598
+
+Complete independent Cowboy and Rebar3 builds with dependencies. Run the connected full regression and uncached 1,366-file comparison on final inputs, then regenerate readiness. Keep the [recipe sample](validation/part-2598-build-rules/README.md) separate from full acceptance.
+
+## After Part 2596
+
+1. Compare shared process dictionary state, cyclic on-load dependency handling and concurrent requests with the pinned OTP code server. Preserve the [single-session retry and lazy selection cases](validation/part-2596-transform-loading/README.md).
+2. Extend the [ASN.1 cases](validation/part-2595-otp-inputs/asn1/variants.json) with cross-directory import chains, set descriptors, repeated database reads and independent PER, UPER and JER checks.
+3. Derive application-wide flags from more build rules and compare new inputs before widening the pinned Makefile reader.
+4. Add independent libraries with their normal build configuration, include_lib dependencies and generated modules. Keep ordinary deterministic compilation distinct from application tests and full Windows release verification.
+
 ## Part 2594 — Check the PR 152 validation run
 
 Check each Windows job on the updated PR head. Use [the previous failure list](validation/part-2594-pr152-admission/ci.json) to distinguish admission failures from subsequent test failures.

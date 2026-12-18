@@ -47,6 +47,11 @@ internal static partial class Pass_sys_core_bsm
     // sys_core_bsm:function/1
     internal static object Run_function_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_function_1(arg0));
+    }
+
+    internal static object Step_Run_function_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is object[] { Length: 3 } tuple4 && tuple4[0] is "c_var" && tuple4[2] is object[] { Length: 2 } tuple5)
         {
             object tried6;
@@ -73,9 +78,8 @@ internal static partial class Pass_sys_core_bsm
                 throw;
             }
             object temp15 = new object[] { tuple3[0], tried6 };
-            object temp16 = Pass_sys_core_bsm.Run_function_1(cons2.Tail);
 
-            return new Link(temp15, temp16);
+            return TransferCons(temp15, () => Pass_sys_core_bsm.Step_Run_function_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10734,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+    "compiler/beam/transform-export-dispatch-and-order",
+    "compiler/beam/transformed-forms-drive-both-backends"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 2318
+    },
+    {
+      "Name": "compiler/beam/transform-export-dispatch-and-order",
+      "Status": "Passed",
+      "Milliseconds": 249
+    },
+    {
+      "Name": "compiler/beam/transformed-forms-drive-both-backends",
+      "Status": "Passed",
+      "Milliseconds": 603
+    },
+    {
+      "Name": "compiler/beam/release-targets-follow-schemas-and-assembly-inputs",
+      "Status": "Passed",
+      "Milliseconds": 991
+    }
+  ]
+}

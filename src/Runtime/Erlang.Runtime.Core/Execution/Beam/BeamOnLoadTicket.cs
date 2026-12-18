@@ -32,6 +32,7 @@ public sealed class BeamOnLoadTicket
     {
         get; set;
     }
+    internal Pid? ExecutingPid { get; set; }
     internal ProcessHandle? CallbackOwner
     {
         get; set;

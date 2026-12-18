@@ -11,6 +11,45 @@ internal sealed partial class BeamPassCompiler
     // Recursive SSA walks (including mutually recursive functions and tail modulo
     // cons) need more stack than the default Windows worker thread provides.
     internal const int CompilerStackBytes = 64 * 1024 * 1024;
+    // The host and each selected runtime have distinct atom identities. Publish
+    // the entire boot sequence before any compiler worker scans its first form.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<AtomNameTable, Lazy<bool>> BootTables = new();
+
+    private static bool LoadBootAtoms(AtomNameTable table)
+    {
+        foreach (string name in PassBootAtoms.Names)
+        {
+            table.Observe(name);
+        }
+
+        return true;
+    }
+
+    // Used only by the pass generator. Decode the C# build's literal pool in
+    // isolation, then replay its atoms after the module's AtU8 entries.
+    internal static IEnumerable<string> ModuleAtomNames(byte[] image)
+    {
+        var table = new AtomNameTable(AtomTableLimits.MaximumNames, static () => throw new ErlangException(ErlangErrorReasons.SystemLimit));
+        int first = table.Count;
+        BeamStructure module;
+        using (new AtomNameScope(table))
+        {
+            module = BeamLinkedCodeReader.ReadUnbound(image).Structure;
+        }
+
+        foreach (string? name in module.Atoms.Skip(1))
+        {
+            yield return name!;
+        }
+        for (int index = first; index < table.Count; index++)
+        {
+            if (table.TryNameAt(index, out string name))
+            {
+                yield return name;
+            }
+        }
+    }
+
     private object options;
     private object code;
 
@@ -63,19 +102,24 @@ internal sealed partial class BeamPassCompiler
     internal static Task<byte[]> CompileHosted(
         string sourcePath,
         BeamIncludeResolver resolver,
-        BeamReleaseBuildProfile profile,
+        BeamReleaseBuildProfile? buildProfile,
         string? singleTransform,
         Func<string, Term, Term, Task<Term>?> invoke,
         CancellationToken cancellation
     ) => OnWorkerAsync(() =>
     {
         cancellation.ThrowIfCancellationRequested();
+        var profile = buildProfile ?? DefaultProfile(sourcePath);
         var (metadata, maybeEnabled) = ReadSource(
             sourcePath,
             null,
             resolver,
             profile
         );
+        if (buildProfile is null)
+        {
+            metadata = metadata with { CompileInfo = null };
+        }
         cancellation.ThrowIfCancellationRequested();
 
         return CompileForms(
@@ -161,7 +205,7 @@ internal sealed partial class BeamPassCompiler
 
     private static byte[] OnWorker(Func<byte[]> compile) => OnWorkerAsync(compile).GetAwaiter().GetResult();
 
-    private static Task<T> OnWorkerAsync<T>(Func<T> compile)
+    internal static Task<T> OnWorkerAsync<T>(Func<T> compile)
     {
         var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -173,6 +217,7 @@ internal sealed partial class BeamPassCompiler
                 T result;
                 try
                 {
+                    _ = BootTables.GetValue(AtomNameRegistry.Current, static table => new Lazy<bool>(() => LoadBootAtoms(table))).Value;
                     result = compile();
                 }
                 finally
@@ -335,7 +380,12 @@ internal sealed partial class BeamPassCompiler
         metadata = metadata with { Documentation = documentation };
 
         return metadata.TransformedDebugOptions is { } debug
-            ? BeamReleaseMetadataWriter.WithTransformedForms(metadata, ToTerm(code), debug)
+            ? BeamReleaseMetadataWriter.WithTransformedForms(
+                metadata,
+                ToTerm(code),
+                debug,
+                Has("deterministic")
+            )
             : metadata;
     }
 
@@ -489,6 +539,15 @@ internal sealed partial class BeamPassCompiler
         if (metadata.CompileInfo is { } encoded && ExternalTermFormat.Decode(encoded) is Cons recorded)
         {
             info = ToValue(recorded.Tail);
+
+            // Explicit profiles already contain the recorded source path. Apply
+            // compile:compile_info/3 when options change the emitted properties.
+            object recordedOptions = Pass_proplists.Run_get_value_3("options", info, Empty);
+            if (Has("deterministic") || Has("slim") || Each(recordedOptions).Any(item => item is object[] tuple && tuple is ["compile_info", _]))
+            {
+                object source = Pass_proplists.Run_get_value_3("source", info, Empty);
+                info = Pass_compile.Run_compile_info_3(source, options, recordedOptions);
+            }
         }
 
         // COMPILER_VSN belongs to the build of beam_asm. Supply it before

@@ -1424,6 +1424,11 @@ internal static partial class Pass_beam_ssa_bc_size
     // beam_ssa_bc_size:opt_expr_args/1
     internal static object Run_opt_expr_args_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_opt_expr_args_1(arg0));
+    }
+
+    internal static object Step_Run_opt_expr_args_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = cons2.Head;
@@ -1442,9 +1447,9 @@ internal static partial class Pass_beam_ssa_bc_size
             }
             object temp7 = result4;
             _ = temp7;
-            object temp8 = Pass_beam_ssa_bc_size.Run_opt_expr_args_1(cons2.Tail);
+            object temp8 = temp7;
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp8, () => Pass_beam_ssa_bc_size.Step_Run_opt_expr_args_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

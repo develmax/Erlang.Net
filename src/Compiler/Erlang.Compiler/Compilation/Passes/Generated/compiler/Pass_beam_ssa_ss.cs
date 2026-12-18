@@ -1621,6 +1621,11 @@ internal static partial class Pass_beam_ssa_ss
     // beam_ssa_ss:merge_in_args/3
     internal static object Run_merge_in_args_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_merge_in_args_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_merge_in_args_3(object arg0, object arg1, object arg2)
+    {
         if (arg0 is Link cons2 && arg1 is Link cons3)
         {
             _ = "skip";
@@ -1631,9 +1636,9 @@ internal static partial class Pass_beam_ssa_ss
                 arg2
             );
             _ = temp4;
-            object temp5 = Pass_beam_ssa_ss.Run_merge_in_args_3(cons2.Tail, cons3.Tail, arg2);
+            object temp5 = temp4;
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp5, () => Pass_beam_ssa_ss.Step_Run_merge_in_args_3(cons2.Tail, cons3.Tail, arg2));
         }
         if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
         {

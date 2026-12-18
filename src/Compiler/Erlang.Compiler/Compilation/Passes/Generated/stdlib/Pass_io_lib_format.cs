@@ -621,6 +621,11 @@ internal static partial class Pass_io_lib_format
     // io_lib_format:build_small/1
     internal static object Run_build_small_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_build_small_1(arg0));
+    }
+
+    internal static object Step_Run_build_small_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is Table map3 && map3.Find("control_char", out var entry4) && map3.Find("args", out var entry5) && map3.Find("width", out var entry6) && map3.Find("adjust", out var entry7) && map3.Find("precision", out var entry8) && map3.Find("pad_char", out var entry9) && map3.Find("encoding", out var entry10))
         {
             object temp11 = Pass_io_lib_format.Run_control_small_7(
@@ -634,9 +639,9 @@ internal static partial class Pass_io_lib_format
             );
             if (temp11 is "not_small")
             {
-                object temp13 = Pass_io_lib_format.Run_build_small_1(cons2.Tail);
+                object temp13 = cons2.Head;
 
-                return new Link(cons2.Head, temp13);
+                return TransferCons(temp13, () => Pass_io_lib_format.Step_Run_build_small_1(cons2.Tail));
             }
             object temp14 = Builtin("lists", "flatten", new object[] { temp11 });
             object temp15 = Pass_io_lib_format.Run_build_small_1(cons2.Tail);
@@ -645,9 +650,9 @@ internal static partial class Pass_io_lib_format
         }
         if (arg0 is Link cons16)
         {
-            object temp17 = Pass_io_lib_format.Run_build_small_1(cons16.Tail);
+            object temp17 = cons16.Head;
 
-            return new Link(cons16.Head, temp17);
+            return TransferCons(temp17, () => Pass_io_lib_format.Step_Run_build_small_1(cons16.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -658,6 +663,23 @@ internal static partial class Pass_io_lib_format
 
     // io_lib_format:build_limited/5
     internal static object Run_build_limited_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        return CompleteTransfers(Step_Run_build_limited_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_build_limited_5(
         object arg0,
         object arg1,
         object arg2,
@@ -736,73 +758,73 @@ internal static partial class Pass_io_lib_format
                 return Binary("\u003E", temp16, 0L);
             }))
             {
-                object temp22 = Pass_io_lib_format.Run_indentation_2(temp15, arg4);
-                object temp23 = Pass_io_lib_format.Run_build_limited_5(
+                object temp22 = temp15;
+                object temp23 = Pass_io_lib_format.Run_indentation_2(temp15, arg4);
+
+                return TransferCons(temp22, () => Pass_io_lib_format.Step_Run_build_limited_5(
                     cons2.Tail,
                     temp16,
                     temp17,
                     temp20,
-                    temp22
-                );
-
-                return new Link(temp15, temp23);
+                    temp23
+                ));
             }
             if (Guard(() =>
             {
                 return "true";
             }))
             {
-                object temp24 = Pass_io_lib_format.Run_build_limited_5(
+                object temp24 = temp15;
+
+                return TransferCons(temp24, () => Pass_io_lib_format.Step_Run_build_limited_5(
                     cons2.Tail,
                     temp16,
                     temp17,
                     temp20,
                     arg4
-                );
-
-                return new Link(temp15, temp24);
+                ));
             }
             throw Failure("if_clause");
         }
         if (arg0 is Link cons25 && Same(cons25.Head, 10L))
         {
-            object temp26 = Pass_io_lib_format.Run_build_limited_5(
+            object temp26 = 10L;
+
+            return TransferCons(temp26, () => Pass_io_lib_format.Step_Run_build_limited_5(
                 cons25.Tail,
                 arg1,
                 arg2,
                 arg3,
                 0L
-            );
-
-            return new Link(10L, temp26);
+            ));
         }
         if (arg0 is Link cons27 && Same(cons27.Head, 9L))
         {
-            object temp28 = Binary("\u002B", arg4, 8L);
-            object temp29 = Binary("div", temp28, 8L);
-            object temp30 = Binary("*", temp29, 8L);
-            object temp31 = Pass_io_lib_format.Run_build_limited_5(
+            object temp28 = 9L;
+            object temp29 = Binary("\u002B", arg4, 8L);
+            object temp30 = Binary("div", temp29, 8L);
+            object temp31 = Binary("*", temp30, 8L);
+
+            return TransferCons(temp28, () => Pass_io_lib_format.Step_Run_build_limited_5(
                 cons27.Tail,
                 arg1,
                 arg2,
                 arg3,
-                temp30
-            );
-
-            return new Link(9L, temp31);
+                temp31
+            ));
         }
         if (arg0 is Link cons32)
         {
-            object temp33 = Binary("\u002B", arg4, 1L);
-            object temp34 = Pass_io_lib_format.Run_build_limited_5(
+            object temp33 = cons32.Head;
+            object temp34 = Binary("\u002B", arg4, 1L);
+
+            return TransferCons(temp33, () => Pass_io_lib_format.Step_Run_build_limited_5(
                 cons32.Tail,
                 arg1,
                 arg2,
                 arg3,
-                temp33
-            );
-
-            return new Link(cons32.Head, temp34);
+                temp34
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2307,6 +2329,11 @@ internal static partial class Pass_io_lib_format
     // io_lib_format:iolist_to_chars/1
     internal static object Run_iolist_to_chars_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_iolist_to_chars_1(arg0));
+    }
+
+    internal static object Step_Run_iolist_to_chars_1(object arg0)
+    {
         if (arg0 is Link cons2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
@@ -2321,16 +2348,15 @@ internal static partial class Pass_io_lib_format
             }) : "false");
         }))
         {
-            object temp5 = Pass_io_lib_format.Run_iolist_to_chars_1(cons2.Tail);
+            object temp5 = cons2.Head;
 
-            return new Link(cons2.Head, temp5);
+            return TransferCons(temp5, () => Pass_io_lib_format.Step_Run_iolist_to_chars_1(cons2.Tail));
         }
         if (arg0 is Link cons6)
         {
             object temp7 = Pass_io_lib_format.Run_iolist_to_chars_1(cons6.Head);
-            object temp8 = Pass_io_lib_format.Run_iolist_to_chars_1(cons6.Tail);
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp7, () => Pass_io_lib_format.Step_Run_iolist_to_chars_1(cons6.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2348,6 +2374,21 @@ internal static partial class Pass_io_lib_format
 
     // io_lib_format:limit_iolist_to_chars/4
     internal static object Run_limit_iolist_to_chars_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        return CompleteTransfers(Step_Run_limit_iolist_to_chars_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
+    }
+
+    internal static object Step_Run_limit_iolist_to_chars_4(
         object next0,
         object next1,
         object next2,
@@ -2397,15 +2438,15 @@ internal static partial class Pass_io_lib_format
                 }) : "false");
             }))
             {
-                object temp7 = Binary("-", arg1, 1L);
-                object temp8 = Pass_io_lib_format.Run_limit_iolist_to_chars_4(
+                object temp7 = cons5.Head;
+                object temp8 = Binary("-", arg1, 1L);
+
+                return TransferCons(temp7, () => Pass_io_lib_format.Step_Run_limit_iolist_to_chars_4(
                     cons5.Tail,
-                    temp7,
+                    temp8,
                     arg2,
                     arg3
-                );
-
-                return new Link(cons5.Head, temp8);
+                ));
             }
             if (arg0 is Link cons9)
             {
@@ -2446,26 +2487,24 @@ internal static partial class Pass_io_lib_format
                     }
                     _ = temp14;
                     object temp16 = Builtin("erlang", "binary_to_list", new object[] { tuple15[0] });
-                    object temp17 = Pass_io_lib_format.Run_limit_iolist_to_chars_4(
+
+                    return TransferCons(temp16, () => Pass_io_lib_format.Step_Run_limit_iolist_to_chars_4(
                         tuple15[1],
                         0L,
                         arg2,
                         arg3
-                    );
-
-                    return new Link(temp16, temp17);
+                    ));
                 }
-                object temp18 = Builtin("erlang", "binary_to_list", new object[] { arg0 });
-                object temp19 = ListOn(Empty, new object[] { });
-                object temp20 = Binary("-", arg1, temp12);
-                object temp21 = Pass_io_lib_format.Run_limit_iolist_to_chars_4(
+                object temp17 = Builtin("erlang", "binary_to_list", new object[] { arg0 });
+                object temp18 = ListOn(Empty, new object[] { });
+                object temp19 = Binary("-", arg1, temp12);
+
+                return TransferCons(temp17, () => Pass_io_lib_format.Step_Run_limit_iolist_to_chars_4(
+                    temp18,
                     temp19,
-                    temp20,
                     arg2,
                     arg3
-                );
-
-                return new Link(temp18, temp21);
+                ));
             }
             throw NoClause("io_lib_format", "limit_iolist_to_chars", new object[] { arg0, arg1, arg2, arg3 });
         }
@@ -2492,6 +2531,11 @@ internal static partial class Pass_io_lib_format
     // io_lib_format:cdata_to_chars/1
     internal static object Run_cdata_to_chars_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_cdata_to_chars_1(arg0));
+    }
+
+    internal static object Step_Run_cdata_to_chars_1(object arg0)
+    {
         if (arg0 is Link cons2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
@@ -2502,16 +2546,15 @@ internal static partial class Pass_io_lib_format
             }) : "false");
         }))
         {
-            object temp4 = Pass_io_lib_format.Run_cdata_to_chars_1(cons2.Tail);
+            object temp4 = cons2.Head;
 
-            return new Link(cons2.Head, temp4);
+            return TransferCons(temp4, () => Pass_io_lib_format.Step_Run_cdata_to_chars_1(cons2.Tail));
         }
         if (arg0 is Link cons5)
         {
             object temp6 = Pass_io_lib_format.Run_cdata_to_chars_1(cons5.Head);
-            object temp7 = Pass_io_lib_format.Run_cdata_to_chars_1(cons5.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_io_lib_format.Step_Run_cdata_to_chars_1(cons5.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2522,15 +2565,15 @@ internal static partial class Pass_io_lib_format
             return Builtin("erlang", "is_binary", new object[] { arg0 });
         }))
         {
-            object tried8;
+            object tried7;
             try
             {
-                tried8 = Builtin("unicode", "characters_to_list", new object[] { arg0 });
+                tried7 = Builtin("unicode", "characters_to_list", new object[] { arg0 });
             }
-            catch (Fault exc9)
+            catch (Fault exc8)
             {
-                object temp10 = exc9.Triple;
-                if (temp10 is object[] { Length: 3 } tuple12)
+                object temp9 = exc8.Triple;
+                if (temp9 is object[] { Length: 3 } tuple11)
                 {
                     return Builtin("erlang", "binary_to_list", new object[] { arg0 });
                 }
@@ -2538,10 +2581,10 @@ internal static partial class Pass_io_lib_format
             }
             if (Guard(() =>
             {
-                return Builtin("erlang", "is_list", new object[] { tried8 });
+                return Builtin("erlang", "is_list", new object[] { tried7 });
             }))
             {
-                return tried8;
+                return tried7;
             }
 
             return Builtin("erlang", "binary_to_list", new object[] { arg0 });
@@ -2551,6 +2594,11 @@ internal static partial class Pass_io_lib_format
 
     // io_lib_format:limit_cdata_to_chars/3
     internal static object Run_limit_cdata_to_chars_3(object arg0, object arg1, object arg2)
+    {
+        return CompleteTransfers(Step_Run_limit_cdata_to_chars_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_limit_cdata_to_chars_3(object arg0, object arg1, object arg2)
     {
         if (Same(arg1, 0L) && arg2 is "normal")
         {
@@ -2595,17 +2643,17 @@ internal static partial class Pass_io_lib_format
             out var field11
         ) && offset9 == bits8.BitLength)
         {
-            object temp12 = Binary("-", arg1, 1L);
-            object temp13 = Pass_io_lib_format.Run_limit_cdata_to_chars_3(field11, temp12, arg2);
+            object temp12 = field10;
+            object temp13 = Binary("-", arg1, 1L);
 
-            return new Link(field10, temp13);
+            return TransferCons(temp12, () => Pass_io_lib_format.Step_Run_limit_cdata_to_chars_3(field11, temp13, arg2));
         }
         if (temp5 is object[] { Length: 2 } tuple14 && tuple14[0] is "error" && tuple14[1] is Link cons15)
         {
-            object temp16 = Binary("-", arg1, 1L);
-            object temp17 = Pass_io_lib_format.Run_limit_cdata_to_chars_3(cons15.Tail, temp16, arg2);
+            object temp16 = cons15.Head;
+            object temp17 = Binary("-", arg1, 1L);
 
-            return new Link(cons15.Head, temp17);
+            return TransferCons(temp16, () => Pass_io_lib_format.Step_Run_limit_cdata_to_chars_3(cons15.Tail, temp17, arg2));
         }
         if (ReferenceEquals(temp5, Empty))
         {
@@ -2613,10 +2661,10 @@ internal static partial class Pass_io_lib_format
         }
         if (temp5 is Link cons18)
         {
-            object temp19 = Binary("-", arg1, 1L);
-            object temp20 = Pass_io_lib_format.Run_limit_cdata_to_chars_3(cons18.Tail, temp19, arg2);
+            object temp19 = cons18.Head;
+            object temp20 = Binary("-", arg1, 1L);
 
-            return new Link(cons18.Head, temp20);
+            return TransferCons(temp19, () => Pass_io_lib_format.Step_Run_limit_cdata_to_chars_3(cons18.Tail, temp20, arg2));
         }
         throw Failure("case_clause", temp5);
     }
@@ -3118,6 +3166,11 @@ internal static partial class Pass_io_lib_format
     // io_lib_format:lowercase/1
     internal static object Run_lowercase_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_lowercase_1(arg0));
+    }
+
+    internal static object Step_Run_lowercase_1(object arg0)
+    {
         if (arg0 is Link cons2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
@@ -3134,15 +3187,14 @@ internal static partial class Pass_io_lib_format
         {
             object temp5 = Binary("-", cons2.Head, 65L);
             object temp6 = Binary("\u002B", temp5, 97L);
-            object temp7 = Pass_io_lib_format.Run_lowercase_1(cons2.Tail);
 
-            return new Link(temp6, temp7);
+            return TransferCons(temp6, () => Pass_io_lib_format.Step_Run_lowercase_1(cons2.Tail));
         }
-        if (arg0 is Link cons8)
+        if (arg0 is Link cons7)
         {
-            object temp9 = Pass_io_lib_format.Run_lowercase_1(cons8.Tail);
+            object temp8 = cons7.Head;
 
-            return new Link(cons8.Head, temp9);
+            return TransferCons(temp8, () => Pass_io_lib_format.Step_Run_lowercase_1(cons7.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {

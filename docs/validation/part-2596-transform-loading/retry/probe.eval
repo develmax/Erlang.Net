@@ -1,0 +1,1 @@
+true=code:add_patha("rejected/provider"),{error,on_load_failure}=code:ensure_loaded(path_helper),false=code:is_loaded(path_helper),true=code:del_path("rejected/provider"),true=code:add_patha("dependency/provider"),{module,path_helper}=code:ensure_loaded(path_helper),true=erlang:function_exported(path_helper,rewrite,2),io:format("failed image retired, retry published~n"),halt().

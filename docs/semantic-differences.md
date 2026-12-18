@@ -1,5 +1,25 @@
 # Semantic differences
 
+## Part 2601 - Timeout accounting
+
+The source-based mailbox checks include compilation in the outer time budget. The guest timeout and the cleanup assertions remain unchanged. Matching a release digest gives no additional runtime guarantees.
+
+## Part 2600 - Signed zero in JSX
+
+Both compiler outputs preserve negative zero. The [two JSX expectations](validation/part-2600-rebar/jsx-test.txt) use exact equality against positive zero. Keep OTP semantics.
+
+## Part 2598 - Source rules and job state
+
+The [build environment](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/windows.build.mk) supplies historical paths, seed compiler, target, wx availability and warning policy. The reader models selected make expressions without invoking a shell. Installation layout and generator staging still require source mapping.
+
+## Part 2597 - Database and loader scope
+
+The trusted transform path implements selected code operations for one private runtime. The ASN.1 host exchanges the protected set files emitted by asn1_db. ETS owner metadata and row order are not reproducible file content. Other table kinds, extended verification modes and arbitrary log recovery are outside these checks.
+
+## Part 2596 — Compiler host limits
+
+The compiler code path now handles late-bound remote module calls and successful and failed on-load callbacks. Cross-provider process dictionary state, cyclic initializer dependencies and hot replacement still need independent comparisons. This is a build-time loader in a private runtime. The ASN.1 path uses private file devices and ETS snapshots. Persistent database compatibility, every backend and arbitrary schemas remain unverified. Target recipes cover explicit overrides in four applications. Shared Windows flags, generated input preparation and install locations still depend on a distribution profile. [Measurement details](validation/part-2595-otp-inputs/README.md).
+
 ## Part 2594 — Source admission
 
 The failed Windows jobs stopped before test execution. Updating input identities changes no Erlang semantics or runtime classifications.

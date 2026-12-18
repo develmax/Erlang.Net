@@ -392,12 +392,16 @@ internal static partial class Pass_v3_core
     // v3_core:cpattern_list/1
     internal static object Run_cpattern_list_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_cpattern_list_1(arg0));
+    }
+
+    internal static object Step_Run_cpattern_list_1(object arg0)
+    {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_v3_core.Run_cpattern_1(cons2.Head);
-            object temp4 = Pass_v3_core.Run_cpattern_list_1(cons2.Tail);
 
-            return new Link(temp3, temp4);
+            return TransferCons(temp3, () => Pass_v3_core.Step_Run_cpattern_list_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -476,6 +480,11 @@ internal static partial class Pass_v3_core
     // v3_core:cpat_map_pairs/1
     internal static object Run_cpat_map_pairs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_cpat_map_pairs_1(arg0));
+    }
+
+    internal static object Step_Run_cpat_map_pairs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "imappair" && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "a")
         {
             object temp5 = ListOn(Empty, new object[] { });
@@ -495,9 +504,9 @@ internal static partial class Pass_v3_core
             _ = temp14;
             object temp15 = new object[] { "c_map_pair", tuple4[3], tuple3[2], tuple13[0], temp14 };
             _ = temp15;
-            object temp16 = Pass_v3_core.Run_cpat_map_pairs_1(cons2.Tail);
+            object temp16 = temp15;
 
-            return new Link(temp15, temp16);
+            return TransferCons(temp16, () => Pass_v3_core.Step_Run_cpat_map_pairs_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -509,6 +518,11 @@ internal static partial class Pass_v3_core
     // v3_core:cpat_record_pairs/1
     internal static object Run_cpat_record_pairs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_cpat_record_pairs_1(arg0));
+    }
+
+    internal static object Step_Run_cpat_record_pairs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "c_record_pair")
         {
             object temp4 = Pass_v3_core.Run_cpattern_1(tuple3[3]);
@@ -518,9 +532,9 @@ internal static partial class Pass_v3_core
             record6[3] = temp4;
             object temp7 = record6;
             _ = temp7;
-            object temp8 = Pass_v3_core.Run_cpat_record_pairs_1(cons2.Tail);
+            object temp8 = temp7;
 
-            return new Link(temp7, temp8);
+            return TransferCons(temp8, () => Pass_v3_core.Step_Run_cpat_record_pairs_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1670,6 +1684,11 @@ internal static partial class Pass_v3_core
     // v3_core:rewrite_cs/1
     internal static object Run_rewrite_cs_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_rewrite_cs_1(arg0));
+    }
+
+    internal static object Step_Run_rewrite_cs_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "c_clause")
         {
             object temp4 = ListOn(Empty, new object[] { });
@@ -1680,9 +1699,8 @@ internal static partial class Pass_v3_core
             var record8 = (object[])Record(temp7, "c_clause", 5).Clone();
             record8[4] = temp6;
             object temp9 = record8;
-            object temp10 = Pass_v3_core.Run_rewrite_cs_1(cons2.Tail);
 
-            return new Link(temp9, temp10);
+            return TransferCons(temp9, () => Pass_v3_core.Step_Run_rewrite_cs_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -3451,14 +3469,19 @@ internal static partial class Pass_v3_core
     // v3_core:insert_nif_start/1
     internal static object Run_insert_nif_start_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_insert_nif_start_1(arg0));
+    }
+
+    internal static object Step_Run_insert_nif_start_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "c_fun")
         {
             object temp5 = tuple4[3];
             if (temp5 is object[] { Length: 4 } tuple7 && tuple7[0] is "c_seq" && tuple7[2] is object[] { Length: 4 } tuple8 && tuple8[0] is "c_primop" && tuple8[2] is object[] { Length: 3 } tuple9 && tuple9[0] is "c_literal" && tuple9[2] is "nif_start")
             {
-                object temp10 = Pass_v3_core.Run_insert_nif_start_1(cons2.Tail);
+                object temp10 = cons2.Head;
 
-                return new Link(cons2.Head, temp10);
+                return TransferCons(temp10, () => Pass_v3_core.Step_Run_insert_nif_start_1(cons2.Tail));
             }
             if (temp5 is object[] { Length: 4 } tuple11 && tuple11[0] is "c_case")
             {
@@ -3475,36 +3498,34 @@ internal static partial class Pass_v3_core
                 record20[3] = temp19;
                 object temp21 = record20;
                 object temp22 = new object[] { tuple3[0], temp21 };
-                object temp23 = Pass_v3_core.Run_insert_nif_start_1(cons2.Tail);
 
-                return new Link(temp22, temp23);
+                return TransferCons(temp22, () => Pass_v3_core.Step_Run_insert_nif_start_1(cons2.Tail));
             }
-            if (temp5 is object[] { Length: 4 } tuple24 && tuple24[0] is "c_letrec")
+            if (temp5 is object[] { Length: 4 } tuple23 && tuple23[0] is "c_letrec")
             {
+                object temp24 = ListOn(Empty, new object[] { });
                 object temp25 = ListOn(Empty, new object[] { });
-                object temp26 = ListOn(Empty, new object[] { });
-                object temp27 = new object[] { "c_literal", temp26, "nif_start" };
-                object temp28 = ListOn(Empty, new object[] { });
-                object temp29 = new object[] { "c_primop", temp25, temp27, temp28 };
-                _ = temp29;
-                object temp30 = ListOn(Empty, new object[] { });
-                object temp31 = new object[] { "c_seq", temp30, temp29, tuple24[3] };
-                _ = temp31;
-                object temp32 = temp5;
-                object temp33 = Pass_v3_core.Run_insert_nif_start_1(tuple24[2]);
-                var record34 = (object[])Record(temp32, "c_letrec", 4).Clone();
-                record34[2] = temp33;
-                record34[3] = temp31;
-                object temp35 = record34;
-                _ = temp35;
-                object temp36 = tuple3[1];
-                var record37 = (object[])Record(temp36, "c_fun", 4).Clone();
-                record37[3] = temp35;
-                object temp38 = record37;
-                object temp39 = new object[] { tuple3[0], temp38 };
-                object temp40 = Pass_v3_core.Run_insert_nif_start_1(cons2.Tail);
+                object temp26 = new object[] { "c_literal", temp25, "nif_start" };
+                object temp27 = ListOn(Empty, new object[] { });
+                object temp28 = new object[] { "c_primop", temp24, temp26, temp27 };
+                _ = temp28;
+                object temp29 = ListOn(Empty, new object[] { });
+                object temp30 = new object[] { "c_seq", temp29, temp28, tuple23[3] };
+                _ = temp30;
+                object temp31 = temp5;
+                object temp32 = Pass_v3_core.Run_insert_nif_start_1(tuple23[2]);
+                var record33 = (object[])Record(temp31, "c_letrec", 4).Clone();
+                record33[2] = temp32;
+                record33[3] = temp30;
+                object temp34 = record33;
+                _ = temp34;
+                object temp35 = tuple3[1];
+                var record36 = (object[])Record(temp35, "c_fun", 4).Clone();
+                record36[3] = temp34;
+                object temp37 = record36;
+                object temp38 = new object[] { tuple3[0], temp37 };
 
-                return new Link(temp39, temp40);
+                return TransferCons(temp38, () => Pass_v3_core.Step_Run_insert_nif_start_1(cons2.Tail));
             }
             throw Failure("case_clause", temp5);
         }

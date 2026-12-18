@@ -1,5 +1,37 @@
 # Compatibility overview
 
+## Part 2602 - Compiler atom initialization
+
+The compiler registers primordial atoms and the default preload and mandatory module sequence before scanning source. Other loaded modules and scheduling can affect atom identities. RabbitMQ checks cover file identity, loading and module_info(module).
+
+## Part 2601 - Windows OTP release
+
+The [SHA-256 regression](validation/part-2601-beam-regression/README.md) covers 1,366 Windows OTP 29.1.1 BEAM paths with the pinned build inputs. Other release profiles and runtime behavior require separate checks.
+
+## Part 2600 - Cowboy and JSX
+
+[Rebar3 comparison](validation/part-2600-rebar/README.md) covers real default builds and the JSX test profile on ERTS. It does not certify arbitrary Rebar plugins or the managed runtime.
+
+## Part 2599 - Raw source identity
+
+The on-load ledger refresh changes no runtime contracts. Readiness uses the Part 2595 regression snapshot and Part 2593 comparison.
+
+## Part 2598 - Windows release recipes
+
+The [focused sample](validation/part-2598-build-rules/README.md) covers 56 working directories. Matching profile values precede physical header binding. The reader supports the pinned recipe subset and requires six external job inputs.
+
+## Part 2597 - ASN.1 and transform state
+
+The [BER comparison](validation/part-2597-compiler-inputs/comparison.json) covers five files and ten paired ERTS codec examples. The host shares one transform process per compilation and uses the runtime registry for explicit replacement. General code server equivalence and arbitrary ASN.1 options remain unverified.
+
+## Part 2596 — Compiler code path
+
+Verified a computed remote call absent from the BEAM import table, on_load in a provider and a dependency, an unused import with a failing callback, and rejection on a non-ok return or exception. The [loader report](validation/part-2596-transform-loading/README.md) also covers retry in the same host. No managed MFA status changed.
+
+## Part 2595 — Measured compiler compatibility
+
+Windows OTP 29.1.1 matched 1,366 of 1,366 files without a result cache. Deterministic compilation matched 51 of 51 JSX, Ranch and Cowlib source modules, including HPACK and QPACK. [Execution evidence](validation/part-2595-otp-inputs/native/summary.json) covers module_info on ERTS. This does not expand managed OTP exports or establish full application behavior. Use trusted transform directories only.
+
 ## Part 2594 — Validation scope
 
 No compiler or runtime changes. The 1,366 whole-file comparisons and 10,734 combined test passes belong to Part 2593. The [registration counts](validation/part-2594-pr152-admission/registered.json) are unchanged.

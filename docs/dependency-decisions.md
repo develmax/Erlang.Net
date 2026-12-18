@@ -1,5 +1,38 @@
 # Dependency and compatibility decisions
 
+## Part 2602 - Compiler atom initialization
+
+Reuse Erlang.Net AtomNameTable, OtpBuildRules and BeamLinkedCodeReader. Derive initial names from pinned OTP 29.1.1 make_tables inputs and compile boot modules with Erlang.Net. Upstream OTP source is Apache-2.0. No new dependency or third-party project input is needed at runtime.
+
+## Part 2601 - Release comparison
+
+Reuse the repository C# BeamCorpus compiler, Python standard library hashing, PowerShell and the pinned upstream OTP 29.1.1 Windows archive under Apache-2.0. No new .NET library or NuGet dependency. The archived originals supply the comparison hashes. Checked-in BEAM assets alone lack complete path coverage.
+
+## Part 2600 - Rebar3 validation
+
+Use the Rebar3 3.28.1 compiler callback interface (Apache-2.0) for graph scheduling and the existing C# compiler for emission. MSBuild does not evaluate Rebar dependency rules. Consult OTP compile.erl and code_server.erl (Apache-2.0). Cowboy, Ranch and Cowlib (ISC), JSX (MIT) and Rebar3 are external comparison inputs only. No additional product dependency.
+
+## Part 2598 - Windows build rules
+
+Reviewed pinned OTP make/otp.mk.in, application makefiles, vsn.mk and configure sources (Apache-2.0). Reuse OtpMakeTargets, BCL regular expressions and embedded resources. MSBuild evaluation does not implement GNU make semantics. Read the flag-bearing subset as inert data without shell calls or a new dependency.
+
+## Part 2597 - ASN.1 database interchange
+
+Reviewed OTP-29.1.1 asn1_db.erl, ets.erl, disk_log.hrl and disk_log_1.erl (Apache-2.0).
+Reuse the project ETF codec and session tables with .NET BinaryPrimitives and MD5 for the OTP large-record size checksum. System.Formats.Asn1 implements value encodings, not the ETS disk log format. No package added.
+
+## Part 2596 — 2026-12-18 — Transform dependencies
+
+Reviewed OTP 29.1.1 lib/kernel/src/error_handler.erl and code_server.erl (Apache-2.0) and the existing ModuleRegistry.LoadPreparedOnLoadAsync protocol. Reuse the registry and System.Collections.Concurrent for per-compilation pending loads. AssemblyLoadContext has no Erlang callback or publication semantics. No external dependency added.
+
+## Part 2595 — 2026-12-18 — Build-time transform resolution
+
+Use the existing module registry, BEAM reader and compiler worker for transforms on an explicitly supplied path. The reference is OTP 29.1.1 compile.erl transform_module and foldl_transform, with the code path ordering of code.erl (Apache-2.0). The .NET assembly loader resolves CLR assemblies and cannot resolve Erlang exports or preserve BEAM process state. Reuse System.IO for paths and bytes. No third-party package or external Erlang runtime is needed for this path.
+
+For ASN.1, System.Formats.Asn1 provides encoders and readers. Generating Erlang codecs, headers and compiler attributes requires the OTP schema compiler. Reuse the compiler translator, mailbox, term support and private virtual files with the OTP 29.1.1 ASN.1 sources and runtime templates (Apache-2.0). A stack of pending list heads implements constructor recursion in the translator without increasing the CLR stack. The Windows build adapter reads the pinned target recipes, including their original notices, using System.IO and regular expressions. MSBuild does not evaluate GNU Make syntax.
+
+External comparison inputs stay in the ignored work directory. JSX v3.1.0 (MIT), Ranch 2.2.0 and Cowlib 2.14.0 (ISC) are independent test subjects. No implementation code or generated images from these libraries ship in Erlang.Net.
+
 ## Part 2593 — 2026-12-18 — Translate the compiler closure at development time
 
 Reviewed the existing C# emitter, managed parser, source translator, BEAM runtime, ETF and zlib integration, and the installed Windows OTP compiler as a development oracle. The handwritten emitter duplicated lowering decisions and differed on branch joins, guard facts, closure lifetimes and stack allocation. Reused the project parser and term infrastructure for the source translator, the existing host/runtime and pinned compression implementation. The release and ordinary BEAM entry points use translated OTP preprocessing, parsing, lint, optimization, allocation, validation and assembly. The generator needs the pinned source inputs during regeneration. Compiling an ordinary Erlang file from the checked-in implementation requires no external OTP compiler.

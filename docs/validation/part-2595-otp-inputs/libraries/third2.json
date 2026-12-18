@@ -1,0 +1,461 @@
+[
+  {
+    "candidate": "35da13bc239f8ac367c0f8f6425a20b308afae5a5fe25001d9365a52b2e4baf3",
+    "module": "cow_base64url",
+    "otp": "35da13bc239f8ac367c0f8f6425a20b308afae5a5fe25001d9365a52b2e4baf3",
+    "repo": "cowlib",
+    "seconds": 2.219,
+    "source": "b9055e3d4d156a49c26b0e780c9f5c2379b611a64c5a8d437cb323deb8fe1b53",
+    "status": "Equal"
+  },
+  {
+    "candidate": "48295a8a02589e3b560554f92221bbe1e4f2b3ef0c1c54d0ccd8d9de28d556c6",
+    "module": "cow_cookie",
+    "otp": "48295a8a02589e3b560554f92221bbe1e4f2b3ef0c1c54d0ccd8d9de28d556c6",
+    "repo": "cowlib",
+    "seconds": 3.657,
+    "source": "90963eecfea31eb75002a22594a38c98990e97a8a4441f23167b8654270a2d7d",
+    "status": "Equal"
+  },
+  {
+    "candidate": "362f7f44e649c6cbf81a95cd1db3ab203f466c84ca50f4727c951cb17a4a48fe",
+    "module": "cow_date",
+    "otp": "362f7f44e649c6cbf81a95cd1db3ab203f466c84ca50f4727c951cb17a4a48fe",
+    "repo": "cowlib",
+    "seconds": 3.375,
+    "source": "6f22428c9b1df2c59abe8b372f6a075c3d1b51ea6653cbf778a5bceeff813504",
+    "status": "Equal"
+  },
+  {
+    "candidate": "322b6b7e733a5ecb365ee45afed5b72e954a04dcd782fe76008a006d82b4adc5",
+    "module": "cow_deflate",
+    "otp": "322b6b7e733a5ecb365ee45afed5b72e954a04dcd782fe76008a006d82b4adc5",
+    "repo": "cowlib",
+    "seconds": 1.14,
+    "source": "ba3b1bf977f0fda687c12d7195b6f143bae4f7ce26437736077c7b180a1261e8",
+    "status": "Equal"
+  },
+  {
+    "candidate": "73ed3c792aed200e0a8eaa6ef93425aee42ecd99e2b0c5cea38673f8d8be3e9a",
+    "module": "cow_hpack",
+    "otp": "73ed3c792aed200e0a8eaa6ef93425aee42ecd99e2b0c5cea38673f8d8be3e9a",
+    "repo": "cowlib",
+    "seconds": null,
+    "source": "ae77c26ce5bb349bb6c84db18c5de33a983ebb419feb06c7bb99ea70ad839d46",
+    "status": "Equal"
+  },
+  {
+    "candidate": "77d313307126af1fbffde7e06077195776580a8833a309fa01e9e81c938b88fe",
+    "module": "cow_http",
+    "otp": "77d313307126af1fbffde7e06077195776580a8833a309fa01e9e81c938b88fe",
+    "repo": "cowlib",
+    "seconds": 2.156,
+    "source": "cf39ae8c6f0e26d4f6c5837f22980532c1b3fc4d57acab2f585a67b08b4a5f16",
+    "status": "Equal"
+  },
+  {
+    "candidate": "e62bc9a421799b1344406a6af2f810313e2c6eff1ddac6ecd71b607c1f290543",
+    "module": "cow_http1",
+    "otp": "e62bc9a421799b1344406a6af2f810313e2c6eff1ddac6ecd71b607c1f290543",
+    "repo": "cowlib",
+    "seconds": 2.297,
+    "source": "4b8ee842e492a264b2f75e03f1b7d90cd1834248f766b92cbda4e850c054a89a",
+    "status": "Equal"
+  },
+  {
+    "candidate": "1572141112f53e7d18f81d5706229c73e286c2a22aaab9844f482c42a451d47b",
+    "module": "cow_http2",
+    "otp": "1572141112f53e7d18f81d5706229c73e286c2a22aaab9844f482c42a451d47b",
+    "repo": "cowlib",
+    "seconds": 2.812,
+    "source": "6cb160be8f8f78f7f9a1afb111b3320f618dd55c654f67bc4620111d3ff00353",
+    "status": "Equal"
+  },
+  {
+    "candidate": "9ad43e206ad2775fb65cfe69801950315e8bac57473961c9e9347bfb1e4b1759",
+    "module": "cow_http2_machine",
+    "otp": "9ad43e206ad2775fb65cfe69801950315e8bac57473961c9e9347bfb1e4b1759",
+    "repo": "cowlib",
+    "seconds": 4.375,
+    "source": "b2179d414b304748ed9ea474498733755b410a8b9f110cdfc5cf1e06247504c6",
+    "status": "Equal"
+  },
+  {
+    "candidate": "e63beca904b9b646125ef68a5b711e0e3fd8821b41c49b48e877dc2882dc131a",
+    "module": "cow_http3",
+    "otp": "e63beca904b9b646125ef68a5b711e0e3fd8821b41c49b48e877dc2882dc131a",
+    "repo": "cowlib",
+    "seconds": 2.609,
+    "source": "1b3beb5468c0c26384a996bafb9e8ef494527d992b1589c6c1ee7dbd676a68a6",
+    "status": "Equal"
+  },
+  {
+    "candidate": "4055e55301c63721c5d52c08780f64d73247d835fcf474d45935b852059890a8",
+    "module": "cow_http3_machine",
+    "otp": "4055e55301c63721c5d52c08780f64d73247d835fcf474d45935b852059890a8",
+    "repo": "cowlib",
+    "seconds": 2.625,
+    "source": "125786f55f405850796f608f87042f42c9a4e03baf8417187cb51b1d5b8e4544",
+    "status": "Equal"
+  },
+  {
+    "candidate": "c6b438c74aca06253ab072a92bf6459bf638fa5990ad0c9b6194d459402ff826",
+    "module": "cow_http_hd",
+    "otp": "c6b438c74aca06253ab072a92bf6459bf638fa5990ad0c9b6194d459402ff826",
+    "repo": "cowlib",
+    "seconds": 99.204,
+    "source": "c06ba1aca1a7e13b82a7ad500eb7c48b35ee84c29f2fd8ec75d98811200f9dfe",
+    "status": "Equal"
+  },
+  {
+    "candidate": "74b6b81d27e4843837fdca3c3a9686f68f1787f5b8f5e2e7f9032990adb3ecc4",
+    "module": "cow_http_struct_hd",
+    "otp": "74b6b81d27e4843837fdca3c3a9686f68f1787f5b8f5e2e7f9032990adb3ecc4",
+    "repo": "cowlib",
+    "seconds": 3.375,
+    "source": "e1c112db839b8cbbea7c1458f32b45f9e61c136794ce0500c8d94b928884371e",
+    "status": "Equal"
+  },
+  {
+    "candidate": "f96272430a40305617d057c9069c4d3f7bc27b650f54f221033ac0207ad2c443",
+    "module": "cow_http_te",
+    "otp": "f96272430a40305617d057c9069c4d3f7bc27b650f54f221033ac0207ad2c443",
+    "repo": "cowlib",
+    "seconds": 1.766,
+    "source": "852f2b3c7545746268af48137d23e2b38025c4e101d74c8d4ee5561674c5519a",
+    "status": "Equal"
+  },
+  {
+    "candidate": "82a035e2c3842455a741548ca1b6e96429a8b4a7d1fb3f8742c149bd588bfb7e",
+    "module": "cow_iolists",
+    "otp": "82a035e2c3842455a741548ca1b6e96429a8b4a7d1fb3f8742c149bd588bfb7e",
+    "repo": "cowlib",
+    "seconds": 1.375,
+    "source": "ae976127c029af3e6a38dc5f406861a41f102c355d9077b1142abf3bba863df3",
+    "status": "Equal"
+  },
+  {
+    "candidate": "5c02e9ffe5e9525f4b7abb5281899a899f8a39fd09c503f30cac623d4edc6740",
+    "module": "cow_link",
+    "otp": "5c02e9ffe5e9525f4b7abb5281899a899f8a39fd09c503f30cac623d4edc6740",
+    "repo": "cowlib",
+    "seconds": 2.797,
+    "source": "16767a782cc53d92329cc7edd89df42c7cffd96fcb61abb76e89cf3d1d08a60f",
+    "status": "Equal"
+  },
+  {
+    "candidate": "ebb5d66e12edbaa7eeb63645b6bd39d98deaa697ba678eafce75b12813ed7f6c",
+    "module": "cow_mimetypes",
+    "otp": "ebb5d66e12edbaa7eeb63645b6bd39d98deaa697ba678eafce75b12813ed7f6c",
+    "repo": "cowlib",
+    "seconds": 3.718,
+    "source": "2b92a9fbae4646eec7dda88b2a2f7ac75cce8b4c67960ec5975a50a6d07f55f8",
+    "status": "Equal"
+  },
+  {
+    "candidate": "6aedbaae1e4be8a51a0d541704a5d65ecf4da57d91dc57896db16730a32c262d",
+    "module": "cow_multipart",
+    "otp": "6aedbaae1e4be8a51a0d541704a5d65ecf4da57d91dc57896db16730a32c262d",
+    "repo": "cowlib",
+    "seconds": 2.407,
+    "source": "52e1704e4c022049fab043d5e54376c096a56b3c139be275c59378b6b024f981",
+    "status": "Equal"
+  },
+  {
+    "candidate": "4b6ce3bde92b748837a2737d1e2c2f19883e876a66ee79771ab71e4afea72025",
+    "module": "cow_qpack",
+    "otp": "4b6ce3bde92b748837a2737d1e2c2f19883e876a66ee79771ab71e4afea72025",
+    "repo": "cowlib",
+    "seconds": null,
+    "source": "f07fcc32ab466fdc796f85e45669cfcd53f5aef5cc9279162125e30c3317fc33",
+    "status": "Equal"
+  },
+  {
+    "candidate": "a906c7457266ba16e945fc847fbd8751292080a06288c80ae2b6b8cf723adb25",
+    "module": "cow_qs",
+    "otp": "a906c7457266ba16e945fc847fbd8751292080a06288c80ae2b6b8cf723adb25",
+    "repo": "cowlib",
+    "seconds": 5.485,
+    "source": "692ae57352068a11d8adf9846171a54203d549bba11ac89c5c0cff1102a672c7",
+    "status": "Equal"
+  },
+  {
+    "candidate": "dfb0e1964c69d924f35debf4ca5bef66e1dcd554c70bcb60b39f37bbb9725df1",
+    "module": "cow_spdy",
+    "otp": "dfb0e1964c69d924f35debf4ca5bef66e1dcd554c70bcb60b39f37bbb9725df1",
+    "repo": "cowlib",
+    "seconds": 2.5,
+    "source": "2febb4f384aae9c52410c14a38d8642ce8748fd42853aeb95366e96381c439e7",
+    "status": "Equal"
+  },
+  {
+    "candidate": "0f47b5b91f5449b1a4967b96bcaebf468580eb6c0c04279a6f4f3b94e8c82e88",
+    "module": "cow_sse",
+    "otp": "0f47b5b91f5449b1a4967b96bcaebf468580eb6c0c04279a6f4f3b94e8c82e88",
+    "repo": "cowlib",
+    "seconds": 1.906,
+    "source": "a641a3c969ecb2485ae8d437f8585ca845281bfa89900e6554119dc732b5ba1a",
+    "status": "Equal"
+  },
+  {
+    "candidate": "72a345aed52c43ec5f5948cbb93ebcaf5dfb9f94d5f19e1294c4048275fa5466",
+    "module": "cow_uri",
+    "otp": "72a345aed52c43ec5f5948cbb93ebcaf5dfb9f94d5f19e1294c4048275fa5466",
+    "repo": "cowlib",
+    "seconds": 7.781,
+    "source": "8a8627ec975e5597499385ce481760b751f80888aa7c55e915eedd31481da664",
+    "status": "Equal"
+  },
+  {
+    "candidate": "3f7a3a658bb8e8017e5c634a2cd6c8881d4c9f614787686f701c2c12766b51bb",
+    "module": "cow_uri_template",
+    "otp": "3f7a3a658bb8e8017e5c634a2cd6c8881d4c9f614787686f701c2c12766b51bb",
+    "repo": "cowlib",
+    "seconds": 2.922,
+    "source": "156dc3ce96c98431d6e2557ce9b5004e2511cc97808924aba23d1c0407b4048a",
+    "status": "Equal"
+  },
+  {
+    "candidate": "a0002380f72a896bf34d6f4758038f6f7ba0ee81a759c416e992202530942be6",
+    "module": "cow_ws",
+    "otp": "a0002380f72a896bf34d6f4758038f6f7ba0ee81a759c416e992202530942be6",
+    "repo": "cowlib",
+    "seconds": 3.094,
+    "source": "dc679bc492db565ea1e292473c10074fe6e516e539b787625cf5551490647b95",
+    "status": "Equal"
+  },
+  {
+    "candidate": "24d971191ec9b2c8833071e0c79c906763efe7016d5d9d1d5d80d697336460e2",
+    "module": "jsx",
+    "otp": "24d971191ec9b2c8833071e0c79c906763efe7016d5d9d1d5d80d697336460e2",
+    "repo": "jsx",
+    "seconds": 1.25,
+    "source": "bb7ffc9d623484af3ae4d336212492126b4a981437c9281d77d12d5196c71765",
+    "status": "Equal"
+  },
+  {
+    "candidate": "a393d1f47134018826fdb0d87c6c5ab15ce502f149a569de007dd876197a516d",
+    "module": "jsx_config",
+    "otp": "a393d1f47134018826fdb0d87c6c5ab15ce502f149a569de007dd876197a516d",
+    "repo": "jsx",
+    "seconds": 1.969,
+    "source": "67d7bfcdfddb0811a0a091706e15bdec4f653ab06dc833c902dc8968b64407f3",
+    "status": "Equal"
+  },
+  {
+    "candidate": "02882175e272340d96020029b30d9d36d1fe9d4984903fec50029140a9ff9e84",
+    "module": "jsx_consult",
+    "otp": "02882175e272340d96020029b30d9d36d1fe9d4984903fec50029140a9ff9e84",
+    "repo": "jsx",
+    "seconds": 1.796,
+    "source": "a62f7f807614f2e99d8b878c0f4a4a28d6499b5a7d9b741101f236d296f24937",
+    "status": "Equal"
+  },
+  {
+    "candidate": "d8a7c64c71a8dfc99734ea18558023deafe1b56331e9745d30c23215a30520b2",
+    "module": "jsx_decoder",
+    "otp": "d8a7c64c71a8dfc99734ea18558023deafe1b56331e9745d30c23215a30520b2",
+    "repo": "jsx",
+    "seconds": 6.594,
+    "source": "e4e379466db287dfcb0a57a91f71e4372e3d4c3e9b05ff9ab49169350b296da9",
+    "status": "Equal"
+  },
+  {
+    "candidate": "aff55223fd4aa563bda0ae14741b69602785b0aa2b830e540468c26c7541a24c",
+    "module": "jsx_encoder",
+    "otp": "aff55223fd4aa563bda0ae14741b69602785b0aa2b830e540468c26c7541a24c",
+    "repo": "jsx",
+    "seconds": 1.688,
+    "source": "0a0cff99e740c36a5754b08169e726fda28867d0176bb0b24897198941ffef1e",
+    "status": "Equal"
+  },
+  {
+    "candidate": "0392ec3d5706d67408905eef2cfe1a736c94365bd186ff51669f0356bf727630",
+    "module": "jsx_parser",
+    "otp": "0392ec3d5706d67408905eef2cfe1a736c94365bd186ff51669f0356bf727630",
+    "repo": "jsx",
+    "seconds": 4.0,
+    "source": "08b459f1de4716511052f3a145606648ff54e3bfb0753dfb5ac02b3b11e84223",
+    "status": "Equal"
+  },
+  {
+    "candidate": "c7123a90f4c42921fad78dbe9000e40dd3acc62f041025ace6b0495c2cf8ba0a",
+    "module": "jsx_to_json",
+    "otp": "c7123a90f4c42921fad78dbe9000e40dd3acc62f041025ace6b0495c2cf8ba0a",
+    "repo": "jsx",
+    "seconds": 2.297,
+    "source": "1a1d94be2d9b0f3a7584cf0669f0e694b3fe41fac9070aae903b80a450a2826d",
+    "status": "Equal"
+  },
+  {
+    "candidate": "f1704a3539e8c4247c90cc1edb53cfbf550f7e23fb1f606fd4caa79a41e97932",
+    "module": "jsx_to_term",
+    "otp": "f1704a3539e8c4247c90cc1edb53cfbf550f7e23fb1f606fd4caa79a41e97932",
+    "repo": "jsx",
+    "seconds": 2.219,
+    "source": "d5412a0b93b132f809cbd5b7b07631d9d3a5957984717b0b17d2462d245a79d6",
+    "status": "Equal"
+  },
+  {
+    "candidate": "efd1a00ed19e56efe7b7b208e9ed04e565b2780685f7c7dff2a9258ee18e5b32",
+    "module": "jsx_verify",
+    "otp": "efd1a00ed19e56efe7b7b208e9ed04e565b2780685f7c7dff2a9258ee18e5b32",
+    "repo": "jsx",
+    "seconds": 1.593,
+    "source": "9f9e3e581a2fbfc4669e2308fb6992c054631a193bb742ca247a2e73a5fb4170",
+    "status": "Equal"
+  },
+  {
+    "candidate": "7ebff9d69cde75fa325025755ff1d6e3a773ec512c346a766af28b3d75817b4f",
+    "module": "ranch",
+    "otp": "7ebff9d69cde75fa325025755ff1d6e3a773ec512c346a766af28b3d75817b4f",
+    "repo": "ranch",
+    "seconds": 3.25,
+    "source": "670c017fd5cb1ca3349515f49423e259f364270eeb3fb65f02e4f598d9dcf717",
+    "status": "Equal"
+  },
+  {
+    "candidate": "8439bbc758fdf1ead88f80ee080d55b481d81024e8db1c4c9e262697717255bb",
+    "module": "ranch_acceptor",
+    "otp": "8439bbc758fdf1ead88f80ee080d55b481d81024e8db1c4c9e262697717255bb",
+    "repo": "ranch",
+    "seconds": 1.719,
+    "source": "9452600eb219391c9248d99801d07796acc3b505630fff6f65f859f0abd033ba",
+    "status": "Equal"
+  },
+  {
+    "candidate": "3e6911688f1b82d60f3ea1fcf0689ba3fccf6755f6b86b2311787e140db19f90",
+    "module": "ranch_acceptors_sup",
+    "otp": "3e6911688f1b82d60f3ea1fcf0689ba3fccf6755f6b86b2311787e140db19f90",
+    "repo": "ranch",
+    "seconds": 2.141,
+    "source": "fa39ad331c10d7ef6c1c8b0ecd732ab2d0d7396c685f54dd379900dff4300168",
+    "status": "Equal"
+  },
+  {
+    "candidate": "f1aa637e428bfecd1adc3de409dab7acbab74e9a59d4d93720203e89ee898e61",
+    "module": "ranch_app",
+    "otp": "f1aa637e428bfecd1adc3de409dab7acbab74e9a59d4d93720203e89ee898e61",
+    "repo": "ranch",
+    "seconds": 1.625,
+    "source": "8ac143ac5ce749a0c1f9a5ec69b002d664bf90d8800164ee92f21f49ca7abc18",
+    "status": "Equal"
+  },
+  {
+    "candidate": "42adc91d921cfd2ce75142df956c70709756d3b5371abb72e1b77d34e085576b",
+    "module": "ranch_conns_sup",
+    "otp": "42adc91d921cfd2ce75142df956c70709756d3b5371abb72e1b77d34e085576b",
+    "repo": "ranch",
+    "seconds": 3.297,
+    "source": "582e1e9068878f2638bd9aa88c91bc4ebb7fa948d190c5406feecdbed7ce5eb9",
+    "status": "Equal"
+  },
+  {
+    "candidate": "b2c3c60d49ca1584ebd1128130223ef934bbbe4efe3e905cfdf8133b27826ef0",
+    "module": "ranch_conns_sup_sup",
+    "otp": "b2c3c60d49ca1584ebd1128130223ef934bbbe4efe3e905cfdf8133b27826ef0",
+    "repo": "ranch",
+    "seconds": 1.796,
+    "source": "f72c12d1b6da13fc8d274f6da500244a842db4427213f2024b7bb78355640e68",
+    "status": "Equal"
+  },
+  {
+    "candidate": "47291ff5570ac1c09627079dbc3c574edf1682d8820ea608e89d27053e44bf0d",
+    "module": "ranch_crc32c",
+    "otp": "47291ff5570ac1c09627079dbc3c574edf1682d8820ea608e89d27053e44bf0d",
+    "repo": "ranch",
+    "seconds": 1.5,
+    "source": "ecc1a907ecb3de98285208c7f7aa432544ee3ece5713b3a5337d81f50a6a429b",
+    "status": "Equal"
+  },
+  {
+    "candidate": "5017a01b38ee52c5b9f015a825f467df682fdb9d63adf427e264aacea35c6f7c",
+    "module": "ranch_embedded_sup",
+    "otp": "5017a01b38ee52c5b9f015a825f467df682fdb9d63adf427e264aacea35c6f7c",
+    "repo": "ranch",
+    "seconds": 2.141,
+    "source": "a96be4b865c6838c8556c4c321ad6211b5f0a880907120dbc1da0ddaac0f6ce6",
+    "status": "Equal"
+  },
+  {
+    "candidate": "46150941a31b948c5d2f0da99c0a4632002d5feb9e6b195d31fafab4032ab64f",
+    "module": "ranch_listener_sup",
+    "otp": "46150941a31b948c5d2f0da99c0a4632002d5feb9e6b195d31fafab4032ab64f",
+    "repo": "ranch",
+    "seconds": 2.063,
+    "source": "5cd6128aa1aa0b1d413b9b53564911b787b4748a4e8d906f62ba90290c4c66b0",
+    "status": "Equal"
+  },
+  {
+    "candidate": "6dd8d5cbc714a468a2c04a428f5a5d07191a5c5258748fe60729409d8d1a6d62",
+    "module": "ranch_protocol",
+    "otp": "6dd8d5cbc714a468a2c04a428f5a5d07191a5c5258748fe60729409d8d1a6d62",
+    "repo": "ranch",
+    "seconds": 1.281,
+    "source": "c69c2823ad1312a3829383e2a4caa7bb1ce58c7962d6aa05775aa7073b06a3d4",
+    "status": "Equal"
+  },
+  {
+    "candidate": "e1d146afd09e3dba5ea054fad3eef63fd760673c3c76fbf2ac74a70d6c314543",
+    "module": "ranch_proxy_header",
+    "otp": "e1d146afd09e3dba5ea054fad3eef63fd760673c3c76fbf2ac74a70d6c314543",
+    "repo": "ranch",
+    "seconds": 3.969,
+    "source": "548bb4f0b7e68943ecd70c0a32d5f50f84dcca1c05d6c263aca92154c2598d8f",
+    "status": "Equal"
+  },
+  {
+    "candidate": "e6958ef7e43da3f7a36ad0f6193dfac2c6a1164e31070905900511bb622a7933",
+    "module": "ranch_server",
+    "otp": "e6958ef7e43da3f7a36ad0f6193dfac2c6a1164e31070905900511bb622a7933",
+    "repo": "ranch",
+    "seconds": 1.969,
+    "source": "c259a6934150045a317f561cf019facc83253dad9e7beadb176da088bf851cf3",
+    "status": "Equal"
+  },
+  {
+    "candidate": "c1023108d3c6776ec3095a6b616f1aef830a2029f3000dafbc8e0e477d038d60",
+    "module": "ranch_server_proxy",
+    "otp": "c1023108d3c6776ec3095a6b616f1aef830a2029f3000dafbc8e0e477d038d60",
+    "repo": "ranch",
+    "seconds": 1.594,
+    "source": "0cbbfae830f93efb22f326175ba6c166bdc3a6b9d753d01ee93c6d9b8c95fb60",
+    "status": "Equal"
+  },
+  {
+    "candidate": "c70015b072c7b06996d1fe3422b26888648abc8ee30dfd57cefe00946b3712ab",
+    "module": "ranch_ssl",
+    "otp": "c70015b072c7b06996d1fe3422b26888648abc8ee30dfd57cefe00946b3712ab",
+    "repo": "ranch",
+    "seconds": 1.843,
+    "source": "300f6c06e3f151e519ccd5c2f8b990b535d273d83eabdd8f5741f36386526c0e",
+    "status": "Equal"
+  },
+  {
+    "candidate": "8a02db6260155d940b374d3b884576a300137fb1a4bed8f7705f1618655b38f7",
+    "module": "ranch_sup",
+    "otp": "8a02db6260155d940b374d3b884576a300137fb1a4bed8f7705f1618655b38f7",
+    "repo": "ranch",
+    "seconds": 1.454,
+    "source": "ae55270a03141199b93af328e715c55b0952c2200dbeaa8f72417e6250b756d4",
+    "status": "Equal"
+  },
+  {
+    "candidate": "39176be0c539e2be5c7eae63da9930450a3617a893e75fbe2ad616f65ac79d9d",
+    "module": "ranch_tcp",
+    "otp": "39176be0c539e2be5c7eae63da9930450a3617a893e75fbe2ad616f65ac79d9d",
+    "repo": "ranch",
+    "seconds": 1.796,
+    "source": "b61566b54ae29db6461571f1f7514d7d1cabc0e128c20460b9705b38616ef280",
+    "status": "Equal"
+  },
+  {
+    "candidate": "404f9f315df9b9d078a07831540af325e22faa0295a9af5f6728f01d3c51e39e",
+    "module": "ranch_transport",
+    "otp": "404f9f315df9b9d078a07831540af325e22faa0295a9af5f6728f01d3c51e39e",
+    "repo": "ranch",
+    "seconds": 1.891,
+    "source": "ba65f28b1f18a710a1a8dbbcb38c9c4f9448f60eaf3345dd8846f82c63348058",
+    "status": "Equal"
+  }
+]

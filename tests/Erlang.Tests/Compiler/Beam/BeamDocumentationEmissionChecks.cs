@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
 using Erlang.Compiler;
+using Erlang.Compiler.Passes;
 
 namespace Erlang.Tests;
 
@@ -13,6 +14,19 @@ internal static class BeamDocumentationEmissionChecks
 
     internal static Task Run()
     {
+        // A document's trailing whitespace can exceed the CLR recursion limit.
+        // An interior run must be rebuilt intact after inspecting the suffix.
+        string spaces = new(' ', 50000);
+        string interior = "a" + spaces + "b";
+        foreach (string input in new[] { spaces, interior + spaces })
+        {
+            object trimmed = Pass_string.Run_trim_2(PassPrimitives.Text(input), "trailing");
+            if (PassPrimitives.Chars(trimmed) != (input == spaces ? string.Empty : interior))
+            {
+                throw new InvalidOperationException(Failure);
+            }
+        }
+
         foreach (string name in new[] { "beam_docs_probe", "beam_doc_false" })
         {
             string source = name + ".erl";

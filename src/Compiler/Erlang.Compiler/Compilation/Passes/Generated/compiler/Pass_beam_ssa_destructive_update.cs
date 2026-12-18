@@ -2662,12 +2662,16 @@ internal static partial class Pass_beam_ssa_destructive_update
     // beam_ssa_destructive_update:aggregate_ret_patches_tuple/1
     internal static object Run_aggregate_ret_patches_tuple_1(object arg0)
     {
+        return CompleteTransfers(Step_Run_aggregate_ret_patches_tuple_1(arg0));
+    }
+
+    internal static object Step_Run_aggregate_ret_patches_tuple_1(object arg0)
+    {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "tuple_element")
         {
             object temp4 = new object[] { tuple3[1], tuple3[2] };
-            object temp5 = Pass_beam_ssa_destructive_update.Run_aggregate_ret_patches_tuple_1(cons2.Tail);
 
-            return new Link(temp4, temp5);
+            return TransferCons(temp4, () => Pass_beam_ssa_destructive_update.Step_Run_aggregate_ret_patches_tuple_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2870,6 +2874,11 @@ internal static partial class Pass_beam_ssa_destructive_update
     // beam_ssa_destructive_update:merge_te/3
     internal static object Run_merge_te_3(object arg0, object arg1, object arg2)
     {
+        return CompleteTransfers(Step_Run_merge_te_3(arg0, arg1, arg2));
+    }
+
+    internal static object Step_Run_merge_te_3(object arg0, object arg1, object arg2)
+    {
         if (arg2 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Same(tuple3[0], arg0))
         {
             object temp4 = Pass_beam_ssa_destructive_update.Run_merge_patches_2(tuple3[1], arg1);
@@ -2879,9 +2888,9 @@ internal static partial class Pass_beam_ssa_destructive_update
         }
         if (arg2 is Link cons6)
         {
-            object temp7 = Pass_beam_ssa_destructive_update.Run_merge_te_3(arg0, arg1, cons6.Tail);
+            object temp7 = cons6.Head;
 
-            return new Link(cons6.Head, temp7);
+            return TransferCons(temp7, () => Pass_beam_ssa_destructive_update.Step_Run_merge_te_3(arg0, arg1, cons6.Tail));
         }
         if (ReferenceEquals(arg2, Empty))
         {

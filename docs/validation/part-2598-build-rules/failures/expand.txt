@@ -1,0 +1,21 @@
+Unhandled exception. System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.IO.InvalidDataException: Unsupported or cyclic OTP build definition.
+   at OtpBuildRules.<Expand>b__24_0(Match match) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpBuildRules.cs:line 146
+   at System.Text.RegularExpressions.Regex.<>c.<Replace>b__99_0(ValueTuple`5& state, Match match)
+   at System.Text.RegularExpressions.Regex.RunAllMatchesWithCallback[TState](String inputString, ReadOnlySpan`1 inputSpan, Int32 startat, TState& state, MatchCallback`1 callback, RegexRunnerMode mode, Boolean reuseMatchObject)
+   at System.Text.RegularExpressions.Regex.RunAllMatchesWithCallback[TState](String input, Int32 startat, TState& state, MatchCallback`1 callback, RegexRunnerMode mode, Boolean reuseMatchObject)
+   at System.Text.RegularExpressions.Regex.Replace(MatchEvaluator evaluator, Regex regex, String input, Int32 count, Int32 startat)
+   at System.Text.RegularExpressions.Regex.Replace(String input, MatchEvaluator evaluator)
+   at OtpBuildRules.Expand(String text) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpBuildRules.cs:line 129
+   at OtpBuildRules.Get(String key) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpBuildRules.cs:line 114
+   at OtpBuildRules.get_Flags() in <repository>\tools\Validation\Erlang.BeamCorpus\OtpBuildRules.cs:line 116
+   at OtpWindowsReleaseProfiles.Profile(OtpBuildRules rules, String compiler, String directory, String source) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpWindowsReleaseProfiles.cs:line 94
+   at OtpWindowsReleaseProfiles.Build(String relative, String source, Boolean local) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpWindowsReleaseProfiles.cs:line 76
+   at OtpWindowsReleaseProfiles.FindForSource(String application, String relativeSource, String physicalSource) in <repository>\tools\Validation\Erlang.BeamCorpus\OtpWindowsReleaseProfiles.cs:line 64
+   at InvokeStub_OtpWindowsReleaseProfiles.FindForSource(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+   at Program.<Main>$(String[] args) in <repository>\artifacts\beam-local\part-2593-integrated\phase74\part2598\profile\Program.cs:line 20
