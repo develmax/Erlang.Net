@@ -12,7 +12,7 @@ $inputs = Get-Content "$scope/inputs.json" -Raw | ConvertFrom-Json -AsHashtable
 $headers = (New-Item -ItemType Directory -Path "$Work/headers").FullName
 $generated = (New-Item -ItemType Directory -Path "$Work/public-key").FullName
 $paths = @($inputs.headers.Keys)
-git -C $OtpRepository archive --format=tar "--output=$Work/headers.tar" $pin -- @paths
+git -C $OtpRepository -c core.autocrlf=false -c core.eol=lf archive --format=tar "--output=$Work/headers.tar" $pin -- @paths
 if ($LASTEXITCODE) { throw 'OTP source archive failed' }
 tar -xf "$Work/headers.tar" -C $headers
 if ($LASTEXITCODE) { throw 'Header extraction failed' }
