@@ -19,10 +19,16 @@ internal static class ManagedLoading
         var b = Term.A("b");
         var c = Term.A("c");
         var nil = Term.A("nil");
+
         return name switch
         {
             "queue" => [Term.Tuple(Cons.From([c]), Cons.From([a, b]))],
-            "gb_trees" => [b, Term.Tuple(new Integer(1), Term.Tuple(b, c, nil, nil))],
+            "gb_trees" => [b, Term.Tuple(new Integer(1), Term.Tuple(
+                b,
+                c,
+                nil,
+                nil
+            ))],
             "gb_sets" => [b, Term.Tuple(new Integer(1), Term.Tuple(b, nil, nil))],
             "ordsets" => [Cons.From([a, c]), Cons.From([b, c])],
             _ => throw new ArgumentException(name)
@@ -62,8 +68,14 @@ internal static class ManagedLoading
                         throw new InvalidOperationException("Sample requires on_load");
                     var process = runtime.Spawn(async caller =>
                     {
-                        var term = await Execution.InvokeAsync(module, function, caller, Arguments(name));
+                        var term = await Execution.InvokeAsync(
+                            module,
+                            function,
+                            caller,
+                            Arguments(name)
+                        );
                         value = Convert.ToBase64String(ExternalTermFormat.Encode(term));
+
                         return Term.A("ok");
                     });
                     if (await process.Completion.WaitAsync(TimeSpan.FromSeconds(15)) is not Atom { Name: "normal" }
@@ -84,6 +96,7 @@ internal static class ManagedLoading
             output.Flush();
         }
         Console.WriteLine($"Initialized {loaded}/{queue.Length}, executed {executed}/{Samples.Count}");
+
         return loaded == queue.Length && executed == Samples.Count ? 0 : 1;
     }
 }

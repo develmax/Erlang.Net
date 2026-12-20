@@ -8,8 +8,14 @@ internal static class ManagedCorpus
         ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
         .Split(Path.PathSeparator).Select(path => MetadataReference.CreateFromFile(path)).ToArray();
 
-    internal static BeamCorpusResult Build(string target, string relative, string source,
-        string library, BeamReleaseBuildProfile? profile, string report)
+    internal static BeamCorpusResult Build(
+        string target,
+        string relative,
+        string source,
+        string library,
+        BeamReleaseBuildProfile? profile,
+        string report
+    )
     {
         string stage = "GenerationFailed";
         try
@@ -20,9 +26,13 @@ internal static class ManagedCorpus
             File.WriteAllText(path, code);
             stage = "RoslynFailed";
             var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(path), path: path);
-            var compilation = CSharpCompilation.Create(Path.GetFileNameWithoutExtension(source),
-                [tree], References, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,
-                    concurrentBuild: false));
+            var compilation = CSharpCompilation.Create(
+                Path.GetFileNameWithoutExtension(source),
+                [tree],
+                References,
+                new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,
+                    concurrentBuild: false)
+            );
             using var image = new MemoryStream();
             var result = compilation.Emit(image);
             if (result.Success)
@@ -35,12 +45,22 @@ internal static class ManagedCorpus
 
             return result.Success
                 ? new(target, "Built", relative)
-                : new(target, stage, relative, string.Join("\n", result.Diagnostics
-                    .Where(d => d.Severity == DiagnosticSeverity.Error).Take(5)));
+                : new(
+                    target,
+                    stage,
+                    relative,
+                    string.Join("\n", result.Diagnostics
+                    .Where(d => d.Severity == DiagnosticSeverity.Error).Take(5))
+                );
         }
         catch (Exception error)
         {
-            return new(target, stage, relative, error.ToString());
+            return new(
+                target,
+                stage,
+                relative,
+                error.ToString()
+            );
         }
     }
 }

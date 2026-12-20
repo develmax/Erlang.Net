@@ -34,6 +34,7 @@ internal sealed class ModuleArrayBuilders
             Methods.Append('}');
         }
         Methods.Append(body).Append("return values;}");
+
         return name + "()";
     }
 }

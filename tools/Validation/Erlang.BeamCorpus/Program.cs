@@ -326,7 +326,14 @@ BeamCorpusResult Compare(string beam)
 
         if (managed)
         {
-            return ManagedCorpus.Build(relative, relativeSource, source, library, profile, report);
+            return ManagedCorpus.Build(
+                relative,
+                relativeSource,
+                source,
+                library,
+                profile,
+                report
+            );
         }
 
         if (profile is not null && Path.GetExtension(profile.SourcePath).Equals(".S", StringComparison.OrdinalIgnoreCase))

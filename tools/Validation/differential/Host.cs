@@ -18,6 +18,7 @@ foreach (var module in modules)
         if (!await definition.LoadAsync(runtime))
         {
             Console.WriteLine("REJECT on_load");
+
             return 2;
         }
         continue;

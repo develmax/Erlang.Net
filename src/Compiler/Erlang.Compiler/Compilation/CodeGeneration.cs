@@ -19,6 +19,7 @@ public static partial class CodeGeneration
     private static string Array<T>(IEnumerable<T> items, Func<T, string> emit, string type)
     {
         var values = items.Select(emit);
+
         return builders is null
             ? "new " + type + "[]{" + string.Join(',', values) + "}"
             : builders.Emit(type, values);
@@ -242,6 +243,7 @@ public static partial class CodeGeneration
         {
             // The metadata fingerprint uses the original inline representation.
             builders = includeAttributes ? new ModuleArrayBuilders() : null;
+
             return EmitModule(module, sourcePath, includeAttributes);
         }
         finally
@@ -256,9 +258,12 @@ public static partial class CodeGeneration
         string className = "ErlangModule_" + string.Concat(module.Name.Select(c => char.IsAsciiLetterOrDigit(c) || c == '_' ? c.ToString() : "_" + ((int)c).ToString("x4", CultureInfo.InvariantCulture)));
 
         string exports = Array(module.DeclaredExports, x => "(" + Quote(x.Name) + "," + x.Arity + ")", "(string Name,int Arity)");
-        string functions = Array(module.DeclaredFunctions,
+        string functions = Array(
+            module.DeclaredFunctions,
             f => "new global::Erlang.Compiler.FunctionDefinition(" + Quote(f.Name) + "," + f.Arity + "," + Clauses(f.Clauses) + ")",
-            "global::Erlang.Compiler.FunctionDefinition");
+            "global::Erlang.Compiler.FunctionDefinition"
+        );
+
         return "// Generated from " + sourcePath.Replace("\n", " ") + "\n#nullable enable\nnamespace Erlang.Generated;\npublic static class " + className + "\n{\npublic static global::Erlang.Compiler.ModuleDefinition Definition {get;} = new(" + Quote(module.Name) + "," + exports + "," + functions + (includeAttributes && module.Attributes.Count != 0 ? "," + Array(
             module.Attributes,
             attribute => ModuleAttributeCodeNames.Constructor + Quote(attribute.Name) + "," + TermCode(attribute.Value) + ")",
