@@ -246,24 +246,24 @@ internal sealed class SourceApplicationController
 
         bool Exited(Term message) => message is TupleTerm { Items: [Atom { Name: ApplicationProtocol.ExitSignal }, Pid from, _] } && from.Equals(root);
         var reason = await context.ReceiveAsync<Term>(message => message is Atom { Name: ApplicationApi.Stop } || Exited(message) ? message : null);
+        if (spec.Module is not null && runtime.Modules.HasExport(spec.Module, ApplicationProtocol.PrepStop, 1))
+        {
+            try
+            {
+                state = await runtime.Modules.Call(
+                    context,
+                    spec.Module,
+                    ApplicationProtocol.PrepStop,
+                    state
+                );
+            }
+            catch (ErlangException)
+            {
+                // application_master keeps the previous state on a failed prep_stop.
+            }
+        }
         if (root is not null && reason is Atom)
         {
-            if (runtime.Modules.HasExport(spec.Module!, ApplicationProtocol.PrepStop, 1))
-            {
-                try
-                {
-                    state = await runtime.Modules.Call(
-                        context,
-                        spec.Module!,
-                        ApplicationProtocol.PrepStop,
-                        state
-                    );
-                }
-                catch (ErlangException)
-                {
-                    // application_master keeps the previous state on a failed prep_stop.
-                }
-            }
             runtime.Exit(context, root, Term.A(ApplicationProtocol.Shutdown));
             await context.ReceiveAsync<Term>(message => Exited(message) ? message : null);
         }

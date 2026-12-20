@@ -65,7 +65,7 @@ internal static class ManagedLoading
                     // Invoke this definition directly. Runtime defaults may already
                     // provide an implementation with the same module name.
                     if (module.OnLoadFunction is not null)
-                        throw new InvalidOperationException("Sample requires on_load");
+                        throw new InvalidOperationException(ManagedLoadingDiagnostics.SampleRequiresOnLoad);
                     var process = runtime.Spawn(async caller =>
                     {
                         var term = await Execution.InvokeAsync(
@@ -80,7 +80,7 @@ internal static class ManagedLoading
                     });
                     if (await process.Completion.WaitAsync(TimeSpan.FromSeconds(15)) is not Atom { Name: "normal" }
                         || value is null)
-                        throw new InvalidOperationException("Sample execution failed");
+                        throw new InvalidOperationException(ManagedLoadingDiagnostics.SampleExecutionFailed);
                     executed++;
                 }
             }
