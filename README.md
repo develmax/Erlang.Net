@@ -1,6 +1,8 @@
 # Erlang.Net
 
-Erlang.Net is an experimental Erlang compiler and runtime written in C# for .NET 10. You can compile an Erlang module to BEAM bytecode or generate C# source. The .NET runtime can execute supported modules from either path, with Erlang terms, local processes and selective receive.
+Experimental Erlang compiler and runtime for .NET 10, written in C#. Compile Erlang to BEAM or C# and run supported modules on .NET.
+
+The runtime includes Erlang terms, local processes and selective receive. See [Contributing](CONTRIBUTING.md) to report a difference from OTP, improve an example or submit a patch.
 
 | Goal | Start here |
 | --- | --- |

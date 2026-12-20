@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2608 - Contributing
+
+Use the [reporting checklist](../CONTRIBUTING.md#report-a-problem) to describe new discrepancies. Existing findings remain open.
+
 ## Part 2607 - Project guide
 
 The example returns the same integer on both .NET paths. The Part 2605 differences remain open. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2608 - Contributing
+
+The [contribution guide](../CONTRIBUTING.md) covers reproducible reports, patches and validation.
+
 ## Part 2607 - Project guide
 
 Both quick-start paths returned 42 on Windows x64. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).

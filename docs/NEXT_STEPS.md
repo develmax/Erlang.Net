@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2608 - Contributing
+
+Select a public license for original code after reviewing [third-party notices](../licenses/README.md) and [source provenance](license-audit.md).
+
 ## Part 2607 - Project guide
 
 Use the quick start for a local smoke test. Continue the Part 2606 profiling work separately. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).

@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2608 - Contributing
+
+The [contribution guide](../CONTRIBUTING.md) explains what evidence to provide. No compatibility classification changed.
+
 ## Part 2607 - Project guide
 
 The quick start verifies a single exported function. Existing compatibility classifications are unchanged. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).
