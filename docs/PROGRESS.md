@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2609 - Project license
+
+The owner selected [Apache-2.0](../LICENSE) for original Erlang.Net code. See the [license audit](license-audit.md) for scope and the [notice index](../licenses/README.md) for third-party terms.
+
 ## Part 2608 - Contributing
 
 The [contribution guide](../CONTRIBUTING.md) covers reproducible reports, patches and validation.

@@ -41,7 +41,7 @@ During development, run the relevant checks from the [validation policy](docs/en
 
 ## Reuse code responsibly
 
-The owner has not selected a public license for the project's original code. The [third-party notices](licenses/README.md) apply to their respective components. See the [license audit](docs/license-audit.md) before importing source or proposing a dependency.
+Original Erlang.Net code is licensed under the [Apache License 2.0](LICENSE). Unless explicitly stated otherwise, contributions intentionally submitted for inclusion are covered by section 5 of that license. Only submit material you have the right to contribute. The [third-party notices](licenses/README.md) apply to their respective components. See the [license audit](docs/license-audit.md) before importing source or proposing a dependency.
 
 - Use the tag and commit in the reference baseline. Keep the reference checkout unchanged.
 - For OTP adaptations, preserve copyright and license notices, identify modifications and record the upstream file, revision, routines and limitations in the [port register](docs/OTP-PORTS.md).

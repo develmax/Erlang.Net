@@ -1,8 +1,8 @@
 # Next steps
 
-## Part 2608 - Contributing
+## Part 2609 - Project license
 
-Select a public license for original code after reviewing [third-party notices](../licenses/README.md) and [source provenance](license-audit.md).
+The [Apache-2.0 decision](license-audit.md) closes the license selection task. Check [third-party notices](../licenses/README.md) when dependencies or shipped assets change.
 
 ## Part 2607 - Project guide
 
