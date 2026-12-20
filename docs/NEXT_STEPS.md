@@ -1,12 +1,16 @@
 # Next steps
 
-## Part 2608 - Standard-stack C# initialization
+## Part 2609 - Standard-stack C# initialization
 
 Extend execution coverage beyond the four direct calls. Check successful Windows port communication and broader OTP application lifecycle behavior. The [P1 report](validation/part-2608/table.md) retains the separate BEAM gaps.
 
-## Part 2607 - Windows OTP to C#
+## Part 2608 - Windows OTP to C#
 
 Split large generated static constructors to reduce Windows stack demand. Investigate source registration collisions, port errors and application loading. Keep [compilation and runtime results](validation/part-2607/README.md) separate.
+
+## Part 2607 - Project guide
+
+Use the quick start for a local smoke test. Continue the Part 2606 profiling work separately. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).
 
 ## Part 2606 - CLR profile
 
