@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2614 - Project license
+
+The [Apache-2.0 decision](license-audit.md) closes the license selection task. Check [third-party notices](../licenses/README.md) when dependencies or shipped assets change.
+
 ## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
 
 Test highly skewed keys, selective outer filters and wider tuples before generalizing the [local thresholds](validation/part-2612/results.md).

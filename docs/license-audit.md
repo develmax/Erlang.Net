@@ -1,5 +1,11 @@
 # License audit
 
+## Current licensing decision
+
+The owner selected [Apache-2.0](../LICENSE) for original Erlang.Net code on 2026-12-20. Third-party terms remain in force. See the [notice index](../licenses/README.md) and [OTP port register](OTP-PORTS.md). This decision supersedes earlier references to a pending choice.
+
+## Historical audit notes
+
 Retained license texts and third-party notices are now collected in [licenses/](../licenses/README.md). Package license names are unchanged; the owner-local draft remains excluded from Git and packaging.
 
 Reference baseline OTP-29.1.1 is Apache-2.0 (`LICENSE.txt` in pinned archive). `OTP-LICENSE.txt` preserves that license verbatim. Module inventory metadata is derived from the source snapshot. Reference implementation files consulted include the language expressions manual, lists BIF source, gen_server/supervisor sources and bif.tab. Runtime/compiler code in this repository is an original implementation of those contracts, not copied source blocks. Future direct ports must retain file copyrights/SPDX notices, identify modifications and preserve applicable NOTICE material.

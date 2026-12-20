@@ -1,5 +1,13 @@
 # Project progress
 
+## Part 2614 - Project license
+
+The owner selected [Apache-2.0](../LICENSE) for original Erlang.Net code. See the [license audit](license-audit.md) for scope and the [notice index](../licenses/README.md) for third-party terms.
+
+## Part 2613 - Contributing
+
+The [contribution guide](../CONTRIBUTING.md) covers reproducible reports, patches and validation.
+
 ## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
 
 Composite exact joins and automatic selection passed local CLI and VS MSBuild checks. See [70 validation cells](validation/part-2612/results.md).
