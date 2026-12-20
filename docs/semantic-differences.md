@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2604 - Managed CLI file input
+
+The CLI and MSBuild ErlangSource now run the file pipeline. CompileModule still parses text without EPP. The file API enforces the module basename and applies supported transforms and lint.
+
 ## Part 2601 - Timeout accounting
 
 The source-based mailbox checks include compilation in the outer time budget. The guest timeout and the cleanup assertions remain unchanged. Matching a release digest gives no additional runtime guarantees.

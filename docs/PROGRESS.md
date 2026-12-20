@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2604 - Managed CLI file input
+
+The installed CLI generated six modules from files. Each compiled and returned the OTP 29.1.1 reference term. See [the checkpoint](changelog/0216.md).
+
 ## Part 2603 - Windows source admission
 
 [Local source checks](changelog/0216.md) passed for all three Windows admission steps.

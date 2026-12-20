@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2604 - Managed CLI file input
+
+The six CLI file cases cover ordinary code, relative and nested headers, include_lib, conditional macros and merl_transform. These checks do not establish general OTP compatibility.
+
 ## Part 2602 - Compiler atom initialization
 
 The compiler registers primordial atoms and the default preload and mandatory module sequence before scanning source. Other loaded modules and scheduling can affect atom identities. RabbitMQ checks cover file identity, loading and module_info(module).

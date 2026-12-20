@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2604 - Managed CLI file input
+
+Extend the [CLI fixtures](../tools/Validation/cli-files) into a differential matrix tracking compilation, execution, diagnostics and BEAM metadata independently.
+
 ## Part 2603 - Windows source admission
 
 Verify all independent groups on the new GitHub head. Keep passive source admission separate from execution results.

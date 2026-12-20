@@ -88,7 +88,7 @@ try
     }
     string generated = args[0] switch
     {
-        "compile" => CodeGeneration.CompileModule(sourceText, sourcePath),
+        "compile" => CodeGeneration.CompileModuleFile(sourcePath, args.Length == 4 ? args[3] : null),
         "preprocess" => CodeGeneration.Preprocess(sourceText, sourcePath, args.Length == 4 ? args[3] : "enable"),
         _ => throw new ArgumentException(ToolDiagnostics.UnknownCommand)
     };
