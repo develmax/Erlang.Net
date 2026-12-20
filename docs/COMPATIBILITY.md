@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2605 - Differential file execution
+
+On the [Windows sample](validation/part-2605/table.md), all 23 valid images matched OTP bytes and native outcomes. Managed C# matched 18 valid outcomes and six rejection categories. BEAM under .NET matched 19 valid outcomes including one load refusal.
+
 ## Part 2604 - Managed CLI file input
 
 The six CLI file cases cover ordinary code, relative and nested headers, include_lib, conditional macros and merl_transform. These checks do not establish general OTP compatibility.

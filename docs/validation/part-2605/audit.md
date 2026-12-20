@@ -1,0 +1,30 @@
+# Manual decisions and runtime audit
+
+Scope is the two CLI file commands at c9a5a5e396556ed031ea3bfb5264b5b8efd2d2f4, the installed consumer and the load and call operations exercised here. Paths below use C for src/Compiler/Erlang.Compiler, P for C/Compilation/Passes and R for src/Runtime/Erlang.Runtime.Core. The [fixture directory](../../../tools/Validation/differential) supplements [CLI cases](../../../tools/Validation/cli-files). Controls exercise both sides of a decision. A negative branch can return a valid value. Coverage of these rules cannot establish absence of other special cases.
+
+| Decision and source | OTP stage | Positive / negative control | Finding |
+|---|---|---|---|
+| tools/Build/Erlang.Tool/Program.cs 54–92 and C/Compilation/Source/CodeGeneration.SourceFile.cs 15–42 | compile file entry | nested / missing | Both use source resolution and EPP. No per-fixture dispatch observed. |
+| C/Syntax/BeamIncludeResolver.cs 15–143 and P/BeamPassCompiler.Source.cs 45–66 | epp include path, source identity | nested and relative / missing | Current directory switches to included file. Missing header rejected. Renamed physical children at 144 require an explicit map outside this CLI. |
+| C/Syntax/BeamIncludeResolver.cs 183 onward | epp include_lib and code path | library / noheader | Application directory or unique versioned fallback, restricted application name and confined relative path. Missing file rejected. See the separate version probes below. Explicit path maps remain unmeasured. |
+| P/BeamPassCompiler.Source.cs 50–66 | epp macro selection | conditional / disabled | Both branches observed. |
+| P/BeamPassCompiler.cs 62–94 | compile options and beam_asm provenance | river deterministic / same file without deterministic on OTP | Default profile records deterministic and drops CompileInfo. Removing the oracle option changed CInf, Dbgi and Line. Reinstating it restored equality. |
+| P/BeamPassCompiler.cs 266 onward | compile parse transforms | quoted / unknown and broken | Built-in export lookup after provider selection. Missing export and failing transform have distinct errors. External code paths are outside this comparison. |
+| P/BeamPassCompiler.cs 164 onward and P/BeamPassCompiler.Managed.cs 62–81 | erl_lint then erl_pp for C# | plain / unbound | Both reject a free variable. Managed projection skips file markers, warnings and EOF. Coordinates and warning preservation need independent checks. |
+| C/Compilation/Source/CodeGeneration.SourceFile.cs 20 and P/BeamPassCompiler.cs 154–159 | compile output filename check | plain / mismatch | Managed rejection uses BEAM wording. BEAM guard depends on CompileInfo cleared for default profile. ERTS later rejects badfile. |
+| C/Syntax/Parser.cs 22–33,165 and P/BeamPassCompiler.Managed.cs | attribute projection vs OTP executable on_load | ready / denied | Managed transformed parser disables on_load, rejecting both at compile time. |
+| C/Compilation/CodeGeneration.cs 80–150,229 and C/Syntax/Ast/ModuleDefinition.cs 52–80 | expression representation vs Core/SSA | lantern, signal / fallback and repeated / twice | Generated code constructs expression objects and registers Execution.InvokeAsync. Guard failure and repeated binding select the alternate branch. No direct IL claim. |
+| P/BeamPassCompiler.cs CompileForms | Core through SSA and beam_asm | river, brook / disabled and fallback | Same pass route, renamed controls retain values. No changes to the independent release compiler work. |
+| R/Modules/ModuleRegistry.OnLoad.cs 237 and R/Modules/ModuleRegistry.PreparedBeam.cs 74 | loader publication | ready / denied | Callback returns ok or refused. BEAM under .NET publishes only the first. bundle also calls river at load. |
+| R/Execution/Beam/BeamExternalImports.cs 19–41 | import resolution | linked / absent | Explicitly selected river resolves. Unselected import fails preparation before catch error:undef. CLR and ERTS return unavailable. |
+| R/Execution/Beam/PreparedBeamImage.cs and C/Syntax/Ast/ModuleDefinition.cs | process execution | worker / waiting | Child message returns 17. Empty mailbox after zero returns expired. No scheduler or throughput equivalence inferred. |
+| R/Native/Drivers/PortOpenOptions.cs and PortChildProcess.cs | open_port | channel requests status zero / catches open error | Only the failure branch ran. OTP returned einval, both .NET paths eacces. bundle propagates the difference. Successful port transfer remains unverified in this environment. |
+| R/Processes/Context/ProcessRuntime.LibrarySelection.cs 78 and src/Otp/Managed/Erlang.Otp.Behaviours/Composition/OtpModules.cs | application startup | tinyapp on ERTS / default and selected CLR hosts | ERTS loads, starts, calls dependencies, stops and unloads p1demo. Both default hosts fail at application:load/1. Selecting application separately reveals a registration conflict for generated C# and missing application_controller:load_application/1 for BEAM. |
+
+## Additional include decisions
+
+The [compiler-only probes](includes.json) use a fresh seed module and identical header contents. In BeamIncludeResolver.ResolveLibrary the direct application directory bypasses version counting. An exact directory beside two versions, a single version alone and an underscore in the name all compile on all paths. With two versions and no exact directory OTP compiles while both CLI commands reject the header with ERL002. An application name containing a hyphen fails on all paths in this layout. The host applies an ASCII name filter. The OTP diagnostic does not establish that it uses the same filter. These probes do not determine which version wins in OTP.
+
+## Limits
+
+The [observations](table.md) and [diagnostics](report.json) concern this corpus only. Neither a working controller boot nor a successful Windows port is assumed. Release manifests, hosted transforms, ASN.1, compiler-generated pass internals and every provider in the repository were not independently audited. No measured evidence here identifies an AST performance bottleneck.

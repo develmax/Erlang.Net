@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2605 - Differential file execution
+
+The [audit](validation/part-2605/audit.md) records default BEAM basename acceptance, C# on_load rejection, dependency resolution, Windows port errors and incomplete application startup in the selected hosts.
+
 ## Part 2604 - Managed CLI file input
 
 The CLI and MSBuild ErlangSource now run the file pipeline. CompileModule still parses text without EPP. The file API enforces the module basename and applies supported transforms and lint.

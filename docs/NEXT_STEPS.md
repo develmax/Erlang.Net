@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2605 - Differential file execution
+
+Profile matching workloads before considering direct CLR lowering. Track basename enforcement, on_load projection, application bootstrap and port errors separately using the [audit](validation/part-2605/audit.md).
+
 ## Part 2604 - Managed CLI file input
 
 Extend the [CLI fixtures](../tools/Validation/cli-files) into a differential matrix tracking compilation, execution, diagnostics and BEAM metadata independently.
