@@ -26,6 +26,7 @@ foreach (var module in modules)
         if (!result.Published)
         {
             Console.WriteLine("REJECT on_load");
+
             return 2;
         }
     }
@@ -36,6 +37,7 @@ var process = runtime.Spawn(async context =>
 {
     var term = await registry.Call(context, modules.Last(), "value");
     Console.WriteLine("ETF " + Convert.ToBase64String(ExternalTermFormat.Encode(term)));
+
     return Term.A("ok");
 });
 var reason = await process.Completion.WaitAsync(TimeSpan.FromSeconds(10));

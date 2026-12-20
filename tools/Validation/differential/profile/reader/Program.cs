@@ -28,4 +28,7 @@ foreach (var e in log.Events)
 }
 
 Console.WriteLine(counts.Values.Sum());
-File.WriteAllText(args[1], JsonSerializer.Serialize(counts.OrderByDescending(p => p.Value).ToDictionary(), new JsonSerializerOptions { WriteIndented = true }));
+File.WriteAllText(
+    args[1],
+    JsonSerializer.Serialize(counts.OrderByDescending(p => p.Value).ToDictionary(), new JsonSerializerOptions { WriteIndented = true })
+);
