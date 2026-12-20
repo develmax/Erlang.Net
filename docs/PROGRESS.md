@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2607 - Project guide
+
+Both quick-start paths returned 42 on Windows x64. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).
+
 ## Part 2606 - CLR profile
 
 Measured four matching CLI workloads and repeated P1. See the [profile](validation/part-2606/profile.md).
