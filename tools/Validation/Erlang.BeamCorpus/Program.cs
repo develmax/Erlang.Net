@@ -2,6 +2,9 @@ using System.Text.Json;
 using System.Diagnostics;
 using Erlang.Compiler;
 
+if (args is ["--load-managed", var runDirectory])
+    return await ManagedLoading.CheckAsync(Path.GetFullPath(runDirectory));
+
 if (args is ["--generate-asn1", var schemaPath, var outputDirectory, .. var asnOptions])
 {
     try
@@ -49,6 +52,7 @@ if (BeamCorpusOptions.Parse(args) is not { } options)
     return 2;
 }
 
+bool managed = Environment.GetEnvironmentVariable("ERLANG_CORPUS_CSHARP") == "1";
 bool measure = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_TIMINGS") == "1";
 bool recordProgress = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_PROGRESS") == "1";
 long setupStart = measure ? Stopwatch.GetTimestamp() : 0;
@@ -208,7 +212,7 @@ if (elapsedByModule is not null)
 }
 Console.WriteLine(JsonSerializer.Serialize(counts));
 
-return results.Length != 0 && results.All(result => result.Status == "Equal") ? 0 : 1;
+return results.Length != 0 && results.All(result => result.Status == (managed ? "Built" : "Equal")) ? 0 : 1;
 
 static string[]? ReadModuleSelection(string path)
 {
@@ -317,6 +321,18 @@ BeamCorpusResult Compare(string beam)
                 profile,
                 sourceHeaders,
                 publicKeyIncludePaths
+            );
+        }
+
+        if (managed)
+        {
+            return ManagedCorpus.Build(
+                relative,
+                relativeSource,
+                source,
+                library,
+                profile,
+                report
             );
         }
 

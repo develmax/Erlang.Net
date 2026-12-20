@@ -17,3 +17,14 @@ Each run copies the shared CLI fixtures, adds independent sources and renames tw
 Returns are ETF, compared by binary identity or by OTP exact term equality on decoding. Load refusal is a distinct expected outcome. Negative cases require exit 1, a category diagnostic and no artifact. Diagnostic text and offsets remain available for inspection. SHA-256 covers complete artifacts. Differing chunk names localize metadata drift. Absolute paths and timing make the JSON run-specific. The port probe invokes the standard Windows command interpreter with a fixed exit command and returns errors as data. Its outcome depends on child process permissions.
 
 Run `py -3 tools/Validation/differential/includes.py $erl $cli` separately for five compiler-only library directory controls. The printed directory contains includes.json. The command records compiler exits without treating differences as infrastructure failure.
+
+Run the independent controls with the same arguments as the main suite.
+
+```powershell
+py -3 tools/Validation/differential/controls/run.py $erl $cli $feed
+```
+
+These cases stay outside the fixed P1 cohort. The lifecycle check verifies callback arguments,
+a live root process, shutdown before stop/1, callback state, duplicate loads and transitions
+in both default and explicitly selected application modes. The large case exercises
+6,000 clauses on the normal CLR stack. Both compare returned terms with native OTP.

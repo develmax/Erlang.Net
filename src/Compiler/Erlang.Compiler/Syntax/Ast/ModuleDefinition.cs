@@ -32,7 +32,7 @@ public sealed partial record ModuleDefinition(
     internal bool AutomaticInlining { get; init; }
     internal bool AutomaticInliningDisabled { get; init; }
     internal int? AutomaticInlineSize { get; init; }
-    internal string? OnLoadFunction { get; init; }
+    public string? OnLoadFunction { get; init; }
     internal IReadOnlySet<(string Name, int Arity)> InlineTargets { get; init; } = new HashSet<(string, int)>();
 
     private IReadOnlyList<(string Name, int Arity)>? declaredNifs;
@@ -53,48 +53,92 @@ public sealed partial record ModuleDefinition(
 
     internal void RegisterLiteralView819(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
     {
+        if (OnLoadFunction is not null)
+            throw new InvalidOperationException(CodeGenerationDiagnostics.OnLoadRequiresAsyncRegistration);
+        PublishSource(registry, literalView);
+    }
+
+    public async Task<bool> LoadAsync(ProcessRuntime runtime)
+    {
+        var registry = runtime.Modules;
+        if (OnLoadFunction is { } callback)
+        {
+            Otp.OtpModules.Register(registry);
+            var descriptor = DescribeSource();
+
+            return await registry.LoadSourceOnLoadAsync(
+                runtime,
+                new SourceOnLoadPlan(
+                    Name,
+                    this,
+                    descriptor,
+                    (context, image) => Execution.InvokeAsync(
+                        this,
+                        callback,
+                        context,
+                        [],
+                        image
+                    ),
+                    (target, image) => PublishExports(target, image, descriptor)
+                )
+            );
+        }
+
+        PublishSource(registry, null);
+
+        return true;
+    }
+
+    private void PublishSource(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
+    {
         using var source = registry.EnterSourceMutation();
         Otp.OtpModules.Register(registry);
         registry.ApplySourceCode(target =>
         {
-            AtomNameRegistry.Observe(Name);
-            foreach (string atom in ScannedAtomNames)
-                AtomNameRegistry.Observe(atom);
-            foreach (var function in Functions)
-                AtomNameRegistry.Observe(function.Name);
             target.PublishModule(Name);
             var image = literalView is null ? target.CurrentCodeImage(Name)! : target.CreateSourceLiteralImage819(Name);
-            foreach (var export in Exports)
-                target.RegisterCanonicalSource507(
-                    Name,
-                    export.Name,
-                    export.Arity,
-                    (c, a) => Execution.InvokeAsync(
-                        this,
-                        export.Name,
-                        c,
-                        a,
-                        image
-                    ),
-                    this
-                );
-            target.PublishModule(Name);
-            target.PublishModuleCode(
-                Name,
-                new ModuleCodeDescriptor(
-                    Functions.Select(function => (function.Name, function.Arity)),
-                    Exports,
-                    new BitString(MD5.HashData(Encoding.UTF8.GetBytes(CodeGeneration.ModuleCode(this, string.Empty, false)))),
-                    ModuleCodeFingerprints.Compilation(typeof(ModuleDefinition)),
-                    Cons.From(Attributes.Select(attribute => Term.Tuple(Term.A(attribute.Name), ModuleCodeAttributes.Values(attribute.Value)))),
-                    this,
-                    NativeRecords
-                )
-                {
-                    DeclaredNifs = this.DeclaredNifs
-                }
-            );
+            PublishExports(target, image, DescribeSource());
             literalView?.BindImage819(target, image);
         });
     }
+
+    private void PublishExports(ModuleRegistry target, ModuleCodeImage image, ModuleCodeDescriptor descriptor)
+    {
+        AtomNameRegistry.Observe(Name);
+        foreach (string atom in ScannedAtomNames)
+            AtomNameRegistry.Observe(atom);
+        foreach (var function in Functions)
+            AtomNameRegistry.Observe(function.Name);
+        target.PublishModule(Name);
+        foreach (var export in Exports)
+            target.RegisterCanonicalSource507(
+                Name,
+                export.Name,
+                export.Arity,
+                (c, a) => Execution.InvokeAsync(
+                    this,
+                    export.Name,
+                    c,
+                    a,
+                    image
+                ),
+                this
+            );
+        target.PublishModule(Name);
+        target.PublishModuleCode(Name, descriptor);
+    }
+
+    private ModuleCodeDescriptor DescribeSource() =>
+        new ModuleCodeDescriptor(
+            Functions.Select(function => (function.Name, function.Arity)),
+            Exports,
+            new BitString(MD5.HashData(Encoding.UTF8.GetBytes(CodeGeneration.ModuleCode(this, string.Empty, false)))),
+            ModuleCodeFingerprints.Compilation(typeof(ModuleDefinition)),
+            Cons.From(Attributes.Select(attribute => Term.Tuple(Term.A(attribute.Name), ModuleCodeAttributes.Values(attribute.Value)))),
+            this,
+            NativeRecords
+        )
+        {
+            DeclaredNifs = this.DeclaredNifs
+        };
 }

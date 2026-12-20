@@ -30,7 +30,7 @@ public sealed partial class Parser
     private bool Transformed { get; init; }
 
     internal static ModuleDefinition ParseTransformedForms(string source) =>
-        new Parser(source) { Transformed = true }.ParseModule();
+        new Parser(source, Lexer.Scan(source, false), allowBeamOnLoad: true) { Transformed = true }.ParseModule();
 
     private Token Current => tokens[position];
 

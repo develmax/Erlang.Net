@@ -139,16 +139,21 @@ public sealed partial class ModuleRegistry
             }
             try
             {
-                int label = ticket.Prepared.Code.OnLoadEntryLabel!.Value;
-                BeamLinkedFunction function = ticket.Prepared.Code.Functions.Single(entry => entry.EntryLabel == label);
-                returned = await BeamRegisterInterpreter.ExecuteLocal(
-                    context,
-                    ticket.Prepared.Code,
-                    function,
-                    Array.Empty<Term>(),
-                    Array.Empty<Term>(),
-                    ticket.Prepared.ExecutionIdentity
-                );
+                if (ticket.Source is { } source)
+                    returned = await source.Invoke(context, ticket.CodeImage);
+                else
+                {
+                    int label = ticket.Prepared.Code.OnLoadEntryLabel!.Value;
+                    BeamLinkedFunction function = ticket.Prepared.Code.Functions.Single(entry => entry.EntryLabel == label);
+                    returned = await BeamRegisterInterpreter.ExecuteLocal(
+                        context,
+                        ticket.Prepared.Code,
+                        function,
+                        Array.Empty<Term>(),
+                        Array.Empty<Term>(),
+                        ticket.Prepared.ExecutionIdentity
+                    );
+                }
             }
             finally
             {
@@ -213,6 +218,13 @@ public sealed partial class ModuleRegistry
             {
                 if (loadedModules.ContainsKey(ticket.Module))
                     registry.DeleteModule(ticket.Module);
+                if (ticket.Source is { } plan)
+                {
+                    registry.codeImages[ticket.Module] = ticket.CodeImage;
+                    plan.Publish(registry, ticket.CodeImage);
+
+                    return;
+                }
                 for (int index = 0; index < ticket.Prepared.Code.Exports.Count; index++)
                 {
                     BeamLinkedFunction function = ticket.Prepared.Code.Exports[index];
@@ -237,6 +249,39 @@ public sealed partial class ModuleRegistry
     public async Task<BeamOnLoadResult> LoadPreparedOnLoadAsync(ProcessRuntime runtime, PreparedBeamImage image)
     {
         BeamOnLoadTicket ticket = await ModifySourceCodeAsync(() => StagePreparedOnLoad(image)).ConfigureAwait(false);
+
+        return await LoadTicketAsync(runtime, ticket).ConfigureAwait(false);
+    }
+
+    internal async Task<bool> LoadSourceOnLoadAsync(ProcessRuntime runtime, SourceOnLoadPlan plan)
+    {
+        var ticket = await ModifySourceCodeAsync(() =>
+        {
+            lock (gate)
+            {
+                ThrowIfSourceClosing();
+                if (pendingBeamImages.ContainsKey(plan.Name))
+                    throw new InvalidOperationException(BeamOnLoadDiagnostics.BusyModule);
+                if (loadedModules.ContainsKey(plan.Name) && oldCode.ContainsKey(plan.Name))
+                    throw new InvalidOperationException(BeamOnLoadDiagnostics.OldGeneration);
+                var generation = new BeamPendingGeneration(
+                    codeImages.GetValueOrDefault(plan.Name),
+                    oldCode.GetValueOrDefault(plan.Name)?.Image,
+                    codeDescriptors.GetValueOrDefault(plan.Name),
+                    functions.Where(entry => entry.Key.Module == plan.Name).ToDictionary(entry => entry.Key, entry => entry.Value)
+                );
+                var pending = new BeamOnLoadTicket(this, plan, generation);
+                pendingBeamImages.Add(plan.Name, pending);
+
+                return pending;
+            }
+        }).ConfigureAwait(false);
+
+        return (await LoadTicketAsync(runtime, ticket).ConfigureAwait(false)).Published;
+    }
+
+    private async Task<BeamOnLoadResult> LoadTicketAsync(ProcessRuntime runtime, BeamOnLoadTicket ticket)
+    {
         ProcessHandle callback;
         try
         {
@@ -260,7 +305,8 @@ public sealed partial class ModuleRegistry
             BeamOnLoadCallbackOutcome outcome = await ticket.Outcome.ConfigureAwait(false);
             Term down = await callback.Completion.ConfigureAwait(false);
             await ticket.CallbackQuiescence.ConfigureAwait(false);
-            bool keep = down is Atom { Name: BeamOnLoadNames.Ok };
+            bool keep = down is Atom { Name: BeamOnLoadNames.Ok }
+                && (ticket.Source is null || outcome.Returned is Atom { Name: BeamOnLoadNames.Ok });
             bool published = keep
                 ? await ModifySourceCodeAsync(() => FinishPendingOnLoad(ticket, true)).ConfigureAwait(false)
                 : await ModifyCodeAsync(() => FinishPendingOnLoad(ticket, false)).ConfigureAwait(false);

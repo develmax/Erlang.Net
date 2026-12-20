@@ -104,11 +104,11 @@ public sealed partial class ModuleRegistry
             origin = NifImageAdmissionOrigin.Current;
         }
         else if (pending is not null && ReferenceEquals(pending.CodeImage, caller.Image)
-            && (ReferenceEquals(pending, caller.Owner) || ReferenceEquals(pending.Prepared, caller.Owner)))
+            && (ReferenceEquals(pending, caller.Owner) || ReferenceEquals(pending.ExecutionOwner, caller.Owner)))
         {
             if (pending.CurrentPhase is not (BeamOnLoadPhase.Staged or BeamOnLoadPhase.Running))
                 throw new NifImageAdmissionException(NifImageAdmissionFailure.UnknownImage);
-            target = pending.Prepared.Descriptor;
+            target = pending.Descriptor;
             previousNifImage = current ?? previous?.Image;
             origin = NifImageAdmissionOrigin.PendingOnLoad;
         }
@@ -196,7 +196,7 @@ public sealed partial class ModuleRegistry
             throw new NifImageAdmissionException(NifImageAdmissionFailure.GenerationChanged);
         if (generation.Origin == NifImageAdmissionOrigin.PendingOnLoad
             && (pending is null || !ReferenceEquals(pending.CodeImage, reservation.Image)
-                || !ReferenceEquals(pending.Prepared.Descriptor, generation.TargetDescriptor)
+                || !ReferenceEquals(pending.Descriptor, generation.TargetDescriptor)
                 || pending.CurrentPhase is not (BeamOnLoadPhase.Staged or BeamOnLoadPhase.Running)))
             throw new NifImageAdmissionException(NifImageAdmissionFailure.GenerationChanged);
         generation.Context.Runtime.ThrowIfHalted();

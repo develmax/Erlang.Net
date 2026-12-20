@@ -1,0 +1,14 @@
+# application_controller: commands — 1
+
+Generated from the baseline-bound compatibility ledger. Edit the ledger, then regenerate. Rendering this snapshot does not revalidate current implementation bindings, refresh runtime registration counts or grant compatibility credit.
+
+[Module index](index.md) · [All modules](../../API_COMPATIBILITY.md)
+
+| Command | Compatibility | Audited scope | Evidence | Unresolved limits |
+| --- | --- | --- | --- | --- |
+| `application_controller:get_env/2` | Needs verification for 100% compatibility | Read a local application environment value or the missing-key fallback. | [Full evidence](../evidence/d8980b3aeb6e35febfa24ef9fa9a9af8b96ca095f193c3889c832299990e409c-001.md) | Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified. |
+| `application_controller:get_env/3` | Needs verification for 100% compatibility | Read a local application environment value or the missing-key fallback. | [Full evidence](../evidence/fbe653997983491ed248a9a9717ed5622b7f6ace36d6120abdb2878a692e4c0b-001.md) | Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified. |
+| `application_controller:load_application/1` | Needs verification for 100% compatibility | Load a local application specification. | [Full evidence](../evidence/c0f98eb98cd184c13a1ed230c1961e216e79c19eee911c993c7be28786b7c5d4-001.md) | Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified. |
+| `application_controller:start_application/2` | Needs verification for 100% compatibility | Start a local temporary application. | [Full evidence](../evidence/f200e26b6d2b7fae5c12286dab35967e37eaa6222fee30f2a7047979f78f47b8-001.md) | Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified. |
+| `application_controller:stop_application/1` | Needs verification for 100% compatibility | Stop a local application. | [Full evidence](../evidence/99e7e7c4d5d5fa3d6f85043eb2a79ffd5ee8ada1408efd1c6120d8b9240ebb7f-001.md) | Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified. |
+| `application_controller:unload_application/1` | Needs verification for 100% compatibility | Unload a stopped local application. | [Full evidence](../evidence/7b3066f1b227d197515ac4c2c55eee2700c23bde8537981700acf44fcdab3d95-001.md) | Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified. |

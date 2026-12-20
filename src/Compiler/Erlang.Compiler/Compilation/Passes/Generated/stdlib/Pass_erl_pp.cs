@@ -1881,7 +1881,7 @@ internal static partial class Pass_erl_pp
         if (arg0 is object[] { Length: 4 } tuple220 && tuple220[0] is "call" && tuple220[2] is object[] { Length: 4 } tuple221 && tuple221[0] is "remote" && tuple221[2] is object[] { Length: 3 } tuple222 && tuple222[0] is "atom" && tuple221[3] is object[] { Length: 3 } tuple223 && tuple223[0] is "atom")
         {
             object temp224 = Builtin("erlang", "length", new object[] { tuple220[3] });
-            object temp225 = Pass_erl_internal.Run_bif_3(tuple222[2], tuple223[2], temp224);
+            object temp225 = Pass_erl_pp.AbbreviateBif(tuple222[2], tuple223[2], temp224);
             if (temp225 is "true" && Guard(() =>
             {
                 return Binary("=/=", tuple223[2], "float");

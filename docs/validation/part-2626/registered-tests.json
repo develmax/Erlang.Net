@@ -1,0 +1,65 @@
+{
+  "Head": "52c01269cdf974d375feb892553cd7b0fd06060c",
+  "Source": "https://github.com/develmax/Erlang.Net/actions/runs/50677289598/artifacts/17387913443",
+  "Report": "tests.json",
+  "ReportSha256": "F3677E749B19787EA47C1F5D969AB4C1FB27DBDD7555A90FFD416EFDBB85B033",
+  "Passed": 10745,
+  "Failed": 0,
+  "Selected": [
+    {
+      "Name": "mfa/application:ensure_started/1",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "mfa/application:load/1",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "mfa/application:start/1",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "mfa/application:stop/1",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "mfa/application:unload/1",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "mfa/application_controller:get_env/2",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "mfa/application_controller:get_env/3",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "mfa/application_controller:load_application/1",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "mfa/application_controller:start_application/2",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "mfa/application_controller:stop_application/1",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "mfa/application_controller:unload_application/1",
+      "Status": "Passed",
+      "Milliseconds": 15
+    }
+  ]
+}

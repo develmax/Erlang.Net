@@ -1,5 +1,13 @@
 # Project progress
 
+## Part 2616 - Standard-stack C# initialization
+
+The [standard-stack run](validation/part-2608/README.md) generated, compiled and initialized 1,366 Windows OTP modules. The C# path matched all 30 P1 observations.
+
+## Part 2615 - Windows OTP to C#
+
+The [Windows OTP C# run](validation/part-2607/README.md) generated and compiled all 1,366 release targets independently. Execution coverage remains partial.
+
 ## Part 2614 - Project license
 
 The owner selected [Apache-2.0](../LICENSE) for original Erlang.Net code. See the [license audit](license-audit.md) for scope and the [notice index](../licenses/README.md) for third-party terms.

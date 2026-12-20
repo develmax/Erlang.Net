@@ -300,6 +300,7 @@
         "The Windows corpus exercises a finite set of inputs. Independent source programs, unselected external transforms, build options outside this set and other targets need further comparison."
       ],
       "Implemented": [
+        "Windows OTP 29.1.1 produced 1,366 individually compiled and initialized C# modules on the default stack. Four direct sample calls and 30 P1 observations matched. Full execution parity is unverified.",
         "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
         "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",
         "Part 1989 passed all 10,410 managed cases and the complete linked gate. The release has 513 byte-exact files and 48 new normalized bodies with zero losses.",
@@ -990,6 +991,7 @@
       ],
       "Id": "C# kernel",
       "Implemented": [
+        "Part 2626 adds five application and six application_controller exports for local specifications and temporary starts. Full OTP configuration and distributed control remain unverified.",
         "Application environment, logging and RPC implementations with a public registration entry",
         "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion."
       ],

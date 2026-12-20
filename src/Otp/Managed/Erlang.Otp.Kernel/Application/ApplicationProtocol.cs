@@ -68,4 +68,16 @@ internal static class ApplicationProtocol
     internal const string Deadlock = "deadlock";
     internal const string ReqidsSize = "reqids_size";
     internal const string MissingFile = "no such file or directory";
+    internal const string ExitSignal = "EXIT";
+    internal const string BadApplication = "bad_application";
+    internal const string BadReturn = "bad_return";
+    internal const string Env = "env";
+    internal const string InvalidRestartType = "invalid_restart_type";
+    internal const string Kernel = "kernel";
+    internal const string Normal = "normal";
+    internal const string NotLoaded = "not_loaded";
+    internal const string NotStarted = "not_started";
+    internal const string Running = "running";
+    internal const string Shutdown = "shutdown";
+    internal const string Stdlib = "stdlib";
 }

@@ -6595,5 +6595,104 @@
     "CompatibilityLedger": "mfa-compatibility.json",
     "Evidence": "mfa/rpc:call/5",
     "Limits": "Single direct contract case plus feature regressions; complete error/options and OTP differential verification pending"
+  },
+  {
+    "Module": "application",
+    "Function": "ensure_started",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application:ensure_started/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application",
+    "Function": "load",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application:load/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application",
+    "Function": "start",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application:start/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application",
+    "Function": "stop",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application:stop/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application",
+    "Function": "unload",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application:unload/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application_controller",
+    "Function": "get_env",
+    "Arity": 2,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application_controller:get_env/2",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application_controller",
+    "Function": "get_env",
+    "Arity": 3,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application_controller:get_env/3",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application_controller",
+    "Function": "load_application",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application_controller:load_application/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application_controller",
+    "Function": "start_application",
+    "Arity": 2,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application_controller:start_application/2",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application_controller",
+    "Function": "stop_application",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application_controller:stop_application/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+  },
+  {
+    "Module": "application_controller",
+    "Function": "unload_application",
+    "Arity": 1,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/application_controller:unload_application/1",
+    "Limits": "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
   }
 ]

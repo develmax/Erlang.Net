@@ -7788,6 +7788,9 @@ foreach (var export in exportRegistry.Exports.Where(export => Erlang.Tests.Funct
 
         await using var runtime = new ProcessRuntime(output: output);
 
+        if (export.Module is "application" or "application_controller")
+            OtpModules.Register(runtime.Modules);
+
         var process = runtime.Spawn(async c =>
 
         {
@@ -7807,6 +7810,22 @@ foreach (var export in exportRegistry.Exports.Where(export => Erlang.Tests.Funct
             (Term[] Args, Term Expected)? pure = (export.Module, export.Function, export.Arity) switch
 
             {
+
+                ("application", "load", 1) or ("application_controller", "load_application", 1) =>
+                    ([Term.Tuple(Term.A("application"), Term.A("sample"), Nil.Value)], Term.A("ok")),
+
+                ("application", "start" or "ensure_started" or "unload", 1) or ("application_controller", "unload_application", 1) =>
+                    ([Term.A("sample")], Term.Tuple(Term.A("error"), Term.Tuple(Term.A("not_loaded"), Term.A("sample")))),
+
+                ("application_controller", "start_application", 2) =>
+                    ([Term.A("sample"), Term.A("temporary")], Term.Tuple(Term.A("error"), Term.Tuple(Term.A("not_loaded"), Term.A("sample")))),
+
+                ("application", "stop", 1) or ("application_controller", "stop_application", 1) =>
+                    ([Term.A("sample")], Term.Tuple(Term.A("error"), Term.Tuple(Term.A("not_started"), Term.A("sample")))),
+
+                ("application_controller", "get_env", 2) => ([Term.A("sample"), Term.A("key")], Term.A("undefined")),
+
+                ("application_controller", "get_env", 3) => ([Term.A("sample"), Term.A("key"), Term.I(42)], Term.I(42)),
 
                 ("erlang", "length", 1) => ([Term.List(Term.I(1), Term.I(2))], Term.I(2)),
 

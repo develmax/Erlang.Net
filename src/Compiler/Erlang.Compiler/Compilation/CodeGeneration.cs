@@ -13,7 +13,17 @@ public static partial class CodeGeneration
 
     private static string Quote(string text) => JsonSerializer.Serialize(text);
 
-    private static string Array<T>(IEnumerable<T> items, Func<T, string> emit, string type) => "new " + type + "[]{" + string.Join(',', items.Select(emit)) + "}";
+    [ThreadStatic]
+    private static ModuleArrayBuilders? builders;
+
+    private static string Array<T>(IEnumerable<T> items, Func<T, string> emit, string type)
+    {
+        var values = items.Select(emit);
+
+        return builders is null
+            ? "new " + type + "[]{" + string.Join(',', values) + "}"
+            : builders.Emit(type, values);
+    }
 
     public static string TermCode(Term term) => term switch
     {
@@ -228,17 +238,37 @@ public static partial class CodeGeneration
 
     internal static string ModuleCode(ModuleDefinition module, string sourcePath, bool includeAttributes = true)
     {
+        var previous = builders;
+        try
+        {
+            // The metadata fingerprint uses the original inline representation.
+            builders = includeAttributes ? new ModuleArrayBuilders() : null;
+
+            return EmitModule(module, sourcePath, includeAttributes);
+        }
+        finally
+        {
+            builders = previous;
+        }
+    }
+
+    private static string EmitModule(ModuleDefinition module, string sourcePath, bool includeAttributes)
+    {
         module = module with { SourceFilePath = sourcePath };
         string className = "ErlangModule_" + string.Concat(module.Name.Select(c => char.IsAsciiLetterOrDigit(c) || c == '_' ? c.ToString() : "_" + ((int)c).ToString("x4", CultureInfo.InvariantCulture)));
 
-        return "// Generated from " + sourcePath.Replace("\n", " ") + "\n#nullable enable\nnamespace Erlang.Generated;\npublic static class " + className + "\n{\npublic static global::Erlang.Compiler.ModuleDefinition Definition {get;} = new(" + Quote(module.Name) + ",new (string Name,int Arity)[]{" + string.Join(',', module.DeclaredExports.Select(x => "(" + Quote(x.Name) + "," + x.Arity + ")")) + "},new global::Erlang.Compiler.FunctionDefinition[]{" + string.Join(
-            ',',
-            module.DeclaredFunctions.Select(f => "new global::Erlang.Compiler.FunctionDefinition(" + Quote(f.Name) + "," + f.Arity + "," + Clauses(f.Clauses) + ")")
-        ) + "}" + (includeAttributes && module.Attributes.Count != 0 ? "," + Array(
+        string exports = Array(module.DeclaredExports, x => "(" + Quote(x.Name) + "," + x.Arity + ")", "(string Name,int Arity)");
+        string functions = Array(
+            module.DeclaredFunctions,
+            f => "new global::Erlang.Compiler.FunctionDefinition(" + Quote(f.Name) + "," + f.Arity + "," + Clauses(f.Clauses) + ")",
+            "global::Erlang.Compiler.FunctionDefinition"
+        );
+
+        return "// Generated from " + sourcePath.Replace("\n", " ") + "\n#nullable enable\nnamespace Erlang.Generated;\npublic static class " + className + "\n{\npublic static global::Erlang.Compiler.ModuleDefinition Definition {get;} = new(" + Quote(module.Name) + "," + exports + "," + functions + (includeAttributes && module.Attributes.Count != 0 ? "," + Array(
             module.Attributes,
             attribute => ModuleAttributeCodeNames.Constructor + Quote(attribute.Name) + "," + TermCode(attribute.Value) + ")",
             "global::Erlang.Compiler.ModuleAttribute"
-        ) : string.Empty) + ")" + NativeModuleInitializer(module, includeAttributes) + ";\npublic static void Register(global::Erlang.ModuleRegistry registry)=>Definition.Register(registry);" + (includeAttributes ? GeneratedSourcePreparationCodeNames190.Entry : string.Empty) + "\n}\n";
+        ) : string.Empty) + ")" + NativeModuleInitializer(module, includeAttributes) + ";\npublic static void Register(global::Erlang.ModuleRegistry registry)=>Definition.Register(registry);" + (includeAttributes ? GeneratedSourcePreparationCodeNames190.Entry : string.Empty) + builders?.Methods + "\n}\n";
     }
 
     public static string Preprocess(string source, string path, string nullableContext = "enable")
@@ -396,6 +426,8 @@ public static partial class CodeGeneration
         var fields = new List<string>();
         if (includeLoadingMetadata && module.ScannedAtomNames.Count != 0)
             fields.Add(ModuleAtomCodeNames.Initializer + Array(module.ScannedAtomNames, Quote, ModuleAtomCodeNames.StringType));
+        if (module.OnLoadFunction is { } callback)
+            fields.Add("OnLoadFunction=" + Quote(callback));
         if (module.SourceFilePath is not null)
             fields.Add("SourceFilePath=" + Quote(module.SourceFilePath));
         if (module.NativeRecords.Count != 0)

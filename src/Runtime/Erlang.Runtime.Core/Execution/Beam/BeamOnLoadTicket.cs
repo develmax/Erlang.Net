@@ -5,7 +5,7 @@ public sealed class BeamOnLoadTicket
     internal BeamOnLoadTicket(ModuleRegistry owner, PreparedBeamImage image, BeamPendingGeneration generation)
     {
         Owner = owner;
-        Prepared = image;
+        prepared = image;
         Generation = generation;
         CodeImage = image.ExecutionIdentity.Image;
     }
@@ -14,10 +14,20 @@ public sealed class BeamOnLoadTicket
     {
         get;
     }
-    internal PreparedBeamImage Prepared
+    private readonly PreparedBeamImage? prepared;
+    internal PreparedBeamImage Prepared => prepared ?? throw new InvalidOperationException(BeamOnLoadDiagnostics.InvalidState);
+    internal SourceOnLoadPlan? Source { get; }
+    internal ModuleCodeDescriptor Descriptor => Source?.Descriptor ?? Prepared.Descriptor;
+    internal object ExecutionOwner => Source?.Owner ?? Prepared;
+
+    internal BeamOnLoadTicket(ModuleRegistry owner, SourceOnLoadPlan source, BeamPendingGeneration generation)
     {
-        get;
+        Owner = owner;
+        Source = source;
+        Generation = generation;
+        CodeImage = new ModuleCodeImage(source.Name, source.Owner);
     }
+
     internal BeamPendingGeneration Generation
     {
         get;
@@ -40,7 +50,7 @@ public sealed class BeamOnLoadTicket
     internal TaskCompletionSource<BeamOnLoadCallbackOutcome> OutcomeCompletion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal TaskCompletionSource CallbackUnwound { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     public Task CallbackQuiescence => CallbackUnwound.Task;
-    public string Module => Prepared.Name;
+    public string Module => CodeImage.Module;
     public BeamOnLoadPhase Phase => Owner.PendingOnLoadPhase(this);
     public Task<BeamOnLoadCallbackOutcome> Outcome => OutcomeCompletion.Task;
 }
