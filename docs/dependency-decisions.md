@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2606 - CLR profile
+
+The validation reader uses Microsoft.Diagnostics.Tracing.TraceEvent 3.1.21 (MIT, Microsoft PerfView) to resolve EventPipe stacks offline. No shipped dependency.
+
 ## Part 2602 - Compiler atom initialization
 
 Reuse Erlang.Net AtomNameTable, OtpBuildRules and BeamLinkedCodeReader. Derive initial names from pinned OTP 29.1.1 make_tables inputs and compile boot modules with Erlang.Net. Upstream OTP source is Apache-2.0. No new dependency or third-party project input is needed at runtime.

@@ -212,6 +212,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Packaged CLI failed' }
         & artifacts/local-tool/erlang.exe compile examples/HelloHybrid/map_source.erl artifacts/tool-map_source.g.cs
         if ($LASTEXITCODE -ne 0) { throw 'Packaged CLI map compilation failed' }
+        & (Join-Path $PSScriptRoot 'Validation/test-cli-files.ps1')
     }
     if ($Part -in @('Runtime', 'RuntimeEvidence') -and -not $SkipPackage) {
         # Package the CLI beside the complete runtime report, so readiness

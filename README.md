@@ -83,7 +83,7 @@ Validate build integration and a local NuGet consumer:
 pwsh -File tools/validate.ps1
 ```
 
-No packages are published. The prototype package targets net10.0. Install the local tool package to run `dotnet erlang compile INPUT OUTPUT`; without installation, use the DLL command above. Compilation currently emits AST construction code evaluated by the C# runtime, rather than direct native lowering of every operation.
+No packages are published. The prototype package targets net10.0. Install the local tool package to run `dotnet erlang compile INPUT.erl OUTPUT.g.cs [otp-lib-directory]`; without installation, use the DLL command above. The source basename must match the module. Like MSBuild ErlangSource, compile uses CompileModuleFile for EPP, supported parse transforms and lint. Relative headers can be nested. For -include_lib pass the parent of the application directories as the optional third path. CompileModule(string, string) takes unpreprocessed text and does not expand macros or load headers. Compilation currently emits AST construction code evaluated by the C# runtime, rather than direct native lowering of every operation.
 
 Source formatting: `dotnet run --project tools/Build/Erlang.Style -- --write .`. The full validation script checks layout with `--check`. This development tool uses the pinned SDK's Roslyn formatter and repository-specific spacing/argument rules; it does not process native-Erlang hybrid Program.cs. Detailed numbered work history is indexed in [CHANGELOG](CHANGELOG.md); append only to its latest volume, rolling over at 32 KiB or 400 lines.
 

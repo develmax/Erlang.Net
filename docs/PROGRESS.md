@@ -1,5 +1,17 @@
 # Project progress
 
+## Part 2606 - CLR profile
+
+Measured four matching CLI workloads and repeated P1. See the [profile](validation/part-2606/profile.md).
+
+## Part 2605 - Differential file execution
+
+The [file comparison](validation/part-2605/table.md) now executes a shared 29-input corpus through both CLI commands and the OTP oracle. See the [runtime audit](validation/part-2605/audit.md).
+
+## Part 2604 - Managed CLI file input
+
+The installed CLI generated six modules from files. Each compiled and returned the OTP 29.1.1 reference term. See [the checkpoint](changelog/0216.md).
+
 ## Part 2603 - Windows source admission
 
 [Local source checks](changelog/0216.md) passed for all three Windows admission steps.

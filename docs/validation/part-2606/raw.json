@@ -1,0 +1,520 @@
+{
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "logical": 16,
+  "sdk": "10.0.404",
+  "runtimes": "Microsoft.AspNetCore.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.AspNetCore.App 8.0.34 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.AspNetCore.App 10.0.15 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r\nMicrosoft.NETCore.App 6.0.23 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 8.0.34 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 9.0.13 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 10.0.5 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.NETCore.App 10.0.15 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r\nMicrosoft.WindowsDesktop.App 6.0.23 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 8.0.34 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 9.0.13 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 10.0.5 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]\r\nMicrosoft.WindowsDesktop.App 10.0.15 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]",
+  "python": "3.12.3",
+  "clrN": 5000,
+  "otpN": 500000,
+  "warmup": 500,
+  "otp": "29.1.1",
+  "erts": "Erlang/OTP 29 [erts-17.1] [source] [64-bit] [smp:2:2] [ds:2:2:10] [async-threads:1] [jit:ns]",
+  "packages": {
+    "Erlang.Net.CSharp.0.1.0.nupkg": "ab80f493e4bfd833e58e03c8913b3fd1991ad58646bafab3f74d5d45dad4a30d",
+    "Erlang.Net.Tool.0.1.0.nupkg": "4f9b48ac5f1a96b0b58fca35cbc077f3bd8f849de7ad9a671ad4b73165974965"
+  },
+  "inputs": {
+    "conditional": "26b26f721505e26763dbc9715ee6cf7d5a33613ca27f0010afaf22e2d1896b9e",
+    "plain": "4b764708012dd47541533dc70c115b1bd675aa3d0433099f36b3acf6366c25cd",
+    "repeated": "1be097221a5bb18b1b1303395742db7d487772a740d610a89b206a4a6b76b33e",
+    "river": "c50c31e2ba49a916c9cd0247e8b6f7b52cd33b21bf626139b1ee707cda80615a"
+  },
+  "trials": [
+    {
+      "build": 6214600300,
+      "rows": {
+        "conditional": {
+          "cli": 744542900,
+          "otpCompile": 279410500,
+          "clr": {
+            "load": 529686200,
+            "cold": 69857100,
+            "etf": "g2Et",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 110443700,
+                "bytes": 76912376
+              },
+              {
+                "stage": "invoke",
+                "ns": 69417600,
+                "bytes": 69488664
+              },
+              {
+                "stage": "body",
+                "ns": 17680800,
+                "bytes": 31115136
+              },
+              {
+                "stage": "literal",
+                "ns": 18608700,
+                "bytes": 31099496
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2Et",
+            "load": 173100,
+            "cold": 200,
+            "hot": 9088800,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "plain": {
+          "cli": 758082900,
+          "otpCompile": 254136200,
+          "clr": {
+            "load": 96831500,
+            "cold": 80188500,
+            "etf": "g2Ep",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 162881800,
+                "bytes": 105280104
+              },
+              {
+                "stage": "invoke",
+                "ns": 115975900,
+                "bytes": 97714480
+              },
+              {
+                "stage": "body",
+                "ns": 37742200,
+                "bytes": 56577312
+              },
+              {
+                "stage": "literal",
+                "ns": 20886400,
+                "bytes": 30962072
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2Ep",
+            "load": 295100,
+            "cold": 1000,
+            "hot": 7721400,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "repeated": {
+          "cli": 753371500,
+          "otpCompile": 299214000,
+          "clr": {
+            "load": 86712200,
+            "cold": 86151900,
+            "etf": "g3cEc2FtZQ==",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 345344400,
+                "bytes": 241725792
+              },
+              {
+                "stage": "invoke",
+                "ns": 310521500,
+                "bytes": 223614608
+              },
+              {
+                "stage": "body",
+                "ns": 224449200,
+                "bytes": 175371144
+              },
+              {
+                "stage": "literal",
+                "ns": 60775200,
+                "bytes": 63504192
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g3cEc2FtZQ==",
+            "load": 289300,
+            "cold": 500,
+            "hot": 8515800,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "river": {
+          "cli": 781916900,
+          "otpCompile": 275384000,
+          "clr": {
+            "load": 83410000,
+            "cold": 108364800,
+            "etf": "g2sAAgQQ",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 995805000,
+                "bytes": 700936288
+              },
+              {
+                "stage": "invoke",
+                "ns": 987219400,
+                "bytes": 690458928
+              },
+              {
+                "stage": "body",
+                "ns": 674414900,
+                "bytes": 514685616
+              },
+              {
+                "stage": "literal",
+                "ns": 109543900,
+                "bytes": 100354192
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2sAAgQQ",
+            "load": 402200,
+            "cold": 700,
+            "hot": 19780500,
+            "calls": 500001,
+            "words": 2000000,
+            "wordSize": 8
+          }
+        }
+      }
+    },
+    {
+      "build": 4691210600,
+      "rows": {
+        "plain": {
+          "cli": 725904300,
+          "otpCompile": 289879600,
+          "clr": {
+            "load": 455522800,
+            "cold": 69461300,
+            "etf": "g2Ep",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 140212600,
+                "bytes": 105241384
+              },
+              {
+                "stage": "invoke",
+                "ns": 108246600,
+                "bytes": 97686760
+              },
+              {
+                "stage": "body",
+                "ns": 36713600,
+                "bytes": 56593824
+              },
+              {
+                "stage": "literal",
+                "ns": 17725100,
+                "bytes": 31034656
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2Ep",
+            "load": 272200,
+            "cold": 300,
+            "hot": 7569600,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "repeated": {
+          "cli": 778980900,
+          "otpCompile": 266863900,
+          "clr": {
+            "load": 99344700,
+            "cold": 90632400,
+            "etf": "g3cEc2FtZQ==",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 373167600,
+                "bytes": 241687616
+              },
+              {
+                "stage": "invoke",
+                "ns": 309011300,
+                "bytes": 223580104
+              },
+              {
+                "stage": "body",
+                "ns": 184744300,
+                "bytes": 175389224
+              },
+              {
+                "stage": "literal",
+                "ns": 37974000,
+                "bytes": 63483976
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g3cEc2FtZQ==",
+            "load": 176300,
+            "cold": 300,
+            "hot": 7003300,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "river": {
+          "cli": 772173300,
+          "otpCompile": 291477200,
+          "clr": {
+            "load": 84349200,
+            "cold": 111487800,
+            "etf": "g2sAAgQQ",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 1010931200,
+                "bytes": 700900568
+              },
+              {
+                "stage": "invoke",
+                "ns": 984374300,
+                "bytes": 690479264
+              },
+              {
+                "stage": "body",
+                "ns": 650211900,
+                "bytes": 514698648
+              },
+              {
+                "stage": "literal",
+                "ns": 116548500,
+                "bytes": 100367248
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2sAAgQQ",
+            "load": 198400,
+            "cold": 400,
+            "hot": 17123600,
+            "calls": 500001,
+            "words": 2000000,
+            "wordSize": 8
+          }
+        },
+        "conditional": {
+          "cli": 715733000,
+          "otpCompile": 276786000,
+          "clr": {
+            "load": 97250900,
+            "cold": 64224400,
+            "etf": "g2Et",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 111056900,
+                "bytes": 76889696
+              },
+              {
+                "stage": "invoke",
+                "ns": 65762800,
+                "bytes": 69508760
+              },
+              {
+                "stage": "body",
+                "ns": 18038000,
+                "bytes": 31123512
+              },
+              {
+                "stage": "literal",
+                "ns": 19005300,
+                "bytes": 31057096
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2Et",
+            "load": 210700,
+            "cold": 300,
+            "hot": 9158400,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        }
+      }
+    },
+    {
+      "build": 4855785300,
+      "rows": {
+        "repeated": {
+          "cli": 757131300,
+          "otpCompile": 269584500,
+          "clr": {
+            "load": 464794200,
+            "cold": 76438800,
+            "etf": "g3cEc2FtZQ==",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 312303000,
+                "bytes": 241685152
+              },
+              {
+                "stage": "invoke",
+                "ns": 295309600,
+                "bytes": 223615296
+              },
+              {
+                "stage": "body",
+                "ns": 188281900,
+                "bytes": 175366488
+              },
+              {
+                "stage": "literal",
+                "ns": 39909400,
+                "bytes": 63480176
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g3cEc2FtZQ==",
+            "load": 168900,
+            "cold": 300,
+            "hot": 7150400,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "river": {
+          "cli": 784279200,
+          "otpCompile": 261228900,
+          "clr": {
+            "load": 83142700,
+            "cold": 110044400,
+            "etf": "g2sAAgQQ",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 971843600,
+                "bytes": 700902656
+              },
+              {
+                "stage": "invoke",
+                "ns": 984896400,
+                "bytes": 690458672
+              },
+              {
+                "stage": "body",
+                "ns": 695580300,
+                "bytes": 514733568
+              },
+              {
+                "stage": "literal",
+                "ns": 110987200,
+                "bytes": 100353008
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2sAAgQQ",
+            "load": 302700,
+            "cold": 500,
+            "hot": 15476500,
+            "calls": 500001,
+            "words": 2000000,
+            "wordSize": 8
+          }
+        },
+        "conditional": {
+          "cli": 745988600,
+          "otpCompile": 257170300,
+          "clr": {
+            "load": 81044200,
+            "cold": 58821200,
+            "etf": "g2Et",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 104013700,
+                "bytes": 76914056
+              },
+              {
+                "stage": "invoke",
+                "ns": 64165300,
+                "bytes": 69489504
+              },
+              {
+                "stage": "body",
+                "ns": 17897100,
+                "bytes": 31146600
+              },
+              {
+                "stage": "literal",
+                "ns": 20802400,
+                "bytes": 31054592
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2Et",
+            "load": 212600,
+            "cold": 400,
+            "hot": 8678700,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        },
+        "plain": {
+          "cli": 688319700,
+          "otpCompile": 268239400,
+          "clr": {
+            "load": 78589600,
+            "cold": 74959400,
+            "etf": "g2Ep",
+            "samples": [
+              {
+                "stage": "registry",
+                "ns": 162175400,
+                "bytes": 105251064
+              },
+              {
+                "stage": "invoke",
+                "ns": 129875700,
+                "bytes": 97685944
+              },
+              {
+                "stage": "body",
+                "ns": 39247100,
+                "bytes": 56578592
+              },
+              {
+                "stage": "literal",
+                "ns": 17476800,
+                "bytes": 30965376
+              }
+            ]
+          },
+          "otp": {
+            "etf": "g2Ep",
+            "load": 218700,
+            "cold": 400,
+            "hot": 7262300,
+            "calls": 500001,
+            "words": 0,
+            "wordSize": 8
+          }
+        }
+      }
+    }
+  ]
+}

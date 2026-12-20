@@ -1,5 +1,17 @@
 # Compatibility overview
 
+## Part 2606 - CLR profile
+
+The [rerun](validation/part-2606/table.md) preserved P1 outcomes. No change in registered MFAs or compatibility.
+
+## Part 2605 - Differential file execution
+
+On the [Windows sample](validation/part-2605/table.md), all 23 valid images matched OTP bytes and native outcomes. Managed C# matched 18 valid outcomes and six rejection categories. BEAM under .NET matched 19 valid outcomes including one load refusal.
+
+## Part 2604 - Managed CLI file input
+
+The six CLI file cases cover ordinary code, relative and nested headers, include_lib, conditional macros and merl_transform. These checks do not establish general OTP compatibility.
+
 ## Part 2602 - Compiler atom initialization
 
 The compiler registers primordial atoms and the default preload and mandatory module sequence before scanning source. Other loaded modules and scheduling can affect atom identities. RabbitMQ checks cover file identity, loading and module_info(module).
