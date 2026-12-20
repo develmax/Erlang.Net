@@ -14,6 +14,9 @@ value() ->
     spawn(fun() -> Observer ! {result,application:start(pending_demo)} end),
     receive {starting,Starter} ->
         Early = application:start(dependent_demo),
+        spawn(fun() -> Observer ! {early_stop,application:stop(pending_demo)} end),
+        receive {early_stop,{error,{not_started,pending_demo}}} -> ok
+        after 3000 -> Starter ! proceed, error(blocked_stop) end,
         Starter ! proceed,
         {error,{not_started,pending_demo}} = Early
     after 5000 -> error(no_start) end,

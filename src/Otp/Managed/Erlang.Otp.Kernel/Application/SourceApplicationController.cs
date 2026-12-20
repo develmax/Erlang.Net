@@ -15,8 +15,9 @@ internal sealed class SourceApplicationController
         internal Task<Term>? Startup;
         internal bool Stopping;
 
-        internal bool Running => !Stopping && Master is { Completion.IsCompleted: false }
-            && Startup is { IsCompletedSuccessfully: true } startup && startup.Result.Equals(Ok);
+        internal bool Running => !Stopping && Master is { Completion.IsCompleted: false } && Started;
+
+        internal bool Started => Startup is { IsCompletedSuccessfully: true } startup && startup.Result.Equals(Ok);
     }
 
     private readonly Dictionary<string, Specification> loaded = new(StringComparer.Ordinal);
@@ -338,15 +339,17 @@ internal sealed class SourceApplicationController
     private async ValueTask<Term> Stop(ProcessContext context, Term input)
     {
         ProcessHandle master;
+        bool requestStop;
         lock (loaded)
         {
             if (input is not Atom name || !loaded.TryGetValue(name.Name, out var spec)
-                || spec.Master is not { Completion.IsCompleted: false } running)
+                || !spec.Started || spec.Master is not { Completion.IsCompleted: false } running)
                 return Error(ApplicationProtocol.NotStarted, input);
+            requestStop = !spec.Stopping;
             spec.Stopping = true;
             master = running;
         }
-        context.Runtime.Send(master.Pid, Term.A(ApplicationApi.Stop));
+        if (requestStop) context.Runtime.Send(master.Pid, Term.A(ApplicationApi.Stop));
         var reason = await master.Completion.WaitAsync(context.Cancellation);
 
         return reason is Atom { Name: ApplicationProtocol.Normal } ? Ok : Term.Tuple(Term.A(ApplicationProtocol.Error), reason);
