@@ -43,8 +43,7 @@ public sealed partial class Parser
         if (Transformed && expression is Expr.List && AttributeLiteral.Normalize(expression, start.Start) is { } chars)
         {
             Term rest = chars;
-            while (rest is Cons { Head: Integer point } cell && point.Value >= 0
-                && point.Value <= 0x10ffff && System.Text.Rune.IsValid((int)point.Value))
+            while (rest is Cons { Head: Integer point } cell && DocumentationCharacters.IsScalar(point.Value))
                 rest = cell.Tail;
             if (rest is Nil)
                 return new(name, chars);

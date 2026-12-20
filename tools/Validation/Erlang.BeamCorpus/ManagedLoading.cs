@@ -76,9 +76,9 @@ internal static class ManagedLoading
                         );
                         value = Convert.ToBase64String(ExternalTermFormat.Encode(term));
 
-                        return Term.A("ok");
+                        return Term.A(CorpusProcessProtocol.Success);
                     });
-                    if (await process.Completion.WaitAsync(TimeSpan.FromSeconds(15)) is not Atom { Name: "normal" }
+                    if (await process.Completion.WaitAsync(ManagedCorpusLimits.SampleTimeout) is not Atom { Name: CorpusProcessProtocol.NormalExit }
                         || value is null)
                         throw new InvalidOperationException(ManagedLoadingDiagnostics.SampleExecutionFailed);
                     executed++;

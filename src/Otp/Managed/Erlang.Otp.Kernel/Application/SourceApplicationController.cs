@@ -333,6 +333,9 @@ internal sealed class SourceApplicationController
             }
         }
 
+        if (reason is TupleTerm { Items: [_, _, var rootReason] } && rootReason is not Atom { Name: ApplicationProtocol.Normal })
+            throw new ErlangException(rootReason, ErlangExceptionClasses.Exit);
+
         return Ok;
     }
 

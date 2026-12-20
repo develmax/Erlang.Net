@@ -50,7 +50,7 @@ internal static class ManagedCorpus
                     stage,
                     relative,
                     string.Join("\n", result.Diagnostics
-                    .Where(d => d.Severity == DiagnosticSeverity.Error).Take(5))
+                    .Where(d => d.Severity == DiagnosticSeverity.Error).Take(ManagedCorpusLimits.MaximumReportedErrors))
                 );
         }
         catch (Exception error)
