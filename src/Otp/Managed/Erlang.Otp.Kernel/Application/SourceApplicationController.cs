@@ -176,7 +176,7 @@ internal sealed class SourceApplicationController
             }
             spec.Startup = ready.Task;
             spec.Stopping = false;
-            master = spec.Master = caller.Runtime.Spawn(context => Run(context, spec, ready));
+            master = spec.Master = caller.Runtime.Spawn(context => Run(context, spec, ready), caller);
         }
         await Task.WhenAny(ready.Task, master.Completion).WaitAsync(caller.Cancellation);
 
@@ -186,10 +186,29 @@ internal sealed class SourceApplicationController
     private static async ValueTask<Term> Run(ProcessContext context, Specification spec, TaskCompletionSource<Term> ready)
     {
         context.TrapExits = true;
-        context.Runtime.SetGroupLeader(context.Self, context.Self);
+        var runtime = context.Runtime;
+        var previous = runtime.GetGroupLeader(context);
+        runtime.SetGroupLeader(context.Self, context.Self);
         try
         {
-            return await RunApplication(context, spec, ready);
+            // Remain available for I/O even while the linked child runs callbacks.
+            var child = runtime.Spawn(process => RunApplication(process, spec, ready), context, link: true);
+            while (true)
+            {
+                var message = await context.ReceiveAsync<Term>(term => term);
+                if (IoDefaultDevice.IsRequest(message))
+                    runtime.Send(previous, message);
+                else if (message is Atom { Name: ApplicationApi.Stop })
+                    runtime.Send(child.Pid, message);
+                else if (message is TupleTerm { Items: [Atom { Name: ApplicationProtocol.ExitSignal }, Pid from, var reason] }
+                    && from.Equals(child.Pid))
+                {
+                    if (reason is not Atom { Name: ApplicationProtocol.Normal })
+                        throw new ErlangException(reason, ErlangExceptionClasses.Exit);
+
+                    return Ok;
+                }
+            }
         }
         finally
         {
@@ -199,6 +218,7 @@ internal sealed class SourceApplicationController
 
     private static async ValueTask<Term> RunApplication(ProcessContext context, Specification spec, TaskCompletionSource<Term> ready)
     {
+        context.TrapExits = true;
         var runtime = context.Runtime;
         Pid? root = null;
         Term state = Nil.Value;
@@ -248,12 +268,21 @@ internal sealed class SourceApplicationController
             await context.ReceiveAsync<Term>(message => Exited(message) ? message : null);
         }
         if (spec.Module is not null)
-            await runtime.Modules.Call(
-                context,
-                spec.Module,
-                ApplicationApi.Stop,
-                state
-            );
+        {
+            try
+            {
+                await runtime.Modules.Call(
+                    context,
+                    spec.Module,
+                    ApplicationApi.Stop,
+                    state
+                );
+            }
+            catch (ErlangException)
+            {
+                // OTP catches stop/1 failures after the root has shut down.
+            }
+        }
 
         return Ok;
     }

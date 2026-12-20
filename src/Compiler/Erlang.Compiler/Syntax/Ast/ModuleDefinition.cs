@@ -54,7 +54,7 @@ public sealed partial record ModuleDefinition(
     internal void RegisterLiteralView819(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
     {
         if (OnLoadFunction is not null)
-            throw new InvalidOperationException("Use LoadAsync to run on_load before registration.");
+            throw new InvalidOperationException(CodeGenerationDiagnostics.OnLoadRequiresAsyncRegistration);
         PublishSource(registry, literalView);
     }
 

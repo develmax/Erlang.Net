@@ -10,7 +10,7 @@ start(normal,[Observer]) ->
 prep_stop(_) -> error(preparation_failed).
 stop({Observer,Root}) ->
     Observer ! {stopped,is_process_alive(Root)},
-    ok.
+    error(stop_failed).
 
 value() ->
     ok = application:load({application,shutdown_demo,[{description,"cleanup"},{vsn,"1"},
