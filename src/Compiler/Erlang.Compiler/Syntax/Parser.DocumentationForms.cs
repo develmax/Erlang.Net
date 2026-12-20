@@ -38,6 +38,18 @@ public sealed partial class Parser
             return new(name, literal.Value);
         }
 
+        // Abstract attributes store strings as lists. erl_pp renders the
+        // empty string as [] and can print code points as integers.
+        if (Transformed && expression is Expr.List && AttributeLiteral.Normalize(expression, start.Start) is { } chars)
+        {
+            Term rest = chars;
+            while (rest is Cons { Head: Integer point } cell && point.Value >= 0
+                && point.Value <= 0x10ffff && System.Text.Rune.IsValid((int)point.Value))
+                rest = cell.Tail;
+            if (rest is Nil)
+                return new(name, chars);
+        }
+
         throw new CompileException(
             CompilerDiagnosticCodes.UnsupportedSyntax,
             DocumentationAttributeDiagnostics.UnsupportedValue,

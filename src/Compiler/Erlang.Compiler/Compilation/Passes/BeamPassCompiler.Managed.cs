@@ -76,7 +76,7 @@ internal sealed partial class BeamPassCompiler
                 continue;
             }
 
-            object text = Pass_erl_pp.Run_form_2(form, Empty);
+            object text = Pass_erl_pp.ManagedForm(form, Empty);
             source.Append(Chars(Builtin("lists", "flatten", [text])));
         }
 

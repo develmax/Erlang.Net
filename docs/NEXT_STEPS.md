@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2607 - Windows OTP to C#
+
+Split large generated static constructors to reduce Windows stack demand. Investigate source registration collisions, port errors and application loading. Keep [compilation and runtime results](validation/part-2607/README.md) separate.
+
 ## Part 2606 - CLR profile
 
 Measure runtime accounting and source locations with nonconstant arguments before revisiting direct emission. Keep the [P1 gaps](validation/part-2605/audit.md) open.

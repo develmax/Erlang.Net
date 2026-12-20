@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2607 - Windows OTP to C#
+
+The [Windows OTP C# run](validation/part-2607/README.md) generated and compiled all 1,366 release targets independently. Execution coverage remains partial.
+
 ## Part 2606 - CLR profile
 
 Measured four matching CLI workloads and repeated P1. See the [profile](validation/part-2606/profile.md).

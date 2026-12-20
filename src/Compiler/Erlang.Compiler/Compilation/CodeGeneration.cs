@@ -396,6 +396,8 @@ public static partial class CodeGeneration
         var fields = new List<string>();
         if (includeLoadingMetadata && module.ScannedAtomNames.Count != 0)
             fields.Add(ModuleAtomCodeNames.Initializer + Array(module.ScannedAtomNames, Quote, ModuleAtomCodeNames.StringType));
+        if (module.OnLoadFunction is { } callback)
+            fields.Add("OnLoadFunction=" + Quote(callback));
         if (module.SourceFilePath is not null)
             fields.Add("SourceFilePath=" + Quote(module.SourceFilePath));
         if (module.NativeRecords.Count != 0)

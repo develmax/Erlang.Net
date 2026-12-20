@@ -32,7 +32,7 @@ public sealed partial record ModuleDefinition(
     internal bool AutomaticInlining { get; init; }
     internal bool AutomaticInliningDisabled { get; init; }
     internal int? AutomaticInlineSize { get; init; }
-    internal string? OnLoadFunction { get; init; }
+    public string? OnLoadFunction { get; init; }
     internal IReadOnlySet<(string Name, int Arity)> InlineTargets { get; init; } = new HashSet<(string, int)>();
 
     private IReadOnlyList<(string Name, int Arity)>? declaredNifs;
@@ -52,6 +52,34 @@ public sealed partial record ModuleDefinition(
     public void Register(ModuleRegistry registry) => RegisterLiteralView819(registry, null);
 
     internal void RegisterLiteralView819(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
+    {
+        if (OnLoadFunction is not null)
+            throw new InvalidOperationException("Use LoadAsync to run on_load before registration.");
+        PublishSource(registry, literalView);
+    }
+
+    public async Task<bool> LoadAsync(ProcessRuntime runtime)
+    {
+        var registry = runtime.Modules;
+        if (OnLoadFunction is { } callback)
+        {
+            Otp.OtpModules.Register(registry);
+            bool accepted = false;
+            var process = runtime.Spawn(async context =>
+            {
+                var result = await Execution.InvokeAsync(this, callback, context, []);
+                accepted = result is Atom { Name: "ok" };
+                return Term.A("ok");
+            });
+            if (await process.Completion is not Atom { Name: "normal" } || !accepted)
+                return false;
+        }
+
+        PublishSource(registry, null);
+        return true;
+    }
+
+    private void PublishSource(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
     {
         using var source = registry.EnterSourceMutation();
         Otp.OtpModules.Register(registry);

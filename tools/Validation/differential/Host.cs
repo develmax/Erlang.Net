@@ -14,7 +14,12 @@ foreach (var module in modules)
     if (args[0] is "clr" or "selected-clr")
     {
         var type = Assembly.GetExecutingAssembly().GetType("Erlang.Generated.ErlangModule_" + module, true)!;
-        type.GetMethod("Register")!.Invoke(null, [registry]);
+        var definition = (Erlang.Compiler.ModuleDefinition)type.GetProperty("Definition")!.GetValue(null)!;
+        if (!await definition.LoadAsync(runtime))
+        {
+            Console.WriteLine("REJECT on_load");
+            return 2;
+        }
         continue;
     }
     using var image = registry.PrepareBeam(File.ReadAllBytes(module + ".beam"),

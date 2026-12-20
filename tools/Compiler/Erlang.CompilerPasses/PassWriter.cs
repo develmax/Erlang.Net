@@ -102,6 +102,11 @@ internal sealed class PassWriter(
         );
         if (reachable.Contains((m, f, args.Length)))
         {
+            // The managed round trip must retain explicit remote calls even
+            // when the pretty printer normally abbreviates auto-imports.
+            if (module.Name == "erl_pp" && m == "erl_internal" && f == "bif" && args.Length == 3)
+                return "Pass_erl_pp.AbbreviateBif(" + Join(args) + ")";
+
             return Class(m) + "." + Name(f, args.Length) + "(" + Join(args) + ")";
         }
 

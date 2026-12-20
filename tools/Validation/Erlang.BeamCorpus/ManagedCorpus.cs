@@ -1,0 +1,46 @@
+using Erlang.Compiler;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+
+internal static class ManagedCorpus
+{
+    private static readonly MetadataReference[] References =
+        ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+        .Split(Path.PathSeparator).Select(path => MetadataReference.CreateFromFile(path)).ToArray();
+
+    internal static BeamCorpusResult Build(string target, string relative, string source,
+        string library, BeamReleaseBuildProfile? profile, string report)
+    {
+        string stage = "GenerationFailed";
+        try
+        {
+            string code = CodeGeneration.CompileModuleFile(source, library, buildProfile: profile);
+            string path = Path.Combine(report + ".sources", Path.ChangeExtension(target, ".g.cs"));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, code);
+            stage = "RoslynFailed";
+            var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(path), path: path);
+            var compilation = CSharpCompilation.Create(Path.GetFileNameWithoutExtension(source),
+                [tree], References, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,
+                    concurrentBuild: false));
+            using var image = new MemoryStream();
+            var result = compilation.Emit(image);
+            if (result.Success)
+            {
+                string assembly = Path.Combine(report + ".assemblies", Path.ChangeExtension(target, ".dll"));
+                Directory.CreateDirectory(Path.GetDirectoryName(assembly)!);
+                using var file = new FileStream(assembly, FileMode.CreateNew);
+                image.WriteTo(file);
+            }
+
+            return result.Success
+                ? new(target, "Built", relative)
+                : new(target, stage, relative, string.Join("\n", result.Diagnostics
+                    .Where(d => d.Severity == DiagnosticSeverity.Error).Take(5)));
+        }
+        catch (Exception error)
+        {
+            return new(target, stage, relative, error.ToString());
+        }
+    }
+}
