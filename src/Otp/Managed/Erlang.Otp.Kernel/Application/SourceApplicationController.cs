@@ -161,26 +161,63 @@ internal sealed class SourceApplicationController
     private async ValueTask<Term> Start(ProcessContext caller, Term input, Term restart)
     {
         if (restart is not Atom { Name: ApplicationProtocol.Temporary }) return Error(ApplicationProtocol.InvalidRestartType, restart);
-        var ready = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
-        ProcessHandle master;
+        Task<Term> startup;
         lock (loaded)
         {
             if (input is not Atom name || !loaded.TryGetValue(name.Name, out var spec))
                 return Error(ApplicationProtocol.NotLoaded, input);
-            if (spec.Master is { Completion.IsCompleted: false }) return Error(ApplicationProtocol.AlreadyStarted, input);
-            foreach (string dependency in spec.Dependencies)
+            if (spec.Startup is { IsCompleted: false } pending)
             {
-                if (dependency is not (ApplicationProtocol.Kernel or ApplicationProtocol.Stdlib) &&
-                    (!loaded.TryGetValue(dependency, out var required) || !required.Running))
-                    return Error(ApplicationProtocol.NotStarted, Term.A(dependency));
+                // Like the controller's start_req list, join the in-flight attempt.
+                startup = pending;
             }
-            spec.Startup = ready.Task;
-            spec.Stopping = false;
-            master = spec.Master = caller.Runtime.Spawn(context => Run(context, spec, ready), caller);
+            else
+            {
+                if (spec.Master is { Completion.IsCompleted: false }) return Error(ApplicationProtocol.AlreadyStarted, input);
+                foreach (string dependency in spec.Dependencies)
+                {
+                    if (dependency is not (ApplicationProtocol.Kernel or ApplicationProtocol.Stdlib) &&
+                        (!loaded.TryGetValue(dependency, out var required) || !required.Running))
+                        return Error(ApplicationProtocol.NotStarted, Term.A(dependency));
+                }
+                var ready = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
+                spec.Stopping = false;
+                spec.Master = caller.Runtime.Spawn(context => Run(context, spec, ready), caller);
+                startup = spec.Startup = AwaitStartup(ready.Task, spec.Master.Completion);
+            }
         }
-        await Task.WhenAny(ready.Task, master.Completion).WaitAsync(caller.Cancellation);
 
-        return ready.Task.IsCompleted ? await ready.Task : Term.Tuple(Term.A(ApplicationProtocol.Error), await master.Completion);
+        return await startup.WaitAsync(caller.Cancellation);
+    }
+
+    private static async Task<Term> AwaitStartup(Task<Term> ready, Task<Term> completion)
+    {
+        await Task.WhenAny(ready, completion);
+        if (!ready.IsCompleted) return Term.Tuple(Term.A(ApplicationProtocol.Error), await completion);
+        var result = await ready;
+        if (!result.Equals(Ok)) await completion;
+
+        return result;
+    }
+
+    private static Term Caught(ErlangException exception) => exception.ExceptionClass switch
+    {
+        ErlangExceptionClasses.Throw => exception.Reason,
+        ErlangExceptionClasses.Exit => Term.Tuple(Term.A(ApplicationProtocol.ExitSignal), exception.Reason),
+        _ => Term.Tuple(Term.A(ApplicationProtocol.ExitSignal), Term.Tuple(exception.Reason, exception.StackTraceTerm))
+    };
+
+    private static Term StartFailure(string module, Term arguments, Term result)
+    {
+        var call = Term.Tuple(Term.A(module), Term.A(ApplicationApi.Start), Term.List(Term.A(ApplicationProtocol.Normal), arguments));
+        var reason = result switch
+        {
+            TupleTerm { Items: [Atom { Name: ApplicationProtocol.Error }, var detail] } => Term.Tuple(detail, call),
+            TupleTerm { Items: [Atom { Name: ApplicationProtocol.ExitSignal }, Atom { Name: ApplicationProtocol.Normal }] } => Term.Tuple(result, call),
+            _ => Term.Tuple(Term.A(ApplicationProtocol.BadReturn), Term.Tuple(call, result))
+        };
+
+        return Term.Tuple(Term.A(ApplicationProtocol.Error), reason);
     }
 
     private static async ValueTask<Term> Run(ProcessContext context, Specification spec, TaskCompletionSource<Term> ready)
@@ -224,17 +261,24 @@ internal sealed class SourceApplicationController
         Term state = Nil.Value;
         if (spec.Module is { } module)
         {
-            var result = await runtime.Modules.Call(
-                context,
-                module,
-                ApplicationApi.Start,
-                Term.A(ApplicationProtocol.Normal),
-                spec.Arguments
-            );
+            Term result;
+            try
+            {
+                result = await runtime.Modules.Call(
+                    context,
+                    module,
+                    ApplicationApi.Start,
+                    Term.A(ApplicationProtocol.Normal),
+                    spec.Arguments
+                );
+            }
+            catch (ErlangException exception)
+            {
+                result = Caught(exception);
+            }
             if (result is not TupleTerm { Items: [Atom { Name: ApplicationProtocol.Ok }, Pid pid, ..] } tuple || tuple.Items.Count > 3)
             {
-                ready.TrySetResult(result is TupleTerm { Items: [Atom { Name: ApplicationProtocol.Error }, _] }
-                    ? result : Error(ApplicationProtocol.BadReturn, result));
+                ready.TrySetResult(StartFailure(module, spec.Arguments, result));
 
                 return Ok;
             }
