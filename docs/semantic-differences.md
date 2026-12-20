@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2607 - Project guide
+
+The example returns the same integer on both .NET paths. The Part 2605 differences remain open. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).
+
 ## Part 2606 - CLR profile
 
 The [profile](validation/part-2606/profile.md) uses four matching cases only. All previous differential failures remain.

@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2607 - Project guide
+
+Use the quick start for a local smoke test. Continue the Part 2606 profiling work separately. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).
+
 ## Part 2606 - CLR profile
 
 Measure runtime accounting and source locations with nonconstant arguments before revisiting direct emission. Keep the [P1 gaps](validation/part-2605/audit.md) open.

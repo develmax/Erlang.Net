@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2607 - Project guide
+
+The quick start verifies a single exported function. Existing compatibility classifications are unchanged. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).
+
 ## Part 2606 - CLR profile
 
 The [rerun](validation/part-2606/table.md) preserved P1 outcomes. No change in registered MFAs or compatibility.
