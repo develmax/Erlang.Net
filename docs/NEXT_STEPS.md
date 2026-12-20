@@ -1,12 +1,32 @@
 # Next steps
 
-## Part 2609 - Standard-stack C# initialization
+## Part 2614 - Standard-stack C# initialization
 
 Extend execution coverage beyond the four direct calls. Check successful Windows port communication and broader OTP application lifecycle behavior. The [P1 report](validation/part-2608/table.md) retains the separate BEAM gaps.
 
-## Part 2608 - Windows OTP to C#
+## Part 2613 - Windows OTP to C#
 
 Split large generated static constructors to reduce Windows stack demand. Investigate source registration collisions, port errors and application loading. Keep [compilation and runtime results](validation/part-2607/README.md) separate.
+
+## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Test highly skewed keys, selective outer filters and wider tuples before generalizing the [local thresholds](validation/part-2612/results.md).
+
+## Part 2611 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Measure the effect of outer selectivity, skewed keys and very large inputs before choosing any size threshold.
+
+## Part 2610 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Investigate indexing repeated equality matches while preserving duplicate order. Check cost and memory for large key sets.
+
+## Part 2609 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Test more property types and guard combinations against a separately defined oracle. Measure sparse selections and pooled memory retention before tuning filtered output.
+
+## Part 2608 - [C# interop](../examples/Interop/README.md)
+
+Debug the App and Host profiles interactively in Visual Studio. Qualify automatic OTP supervision separately from the sample host restart.
 
 ## Part 2607 - Project guide
 
