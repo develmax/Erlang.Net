@@ -1,44 +1,41 @@
-# Indexed Pure joins on the invoice workload, 2026-12-20
+# Typed invoices and recursion, 2026-12-20
 
-Windows x64, SDK 10.0.404, Release, DOTNET_PROCESSOR_COUNT=4. From [Interop](../../../examples/Interop/Pure/README.md) run `py -3 compare-joins.py` and `py -3 compare-joins.py --short`.
+Windows x64, .NET SDK 10.0.404, Release. From [Interop](../../../examples/Interop/Pure/README.md):
 
-The [runner](../../../examples/Interop/compare-joins.py) builds the same sources with PureIndexJoins false and true. It checks generated plans and leaves indexing enabled. Five fresh processes per plan per JIT mode, alternating plan order. Times include building the index, creating InvoiceLine objects and materializing the list. Identical seed 154, orders, five rates and 123 extra unmatched keys as [part 2609](../part-2609/results.md). Join is measured in both processes. Tables use Join from the indexed process.
+```powershell
+$env:DOTNET_PROCESSOR_COUNT=4
+./verify.ps1
+dotnet run --project Pure -c Release --no-build -- invoices 155
+foreach ($i in 1..5) { dotnet Pure/bin/Release/net10.0/Pure.dll invoices 154 }
+$env:DOTNET_TieredCompilation=0
+foreach ($i in 1..5) { dotnet Pure/bin/Release/net10.0/Pure.dll invoices 154 }
+```
 
-1024 orders give 555 lines totaling 3968754. Both larger groups give 18266 lines totaling 138435171. Before timing, ordered results including duplicates are checked against SelectMany and Join. Distinct object references and recursive totals are verified. Input creation, checks and delegate construction are outside the timers.
+[Raw results](runs.csv) for seed 154. The first five processes used normal tiering. The next five disabled tiering. Each cell below gives the median of five process means in microseconds per call and median managed bytes per call on the calling thread. Stopwatch and GC.GetAllocatedBytesForCurrentThread after 20 warmups. Fixed workload order, shared machine and short batches. Timing includes creating the output list and every object. Sum uses a prebuilt shared list. No compilation, input generation or verification cost in these timings. Pools can retain memory.
 
-Cells show median of five process means in microseconds per call and median allocated managed bytes per call on the current thread. The latter includes pool misses and excludes retained pool capacity. Fixed means DOTNET_TieredCompilation=0. Shared machine, fixed ordering within each process and no general speedup guarantee.
+| Orders | Rates | Operation | Default µs / B | Tiering off µs / B |
+|---:|---:|---|---:|---:|
+|1024|5|Pure lines|67.45 / 22271|27.01 / 22268|
+|1024|5|LINQ lines|197.76 / 102208|99.59 / 102208|
+|1024|5|LINQ Join|108.81 / 35160|48.55 / 35160|
+|1024|5|Pure sum|9.18 / 0|0.98 / 0|
+|1024|5|LINQ sum|38.28 / 40|9.14 / 40|
+|32768|5|Pure lines|2277.17 / 739439|1969.20 / 747085|
+|32768|5|LINQ lines|6887.35 / 3250089|6433.66 / 3250088|
+|32768|5|LINQ Join|2838.36 / 1110004|2845.49 / 1109936|
+|32768|5|Pure sum|35.83 / 0|39.20 / 0|
+|32768|5|LINQ sum|67.18 / 0|297.65 / 40|
+|32768|128|Pure lines|6412.13 / 774409|4203.62 / 730696|
+|32768|128|LINQ lines|15826.50 / 3250088|20560.80 / 3250088|
+|32768|128|LINQ Join|1481.72 / 1123728|2446.25 / 1123728|
+|32768|128|Pure sum|38.35 / 0|32.55 / 0|
+|32768|128|LINQ sum|79.93 / 0|263.72 / 40|
 
-## Extended run
+[InvoiceChecks](../../../examples/Interop/Pure/InvoiceChecks.cs) compares ordered region/amount pairs including duplicates against Where + SelectMany (LINQ lines) and Join. Both create the same class. LINQ sum uses Sum with a selector. Pure sum walks the list via a tail-recursive helper emitted as an index loop. 1024 orders produced 555 invoice lines totaling 3968754. 32768 produced 18266 totaling 138435171. The larger rate table adds 123 nonmatching keys to keep output constant. With five rates Pure had the lowest median projection time. At 128 rates LINQ Join won by indexing keys instead of scanning each time. Do not infer a universal crossover. The repeated sum on identical large outputs illustrates run and JIT variability.
 
-[Raw batches](runs.csv). 3906 small or 160 large calls per measurement. Paired warmups (976 small or 100 large calls each) followed by 20 warmups per operation.
+## Checks
 
-| JIT | Orders | Rates | Pure scan µs / B | Pure index µs / B | LINQ Join µs / B |
-|---|---:|---:|---:|---:|---:|
-|default|1024|5|38.80 / 22256|35.89 / 22632|78.37 / 35160|
-|default|32768|5|1510.57 / 747307|1518.47 / 751046|2020.16 / 1109952|
-|default|32768|128|4112.43 / 750815|1456.65 / 754422|2130.33 / 1123729|
-|fixed|1024|5|15.61 / 22256|17.70 / 22632|40.26 / 35160|
-|fixed|32768|5|1690.43 / 747495|1596.77 / 747436|2466.32 / 1109962|
-|fixed|32768|128|3615.65 / 751425|1525.29 / 749830|2245.07 / 1123730|
-
-## Original short protocol
-
-[Raw batches](short.csv). Original invoices workload including SelectMany and sums. Only 20 warmups and 976, 30 or 6 timed calls. The extended series changes warmup, batch size and operation mix, so it does not isolate the reason for the ranking change.
-
-| JIT | Orders | Rates | Pure scan µs / B | Pure index µs / B | LINQ Join µs / B |
-|---|---:|---:|---:|---:|---:|
-|default|1024|5|41.04 / 22270|35.18 / 22646|84.54 / 35160|
-|default|32768|5|1981.69 / 747084|1825.49 / 744184|2766.35 / 1109980|
-|default|32768|128|2975.53 / 733433|3215.68 / 800590|1230.83 / 1123728|
-|fixed|1024|5|18.80 / 22270|22.12 / 22646|39.39 / 35160|
-|fixed|32768|5|1448.69 / 743807|1347.94 / 744184|2208.22 / 1109936|
-|fixed|32768|128|3655.77 / 730696|1726.97 / 778745|1927.20 / 1123730|
-
-With 128 rates the extended default-JIT run showed a 2.82x speedup over the scan and 1.46x over Join. Pure allocated about 33% fewer bytes than Join. With five rates and 32768 orders the Pure times are within 1% and scanning uses fewer bytes. In the short default-JIT run with 128 rates, Join won and the index lost to the scan.
-
-## Validation
-
-- [KeyCases](../../../examples/Interop/Pure/KeyCases.cs) covers duplicates on both sides, 40 generated pairs, empty inputs, mutation between calls, null strings, property patterns, foldr order, shadowing, prior filters and mixed types. Null matching follows Pure equality. LINQ Join skips null keys, so this case has its own expected sequence.
-- verify.ps1 passed including the solution, apps and negative PURE001 probe. Early build started before KeyCases existed and failed with CS0103. Rebuilding the completed set passed. Sample SDK style check passed.
-- Desktop MSBuild 18.11.1 built Interop.slnx with /m:1 /p:Configuration=Release /p:BuildInParallel=false /p:RoslynCompilerType=Core. Running dotnet run --project Pure -c Release --no-build -- invoices 155 confirmed 18531 large rows totaling 139704654.
-- No full repository suite, hosted CI, OTP differential or interactive F5 run. No runtime dependency or BEAM changes.
+- Release solution and verify.ps1 passed. Pure output contained no Erlang DLLs. App and Host passed. Unsupported self/0 triggered expected PURE001 and recovery succeeded.
+- 40 seeded invoice cohorts plus the previous 40 order cohorts. Checked distinct object references, ordered duplicate matches, empty generators, dependent lists, three generators, private helpers, local fun references, guarded factorial, overflow, unmatched clauses, mutual recursion and simultaneous argument swapping. Sum and recursive list construction both completed on 200000 items.
+- Desktop MSBuild 18.11.1 Interop.slnx /m:1 /p:Configuration=Release /p:BuildInParallel=false /p:RoslynCompilerType=Core passed. Seed 155 through dotnet run produced 18531 large rows totaling 139704654. SDK layout check on sample C# sources passed.
+- An early build started before InvoiceChecks existed and failed with CS0103. Reran after completing the source set. No interactive F5, full repository CI or OTP differential run. The existing Erlang.Net parser supplies the AST. Typed semantics and restrictions are in the sample guide.

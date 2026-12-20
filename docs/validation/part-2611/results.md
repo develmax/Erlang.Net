@@ -1,39 +1,44 @@
-# Part 2611 - Adaptive Pure joins
+# Indexed Pure joins on the invoice workload, 2026-12-20
 
-Local Windows Release measurements, Intel Core i5-12500H, SDK 10.0.404, .NET 10. From examples/Interop run
+Windows x64, SDK 10.0.404, Release, DOTNET_PROCESSOR_COUNT=4. From [Interop](../../../examples/Interop/Pure/README.md) run `py -3 compare-joins.py` and `py -3 compare-joins.py --short`.
 
-~~~powershell
-$env:DOTNET_PROCESSOR_COUNT=4
-dotnet build Interop.slnx -c Release -m:1 -p:BuildInParallel=false
-py -3 measure-plans.py calibrate
-py -3 measure-plans.py fit
-py -3 measure-plans.py validate
-~~~
+The [runner](../../../examples/Interop/compare-joins.py) builds the same sources with PureIndexJoins false and true. It checks generated plans and leaves indexing enabled. Five fresh processes per plan per JIT mode, alternating plan order. Times include building the index, creating InvoiceLine objects and materializing the list. Identical seed 154, orders, five rates and 123 extra unmatched keys as [part 2610](../part-2610/results.md). Join is measured in both processes. Tables use Join from the indexed process.
 
-The [runner](../../../examples/Interop/measure-plans.py) verifies generated code for forced scan, forced index and automatic builds, leaving auto active. Files land under Pure/obj/plans. Each plan runs in five fresh processes with rotating plan order and tiered compilation disabled. [PriceChecks](../../../examples/Interop/Pure/PriceChecks.cs) seeds Random with 154 + 1000 N + M for fitting and 155 + 1000 N + M for validation. Each row has a region string drawn from max(4, M / 2) regions, a tier in 0..2 and its position. Both queries return a materialized list of position pairs. Each run checks ordered equality against LINQ Join.ToList before timing. The benchmark uses generated data, not production traffic.
+1024 orders give 555 lines totaling 3968754. Both larger groups give 18266 lines totaling 138435171. Before timing, ordered results including duplicates are checked against SelectMany and Join. Distinct object references and recursive totals are verified. Input creation, checks and delegate construction are outside the timers.
 
-Stopwatch measures the median of five batches per process after doubling warmup until 1 ms or 65536 calls. Current-thread allocated bytes are averaged over those batches. Index construction and materialization are included. Input creation and verification are excluded. Pooled buffers can retain memory. [Initial validation](initial.csv) allowed one call for long batches. [Final validation](validate.csv) requires at least eight, with the same fitted weights. [Summary](summary.csv) uses medians across five processes per cell and LINQ from the auto processes. Units are ns and allocated bytes per call.
+Cells show median of five process means in microseconds per call and median allocated managed bytes per call on the current thread. The latter includes pool misses and excludes retained pool capacity. Fixed means DOTNET_TieredCompilation=0. Shared machine, fixed ordering within each process and no general speedup guarantee.
 
-## Fit and independent check
+## Extended run
 
-For nonempty outer N and inner M, use an index when N M >= a M + b N. The [calibration](calibrate.csv) compares forced plans on 64 size pairs per width. For each integer pair a,b in 1..64, minimize the equally weighted mean of chosen forced time divided by best forced time minus one. Allocation is reported separately.
+[Raw batches](runs.csv). 3906 small or 160 large calls per measurement. Paired warmups (976 small or 100 large calls each) followed by 20 warmups per operation.
 
-| Key | a | b | Training excess | Faster forced plan selected on new sizes | Within 10% | Mean excess | Median LINQ time / auto time |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Region | 6 | 3 | 0.76% | 27/35 | 29/35 | 6.48% | 2.36 |
-| Region and tier | 9 | 7 | 0.77% | 31/35 | 33/35 | 2.65% | 2.10 |
+| JIT | Orders | Rates | Pure scan µs / B | Pure index µs / B | LINQ Join µs / B |
+|---|---:|---:|---:|---:|---:|
+|default|1024|5|38.80 / 22256|35.89 / 22632|78.37 / 35160|
+|default|32768|5|1510.57 / 747307|1518.47 / 751046|2020.16 / 1109952|
+|default|32768|128|4112.43 / 750815|1456.65 / 754422|2130.33 / 1123729|
+|fixed|1024|5|15.61 / 22256|17.70 / 22632|40.26 / 35160|
+|fixed|32768|5|1690.43 / 747495|1596.77 / 747436|2466.32 / 1109962|
+|fixed|32768|128|3615.65 / 751425|1525.29 / 749830|2245.07 / 1123730|
 
-Auto took less median time and allocated fewer bytes than LINQ in 70/70 measured cells. Sample composite results follow.
+## Original short protocol
 
-| N x M | Matches | Plan | Scan ns | Index ns | Auto ns | Auto B | LINQ ns | LINQ B |
-|---|---:|---|---:|---:|---:|---:|---:|---:|
-| 24 x 5 | 8 | scan | 935.5 | 2473.4 | 1120.1 | 120 | 3676 | 1048 |
-| 96 x 12 | 71 | index | 8510.9 | 12881.6 | 8948.4 | 1440 | 17243.8 | 3872 |
-| 1024 x 128 | 676 | index | 1057812.5 | 141062.5 | 136593.8 | 10848 | 190875 | 30376 |
-| 32768 x 128 | 21805 | index | 51967637.5 | 4945012.5 | 6088000 | 202965 | 6442300 | 539128 |
+[Raw batches](short.csv). Original invoices workload including SelectMany and sums. Only 20 warmups and 976, 30 or 6 timed calls. The extended series changes warmup, batch size and operation mix, so it does not isolate the reason for the ranking change.
 
-Worst forced-plan ratios were 1.89 at 96 x 5 for one key and 1.51 at 96 x 12 for two. Both picked the index. Auto timings are independent measurements of different generated code and can differ from the forced timings. The policy sees counts before filters. Key skew, hash cost, CPU contention, GC and runtime settings can shift the crossover. Wider keys reuse the two-field rule. Triple equality was checked for correctness only. No universal speedup is implied.
+| JIT | Orders | Rates | Pure scan µs / B | Pure index µs / B | LINQ Join µs / B |
+|---|---:|---:|---:|---:|---:|
+|default|1024|5|41.04 / 22270|35.18 / 22646|84.54 / 35160|
+|default|32768|5|1981.69 / 747084|1825.49 / 744184|2766.35 / 1109980|
+|default|32768|128|2975.53 / 733433|3215.68 / 800590|1230.83 / 1123728|
+|fixed|1024|5|18.80 / 22270|22.12 / 22646|39.39 / 35160|
+|fixed|32768|5|1448.69 / 743807|1347.94 / 744184|2208.22 / 1109936|
+|fixed|32768|128|3655.77 / 730696|1726.97 / 778745|1927.20 / 1123730|
 
-## Regression checks
+With 128 rates the extended default-JIT run showed a 2.82x speedup over the scan and 1.46x over Join. Pure allocated about 33% fewer bytes than Join. With five rates and 32768 orders the Pure times are within 1% and scanning uses fewer bytes. In the short default-JIT run with 128 rates, Join won and the index lost to the scan.
 
-An early build during editing reported CS0103 before JoinPolicy was present. The complete solution then built successfully. From examples/Interop, ./verify.ps1 passed Pure, App and Host checks including the expected PURE001 rejection of self/0 and a successful recovery build. Visual Studio Community MSBuild 18.11.1 built Interop.slnx /m:1 /p:Configuration=Release /p:BuildInParallel=false /clp:ErrorsOnly /p:RoslynCompilerType=Core. The subsequent dotnet run --project Pure -c Release --no-build -- joins 154 passed the original invoice scenarios and composite checks. F5, hosted CI and the full repository suite were not exercised.
+## Validation
+
+- [KeyCases](../../../examples/Interop/Pure/KeyCases.cs) covers duplicates on both sides, 40 generated pairs, empty inputs, mutation between calls, null strings, property patterns, foldr order, shadowing, prior filters and mixed types. Null matching follows Pure equality. LINQ Join skips null keys, so this case has its own expected sequence.
+- verify.ps1 passed including the solution, apps and negative PURE001 probe. Early build started before KeyCases existed and failed with CS0103. Rebuilding the completed set passed. Sample SDK style check passed.
+- Desktop MSBuild 18.11.1 built Interop.slnx with /m:1 /p:Configuration=Release /p:BuildInParallel=false /p:RoslynCompilerType=Core. Running dotnet run --project Pure -c Release --no-build -- invoices 155 confirmed 18531 large rows totaling 139704654.
+- No full repository suite, hosted CI, OTP differential or interactive F5 run. No runtime dependency or BEAM changes.

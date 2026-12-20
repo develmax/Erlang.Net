@@ -9,7 +9,7 @@ dotnet run --project App -c Release --no-build
 dotnet run --project Host -c Release --no-build -- 154
 ```
 
-Run `./verify.ps1` for the same suite plus an exact equality probe, an intentional PURE001 build failure and recovery. A successful Pure prints `6, 4, 6`, App prints `{locked,2}`, Host prints PASS then checks all four result lists and reports timing. An uncaught failure or nonzero exit fails the run. See [typed results](../../docs/validation/part-2608/results.md) and [earlier host results](../../docs/validation/part-2607/results.md).
+Run `./verify.ps1` for the same suite plus an exact equality probe, an intentional PURE001 build failure and recovery. A successful Pure prints `6, 4, 6`, App prints `{locked,2}`, Host prints PASS then checks all four result lists and reports timing. An uncaught failure or nonzero exit fails the run. See [typed results](../../docs/validation/part-2609/results.md) and [earlier host results](../../docs/validation/part-2608/results.md).
 
 ## Choose a boundary
 

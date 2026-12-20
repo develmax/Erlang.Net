@@ -8,7 +8,7 @@ dotnet run --project Pure -c Release --no-build -- bench 154
 dotnet run --project Pure -c Release --no-build -- invoices 154
 ```
 
-See [measurements and limitations](../../../docs/validation/part-2608/results.md). Use [verify.ps1](../verify.ps1) for both positive and negative builds.
+See [measurements and limitations](../../../docs/validation/part-2609/results.md). Use [verify.ps1](../verify.ps1) for both positive and negative builds.
 
 ## Example
 
@@ -59,7 +59,7 @@ sum([#{amount := Value} | Rest], A) -> sum(Rest, A + Value).
 
 - Calls resolve by local Erlang name and arity. Add a private static partial C# signature for each non-exported helper. Local references such as `fun twice/1` also work in lists:map/filter/foldl/foldr. No dynamic method lookup.
 - Use `#{atom => Expression}` for object initializers. The target is the declared return type or the element type of the returned list. For a different intermediate type use a typed helper. C# checks accessible parameterless construction, required members, assignability and property names. Use trusted, side-effect-free constructors and accessors.
-- Multiple non-strict list generators enumerate from left to right. A filter applies immediately at its position. Later generators can read earlier bindings, as in `[X || Group <- Groups, X <- Group]`. Rebinding shadows the prior name. The [original comparison](../../../docs/validation/part-2609/results.md) predates automatic indexing.
+- Multiple non-strict list generators enumerate from left to right. A filter applies immediately at its position. Later generators can read earlier bindings, as in `[X || Group <- Groups, X <- Group]`. Rebinding shadows the prior name. The [original comparison](../../../docs/validation/part-2610/results.md) predates automatic indexing.
 - Ordinary local functions can use multiple clauses, guards, scalar or mutual recursion, and prefix patterns on the first List parameter. Direct self calls in tail position update arguments simultaneously in a loop. Passing the matched tail as the next first argument advances an index. Explicitly using a tail elsewhere can materialize a copy. The common `[twice(H) | double_all(T)]` shape appends directly into one result list. Other recursion, including calls inside a case, uses the CLR stack with an execution-stack check. Ensure termination. There is no reduction budget or cancellation.
 
 ## Automatic equality joins
@@ -89,7 +89,7 @@ By default the generator emits both loops for an eligible query. [JoinPolicy](..
 | Single | N × M ≥ 6 × M + 3 × N | 5 |
 | Composite | N × M ≥ 9 × M + 7 × N | 14 |
 
-The left side estimates scanned pairs. The right side estimates index construction and probes. The [calibration and independent validation](../../../docs/validation/part-2611/results.md) optimize elapsed time on string and (string, int) keys. The composite rule is reused for wider keys. It does not estimate skew, memory pressure, filter selectivity or getter costs. The scan branch allocates no index. Build with `-p:PureIndexJoins=false` for a forced scan or `-p:PureIndexJoins=true` for a forced index on eligible joins. Omit the property to restore automatic selection.
+The left side estimates scanned pairs. The right side estimates index construction and probes. The [calibration and independent validation](../../../docs/validation/part-2612/results.md) optimize elapsed time on string and (string, int) keys. The composite rule is reused for wider keys. It does not estimate skew, memory pressure, filter selectivity or getter costs. The scan branch allocates no index. Build with `-p:PureIndexJoins=false` for a forced scan or `-p:PureIndexJoins=true` for a forced index on eligible joins. Omit the property to restore automatic selection.
 
 The index is built on the first qualifying outer row, once per invocation. A dictionary points to chains of original inner positions. Reverse construction preserves original order and duplicates for each outer row. A right fold reverses both traversals. Null string components match null under Pure equality. LINQ Join skips a null scalar key, but value-tuple keys containing null remain comparable. Use stable lists and nonthrowing, side-effect-free getters. Expected index time is O(N + M + candidate pairs), with O(M) temporary storage. Duplicate keys can still produce a Cartesian product.
 
@@ -101,7 +101,7 @@ py -3 measure-plans.py validate
 dotnet run --project Pure -c Release --no-build -- joins 154
 ```
 
-The runner checks generated code, saves trials in Pure/obj/plans and restores the automatic build. The fit prints suggested coefficients without editing source. The earlier `compare-joins.py` compares forced plans for the [original invoice workload](../../../docs/validation/part-2610/results.md).
+The runner checks generated code, saves trials in Pure/obj/plans and restores the automatic build. The fit prints suggested coefficients without editing source. The earlier `compare-joins.py` compares forced plans for the [original invoice workload](../../../docs/validation/part-2611/results.md).
 
 ## Add a module
 

@@ -1,41 +1,35 @@
-# Typed invoices and recursion, 2026-12-20
+# Typed list comparison, 2026-12-20
 
-Windows x64, .NET SDK 10.0.404, Release. From [Interop](../../../examples/Interop/Pure/README.md):
+Windows x64, SDK 10.0.404, Release. From [Interop](../../../examples/Interop/README.md):
 
 ```powershell
-$env:DOTNET_PROCESSOR_COUNT=4
-./verify.ps1
-dotnet run --project Pure -c Release --no-build -- invoices 155
-foreach ($i in 1..5) { dotnet Pure/bin/Release/net10.0/Pure.dll invoices 154 }
+$env:DOTNET_PROCESSOR_COUNT=2
+$env:DOTNET_gcServer=0
 $env:DOTNET_TieredCompilation=0
-foreach ($i in 1..5) { dotnet Pure/bin/Release/net10.0/Pure.dll invoices 154 }
+foreach ($i in 1..5) { dotnet Pure/bin/Release/net10.0/Pure.dll bench 154 }
 ```
 
-[Raw results](runs.csv) for seed 154. The first five processes used normal tiering. The next five disabled tiering. Each cell below gives the median of five process means in microseconds per call and median managed bytes per call on the calling thread. Stopwatch and GC.GetAllocatedBytesForCurrentThread after 20 warmups. Fixed workload order, shared machine and short batches. Timing includes creating the output list and every object. Sum uses a prebuilt shared list. No compilation, input generation or verification cost in these timings. Pools can retain memory.
+[OrderChecks](../../../examples/Interop/Pure/OrderChecks.cs) generates fresh Order instances at run time. Both implementations use the same input per trial. Amounts compares a comprehension with Where/Select/ToList. Revenue compares a fused filter/map/foldl with Where/Select/Aggregate. Checked products, minimum 3, seed accumulator 17. Compared ordered output and totals before timing. For 1024 orders, 293 amounts and 843899 revenue. For 32768 orders, 9474 amounts and 28674569 revenue.
 
-| Orders | Rates | Operation | Default µs / B | Tiering off µs / B |
-|---:|---:|---|---:|---:|
-|1024|5|Pure lines|67.45 / 22271|27.01 / 22268|
-|1024|5|LINQ lines|197.76 / 102208|99.59 / 102208|
-|1024|5|LINQ Join|108.81 / 35160|48.55 / 35160|
-|1024|5|Pure sum|9.18 / 0|0.98 / 0|
-|1024|5|LINQ sum|38.28 / 40|9.14 / 40|
-|32768|5|Pure lines|2277.17 / 739439|1969.20 / 747085|
-|32768|5|LINQ lines|6887.35 / 3250089|6433.66 / 3250088|
-|32768|5|LINQ Join|2838.36 / 1110004|2845.49 / 1109936|
-|32768|5|Pure sum|35.83 / 0|39.20 / 0|
-|32768|5|LINQ sum|67.18 / 0|297.65 / 40|
-|32768|128|Pure lines|6412.13 / 774409|4203.62 / 730696|
-|32768|128|LINQ lines|15826.50 / 3250088|20560.80 / 3250088|
-|32768|128|LINQ Join|1481.72 / 1123728|2446.25 / 1123728|
-|32768|128|Pure sum|38.35 / 0|32.55 / 0|
-|32768|128|LINQ sum|79.93 / 0|263.72 / 40|
+Each row lists five process means in microseconds per call and their median, followed by median managed bytes per call on the current thread. Twenty warmups, 1953 small or 61 large calls per timed batch. Inputs, correctness checks and delegate construction excluded. Pooled buffers can be retained across calls. Fixed test order, shared machine and short runs limit precision. No statistical significance or universal ranking implied.
 
-[InvoiceChecks](../../../examples/Interop/Pure/InvoiceChecks.cs) compares ordered region/amount pairs including duplicates against Where + SelectMany (LINQ lines) and Join. Both create the same class. LINQ sum uses Sum with a selector. Pure sum walks the list via a tail-recursive helper emitted as an index loop. 1024 orders produced 555 invoice lines totaling 3968754. 32768 produced 18266 totaling 138435171. The larger rate table adds 123 nonmatching keys to keep output constant. With five rates Pure had the lowest median projection time. At 128 rates LINQ Join won by indexing keys instead of scanning each time. Do not infer a universal crossover. The repeated sum on identical large outputs illustrates run and JIT variability.
+| Count | Path | Five trials, µs | Median µs | B/op |
+|---:|---|---|---:|---:|
+|1024|Pure amounts|5.33, 10.98, 6.87, 7.22, 5.86|6.87|2400|
+|1024|LINQ amounts|12.46, 10.89, 11.33, 13.25, 10.91|11.33|2552|
+|1024|Pure revenue|2.97, 2.73, 3.10, 3.58, 2.77|2.97|0|
+|1024|LINQ revenue|23.36, 26.17, 21.87, 29.83, 22.91|23.36|152|
+|32768|Pure amounts|692.77, 535.97, 899.32, 586.74, 576.70|586.74|79610|
+|32768|LINQ amounts|575.73, 556.80, 598.45, 666.55, 614.54|598.45|76000|
+|32768|Pure revenue|588.55, 412.17, 419.01, 468.69, 439.01|439.01|0|
+|32768|LINQ revenue|1099.57, 1145.62, 1077.70, 973.56, 1091.65|1091.65|152|
 
-## Checks
+Large-list projection varied enough for the winner to change. LINQ allocated less for that case. The first growing-list prototype allocated 262456 bytes per large projection and 8384 per small projection in one exploratory run. With pooled scratch space, large Pure projection ranged from 79610 to 80080 B/op. Timing with default tiering can differ substantially. For example a separate seed 155 run selected 9678 of 32768 and returned 29075634, taking 1082.35 vs 804.46 µs for projection and 462.85 vs 969.25 µs for revenue (Pure vs LINQ).
 
-- Release solution and verify.ps1 passed. Pure output contained no Erlang DLLs. App and Host passed. Unsupported self/0 triggered expected PURE001 and recovery succeeded.
-- 40 seeded invoice cohorts plus the previous 40 order cohorts. Checked distinct object references, ordered duplicate matches, empty generators, dependent lists, three generators, private helpers, local fun references, guarded factorial, overflow, unmatched clauses, mutual recursion and simultaneous argument swapping. Sum and recursive list construction both completed on 200000 items.
-- Desktop MSBuild 18.11.1 Interop.slnx /m:1 /p:Configuration=Release /p:BuildInParallel=false /p:RoslynCompilerType=Core passed. Seed 155 through dotnet run produced 18531 large rows totaling 139704654. SDK layout check on sample C# sources passed.
-- An early build started before InvoiceChecks existed and failed with CS0103. Reran after completing the source set. No interactive F5, full repository CI or OTP differential run. The existing Erlang.Net parser supplies the AST. Typed semantics and restrictions are in the sample guide.
+## Validation scope
+
+Ran ./verify.ps1 from examples/Interop, including 40 input cohorts, generic strings and integers, object identity and order, tuple patterns, case, division by zero in a guard, both fold directions, overflow, equality build, PURE001 for self/0 and recovery. App and Host also ran. Checked the Pure output for Erlang DLLs. Desktop MSBuild 18.11.1 used Interop.slnx /m:1 /p:Configuration=Release /p:BuildInParallel=false /p:RoslynCompilerType=Core. No interactive F5, OTP differential, full repository regression or hosted CI.
+
+Initial full build overlapped generator edits and failed on a missing source type. A transient memory mapping failure interrupted another run. Retested serially. Native runtime files initially propagated to the consumer. Set Private=false and checked output. Cleaning only Pure and Generator exposed CS8785 because the analyzer dependency glob ran before assembly copy. Explicit managed dependency paths fixed it. Repeated dotnet clean for each of those projects with -c Release -m:1 -p:BuildProjectReferences=false, checked that the generator compiler DLL was absent, then ran dotnet build Pure -c Release -m:1 -p:BuildInParallel=false and executed Pure successfully.
+
+After the dependency path fix, the desktop build and dotnet run --project Pure -c Release --no-build -- bench 154 with default tiering also passed. At 32768 items that single run took 577.93 vs 441.06 microseconds for projection and 485.22 vs 814.30 for revenue (Pure vs LINQ). This is a separate trial from the five fixed-JIT processes above.

@@ -1,22 +1,22 @@
 # Architecture decisions
 
-## Part 2611 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
 
 Use both list counts to choose scan or index once. Fit separate build and probe weights for scalar and composite keys against forced timings. Keep both build overrides.
 
-## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+## Part 2611 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
 
 Index the independent inner source once per invocation after outer filters. Use typed key heads and linked original positions without caching across calls.
 
-## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
+## Part 2610 - [Pure invoices](../examples/Interop/Pure/README.md)
 
 Bind local name and arity to partial signatures. Use an index for first-argument list tails and append directly for recursive cons results. Leave index selection explicit.
 
-## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
+## Part 2609 - [Typed lists](../examples/Interop/Pure/README.md)
 
 Bind partial signatures to Parser.ParseModule results at build time. Keep the compiler in the analyzer context. Pool reference-cleared temporary storage for filtered lists.
 
-## Part 2607 - [C# interop](../examples/Interop/README.md)
+## Part 2608 - [C# interop](../examples/Interop/README.md)
 
 Keep AdditionalFiles generation independent of ProcessRuntime. Bind trusted module functions at host startup. Resolve Roslyn from the selected SDK for desktop MSBuild.
 

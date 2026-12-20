@@ -1,35 +1,32 @@
-# Typed list comparison, 2026-12-20
+# Interop local validation, 2026-12-20
 
-Windows x64, SDK 10.0.404, Release. From [Interop](../../../examples/Interop/README.md):
+Windows x64, .NET SDK 10.0.404, Visual Studio Community MSBuild 18.11.1. Run from [examples/Interop](../../../examples/Interop/README.md). The root SDK pin is unchanged. Used a writable temporary directory and DOTNET_PROCESSOR_COUNT=4.
 
 ```powershell
-$env:DOTNET_PROCESSOR_COUNT=2
-$env:DOTNET_gcServer=0
+./verify.ps1
+& 'C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/MSBuild.exe' Interop.slnx /m:1 /p:Configuration=Release /p:BuildInParallel=false /clp:ErrorsOnly /p:RoslynCompilerType=Core
+dotnet App/bin/Release/net10.0/App.dll
 $env:DOTNET_TieredCompilation=0
-foreach ($i in 1..5) { dotnet Pure/bin/Release/net10.0/Pure.dll bench 154 }
+foreach ($i in 1..3) { dotnet Host/bin/Release/net10.0/Host.dll 154 }
 ```
 
-[OrderChecks](../../../examples/Interop/Pure/OrderChecks.cs) generates fresh Order instances at run time. Both implementations use the same input per trial. Amounts compares a comprehension with Where/Select/ToList. Revenue compares a fused filter/map/foldl with Where/Select/Aggregate. Checked products, minimum 3, seed accumulator 17. Compared ordered output and totals before timing. For 1024 orders, 293 amounts and 843899 revenue. For 32768 orders, 9474 amounts and 28674569 revenue.
+Both build paths passed sequentially. CLI solution build had 0 errors and warnings. Pure output 6, 4, 6 including a check for checked overflow and empty input. Pure.deps.json listed only Pure. Equality probe passed. Unsupported self() produced expected PURE001 then the original query passed again. A separate temporary MSBuild project importing Interop.targets with absent.erl returned INTEROP002. SDK style check on the seven sample C# files reported zero changes needed.
 
-Each row lists five process means in microseconds per call and their median, followed by median managed bytes per call on the current thread. Twenty warmups, 1953 small or 61 large calls per timed batch. Inputs, correctness checks and delegate construction excluded. Pooled buffers can be retained across calls. Fixed test order, shared machine and short runs limit precision. No statistical significance or universal ranking implied.
+App returned {locked,2}. Host verified add/read, receive timeout, quote and cancellation with saved message, answer 42, trusted service result, bad input and range, overflow, a second actor responding during async wait with actor concurrency one, cancellation, normal exit, abnormal exit and fresh PID/state, and three routing outcomes. An additional focused Host run with seed 155 returned 502 values summing to 519534.
 
-| Count | Path | Five trials, µs | Median µs | B/op |
-|---:|---|---|---:|---:|
-|1024|Pure amounts|5.33, 10.98, 6.87, 7.22, 5.86|6.87|2400|
-|1024|LINQ amounts|12.46, 10.89, 11.33, 13.25, 10.91|11.33|2552|
-|1024|Pure revenue|2.97, 2.73, 3.10, 3.58, 2.77|2.97|0|
-|1024|LINQ revenue|23.36, 26.17, 21.87, 29.83, 22.91|23.36|152|
-|32768|Pure amounts|692.77, 535.97, 899.32, 586.74, 576.70|586.74|79610|
-|32768|LINQ amounts|575.73, 556.80, 598.45, 666.55, 614.54|598.45|76000|
-|32768|Pure revenue|588.55, 412.17, 419.01, 468.69, 439.01|439.01|0|
-|32768|LINQ revenue|1099.57, 1145.62, 1077.70, 973.56, 1091.65|1091.65|152|
+## End-to-end comparison
 
-Large-list projection varied enough for the winner to change. LINQ allocated less for that case. The first growing-list prototype allocated 262456 bytes per large projection and 8384 per small projection in one exploratory run. With pooled scratch space, large Pure projection ranged from 79610 to 80080 B/op. Timing with default tiering can differ substantially. For example a separate seed 155 run selected 9678 of 32768 and returned 29075634, taking 1082.35 vs 804.46 µs for projection and 462.85 vs 969.25 µs for revenue (Pure vs LINQ).
+Random.Next(-1000,1001), seed 154, 1024 items, filter positive and double. All four paths returned the same ordered 501 integers summing to 508656. Five warmups per path, then 1000 calls (runtime 10). Stopwatch elapsed per batch divided by count. GC.GetTotalAllocatedBytes(true) delta across the whole process divided by count, including background work. Sequence checks before and after measurement. Each column is one fresh process, microseconds per call and bytes per call.
 
-## Validation scope
+| Path | 1 | 2 | 3 | Median µs | Median bytes |
+|---|---:|---:|---:|---:|---:|
+| C# loop | 1.49 / 4304 | 1.82 / 4304 | 4.01 / 4304 | 1.82 | 4304 |
+| LINQ | 8.74 / 2216 | 9.81 / 2216 | 14.88 / 2216 | 9.81 | 2216 |
+| Generated loop | 1.74 / 4304 | 2.44 / 4304 | 3.20 / 4304 | 2.44 | 4304 |
+| Existing runtime | 23062.64 / 19029987 | 33410.15 / 19031678 | 25924.13 / 19029987 | 25924.13 | 19029987 |
 
-Ran ./verify.ps1 from examples/Interop, including 40 input cohorts, generic strings and integers, object identity and order, tuple patterns, case, division by zero in a guard, both fold directions, overflow, equality build, PURE001 for self/0 and recovery. App and Host also ran. Checked the Pure output for Erlang DLLs. Desktop MSBuild 18.11.1 used Interop.slnx /m:1 /p:Configuration=Release /p:BuildInParallel=false /p:RoslynCompilerType=Core. No interactive F5, OTP differential, full repository regression or hosted CI.
+Runtime includes List-to-Cons conversion, client spawn, module dispatch and execution, exit check and conversion back. Runtime startup and registration precede the measurement. These are consumer costs, not isolated dispatch or BEAM timings. Shared machine, short batches, visible variance. Default tiering in verify.ps1 gave 24.49, 69.63, 31.91 and 77929.80 µs respectively. No zero-overhead or general speedup claim.
 
-Initial full build overlapped generator edits and failed on a missing source type. A transient memory mapping failure interrupted another run. Retested serially. Native runtime files initially propagated to the consumer. Set Private=false and checked output. Cleaning only Pure and Generator exposed CS8785 because the analyzer dependency glob ran before assembly copy. Explicit managed dependency paths fixed it. Repeated dotnet clean for each of those projects with -c Release -m:1 -p:BuildProjectReferences=false, checked that the generator compiler DLL was absent, then ran dotnet build Pure -c Release -m:1 -p:BuildInParallel=false and executed Pure successfully.
+## Failures during iteration
 
-After the dependency path fix, the desktop build and dotnet run --project Pure -c Release --no-build -- bench 154 with default tiering also passed. At 32768 items that single run took 577.93 vs 441.06 microseconds for projection and 485.22 vs 814.30 for revenue (Pure vs LINQ). This is a separate trial from the five fixed-JIT processes above.
+Parallel builds encountered restricted pipes and memory exhaustion. Retested serially. Desktop MSBuild originally failed to resolve CodeAnalysis from its tools directory. Using the selected SDK fixed resolution. Initial generator rejected the valid input with NonBacktracking in this environment. CultureInvariant matching passed. First combined probe reused stale output when switching AdditionalFiles. Probe-specific compiler constants now invalidate that build. Full repository checks, hosted CI, OTP oracle, IDE design-time diagnostics and interactive F5 were not run.
