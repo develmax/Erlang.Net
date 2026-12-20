@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2611 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Composite exact joins and automatic selection passed local CLI and VS MSBuild checks. See [70 validation cells](validation/part-2611/results.md).
+
 ## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
 
 Pure recognizes eligible exact key equalities and indexes the inner list. [Comparison](validation/part-2610/results.md) covers scanning and LINQ Join.

@@ -8,9 +8,12 @@
   <PropertyGroup Condition="'$(PureIndexJoins)' == 'false'">
     <DefineConstants>$(DefineConstants);PURE_SCAN</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PureIndexJoins)' == 'true'">
+    <DefineConstants>$(DefineConstants);PURE_INDEX</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <CompilerVisibleProperty Include="PureIndexJoins" />
-    <AdditionalFiles Include="orders.erl;invoices.erl;key_cases.erl" />
+    <AdditionalFiles Include="orders.erl;invoices.erl;key_cases.erl;prices.erl" />
     <ProjectReference Include="../Generator/Generator.csproj" Private="false" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <AdditionalFiles Include="query.erl" Condition="'$(EqualityProbe)' != 'true'" />
     <AdditionalFiles Include="equal.erl" Condition="'$(EqualityProbe)' == 'true'" />

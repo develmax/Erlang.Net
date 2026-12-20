@@ -4,6 +4,9 @@ if (args is ["equality"])
 OrderChecks.Verify();
 InvoiceChecks.Verify();
 KeyCases.Verify();
+PriceChecks.Verify();
+if (args is ["calibrate" or "validate"])
+    PriceChecks.Compare(args[0] == "validate");
 if (args is ["invoices" or "joins", var invoiceSeed])
 {
     var extended = args[0] == "joins";

@@ -21,8 +21,8 @@ public sealed class ListGenerator : IIncrementalGenerator
             .Where(file => file.Path.EndsWith(".erl", StringComparison.OrdinalIgnoreCase))
             .Select((file, token) => (file.Path, Source: file.GetText(token)?.ToString() ?? ""));
         var indexing = context.AnalyzerConfigOptionsProvider.Select((options, _) =>
-            !options.GlobalOptions.TryGetValue("build_property.PureIndexJoins", out var value) ||
-            !string.Equals(value, "false", StringComparison.OrdinalIgnoreCase));
+            options.GlobalOptions.TryGetValue("build_property.PureIndexJoins", out var value) &&
+            bool.TryParse(value, out var enabled) ? enabled : (bool?)null);
         context.RegisterSourceOutput(
             files.Combine(context.CompilationProvider).Combine(indexing),
             (output, pair) =>
@@ -59,6 +59,7 @@ public sealed class ListGenerator : IIncrementalGenerator
                         throw new NotSupportedException($"Expected a {access} static partial method with ordinary parameters");
                     methods.Add((function.Name, function.Arity), method);
                 }
+                code.AppendLine(JoinPolicy.Source(indexJoins));
                 foreach (var function in module.DeclaredFunctions)
                 {
                     current = $"{module.Name}:{function.Name}/{function.Arity} ";

@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2611 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Use both list counts to choose scan or index once. Fit separate build and probe weights for scalar and composite keys against forced timings. Keep both build overrides.
+
 ## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
 
 Index the independent inner source once per invocation after outer filters. Use typed key heads and linked original positions without caching across calls.

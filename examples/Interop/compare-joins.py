@@ -65,8 +65,10 @@ def run(plan, mode, trial):
 if __name__ == "__main__":
     try:
         build(False)
-    finally:
         build(True)
+    finally:
+        subprocess.run(["dotnet", "build", "Pure", "-c", "Release", "-m:1",
+                        "-p:BuildInParallel=false", "-clp:ErrorsOnly"], cwd=ROOT, check=True)
     rows = []
     for mode in ("default", "fixed"):
         for trial in range(1, TRIALS + 1):

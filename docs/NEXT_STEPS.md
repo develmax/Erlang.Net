@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2611 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Test highly skewed keys, selective outer filters and wider tuples before generalizing the [local thresholds](validation/part-2611/results.md).
+
 ## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
 
 Measure the effect of outer selectivity, skewed keys and very large inputs before choosing any size threshold.

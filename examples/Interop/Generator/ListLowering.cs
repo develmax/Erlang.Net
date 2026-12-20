@@ -3,7 +3,7 @@ using Erlang.Compiler;
 using Microsoft.CodeAnalysis;
 using System.Text;
 
-internal sealed class ListLowering(bool indexJoins)
+internal sealed class ListLowering(bool? indexJoins)
 {
     private readonly StringBuilder code = new();
     private readonly ScalarEmitter scalar = new();
@@ -11,6 +11,8 @@ internal sealed class ListLowering(bool indexJoins)
     private string input = "";
     private int loops;
     private bool reverse;
+    private KeyJoin? indexed;
+    private bool allowIndex = indexJoins != false;
     private readonly Dictionary<string, ITypeSymbol> elements = new();
 
     private static bool ListType(ITypeSymbol type) =>
@@ -63,6 +65,27 @@ internal sealed class ListLowering(bool indexJoins)
                 elements[v.Name] = ((INamedTypeSymbol)method.Parameters[i].Type).TypeArguments[0];
         }
 
+        var start = code.Length;
+        EmitPipeline(clause, method, result);
+        if (indexJoins is null && indexed is { } join)
+        {
+            // Select once, outside both loops. The scan branch allocates no index storage.
+            var left = scalar.Parameters[join.LeftSource];
+            var right = scalar.Parameters[join.RightSource];
+            code.Insert(start, $"if (__UseIndex({left}.Count, {right}.Count, {join.Keys.Count})) {{\n");
+            code.AppendLine("} else {");
+            allowIndex = false;
+            loops = 0;
+            stage = 0;
+            EmitPipeline(clause, method, result);
+            code.AppendLine("}");
+        }
+
+        return code.AppendLine("} }").ToString();
+    }
+
+    private void EmitPipeline(Clause clause, IMethodSymbol method, string result)
+    {
         if (clause.Body is Expr.Call { Module: "lists", Function: "foldl" or "foldr", Arguments: [var fold, var seed, var source] } operation)
         {
             code.AppendLine($"{result} __total = {scalar.Expression(seed)};");
@@ -115,8 +138,6 @@ internal sealed class ListLowering(bool indexJoins)
                 """);
             }
         }
-
-        return code.AppendLine("} }").ToString();
     }
 
     private bool PreservesLength(Expr source) => source switch
@@ -168,8 +189,12 @@ internal sealed class ListLowering(bool indexJoins)
             })
         {
             var scope = scalar.Parameters;
-            var join = indexJoins && loops == 0 ? KeyJoin.Find(qualifiers, elements) : null;
-            join?.Declare(code);
+            var join = allowIndex && loops == 0 ? KeyJoin.Find(qualifiers, elements) : null;
+            if (join != null)
+            {
+                indexed = join;
+                join.Declare(code);
+            }
             for (var i = 0; i < qualifiers.Count; i++)
             {
                 var qualifier = qualifiers[i];
@@ -185,7 +210,7 @@ internal sealed class ListLowering(bool indexJoins)
                             reverse
                         );
                         loops++;
-                        i++; // The index probe enforces the adjacent exact equality.
+                        i += join.Filters;
                     }
                     else
                         item = ReferenceEquals(next, generator)

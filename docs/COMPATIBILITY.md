@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2611 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Pure supports typed tuple equality and adjacent exact key comparisons. Stable inputs preserve order and duplicate matches. The two-field timing rule also applies to wider keys.
+
 ## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
 
 Indexing preserves duplicate positions, null string equality and reverse traversal. Dependent and unsupported shapes retain their scans.

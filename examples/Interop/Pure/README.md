@@ -64,21 +64,44 @@ sum([#{amount := Value} | Rest], A) -> sum(Rest, A + Value).
 
 ## Automatic equality joins
 
-The unchanged `Currency =:= Region` filter in [lines/2](invoices.erl) selects an index automatically. [KeyJoin](../Generator/KeyJoin.cs) checks the first two generators over independent list parameters. The first filter immediately after the second generator must be an exact equality between one variable from each pattern. Either operand order works. Filters on the outer row can precede the inner generator. Remaining filters and generators keep their original position.
+[KeyJoin](../Generator/KeyJoin.cs) looks at the first two non-strict generators over independent list parameters. The first filter after the second generator must compare one variable from each pattern by exact equality. Either operand order works. The original [invoice example](invoices.erl) uses one key. [Prices](prices.erl) matches a region and a tier together.
 
-Both keys must have the same known CLR type (string, int, long or bool). Plain variables, tuples and statically resolved property/field patterns are recognized. Dependent sources, repeated variables within a pattern, mixed types, computed keys, intervening filters and unsupported shapes retain the ordinary loop. Only one equality drives the lookup. No run-time switch to the Erlang runtime is involved.
-
-When the first outer row qualifies, generated C# indexes matching inner positions once for this invocation. A dictionary selects the head of each chain in an array. Building in reverse preserves inner order, including duplicate occurrences, for each successive outer row. A right fold reverses both traversals. Null string keys match other nulls, preserving Pure equality even where LINQ Join skips null keys. The input lists must remain stable and getters must be pure and nonthrowing. Indexing uses O(inner count) temporary storage and expected O(outer + inner + candidate pairs) time for the join. Repeated keys can still produce a Cartesian product. For small inputs a scan may cost less.
-
-From examples/Interop:
-
-```powershell
-dotnet run --project Pure -c Release --no-build -- joins 154
-py -3 compare-joins.py
-py -3 compare-joins.py --short
+```erlang
+composite(L, R) ->
+    [{Id, P} || {A, B, Id} <- L, {X, Y, P} <- R, {A, B} =:= {X, Y}].
 ```
 
-The Python runner checks generated plans for both builds and runs the same inputs in new processes. It sets `-p:PureIndexJoins=false` for the scan baseline, then restores indexing. The Pure project makes this optional property visible to Roslyn. Other consumers get indexing by default. See [time and allocation results](../../../docs/validation/part-2610/results.md). The raw files are written to Pure/obj/joins.
+```csharp
+var matches = Prices.Composite(
+    [("EU", 2, 101), ("US", 2, 102), ("EU", 2, 103)],
+    [("EU", 1, 5), ("EU", 2, 7), ("EU", 2, 9)]);
+// [(101,7), (101,9), (103,7), (103,9)]
+```
+
+The same key can be written as `X =:= A, B =:= Y` or `A =:= X andalso Y =:= B`. The index uses a value tuple of the typed components. Each corresponding pair must have the same known CLR type (string, int, long or bool). Plain variables, tuple and statically resolved property/field patterns are recognized. Only complete adjacent filters are consumed. For example `A =:= X, B =:= Y andalso P > 0` indexes A/X and evaluates the entire following filter for matching rows. Dependent sources, repeated variables in a pattern, mixed key types or unrecognized expressions without an eligible prefix keep their scans.
+
+### Choosing a plan
+
+By default the generator emits both loops for an eligible query. [JoinPolicy](../Generator/JoinPolicy.cs) selects once per invocation using the original outer count N and inner count M, before filtering. Empty inputs scan. For positive counts the following comparisons use Int64 arithmetic.
+
+| Key | Build an index when | First indexed inner size at N = 18 |
+|---|---|---:|
+| Single | N × M ≥ 6 × M + 3 × N | 5 |
+| Composite | N × M ≥ 9 × M + 7 × N | 14 |
+
+The left side estimates scanned pairs. The right side estimates index construction and probes. The [calibration and independent validation](../../../docs/validation/part-2611/results.md) optimize elapsed time on string and (string, int) keys. The composite rule is reused for wider keys. It does not estimate skew, memory pressure, filter selectivity or getter costs. The scan branch allocates no index. Build with `-p:PureIndexJoins=false` for a forced scan or `-p:PureIndexJoins=true` for a forced index on eligible joins. Omit the property to restore automatic selection.
+
+The index is built on the first qualifying outer row, once per invocation. A dictionary points to chains of original inner positions. Reverse construction preserves original order and duplicates for each outer row. A right fold reverses both traversals. Null string components match null under Pure equality. LINQ Join skips a null scalar key, but value-tuple keys containing null remain comparable. Use stable lists and nonthrowing, side-effect-free getters. Expected index time is O(N + M + candidate pairs), with O(M) temporary storage. Duplicate keys can still produce a Cartesian product.
+
+From examples/Interop after building the Release solution:
+
+```powershell
+py -3 measure-plans.py calibrate
+py -3 measure-plans.py validate
+dotnet run --project Pure -c Release --no-build -- joins 154
+```
+
+The runner checks generated code, saves trials in Pure/obj/plans and restores the automatic build. The fit prints suggested coefficients without editing source. The earlier `compare-joins.py` compares forced plans for the [original invoice workload](../../../docs/validation/part-2610/results.md).
 
 ## Add a module
 
