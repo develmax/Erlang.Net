@@ -1,5 +1,25 @@
 # Project progress
 
+## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Composite exact joins and automatic selection passed local CLI and VS MSBuild checks. See [70 validation cells](validation/part-2612/results.md).
+
+## Part 2611 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Pure recognizes eligible exact key equalities and indexes the inner list. [Comparison](validation/part-2611/results.md) covers scanning and LINQ Join.
+
+## Part 2610 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Added local functions, recursion, nested generators and typed object initializers. [Invoice measurements](validation/part-2610/results.md) include two LINQ strategies.
+
+## Part 2609 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Replaced the fixed query recognizer with typed list lowering over the Erlang compiler AST. Checked generic and user-class lists and [measured LINQ](validation/part-2609/results.md).
+
+## Part 2608 - [C# interop](../examples/Interop/README.md)
+
+Added a checked Int32 list generator, a timed Erlang entry point and a host with a registered async service.
+
 ## Part 2607 - Project guide
 
 Both quick-start paths returned 42 on Windows x64. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).

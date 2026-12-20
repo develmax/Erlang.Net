@@ -1,5 +1,25 @@
 # Next steps
 
+## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Test highly skewed keys, selective outer filters and wider tuples before generalizing the [local thresholds](validation/part-2612/results.md).
+
+## Part 2611 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Measure the effect of outer selectivity, skewed keys and very large inputs before choosing any size threshold.
+
+## Part 2610 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Investigate indexing repeated equality matches while preserving duplicate order. Check cost and memory for large key sets.
+
+## Part 2609 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Test more property types and guard combinations against a separately defined oracle. Measure sparse selections and pooled memory retention before tuning filtered output.
+
+## Part 2608 - [C# interop](../examples/Interop/README.md)
+
+Debug the App and Host profiles interactively in Visual Studio. Qualify automatic OTP supervision separately from the sample host restart.
+
 ## Part 2607 - Project guide
 
 Use the quick start for a local smoke test. Continue the Part 2606 profiling work separately. See the [guide](project-guide.md) and [validation notes](changelog/0217.md).

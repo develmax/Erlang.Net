@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangExplicitHybridOnly>true</ErlangExplicitHybridOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+    <ProjectReference Include="../../../tools/Build/Erlang.Tool/Erlang.Tool.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ErlangSource Include="main.erl" />
+  </ItemGroup>
+  <Import Project="../Interop.targets" />
+</Project>

@@ -1,0 +1,13 @@
+<Project>
+  <ItemGroup>
+    <UpToDateCheckInput Include="@(ErlangSource)" />
+  </ItemGroup>
+  <Target Name="CheckInteropSources" BeforeTargets="ErlangCollect">
+    <Error Condition="'@(ErlangSource)' == ''" Code="INTEROP001"
+           Text="Declare at least one ErlangSource entry for the application." />
+    <Error Condition="!Exists('%(ErlangSource.FullPath)') Or '%(ErlangSource.Extension)' != '.erl'"
+           Code="INTEROP002" File="%(ErlangSource.FullPath)"
+           Text="Expected an existing .erl file. Check the ErlangSource path." />
+  </Target>
+  <Import Project="../../build/Erlang.Net.targets" />
+</Project>
