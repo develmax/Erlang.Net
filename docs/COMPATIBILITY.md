@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2613 - Contributing
+
+The [contribution guide](../CONTRIBUTING.md) explains what evidence to provide. No compatibility classification changed.
+
 ## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
 
 Pure supports typed tuple equality and adjacent exact key comparisons. Stable inputs preserve order and duplicate matches. The two-field timing rule also applies to wider keys.

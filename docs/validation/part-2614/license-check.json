@@ -1,0 +1,42 @@
+{
+  "sdk": "10.0.404",
+  "analyzers": false,
+  "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "licenseSHA256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "packages": {
+    "Erlang.Net.CSharp": {
+      "version": "0.1.0",
+      "expression": "Apache-2.0",
+      "licenseMatches": true,
+      "readmeMatches": true,
+      "localDraftExcluded": true,
+      "matchedNotices": [
+        "OTP-LICENSE.txt",
+        "DOTNET-LICENSE.txt",
+        "DOTNET-ThirdPartyNotices.txt",
+        "ROSLYN-LICENSE.txt",
+        "UNICODE-DATA-NOTICE.txt",
+        "UNICODE-LICENSE.txt",
+        "ZLIB-LICENSE.txt",
+        "OTP-PORTS.md"
+      ]
+    },
+    "Erlang.Net.Tool": {
+      "version": "0.1.0",
+      "expression": "Apache-2.0",
+      "licenseMatches": true,
+      "readmeMatches": true,
+      "localDraftExcluded": true,
+      "matchedNotices": [
+        "OTP-LICENSE.txt",
+        "DOTNET-LICENSE.txt",
+        "DOTNET-ThirdPartyNotices.txt",
+        "ROSLYN-LICENSE.txt",
+        "UNICODE-DATA-NOTICE.txt",
+        "UNICODE-LICENSE.txt",
+        "ZLIB-LICENSE.txt",
+        "OTP-PORTS.md"
+      ]
+    }
+  }
+}

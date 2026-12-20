@@ -1,12 +1,16 @@
 # Next steps
 
-## Part 2614 - Standard-stack C# initialization
+## Part 2616 - Standard-stack C# initialization
 
 Extend execution coverage beyond the four direct calls. Check successful Windows port communication and broader OTP application lifecycle behavior. The [P1 report](validation/part-2608/table.md) retains the separate BEAM gaps.
 
-## Part 2613 - Windows OTP to C#
+## Part 2615 - Windows OTP to C#
 
 Split large generated static constructors to reduce Windows stack demand. Investigate source registration collisions, port errors and application loading. Keep [compilation and runtime results](validation/part-2607/README.md) separate.
+
+## Part 2614 - Project license
+
+The [Apache-2.0 decision](license-audit.md) closes the license selection task. Check [third-party notices](../licenses/README.md) when dependencies or shipped assets change.
 
 ## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
 
