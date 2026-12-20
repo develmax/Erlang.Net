@@ -20,11 +20,14 @@ public sealed class ListGenerator : IIncrementalGenerator
         var files = context.AdditionalTextsProvider
             .Where(file => file.Path.EndsWith(".erl", StringComparison.OrdinalIgnoreCase))
             .Select((file, token) => (file.Path, Source: file.GetText(token)?.ToString() ?? ""));
+        var indexing = context.AnalyzerConfigOptionsProvider.Select((options, _) =>
+            !options.GlobalOptions.TryGetValue("build_property.PureIndexJoins", out var value) ||
+            !string.Equals(value, "false", StringComparison.OrdinalIgnoreCase));
         context.RegisterSourceOutput(
-            files.Combine(context.CompilationProvider),
+            files.Combine(context.CompilationProvider).Combine(indexing),
             (output, pair) =>
         {
-            var (file, compilation) = pair;
+            var ((file, compilation), indexJoins) = pair;
             Parser? parser = null;
             var current = "";
             try
@@ -60,7 +63,7 @@ public sealed class ListGenerator : IIncrementalGenerator
                 {
                     current = $"{module.Name}:{function.Name}/{function.Arity} ";
                     var method = methods[(function.Name, function.Arity)];
-                    code.AppendLine(new ListLowering().Emit(function, method, methods));
+                    code.AppendLine(new ListLowering(indexJoins).Emit(function, method, methods));
                 }
                 output.AddSource(name + ".g.cs", code.AppendLine("}").ToString());
             }

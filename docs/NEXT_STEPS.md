@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Measure the effect of outer selectivity, skewed keys and very large inputs before choosing any size threshold.
+
 ## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
 
 Investigate indexing repeated equality matches while preserving duplicate order. Check cost and memory for large key sets.

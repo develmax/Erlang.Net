@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Pure recognizes eligible exact key equalities and indexes the inner list. [Comparison](validation/part-2610/results.md) covers scanning and LINQ Join.
+
 ## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
 
 Added local functions, recursion, nested generators and typed object initializers. [Invoice measurements](validation/part-2609/results.md) include two LINQ strategies.

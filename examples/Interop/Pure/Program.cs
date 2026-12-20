@@ -3,11 +3,18 @@ if (args is ["equality"])
 
 OrderChecks.Verify();
 InvoiceChecks.Verify();
-if (args is ["invoices", var invoiceSeed])
+KeyCases.Verify();
+if (args is ["invoices" or "joins", var invoiceSeed])
 {
-    InvoiceChecks.Compare(int.Parse(invoiceSeed), 1024);
-    InvoiceChecks.Compare(int.Parse(invoiceSeed), 32768);
-    InvoiceChecks.Compare(int.Parse(invoiceSeed), 32768, 123);
+    var extended = args[0] == "joins";
+    InvoiceChecks.Compare(int.Parse(invoiceSeed), 1024, extended: extended);
+    InvoiceChecks.Compare(int.Parse(invoiceSeed), 32768, extended: extended);
+    InvoiceChecks.Compare(
+        int.Parse(invoiceSeed),
+        32768,
+        123,
+        extended
+    );
 }
 if (args is ["bench", var seed])
 {

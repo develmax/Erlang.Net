@@ -3,7 +3,7 @@ using Erlang.Compiler;
 using Microsoft.CodeAnalysis;
 using System.Text;
 
-internal sealed class ListLowering
+internal sealed class ListLowering(bool indexJoins)
 {
     private readonly StringBuilder code = new();
     private readonly ScalarEmitter scalar = new();
@@ -11,6 +11,7 @@ internal sealed class ListLowering
     private string input = "";
     private int loops;
     private bool reverse;
+    private readonly Dictionary<string, ITypeSymbol> elements = new();
 
     private static bool ListType(ITypeSymbol type) =>
         type is INamedTypeSymbol named &&
@@ -55,8 +56,12 @@ internal sealed class ListLowering
             throw new NotSupportedException("Expected a List<T> input");
         input = args[0];
         for (var i = 0; i < args.Length; i++)
+        {
             if (clause.Patterns[i] is not Pattern.Variable v || v.Name == "_" || !scalar.Parameters.TryAdd(v.Name, args[i]))
                 throw new NotSupportedException("Use distinct named pipeline parameters");
+            if (ListType(method.Parameters[i].Type))
+                elements[v.Name] = ((INamedTypeSymbol)method.Parameters[i].Type).TypeArguments[0];
+        }
 
         if (clause.Body is Expr.Call { Module: "lists", Function: "foldl" or "foldr", Arguments: [var fold, var seed, var source] } operation)
         {
@@ -163,13 +168,29 @@ internal sealed class ListLowering
             })
         {
             var scope = scalar.Parameters;
-            foreach (var qualifier in qualifiers)
+            var join = indexJoins && loops == 0 ? KeyJoin.Find(qualifiers, elements) : null;
+            join?.Declare(code);
+            for (var i = 0; i < qualifiers.Count; i++)
             {
+                var qualifier = qualifiers[i];
                 if (qualifier is ComprehensionQualifier.Generator { Strict: false } next)
                 {
-                    var item = ReferenceEquals(next, generator)
-                        ? Pipeline(next.Source)
-                        : Start(scalar.Expression(next.Source, scope));
+                    string item;
+                    if (join != null && i == join.Position)
+                    {
+                        item = join.Open(
+                            code,
+                            scalar,
+                            scope,
+                            reverse
+                        );
+                        loops++;
+                        i++; // The index probe enforces the adjacent exact equality.
+                    }
+                    else
+                        item = ReferenceEquals(next, generator)
+                            ? Pipeline(next.Source)
+                            : Start(scalar.Expression(next.Source, scope));
                     var bound = scalar.Bind([next.Pattern], fallback: scope);
                     scope = bound.Scope;
                     if (bound.Pattern != "_")

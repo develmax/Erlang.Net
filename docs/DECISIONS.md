@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Index the independent inner source once per invocation after outer filters. Use typed key heads and linked original positions without caching across calls.
+
 ## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
 
 Bind local name and arity to partial signatures. Use an index for first-argument list tails and append directly for recursive cons results. Leave index selection explicit.

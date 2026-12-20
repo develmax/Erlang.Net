@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2610 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Indexing preserves duplicate positions, null string equality and reverse traversal. Dependent and unsupported shapes retain their scans.
+
 ## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
 
 Direct self tail calls can loop. Other recursion consumes CLR stack. Non-strict generators preserve source order. CLR object initializers use the declared target type.

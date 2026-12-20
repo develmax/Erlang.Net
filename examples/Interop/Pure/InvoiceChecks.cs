@@ -83,17 +83,34 @@ internal static class InvoiceChecks
         }
     }
 
-    public static void Compare(int seed, int count, int extraRates = 0)
+    public static void Compare(
+        int seed,
+        int count,
+        int extraRates = 0,
+        bool extended = false
+    )
     {
         var input = OrderChecks.Generate(seed, count);
         var rates = Rates.Concat(Enumerable.Range(0, extraRates).Select(i => ($"region{i}", 1))).ToList();
         VerifyRows(input, rates);
         var rows = Invoices.Lines(input, rates);
-        var repeats = BatchElements / count / (extraRates == 0 ? 1 : 5);
+        var repeats = extended ? Math.Max(160, 4 * BatchElements / count) : BatchElements / count / (extraRates == 0 ? 1 : 5);
+        if (extended)
+        {
+            // Let both plans reach optimized code before timing the same inputs.
+            for (var i = 0; i < Math.Max(100, BatchElements / count); i++)
+            {
+                GC.KeepAlive(Invoices.Lines(input, rates));
+                GC.KeepAlive(Join(input, rates));
+            }
+        }
         Console.WriteLine($"orders={count} rates={rates.Count} repeats={repeats} lines={rows.Count} sum={Invoices.Total(rows)}");
         OrderChecks.Measure("Pure lines", () => Invoices.Lines(input, rates), repeats);
-        OrderChecks.Measure("LINQ lines", () => Project(input, rates), repeats);
+        if (!extended)
+            OrderChecks.Measure("LINQ lines", () => Project(input, rates), repeats);
         OrderChecks.Measure("LINQ Join", () => Join(input, rates), repeats);
+        if (extended)
+            return;
         OrderChecks.Measure("LINQ sum", () => rows.Sum(x => x.Amount), repeats);
         OrderChecks.Measure("Pure sum", () => Invoices.Total(rows), repeats);
     }

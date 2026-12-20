@@ -5,8 +5,12 @@
     <DefineConstants Condition="'$(EqualityProbe)' == 'true'">$(DefineConstants);PROBE_EQUALITY</DefineConstants>
     <DefineConstants Condition="'$(NegativeProbe)' == 'true'">$(DefineConstants);PROBE_NEGATIVE</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PureIndexJoins)' == 'false'">
+    <DefineConstants>$(DefineConstants);PURE_SCAN</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
-    <AdditionalFiles Include="orders.erl;invoices.erl" />
+    <CompilerVisibleProperty Include="PureIndexJoins" />
+    <AdditionalFiles Include="orders.erl;invoices.erl;key_cases.erl" />
     <ProjectReference Include="../Generator/Generator.csproj" Private="false" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <AdditionalFiles Include="query.erl" Condition="'$(EqualityProbe)' != 'true'" />
     <AdditionalFiles Include="equal.erl" Condition="'$(EqualityProbe)' == 'true'" />
