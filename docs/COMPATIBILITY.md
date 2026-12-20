@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2606 - CLR profile
+
+The [rerun](validation/part-2606/table.md) preserved P1 outcomes. No change in registered MFAs or compatibility.
+
 ## Part 2605 - Differential file execution
 
 On the [Windows sample](validation/part-2605/table.md), all 23 valid images matched OTP bytes and native outcomes. Managed C# matched 18 valid outcomes and six rejection categories. BEAM under .NET matched 19 valid outcomes including one load refusal.

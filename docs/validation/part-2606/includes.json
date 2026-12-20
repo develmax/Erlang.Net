@@ -1,0 +1,72 @@
+{
+  "unique": {
+    "otp": {
+      "exit": 0,
+      "log": ""
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    }
+  },
+  "ambiguous": {
+    "otp": {
+      "exit": 0,
+      "log": ""
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\ambiguous\\seed.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}\r\n"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\ambiguous\\seed.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}\r\n"
+    }
+  },
+  "exact": {
+    "otp": {
+      "exit": 0,
+      "log": ""
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    }
+  },
+  "hyphen": {
+    "otp": {
+      "exit": 1,
+      "log": "seed.erl:3:14: can't find include lib \"herb-pot/include/settings.hrl\"\n%    3| -include_lib(\"herb-pot/include/settings.hrl\").\n%     |              ^\n\nseed.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^\n\n"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\hyphen\\seed.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[104,101,114,98,45,112,111,116,47,105,110,99|...]}}}\r\n"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\hyphen\\seed.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[104,101,114,98,45,112,111,116,47,105,110,99|...]}}}\r\n"
+    }
+  },
+  "underscore": {
+    "otp": {
+      "exit": 0,
+      "log": ""
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    }
+  }
+}

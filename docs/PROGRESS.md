@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2606 - CLR profile
+
+Measured four matching CLI workloads and repeated P1. See the [profile](validation/part-2606/profile.md).
+
 ## Part 2605 - Differential file execution
 
 The [file comparison](validation/part-2605/table.md) now executes a shared 29-input corpus through both CLI commands and the OTP oracle. See the [runtime audit](validation/part-2605/audit.md).

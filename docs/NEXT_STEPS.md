@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2606 - CLR profile
+
+Measure runtime accounting and source locations with nonconstant arguments before revisiting direct emission. Keep the [P1 gaps](validation/part-2605/audit.md) open.
+
 ## Part 2605 - Differential file execution
 
 Profile matching workloads before considering direct CLR lowering. Track basename enforcement, on_load projection, application bootstrap and port errors separately using the [audit](validation/part-2605/audit.md).

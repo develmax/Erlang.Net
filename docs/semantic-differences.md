@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2606 - CLR profile
+
+The [profile](validation/part-2606/profile.md) uses four matching cases only. All previous differential failures remain.
+
 ## Part 2605 - Differential file execution
 
 The [audit](validation/part-2605/audit.md) records default BEAM basename acceptance, C# on_load rejection, dependency resolution, Windows port errors and incomplete application startup in the selected hosts.
