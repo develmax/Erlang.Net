@@ -1,0 +1,78 @@
+{
+  "Partial": true,
+  "SelectedCount": 11,
+  "TotalCount": 10745,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/application:ensure_started/1",
+    "mfa/application:load/1",
+    "mfa/application:start/1",
+    "mfa/application:stop/1",
+    "mfa/application:unload/1",
+    "mfa/application_controller:get_env/2",
+    "mfa/application_controller:get_env/3",
+    "mfa/application_controller:load_application/1",
+    "mfa/application_controller:start_application/2",
+    "mfa/application_controller:stop_application/1",
+    "mfa/application_controller:unload_application/1"
+  ],
+  "Passed": 11,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "mfa/application:ensure_started/1",
+      "Status": "Passed",
+      "Milliseconds": 744
+    },
+    {
+      "Name": "mfa/application:load/1",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/application:start/1",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "mfa/application:stop/1",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "mfa/application:unload/1",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/application_controller:get_env/2",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mfa/application_controller:get_env/3",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/application_controller:load_application/1",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/application_controller:start_application/2",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/application_controller:stop_application/1",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/application_controller:unload_application/1",
+      "Status": "Passed",
+      "Milliseconds": 65
+    }
+  ]
+}
