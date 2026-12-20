@@ -292,19 +292,23 @@ internal sealed class SourceApplicationController
         var reason = await context.ReceiveAsync<Term>(message => message is Atom { Name: ApplicationApi.Stop } || Exited(message) ? message : null);
         if (spec.Module is not null && runtime.Modules.HasExport(spec.Module, ApplicationProtocol.PrepStop, 1))
         {
+            Term prepared;
             try
             {
-                state = await runtime.Modules.Call(
+                prepared = await runtime.Modules.Call(
                     context,
                     spec.Module,
                     ApplicationProtocol.PrepStop,
                     state
                 );
             }
-            catch (ErlangException)
+            catch (ErlangException exception)
             {
-                // application_master keeps the previous state on a failed prep_stop.
+                prepared = Caught(exception);
             }
+            // application_master tests the value of catch, including a returned EXIT tuple.
+            if (prepared is not TupleTerm { Items: [Atom { Name: ApplicationProtocol.ExitSignal }, _] })
+                state = prepared;
         }
         if (root is not null && reason is Atom)
         {

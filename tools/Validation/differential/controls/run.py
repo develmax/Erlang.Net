@@ -28,10 +28,10 @@ def run(*args):
         sys.exit(r.stdout[:2000] or str(r.returncode))
     return r.stdout
 
-for name in ['lifecycle', 'config_check', 'start_check', 'shutdown_check', 'io_check', 'root_exit_check', 'failed_start_check', 'pending_check', 'large']:
+for name in ['lifecycle', 'config_check', 'start_check', 'shutdown_check', 'io_check', 'root_exit_check', 'failed_start_check', 'prep_state_check', 'pending_check', 'large']:
     run(cli, 'compile', name+'.erl', name+'.g.cs')
 run('dotnet', 'build', 'Probe.csproj', '-m:1', '--source', feed, '--packages', root/'packages')
-for name in ['lifecycle', 'config_check', 'start_check', 'shutdown_check', 'io_check', 'root_exit_check', 'failed_start_check', 'pending_check', 'large']:
+for name in ['lifecycle', 'config_check', 'start_check', 'shutdown_check', 'io_check', 'root_exit_check', 'failed_start_check', 'prep_state_check', 'pending_check', 'large']:
     for mode in (['clr', 'selected-clr'] if name != 'large' else ['clr']):
         log = run('dotnet', 'bin/Debug/net10.0/Probe.dll', mode, name)
         encoded = re.search(r'^ETF (\S+)', log, re.M)[1]
