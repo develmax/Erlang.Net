@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Bind local name and arity to partial signatures. Use an index for first-argument list tails and append directly for recursive cons results. Leave index selection explicit.
+
 ## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
 
 Bind partial signatures to Parser.ParseModule results at build time. Keep the compiler in the analyzer context. Pool reference-cleared temporary storage for filtered lists.

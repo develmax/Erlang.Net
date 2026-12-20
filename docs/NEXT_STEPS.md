@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Investigate indexing repeated equality matches while preserving duplicate order. Check cost and memory for large key sets.
+
 ## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
 
 Test more property types and guard combinations against a separately defined oracle. Measure sparse selections and pooled memory retention before tuning filtered output.

@@ -2,6 +2,13 @@ if (args is ["equality"])
     return Query.Run([-2, 2, 0, -2]).SequenceEqual([6, 6]) ? 0 : 3;
 
 OrderChecks.Verify();
+InvoiceChecks.Verify();
+if (args is ["invoices", var invoiceSeed])
+{
+    InvoiceChecks.Compare(int.Parse(invoiceSeed), 1024);
+    InvoiceChecks.Compare(int.Parse(invoiceSeed), 32768);
+    InvoiceChecks.Compare(int.Parse(invoiceSeed), 32768, 123);
+}
 if (args is ["bench", var seed])
 {
     OrderChecks.Compare(int.Parse(seed), 1024);

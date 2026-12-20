@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Added local functions, recursion, nested generators and typed object initializers. [Invoice measurements](validation/part-2609/results.md) include two LINQ strategies.
+
 ## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
 
 Replaced the fixed query recognizer with typed list lowering over the Erlang compiler AST. Checked generic and user-class lists and [measured LINQ](validation/part-2608/results.md).

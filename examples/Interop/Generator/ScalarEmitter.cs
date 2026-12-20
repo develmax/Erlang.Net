@@ -5,9 +5,11 @@ using Microsoft.CodeAnalysis.CSharp;
 internal sealed class ScalarEmitter
 {
     public Dictionary<string, string> Parameters { get; } = new();
+    public Dictionary<(string, int), Microsoft.CodeAnalysis.IMethodSymbol> Functions { get; set; } = new();
+    public string Target { get; set; } = "";
     private int variable;
 
-    public (string Pattern, Dictionary<string, string> Scope, List<string> Tests) Bind(IReadOnlyList<Pattern> patterns, Dictionary<string, string>? captured = null)
+    public (string Pattern, Dictionary<string, string> Scope, List<string> Tests) Bind(IReadOnlyList<Pattern> patterns, Dictionary<string, string>? captured = null, Dictionary<string, string>? fallback = null)
     {
         var locals = captured is null ? new Dictionary<string, string>() : new Dictionary<string, string>(captured);
         var tests = new List<string>();
@@ -45,14 +47,19 @@ internal sealed class ScalarEmitter
         }
 
         var text = patterns.Count == 1 ? Visit(patterns[0]) : "(" + string.Join(", ", patterns.Select(Visit)) + ")";
-        foreach (var parameter in Parameters)
+        foreach (var parameter in fallback ?? Parameters)
             locals.TryAdd(parameter.Key, parameter.Value);
 
         return (text, locals, tests);
     }
 
-    public string Apply(Expr.Fun fun, params string[] items)
+    public string Apply(Expr callback, params string[] items)
     {
+        if (callback is Expr.FunctionReference reference &&
+            reference.Arity == items.Length && Functions.TryGetValue((reference.Name, reference.Arity), out var method))
+            return "@" + method.Name + "(" + string.Join(", ", items) + ")";
+        if (callback is not Expr.Fun fun)
+            throw new NotSupportedException("Expected anonymous fun or declared local fun reference");
         if (fun.SelfName != null)
             throw new NotSupportedException("Named recursive fun is not supported");
 
@@ -148,6 +155,18 @@ internal sealed class ScalarEmitter
                     scope ?? Parameters,
                     true
                 ) + ")";
+            case Expr.Map { Base: null } map:
+                var fields = map.Fields.Select(field =>
+                {
+                    if (field.Exact || field.Key is not Expr.Literal { Value: Atom key })
+                        throw new NotSupportedException("Use atom => value for object initializers");
+
+                    return "@" + ListGenerator.Pascal(key.Name) + " = " + Read(field.Value);
+                });
+
+                return $"new {Target} {{ " + string.Join(", ", fields) + " }";
+            case Expr.Call { Module: null } local when Functions.TryGetValue((local.Function, local.Arguments.Count), out var method):
+                return "@" + method.Name + "(" + string.Join(", ", local.Arguments.Select(Read)) + ")";
             case Expr.Call call:
                 throw new NotSupportedException($"Unsupported call {call.Function}/{call.Arguments.Count}");
             default:

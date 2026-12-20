@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2609 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Direct self tail calls can loop. Other recursion consumes CLR stack. Non-strict generators preserve source order. CLR object initializers use the declared target type.
+
 ## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
 
 The consumer now supports typed property and tuple patterns, guards, case, list comprehensions and fused lists operations. CLR equality and checked arithmetic apply. No OTP or BEAM contract changed.

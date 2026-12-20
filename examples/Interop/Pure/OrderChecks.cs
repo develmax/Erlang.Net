@@ -52,7 +52,7 @@ internal static class OrderChecks
             throw new InvalidOperationException(expression);
     }
 
-    private static List<Order> Generate(int seed, int count)
+    internal static List<Order> Generate(int seed, int count)
     {
         var random = new Random(seed);
 
@@ -87,7 +87,7 @@ internal static class OrderChecks
         Measure("Pure revenue", () => Orders.Revenue(input, Minimum, Seed), repeats);
     }
 
-    private static void Measure<T>(string label, Func<T> action, int repeats)
+    internal static void Measure<T>(string label, Func<T> action, int repeats)
     {
         for (var i = 0; i < 20; i++)
             GC.KeepAlive(action());

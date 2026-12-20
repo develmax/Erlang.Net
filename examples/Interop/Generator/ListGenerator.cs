@@ -43,14 +43,24 @@ public sealed class ListGenerator : IIncrementalGenerator
                         catch (global::System.ArithmeticException) { return false; }
                     }
                     """);
+                var methods = new Dictionary<(string, int), IMethodSymbol>();
                 foreach (var function in module.DeclaredFunctions)
                 {
                     current = $"{module.Name}:{function.Name}/{function.Arity} ";
                     var method = type.GetMembers(Pascal(function.Name)).OfType<IMethodSymbol>()
                         .SingleOrDefault(m => m.IsPartialDefinition && m.Parameters.Length == function.Arity);
-                    if (method is null || !module.DeclaredExports.Contains((function.Name, function.Arity)))
-                        throw new NotSupportedException($"Expected exported function with matching partial method for {function.Name}/{function.Arity}");
-                    code.AppendLine(new ListLowering().Emit(function, method));
+                    var access = module.DeclaredExports.Contains((function.Name, function.Arity))
+                        ? Accessibility.Public : Accessibility.Private;
+                    if (method is null || !method.IsStatic || method.DeclaredAccessibility != access ||
+                        method.Parameters.Any(p => p.RefKind != RefKind.None || p.Name.StartsWith("__", StringComparison.Ordinal)))
+                        throw new NotSupportedException($"Expected a {access} static partial method with ordinary parameters");
+                    methods.Add((function.Name, function.Arity), method);
+                }
+                foreach (var function in module.DeclaredFunctions)
+                {
+                    current = $"{module.Name}:{function.Name}/{function.Arity} ";
+                    var method = methods[(function.Name, function.Arity)];
+                    code.AppendLine(new ListLowering().Emit(function, method, methods));
                 }
                 output.AddSource(name + ".g.cs", code.AppendLine("}").ToString());
             }
