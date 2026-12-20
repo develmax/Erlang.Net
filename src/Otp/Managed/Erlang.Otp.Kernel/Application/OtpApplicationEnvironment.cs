@@ -10,6 +10,20 @@ internal sealed class OtpApplicationEnvironment
 
     public static OtpApplicationEnvironment For(ProcessRuntime runtime) => States.GetValue(runtime, _ => new());
 
+    internal void Install(Term application, IReadOnlyDictionary<Term, Term> settings)
+    {
+        lock (gate)
+            foreach (var pair in settings)
+                values[(application, pair.Key)] = pair.Value;
+    }
+
+    internal void Unload(Term application)
+    {
+        lock (gate)
+            foreach (var key in values.Keys.Where(key => key.Application.Equals(application)).ToArray())
+                values.Remove(key);
+    }
+
     public Term Get(Term application, Term key, Term? fallback = null)
     {
         lock (gate)

@@ -14,7 +14,8 @@ print(root, flush=True)
 os.environ.update(TEMP=str(root), TMP=str(root), DOTNET_CLI_HOME=str(root))
 for file in ['Host.cs', 'Probe.csproj']:
     shutil.copy(here.parent / file, root)
-shutil.copy(here / 'lifecycle.erl', root)
+for fixture in here.glob('*.erl'):
+    shutil.copy(fixture, root)
 count = 6000
 (root / 'large.erl').write_text('-module(large).\n-export([value/0]).\n'
     + f'value() -> {{lookup(0),lookup({count//2}),lookup({count-1})}}.\n'
@@ -27,11 +28,11 @@ def run(*args):
         sys.exit(r.stdout[:2000] or str(r.returncode))
     return r.stdout
 
-for name in ['lifecycle', 'large']:
+for name in ['lifecycle', 'config_check', 'start_check', 'large']:
     run(cli, 'compile', name+'.erl', name+'.g.cs')
 run('dotnet', 'build', 'Probe.csproj', '-m:1', '--source', feed, '--packages', root/'packages')
-for name in ['lifecycle', 'large']:
-    for mode in (['clr', 'selected-clr'] if name == 'lifecycle' else ['clr']):
+for name in ['lifecycle', 'config_check', 'start_check', 'large']:
+    for mode in (['clr', 'selected-clr'] if name != 'large' else ['clr']):
         log = run('dotnet', 'bin/Debug/net10.0/Probe.dll', mode, name)
         encoded = re.search(r'^ETF (\S+)', log, re.M)[1]
         run(erl, '+S', '2', '-noshell', '-eval',
