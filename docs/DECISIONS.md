@@ -1,5 +1,25 @@
 # Architecture decisions
 
+## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Use both list counts to choose scan or index once. Fit separate build and probe weights for scalar and composite keys against forced timings. Keep both build overrides.
+
+## Part 2611 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Index the independent inner source once per invocation after outer filters. Use typed key heads and linked original positions without caching across calls.
+
+## Part 2610 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Bind local name and arity to partial signatures. Use an index for first-argument list tails and append directly for recursive cons results. Leave index selection explicit.
+
+## Part 2609 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Bind partial signatures to Parser.ParseModule results at build time. Keep the compiler in the analyzer context. Pool reference-cleared temporary storage for filtered lists.
+
+## Part 2608 - [C# interop](../examples/Interop/README.md)
+
+Keep AdditionalFiles generation independent of ProcessRuntime. Bind trusted module functions at host startup. Resolve Roslyn from the selected SDK for desktop MSBuild.
+
 ## Part 2598 - Derive release flags from pinned make inputs
 
 Read [upstream rules](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/README.md) as data in C#. Keep configuration and workspace identities separate. Preserve the argument ordering observed by erl_compile. Never derive options from comparison binaries.

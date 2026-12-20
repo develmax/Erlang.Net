@@ -1,8 +1,28 @@
 # Compatibility overview
 
-## Part 2608 - Contributing
+## Part 2613 - Contributing
 
 The [contribution guide](../CONTRIBUTING.md) explains what evidence to provide. No compatibility classification changed.
+
+## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
+
+Pure supports typed tuple equality and adjacent exact key comparisons. Stable inputs preserve order and duplicate matches. The two-field timing rule also applies to wider keys.
+
+## Part 2611 - [Automatic Pure joins](../examples/Interop/Pure/README.md#automatic-equality-joins)
+
+Indexing preserves duplicate positions, null string equality and reverse traversal. Dependent and unsupported shapes retain their scans.
+
+## Part 2610 - [Pure invoices](../examples/Interop/Pure/README.md)
+
+Direct self tail calls can loop. Other recursion consumes CLR stack. Non-strict generators preserve source order. CLR object initializers use the declared target type.
+
+## Part 2609 - [Typed lists](../examples/Interop/Pure/README.md)
+
+The consumer now supports typed property and tuple patterns, guards, case, list comprehensions and fused lists operations. CLR equality and checked arithmetic apply. No OTP or BEAM contract changed.
+
+## Part 2608 - [C# interop](../examples/Interop/README.md)
+
+The list generator only handles the documented Int32 template. Process examples use generated definitions and do not qualify BEAM or OTP applications.
 
 ## Part 2607 - Project guide
 

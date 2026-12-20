@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangExplicitHybridOnly>true</ErlangExplicitHybridOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pure/Pure.csproj" />
+    <ProjectReference Include="../../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+    <ProjectReference Include="../../../tools/Build/Erlang.Tool/Erlang.Tool.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ErlangSource Include="worker.erl;../Pure/query.erl;routing_policy.erl" />
+  </ItemGroup>
+  <Import Project="../Interop.targets" />
+</Project>
