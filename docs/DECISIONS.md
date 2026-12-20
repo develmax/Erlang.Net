@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2607 - [C# interop](../examples/Interop/README.md)
+
+Keep AdditionalFiles generation independent of ProcessRuntime. Bind trusted module functions at host startup. Resolve Roslyn from the selected SDK for desktop MSBuild.
+
 ## Part 2598 - Derive release flags from pinned make inputs
 
 Read [upstream rules](../tools/Validation/Erlang.BeamCorpus/Inputs/recipes/README.md) as data in C#. Keep configuration and workspace identities separate. Preserve the argument ordering observed by erl_compile. Never derive options from comparison binaries.

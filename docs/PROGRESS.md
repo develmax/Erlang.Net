@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2607 - [C# interop](../examples/Interop/README.md)
+
+Added a checked Int32 list generator, a timed Erlang entry point and a host with a registered async service.
+
 ## Part 2606 - CLR profile
 
 Measured four matching CLI workloads and repeated P1. See the [profile](validation/part-2606/profile.md).

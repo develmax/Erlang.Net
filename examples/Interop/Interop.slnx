@@ -1,0 +1,15 @@
+<Solution>
+  <Project Path="../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+  <Project Path="../../src/Otp/Managed/Erlang.Otp.Behaviours/Erlang.Otp.Behaviours.csproj" />
+  <Project Path="../../src/Otp/Managed/Erlang.Otp.Kernel/Erlang.Otp.Kernel.csproj" />
+  <Project Path="../../src/Otp/Managed/Erlang.Otp.Stdlib/Erlang.Otp.Stdlib.csproj" />
+  <Project Path="../../src/Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
+  <Project Path="../../src/Runtime/Erlang.Runtime/Erlang.Runtime.csproj" />
+  <Project Path="../../src/Runtime/Erlang.Serialization/Erlang.Serialization.csproj" />
+  <Project Path="../../src/Runtime/Erlang.Terms/Erlang.Terms.csproj" />
+  <Project Path="../../tools/Build/Erlang.Tool/Erlang.Tool.csproj" />
+  <Project Path="App/App.csproj" />
+  <Project Path="Generator/Generator.csproj" />
+  <Project Path="Host/Host.csproj" />
+  <Project Path="Pure/Pure.csproj" />
+</Solution>

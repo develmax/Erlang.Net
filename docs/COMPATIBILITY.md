@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2607 - [C# interop](../examples/Interop/README.md)
+
+The list generator only handles the documented Int32 template. Process examples use generated definitions and do not qualify BEAM or OTP applications.
+
 ## Part 2606 - CLR profile
 
 The [rerun](validation/part-2606/table.md) preserved P1 outcomes. No change in registered MFAs or compatibility.

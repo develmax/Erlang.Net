@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2607 - [C# interop](../examples/Interop/README.md)
+
+Debug the App and Host profiles interactively in Visual Studio. Qualify automatic OTP supervision separately from the sample host restart.
+
 ## Part 2606 - CLR profile
 
 Measure runtime accounting and source locations with nonconstant arguments before revisiting direct emission. Keep the [P1 gaps](validation/part-2605/audit.md) open.

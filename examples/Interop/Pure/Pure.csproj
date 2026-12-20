@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RoslynCompilerType>Core</RoslynCompilerType><OutputType>Exe</OutputType></PropertyGroup>
+  <!-- Force CoreCompile on probe switches even when the selected file is older than the assembly. -->
+  <PropertyGroup>
+    <DefineConstants Condition="'$(EqualityProbe)' == 'true'">$(DefineConstants);PROBE_EQUALITY</DefineConstants>
+    <DefineConstants Condition="'$(NegativeProbe)' == 'true'">$(DefineConstants);PROBE_NEGATIVE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Generator/Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <AdditionalFiles Include="query.erl" Condition="'$(EqualityProbe)' != 'true'" />
+    <AdditionalFiles Include="equal.erl" Condition="'$(EqualityProbe)' == 'true'" />
+    <AdditionalFiles Include="unsupported.erl" Condition="'$(NegativeProbe)' == 'true'" />
+  </ItemGroup>
+</Project>

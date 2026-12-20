@@ -1,0 +1,20 @@
+if (args is ["equality"])
+    return Query.Run([-2, 2, 0, -2]).SequenceEqual([6, 6]) ? 0 : 3;
+
+List<int> input = [-1, 3, 0, 2, 3];
+var actual = Query.Run(input);
+if (!actual.SequenceEqual([6, 4, 6]) || Query.Run([]).Count != 0)
+    return 1;
+
+try
+{
+    Query.Run([int.MaxValue]);
+
+    return 2;
+}
+catch (OverflowException)
+{
+    Console.WriteLine(string.Join(", ", actual));
+
+    return 0;
+}
