@@ -1,6 +1,13 @@
 if (args is ["equality"])
     return Query.Run([-2, 2, 0, -2]).SequenceEqual([6, 6]) ? 0 : 3;
 
+OrderChecks.Verify();
+if (args is ["bench", var seed])
+{
+    OrderChecks.Compare(int.Parse(seed), 1024);
+    OrderChecks.Compare(int.Parse(seed), 32768);
+}
+
 List<int> input = [-1, 3, 0, 2, 3];
 var actual = Query.Run(input);
 if (!actual.SequenceEqual([6, 4, 6]) || Query.Run([]).Count != 0)

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Replaced the fixed query recognizer with typed list lowering over the Erlang compiler AST. Checked generic and user-class lists and [measured LINQ](validation/part-2608/results.md).
+
 ## Part 2607 - [C# interop](../examples/Interop/README.md)
 
 Added a checked Int32 list generator, a timed Erlang entry point and a host with a registered async service.

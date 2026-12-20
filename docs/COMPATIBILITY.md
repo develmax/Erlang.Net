@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
+
+The consumer now supports typed property and tuple patterns, guards, case, list comprehensions and fused lists operations. CLR equality and checked arithmetic apply. No OTP or BEAM contract changed.
+
 ## Part 2607 - [C# interop](../examples/Interop/README.md)
 
 The list generator only handles the documented Int32 template. Process examples use generated definitions and do not qualify BEAM or OTP applications.

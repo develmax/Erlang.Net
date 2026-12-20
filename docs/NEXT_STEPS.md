@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Test more property types and guard combinations against a separately defined oracle. Measure sparse selections and pooled memory retention before tuning filtered output.
+
 ## Part 2607 - [C# interop](../examples/Interop/README.md)
 
 Debug the App and Host profiles interactively in Visual Studio. Qualify automatic OTP supervision separately from the sample host restart.

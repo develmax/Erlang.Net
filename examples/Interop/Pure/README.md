@@ -1,0 +1,46 @@
+# Typed lists in Pure
+
+Run from examples/Interop with the local SDK settings.
+
+```powershell
+dotnet run --project Pure -c Release -p:BuildInParallel=false
+dotnet run --project Pure -c Release --no-build -- bench 154
+```
+
+See [measurements and limitations](../../../docs/validation/part-2608/results.md). Use [verify.ps1](../verify.ps1) for both positive and negative builds.
+
+## Example
+
+With the [Order class](Order.cs), the following [orders.erl](orders.erl) function filters existing objects and returns calculated amounts.
+
+```erlang
+amounts(Orders, Minimum) ->
+    [Q * P || #{paid := true, quantity := Q, price := P} <- Orders,
+              Q >= Minimum, P > 0].
+```
+
+The [partial class](Orders.cs) declares the CLR types. Its method body is generated. Call it directly with an existing list. Revenue in the same module uses lists:filter, lists:map and lists:foldl.
+
+```csharp
+List<Order> rows = [
+    new Order { Paid = true, Quantity = 3, Price = 120, Region = "EU" },
+    new Order { Paid = false, Quantity = 8, Price = 10, Region = "US" }
+];
+List<long> amounts = Orders.Amounts(rows, 2); // [360]
+long total = Orders.Revenue(rows, 2, 10L);   // 370
+List<Order> copy = Orders.Identity(rows);   // same object references
+```
+
+## Add a module
+
+1. Use the analyzer project reference from [Pure.csproj](Pure.csproj), including Private=false and ReferenceOutputAssembly=false. Add the source as an AdditionalFiles item. All .erl additional files in the consumer participate.
+2. Declare a public static partial class in the global namespace matching the module. Use PascalCase for snake_case module, function and property names. Each exported Erlang function needs one public static partial method with that name and parameter count. Use ordinary identifiers and reserve the double underscore prefix for generated locals. The first parameter must be List<T>. Additional arguments capture thresholds, exclusions or seeds. Return List<U> for a projection or a compatible accumulator for a fold.
+3. Build. For inspection use `dotnet build Pure -t:Rebuild -p:EmitCompilerGeneratedFiles=true -c Release -m:1`. Inspect Pure/obj/Release/net10.0/generated/Generator/ListGenerator. PURE001 marks parser or lowering failures. For lowering the function name identifies the failing export and the parser position can be at end of file. C# diagnostics report missing properties and type mismatches in generated code. No dynamic evaluation or runtime fallback.
+
+## Semantics
+
+- The compiler supplies the module AST. The Pure backend supports one function clause with distinct variable parameters, one source per comprehension, multiple boolean filters, nested lists:filter/2 and map/2, and terminal foldl/3 or foldr/3 with anonymous functions. Fold arguments are element then accumulator. Empty inputs keep the seed. Only the first input list can drive iteration.
+- Generic methods such as Identity<T> and Without<T> work for opaque elements. A projected property requires a concrete statically visible member. Atom-keyed map patterns read public C# members, including nested properties, without creating dictionaries or terms. Null fails a property pattern. Tuple patterns and construction use CLR tuples. Repeated variables test equality, underscore discards. Nonmatching generator patterns skip elements. Anonymous fun and case select the first matching guarded arm. Missing arms throw InvalidOperationException with function_clause or case_clause.
+- Use signed int and long for checked integer arithmetic, bool for predicates and strings for text. Numeric promotions follow C#. Erlang text literals map to CLR strings. Exact equality uses EqualityComparer<T>.Default after C# inference, including custom equality. This differs from general Erlang term ordering and arbitrary precision. Supported operators include +, -, *, div, rem, >, >=, <, =<, =:=, =/=, not, andalso and orelse. Arithmetic exceptions in ordinary numeric guards fail the guard. Guard lambdas for arithmetic can allocate. Errors in mapped values or fold bodies propagate. Constant errors can fail C# compilation.
+- Results preserve order and duplicates. Fixed-size projections allocate a list with the input capacity. Filtered outputs grow a temporary ArrayPool buffer, copy once into a sized list and release buffers in finally, clearing references. Pool memory may be retained. Folds accumulate directly. Inputs must be non-null, stable and have side-effect-free getters and operators. Fusion interleaves stages per element and foldr traverses backwards, so exception order can differ from eager Erlang lists.
+- No general recursion, custom helper calls, named fun, arbitrary BIFs, processes, multiple generators, list destructuring, dynamic maps, unconstrained member lookup, arbitrary atoms or automatic CLR object construction. This is a compiler-backed typed subset for trusted .erl inputs. Use Host for runtime semantics.

@@ -1,5 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <ProjectReference Include="../../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
     <Reference Include="Microsoft.CodeAnalysis" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore/Microsoft.CodeAnalysis.dll" Private="false" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" Private="false" />
   </ItemGroup>
+  <!-- Supply the compiler's managed dependencies only to the analyzer load context. -->
+  <Target Name="PureCompilerDependencies" AfterTargets="GetTargetPathWithTargetPlatformMoniker">
+    <ItemGroup>
+      <!-- MSBuild requests these paths before the first copy to TargetDir. -->
+      <PureDependency Include="Compiler;Otp.Behaviours;Otp.Kernel;Otp.Stdlib;Runtime.Bundle;Runtime;Serialization;Terms" />
+      <TargetPathWithTargetPlatformMoniker Include="@(PureDependency->'$(TargetDir)Erlang.%(Identity).dll')" />
+    </ItemGroup>
+  </Target>
 </Project>

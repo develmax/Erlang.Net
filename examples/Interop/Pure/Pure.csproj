@@ -6,7 +6,8 @@
     <DefineConstants Condition="'$(NegativeProbe)' == 'true'">$(DefineConstants);PROBE_NEGATIVE</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Generator/Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <AdditionalFiles Include="orders.erl" />
+    <ProjectReference Include="../Generator/Generator.csproj" Private="false" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <AdditionalFiles Include="query.erl" Condition="'$(EqualityProbe)' != 'true'" />
     <AdditionalFiles Include="equal.erl" Condition="'$(EqualityProbe)' == 'true'" />
     <AdditionalFiles Include="unsupported.erl" Condition="'$(NegativeProbe)' == 'true'" />

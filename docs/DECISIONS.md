@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2608 - [Typed lists](../examples/Interop/Pure/README.md)
+
+Bind partial signatures to Parser.ParseModule results at build time. Keep the compiler in the analyzer context. Pool reference-cleared temporary storage for filtered lists.
+
 ## Part 2607 - [C# interop](../examples/Interop/README.md)
 
 Keep AdditionalFiles generation independent of ProcessRuntime. Bind trusted module functions at host startup. Resolve Roslyn from the selected SDK for desktop MSBuild.

@@ -1,14 +1,15 @@
+using Erlang.Compiler;
 using Microsoft.CodeAnalysis;
-using System.Text.RegularExpressions;
-using System.Globalization;
+using Microsoft.CodeAnalysis.CSharp;
+using System.Text;
 
 [Generator]
 public sealed class ListGenerator : IIncrementalGenerator
 {
     private static readonly DiagnosticDescriptor Unsupported = new(
         "PURE001",
-        "Unsupported list query",
-        "Expected query:run/1 with [X * Int32 || X <- Xs, X > Int32] or =:=. Use explicit runtime for other expressions",
+        "Invalid Pure module",
+        "{0}",
         "Pure",
         DiagnosticSeverity.Error,
         true
@@ -20,44 +21,58 @@ public sealed class ListGenerator : IIncrementalGenerator
             .Where(file => file.Path.EndsWith(".erl", StringComparison.OrdinalIgnoreCase))
             .Select((file, token) => (file.Path, Source: file.GetText(token)?.ToString() ?? ""));
         context.RegisterSourceOutput(
-            files,
-            (output, file) =>
+            files.Combine(context.CompilationProvider),
+            (output, pair) =>
         {
-            var match = Regex.Match(
-                file.Source,
-                @"\A\s*-module\(query\)\.\s+-export\(\[run/1\]\)\.\s+run\(Xs\)\s*->\s*" +
-                @"\[X\s*\*\s*(-?[0-9]+)\s*\|\|\s*X\s*<-\s*Xs\s*,\s*X\s*(>|=:=)\s*(-?[0-9]+)\s*\]\.\s*\z",
-                RegexOptions.CultureInvariant
-            );
-            if (!match.Success ||
-                !int.TryParse(match.Groups[1].Value, CultureInfo.InvariantCulture, out var factor) ||
-                !int.TryParse(match.Groups[3].Value, CultureInfo.InvariantCulture, out var threshold))
+            var (file, compilation) = pair;
+            Parser? parser = null;
+            var current = "";
+            try
             {
-                output.ReportDiagnostic(Diagnostic.Create(Unsupported, Location.Create(file.Path, default, default)));
-
-                return;
-            }
-
-            var op = match.Groups[2].Value == ">" ? ">" : "==";
-            output.AddSource(
-                "Query.g.cs",
-                FormattableString.Invariant($$"""
-                public static class Query
-                {
-                    public static System.Collections.Generic.List<int> Run(System.Collections.Generic.List<int> input)
+                parser = new Parser(file.Source);
+                var module = parser.ParseModule();
+                var name = Pascal(module.Name);
+                var type = compilation.GetTypeByMetadataName(name)
+                    ?? throw new NotSupportedException($"Declare public static partial class {name}");
+                var code = new StringBuilder($"public static partial class {name} {{\n");
+                code.AppendLine("private static bool __Same<T>(T a, T b) => global::System.Collections.Generic.EqualityComparer<T>.Default.Equals(a, b);");
+                code.AppendLine("""
+                    private static bool __Guard(global::System.Func<bool> evaluate)
                     {
-                        System.ArgumentNullException.ThrowIfNull(input);
-                        var result = new System.Collections.Generic.List<int>();
-                        foreach (int x in input)
-                            if (x {{op}} {{threshold}})
-                                result.Add(checked(x * {{factor}}));
-
-                        return result;
+                        try { return evaluate(); }
+                        catch (global::System.ArithmeticException) { return false; }
                     }
+                    """);
+                foreach (var function in module.DeclaredFunctions)
+                {
+                    current = $"{module.Name}:{function.Name}/{function.Arity} ";
+                    var method = type.GetMembers(Pascal(function.Name)).OfType<IMethodSymbol>()
+                        .SingleOrDefault(m => m.IsPartialDefinition && m.Parameters.Length == function.Arity);
+                    if (method is null || !module.DeclaredExports.Contains((function.Name, function.Arity)))
+                        throw new NotSupportedException($"Expected exported function with matching partial method for {function.Name}/{function.Arity}");
+                    code.AppendLine(new ListLowering().Emit(function, method));
                 }
-                """)
-            );
+                output.AddSource(name + ".g.cs", code.AppendLine("}").ToString());
+            }
+            catch (Exception error) when (error is not OperationCanceledException)
+            {
+                var text = Microsoft.CodeAnalysis.Text.SourceText.From(file.Source);
+                var offset = Math.Clamp(parser?.EndOffset ?? 0, 0, text.Length);
+                var span = new Microsoft.CodeAnalysis.Text.TextSpan(offset, 0);
+                var location = Location.Create(file.Path, span, text.Lines.GetLinePositionSpan(span));
+                output.ReportDiagnostic(Diagnostic.Create(Unsupported, location, current + error.Message));
+            }
         }
         );
+    }
+
+    internal static string Pascal(string atom)
+    {
+        var name = string.Concat(atom.Split('_', StringSplitOptions.RemoveEmptyEntries)
+            .Select(word => char.ToUpperInvariant(word[0]) + word[1..]));
+        if (!SyntaxFacts.IsValidIdentifier(name))
+            throw new NotSupportedException($"Invalid name {atom}");
+
+        return name;
     }
 }
