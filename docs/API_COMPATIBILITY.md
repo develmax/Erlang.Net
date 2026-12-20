@@ -14,7 +14,8 @@ Pinned baseline: OTP-29.1.1 (`ad05823719d77c8faee87348ea39513d4e2f99c5`).
 
 | Module | Commands | 100% compatible | Known differences | Needs verification |
 | --- | ---: | ---: | ---: | ---: |
-| [application](api/application/index.md) | 4 | 0 | 0 | 4 |
+| [application](api/application/index.md) | 9 | 0 | 0 | 9 |
+| [application_controller](api/application_controller/index.md) | 6 | 0 | 0 | 6 |
 | [binary](api/binary/index.md) | 31 | 31 | 0 | 0 |
 | [erlang](api/erlang/index.md) | 351 | 83 | 13 | 255 |
 | [erpc](api/erpc/index.md) | 3 | 0 | 0 | 3 |
@@ -94,7 +95,7 @@ Pinned baseline: OTP-29.1.1 (`ad05823719d77c8faee87348ea39513d4e2f99c5`).
 - [logger](api/logger/index.md): 26 commands.
 <a id="application"></a>
 
-- [application](api/application/index.md): 4 commands.
+- [application](api/application/index.md): 9 commands.
 <a id="error_logger"></a>
 
 - [error_logger](api/error_logger/index.md): 2 commands.
@@ -119,3 +120,6 @@ Pinned baseline: OTP-29.1.1 (`ad05823719d77c8faee87348ea39513d4e2f99c5`).
 <a id="string"></a>
 
 - [string](api/string/index.md): 1 commands.
+<a id="application_controller"></a>
+
+- [application_controller](api/application_controller/index.md): 6 commands.

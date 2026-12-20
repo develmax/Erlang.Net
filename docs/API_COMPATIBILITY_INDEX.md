@@ -4,7 +4,7 @@ Baseline: **OTP-29.1.1** (`ad05823719d77c8faee87348ea39513d4e2f99c5`).
 
 Registration and passing selected tests do not establish full compatibility. This index separates every registered command by its audited status. The [complete ledger report](API_COMPATIBILITY.md) records scope, evidence and remaining checks for each command.
 
-**180 commands 100% compatible; 39 with known differences; 514 needing verification for 100% compatibility.**
+**180 commands 100% compatible; 39 with known differences; 525 needing verification for 100% compatibility.**
 
 100% compatible applies to the complete observable contract on the supported Erlang term model. It does not assert identical VM internals, timing or performance. Known differences require implementation changes and verification before promotion; pending commands require a complete contract audit and original OTP comparisons.
 
@@ -237,14 +237,25 @@ Registration and passing selected tests do not establish full compatibility. Thi
 | `proc_lib:start_monitor/5` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#known-differences) |
 | `proc_lib:wake_up/3` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#known-differences) |
 
-## Needs verification for 100% compatibility (514)
+## Needs verification for 100% compatibility (525)
 
 | Command | Details |
 | --- | --- |
+| `application:ensure_started/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `application:get_env/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `application:get_env/3` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application:load/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `application:set_env/3` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application:start/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application:stop/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application:unload/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `application:unset_env/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application_controller:get_env/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application_controller:get_env/3` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application_controller:load_application/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application_controller:start_application/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application_controller:stop_application/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `application_controller:unload_application/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erlang:!/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erlang:++/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erlang:--/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |

@@ -24787,6 +24787,204 @@
       "Limits": [
         "Complete platform-specific floating point and error metadata audit remains pending; no whole-module 100% claim."
       ]
+    },
+    {
+      "Module": "application",
+      "Function": "ensure_started",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Ensure a local temporary application is started.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:ensure_started/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application",
+      "Function": "load",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Load a local application specification.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:load/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application",
+      "Function": "start",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Start a local temporary application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:start/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application",
+      "Function": "stop",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Stop a local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:stop/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application",
+      "Function": "unload",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Unload a stopped local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:unload/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application_controller",
+      "Function": "get_env",
+      "Arity": 2,
+      "Status": "Needs verification",
+      "Scope": "Read a local application environment value or the missing-key fallback.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:get_env/2 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application_controller",
+      "Function": "get_env",
+      "Arity": 3,
+      "Status": "Needs verification",
+      "Scope": "Read a local application environment value or the missing-key fallback.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:get_env/3 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application_controller",
+      "Function": "load_application",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Load a local application specification.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:load_application/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application_controller",
+      "Function": "start_application",
+      "Arity": 2,
+      "Status": "Needs verification",
+      "Scope": "Start a local temporary application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:start_application/2 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application_controller",
+      "Function": "stop_application",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Stop a local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:stop_application/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
+    },
+    {
+      "Module": "application_controller",
+      "Function": "unload_application",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Unload a stopped local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:unload_application/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ]
     }
   ],
   "VerifiedSourceFiles": [

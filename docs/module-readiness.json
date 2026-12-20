@@ -35,7 +35,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Sha256": "CF46963C1632FCA796D385EE2C05B60DECF200DE817F5F3D1A5244DA81F04A5B"
+      "Sha256": "331F8A967E75B754B9110A27A416FE80D8A27333728D035418170453D73A8B9C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Diagnostics/CompileException.cs",
@@ -303,7 +303,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ModuleDefinition.cs",
-      "Sha256": "A67ADFFA5D8F47E5262EA634657A1418C053FF47D1A23D56EDB5F2810851655C"
+      "Sha256": "48F164758084366205F6FCA9CD2BE19237AF32A9009F438ECF8231EE1BA73F53"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Binary/BitConstruction.cs",
@@ -359,7 +359,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
-      "Sha256": "45F29A9CDB2301E0033323BE6393DF4511B57F865B9136A83B7C80EA0FCDC666"
+      "Sha256": "0A45AAE3D8A0B1EF4457657BF6B05F68B8DBE786F73A06C43C678AF4BF9C8324"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Records/NativeRecordPattern.cs",
@@ -371,7 +371,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Behaviours/Composition/OtpModules.cs",
-      "Sha256": "963C51FB9B001FF8B4B4FE2C5921FD062CE865B2936E60F2023FA7FCF6092C4B"
+      "Sha256": "CF710DEC04BC86965AE9556D344904A01AE398570DAFC62F7F2DBED5E1ABC3AE"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Kernel/Registration/KernelModules.cs",
@@ -1799,7 +1799,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
-      "Sha256": "80DA3A3F7FD2E5BF08581C124A1D53638FF74DDC0E05D84833955E8EC5BB52F0"
+      "Sha256": "2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterProtocolNames.cs",
@@ -2303,7 +2303,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OnLoad.cs",
-      "Sha256": "D771C489D51D551C5BC9C2B2B4A0D4864C729AB5B301BB102E6523169B3CCDCE"
+      "Sha256": "0AFE907E0AE2AAE96F98A456E4C4DBB3C9876384B98B985956E07CEEC28AAA1C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OwnedBindings507.cs",
@@ -6447,7 +6447,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
-      "Sha256": "819577ADAA446FBCC32FCF61C2835D5450BC7BF4B1923B6D09EC73A8F265833A"
+      "Sha256": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
@@ -6503,7 +6503,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
-      "Sha256": "798FFAC152646C3A225A76F28E3C2F6F071AB5D6ECBFCDEFD2BDB2860635F635"
+      "Sha256": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeapSnapshot506.cs",
@@ -8779,7 +8779,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/AtomNameTable.cs",
-      "Sha256": "E9239E7C212201F1970B2363948E762C17171EBBC99E6FAD688A0BDEB15B3885"
+      "Sha256": "22F0AB1639FFD6AE086A71CE19AD05FA80D660916EAB95EEDCA27594CF9754EB"
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/AtomNameValidation.cs",
@@ -8795,7 +8795,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/ErlangPrimordialAtomNames.cs",
-      "Sha256": "BA1BE3FC26AEFA570B829068CAA2B98C9811E1B2DE0498876CFEC3D5818D8B94"
+      "Sha256": "C0E57EC194D16369C56F23692251B1A96C69D084E74930EFFD40C171239A0CA2"
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Binary/BinaryBacking.Native524.cs",
@@ -9087,7 +9087,7 @@
     }
   ],
   "VerifiedCompatibleMfas": 180,
-  "NeedsVerificationMfas": 514,
+  "NeedsVerificationMfas": 525,
   "KnownDifferenceMfas": 39,
   "MfaCompatibility": [
     {
@@ -34607,15 +34607,224 @@
         "Representative local/connected tests are not whole RPC/ERPC API contract completion; original340 stillpending at audit."
       ],
       "Key": "rpc:call/5"
+    },
+    {
+      "Module": "application",
+      "Function": "ensure_started",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Ensure a local temporary application is started.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:ensure_started/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application:ensure_started/1"
+    },
+    {
+      "Module": "application",
+      "Function": "load",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Load a local application specification.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:load/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application:load/1"
+    },
+    {
+      "Module": "application",
+      "Function": "start",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Start a local temporary application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:start/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application:start/1"
+    },
+    {
+      "Module": "application",
+      "Function": "stop",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Stop a local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:stop/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application:stop/1"
+    },
+    {
+      "Module": "application",
+      "Function": "unload",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Unload a stopped local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application:unload/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application:unload/1"
+    },
+    {
+      "Module": "application_controller",
+      "Function": "get_env",
+      "Arity": 2,
+      "Status": "Needs verification",
+      "Scope": "Read a local application environment value or the missing-key fallback.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:get_env/2 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application_controller:get_env/2"
+    },
+    {
+      "Module": "application_controller",
+      "Function": "get_env",
+      "Arity": 3,
+      "Status": "Needs verification",
+      "Scope": "Read a local application environment value or the missing-key fallback.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:get_env/3 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application_controller:get_env/3"
+    },
+    {
+      "Module": "application_controller",
+      "Function": "load_application",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Load a local application specification.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:load_application/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application_controller:load_application/1"
+    },
+    {
+      "Module": "application_controller",
+      "Function": "start_application",
+      "Arity": 2,
+      "Status": "Needs verification",
+      "Scope": "Start a local temporary application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:start_application/2 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application_controller:start_application/2"
+    },
+    {
+      "Module": "application_controller",
+      "Function": "stop_application",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Stop a local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:stop_application/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application_controller:stop_application/1"
+    },
+    {
+      "Module": "application_controller",
+      "Function": "unload_application",
+      "Arity": 1,
+      "Status": "Needs verification",
+      "Scope": "Unload a stopped local application.",
+      "Evidence": [
+        {
+          "Kind": "LocalValidation",
+          "Path": "validation/part-2626/registered-tests.json",
+          "Sha256": "05044C780FB63651DEBFADB9049C046A2D1D4C08F3C64430A83A27B4391046F8",
+          "Scope": "Direct CLR registry smoke test mfa/application_controller:unload_application/1 passed in the joined Windows test report."
+        }
+      ],
+      "Limits": [
+        "Local in-memory specifications and temporary starts only. Distributed control, release configuration and full OTP error behavior remain unverified."
+      ],
+      "Key": "application_controller:unload_application/1"
     }
   ],
   "ComparisonTestReport": "validation/part-2595-otp-inputs/regression/full-managed.json",
-  "LocalPassedTests": 10734,
-  "RegisteredMfas": 733,
+  "LocalPassedTests": 10745,
+  "RegisteredMfas": 744,
   "PreviousRegisteredMfas": 733,
-  "RegisteredMfaDelta": 0,
+  "RegisteredMfaDelta": 11,
   "SourceModuleRows": 1289,
-  "ImplementedApiModules": 21,
+  "ImplementedApiModules": 22,
   "Components": [
     {
       "Id": "GenEvent",
@@ -34880,6 +35089,7 @@
       "Project": "src/Compiler/Erlang.Compiler",
       "Status": "Partially compatible",
       "Implemented": [
+        "Windows OTP 29.1.1 produced 1,366 individually compiled and initialized C# modules on the default stack. Four direct sample calls and 30 P1 observations matched. Full execution parity is unverified.",
         "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
         "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",
         "Part 1989 passed all 10,410 managed cases and the complete linked gate. The release has 513 byte-exact files and 48 new normalized bodies with zero losses.",
@@ -35105,7 +35315,7 @@
         "remaining reference MFAs and full input/error contracts",
         "default atom-map/HAMT traversal and comparator callback order are unspecified; opaque HAMT paths/full sort and map suites"
       ],
-      "RelatedPassedTests": 1772
+      "RelatedPassedTests": 1783
     },
     {
       "Id": "gen_server adapters",
@@ -35518,6 +35728,7 @@
       "Project": "src/Otp/Managed/Erlang.Otp.Kernel",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2626 adds five application and six application_controller exports for local specifications and temporary starts. Full OTP configuration and distributed control remain unverified.",
         "Application environment, logging and RPC implementations with a public registration entry",
         "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion."
       ],
@@ -35550,42 +35761,54 @@
     {
       "Name": "application",
       "Status": "Partially compatible",
-      "RegisteredMfas": 4,
+      "RegisteredMfas": 9,
       "VerifiedCompatibleMfas": 0,
-      "NeedsVerificationMfas": 4,
+      "NeedsVerificationMfas": 9,
       "KnownDifferenceMfas": 0,
       "PreviousRegisteredMfas": 4,
-      "Delta": 0,
+      "Delta": 5,
       "ReferenceDeclarations": 38,
-      "ApiPresencePercent": 10.5,
+      "ApiPresencePercent": 23.7,
       "RequiresPreprocessing": false,
       "Sources": [
         "lib/kernel/src/application.erl"
       ],
       "Mfas": [
+        "application:ensure_started/1",
         "application:get_env/2",
         "application:get_env/3",
+        "application:load/1",
         "application:set_env/3",
+        "application:start/1",
+        "application:stop/1",
+        "application:unload/1",
         "application:unset_env/2"
       ],
       "AbsentFromReference": []
     },
     {
       "Name": "application_controller",
-      "Status": "Not started",
-      "RegisteredMfas": 0,
+      "Status": "Partially compatible",
+      "RegisteredMfas": 6,
       "VerifiedCompatibleMfas": 0,
-      "NeedsVerificationMfas": 0,
+      "NeedsVerificationMfas": 6,
       "KnownDifferenceMfas": 0,
       "PreviousRegisteredMfas": 0,
-      "Delta": 0,
+      "Delta": 6,
       "ReferenceDeclarations": 46,
-      "ApiPresencePercent": 0,
+      "ApiPresencePercent": 13.0,
       "RequiresPreprocessing": false,
       "Sources": [
         "lib/kernel/src/application_controller.erl"
       ],
-      "Mfas": [],
+      "Mfas": [
+        "application_controller:get_env/2",
+        "application_controller:get_env/3",
+        "application_controller:load_application/1",
+        "application_controller:start_application/2",
+        "application_controller:stop_application/1",
+        "application_controller:unload_application/1"
+      ],
       "AbsentFromReference": []
     },
     {
