@@ -29,28 +29,6 @@ internal static class ManagedLoading
         };
     }
 
-    // Large generated static constructors can exceed the Windows main
-    // thread stack. Reserve the same stack size as the source compiler.
-    private const int InitializationStackBytes = 64 * 1024 * 1024;
-
-    private static Task<ModuleDefinition> InitializeAsync(Type type)
-    {
-        var result = new TaskCompletionSource<ModuleDefinition>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var worker = new Thread(() =>
-        {
-            try
-            {
-                result.SetResult((ModuleDefinition)type.GetProperty("Definition")!.GetValue(null)!);
-            }
-            catch (Exception error)
-            {
-                result.SetException(error);
-            }
-        }, InitializationStackBytes) { IsBackground = true };
-        worker.Start();
-        return result.Task;
-    }
-
     internal static async Task<int> CheckAsync(string directory)
     {
         int loaded = 0;
@@ -70,7 +48,7 @@ internal static class ManagedLoading
                 string path = Path.Combine(directory, "report.json.assemblies", Path.ChangeExtension(target, ".dll"));
                 var assembly = context.LoadFromAssemblyPath(path);
                 var type = assembly.GetExportedTypes().Single(t => t.Namespace == "Erlang.Generated");
-                var module = await InitializeAsync(type);
+                var module = (ModuleDefinition)type.GetProperty("Definition")!.GetValue(null)!;
                 if (module.Name != name)
                     throw new InvalidDataException(module.Name);
                 initialized = true;

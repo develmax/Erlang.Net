@@ -176,6 +176,8 @@ internal sealed class WindowsPortChildProcess : PortChildProcess
         }
     }
 
+    // OTP win32/sys.c returns ERL_DRV_ERROR_GENERAL for pipe setup failures.
+    // CreateProcess errors still follow the separate errno path.
     private static (SafeFileHandle Read, SafeFileHandle Write) Pipe(bool inheritRead, bool overlapped)
     {
         string name = WindowsPortParameters.PipePrefix + Guid.NewGuid().ToString();
@@ -192,9 +194,8 @@ internal sealed class WindowsPortChildProcess : PortChildProcess
         );
         if (read.IsInvalid)
         {
-            Win32Exception error = Error();
             read.Dispose();
-            throw error;
+            throw new ErlangException(PortNames.InvalidValue);
         }
         security.Inherit = !inheritRead;
         var write = WindowsPortNative.CreateFileW(
@@ -208,10 +209,9 @@ internal sealed class WindowsPortChildProcess : PortChildProcess
         );
         if (write.IsInvalid)
         {
-            Win32Exception error = Error();
             read.Dispose();
             write.Dispose();
-            throw error;
+            throw new ErlangException(PortNames.InvalidValue);
         }
 
         return (read, write);

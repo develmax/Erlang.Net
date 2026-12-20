@@ -58,7 +58,7 @@ The preparation counter covers unique resolved source inputs with bound profiles
 A generation failure includes failures inside CompileModuleFile (including EPP).
 The verifier checks the exact paths against all.txt, nonempty sources and DLLs,
 and the per-module status in report.json. The optional load command initializes
-Definition on a worker with a 64 MiB stack in collectible contexts and writes initialization.jsonl. Its four samples
+Definition directly on the standard CLR stack in collectible contexts and writes initialization.jsonl. Its four samples
 invoke those definitions directly to avoid dispatch to preinstalled modules.
 This does not register all OTP modules or execute native on_load handlers.
 Use `await definition.LoadAsync(runtime)` for callback-aware registration.

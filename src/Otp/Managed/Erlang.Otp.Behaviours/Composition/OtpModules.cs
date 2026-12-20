@@ -16,6 +16,7 @@ public static class OtpModules
             if (Installed.TryGetValue(registry, out _)) return;
             StdlibProcessModules.RegisterServices(registry);
             KernelModules.RegisterReportDependencies(registry);
+            SourceApplicationController.Register(registry);
             StdlibProcessModules.RegisterProcLib(registry);
             KernelModules.RegisterRpc(registry);
             Installed.Add(registry, new());

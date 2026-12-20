@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2608 - Standard-stack C# initialization
+
+The [standard-stack run](validation/part-2608/README.md) generated, compiled and initialized 1,366 Windows OTP modules. The C# path matched all 30 P1 observations.
+
 ## Part 2607 - Windows OTP to C#
 
 The [Windows OTP C# run](validation/part-2607/README.md) generated and compiled all 1,366 release targets independently. Execution coverage remains partial.
