@@ -30,7 +30,7 @@ lib = src / "lib"
 os.environ["ERL_LIBS"] = str(lib)
 os.environ["DOTNET_CLI_UI_LANGUAGE"] = "en"
 deps = {"tinyapp": ["river", "worker"], "bundle": ["river", "worker", "channel"], "linked": ["river"]}
-negative = dict(noheader="include", unbound="unbound", missing="include", mismatch="basename|match",
+negative = dict(noheader="include", unbound="unbound", missing="include", mismatch="source basename|does not match file name",
                 broken="merl|transform", unknown="transform")
 rows = {}
 
@@ -126,9 +126,13 @@ for m, row in rows.items():
             mode: call("dotnet", "bin/Debug/net10.0/Probe.dll", mode, *names)
             for mode in ("selected-clr", "selected-beam")
         }
+        for run in report["selectedApplication"].values():
+            term = re.search(r"^ETF (\S+)", run["log"], re.M)
+            run["match"] = bool(not run["exit"] and term and term[1] == row["otp"].get("term"))
     if m in negative:
-        for k in ("otp","clr","beam"):
-            b = row[k]["build"]
+        # Both BEAM hosts consume the same compiler output. No VM runs on rejection.
+        for k in ("otp","clr","beam","dotnetBeam"):
+            b = row["beam" if k == "dotnetBeam" else k]["build"]
             row[k]["match"] = bool(b["exit"] == 1 and not b["artifact"] and
                                    re.search(negative[m], b["log"], re.I))
     else:
@@ -144,4 +148,4 @@ for m, row in rows.items():
                 )["exit"] == 0))
     print(m, [k for k,v in row.items() if isinstance(v,dict) and v.get("match") is False], flush=True)
     out.write_text(json.dumps(report, indent=2))
-sys.exit(int(any(r.get("sameBytes") is False for r in rows.values()) or any(v.get("match") is False for row in rows.values() for v in row.values() if isinstance(v,dict))))
+sys.exit(int(not all(v["match"] for v in report["selectedApplication"].values()) or any(r.get("sameBytes") is False for r in rows.values()) or any(v.get("match") is False for row in rows.values() for v in row.values() if isinstance(v,dict))))

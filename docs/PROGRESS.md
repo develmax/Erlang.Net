@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2628 - BEAM file compilation and import resolution
+
+The [Windows P1 comparison](validation/part-2628/table.md) matched OTP 29.1.1 in all 30 cases for generated C#, BEAM on ERTS and BEAM on .NET. All 24 generated images matched byte for byte. Six cases reject at compile time.
+
 ## Part 2616 - Standard-stack C# initialization
 
 The [standard-stack run](validation/part-2608/README.md) generated, compiled and initialized 1,366 Windows OTP modules. The C# path matched all 30 P1 observations.

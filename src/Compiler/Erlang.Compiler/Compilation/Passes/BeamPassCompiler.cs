@@ -94,6 +94,7 @@ internal sealed partial class BeamPassCompiler
             metadata,
             profile,
             maybeEnabled,
+            source is null,
             null,
             null
         );
@@ -126,6 +127,7 @@ internal sealed partial class BeamPassCompiler
             metadata,
             profile,
             maybeEnabled,
+            true,
             singleTransform,
             invoke
         );
@@ -135,6 +137,7 @@ internal sealed partial class BeamPassCompiler
         BeamModuleMetadata metadata,
         BeamReleaseBuildProfile profile,
         bool maybeEnabled,
+        bool fileBuild,
         string? singleTransform,
         Func<string, Term, Term, Task<Term>?>? invoke
     )
@@ -151,7 +154,7 @@ internal sealed partial class BeamPassCompiler
         pipeline.AssembleInstructions();
 
         // save_binary checks the intended output name for file builds.
-        if (metadata.CompileInfo is not null && !pipeline.Has("no_error_module_mismatch")
+        if (fileBuild && !pipeline.Has("no_error_module_mismatch")
             && pipeline.code is object[] { Length: > 0 } assembly && assembly[0] is string module
             && module != Path.GetFileNameWithoutExtension(profile.SourcePath))
         {

@@ -7,7 +7,7 @@ await using var runtime = selected
     : new ProcessRuntime();
 var registry = runtime.Modules;
 var modules = args.Skip(1).ToArray();
-if (args[0] == "beam")
+if (args[0] is "beam" or "selected-beam")
     Erlang.Otp.OtpModules.Register(registry);
 foreach (var module in modules)
 {
@@ -23,8 +23,7 @@ foreach (var module in modules)
         }
         continue;
     }
-    using var image = registry.PrepareBeam(File.ReadAllBytes(module + ".beam"),
-        new BeamDependencySelection(modules.SkipLast(1).Concat(["application", "erlang"])));
+    using var image = registry.PrepareBeamWithRegistryImports(File.ReadAllBytes(module + ".beam"));
     if (image.HasOnLoad)
     {
         var result = await registry.LoadPreparedOnLoadAsync(runtime, image);
