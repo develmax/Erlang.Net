@@ -1,8 +1,8 @@
 # Next steps
 
-## Part 2630 - Library version selection
+## Part 2631 - ERL_LIBS and archive selection
 
-Extend [the directory comparison](validation/part-2630/includes.json) to multiple ERL_LIBS roots and archived libraries if these become supported CLI inputs.
+Repeat the [Windows comparison](validation/part-2631/README.md) on Unix to verify the native path separator and filesystem behavior.
 
 ## Part 2616 - Standard-stack C# initialization
 

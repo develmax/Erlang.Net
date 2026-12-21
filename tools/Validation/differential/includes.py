@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 
+import library_roots
+
 erl, cli, *feeds = [Path(p).resolve(strict=True) for p in sys.argv[1:]]
 here = Path(__file__).resolve().parent
 root = Path(tempfile.mkdtemp(dir=Path("artifacts").resolve()))
@@ -33,8 +35,15 @@ cases = [
 ]
 
 
+cases.extend((name, "garden", []) for name in library_roots.layouts)
+paths = {}
+
+
 def run(work, *command):
-    status = subprocess.run(command, cwd=work, env=dict(os.environ, ERL_LIBS=str(work / "lib"),
+    libraries = paths.get(work, str(work / "lib"))
+    if command[0] == cli and work.name.startswith("explicit_"):
+        libraries = os.pathsep.join(reversed(libraries.split(os.pathsep)))
+    status = subprocess.run(command, cwd=work, env=dict(os.environ, ERL_LIBS=libraries,
                             TEMP=str(work), TMP=str(work)), timeout=120,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return {"exit": status.returncode,
@@ -59,6 +68,11 @@ for case, app, dirs in cases:
     work = root / case
     lib = work / "lib"
     row = results[case] = {"headers": {}}
+    arguments = [lib]
+    if case in library_roots.layouts:
+        roots = library_roots.prepare(work, case, row)
+        paths[work] = os.pathsep.join(map(str, roots))
+        arguments = [paths[work]] if case.startswith("explicit_") else []
     for answer, directory in enumerate(dirs, 51):
         base = lib / directory
         base.mkdir(parents=True)
@@ -82,9 +96,15 @@ for case, app, dirs in cases:
     invoke = f'V={module}:value(),io:format("VALUE ~p~nETF ~s~n",[V,base64:encode(term_to_binary(V))])'
     row["otp"] = execute_native(work, f'case compile:file("{source.name}",[deterministic,report]) of '
                                 f'{{ok,{module}}}->ok; _->halt(1) end,' + invoke)
-    row["clr"] = run(work, cli, "compile", source, clr, lib)
-    row["beam"] = run(work, cli, "compile-beam", source, beam, lib)
-    if case in ("hyphen", "no_header", "no_ebin"):
+    row["clr"] = run(work, cli, "compile", source, clr, *arguments)
+    row["beam"] = run(work, cli, "compile-beam", source, beam, *arguments)
+    if case in ("first_root", "archive_overlay"):
+        for option in ("-pa", "-pz"):
+            target = work / (option[1:] + ".beam")
+            row[option] = run(work, cli, "compile-beam", source, target, option, ".")
+            row[option]["sameBytes"] = (native.exists() and target.exists()
+                                        and native.read_bytes() == target.read_bytes())
+    if case in ("hyphen", "no_header", "no_ebin") or case in library_roots.rejections:
         row["match"] = all(row[k]["exit"] == 1 and "include" in row[k]["log"].lower()
                            for k in ("otp", "beam", "clr")) and not any(p.exists() for p in (native, beam, clr))
     else:
@@ -94,6 +114,9 @@ for case, app, dirs in cases:
             row["sameBytes"] = native.read_bytes() == beam.read_bytes()
             row["erts"] = execute_native(root, invoke)
             row["match"] = row["sameBytes"] and term(row["erts"]) == term(row["otp"])
+    for option in ("-pa", "-pz"):
+        if option in row:
+            row["match"] &= row[option]["exit"] == 0 and row[option]["sameBytes"]
     print(case, row["otp"]["log"].splitlines()[:1], row["match"], flush=True)
     save()
 
