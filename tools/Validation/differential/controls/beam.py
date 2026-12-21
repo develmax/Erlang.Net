@@ -5,11 +5,14 @@ import subprocess
 import sys
 import tempfile
 
+import beam_diagnostics
+
 erl, cli, feed = [Path(p).resolve(strict=True) for p in sys.argv[1:]]
 here = Path(__file__).resolve().parent
 root = Path(tempfile.mkdtemp(dir=Path('artifacts').resolve()))
 shutil.copy(here.parent / 'Probe.csproj', root)
-shutil.copy(here / 'ImportChecks.cs', root)
+for file in ['Program.cs', 'ImportDiagnostics.cs', 'ImportAtoms.cs']:
+    shutil.copy(here / file, root)
 
 
 def run(*args, expected=0):
@@ -30,13 +33,13 @@ otp('error=compile:file(alias,[deterministic])')
 for options in [[], ['-pa', '.'], ['-pz', '.']]:
     message = run(cli, 'compile-beam', alias, 'out.beam', *options, expected=1)
     if 'source basename' not in message or (root / 'out.beam').exists():
-        sys.exit('Expected a name diagnostic without output')
+        sys.exit(beam_diagnostics.EXPECTED_REJECTION)
     print('rejected renamed file', *options)
 alias.write_text(alias.read_text().replace('-export', '-compile(no_error_module_mismatch).\n-export'))
 otp('{ok,declared}=compile:file(alias,[deterministic])')
 run(cli, 'compile-beam', alias, 'out.beam')
 if (root / 'out.beam').read_bytes() != (root / 'alias.beam').read_bytes():
-    sys.exit('Mismatch override differs from OTP')
+    sys.exit(beam_diagnostics.OVERRIDE_DIFFERS)
 print('explicit override matched OTP bytes')
 
 (root / 'consumer.erl').write_text(
