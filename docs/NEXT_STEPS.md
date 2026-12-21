@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2628 - BEAM file compilation and import resolution
+
+Investigate [ambiguous library versions](validation/part-2628/includes.json) outside the passing P1 suite. Compare OTP code path selection with the explicit library resolver before changing the existing ambiguity contract.
+
 ## Part 2616 - Standard-stack C# initialization
 
 Extend execution coverage beyond the four direct calls. Check successful Windows port communication and broader OTP application lifecycle behavior. The [P1 report](validation/part-2608/table.md) retains the separate BEAM gaps.

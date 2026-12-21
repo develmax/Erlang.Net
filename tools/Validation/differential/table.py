@@ -20,7 +20,10 @@ def validate(module, row):
         item = row[name]
         if "match" not in item or not ({"run", "excluded"} & item.keys()):
             sys.exit(f"Incomplete {name} observation for {module}")
-    if not row["otp"]["build"]["exit"]:
+    if row["otp"]["build"]["exit"]:
+        if "match" in row["dotnetBeam"] and row["dotnetBeam"]["match"] != row["beam"]["match"]:
+            sys.exit(f"Inconsistent shared rejection for {module}")
+    else:
         if "match" not in row["dotnetBeam"]:
             sys.exit(f"Missing BEAM runtime observation for {module}")
         if row["beam"]["build"]["artifact"]:
@@ -34,7 +37,9 @@ def cell(name, row):
     build = row["beam" if name == "dotnetBeam" else name]["build"]
     if build["exit"]:
         if name == "dotnetBeam":
-            return "no image"
+            if "match" not in item:  # Historical reports did not score shared rejections.
+                return "no image"
+            return "shared reject" if item["match"] else "**unexpected rejection**"
         return "reject" if item["match"] else "**unexpected rejection**"
     if "excluded" in item:
         return "**excluded**"
@@ -54,7 +59,7 @@ def cell(name, row):
 
 print("# File compiler observations\n")
 print("Each value implies compilation and execution. Same includes an expected load refusal.")
-print("Reject means a matching compile diagnostic without an artifact. See [raw results](report.json).\n")
+print("Reject means a matching compile diagnostic without an artifact. Shared reject uses the same BEAM compiler with no VM execution. See [raw results](report.json).\n")
 print("| Module | OTP | C# on CLR | BEAM on ERTS | BEAM on .NET | BEAM bytes |")
 print("|---|---|---|---|---|---|")
 for module, row in report["rows"].items():

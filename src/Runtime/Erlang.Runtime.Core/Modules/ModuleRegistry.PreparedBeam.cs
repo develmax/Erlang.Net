@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+
 namespace Erlang;
 
 public sealed partial class ModuleRegistry
@@ -7,14 +9,30 @@ public sealed partial class ModuleRegistry
 
     public PreparedBeamImage PrepareBeam(ReadOnlyMemory<byte> bytes, BeamDependencySelection dependencies)
     {
+        ArgumentNullException.ThrowIfNull(dependencies);
+
+        return PrepareBeamCore(bytes, dependencies);
+    }
+
+    /// <summary>
+    /// Allow every module in a trusted image's import table to be called through the registry.
+    /// Missing targets raise undef at call time. Use PrepareBeam for a restricted dependency set.
+    /// </summary>
+    public PreparedBeamImage PrepareBeamWithRegistryImports(ReadOnlyMemory<byte> bytes)
+        => PrepareBeamCore(bytes, null);
+
+    private PreparedBeamImage PrepareBeamCore(ReadOnlyMemory<byte> bytes, BeamDependencySelection? dependencies)
+    {
         using var source = EnterSourceMutation();
         using var atomScope = owningRuntime is null ? null : new AtomNameScope(owningRuntime.AtomNames);
-        ArgumentNullException.ThrowIfNull(dependencies);
         byte[] owned = ObservedPayloadStorage.Code(bytes.ToArray());
         EtfDecodeOptions decoding = PreparationDecodeOptions();
-        BeamLinkedCode code = BeamLinkedCodeReader.Read(BeamStructureReader.Read(owned, decoding)) with
+        BeamStructure structure = BeamStructureReader.Read(owned, decoding);
+        BeamLinkedCode code = BeamLinkedCodeReader.Read(structure) with
         {
-            RegistryModuleDependencies = dependencies.RegistryModules
+            RegistryModuleDependencies = dependencies?.RegistryModules ?? structure.Imports
+                .Select(import => structure.Atoms[import.ModuleAtomIndex]!)
+                .ToFrozenSet(StringComparer.Ordinal)
         };
         var validatedEntries = new List<BeamLinkedFunction>();
         var initialValidation476 = new BeamRegisterValidation.PreparationBatch476(code);
