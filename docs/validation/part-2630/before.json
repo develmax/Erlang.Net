@@ -1,0 +1,433 @@
+{
+  "unique": {
+    "headers": {
+      "garden-1": 51
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "ambiguous": {
+    "headers": {
+      "garden-1": 51,
+      "garden-2": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\ambiguous\\seed_ambiguous.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\ambiguous\\seed_ambiguous.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_ambiguous' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_ambiguous.beam'.\r\nFile name: '$RUN\\seed_ambiguous.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "exact": {
+    "headers": {
+      "garden": 51,
+      "garden-1": 52,
+      "garden-2": 53
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 53\nETF g2E1"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": false,
+    "sameBytes": false,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "hyphen": {
+    "headers": {
+      "herb-pot-1": 51
+    },
+    "otp": {
+      "exit": 1,
+      "log": "seed_hyphen.erl:3:14: can't find include lib \"herb-pot/include/settings.hrl\"\n%    3| -include_lib(\"herb-pot/include/settings.hrl\").\n%     |              ^\n\nseed_hyphen.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_hyphen.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\hyphen\\seed_hyphen.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[104,101,114,98,45,112,111,116,47,105,110,99|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\hyphen\\seed_hyphen.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[104,101,114,98,45,112,111,116,47,105,110,99|...]}}}"
+    },
+    "match": true
+  },
+  "underscore": {
+    "headers": {
+      "herb_pot-1": 51
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "numeric": {
+    "headers": {
+      "garden-1.10": 51,
+      "garden-1.9": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\numeric\\seed_numeric.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\numeric\\seed_numeric.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_numeric' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_numeric.beam'.\r\nFile name: '$RUN\\seed_numeric.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "prefix": {
+    "headers": {
+      "garden-2": 51,
+      "garden-2.0": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\prefix\\seed_prefix.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\prefix\\seed_prefix.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_prefix' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_prefix.beam'.\r\nFile name: '$RUN\\seed_prefix.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "wide": {
+    "headers": {
+      "garden-100000000000000000000": 51,
+      "garden-99999999999999999999": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\wide\\seed_wide.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\wide\\seed_wide.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_wide' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_wide.beam'.\r\nFile name: '$RUN\\seed_wide.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "deep": {
+    "headers": {
+      "garden-3.1.2.3.10": 51,
+      "garden-3.1.2.3.9": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\deep\\seed_deep.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\deep\\seed_deep.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_deep' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_deep.beam'.\r\nFile name: '$RUN\\seed_deep.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "tie": {
+    "headers": {
+      "garden-1.02": 51,
+      "garden-1.2": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\tie\\seed_tie.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\tie\\seed_tie.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_tie' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_tie.beam'.\r\nFile name: '$RUN\\seed_tie.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "zero": {
+    "headers": {
+      "garden-0": 51,
+      "garden": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": false,
+    "sameBytes": false,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    }
+  },
+  "suffix": {
+    "headers": {
+      "garden-9": 51,
+      "garden-2-beta": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\suffix\\seed_suffix.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\suffix\\seed_suffix.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_suffix' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_suffix.beam'.\r\nFile name: '$RUN\\seed_suffix.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "dotted": {
+    "headers": {
+      "garden-1..10": 51,
+      "garden-1.9": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\dotted\\seed_dotted.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\dotted\\seed_dotted.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": false,
+    "dotnet_clr": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.TypeLoadException: Could not resolve type 'Erlang.Generated.ErlangModule_seed_dotted' in assembly 'Probe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.\r\n   at System.Reflection.TypeNameResolver.GetType(String escapedTypeName, ReadOnlySpan`1 nestedTypeNames, TypeName parsedName)\r\n   at System.Reflection.TypeNameResolver.GetSimpleType(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.Resolve(TypeName typeName)\r\n   at System.Reflection.TypeNameResolver.GetType(String typeName, Boolean throwOnError, Boolean ignoreCase, Assembly topLevelAssembly)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 16\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    },
+    "dotnet_beam": {
+      "exit": 3762504530,
+      "log": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '$RUN\\seed_dotted.beam'.\r\nFile name: '$RUN\\seed_dotted.beam'\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)\r\n   at System.IO.File.ReadAllBytes(String path)\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 26\r\n   at Program.<Main>$(String[] args) in $RUN\\Host.cs:line 50\r\n   at Program.<Main>(String[] args)"
+    }
+  },
+  "no_header": {
+    "headers": {
+      "garden-1": 51
+    },
+    "otp": {
+      "exit": 1,
+      "log": "seed_no_header.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_no_header.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_no_header.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\no_header\\seed_no_header.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\no_header\\seed_no_header.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "no_ebin": {
+    "headers": {
+      "garden-1": 51,
+      "garden-2": 52
+    },
+    "otp": {
+      "exit": 1,
+      "log": "seed_no_ebin.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_no_ebin.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_no_ebin.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN\\no_ebin\\seed_no_ebin.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN\\no_ebin\\seed_no_ebin.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "local": {
+    "headers": {
+      "garden-1": 51,
+      "garden-2": 52,
+      "local": 99
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 99\nETF g2Fj"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 99\nETF g2Fj"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Fj"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Fj"
+    }
+  }
+}

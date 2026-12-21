@@ -1,8 +1,8 @@
 # Next steps
 
-## Part 2628 - BEAM file compilation and import resolution
+## Part 2630 - Library version selection
 
-Investigate [ambiguous library versions](validation/part-2628/includes.json) outside the passing P1 suite. Compare OTP code path selection with the explicit library resolver before changing the existing ambiguity contract.
+Extend [the directory comparison](validation/part-2630/includes.json) to multiple ERL_LIBS roots and archived libraries if these become supported CLI inputs.
 
 ## Part 2616 - Standard-stack C# initialization
 
