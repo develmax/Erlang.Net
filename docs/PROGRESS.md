@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2637 - Windows checkout
+
+Both monitor snapshots retain their hashes with Windows line ending conversion enabled. [13 plans passed](validation/part-2637/fixed-plans.json).
+
 ## Part 2636 - Source cleanup and validation
 
 [Internal type cleanup](validation/part-2632-types/README.md) and the [literal inventory](validation/part-2636-literals/README.md) passed 10,745 tests and preserved 744 registrations.
