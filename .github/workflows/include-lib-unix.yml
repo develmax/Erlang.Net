@@ -53,10 +53,13 @@ jobs:
         run: |
           set -euo pipefail
           erl="$RUNNER_TEMP/otp/bin/erl"
-          test "$(cat "$RUNNER_TEMP/otp/releases/29/OTP_VERSION")" = 29.1.1
+          otp_root=$("$erl" +S 2 -noshell -eval 'io:put_chars(code:root_dir()),halt().')
+          version=$(cat "$otp_root/releases/29/OTP_VERSION")
+          test "$version" = 29.1.1
           {
             git rev-parse HEAD
             git -C "$RUNNER_TEMP/otp-src" rev-parse HEAD
+            echo "$version"
             uname -sm
             dotnet --version
             python3 --version
