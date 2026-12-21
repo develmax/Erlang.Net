@@ -88,7 +88,7 @@ internal sealed class ErlDriverNativeAsyncAccounting : IAsyncDisposable
             self = GCHandle.Alloc(this);
             Require(create(count, completed, out pool));
             Require(info(pool, out uint actual, out ulong frequency));
-            if (actual != count || frequency != ErlDriverAsyncAccountingNames.PublicFrequency || Marshal.SizeOf<ErlDriverAsyncAccountingNative.Row>() != 88)
+            if (actual != count || frequency != ErlDriverAsyncAccountingNames.PublicFrequency || Marshal.SizeOf<ErlDriverAsyncAccountingNative.Row>() != ErlDriverAsyncAccountingNames.NativeRowBytes)
                 throw new InvalidDataException(ErlDriverAsyncAccountingNames.Invalid);
             Frequency = frequency;
             Require(qpcInfo(pool, out ulong qpcFrequency));

@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class LibrarySelectionNames
 {
+    internal const string UnicodeUtilityModule = "unicode_util";
+
     internal static readonly string[] ManagedModules =
     [
         ErlCommentScan.Module,
@@ -27,15 +29,15 @@ internal static class LibrarySelectionNames
         GenStatemLibraryNames.Module,
         SupervisorLibraryNames.Module,
         TimerLibraryModuleNames.Module,
-        "unicode_util",
+        LibrarySelectionNames.UnicodeUtilityModule,
         RuntimeEtsFacetNames.Module,
         DetsLibraryModuleNames.Module,
         GenServerLibraryNames.Module,
         SysLibraryNames.Module,
         ApplicationLibraryNames.Module
     ];
-    internal static readonly string[] StringDependencies = [ListModuleNames.Module, UnicodeNativeNames.Module, "unicode_util"];
-    internal static readonly string[] UnicodeDependencies = [ListModuleNames.Module, "unicode_util"];
+    internal static readonly string[] StringDependencies = [ListModuleNames.Module, UnicodeNativeNames.Module, LibrarySelectionNames.UnicodeUtilityModule];
+    internal static readonly string[] UnicodeDependencies = [ListModuleNames.Module, LibrarySelectionNames.UnicodeUtilityModule];
     internal static readonly string[] DetsDependencies = DetsLibraryModuleNames.Required;
     internal static readonly string[] CodeDependencies = CodeLibraryDependencies.Required;
     internal const string Request = "Invalid startup library selection";

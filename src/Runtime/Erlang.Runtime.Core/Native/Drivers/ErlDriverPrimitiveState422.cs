@@ -18,9 +18,9 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices
     private static long Frequency(int unit) => unit switch
     {
         ErlDriverPrimitiveNames.Second => 1,
-        ErlDriverPrimitiveNames.Millisecond => 1000,
-        ErlDriverPrimitiveNames.Microsecond => 1000000,
-        ErlDriverPrimitiveNames.Nanosecond => 1000000000,
+        ErlDriverPrimitiveNames.Millisecond => ErlDriverPrimitiveNames.MillisecondsPerSecond,
+        ErlDriverPrimitiveNames.Microsecond => ErlDriverPrimitiveNames.MicrosecondsPerSecond,
+        ErlDriverPrimitiveNames.Nanosecond => ErlDriverPrimitiveNames.NanosecondsPerSecond,
         _ => 0
     };
 

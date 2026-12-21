@@ -7,6 +7,9 @@ namespace Erlang;
 // The public monitor reserves four pointers, but copy/compare use only 24 bytes.
 internal static class ErlDriverMonitorLayout
 {
+    private const int MarkerOffset = sizeof(ulong);
+    private const int WordsOffset = MarkerOffset + sizeof(uint);
+
     internal const int PublicBytes = 32;
     internal const int PrefixBytes = 24;
     private const ulong OrdinaryHeader = (2UL << 6) | (4UL << 2);
@@ -18,9 +21,9 @@ internal static class ErlDriverMonitorLayout
             throw new InvalidDataException(ErlDriverHostNames.InvalidFrame);
         var bytes = new byte[PrefixBytes];
         BinaryPrimitives.WriteUInt64LittleEndian(bytes, OrdinaryHeader);
-        BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(8), OrdinaryMarker);
+        BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(MarkerOffset), OrdinaryMarker);
         for (int index = 0; index < ReferenceIdentityLayout.LocalWords; index++)
-            BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(12 + index * sizeof(uint)), reference.Words[index]);
+            BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(WordsOffset + index * sizeof(uint)), reference.Words[index]);
 
         return bytes;
     }

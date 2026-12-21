@@ -7,5 +7,5 @@ internal struct PrimFileTime
 {
     internal uint Low;
     internal uint High;
-    internal readonly ulong Bits => ((ulong)High << 32) | Low;
+    internal readonly ulong Bits => ((ulong)High << PrimFileWindowsNames.NativeWordBits) | Low;
 }

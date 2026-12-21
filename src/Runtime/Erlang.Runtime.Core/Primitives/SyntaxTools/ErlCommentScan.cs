@@ -8,6 +8,13 @@ namespace Erlang;
 
 internal static partial class ErlCommentScan
 {
+    private const int MaximumCodePoint = 0x10ffff;
+
+    private const string TrimFunction = "trim";
+    private const string LeadingDirection = "leading";
+    private const string SubtractOperator = "-";
+    private const string AddOperator = "+";
+
     internal const string Module = "erl_comment_scan";
     private const string ScanLines = "scan_lines";
     private const string JoinLines = "join_lines";
@@ -179,9 +186,9 @@ internal static partial class ErlCommentScan
         Term trimmed = await context.Runtime.Modules.Call(
             context,
             String,
-            "trim",
+            TrimFunction,
             reversedText,
-            Term.A("leading")
+            Term.A(LeadingDirection)
         );
 
         return new Cons(
@@ -213,14 +220,14 @@ internal static partial class ErlCommentScan
                 throw Clause();
             bool joins = line is Integer or FloatTerm
                 && nextLine.Equals(ErlangOperatorValues.Binary(
-                    "-",
+                    SubtractOperator,
                     line,
                     Term.I(1),
                     context
                 ))
                 && nextColumn.Equals(column) && indent is Integer or FloatTerm
                 && ErlangOperatorValues.Binary(
-                    "+",
+                    AddOperator,
                     indent,
                     Term.I(1),
                     context
@@ -267,7 +274,7 @@ internal static partial class ErlCommentScan
     }
 
     private static int AsCharacter(Term value) =>
-        value is Integer number && number.Value >= 0 && number.Value <= 0x10FFFF ? (int)number.Value : -1;
+        value is Integer number && number.Value >= 0 && number.Value <= MaximumCodePoint ? (int)number.Value : -1;
 
     private static int Tab(int column) => column - (column % TabWidth) + TabWidth;
 

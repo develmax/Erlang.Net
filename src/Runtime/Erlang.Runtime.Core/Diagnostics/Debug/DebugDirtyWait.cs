@@ -14,7 +14,7 @@ internal static class DebugDirtyWait
         // Keep the source signed-machine-word conversion and deadline wrap,
         // relative to this VM's actual monotonic unit. Extending to an Int128
         // deadline would incorrectly turn wait(INT64_MAX) into an endless wait.
-        long duration = unchecked((long)((Int128)milliseconds * Stopwatch.Frequency / 1000));
+        long duration = unchecked((long)((Int128)milliseconds * Stopwatch.Frequency / TimeSpan.MillisecondsPerSecond));
         long deadline = milliseconds < 0 ? now : unchecked(now + duration);
         while (now < deadline)
         {
@@ -22,7 +22,7 @@ internal static class DebugDirtyWait
             else
             {
                 long remaining = unchecked(deadline - now);
-                long sleep = unchecked((long)((Int128)remaining * 1000 / Stopwatch.Frequency));
+                long sleep = unchecked((long)((Int128)remaining * TimeSpan.MillisecondsPerSecond / Stopwatch.Frequency));
                 if (OperatingSystem.IsWindows()) WindowsSleep(unchecked((uint)sleep));
                 else Thread.Sleep((int)Math.Clamp(sleep, 0, int.MaxValue));
             }

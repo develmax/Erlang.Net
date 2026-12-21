@@ -4,6 +4,12 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class PassPrimitives
 {
+    private const string ProcessAtomDOWN = "DOWN";
+    private const string ProcessAtomKilled = "killed";
+    private const string ProcessAtomNoproc = "noproc";
+    private const string ProcessAtomNormal = "normal";
+    private const string ProcessAtomProcess = "process";
+
     // The source preprocessor and its client are independent processes. An
     // exit sends DOWN after the last reply, even when the monitor was created
     // after the request. The compiler owns, joins and releases both processes.
@@ -13,7 +19,7 @@ internal static partial class PassPrimitives
         internal readonly Session Target = target;
 
         internal void Notify(object reason) =>
-            Observer.Inbox.Post(new object[] { "DOWN", this, "process", Target, reason });
+            Observer.Inbox.Post(new object[] { ProcessAtomDOWN, this, ProcessAtomProcess, Target, reason });
     }
 
     internal sealed class PassMailbox
@@ -98,7 +104,7 @@ internal static partial class PassPrimitives
                 }
             }
 
-            monitor.Notify("noproc");
+            monitor.Notify(ProcessAtomNoproc);
 
             return monitor;
         }
@@ -116,7 +122,7 @@ internal static partial class PassPrimitives
                 lock (observer.gate)
                 {
                     observer.messages.RemoveAll(item => item is object[] { Length: 5 } down
-                        && down[0] is "DOWN" && down[1] == monitor);
+                        && down[0] is ProcessAtomDOWN && down[1] == monitor);
                 }
             }
 
@@ -180,7 +186,7 @@ internal static partial class PassPrimitives
             () =>
         {
             Current = child;
-            object reason = "normal";
+            object reason = ProcessAtomNormal;
             try
             {
                 Apply(body, []);
@@ -191,7 +197,7 @@ internal static partial class PassPrimitives
             }
             catch (OperationCanceledException)
             {
-                reason = "killed";
+                reason = ProcessAtomKilled;
             }
             catch (Exception error)
             {

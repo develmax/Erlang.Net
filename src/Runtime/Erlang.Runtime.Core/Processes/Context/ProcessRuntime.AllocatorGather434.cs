@@ -76,7 +76,7 @@ public sealed partial class ProcessRuntime
 
     private static long Small(Term value)
     {
-        if (value is not Integer integer || integer.Value < -(BigInteger.One << 59) || integer.Value >= (BigInteger.One << 59))
+        if (value is not Integer integer || integer.Value < -(BigInteger.One << AllocatorGatherNames.SmallIntegerMagnitudeBits) || integer.Value >= (BigInteger.One << AllocatorGatherNames.SmallIntegerMagnitudeBits))
             throw new ErlangException(ErlangErrorReasons.BadArgument);
 
         return (long)integer.Value;

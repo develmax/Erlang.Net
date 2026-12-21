@@ -84,7 +84,7 @@ internal static class StringSearch
                     }
                     if (direction is StringTextAtoms.Trailing or StringTextAtoms.Both)
                     {
-                        bool single = input is Cons or Nil && separators is Cons { Head: Integer cp, Tail: Nil } && cp.Value >= 0 && cp.Value < 256;
+                        bool single = input is Cons or Nil && separators is Cons { Head: Integer cp, Tail: Nil } && cp.Value >= 0 && cp.Value < StringDecodingLimits.Latin1Limit;
                         if (!single)
                         {
                             set = await StringSeparatorSet.Create(

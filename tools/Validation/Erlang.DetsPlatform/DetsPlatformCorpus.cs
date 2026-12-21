@@ -4,6 +4,10 @@ using Erlang;
 
 internal sealed class DetsPlatformCorpus
 {
+    private const string WrongPin = "DETS corpus OTP source pin differs";
+    private const string InputMismatch = "DETS corpus input identity differs: ";
+    private const string CorpusMismatch = "DETS pinned corpus differs: ";
+
     private const string Module = "dets_port_cases";
     private readonly string capture;
     private readonly string repository;
@@ -16,10 +20,10 @@ internal sealed class DetsPlatformCorpus
         capture = Path.Combine(repository, "tests/Erlang.Tests/Resources/DetsBackend");
         using JsonDocument provenance = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(capture, "provenance.json")));
         if (provenance.RootElement.GetProperty("Commit").GetString() != "ad05823719d77c8faee87348ea39513d4e2f99c5")
-            throw new InvalidDataException("DETS corpus OTP source pin differs");
+            throw new InvalidDataException(WrongPin);
         foreach (var (property, name) in new[] { ("ObserverSourceSha256", Module + ".erl"), ("ObserverBeamSha256", Module + ".beam"), ("CorpusSha256", "original.etf"), ("ErrorsSha256", "errors.etf") })
             if (Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(capture, name)))) != provenance.RootElement.GetProperty(property).GetString())
-                throw new InvalidDataException("DETS corpus input identity differs: " + name);
+                throw new InvalidDataException(InputMismatch + name);
     }
 
     internal PreparedBeamImage Prepare(ProcessRuntime runtime, BeamDependencySelection dependencies)
@@ -49,7 +53,7 @@ internal sealed class DetsPlatformCorpus
             if (!errors) expectedTerm = DetsPlatformNativeExpectation.ForHost(expectedTerm, repository, output);
             File.WriteAllBytes(Path.Combine(directory, name + "-expected-host.etf"), ExternalTermFormat.Encode(expectedTerm));
             if (!actual.Equals(expectedTerm))
-                throw new InvalidOperationException("DETS pinned corpus differs: " + name);
+                throw new InvalidOperationException(CorpusMismatch + name);
         }
         File.WriteAllText(
             Path.Combine(directory, "receipt.json"),

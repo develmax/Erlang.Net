@@ -29,7 +29,7 @@ internal ref struct EtfWireBoundary(
                 EtfDistAtoms.ReadInternal(distributionDebug, U16());
                 break;
             case EtfTags.InternalAtomReference3:
-                EtfDistAtoms.ReadInternal(distributionDebug, (Byte() << 16) | U16());
+                EtfDistAtoms.ReadInternal(distributionDebug, (Byte() << EtfFieldWidths.UInt16Bits) | U16());
                 break;
             case EtfTags.SmallInteger:
                 Skip(1);
@@ -218,7 +218,7 @@ internal ref struct EtfWireBoundary(
         {
             int width = tag == EtfTags.InternalAtomReference2 ? EtfFieldWidths.UInt16Bytes : EtfDistScanLayout.InternalAtom3Bytes;
             if (node.Length != 1 + width) throw new ErlangException(ErlangErrorReasons.BadArgument);
-            int index = width == EtfFieldWidths.UInt16Bytes ? BinaryPrimitives.ReadUInt16BigEndian(node[1..]) : (node[1] << 16) | BinaryPrimitives.ReadUInt16BigEndian(node[2..]);
+            int index = width == EtfFieldWidths.UInt16Bytes ? BinaryPrimitives.ReadUInt16BigEndian(node[1..]) : (node[1] << EtfFieldWidths.UInt16Bits) | BinaryPrimitives.ReadUInt16BigEndian(node[2..]);
             observe(new(EtfDistAtoms.ReadInternal(distributionDebug, index).Name, creation, false));
 
             return;

@@ -3,6 +3,8 @@ namespace Erlang;
 // Retain bounded real child diagnostics while continuously draining its pipes.
 internal sealed class ErlDriverHostDiagnostics
 {
+    private const int ReadBufferCharacters = 2048;
+
     private const int RetainedCharacters = 32768;
     private readonly char[] retained = new char[RetainedCharacters];
     private readonly StreamReader reader;
@@ -25,7 +27,7 @@ internal sealed class ErlDriverHostDiagnostics
 
     internal async Task DrainAsync()
     {
-        var buffer = new char[2048];
+        var buffer = new char[ReadBufferCharacters];
         int count;
         while ((count = await reader.ReadAsync(buffer.AsMemory()).ConfigureAwait(false)) != 0)
         {

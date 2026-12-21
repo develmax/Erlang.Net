@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class SupervisorSourceNames
 {
+    internal const int SingleClauseLine = 2487;
+
     internal const string FileName = "supervisor.erl";
     internal const string InlinedBehaviourInfo = "-inlined-behaviour_info/1-";
     internal const string DoRestart = "do_restart";

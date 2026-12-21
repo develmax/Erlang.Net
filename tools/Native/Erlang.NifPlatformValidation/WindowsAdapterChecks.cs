@@ -14,12 +14,12 @@ internal static unsafe class WindowsAdapterChecks
     {
         nint native = NifWindowsVariadic.SetOption;
         if (native == 0)
-            throw new InvalidOperationException("The selected runtime asset has no native set_option adapter");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.MissingAdapter);
         nint* slots = stackalloc nint[NifNativeWindowsCallbackLayout.FunctionCount + NifNativeWindowsCallbackLayout.TailPointers];
         NifNativeOptionalRegistration.InstallWindows(slots);
         if (slots[NifNativeOptionalNames.SetOptionSlot] != native
             || ((delegate* unmanaged[Cdecl]<nint, int, int>)native)(0, 1) != NifNativeOptionalNames.InvalidArgument)
-            throw new InvalidOperationException("The runtime did not bind the native variadic set_option slot");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.MissingSlot);
     }
 
     internal static void Run(string path, string? probePath = null)
@@ -40,20 +40,20 @@ internal static unsafe class WindowsAdapterChecks
                 FormatTerm791 = &Format
             };
             if (register(&table) != 0 || register(&table) != 0)
-                throw new InvalidOperationException("Native registration failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.RegistrationFailed);
             var setOption = (delegate* unmanaged[Cdecl]<nint, int, int>)NativeLibrary.GetExport(library, NifWindowsVariadicNames.SetOption);
             if (setOption(0, 1) != NifNativeOptionalNames.InvalidArgument)
-                throw new InvalidOperationException("Unsupported option was accepted");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.UnexpectedOption);
             // Empty variadic calls contain only named arguments on both Windows ABIs.
             var tuple = (delegate* unmanaged[Cdecl]<nint, uint, nuint>)NativeLibrary.GetExport(library, NifWindowsVariadicNames.Tuple);
             if (tuple(0, 0) != 0 || count != 0 || tuple(0, 33) != nuint.MaxValue)
-                throw new InvalidOperationException("Variadic empty/bounded tuple contract failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.TupleFailed);
             if (probePath is not null)
                 VerifyVariadicValues(library, probePath);
 
             table.MaximumTuple = 1;
             if (register(&table) == 0)
-                throw new InvalidOperationException("Native callback replacement was admitted");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.CallbackReplaced);
         }
         finally
         {

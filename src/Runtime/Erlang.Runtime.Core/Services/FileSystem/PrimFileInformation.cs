@@ -15,5 +15,5 @@ internal struct PrimFileInformation
     internal uint Links;
     internal uint IndexHigh;
     internal uint IndexLow;
-    internal readonly ulong Size => ((ulong)SizeHigh << 32) | SizeLow;
+    internal readonly ulong Size => ((ulong)SizeHigh << PrimFileWindowsNames.NativeWordBits) | SizeLow;
 }

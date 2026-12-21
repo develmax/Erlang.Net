@@ -2,6 +2,17 @@ namespace Erlang;
 
 internal static class PrimFileWindowsNames
 {
+    internal const uint RegularMode = 0x8000;
+    internal const uint DirectoryMode = 0x4000;
+    internal const uint OwnerExecute = 0x40;
+    internal const uint OwnerWrite = 0x80;
+    internal const uint OwnerRead = 0x100;
+    internal const uint OwnerMask = OwnerRead | OwnerWrite | OwnerExecute;
+
+    internal const int FileInfoArity = 14;
+    internal const int NativeWordBits = sizeof(uint) * 8;
+    internal const int PermissionGroupBits = 3;
+
     internal const int ReparseTagProbeBytes = 24;
 
     internal const string Kernel = "kernel32.dll";

@@ -6,6 +6,8 @@ namespace Erlang;
 
 public abstract class Term : IEquatable<Term>, IComparable<Term>
 {
+    private const int MaximumCodePoint = 0x10ffff;
+
     public bool Equals(Term? other) => other is not null && TermOrder.ExactEquals(this, other);
 
     public override bool Equals(object? other) => other is Term term && Equals(term);
@@ -32,7 +34,7 @@ public abstract class Term : IEquatable<Term>, IComparable<Term>
         var text = new StringBuilder();
         foreach (var item in Cons.Items(value))
         {
-            if (item is not Integer i || i.Value < 0 || i.Value > 0x10ffff || !Rune.IsValid((int)i.Value))
+            if (item is not Integer i || i.Value < 0 || i.Value > MaximumCodePoint || !Rune.IsValid((int)i.Value))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             text.Append(new Rune((int)i.Value));
         }

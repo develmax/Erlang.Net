@@ -4,6 +4,8 @@ using Erlang;
 
 internal static class DetsPlatformInterchange
 {
+    private const string OriginalFileMismatch = "C# reader differs from original Erlang DETS file: ";
+
     internal static void Verify(string output)
     {
         var files = new List<object>();
@@ -15,7 +17,7 @@ internal static class DetsPlatformInterchange
             if (!file.Lookup(Term.I(500)).Contains(Term.Tuple(Term.I(500), Term.I(99)))
                 || file.Lookup(Term.I(1)).Length != 0
                 || file.Objects().Length != (kind == "set" ? 1199 : 1200))
-                throw new InvalidOperationException("C# reader differs from original Erlang DETS file: " + kind);
+                throw new InvalidOperationException(OriginalFileMismatch + kind);
             stream.Position = 0;
             files.Add(new { Type = kind, Sha256 = Convert.ToHexString(SHA256.HashData(stream)), Passed = true });
         }

@@ -224,7 +224,7 @@ internal static partial class ErlCommentScan
             return false;
         for (int i = 0; i < input.Length; i++)
         {
-            byte item = input[i] is >= (byte)'A' and <= (byte)'Z' ? (byte)(input[i] + 32) : input[i];
+            byte item = input[i] is >= (byte)'A' and <= (byte)'Z' ? (byte)(input[i] + ('a' - 'A')) : input[i];
             if (item != lower[i])
                 return false;
         }

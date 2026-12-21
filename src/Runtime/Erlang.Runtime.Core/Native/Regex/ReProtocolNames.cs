@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class ReProtocolNames
 {
+    internal const int ExecutionFileCount = 6427;
+
     internal const string TrustedPlatformAssemblies = "TRUSTED_PLATFORM_ASSEMBLIES";
     internal const string PinnedCommit = "ad05823719d77c8faee87348ea39513d4e2f99c5";
     internal const string EngineVersion = "10.47 2025-10-21";

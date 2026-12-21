@@ -6,6 +6,10 @@ namespace Erlang;
 
 internal static class ReManagedHost
 {
+    private const uint ReadyToRunSignature = 0x00525452;
+    private const int ReadyToRunHeaderBytes = 16;
+    private const int ReadyToRunSectionBytes = 12;
+
     private static string Hash(string path)
     {
         using var stream = File.OpenRead(path);
@@ -23,15 +27,15 @@ internal static class ReManagedHost
         if (!metadata.IsAssembly || metadata.GetString(metadata.GetAssemblyDefinition().Name).Length == 0) return false;
         if ((cor.Flags & CorFlags.ILOnly) != 0) return true;
         var directory = cor.ManagedNativeHeaderDirectory;
-        if (directory.RelativeVirtualAddress == 0 || directory.Size < 16) return false;
+        if (directory.RelativeVirtualAddress == 0 || directory.Size < ReadyToRunHeaderBytes) return false;
         var header = reader.GetSectionData(directory.RelativeVirtualAddress).GetReader(0, directory.Size);
-        if (header.ReadUInt32() != 0x00525452) return false;
+        if (header.ReadUInt32() != ReadyToRunSignature) return false;
         if (header.ReadUInt16() == 0) return false;
         header.ReadUInt16();
         header.ReadUInt32();
         var sections = header.ReadUInt32();
 
-        return sections > 0 && sections <= (directory.Size - 16) / 12;
+        return sections > 0 && sections <= (directory.Size - ReadyToRunHeaderBytes) / ReadyToRunSectionBytes;
     }
 
     internal static Dictionary<string, string> Capture()

@@ -56,7 +56,7 @@ internal sealed partial class ProcessTermHeap
             if (complete.Length > capacity)
             {
                 double desired = complete.Length <= BinaryBackingParameters.LargeGrowthThreshold
-                    ? complete.Length * 2d : complete.Length * BinaryBackingParameters.LargeGrowthFactor;
+                    ? complete.Length * BinaryBackingParameters.SmallGrowthFactor : complete.Length * BinaryBackingParameters.LargeGrowthFactor;
                 if (desired > Array.MaxLength) throw new ErlangException(ErlangErrorReasons.SystemLimit);
                 capacity = (int)desired;
             }

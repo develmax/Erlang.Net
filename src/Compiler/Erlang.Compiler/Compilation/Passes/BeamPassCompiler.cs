@@ -8,6 +8,36 @@ namespace Erlang.Compiler.Passes;
 /// </summary>
 internal sealed partial class BeamPassCompiler
 {
+    private const string PassAttribute = "attribute";
+    private const string PassEof = "eof";
+    private const string PassFile = "file";
+    private const string PassOk = "ok";
+    private const string PassWarning = "warning";
+    private const string PassError = "error";
+    private const string PassUtf8 = "utf8";
+    private const string PassModule = "module";
+    private const string PassLabels = "labels";
+    private const string PassLabel = "label";
+    private const string PassFunction = "function";
+    private const string ExportsAttribute = "exports";
+    private const string PassAttributes = "attributes";
+    private const string PassLists = "lists";
+    private const string PassFlatten = "flatten";
+    private const string PassErlLint = "erl_lint";
+    private const string PassErlScan = "erl_scan";
+    private const string PassBadOnLoadArity = "bad_on_load_arity";
+    private const string PassUndefinedOnLoad = "undefined_on_load";
+    private const string PassMultipleOnLoads = "multiple_on_loads";
+    private const string PassStringConcat = "string_concat";
+    private const string PassLocation = "location";
+    private const string PassSourceName = "source_name";
+    private const string PassReservedWordFun = "reserved_word_fun";
+    private const string PassFeatures = "features";
+    private const string PassExtra = "extra";
+    private const string PassMacros = "macros";
+    private const string PassIncludes = "includes";
+    private const string PassDefaultEncoding = "default_encoding";
+
     // Recursive SSA walks (including mutually recursive functions and tail modulo
     // cons) need more stack than the default Windows worker thread provides.
     internal const int CompilerStackBytes = 64 * 1024 * 1024;
@@ -154,7 +184,7 @@ internal sealed partial class BeamPassCompiler
         pipeline.AssembleInstructions();
 
         // save_binary checks the intended output name for file builds.
-        if (fileBuild && !pipeline.Has("no_error_module_mismatch")
+        if (fileBuild && !pipeline.Has(CompilerOptionNames.NoErrorModuleMismatch)
             && pipeline.code is object[] { Length: > 0 } assembly && assembly[0] is string module
             && module != Path.GetFileNameWithoutExtension(profile.SourcePath))
         {
@@ -180,7 +210,7 @@ internal sealed partial class BeamPassCompiler
             throw PassDiagnostics.LintCrash(Show(error.Reason));
         }
 
-        if (check is not object[] { Length: 2 } result || result[0] is not "ok")
+        if (check is not object[] { Length: 2 } result || result[0] is not PassOk)
         {
             string detail = Show(check, 14);
             if (transformed)
@@ -188,13 +218,13 @@ internal sealed partial class BeamPassCompiler
                 throw new NotSupportedException(PassDiagnostics.TransformFailed(detail));
             }
 
-            if (check is object[] { Length: 3 } failure && failure[0] is "error"
+            if (check is object[] { Length: 3 } failure && failure[0] is PassError
                 && failure[1] is Link { Head: object[] { Length: 2 } file }
                 && file[1] is Link { Head: object[] { Length: 3 } diagnostic })
             {
-                string diagnosticCode = diagnostic[1] is "erl_lint"
-                    && (diagnostic[2] is "multiple_on_loads"
-                        || diagnostic[2] is object[] { Length: 2 } reason && reason[0] is "undefined_on_load" or "bad_on_load_arity")
+                string diagnosticCode = diagnostic[1] is PassErlLint
+                    && (diagnostic[2] is PassMultipleOnLoads
+                        || diagnostic[2] is object[] { Length: 2 } reason && reason[0] is PassUndefinedOnLoad or PassBadOnLoadArity)
                     ? CompilerDiagnosticCodes.FunctionDefinition
                     : CompilerDiagnosticCodes.Syntax;
                 int offset = Current?.Files?.Offset(diagnostic[0]) ?? 0;
@@ -329,9 +359,9 @@ internal sealed partial class BeamPassCompiler
 
             code = result switch
             {
-                object[] { Length: 3 } error when error[0] is "error" =>
+                object[] { Length: 3 } error when error[0] is PassError =>
                     throw new NotSupportedException(PassDiagnostics.TransformFailed(Show(error))),
-                object[] { Length: 3 } warning when warning[0] is "warning" => warning[1],
+                object[] { Length: 3 } warning when warning[0] is PassWarning => warning[1],
                 _ => result
             };
         }
@@ -355,7 +385,7 @@ internal sealed partial class BeamPassCompiler
     private BeamModuleMetadata SaveForms(BeamModuleMetadata metadata, BeamReleaseBuildProfile profile)
     {
         byte[]? documentation = null;
-        if (profile.EmitDocumentation && !Has("no_docs"))
+        if (profile.EmitDocumentation && !Has(CompilerOptionNames.NoDocs))
         {
             // Match epp's file annotation spelling. beam_doc:set_file_anno/2
             // adds a file property only on a transition into another file.
@@ -372,14 +402,14 @@ internal sealed partial class BeamPassCompiler
             );
             documentation = result switch
             {
-                object[] { Length: 3 } ok when ok[0] is "ok" => BeamOtpEtfCompression.Encode(ToTerm(ok[1])),
-                object[] { Length: 2 } none when none[0] is "error" && none[1] is "no_docs" => null,
+                object[] { Length: 3 } ok when ok[0] is PassOk => BeamOtpEtfCompression.Encode(ToTerm(ok[1])),
+                object[] { Length: 2 } none when none[0] is PassError && none[1] is CompilerOptionNames.NoDocs => null,
                 _ => throw new NotSupportedException(PassDiagnostics.PassFailed(Show(result)))
             };
         }
 
         code = From(Each(code).Where(form => form is not object[] { Length: 4 } attribute
-            || attribute[0] is not "attribute" || attribute[2] is not ("doc" or "moduledoc" or "docformat")));
+            || attribute[0] is not PassAttribute || attribute[2] is not ("doc" or "moduledoc" or "docformat")));
         metadata = metadata with { Documentation = documentation };
 
         return metadata.TransformedDebugOptions is { } debug
@@ -387,7 +417,7 @@ internal sealed partial class BeamPassCompiler
                 metadata,
                 ToTerm(code),
                 debug,
-                Has("deterministic")
+                Has(CompilerOptionNames.Deterministic)
             )
             : metadata;
     }
@@ -401,14 +431,14 @@ internal sealed partial class BeamPassCompiler
         if (metadata.ExecutableFileForms is { } files)
         {
             code = From(Each(code).Select(form => form is object[] { Length: 4 } attribute
-                && attribute[0] is "attribute" && attribute[2] is "file"
+                && attribute[0] is PassAttribute && attribute[2] is PassFile
                 && files.TryGetValue(ToTerm(form), out Term? replacement)
                 ? ToValue(replacement)
                 : form));
         }
 
         object directives = Pass_compile.Run_compile_options_1(code);
-        options = Append(Pass_compile.Run_expand_opts_1(Builtin("lists", "flatten", [directives])), options);
+        options = Append(Pass_compile.Run_expand_opts_1(Builtin(PassLists, PassFlatten, [directives])), options);
         if (Pass_compile.Run_any_obsolete_option_1(options) is object[] { Length: 2 } obsolete)
         {
             throw new NotSupportedException(PassDiagnostics.ObsoleteOption(Show(obsolete[1])));
@@ -421,7 +451,7 @@ internal sealed partial class BeamPassCompiler
         {
             Run(Pass_sys_coverage.Run_module_2);
         }
-        if (Has("beam_debug_info"))
+        if (Has(CompilerOptionNames.BeamDebugInfo))
         {
             code = Unwrap(Pass_sys_coverage.Run_beam_debug_info_1(code));
         }
@@ -432,19 +462,19 @@ internal sealed partial class BeamPassCompiler
 
     private void OptimizeCore()
     {
-        if (Has("no_copt"))
+        if (Has(CompilerOptionNames.DisableCoreOptimization))
         {
             return;
         }
 
-        bool oldInliner = Each(options).Any(item => item is object[] { Length: 2 } option && option[0] is "inline");
-        bool inliner = Has("inline") && !Has("no_inline");
+        bool oldInliner = Each(options).Any(item => item is object[] { Length: 2 } option && option[0] is CompilerOptionNames.Inline);
+        bool inliner = Has(CompilerOptionNames.Inline) && !Has(CompilerOptionNames.NoInline);
         if (oldInliner)
         {
             Run(Pass_sys_core_inline.Run_module_2);
         }
 
-        Unless("no_fold", Pass_sys_core_fold.Run_module_2);
+        Unless(CompilerOptionNames.DisableCoreFolding, Pass_sys_core_fold.Run_module_2);
         if (inliner)
         {
             code = Pass_cerl_inline.Run_core_transform_2(code, options);
@@ -456,7 +486,7 @@ internal sealed partial class BeamPassCompiler
             Run(Pass_sys_core_fold.Run_module_2);
         }
 
-        Unless("no_alias", Pass_sys_core_alias.Run_module_2);
+        Unless(CompilerOptionNames.DisableCoreAliases, Pass_sys_core_alias.Run_module_2);
         // compile:foldl_core_transforms/3 runs in option order, including
         // repeated entries. Each pass receives the preceding Core tree.
         foreach (object transform in Each(Pass_compile.Run_get_core_transforms_1(options)))
@@ -482,12 +512,12 @@ internal sealed partial class BeamPassCompiler
         // Bit-syntax matching is mandatory, including with no_copt.
         Run(Pass_sys_core_bsm.Run_module_2);
         Run(Pass_beam_core_to_ssa.Run_module_2);
-        Unless("no_bool_opt", Pass_beam_ssa_bool.Run_module_2);
-        Unless("no_share_opt", Pass_beam_ssa_share.Run_module_2);
-        Unless("no_recv_opt", Pass_beam_ssa_recv.Run_module_2);
-        Unless("no_bsm_opt", Pass_beam_ssa_bsm.Run_module_2);
-        Unless("no_ssa_opt", Pass_beam_ssa_opt.Run_module_2);
-        Unless("no_throw_opt", Pass_beam_ssa_throw.Run_module_2);
+        Unless(CompilerOptionNames.NoBoolOpt, Pass_beam_ssa_bool.Run_module_2);
+        Unless(CompilerOptionNames.NoShareOpt, Pass_beam_ssa_share.Run_module_2);
+        Unless(CompilerOptionNames.DisableReceiveOptimization, Pass_beam_ssa_recv.Run_module_2);
+        Unless(CompilerOptionNames.NoBsmOpt, Pass_beam_ssa_bsm.Run_module_2);
+        Unless(CompilerOptionNames.DisableSsaOptimization, Pass_beam_ssa_opt.Run_module_2);
+        Unless(CompilerOptionNames.NoThrowOpt, Pass_beam_ssa_throw.Run_module_2);
         Run(Pass_beam_ssa_pre_codegen.Run_module_2);
         Run(Pass_beam_ssa_codegen.Run_module_2);
         Validate("strong");
@@ -496,16 +526,16 @@ internal sealed partial class BeamPassCompiler
     private void AssembleInstructions()
     {
         Run(Pass_beam_a.Run_module_2);
-        if (Has("no_postopt"))
+        if (Has(CompilerOptionNames.NoPostopt))
         {
             Run(Pass_beam_clean.Run_module_2);
         }
         else
         {
             Run(Pass_beam_block.Run_module_2);
-            Unless("no_jopt", Pass_beam_jump.Run_module_2);
+            Unless(CompilerOptionNames.NoJopt, Pass_beam_jump.Run_module_2);
             Run(Pass_beam_clean.Run_module_2);
-            Unless("no_stack_trimming", Pass_beam_trim.Run_module_2);
+            Unless(CompilerOptionNames.NoStackTrimming, Pass_beam_trim.Run_module_2);
             Run(Pass_beam_flatten.Run_module_2);
         }
 
@@ -546,7 +576,7 @@ internal sealed partial class BeamPassCompiler
             // Explicit profiles already contain the recorded source path. Apply
             // compile:compile_info/3 when options change the emitted properties.
             object recordedOptions = Pass_proplists.Run_get_value_3("options", info, Empty);
-            if (Has("deterministic") || Has("slim") || Each(recordedOptions).Any(item => item is object[] tuple && tuple is ["compile_info", _]))
+            if (Has(CompilerOptionNames.Deterministic) || Has(CompilerOptionNames.Slim) || Each(recordedOptions).Any(item => item is object[] tuple && tuple is ["compile_info", _]))
             {
                 object source = Pass_proplists.Run_get_value_3("source", info, Empty);
                 info = Pass_compile.Run_compile_info_3(source, options, recordedOptions);
@@ -563,7 +593,7 @@ internal sealed partial class BeamPassCompiler
             options
         ));
         byte[] image = Bits(module).ToArray();
-        if (!Has("strip_types"))
+        if (!Has(CompilerOptionNames.StripTypes))
         {
             return image;
         }
@@ -586,7 +616,7 @@ internal sealed partial class BeamPassCompiler
 
     private static object Unwrap(object response)
     {
-        if (response is object[] { Length: >= 2 } tuple && tuple[0] is "ok")
+        if (response is object[] { Length: >= 2 } tuple && tuple[0] is PassOk)
         {
             return tuple[1];
         }
@@ -597,7 +627,7 @@ internal sealed partial class BeamPassCompiler
     private void Validate(string level)
     {
         object check = Pass_beam_validator.Run_validate_2(code, level);
-        if (check is not "ok")
+        if (check is not PassOk)
         {
             throw new InvalidOperationException(PassDiagnostics.ValidationFailed(level, Show(check, 14)));
         }

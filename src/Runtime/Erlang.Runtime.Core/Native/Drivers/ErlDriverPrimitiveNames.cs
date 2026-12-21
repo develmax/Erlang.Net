@@ -2,6 +2,10 @@ namespace Erlang;
 
 internal static class ErlDriverPrimitiveNames
 {
+    internal const int MillisecondsPerSecond = 1_000;
+    internal const int MicrosecondsPerSecond = 1_000_000;
+    internal const int NanosecondsPerSecond = 1_000_000_000;
+
     internal const string InvalidOwner = "Native driver primitive requires its actual live allocation or library owner";
     internal const string InvalidLayout = "Native driver primitive ABI does not match the measured Win64 layout";
     internal const string InvalidSystemInfo = "driver_system_info requires at least the original smp_support field extent";

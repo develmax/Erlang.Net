@@ -5,6 +5,9 @@ using System.Text.Json;
 
 internal static class DetsPlatformRunner
 {
+    private const string PublicationFailed = "DETS platform source publication: ";
+    private const string ContractFailed = "DETS platform contract: ";
+
     internal static async Task Run(string repository, string output, bool managed)
     {
         await using var runtime = new ProcessRuntime();
@@ -34,7 +37,7 @@ internal static class DetsPlatformRunner
         await runtime.InitializeModulesAsync(registry =>
         {
             var published = registry.PublishPreparedBeam(prepared.ToArray());
-            if (published.Status != BeamPublicationStatus.Published) throw new InvalidOperationException("DETS platform source publication: " + published.Status);
+            if (published.Status != BeamPublicationStatus.Published) throw new InvalidOperationException(PublicationFailed + published.Status);
         });
         var completion = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
         ProcessHandle worker = runtime.Spawn(async context =>
@@ -55,7 +58,7 @@ internal static class DetsPlatformRunner
             void Check(bool condition, string operation)
             {
                 checks++;
-                if (!condition) throw new InvalidOperationException("DETS platform contract: " + operation);
+                if (!condition) throw new InvalidOperationException(ContractFailed + operation);
             }
 
             void Ok(Term value, string operation) => Check(value.Equals(Term.A("ok")), operation + ": " + value);

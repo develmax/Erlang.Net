@@ -374,7 +374,7 @@ internal sealed partial class DetsTableWorker
             Term parameters = file.Parameters(filename);
             if (parameters.Equals(Undefined))
             {
-                return Error(Term.A("old_version"));
+                return Error(Term.A(DetsFailureNames.OldVersion));
             }
             byte[] map = Map();
             var continuation = Continuation(

@@ -37,7 +37,7 @@ internal static class PrimFileWindowsInfo
         if (PrimFileWindowsNative.Information(handle, out var info)) return info.Size;
         string path = new string(resolved, 0, (int)actual);
         if (PrimFileWindowsPaths.Root(path)
-            && Read(path, false, cancellation) is TupleTerm { Items.Count: 14 } tuple
+            && Read(path, false, cancellation) is TupleTerm { Items.Count: PrimFileWindowsNames.FileInfoArity } tuple
             && tuple.Items[1] is Integer size && size.Value >= 0 && size.Value <= ulong.MaxValue)
             return (ulong)size.Value;
 
@@ -196,23 +196,23 @@ internal static class PrimFileWindowsInfo
         if (link)
         {
             type = PrimFileWindowsNames.Symlink;
-            mode = 0x8000;
+            mode = PrimFileWindowsNames.RegularMode;
         }
         else if ((info.Attributes & PrimFileWindowsNames.DirectoryAttribute) != 0)
         {
             type = PrimFileWindowsNames.Directory;
-            mode = 0x4000 | 0x40;
+            mode = PrimFileWindowsNames.DirectoryMode | PrimFileWindowsNames.OwnerExecute;
         }
         else
         {
             type = PrimFileWindowsNames.Regular;
-            mode = 0x8000;
-            if (Executable(path)) mode |= 0x40;
+            mode = PrimFileWindowsNames.RegularMode;
+            if (Executable(path)) mode |= PrimFileWindowsNames.OwnerExecute;
         }
         bool writable = (info.Attributes & PrimFileWindowsNames.ReadOnlyAttribute) == 0;
-        mode |= writable ? 0x100u | 0x80u : 0x100u;
-        mode |= (mode & 0x1C0) >> 3;
-        mode |= (mode & 0x1C0) >> 6;
+        mode |= writable ? PrimFileWindowsNames.OwnerRead | PrimFileWindowsNames.OwnerWrite : PrimFileWindowsNames.OwnerRead;
+        mode |= (mode & PrimFileWindowsNames.OwnerMask) >> PrimFileWindowsNames.PermissionGroupBits;
+        mode |= (mode & PrimFileWindowsNames.OwnerMask) >> (2 * PrimFileWindowsNames.PermissionGroupBits);
 
         return Term.Tuple(
             Term.A(PrimFileWindowsNames.FileInfo),

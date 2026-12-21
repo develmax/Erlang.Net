@@ -20,7 +20,7 @@ internal static class AllocatorGatherTerms
             }
             if (slots.Length == 0) continue;
             ulong relative = block.Bytes / request.Start;
-            int bucket = relative == 0 ? 0 : 64 - BitOperations.LeadingZeroCount(relative);
+            int bucket = relative == 0 ? 0 : AllocatorGatherNames.HistogramWordBits - BitOperations.LeadingZeroCount(relative);
             bucket = Math.Min(bucket, slots.Length - 1);
             slots[bucket] = checked(slots[bucket] + 1);
         }

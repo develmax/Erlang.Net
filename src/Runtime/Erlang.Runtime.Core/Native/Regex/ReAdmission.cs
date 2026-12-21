@@ -15,7 +15,7 @@ internal static class ReAdmission
         var manifestPath = root.GetProperty(ReProtocolNames.ExecutionManifestPath).GetString()!;
         if (Hash(manifestPath) != root.GetProperty(ReProtocolNames.ExecutionManifestSha256).GetString()) throw new InvalidOperationException(ReDiagnosticNames.OriginalManifestChanged);
         using var manifest = JsonDocument.Parse(File.ReadAllBytes(manifestPath));
-        if (manifest.RootElement.GetArrayLength() != 6427) throw new InvalidOperationException(ReDiagnosticNames.OriginalClosureCountChanged);
+        if (manifest.RootElement.GetArrayLength() != ReProtocolNames.ExecutionFileCount) throw new InvalidOperationException(ReDiagnosticNames.OriginalClosureCountChanged);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in manifest.RootElement.EnumerateArray())
         {

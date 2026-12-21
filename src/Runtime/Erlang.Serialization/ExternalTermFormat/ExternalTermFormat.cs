@@ -670,7 +670,7 @@ public static partial class ExternalTermFormat
                 case EtfTags.InternalAtomReference2:
                     return EtfDistAtoms.ReadInternal(options.DistributionDebug423, U16());
                 case EtfTags.InternalAtomReference3:
-                    return EtfDistAtoms.ReadInternal(options.DistributionDebug423, (Byte() << 16) | U16());
+                    return EtfDistAtoms.ReadInternal(options.DistributionDebug423, (Byte() << EtfFieldWidths.UInt16Bits) | U16());
                 case EtfTags.SmallInteger:
                     return Term.I(Byte());
                 case EtfTags.Integer:

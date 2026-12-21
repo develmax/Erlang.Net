@@ -8,7 +8,7 @@ internal static class LoaderExporter
     internal static async Task Run(string[] arguments)
     {
         if (arguments.Length != LoaderContrastNames.ArgumentCount)
-            throw new ArgumentException("Usage: Erlang.LoaderContrasts installedOtpRoot repositoryRoot newOutput buildEvidence");
+            throw new ArgumentException(LoaderContrastNames.Usage);
         string root = Path.GetFullPath(arguments[0]);
         string repository = Path.GetFullPath(arguments[1]);
         string output = Path.GetFullPath(arguments[2]);
@@ -19,24 +19,24 @@ internal static class LoaderExporter
             proof.GetProperty("SourceTag").GetString() != LoaderContrastNames.Tag ||
             !proof.GetProperty("SourceBuildCompleted").GetBoolean() ||
             Path.GetFullPath(proof.GetProperty("InstalledOtpRoot").GetString()!) != root)
-            throw new InvalidDataException("Verified pinned source-build evidence is required");
+            throw new InvalidDataException(LoaderContrastNames.MissingProof);
         string buildLog = proof.GetProperty("SourceBuildLog").GetString()!;
         if (Hash(await File.ReadAllBytesAsync(buildLog)) != proof.GetProperty("SourceBuildLogSha256").GetString())
-            throw new InvalidDataException("Pinned source build log changed");
+            throw new InvalidDataException(LoaderContrastNames.BuildLogChanged);
         if ((await File.ReadAllTextAsync(Path.Combine(
             root,
             "releases",
             LoaderContrastNames.Release,
             "OTP_VERSION"
         ))).Trim() != LoaderContrastNames.Version)
-            throw new InvalidDataException("Installed OTP version differs");
+            throw new InvalidDataException(LoaderContrastNames.WrongVersion);
         string suffix = OperatingSystem.IsWindows() ? ".exe" : "";
         string erl = Path.Combine(root, "bin", "erl" + suffix);
         string erlc = Path.Combine(root, "bin", "erlc" + suffix);
         if (!File.Exists(erl) || !File.Exists(erlc))
-            throw new FileNotFoundException("Installed erl and erlc are required");
+            throw new FileNotFoundException(LoaderContrastNames.MissingTools);
         if (Directory.Exists(output))
-            throw new IOException("Output directory must be new");
+            throw new IOException(LoaderContrastNames.ExistingOutput);
         Directory.CreateDirectory(output);
         byte[] declarations = await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, LoaderContrastNames.Declarations));
         await File.WriteAllBytesAsync(Path.Combine(output, LoaderContrastNames.Declarations), declarations);
@@ -49,13 +49,13 @@ internal static class LoaderExporter
         using var declared = JsonDocument.Parse(declarations);
         JsonElement[] scenarios = declared.RootElement.GetProperty("Scenarios").EnumerateArray().ToArray();
         if (scenarios.Length != LoaderContrastNames.CaseCount)
-            throw new InvalidDataException("Ten independent scenarios required");
+            throw new InvalidDataException(LoaderContrastNames.ScenarioCountMismatch);
         foreach (JsonElement input in declared.RootElement.GetProperty("InputBytes").EnumerateArray())
         {
             string path = input.GetProperty("Path").GetString()!;
             byte[] bytes = await File.ReadAllBytesAsync(Path.Combine(repository, path));
             if (Hash(bytes) != input.GetProperty("Sha256").GetString())
-                throw new InvalidDataException("Immutable native input changed: " + path);
+                throw new InvalidDataException(LoaderContrastNames.ChangedInput + path);
             string captured = Path.Combine(output, "inputs", path);
             Directory.CreateDirectory(Path.GetDirectoryName(captured)!);
             await File.WriteAllBytesAsync(captured, bytes);
@@ -68,14 +68,14 @@ internal static class LoaderExporter
         await File.WriteAllTextAsync(Path.Combine(output, "invoked-runtime-evaluation.erl"), versionExpression + "\n");
         LoaderProcessResult version = await LoaderProcess.Run(erl, ["-noshell", "-eval", versionExpression], Path.Combine(output, "runtime-version"));
         if (version.ExitCode != 0 || version.TimedOut || !version.RawComplete || !File.Exists(versionEtf) || !File.Exists(versionText))
-            throw new InvalidDataException("Actual invoked runtime differs from the pinned JIT build; raw version evidence retained");
+            throw new InvalidDataException(LoaderContrastNames.RuntimeMismatch);
         string sourcePath = Path.Combine(output, LoaderContrastNames.Source);
         await File.WriteAllBytesAsync(sourcePath, await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, LoaderContrastNames.Source)));
         string callerSource = Path.Combine(output, LoaderContrastNames.CallerSource);
         await File.WriteAllBytesAsync(callerSource, await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, LoaderContrastNames.CallerSource)));
         LoaderProcessResult compile = await LoaderProcess.Run(erlc, ["-Werror", "+debug_info", "-o", output, sourcePath, callerSource], Path.Combine(output, "compile"));
         if (compile.ExitCode != 0 || compile.TimedOut || !compile.RawComplete)
-            throw new InvalidDataException("Compiled direct wrapper is unavailable; raw compile evidence retained");
+            throw new InvalidDataException(LoaderContrastNames.WrapperMissing);
         string wrapperBeam = Path.Combine(output, LoaderContrastNames.Wrapper + ".beam");
         string disassembly = Path.Combine(output, "wrapper-disassembly.txt");
         string callerBeam = Path.Combine(output, LoaderContrastNames.Caller + ".beam");
@@ -100,7 +100,7 @@ internal static class LoaderExporter
         await File.WriteAllTextAsync(Path.Combine(output, "disassembly-evaluation.erl"), disassemble + "\n");
         LoaderProcessResult disasm = await LoaderProcess.Run(erl, ["-noshell", "-eval", disassemble], Path.Combine(output, "disassemble"));
         if (disasm.ExitCode != 0 || disasm.TimedOut || !disasm.RawComplete || !File.Exists(disassembly) || !File.Exists(callerDisassembly))
-            throw new InvalidDataException("Actual compiled direct call_on_load and generic apply instruction evidence missing");
+            throw new InvalidDataException(LoaderContrastNames.InstructionsMissing);
         var results = new List<LoaderCaseResult>();
         foreach (JsonElement scenario in scenarios)
         {
@@ -150,7 +150,7 @@ internal static class LoaderExporter
             true
         );
         if (results.Any(result => !result.Passed))
-            throw new InvalidDataException("Native loader contrasts failed; every raw VM outcome retained");
+            throw new InvalidDataException(LoaderContrastNames.ContrastsFailed);
     }
 
     private static async Task Report(

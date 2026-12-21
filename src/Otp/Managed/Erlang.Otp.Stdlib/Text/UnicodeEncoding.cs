@@ -45,7 +45,7 @@ internal readonly record struct UnicodeEncoding(int Width, bool Little = false)
             else
             {
                 int first = Word(source);
-                if (first is >= 0xd800 and <= 0xdbff)
+                if (first is >= UnicodeNames.SurrogateStart and <= UnicodeNames.HighSurrogateEnd)
                 {
                     used = 4;
                     if (source.Length < used)
@@ -53,7 +53,7 @@ internal readonly record struct UnicodeEncoding(int Width, bool Little = false)
                         return false;
                     }
                     int second = Word(source[2..]);
-                    scalar = second is >= 0xdc00 and <= 0xdfff ? 0x10000 + ((first - 0xd800) << 10) + second - 0xdc00 : -1;
+                    scalar = second is >= UnicodeNames.LowSurrogateStart and <= UnicodeNames.SurrogateEnd ? UnicodeNames.FirstSupplementaryScalar + ((first - UnicodeNames.SurrogateStart) << UnicodeNames.SurrogatePayloadBits) + second - UnicodeNames.LowSurrogateStart : -1;
                 }
                 else
                 {
@@ -90,11 +90,11 @@ internal readonly record struct UnicodeEncoding(int Width, bool Little = false)
         {
             if (count == 1)
             {
-                return Little || data[0] <= 215 || data[0] >= 224 ? 1 : data[0] >> 2 == 54 ? 3 : 0;
+                return Little || data[0] <= UnicodeNames.LastPreSurrogateByte || data[0] >= UnicodeNames.FirstPostSurrogateByte ? 1 : data[0] >> 2 == UnicodeNames.HighSurrogatePrefix ? 3 : 0;
             }
-            if (count is 2 or 3 && data[Little ? 1 : 0] >> 2 == 54)
+            if (count is 2 or 3 && data[Little ? 1 : 0] >> 2 == UnicodeNames.HighSurrogatePrefix)
             {
-                return count == 2 ? 2 : Little || data[2] >> 2 == 55 ? 1 : 0;
+                return count == 2 ? 2 : Little || data[2] >> 2 == UnicodeNames.LowSurrogatePrefix ? 1 : 0;
             }
         }
         if (Width == 4 && count < 4)
@@ -110,9 +110,9 @@ internal readonly record struct UnicodeEncoding(int Width, bool Little = false)
                     return 0;
                 }
 
-                return data[2] <= 16 && (data[2] > 0 || data[1] <= 215 || data[1] >= 224) ? 1 : 0;
+                return data[2] <= UnicodeNames.LastPlane && (data[2] > 0 || data[1] <= UnicodeNames.LastPreSurrogateByte || data[1] >= UnicodeNames.FirstPostSurrogateByte) ? 1 : 0;
             }
-            if (data[0] == 0 && (count == 1 || data[1] <= 16 && (count == 2 || data[1] > 0 || data[2] <= 215 || data[2] >= 224)))
+            if (data[0] == 0 && (count == 1 || data[1] <= UnicodeNames.LastPlane && (count == 2 || data[1] > 0 || data[2] <= UnicodeNames.LastPreSurrogateByte || data[2] >= UnicodeNames.FirstPostSurrogateByte)))
             {
                 return 4 - count;
             }

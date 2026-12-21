@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class StatisticsTrapNames
 {
+    internal const string SourceCommitProperty = "SourceCommit";
+
     internal const string Module = "erts_internal";
     internal const string AwaitMicrostates = "await_microstate_accounting_modifications";
     internal const string GatherMicrostates = "gather_microstate_accounting_result";

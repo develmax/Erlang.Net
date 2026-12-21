@@ -2,6 +2,7 @@ namespace Erlang.HaltProbe;
 
 internal static class NativeHaltTrackNames
 {
+    internal const string ChangedContract = "Declared halt contract count or identities changed";
     public const string Command = "--halt";
     public const string Usage = "Usage: Erlang.HaltProbe --halt <erl-executable> <report.json> [case-artifacts-directory]";
     public const string Baseline = "OTP-29.1.1";

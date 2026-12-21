@@ -88,6 +88,8 @@ internal static class UnicodeUtilSource
     private static Term Location(int line) => Locations.GetOrAdd(
         line,
         static value => Term.List(
-        Term.Tuple(Term.A("file"), Term.String(UnicodeUtilNames.SourceFile)), Term.Tuple(Term.A("line"), Term.I(value)))
+            Term.Tuple(Term.A(UnicodeNames.StackFile), Term.String(UnicodeUtilNames.SourceFile)),
+            Term.Tuple(Term.A(UnicodeNames.StackLine), Term.I(value))
+        )
     );
 }

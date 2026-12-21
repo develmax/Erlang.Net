@@ -2,6 +2,9 @@ namespace Erlang;
 
 internal static class AllocatorGatherNames
 {
+    internal const int HistogramWordBits = sizeof(ulong) * 8;
+    internal const int SmallIntegerMagnitudeBits = 59;
+
     internal const string Module = "erts_internal", Histograms = "gather_alloc_histograms", Carriers = "gather_carrier_info";
     internal const string System = "system", NifType = "nif_internal", AtomicsType = "erl_bif_atomics", CountersType = "erl_bif_counters", LiteralType = "literal", PersistentType = "persistent_term";
     internal const string Arity = "Allocator gather native argument count is inconsistent";

@@ -106,7 +106,7 @@ public sealed partial class ProcessRuntime
                 {
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Code);
                 }
-                if (libraries.Modules.Any(choice => choice.Module == "unicode_util" && choice.Backend == RuntimeModuleBackend.Managed))
+                if (libraries.Modules.Any(choice => choice.Module == LibrarySelectionNames.UnicodeUtilityModule && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.UnicodeUtil);
                 if (libraries.Modules.Any(choice => choice.Module == RuntimeEtsFacetNames.Module))
                 {

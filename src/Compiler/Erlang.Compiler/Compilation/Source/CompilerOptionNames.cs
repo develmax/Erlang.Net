@@ -2,6 +2,23 @@ namespace Erlang.Compiler;
 
 internal static class CompilerOptionNames
 {
+    internal const string NoModuleOpt = "no_module_opt";
+    internal const string NoNative = "no_native";
+    internal const string R26 = "r26";
+    internal const string R27 = "r27";
+    internal const string Verbose = "verbose";
+    internal const string NoBoolOpt = "no_bool_opt";
+    internal const string NoBsmOpt = "no_bsm_opt";
+    internal const string NoDocs = "no_docs";
+    internal const string NoErrorModuleMismatch = "no_error_module_mismatch";
+    internal const string NoJopt = "no_jopt";
+    internal const string NoPostopt = "no_postopt";
+    internal const string NoShareOpt = "no_share_opt";
+    internal const string NoStackTrimming = "no_stack_trimming";
+    internal const string NoThrowOpt = "no_throw_opt";
+    internal const string Slim = "slim";
+    internal const string StripTypes = "strip_types";
+
     internal const string DebugInfo = "debug_info";
     internal const string IncludeDirectory = "i";
     internal const string WorkingDirectory = "cwd";

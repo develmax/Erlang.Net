@@ -53,7 +53,7 @@ internal static class NativeHaltTrack
         try
         {
             if (contracts.Length != NativeHaltTrackNames.Planned || contracts.Count(contract => contract.ComparableToOriginal) != NativeHaltTrackNames.ComparablePlanned || contracts.Select(contract => contract.Name).Distinct().Count() != contracts.Length)
-                throw new InvalidDataException("Declared halt contract count or identities changed");
+                throw new InvalidDataException(NativeHaltTrackNames.ChangedContract);
             await File.WriteAllTextAsync(reportPath + NativeHaltTrackNames.LedgerSuffix, JsonSerializer.Serialize(contracts, options));
             await Save(false);
             version = await NativeHaltVersionProbe.Run(executable);

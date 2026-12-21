@@ -18,10 +18,10 @@ internal sealed partial class BeamPassCompiler
         var forms = ConsultAssembly(assemblyPath, profile);
         if (forms is not
             [
-                TupleTerm { Items: [Atom { Name: "module" }, Atom module] },
-                TupleTerm { Items: [Atom { Name: "exports" }, var exportList] },
-                TupleTerm { Items: [Atom { Name: "attributes" }, var attributeList] },
-                TupleTerm { Items: [Atom { Name: "labels" }, Integer labelCount] },
+                TupleTerm { Items: [Atom { Name: PassModule }, Atom module] },
+                TupleTerm { Items: [Atom { Name: ExportsAttribute }, var exportList] },
+                TupleTerm { Items: [Atom { Name: PassAttributes }, var attributeList] },
+                TupleTerm { Items: [Atom { Name: PassLabels }, Integer labelCount] },
                 ..
             ] || labelCount.Value < 2 || labelCount.Value > int.MaxValue)
         {
@@ -61,7 +61,7 @@ internal sealed partial class BeamPassCompiler
         for (int index = 4; index < forms.Count; index++)
         {
             Term term = forms[index];
-            if (term is TupleTerm { Items: [Atom { Name: "function" }, Atom function, Integer arity, Integer entry] })
+            if (term is TupleTerm { Items: [Atom { Name: PassFunction }, Atom function, Integer arity, Integer entry] })
             {
                 if (!IsAssemblyArity(arity) || entry.Value < 1 || entry.Value >= labelsCount
                     || !functions.Add((function.Name, (int)arity.Value)) || !entries.Add((int)entry.Value))
@@ -78,7 +78,7 @@ internal sealed partial class BeamPassCompiler
                 throw BeamAssemblyDiagnostics.InvalidFunctions;
             }
 
-            if (term is TupleTerm { Items: [Atom { Name: "label" }, Integer label] }
+            if (term is TupleTerm { Items: [Atom { Name: PassLabel }, Integer label] }
                 && (label.Value < 1 || label.Value >= labelsCount || !labels.Add((int)label.Value)))
             {
                 throw BeamAssemblyDiagnostics.InvalidFunctions;
@@ -109,7 +109,7 @@ internal sealed partial class BeamPassCompiler
             companion = metadataForSource.AbstractForms;
             if (companion is null || !Cons.Items(companion).Any(form => form is TupleTerm
                 {
-                    Items: [Atom { Name: "attribute" }, _, Atom { Name: "module" }, Atom declared]
+                    Items: [Atom { Name: PassAttribute }, _, Atom { Name: PassModule }, Atom declared]
                 } && declared.Name == name))
             {
                 throw BeamAssemblyDiagnostics.InvalidModule;
@@ -149,20 +149,20 @@ internal sealed partial class BeamPassCompiler
             File.ReadAllBytes(path),
             false
         );
-        _ = Pass_epp.Run_set_encoding_2(input, "utf8");
+        _ = Pass_epp.Run_set_encoding_2(input, PassUtf8);
         var forms = new List<Term>();
         object location = 1L;
         while (true)
         {
             object scanned = input.Scan(location, Empty);
-            if (scanned is object[] { Length: 2 } end && end[0] is "eof")
+            if (scanned is object[] { Length: 2 } end && end[0] is PassEof)
             {
                 return forms;
             }
 
-            if (scanned is not object[] { Length: 3 } tokens || tokens[0] is not "ok"
+            if (scanned is not object[] { Length: 3 } tokens || tokens[0] is not PassOk
                 || Pass_erl_parse.Run_parse_term_1(tokens[1]) is not object[] { Length: 2 } term
-                || term[0] is not "ok")
+                || term[0] is not PassOk)
             {
                 throw BeamAssemblyDiagnostics.InvalidTerm(Int(location));
             }

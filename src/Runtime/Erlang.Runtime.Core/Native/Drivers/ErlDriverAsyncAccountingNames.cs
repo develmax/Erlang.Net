@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class ErlDriverAsyncAccountingNames
 {
+    internal const int NativeRowBytes = 88;
+
     internal const string Create = "erldrv420_async_create_msacc1126";
     internal const string Info = "erldrv420_async_msacc_info1126";
     internal const string Control = "erldrv420_async_msacc_control1126";

@@ -101,7 +101,7 @@ internal static class UnicodeUtilTraversal
                     }
                     throw UnicodeUtilSource.Clause(
                         context,
-                        "cp",
+                        UnicodeUtilNames.FunctionCp,
                         [value],
                         UnicodeUtilSourceLines.Cp
                     );
@@ -149,7 +149,7 @@ internal static class UnicodeUtilTraversal
                     }
                     throw UnicodeUtilSource.Clause(
                         context,
-                        "cpl",
+                        UnicodeUtilNames.FunctionCpl,
                         [value, rest],
                         UnicodeUtilSourceLines.Cpl
                     );

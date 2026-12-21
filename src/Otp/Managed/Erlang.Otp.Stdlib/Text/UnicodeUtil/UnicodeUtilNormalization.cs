@@ -11,14 +11,14 @@ internal static class UnicodeUtilNormalization
             context,
             function,
             1,
-            function == "nfd" ? UnicodeUtilSourceLines.NfdRead : function == "nfkd" ? UnicodeUtilSourceLines.NfkdRead : function == "nfc" ? UnicodeUtilSourceLines.NfcRead : UnicodeUtilSourceLines.NfkcRead
+            function == UnicodeUtilNames.FunctionNfd ? UnicodeUtilSourceLines.NfdRead : function == UnicodeUtilNames.FunctionNfkd ? UnicodeUtilSourceLines.NfkdRead : function == UnicodeUtilNames.FunctionNfc ? UnicodeUtilSourceLines.NfcRead : UnicodeUtilSourceLines.NfkcRead
         ))
             fetched = await UnicodeUtilGraphemes.Gc(context, input);
         if (fetched is not Cons cell) return fetched;
-        bool compatibility = function is "nfkd" or "nfkc";
-        bool composition = function is "nfc" or "nfkc";
+        bool compatibility = function is UnicodeUtilNames.FunctionNfkd or UnicodeUtilNames.FunctionNfkc;
+        bool composition = function is UnicodeUtilNames.FunctionNfc or UnicodeUtilNames.FunctionNfkc;
         if (UnicodeUtilTraversal.Codepoint(cell.Head, out int cp)
-            && cp <= (function == "nfc" ? UnicodeUtilNames.Latin1Maximum : UnicodeUtilNames.AsciiMaximum)) return fetched;
+            && cp <= (function == UnicodeUtilNames.FunctionNfc ? UnicodeUtilNames.Latin1Maximum : UnicodeUtilNames.AsciiMaximum)) return fetched;
         Term decomposed = await Decompose(context, cell.Head, compatibility);
         Term normalized = !composition ? decomposed : compatibility
             ? await ComposeCompatibility(context, decomposed) : await Compose(context, decomposed);

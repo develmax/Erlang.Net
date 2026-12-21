@@ -8,7 +8,7 @@ internal static class StringModernExecution
     internal static bool AsciiPair(Term input, out Cons first)
     {
         if (input is Cons { Head: Integer a, Tail: Cons { Head: Integer b } } cell
-            && a.Value >= 0 && a.Value < 256 && b.Value >= 0 && b.Value < 256 && a.Value != '\r')
+            && a.Value >= 0 && a.Value < StringDecodingLimits.Latin1Limit && b.Value >= 0 && b.Value < StringDecodingLimits.Latin1Limit && a.Value != '\r')
         {
             first = cell;
 
@@ -45,7 +45,7 @@ internal static class StringModernExecution
             while (true)
             {
                 if (Decode(rest, out Integer nextCp, out BitString nextRest)
-                    && cp.Value >= 0 && cp.Value < 256 && nextCp.Value < 256 && cp.Value != '\r')
+                    && cp.Value >= 0 && cp.Value < StringDecodingLimits.Latin1Limit && nextCp.Value < StringDecodingLimits.Latin1Limit && cp.Value != '\r')
                 {
                     accumulated = reverse ? new Cons(cp, accumulated) : accumulated;
                     count++;
@@ -309,7 +309,7 @@ internal static class StringModernExecution
                 while (true)
                 {
                     if (count > 1 && Decode(rest, out Integer next, out BitString following)
-                        && cp.Value < 256 && next.Value < 256 && cp.Value != '\r')
+                        && cp.Value < StringDecodingLimits.Latin1Limit && next.Value < StringDecodingLimits.Latin1Limit && cp.Value != '\r')
                     {
                         cp = next;
                         rest = following;
@@ -414,7 +414,7 @@ internal static class StringModernExecution
         );
         while (count > 0)
         {
-            if (Decode(rest, out Integer next, out BitString following) && cp.Value < 256 && next.Value < 256 && cp.Value != '\r')
+            if (Decode(rest, out Integer next, out BitString following) && cp.Value < StringDecodingLimits.Latin1Limit && next.Value < StringDecodingLimits.Latin1Limit && cp.Value != '\r')
             {
                 cp = next;
                 rest = following;

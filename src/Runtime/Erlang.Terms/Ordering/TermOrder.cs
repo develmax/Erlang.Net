@@ -6,6 +6,11 @@ namespace Erlang;
 
 public static class TermOrder
 {
+    private const int FractionBits = 52;
+    private const int ExponentMask = 0x7ff;
+    private const int ExponentBias = 1023;
+    private const long FractionMask = (1L << FractionBits) - 1;
+
     private static int Rank(Term t) => t switch
     {
         Integer or FloatTerm => 0,
@@ -516,10 +521,10 @@ public static class TermOrder
     private static int IntegerFloat(BigInteger i, double f)
     {
         long bits = BitConverter.DoubleToInt64Bits(f);
-        int exponent = (int)((bits >> 52) & 2047);
-        long fraction = bits & 0xfffffffffffff;
-        BigInteger numerator = exponent == 0 ? fraction : fraction | (1L << 52);
-        int power = (exponent == 0 ? -1022 : exponent - 1023) - 52;
+        int exponent = (int)((bits >> FractionBits) & ExponentMask);
+        long fraction = bits & FractionMask;
+        BigInteger numerator = exponent == 0 ? fraction : fraction | (1L << FractionBits);
+        int power = (exponent == 0 ? 1 - ExponentBias : exponent - ExponentBias) - FractionBits;
         if (bits < 0)
             numerator = -numerator;
 

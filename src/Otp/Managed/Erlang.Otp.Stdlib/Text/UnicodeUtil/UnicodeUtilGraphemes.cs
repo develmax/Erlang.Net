@@ -28,7 +28,7 @@ internal static class UnicodeUtilGraphemes
                     Term next = await UnicodeUtilTraversal.ReadAt(
                         context,
                         cell.Tail,
-                        "gc",
+                        UnicodeUtilNames.FunctionGc,
                         1,
                         UnicodeUtilSourceLines.GcCrRead
                     );
@@ -66,7 +66,7 @@ internal static class UnicodeUtilGraphemes
             Term decoded = await UnicodeUtilTraversal.ReadAt(
                 context,
                 input,
-                "gc",
+                UnicodeUtilNames.FunctionGc,
                 1,
                 UnicodeUtilSourceLines.GcRead
             );
@@ -88,7 +88,7 @@ internal static class UnicodeUtilGraphemes
                 Term next = await UnicodeUtilTraversal.ReadAt(
                     context,
                     rest,
-                    "gc_prepend",
+                    UnicodeUtilNames.FunctionGcPrepend,
                     2,
                     UnicodeUtilSourceLines.PrependRead
                 );
@@ -98,7 +98,7 @@ internal static class UnicodeUtilGraphemes
                 if (Control(cell.Head)) return Pack(prepends, rest);
                 sources.Push(UnicodeUtilSource.Scope(
                     context,
-                    "gc_prepend",
+                    UnicodeUtilNames.FunctionGcPrepend,
                     2,
                     UnicodeUtilSourceLines.PrependRecurse
                 ));
@@ -112,7 +112,7 @@ internal static class UnicodeUtilGraphemes
                 Term next = await UnicodeUtilTraversal.ReadAt(
                     context,
                     rest,
-                    "gc_1",
+                    UnicodeUtilNames.FunctionGc1,
                     2,
                     UnicodeUtilSourceLines.FirstCrRead
                 );
@@ -132,15 +132,15 @@ internal static class UnicodeUtilGraphemes
                 : IsHangul(first) ? (first - UnicodeUtilNames.HangulFirst) % UnicodeUtilNames.HangulTrailCount == 0 ? State.HangulV : State.HangulT
                 : Data.Contains(UnicodeUtilNames.PictographProperty, first) ? State.Pictograph
                 : Data.Contains(UnicodeUtilNames.IndicConsonantProperty, first) ? State.Indic : State.Extend;
-            string cpFunction = state == State.HangulL ? "gc_h_L" : state == State.HangulV ? "gc_h_V" : state == State.HangulT ? "gc_h_T"
-                : state == State.Pictograph ? "gc_ext_pict" : "gc_1";
+            string cpFunction = state == State.HangulL ? UnicodeUtilNames.FunctionGcHL : state == State.HangulV ? UnicodeUtilNames.FunctionGcHV : state == State.HangulT ? UnicodeUtilNames.FunctionGcHT
+                : state == State.Pictograph ? UnicodeUtilNames.FunctionGcExtPict : UnicodeUtilNames.FunctionGc1;
             int cpArity = 2;
             int cpLine = state == State.HangulL ? UnicodeUtilSourceLines.HangulLRead : state == State.HangulV ? UnicodeUtilSourceLines.HangulVRead : state == State.HangulT ? UnicodeUtilSourceLines.HangulTRead
                 : state == State.Pictograph ? UnicodeUtilSourceLines.PictographRead : state == State.Indic ? UnicodeUtilSourceLines.IndicInitialRead : first <= UnicodeUtilNames.Latin1Maximum ? UnicodeUtilSourceLines.Latin1Read
                 : first >= UnicodeUtilNames.HangulDispatchFirst && first <= UnicodeUtilNames.HangulDispatchLast ? UnicodeUtilSourceLines.HangulSyllableRead : UnicodeUtilSourceLines.ExtendInitialRead;
             if (cpLine == UnicodeUtilSourceLines.HangulSyllableRead)
             {
-                cpFunction = "gc_h_lv_lvt";
+                cpFunction = UnicodeUtilNames.FunctionGcHLvLvt;
                 cpArity = 3;
             }
             bool fetchedLinker = false;
@@ -150,7 +150,7 @@ internal static class UnicodeUtilGraphemes
                 pending = await UnicodeUtilTraversal.ReadAt(
                     context,
                     rest,
-                    "gc_regional",
+                    UnicodeUtilNames.FunctionGcRegional,
                     2,
                     UnicodeUtilSourceLines.RegionalRead
                 );
@@ -160,7 +160,7 @@ internal static class UnicodeUtilGraphemes
                     cluster.Add(regional.Head);
                     rest = regional.Tail;
                     pending = null;
-                    cpFunction = "gc_regional";
+                    cpFunction = UnicodeUtilNames.FunctionGcRegional;
                     cpArity = 2;
                     cpLine = UnicodeUtilSourceLines.RegionalExtendRead;
                 }
@@ -187,7 +187,7 @@ internal static class UnicodeUtilGraphemes
                         Term result = Pack(cluster.Skip(prepends.Count).ToList(), rest);
                         using (UnicodeUtilSource.Scope(
                             context,
-                            state == State.Pictograph ? "gc_ext_pict" : "gc_ext_pict_zwj",
+                            state == State.Pictograph ? UnicodeUtilNames.FunctionGcExtPict : UnicodeUtilNames.FunctionGcExtPictZwj,
                             3,
                             state == State.Pictograph ? UnicodeUtilSourceLines.PictographAppend : UnicodeUtilSourceLines.PictographZwjAppend
                         ))
@@ -289,31 +289,31 @@ internal static class UnicodeUtilGraphemes
                 rest = cell.Tail;
                 if (state is State.HangulL or State.HangulV or State.HangulT)
                 {
-                    cpFunction = state == State.HangulL ? "gc_h_L" : state == State.HangulV ? "gc_h_V" : "gc_h_T";
+                    cpFunction = state == State.HangulL ? UnicodeUtilNames.FunctionGcHL : state == State.HangulV ? UnicodeUtilNames.FunctionGcHV : UnicodeUtilNames.FunctionGcHT;
                     cpArity = 2;
                     cpLine = state == State.HangulL ? UnicodeUtilSourceLines.HangulLRead : state == State.HangulV ? UnicodeUtilSourceLines.HangulVRead : UnicodeUtilSourceLines.HangulTRead;
                 }
                 else if (state == State.Indic)
                 {
-                    cpFunction = "gc_indic";
+                    cpFunction = UnicodeUtilNames.FunctionGcIndic;
                     cpArity = 4;
                     cpLine = Data.Contains(UnicodeUtilNames.IndicLinkerProperty, cp) ? UnicodeUtilSourceLines.IndicLinkerRead : cp == UnicodeUtilNames.Zwj || Data.Contains(UnicodeUtilNames.ExtendProperty, cp) ? UnicodeUtilSourceLines.IndicExtendRead : UnicodeUtilSourceLines.IndicConsonantRead;
                 }
                 else if (state == State.PictographZwj)
                 {
-                    cpFunction = "gc_ext_pict";
+                    cpFunction = UnicodeUtilNames.FunctionGcExtPict;
                     cpArity = 3;
                     cpLine = UnicodeUtilSourceLines.PictographZwjRead;
                 }
                 else if (state == State.Pictograph)
                 {
-                    cpFunction = "gc_ext_pict";
+                    cpFunction = UnicodeUtilNames.FunctionGcExtPict;
                     cpArity = 2;
                     cpLine = UnicodeUtilSourceLines.PictographRead;
                 }
                 else
                 {
-                    cpFunction = previousCount == 1 ? "gc_extend" : "gc_extend2";
+                    cpFunction = previousCount == 1 ? UnicodeUtilNames.FunctionGcExtend : UnicodeUtilNames.FunctionGcExtend2;
                     cpArity = 3;
                     cpLine = previousCount == 1 ? UnicodeUtilSourceLines.ExtendRead : UnicodeUtilSourceLines.ExtendMoreRead;
                 }

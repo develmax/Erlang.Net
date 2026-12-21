@@ -212,7 +212,7 @@ public static partial class SupervisorModule
                 context,
                 SupervisorSourceNames.Single,
                 [singleOption],
-                2487
+                SupervisorSourceNames.SingleClauseLine
             );
         }
         bool single = Is(singleOption, SupervisorProtocol.True);

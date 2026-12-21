@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class RuntimeDriverFrontendOptionNames
 {
+    internal const int PackageDigestHexLength = System.Security.Cryptography.SHA256.HashSizeInBytes * 2;
+
     internal const string UnsupportedProfile = "Configured native drivers require the reviewed Windows x64 backend";
     internal const string InvalidHash = "Trusted driver package requires an explicit SHA256 digest";
     internal const string RuntimeMismatch = "Driver host package must contain exactly the current runtime, terms and serializer assemblies";

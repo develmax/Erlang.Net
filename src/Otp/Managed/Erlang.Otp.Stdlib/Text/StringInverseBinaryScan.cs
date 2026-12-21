@@ -25,7 +25,7 @@ internal static class StringInverseBinaryScan
                 );
             }
             if (StringModernExecution.Decode(afterFirst, out Integer second, out _)
-                && first.Value < 256 && second.Value < 256 && first.Value != '\r')
+                && first.Value < StringDecodingLimits.Latin1Limit && second.Value < StringDecodingLimits.Latin1Limit && first.Value != '\r')
             {
                 bool accepted = single ? first.Equals(((Cons)separators.Original).Head)
                     : await separators.Member(

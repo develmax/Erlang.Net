@@ -13,7 +13,7 @@ public sealed class RuntimeDriverFrontendOptions
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(packageManifest);
         ArgumentNullException.ThrowIfNull(packageSha256);
-        if (packageSha256.Length != 64 || !packageSha256.All(value => value is >= '0' and <= '9' or >= 'a' and <= 'f' or >= 'A' and <= 'F'))
+        if (packageSha256.Length != RuntimeDriverFrontendOptionNames.PackageDigestHexLength || !packageSha256.All(value => value is >= '0' and <= '9' or >= 'a' and <= 'f' or >= 'A' and <= 'F'))
             throw new ArgumentException(RuntimeDriverFrontendOptionNames.InvalidHash, nameof(packageSha256));
         if (asyncThreads < 0 || asyncThreads > RuntimeDriverFrontendOptionNames.MaximumAsyncThreads)
             throw new ArgumentOutOfRangeException(nameof(asyncThreads));

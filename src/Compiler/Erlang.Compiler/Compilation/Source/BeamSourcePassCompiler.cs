@@ -4,6 +4,28 @@ namespace Erlang.Compiler;
 /// Only transformed forms cross the host boundary. The compiler emits every chunk.</summary>
 public sealed class BeamSourcePassCompiler : IAsyncDisposable
 {
+    private const string HostCode = "code";
+    private const string HostEnotsup = "enotsup";
+    private const string HostEnsureLoaded = "ensure_loaded";
+    private const string HostError = "error";
+    private const string HostEts = "ets";
+    private const string HostFalse = "false";
+    private const string HostFile = "file";
+    private const string HostFwrite = "fwrite";
+    private const string HostGetArguments = "get_arguments";
+    private const string HostGetCwd = "get_cwd";
+    private const string HostGetenv = "getenv";
+    private const string HostInit = "init";
+    private const string HostIo = "io";
+    private const string HostLists = "lists";
+    private const string HostModule = "module";
+    private const string HostNofile = "nofile";
+    private const string HostNormal = "normal";
+    private const string HostOk = "ok";
+    private const string HostOs = "os";
+    private const string HostUnicode = "unicode";
+    private const string HostUnicodeUtil = "unicode_util";
+
     private readonly ProcessRuntime runtime;
 
     private BeamSourcePassCompiler(ProcessRuntime runtime) => this.runtime = runtime;
@@ -14,10 +36,10 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
     )
     {
         var selection = new RuntimeLibrarySelection([
-            RuntimeModuleSelection.Managed("ets"),
-            RuntimeModuleSelection.Managed("lists"),
-            RuntimeModuleSelection.Managed("unicode_util"),
-            RuntimeModuleSelection.Managed("unicode", ["lists", "unicode_util"])
+            RuntimeModuleSelection.Managed(HostEts),
+            RuntimeModuleSelection.Managed(HostLists),
+            RuntimeModuleSelection.Managed(HostUnicodeUtil),
+            RuntimeModuleSelection.Managed(HostUnicode, [HostLists, HostUnicodeUtil])
         ]);
         ProcessRuntime runtime = await ProcessRuntime.CreateAsync(
             selection,
@@ -92,10 +114,10 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
                 failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error);
             }
 
-            return Term.A("ok");
+            return Term.A(HostOk);
         });
         Term reason = await process.Completion.WaitAsync(cancellation);
-        if (!reason.Equals(Term.A("normal")))
+        if (!reason.Equals(Term.A(HostNormal)))
         {
             throw new InvalidOperationException(BeamSourcePassDiagnostics.WorkerExit(reason));
         }
@@ -139,47 +161,47 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
         ModuleRegistry modules = runtime.Modules;
         // The managed build host has no emulator startup arguments.
         modules.Register(
-            "init",
-            "get_arguments",
+            HostInit,
+            HostGetArguments,
             0,
             (_, _) => ValueTask.FromResult<Term>(Nil.Value)
         );
         modules.Register(
-            "os",
-            "getenv",
+            HostOs,
+            HostGetenv,
             1,
-            (_, _) => ValueTask.FromResult<Term>(Term.A("false"))
+            (_, _) => ValueTask.FromResult<Term>(Term.A(HostFalse))
         );
         modules.Register(
-            "file",
-            "get_cwd",
+            HostFile,
+            HostGetCwd,
             0,
             (_, _) =>
-            ValueTask.FromResult<Term>(Term.Tuple(Term.A("error"), Term.A("enotsup")))
+            ValueTask.FromResult<Term>(Term.Tuple(Term.A(HostError), Term.A(HostEnotsup)))
         );
         modules.Register(
-            "code",
-            "ensure_loaded",
+            HostCode,
+            HostEnsureLoaded,
             1,
             (_, arguments) =>
         {
             var module = (Atom)arguments[0];
 
             return ValueTask.FromResult<Term>(modules.IsModuleLoaded(module.Name)
-                ? Term.Tuple(Term.A("module"), module)
-                : Term.Tuple(Term.A("error"), Term.A("nofile")));
+                ? Term.Tuple(Term.A(HostModule), module)
+                : Term.Tuple(Term.A(HostError), Term.A(HostNofile)));
         }
         );
 
         modules.Register(
-            "io",
-            "fwrite",
+            HostIo,
+            HostFwrite,
             2,
             (_, arguments) =>
         {
             Console.Error.WriteLine($"{arguments[0]} {arguments[1]}");
 
-            return ValueTask.FromResult<Term>(Term.A("ok"));
+            return ValueTask.FromResult<Term>(Term.A(HostOk));
         }
         );
     }
