@@ -356,7 +356,6 @@ internal static class NativeBuiltinCatalog
         ("erts_internal", "binary_to_integer", 2),
         ("erts_internal", "check_dirty_process_code", 2),
         ("erts_internal", "check_process_code", 1),
-        ("erts_internal", "cmp_term", 2),
         ("erts_internal", "counters_add", 3),
         ("erts_internal", "counters_get", 2),
         ("erts_internal", "counters_info", 1),
@@ -562,5 +561,11 @@ internal static class NativeBuiltinCatalog
         ("unicode", "characters_to_list", 2),
     ];
 
-    public static bool Contains(string module, string function, int arity) => Entries.Contains((module, function, arity));
+    public static bool Contains(string module, string function, int arity)
+    {
+        if (module == ErtsInternalContract.Module && function == ErtsInternalFunctions.CmpTerm)
+            return arity == (StatisticsTrapResource.HasComparisonFlags ? 4 : 2);
+
+        return Entries.Contains((module, function, arity));
+    }
 }

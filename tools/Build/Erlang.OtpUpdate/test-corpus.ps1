@@ -69,7 +69,11 @@ try {
     Push-Location $Output
     try {
         Invoke-Required dotnet @('build',$audit,"-p:CandidateRoot=$repo",'-c','Release','-m:1')
-        Invoke-Required dotnet @("$audit/bin/Release/net10.0/Erlang.OtpUpdateAudit.dll","$provider/official-admission.json","$Output/runtime.json")
+        Invoke-Required "$installation/bin/escript.exe" @("$audit/comparison-cases.escript","$Output/comparisons.etf")
+        $arity = Get-Content "$Output/comparisons.etf.arity" -Raw
+        Invoke-Gate 'startup boundaries' dotnet @("$audit/bin/Release/net10.0/Erlang.OtpUpdateAudit.dll",'--check-startup',"$Output/comparisons.etf")
+        Invoke-Gate 'cmp_term signature' dotnet @("$audit/bin/Release/net10.0/Erlang.OtpUpdateAudit.dll",'--check-pin',"$repo/src/Otp/Original/Foundation/Erlang.Otp.Erts.Beam/Otp/ebin/erts_internal.beam",$arity)
+        Invoke-Gate 'Managed audit' dotnet @("$audit/bin/Release/net10.0/Erlang.OtpUpdateAudit.dll","$provider/official-admission.json","$Output/runtime.json","$Output/comparisons.etf")
         Invoke-Gate 'samples' "$installation/bin/escript.exe" @("$audit/verify.escript","$Output/runtime.json","$Output/runtime-summary.json")
         $observed = Get-Content "$Output/runtime-summary.json" -Raw | ConvertFrom-Json -AsHashtable
         if ($observed.failures.Count -or $observed.absent.Count) { $failed.Add('Managed startup') }

@@ -10,6 +10,21 @@ internal static class MapNativeBridge
             2,
             (_, arguments) => ValueTask.FromResult<Term>(Term.I(Math.Sign(TermOrder.Compare(arguments[0], arguments[1], true))))
         );
+        if (StatisticsTrapResource.HasComparisonFlags)
+        {
+            registry.Register(
+                MapNativeBridgeNames.Module,
+                MapNativeBridgeNames.Compare,
+                4,
+                (_, arguments) => ValueTask.FromResult<Term>(Term.I(TermOrder.CompareInternal(
+                    arguments[0],
+                    arguments[1],
+                    ComparisonFlag(arguments[2]),
+                    ComparisonFlag(arguments[3])
+                )))
+            );
+        }
+
         registry.RegisterReviewedManagedLibrary789(
             MapNativeBridgeNames.Module,
             MapNativeBridgeNames.Next,
@@ -31,6 +46,13 @@ internal static class MapNativeBridge
                 : throw new ErlangException(ErlangErrorReasons.FunctionClause))
         );
     }
+
+    private static bool ComparisonFlag(Term value) => value switch
+    {
+        Atom { Name: ErlangBooleanAtoms.True } => true,
+        Atom { Name: ErlangBooleanAtoms.False } => false,
+        _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
+    };
 
     internal static bool IsCompilerHelper(string module, string function, int arity)
         => module == MapNativeBridgeNames.Module && arity == 1

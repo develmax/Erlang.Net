@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2641 - Runtime selection and target compiler differences
+
+On the isolated OTP-29.2.1 candidate all 29 Managed selections started with 1,597 matching exports. The [comparison matrix and call samples](validation/part-2641/README.md) cover selected behavior. The previous pin keeps the two-argument built-in.
+
 ## Part 2640 - Full OTP upgrade rehearsal
 
 All 1,366 [29.2.1 candidates](validation/part-2640/README.md) generated C#, built and initialized. Four generated calls and six Managed/native samples matched OTP. Full semantic compatibility remains unverified.

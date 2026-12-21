@@ -2,7 +2,17 @@ using System.Reflection;
 using System.Text.Json;
 using Erlang;
 
-if (args is not [var admission, var output])
+if (args is ["--check-startup", var fixture])
+{
+    return await StartupBoundaryAudit.Run(fixture);
+}
+
+if (args is ["--check-pin", var imagePath, "2" or "4"])
+{
+    return await ComparisonPinAudit.Run(imagePath, args[2] == "4");
+}
+
+if (args is not [var admission, var output, ..] || args.Length > 3)
 {
     return 2;
 }
@@ -15,6 +25,13 @@ static string[] Required(string type)
 
 var dependencies = new Dictionary<string, string[]>
 {
+    ["erl_parse"] = ["epp", "erl_anno", "erl_internal", "eval_bits", "maps", "proplists"],
+    ["erl_scan"] = ["erl_anno", "math", "proplists"],
+    ["io_lib"] = ["io_lib_format", "io_lib_fread", "io_lib_pretty", "maps"],
+    ["io_lib_format"] = ["string", "unicode", "maps", "lists"],
+    ["dets_server"] = ["gen_server", "supervisor", "ets"],
+    ["dets_sup"] = ["supervisor"],
+    ["code_server"] = ["maps"],
     ["code"] = Required("CodeLibraryDependencies"),
     ["dets"] = Required("DetsLibraryModuleNames"),
     ["io"] = Required("IoLibraryDependencies"),
@@ -34,15 +51,71 @@ async Task<ProcessRuntime> Start(IEnumerable<string> requested)
     while (names.Count != before);
 
     var choices = names.Intersect(selectable).Select(name => RuntimeModuleSelection.Managed(name, dependencies.GetValueOrDefault(name))).ToList();
-    string library = Path.Combine(Path.GetDirectoryName(admission)!, "installed", "lib");
     foreach (string name in names.Except(selectable))
     {
-        string image = Directory.GetFiles(library, name + ".beam", SearchOption.AllDirectories)
-            .Single(path => Path.GetFileName(Path.GetDirectoryName(path)) == "ebin");
-        choices.Add(RuntimeModuleSelection.Beam(name, File.ReadAllBytes(image)));
+        choices.Add(RuntimeModuleSelection.BeamWithRegistryImports(name, Image(name), names));
     }
 
     return await ProcessRuntime.CreateAsync(new RuntimeLibrarySelection(choices), RuntimeNativePrimitives.InternalScalars413, CancellationToken.None);
+}
+
+var libraryRoot = Path.Combine(Path.GetDirectoryName(admission)!, "installed", "lib");
+byte[] Image(string name) => File.ReadAllBytes(Directory.GetFiles(libraryRoot, name + ".beam", SearchOption.AllDirectories)
+    .Single(path => Path.GetFileName(Path.GetDirectoryName(path)) == "ebin"));
+
+bool strictRejected = false;
+try
+{
+    var parser = RuntimeModuleSelection.Beam("erl_parse", Image("erl_parse"));
+    await using var restricted = await ProcessRuntime.CreateAsync(new RuntimeLibrarySelection([parser]), RuntimeNativePrimitives.InternalScalars413, CancellationToken.None);
+}
+catch (InvalidOperationException error) when (error.InnerException is NotSupportedException)
+{
+    strictRejected = true;
+}
+
+var comparisons = new Dictionary<string, int>();
+if (args.Length == 3)
+{
+    var cases = Cons.Items(ExternalTermFormat.Decode(File.ReadAllBytes(args[2]))).Select(row => Cons.Items(row).ToArray()).ToArray();
+    foreach (bool original in new[] { false, true })
+    {
+        var choice = original
+            ? RuntimeModuleSelection.BeamWithRegistryImports("erts_internal", Image("erts_internal"), [])
+            : RuntimeModuleSelection.Managed("erts_internal");
+        await using var engine = await ProcessRuntime.CreateAsync(new RuntimeLibrarySelection([choice]), RuntimeNativePrimitives.InternalScalars413, CancellationToken.None);
+        int matched = 0;
+        var check = engine.Spawn(async context =>
+        {
+            foreach (var row in cases)
+            {
+                var result = await engine.Modules.Call(
+                    context,
+                    "erts_internal",
+                    "cmp_term",
+                    row[0],
+                    row[1],
+                    row[2],
+                    row[3]
+                );
+                if (result is Integer actual && row[4] is Integer expected && actual.Value == expected.Value)
+                    matched++;
+                else
+                    Console.Error.WriteLine(string.Join(" ", row.Select(x => x.ToString())) + " => " + result);
+            }
+
+            return Term.A("ok");
+        });
+        var exit = await check.Completion.WaitAsync(TimeSpan.FromSeconds(90));
+        if (exit is not Atom { Name: "normal" } || matched != cases.Length)
+        {
+            Console.Error.WriteLine(exit);
+
+            return 1;
+        }
+
+        comparisons.Add(choice.Backend.ToString(), matched);
+    }
 }
 
 var exports = new Dictionary<string, string[]>();
@@ -60,13 +133,15 @@ foreach (string name in selectable)
     }
     catch (Exception error)
     {
+        Console.Error.WriteLine(error);
         failures.Add(name, error.Message + " " + error.InnerException?.Message);
     }
 }
 
-await using var runtime = await Start(["string", "queue", "ordsets"]);
+await using var runtime = await Start(["string", "queue", "ordsets", "code", "io", "dets", "erts_internal"]);
 var registry = runtime.Modules;
 await using var regex = await RuntimeNativePrimitiveProviders.RegisterRegexAsync411(runtime, registry, admission);
+var comparisonFlags = registry.HasExport("erts_internal", "cmp_term", 4);
 var samples = new Dictionary<string, string>();
 var process = runtime.Spawn(async caller =>
 {
@@ -96,6 +171,82 @@ var process = runtime.Spawn(async caller =>
         Cons.From([Term.A("b"), Term.A("c")])
     );
     await Probe("string", "uppercase", Term.String("Hello"));
+    await Probe("code", "objfile_extension");
+    await Probe("io", "printable_range");
+    await Probe("dets", "info", Term.A("otp_update_missing_table"));
+    await Probe(
+        "erts_internal",
+        "cmp_term",
+        Term.I(1),
+        new FloatTerm(1.0)
+    );
+    await Probe("erl_parse", "abstract", Term.Tuple(Term.A("ok"), Term.I(17)));
+    await Probe(
+        "io_lib",
+        "format",
+        Term.String("~B"),
+        Term.List(Term.I(17))
+    );
+    await Probe(
+        "erlang",
+        "is_builtin",
+        Term.A("erts_internal"),
+        Term.A("cmp_term"),
+        Term.I(4)
+    );
+    if (comparisonFlags)
+    {
+        var pairs = new (Term First, Term Second)[]
+        {
+            (Term.I(1), new FloatTerm(1.0)),
+            (new FloatTerm(-0.0), new FloatTerm(0.0)),
+            (new BitString(new byte[] { 255 }), new BitString(new byte[] { 0, 0 })),
+            (Term.Tuple(Term.I(2), Term.A("a")), Term.Tuple(Term.I(2), Term.A("b"))),
+            (list, list),
+            (Term.I(7), Term.I(-3))
+        };
+        var values = new List<Term>();
+        foreach (var (first, second) in pairs)
+        {
+            foreach (string exact in new[] { "false", "true" })
+            {
+                foreach (string only in new[] { "false", "true" })
+                {
+                    values.Add(await registry.Call(
+                        caller,
+                        "erts_internal",
+                        "cmp_term",
+                        first,
+                        second,
+                        Term.A(exact),
+                        Term.A(only)
+                    ));
+                }
+            }
+        }
+
+        foreach (var flags in new (Term, Term)[] { (Term.I(0), Term.A("true")), (Term.A("false"), Term.I(1)) })
+        {
+            try
+            {
+                values.Add(await registry.Call(
+                    caller,
+                    "erts_internal",
+                    "cmp_term",
+                    list,
+                    list,
+                    flags.Item1,
+                    flags.Item2
+                ));
+            }
+            catch (ErlangException error)
+            {
+                values.Add(error.Reason);
+            }
+        }
+
+        samples.Add("erts_internal:cmp_term/4", Convert.ToBase64String(ExternalTermFormat.Encode(Cons.From(values))));
+    }
     await Probe("re", "version");
     await Probe(
         "re",
@@ -112,6 +263,9 @@ await File.WriteAllTextAsync(
     JsonSerializer.Serialize(
         new
         {
+            strictRejected,
+            comparisons,
+            imports = runtime.LibrarySelection.Modules.ToDictionary(m => m.Module, m => m.RegistryImports),
             selectable,
             selected = runtime.LibrarySelection.Modules.Select(m => m.Module),
             failures,
@@ -123,4 +277,4 @@ await File.WriteAllTextAsync(
     )
 );
 
-return samples.Count == 6 ? 0 : 1;
+return samples.Count == (comparisonFlags ? 14 : 13) && strictRejected && failures.Count == 0 && reason is Atom { Name: "normal" } ? 0 : 1;

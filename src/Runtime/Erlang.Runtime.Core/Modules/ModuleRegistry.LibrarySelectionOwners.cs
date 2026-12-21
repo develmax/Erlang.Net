@@ -2,6 +2,16 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
+    private ModuleCodeDescriptor? initializerDescriptor;
+    private ModuleCodeImage? initializerImage;
+
+    internal void PublishInitializer()
+    {
+        initializerDescriptor = ModuleCodeFingerprints.Owner(typeof(RuntimeInitializer));
+        PublishModuleCode(InitializationNames.Module, initializerDescriptor);
+        initializerImage = codeImages[InitializationNames.Module];
+    }
+
     private ModuleCodeImage? RequireStartupOwner(RuntimeModuleSelection choice)
     {
         string module = choice.Module;
@@ -19,6 +29,12 @@ public sealed partial class ModuleRegistry
 
             return null;
         }
+        // init owns an empty bootstrap descriptor until the first real image is published.
+        if (module == InitializationNames.Module && choice.Backend == RuntimeModuleBackend.Beam
+            && hasImage && loaded && entries.Length == 0 && initializerDescriptor is not null
+            && ReferenceEquals(image, initializerImage)
+            && ReferenceEquals(codeDescriptors.GetValueOrDefault(module), initializerDescriptor))
+            return image;
         if (!hasImage || !preloaded || !loaded || entries.Length == 0)
             throw StartupOwnerFailure(module);
         foreach (var entry in entries)

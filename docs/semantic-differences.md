@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2641 - Runtime selection and target compiler differences
+
+[OTP-29.2.1 differences](validation/part-2641/README.md) include four identical Code chunks with changed atom operands. Trusted BEAM startup can explicitly defer external imports to the registry, where missing calls raise undef. Strict selection remains the default.
+
 ## Part 2640 - Full OTP upgrade rehearsal
 
 The [isolated upgrade audit](validation/part-2640/managed.json) found an absent erts_internal:cmp_term/4 and startup failures for code, io and dets under the tested dependency choices. Export presence alone does not verify behavior.

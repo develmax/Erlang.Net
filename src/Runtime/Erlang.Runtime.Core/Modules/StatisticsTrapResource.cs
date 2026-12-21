@@ -5,6 +5,16 @@ namespace Erlang;
 
 internal static class StatisticsTrapResource
 {
+    private static readonly Lazy<bool> FourArgumentComparison = new(() =>
+    {
+        var structure = BeamStructureReader.Read(AuthenticatedImage());
+
+        return structure.Exports.Any(entry => entry.Arity == 4 &&
+            structure.Atoms[entry.FunctionAtomIndex] == ErtsInternalFunctions.CmpTerm);
+    });
+
+    internal static bool HasComparisonFlags => FourArgumentComparison.Value;
+
     private static byte[] Read(string resource)
     {
         using Stream stream = typeof(ModuleRegistry).Assembly.GetManifestResourceStream(resource)

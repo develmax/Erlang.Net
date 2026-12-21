@@ -52,6 +52,23 @@ public sealed class RuntimeModuleSelection
     public RuntimeModuleBackend Backend { get; }
     public IReadOnlyList<string> Dependencies { get; }
     internal ReadOnlyMemory<byte> OwnedImage => image;
+    internal bool RegistryImports { get; private init; }
+
+    /// <summary>
+    /// Trusted BEAM only. Resolve imports outside the explicitly selected set through
+    /// the runtime registry at call time. Missing targets raise undef.
+    /// </summary>
+    public static RuntimeModuleSelection BeamWithRegistryImports(
+        string module,
+        ReadOnlyMemory<byte> image,
+        IEnumerable<string> dependencies
+    ) => new(
+        module,
+        RuntimeModuleBackend.Beam,
+        image,
+        dependencies
+    )
+    { RegistryImports = true };
 
     public static RuntimeModuleSelection Managed(string module)
         => Managed(module, null);

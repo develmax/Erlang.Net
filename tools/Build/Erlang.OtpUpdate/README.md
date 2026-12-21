@@ -42,6 +42,8 @@ pwsh -File tools/Build/Erlang.OtpUpdate/test-update.ps1 -Tool tools/Build/Erlang
 
 Use -CompletedStage with a previously completed output to rerun assertions without repeating generation. The regression validates rejection paths, analysis reproducibility, version coverage, selected export changes, every imported file and the generated compiler's ability to produce a BEAM image. This smoke test does not establish corpus-wide compatibility.
 
+See [runtime and compiler controls](../../Validation/Erlang.OtpUpdateAudit/README.md) for the pin checks, trusted import mode and release-specific analysis of differing compiler output.
+
 ## Optional independent image audit
 
 Run the target distribution's escript from a trusted, verified OTP installation. This test reads both versions' compiled image tables with beam_lib without loading the modules. It verifies the oracle version, the number of pairs, module identities and filenames. It writes beam-api.tsv once in the completed stage directory. Compare its export changes with exports.json. Generated modules, conditional exports and unbundled applications can affect that comparison.

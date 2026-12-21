@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2641 - Runtime selection and target compiler differences
+
+The [runtime audit and compiler analysis](validation/part-2641/README.md) close the four startup and export findings under the tested selections and attribute all 165 target-profile differences. OTP-29.1.1 remains active.
+
 ## Part 2640 - Full OTP upgrade rehearsal
 
 The [upgrade rehearsal](validation/part-2640/README.md) covers release admission, boot regeneration, active workflow pins, fixtures, Managed exports, full-corpus comparisons and reversible transfer. The active release remains OTP-29.1.1.

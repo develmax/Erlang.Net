@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2641 - Runtime selection and target compiler differences
+
+Use the [per-file controls](validation/part-2641/README.md) when reviewing the Windows build profile. Retain the target optimizer fixes. Exercise deferred registry imports in larger code, I/O and DETS workloads and review frozen inputs before promotion.
+
 ## Part 2640 - Full OTP upgrade rehearsal
 
 Review the [29.2.1 rehearsal](validation/part-2640/README.md) before promotion. Resolve target compiler differences, cmp_term/4 and code, io and dets startup. Revalidate frozen inputs and variant provenance with their owners. Run the pinned SDK and required platform workflows.

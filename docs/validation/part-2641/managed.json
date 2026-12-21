@@ -1,0 +1,328 @@
+{
+  "modules": {
+    "application": {
+      "extra": [],
+      "missing": [],
+      "matched": 39
+    },
+    "binary": {
+      "extra": [],
+      "missing": [],
+      "matched": 31
+    },
+    "code": {
+      "extra": [],
+      "missing": [],
+      "matched": 69
+    },
+    "dets": {
+      "extra": [],
+      "missing": [],
+      "matched": 64
+    },
+    "erl_comment_scan": {
+      "extra": [],
+      "missing": [],
+      "matched": 4
+    },
+    "erlang": {
+      "extra": [],
+      "missing": [],
+      "matched": 351
+    },
+    "erpc": {
+      "extra": [],
+      "missing": [],
+      "matched": 33
+    },
+    "error_logger": {
+      "extra": [],
+      "missing": [],
+      "matched": 29
+    },
+    "erts_internal": {
+      "extra": [],
+      "missing": [],
+      "matched": 99
+    },
+    "ets": {
+      "extra": [],
+      "missing": [],
+      "matched": 76
+    },
+    "file": {
+      "extra": [],
+      "missing": [],
+      "matched": 69
+    },
+    "gen_event": {
+      "extra": [],
+      "missing": [],
+      "matched": 44
+    },
+    "gen_server": {
+      "extra": [],
+      "missing": [],
+      "matched": 42
+    },
+    "gen_statem": {
+      "extra": [],
+      "missing": [],
+      "matched": 40
+    },
+    "io": {
+      "extra": [],
+      "missing": [],
+      "matched": 53
+    },
+    "lists": {
+      "extra": [],
+      "missing": [],
+      "matched": 91
+    },
+    "logger": {
+      "extra": [],
+      "missing": [],
+      "matched": 77
+    },
+    "maps": {
+      "extra": [],
+      "missing": [],
+      "matched": 34
+    },
+    "math": {
+      "extra": [],
+      "missing": [],
+      "matched": 26
+    },
+    "ordsets": {
+      "extra": [],
+      "missing": [],
+      "matched": 21
+    },
+    "proplists": {
+      "extra": [],
+      "missing": [],
+      "matched": 22
+    },
+    "queue": {
+      "extra": [],
+      "missing": [],
+      "matched": 38
+    },
+    "rpc": {
+      "extra": [],
+      "missing": [],
+      "matched": 35
+    },
+    "string": {
+      "extra": [],
+      "missing": [],
+      "matched": 71
+    },
+    "supervisor": {
+      "extra": [],
+      "missing": [],
+      "matched": 24
+    },
+    "sys": {
+      "extra": [],
+      "missing": [],
+      "matched": 37
+    },
+    "timer": {
+      "extra": [],
+      "missing": [],
+      "matched": 36
+    },
+    "unicode": {
+      "extra": [],
+      "missing": [],
+      "matched": 22
+    },
+    "unicode_util": {
+      "extra": [],
+      "missing": [],
+      "matched": 20
+    }
+  },
+  "images": 1366,
+  "failures": {},
+  "absent": [],
+  "samples": {
+    "code:objfile_extension": true,
+    "dets:info": true,
+    "erl_parse:abstract": true,
+    "erlang:is_builtin": true,
+    "erts_internal:cmp_term": true,
+    "erts_internal:cmp_term/4": true,
+    "io:printable_range": true,
+    "io_lib:format": true,
+    "lists:reverse": true,
+    "ordsets:union": true,
+    "queue:reverse": true,
+    "re:run": true,
+    "re:version": true,
+    "string:uppercase": true
+  },
+  "strictRejected": true,
+  "comparisons": {
+    "Managed": 3844,
+    "Beam": 3844
+  },
+  "imports": {
+    "beam_lib": [
+      "application",
+      "crypto",
+      "filelib",
+      "sofs"
+    ],
+    "binary": [],
+    "code": [],
+    "code_server": [
+      "erts_code_purger",
+      "persistent_term"
+    ],
+    "dets": [],
+    "dets_server": [],
+    "dets_sup": [],
+    "epp": [
+      "erl_eval",
+      "erl_lint"
+    ],
+    "erl_anno": [],
+    "erl_features": [
+      "persistent_term"
+    ],
+    "erl_internal": [],
+    "erl_parse": [],
+    "erl_prim_loader": [
+      "persistent_term",
+      "prim_file",
+      "prim_inet",
+      "prim_zip"
+    ],
+    "erl_scan": [],
+    "erlang": [],
+    "error_logger": [],
+    "erts_internal": [],
+    "ets": [],
+    "eval_bits": [
+      "erl_bits",
+      "erl_eval"
+    ],
+    "file": [],
+    "filename": [],
+    "gb_sets": [],
+    "gb_trees": [
+      "orddict"
+    ],
+    "gen_server": [],
+    "init": [
+      "erl_eval",
+      "erl_init",
+      "prim_file"
+    ],
+    "io": [],
+    "io_lib": [
+      "records"
+    ],
+    "io_lib_format": [],
+    "io_lib_fread": [],
+    "io_lib_pretty": [
+      "records"
+    ],
+    "lists": [],
+    "logger": [],
+    "maps": [],
+    "math": [],
+    "net_kernel": [
+      "application",
+      "auth",
+      "crypto",
+      "erl_distribution",
+      "global_group",
+      "inet_config",
+      "inet_db",
+      "inet_parse",
+      "persistent_term",
+      "rand",
+      "re"
+    ],
+    "ordsets": [],
+    "os": [
+      "application",
+      "persistent_term"
+    ],
+    "proc_lib": [
+      "c",
+      "erl_error",
+      "rpc"
+    ],
+    "proplists": [],
+    "qlc": [
+      "erl_error",
+      "erl_eval",
+      "erl_pp",
+      "file_sorter",
+      "qlc_pt",
+      "sofs"
+    ],
+    "queue": [],
+    "string": [],
+    "supervisor": [],
+    "sys": [],
+    "unicode": [],
+    "unicode_util": [],
+    "zlib": []
+  },
+  "selected": [
+    "beam_lib",
+    "binary",
+    "code",
+    "code_server",
+    "dets",
+    "dets_server",
+    "dets_sup",
+    "epp",
+    "erl_anno",
+    "erl_features",
+    "erl_internal",
+    "erl_parse",
+    "erl_prim_loader",
+    "erl_scan",
+    "erlang",
+    "error_logger",
+    "erts_internal",
+    "ets",
+    "eval_bits",
+    "file",
+    "filename",
+    "gb_sets",
+    "gb_trees",
+    "gen_server",
+    "init",
+    "io",
+    "io_lib",
+    "io_lib_format",
+    "io_lib_fread",
+    "io_lib_pretty",
+    "lists",
+    "logger",
+    "maps",
+    "math",
+    "net_kernel",
+    "ordsets",
+    "os",
+    "proc_lib",
+    "proplists",
+    "qlc",
+    "queue",
+    "string",
+    "supervisor",
+    "sys",
+    "unicode",
+    "unicode_util",
+    "zlib"
+  ]
+}

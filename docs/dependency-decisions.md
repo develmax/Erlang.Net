@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2641 - Runtime selection and target compiler differences
+
+Reuse the authenticated erts_internal image, TermOrder comparison stack and existing registry linker. Generic CLR ordering cannot express exact Erlang keys, signed zero or equality-only bitstring comparisons. [Diagnostic controls](validation/part-2641/README.md) use OTP beam_asm, beam_lib, beam_doc and SSA sources in isolated processes. Existing Apache-2.0 notices and dependencies remain unchanged. No replacement compiler or third-party package was added.
+
 ## Part 2640 - Full OTP upgrade rehearsal
 
 The [Windows rehearsal](validation/part-2640/README.md) uses the admitted OTP image, existing .NET projects, Git, Python and PowerShell. Keep the alternate prebuilt compiler profile diagnostic. No new production dependency or redistribution decision.
