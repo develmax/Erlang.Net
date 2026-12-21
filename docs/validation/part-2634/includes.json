@@ -1,0 +1,1222 @@
+{
+  "unique": {
+    "headers": {
+      "garden-1": 51
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "ambiguous": {
+    "headers": {
+      "garden-1": 51,
+      "garden-2": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    }
+  },
+  "exact": {
+    "headers": {
+      "garden": 51,
+      "garden-1": 52,
+      "garden-2": 53
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 53\nETF g2E1"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 53\nETF g2E1"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E1"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E1"
+    }
+  },
+  "hyphen": {
+    "headers": {
+      "herb-pot-1": 51
+    },
+    "otp": {
+      "exit": 1,
+      "log": "seed_hyphen.erl:3:14: can't find include lib \"herb-pot/include/settings.hrl\"\n%    3| -include_lib(\"herb-pot/include/settings.hrl\").\n%     |              ^\n\nseed_hyphen.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_hyphen.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/hyphen/seed_hyphen.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[104,101,114,98,45,112,111,116,47,105,110,99|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/hyphen/seed_hyphen.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[104,101,114,98,45,112,111,116,47,105,110,99|...]}}}"
+    },
+    "match": true
+  },
+  "underscore": {
+    "headers": {
+      "herb_pot-1": 51
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "numeric": {
+    "headers": {
+      "garden-1.10": 51,
+      "garden-1.9": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "prefix": {
+    "headers": {
+      "garden-2": 51,
+      "garden-2.0": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    }
+  },
+  "wide": {
+    "headers": {
+      "garden-100000000000000000000": 51,
+      "garden-99999999999999999999": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "deep": {
+    "headers": {
+      "garden-3.1.2.3.10": 51,
+      "garden-3.1.2.3.9": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "tie": {
+    "headers": {
+      "garden-1.02": 51,
+      "garden-1.2": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    }
+  },
+  "zero": {
+    "headers": {
+      "garden-0": 51,
+      "garden": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "suffix": {
+    "headers": {
+      "garden-9": 51,
+      "garden-2-beta": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 52\nETF g2E0"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E0"
+    }
+  },
+  "dotted": {
+    "headers": {
+      "garden-1..10": 51,
+      "garden-1.9": 52
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 51\nETF g2Ez"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ez"
+    }
+  },
+  "no_header": {
+    "headers": {
+      "garden-1": 51
+    },
+    "otp": {
+      "exit": 1,
+      "log": "seed_no_header.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_no_header.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_no_header.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/no_header/seed_no_header.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/no_header/seed_no_header.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "no_ebin": {
+    "headers": {
+      "garden-1": 51,
+      "garden-2": 52
+    },
+    "otp": {
+      "exit": 1,
+      "log": "seed_no_ebin.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_no_ebin.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_no_ebin.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/no_ebin/seed_no_ebin.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/no_ebin/seed_no_ebin.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "local": {
+    "headers": {
+      "garden-1": 51,
+      "garden-2": 52,
+      "local": 99
+    },
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 99\nETF g2Fj"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 99\nETF g2Fj"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Fj"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Fj"
+    }
+  },
+  "first_root": {
+    "headers": {
+      "first/garden-1": 41,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 41\nETF g2Ep"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "-pa": {
+      "exit": 0,
+      "log": "",
+      "sameBytes": true
+    },
+    "-pz": {
+      "exit": 0,
+      "log": "",
+      "sameBytes": true
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 41\nETF g2Ep"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ep"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ep"
+    }
+  },
+  "nested_roots": {
+    "headers": {
+      "second root/toolshed-2": 62
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 62\nETF g2E+"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 62\nETF g2E+"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2E+"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2E+"
+    }
+  },
+  "reversed_roots": {
+    "headers": {
+      "second root/garden-9": 49,
+      "first/garden-1": 41
+    },
+    "roots": [
+      "second root",
+      "first"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    }
+  },
+  "explicit_roots": {
+    "headers": {
+      "first/garden-1": 41,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 41\nETF g2Ep"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 41\nETF g2Ep"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ep"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ep"
+    }
+  },
+  "missing_root": {
+    "headers": {
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "missing",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    }
+  },
+  "no_code": {
+    "headers": {
+      "first/garden-2": 42,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    }
+  },
+  "explicit_missing": {
+    "headers": {
+      "first/garden-2": 42
+    },
+    "roots": [
+      "missing",
+      "first"
+    ],
+    "otp": {
+      "exit": 1,
+      "log": "seed_explicit_missing.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_explicit_missing.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_explicit_missing.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/explicit_missing/seed_explicit_missing.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/explicit_missing/seed_explicit_missing.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "no_fallback": {
+    "headers": {
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 1,
+      "log": "seed_no_fallback.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_no_fallback.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_no_fallback.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/no_fallback/seed_no_fallback.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/no_fallback/seed_no_fallback.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "root_versions": {
+    "headers": {
+      "first/garden-1": 41,
+      "first/garden-3": 43,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 43\nETF g2Er"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 43\nETF g2Er"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Er"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Er"
+    }
+  },
+  "archive_only": {
+    "headers": {
+      "first/garden-2.ez": 72
+    },
+    "roots": [
+      "first"
+    ],
+    "otp": {
+      "exit": 1,
+      "log": "seed_archive_only.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_archive_only.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_archive_only.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/archive_only/seed_archive_only.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/archive_only/seed_archive_only.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "archive_shadows": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 1,
+      "log": "seed_archive_shadows.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_archive_shadows.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_archive_shadows.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/archive_shadows/seed_archive_shadows.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/archive_shadows/seed_archive_shadows.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "archive_wins": {
+    "headers": {
+      "first/garden-1": 41,
+      "first/garden-2.ez": 72,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 1,
+      "log": "seed_archive_wins.erl:3:14: can't find include lib \"garden/include/settings.hrl\"\n%    3| -include_lib(\"garden/include/settings.hrl\").\n%     |              ^\n\nseed_archive_wins.erl:4:13: undefined macro 'ANSWER'\n%    4| value() -> ?ANSWER.\n%     |             ^\n\nseed_archive_wins.erl:2:2: function value/0 undefined\n%    2| -export([value/0]).\n%     |  ^"
+    },
+    "clr": {
+      "exit": 1,
+      "log": "$RUN/archive_wins/seed_archive_wins.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "beam": {
+      "exit": 1,
+      "log": "$RUN/archive_wins/seed_archive_wins.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[103,97,114,100,101,110,47,105,110,99,108,117|...]}}}"
+    },
+    "match": true
+  },
+  "archive_overlay": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "first/garden-2": 42,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "-pa": {
+      "exit": 0,
+      "log": "",
+      "sameBytes": true
+    },
+    "-pz": {
+      "exit": 0,
+      "log": "",
+      "sameBytes": true
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    }
+  },
+  "short_overlay": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "first/garden-2": 42,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    }
+  },
+  "plain_overlay": {
+    "headers": {
+      "first/garden.ez": 70,
+      "first/garden": 40,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 40\nETF g2Eo"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 40\nETF g2Eo"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Eo"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Eo"
+    }
+  },
+  "explicit_archive": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "first/garden-2": 42,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    }
+  },
+  "directory_wins": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "first/garden-3": 43,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 43\nETF g2Er"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 43\nETF g2Er"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Er"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Er"
+    }
+  },
+  "equal_version": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "first/garden-2": 42,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    }
+  },
+  "invalid_archive": {
+    "headers": {
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    }
+  },
+  "wrong_subdir": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    }
+  },
+  "archive_no_code": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 49\nETF g2Ex"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Ex"
+    }
+  },
+  "empty_ebin": {
+    "headers": {
+      "first/garden-2.ez": 72,
+      "first/garden-2": 42,
+      "second root/garden-9": 49
+    },
+    "roots": [
+      "first",
+      "second root"
+    ],
+    "otp": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "clr": {
+      "exit": 0,
+      "log": ""
+    },
+    "beam": {
+      "exit": 0,
+      "log": ""
+    },
+    "match": true,
+    "sameBytes": true,
+    "erts": {
+      "exit": 0,
+      "log": "VALUE 42\nETF g2Eq"
+    },
+    "dotnet_clr": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    },
+    "dotnet_beam": {
+      "exit": 0,
+      "log": "ETF g2Eq"
+    }
+  }
+}

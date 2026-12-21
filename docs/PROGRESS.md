@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2634 - Unix include_lib
+
+[Ubuntu x86-64 and macOS ARM64](validation/part-2634/README.md) passed 38/38 per mode against native OTP 29.1.1. Both matched the Windows fixture outcomes.
+
 ## Part 2631 - Multiple library roots and archives
 
 [Windows OTP 29.1.1](validation/part-2631/README.md) matched all 38 library cases including 30 executions per mode and eight compiler rejections. Ordered roots and archive selection are shared by file compilers. P1 passed 30/30 in each mode.

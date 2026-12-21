@@ -1,8 +1,8 @@
 # Next steps
 
-## Part 2631 - ERL_LIBS and archive selection
+## Part 2634 - Library roots and archives
 
-Repeat the [Windows comparison](validation/part-2631/README.md) on Unix to verify the native path separator and filesystem behavior.
+Use the [Unix comparison](validation/part-2634/README.md) to check future library resolver changes alongside Windows.
 
 ## Part 2616 - Standard-stack C# initialization
 

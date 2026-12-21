@@ -1,0 +1,75 @@
+name: Unix include_lib comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 70
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the CLI and prepare a local package feed
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/feed artifacts/evidence
+          dotnet build src/Integration/Erlang.CSharp.MSBuild -c Release -m:1
+          dotnet pack tools/Build/Erlang.Tool -c Release --no-restore -o artifacts/feed -m:1
+          dotnet pack src/Integration/Erlang.CSharp.MSBuild -c Release --no-build -o artifacts/feed
+          dotnet tool install Erlang.Net.Tool --version 0.1.0 --source "$PWD/artifacts/feed" --tool-path artifacts/cli --no-cache
+      - name: Build OTP 29.1.1 from the pinned source
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git "$RUNNER_TEMP/otp-src"
+          cd "$RUNNER_TEMP/otp-src"
+          test "$(git rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+          (
+            ./configure --prefix="$RUNNER_TEMP/otp" --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et --without-ssl --without-crypto --without-ssh
+            make -j2
+            make install
+          ) > "$RUNNER_TEMP/otp-build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/otp-build.log"; exit 1; }
+      - name: Compare installed compilers and run all three hosts
+        run: |
+          set -euo pipefail
+          erl="$RUNNER_TEMP/otp/bin/erl"
+          otp_root=$("$erl" +S 2 -noshell -eval 'io:put_chars(code:root_dir()),halt().')
+          version=$(cat "$otp_root/releases/29/OTP_VERSION")
+          test "$version" = 29.1.1
+          {
+            git rev-parse HEAD
+            git -C "$RUNNER_TEMP/otp-src" rev-parse HEAD
+            echo "$version"
+            uname -sm
+            dotnet --version
+            python3 --version
+            "$erl" +S 2 -noshell -eval 'io:format("~s",[erlang:system_info(system_version)]),halt().'
+            shasum -a 256 artifacts/feed/*.nupkg
+          } | tee artifacts/evidence/environment.txt
+          python3 -B tools/Validation/differential/includes.py "$erl" artifacts/cli/erlang artifacts/feed | tee artifacts/evidence/run.log
+      - name: Preserve per-case observations
+        if: always()
+        run: |
+          mkdir -p artifacts/evidence
+          for report in artifacts/tmp*/includes.json; do
+            if test -f "$report"; then cp "$report" artifacts/evidence/; fi
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: include-lib-${{ runner.os }}-${{ runner.arch }}
+          path: artifacts/evidence/
