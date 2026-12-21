@@ -1,12 +1,6 @@
 name: Unix include_lib comparison
 on:
   workflow_dispatch:
-  push:
-    branches: [p1/include-lib-unix]
-    paths:
-      - '.github/workflows/include-lib-unix.yml'
-      - 'src/Compiler/**'
-      - 'tools/Validation/differential/**'
 permissions:
   contents: read
 jobs:
