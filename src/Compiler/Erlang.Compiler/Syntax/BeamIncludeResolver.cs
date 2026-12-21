@@ -197,15 +197,10 @@ internal sealed class BeamIncludeResolver(
         {
             return null;
         }
-        string application = Path.Combine(otpLibraryDirectory, parts[0]);
-        if (!Directory.Exists(application))
+        string? application = SelectApplication(otpLibraryDirectory, parts[0]);
+        if (application is null)
         {
-            string[] candidates = Directory.GetDirectories(otpLibraryDirectory, parts[0] + "-*");
-            if (candidates.Length != 1)
-            {
-                return null;
-            }
-            application = candidates[0];
+            return null;
         }
         string header = Path.GetFullPath(parts[1], application);
         string relative = Path.GetRelativePath(application, header);
@@ -214,5 +209,74 @@ internal sealed class BeamIncludeResolver(
             || !File.Exists(header)
             ? null
             : header;
+    }
+
+    // OTP code_server chooses a bundle for each name before checking ebin.
+    // The first path for the application (the prefix before '-') owns all its
+    // headers, even when the requested file exists only in an older version.
+    private static string? SelectApplication(string root, string application)
+    {
+        var winners = new Dictionary<string, Bundle>(StringComparer.Ordinal);
+        int count = 0;
+        foreach (string path in Directory.EnumerateFileSystemEntries(root, application + "*"))
+        {
+            string name = Path.GetFileName(path);
+            if (name != application && !name.StartsWith(application + "-", StringComparison.Ordinal))
+                continue;
+            count++;
+            Bundle candidate = Bundle.Parse(name);
+            if (!winners.TryGetValue(candidate.Name, out var best) || candidate.Precedes(best))
+                winners[candidate.Name] = candidate;
+        }
+
+        foreach (var bundle in winners.Values.OrderByDescending(item => item.Name, StringComparer.Ordinal))
+        {
+            string directory = Path.Combine(root, bundle.DirectoryName);
+            // Explicit source roots can contain a single unbuilt application.
+            if (count == 1 || Directory.Exists(Path.Combine(directory, "ebin")))
+                return directory;
+        }
+
+        return null;
+    }
+
+    private sealed record Bundle(string Name, string[] Version, string DirectoryName)
+    {
+        internal static Bundle Parse(string directory)
+        {
+            string basename = directory.EndsWith(".ez", StringComparison.Ordinal) ? directory[..^3] : directory;
+            string[] parts = basename.Split('-', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length > 1)
+            {
+                string[] version = parts[^1].Split('.', StringSplitOptions.RemoveEmptyEntries);
+                if (version.All(component => component.All(char.IsAsciiDigit)))
+                    return new Bundle(string.Join('-', parts[..^1]), version, directory);
+            }
+
+            return new Bundle(directory, ["0"], directory);
+        }
+
+        internal bool Precedes(Bundle other)
+        {
+            // Compare arbitrary-size decimal integers without narrowing to CLR version fields.
+            for (int i = 0; i < Math.Min(Version.Length, other.Version.Length); i++)
+            {
+                var left = Version[i].AsSpan().TrimStart('0');
+                var right = other.Version[i].AsSpan().TrimStart('0');
+                if (left.Length != right.Length)
+                    return left.Length > right.Length;
+                int order = left.SequenceCompareTo(right);
+                if (order != 0)
+                    return order > 0;
+            }
+            if (Version.Length != other.Version.Length)
+                return Version.Length > other.Version.Length;
+
+            bool archive = DirectoryName.EndsWith(".ez", StringComparison.Ordinal);
+            if (archive != other.DirectoryName.EndsWith(".ez", StringComparison.Ordinal))
+                return !archive;
+
+            return string.CompareOrdinal(DirectoryName, other.DirectoryName) > 0;
+        }
     }
 }

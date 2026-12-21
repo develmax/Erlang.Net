@@ -16,7 +16,7 @@ Each run copies the shared CLI fixtures, adds independent sources and renames tw
 
 Returns are ETF, compared by binary identity or by OTP exact term equality on decoding. Load refusal is a distinct expected outcome. Negative cases require exit 1, a category diagnostic and no artifact. Diagnostic text and offsets remain available for inspection. SHA-256 covers complete artifacts. Differing chunk names localize metadata drift. Absolute paths and timing make the JSON run-specific. The port probe invokes the standard Windows command interpreter with a fixed exit command and returns errors as data. Its outcome depends on child process permissions.
 
-Run `py -3 tools/Validation/differential/includes.py $erl $cli` separately for five compiler-only library directory controls. The printed directory contains includes.json. The command records compiler exits without treating differences as infrastructure failure.
+Run `py -3 tools/Validation/differential/includes.py $erl $cli $feed` for the independent library version checks. Each header returns its own integer. The driver compares compiled BEAM bytes and return values on ERTS and runs both CLR hosts against the local feed. Without the feed it skips both CLR executions. The printed directory contains includes.json. A discrepancy exits nonzero.
 
 Run the independent controls with the same arguments as the main suite.
 

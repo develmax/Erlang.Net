@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2630 - Library version selection
+
+The [Windows include_lib checks](validation/part-2630/includes.json) matched OTP 29.1.1 in all 16 cases, including 13 executed modules and three expected rejections. Each version supplies a distinct header value.
+
 ## Part 2628 - BEAM file compilation and import resolution
 
 The [Windows P1 comparison](validation/part-2628/table.md) matched OTP 29.1.1 in all 30 cases for generated C#, BEAM on ERTS and BEAM on .NET. All 24 generated images matched byte for byte. Six cases reject at compile time.
