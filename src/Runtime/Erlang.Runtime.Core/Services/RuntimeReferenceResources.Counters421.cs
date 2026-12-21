@@ -3,13 +3,13 @@ namespace Erlang;
 public sealed partial class RuntimeReferenceResources
 {
     // Identity index only. Entries own no backing root/host carrier.
-    private readonly Dictionary<CountersArray421, ReferenceResourceEntry> countersEntries596 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<CountersArray, ReferenceResourceEntry> countersEntries596 = new(ReferenceEqualityComparer.Instance);
 
-    internal ResourceReferenceTerm CreateCounters421(CountersGuestRoot421 root)
+    internal ResourceReferenceTerm CreateCounters421(CountersGuestRoot root)
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(closed, CountersOwnership596Names.Retired);
+            ObjectDisposedException.ThrowIf(closed, CountersOwnershipNames.Retired);
             if (countersEntries596.TryGetValue(root.Array, out ReferenceResourceEntry? known))
                 return new ResourceReferenceTerm(known);
             countersEntries596.EnsureCapacity(checked(countersEntries596.Count + 1));
@@ -30,9 +30,9 @@ public sealed partial class RuntimeReferenceResources
         }
     }
 
-    internal CountersResourceLease596? AcquireCounters421(ReferenceTerm reference)
+    internal CountersResourceLease? AcquireCounters421(ReferenceTerm reference)
     {
-        ReferenceResourceLease<CountersGuestRoot421>? acquired = Acquire<CountersGuestRoot421>(reference, ReferenceResourceKind.Counters421);
+        ReferenceResourceLease<CountersGuestRoot>? acquired = Acquire<CountersGuestRoot>(reference, ReferenceResourceKind.Counters421);
         if (acquired is null) return null;
         try
         {
@@ -47,7 +47,7 @@ public sealed partial class RuntimeReferenceResources
 
     // Parent owner calls only AFTER actual array physical retirement, outside
     // its own gate. Closing a registry entry must never force payload freeing.
-    internal void ForgetCounters596(CountersArray421 array)
+    internal void ForgetCounters596(CountersArray array)
     {
         lock (gate)
         {

@@ -2,16 +2,16 @@ namespace Erlang;
 
 internal sealed partial class NifImageBindings
 {
-    private NifNativeBindingTransition544? nativeTransition544;
+    private NifNativeBindingTransition? nativeTransition544;
     private bool closePreparation544;
 
-    internal NifNativeBindingTransition544 PrepareNativeTransition544(
+    internal NifNativeBindingTransition PrepareNativeTransition544(
         ProcessRuntime runtime,
         NifImageBindingReservation pending,
-        NifPreparedImageBindings544 prepared,
+        NifPreparedImageBindings prepared,
         NifNativeLibraryOwner candidate,
-        NativeResourceTypeTable527 resourceTable,
-        NifResourceImagePin524 loadingAuthority
+        NativeResourceTypeTable resourceTable,
+        NifResourceImagePin loadingAuthority
     )
     {
         ArgumentNullException.ThrowIfNull(runtime);
@@ -21,7 +21,7 @@ internal sealed partial class NifImageBindings
         ArgumentNullException.ThrowIfNull(resourceTable);
         ArgumentNullException.ThrowIfNull(loadingAuthority);
         // All promises/composite-drain/retirement storage precede Consume544.
-        var transition = new NifNativeBindingTransition544(this, pending, candidate);
+        var transition = new NifNativeBindingTransition(this, pending, candidate);
         lock (gate)
         {
             if (phase != NifImageBindingPhase.Initializing || closePreparation544
@@ -29,7 +29,7 @@ internal sealed partial class NifImageBindings
                 || !ReferenceEquals(resourceNames529, resourceTable)
                 || !loadingAuthority.IsActiveFor524(this) || activeCalls == 0
                 || !candidate.MatchesNextOwner544(runtime, Image))
-                throw new InvalidOperationException(NifNativeTransition544Names.Admission);
+                throw new InvalidOperationException(NifNativeTransitionNames.Admission);
             Dictionary<(string Name, int Arity), ErlangFunction> functions = prepared.Consume544(this, pending);
             transition.Arm544(functions, prepared.InstalledFunctions544);
             nativeTransition544 = transition;
@@ -55,7 +55,7 @@ internal sealed partial class NifImageBindings
         return true;
     }
 
-    internal bool NativeTransitionIsRetired544(NifNativeBindingTransition544 transition)
+    internal bool NativeTransitionIsRetired544(NifNativeBindingTransition transition)
     {
         lock (gate)
         {
@@ -66,15 +66,15 @@ internal sealed partial class NifImageBindings
     // Called ONLY after native zero and ROOT's pre-admitted resource publication
     // has acquired its writer, after releasing the normal scheduler barrier.
     internal void CommitNativeTransition544(
-        NifNativeBindingTransition544 transition,
-        NativeResourcePublication527 resourcePublication
+        NifNativeBindingTransition transition,
+        NativeResourcePublication resourcePublication
     )
     {
         lock (gate)
         {
             // These are token-integrity checks, never repeatable admission tests.
             if (!ReferenceEquals(nativeTransition544, transition) || transition.Completed544)
-                throw new InvalidOperationException(NifNativeTransition544Names.Foreign);
+                throw new InvalidOperationException(NifNativeTransitionNames.Foreign);
             // Resource names and functions observe the same binding state.
             // A close after admission installs retired callback ownership.
             resourcePublication.CommitAuthorizedUpgrade544(phase == NifImageBindingPhase.Retired);
@@ -96,12 +96,12 @@ internal sealed partial class NifImageBindings
         }
     }
 
-    internal void EndNativeVeto544(NifNativeBindingTransition544 transition)
+    internal void EndNativeVeto544(NifNativeBindingTransition transition)
     {
         lock (gate)
         {
             if (!ReferenceEquals(nativeTransition544, transition) || transition.Completed544)
-                throw new InvalidOperationException(NifNativeTransition544Names.Foreign);
+                throw new InvalidOperationException(NifNativeTransitionNames.Foreign);
             nativeTransition544 = null;
             transition.Complete544();
             // Do not complete pending or transfer candidate cleanup. The actual

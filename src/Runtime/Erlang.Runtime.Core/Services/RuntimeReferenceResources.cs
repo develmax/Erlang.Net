@@ -91,15 +91,15 @@ public sealed partial class RuntimeReferenceResources
                 try
                 {
                     if (entry.Kind == ReferenceResourceKind.PreparedBeam)
-                        producer = entry.Read<PreparedLoaderOwner807>().Retain807(PreparedLoaderLeaseKind807.Operation);
+                        producer = entry.Read<PreparedLoaderOwner>().Retain807(PreparedLoaderLeaseKind.Operation);
                     else if (entry.Kind == ReferenceResourceKind.Atomics413)
-                        producer = entry.Read<AtomicsGuestRoot413>().Array.RetainBacking586(AtomicsLeaseKind586.Producer);
+                        producer = entry.Read<AtomicsGuestRoot>().Array.RetainBacking586(AtomicsLeaseKind.Producer);
                     else if (entry.Kind == ReferenceResourceKind.Counters421)
-                        producer = entry.Read<CountersGuestRoot421>().Array.RetainBacking596(CountersLeaseKind596.Producer);
+                        producer = entry.Read<CountersGuestRoot>().Array.RetainBacking596(CountersLeaseKind.Producer);
                     else if (entry.Kind == ReferenceResourceKind.Regex411)
-                        producer = entry.Read<RePattern411>().Backing597.Retain(ReMagicLeaseKind597.Guest);
+                        producer = entry.Read<RePattern>().Backing597.Retain(ReMagicLeaseKind.Guest);
                     else if (entry.Kind == ReferenceResourceKind.BinarySearchPattern)
-                        producer = entry.Read<BinarySearchPattern>().Backing598.Retain598(BinaryProgramLeaseKind598.Guest);
+                        producer = entry.Read<BinarySearchPattern>().Backing598.Retain598(BinaryProgramLeaseKind.Guest);
                     else
                         return new ResourceReferenceTerm(entry);
                 }
@@ -123,14 +123,14 @@ public sealed partial class RuntimeReferenceResources
         // No registry gate is held across guest-heap publication or host acquisition.
         using (producer)
             return selected.PreparedBacking807 is { } prepared
-                ? OwnedTermInvocation506.AdmitRehydratedPrepared807(selected, prepared)
+                ? OwnedTermInvocation.AdmitRehydratedPrepared807(selected, prepared)
                 : selected.BinaryBacking598 is { } program
-                ? OwnedTermInvocation506.AdmitRehydratedBinary598(selected, program)
+                ? OwnedTermInvocation.AdmitRehydratedBinary598(selected, program)
                 : selected.RegexBacking597 is { } regex
-                ? OwnedTermInvocation506.AdmitRehydratedRegex597(selected, regex)
+                ? OwnedTermInvocation.AdmitRehydratedRegex597(selected, regex)
                 : selected.CountersBacking596 is { } counters
-                ? OwnedTermInvocation506.AdmitRehydratedCounters596(selected, counters)
-                : OwnedTermInvocation506.AdmitRehydratedAtomics586(selected, selected.AtomicsBacking586!);
+                ? OwnedTermInvocation.AdmitRehydratedCounters596(selected, counters)
+                : OwnedTermInvocation.AdmitRehydratedAtomics586(selected, selected.AtomicsBacking586!);
     }
 
     internal void Save(ReferenceResourceEntry entry)

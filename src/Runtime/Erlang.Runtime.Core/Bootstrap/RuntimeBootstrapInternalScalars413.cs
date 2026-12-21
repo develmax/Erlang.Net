@@ -7,7 +7,7 @@ public static class RuntimeBootstrapInternalScalars413
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(ErtsInternalScalarNativeNames413.Foreign, nameof(registry));
+            throw new ArgumentException(ErtsInternalScalarNativeNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallInternalScalars413(runtime);
     }

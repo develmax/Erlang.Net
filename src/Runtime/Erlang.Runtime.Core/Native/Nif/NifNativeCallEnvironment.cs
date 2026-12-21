@@ -23,7 +23,7 @@ internal sealed unsafe partial class NifNativeCallEnvironment : IDisposable
     }
     internal ModuleCodeImage? ModuleImage709 { get; }
     internal ModuleCodeImage Image => ModuleImage709
-        ?? throw new InvalidOperationException(NifNativeVmEnvironmentNames709.Moduleless);
+        ?? throw new InvalidOperationException(NifNativeVmEnvironmentNames.Moduleless);
     private readonly nint privateDataSnapshot557;
     internal nint PrivateData => initializingOwner557?.ReadInitializingPrivateData557() ?? privateDataSnapshot557;
     internal NifNativeFailureState Failure { get; }

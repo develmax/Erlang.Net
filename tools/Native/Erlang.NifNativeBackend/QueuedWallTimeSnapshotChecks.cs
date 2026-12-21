@@ -18,13 +18,13 @@ public static class QueuedWallTimeSnapshotChecks
             runtime,
             async context => await runtime.ScheduleDirtyNative419(
                 context,
-                DirtyNativeKind419.Io,
+                DirtyNativeKind.Io,
                 CpuStatisticsParameters.DirtyModule,
                 CpuStatisticsParameters.DirtyFunction,
                 Array.Empty<Term>(),
                 (owner, _) =>
             {
-                CpuStatisticsAccess.Require(DirtyNativeThread419.Read(owner) == DirtyNativeKind419.Io);
+                CpuStatisticsAccess.Require(DirtyNativeThread.Read(owner) == DirtyNativeKind.Io);
                 dirtyEntered.TrySetResult();
                 if (!dirtyRelease.Wait(CpuStatisticsParameters.Deadline)) throw new TimeoutException();
 
@@ -76,7 +76,7 @@ public static class QueuedWallTimeSnapshotChecks
             var late = SchedulerWallTimeSamples.Read(await CpuStatisticsAccess.Actor<Term>(runtime,
                 async context => await runtime.SampleSchedulerWallTime(context, true)));
             var before = SchedulerWallTimeSamples.Read(early);
-            int firstIo = runtime.ActorDispatchCapacity + DirtyNativeSchedulerNames419.WorkersPerKind + 1;
+            int firstIo = runtime.ActorDispatchCapacity + DirtyNativeSchedulerNames.WorkersPerKind + 1;
             long delta = late.Where(pair => pair.Key >= firstIo).Sum(pair => pair.Value.Active - before[pair.Key].Active);
             CpuStatisticsAccess.Require(delta * TimeSpan.TicksPerSecond / System.Diagnostics.Stopwatch.Frequency >= elapsed.UserTicks / 2);
         }

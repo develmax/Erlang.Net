@@ -23,7 +23,7 @@ public sealed partial class ProcessRuntime
 
     internal void ObserveIncomingTerm(Term term)
     {
-        if (term is Atom or Pid or ReferenceTerm or PortTerm or Cons or TupleTerm or MapTerm or NativeRecordTerm or HamtBitmapTerm429 ||
+        if (term is Atom or Pid or ReferenceTerm or PortTerm or Cons or TupleTerm or MapTerm or NativeRecordTerm or HamtBitmapTerm ||
             term is FunctionTerm)
             KnownNodes.Observe(term);
     }
@@ -60,9 +60,9 @@ public sealed partial class ProcessRuntime
                     foreach (Term item in tuple.Items)
                         Enqueue(item);
                     break;
-                case HamtBitmapTerm429 node:
+                case HamtBitmapTerm node:
                     if (hamtIndex429 is null || !ReferenceEquals(hamtIndex429.Domain, node.Domain))
-                        throw new ArgumentException(HamtIndexNames429.Foreign, nameof(root));
+                        throw new ArgumentException(HamtIndexNames.Foreign, nameof(root));
                     foreach (Term child in node.Children) Enqueue(child);
                     break;
                 case MapTerm map:

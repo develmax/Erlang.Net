@@ -127,7 +127,7 @@ internal sealed partial class RuntimeEtsFoundation(ProcessRuntime runtime, objec
                 var table = Resolve(identifier);
                 if (!ReferenceEquals(table, admitted)) throw new InvalidOperationException(RuntimeEtsFoundationNames.InvalidTable);
                 RequireAccess(context, table, true);
-                if (table.Primary420 is not null) throw new InvalidOperationException(EtsIndexNames420.RawMutation);
+                if (table.Primary420 is not null) throw new InvalidOperationException(EtsIndexNames.RawMutation);
                 long id = checked(table.LastObjectId + 1);
                 var slot = new RuntimeEtsObjectSlot(id, staged);
                 slot.Link = table.ObjectOrder.AddLast(slot);
@@ -180,7 +180,7 @@ internal sealed partial class RuntimeEtsFoundation(ProcessRuntime runtime, objec
             RequireActor(context);
             var table = Resolve(identifier);
             RequireAccess(context, table, true);
-            if (table.Primary420 is not null) throw new InvalidOperationException(EtsIndexNames420.RawMutation);
+            if (table.Primary420 is not null) throw new InvalidOperationException(EtsIndexNames.RawMutation);
             if (!table.Objects.Remove(objectId, out retired)) return false;
             table.ObjectOrder.Remove(retired.Link!);
         }

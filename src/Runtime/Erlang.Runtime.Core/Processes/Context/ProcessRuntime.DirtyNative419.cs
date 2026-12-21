@@ -2,11 +2,11 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private DirtyNativeOwner419? dirtyNative419;
+    private DirtyNativeOwner? dirtyNative419;
 
     internal ValueTask<Term> ScheduleDirtyNative419(
         ProcessContext context,
-        DirtyNativeKind419 kind,
+        DirtyNativeKind kind,
         string module,
         string function,
         IReadOnlyList<Term> arguments,
@@ -14,16 +14,16 @@ public sealed partial class ProcessRuntime
         Action<Task>? physicalSettlement521 = null
     )
     {
-        DirtyNativeOwner419 owner;
+        DirtyNativeOwner owner;
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DirtyNativeNames419.Foreign, nameof(context));
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DirtyNativeNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
             owner = GetDirtyNativeOwner419();
         }
 
-        var scheduler = context.ActorTaskScheduler ?? throw new InvalidOperationException(DirtyNativeNames419.NoContext);
+        var scheduler = context.ActorTaskScheduler ?? throw new InvalidOperationException(DirtyNativeNames.NoContext);
         Task<Term> pending = owner.Enqueue(
             context,
             kind,

@@ -159,12 +159,12 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    internal NifNativeBindingTransition544 PrepareNativeUpgrade544(
+    internal NifNativeBindingTransition PrepareNativeUpgrade544(
         NifImageLoadReservation reservation,
         NifImageBindingReservation binding,
-        NifPreparedImageBindings544 prepared,
+        NifPreparedImageBindings prepared,
         NifNativeLibraryOwner candidate,
-        NativeResourceLoadTransaction527 resources
+        NativeResourceLoadTransaction resources
     )
     {
         using var modification = CodeModification.Enter();

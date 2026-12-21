@@ -1,10 +1,10 @@
 namespace Erlang;
 
-internal static partial class NativeMapMaterialization505
+internal static partial class NativeMapMaterialization
 {
     internal static MapTerm PublishCopied510(
         ProcessRuntime runtime,
-        NativeMapMaterializedLayout505 original,
+        NativeMapMaterializedLayout original,
         KeyValuePair<Term, Term>[] physical,
         HamtViewNode? root,
         KeyValuePair<Term, Term>[] canonical,
@@ -13,8 +13,8 @@ internal static partial class NativeMapMaterialization505
     )
     {
         if (!original.Matches(runtime))
-            throw new NotSupportedException(NativeMapCopy510Names.ForeignDomain);
-        var layout = new NativeMapMaterializedLayout505(
+            throw new NotSupportedException(NativeMapCopyNames.ForeignDomain);
+        var layout = new NativeMapMaterializedLayout(
             runtime,
             original.Domain,
             physical,

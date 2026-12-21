@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    internal NativeDistributionBinding457 BindNativeDistribution457(PortTerm port, RuntimeDistributionPendingEntry entry)
+    internal NativeDistributionBinding BindNativeDistribution457(PortTerm port, RuntimeDistributionPendingEntry entry)
     {
         lock (gate)
         {

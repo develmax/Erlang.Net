@@ -18,16 +18,16 @@ internal static class RuntimeNativePrimitiveNames
     ];
     internal static readonly (string Function, int Arity)[] EtsSignatures =
     [
-        (RuntimeEtsFacetNames407.New, 2),
-        (RuntimeEtsFacetNames407.Whereis, 1),
-        (RuntimeEtsFacetNames407.Insert, 2),
-        (RuntimeEtsFacetNames407.Lookup, 2),
-        (RuntimeEtsFacetNames407.Member, 2),
-        (RuntimeEtsFacetNames407.Delete, 1),
-        (RuntimeEtsFacetNames407.Delete, 2),
-        (RuntimeEtsFacetNames407.Select, 2),
-        (RuntimeEtsLookupNames411.Function, 3),
-        (RuntimeEtsLookupNames411.Function, 4),
-        (RuntimeEtsMatchNames411.Function, 2)
+        (RuntimeEtsFacetNames.New, 2),
+        (RuntimeEtsFacetNames.Whereis, 1),
+        (RuntimeEtsFacetNames.Insert, 2),
+        (RuntimeEtsFacetNames.Lookup, 2),
+        (RuntimeEtsFacetNames.Member, 2),
+        (RuntimeEtsFacetNames.Delete, 1),
+        (RuntimeEtsFacetNames.Delete, 2),
+        (RuntimeEtsFacetNames.Select, 2),
+        (RuntimeEtsLookupNames.Function, 3),
+        (RuntimeEtsLookupNames.Function, 4),
+        (RuntimeEtsMatchNames.Function, 2)
     ];
 }

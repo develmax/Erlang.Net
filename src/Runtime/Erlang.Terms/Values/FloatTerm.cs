@@ -7,10 +7,10 @@ namespace Erlang;
 public sealed class FloatTerm : Term
 {
     private readonly double portableValue;
-    internal IOwnedFloatStorage556? OwnedStorage556 { get; }
+    internal IOwnedFloatStorage? OwnedStorage556 { get; }
     public double Value => OwnedStorage556?.ReadFloat556() ?? portableValue;
 
-    internal FloatTerm(IOwnedFloatStorage556 storage) => OwnedStorage556 = storage;
+    internal FloatTerm(IOwnedFloatStorage storage) => OwnedStorage556 = storage;
 
     public FloatTerm(double value)
     {

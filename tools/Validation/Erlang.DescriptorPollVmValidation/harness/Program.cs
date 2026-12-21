@@ -6,13 +6,13 @@ var results = new List<object>();
 bool passed = true;
 try
 {
-    if (args.Length != 2 || !OperatingSystem.IsLinux()) throw new PlatformNotSupportedException(PollVmNames1570.Contract);
-    string[] selected = args[0] == PollVmNames1570.All ? PollVmNames1570.Cases : [args[0]];
+    if (args.Length != 2 || !OperatingSystem.IsLinux()) throw new PlatformNotSupportedException(PollVmNames.Contract);
+    string[] selected = args[0] == PollVmNames.All ? PollVmNames.Cases : [args[0]];
     foreach (string name in selected)
     {
         try
         {
-            object result = await PollVmChecks1570.Run(name);
+            object result = await PollVmChecks.Run(name);
             results.Add(new { Name = name, Passed = true, Result = result });
         }
         catch (Exception error)

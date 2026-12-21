@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     private readonly Dictionary<long, ManagedFunctionDispatchEntry> functionEntries = new();
 
@@ -16,7 +16,7 @@ internal sealed partial class ProcessTermHeap506
             {
                 _ = IsOwnedLocal(value);
                 if (CanSkipEmptyFunctionEnvironment463(value)) continue;
-                foreach (Term child in NativeMapOwnedRoots510.Children(value)) pending.Push(child);
+                foreach (Term child in NativeMapOwnedRoots.Children(value)) pending.Push(child);
                 continue;
             }
             if (runtime.IsSharingLiteral425(value) || prepared.StableGlobals.Contains(value) || value is Atom or Nil || IsImmediateInteger559(value)) continue;
@@ -31,7 +31,7 @@ internal sealed partial class ProcessTermHeap506
         return true;
     }
 
-    private FunctionTerm CreateCanonicalLocalFunction(PreparedCanonicalFunction prepared, ProcessTermConstruction514 construction)
+    private FunctionTerm CreateCanonicalLocalFunction(PreparedCanonicalFunction prepared, ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate) || !construction.Contains(prepared.Function) || !HasActualFunctionEnvironment(prepared))
             throw new InvalidOperationException(HeapFunctionLayout.Invalid);
@@ -44,7 +44,7 @@ internal sealed partial class ProcessTermHeap506
         construction.PrepareFunctionTracking();
         functionEntries.EnsureCapacity(checked(functionEntries.Count + 1));
         ManagedFunctionDispatchEntry? entry = null;
-        ProcessTermSequence506? block = null;
+        ProcessTermSequence? block = null;
         bool bound = false;
         try
         {
@@ -82,7 +82,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal FunctionTerm CreateImportedFunction(HeapFunctionRebinding rebound, ProcessTermConstruction514 construction)
+    internal FunctionTerm CreateImportedFunction(HeapFunctionRebinding rebound, ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate) || !construction.Contains(rebound.Source))
             throw new InvalidOperationException(HeapFunctionLayout.Invalid);
@@ -97,7 +97,7 @@ internal sealed partial class ProcessTermHeap506
         return CreateCanonicalLocalFunction(prepared, construction);
     }
 
-    internal void RollbackFunctionBlocks(IReadOnlyList<ProcessTermSequence506> created)
+    internal void RollbackFunctionBlocks(IReadOnlyList<ProcessTermSequence> created)
     {
         lock (Gate)
             foreach (var block in created)
@@ -116,11 +116,11 @@ internal sealed partial class ProcessTermHeap506
             }
     }
 
-    private ManagedFunctionDispatchEntry RequireFunctionEntry(ProcessTermSequence506 block, out int arity)
+    private ManagedFunctionDispatchEntry RequireFunctionEntry(ProcessTermSequence block, out int arity)
     {
         if (!ReferenceEquals(block.Owner, this) || !blocks.TryGetValue(block.Identity, out var live)
             || !ReferenceEquals(block, live) || !functionEntries.TryGetValue(block.Identity, out var entry))
-            throw new ObjectDisposedException(nameof(ProcessTermSequence506));
+            throw new ObjectDisposedException(nameof(ProcessTermSequence));
         nuint header = block.Slab.Cells.ReadHeader526(block.AllocationOffset526);
         arity = (int)(header >> HeapFunctionLayout.ArityShift) & byte.MaxValue;
         int count = (int)(header >> HeapFunctionLayout.EnvironmentShift) & byte.MaxValue;
@@ -133,7 +133,7 @@ internal sealed partial class ProcessTermHeap506
         return entry;
     }
 
-    internal int ReadFunctionArity(ProcessTermSequence506 block)
+    internal int ReadFunctionArity(ProcessTermSequence block)
     {
         if (Monitor.IsEntered(Gate))
         {
@@ -149,7 +149,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal IReadOnlyList<Term> ReadFunctionEnvironment(ProcessTermSequence506 block)
+    internal IReadOnlyList<Term> ReadFunctionEnvironment(ProcessTermSequence block)
     {
         if (Monitor.IsEntered(Gate))
         {
@@ -165,12 +165,12 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal async ValueTask<Term> InvokeFunctionBody(ProcessTermSequence506 block, ITermExecutionContext context, IReadOnlyList<Term> arguments)
+    internal async ValueTask<Term> InvokeFunctionBody(ProcessTermSequence block, ITermExecutionContext context, IReadOnlyList<Term> arguments)
     {
         if (context is not ProcessContext process || !ReferenceEquals(process.Runtime, runtime)
             || !ReferenceEquals(process.TermHeap506, this) || process.CurrentOwned506 is not { IsDisposed: false } invocation)
             throw new InvalidOperationException(HeapFunctionLayout.Invalid);
-        ProcessTermBorrow506 borrow;
+        ProcessTermBorrow borrow;
         FunctionTerm function;
         lock (Gate)
         {

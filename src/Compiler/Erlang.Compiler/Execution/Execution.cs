@@ -2,14 +2,14 @@ namespace Erlang.Compiler;
 
 public static partial class Execution
 {
-    private sealed record Selection(Clause Clause, Dictionary<string, Term> Bindings) : IGuestMailboxSelection593
+    private sealed record Selection(Clause Clause, Dictionary<string, Term> Bindings) : IGuestMailboxSelection
     {
-        private ProcessTermFrame506? receiveCandidate593;
+        private ProcessTermFrame? receiveCandidate593;
 
-        public void AttachMailboxCandidate593(ProcessTermFrame506 candidate)
+        public void AttachMailboxCandidate593(ProcessTermFrame candidate)
         {
             if (receiveCandidate593 is not null)
-                throw new InvalidOperationException(MailboxCustody593Names.DuplicateReceiveCandidate);
+                throw new InvalidOperationException(MailboxCustodyNames.DuplicateReceiveCandidate);
             receiveCandidate593 = candidate;
         }
 
@@ -22,9 +22,9 @@ public static partial class Execution
 
         public void Dispose() => Interlocked.Exchange(ref receiveCandidate593, null)?.Dispose();
     }
-    private sealed class SourceReceiveSelector593(
+    private sealed class SourceReceiveSelector(
         IReadOnlyList<Clause> clauses, Dictionary<string, Term> parent, ProcessContext context
-    ) : ISourceMailboxSelector593<Selection>
+    ) : ISourceMailboxSelector<Selection>
     {
         public ProcessContext Context => context;
 
@@ -37,13 +37,13 @@ public static partial class Execution
             );
     }
 
-    private sealed class TailCall(string function, IReadOnlyList<Term> arguments, ModuleCodeImage? image) : Exception, IOwnedControlTransfer506
+    private sealed class TailCall(string function, IReadOnlyList<Term> arguments, ModuleCodeImage? image) : Exception, IOwnedControlTransfer
     {
         public string Function { get; } = function; public IReadOnlyList<Term> Arguments { get; } = arguments;
         public ModuleCodeImage? Image { get; } = image;
 
-        Exception IOwnedControlTransfer506.TransferTerms506(Func<Term, Term> publish)
-            => new TailCall(Function, SourceContinuationPayload506.Arguments(Arguments, publish), Image);
+        Exception IOwnedControlTransfer.TransferTerms506(Func<Term, Term> publish)
+            => new TailCall(Function, SourceContinuationPayload.Arguments(Arguments, publish), Image);
     }
 
     public static ValueTask<Term> EvaluateAsync(Expr expression, ProcessContext context)
@@ -76,7 +76,7 @@ public static partial class Execution
         {
             throw owned.Transfer(compiler?.Transfer(error) ?? error);
         }
-        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(compiler?.TransferControl506(control) ?? control);
         }
@@ -126,7 +126,7 @@ public static partial class Execution
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }
@@ -203,7 +203,7 @@ public static partial class Execution
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }
@@ -403,7 +403,7 @@ public static partial class Execution
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }
@@ -845,7 +845,7 @@ public static partial class Execution
                         );
 
                         if (roots is not null && i + 1 < s.Items.Count)
-                            roots.PublishCompletedStatement(SourceContinuationLiveness511.CompleteStatement(s, i, b));
+                            roots.PublishCompletedStatement(SourceContinuationLiveness.CompleteStatement(s, i, b));
                     }
 
                     return result;
@@ -1202,7 +1202,7 @@ public static partial class Execution
                         module
                     );
 
-                    var matcher593 = new SourceReceiveSelector593(x.Clauses, b, ctx);
+                    var matcher593 = new SourceReceiveSelector(x.Clauses, b, ctx);
                     var selection = timeout is null
                         ? await ctx.ReceiveSourceSelecting593(matcher593)
                         : await ctx.ReceiveSourceSelecting593(matcher593, timeout);

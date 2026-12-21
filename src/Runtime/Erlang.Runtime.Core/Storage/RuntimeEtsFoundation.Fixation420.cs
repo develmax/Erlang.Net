@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class RuntimeEtsFoundation
 {
-    private readonly Dictionary<Pid, LinkedList<RuntimeEtsFixation420>> fixingProcesses420 = new();
+    private readonly Dictionary<Pid, LinkedList<RuntimeEtsFixation>> fixingProcesses420 = new();
 
     internal async ValueTask<Term> CoreSafeFix420(ProcessContext context, Term identifier, Term requested)
     {
@@ -10,7 +10,7 @@ internal sealed partial class RuntimeEtsFoundation
         lock (gate)
         {
             var table = CoreResolve407(context, identifier, false);
-            if (requested is not Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } value) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            if (requested is not Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } value) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
             if (value.Name == ErlangBooleanAtoms.True)
             {
                 var started = table.FixedCount420 == 0 ? ErlangClockState.MonotonicNanoseconds : table.FixedAtMonotonic420;
@@ -23,9 +23,9 @@ internal sealed partial class RuntimeEtsFoundation
                 }
                 else
                 {
-                    var fixation = new RuntimeEtsFixation420(context.Self, table);
-                    var tableNode = new LinkedListNode<RuntimeEtsFixation420>(fixation);
-                    var processNode = new LinkedListNode<RuntimeEtsFixation420>(fixation);
+                    var fixation = new RuntimeEtsFixation(context.Self, table);
+                    var tableNode = new LinkedListNode<RuntimeEtsFixation>(fixation);
+                    var processNode = new LinkedListNode<RuntimeEtsFixation>(fixation);
                     bool fresh = !fixingProcesses420.TryGetValue(context.Self, out var list);
                     list ??= new();
                     table.Fixations420.EnsureCapacity(checked(table.Fixations420.Count + 1));
@@ -43,7 +43,7 @@ internal sealed partial class RuntimeEtsFoundation
             }
             else if (table.Fixations420.TryGetValue(context.Self, out var fixation))
             {
-                EtsIndexChange420? change = table.FixedCount420 == 1 ? CoreStageIndex420(
+                EtsIndexChange? change = table.FixedCount420 == 1 ? CoreStageIndex420(
                     table,
                     CoreRows420(table),
                     Array.Empty<RuntimeEtsStoredObject>(),
@@ -66,7 +66,7 @@ internal sealed partial class RuntimeEtsFoundation
         return Term.A(ErlangBooleanAtoms.True);
     }
 
-    private void CoreRemoveFixation420(RuntimeEtsFixation420 fixation)
+    private void CoreRemoveFixation420(RuntimeEtsFixation fixation)
     {
         if (!fixation.Active) return;
         fixation.Active = false;
@@ -93,14 +93,14 @@ internal sealed partial class RuntimeEtsFoundation
     private void CoreRetireTableFixations420(RuntimeEtsFoundationTable table)
     {
         if (table.FixedOrder420.Count == 0) return;
-        var empty = new LinkedList<RuntimeEtsFixation420>();
+        var empty = new LinkedList<RuntimeEtsFixation>();
         var retirement = CorePrepareFixationJob420(table.FixedOrder420, null);
         table.FixedOrder420 = empty;
         table.FixedCount420 = 0;
         retirement.Execution = retirement.ExecuteAsync();
     }
 
-    private RuntimeEtsRetirement CorePrepareFixationJob420(LinkedList<RuntimeEtsFixation420> rows, Pid? actor)
+    private RuntimeEtsRetirement CorePrepareFixationJob420(LinkedList<RuntimeEtsFixation> rows, Pid? actor)
     {
         var retirement = new RuntimeEtsRetirement(this, new(), actor) { Fixations420 = rows };
         retirements.EnsureCapacity(checked(retirements.Count + 1));
@@ -129,7 +129,7 @@ internal sealed partial class RuntimeEtsFoundation
             if (retirement.Fixations420?.First is not { } first) return false;
             var fixation = first.Value;
             var table = fixation.Table;
-            EtsIndexChange420? change = fixation.Active && !closed && !table.Retired && ReferenceEquals(fixation.TableLink?.List, table.FixedOrder420) && table.FixedCount420 == fixation.Count
+            EtsIndexChange? change = fixation.Active && !closed && !table.Retired && ReferenceEquals(fixation.TableLink?.List, table.FixedOrder420) && table.FixedCount420 == fixation.Count
              ? CoreStageIndex420(
                  table,
                  CoreRows420(table),
@@ -161,12 +161,12 @@ internal sealed partial class RuntimeEtsFoundation
         lock (gate)
         {
             var table = CoreResolve407(context, identifier, false);
-            if (requested is not Integer position || position.Value < 0 || position.Value > RuntimeEtsCoreNames407.MaximumSmall64) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
-            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames420.InvalidIndex);
-            long extent = index.Kind == EtsCoreTableKind407.OrderedSet ? index.Ordered.LongLength : index.BucketCount;
-            if (position.Value == extent) return Term.A(EtsTraversalNames416.End);
-            if (position.Value > extent) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
-            IEnumerable<RuntimeEtsObjectSlot> rows = index.Kind == EtsCoreTableKind407.OrderedSet ? index.Ordered[(int)position.Value].Rows : index.Buckets[(int)position.Value].SelectMany(group => group.Rows);
+            if (requested is not Integer position || position.Value < 0 || position.Value > RuntimeEtsCoreNames.MaximumSmall64) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
+            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
+            long extent = index.Kind == EtsCoreTableKind.OrderedSet ? index.Ordered.LongLength : index.BucketCount;
+            if (position.Value == extent) return Term.A(EtsTraversalNames.End);
+            if (position.Value > extent) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
+            IEnumerable<RuntimeEtsObjectSlot> rows = index.Kind == EtsCoreTableKind.OrderedSet ? index.Ordered[(int)position.Value].Rows : index.Buckets[(int)position.Value].SelectMany(group => group.Rows);
 
             return Cons.From(rows.Select(slot => CoreRead407(slot.Payload, context.Cancellation)));
         }

@@ -3,13 +3,13 @@ namespace Erlang;
 internal sealed partial class BeamLocalFrame : IDisposable
 {
     private readonly BeamRegisterSlot[]? values;
-    private readonly ProcessOwnedWordLease504? storage504;
-    private readonly ProcessWordExecution504? words504;
+    private readonly ProcessOwnedWordLease? storage504;
+    private readonly ProcessWordExecution? words504;
     private readonly int slots;
     private BeamFrameIdentity? identity;
     private int handlerCount;
     private readonly ProcessContext? context507;
-    private readonly BeamOwnedRoots507? roots507;
+    private readonly BeamOwnedRoots? roots507;
 
     internal BeamLocalFrame(int slots) : this(
         slots,
@@ -19,7 +19,7 @@ internal sealed partial class BeamLocalFrame : IDisposable
     )
     { }
 
-    internal BeamLocalFrame(int slots, ProcessWordExecution504? words) : this(
+    internal BeamLocalFrame(int slots, ProcessWordExecution? words) : this(
         slots,
         words,
         null,
@@ -27,7 +27,7 @@ internal sealed partial class BeamLocalFrame : IDisposable
     )
     { }
 
-    internal BeamLocalFrame(int slots, ProcessWordExecution504? words, ProcessContext? context) : this(
+    internal BeamLocalFrame(int slots, ProcessWordExecution? words, ProcessContext? context) : this(
         slots,
         words,
         null,
@@ -38,7 +38,7 @@ internal sealed partial class BeamLocalFrame : IDisposable
 
     private BeamLocalFrame(
         int slots,
-        ProcessWordExecution504? words,
+        ProcessWordExecution? words,
         BeamFrameIdentity? identity,
         int handlerCount,
         ProcessContext? context = null
@@ -271,6 +271,6 @@ internal sealed partial class BeamLocalFrame : IDisposable
             rootFailure = failure;
         }
         // Both actual releases ran before any aggregate allocation.
-        BeamRootFrame553.ThrowCleanup(storeFailure, rootFailure);
+        BeamRootFrame.ThrowCleanup(storeFailure, rootFailure);
     }
 }

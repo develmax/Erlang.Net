@@ -6,7 +6,7 @@ public static class RuntimeBootstrapAllocatorGather434
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(AllocatorGatherNames434.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(AllocatorGatherNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallAllocatorGather434(runtime);
     }

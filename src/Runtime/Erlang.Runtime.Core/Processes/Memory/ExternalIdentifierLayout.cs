@@ -16,15 +16,15 @@ internal static class ExternalIdentifierLayout
     internal const string Invalid = "Invalid external identifier descriptor";
     internal const string Platform = "External identifier descriptors require little-endian 32-bit or 64-bit words";
 
-    internal static bool IsKind(NativeOffheapKind576 kind) => kind is NativeOffheapKind576.ExternalPid
-        or NativeOffheapKind576.ExternalPort or NativeOffheapKind576.ExternalReference;
+    internal static bool IsKind(NativeOffheapKind kind) => kind is NativeOffheapKind.ExternalPid
+        or NativeOffheapKind.ExternalPort or NativeOffheapKind.ExternalReference;
 
-    internal static nuint Header(NativeOffheapKind576 kind, int dataWords)
+    internal static nuint Header(NativeOffheapKind kind, int dataWords)
         => ((nuint)(HeadWords + dataWords - 1) << HeaderShift) | (kind switch
         {
-            NativeOffheapKind576.ExternalPid => PidTag,
-            NativeOffheapKind576.ExternalPort => PortTag,
-            NativeOffheapKind576.ExternalReference => ReferenceTag,
+            NativeOffheapKind.ExternalPid => PidTag,
+            NativeOffheapKind.ExternalPort => PortTag,
+            NativeOffheapKind.ExternalReference => ReferenceTag,
             _ => throw new InvalidOperationException(Invalid)
         });
 }

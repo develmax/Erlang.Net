@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class RuntimeMailboxRootOwner593
+internal sealed partial class RuntimeMailboxRootOwner
 {
     private Task? suspensionAckCleanup172;
     private SemaphoreSlim? suspensionAckChanged172;
@@ -35,7 +35,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
         {
             while (true)
             {
-                MailboxPayloadLease593? ready = null;
+                MailboxPayloadLease? ready = null;
                 lock (gate)
                 {
                     if (closed) return;

@@ -42,7 +42,7 @@ public static class RuntimeBootstrapFileSystem
             return ValueTask.FromResult<Term>(purger!.Pid);
 
         return ValueTask.FromResult<Term>(context.Runtime.SpawnTraced(
-            RuntimeVmSpawnInput641.Mfa641(module, function, values),
+            RuntimeVmSpawnInput.Mfa641(module, function, values),
             context,
             false,
             SequenceSpawnDescription.Module(

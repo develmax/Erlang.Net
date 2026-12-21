@@ -12,7 +12,7 @@ public sealed partial class ProcessContext
             return;
         if (!RuntimeActorExecutionTurn.IsOwnedBy(this) || CurrentOwned506 is not null
             || Volatile.Read(ref Terminated) || Runtime.IsHaltRequested)
-            throw new InvalidOperationException(RuntimeProcessPayloadNames641.Invalid);
+            throw new InvalidOperationException(RuntimeProcessPayloadNames.Invalid);
         Cancellation.ThrowIfCancellationRequested();
         ordinaryGuestCollector = true;
         // Existing lifecycle admission serializes heap creation with VM drain.

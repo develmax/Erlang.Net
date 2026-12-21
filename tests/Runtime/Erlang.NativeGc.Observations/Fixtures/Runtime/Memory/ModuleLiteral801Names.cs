@@ -56,8 +56,8 @@ public static class ModuleLiteral801Names
     internal const string Export = "Export";
     internal const string Purge = "PurgeModule";
     internal const string Storage = "OwnedStorage506";
-    internal const string HeapType = "Erlang.ProcessTermHeap506";
-    internal const string NativeChildrenType = "Erlang.NativeMapOwnedRoots510";
+    internal const string HeapType = "Erlang.ProcessTermHeap";
+    internal const string NativeChildrenType = "Erlang.NativeMapOwnedRoots";
     internal const string Children = "Children";
     internal const string StorageMethod = "Storage";
     internal const string Owner = "Owner";

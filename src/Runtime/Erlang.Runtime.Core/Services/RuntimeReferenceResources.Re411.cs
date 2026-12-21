@@ -2,13 +2,13 @@ namespace Erlang;
 
 public sealed partial class RuntimeReferenceResources
 {
-    private readonly Dictionary<ReMagicBacking597, ReferenceResourceEntry> regexEntries597 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<ReMagicBacking, ReferenceResourceEntry> regexEntries597 = new(ReferenceEqualityComparer.Instance);
 
-    internal ResourceReferenceTerm CreateRegex411(RePattern411 pattern)
+    internal ResourceReferenceTerm CreateRegex411(RePattern pattern)
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(closed, ReMagicNames597.Closed);
+            ObjectDisposedException.ThrowIf(closed, ReMagicNames.Closed);
             if (regexEntries597.TryGetValue(pattern.Backing597, out var previous)) return new ResourceReferenceTerm(previous);
             regexEntries597.EnsureCapacity(checked(regexEntries597.Count + 1));
             var reference = Create(ReferenceResourceKind.Regex411, pattern);
@@ -28,10 +28,10 @@ public sealed partial class RuntimeReferenceResources
         }
     }
 
-    internal ReferenceResourceLease<RePattern411>? AcquireRegex411(ReferenceTerm reference)
-        => Acquire<RePattern411>(reference, ReferenceResourceKind.Regex411);
+    internal ReferenceResourceLease<RePattern>? AcquireRegex411(ReferenceTerm reference)
+        => Acquire<RePattern>(reference, ReferenceResourceKind.Regex411);
 
-    internal void ForgetRegex597(ReMagicBacking597 backing)
+    internal void ForgetRegex597(ReMagicBacking backing)
     {
         lock (gate)
         {

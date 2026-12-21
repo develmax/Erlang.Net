@@ -10,7 +10,7 @@ internal sealed partial class RuntimeMicrostateRequest
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
         if (Volatile.Read(ref localSource1171) != 0)
-            throw new InvalidOperationException(RuntimeMicrostateOperationNames1171.Phase);
+            throw new InvalidOperationException(RuntimeMicrostateOperationNames.Phase);
 
         remoteCount1171 = count;
     }
@@ -18,7 +18,7 @@ internal sealed partial class RuntimeMicrostateRequest
     internal void ApplyLocalUnmanaged1171()
     {
         if (Interlocked.CompareExchange(ref localSource1171, 1, 0) != 0)
-            throw new InvalidOperationException(RuntimeMicrostateOperationNames1171.Phase);
+            throw new InvalidOperationException(RuntimeMicrostateOperationNames.Phase);
 
         foreach (RuntimeMicrostateRecord record in Unmanaged)
         {
@@ -39,7 +39,7 @@ internal sealed partial class RuntimeMicrostateRequest
     {
         int expected = Action == RuntimeMicrostateAction.Gather ? remoteCount1171 : 0;
         if (rows.Length != expected)
-            throw new InvalidDataException(RuntimeMicrostateOperationNames1171.Roster);
+            throw new InvalidDataException(RuntimeMicrostateOperationNames.Roster);
 
         for (int index = rows.Length; index != 0;)
         {
@@ -60,7 +60,7 @@ internal sealed partial class RuntimeMicrostateRequest
     {
         if (Volatile.Read(ref localSource1171) == 0
             || Interlocked.CompareExchange(ref finishedSource1171, 1, 0) != 0)
-            throw new InvalidOperationException(RuntimeMicrostateOperationNames1171.Phase);
+            throw new InvalidOperationException(RuntimeMicrostateOperationNames.Phase);
 
         try
         {
@@ -82,7 +82,7 @@ internal sealed partial class RuntimeMicrostateRequest
     }
 
     internal void BindStatisticsTrapLifetime1171(
-        RuntimeSchedulerAuxiliaryBatch420 batch,
+        RuntimeSchedulerAuxiliaryBatch batch,
         StatisticsTrapRequest trap,
         Task physical,
         Action<Exception> abort

@@ -8,7 +8,7 @@ public sealed partial class RuntimeDistributionPending
         DistributionConnectedEntry connected,
         SequenceSpawnDescription description,
         ProcessSpawnRequestOptions options,
-        RuntimeProcessPayload641 prepared641
+        RuntimeProcessPayload prepared641
     )
     {
         var input641 = prepared641.Borrow641(caller);

@@ -2,10 +2,10 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    internal Task<RuntimeAsyncAccountingCapture1170?> CaptureAsyncAccounting1170Async(ProcessContext caller, ulong epoch)
+    internal Task<RuntimeAsyncAccountingCapture?> CaptureAsyncAccounting1170Async(ProcessContext caller, ulong epoch)
     {
-        RuntimeDriverFrontend422? frontend;
-        RuntimeAsyncAccountingFrontendLease1170? lease;
+        RuntimeDriverFrontend? frontend;
+        RuntimeAsyncAccountingFrontendLease? lease;
         lock (gate)
         {
             RequireEtsFoundationActor(caller);
@@ -15,7 +15,7 @@ public sealed partial class ProcessRuntime
             lease = frontend?.TryAcquireAsyncAccounting1170();
         }
         // Statistics never starts/awaits an installing backend or invents rows.
-        if (frontend is null || lease is null) return Task.FromResult<RuntimeAsyncAccountingCapture1170?>(null);
+        if (frontend is null || lease is null) return Task.FromResult<RuntimeAsyncAccountingCapture?>(null);
 
         return CreateAsyncAccounting1170(
             frontend,
@@ -25,20 +25,20 @@ public sealed partial class ProcessRuntime
         );
     }
 
-    private static Task<RuntimeAsyncAccountingCapture1170?> CreateAsyncAccounting1170(
-        RuntimeDriverFrontend422 frontend,
-        RuntimeAsyncAccountingFrontendLease1170 lease,
+    private static Task<RuntimeAsyncAccountingCapture?> CreateAsyncAccounting1170(
+        RuntimeDriverFrontend frontend,
+        RuntimeAsyncAccountingFrontendLease lease,
         ulong epoch,
         CancellationToken cancellation
     )
     {
-        RuntimeAsyncAccountingCapture1170? captured = null;
+        RuntimeAsyncAccountingCapture? captured = null;
         TaskCompletionSource<bool>? start = null;
         try
         {
             start = new(TaskCreationOptions.RunContinuationsAsynchronously);
             captured = new(frontend, lease, epoch);
-            Task<RuntimeAsyncAccountingCapture1170?> producer = CreateAsyncAccountingCore1170(captured, start.Task, cancellation);
+            Task<RuntimeAsyncAccountingCapture?> producer = CreateAsyncAccountingCore1170(captured, start.Task, cancellation);
             if (producer.IsFaulted) producer.GetAwaiter().GetResult();
             start.TrySetResult(true);
 
@@ -52,8 +52,8 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private static async Task<RuntimeAsyncAccountingCapture1170?> CreateAsyncAccountingCore1170(
-        RuntimeAsyncAccountingCapture1170 captured, Task<bool> start, CancellationToken cancellation)
+    private static async Task<RuntimeAsyncAccountingCapture?> CreateAsyncAccountingCore1170(
+        RuntimeAsyncAccountingCapture captured, Task<bool> start, CancellationToken cancellation)
     {
         if (!await start.ConfigureAwait(false)) return null;
         try
@@ -76,8 +76,8 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private static async Task<RuntimeAsyncAccountingCapture1170?> FailedAsyncAccountingPreparation1170(
-        RuntimeAsyncAccountingCapture1170? captured, RuntimeAsyncAccountingFrontendLease1170 lease, Exception primary)
+    private static async Task<RuntimeAsyncAccountingCapture?> FailedAsyncAccountingPreparation1170(
+        RuntimeAsyncAccountingCapture? captured, RuntimeAsyncAccountingFrontendLease lease, Exception primary)
     {
         try
         {
@@ -93,7 +93,7 @@ public sealed partial class ProcessRuntime
         return null;
     }
 
-    internal bool IsAsyncAccountingCaptureCurrent1170(RuntimeAsyncAccountingCapture1170? capture)
+    internal bool IsAsyncAccountingCaptureCurrent1170(RuntimeAsyncAccountingCapture? capture)
     {
         lock (gate)
         {

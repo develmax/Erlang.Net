@@ -157,64 +157,64 @@ await Case(
     () => AsyncChildRollbackChecks.Run(input)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.CaptureKillCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.CaptureKill)
+    AsyncPendingRpcCaseNames.CaptureKillCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.CaptureKill)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.CaptureCloseCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.CaptureClose)
+    AsyncPendingRpcCaseNames.CaptureCloseCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.CaptureClose)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.ApplyKillCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.ApplyKill)
+    AsyncPendingRpcCaseNames.ApplyKillCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.ApplyKill)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.ApplyCloseCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.ApplyClose)
+    AsyncPendingRpcCaseNames.ApplyCloseCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.ApplyClose)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.FinishKillCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.FinishKill)
+    AsyncPendingRpcCaseNames.FinishKillCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.FinishKill)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.FinishCloseCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.FinishClose)
+    AsyncPendingRpcCaseNames.FinishCloseCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.FinishClose)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.ReleaseKillCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.ReleaseKill)
+    AsyncPendingRpcCaseNames.ReleaseKillCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.ReleaseKill)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.ReleaseCloseCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.ReleaseClose)
+    AsyncPendingRpcCaseNames.ReleaseCloseCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.ReleaseClose)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.UnarmedCase,
-    () => PendingRpcGateControls1465.Run(input, AsyncGateControlNames1465.Unarmed)
+    AsyncPendingRpcCaseNames.UnarmedCase,
+    () => PendingRpcGateControls.Run(input, AsyncGateControlNames.Unarmed)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.WrongOperationCase,
-    () => PendingRpcGateControls1465.Run(input, AsyncGateControlNames1465.WrongOperation)
+    AsyncPendingRpcCaseNames.WrongOperationCase,
+    () => PendingRpcGateControls.Run(input, AsyncGateControlNames.WrongOperation)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.DisposeBeforeCase,
-    () => PendingRpcGateControls1465.Run(input, AsyncGateControlNames1465.DisposeBefore)
+    AsyncPendingRpcCaseNames.DisposeBeforeCase,
+    () => PendingRpcGateControls.Run(input, AsyncGateControlNames.DisposeBefore)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.DuplicateReleaseCase,
-    () => PendingRpcGateControls1465.Run(input, AsyncGateControlNames1465.DuplicateRelease)
+    AsyncPendingRpcCaseNames.DuplicateReleaseCase,
+    () => PendingRpcGateControls.Run(input, AsyncGateControlNames.DuplicateRelease)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.ChildDeathCase,
-    () => PendingRpcGateControls1465.Run(input, AsyncGateControlNames1465.ChildDeath)
+    AsyncPendingRpcCaseNames.ChildDeathCase,
+    () => PendingRpcGateControls.Run(input, AsyncGateControlNames.ChildDeath)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.NoOpReleaseKillCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.ReleaseKill, noOp: true)
+    AsyncPendingRpcCaseNames.NoOpReleaseKillCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.ReleaseKill, noOp: true)
 );
 await Case(
-    AsyncPendingRpcCaseNames1471.NoOpReleaseCloseCase,
-    () => PendingRpcMatrixChecks1441.Run(input, AsyncPendingRpcNames1441.ReleaseClose, noOp: true)
+    AsyncPendingRpcCaseNames.NoOpReleaseCloseCase,
+    () => PendingRpcMatrixChecks.Run(input, AsyncPendingRpcNames.ReleaseClose, noOp: true)
 );
 File.WriteAllText(
     args[AsyncObservationProgramNames.ReportArgumentIndex],

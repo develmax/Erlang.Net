@@ -2,10 +2,10 @@ using System.Numerics;
 
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal long PhysicalSizeQueries526 { get; private set; }
-    private static readonly BigInteger SmallBound526 = BigInteger.One << DebugSharingWordLayout425.SmallBits;
+    private static readonly BigInteger SmallBound526 = BigInteger.One << DebugSharingWordLayout.SmallBits;
 
     internal bool TryReadPhysicalSize526(
         ProcessContext context,
@@ -14,16 +14,16 @@ internal sealed partial class ProcessTermHeap506
         out ulong words
     )
     {
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(this, source);
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(this, source);
         lock (Gate)
         {
             using var literalAdmission = EnterLiteralAdmission801(literalRoots);
             words = 0;
-            var known = new Dictionary<ProcessTermSequence506, ulong>(ReferenceEqualityComparer.Instance);
-            var active = new HashSet<ProcessTermSequence506>(ReferenceEqualityComparer.Instance);
-            var pending = new Stack<OwnedWordSizeFrame526>();
+            var known = new Dictionary<ProcessTermSequence, ulong>(ReferenceEqualityComparer.Instance);
+            var active = new HashSet<ProcessTermSequence>(ReferenceEqualityComparer.Instance);
+            var pending = new Stack<OwnedWordSizeFrame>();
 
-            bool Enter(Term value, out OwnedWordSizeFrame526? frame, out ulong existingWords)
+            bool Enter(Term value, out OwnedWordSizeFrame? frame, out ulong existingWords)
             {
                 frame = null;
                 existingWords = 0;
@@ -34,16 +34,16 @@ internal sealed partial class ProcessTermHeap506
                     return true;
                 // Reject unrepresented scalar/function/binary/foreign domains;
                 // their existing source policy remains the explicit fallback.
-                if (value is not (TupleTerm or Cons or MapTerm or HamtBitmapTerm429 or FloatTerm or Integer or ReferenceTerm or BitString or NativeRecordTerm))
+                if (value is not (TupleTerm or Cons or MapTerm or HamtBitmapTerm or FloatTerm or Integer or ReferenceTerm or BitString or NativeRecordTerm))
                     return false;
                 bool literal = IsAuthenticatedLiteral801(value);
                 if (!flat && (literal || runtime.IsSharingLiteral425(value))) return true;
-                if (!literal && !IsOwnedLocal(value) || Storage(value) is not ProcessTermSequence506 payload)
+                if (!literal && !IsOwnedLocal(value) || Storage(value) is not ProcessTermSequence payload)
                     return false;
-                ProcessTermHeap506 payloadOwner = (ProcessTermHeap506)payload.Owner;
-                using ModuleLiteralRead800? literalRead = literal ? payloadOwner.LiteralDomain800!.EnterRead800(payload) : null;
+                ProcessTermHeap payloadOwner = (ProcessTermHeap)payload.Owner;
+                using ModuleLiteralRead? literalRead = literal ? payloadOwner.LiteralDomain800!.EnterRead800(payload) : null;
                 bool sharedHamt = false;
-                ProcessTermSequence506? binaryReference577 = null;
+                ProcessTermSequence? binaryReference577 = null;
                 if (value is FloatTerm)
                 {
                     _ = payloadOwner.ReadFloat556(payload);
@@ -72,18 +72,18 @@ internal sealed partial class ProcessTermHeap506
                 else if (value is TupleTerm)
                 {
                     if (payload.HeaderWords526 != 1
-                        || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != EncodedMapHeader526.Tuple(payload.Count))
-                        throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+                        || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != EncodedMapHeader.Tuple(payload.Count))
+                        throw new InvalidOperationException(CellStorageNames.InvalidHeader);
                 }
                 else if (value is Cons)
                 {
                     if (payload.HeaderWords526 != 0 || payload.Count != 2)
-                        throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+                        throw new InvalidOperationException(CellStorageNames.InvalidHeader);
                 }
                 else
                 {
-                    OwnedMapHeader517 header = payloadOwner.ReadMapHeader517(payload);
-                    sharedHamt = !flat && header.Kind is OwnedMapHeaderKind517.HamtHead or OwnedMapHeaderKind517.HamtBitmap;
+                    OwnedMapHeader header = payloadOwner.ReadMapHeader517(payload);
+                    sharedHamt = !flat && header.Kind is OwnedMapHeaderKind.HamtHead or OwnedMapHeaderKind.HamtBitmap;
                 }
                 if (known.TryGetValue(payload, out ulong prior))
                 {
@@ -103,7 +103,7 @@ internal sealed partial class ProcessTermHeap506
                     if (!flat) known[binaryReference] = binaryWords;
                 }
                 if (sharedHamt)
-                    frame.Words = DebugSharingSizePolicy528.SharedHamtWords(frame.Words);
+                    frame.Words = DebugSharingSizePolicy.SharedHamtWords(frame.Words);
 
                 return true;
             }

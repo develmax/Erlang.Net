@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal bool CanOwnOrdinaryBinary(BitString source)
         => !runtime.IsSharingLiteral425(source)
@@ -9,7 +9,7 @@ internal sealed partial class ProcessTermHeap506
 
     internal BitString CreateOrdinaryBinary(
         BitString source,
-        ProcessTermConstruction514 construction,
+        ProcessTermConstruction construction,
         PreparedOrdinaryBinary prepared,
         bool preserveOrigin
     )
@@ -19,24 +19,24 @@ internal sealed partial class ProcessTermHeap506
             throw new InvalidOperationException(OrdinaryBinaryNames.Prepared);
         if (LiteralDomain800 is not null && (!CanOwnModuleImmutableOrdinary805(source)
             || prepared.Owner.IsWritable || prepared.Owner.WritableBinding is not null || prepared.CurrentWriter))
-            throw new InvalidOperationException(ModuleBinary805Names.Invalid);
-        ResourceBitsRead577 read = source.CaptureResourceBits577();
-        NativeOffheapHeader576? binRef = null;
+            throw new InvalidOperationException(ModuleBinaryNames.Invalid);
+        ResourceBitsRead read = source.CaptureResourceBits577();
+        NativeOffheapHeader? binRef = null;
         bool created = false;
         if (preserveOrigin && source.ResourceSliceOrigin577 is { } origin
-            && construction.Contains(origin) && Storage(origin) is ProcessTermSequence506 originStorage
+            && construction.Contains(origin) && Storage(origin) is ProcessTermSequence originStorage
             && ReferenceEquals(originStorage.Owner, this) && TryGetResourceBitsDescriptor577(origin, out var original)
             && ReferenceEquals(original!.BinRef.OrdinaryBinary, prepared.Owner))
             binRef = original.BinRef;
         WritableBinaryBinding? binding = prepared.Owner.WritableBinding;
         if (binding is not null && ReferenceEquals(binding.Heap, this))
         {
-            _ = RequireNativeOffheapHeader576(binding.BinRef.Block, NativeOffheapKind576.BinaryReference);
+            _ = RequireNativeOffheapHeader576(binding.BinRef.Block, NativeOffheapKind.BinaryReference);
             binRef = binding.BinRef;
         }
         construction.PrepareResourceBitsTracking577();
         resourceBits577.EnsureCapacity(checked(resourceBits577.Count + 1));
-        ProcessTermSequence506? block = null;
+        ProcessTermSequence? block = null;
         try
         {
             if (binRef is null)
@@ -44,17 +44,17 @@ internal sealed partial class ProcessTermHeap506
                 binRef = AllocateOrdinaryBinaryReference(source, prepared.Owner, construction);
                 created = true;
             }
-            INativeBinaryStorage524 storage = prepared.Owner;
+            INativeBinaryStorage storage = prepared.Owner;
             nint data = storage.Pointer524;
             nuint start = checked((nuint)read.BitOffset);
             nuint end = checked(start + (nuint)read.BitLength);
             if (end > checked((nuint)storage.DataLength524 * BitStringLayout.BitsPerByte))
                 throw new InvalidOperationException(OrdinaryBinaryNames.Invalid);
-            nuint originWord = (nuint)ReadNativeOffheapAddress576(binRef.Block, NativeOffheapKind576.BinaryReference)
-                | ResourceBinary577Names.BoxedTag;
+            nuint originWord = (nuint)ReadNativeOffheapAddress576(binRef.Block, NativeOffheapKind.BinaryReference)
+                | ResourceBinaryNames.BoxedTag;
             nuint flags = prepared.Owner.IsWritable ? (prepared.CurrentWriter ? NativeWritableBinaryLayout.CurrentWriter : NativeWritableBinaryLayout.Volatile) : 0;
-            block = AllocateEncoded526([], [ResourceBinary577Names.Header], [(nuint)data | flags, start, end, originWord]);
-            var descriptor = new ResourceBinaryDescriptor577(
+            block = AllocateEncoded526([], [ResourceBinaryNames.Header], [(nuint)data | flags, start, end, originWord]);
+            var descriptor = new ResourceBinaryDescriptor(
                 this,
                 block,
                 binRef,
@@ -82,8 +82,8 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    private NativeOffheapHeader576 AllocateOrdinaryBinaryReference(Term source, OrdinaryBinaryBacking owner,
-        ProcessTermConstruction514 construction)
+    private NativeOffheapHeader AllocateOrdinaryBinaryReference(Term source, OrdinaryBinaryBacking owner,
+        ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate) || closing || !frames.Contains(construction.Frame517)
             || construction.Frame517.IsDisposed || !construction.Contains(source) || !ReferenceEquals(owner.Runtime, runtime))
@@ -93,17 +93,17 @@ internal sealed partial class ProcessTermHeap506
         magicReferences576.EnsureCapacity(checked(magicReferences576.Count + 1));
         magicAddresses576.EnsureCapacity(checked(magicAddresses576.Count + 1));
         OrdinaryBinaryLease? lease = owner.Retain();
-        ProcessTermSequence506? block = null;
-        NativeOffheapHeader576? node = null;
+        ProcessTermSequence? block = null;
+        NativeOffheapHeader? node = null;
         bool writableChain = owner.IsWritable;
         nint previous = writableChain ? writableOffHeap : magicOffHeap576;
         bool byId = false, byAddress = false, linked = false;
         try
         {
             nint binary = owner.BinaryPointer;
-            block = AllocateEncoded526([], [NativeOffheap576Names.BinaryHeader], [(nuint)binary, (nuint)previous]);
-            nint address = CaptureRawAddress571(block, 0, NativeOffheap576Names.Words).Address571;
-            node = new NativeOffheapHeader576(
+            block = AllocateEncoded526([], [NativeOffheapNames.BinaryHeader], [(nuint)binary, (nuint)previous]);
+            nint address = CaptureRawAddress571(block, 0, NativeOffheapNames.Words).Address571;
+            node = new NativeOffheapHeader(
                 this,
                 block,
                 owner,

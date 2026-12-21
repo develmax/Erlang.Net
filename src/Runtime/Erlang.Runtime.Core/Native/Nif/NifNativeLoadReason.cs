@@ -27,25 +27,25 @@ internal sealed record NifNativeLoadReason(
             return NifNativeLoadReasonText.VetoPrefix + ReturnCode.ToString(CultureInfo.InvariantCulture) + NifNativeLoadReasonText.VetoSuffix;
 
         if (Kind == NifNativeLoadReasonKind.OldVersion651)
-            return NifNativeVersion651.OldPrefix + Major651.ToString(CultureInfo.InvariantCulture)
-                + NifNativeVersion651.VersionSeparator + Minor651.ToString(CultureInfo.InvariantCulture)
-                + NifNativeVersion651.OldMiddle + NifNativeAbi.MajorVersion.ToString(CultureInfo.InvariantCulture)
-                + NifNativeVersion651.VersionSeparator + NifNativeAbi.MinorVersion.ToString(CultureInfo.InvariantCulture)
-                + NifNativeVersion651.OldSuffix;
+            return NifNativeVersion.OldPrefix + Major651.ToString(CultureInfo.InvariantCulture)
+                + NifNativeVersion.VersionSeparator + Minor651.ToString(CultureInfo.InvariantCulture)
+                + NifNativeVersion.OldMiddle + NifNativeAbi.MajorVersion.ToString(CultureInfo.InvariantCulture)
+                + NifNativeVersion.VersionSeparator + NifNativeAbi.MinorVersion.ToString(CultureInfo.InvariantCulture)
+                + NifNativeVersion.OldSuffix;
         if (Kind == NifNativeLoadReasonKind.Variant651)
-            return NifNativeVersion651.VariantPrefix + VersionText651 + NifNativeVersion651.VariantMiddle
-                + NifNativeNames.Variant + NifNativeVersion651.VariantSuffix;
+            return NifNativeVersion.VariantPrefix + VersionText651 + NifNativeVersion.VariantMiddle
+                + NifNativeNames.Variant + NifNativeVersion.VariantSuffix;
 
         string module = DisplayModule544(runtime, CallingModule);
         if (Kind == NifNativeLoadReasonKind.FutureVersion651)
-            return NifNativeVersion651.FuturePrefix + module + NifNativeVersion651.FutureMiddle
-                + VersionText651 + NifNativeVersion651.FutureSuffix;
+            return NifNativeVersion.FuturePrefix + module + NifNativeVersion.FutureMiddle
+                + VersionText651 + NifNativeVersion.FutureSuffix;
         if (Kind == NifNativeLoadReasonKind.ModuleMismatch)
             return NifNativeLoadReasonText.ModulePrefix + LibraryModule + NifNativeLoadReasonText.CallingModulePrefix + module + NifNativeLoadReasonText.CallingModuleSuffix;
 
         if (Kind == NifNativeLoadReasonKind.IllegalFlags521)
-            return NifNativeFlagReason521Names.Prefix + FormatFlags521()
-                + NifNativeFlagReason521Names.ForNif + module + NifNativeLoadReasonText.ModuleFunctionSeparator
+            return NifNativeFlagReasonNames.Prefix + FormatFlags521()
+                + NifNativeFlagReasonNames.ForNif + module + NifNativeLoadReasonText.ModuleFunctionSeparator
                 + Function + NifNativeLoadReasonText.FunctionAritySeparator + Arity.ToString(CultureInfo.InvariantCulture);
 
         string prefix = Kind switch

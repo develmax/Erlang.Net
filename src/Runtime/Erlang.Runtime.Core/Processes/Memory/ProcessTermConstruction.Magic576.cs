@@ -1,17 +1,17 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermConstruction514
+internal sealed partial class ProcessTermConstruction
 {
-    private readonly ProcessTermConstruction514? magicOwner576;
-    private List<NativeOffheapHeader576>? createdMagic576;
+    private readonly ProcessTermConstruction? magicOwner576;
+    private List<NativeOffheapHeader>? createdMagic576;
 
     internal void PrepareMagicTracking576()
     {
-        ProcessTermConstruction514 owner = magicOwner576 ?? this;
+        ProcessTermConstruction owner = magicOwner576 ?? this;
         (owner.createdMagic576 ??= new()).EnsureCapacity(checked((owner.createdMagic576?.Count ?? 0) + 1));
     }
 
-    internal void TrackMagic576(NativeOffheapHeader576 value)
+    internal void TrackMagic576(NativeOffheapHeader value)
         => (magicOwner576 ?? this).createdMagic576!.Add(value);
 
     internal void RollbackMagic576()

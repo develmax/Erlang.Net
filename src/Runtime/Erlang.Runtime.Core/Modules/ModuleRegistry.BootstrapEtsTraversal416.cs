@@ -7,14 +7,14 @@ public sealed partial class ModuleRegistry
         using var mutation = EnterSourceMutation();
         Apply(registry =>
         {
-            foreach (var signature in EtsTraversalNames416.Signatures)
+            foreach (var signature in EtsTraversalNames.Signatures)
             {
-                var key = (EtsTraversalNames416.Module, signature.Function, signature.Arity);
-                if (functions.TryGetValue(key, out ErlangFunction? body) && body.Target is EtsTraversalBinding416 existing
+                var key = (EtsTraversalNames.Module, signature.Function, signature.Arity);
+                if (functions.TryGetValue(key, out ErlangFunction? body) && body.Target is EtsTraversalBinding existing
                     && ReferenceEquals(existing.Runtime, runtime) && ReferenceEquals(existing.Body, body)
                     && !sourceOwners.ContainsKey(key) && IsNativeEntry(key.Item1, key.Item2, key.Item3)) continue;
-                if (functions.ContainsKey(key) || sourceOwners.ContainsKey(key)) throw new InvalidOperationException(EtsTraversalNames416.Conflict);
-                var binding = new EtsTraversalBinding416(runtime, this, signature);
+                if (functions.ContainsKey(key) || sourceOwners.ContainsKey(key)) throw new InvalidOperationException(EtsTraversalNames.Conflict);
+                var binding = new EtsTraversalBinding(runtime, this, signature);
                 InstallPreloaded(target => target.Register(
                     key.Item1,
                     key.Item2,
@@ -22,7 +22,7 @@ public sealed partial class ModuleRegistry
                     binding.Body
                 ));
                 if (!IsNativeEntry(key.Item1, key.Item2, key.Item3) || !ReferenceEquals(functions[key], binding.Body))
-                    throw new InvalidOperationException(EtsTraversalNames416.Conflict);
+                    throw new InvalidOperationException(EtsTraversalNames.Conflict);
             }
         });
     }

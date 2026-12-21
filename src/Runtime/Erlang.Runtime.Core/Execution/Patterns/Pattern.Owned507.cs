@@ -2,7 +2,7 @@ namespace Erlang;
 
 public abstract partial record Pattern
 {
-    private bool IsCanonicalPattern507 => this is Any or Variable or Literal or Tuple or List or AliasPattern or ICanonicalPattern507;
+    private bool IsCanonicalPattern507 => this is Any or Variable or Literal or Tuple or List or AliasPattern or ICanonicalPattern;
 
     private bool MatchBoundary507(
         Term value,
@@ -18,7 +18,7 @@ public abstract partial record Pattern
                 context,
                 keyScope
             );
-        using var boundary = new OpaquePatternInvocation507(
+        using var boundary = new OpaquePatternInvocation(
             context,
             value,
             bindings,
@@ -39,7 +39,7 @@ public abstract partial record Pattern
         {
             throw boundary.Transfer507(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw boundary.TransferControl507(control);
         }
@@ -72,7 +72,7 @@ public abstract partial record Pattern
         Dictionary<string, Term>? keyScope
     )
     {
-        using var boundary = new OpaquePatternInvocation507(
+        using var boundary = new OpaquePatternInvocation(
             context,
             value,
             bindings,
@@ -93,7 +93,7 @@ public abstract partial record Pattern
         {
             throw boundary.Transfer507(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw boundary.TransferControl507(control);
         }

@@ -8,10 +8,10 @@ public sealed partial class Mailbox
     private long messageQueuePolicyRevision;
     internal long MessageQueuePolicyRevision => Volatile.Read(ref messageQueuePolicyRevision);
 
-    internal ProcessMessageQueueDataMode411 MessageQueueData411
-        => (ProcessMessageQueueDataMode411)Volatile.Read(ref messageQueueData411);
+    internal ProcessMessageQueueDataMode MessageQueueData411
+        => (ProcessMessageQueueDataMode)Volatile.Read(ref messageQueueData411);
 
-    internal ProcessMessageQueueDataMode411 ExchangeMessageQueueData411(ProcessMessageQueueDataMode411 mode)
+    internal ProcessMessageQueueDataMode ExchangeMessageQueueData411(ProcessMessageQueueDataMode mode)
     {
         // Constructor/internal initial policy only. Public process_flag uses
         // RequestMessageQueuePolicy and its real ordered receiver marker.

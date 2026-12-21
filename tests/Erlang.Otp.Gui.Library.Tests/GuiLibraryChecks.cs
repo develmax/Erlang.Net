@@ -9,8 +9,8 @@ internal static class GuiLibraryChecks
     internal static async Task Run(string[] args)
     {
         await RunCorpus(args);
-        await GuiFloatStore479Checks.Run(args);
-        await GuiClosedWait480Checks.Run(args);
+        await GuiFloatStoreChecks.Run(args);
+        await GuiClosedWaitChecks.Run(args);
     }
 
     private static async Task RunCorpus(string[] args)
@@ -145,7 +145,7 @@ internal static class GuiLibraryChecks
         var runtime = new ProcessRuntime();
         try
         {
-            await global::Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+            await global::Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
                 runtime,
                 (registry, scope) =>
             {

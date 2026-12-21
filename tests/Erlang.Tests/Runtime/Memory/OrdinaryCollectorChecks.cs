@@ -11,9 +11,9 @@ internal static class OrdinaryCollectorChecks
     internal static async Task SourceBacking()
     {
         using var artifact = GeneratedModuleCompiler.Compile(Source, GuestModule + ".erl");
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(false);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(false);
         artifact.Definition.Register(runtime.Modules);
-        await using var otherRuntime = OwnedGuest506RuntimeFactory.Create(false);
+        await using var otherRuntime = OwnedGuestRuntimeFactory.Create(false);
         bool observed = false, backed = false;
         runtime.Modules.Register(
             Probe,

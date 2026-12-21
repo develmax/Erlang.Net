@@ -9,16 +9,16 @@ public static class CpuStatisticsDirtyChecks
         TimeSpan work = CpuUserTimeProbe.CalibrateWork();
         await using var runtime = new ProcessRuntime(maximumActorConcurrency: 2);
         _ = await CpuStatisticsAccess.Bif(runtime);
-        _ = await Schedule(runtime, DirtyNativeKind419.Cpu, (_, _) => Nil.Value);
-        _ = await Schedule(runtime, DirtyNativeKind419.Io, (_, _) => Nil.Value);
+        _ = await Schedule(runtime, DirtyNativeKind.Cpu, (_, _) => Nil.Value);
+        _ = await Schedule(runtime, DirtyNativeKind.Io, (_, _) => Nil.Value);
         CpuStatisticsSample beforeBurn = CpuStatisticsAccess.Direct(runtime);
         CpuWorkMeasurement measured = default;
         _ = await Schedule(
             runtime,
-            DirtyNativeKind419.Cpu,
+            DirtyNativeKind.Cpu,
             (context, _) =>
         {
-            CpuStatisticsAccess.Require(DirtyNativeThread419.Read(context) == DirtyNativeKind419.Cpu);
+            CpuStatisticsAccess.Require(DirtyNativeThread.Read(context) == DirtyNativeKind.Cpu);
             measured = CpuUserTimeProbe.Burn(work);
 
             return Nil.Value;
@@ -33,10 +33,10 @@ public static class CpuStatisticsDirtyChecks
         TimeSpan sleeperWall = default;
         Task<Term> pending = Schedule(
             runtime,
-            DirtyNativeKind419.Io,
+            DirtyNativeKind.Io,
             (context, _) =>
         {
-            CpuStatisticsAccess.Require(DirtyNativeThread419.Read(context) == DirtyNativeKind419.Io);
+            CpuStatisticsAccess.Require(DirtyNativeThread.Read(context) == DirtyNativeKind.Io);
             RuntimeThreadUserCpuReader reader = RuntimeThreadUserCpuReader.OpenCurrent(RuntimeOsThreadIdentity.Current());
             try
             {
@@ -93,7 +93,7 @@ public static class CpuStatisticsDirtyChecks
 
     private static async Task<Term> Schedule(
         ProcessRuntime runtime,
-        DirtyNativeKind419 kind,
+        DirtyNativeKind kind,
         Func<ProcessContext, IReadOnlyList<Term>, Term> body
     )
     {

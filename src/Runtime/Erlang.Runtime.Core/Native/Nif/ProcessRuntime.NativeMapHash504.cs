@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    internal HamtHashLeases429 RetainNativeMapHashes504(OtpMapRuntimeIdentityProvider hashes)
+    internal HamtHashLeases RetainNativeMapHashes504(OtpMapRuntimeIdentityProvider hashes)
     {
         lock (gate)
         {

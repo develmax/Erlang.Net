@@ -4,8 +4,8 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly ConditionalWeakTable<BeamLinkedCode, DebugSharingLiteralMarker425> loaderMapImages565 = new();
-    private readonly ConditionalWeakTable<TupleTerm, DebugSharingLiteralMarker425> loaderMapKeys565 = new();
+    private readonly ConditionalWeakTable<BeamLinkedCode, DebugSharingLiteralMarker> loaderMapImages565 = new();
+    private readonly ConditionalWeakTable<TupleTerm, DebugSharingLiteralMarker> loaderMapKeys565 = new();
 
     internal void RegisterLoaderMapKeys565(BeamLinkedCode code)
     {
@@ -14,7 +14,7 @@ public sealed partial class ProcessRuntime
         _ = loaderMapImages565.GetValue(code, RegisterLoaderMapImage565);
     }
 
-    private DebugSharingLiteralMarker425 RegisterLoaderMapImage565(BeamLinkedCode code)
+    private DebugSharingLiteralMarker RegisterLoaderMapImage565(BeamLinkedCode code)
     {
         foreach (TupleTerm keys in code.LoaderMapKeys565.Values)
         {

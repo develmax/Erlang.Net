@@ -1,6 +1,6 @@
 # Live NIF private data557
 
-One source-pinned Windows native build, one genuine OTP acquisition compiling the two Erlang modules once, then all four independent managed combinations: ordinary/private-owned runtime × ordinary/reviewed loader. Uses the existing pinned MSVC recipe, admitted official6427 provider helper, Windows owned-process helper and NifDirty521Driver. No replacement runtime callbacks, synthetic expected values, raw ETF normalization, or private development-package prerequisites.
+One source-pinned Windows native build, one genuine OTP acquisition compiling the two Erlang modules once, then all four independent managed combinations: ordinary/private-owned runtime × ordinary/reviewed loader. Uses the existing pinned MSVC recipe, admitted official6427 provider helper, Windows owned-process helper and NifDirtyDriver. No replacement runtime callbacks, synthetic expected values, raw ETF normalization, or private development-package prerequisites.
 
 The actual C load callback observes initial NULL, writes state101, reads enif_priv_data, replaces it with state202 and reads again. The ordinary native read function exposes all observations and the final state. The initial allocation is freed in load and the final allocation in real unload. The subject has no upgrade callback; UpgradeUnsupported stays in force. This finite observation does not claim the complete load_nif/2 contract.
 

@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class RuntimeActorDispatcher
 {
-    internal Term SampleQueues504(string key, DirtyNativeOwner419? dirty)
+    internal Term SampleQueues504(string key, DirtyNativeOwner? dirty)
     {
         bool includeRunning = RuntimeSchedulerStatistics.IncludesRunning(key);
         lock (gate)

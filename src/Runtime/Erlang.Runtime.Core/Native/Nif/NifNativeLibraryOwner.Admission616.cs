@@ -4,7 +4,7 @@ internal sealed partial class NifNativeLibraryOwner
 {
     public async ValueTask DisposeAsync()
     {
-        NifNativeLifecyclePermit616 permit;
+        NifNativeLifecyclePermit permit;
         Exception? admissionFailure = null;
         try
         {

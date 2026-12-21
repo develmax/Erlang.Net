@@ -2,9 +2,9 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
-    private DebugBreakpointImage432[] debugBreakpoints432 = [];
+    private DebugBreakpointImage[] debugBreakpoints432 = [];
 
-    internal async ValueTask<Term> SetDebugBreakpoint432(ProcessContext context, DebugBreakpointPattern432 pattern, bool enable)
+    internal async ValueTask<Term> SetDebugBreakpoint432(ProcessContext context, DebugBreakpointPattern pattern, bool enable)
         => await ModifyCodeAsync(
             context,
             () =>
@@ -13,7 +13,7 @@ public sealed partial class ModuleRegistry
             {
                 context.Cancellation.ThrowIfCancellationRequested();
                 ThrowIfSourceClosing();
-                var staged = new List<DebugBreakpointImage432>();
+                var staged = new List<DebugBreakpointImage>();
                 var changes = new Dictionary<ModuleCodeImage, HashSet<int>>(ReferenceEqualityComparer.Instance);
                 foreach (var image in codeImages.Values)
                 {
@@ -37,7 +37,7 @@ public sealed partial class ModuleRegistry
                     changes.Remove(image);
                 }
                 if (enable) foreach (var change in changes) staged.Add(new(new(change.Key), change.Value));
-                DebugBreakpointImage432[] publication = staged.ToArray();
+                DebugBreakpointImage[] publication = staged.ToArray();
                 context.Cancellation.ThrowIfCancellationRequested();
                 // Immutable prepared entries become active in one real publication.
                 // Managed readers acquire the complete snapshot; no native code is patched.

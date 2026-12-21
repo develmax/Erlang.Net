@@ -31,7 +31,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
         if (!ReferenceEquals(environment.Runtime, initializationContext.Runtime)
             || !ReferenceEquals(environment.Image, image)
             || environment.IsIndependent || !environment.AccessibleOnCurrentThread)
-            throw new InvalidOperationException(NifNativeUpgrade544Names.ForeignEnvironment);
+            throw new InvalidOperationException(NifNativeUpgradeNames.ForeignEnvironment);
         if (entry.Upgrade == 0)
             throw new NifImageAdmissionException(NifImageAdmissionFailure.UpgradeUnsupported);
         environment.BindInitializingPrivateData557(this);

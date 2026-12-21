@@ -8,18 +8,18 @@ public sealed partial class ModuleRegistry
         Apply(_ =>
         {
             bool installed = true;
-            foreach (var key in HamtNativeNames430.Signatures)
+            foreach (var key in HamtNativeNames.Signatures)
             {
-                bool same = functions.TryGetValue(key, out var body) && body.Target is HamtMapBinding430 binding
+                bool same = functions.TryGetValue(key, out var body) && body.Target is HamtMapBinding binding
                     && ReferenceEquals(binding.Runtime, runtime) && ReferenceEquals(body, binding.Body)
                     && !sourceOwners.ContainsKey(key) && IsNativeEntry(key.Module, key.Function, key.Arity);
                 if (!same && (functions.ContainsKey(key) || sourceOwners.ContainsKey(key)))
-                    throw new InvalidOperationException(HamtNativeNames430.Conflict);
+                    throw new InvalidOperationException(HamtNativeNames.Conflict);
                 installed &= same;
             }
             if (installed) return;
-            var staged = HamtNativeNames430.Signatures.Select(key =>
-                (Key: key, Binding: new HamtMapBinding430(
+            var staged = HamtNativeNames.Signatures.Select(key =>
+                (Key: key, Binding: new HamtMapBinding(
                     runtime,
                     key.Module,
                     key.Function,
@@ -29,7 +29,7 @@ public sealed partial class ModuleRegistry
             {
                 foreach (var row in staged)
                 {
-                    if (row.Key.Function == HamtNativeNames430.Children)
+                    if (row.Key.Function == HamtNativeNames.Children)
                         target.RegisterCanonicalRead507(
                             row.Key.Module,
                             row.Key.Function,

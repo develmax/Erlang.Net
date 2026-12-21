@@ -6,7 +6,7 @@ internal sealed class StatisticsTrapRequest : IAsyncDisposable
     private readonly ProcessContext caller;
     private ReferenceTerm? reference;
     private readonly TaskCompletionSource retirement = new(TaskCreationOptions.RunContinuationsAsynchronously);
-    private RuntimeSchedulerAuxiliaryBatch420? observedBatch;
+    private RuntimeSchedulerAuxiliaryBatch? observedBatch;
     private Action<Exception>? abortPreparation;
     private bool externalPreparation1171;
     internal Task Retirement => retirement.Task;
@@ -35,16 +35,16 @@ internal sealed class StatisticsTrapRequest : IAsyncDisposable
 
     internal void PrepareReference() => reference ??= runtime.MakeReference();
 
-    internal void Observe(RuntimeSchedulerAuxiliaryBatch420 batch)
+    internal void Observe(RuntimeSchedulerAuxiliaryBatch batch)
         => ObserveWithPhysical1171(batch, batch.Completion);
 
-    internal void ObserveWithPhysical1171(RuntimeSchedulerAuxiliaryBatch420 batch, Task physical)
+    internal void ObserveWithPhysical1171(RuntimeSchedulerAuxiliaryBatch batch, Task physical)
     {
         if (!runtime.OwnsActorDispatcher428(batch.Owner))
             throw new InvalidOperationException(StatisticsTrapNames.InvalidImage);
         observedBatch = batch;
         PhysicalCompletion = physical;
-        foreach (RuntimeSchedulerAuxiliary420 work in batch.Work)
+        foreach (RuntimeSchedulerAuxiliary work in batch.Work)
             ReceiveFailure.Observe(work.Completion);
     }
 
@@ -91,7 +91,7 @@ internal sealed class StatisticsTrapRequest : IAsyncDisposable
         if (Retirement.IsCompleted) return;
         Exception? unpublished = null, batchFailure = null, preparationFailure = null, drainFailure = null;
         if (!externalPreparation1171
-            && observedBatch is { State: RuntimeSchedulerAuxiliaryState420.Prepared } batch)
+            && observedBatch is { State: RuntimeSchedulerAuxiliaryState.Prepared } batch)
         {
             // No callback or scheduler ACK exists for an unpublished no-op.
             // Abort only provisional work; published callbacks always drain naturally.

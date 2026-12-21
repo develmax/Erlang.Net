@@ -25,7 +25,7 @@ public sealed partial class ProcessRuntime
             if (!dirtySignalNotifications428.Add(key)) return;
             try
             {
-                SendSystem(handler.Self, target.Self, Term.A(SystemTaskNames428.System));
+                SendSystem(handler.Self, target.Self, Term.A(SystemTaskNames.System));
             }
             catch
             {

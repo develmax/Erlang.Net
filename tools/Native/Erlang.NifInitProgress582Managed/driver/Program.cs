@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json;
 using Erlang;
-using static InitProgressNames617;
-using static InitProgressAdmission617;
+using static InitProgressNames;
+using static InitProgressAdmission;
 
 internal static class Program
 {
@@ -17,7 +17,7 @@ internal static class Program
     private static async Task<int> Main(string[] args)
     {
         Require(OperatingSystem.IsLinux() && args.Length == ArgumentCount);
-        using var admission = new InitProgressAdmission617(args[0], args[1]);
+        using var admission = new InitProgressAdmission(args[0], args[1]);
         string output = System.IO.Path.GetFullPath(args[2]);
         Require(!Directory.Exists(output));
         foreach (var item in new[] { (LogEnvironment, LogFile), (AckEnvironment, AckFile), (ReadyEnvironment, ReadyFile) })
@@ -32,7 +32,7 @@ internal static class Program
         Term original = ExternalTermFormat.Decode(originalBytes);
         Term originalProfile = ExternalTermFormat.Decode(System.IO.File.ReadAllBytes(admission.File(OriginalProfile)));
         Term originalCleanup = ExternalTermFormat.Decode(System.IO.File.ReadAllBytes(admission.File(OriginalCleanup)));
-        Require(original.Equals(InitProgressObservation617.Expected()) && originalProfile.Equals(InitProgressObservation617.ExpectedProfile()));
+        Require(original.Equals(InitProgressObservation.Expected()) && originalProfile.Equals(InitProgressObservation.ExpectedProfile()));
         var errors = new List<string>();
         Term? observed = null, profile = null, cleanup = null;
         IReadOnlyList<bool>? physicalPurgeResults = null;
@@ -50,7 +50,7 @@ internal static class Program
             {
                 Require(observer.Name == Observer && registry.PublishPreparedBeam(observer).Status == BeamPublicationStatus.Published);
             }).AsTask().WaitAsync(Remaining(clock));
-            InitProgressPolicy617.Install(runtime, admission);
+            InitProgressPolicy.Install(runtime, admission);
             var finished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             ProcessHandle controller = runtime.Spawn(async context =>
             {
@@ -101,7 +101,7 @@ internal static class Program
                 {
                     try
                     {
-                        (cleanup, physicalPurgeResults) = await InitProgressObservation617.Cleanup(
+                        (cleanup, physicalPurgeResults) = await InitProgressObservation.Cleanup(
                             runtime,
                             context,
                             log,
@@ -151,7 +151,7 @@ internal static class Program
         string[] events = [];
         try
         {
-            events = InitProgressObservation617.Events(log, complete: true);
+            events = InitProgressObservation.Events(log, complete: true);
         }
         catch (Exception failure)
         {
@@ -174,9 +174,9 @@ internal static class Program
         Check(WholeNine, () => observed is not null && observed.Equals(original));
         Check(WholeRawEqual, () => observedBytes is not null && observedBytes.SequenceEqual(originalBytes));
         Check(ActualProfile, () => profile is not null && profile.Equals(originalProfile));
-        Check(CleanupPrefix, () => cleanup is not null && InitProgressObservation617.CleanupPrefixEquals(cleanup, originalCleanup));
+        Check(CleanupPrefix, () => cleanup is not null && InitProgressObservation.CleanupPrefixEquals(cleanup, originalCleanup));
         Check(PhysicalPurges, () => physicalPurgeResults is { Count: CleanupSteps } && physicalPurgeResults.All(value => value));
-        Check(NativeEvents, () => InitProgressObservation617.EventContract(events));
+        Check(NativeEvents, () => InitProgressObservation.EventContract(events));
         Check(RuntimeClosed, () => runtimeClosed);
         Check(ControllerSettled, () => controllerSettled);
         bool passed = errors.Count == 0 && checks.Values.All(value => value);

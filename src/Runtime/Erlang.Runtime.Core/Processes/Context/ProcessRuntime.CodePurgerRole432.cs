@@ -6,7 +6,7 @@ public sealed partial class ProcessRuntime
     private PreparedBeamImage? sourceCodePurgerImage432;
     private object? sourceCodePurgerReservation432;
     private SourcePurgeFenceSession? sourceCodePurgerSession432;
-    private CodePurgerOperation432? sourceCodePurgerOperation432;
+    private CodePurgerOperation? sourceCodePurgerOperation432;
     private Task codePurgerRetirement432 = Task.CompletedTask;
     private bool codePurgerClosed432;
 
@@ -14,10 +14,10 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new InvalidOperationException(CodePurgerNames432.Foreign);
+            if (!ReferenceEquals(context.Runtime, this)) throw new InvalidOperationException(CodePurgerNames.Foreign);
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
-            if (!ReferenceEquals(sourceCodePurger432, context)) throw new ErlangException(CodePurgerNames432.NotSupported);
+            if (!ReferenceEquals(sourceCodePurger432, context)) throw new ErlangException(CodePurgerNames.NotSupported);
         }
     }
 
@@ -30,8 +30,8 @@ public sealed partial class ProcessRuntime
     )
     {
         handle = null;
-        if (module != CodePurgerNames432.Module || function != CodePurgerNames432.Start || arguments.Count != 0) return false;
-        if (Modules.SourceOwner(module, function, 0) is not PreparedBeamImage image || !CodePurgerSource432.Matches(image, Modules)) return false;
+        if (module != CodePurgerNames.Module || function != CodePurgerNames.Start || arguments.Count != 0) return false;
+        if (Modules.SourceOwner(module, function, 0) is not PreparedBeamImage image || !CodePurgerSource.Matches(image, Modules)) return false;
         object reservation = new();
         lock (gate)
         {
@@ -64,7 +64,7 @@ public sealed partial class ProcessRuntime
                     ObjectDisposedException.ThrowIf(codePurgerClosed432, this);
                     if (!ReferenceEquals(sourceCodePurgerReservation432, reservation)
                         || !ReferenceEquals(sourceCodePurgerImage432, image))
-                        throw new InvalidOperationException(CodePurgerNames432.Invariant);
+                        throw new InvalidOperationException(CodePurgerNames.Invariant);
                     if (!preparedTrace641.IsCurrent()) continue;
                     handle = SpawnTraced(
                         async child =>
@@ -72,7 +72,7 @@ public sealed partial class ProcessRuntime
                         lock (gate)
                         {
                             if (!ReferenceEquals(sourceCodePurgerReservation432, reservation) || !ReferenceEquals(sourceCodePurger432, child))
-                                throw new InvalidOperationException(CodePurgerNames432.Invariant);
+                                throw new InvalidOperationException(CodePurgerNames.Invariant);
                         }
 
                         // Hibernate unwinds this body without ending the actual actor.
@@ -113,8 +113,8 @@ public sealed partial class ProcessRuntime
 
     private void StartCodePurgerBeforeBoot432()
     {
-        if (Modules.SourceOwner(CodePurgerNames432.Module, CodePurgerNames432.Start, 0) is not PreparedBeamImage image
-            || !CodePurgerSource432.Matches(image, Modules)) return;
+        if (Modules.SourceOwner(CodePurgerNames.Module, CodePurgerNames.Start, 0) is not PreparedBeamImage image
+            || !CodePurgerSource.Matches(image, Modules)) return;
         ProcessContext parent;
         lock (gate)
         {
@@ -124,11 +124,11 @@ public sealed partial class ProcessRuntime
         }
         if (!TrySpawnCodePurger432(
             parent,
-            CodePurgerNames432.Module,
-            CodePurgerNames432.Start,
+            CodePurgerNames.Module,
+            CodePurgerNames.Start,
             [],
             out _
         ))
-            throw new InvalidOperationException(CodePurgerNames432.Invariant);
+            throw new InvalidOperationException(CodePurgerNames.Invariant);
     }
 }

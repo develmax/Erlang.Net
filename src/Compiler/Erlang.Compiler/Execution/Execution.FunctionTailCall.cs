@@ -2,12 +2,12 @@ namespace Erlang.Compiler;
 
 public static partial class Execution
 {
-    private sealed class FunctionTailCall(FunctionTerm function, IReadOnlyList<Term> arguments) : Exception, IOwnedControlTransfer506
+    private sealed class FunctionTailCall(FunctionTerm function, IReadOnlyList<Term> arguments) : Exception, IOwnedControlTransfer
     {
         internal FunctionTerm Function { get; } = function;
         internal IReadOnlyList<Term> Arguments { get; } = arguments;
 
-        Exception IOwnedControlTransfer506.TransferTerms506(Func<Term, Term> publish)
+        Exception IOwnedControlTransfer.TransferTerms506(Func<Term, Term> publish)
         {
             var payload = (TupleTerm)publish(Term.Tuple(Function, Term.Tuple(Arguments.ToArray())));
 

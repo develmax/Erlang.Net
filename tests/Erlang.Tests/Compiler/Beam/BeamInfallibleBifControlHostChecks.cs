@@ -10,7 +10,7 @@ internal static class BeamInfallibleBifControlHostChecks
         foreach ((string function, int arity) in new[] { (Get, 1), (Min, 2), (Max, 2) })
         {
             await using var runtime = new ProcessRuntime();
-            await DebugSame420HostAccess.Initialize(runtime);
+            await DebugSameHostAccess.Initialize(runtime);
             runtime.Modules.DeleteModule(ErlangModuleNames.Module);
             int overrides = 0;
             runtime.Modules.Register(
@@ -27,7 +27,7 @@ internal static class BeamInfallibleBifControlHostChecks
             BeamModule remote = BeamModule.Prepare(BeamInfallibleBifControlBytes.Remote(function, arity));
             Require(opcode.Supports(BeamOpcodeEdgeNames.Run, arity) && remote.Supports(BeamOpcodeEdgeNames.Run, arity));
             BeamModule identity = BeamModule.Prepare(BeamInfallibleBifControlBytes.Identity(function, arity),
-                new BeamDependencySelection([DebugSame420HostNames.Module]));
+                new BeamDependencySelection([DebugSameHostNames.Module]));
             Require(identity.Supports(BeamOpcodeEdgeNames.Run, arity));
             object? measuredHeap = null;
             await using var actor = new RuntimeNodeFoundationHostActor(runtime);

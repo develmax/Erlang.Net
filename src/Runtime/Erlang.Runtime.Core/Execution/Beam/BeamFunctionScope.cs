@@ -7,9 +7,9 @@ internal sealed class BeamFunctionScope : IDisposable
     private IDisposable? location;
     private IDisposable? continuation;
     private Term? currentLocation;
-    private readonly BeamOwnedRoots507? roots507;
-    private BeamSourceLocationCache154? locationCache154;
-    private ProcessTermFrame506? locationRoots146;
+    private readonly BeamOwnedRoots? roots507;
+    private BeamSourceLocationCache? locationCache154;
+    private ProcessTermFrame? locationRoots146;
     private Dictionary<Term, int>? locationSlots146;
 
     internal BeamFunctionScope(ProcessContext context, BeamLinkedFunction target, IReadOnlyList<Term> arguments)
@@ -77,7 +77,7 @@ internal sealed class BeamFunctionScope : IDisposable
         }
         // Every shared entry has a real registered frame root, owned until the
         // final active function scope releases this exact context cache.
-        BeamSourceLocationCache154 cache = locationCache154!;
+        BeamSourceLocationCache cache = locationCache154!;
         if (!ReferenceEquals(locationRoots146, cache.Frame154) || !ReferenceEquals(locationSlots146, cache.Slots154))
             throw new InvalidOperationException();
         Term owned = cache.Get154(value);
@@ -95,7 +95,7 @@ internal sealed class BeamFunctionScope : IDisposable
         location = null;
         Exception? locationFailure = TryDispose146(previousLocation);
         Exception? functionFailure = TryDispose146(function);
-        BeamSourceLocationCache154? previousCache = locationCache154;
+        BeamSourceLocationCache? previousCache = locationCache154;
         locationCache154 = null;
         locationRoots146 = null;
         locationSlots146 = null;

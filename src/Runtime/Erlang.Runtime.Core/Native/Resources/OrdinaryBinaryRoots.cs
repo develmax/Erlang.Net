@@ -4,7 +4,7 @@ internal static class OrdinaryBinaryRoots
 {
     internal static bool Contains(Term graph)
     {
-        var walk = new ResourceRootTraversal595(graph);
+        var walk = new ResourceRootTraversal(graph);
         while (walk.TryPop(out Term? value))
         {
             if (value is BitString { ResourceBacking577.NativeStorage524: OrdinaryBinaryBacking }) return true;
@@ -17,13 +17,13 @@ internal static class OrdinaryBinaryRoots
     internal static IDisposable? Retain(Term graph, ProcessRuntime? expected, bool skipOwnedProcessDescriptors = false)
     {
         var owners = new HashSet<OrdinaryBinaryBacking>(ReferenceEqualityComparer.Instance);
-        var walk = new ResourceRootTraversal595(graph);
+        var walk = new ResourceRootTraversal(graph);
         while (walk.TryPop(out Term? value))
         {
             if (value is BitString { ResourceBacking577.NativeStorage524: OrdinaryBinaryBacking owner })
             {
                 if (expected is not null && !ReferenceEquals(owner.Runtime, expected))
-                    throw new NotSupportedException(NativeResource524Names.Foreign);
+                    throw new NotSupportedException(NativeResourceLifetimeNames.Foreign);
                 if (!skipOwnedProcessDescriptors || ((BitString)value).OwnedStorage577 is null) owners.Add(owner);
             }
             walk.EnqueueChildren(value);
@@ -39,7 +39,7 @@ internal static class OrdinaryBinaryRoots
                 leases[admitted++] = owner.Retain();
             }
 
-            return new NativeResourceRootSet524(leases);
+            return new NativeResourceRootSet(leases);
         }
         catch (Exception original)
         {

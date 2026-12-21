@@ -8,11 +8,11 @@ public sealed partial class ProcessRuntime
 
     // Caller holds the ordinary runtime gate. A newly created dirty pool must
     // inherit an already-published block before any invocation can be enqueued.
-    private DirtyNativeOwner419 GetDirtyNativeOwner419()
+    private DirtyNativeOwner GetDirtyNativeOwner419()
     {
         if (dirtyNative419 is null)
         {
-            var owner = new DirtyNativeOwner419(dirtyIoSchedulerCount522, Statistics.Microstates);
+            var owner = new DirtyNativeOwner(dirtyIoSchedulerCount522, Statistics.Microstates);
             if (multiSchedulingDirtyPaused)
             {
                 _ = owner.PauseScheduling();

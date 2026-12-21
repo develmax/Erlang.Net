@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal TupleTerm CanonicalEmptyTuple803
     {
@@ -15,17 +15,17 @@ internal sealed partial class ProcessTermHeap506
 
     internal bool IsAuthenticatedEmptyTuple803(Term value)
     {
-        if (value is not TupleTerm { OwnedStorage506: RuntimeEmptyTupleStorage803 storage }) return false;
+        if (value is not TupleTerm { OwnedStorage506: RuntimeEmptyTupleStorage storage }) return false;
         if (!ReferenceEquals(storage.Domain803, runtime.EmptyTupleDomain803)
             || !storage.Domain803.IsCanonical803(value))
-            throw new InvalidOperationException(ProcessTerm506Names.ForeignRoot);
+            throw new InvalidOperationException(ProcessTermNames.ForeignRoot);
 
         return true;
     }
 
     internal Term CanonicalizeEmptyTuple803(Term value)
     {
-        if (value is TupleTerm { OwnedStorage506: RuntimeEmptyTupleStorage803 })
+        if (value is TupleTerm { OwnedStorage506: RuntimeEmptyTupleStorage })
         {
             _ = IsAuthenticatedEmptyTuple803(value);
 

@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2632 - Internal type names
+
+[Internal type renames](validation/part-2632-types/README.md) change private CLR names visible to reflection and diagnostics. No Erlang semantic change is intended. External tools inspecting private names must use the new mapping.
+
 ## Part 2613 - Contributing
 
 Use the [reporting checklist](../CONTRIBUTING.md#report-a-problem) to describe new discrepancies. Existing findings remain open.

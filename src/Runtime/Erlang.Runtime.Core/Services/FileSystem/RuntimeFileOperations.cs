@@ -10,7 +10,7 @@ public static class RuntimeFileOperations
     {
         ArgumentNullException.ThrowIfNull(stream);
         if (!OperatingSystem.IsWindows()) return TruncatePosix(stream.SafeFileHandle);
-        if (!stream.CanWrite) return PrimFileWindowsErrors410.Tuple(PrimFileWindowsNames410.Denied);
+        if (!stream.CanWrite) return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Denied);
         stream.SetLength(stream.Position);
 
         return Term.A(CommonAtomNames.Ok);

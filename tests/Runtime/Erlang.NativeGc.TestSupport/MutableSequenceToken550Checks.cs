@@ -9,7 +9,7 @@ public static class MutableSequenceToken550Checks
         foreach (bool owned in new[] { false, true })
             foreach (bool prepared in new[] { false, true })
             {
-                await using var runtime = NativeOwned516Profile.Create(owned);
+                await using var runtime = NativeOwnedProfile.Create(owned);
                 await CpuStatisticsAccess.Actor<Term>(runtime, context =>
                 {
                     Exercise(runtime, context, prepared);
@@ -18,7 +18,7 @@ public static class MutableSequenceToken550Checks
                 });
                 await ExercisePacket(runtime);
             }
-        await SequenceSelection170Checks.Run();
+        await SequenceSelectionChecks.Run();
     }
 
     private static async Task ExercisePacket(ProcessRuntime runtime)
@@ -36,7 +36,7 @@ public static class MutableSequenceToken550Checks
             Nil.Value,
             initial
         );
-        ProcessTermHeap506 heap = fragment.HeapOwner;
+        ProcessTermHeap heap = fragment.HeapOwner;
         SequenceTraceToken token = fragment.Token!;
         TupleTerm physical = token.PhysicalTuple!;
         lock (heap.Gate)
@@ -47,7 +47,7 @@ public static class MutableSequenceToken550Checks
                 && MailboxBackingProbe.Storage(physical)!.AllocationWords526 == SequenceTraceRootNames.Arity + 1
                 && fragment.StorageSnapshot.LivePayloadWords == SequenceTraceRootNames.Arity
                 && heap.PhysicalWordSnapshot526.LivePhysicalWords == SequenceTraceRootNames.Arity + 1);
-        ProcessTermHeapSnapshot506 before = heap.Snapshot;
+        ProcessTermHeapSnapshot before = heap.Snapshot;
         Pid sender = runtime.InitializationPid;
         SequenceTraceToken next = heap.RewriteSequenceToken(physical, token, token with
         {
@@ -62,18 +62,18 @@ public static class MutableSequenceToken550Checks
     {
         object runtimeGate = typeof(ProcessRuntime).GetField(MutableSequenceToken550CaseNames.RuntimeGateField,
             BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(runtime)!;
-        ProcessTermHeap506 heap = context.TermHeap506;
-        ProcessTermFrame506 roots = heap.Enter();
+        ProcessTermHeap heap = context.TermHeap506;
+        ProcessTermFrame roots = heap.Enter();
         SequenceTraceStorage? pending = null;
         try
         {
-            using (ProcessTermFrame506 immediates = heap.Enter())
+            using (ProcessTermFrame immediates = heap.Enter())
             {
                 int immediateSlot = immediates.Reserve();
                 Term input = Term.I(MutableSequenceToken550CaseNames.ImmediateValue);
-                ProcessBinaryTraversalSnapshot514 beforeImmediate = runtime.BinaryRegistry512.TraversalSnapshot514;
+                ProcessBinaryTraversalSnapshot beforeImmediate = runtime.BinaryRegistry512.TraversalSnapshot514;
                 immediates.Set(immediateSlot, input);
-                ProcessBinaryTraversalSnapshot514 afterImmediate = runtime.BinaryRegistry512.TraversalSnapshot514;
+                ProcessBinaryTraversalSnapshot afterImmediate = runtime.BinaryRegistry512.TraversalSnapshot514;
                 Require(afterImmediate.VisitedTerms == beforeImmediate.VisitedTerms + 1
                     && afterImmediate.RetainOperations == beforeImmediate.RetainOperations + 1
                     && afterImmediate.LiveBackingReferences == beforeImmediate.LiveBackingReferences);
@@ -120,11 +120,11 @@ public static class MutableSequenceToken550Checks
             long words;
             lock (heap.Gate)
             {
-                ProcessTermSequence506 tokenBlock = MailboxBackingProbe.Storage(token)!;
-                ProcessTermSequence506 pureBlock = MailboxBackingProbe.Storage(pure)!;
-                ProcessTermSequence506 enclosingBlock = MailboxBackingProbe.Storage(enclosing)!;
-                ProcessTermSequence506 consBlock = MailboxBackingProbe.Storage(cons)!;
-                ProcessTermSequence506 boxedBlock = MailboxBackingProbe.Storage(boxedShape)!;
+                ProcessTermSequence tokenBlock = MailboxBackingProbe.Storage(token)!;
+                ProcessTermSequence pureBlock = MailboxBackingProbe.Storage(pure)!;
+                ProcessTermSequence enclosingBlock = MailboxBackingProbe.Storage(enclosing)!;
+                ProcessTermSequence consBlock = MailboxBackingProbe.Storage(cons)!;
+                ProcessTermSequence boxedBlock = MailboxBackingProbe.Storage(boxedShape)!;
                 Require(tokenBlock.AllocationWords526 == SequenceTraceRootNames.Arity + 1
                     && tokenBlock.IsMutableSequenceToken814 && !tokenBlock.HasImmutablePlainClosure550
                     && !boxedBlock.IsMutableSequenceToken814 && !boxedBlock.HasImmutablePlainClosure550
@@ -155,7 +155,7 @@ public static class MutableSequenceToken550Checks
             Require(rejected && pure.Items[SequenceTraceRootNames.Sender] is Atom);
             SequenceTraceToken boxedView = SequenceTraceToken.FromPhysical(boxedShape);
             bool boxedRejected = false;
-            ProcessTermHeapSnapshot506 boxedBefore = heap.Snapshot;
+            ProcessTermHeapSnapshot boxedBefore = heap.Snapshot;
             try
             {
                 heap.RewriteSequenceToken(boxedShape, boxedView, boxedView with { Sender = context.Self });
@@ -166,7 +166,7 @@ public static class MutableSequenceToken550Checks
             }
             Require(boxedRejected && boxedShape.Items[SequenceTraceRootNames.Sender] is Atom
                 && heap.Snapshot == boxedBefore);
-            ProcessTermHeapSnapshot506 invalidBefore = heap.Snapshot;
+            ProcessTermHeapSnapshot invalidBefore = heap.Snapshot;
             bool invalidRejected = false;
             try
             {
@@ -177,7 +177,7 @@ public static class MutableSequenceToken550Checks
                 invalidRejected = true;
             }
             Require(invalidRejected && heap.Snapshot == invalidBefore);
-            ProcessTermHeapSnapshot506 before = heap.Snapshot;
+            ProcessTermHeapSnapshot before = heap.Snapshot;
             lock (runtimeGate)
                 runtime.SequenceTracing.SentPrepared(
                     context,

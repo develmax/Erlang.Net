@@ -16,7 +16,7 @@ public static class TermOrder
         Pid => 5,
         TupleTerm => 6,
         NativeRecordTerm => 7,
-        MapTerm or HamtBitmapTerm429 => 8,
+        MapTerm or HamtBitmapTerm => 8,
         Nil => 9,
         Cons => 10,
         BitString => 11,
@@ -147,7 +147,7 @@ public static class TermOrder
                 pending.Push(RecordSteps(x, y, exact).GetEnumerator());
 
                 return 0;
-            case (HamtBitmapTerm429 x, HamtBitmapTerm429 y):
+            case (HamtBitmapTerm x, HamtBitmapTerm y):
                 {
                     int bitmap = x.Bitmap.CompareTo(y.Bitmap);
                     if (bitmap != 0) return bitmap;
@@ -157,8 +157,8 @@ public static class TermOrder
                 }
             // Interior source nodes have no complete-map size/key array. Keep
             // their own protocol ordering distinct; never read fake map fields.
-            case (HamtBitmapTerm429, MapTerm): return -1;
-            case (MapTerm, HamtBitmapTerm429): return 1;
+            case (HamtBitmapTerm, MapTerm): return -1;
+            case (MapTerm, HamtBitmapTerm): return 1;
             case (MapTerm x, MapTerm y):
                 {
                     int count = x.Entries.Count.CompareTo(y.Entries.Count);
@@ -623,7 +623,7 @@ public static class TermOrder
                 foreach (var value in x.Values)
                     yield return TermHashStep.Child(value);
                 break;
-            case HamtBitmapTerm429 x:
+            case HamtBitmapTerm x:
                 yield return TermHashStep.Scalar(x.Bitmap);
                 foreach (var child in x.Children) yield return TermHashStep.Child(child);
                 break;

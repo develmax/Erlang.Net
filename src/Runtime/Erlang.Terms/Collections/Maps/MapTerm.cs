@@ -94,13 +94,13 @@ public sealed partial class MapTerm : Term
                 var supplied = new HashSet<Term>(copiedFlatKeys.Items, ReferenceEqualityComparer.Instance);
                 if (!rebaseCopiedFlatKeys || copiedFlatKeys.Items.Count != keys.Length
                     || supplied.Count != keys.Length || keys.Any(key => !supplied.Contains(key)))
-                    throw new ArgumentException(MapFlatKeyNames426.InvalidCopiedKeys, nameof(copiedFlatKeys));
+                    throw new ArgumentException(MapFlatKeyNames.InvalidCopiedKeys, nameof(copiedFlatKeys));
                 copiedFlatKeys = null;
             }
             FlatKeys426 = copiedFlatKeys ?? new TupleTerm(keys);
         }
         else if (copiedFlatKeys is not null)
-            throw new ArgumentException(MapFlatKeyNames426.InvalidCopiedKeys, nameof(copiedFlatKeys));
+            throw new ArgumentException(MapFlatKeyNames.InvalidCopiedKeys, nameof(copiedFlatKeys));
     }
 
     // This boundary already has the source builder/copy's physical order.

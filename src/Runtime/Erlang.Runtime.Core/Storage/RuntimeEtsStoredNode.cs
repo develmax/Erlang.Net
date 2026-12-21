@@ -10,5 +10,5 @@ internal readonly record struct RuntimeEtsStoredNode(
     bool Exported = false,
     RuntimeExternalTermReservation? Identity = null,
     IRuntimeStoredFunctionRecipe? Function = null,
-    PersistentBinarySlice416? NativeBinary524 = null
+    PersistentBinarySlice? NativeBinary524 = null
 );

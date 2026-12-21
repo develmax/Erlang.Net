@@ -2,11 +2,11 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    private BeamSourceLocationCache154? beamSourceLocations154;
+    private BeamSourceLocationCache? beamSourceLocations154;
 
-    internal BeamSourceLocationCache154 AcquireBeamSourceLocations154()
+    internal BeamSourceLocationCache AcquireBeamSourceLocations154()
     {
-        ProcessTermHeap506 heap = TermHeap506;
+        ProcessTermHeap heap = TermHeap506;
         lock (heap.Gate)
         {
             if (beamSourceLocations154 is { } existing)
@@ -16,16 +16,16 @@ public sealed partial class ProcessContext
                 return existing;
             }
             // Constructor allocates all metadata before its final frame Enter.
-            var created = new BeamSourceLocationCache154(this, heap);
+            var created = new BeamSourceLocationCache(this, heap);
             beamSourceLocations154 = created;
 
             return created;
         }
     }
 
-    internal void ReleaseBeamSourceLocations154(BeamSourceLocationCache154 cache)
+    internal void ReleaseBeamSourceLocations154(BeamSourceLocationCache cache)
     {
-        ProcessTermHeap506 heap = TermHeap506;
+        ProcessTermHeap heap = TermHeap506;
         bool retire;
         lock (heap.Gate)
         {

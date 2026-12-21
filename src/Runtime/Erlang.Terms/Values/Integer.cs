@@ -7,12 +7,12 @@ namespace Erlang;
 public sealed class Integer : Term
 {
     private readonly BigInteger portableValue;
-    internal IOwnedIntegerStorage559? OwnedStorage559 { get; }
+    internal IOwnedIntegerStorage? OwnedStorage559 { get; }
     public BigInteger Value => OwnedStorage559?.ReadInteger559() ?? portableValue;
 
     public Integer(BigInteger value) => portableValue = value;
 
-    internal Integer(IOwnedIntegerStorage559 storage) => OwnedStorage559 = storage;
+    internal Integer(IOwnedIntegerStorage storage) => OwnedStorage559 = storage;
 
     public bool TryToDouble(out double result)
     {

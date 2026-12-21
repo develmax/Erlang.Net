@@ -2,16 +2,16 @@ namespace Erlang;
 
 internal sealed partial class NifImageBindings
 {
-    private NativeResourceTypeTable527? resourceNames529;
-    private NifImageRetirementState529? retirementState529;
+    private NativeResourceTypeTable? resourceNames529;
+    private NifImageRetirementState? retirementState529;
 
-    internal void BindResourceNames529(NativeResourceTypeTable527 table, NifImageBindingReservation authority)
+    internal void BindResourceNames529(NativeResourceTypeTable table, NifImageBindingReservation authority)
     {
         lock (gate)
         {
             if (phase != NifImageBindingPhase.Initializing || !ReferenceEquals(reservation, authority)
                 || resourceNames529 is not null && !ReferenceEquals(resourceNames529, table))
-                throw new InvalidOperationException(NativeResource527Names.LoadPhase);
+                throw new InvalidOperationException(NativeResourceMagicNames.LoadPhase);
             resourceNames529 = table;
         }
     }
@@ -22,7 +22,7 @@ internal sealed partial class NifImageBindings
     {
         while (true)
         {
-            NativeResourceTypeTable527? table;
+            NativeResourceTypeTable? table;
             lock (gate)
             {
                 if (retirement is not null) return;
@@ -30,7 +30,7 @@ internal sealed partial class NifImageBindings
                 closePreparation544 = true;
                 table = resourceNames529;
             }
-            using NativeResourceImageNamesRetirement529? names = table?.PrepareImageNamesRetirement529(Image);
+            using NativeResourceImageNamesRetirement? names = table?.PrepareImageNamesRetirement529(Image);
             lock (gate)
             {
                 if (retirement is not null) return;
@@ -41,7 +41,7 @@ internal sealed partial class NifImageBindings
                 Task drain = pendingCalls?.Task ?? Task.CompletedTask;
                 if (reservation is { } initializing)
                     drain = Task.WhenAll(drain, initializing.Settled);
-                var state = new NifImageRetirementState529(
+                var state = new NifImageRetirementState(
                     nativeOwner,
                     drain,
                     completion,

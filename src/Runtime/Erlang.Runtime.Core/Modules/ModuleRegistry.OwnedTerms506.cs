@@ -66,8 +66,8 @@ public sealed partial class ModuleRegistry
         Func<ProcessContext, IDisposable>? nativeCaller = null
     )
     {
-        using OwnedTermInvocation506 owned = hostBoundary
-            ? OwnedTermInvocation506.CreatePublic414(context, arguments)
+        using OwnedTermInvocation owned = hostBoundary
+            ? OwnedTermInvocation.CreatePublic414(context, arguments)
             : context.EnterOwnedInvocation506(arguments, false)!;
         try
         {
@@ -90,7 +90,7 @@ public sealed partial class ModuleRegistry
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }

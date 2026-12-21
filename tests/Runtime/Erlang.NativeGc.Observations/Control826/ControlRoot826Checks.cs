@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using Erlang.Compiler;
-using static Erlang.Tests.ControlRoot826Names;
+using static Erlang.Tests.ControlRootNames;
 
 namespace Erlang.Tests;
 
@@ -17,17 +17,17 @@ public static class ControlRoot826Checks
 
     public static async Task Run()
     {
-        await NoBackingClosure192Checks.Run();
-        await EmptyLiteralProof200Checks.Run();
-        await LiteralCapture397Checks.Run();
-        await NativeAppend206Checks.Run();
-        await LazyFloatRegister230Checks.Run();
-        await PublishedFunctionClosure293Checks.Run();
-        await OwnedMapClosure302Checks.Run();
-        await MetadataBorrowed316Checks.Run();
+        await NoBackingClosureChecks.Run();
+        await EmptyLiteralProofChecks.Run();
+        await LiteralCaptureChecks.Run();
+        await NativeAppendChecks.Run();
+        await LazyFloatRegisterChecks.Run();
+        await PublishedFunctionClosureChecks.Run();
+        await OwnedMapClosureChecks.Run();
+        await MetadataBorrowedChecks.Run();
         foreach (bool privateProfile in new[] { false, true })
         {
-            await using ProcessRuntime runtime = OwnedGuest506RuntimeFactory.Create(privateProfile);
+            await using ProcessRuntime runtime = OwnedGuestRuntimeFactory.Create(privateProfile);
             await using var actor = new RuntimeNodeFoundationHostActor(runtime);
             await actor.InvokeAsync(async context =>
             {
@@ -37,7 +37,7 @@ public static class ControlRoot826Checks
                 int integerSlot = (int)Call(frame, Reserve)!;
                 var portableBinary = new BitString(new byte[BinaryBytes]);
                 var identity = new LocalFunctionIdentity(
-                    Term.A(ControlRoot826Names.Module),
+                    Term.A(ControlRootNames.Module),
                     null,
                     0,
                     0,
@@ -63,8 +63,8 @@ public static class ControlRoot826Checks
                 Require(ReferenceEquals(Get(CaptureGraph(detached), Value), detached));
                 CheckConstructors(context, detached);
                 Require(invoked == 0);
-                RejectUnknown(() => CaptureGraph(new ControlRoot826UnknownTerm()));
-                RejectUnknown(() => CaptureGraph(new ControlRoot826UnknownReference()));
+                RejectUnknown(() => CaptureGraph(new ControlRootUnknownTerm()));
+                RejectUnknown(() => CaptureGraph(new ControlRootUnknownReference()));
 
                 var nativeBinary = (BitString)Call(
                     frame,
@@ -220,15 +220,15 @@ public static class ControlRoot826Checks
     private static async Task CheckIndependentResource(ProcessContext context)
     {
         ProcessRuntime runtime = context.Runtime;
-        var provider = NativeResource524Access.Provider(runtime);
+        var provider = NativeResourceLifetimeAccess.Provider(runtime);
         int destroyed = 0;
         Destructor destructor = (_, _) => Interlocked.Increment(ref destroyed);
-        object payload = NativeResource524Access.Allocate(runtime, provider.Provider, Marshal.GetFunctionPointerForDelegate(destructor));
+        object payload = NativeResourceLifetimeAccess.Allocate(runtime, provider.Provider, Marshal.GetFunctionPointerForDelegate(destructor));
         bool released = false;
         using var host = new NativeTermHostScope524(runtime);
         try
         {
-            BitString binary = NativeResource524Access.Binary(runtime, payload);
+            BitString binary = NativeResourceLifetimeAccess.Binary(runtime, payload);
             Require(ReadStorage(binary) is null);
             _ = CallStatic(
                 typeof(NativeTermHostScope524),
@@ -275,7 +275,7 @@ public static class ControlRoot826Checks
             CodeType,
             context,
             id,
-            ControlRoot826Names.Module,
+            ControlRootNames.Module,
             null
         );
 

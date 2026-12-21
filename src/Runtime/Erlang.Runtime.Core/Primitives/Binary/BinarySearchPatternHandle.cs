@@ -3,15 +3,15 @@ namespace Erlang;
 internal sealed class BinarySearchPatternHandle : IDisposable
 {
     private ReferenceResourceLease<BinarySearchPattern>? resource;
-    private BinaryArenaReader598? reader;
+    private BinaryArenaReader? reader;
     // Source wrapper must stay live through reader admission and matching.
     private ReferenceTerm? source;
     internal BinarySearchPattern Pattern { get; }
-    internal BinaryArenaReader598 Reader598 => reader ?? throw new ObjectDisposedException(nameof(BinarySearchPatternHandle));
+    internal BinaryArenaReader Reader598 => reader ?? throw new ObjectDisposedException(nameof(BinarySearchPatternHandle));
 
     internal BinarySearchPatternHandle(
         BinarySearchPattern pattern,
-        BinaryArenaReader598 reader,
+        BinaryArenaReader reader,
         ReferenceResourceLease<BinarySearchPattern>? resource = null,
         ReferenceTerm? source = null
     )

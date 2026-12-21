@@ -6,7 +6,7 @@ public static class RuntimeBootstrapCheckProcessCode423
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(CheckProcessCodeNames423.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(CheckProcessCodeNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallCheckProcessCode423(runtime);
     }

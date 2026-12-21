@@ -14,7 +14,7 @@ internal static class HamtCursorDispatch
     )
     {
         cursor = Nil.Value;
-        bool saved = NativeMapMaterialization505.TryRead(map, runtime, out var layout) && layout.Root is not null;
+        bool saved = NativeMapMaterialization.TryRead(map, runtime, out var layout) && layout.Root is not null;
         if (map.Entries.Count <= MapIteratorLayout.FlatMapMaximumEntries
             || !saved && runtime is null && !map.Entries.All(entry => Supported(entry.Key)))
         {

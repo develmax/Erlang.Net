@@ -10,7 +10,7 @@ internal static class MailboxValueEscape
         while (pending.TryPop(out var current))
         {
             if (!seen.Add(current)) continue;
-            if (current is HamtBitmapTerm429 bitmap)
+            if (current is HamtBitmapTerm bitmap)
             {
                 try
                 {
@@ -36,7 +36,7 @@ internal static class MailboxValueEscape
                 // Resource/native graphs still take their actual copy path.
                 if (!RequiresDetach(value)) return false;
             }
-            foreach (var child in new DebugDirtyCopyFrame424(current).Children) pending.Push(child);
+            foreach (var child in new DebugDirtyCopyFrame(current).Children) pending.Push(child);
             if (current is MapTerm map)
                 foreach (var pair in map.ArithmeticKeyEntries)
                 {
@@ -50,15 +50,15 @@ internal static class MailboxValueEscape
 
     internal static bool RequiresDetach(Term value)
     {
-        if (ResourceHostCopy611.Requires(value)) return true;
+        if (ResourceHostCopy.Requires(value)) return true;
         var pending = new Stack<Term>();
         var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
         pending.Push(value);
         while (pending.TryPop(out var current))
         {
             if (!seen.Add(current)) continue;
-            if (ProcessTermHeap506.Storage(current) is not null) return true;
-            foreach (var child in NativeMapOwnedRoots510.Children(current)) pending.Push(child);
+            if (ProcessTermHeap.Storage(current) is not null) return true;
+            foreach (var child in NativeMapOwnedRoots.Children(current)) pending.Push(child);
         }
 
         return false;
@@ -67,22 +67,22 @@ internal static class MailboxValueEscape
     // Caller owns an actual Entry operation or snapshot interest throughout.
     // Pure backed composites MUST copy even when no native Host ticket is needed.
     internal static Term Detach(ProcessRuntime runtime, Term value,
-        AtomicsHostCopyTransaction591 transaction)
+        AtomicsHostCopyTransaction transaction)
     {
-        Term portable = OwnedTermDetachedCopy506.CopyAtomics586(
+        Term portable = OwnedTermDetachedCopy.CopyAtomics586(
             runtime,
             value,
             exportHostAtomics586: true,
             hostCopies591: transaction
         );
 
-        return NativeResourceRoots524.Contains524(portable)
+        return NativeResourceRoots.Contains524(portable)
             ? NativeTermHostScope524.AdmitCurrent524(runtime, portable) : portable;
     }
 
     // Genuine guest admission supplies the actual target frame. Foreign fragment
     // headers are copied/imported; no context capability is invented here.
-    internal static Term ImportGuest(ProcessRuntime runtime, ProcessTermFrame506 target, Term backedValue)
+    internal static Term ImportGuest(ProcessRuntime runtime, ProcessTermFrame target, Term backedValue)
         => ImportGuestWithLiteral801(
             runtime,
             target,
@@ -92,16 +92,16 @@ internal static class MailboxValueEscape
 
     internal static Term ImportGuestWithLiteral801(
         ProcessRuntime runtime,
-        ProcessTermFrame506 target,
+        ProcessTermFrame target,
         Term backedValue,
-        ModuleLiteralRoots801? literalRoots801
+        ModuleLiteralRoots? literalRoots801
     )
     {
         if (target.OwnsMailboxStorage(backedValue))
             return target.AdoptGuestInto507(target.Reserve(), backedValue);
         // AdoptGuestInto507 validates local headers and rejects foreign fragment
         // storage. Detach under the live operation interest, then IMPORT here.
-        Term portable = OwnedTermDetachedCopy506.CopyGuestLiteral801(runtime, backedValue, literalRoots801);
+        Term portable = OwnedTermDetachedCopy.CopyGuestLiteral801(runtime, backedValue, literalRoots801);
         int slot = target.Reserve();
         target.SetPreparedWithLiteral801(slot, portable, literalRoots801);
 

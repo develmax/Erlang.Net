@@ -21,7 +21,7 @@ internal static class BinarySearchExecution
         for (int position = parsed.Start; position < parsed.End;)
         {
             await work.Step();
-            BinarySearchHit? next = await BinaryArenaSearch598.FindFirst598(
+            BinarySearchHit? next = await BinaryArenaSearch.FindFirst598(
                 pattern.Backing598.Arena598,
                 subject,
                 position,

@@ -1,17 +1,17 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
-    internal ProcessTermConstruction514 BeginMapFork517(ProcessTermConstruction514 parent, IReadOnlyList<Term> children)
+    internal ProcessTermConstruction BeginMapFork517(ProcessTermConstruction parent, IReadOnlyList<Term> children)
     {
         lock (owner.Gate)
         {
             ObjectDisposedException.ThrowIf(disposed || parent.Frame517.disposed, this);
             if (!ReferenceEquals(owner, parent.Frame517.owner) || constructionCustody514 is not null)
-                throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody);
+                throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody);
             foreach (Term child in children)
                 if (!parent.Contains(child))
-                    throw new InvalidOperationException(ProcessTermConstruction514Names.UnadmittedChild);
+                    throw new InvalidOperationException(ProcessTermConstructionNames.UnadmittedChild);
             var fork = parent.Fork517(this);
             // Parent's complete input lease already owns every binary backing.
             // These are physical guest roots, not repeated recursive leases.

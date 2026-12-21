@@ -1,29 +1,29 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal bool IsOrdinaryLocalReference562(Term value)
         => value.GetType() == typeof(ReferenceTerm)
             && value is ReferenceTerm { IsOrdinaryLocal562: true } reference
             && ReferenceEquals(reference.LocalIdentity, runtime.LocalIdentity);
 
-    internal ReferenceTerm CreateReference562(ReferenceTerm source, ProcessTermConstruction514 construction)
+    internal ReferenceTerm CreateReference562(ReferenceTerm source, ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate))
-            throw new InvalidOperationException(CellStorage526Names.GateRequired);
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
         if (!IsOrdinaryLocalReference562(source)
             || source.OwnedStorage562 is { } storage && !ReferenceEquals(storage.Owner, this))
-            throw new InvalidOperationException(OrdinaryReference562Names.Provenance);
+            throw new InvalidOperationException(OrdinaryReferenceNames.Provenance);
         RequireReferencePlatform562();
         IReadOnlyList<uint> words = source.Words;
-        if (words.Count != OrdinaryReference562Names.NumberCount)
-            throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
-        ProcessTermSequence506 payload = AllocateEncoded526(
+        if (words.Count != OrdinaryReferenceNames.NumberCount)
+            throw new InvalidOperationException(CellStorageNames.InvalidHeader);
+        ProcessTermSequence payload = AllocateEncoded526(
             [],
-            [OrdinaryReference562Names.Header],
+            [OrdinaryReferenceNames.Header],
             IntPtr.Size == sizeof(uint) ? NativeWordLayout.PackUints(words)
-                : [((nuint)words[0] << OrdinaryReference562Names.NumberBits) | OrdinaryReference562Names.Marker,
-                    words[1] | ((nuint)words[2] << OrdinaryReference562Names.NumberBits)]
+                : [((nuint)words[0] << OrdinaryReferenceNames.NumberBits) | OrdinaryReferenceNames.Marker,
+                    words[1] | ((nuint)words[2] << OrdinaryReferenceNames.NumberBits)]
         );
         try
         {
@@ -39,7 +39,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal IReadOnlyList<uint> ReadReferenceWords562(ProcessTermSequence506 payload)
+    internal IReadOnlyList<uint> ReadReferenceWords562(ProcessTermSequence payload)
     {
         lock (Gate)
         {
@@ -49,14 +49,14 @@ internal sealed partial class ProcessTermHeap506
             if (!ReferenceEquals(payload.Owner, this)
                 || !blocks.TryGetValue(payload.Identity, out var active)
                 || !ReferenceEquals(active, payload))
-                throw new ObjectDisposedException(nameof(ProcessTermSequence506));
+                throw new ObjectDisposedException(nameof(ProcessTermSequence));
             if (TryReadPidReferenceWords775(payload, out var pidNumbers))
                 return pidNumbers!;
-            if (payload.Count != 0 || payload.HeaderWords526 != OrdinaryReference562Names.HeaderWords
-                || payload.RawPayloadWords556 != OrdinaryReference562Names.DataWords
-                || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != OrdinaryReference562Names.Header)
-                throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
-            int start = checked(payload.AllocationOffset526 + OrdinaryReference562Names.HeaderWords);
+            if (payload.Count != 0 || payload.HeaderWords526 != OrdinaryReferenceNames.HeaderWords
+                || payload.RawPayloadWords556 != OrdinaryReferenceNames.DataWords
+                || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != OrdinaryReferenceNames.Header)
+                throw new InvalidOperationException(CellStorageNames.InvalidHeader);
+            int start = checked(payload.AllocationOffset526 + OrdinaryReferenceNames.HeaderWords);
             if (IntPtr.Size == sizeof(uint))
                 return Array.AsReadOnly(new uint[]
                 {
@@ -66,14 +66,14 @@ internal sealed partial class ProcessTermHeap506
                 });
             nuint first = payload.Slab.Cells.ReadNumeric556(start);
             nuint second = payload.Slab.Cells.ReadNumeric556(checked(start + 1));
-            if ((uint)first != OrdinaryReference562Names.Marker)
-                throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+            if ((uint)first != OrdinaryReferenceNames.Marker)
+                throw new InvalidOperationException(CellStorageNames.InvalidHeader);
 
             return Array.AsReadOnly(new uint[]
             {
-                (uint)(first >> OrdinaryReference562Names.NumberBits),
+                (uint)(first >> OrdinaryReferenceNames.NumberBits),
                 (uint)second,
-                (uint)(second >> OrdinaryReference562Names.NumberBits)
+                (uint)(second >> OrdinaryReferenceNames.NumberBits)
             });
         }
     }
@@ -81,6 +81,6 @@ internal sealed partial class ProcessTermHeap506
     private static void RequireReferencePlatform562()
     {
         if (!NativeWordLayout.Supported)
-            throw new PlatformNotSupportedException(OrdinaryReference562Names.Platform);
+            throw new PlatformNotSupportedException(OrdinaryReferenceNames.Platform);
     }
 }

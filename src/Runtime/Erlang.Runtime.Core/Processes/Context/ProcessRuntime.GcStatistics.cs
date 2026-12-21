@@ -8,8 +8,8 @@ public sealed partial class ProcessRuntime
     // A Host or another VM's thread cannot contribute a collection to this VM.
     internal int CurrentGcParticipant()
     {
-        if (DirtyNativeThread419.Owner is { } dirty)
-            return ReferenceEquals(dirty.Runtime, this) && DirtyNativeThread419.Kind != DirtyNativeKind419.Normal
+        if (DirtyNativeThread.Owner is { } dirty)
+            return ReferenceEquals(dirty.Runtime, this) && DirtyNativeThread.Kind != DirtyNativeKind.Normal
                 ? -1 : 0;
         if (!RuntimeActorExecutionTurn.IsRuntime(this))
             return 0;

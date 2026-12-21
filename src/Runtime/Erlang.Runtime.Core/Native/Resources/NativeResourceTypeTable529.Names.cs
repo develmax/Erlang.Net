@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class NativeResourceTypeTable527
+internal sealed partial class NativeResourceTypeTable
 {
     private readonly object namesGate529 = new();
 
@@ -8,12 +8,12 @@ internal sealed partial class NativeResourceTypeTable527
 
     internal void LeaveNames529() => Monitor.Exit(namesGate529);
 
-    internal NativeResourceImageNamesRetirement529 PrepareImageNamesRetirement529(ModuleCodeImage image)
+    internal NativeResourceImageNamesRetirement PrepareImageNamesRetirement529(ModuleCodeImage image)
         => new(this, image);
 
-    internal LinkedListNode<NativeResourceType524>[] ImageNameNodes529(ModuleCodeImage image)
+    internal LinkedListNode<NativeResourceType>[] ImageNameNodes529(ModuleCodeImage image)
     {
-        var nodes = new List<LinkedListNode<NativeResourceType524>>();
+        var nodes = new List<LinkedListNode<NativeResourceType>>();
         for (var node = committed.First; node is not null; node = node.Next)
             if (ReferenceEquals(node.Value.CurrentImageForNames529, image))
                 nodes.Add(node);
@@ -21,7 +21,7 @@ internal sealed partial class NativeResourceTypeTable527
         return nodes.ToArray();
     }
 
-    internal void UnlinkName529(LinkedListNode<NativeResourceType524> node)
+    internal void UnlinkName529(LinkedListNode<NativeResourceType> node)
         => committed.Remove(node);
 
     // Publication may replace callback versions, so the callback writer is

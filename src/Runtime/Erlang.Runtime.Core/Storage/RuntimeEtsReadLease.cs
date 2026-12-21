@@ -17,7 +17,7 @@ internal sealed partial class RuntimeEtsReadLease : IDisposable
         }
     }
 
-    internal Term MaterializeSelected594(CancellationToken cancellation, AtomicsHostCopyTransaction591 transaction)
+    internal Term MaterializeSelected594(CancellationToken cancellation, AtomicsHostCopyTransaction transaction)
     {
         lock (gate)
         {

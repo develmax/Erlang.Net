@@ -7,7 +7,7 @@ public sealed partial class ProcessContext
     internal Term CaptureBinaryInfo823()
     {
         Runtime.RequireBinaryInfoCapture822();
-        NativeBinaryInfoRow822[] rows = termHeap506?.CaptureNativeBinaryInfo822() ?? [];
+        NativeBinaryInfoRow[] rows = termHeap506?.CaptureNativeBinaryInfo822() ?? [];
 
         return Cons.From(rows.Select(row => Term.Tuple(
             new Integer(row.Identifier),

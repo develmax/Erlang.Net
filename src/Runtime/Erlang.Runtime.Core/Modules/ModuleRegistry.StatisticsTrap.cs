@@ -190,7 +190,7 @@ public sealed partial class ModuleRegistry
             image.ExecutionIdentity,
             admittedLease647: admission.Lease
         );
-        OwnedBindingKind507 kind = caller.OwnedExecutionEnabled683 ? OwnedBindingKind507.PreparedGuest : OwnedBindingKind507.Opaque;
+        OwnedBindingKind kind = caller.OwnedExecutionEnabled683 ? OwnedBindingKind.PreparedGuest : OwnedBindingKind.Opaque;
 
         return InvokeSelected(
             caller,

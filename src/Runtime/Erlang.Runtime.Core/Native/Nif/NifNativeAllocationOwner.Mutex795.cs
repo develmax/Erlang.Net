@@ -6,8 +6,8 @@ namespace Erlang;
 
 internal sealed unsafe partial class NifNativeAllocationOwner
 {
-    private static readonly ConcurrentDictionary<nint, NifNativeMutex795> mutexAddresses795 = new();
-    private readonly Dictionary<nint, NifNativeMutex795> mutexes795 = new();
+    private static readonly ConcurrentDictionary<nint, NifNativeMutex> mutexAddresses795 = new();
+    private readonly Dictionary<nint, NifNativeMutex> mutexes795 = new();
     private bool mutexesClosed795;
 
     internal static int LiveMutexCount795 => mutexAddresses795.Count;
@@ -15,7 +15,7 @@ internal sealed unsafe partial class NifNativeAllocationOwner
     internal nint CreateMutex795(byte* input)
     {
         byte[] bytes;
-        if (input == null) bytes = Encoding.UTF8.GetBytes(NifNativeMutex795Names.Unknown);
+        if (input == null) bytes = Encoding.UTF8.GetBytes(NifNativeMutexNames.Unknown);
         else
         {
             int length = 0;
@@ -33,10 +33,10 @@ internal sealed unsafe partial class NifNativeAllocationOwner
                 nint name = pointer + IntPtr.Size;
                 bytes.CopyTo(new Span<byte>((void*)name, bytes.Length));
                 ((byte*)name)[bytes.Length] = 0;
-                var mutex = new NifNativeMutex795(this, pointer, name);
+                var mutex = new NifNativeMutex(this, pointer, name);
                 mutexes795.Add(pointer, mutex);
                 if (!mutexAddresses795.TryAdd(pointer, mutex))
-                    throw new InvalidOperationException(NifNativeMutex795Names.InvalidHandle);
+                    throw new InvalidOperationException(NifNativeMutexNames.InvalidHandle);
 
                 return pointer;
             }
@@ -49,33 +49,33 @@ internal sealed unsafe partial class NifNativeAllocationOwner
         }
     }
 
-    internal static NifNativeMutex795 ResolveMutex795(nint pointer, NifNativeAllocationOwner? expected = null)
+    internal static NifNativeMutex ResolveMutex795(nint pointer, NifNativeAllocationOwner? expected = null)
     {
         if (pointer == 0 || !mutexAddresses795.TryGetValue(pointer, out var mutex))
-            throw new InvalidOperationException(NifNativeMutex795Names.InvalidHandle);
+            throw new InvalidOperationException(NifNativeMutexNames.InvalidHandle);
         expected ??= NifNativeCallbackScope.TryCurrent528?.Allocations;
         if (expected is not null && !ReferenceEquals(expected, mutex.Owner)
             && (expected.Arena528 is null || !ReferenceEquals(expected.Arena528, mutex.Owner.Arena528)))
-            throw new InvalidOperationException(NifNativeMutex795Names.InvalidHandle);
+            throw new InvalidOperationException(NifNativeMutexNames.InvalidHandle);
 
         return mutex;
     }
 
     internal static void DestroyMutex795(nint pointer, NifNativeAllocationOwner? expected = null)
     {
-        NifNativeMutex795 mutex = ResolveMutex795(pointer, expected);
+        NifNativeMutex mutex = ResolveMutex795(pointer, expected);
         mutex.Owner.DestroyOwnedMutex795(mutex);
     }
 
-    private void DestroyOwnedMutex795(NifNativeMutex795 mutex)
+    private void DestroyOwnedMutex795(NifNativeMutex mutex)
     {
         lock (gate)
         {
             if (!mutexes795.TryGetValue(mutex.Pointer, out var actual) || !ReferenceEquals(actual, mutex))
-                throw new InvalidOperationException(NifNativeMutex795Names.InvalidHandle);
+                throw new InvalidOperationException(NifNativeMutexNames.InvalidHandle);
             mutex.Destroy();
             if (!mutexAddresses795.TryRemove(mutex.Pointer, out var removed) || !ReferenceEquals(removed, mutex))
-                throw new InvalidOperationException(NifNativeMutex795Names.InvalidHandle);
+                throw new InvalidOperationException(NifNativeMutexNames.InvalidHandle);
             mutexes795.Remove(mutex.Pointer);
             Free(mutex.Pointer);
             if (imageClosed528) TryEndDomainMembership();
@@ -86,10 +86,10 @@ internal sealed unsafe partial class NifNativeAllocationOwner
     // Busy invalid shutdown is reported, never silently freed beneath waiters.
     private void ReclaimMutexesUnderGate795()
     {
-        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(NifNativeMutex795Names.InvalidHandle);
+        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(NifNativeMutexNames.InvalidHandle);
         mutexesClosed795 = true;
         List<Exception>? failures = null;
-        foreach (NifNativeMutex795 mutex in mutexes795.Values.ToArray())
+        foreach (NifNativeMutex mutex in mutexes795.Values.ToArray())
             try
             {
                 DestroyOwnedMutex795(mutex);
@@ -109,6 +109,6 @@ internal sealed unsafe partial class NifNativeAllocationOwner
     private void RejectMutexAllocationMutation795(nint pointer)
     {
         if (mutexes795.ContainsKey(pointer))
-            throw new InvalidOperationException(NifNativeMutex795Names.OwnedAllocation);
+            throw new InvalidOperationException(NifNativeMutexNames.OwnedAllocation);
     }
 }

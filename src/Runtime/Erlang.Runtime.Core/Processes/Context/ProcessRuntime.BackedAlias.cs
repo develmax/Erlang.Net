@@ -16,8 +16,8 @@ public sealed partial class ProcessRuntime
             ProcessAliasEntry? expectedAlias;
             bool sequenceEvent;
             SequenceTraceSendPreview preview = default;
-            ProcessTermBorrow506? borrow = null;
-            ProcessMessageQueueDataMode411 mode = default;
+            ProcessTermBorrow? borrow = null;
+            ProcessMessageQueueDataMode mode = default;
             long policy = 0;
             lock (gate)
             {
@@ -82,7 +82,7 @@ public sealed partial class ProcessRuntime
                         throw;
                     }
                 }
-                using var publication = prepared is null ? null : MailboxPublicationScope593.Forward(this, prepared.Graph);
+                using var publication = prepared is null ? null : MailboxPublicationScope.Forward(this, prepared.Graph);
                 lock (gate)
                 {
                     Pid? traceOwner = ResolveAliasOwner(reference);
@@ -109,7 +109,7 @@ public sealed partial class ProcessRuntime
                         // when this exact queued entry reaches admission.
                         recipient.Mailbox.SendPendingSnapshot593(
                             prepared!.Value,
-                            new PendingAliasAdmission817(
+                            new PendingAliasAdmission(
                                 this,
                                 recipient,
                                 reference,

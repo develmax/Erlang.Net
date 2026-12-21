@@ -6,12 +6,12 @@ internal sealed partial record BeamLinkedCode
 {
     private FrozenDictionary<int, TupleTerm>? loaderMapKeys565;
 
-    internal void BindNativeLoaderMapKeys802(FrozenDictionary<int, TupleTerm> actual, ModuleLiteralDomain800 domain)
+    internal void BindNativeLoaderMapKeys802(FrozenDictionary<int, TupleTerm> actual, ModuleLiteralDomain domain)
     {
         FrozenDictionary<int, TupleTerm>? previous = Volatile.Read(ref loaderMapKeys565);
         if (previous is null || previous.Count != actual.Count || previous.Keys.Any(key => !actual.ContainsKey(key))
             || actual.Values.Any(value => !domain.IsPreparedLiteral800(value)))
-            throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+            throw new InvalidOperationException(ModuleLiteralNames.Invalid);
         Volatile.Write(ref loaderMapKeys565, actual);
     }
 
@@ -21,7 +21,7 @@ internal sealed partial record BeamLinkedCode
         {
             if (Volatile.Read(ref loaderMapKeys565) is { } existing)
                 return existing;
-            FrozenDictionary<int, TupleTerm> prepared = BeamLoaderMapKeys565.Capture(this);
+            FrozenDictionary<int, TupleTerm> prepared = BeamLoaderMapKeys.Capture(this);
 
             return Interlocked.CompareExchange(ref loaderMapKeys565, prepared, null) ?? prepared;
         }

@@ -27,7 +27,7 @@ public sealed partial class ModuleRegistry
             if (image.Disposed800) throw new ObjectDisposedException(nameof(PreparedBeamImage));
             if (image.Consumed)
                 throw new InvalidOperationException(BeamPreparationNames.ConsumedImage);
-            using PreparedLoaderImageReservations807 nativePreparation = ReservePreparedImagesUnderGate807([image]);
+            using PreparedLoaderImageReservations nativePreparation = ReservePreparedImagesUnderGate807([image]);
             if (!image.HasOnLoad)
                 throw new InvalidOperationException(BeamOnLoadDiagnostics.OnLoadRequired);
             if (pendingBeamImages.ContainsKey(image.Name))

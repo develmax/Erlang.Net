@@ -1,28 +1,28 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal Term CreateSharedMapNode526(
-        PreparedOwnedMapNode526 prepared,
-        ProcessTermConstruction514 construction,
+        PreparedOwnedMapNode prepared,
+        ProcessTermConstruction construction,
         Term[] copiedChildren,
-        PreparedOwnedMapUse517 admission
+        PreparedOwnedMapUse admission
     )
     {
         if (!admission.IsFor517(prepared.Owner) || !ReferenceEquals(prepared.Owner.Runtime, runtime))
-            throw new InvalidOperationException(OwnedMapPayloadNames517.PreparationRequired);
+            throw new InvalidOperationException(OwnedMapPayloadNames.PreparationRequired);
         Term[] cells = (Term[])copiedChildren.Clone();
         int expected = prepared.Shape.Row >= 0 ? 2 : prepared.Shape.Children.Length;
         if (cells.Length != expected)
-            throw new InvalidOperationException(OwnedMapPayloadNames517.InvalidShape);
+            throw new InvalidOperationException(OwnedMapPayloadNames.InvalidShape);
         lock (Gate)
         {
             if (closing || !frames.Contains(construction.Frame517) || construction.Frame517.IsDisposed)
-                throw new ObjectDisposedException(OwnedMapPayloadNames517.ConstructionRequired);
+                throw new ObjectDisposedException(OwnedMapPayloadNames.ConstructionRequired);
             foreach (Term child in cells)
                 if (!construction.Contains(child))
-                    throw new InvalidOperationException(ProcessTermConstruction514Names.UnadmittedChild);
-            var allocated = new List<ProcessTermSequence506>();
+                    throw new InvalidOperationException(ProcessTermConstructionNames.UnadmittedChild);
+            var allocated = new List<ProcessTermSequence>();
             try
             {
                 var payload = AllocateMap517(cells,
@@ -34,16 +34,16 @@ internal sealed partial class ProcessTermHeap506
                     ), allocated);
                 Term value = prepared.Kind switch
                 {
-                    OwnedMapHeaderKind517.HamtLeafCons => new Cons(payload),
-                    OwnedMapHeaderKind517.HamtCollision => new TupleTerm(payload),
-                    OwnedMapHeaderKind517.HamtBitmap when prepared.Source is HamtBitmapTerm429 source =>
-                        new HamtBitmapTerm429(
+                    OwnedMapHeaderKind.HamtLeafCons => new Cons(payload),
+                    OwnedMapHeaderKind.HamtCollision => new TupleTerm(payload),
+                    OwnedMapHeaderKind.HamtBitmap when prepared.Source is HamtBitmapTerm source =>
+                        new HamtBitmapTerm(
                             source.Domain,
                             source.Ownership,
                             source.Bitmap,
                             payload
                         ),
-                    _ => throw new InvalidOperationException(OwnedMapPayloadNames517.InvalidShape)
+                    _ => throw new InvalidOperationException(OwnedMapPayloadNames.InvalidShape)
                 };
                 construction.Publish(value);
 
@@ -51,7 +51,7 @@ internal sealed partial class ProcessTermHeap506
             }
             catch
             {
-                foreach (ProcessTermSequence506 payload in allocated)
+                foreach (ProcessTermSequence payload in allocated)
                 {
                     ReleaseAllocation519(payload.Slab, payload.AllocationOffset526, payload.AllocationWords526);
                     blocks.Remove(payload.Identity);
@@ -64,36 +64,36 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    private (ProcessTermSequence506 Payload, HamtViewNode Root) BuildSharedHamt526(
-        PreparedOwnedMap517 prepared,
+    private (ProcessTermSequence Payload, HamtViewNode Root) BuildSharedHamt526(
+        PreparedOwnedMap prepared,
         Term[] headChildren,
-        List<ProcessTermSequence506> allocated,
-        OwnedMapRow517[] rows
+        List<ProcessTermSequence> allocated,
+        OwnedMapRow[] rows
     )
     {
         var stored = new Term?[prepared.Nodes.Length];
-        var payloads = new ProcessTermSequence506[prepared.Nodes.Length];
+        var payloads = new ProcessTermSequence[prepared.Nodes.Length];
         var views = new HamtViewNode[prepared.Nodes.Length];
-        OwnedMapNodePlan517 head = prepared.Nodes[0];
+        OwnedMapNodePlan head = prepared.Nodes[0];
         if (!head.Head || headChildren.Length != head.Children.Length)
-            throw new InvalidOperationException(OwnedMapPayloadNames517.InvalidShape);
+            throw new InvalidOperationException(OwnedMapPayloadNames.InvalidShape);
         for (int index = 0; index < head.Children.Length; index++)
             stored[head.Children[index]] = headChildren[index];
         for (int index = 1; index < prepared.Nodes.Length; index++)
         {
-            Term term = stored[index] ?? throw new InvalidOperationException(OwnedMapPayloadNames517.InvalidShape);
-            if (!IsAuthenticatedLiteral801(term) && !IsOwnedLocal(term) || Storage(term) is not ProcessTermSequence506 payload)
-                throw new InvalidOperationException(OwnedMapPayloadNames517.InvalidShape);
-            OwnedMapNodePlan517 shape = prepared.Nodes[index];
-            OwnedMapHeaderKind517 kind = shape.Row >= 0 ? OwnedMapHeaderKind517.HamtLeafCons
-                : shape.Collision ? OwnedMapHeaderKind517.HamtCollision : OwnedMapHeaderKind517.HamtBitmap;
-            OwnedMapHeader517 header = ((ProcessTermHeap506)payload.Owner).ReadMapHeader517(payload);
+            Term term = stored[index] ?? throw new InvalidOperationException(OwnedMapPayloadNames.InvalidShape);
+            if (!IsAuthenticatedLiteral801(term) && !IsOwnedLocal(term) || Storage(term) is not ProcessTermSequence payload)
+                throw new InvalidOperationException(OwnedMapPayloadNames.InvalidShape);
+            OwnedMapNodePlan shape = prepared.Nodes[index];
+            OwnedMapHeaderKind kind = shape.Row >= 0 ? OwnedMapHeaderKind.HamtLeafCons
+                : shape.Collision ? OwnedMapHeaderKind.HamtCollision : OwnedMapHeaderKind.HamtBitmap;
+            OwnedMapHeader header = ((ProcessTermHeap)payload.Owner).ReadMapHeader517(payload);
             if (header.Kind != kind || header.PairCount != prepared.NodePairCounts526[index]
                 || header.Bitmap != shape.Bitmap || payload.Count != (shape.Row >= 0 ? 2 : shape.Children.Length)
-                || kind == OwnedMapHeaderKind517.HamtLeafCons && term is not Cons
-                || kind == OwnedMapHeaderKind517.HamtCollision && term is not TupleTerm
-                || kind == OwnedMapHeaderKind517.HamtBitmap && term is not HamtBitmapTerm429)
-                throw new InvalidOperationException(OwnedMapPayloadNames517.InvalidShape);
+                || kind == OwnedMapHeaderKind.HamtLeafCons && term is not Cons
+                || kind == OwnedMapHeaderKind.HamtCollision && term is not TupleTerm
+                || kind == OwnedMapHeaderKind.HamtBitmap && term is not HamtBitmapTerm)
+                throw new InvalidOperationException(OwnedMapPayloadNames.InvalidShape);
             payloads[index] = payload;
             if (shape.Row >= 0)
                 rows[shape.Row] = new(
@@ -108,7 +108,7 @@ internal sealed partial class ProcessTermHeap506
         }
         payloads[0] = AllocateMap517(headChildren,
             new(
-                OwnedMapHeaderKind517.HamtHead,
+                OwnedMapHeaderKind.HamtHead,
                 headChildren.Length,
                 prepared.Count,
                 head.Bitmap
@@ -116,8 +116,8 @@ internal sealed partial class ProcessTermHeap506
         for (int index = prepared.Nodes.Length - 1; index >= 0; index--)
         {
             var children = Array.AsReadOnly(prepared.Nodes[index].Children.Select(child => views[child]).ToArray());
-            views[index] = new HamtViewNode(new OwnedMapHamtView517(
-                (ProcessTermHeap506)payloads[index].Owner,
+            views[index] = new HamtViewNode(new OwnedMapHamtView(
+                (ProcessTermHeap)payloads[index].Owner,
                 payloads[index],
                 children,
                 stored[index]

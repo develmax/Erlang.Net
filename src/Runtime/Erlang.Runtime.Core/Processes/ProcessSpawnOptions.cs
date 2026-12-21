@@ -4,7 +4,7 @@ internal sealed class ProcessSpawnOptions
 {
     internal List<Term> SchedulerOptions { get; } = new();
     internal ushort? FullSweepAfter { get; private set; }
-    internal ProcessMessageQueueDataMode411 MessageQueueData { get; private set; } = ProcessMessageQueueData411.Default;
+    internal ProcessMessageQueueDataMode MessageQueueData { get; private set; } = ProcessMessageQueueData.Default;
 
     internal int ResolveScheduler(int configured)
     {
@@ -42,16 +42,16 @@ internal sealed class ProcessSpawnOptions
     internal static ProcessSpawnOptions ParseRemote(Term value)
     {
         Term[] allOptions = Cons.Items(value).ToArray();
-        ProcessSpawnResourceValidation540 resources = ProcessSpawnResourceOptions540.Analyze(
+        ProcessSpawnResourceValidation resources = ProcessSpawnResourceOptions.Analyze(
             allOptions,
-            IntPtr.Size * ProcessSpawnResourceNames540.BitsPerByte
+            IntPtr.Size * ProcessSpawnResourceNames.BitsPerByte
         );
         if (resources.Invalid)
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         var result = new ProcessSpawnOptions();
         foreach (Term option in allOptions)
         {
-            if (ProcessSpawnResourceOptions540.IsResourceOption(option))
+            if (ProcessSpawnResourceOptions.IsResourceOption(option))
                 continue;
             if (option is TupleTerm { Items: [Atom { Name: ProcessSchedulerNames.Binding }, ..] })
             {
@@ -65,7 +65,7 @@ internal sealed class ProcessSpawnOptions
                 result.Priority = current.Priority;
             if (option is TupleTerm { Items: [Atom { Name: ProcessFullSweepNames.Flag }, _] })
                 result.FullSweepAfter = current.FullSweepAfter;
-            if (option is TupleTerm { Items: [Atom { Name: ProcessMessageQueueDataNames411.Flag }, _] })
+            if (option is TupleTerm { Items: [Atom { Name: ProcessMessageQueueDataNames.Flag }, _] })
                 result.MessageQueueData = current.MessageQueueData;
             result.Link |= current.Link;
             if (option is TupleTerm { Items: [Atom { Name: ProcessSpawnOptionNames.Link }, _] })
@@ -76,7 +76,7 @@ internal sealed class ProcessSpawnOptions
         }
 
         if (resources.HasResourceOption)
-            throw new NotSupportedException(ProcessSpawnResourceNames540.Unsupported);
+            throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
 
         return result;
     }
@@ -84,16 +84,16 @@ internal sealed class ProcessSpawnOptions
     public static ProcessSpawnOptions Parse(Term value, int configuredSchedulers = int.MaxValue)
     {
         Term[] allOptions = Cons.Items(value).ToArray();
-        ProcessSpawnResourceValidation540 resources = ProcessSpawnResourceOptions540.Analyze(
+        ProcessSpawnResourceValidation resources = ProcessSpawnResourceOptions.Analyze(
             allOptions,
-            IntPtr.Size * ProcessSpawnResourceNames540.BitsPerByte
+            IntPtr.Size * ProcessSpawnResourceNames.BitsPerByte
         );
         if (resources.Invalid)
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         var result = new ProcessSpawnOptions();
         foreach (Term option in allOptions)
         {
-            if (ProcessSpawnResourceOptions540.IsResourceOption(option))
+            if (ProcessSpawnResourceOptions.IsResourceOption(option))
                 continue;
             switch (option)
             {
@@ -103,8 +103,8 @@ internal sealed class ProcessSpawnOptions
                 case TupleTerm { Items: [Atom { Name: ProcessAsyncDistributionNames.Flag }, Atom { Name: ErlangBooleanAtoms.False }] }:
                     result.AsyncDistribution = false;
                     break;
-                case TupleTerm { Items: [Atom { Name: ProcessMessageQueueDataNames411.Flag }, var queueValue] }:
-                    result.MessageQueueData = ProcessMessageQueueData411.Parse(queueValue);
+                case TupleTerm { Items: [Atom { Name: ProcessMessageQueueDataNames.Flag }, var queueValue] }:
+                    result.MessageQueueData = ProcessMessageQueueData.Parse(queueValue);
                     break;
                 case TupleTerm { Items: [Atom { Name: ProcessFullSweepNames.Flag }, var sweepValue] }:
                     result.FullSweepAfter = ProcessFullSweepAfter.ParseProcess(sweepValue);
@@ -156,7 +156,7 @@ internal sealed class ProcessSpawnOptions
         }
 
         if (resources.HasResourceOption)
-            throw new NotSupportedException(ProcessSpawnResourceNames540.Unsupported);
+            throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
 
         return result;
     }

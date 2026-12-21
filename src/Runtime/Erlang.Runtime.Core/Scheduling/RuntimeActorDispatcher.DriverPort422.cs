@@ -6,13 +6,13 @@ internal sealed partial class RuntimeActorDispatcher
     private int driverOwners422;
     private bool[]? driverAuxiliaryYield422;
 
-    internal DriverDispatcherLease422 AcquireDriverOwner422()
+    internal DriverDispatcherLease AcquireDriverOwner422()
     {
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(retiring, this);
             driverAuxiliaryYield422 ??= new bool[lanes.Length];
-            var lease = new DriverDispatcherLease422(this);
+            var lease = new DriverDispatcherLease(this);
             driverOwners422 = checked(driverOwners422 + 1);
 
             return lease;
@@ -23,7 +23,7 @@ internal sealed partial class RuntimeActorDispatcher
     {
         lock (gate)
         {
-            if (driverOwners422 <= 0) throw new InvalidOperationException(DriverParentWireNames422.Invalid);
+            if (driverOwners422 <= 0) throw new InvalidOperationException(DriverParentWireNames.Invalid);
             driverOwners422--;
             if (driverOwners422 == 0) driverAuxiliaryYield422 = null;
             CompleteIfIdle();
@@ -45,15 +45,15 @@ internal sealed partial class RuntimeActorDispatcher
             driverAuxiliaryYield422[lane.Identity - ProcessSchedulerNames.First] = auxiliary;
     }
 
-    internal Task DispatchDriverPort422(ProcessRuntime runtime, DriverDispatcherLease422 owner, Func<Task> callback)
+    internal Task DispatchDriverPort422(ProcessRuntime runtime, DriverDispatcherLease owner, Func<Task> callback)
     {
-        var job = new DriverPortDispatchJob422(runtime, callback);
-        var work = new RuntimeSchedulerAuxiliary420(job.Execute);
+        var job = new DriverPortDispatchJob(runtime, callback);
+        var work = new RuntimeSchedulerAuxiliary(job.Execute);
         lock (gate)
         {
             try
             {
-                if (!owner.IsOwnedBy(this)) throw new ObjectDisposedException(nameof(DriverDispatcherLease422));
+                if (!owner.IsOwnedBy(this)) throw new ObjectDisposedException(nameof(DriverDispatcherLease));
                 RuntimeSchedulerLane? chosen = null;
                 RuntimeSchedulerLane? fallback = null;
                 for (int index = 0; index < lanes.Length; index++)
@@ -74,7 +74,7 @@ internal sealed partial class RuntimeActorDispatcher
                     }
                 }
                 chosen ??= fallback;
-                if (chosen is null) throw new InvalidOperationException(DriverPortDispatchNames422.NoOnlineLane);
+                if (chosen is null) throw new InvalidOperationException(DriverPortDispatchNames.NoOnlineLane);
                 chosen.Auxiliary420.AddLast(work.Node);
                 StartWorkers();
             }

@@ -43,7 +43,7 @@ public sealed partial class ProcessRuntime
     // Eligibility is RECHECKED under R before the FIRST trace or message output.
     // Any unsupported alias/port/distribution/pattern/sequential state returns
     // false without publication, allowing old whole-send fallback outside R.
-    internal bool TrySendMessageSnapshot593(ProcessContext sender, PreparedSendArguments593 outgoing)
+    internal bool TrySendMessageSnapshot593(ProcessContext sender, PreparedSendArguments outgoing)
     {
         lock (gate)
         {

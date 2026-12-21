@@ -40,7 +40,7 @@ internal sealed partial class RuntimeActorDispatcher
     internal Task GatherWallTime(
         ProcessContext requester,
         RuntimeWallTimeObservation observation,
-        DirtyNativeOwner419 dirty,
+        DirtyNativeOwner dirty,
         bool includeIo
     )
     {

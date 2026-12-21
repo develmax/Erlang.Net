@@ -61,16 +61,16 @@ Part477: Resources/ApplyOriginal477 contains the actual original lists/odbc imag
 
 Part478: tests/Erlang.Otp.Gui.Library.Tests runs 975 public API/asset/selection assertions and 1415 complete source outcomes/stacks from 236 original application images plus four original stdlib dependencies and one compiled observer. The same consumer runs from cold NuGet with empty PATH and repository build imports disabled. Native GUI startup remains separate.
 
-Part479: Compiler/Beam/Frames holds seven synthetic admission/execution controls plus FloatStoreOriginal479Checks;Resources/FloatStoreOriginal479 preserves six original images,the original header and one compiled observer. The Gui library consumer repeats66 whole graph outcomes through public readers and cold packages;fresh original capture runs after the full runtime suite.
+Part479: Compiler/Beam/Frames holds seven synthetic admission/execution controls plus FloatStoreOriginalChecks;Resources/FloatStoreOriginal479 preserves six original images,the original header and one compiled observer. The Gui library consumer repeats66 whole graph outcomes through public readers and cold packages;fresh original capture runs after the full runtime suite.
 
 ## Part480 closed-wait controls
 
-Compiler/Beam/Receive contains separate names,byte-builder,control-check and original-comparison files. Resources/ClosedWaitOriginal480 retains unchanged original debugger/lists images plus the bounded observer/golden/provenance. GuiClosedWait480Checks uses the public original readers with fixtures under Fixtures/ClosedWait480;fresh original capture is tools/validate-closed-wait-original.ps1.
+Compiler/Beam/Receive contains separate names,byte-builder,control-check and original-comparison files. Resources/ClosedWaitOriginal480 retains unchanged original debugger/lists images plus the bounded observer/golden/provenance. GuiClosedWaitChecks uses the public original readers with fixtures under Fixtures/ClosedWait480;fresh original capture is tools/validate-closed-wait-original.ps1.
 
 ## Part481 frame/context controls
 
-Compiler/Beam/Calls contains separate context-forwarding and no-return-swap byte builders,names and checks;Compiler/Beam/Frames contains the original comparison checks/names. Resources/FrameOriginal481 binds three observers,three whole golden corpora and four unchanged original images. TransportFrame481Checks uses the public SSL/Stdlib readers;tools/validate-frame-original.ps1 refreshes all110 whole outcomes after the full runtime tests.
+Compiler/Beam/Calls contains separate context-forwarding and no-return-swap byte builders,names and checks;Compiler/Beam/Frames contains the original comparison checks/names. Resources/FrameOriginal481 binds three observers,three whole golden corpora and four unchanged original images. TransportFrameChecks uses the public SSL/Stdlib readers;tools/validate-frame-original.ps1 refreshes all110 whole outcomes after the full runtime tests.
 
 ## Part482 comparison and crashdump fixtures
 
-Compiler/Beam/Frames contains separate ComparisonOriginal482 and ComparisonFrame482 names/check classes. Resources/ComparisonOriginal482 binds the original crashdump/lists images,compiled comparison-frame assembly/two workers,two whole goldens and five invalid assembler sources plus five synthetic Code-chunk controls. GuiComparison482Checks uses public Observer/Stdlib readers and an isolated NuGet consumer. tools/validate-comparison-original.ps1 independently refreshes180 whole results and five intended original compiler refusals.
+Compiler/Beam/Frames contains separate ComparisonOriginal482 and ComparisonFrame482 names/check classes. Resources/ComparisonOriginal482 binds the original crashdump/lists images,compiled comparison-frame assembly/two workers,two whole goldens and five invalid assembler sources plus five synthetic Code-chunk controls. GuiComparisonChecks uses public Observer/Stdlib readers and an isolated NuGet consumer. tools/validate-comparison-original.ps1 independently refreshes180 whole results and five intended original compiler refusals.

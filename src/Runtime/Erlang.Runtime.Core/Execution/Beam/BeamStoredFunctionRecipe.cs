@@ -1,8 +1,8 @@
 namespace Erlang;
 
-internal sealed record BeamStoredFunctionRecipe(BeamClosureBinding Binding) : IRuntimeStoredFunctionRecipe, ICanonicalGuestRecipe507
+internal sealed record BeamStoredFunctionRecipe(BeamClosureBinding Binding) : IRuntimeStoredFunctionRecipe, ICanonicalGuestRecipe
 {
-    bool ICanonicalGuestRecipe507.AdmittedTo507(ProcessRuntime runtime)
+    bool ICanonicalGuestRecipe.AdmittedTo507(ProcessRuntime runtime)
         // The recipe names admitted BEAM code; native entries still pass through
         // the interpreter's per-image/per-delegate opaque or reviewed boundary.
         => Binding.Execution.Owner is PreparedBeamImage image && ReferenceEquals(image.Owner, runtime.Modules);

@@ -12,7 +12,7 @@ internal static class MailboxPortableInput
         while (pending.TryPop(out Term? value))
         {
             if (!seen.Add(value)) continue;
-            if (ProcessTermHeap506.Storage(value) is not null) return false;
+            if (ProcessTermHeap.Storage(value) is not null) return false;
             switch (value)
             {
                 case Nil or Atom or Integer or FloatTerm:

@@ -100,7 +100,7 @@ internal static class TestAnalysisLibraryChecks
         var runtime = new ProcessRuntime();
         try
         {
-            await global::Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+            await global::Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
                 runtime,
                 async (registry, scope) =>
             {

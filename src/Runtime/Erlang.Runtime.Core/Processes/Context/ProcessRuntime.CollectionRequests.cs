@@ -105,7 +105,7 @@ public sealed partial class ProcessRuntime
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)
             || target.Mailbox.DeferredGateHeld)
-            throw new InvalidOperationException(RuntimeActorControlNames428.Foreign);
+            throw new InvalidOperationException(RuntimeActorControlNames.Foreign);
         target.Cancellation.ThrowIfCancellationRequested();
         ThrowIfHalted();
         target.CollectManagedGarbage(

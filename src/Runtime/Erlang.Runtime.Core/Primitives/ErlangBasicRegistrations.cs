@@ -100,25 +100,25 @@ internal static class ErlangBasicRegistrations
             ErlangModuleNames.Module,
             ErlangModuleNames.Get,
             0,
-            (context, _) => ValueTask.FromResult(OwnedDictionaryBifs507.All(context, false))
+            (context, _) => ValueTask.FromResult(OwnedDictionaryBifs.All(context, false))
         );
         registry.RegisterCanonicalDictionary507(
             ErlangModuleNames.Module,
             ErlangModuleNames.Erase,
             0,
-            (context, _) => ValueTask.FromResult(OwnedDictionaryBifs507.All(context, true))
+            (context, _) => ValueTask.FromResult(OwnedDictionaryBifs.All(context, true))
         );
         registry.RegisterCanonicalDictionary507(
             ErlangModuleNames.Module,
             ErlangBasicBifNames.GetKeys,
             0,
-            (context, _) => ValueTask.FromResult(OwnedDictionaryKeys605.All(context))
+            (context, _) => ValueTask.FromResult(OwnedDictionaryKeys.All(context))
         );
         registry.RegisterCanonicalDictionary507(
             ErlangModuleNames.Module,
             ErlangBasicBifNames.GetKeys,
             1,
-            (context, arguments) => ValueTask.FromResult(OwnedDictionaryKeys605.Matching(context, arguments[0]))
+            (context, arguments) => ValueTask.FromResult(OwnedDictionaryKeys.Matching(context, arguments[0]))
         );
         registry.Register(
             ErlangModuleNames.Module,

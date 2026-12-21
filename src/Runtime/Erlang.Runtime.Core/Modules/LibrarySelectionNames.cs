@@ -28,7 +28,7 @@ internal static class LibrarySelectionNames
         SupervisorLibraryNames.Module,
         TimerLibraryModuleNames.Module,
         "unicode_util",
-        RuntimeEtsFacetNames407.Module,
+        RuntimeEtsFacetNames.Module,
         DetsLibraryModuleNames.Module,
         GenServerLibraryNames.Module,
         SysLibraryNames.Module,

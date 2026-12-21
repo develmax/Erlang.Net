@@ -23,13 +23,13 @@ internal ref struct EtfWireBoundary(
         switch (tag)
         {
             case EtfTags.AtomCacheReference:
-                EtfAtomTranslationCache423.Read(atomCache, Byte());
+                EtfAtomTranslationCache.Read(atomCache, Byte());
                 break;
             case EtfTags.InternalAtomReference2:
-                EtfDistAtoms423.ReadInternal(distributionDebug, U16());
+                EtfDistAtoms.ReadInternal(distributionDebug, U16());
                 break;
             case EtfTags.InternalAtomReference3:
-                EtfDistAtoms423.ReadInternal(distributionDebug, (Byte() << 16) | U16());
+                EtfDistAtoms.ReadInternal(distributionDebug, (Byte() << 16) | U16());
                 break;
             case EtfTags.SmallInteger:
                 Skip(1);
@@ -209,17 +209,17 @@ internal ref struct EtfWireBoundary(
         if (tag == EtfTags.AtomCacheReference)
         {
             if (node.Length != 2) throw new ErlangException(ErlangErrorReasons.BadArgument);
-            Atom atom = EtfAtomTranslationCache423.Read(atomCache, node[1]);
+            Atom atom = EtfAtomTranslationCache.Read(atomCache, node[1]);
             observe(new(atom.Name, creation, false));
 
             return;
         }
         if (tag is EtfTags.InternalAtomReference2 or EtfTags.InternalAtomReference3)
         {
-            int width = tag == EtfTags.InternalAtomReference2 ? EtfFieldWidths.UInt16Bytes : EtfDistScanLayout423.InternalAtom3Bytes;
+            int width = tag == EtfTags.InternalAtomReference2 ? EtfFieldWidths.UInt16Bytes : EtfDistScanLayout.InternalAtom3Bytes;
             if (node.Length != 1 + width) throw new ErlangException(ErlangErrorReasons.BadArgument);
             int index = width == EtfFieldWidths.UInt16Bytes ? BinaryPrimitives.ReadUInt16BigEndian(node[1..]) : (node[1] << 16) | BinaryPrimitives.ReadUInt16BigEndian(node[2..]);
-            observe(new(EtfDistAtoms423.ReadInternal(distributionDebug, index).Name, creation, false));
+            observe(new(EtfDistAtoms.ReadInternal(distributionDebug, index).Name, creation, false));
 
             return;
         }

@@ -12,8 +12,8 @@ public static class SchedulerWallTimeDirtyChecks
         var regular = SchedulerWallTimeSamples.Read(await observer.Sample());
         int normalCount = runtime.ActorDispatchCapacity;
         int ioCount = checked((int)((Integer)await observer.Call(SequenceTraceNames.SystemInfo,
-            Term.A(DirtyNativeSchedulerNames419.Io))).Value);
-        CpuStatisticsAccess.Require(regular.Count == normalCount + DirtyNativeSchedulerNames419.WorkersPerKind
+            Term.A(DirtyNativeSchedulerNames.Io))).Value);
+        CpuStatisticsAccess.Require(regular.Count == normalCount + DirtyNativeSchedulerNames.WorkersPerKind
             && initial.Count == regular.Count + ioCount);
         CpuStatisticsAccess.Require(initial.Keys.Order().SequenceEqual(Enumerable.Range(1, initial.Count)));
         RuntimeManagedSchedulerWallTimeSnapshot normalBefore = runtime.CaptureManagedSchedulerWallTime();
@@ -25,13 +25,13 @@ public static class SchedulerWallTimeDirtyChecks
             async context =>
             await runtime.ScheduleDirtyNative419(
                 context,
-                DirtyNativeKind419.Io,
+                DirtyNativeKind.Io,
                 CpuStatisticsParameters.DirtyModule,
                 CpuStatisticsParameters.DirtyFunction,
                 Array.Empty<Term>(),
                 (owner, _) =>
                 {
-                    CpuStatisticsAccess.Require(DirtyNativeThread419.Read(owner) == DirtyNativeKind419.Io);
+                    CpuStatisticsAccess.Require(DirtyNativeThread.Read(owner) == DirtyNativeKind.Io);
                     entered.TrySetResult();
                     if (!release.Wait(CpuStatisticsParameters.Deadline)) throw new TimeoutException();
 
@@ -48,7 +48,7 @@ public static class SchedulerWallTimeDirtyChecks
             var before = SchedulerWallTimeSamples.Read(await observer.Sample(true));
             CpuWorkMeasurement measured = await CpuHostUserWork.Burn(work);
             var during = SchedulerWallTimeSamples.Read(await observer.Sample(true));
-            int firstIo = normalCount + DirtyNativeSchedulerNames419.WorkersPerKind + 1;
+            int firstIo = normalCount + DirtyNativeSchedulerNames.WorkersPerKind + 1;
             long delta = during.Where(pair => pair.Key >= firstIo).Sum(pair => pair.Value.Active - before[pair.Key].Active);
             CpuStatisticsAccess.Require(delta * TimeSpan.TicksPerSecond / System.Diagnostics.Stopwatch.Frequency >= measured.UserTicks / 2);
         }

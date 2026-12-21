@@ -48,7 +48,7 @@ public sealed class MatchSpecProgram
             against,
             MatchSpecRunMode.Production,
             null,
-            CanonicalMatchSpecGuards419.Invoke
+            CanonicalMatchSpecGuards.Invoke
         );
 
     private MatchSpecResult RunCore(

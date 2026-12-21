@@ -5,7 +5,7 @@ public sealed partial class ProcessRuntime
     private void Terminate(
         ProcessContext ctx,
         Term reason,
-        RuntimeProcessPayload641? reason641,
+        RuntimeProcessPayload? reason641,
         Exception? sourceTeardown641,
         PreparedSequenceTermination? sequence641
     )
@@ -110,7 +110,7 @@ public sealed partial class ProcessRuntime
         Term reason,
         List<Exception> failures,
         ProcessExitContinuation? exit,
-        RuntimeProcessPayload641? reason641,
+        RuntimeProcessPayload? reason641,
         PreparedSequenceTermination? sequence641
     )
     {
@@ -187,8 +187,8 @@ public sealed partial class ProcessRuntime
                     );
                 if (processes.TryGetValue(linkedExit.Pid, out var linked))
                 {
-                    RuntimeProcessPayload641? linkedReason641 = ReferenceEquals(linkedExit.Reason, reason) ? reason641 : null;
-                    var fanout641 = RuntimeProcessPayload641.CombinePublication641(
+                    RuntimeProcessPayload? linkedReason641 = ReferenceEquals(linkedExit.Reason, reason) ? reason641 : null;
+                    var fanout641 = RuntimeProcessPayload.CombinePublication641(
                         this,
                         null,
                         Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), ctx.Self, linkedExit.Reason),

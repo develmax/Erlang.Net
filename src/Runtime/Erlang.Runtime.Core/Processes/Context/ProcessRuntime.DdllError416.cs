@@ -9,10 +9,10 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             if (!ReferenceEquals(context.Runtime, this))
-                throw new ArgumentException(DdllErrorNames416.Foreign, nameof(context));
+                throw new ArgumentException(DdllErrorNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
-            if (!HasWindowsDdllError416) throw new PlatformNotSupportedException(DdllErrorNames416.Profile);
+            if (!HasWindowsDdllError416) throw new PlatformNotSupportedException(DdllErrorNames.Profile);
         }
     }
 }

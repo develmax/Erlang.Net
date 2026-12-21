@@ -7,15 +7,15 @@ public sealed partial class ModuleRegistry
         using var mutation = EnterSourceMutation();
         Apply(_ =>
         {
-            var key = (InternalGarbageCollectionNames428.Module,
-                InternalGarbageCollectionNames428.Function, InternalGarbageCollectionNames428.Arity);
+            var key = (InternalGarbageCollectionNames.Module,
+                InternalGarbageCollectionNames.Function, InternalGarbageCollectionNames.Arity);
             if (functions.TryGetValue(key, out var body)
-                && body.Target is InternalGarbageCollectionBinding428 binding
+                && body.Target is InternalGarbageCollectionBinding binding
                 && ReferenceEquals(binding.Runtime, runtime) && ReferenceEquals(body, binding.Body)
                 && !sourceOwners.ContainsKey(key) && IsNativeEntry(key.Item1, key.Item2, key.Item3)) return;
             if (functions.ContainsKey(key) || sourceOwners.ContainsKey(key))
-                throw new InvalidOperationException(InternalGarbageCollectionNames428.Conflict);
-            var next = new InternalGarbageCollectionBinding428(runtime);
+                throw new InvalidOperationException(InternalGarbageCollectionNames.Conflict);
+            var next = new InternalGarbageCollectionBinding(runtime);
             InstallPreloaded(target => target.Register(
                 key.Item1,
                 key.Item2,
@@ -23,7 +23,7 @@ public sealed partial class ModuleRegistry
                 next.Body
             ));
             if (!IsNativeEntry(key.Item1, key.Item2, key.Item3) || !ReferenceEquals(functions[key], next.Body))
-                throw new InvalidOperationException(InternalGarbageCollectionNames428.Conflict);
+                throw new InvalidOperationException(InternalGarbageCollectionNames.Conflict);
         });
     }
 }

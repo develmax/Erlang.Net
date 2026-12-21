@@ -15,16 +15,16 @@ public static unsafe class OptionalNative793Checks
         state[0] = state[1] = 0;
         fixed (nint* slots = entries)
         {
-            NifNativeOptional793Registration.InstallWindows(slots);
-            var option = (delegate* unmanaged[Cdecl]<nint, int, int>)slots[NifNativeOptional793Names.SetOptionSlot];
-            var optionWithCallback = (delegate* unmanaged[Cdecl]<nint, int, nint, int>)slots[NifNativeOptional793Names.SetOptionSlot];
-            var open = (delegate* unmanaged[Cdecl]<byte*, nint, nint, nint>)slots[NifNativeOptional793Names.DlopenSlot];
-            var symbol = (delegate* unmanaged[Cdecl]<nint, byte*, nint, nint, nint>)slots[NifNativeOptional793Names.DlsymSlot];
+            NifNativeOptionalRegistration.InstallWindows(slots);
+            var option = (delegate* unmanaged[Cdecl]<nint, int, int>)slots[NifNativeOptionalNames.SetOptionSlot];
+            var optionWithCallback = (delegate* unmanaged[Cdecl]<nint, int, nint, int>)slots[NifNativeOptionalNames.SetOptionSlot];
+            var open = (delegate* unmanaged[Cdecl]<byte*, nint, nint, nint>)slots[NifNativeOptionalNames.DlopenSlot];
+            var symbol = (delegate* unmanaged[Cdecl]<nint, byte*, nint, nint, nint>)slots[NifNativeOptionalNames.DlsymSlot];
             Require((nint)option != 0 && (nint)open != 0 && (nint)symbol != 0);
-            Require(option(0, 1) == NifNativeOptional793Names.InvalidArgument);
-            Require(optionWithCallback(0, 2, 0) == NifNativeOptional793Names.InvalidArgument);
-            Require(optionWithCallback(0, 3, 0) == NifNativeOptional793Names.InvalidArgument);
-            Require(option(0, int.MaxValue) == NifNativeOptional793Names.InvalidArgument);
+            Require(option(0, 1) == NifNativeOptionalNames.InvalidArgument);
+            Require(optionWithCallback(0, 2, 0) == NifNativeOptionalNames.InvalidArgument);
+            Require(optionWithCallback(0, 3, 0) == NifNativeOptionalNames.InvalidArgument);
+            Require(option(0, int.MaxValue) == NifNativeOptionalNames.InvalidArgument);
             nint error = (nint)(delegate* unmanaged[Cdecl]<nint, byte*, void>)&ObserveError;
             Require(open(null, error, (nint)state) == 0);
             Require(symbol(
@@ -52,8 +52,8 @@ public static unsafe class OptionalNative793Checks
         {
             string? message = Marshal.PtrToStringUTF8((nint)reason);
             state[0]++;
-            if (message == NifNativeOptional793Names.AuxiliaryLoadingUnsupported) state[1] |= 1;
-            if (message == NifNativeOptional793Names.AuxiliarySymbolUnsupported) state[1] |= 2;
+            if (message == NifNativeOptionalNames.AuxiliaryLoadingUnsupported) state[1] |= 1;
+            if (message == NifNativeOptionalNames.AuxiliarySymbolUnsupported) state[1] |= 2;
         }
         catch
         {

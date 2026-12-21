@@ -9,7 +9,7 @@ public sealed partial class RuntimeDistributionPending
         uint connectionId,
         ProcessContext? caller,
         LocalNodeSnapshot snapshot,
-        NativeDistributionBinding457? nativePort = null
+        NativeDistributionBinding? nativePort = null
     )
     {
         var connected = RequireConnected(entry, connectionId);

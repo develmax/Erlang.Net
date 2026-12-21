@@ -13,7 +13,7 @@ public sealed partial class BitString
     {
         value = 0;
         if (bytes is not (sizeof(ushort) or sizeof(uint))) return false;
-        ResourceBitsRead577 range = CaptureResourceBits577();
+        ResourceBitsRead range = CaptureResourceBits577();
         int bits = bytes * BitStringLayout.BitsPerByte;
         if (position < 0 || position > range.BitLength - bits) return false;
         long start = range.BitOffset + position;

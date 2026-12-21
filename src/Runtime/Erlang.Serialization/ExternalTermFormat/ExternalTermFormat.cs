@@ -179,7 +179,7 @@ public static partial class ExternalTermFormat
     )
     {
         List<EtfNodeEpoch>? epochs = options.NodeAdmission is null ? null : new();
-        int distributionUsed = options.DistributionDebug423 ? new EtfDistSizeBoundary423(data, options.LocalSeed).Measure() : -1;
+        int distributionUsed = options.DistributionDebug423 ? new EtfDistSizeBoundary(data, options.LocalSeed).Measure() : -1;
         var boundary = new EtfWireBoundary(
             data,
             options.LocalSeed,
@@ -635,7 +635,7 @@ public static partial class ExternalTermFormat
 
         private Term AtomField423(int depth)
         {
-            if (options.DistributionDebug423 && (offset >= data.Length || !EtfDistAtoms423.IsAtomTag(data[offset])))
+            if (options.DistributionDebug423 && (offset >= data.Length || !EtfDistAtoms.IsAtomTag(data[offset])))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
 
             return Read(depth);
@@ -643,7 +643,7 @@ public static partial class ExternalTermFormat
 
         private string Node(int depth)
         {
-            if (options.DistributionDebug423 && (offset >= data.Length || data[offset] != EtfTags.Nil && !EtfDistAtoms423.IsAtomTag(data[offset])))
+            if (options.DistributionDebug423 && (offset >= data.Length || data[offset] != EtfTags.Nil && !EtfDistAtoms.IsAtomTag(data[offset])))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             Term term = Read(depth);
             internalNode = term is Nil && localNodes && options.LocalNode is not null;
@@ -666,11 +666,11 @@ public static partial class ExternalTermFormat
 
                     return Read(depth);
                 case EtfTags.AtomCacheReference:
-                    return EtfAtomTranslationCache423.Read(options.AtomTranslationCache423, Byte());
+                    return EtfAtomTranslationCache.Read(options.AtomTranslationCache423, Byte());
                 case EtfTags.InternalAtomReference2:
-                    return EtfDistAtoms423.ReadInternal(options.DistributionDebug423, U16());
+                    return EtfDistAtoms.ReadInternal(options.DistributionDebug423, U16());
                 case EtfTags.InternalAtomReference3:
-                    return EtfDistAtoms423.ReadInternal(options.DistributionDebug423, (Byte() << 16) | U16());
+                    return EtfDistAtoms.ReadInternal(options.DistributionDebug423, (Byte() << 16) | U16());
                 case EtfTags.SmallInteger:
                     return Term.I(Byte());
                 case EtfTags.Integer:

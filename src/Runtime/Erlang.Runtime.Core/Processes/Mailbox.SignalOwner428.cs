@@ -29,7 +29,7 @@ public sealed partial class Mailbox
         pendingSignals428.Clear();
     }
 
-    internal MailboxSignalBatch428 AdmitPendingBounded428(int budget)
+    internal MailboxSignalBatch AdmitPendingBounded428(int budget)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(budget);
         var admitted = new List<(Term Message, Term? From)>();
@@ -54,7 +54,7 @@ public sealed partial class Mailbox
                     break;
                 }
                 if (node.Value.Admission is not { } admission)
-                    throw new InvalidOperationException(SystemTaskNames428.SignalIndex);
+                    throw new InvalidOperationException(SystemTaskNames.SignalIndex);
                 bool reachedTail = ReferenceEquals(index, originalTail);
                 RemovePendingSignal428(node);
                 pending--;

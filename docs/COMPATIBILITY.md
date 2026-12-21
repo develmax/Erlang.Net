@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2632 - Internal type names
+
+[Part 2632 evidence](validation/part-2632-types/README.md) preserves public names, OTP 29.1.1 and existing MFA classifications. No compatibility promotion.
+
 ## Part 2613 - Contributing
 
 The [contribution guide](../CONTRIBUTING.md) explains what evidence to provide. No compatibility classification changed.

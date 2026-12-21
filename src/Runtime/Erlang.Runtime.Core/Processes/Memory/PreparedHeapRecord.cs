@@ -18,7 +18,7 @@ internal sealed class PreparedHeapRecord
 
     // Private generated metadata contains only actual definition/order tuples,
     // atoms and immediate integers. It introduces no resource/code capability.
-    internal void AdmitMetadata(ProcessTermConstruction514 construction)
+    internal void AdmitMetadata(ProcessTermConstruction construction)
     {
         var pending = new Stack<Term>();
         pending.Push(Definition);
@@ -29,7 +29,7 @@ internal sealed class PreparedHeapRecord
             {
                 foreach (Term child in tuple.Items) pending.Push(child);
             }
-            else if (value is not Atom && !ProcessTermHeap506.IsImmediateInteger559(value))
+            else if (value is not Atom && !ProcessTermHeap.IsImmediateInteger559(value))
             {
                 throw new InvalidOperationException(NativeRecordHeapLayout.InvalidMetadata);
             }

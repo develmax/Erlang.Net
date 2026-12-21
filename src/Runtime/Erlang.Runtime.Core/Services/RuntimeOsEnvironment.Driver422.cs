@@ -4,7 +4,7 @@ internal sealed partial class RuntimeOsEnvironment
 {
     internal string? ReadDriver422(byte[] nativeKey)
     {
-        string? key = WindowsDriverAcp422.Decode(nativeKey);
+        string? key = WindowsDriverAcp.Decode(nativeKey);
         if (key is null) return null;
         lock (gate)
         {
@@ -16,7 +16,7 @@ internal sealed partial class RuntimeOsEnvironment
 
     internal int WriteDriver422(byte[] nativeKey, byte[] nativeValue)
     {
-        string? key = WindowsDriverAcp422.Decode(nativeKey), value = WindowsDriverAcp422.Decode(nativeValue);
+        string? key = WindowsDriverAcp.Decode(nativeKey), value = WindowsDriverAcp.Decode(nativeValue);
         if (key is null || value is null) return -1;
         lock (gate)
         {

@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2632 - Internal type names
+
+Before a PR, review the descriptor poll source tree and its independent admission. Run the full validation matrix and regenerate readiness from a complete current test report. See [part 2632](validation/part-2632-types/README.md).
+
 ## Part 2631 - ERL_LIBS and archive selection
 
 Repeat the [Windows comparison](validation/part-2631/README.md) on Unix to verify the native path separator and filesystem behavior.

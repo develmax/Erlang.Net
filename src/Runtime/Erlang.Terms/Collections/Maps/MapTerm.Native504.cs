@@ -5,24 +5,24 @@ public sealed partial class MapTerm
     // Native writable keys may become equal after insertion. Preserve physical
     // cardinality and key order instead of rebuilding a deduplicated dictionary.
     private readonly Func<Term, (bool Found, Term? Value)>? nativeLookup505;
-    internal Func<MapTerm, NativeMapEqualityPlan505?>? NativeEquality505 { get; }
+    internal Func<MapTerm, NativeMapEqualityPlan?>? NativeEquality505 { get; }
 
     internal static MapTerm FromNativeLayout504(
         IReadOnlyList<KeyValuePair<Term, Term>> physicalEntries,
         Func<Term, (bool Found, Term? Value)>? nativeLookup = null,
-        Func<MapTerm, NativeMapEqualityPlan505?>? nativeEquality = null
+        Func<MapTerm, NativeMapEqualityPlan?>? nativeEquality = null
     ) => new(
         physicalEntries,
-        NativeMapLayout504.Preserved,
+        NativeMapLayout.Preserved,
         nativeLookup,
         nativeEquality
     );
 
     private MapTerm(
         IReadOnlyList<KeyValuePair<Term, Term>> physicalEntries,
-        NativeMapLayout504 layout,
+        NativeMapLayout layout,
         Func<Term, (bool Found, Term? Value)>? nativeLookup,
-        Func<MapTerm, NativeMapEqualityPlan505?>? nativeEquality
+        Func<MapTerm, NativeMapEqualityPlan?>? nativeEquality
     )
     {
         _ = layout;

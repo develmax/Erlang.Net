@@ -22,4 +22,7 @@
     <EmbeddedResource Include="Fixtures/*" LogicalName="Erlang.Otp.Platform.Library.Tests.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Fixtures/ApplyLegacy477/*" LogicalName="Erlang.Otp.Platform.Library.Tests.Legacy.%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
+  </ItemGroup>
 </Project>

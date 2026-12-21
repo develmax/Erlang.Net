@@ -6,9 +6,9 @@ public sealed partial class ProcessRuntime
     {
         if (!context.OwnedExecutionEnabled683 || !RuntimeActorExecutionTurn.IsOwnedBy(context)
             || context.CurrentOwned506 is not { IsDisposed: false, CanBorrow507: true } invocation
-            || invocation.BindingKind507 == OwnedBindingKind507.Opaque
+            || invocation.BindingKind507 == OwnedBindingKind.Opaque
             || System.Threading.Monitor.IsEntered(gate) || context.Mailbox.DeferredGateHeld
-            || ProcessTermHeap506.Storage(message) is not { } storage
+            || ProcessTermHeap.Storage(message) is not { } storage
             || !ReferenceEquals(storage.Owner, context.TermHeap506)
             || !MailboxValueEscape.CanMaterialize(this, message))
             return false;
@@ -32,7 +32,7 @@ public sealed partial class ProcessRuntime
         Exception? primary = null;
         try
         {
-            using var publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+            using var publication = MailboxPublicationScope.Forward(this, prepared.Graph);
             lock (gate)
             {
                 if (!Eligible() || context.Mailbox.MessageQueuePolicyRevision != policy) return false;
@@ -69,7 +69,7 @@ public sealed partial class ProcessRuntime
         bool Eligible()
             => ReferenceEquals(context.Runtime, this) && !disposed && !IsHaltRequested && !context.Terminated
                 && context.SequentialTrace.Token is null && !context.Mailbox.CopySelfMessages
-                && context.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode411.OnHeap
+                && context.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode.OnHeap
                 && ProcessTracing.CanPublishDirectMailboxBacking()
                 && ResolveBackedMailboxTarget(target, out var actual) && actual.Equals(context.Self)
                 && processes.TryGetValue(context.Self, out var owner) && ReferenceEquals(owner, context);

@@ -33,7 +33,7 @@ public sealed partial class Mailbox
     internal bool PreparePendingValue(
         MailboxPendingBackingClaim claim,
         PreparedMailboxMessage? prepared,
-        MailboxPublicationScope593? publication,
+        MailboxPublicationScope? publication,
         Term? portableRaw = null
     )
     {

@@ -1,17 +1,17 @@
 namespace Erlang;
 
-internal sealed partial class RuntimeMailboxRootOwner593
+internal sealed partial class RuntimeMailboxRootOwner
 {
     internal async ValueTask<PreparedSequenceTraceOutput> PrepareSequenceTraceOutputAsync(
         ProcessRuntime runtime,
         ProcessContext recipient,
-        ProcessMessageQueueDataMode411 mode,
+        ProcessMessageQueueDataMode mode,
         long policy,
         Term[] sourceRoots
     )
     {
         runtime.AssertSequenceTracePreparation();
-        var work = new MailboxPayloadLease593(this);
+        var work = new MailboxPayloadLease(this);
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(closed, this);
@@ -21,14 +21,14 @@ internal sealed partial class RuntimeMailboxRootOwner593
         try
         {
             Term complete = Term.Tuple(sourceRoots);
-            work.Attach(NativeResourceRoots524.RetainGraph524(complete, runtime));
-            var portable = (TupleTerm)OwnedTermDetachedCopy506.CopyAtomics586(runtime, complete, exportHostAtomics586: false);
+            work.Attach(NativeResourceRoots.RetainGraph524(complete, runtime));
+            var portable = (TupleTerm)OwnedTermDetachedCopy.CopyAtomics586(runtime, complete, exportHostAtomics586: false);
             // Nil is an actual immediate root; no tuple skeleton/shadow words
             // are charged for the portable preparation envelope itself.
             MailboxMessageFragment fragment = await MailboxMessageFragment.CreatePreparedAsync(runtime,
-                mode == ProcessMessageQueueDataMode411.OnHeap ? recipient : null, Nil.Value).ConfigureAwait(false);
+                mode == ProcessMessageQueueDataMode.OnHeap ? recipient : null, Nil.Value).ConfigureAwait(false);
             work.AttachRecipientPreparation(fragment, recipient.Mailbox.PayloadRetirements593);
-            ProcessTermConstruction514 construction = fragment.BeginSequenceTraceConstruction();
+            ProcessTermConstruction construction = fragment.BeginSequenceTraceConstruction();
             var leaves = new Dictionary<Term, Term>(ReferenceEqualityComparer.Instance);
             for (int index = 0; index < sourceRoots.Length; index++)
             {
@@ -37,7 +37,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
                 construction.Admit(actual);
                 leaves.Add(sourceRoots[index], actual);
             }
-            var graph = new MailboxGraphSnapshot593(runtime, work);
+            var graph = new MailboxGraphSnapshot(runtime, work);
             lock (gate) ObjectDisposedException.ThrowIf(closed, this);
 
             return new(
@@ -55,7 +55,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
             work.ReleaseOwner();
             try
             {
-                await MailboxRootSettlement593.SettleAsync(work).ConfigureAwait(false);
+                await MailboxRootSettlement.SettleAsync(work).ConfigureAwait(false);
             }
             catch (Exception cleanup)
             {

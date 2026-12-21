@@ -5,11 +5,11 @@ namespace Erlang.NifNativeBackend;
 
 internal static class MailboxBackingProbe
 {
-    internal static ProcessTermSequence506? Storage(Term value)
-        => (ProcessTermSequence506?)typeof(ProcessTermHeap506).GetMethod(
+    internal static ProcessTermSequence? Storage(Term value)
+        => (ProcessTermSequence?)typeof(ProcessTermHeap).GetMethod(
             MailboxBackingCaseNames.StorageMethod, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [value]);
 
-    internal static (Term Value, MailboxPayloadLease593? Work) ReadSingle(Mailbox mailbox)
+    internal static (Term Value, MailboxPayloadLease? Work) ReadSingle(Mailbox mailbox)
     {
         object gate = typeof(Mailbox).GetField(MailboxBackingCaseNames.GateField,
             BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(mailbox)!;
@@ -21,10 +21,10 @@ internal static class MailboxBackingProbe
             CpuStatisticsAccess.Require(rows.Length == 1);
             object entry = rows[0];
             Term value = (Term)entry.GetType().GetProperty(MailboxBackingCaseNames.ValueProperty)!.GetValue(entry)!;
-            var custody = (MailboxEntryCustody593)entry.GetType()
+            var custody = (MailboxEntryCustody)entry.GetType()
                 .GetProperty(MailboxBackingCaseNames.CustodyProperty)!.GetValue(entry)!;
             if (custody is null) return (value, null);
-            var work = (MailboxPayloadLease593)typeof(MailboxEntryCustody593)
+            var work = (MailboxPayloadLease)typeof(MailboxEntryCustody)
                 .GetField(MailboxBackingCaseNames.WorkField, BindingFlags.Instance | BindingFlags.NonPublic)!
                 .GetValue(custody)!;
 

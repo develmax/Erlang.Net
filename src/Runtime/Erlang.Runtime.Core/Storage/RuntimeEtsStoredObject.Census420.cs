@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class RuntimeEtsStoredObject
 {
-    internal void AddOwnedCensus420(EtsOwnedCensus420 census)
+    internal void AddOwnedCensus420(EtsOwnedCensus census)
     {
         lock (gate)
         {

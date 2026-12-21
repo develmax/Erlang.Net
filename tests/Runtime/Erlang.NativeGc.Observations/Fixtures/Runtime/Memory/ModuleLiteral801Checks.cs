@@ -14,7 +14,7 @@ public static class ModuleLiteral801Checks
 
     public static async Task PhysicalCustody()
     {
-        await using ProcessRuntime runtime = OwnedGuest506RuntimeFactory.Create();
+        await using ProcessRuntime runtime = OwnedGuestRuntimeFactory.Create();
         await runtime.InitializeModulesAsync(_ => { });
         Term portable = Term.Tuple(
             Term.A(LiteralAtom),
@@ -167,7 +167,7 @@ public static class ModuleLiteral801Checks
 
                 return Task.FromResult<Term>(Nil.Value);
             });
-            await using (ProcessRuntime foreignRuntime = OwnedGuest506RuntimeFactory.Create())
+            await using (ProcessRuntime foreignRuntime = OwnedGuestRuntimeFactory.Create())
             {
                 await foreignRuntime.InitializeModulesAsync(_ => { });
                 await using var foreignActor = new RuntimeNodeFoundationHostActor(foreignRuntime);
@@ -247,7 +247,7 @@ public static class ModuleLiteral801Checks
     // Actual two independently admitted images; no fabricated arena/lease.
     public static async Task TwoDomainPreferredFallback()
     {
-        await using ProcessRuntime runtime = OwnedGuest506RuntimeFactory.Create();
+        await using ProcessRuntime runtime = OwnedGuestRuntimeFactory.Create();
         await runtime.InitializeModulesAsync(_ => { });
         Term firstPortable = Term.Tuple(Term.A(LiteralAtom), Term.I(1));
         Term secondPortable = Term.Tuple(Term.A(LiteralAtom), Term.I(2));
@@ -365,7 +365,7 @@ public static class ModuleLiteral801Checks
                     Require(sidecar is not null);
                     RequireBoundedTwoDomainMetadata(sidecar!, firstDomain, secondDomain);
                     if (index == 0 || index == AlternatingCount - 1)
-                        FlatLiteralCapture222Checks.Measure(heap!, previous, FlatLiteralCapture222Names.TwoDomainCase);
+                        FlatLiteralCaptureChecks.Measure(heap!, previous, FlatLiteralCaptureNames.TwoDomainCase);
                 }
                 var readonlyBytes = new BitString(Enumerable.Repeat((byte)97, ReadonlyBytes).ToArray());
                 BitString unaligned = readonlyBytes.SliceBits(ReadonlyOffset, ReadonlySliceBits);
@@ -386,11 +386,11 @@ public static class ModuleLiteral801Checks
                     true,
                     (ushort)0
                 );
-                Array binaryRows = (Array)Call(heap!, BinaryInfo822ControlNames.Capture)!;
+                Array binaryRows = (Array)Call(heap!, BinaryInfoControlNames.Capture)!;
                 Require(binaryRows.Length == 2);
                 foreach (object row in binaryRows)
-                    Require((ulong)Get(row, BinaryInfo822ControlNames.OriginalSize) == ReadonlyBytes
-                        && (long)Get(row, BinaryInfo822ControlNames.References) > 0);
+                    Require((ulong)Get(row, BinaryInfoControlNames.OriginalSize) == ReadonlyBytes
+                        && (long)Get(row, BinaryInfoControlNames.References) > 0);
                 object registrySnapshot = Get(heap!, BinarySnapshot);
                 Require(Convert.ToInt32(Get(registrySnapshot, DistinctBackings)) == 1
                     && Convert.ToInt64(Get(registrySnapshot, ReferenceBytes)) == ReadonlyBytes
@@ -414,7 +414,7 @@ public static class ModuleLiteral801Checks
                     && !ReferenceEquals(actualCopy.Items[1], ((TupleTerm)readonlyParent).Items[1])
                     && !ReferenceEquals(actualCopy.Items[2], ((TupleTerm)readonlyParent).Items[2]));
                 Require(ExternalTermFormat.Encode(actualCopy).AsSpan().SequenceEqual(ExternalTermFormat.Encode(readonlyParent)));
-                Require(((Array)Call(heap!, BinaryInfo822ControlNames.Capture)!).Length == 4);
+                Require(((Array)Call(heap!, BinaryInfoControlNames.Capture)!).Length == 4);
                 var recordDto = new NativeRecordTerm(
                     Term.A(ReuseRecordModule),
                     Term.A(ReuseRecordName),
@@ -531,7 +531,7 @@ public static class ModuleLiteral801Checks
                     true,
                     (ushort)0
                 );
-                Require(((Array)Call(heap!, BinaryInfo822ControlNames.Capture)!).Length == 0);
+                Require(((Array)Call(heap!, BinaryInfoControlNames.Capture)!).Length == 0);
 
                 return Task.FromResult<Term>(Nil.Value);
             });

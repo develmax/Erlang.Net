@@ -78,7 +78,7 @@ internal sealed partial class RuntimeKnownNodes(
                         foreach (Term item in tuple.Items)
                             Enqueue(item);
                         break;
-                    case HamtBitmapTerm429 node:
+                    case HamtBitmapTerm node:
                         foreach (Term child in node.Children) Enqueue(child);
                         break;
                     case MapTerm map:

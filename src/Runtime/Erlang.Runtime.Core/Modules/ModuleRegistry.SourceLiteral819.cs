@@ -11,9 +11,9 @@ public sealed partial class ModuleRegistry
 
     internal ModuleCodeImage CreateSourceLiteralImage819(string module)
     {
-        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(SourceLiteral819Names.Invalid);
+        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(SourceLiteralNames.Invalid);
         if (functions.Keys.Any(key => key.Module == module))
-            throw new NotSupportedException(SourceLiteral819Names.CompleteModule);
+            throw new NotSupportedException(SourceLiteralNames.CompleteModule);
         // A native source binding never mutates a pre-existing placeholder's
         // literal fields. Apply rollback restores its exact original image.
         var image = new ModuleCodeImage(module);
@@ -22,16 +22,16 @@ public sealed partial class ModuleRegistry
         return image;
     }
 
-    internal void TrackSourceLiteralPublication819(PreparedSourceLiteralView819 view)
+    internal void TrackSourceLiteralPublication819(PreparedSourceLiteralView view)
     {
-        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(SourceLiteral819Names.Invalid);
-        (ModuleRegistryApplyFrame.Find(this) ?? throw new InvalidOperationException(SourceLiteral819Names.Invalid)).TrackSourceLiteral819(view);
+        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(SourceLiteralNames.Invalid);
+        (ModuleRegistryApplyFrame.Find(this) ?? throw new InvalidOperationException(SourceLiteralNames.Invalid)).TrackSourceLiteral819(view);
     }
 
-    internal void SettleSourceLiteralPublications819(IReadOnlyList<PreparedSourceLiteralView819> views)
+    internal void SettleSourceLiteralPublications819(IReadOnlyList<PreparedSourceLiteralView> views)
     {
         var failures = new List<Exception>(views.Count);
-        foreach (PreparedSourceLiteralView819 view in views)
+        foreach (PreparedSourceLiteralView view in views)
             try
             {
                 bool retained;
@@ -55,20 +55,20 @@ public sealed partial class ModuleRegistry
     {
         if (Monitor.IsEntered(gate) || CodeModification.IsOwned)
             throw new ModuleSourceMutationAdmissionException(ModuleSourceMutationFailure.WriterOrder);
-        ProcessRuntime runtime = owningRuntime ?? throw new NotSupportedException(SourceLiteral819Names.RuntimeRequired);
+        ProcessRuntime runtime = owningRuntime ?? throw new NotSupportedException(SourceLiteralNames.RuntimeRequired);
         runtime.RequireModuleLiteralPreparation800();
 
         return runtime;
     }
 
-    internal PreparedSourceLiteralView819 PrepareSourceLiteralView819(object templateOwner, IReadOnlyList<Term> templates, IReadOnlyList<Pattern.Literal> patterns)
+    internal PreparedSourceLiteralView PrepareSourceLiteralView819(object templateOwner, IReadOnlyList<Term> templates, IReadOnlyList<Pattern.Literal> patterns)
     {
         ArgumentNullException.ThrowIfNull(templateOwner);
         ArgumentNullException.ThrowIfNull(templates);
         ProcessRuntime runtime = RequireSourceLiteralPreparation819();
         using var atoms = new AtomNameScope(runtime.AtomNames);
         using var source = EnterSourceMutation();
-        ModuleLiteralDomain800 domain = ModuleLiteralDomain800.Prepare800(this, runtime, templates);
+        ModuleLiteralDomain domain = ModuleLiteralDomain.Prepare800(this, runtime, templates);
         try
         {
             return new(

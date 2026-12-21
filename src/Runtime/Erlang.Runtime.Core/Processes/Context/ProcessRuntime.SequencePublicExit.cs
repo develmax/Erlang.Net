@@ -7,14 +7,14 @@ public sealed partial class ProcessRuntime
         Pid sender,
         Term reason,
         bool explicitSignal,
-        RuntimeProcessPayload641? reason641,
+        RuntimeProcessPayload? reason641,
         PreparedSequenceTermination? sequence641
     )
     {
         bool kill = explicitSignal && reason.Equals(Term.A(ProcessExitSignals.Kill));
         if (target.TrapExits && !kill)
         {
-            var publication641 = RuntimeProcessPayload641.CombinePublication641(
+            var publication641 = RuntimeProcessPayload.CombinePublication641(
                 this,
                 null,
                 Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), sender, reason),
@@ -54,7 +54,7 @@ public sealed partial class ProcessRuntime
         Term reason,
         bool legacy,
         bool priority,
-        RuntimeProcessPayload641 complete641,
+        RuntimeProcessPayload complete641,
         PreparedSequenceTermination? sequence641
     )
     {

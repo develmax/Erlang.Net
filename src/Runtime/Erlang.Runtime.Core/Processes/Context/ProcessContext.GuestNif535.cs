@@ -22,7 +22,7 @@ public sealed partial class ProcessContext
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }

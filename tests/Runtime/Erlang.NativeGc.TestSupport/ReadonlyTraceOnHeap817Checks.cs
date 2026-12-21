@@ -10,15 +10,15 @@ public static class ReadonlyTraceOnHeap817Checks
     public static async Task ActualOnHeapSourceGcAndSelectedShares()
     {
         foreach (bool owned in new[] { false, true })
-            foreach (ProcessMessageQueueDataMode411 mode in new[] { ProcessMessageQueueDataMode411.OffHeap, ProcessMessageQueueDataMode411.OnHeap })
+            foreach (ProcessMessageQueueDataMode mode in new[] { ProcessMessageQueueDataMode.OffHeap, ProcessMessageQueueDataMode.OnHeap })
                 await Exercise(owned, mode);
     }
 
-    private static async Task Exercise(bool owned, ProcessMessageQueueDataMode411 mode)
+    private static async Task Exercise(bool owned, ProcessMessageQueueDataMode mode)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
-        await using var target = new ReadonlyTrace817Actor(runtime, ProcessMessageQueueDataMode411.OnHeap);
-        await using var requester = new ReadonlyTrace817Actor(runtime, mode);
+        await using var runtime = NativeOwnedProfile.Create(owned);
+        await using var target = new ReadonlyTraceActor(runtime, ProcessMessageQueueDataMode.OnHeap);
+        await using var requester = new ReadonlyTraceActor(runtime, mode);
         ProcessContext targetContext = await target.Ready.WaitAsync(ReadonlyTraceOnHeap817CaseNames.Deadline);
         ProcessContext requesterContext = await requester.Ready.WaitAsync(ReadonlyTraceOnHeap817CaseNames.Deadline);
         ReferenceTerm normalAlias = runtime.CreateAlias(targetContext, false, false);
@@ -46,9 +46,9 @@ public static class ReadonlyTraceOnHeap817Checks
         await Until(() => PendingInfo(runtime, targetContext));
         Mailbox.Entry[] sourceEntries = ReadEntries(targetContext.Mailbox);
         Require(sourceEntries.Length == ReadonlyTraceOnHeap817CaseNames.ExpectedQueuedEntries
-            && sourceEntries[0].Admission?.Target is PendingAliasAdmission817 { Priority: false }
-            && sourceEntries[1].Admission?.Target is PendingAliasAdmission817 { Priority: true }
-            && sourceEntries[2].Admission?.Target is PendingProcessInfoAdmission817);
+            && sourceEntries[0].Admission?.Target is PendingAliasAdmission { Priority: false }
+            && sourceEntries[1].Admission?.Target is PendingAliasAdmission { Priority: true }
+            && sourceEntries[2].Admission?.Target is PendingProcessInfoAdmission);
         var owners = new[] { BinaryOwner(sourceEntries[0].Value), BinaryOwner(sourceEntries[1].Value) };
         Require(ReferenceEquals(MailboxBackingProbe.Storage(sourceEntries[0].Value)!.Owner, targetContext.TermHeap506)
             && ReferenceEquals(MailboxBackingProbe.Storage(sourceEntries[1].Value)!.Owner, targetContext.TermHeap506));
@@ -67,13 +67,13 @@ public static class ReadonlyTraceOnHeap817Checks
         // selected-share baseline is established AFTER this real collection.
         long[] baseline = owners.Select(References).ToArray();
         var states = owners.Select(owner => owner.WritableState).ToArray();
-        Require(ReadonlyTraceSource817.CaptureEntry(requesterContext,
+        Require(ReadonlyTraceSource.CaptureEntry(requesterContext,
             afterGc[0].Custody593!, afterGc[0].Value) is null);
-        using (ReadonlyTraceSource817 source = ReadonlyTraceSource817.CaptureEntry(targetContext,
+        using (ReadonlyTraceSource source = ReadonlyTraceSource.CaptureEntry(targetContext,
             afterGc[0].Custody593!, afterGc[0].Value)!)
         {
             Require(source is not null && source.ValidateOutsideGates());
-            await using (ReadonlyTraceOutput817 discarded = await runtime.MailboxRoots593.ReserveReadonlyTraceOutput817Async(
+            await using (ReadonlyTraceOutput discarded = await runtime.MailboxRoots593.ReserveReadonlyTraceOutput817Async(
                 targetContext, requesterContext, source!))
             {
                 Require(References(owners[0]) == baseline[0] && owners[0].WritableState == states[0]);
@@ -174,7 +174,7 @@ public static class ReadonlyTraceOnHeap817Checks
             && tuple.Items[2].Equals(Term.A(ProcessTraceNames.Receive))
             && ((TupleTerm)tuple.Items[3]).Items[0].Equals(Term.A(expectedPayload)));
         var block = MailboxBackingProbe.Storage(value)!;
-        var heap = (ProcessTermHeap506)block.Owner;
+        var heap = (ProcessTermHeap)block.Owner;
         Require(heap.PhysicalWordSnapshot526.LivePhysicalWords == ReadonlyTraceOnHeap817CaseNames.OutputPhysicalWords
             && ReferenceEquals(BinaryOwner(tuple.Items[3]), source));
     }

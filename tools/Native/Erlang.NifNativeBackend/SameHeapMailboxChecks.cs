@@ -11,7 +11,7 @@ public static class SameHeapMailboxChecks
             foreach (string mode in new[] { SameHeapMailboxCaseNames.Operator, SameHeapMailboxCaseNames.Bif })
             {
                 using var compiled = GeneratedModuleCompiler.Compile(SameHeapMailboxCaseNames.Source, SameHeapMailboxCaseNames.File);
-                var runtime = NativeOwned516Profile.Create(owned);
+                var runtime = NativeOwnedProfile.Create(owned);
                 var observations = new Dictionary<int, NativeWritableObservation>();
                 compiled.Definition.Register(runtime.Modules);
                 runtime.Modules.Register(
@@ -73,7 +73,7 @@ public static class SameHeapMailboxChecks
 
     public static async Task ExactCanonicalCapability()
     {
-        await using var runtime = NativeOwned516Profile.Create(false);
+        await using var runtime = NativeOwnedProfile.Create(false);
         ModuleRegistry registry = runtime.Modules;
         const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
         object gate = typeof(ModuleRegistry).GetField(SameHeapMailboxCaseNames.Gate, members)!.GetValue(registry)!;

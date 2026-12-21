@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed unsafe partial class NativeTermCellBuffer526
+internal sealed unsafe partial class NativeTermCellBuffer
 {
     // Called only through a validated owning heap gate or an authenticated
     // immutable module reader that keeps the exact actual native block live.
@@ -12,8 +12,8 @@ internal sealed unsafe partial class NativeTermCellBuffer526
         if (words > Length - offset)
             throw new ArgumentOutOfRangeException(nameof(words));
         for (int index = offset; index < offset + words; index++)
-            if (kinds[index] is not (CellStorage526Names.HeaderKind or CellStorage526Names.NumericDataKind556))
-                throw new InvalidOperationException(NativeRawAddress571Names.RawCellsRequired);
+            if (kinds[index] is not (CellStorageNames.HeaderKind or CellStorageNames.NumericDataKind556))
+                throw new InvalidOperationException(NativeRawAddressNames.RawCellsRequired);
         nint result = (nint)(pointer + offset);
         GC.KeepAlive(this);
 

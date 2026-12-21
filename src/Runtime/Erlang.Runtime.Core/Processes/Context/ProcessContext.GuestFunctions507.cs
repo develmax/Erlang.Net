@@ -14,7 +14,7 @@ public sealed partial class ProcessContext
     {
         bool external = Runtime.Functions.IsExternalEntry(function);
         bool canonical = RuntimeStoredFunctionRecipes.TryCaptureTransfer506(Runtime, function, out var recipe)
-            && recipe is ICanonicalGuestRecipe507 admitted && admitted.AdmittedTo507(Runtime);
+            && recipe is ICanonicalGuestRecipe admitted && admitted.AdmittedTo507(Runtime);
         if (!external && !canonical)
             return await function.Invoke(this, arguments);
         using var owned = EnterOwnedInvocation506(arguments)!;
@@ -37,7 +37,7 @@ public sealed partial class ProcessContext
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }

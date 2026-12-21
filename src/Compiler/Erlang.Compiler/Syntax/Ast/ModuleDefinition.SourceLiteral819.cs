@@ -6,8 +6,8 @@ public sealed partial record ModuleDefinition
     {
         ArgumentNullException.ThrowIfNull(registry);
         _ = registry.RequireSourceLiteralPreparation819();
-        var literals = new SourceConstantPool820(this);
-        PreparedSourceLiteralView819 prepared = registry.PrepareSourceLiteralView819(this, literals.Values, literals.Patterns);
+        var literals = new SourceConstantPool(this);
+        PreparedSourceLiteralView prepared = registry.PrepareSourceLiteralView819(this, literals.Values, literals.Patterns);
         try
         {
             prepared.BindConstants820(literals.Slots);

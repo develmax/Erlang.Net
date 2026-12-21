@@ -3,13 +3,13 @@ namespace Erlang;
 public sealed partial class RuntimeReferenceResources
 {
     // Identity index only. Entries own no backing root/host carrier.
-    private readonly Dictionary<AtomicsArray413, ReferenceResourceEntry> atomicsEntries586 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<AtomicsArray, ReferenceResourceEntry> atomicsEntries586 = new(ReferenceEqualityComparer.Instance);
 
-    internal ResourceReferenceTerm CreateAtomics413(AtomicsGuestRoot413 root)
+    internal ResourceReferenceTerm CreateAtomics413(AtomicsGuestRoot root)
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(closed, AtomicsOwnership586Names.Retired);
+            ObjectDisposedException.ThrowIf(closed, AtomicsOwnershipNames.Retired);
             if (atomicsEntries586.TryGetValue(root.Array, out ReferenceResourceEntry? known))
                 return new ResourceReferenceTerm(known);
             atomicsEntries586.EnsureCapacity(checked(atomicsEntries586.Count + 1));
@@ -30,9 +30,9 @@ public sealed partial class RuntimeReferenceResources
         }
     }
 
-    internal AtomicsResourceLease586? AcquireAtomics413(ReferenceTerm reference)
+    internal AtomicsResourceLease? AcquireAtomics413(ReferenceTerm reference)
     {
-        ReferenceResourceLease<AtomicsGuestRoot413>? acquired = Acquire<AtomicsGuestRoot413>(reference, ReferenceResourceKind.Atomics413);
+        ReferenceResourceLease<AtomicsGuestRoot>? acquired = Acquire<AtomicsGuestRoot>(reference, ReferenceResourceKind.Atomics413);
         if (acquired is null) return null;
         try
         {
@@ -47,7 +47,7 @@ public sealed partial class RuntimeReferenceResources
 
     // Parent owner calls only AFTER actual array physical retirement, outside
     // its own gate. Closing a registry entry must never force payload freeing.
-    internal void ForgetAtomics586(AtomicsArray413 array)
+    internal void ForgetAtomics586(AtomicsArray array)
     {
         lock (gate)
         {

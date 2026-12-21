@@ -6,7 +6,7 @@ internal sealed class PersistentTermReadSnapshot(RuntimeEtsReadLease?[] leases) 
 
     internal TupleTerm?[] Materialize(CancellationToken cancellation)
     {
-        return AtomicsHostAggregate594.Publish(transaction =>
+        return AtomicsHostAggregate.Publish(transaction =>
         {
             var current = owned ?? throw new ObjectDisposedException(nameof(PersistentTermReadSnapshot));
             var pairs = new TupleTerm?[current.Length];

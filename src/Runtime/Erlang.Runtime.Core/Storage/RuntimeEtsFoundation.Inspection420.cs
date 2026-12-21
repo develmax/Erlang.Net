@@ -3,7 +3,7 @@ namespace Erlang;
 
 internal sealed partial class RuntimeEtsFoundation
 {
-    private readonly ConditionalWeakTable<ProcessContext, EtsInspectionFlag420> superUsers420 = new();
+    private readonly ConditionalWeakTable<ProcessContext, EtsInspectionFlag> superUsers420 = new();
 
     private bool IsSuperUser420(ProcessContext context) => superUsers420.TryGetValue(context, out _);
 
@@ -12,11 +12,11 @@ internal sealed partial class RuntimeEtsFoundation
         lock (gate)
         {
             RequireActor(context);
-            if (enabled is Atom { Name: ErlangBooleanAtoms.True }) _ = superUsers420.GetValue(context, _ => new EtsInspectionFlag420());
+            if (enabled is Atom { Name: ErlangBooleanAtoms.True }) _ = superUsers420.GetValue(context, _ => new EtsInspectionFlag());
             else if (enabled is Atom { Name: ErlangBooleanAtoms.False }) superUsers420.Remove(context);
-            else throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            else throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
 
-            return Term.A(EtsInspectionNames420.Ok);
+            return Term.A(EtsInspectionNames.Ok);
         }
     }
 
@@ -29,10 +29,10 @@ internal sealed partial class RuntimeEtsFoundation
     {
         lock (gate)
         {
-            if (identifier is not Atom && (identifier is not ResourceReferenceTerm resource || resource.Entry.Kind != ReferenceResourceKind.EtsTable)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Type);
+            if (identifier is not Atom && (identifier is not ResourceReferenceTerm resource || resource.Entry.Kind != ReferenceResourceKind.EtsTable)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Type);
             var table = CoreResolve407(context, identifier, false);
-            var options = coreOptions407.GetValue(table, _ => throw new InvalidOperationException(EtsIndexNames420.InvalidIndex));
-            if (options.Kind == EtsCoreTableKind407.OrderedSet) return CoreTraverse416(
+            var options = coreOptions407.GetValue(table, _ => throw new InvalidOperationException(EtsIndexNames.InvalidIndex));
+            if (options.Kind == EtsCoreTableKind.OrderedSet) return CoreTraverse416(
                 context,
                 identifier,
                 key,
@@ -40,9 +40,9 @@ internal sealed partial class RuntimeEtsFoundation
                 false,
                 false
             );
-            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames420.InvalidIndex);
-            EtsKeyGroup420? current = next ? CoreKeyGroup420(table, key, context.Cancellation) : null;
-            if (next && current is null) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
+            EtsKeyGroup? current = next ? CoreKeyGroup420(table, key, context.Cancellation) : null;
+            if (next && current is null) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
             bool after = !next;
             foreach (var group in index.Groups)
             {
@@ -57,7 +57,7 @@ internal sealed partial class RuntimeEtsFoundation
                 return CoreKey407(CoreRead407(group.KeyPayload, context.Cancellation), options.KeyPosition);
             }
 
-            return Term.A(EtsTraversalNames416.End);
+            return Term.A(EtsTraversalNames.End);
         }
     }
 
@@ -65,7 +65,7 @@ internal sealed partial class RuntimeEtsFoundation
     {
         lock (gate)
         {
-            if (identifier is not Atom && (identifier is not ResourceReferenceTerm resource || resource.Entry.Kind != ReferenceResourceKind.EtsTable)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Type);
+            if (identifier is not Atom && (identifier is not ResourceReferenceTerm resource || resource.Entry.Kind != ReferenceResourceKind.EtsTable)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Type);
             var table = CoreResolve407(context, identifier, false);
             _ = CoreKeyGroup420(table, key, context.Cancellation);
 

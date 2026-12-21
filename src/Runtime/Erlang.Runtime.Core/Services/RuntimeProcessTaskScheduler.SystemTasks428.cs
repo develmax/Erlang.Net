@@ -28,13 +28,13 @@ internal sealed partial class RuntimeProcessTaskScheduler
 
     internal void EnqueueWork428(RuntimeScheduledTask work)
     {
-        if (work.Task.AsyncState is SystemTaskPump428) SystemPending428.Enqueue(work);
+        if (work.Task.AsyncState is SystemTaskPump) SystemPending428.Enqueue(work);
         else Pending.Enqueue(work);
     }
 
     internal Task<Term> InvokeSystemTask428(Func<ValueTask<Term>> body) => Task.Factory.StartNew(
-        static state => ((SystemTaskPump428)state!).Body().AsTask(),
-        new SystemTaskPump428(body),
+        static state => ((SystemTaskPump)state!).Body().AsTask(),
+        new SystemTaskPump(body),
         CancellationToken.None,
         TaskCreationOptions.DenyChildAttach,
         this

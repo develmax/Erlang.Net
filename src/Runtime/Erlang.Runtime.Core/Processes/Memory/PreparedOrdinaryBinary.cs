@@ -10,12 +10,12 @@ internal sealed class PreparedOrdinaryBinary : IDisposable
     internal PreparedOrdinaryBinary(ProcessRuntime runtime, BinaryBacking source)
         : this(runtime, BitString.FromPersistentBacking416(source, 0, checked(source.Length524 * BitStringLayout.BitsPerByte)), null) { }
 
-    internal PreparedOrdinaryBinary(ProcessRuntime runtime, BitString value, ProcessTermHeap506? destination)
+    internal PreparedOrdinaryBinary(ProcessRuntime runtime, BitString value, ProcessTermHeap? destination)
     {
         BinaryBacking source = value.ResourceBacking577;
         if (source.NativeStorage524 is OrdinaryBinaryBacking existing)
         {
-            if (!ReferenceEquals(existing.Runtime, runtime)) throw new NotSupportedException(NativeResource524Names.Foreign);
+            if (!ReferenceEquals(existing.Runtime, runtime)) throw new NotSupportedException(NativeResourceLifetimeNames.Foreign);
             WritableBinaryBinding? binding = existing.WritableBinding;
             // A foreign/store view must freeze under the SOURCE heap before any
             // target heap is held; local alias roots reuse the real BinRef.

@@ -5,23 +5,23 @@ namespace Erlang;
 // and callback-free under H. Admission remains at the original R-held call site.
 internal sealed class PreparedSequenceTraceOutput : IAsyncDisposable
 {
-    private readonly MailboxGraphSnapshot593 graph;
+    private readonly MailboxGraphSnapshot graph;
     private readonly MailboxMessageFragment fragment;
     private readonly Dictionary<Term, Term> leaves;
-    private readonly ProcessTermConstruction514 construction;
+    private readonly ProcessTermConstruction construction;
     private int bound;
     internal ProcessContext Recipient { get; }
-    internal ProcessMessageQueueDataMode411 Mode { get; }
+    internal ProcessMessageQueueDataMode Mode { get; }
     internal long Policy { get; }
 
     internal PreparedSequenceTraceOutput(
         ProcessContext recipient,
-        ProcessMessageQueueDataMode411 mode,
+        ProcessMessageQueueDataMode mode,
         long policy,
-        MailboxGraphSnapshot593 graph,
+        MailboxGraphSnapshot graph,
         MailboxMessageFragment fragment,
         Dictionary<Term, Term> leaves,
-        ProcessTermConstruction514 construction
+        ProcessTermConstruction construction
     )
     {
         Recipient = recipient;

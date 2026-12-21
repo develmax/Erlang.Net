@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private HashSet<MatchSavedProgram634>? savedMatchPrograms634;
+    private HashSet<MatchSavedProgram>? savedMatchPrograms634;
     private List<Exception>? savedMatchFailures634;
     private bool savedMatchClosing634;
     private Task? savedMatchShutdown634;
@@ -17,7 +17,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal void PublishSavedMatch634(ProcessContext context, MatchSavedProgram634 program)
+    internal void PublishSavedMatch634(ProcessContext context, MatchSavedProgram program)
     {
         lock (gate)
         {
@@ -25,21 +25,21 @@ public sealed partial class ProcessRuntime
             context.Cancellation.ThrowIfCancellationRequested();
             ObjectDisposedException.ThrowIf(savedMatchClosing634, this);
             if (!program.OwnedBy634(this))
-                throw new ArgumentException(MatchSavedNames634.Foreign, nameof(program));
+                throw new ArgumentException(MatchSavedNames.Foreign, nameof(program));
             if (!(savedMatchPrograms634 ??= new()).Add(program))
-                throw new InvalidOperationException(MatchSavedNames634.Invalid);
+                throw new InvalidOperationException(MatchSavedNames.Invalid);
         }
     }
 
-    internal MatchSavedReader634 ReadSavedMatch634(MatchSavedProgram634 program)
+    internal MatchSavedReader ReadSavedMatch634(MatchSavedProgram program)
     {
         lock (gate)
         {
             if (!program.OwnedBy634(this))
-                throw new ArgumentException(MatchSavedNames634.Foreign, nameof(program));
+                throw new ArgumentException(MatchSavedNames.Foreign, nameof(program));
             ObjectDisposedException.ThrowIf(savedMatchClosing634 || disposed || IsHaltRequested, this);
             if (savedMatchPrograms634?.Contains(program) != true)
-                throw new ObjectDisposedException(MatchSavedNames634.Closed);
+                throw new ObjectDisposedException(MatchSavedNames.Closed);
 
             return program.AcquireRegistered634();
         }
@@ -54,7 +54,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal void ForgetSavedMatch634(MatchSavedProgram634 program, Exception? failure)
+    internal void ForgetSavedMatch634(MatchSavedProgram program, Exception? failure)
     {
         lock (gate)
         {
@@ -74,7 +74,7 @@ public sealed partial class ProcessRuntime
             if ((savedMatchPrograms634?.Count ?? 0) == 0)
                 return savedMatchShutdown634 = (savedMatchFailures634?.Count ?? 0) == 0
                     ? Task.CompletedTask
-                    : Task.FromException(new AggregateException(MatchSavedNames634.Cleanup, savedMatchFailures634!));
+                    : Task.FromException(new AggregateException(MatchSavedNames.Cleanup, savedMatchFailures634!));
             if (ExecutionContext.IsFlowSuppressed())
                 return savedMatchShutdown634 = Task.Run(CloseSavedMatchesOutside634);
             using (ExecutionContext.SuppressFlow())
@@ -84,7 +84,7 @@ public sealed partial class ProcessRuntime
 
     private async Task CloseSavedMatchesOutside634()
     {
-        MatchSavedProgram634[] snapshot;
+        MatchSavedProgram[] snapshot;
         List<Exception> errors;
         lock (gate)
         {
@@ -113,7 +113,7 @@ public sealed partial class ProcessRuntime
             errors.Add(all.Exception ?? error);
         }
         if (errors.Count != 0)
-            throw new AggregateException(MatchSavedNames634.Cleanup, errors);
+            throw new AggregateException(MatchSavedNames.Cleanup, errors);
     }
 
     private bool SavedMatchRetirementCompleted634

@@ -2,6 +2,27 @@ namespace Erlang.Compiler;
 
 internal static class CompilerOptionNames
 {
+    internal const string DebugInfo = "debug_info";
+    internal const string IncludeDirectory = "i";
+    internal const string WorkingDirectory = "cwd";
+    internal const string DebugInfoVersion = "debug_info_v1";
+    internal const string AbstractCode = "erl_abstract_code";
+    internal const string FromAssembly = "from_asm";
+    internal const string Attribute = "attribute";
+    internal const string Insert = "insert";
+    internal const string Definition = "d";
+    internal const string PreAttributes = "sys_pre_attributes";
+    internal const string Version = "version";
+    internal const string Options = "options";
+    internal const string Source = "source";
+    internal const string None = "none";
+    internal const string Deterministic = "deterministic";
+    internal const string EnabledFeatures = "enabled_features";
+    internal const string Binary = "binary";
+    internal const string NoSpawnCompilerProcess = "no_spawn_compiler_process";
+    internal const string ReturnErrors = "return_errors";
+    internal const string ReturnWarnings = "return_warnings";
+
     internal const string NoAutoImportTypes = "no_auto_import_types";
     internal const string SuppressUnsafeFunctionWarning = "nowarn_possibly_unsafe_function";
     public const string DisableSsaOptimization = "no_ssa_opt";

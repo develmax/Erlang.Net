@@ -8,12 +8,12 @@ public sealed partial class RuntimeRegexEngine411
         params Term[] arguments
     )
     {
-        if (context.Runtime.Modules.SourceOwner(ReNames411.Module, function, arguments.Length) is not PreparedBeamImage)
-            throw new NotSupportedException(ReNames411.Unsupported);
+        if (context.Runtime.Modules.SourceOwner(ReNames.Module, function, arguments.Length) is not PreparedBeamImage)
+            throw new NotSupportedException(ReNames.Unsupported);
 
         return context.Runtime.Modules.Call(
             context,
-            ReNames411.Module,
+            ReNames.Module,
             function,
             arguments
         );

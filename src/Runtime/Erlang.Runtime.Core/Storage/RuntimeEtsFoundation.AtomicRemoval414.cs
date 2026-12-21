@@ -13,13 +13,13 @@ internal sealed partial class RuntimeEtsFoundation
         Term result;
         lock (gate)
         {
-            using var comparisonCopies = new AtomicsHostCopyTransaction591();
+            using var comparisonCopies = new AtomicsHostCopyTransaction();
             var table = CoreResolve407(context, identifier, true);
             var metadata = coreOptions407.GetValue(table, _ => throw new InvalidOperationException());
             TupleTerm? exact = null;
             if (!take)
             {
-                exact = argument as TupleTerm ?? throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                exact = argument as TupleTerm ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
                 _ = CoreKey407(exact, metadata.KeyPosition);
             }
             var removed = new List<RuntimeEtsStoredObject>();
@@ -34,7 +34,7 @@ internal sealed partial class RuntimeEtsFoundation
                     ? CoreRead407(current.Payload, context.Cancellation)
                     : CoreReadSelected594(current.Payload, context.Cancellation, comparisonCopies);
                 bool matches = take
-                    ? EtsCorePlanner407.SameKey(CoreKey407(row, metadata.KeyPosition), argument, metadata.Kind)
+                    ? EtsCorePlanner.SameKey(CoreKey407(row, metadata.KeyPosition), argument, metadata.Kind)
                     : row.Equals(exact);
                 if (matches)
                 {

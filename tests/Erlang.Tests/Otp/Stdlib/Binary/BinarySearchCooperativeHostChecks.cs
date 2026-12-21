@@ -28,7 +28,7 @@ internal static class BinarySearchCooperativeHostChecks
         var entered = new TaskCompletionSource<Task<Term>>(TaskCreationOptions.RunContinuationsAsynchronously);
         var unwound = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         Term[] arguments = function == BinaryModuleNames.CompilePattern
-            ? [Cons.From(Enumerable.Repeat<Term>(new BitString(new byte[BinaryWorkload598Names.NeedleBytes]), BinaryWorkload598Names.NeedleCount))]
+            ? [Cons.From(Enumerable.Repeat<Term>(new BitString(new byte[BinaryWorkloadNames.NeedleBytes]), BinaryWorkloadNames.NeedleCount))]
             : [new BitString(new byte[BinarySearchHostNames.SubjectBytes]), new BitString([255])];
         long prelude = 0;
         ProcessHandle worker = runtime.Spawn(async context =>
@@ -37,11 +37,11 @@ internal static class BinarySearchCooperativeHostChecks
             {
                 if (function == BinaryModuleNames.CompilePattern)
                 {
-                    int remaining = (int)NativeResource524Access.Property(context, BinaryWorkload598Names.Remaining);
-                    Require(remaining > 0 && remaining <= BinaryWorkload598Names.MaximumPrelude);
+                    int remaining = (int)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Remaining);
+                    Require(remaining > 0 && remaining <= BinaryWorkloadNames.MaximumPrelude);
                     for (int i = 1; i < remaining; i++) await context.ReduceAsync();
-                    Require((int)NativeResource524Access.Property(context, BinaryWorkload598Names.Remaining) == 1);
-                    prelude = (long)NativeResource524Access.Property(context, BinaryWorkload598Names.Cumulative);
+                    Require((int)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Remaining) == 1);
+                    prelude = (long)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Cumulative);
                 }
                 Task<Term> operation;
                 SynchronizationContext? previous = SynchronizationContext.Current;

@@ -24,7 +24,7 @@ public sealed partial class ModuleRegistry
                     body,
                     codeImages[module],
                     null,
-                    OwnedBindingKind507.LocalMessage
+                    OwnedBindingKind.LocalMessage
                 );
         }
     }

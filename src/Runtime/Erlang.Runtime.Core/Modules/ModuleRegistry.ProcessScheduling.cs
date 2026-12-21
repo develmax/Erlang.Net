@@ -12,7 +12,7 @@ public sealed partial class ModuleRegistry
         IDisposable? code,
         bool handler,
         bool hostErrorHandler,
-        OwnedBindingKind507 ownedKind507 = OwnedBindingKind507.Opaque
+        OwnedBindingKind ownedKind507 = OwnedBindingKind.Opaque
     )
     {
         ValueTask<Term> InvokeOwned()

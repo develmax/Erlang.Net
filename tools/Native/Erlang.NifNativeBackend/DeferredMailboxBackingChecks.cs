@@ -33,22 +33,22 @@ public static class DeferredMailboxBackingChecks
             var actual = MailboxBackingProbe.ReadSingle(context.Mailbox);
             var storage = MailboxBackingProbe.Storage(actual.Value);
             CpuStatisticsAccess.Require(storage is not null && ReferenceEquals(storage.Owner, context.TermHeap506));
-            CpuStatisticsAccess.Require(((ProcessTermHeap506)storage!.Owner).Snapshot.LivePayloadWords > 0
+            CpuStatisticsAccess.Require(((ProcessTermHeap)storage!.Owner).Snapshot.LivePayloadWords > 0
                 && actual.Work is not null && actual.Value.Equals(source));
         };
     }
 
-    public static Task OnHeap() => Run(ProcessMessageQueueDataMode411.OnHeap, false);
+    public static Task OnHeap() => Run(ProcessMessageQueueDataMode.OnHeap, false);
 
-    public static Task OffHeap() => Run(ProcessMessageQueueDataMode411.OffHeap, false);
+    public static Task OffHeap() => Run(ProcessMessageQueueDataMode.OffHeap, false);
 
-    public static Task ReleaseChangesMode() => Run(ProcessMessageQueueDataMode411.OnHeap, true);
+    public static Task ReleaseChangesMode() => Run(ProcessMessageQueueDataMode.OnHeap, true);
 
-    private static async Task Run(ProcessMessageQueueDataMode411 initialMode, bool releaseChangesMode)
+    private static async Task Run(ProcessMessageQueueDataMode initialMode, bool releaseChangesMode)
     {
         await using var runtime = new ProcessRuntime(2);
-        ProcessMessageQueueDataMode411 mode = releaseChangesMode
-            ? ProcessMessageQueueDataMode411.OffHeap : initialMode;
+        ProcessMessageQueueDataMode mode = releaseChangesMode
+            ? ProcessMessageQueueDataMode.OffHeap : initialMode;
         int preparedCount = 0, releasedCount = 0;
         var ready = new TaskCompletionSource<ProcessContext>(TaskCreationOptions.RunContinuationsAsynchronously);
         var collect = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -56,7 +56,7 @@ public static class DeferredMailboxBackingChecks
         var receive = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var received = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
         var finish = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var final = new TaskCompletionSource<ProcessTermCollection508>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var final = new TaskCompletionSource<ProcessTermCollection>(TaskCreationOptions.RunContinuationsAsynchronously);
         ProcessHandle actor = runtime.Spawn(async context =>
         {
             try
@@ -113,10 +113,10 @@ public static class DeferredMailboxBackingChecks
                         context,
                         ErlangModuleNames.Module,
                         ErlangModuleNames.ProcessFlag,
-                        Term.A(ProcessMessageQueueDataNames411.Flag),
-                        ProcessMessageQueueData411.Atom(mode)
+                        Term.A(ProcessMessageQueueDataNames.Flag),
+                        ProcessMessageQueueData.Atom(mode)
                     ).GetAwaiter().GetResult();
-                    CpuStatisticsAccess.Require(old.Equals(ProcessMessageQueueData411.Atom(initialMode)));
+                    CpuStatisticsAccess.Require(old.Equals(ProcessMessageQueueData.Atom(initialMode)));
                 }
             }
             );
@@ -126,9 +126,9 @@ public static class DeferredMailboxBackingChecks
             var actual = MailboxBackingProbe.ReadSingle(context.Mailbox);
             var storage = MailboxBackingProbe.Storage(actual.Value);
             CpuStatisticsAccess.Require(storage is not null);
-            var actualHeap = (ProcessTermHeap506)storage!.Owner;
+            var actualHeap = (ProcessTermHeap)storage!.Owner;
             CpuStatisticsAccess.Require(ReferenceEquals(actualHeap, context.TermHeap506)
-                == (mode == ProcessMessageQueueDataMode411.OnHeap));
+                == (mode == ProcessMessageQueueDataMode.OnHeap));
             CpuStatisticsAccess.Require(actualHeap.Snapshot.LivePayloadWords > 0);
             // Actual queue root retained this exact physical graph through GC.
             CpuStatisticsAccess.Require(actual.Value.Equals(source));
@@ -138,12 +138,12 @@ public static class DeferredMailboxBackingChecks
             receive.TrySetResult();
             Term escaped = await received.Task.WaitAsync(MailboxBackingCaseNames.Deadline);
             await actual.Work!.Completion.Task.WaitAsync(MailboxBackingCaseNames.Deadline);
-            if (mode == ProcessMessageQueueDataMode411.OffHeap)
+            if (mode == ProcessMessageQueueDataMode.OffHeap)
                 CpuStatisticsAccess.Require(actualHeap.Snapshot.CapacityWords == 0
                     && actualHeap.Snapshot.RootFrames == 0);
             finish.TrySetResult();
-            ProcessTermCollection508 reclaimed = await final.Task.WaitAsync(MailboxBackingCaseNames.Deadline);
-            if (mode == ProcessMessageQueueDataMode411.OnHeap)
+            ProcessTermCollection reclaimed = await final.Task.WaitAsync(MailboxBackingCaseNames.Deadline);
+            if (mode == ProcessMessageQueueDataMode.OnHeap)
                 CpuStatisticsAccess.Require(reclaimed.ReclaimedAllocationWords567 > 0);
             // Stale physical Value, snapshots and returned values all remain CLR
             // reachable. Only real queue/result lifetime determines backing.

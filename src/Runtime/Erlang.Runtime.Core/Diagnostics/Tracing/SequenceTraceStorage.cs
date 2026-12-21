@@ -5,11 +5,11 @@ namespace Erlang;
 internal sealed class SequenceTraceStorage : IDisposable
 {
     private readonly ProcessContext context;
-    private ProcessTermFrame506? frame;
+    private ProcessTermFrame? frame;
     private readonly TupleTerm tuple;
     internal SequenceTraceToken Token { get; private set; }
 
-    private SequenceTraceStorage(ProcessContext context, ProcessTermFrame506 frame, TupleTerm tuple)
+    private SequenceTraceStorage(ProcessContext context, ProcessTermFrame frame, TupleTerm tuple)
     {
         this.context = context;
         this.frame = frame;
@@ -21,7 +21,7 @@ internal sealed class SequenceTraceStorage : IDisposable
     // writable-binary identity. This does not export or pin a writable label.
     internal static SequenceTraceStorage CreateLocal(ProcessContext context, SequenceTraceToken token)
     {
-        ProcessTermFrame506 frame = context.TermHeap506.Enter();
+        ProcessTermFrame frame = context.TermHeap506.Enter();
         try
         {
             int slot = frame.Reserve();
@@ -41,9 +41,9 @@ internal sealed class SequenceTraceStorage : IDisposable
         => CreatePreparedWithLiteral814(context, portable, null);
 
     internal static SequenceTraceStorage CreatePreparedWithLiteral814(
-        ProcessContext context, SequenceTraceToken portable, ModuleLiteralRoots801? carriedLiteral801)
+        ProcessContext context, SequenceTraceToken portable, ModuleLiteralRoots? carriedLiteral801)
     {
-        ProcessTermFrame506 frame = context.TermHeap506.Enter();
+        ProcessTermFrame frame = context.TermHeap506.Enter();
         try
         {
             int slot = frame.Reserve();
@@ -66,7 +66,7 @@ internal sealed class SequenceTraceStorage : IDisposable
         return Token;
     }
 
-    internal ProcessTermBorrow506 Borrow()
+    internal ProcessTermBorrow Borrow()
         => context.TermHeap506.Borrow(frame ?? throw new ObjectDisposedException(nameof(SequenceTraceStorage)), tuple);
 
     public void Dispose() => Interlocked.Exchange(ref frame, null)?.Dispose();

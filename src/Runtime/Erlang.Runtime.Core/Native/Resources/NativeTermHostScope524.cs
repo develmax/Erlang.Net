@@ -21,7 +21,7 @@ public sealed class NativeTermHostScope524 : IDisposable
     internal static Term AdmitCurrent524(Term value)
     {
         NativeTermHostScope524 scope = current.Value
-            ?? throw new NotSupportedException(NativeResource524Names.HostLeaseRequired);
+            ?? throw new NotSupportedException(NativeResourceLifetimeNames.HostLeaseRequired);
 
         return scope.Admit524(value);
     }
@@ -30,7 +30,7 @@ public sealed class NativeTermHostScope524 : IDisposable
     {
         NativeTermHostScope524? scope = current.Value;
         if (scope is null || !ReferenceEquals(scope.runtime, runtime))
-            throw new NotSupportedException(NativeResource524Names.HostLeaseRequired);
+            throw new NotSupportedException(NativeResourceLifetimeNames.HostLeaseRequired);
 
         return scope.Admit524(value);
     }
@@ -40,7 +40,7 @@ public sealed class NativeTermHostScope524 : IDisposable
         lock (gate)
             ObjectDisposedException.ThrowIf(disposed, this);
         // Resource/heap/domain traversal must not run under the host-scope gate.
-        IDisposable? lease = NativeResourceRoots524.RetainGraph524(value, runtime, hostAtomics586: true);
+        IDisposable? lease = NativeResourceRoots.RetainGraph524(value, runtime, hostAtomics586: true);
         if (lease is null) return value;
         try
         {
@@ -66,7 +66,7 @@ public sealed class NativeTermHostScope524 : IDisposable
         {
             if (disposed) return;
             if (!ReferenceEquals(current.Value, this))
-                throw new InvalidOperationException(NativeResource524Names.Unbalanced);
+                throw new InvalidOperationException(NativeResourceLifetimeNames.Unbalanced);
             // Reserve all error slots before closing admission. An allocation
             // failure leaves the scope open and its roots available for retry.
             failures = new(roots.Count);

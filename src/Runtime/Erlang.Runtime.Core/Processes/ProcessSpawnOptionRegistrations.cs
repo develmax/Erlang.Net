@@ -29,7 +29,7 @@ internal static class ProcessSpawnOptionRegistrations
                 : callback is FunctionTerm { Arity: 0 } or TupleTerm { Items: [Atom, Atom] };
             if (!valid)
                 throw Invalid(context, arguments);
-            body = RuntimeVmSpawnInput641.Callback641(callback, Array.Empty<Term>());
+            body = RuntimeVmSpawnInput.Callback641(callback, Array.Empty<Term>());
             description = SequenceSpawnDescription.Callback(callback, arguments[^1]);
         }
         else
@@ -46,7 +46,7 @@ internal static class ProcessSpawnOptionRegistrations
             {
                 throw Invalid(context, arguments);
             }
-            body = RuntimeVmSpawnInput641.Mfa641(module.Name, function.Name, values);
+            body = RuntimeVmSpawnInput.Mfa641(module.Name, function.Name, values);
             description = SequenceSpawnDescription.Module(
                 module,
                 function,
@@ -140,7 +140,7 @@ internal static class ProcessSpawnOptionRegistrations
                 Cons.From(arguments),
                 new MapTerm(fields),
                 ProcessSpawnOptionNames.Function,
-                RuntimeNativeErrorMetadata545.SpawnOptionLocation(context, arguments, badOption)
+                RuntimeNativeErrorMetadata.SpawnOptionLocation(context, arguments, badOption)
             )
         };
     }

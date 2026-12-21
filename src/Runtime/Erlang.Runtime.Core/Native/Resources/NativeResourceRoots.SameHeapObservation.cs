@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal static partial class NativeResourceRoots524
+internal static partial class NativeResourceRoots
 {
     // Ordinary binary bytes in the INTERNAL observation DTO are consumed copies.
     // The real SAME heap graph stays rooted by the actual queue frame; do not

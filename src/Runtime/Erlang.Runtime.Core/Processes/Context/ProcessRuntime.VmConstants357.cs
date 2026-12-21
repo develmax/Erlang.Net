@@ -2,16 +2,16 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private VmConstantPool357? vmConstants357;
+    private VmConstantPool? vmConstants357;
 
-    private VmConstantPool357 VmConstants357
-        => LazyInitializer.EnsureInitialized(ref vmConstants357, () => new VmConstantPool357(this));
+    private VmConstantPool VmConstants357
+        => LazyInitializer.EnsureInitialized(ref vmConstants357, () => new VmConstantPool(this));
 
     private static bool CanReadVmConstant357(ProcessContext context)
         => context.CurrentOwned506 is
         {
             IsDisposed: false, CanBorrow507: true,
-            BindingKind507: OwnedBindingKind507.LocalValueBif354
+            BindingKind507: OwnedBindingKind.LocalValueBif354
         } invocation
             && invocation.OwnsContext507(context) && RuntimeActorExecutionTurn.IsOwnedBy(context);
 
@@ -27,7 +27,7 @@ public sealed partial class ProcessRuntime
     internal MapTerm ErrorHelperInfo357(ProcessContext context)
         => CanReadVmConstant357(context) ? VmConstants357.ErrorInfo(context) : ErlangErrorHelperMetadata.Info;
 
-    internal bool OwnsVmConstantPool357(VmConstantPool357 pool)
+    internal bool OwnsVmConstantPool357(VmConstantPool pool)
         => ReferenceEquals(Volatile.Read(ref vmConstants357), pool);
 
     internal Task[] CloseVmConstants357() => Volatile.Read(ref vmConstants357)?.Close() ?? [];

@@ -4,7 +4,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly ConditionalWeakTable<Term, DebugSharingLiteralMarker425> sharingLiterals425 = new();
+    private readonly ConditionalWeakTable<Term, DebugSharingLiteralMarker> sharingLiterals425 = new();
 
     internal void MarkPreparedLiterals425(IReadOnlyList<Term> literals)
     {
@@ -14,10 +14,10 @@ public sealed partial class ProcessRuntime
         var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
         while (pending.TryPop(out Term? term))
         {
-            if (DebugSharingWordLayout425.Immediate(term) || !seen.Add(term)
+            if (DebugSharingWordLayout.Immediate(term) || !seen.Add(term)
                 || term is FunctionTerm global && Functions.IsExternalEntry(global)) continue;
             sharingLiterals425.GetValue(term, static _ => new());
-            foreach (Term child in DebugSharingGraph425.Children(term)) pending.Push(child);
+            foreach (Term child in DebugSharingGraph.Children(term)) pending.Push(child);
         }
     }
 

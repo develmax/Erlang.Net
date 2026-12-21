@@ -8,29 +8,29 @@ internal static class NativeWritableTestAccess
 {
     private const BindingFlags Members = BindingFlags.Instance | BindingFlags.NonPublic;
 
-    internal static ProcessTermHeap506 ExistingHeap(ProcessContext context)
+    internal static ProcessTermHeap ExistingHeap(ProcessContext context)
     {
         object? value = typeof(ProcessContext).GetField(NativeWritableCaseNames.Heap, Members)!.GetValue(context);
-        Require(value is ProcessTermHeap506);
+        Require(value is ProcessTermHeap);
 
-        return (ProcessTermHeap506)value!;
+        return (ProcessTermHeap)value!;
     }
 
     internal static NativeWritableObservation Capture(ProcessContext context, bool collect)
     {
-        ProcessTermHeap506 heap = ExistingHeap(context);
+        ProcessTermHeap heap = ExistingHeap(context);
         lock (heap.Gate)
         {
             if (collect) _ = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
-            var descriptors = (IDictionary)typeof(ProcessTermHeap506).GetField(NativeWritableCaseNames.Descriptors, Members)!.GetValue(heap)!;
-            var nodes = (IDictionary)typeof(ProcessTermHeap506).GetField(NativeWritableCaseNames.Nodes, Members)!.GetValue(heap)!;
-            var addresses = (IDictionary)typeof(ProcessTermHeap506).GetField(NativeWritableCaseNames.Addresses, Members)!.GetValue(heap)!;
+            var descriptors = (IDictionary)typeof(ProcessTermHeap).GetField(NativeWritableCaseNames.Descriptors, Members)!.GetValue(heap)!;
+            var nodes = (IDictionary)typeof(ProcessTermHeap).GetField(NativeWritableCaseNames.Nodes, Members)!.GetValue(heap)!;
+            var addresses = (IDictionary)typeof(ProcessTermHeap).GetField(NativeWritableCaseNames.Addresses, Members)!.GetValue(heap)!;
             var headers = new List<NativeWritableHeaderObservation>();
             long physicalWords = 0;
-            foreach (ResourceBinaryDescriptor577 descriptor in descriptors.Values)
+            foreach (ResourceBinaryDescriptor descriptor in descriptors.Values)
             {
                 if (descriptor.BinRef.OrdinaryBinary is null) continue;
-                ProcessTermSequence506 block = descriptor.Block;
+                ProcessTermSequence block = descriptor.Block;
                 int offset = block.AllocationOffset526;
                 physicalWords = checked(physicalWords + block.AllocationWords526);
                 Require(block.AllocationWords526 == 5 && block.Slab.Cells.ReadHeader526(offset) == 0x124);
@@ -43,7 +43,7 @@ internal static class NativeWritableTestAccess
                 ));
             }
             var owners = new List<NativeWritableOwnerObservation>();
-            foreach (NativeOffheapHeader576 node in nodes.Values)
+            foreach (NativeOffheapHeader node in nodes.Values)
             {
                 if (node.OrdinaryBinary is not { } owner) continue;
                 Require(node.Block.AllocationWords526 == 3 && node.Block.Slab.Cells.ReadHeader526(node.Block.AllocationOffset526) == 0xA8);
@@ -63,13 +63,13 @@ internal static class NativeWritableTestAccess
 
             IReadOnlyList<long> Walk(string field)
             {
-                nint cursor = (nint)typeof(ProcessTermHeap506).GetField(field, Members)!.GetValue(heap)!;
+                nint cursor = (nint)typeof(ProcessTermHeap).GetField(field, Members)!.GetValue(heap)!;
                 var result = new List<long>();
                 var seen = new HashSet<nint>();
                 while (cursor != 0)
                 {
                     Require(seen.Add(cursor) && addresses.Contains(cursor));
-                    var node = (NativeOffheapHeader576)addresses[cursor]!;
+                    var node = (NativeOffheapHeader)addresses[cursor]!;
                     result.Add(node.Block.Identity);
                     cursor = (nint)node.Block.Slab.Cells.ReadNumeric556(node.Block.AllocationOffset526 + 2);
                 }

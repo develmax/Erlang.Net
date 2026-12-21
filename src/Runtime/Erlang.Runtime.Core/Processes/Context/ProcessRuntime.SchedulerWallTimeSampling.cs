@@ -15,7 +15,7 @@ public sealed partial class ProcessRuntime
 
     private Task EnsureDirtyWallTimeReady(ProcessContext context)
     {
-        DirtyNativeOwner419 owner;
+        DirtyNativeOwner owner;
         lock (gate)
         {
             RequireWallTimeActor(context);

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class NativeDriverPortRegistry422
+internal sealed partial class NativeDriverPortRegistry
 {
     private async Task<Term> ReplyInternalPort428(
         Pid requester,
@@ -14,7 +14,7 @@ internal sealed partial class NativeDriverPortRegistry422
         try
         {
             Term value = await operation.ConfigureAwait(false);
-            response = call ? Term.Tuple(Term.A(InternalPortLoaderNames428.Ok), value) : value;
+            response = call ? Term.Tuple(Term.A(InternalPortLoaderNames.Ok), value) : value;
         }
         catch (ErlangException error) when (error.ExceptionClass == ErlangExceptionClasses.Error && !error.ExplicitStackTrace && error.Reason is Atom { Name: ErlangErrorReasons.BadArgument })
         {

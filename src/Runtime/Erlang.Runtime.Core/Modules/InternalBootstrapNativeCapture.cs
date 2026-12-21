@@ -11,36 +11,36 @@ internal static class InternalBootstrapNativeCapture
         string function,
         int arity,
         out ErlangFunction body,
-        out OwnedBindingKind507 kind
+        out OwnedBindingKind kind
     )
     {
         body = null!;
-        kind = OwnedBindingKind507.Opaque;
+        kind = OwnedBindingKind.Opaque;
         if (owner is null || !ReferenceEquals(owner.Modules, registry))
             return false;
-        if (module == AtomicsNames413.Internal && function == AtomicsNames413.New && arity == 2)
+        if (module == AtomicsNames.Internal && function == AtomicsNames.New && arity == 2)
         {
             if (!NativeWordLayout.Supported)
                 return false;
-            var constructor = new AtomicsConstructorBinding413(owner, registry);
+            var constructor = new AtomicsConstructorBinding(owner, registry);
             body = constructor.Body;
             // Exactly the real constructor delegate and owning registry, matching
             // its genuine public installer. No other bootstrap family is upgraded.
-            kind = OwnedBindingKind507.RuntimeRead535;
+            kind = OwnedBindingKind.RuntimeRead535;
 
             return true;
         }
-        if (module == InternalPortNames416.Module && InternalPortNames416.Signatures.Contains((function, arity)))
+        if (module == InternalPortNames.Module && InternalPortNames.Signatures.Contains((function, arity)))
         {
-            body = new InternalPortBinding416(owner, function, arity).Body;
+            body = new InternalPortBinding(owner, function, arity).Body;
 
             return true;
         }
-        if (module == SystemTaskNames428.Module && SystemTaskNames428.Signatures.Contains((function, arity)))
+        if (module == SystemTaskNames.Module && SystemTaskNames.Signatures.Contains((function, arity)))
         {
-            body = function == InternalGarbageCollectionNames428.Function
-                ? new InternalGarbageCollectionBinding428(owner).Body
-                : new InternalSystemTaskBinding428(owner, function, arity).Body;
+            body = function == InternalGarbageCollectionNames.Function
+                ? new InternalGarbageCollectionBinding(owner).Body
+                : new InternalSystemTaskBinding(owner, function, arity).Body;
 
             return true;
         }
@@ -56,9 +56,9 @@ internal static class InternalBootstrapNativeCapture
 
             return true;
         }
-        if (module == EtsInspectionNames420.Module && EtsInspectionNames420.Signatures.Contains((function, arity)))
+        if (module == EtsInspectionNames.Module && EtsInspectionNames.Signatures.Contains((function, arity)))
         {
-            body = new EtsInspectionBinding420(owner, registry, (function, arity)).Body;
+            body = new EtsInspectionBinding(owner, registry, (function, arity)).Body;
 
             return true;
         }

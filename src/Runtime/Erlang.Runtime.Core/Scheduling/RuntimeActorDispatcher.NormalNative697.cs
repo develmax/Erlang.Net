@@ -2,15 +2,15 @@ namespace Erlang;
 
 internal sealed partial class RuntimeActorDispatcher
 {
-    private readonly LinkedList<RuntimeNormalNativeRequest697> normalNativeQueue697 = new();
-    private readonly Exception normalNativeClosedFailure697 = new ObjectDisposedException(RuntimeNormalNativeNames697.Closed);
+    private readonly LinkedList<RuntimeNormalNativeRequest> normalNativeQueue697 = new();
+    private readonly Exception normalNativeClosedFailure697 = new ObjectDisposedException(RuntimeNormalNativeNames.Closed);
     private int normalNativeActive697;
     private bool normalNativeClosing697;
 
     internal IDisposable EnterNormalNative697(ProcessContext context)
     {
         if (!context.Runtime.OwnsActorDispatcher428(this))
-            throw new InvalidOperationException(RuntimeNormalNativeNames697.Foreign);
+            throw new InvalidOperationException(RuntimeNormalNativeNames.Foreign);
         lock (gate)
         {
             context.Cancellation.ThrowIfCancellationRequested();
@@ -18,23 +18,23 @@ internal sealed partial class RuntimeActorDispatcher
                 throw normalNativeClosedFailure697;
             var scheduler = context.ActorTaskScheduler;
             bool actualActor = RuntimeActorExecutionTurn.IsOwnedBy(context)
-                && DirtyNativeThread419.Owner is null
+                && DirtyNativeThread.Owner is null
                 && scheduler is not null && ReferenceEquals(scheduler.Owner, context)
                 && scheduler.Running && ReferenceEquals(scheduler.Lane.Running, scheduler);
             if (actualActor)
             {
                 if (normalBarrier696 is { Granted696: true } barrier
                     && !ReferenceEquals(barrier.Scheduler696, scheduler))
-                    throw new InvalidOperationException(RuntimeNormalNativeNames697.Actor);
+                    throw new InvalidOperationException(RuntimeNormalNativeNames.Actor);
 
                 // This whole synchronous call is already covered by Running.
-                return RuntimeNormalNativeActorScope697.Instance;
+                return RuntimeNormalNativeActorScope.Instance;
             }
         }
-        var request = new RuntimeNormalNativeRequest697(this, context);
+        var request = new RuntimeNormalNativeRequest(this, context);
         bool returned = false;
         using var registration = context.Cancellation.UnsafeRegister(
-            static state => ((RuntimeNormalNativeRequest697)state!).Cancel697(), request);
+            static state => ((RuntimeNormalNativeRequest)state!).Cancel697(), request);
         try
         {
             lock (gate)
@@ -60,7 +60,7 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    private void AdmitNormalNative697(RuntimeNormalNativeRequest697 request)
+    private void AdmitNormalNative697(RuntimeNormalNativeRequest request)
     {
         // Pending is deliberately not Granted: an admitted auxiliary may await
         // this off-turn continuation. Counting lets it finish without bypass.
@@ -103,7 +103,7 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    internal void CancelNormalNative697(RuntimeNormalNativeRequest697 request)
+    internal void CancelNormalNative697(RuntimeNormalNativeRequest request)
     {
         lock (gate)
         {
@@ -115,7 +115,7 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    internal void ReleaseNormalNative697(RuntimeNormalNativeRequest697 request)
+    internal void ReleaseNormalNative697(RuntimeNormalNativeRequest request)
     {
         lock (gate)
         {
@@ -129,7 +129,7 @@ internal sealed partial class RuntimeActorDispatcher
             if (request.Active697)
             {
                 if (normalNativeActive697 <= 0)
-                    throw new InvalidOperationException(RuntimeNormalNativeNames697.Count);
+                    throw new InvalidOperationException(RuntimeNormalNativeNames.Count);
                 normalNativeActive697--;
                 request.Active697 = false;
             }

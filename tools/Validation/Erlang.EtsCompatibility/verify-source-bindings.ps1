@@ -24,9 +24,9 @@ $paths += @(
     'src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraryStage456.cs',
     'src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelection.cs',
     'src/Runtime/Erlang.Runtime.Core/Primitives/ErlangFunctionCallErrors.cs',
-    'src/Runtime/Erlang.Runtime.Core/Native/Regex/ReCaptureMode411.cs',
-    'src/Runtime/Erlang.Runtime.Core/Native/Regex/ReCaptureNames485.cs',
-    'src/Runtime/Erlang.Runtime.Core/Native/Regex/ReOptions411.cs',
+    'src/Runtime/Erlang.Runtime.Core/Native/Regex/ReCaptureMode.cs',
+    'src/Runtime/Erlang.Runtime.Core/Native/Regex/ReCaptureNames.cs',
+    'src/Runtime/Erlang.Runtime.Core/Native/Regex/ReOptions.cs',
     'src/Runtime/Erlang.Runtime.Core/Native/Regex/RuntimeRegexEngine411.Operations.cs',
     'tools/Validation/Erlang.EtsCompatibility/Program.cs'
 ) | ForEach-Object { Join-Path $repository $_ }

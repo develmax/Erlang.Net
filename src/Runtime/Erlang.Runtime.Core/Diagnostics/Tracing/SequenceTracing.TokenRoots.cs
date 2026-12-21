@@ -8,7 +8,7 @@ internal sealed partial class SequenceTracing
         while (true)
         {
             SequenceTraceToken? previous;
-            ProcessTermBorrow506? borrow;
+            ProcessTermBorrow? borrow;
             ulong last;
             lock (gate)
             {
@@ -19,7 +19,7 @@ internal sealed partial class SequenceTracing
             }
             using (borrow)
             {
-                var hostCopies429 = context.CurrentOwned506 is null ? new AtomicsHostCopyTransaction591() : null;
+                var hostCopies429 = context.CurrentOwned506 is null ? new AtomicsHostCopyTransaction() : null;
                 Exception? primary429 = null;
                 try
                 {
@@ -32,8 +32,8 @@ internal sealed partial class SequenceTracing
                     );
                     Term result = PreservePreviousResult(context, initial.Label, hostCopies429);
                     SequenceTraceToken replacement = initial with { Label = value };
-                    using PreparedSequenceTraceTransport641? transport = context.CurrentOwned506 is null
-                        ? PreparedSequenceTraceTransport641.Capture(runtime, replacement) : null;
+                    using PreparedSequenceTraceTransport? transport = context.CurrentOwned506 is null
+                        ? PreparedSequenceTraceTransport.Capture(runtime, replacement) : null;
                     SequenceTraceStorage? prepared = transport is null
                         ? SequenceTraceStorage.CreateLocal(context, replacement)
                         : SequenceTraceStorage.CreatePreparedWithLiteral814(context, transport.Token, transport.LiteralRoots814);
@@ -75,7 +75,7 @@ internal sealed partial class SequenceTracing
         while (true)
         {
             SequenceTraceToken? previous;
-            ProcessTermBorrow506? borrow;
+            ProcessTermBorrow? borrow;
             lock (gate)
             {
                 runtime.ThrowIfHalted();
@@ -85,7 +85,7 @@ internal sealed partial class SequenceTracing
             }
             using (borrow)
             {
-                var hostCopies429 = context.CurrentOwned506 is null ? new AtomicsHostCopyTransaction591() : null;
+                var hostCopies429 = context.CurrentOwned506 is null ? new AtomicsHostCopyTransaction() : null;
                 Exception? primary429 = null;
                 try
                 {
@@ -114,7 +114,7 @@ internal sealed partial class SequenceTracing
         }
     }
 
-    private static void DisposeSpeculativeResult429(AtomicsHostCopyTransaction591? copies, Exception? primary)
+    private static void DisposeSpeculativeResult429(AtomicsHostCopyTransaction? copies, Exception? primary)
     {
         try
         {
@@ -129,7 +129,7 @@ internal sealed partial class SequenceTracing
     // Called while the old state is still borrowed. Guest results acquire a
     // real invocation root before old-state close; Host results detach before R
     // and acquire actual native Host custody before the source borrow ends.
-    private Term PreservePreviousResult(ProcessContext context, Term value, AtomicsHostCopyTransaction591? hostCopies)
+    private Term PreservePreviousResult(ProcessContext context, Term value, AtomicsHostCopyTransaction? hostCopies)
     {
         if (context.CurrentOwned506 is { } invocation)
         {
@@ -138,14 +138,14 @@ internal sealed partial class SequenceTracing
 
             return invocation.Frame.RetainLocalGraph507(value);
         }
-        Term portable = OwnedTermDetachedCopy506.CopyAtomics586(
+        Term portable = OwnedTermDetachedCopy.CopyAtomics586(
             runtime,
             value,
             exportHostAtomics586: true,
             hostCopies591: hostCopies
         );
 
-        return NativeResourceRoots524.Contains524(portable)
+        return NativeResourceRoots.Contains524(portable)
             ? NativeTermHostScope524.AdmitCurrent524(runtime, portable) : portable;
     }
 }

@@ -13,7 +13,7 @@ public sealed partial class ProcessRuntime
         while (true)
         {
             SequenceTraceSendPreview preview;
-            ProcessTermBorrow506? borrow;
+            ProcessTermBorrow? borrow;
             long policy;
             lock (gate)
             {
@@ -38,7 +38,7 @@ public sealed partial class ProcessRuntime
                         ).ConfigureAwait(false);
                 }
                 // The source physical borrow has ended BEFORE publication.
-                using var publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+                using var publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                 lock (gate)
                 {
                     if (!Eligible()) return false;
@@ -108,7 +108,7 @@ public sealed partial class ProcessRuntime
         bool Eligible()
             => ReferenceEquals(context.Runtime, this) && !disposed && !IsHaltRequested && !context.Terminated
                 && context.SequentialTrace.Token is not null && !context.Mailbox.CopySelfMessages
-                && context.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode411.OnHeap
+                && context.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode.OnHeap
                 && ProcessTracing.CanPublishDirectMailboxBacking() && ProcessTracing.SupportsMessageSnapshots593()
                 && ResolveBackedMailboxTarget(target, out var actual) && actual.Equals(context.Self)
                 && processes.TryGetValue(context.Self, out var owner) && ReferenceEquals(owner, context);

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     private WritableBinaryCollection PrepareWritableCollection(HashSet<long> marked, bool major)
     {
@@ -17,7 +17,7 @@ internal sealed partial class ProcessTermHeap506
                     || !ReferenceEquals(binding.Heap, this) || !ReferenceEquals(binding.BinRef, node)) continue;
                 var state = owner.WritableState;
                 if ((state.Flags & NativeWritableBinaryLayout.Writable) == 0) continue;
-                _ = RequireNativeOffheapHeader576(node.Block, NativeOffheapKind576.BinaryReference);
+                _ = RequireNativeOffheapHeader576(node.Block, NativeOffheapKind.BinaryReference);
                 live.Add((owner, binding, state.Flags, state.Apparent, state.Capacity));
                 if ((state.Flags & NativeWritableBinaryLayout.ActiveWriter) != 0) active++;
                 else if (state.Capacity - (int)state.Apparent >= NativeWritableBinaryLayout.PinSpareBytes) inactive++;

@@ -14,7 +14,7 @@ public class ReferenceTerm : Term
     private readonly IReadOnlyList<uint> portableWords562 = Array.Empty<uint>();
     private readonly bool ordinaryLocal562;
     private readonly bool localPid775;
-    internal IOwnedReferenceStorage562? OwnedStorage562 { get; }
+    internal IOwnedReferenceStorage? OwnedStorage562 { get; }
     private readonly IOwnedExternalIdentifierStorage? externalStorage;
     internal IOwnedExternalIdentifierStorage? OwnedExternalStorage => externalStorage;
     internal bool IsOrdinaryLocal562 => ordinaryLocal562;
@@ -100,7 +100,7 @@ public class ReferenceTerm : Term
         ordinaryLocal562 = ordinary;
     }
 
-    internal ReferenceTerm(LocalNodeIdentity identity, IOwnedReferenceStorage562 storage)
+    internal ReferenceTerm(LocalNodeIdentity identity, IOwnedReferenceStorage storage)
     {
         externalIdentity = identity.Snapshot;
         localIdentity = identity;
@@ -110,7 +110,7 @@ public class ReferenceTerm : Term
 
     // Resource wrappers use the actual magic-reference reader without receiving
     // the runtime ordinary-make_ref provenance capability.
-    internal ReferenceTerm(ReferenceTerm identity, IOwnedReferenceStorage562 storage)
+    internal ReferenceTerm(ReferenceTerm identity, IOwnedReferenceStorage storage)
     {
         externalIdentity = identity.WireIdentity;
         localIdentity = identity.LocalIdentity;

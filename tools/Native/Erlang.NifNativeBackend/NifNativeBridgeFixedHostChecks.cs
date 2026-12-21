@@ -64,7 +64,7 @@ internal static unsafe class NifNativeBridgeFixedHostChecks
                 NifNativeBridgeFixedHostNames.MetadataBytes + index * sizeof(nint));
             Require(pointers[index] != 0);
         }
-        Require(table.ThreadType521() == NifNativeScheduling521Names.NormalThread);
+        Require(table.ThreadType521() == NifNativeSchedulingNames.NormalThread);
         Require((nint)table.GetLong == (nint)table.GetInt64);
         Require((nint)table.GetUnsignedLong == (nint)table.GetUInt64);
         Require((nint)table.MakeLong == (nint)table.MakeInt64);

@@ -12,7 +12,7 @@ internal static unsafe class NifPlatformWindowsEntryChecks
         {
             var initialize = (delegate* unmanaged[Cdecl]<nint, nint>)NativeLibrary.GetExport(library, "nif_init");
             NifNativeAbiEntry entry = NifNativeEntryReader.Read(initialize(callbacks.Pointer), "nif_platform_fixture");
-            if (Marshal.PtrToStringUTF8(entry.Name) != "nif_platform_fixture" || entry.FunctionCount != 3 || entry.ResourceInitSize != (nuint)Marshal.SizeOf<NativeResourceCallbacks527>())
+            if (Marshal.PtrToStringUTF8(entry.Name) != "nif_platform_fixture" || entry.FunctionCount != 3 || entry.ResourceInitSize != (nuint)Marshal.SizeOf<NativeResourceCallbacks>())
                 throw new InvalidOperationException(NifNativeDiagnostics.ManagedLayout);
             string[] names = ["sum", "tuple", "generation"];
             for (int index = 0; index < entry.FunctionCount; index++)

@@ -2,16 +2,16 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly RuntimeAtomicsOwner413 atomics413 = new();
+    private readonly RuntimeAtomicsOwner atomics413 = new();
     private Task? atomicsShutdown586;
     public RuntimeAtomicsReport413 AtomicsStorage413 => atomics413.Report;
-    internal RuntimeAtomicsOwner413 AtomicsOwner413 => atomics413;
+    internal RuntimeAtomicsOwner AtomicsOwner413 => atomics413;
 
     internal void RequireAtomicsActor413(ProcessContext context)
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(AtomicsNames413.Foreign, nameof(context));
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(AtomicsNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
         }

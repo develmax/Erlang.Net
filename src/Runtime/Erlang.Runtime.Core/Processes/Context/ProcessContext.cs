@@ -109,7 +109,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
         ModuleCodeImage Image,
         object Owner,
         SourceExecution? Parent,
-        ModuleLiteralLease800? Literals800
+        ModuleLiteralLease? Literals800
     );
 
     private sealed class SourceExecutionScope(ProcessContext context, SourceExecution current) : IDisposable
@@ -180,10 +180,10 @@ public sealed partial class ProcessContext : ITermExecutionContext
 
     internal SourceCodeLease ReserveSourceCode(ModuleCodeImage image)
     {
-        ModuleLiteralDomain800? domain800 = image.LiteralDomain819;
+        ModuleLiteralDomain? domain800 = image.LiteralDomain819;
         if (domain800 is not null && !ReferenceEquals(domain800.Runtime800, Runtime))
-            throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
-        ModuleLiteralLease800? literals800 = domain800?.AcquireForImage800(image);
+            throw new InvalidOperationException(ModuleLiteralNames.Invalid);
+        ModuleLiteralLease? literals800 = domain800?.AcquireForImage800(image);
         bool registered800 = false;
         try
         {
@@ -203,7 +203,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
         }
     }
 
-    internal IDisposable AttachSourceCode(ModuleCodeImage image, object owner, ModuleLiteralLease800? literals800 = null)
+    internal IDisposable AttachSourceCode(ModuleCodeImage image, object owner, ModuleLiteralLease? literals800 = null)
     {
         var current = new SourceExecution(
             image,

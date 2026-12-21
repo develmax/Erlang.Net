@@ -7,7 +7,7 @@ public static class RuntimeBootstrapMapKeys426
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(MapKeysNames426.Foreign, nameof(registry));
+            throw new ArgumentException(MapKeysNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallMapKeys426(runtime);
     }

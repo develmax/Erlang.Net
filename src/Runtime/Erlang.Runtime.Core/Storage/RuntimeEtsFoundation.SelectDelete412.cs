@@ -15,11 +15,11 @@ internal sealed partial class RuntimeEtsFoundation
         try
         {
             program = MatchSpecCompiler.Compile(specification, MatchSpecDialect.Table).Program
-                ?? throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         }
         catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
         {
-            throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         }
 
         RuntimeEtsObjectSlot[] snapshot;
@@ -27,7 +27,7 @@ internal sealed partial class RuntimeEtsFoundation
         lock (gate)
         {
             var table = CoreResolve407(context, admitted.Handle, true);
-            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
             snapshot = CoreRows420(table).ToArray();
             leases = new RuntimeEtsReadLease?[snapshot.Length];
             try
@@ -40,7 +40,7 @@ internal sealed partial class RuntimeEtsFoundation
             }
             catch (Exception original)
             {
-                EtsSelectRows409.Release(leases, original);
+                EtsSelectRows.Release(leases, original);
                 throw;
             }
         }
@@ -48,7 +48,7 @@ internal sealed partial class RuntimeEtsFoundation
         Exception? failure = null;
         try
         {
-            values = EtsSelectRows409.Materialize(leases, context.Cancellation);
+            values = EtsSelectRows.Materialize(leases, context.Cancellation);
         }
         catch (Exception error)
         {
@@ -58,7 +58,7 @@ internal sealed partial class RuntimeEtsFoundation
         finally
         {
             // No snapshot lease survives a guard callback or a retirement await.
-            EtsSelectRows409.Release(leases, failure);
+            EtsSelectRows.Release(leases, failure);
         }
 
         var matches = new Dictionary<long, RuntimeEtsStoredObject>();
@@ -77,7 +77,7 @@ internal sealed partial class RuntimeEtsFoundation
         {
             // Preserve original table generation after named deletion/recreation.
             var table = CoreResolve407(context, admitted.Handle, true);
-            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
             context.Cancellation.ThrowIfCancellationRequested();
             if (matches.Count == 0) return Term.I(0);
             var removed = new List<RuntimeEtsStoredObject>();

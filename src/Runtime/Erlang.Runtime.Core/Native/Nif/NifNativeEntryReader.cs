@@ -18,9 +18,9 @@ internal static unsafe class NifNativeEntryReader
                 module,
                 major,
                 minor,
-                ReadNativeErrorText651(Marshal.ReadIntPtr(pointer, NifNativeVersion651.MinimumErtsOffset))
+                ReadNativeErrorText651(Marshal.ReadIntPtr(pointer, NifNativeVersion.MinimumErtsOffset))
             );
-        if (major < NifNativeVersion651.MinimumMajor || major == NifNativeAbi.MajorVersion && minor == NifNativeVersion651.RejectedMapsMinor)
+        if (major < NifNativeVersion.MinimumMajor || major == NifNativeAbi.MajorVersion && minor == NifNativeVersion.RejectedMapsMinor)
             throw Admission(
                 NifNativeLoadReasonKind.OldVersion651,
                 module,
@@ -30,10 +30,10 @@ internal static unsafe class NifNativeEntryReader
             );
         if (Marshal.SizeOf<NifNativeAbiEntry>() != NifNativeAbi.EntryBytes ||
             Marshal.SizeOf<NifNativeAbiFunction>() != NifNativeAbi.FunctionBytes ||
-            Marshal.SizeOf<NifNativeAbiEntryPrefix651>() != NifNativeVersion651.PrefixBytes ||
-            Marshal.SizeOf<NifNativeAbiFunctionLegacy651>() != NifNativeVersion651.LegacyFunctionBytes)
+            Marshal.SizeOf<NifNativeAbiEntryPrefix>() != NifNativeVersion.PrefixBytes ||
+            Marshal.SizeOf<NifNativeAbiFunctionLegacy>() != NifNativeVersion.LegacyFunctionBytes)
             throw new PlatformNotSupportedException(NifNativeDiagnostics.ManagedLayout);
-        var prefix = Marshal.PtrToStructure<NifNativeAbiEntryPrefix651>(pointer);
+        var prefix = Marshal.PtrToStructure<NifNativeAbiEntryPrefix>(pointer);
         var entry = new NifNativeAbiEntry
         {
             Major = prefix.Major,
@@ -46,9 +46,9 @@ internal static unsafe class NifNativeEntryReader
             Upgrade = prefix.Upgrade,
             Unload = prefix.Unload
         };
-        if (minor >= NifNativeVersion651.VariantMinor)
+        if (minor >= NifNativeVersion.VariantMinor)
         {
-            entry.Variant = Marshal.ReadIntPtr(pointer, NifNativeVersion651.VariantOffset);
+            entry.Variant = Marshal.ReadIntPtr(pointer, NifNativeVersion.VariantOffset);
             string variant = ReadNativeErrorText651(entry.Variant);
             if (variant != NifNativeNames.Variant)
                 throw Admission(
@@ -59,12 +59,12 @@ internal static unsafe class NifNativeEntryReader
                     variant
                 );
         }
-        if (minor >= NifNativeVersion651.FlagsMinor)
-            entry.Options = unchecked((uint)Marshal.ReadInt32(pointer, NifNativeVersion651.OptionsOffset));
-        if (minor >= NifNativeVersion651.ResourceInitMinor)
-            entry.ResourceInitSize = unchecked((nuint)Marshal.ReadIntPtr(pointer, NifNativeVersion651.ResourceInitOffset));
-        if (minor >= NifNativeVersion651.MinimumErtsMinor)
-            entry.MinimumErts = Marshal.ReadIntPtr(pointer, NifNativeVersion651.MinimumErtsOffset);
+        if (minor >= NifNativeVersion.FlagsMinor)
+            entry.Options = unchecked((uint)Marshal.ReadInt32(pointer, NifNativeVersion.OptionsOffset));
+        if (minor >= NifNativeVersion.ResourceInitMinor)
+            entry.ResourceInitSize = unchecked((nuint)Marshal.ReadIntPtr(pointer, NifNativeVersion.ResourceInitOffset));
+        if (minor >= NifNativeVersion.MinimumErtsMinor)
+            entry.MinimumErts = Marshal.ReadIntPtr(pointer, NifNativeVersion.MinimumErtsOffset);
 
         return entry;
     }

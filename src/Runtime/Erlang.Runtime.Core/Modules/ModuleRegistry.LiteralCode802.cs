@@ -4,7 +4,7 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
-    private (BeamLinkedCode Code, ModuleLiteralDomain800 Domain, IReadOnlyList<Term> RecordDefaults) PrepareModuleLiteralCode802(ProcessRuntime runtime, BeamLinkedCode code)
+    private (BeamLinkedCode Code, ModuleLiteralDomain Domain, IReadOnlyList<Term> RecordDefaults) PrepareModuleLiteralCode802(ProcessRuntime runtime, BeamLinkedCode code)
     {
         RequireAsyncSourceCaller();
         runtime.RequireModuleLiteralPreparation800();
@@ -20,7 +20,7 @@ public sealed partial class ModuleRegistry
         Integer[] inlineIntegers360 = code.CaptureInlineIntegerTemplates360();
         Term[] roots = code.Structure.Literals.Concat(templates.Select(entry => (Term)entry.Value))
             .Concat(inlineIntegers360).Concat(recordDefaults).ToArray();
-        ModuleLiteralDomain800 domain = ModuleLiteralDomain800.Prepare800(this, runtime, roots);
+        ModuleLiteralDomain domain = ModuleLiteralDomain.Prepare800(this, runtime, roots);
         try
         {
             var actualTemplates = templates.Select((entry, index) => new KeyValuePair<int, TupleTerm>(

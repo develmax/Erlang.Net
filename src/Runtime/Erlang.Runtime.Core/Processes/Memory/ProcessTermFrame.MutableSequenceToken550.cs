@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
     // Existing same-heap label/sender retain their actual identity. The token
     // type and normal token validation are the only construction capability.
@@ -14,7 +14,7 @@ internal sealed partial class ProcessTermFrame506
             token.LastCount
         );
         lock (owner.Gate) ValidateSlot(slot);
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner,
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner,
             Term.Tuple(snapshot.Label, snapshot.Sender));
         lock (owner.Gate)
         {
@@ -36,7 +36,7 @@ internal sealed partial class ProcessTermFrame506
         => PrepareMutableSequenceTokenWithLiteral814(slot, portable, null);
 
     internal TupleTerm PrepareMutableSequenceTokenWithLiteral814(
-        int slot, SequenceTraceToken portable, ModuleLiteralRoots801? carriedLiteral801)
+        int slot, SequenceTraceToken portable, ModuleLiteralRoots? carriedLiteral801)
     {
         owner.Runtime524.AssertSequenceTracePreparation();
         SequenceTraceToken snapshot = SequenceTraceToken.FromPortable((TupleTerm)portable.ToTerm());

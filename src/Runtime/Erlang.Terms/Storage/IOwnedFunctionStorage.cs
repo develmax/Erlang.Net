@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal interface IOwnedFunctionStorage : IOwnedTermSequence506
+internal interface IOwnedFunctionStorage : IOwnedTermSequence
 {
     int ReadFunctionArity();
 

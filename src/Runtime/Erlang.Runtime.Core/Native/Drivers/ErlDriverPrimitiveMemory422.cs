@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 namespace Erlang;
 
-internal sealed unsafe partial class ErlDriverPrimitiveServices422
+internal sealed unsafe partial class ErlDriverPrimitiveServices
 {
     private nint Allocate(nuint length)
     {
@@ -32,7 +32,7 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         lock (gate)
         {
             RequireOpen();
-            if (!raw.ContainsKey(pointer)) throw new InvalidOperationException(ErlDriverPrimitiveNames422.InvalidOwner);
+            if (!raw.ContainsKey(pointer)) throw new InvalidOperationException(ErlDriverPrimitiveNames.InvalidOwner);
             raw.EnsureCapacity(checked(raw.Count + 1));
             void* moved = NativeMemory.Realloc((void*)pointer, length);
             if (moved is null && length != 0) return nint.Zero;
@@ -50,7 +50,7 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         lock (gate)
         {
             RequireOpen();
-            if (!raw.Remove(pointer)) throw new InvalidOperationException(ErlDriverPrimitiveNames422.InvalidOwner);
+            if (!raw.Remove(pointer)) throw new InvalidOperationException(ErlDriverPrimitiveNames.InvalidOwner);
             NativeMemory.Free((void*)pointer);
             Census();
         }
@@ -61,15 +61,15 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         lock (gate)
         {
             RequireOpen();
-            nuint bytes = checked((nuint)Field(ErlDriverLayoutNames422.BinaryData) + (length == 0 ? (nuint)1 : length));
+            nuint bytes = checked((nuint)Field(ErlDriverLayoutNames.BinaryData) + (length == 0 ? (nuint)1 : length));
             if (length > (nuint)nint.MaxValue) return nint.Zero;
-            var owner = new ErlDriverBinaryAllocation422(length);
+            var owner = new ErlDriverBinaryAllocation(length);
             binaries.EnsureCapacity(checked(binaries.Count + 1));
             void* pointer = NativeMemory.Alloc(bytes);
             if (pointer is null) return nint.Zero;
             try
             {
-                Marshal.WriteInt64((nint)pointer, Field(ErlDriverLayoutNames422.BinaryLength), checked((long)length));
+                Marshal.WriteInt64((nint)pointer, Field(ErlDriverLayoutNames.BinaryLength), checked((long)length));
                 binaries.Add((nint)pointer, owner);
                 Census();
 
@@ -89,13 +89,13 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         lock (gate)
         {
             RequireOpen();
-            if (!binaries.TryGetValue(pointer, out var owner)) throw new InvalidOperationException(ErlDriverPrimitiveNames422.InvalidOwner);
+            if (!binaries.TryGetValue(pointer, out var owner)) throw new InvalidOperationException(ErlDriverPrimitiveNames.InvalidOwner);
             if (length > (nuint)nint.MaxValue) return nint.Zero;
-            nuint bytes = checked((nuint)Field(ErlDriverLayoutNames422.BinaryData) + (length == 0 ? (nuint)1 : length));
+            nuint bytes = checked((nuint)Field(ErlDriverLayoutNames.BinaryData) + (length == 0 ? (nuint)1 : length));
             binaries.EnsureCapacity(checked(binaries.Count + 1));
             void* moved = NativeMemory.Realloc((void*)pointer, bytes);
             if (moved is null) return nint.Zero;
-            Marshal.WriteInt64((nint)moved, Field(ErlDriverLayoutNames422.BinaryLength), checked((long)length));
+            Marshal.WriteInt64((nint)moved, Field(ErlDriverLayoutNames.BinaryLength), checked((long)length));
             binaries.Remove(pointer);
             binaries.Add((nint)moved, owner);
             owner.Length = length;
@@ -110,9 +110,9 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         lock (gate)
         {
             RequireOpen();
-            if (!binaries.TryGetValue(pointer, out var owner)) throw new InvalidOperationException(ErlDriverPrimitiveNames422.InvalidOwner);
+            if (!binaries.TryGetValue(pointer, out var owner)) throw new InvalidOperationException(ErlDriverPrimitiveNames.InvalidOwner);
             long next = checked(owner.References + delta);
-            if (next < 0) throw new InvalidOperationException(ErlDriverPrimitiveNames422.InvalidOwner);
+            if (next < 0) throw new InvalidOperationException(ErlDriverPrimitiveNames.InvalidOwner);
             owner.References = next;
 
             // dec_refc deliberately does not free; source callers own release.
@@ -126,7 +126,7 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         {
             RequireOpen();
             if (!binaries.TryGetValue(pointer, out var owner) || owner.References <= 0)
-                throw new InvalidOperationException(ErlDriverPrimitiveNames422.InvalidOwner);
+                throw new InvalidOperationException(ErlDriverPrimitiveNames.InvalidOwner);
             if (--owner.References != 0) return;
             binaries.Remove(pointer);
             NativeMemory.Free((void*)pointer);
@@ -136,16 +136,16 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
 
     private nuint VectorToBuffer(nint vector, nint buffer, nuint length)
     {
-        int count = Marshal.ReadInt32(vector, Field(ErlDriverLayoutNames422.VectorCount));
-        nint vectors = Marshal.ReadIntPtr(vector, Field(ErlDriverLayoutNames422.VectorData));
+        int count = Marshal.ReadInt32(vector, Field(ErlDriverLayoutNames.VectorCount));
+        nint vectors = Marshal.ReadIntPtr(vector, Field(ErlDriverLayoutNames.VectorData));
         nuint copied = 0;
         for (int index = 0; index < count && copied < length; index++)
         {
-            nint item = vectors + checked(index * Field(ErlDriverLayoutNames422.IoBytes));
-            nuint available = unchecked((uint)Marshal.ReadInt32(item, Field(ErlDriverLayoutNames422.IoLength)));
+            nint item = vectors + checked(index * Field(ErlDriverLayoutNames.IoBytes));
+            nuint available = unchecked((uint)Marshal.ReadInt32(item, Field(ErlDriverLayoutNames.IoLength)));
             nuint take = Math.Min(available, length - copied);
             if (take == 0) continue;
-            nint input = Marshal.ReadIntPtr(item, Field(ErlDriverLayoutNames422.IoData));
+            nint input = Marshal.ReadIntPtr(item, Field(ErlDriverLayoutNames.IoData));
             NativeMemory.Copy((void*)input, (byte*)buffer + copied, take);
             copied += take;
         }

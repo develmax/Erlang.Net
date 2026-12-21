@@ -7,8 +7,8 @@ public static class RuntimeBootstrapAtomics
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(AtomicsNames413.Foreign, nameof(registry));
-        if (!NativeWordLayout.Supported) throw new PlatformNotSupportedException(AtomicsNames413.Architecture);
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(AtomicsNames.Foreign, nameof(registry));
+        if (!NativeWordLayout.Supported) throw new PlatformNotSupportedException(AtomicsNames.Architecture);
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallBootstrapAtomics413(runtime);
     }

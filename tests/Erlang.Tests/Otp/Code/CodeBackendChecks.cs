@@ -8,7 +8,7 @@ internal static class CodeBackendChecks
     internal static async Task Run(bool managed)
     {
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(CodeBackendNames.WatchdogSeconds));
-        await using ProcessRuntime runtime = await CodeServerRuntime410Checks.Create([CodeBackendNames.Observer, CodeBackendNames.CodeModule, CodeBackendNames.InternalModule, CodeBackendNames.PurgerModule, CodeBackendNames.SubjectModule]);
+        await using ProcessRuntime runtime = await CodeServerRuntimeChecks.Create([CodeBackendNames.Observer, CodeBackendNames.CodeModule, CodeBackendNames.InternalModule, CodeBackendNames.PurgerModule, CodeBackendNames.SubjectModule]);
         string[] dependencies = JsonSerializer.Deserialize<string[]>(
             LibraryDependencyOriginalHostChecks.ReadRetainedResource(LibraryDependencyOriginalNames.Dependencies))!;
         var selection = new BeamDependencySelection(dependencies.Concat([CodeBackendNames.Observer, CodeBackendNames.CodeModule, CodeBackendNames.InternalModule, CodeBackendNames.PurgerModule, CodeBackendNames.SubjectModule]));
@@ -25,12 +25,12 @@ internal static class CodeBackendChecks
             var inputs = new List<byte[]>();
             if (!managed)
             {
-                inputs.Add(InterpreterCode411Resources.Read());
+                inputs.Add(InterpreterCodeResources.Read());
             }
             inputs.Add(Resource(CodeBackendNames.ObserverImage));
-            inputs.Add(KernelBootOriginal453Access.Read(CodeBackendNames.InternalImage));
-            inputs.Add(KernelBootOriginal453Access.Read(CodeBackendNames.PurgerImage));
-            await PreparedBeamFixtureImages825.PrepareAndPublishAsync(
+            inputs.Add(KernelBootOriginalAccess.Read(CodeBackendNames.InternalImage));
+            inputs.Add(KernelBootOriginalAccess.Read(CodeBackendNames.PurgerImage));
+            await PreparedBeamFixtureImages.PrepareAndPublishAsync(
                 runtime,
                 inputs,
                 selection,
@@ -56,7 +56,7 @@ internal static class CodeBackendChecks
                 Guid.NewGuid().ToString(CodeBackendNames.GuidFormat)
             ));
             Directory.CreateDirectory(output);
-            RuntimeOtpBootSession session = await runtime.StartOtpBootAsync(CodeServerOriginal410Fixture.Create(output), cancellation.Token);
+            RuntimeOtpBootSession session = await runtime.StartOtpBootAsync(CodeServerOriginalFixture.Create(output), cancellation.Token);
             Require(!session.Completion.IsCompleted);
             await using var actor = new RuntimeNodeFoundationHostActor(runtime);
             Term[] rows = Cons.Items(ExternalTermFormat.Decode(Resource(CodeBackendNames.ContractsFile))).ToArray();
@@ -98,7 +98,7 @@ internal static class CodeBackendChecks
                         ManagedModuleMvid = typeof(CodeModule).Module.ModuleVersionId,
                         RuntimeModuleMvid = typeof(ProcessRuntime).Module.ModuleVersionId,
                         SelectedExports = expectedExports.Count,
-                        OriginalCodeSha256 = Convert.ToHexString(SHA256.HashData(InterpreterCode411Resources.Read()))
+                        OriginalCodeSha256 = Convert.ToHexString(SHA256.HashData(InterpreterCodeResources.Read()))
                     },
                     new JsonSerializerOptions { WriteIndented = true }
                 )

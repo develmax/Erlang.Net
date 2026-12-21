@@ -13,10 +13,10 @@ internal static class OsClockNativeValues
     internal static Term GetPid() => Cons.From(Environment.ProcessId.ToString(CultureInfo.InvariantCulture)
         .Select(character => (Term)Term.I(character)));
 
-    internal static Term PerformanceCounter() => new Integer(ErlangClockUnits413.PerformanceCounter);
+    internal static Term PerformanceCounter() => new Integer(ErlangClockUnits.PerformanceCounter);
 
     internal static Term SystemTime() => new Integer(ErlangClockState.Floor(
-        WallNanoseconds * ErlangClockUnits413.NativeFrequency, ErlangClockParameters.NanosecondsPerSecond
+        WallNanoseconds * ErlangClockUnits.NativeFrequency, ErlangClockParameters.NanosecondsPerSecond
     ));
 
     internal static Term SystemTime(Term unit)

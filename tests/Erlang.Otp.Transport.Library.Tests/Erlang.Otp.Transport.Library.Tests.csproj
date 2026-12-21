@@ -22,4 +22,7 @@
     <EmbeddedResource Include="Fixtures/*" LogicalName="Erlang.Otp.Transport.Library.Tests.%(Filename)%(Extension)" />
   </ItemGroup>
 <ItemGroup><EmbeddedResource Include="Fixtures/Frame481/*" LogicalName="Erlang.Otp.Transport.Library.Tests.Frame481.%(Filename)%(Extension)" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
+  </ItemGroup>
 </Project>

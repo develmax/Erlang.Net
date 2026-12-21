@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal interface INativeWritableBinaryStorage : INativeBinaryStorage524
+internal interface INativeWritableBinaryStorage : INativeBinaryStorage
 {
     void PinWritable();
 

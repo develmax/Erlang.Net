@@ -129,18 +129,18 @@ internal static class NifNativeLifecycleChecks
         object lifecycleGate = typeof(NifNativeLifecycleGate)
             .GetField(NifNativeFenceNames.LifecycleSemaphore, NifNativeFenceNames.StaticMembers)!.GetValue(null)!;
         FieldInfo holder = typeof(NifNativeLifecycleGate).GetFields(NifNativeFenceNames.StaticMembers)
-            .Single(field => field.FieldType == typeof(NifNativeLifecyclePermit616));
+            .Single(field => field.FieldType == typeof(NifNativeLifecyclePermit));
 
-        NifNativeLifecyclePermit616? CurrentOwner616()
+        NifNativeLifecyclePermit? CurrentOwner616()
         {
             lock (lifecycleGate)
-                return (NifNativeLifecyclePermit616?)holder.GetValue(null);
+                return (NifNativeLifecyclePermit?)holder.GetValue(null);
         }
         NifNativeHarness.Require(SpinWait.SpinUntil(() => CurrentOwner616() is not null
             || !retirement.IsAlive || !failures.IsEmpty, NifNativeFenceNames.Deadline));
         // A's owner monitor is held; B has not been allowed to initialize.
         // No probe owns admission here, so only the real retirement can hold it.
-        NifNativeLifecyclePermit616? retirementOwner = CurrentOwner616();
+        NifNativeLifecyclePermit? retirementOwner = CurrentOwner616();
         NifNativeHarness.Require(retirementOwner is not null && retirement.IsAlive && failures.IsEmpty);
         using var deadline = new CancellationTokenSource(NifNativeFenceNames.Deadline);
         using var probe = CancellationTokenSource.CreateLinkedTokenSource(deadline.Token);
@@ -163,7 +163,7 @@ internal static class NifNativeLifecycleChecks
     {
         // This probe executes on the existing owned HOST control thread. The
         // production admission remains asynchronous and claims a real permit.
-        using NifNativeLifecyclePermit616 permit = await NifNativeLifecycleGate.AcquireAsync616(cancellation);
+        using NifNativeLifecyclePermit permit = await NifNativeLifecycleGate.AcquireAsync616(cancellation);
         using var scope = permit.Enter616();
     }
 

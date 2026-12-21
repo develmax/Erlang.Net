@@ -25,9 +25,9 @@ internal static class AsyncCaptureFaultChecks
             }
         }
         ProcessRuntime? runtime = null;
-        RuntimeAsyncAccountingCapture1170? capture = null;
-        ErlDriverHostChild420? child = null;
-        RuntimeDriverFrontend422? frontend = null;
+        RuntimeAsyncAccountingCapture? capture = null;
+        ErlDriverHostChild? child = null;
+        RuntimeDriverFrontend? frontend = null;
         Exception? primary = null, operationFailure = null, releaseFailure = null, vmFailure = null;
         bool rejected = false, physicalExit = false, physicalCleanup = false, leaseReleased = false;
         try
@@ -43,12 +43,12 @@ internal static class AsyncCaptureFaultChecks
                 default
             );
             ProcessRuntime actual = runtime;
-            var admitted = new TaskCompletionSource<RuntimeAsyncAccountingCapture1170>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var admitted = new TaskCompletionSource<RuntimeAsyncAccountingCapture>(TaskCreationOptions.RunContinuationsAsynchronously);
             var actor = actual.Spawn(async context =>
             {
                 try
                 {
-                    RuntimeAsyncAccountingCapture1170 owned = await actual.CaptureAsyncAccounting1170Async(context, AsyncCaptureFaultNames.InitialCaptureEpoch) ?? throw new InvalidOperationException(AsyncCaptureFaultNames.MissingCaptureMessage);
+                    RuntimeAsyncAccountingCapture owned = await actual.CaptureAsyncAccounting1170Async(context, AsyncCaptureFaultNames.InitialCaptureEpoch) ?? throw new InvalidOperationException(AsyncCaptureFaultNames.MissingCaptureMessage);
                     admitted.TrySetResult(owned);
                 }
                 catch (Exception failure)
@@ -67,16 +67,16 @@ internal static class AsyncCaptureFaultChecks
                 await actor.Completion.WaitAsync(AsyncCaptureFaultNames.Deadline);
             }
             Require(capture.Count == AsyncCaptureFaultNames.AsyncWorkers && capture.IsOpen1170);
-            frontend = (RuntimeDriverFrontend422)capture.FrontendIdentity1170;
-            child = (ErlDriverHostChild420)typeof(RuntimeDriverFrontend422).GetField(AsyncCaptureFaultNames.FrontendChildField, fields)!.GetValue(frontend)!;
-            var process = (Process)typeof(ErlDriverHostChild420).GetField(AsyncCaptureFaultNames.ChildProcessField, fields)!.GetValue(child)!;
+            frontend = (RuntimeDriverFrontend)capture.FrontendIdentity1170;
+            child = (ErlDriverHostChild)typeof(RuntimeDriverFrontend).GetField(AsyncCaptureFaultNames.FrontendChildField, fields)!.GetValue(frontend)!;
+            var process = (Process)typeof(ErlDriverHostChild).GetField(AsyncCaptureFaultNames.ChildProcessField, fields)!.GetValue(child)!;
             object runtimeGate = typeof(ProcessRuntime).GetField(AsyncCaptureFaultNames.RuntimeGateField, fields)!.GetValue(actual)!;
 
             int Leases()
             {
                 lock (runtimeGate)
                 {
-                    return (int)typeof(RuntimeDriverFrontend422).GetField(AsyncCaptureFaultNames.FrontendLeaseCountField, fields)!.GetValue(frontend)!;
+                    return (int)typeof(RuntimeDriverFrontend).GetField(AsyncCaptureFaultNames.FrontendLeaseCountField, fields)!.GetValue(frontend)!;
                 }
             }
             Require(Leases() == AsyncCaptureFaultNames.SingleFrontendLease && !child.PhysicalExit.IsCompleted && !process.HasExited);
@@ -102,18 +102,18 @@ internal static class AsyncCaptureFaultChecks
             }
             else
             {
-                var metadata = (ErlDriverAsyncAccountingCaptureReply1151)typeof(RuntimeAsyncAccountingCapture1170).GetField(AsyncCaptureFaultNames.CaptureMetadataField, fields)!.GetValue(capture)!;
-                byte[] controlPayload = ErlDriverPrimitiveWire420.Encode(new ErlDriverAsyncAccountingControlRequest1151(
+                var metadata = (ErlDriverAsyncAccountingCaptureReply)typeof(RuntimeAsyncAccountingCapture).GetField(AsyncCaptureFaultNames.CaptureMetadataField, fields)!.GetValue(capture)!;
+                byte[] controlPayload = ErlDriverPrimitiveWire.Encode(new ErlDriverAsyncAccountingControlRequest(
                     metadata.Version,
                     metadata.Profile,
                     checked(metadata.Epoch + AsyncCaptureFaultNames.WrongEpochIncrement),
                     metadata.Generation,
                     metadata.Token,
-                    RuntimeAsyncAccountingCodec1170.Action(RuntimeMicrostateAction.Gather)
+                    RuntimeAsyncAccountingCodec.Action(RuntimeMicrostateAction.Gather)
                 ));
                 try
                 {
-                    _ = await frontend.RequestAsyncAccounting1170(ErlDriverHostOperation420.AsyncAccountingApply1151, controlPayload).WaitAsync(AsyncCaptureFaultNames.Deadline);
+                    _ = await frontend.RequestAsyncAccounting1170(ErlDriverHostOperation.AsyncAccountingApply1151, controlPayload).WaitAsync(AsyncCaptureFaultNames.Deadline);
                 }
                 catch (Exception failure) when (TransportFailure(failure))
                 {

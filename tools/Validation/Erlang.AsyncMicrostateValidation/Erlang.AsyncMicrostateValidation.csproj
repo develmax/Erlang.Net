@@ -10,12 +10,12 @@
     <Reference Include="Erlang.Terms"><HintPath>$(ReviewedPackageRoot)/Erlang.Terms.dll</HintPath></Reference>
     <Reference Include="Erlang.Serialization"><HintPath>$(ReviewedPackageRoot)/Erlang.Serialization.dll</HintPath></Reference>
     <Reference Include="Erlang.Otp.Stdlib"><HintPath>$(ReviewedPackageRoot)/Erlang.Otp.Stdlib.dll</HintPath></Reference>
-    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResource524Access.cs" Link="Existing/NativeResource524Access.cs" />
-    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResource524Names.cs" Link="Existing/NativeResource524Names.cs" />
-    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResource524ImageOwner.cs" Link="Existing/NativeResource524ImageOwner.cs" />
-    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResource536Access.cs" Link="Existing/NativeResource536Access.cs" />
-    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResource536TestNames.cs" Link="Existing/NativeResource536TestNames.cs" />
-    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/PreparedBeamFixtureScope171.cs" Link="Existing/PreparedBeamFixtureScope171.cs" />
+    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceLifetimeAccess.cs" Link="Existing/NativeResourceLifetimeAccess.cs" />
+    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceLifetimeNames.cs" Link="Existing/NativeResourceLifetimeNames.cs" />
+    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceImageOwner.cs" Link="Existing/NativeResourceImageOwner.cs" />
+    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceThreadAccess.cs" Link="Existing/NativeResourceThreadAccess.cs" />
+    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceTestNames.cs" Link="Existing/NativeResourceTestNames.cs" />
+    <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/PreparedBeamFixtureScope.cs" Link="Existing/PreparedBeamFixtureScope.cs" />
     <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Execution/RuntimeNodeFoundationHostActor.cs" Link="Existing/RuntimeNodeFoundationHostActor.cs" />
     <Compile Include="$(RepositoryRoot)/tests/Erlang.Tests/Runtime/Execution/RuntimeNodeFoundationHostActorParameters.cs" Link="Existing/RuntimeNodeFoundationHostActorParameters.cs" />
   </ItemGroup>

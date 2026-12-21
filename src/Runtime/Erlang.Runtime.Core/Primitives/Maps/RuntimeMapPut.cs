@@ -10,18 +10,18 @@ internal static class RuntimeMapPut
     )
     {
         if (source.FlatKeys426 is not null && source.NativeEquality505 is null
-            && !NativeMapMaterialization505.TryRead(source, runtime, out _)
+            && !NativeMapMaterialization.TryRead(source, runtime, out _)
             && (source.Entries.Count < HamtViewLayout.ReleaseFlatMapLimit || source.TryGet(key, out _)))
             return source.SourcePut(key, value);
 
         // Reuse the immutable native map graph and its hash retention. A HAMT
         // collision update uses CMP_TERM, whereas a flat update searches EQ.
-        NifNativeMapGraph504.TryNode(new(source), runtime, out var node);
-        var changed = NifNativeMapGraph504.Change(
+        NifNativeMapGraph.TryNode(new(source), runtime, out var node);
+        var changed = NifNativeMapGraph.Change(
             node,
             new(key),
             new(value),
-            NifNativeMapMutation504Kind.Put,
+            NifNativeMapMutationKind.Put,
             runtime,
             out _
         );
@@ -32,6 +32,6 @@ internal static class RuntimeMapPut
         var logical = new MapTerm(raw.ArithmeticKeyEntries);
 
         return logical.Entries.Count == raw.Entries.Count
-            ? NativeMapMaterialization505.PublishLogicalEscape517(raw, logical) : raw;
+            ? NativeMapMaterialization.PublishLogicalEscape517(raw, logical) : raw;
     }
 }

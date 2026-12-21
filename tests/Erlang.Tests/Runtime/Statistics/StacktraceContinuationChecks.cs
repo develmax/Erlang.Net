@@ -25,7 +25,7 @@ internal static class StacktraceContinuationChecks
                 StacktraceContinuationNames.SchedulerCount,
                 options
             );
-            await PreparedBeamFixtureScope171.RunAsync(
+            await PreparedBeamFixtureScope.RunAsync(
                 runtime,
                 (registry, scope) =>
             {

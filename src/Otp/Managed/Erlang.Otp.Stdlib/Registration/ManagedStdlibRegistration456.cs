@@ -187,7 +187,7 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
          throw new ErlangException(ErlangErrorReasons.BadArgument);
 
      return c.Runtime.SpawnTraced(
-         RuntimeVmSpawnInput641.Callback641(f, Array.Empty<Term>()),
+         RuntimeVmSpawnInput.Callback641(f, Array.Empty<Term>()),
          c,
          true,
          SequenceSpawnDescription.Callback(f, SequenceSpawnDescription.DefaultOptions(ErlangModuleNames.SpawnLink))
@@ -202,7 +202,7 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
          throw new ErlangException(ErlangErrorReasons.BadArgument);
      var spawned = c.Runtime.SpawnMonitorTraced(
          c,
-         RuntimeVmSpawnInput641.Callback641(f, Array.Empty<Term>()),
+         RuntimeVmSpawnInput.Callback641(f, Array.Empty<Term>()),
          false,
          SequenceSpawnDescription.Callback(f, SequenceSpawnDescription.DefaultOptions(ErlangModuleNames.SpawnMonitor))
      );

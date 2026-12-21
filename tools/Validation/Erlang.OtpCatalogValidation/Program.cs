@@ -54,7 +54,7 @@ try
     if (owned.Count != 1)
         throw new InvalidOperationException(Failure);
     regex = await RuntimeNativePrimitiveProviders.RegisterRegexAsync411(runtime, runtime.Modules, admission);
-    await global::Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+    await global::Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
         runtime,
         async (registry, scope) =>
     {

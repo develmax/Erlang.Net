@@ -12,7 +12,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
         {
             var header = (OrdinaryBinaryHeader*)Require();
             if (header->Flags != 0 || writableBinding is not null)
-                throw new InvalidOperationException(ReadonlyTrace817Names.Unsupported);
+                throw new InvalidOperationException(ReadonlyTraceNames.Unsupported);
             header->References = checked(header->References + 1);
             if (!lease.TryAdmit())
             {

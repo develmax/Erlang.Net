@@ -112,7 +112,7 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
         while (true)
         {
             SequenceTraceSendPreview preview;
-            ProcessTermBorrow506? borrow;
+            ProcessTermBorrow? borrow;
             lock (gate)
             {
                 runtime.ThrowIfHalted();
@@ -247,8 +247,8 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
     {
         if (preserve) return;
         runtime.AssertSequenceTracePreparation();
-        using PreparedSequenceTraceTransport641? transport = token is null ? null
-            : PreparedSequenceTraceTransport641.Capture(runtime, token);
+        using PreparedSequenceTraceTransport? transport = token is null ? null
+            : PreparedSequenceTraceTransport.Capture(runtime, token);
         while (true)
         {
             SequenceTraceStorage? prepared = transport is null ? null

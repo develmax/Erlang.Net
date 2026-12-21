@@ -50,7 +50,7 @@ internal sealed class UnixOsEnvironment
 
     private static async ValueTask<byte[]> Encode(ProcessContext context, Term value, bool key)
     {
-        var native = (BitString)await new PrimFileEncodingWork410(context).Run(PrimFileEncodingNames410.ToNative, value);
+        var native = (BitString)await new PrimFileEncodingWork(context).Run(PrimFileEncodingNames.ToNative, value);
         byte[] bytes = native.ToArray();
         Array.Resize(ref bytes, bytes.Length - 1);
         if (key && bytes.Contains((byte)'=')) throw new ErlangException(ErlangErrorReasons.BadArgument);
@@ -60,7 +60,7 @@ internal sealed class UnixOsEnvironment
 
     private static async ValueTask<Term> Decode(ProcessContext context, byte[] bytes)
     {
-        Term result = await new PrimFileEncodingWork410(context).Run(PrimFileEncodingNames410.FromNative, new BitString(bytes));
+        Term result = await new PrimFileEncodingWork(context).Run(PrimFileEncodingNames.FromNative, new BitString(bytes));
 
         return result is TupleTerm ? new BitString(bytes) : result;
     }

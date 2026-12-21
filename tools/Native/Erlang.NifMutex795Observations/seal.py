@@ -40,9 +40,9 @@ def main():
                  repo / 'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/owned.py',
                  repo / 'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/bounded_inventory.py',
                  repo / 'tools/Native/Erlang.NifVariadic526Observations/source-plan.json',
-                 repo / 'tools/Native/Erlang.NifNativeBackend/NifDirty521Driver.cs',
-                 repo / 'tools/Native/Erlang.NifNativeBackend/NifDirty521Names.cs',
-                 repo / 'tools/Native/Erlang.NifNativeBackend/NativeOwned516Profile.cs',
+                 repo / 'tools/Native/Erlang.NifNativeBackend/NifDirtyDriver.cs',
+                 repo / 'tools/Native/Erlang.NifNativeBackend/NifDirtyNames.cs',
+                 repo / 'tools/Native/Erlang.NifNativeBackend/NativeOwnedProfile.cs',
                  repo / 'src/Runtime/Erlang.Runtime.Core/Primitives/TermDisplayWriter.cs']
     repo_files += sorted((repo / 'tools/Native/Erlang.NifNativeBackend').glob('*.cs'))
     repo_files += [p for p in (repo / 'src/Runtime/Erlang.Runtime.Core/Native/Nif').rglob('*')
@@ -55,7 +55,7 @@ def main():
         inputs.append({'Path': str(path), 'Sha256': sha(path)})
     header_recipe = json.loads((repo / 'tools/Native/Erlang.NifVariadic526Observations/source-plan.json').read_bytes())
     require(header_recipe['PinnedCommit'] == PIN, 'Header recipe pin differs')
-    io_source = (repo / 'tools/Native/Erlang.NifNativeBackend/NifDirty521Names.cs').read_text()
+    io_source = (repo / 'tools/Native/Erlang.NifNativeBackend/NifDirtyNames.cs').read_text()
     io_workers = int(re.search(r'IoWorkers\s*=\s*(\d+)', io_source).group(1))
     dotnet = shutil.which('dotnet')
     require(dotnet is not None, 'Existing dotnet host required')

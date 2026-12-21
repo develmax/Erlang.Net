@@ -7,12 +7,12 @@ internal sealed partial class MailboxMessageFragment
         ProcessContext? target,
         Term portableMessage,
         Term portableRaw,
-        ModuleLiteralRoots801? carriedLiteral801 = null
+        ModuleLiteralRoots? carriedLiteral801 = null
     )
     {
-        ProcessTermHeap506 heap = target?.TermHeap506 ?? new ProcessTermHeap506(runtime);
+        ProcessTermHeap heap = target?.TermHeap506 ?? new ProcessTermHeap(runtime);
         bool ownsHeap = target is null;
-        ProcessTermFrame506? frame = null;
+        ProcessTermFrame? frame = null;
         try
         {
             frame = heap.Enter();

@@ -8,8 +8,8 @@ public static class PreparedBeamValidationChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
-            await Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(runtime, (registry, scope) =>
+            await using var runtime = NativeOwnedProfile.Create(owned);
+            await Erlang.Tests.PreparedBeamFixtureScope.RunAsync(runtime, (registry, scope) =>
                 ValueTask.FromResult(Check(registry, scope)));
             byte[] expected = Convert.FromBase64String(NativeRecordBeamImages.Original);
             for (int replay = 0; replay < PreparedBeamValidationCaseNames.Replays; replay++)
@@ -26,7 +26,7 @@ public static class PreparedBeamValidationChecks
         }
     }
 
-    private static Action<ModuleRegistry> Check(ModuleRegistry registry, Erlang.Tests.PreparedBeamFixtureScope171 scope)
+    private static Action<ModuleRegistry> Check(ModuleRegistry registry, Erlang.Tests.PreparedBeamFixtureScope scope)
     {
         byte[] source = Convert.FromBase64String(NativeRecordBeamImages.NativeRecordPhysical);
         var dependencies = new BeamDependencySelection([NativeRecordBeamCaseNames.Module, NativeRecordBeamCaseNames.Probe, ErlangModuleNames.Module]);

@@ -7,12 +7,12 @@ public sealed partial class ModuleRegistry
         using var mutation = EnterSourceMutation();
         Apply(_ =>
         {
-            var key = (DistDecodeNames423.Module, DistDecodeNames423.Function, DistDecodeNames423.Arity);
-            if (functions.TryGetValue(key, out var body) && body.Target is DistDecodeBinding423 binding
+            var key = (DistDecodeNames.Module, DistDecodeNames.Function, DistDecodeNames.Arity);
+            if (functions.TryGetValue(key, out var body) && body.Target is DistDecodeBinding binding
                 && ReferenceEquals(binding.Runtime, runtime) && ReferenceEquals(body, binding.Body)
                 && !sourceOwners.ContainsKey(key) && IsNativeEntry(key.Item1, key.Item2, key.Item3)) return;
-            if (functions.ContainsKey(key) || sourceOwners.ContainsKey(key)) throw new InvalidOperationException(DistDecodeNames423.Conflict);
-            var next = new DistDecodeBinding423(runtime);
+            if (functions.ContainsKey(key) || sourceOwners.ContainsKey(key)) throw new InvalidOperationException(DistDecodeNames.Conflict);
+            var next = new DistDecodeBinding(runtime);
             InstallPreloaded(target => target.Register(
                 key.Item1,
                 key.Item2,
@@ -20,7 +20,7 @@ public sealed partial class ModuleRegistry
                 next.Body
             ));
             if (!IsNativeEntry(key.Item1, key.Item2, key.Item3) || !ReferenceEquals(functions[key], next.Body))
-                throw new InvalidOperationException(DistDecodeNames423.Conflict);
+                throw new InvalidOperationException(DistDecodeNames.Conflict);
         });
     }
 }

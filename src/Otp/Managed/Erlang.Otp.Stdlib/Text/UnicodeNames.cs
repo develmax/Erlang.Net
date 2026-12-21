@@ -2,6 +2,14 @@ namespace Erlang;
 
 internal static class UnicodeNames
 {
+    internal const string StackErrorInfo = "error_info";
+    internal const string StackModule = "module";
+    internal const string ErrorFormatter = "erl_stdlib_errors";
+    internal const string StackFile = "file";
+    internal const string StackLine = "line";
+    internal const int BadArgumentLine = 1373;
+    internal const int ErrorLine = 1376;
+
     internal const string Utility = "unicode_util";
     internal const string Binary = "characters_to_binary";
     internal const string List = "characters_to_list";

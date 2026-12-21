@@ -2,7 +2,7 @@ using System.Runtime.ExceptionServices;
 
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
     private void ReleaseRootsAndMagic576()
     {

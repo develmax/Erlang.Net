@@ -14,7 +14,7 @@ internal sealed class DistributionConnectedEntry(
 
     internal HostDistributionHandle QueueHandle { get; } = queueHandle;
     internal ProcessContext? Controller { get; } = controller;
-    internal NativeDistributionBinding457? NativePort457 { get; init; }
+    internal NativeDistributionBinding? NativePort457 { get; init; }
     internal Term ControllerIdentity => NativePort457 is { } port ? port.Identity : Controller!.Self;
     internal ulong Flags { get; } = flags;
     internal uint RemoteCreation { get; } = remoteCreation;

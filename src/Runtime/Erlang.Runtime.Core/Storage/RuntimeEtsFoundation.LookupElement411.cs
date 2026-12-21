@@ -12,14 +12,14 @@ internal sealed partial class RuntimeEtsFoundation
     )
     {
         Term copiedRows;
-        EtsCoreTableKind407 kind;
+        EtsCoreTableKind kind;
         int index;
         lock (gate)
         {
             // Native ordering: table ownership/protection precedes index checks.
             var table = CoreResolve407(context, identifier, false);
-            if (position is not Integer number || number.Value < 1 || number.Value > RuntimeEtsCoreNames407.MaximumSmall64)
-                throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            if (position is not Integer number || number.Value < 1 || number.Value > RuntimeEtsCoreNames.MaximumSmall64)
+                throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
             index = unchecked((int)(long)number.Value);
             kind = coreOptions407.GetValue(table, _ => throw new InvalidOperationException()).Kind;
             // Existing kernel acquires/materializes/disposes each real read lease
@@ -31,7 +31,7 @@ internal sealed partial class RuntimeEtsFoundation
         if (copiedRows is Nil)
         {
             if (hasDefault) return defaultValue;
-            throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.BadKey);
+            throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.BadKey);
         }
         var result = new List<Term>();
         foreach (Term term in Cons.Items(copiedRows))
@@ -39,11 +39,11 @@ internal sealed partial class RuntimeEtsFoundation
             context.Cancellation.ThrowIfCancellationRequested();
             var row = (TupleTerm)term;
             if (index == 0)
-                throw new NotSupportedException(RuntimeEtsLookupNames411.HeaderProjection);
+                throw new NotSupportedException(RuntimeEtsLookupNames.HeaderProjection);
             if (index < 0 || index > row.Items.Count)
-                throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
             Term value = row.Items[index - 1];
-            if (kind is EtsCoreTableKind407.Set or EtsCoreTableKind407.OrderedSet)
+            if (kind is EtsCoreTableKind.Set or EtsCoreTableKind.OrderedSet)
                 return value;
             result.Add(value);
         }

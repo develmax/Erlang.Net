@@ -2,26 +2,26 @@ namespace Erlang;
 
 internal sealed partial class RuntimeActorDispatcher
 {
-    private readonly LinkedList<RuntimeNormalBarrierRequest696> normalRequests696 = new();
-    private RuntimeNormalBarrierRequest696? normalBarrier696;
+    private readonly LinkedList<RuntimeNormalBarrierRequest> normalRequests696 = new();
+    private RuntimeNormalBarrierRequest? normalBarrier696;
 
-    internal async ValueTask<RuntimeNormalBarrierRequest696> AcquireNormalBarrier696(ProcessContext requester)
+    internal async ValueTask<RuntimeNormalBarrierRequest> AcquireNormalBarrier696(ProcessContext requester)
     {
         if (!requester.Runtime.OwnsActorDispatcher428(this)
             || requester.ActorTaskScheduler is not { } scheduler
             || !RuntimeActorExecutionTurn.IsOwnedBy(requester)
-            || DirtyNativeThread419.Owner is not null)
-            throw new InvalidOperationException(RuntimeNormalBarrierNames696.Requester);
-        var request = new RuntimeNormalBarrierRequest696(this, scheduler);
+            || DirtyNativeThread.Owner is not null)
+            throw new InvalidOperationException(RuntimeNormalBarrierNames.Requester);
+        var request = new RuntimeNormalBarrierRequest(this, scheduler);
         using var registration = requester.Cancellation.UnsafeRegister(
-            static state => ((RuntimeNormalBarrierRequest696)state!).Cancel696(), request);
+            static state => ((RuntimeNormalBarrierRequest)state!).Cancel696(), request);
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(retiring, this);
             requester.Cancellation.ThrowIfCancellationRequested();
             foreach (var pending in normalRequests696)
                 if (ReferenceEquals(pending.Scheduler696, scheduler))
-                    throw new InvalidOperationException(RuntimeNormalBarrierNames696.Reentrant);
+                    throw new InvalidOperationException(RuntimeNormalBarrierNames.Reentrant);
             normalRequests696.AddLast(request.Node696);
             AdvanceNormalBarrier696();
         }
@@ -81,7 +81,7 @@ internal sealed partial class RuntimeActorDispatcher
         return scheduler;
     }
 
-    internal void CancelNormalBarrier696(RuntimeNormalBarrierRequest696 request)
+    internal void CancelNormalBarrier696(RuntimeNormalBarrierRequest request)
     {
         lock (gate)
         {
@@ -101,14 +101,14 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    internal void ReleaseNormalBarrier696(RuntimeNormalBarrierRequest696 request)
+    internal void ReleaseNormalBarrier696(RuntimeNormalBarrierRequest request)
     {
         lock (gate)
         {
             if (request.Node696.List is null)
                 return;
             if (!ReferenceEquals(normalBarrier696, request) || !request.Granted696)
-                throw new InvalidOperationException(RuntimeNormalBarrierNames696.Lease);
+                throw new InvalidOperationException(RuntimeNormalBarrierNames.Lease);
             normalRequests696.Remove(request.Node696);
             normalBarrier696 = null;
             request.Detach696();
@@ -140,16 +140,16 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    internal NifActorAdmission616<RuntimeNormalBarrierRequest696> AcquireNifBarrier616(ProcessContext requester)
+    internal NifActorAdmission<RuntimeNormalBarrierRequest> AcquireNifBarrier616(ProcessContext requester)
     {
         if (!requester.Runtime.OwnsActorDispatcher428(this)
             || requester.ActorTaskScheduler is not { } scheduler
             || !RuntimeActorExecutionTurn.IsOwnedBy(requester)
-            || DirtyNativeThread419.Owner is not null)
-            throw new InvalidOperationException(RuntimeNormalBarrierNames696.Requester);
-        var request = new RuntimeNormalBarrierRequest696(this, scheduler);
+            || DirtyNativeThread.Owner is not null)
+            throw new InvalidOperationException(RuntimeNormalBarrierNames.Requester);
+        var request = new RuntimeNormalBarrierRequest(this, scheduler);
         // Every callback/ticket allocation precedes enqueue and possible grant.
-        var admission = new NifNativeBarrierAdmission616(this, request, requester);
+        var admission = new NifNativeBarrierAdmission(this, request, requester);
         try
         {
             lock (gate)
@@ -158,7 +158,7 @@ internal sealed partial class RuntimeActorDispatcher
                 requester.Cancellation.ThrowIfCancellationRequested();
                 foreach (var pending in normalRequests696)
                     if (ReferenceEquals(pending.Scheduler696, scheduler))
-                        throw new InvalidOperationException(RuntimeNormalBarrierNames696.Reentrant);
+                        throw new InvalidOperationException(RuntimeNormalBarrierNames.Reentrant);
                 normalRequests696.AddLast(request.Node696);
                 AdvanceNormalBarrier696();
             }
@@ -172,7 +172,7 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    internal void AbandonNifBarrier616(RuntimeNormalBarrierRequest696 request, Exception failure)
+    internal void AbandonNifBarrier616(RuntimeNormalBarrierRequest request, Exception failure)
     {
         lock (gate)
         {

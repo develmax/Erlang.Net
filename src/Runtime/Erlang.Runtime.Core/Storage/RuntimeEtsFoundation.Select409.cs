@@ -10,7 +10,7 @@ internal sealed partial class RuntimeEtsFoundation
     )
     {
         RuntimeEtsReadLease?[] leases;
-        RuntimeEtsCoreOptions407 metadata;
+        RuntimeEtsCoreOptions metadata;
         lock (gate)
         {
             var table = CoreResolve407(context, identifier, false);
@@ -29,7 +29,7 @@ internal sealed partial class RuntimeEtsFoundation
             }
             catch (Exception original)
             {
-                EtsSelectRows409.Release(leases, original);
+                EtsSelectRows.Release(leases, original);
                 throw;
             }
         }
@@ -47,10 +47,10 @@ internal sealed partial class RuntimeEtsFoundation
             }
             catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
             {
-                throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
             }
-            program = compiled.Program ?? throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
-            rows = EtsSelectRows409.Materialize(leases, context.Cancellation);
+            program = compiled.Program ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
+            rows = EtsSelectRows.Materialize(leases, context.Cancellation);
         }
         catch (Exception error)
         {
@@ -59,15 +59,15 @@ internal sealed partial class RuntimeEtsFoundation
         }
         finally
         {
-            EtsSelectRows409.Release(leases, failure);
+            EtsSelectRows.Release(leases, failure);
         }
 
         // Every storage lease has been released before evaluating any program.
         // MatchSpecProgram handles guard failure/body EXIT and first-clause wins.
-        bool ordered = metadata.Kind == EtsCoreTableKind407.OrderedSet;
+        bool ordered = metadata.Kind == EtsCoreTableKind.OrderedSet;
         if (ordered)
         {
-            rows = EtsSelectRows409.Order(rows, metadata.KeyPosition, context.Cancellation);
+            rows = EtsSelectRows.Order(rows, metadata.KeyPosition, context.Cancellation);
             // The tree kernel visits opposite the output direction and prepends.
             if (!reverse) Array.Reverse(rows);
         }

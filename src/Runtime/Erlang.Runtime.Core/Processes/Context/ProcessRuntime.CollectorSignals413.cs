@@ -11,12 +11,12 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            RequireCollectorRole413(requester, ManagedCollectorKind413.Literal);
+            RequireCollectorRole413(requester, ManagedCollectorKind.Literal);
             if (target is not Pid pid || !ReferenceEquals(pid.LocalIdentity, LocalIdentity)
-                || how is not Atom { Name: ManagedCollectorNames413.Init or ManagedCollectorNames413.CheckGc or ManagedCollectorNames413.NeedGc })
+                || how is not Atom { Name: ManagedCollectorNames.Init or ManagedCollectorNames.CheckGc or ManagedCollectorNames.NeedGc })
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             CollectorOwnership413.RequireIndependentLiteralRoots();
-            Term reply = Term.Tuple(Term.A(ManagedCollectorNames413.CopyLiterals),
+            Term reply = Term.Tuple(Term.A(ManagedCollectorNames.CopyLiterals),
                 Term.Tuple(area, how, pid), Term.A(CommonAtomNames.Ok));
             if (!processes.TryGetValue(pid, out var recipient))
                 SendSystem(requester.Self, reply); // Native dead-target request also completes ok.
@@ -36,7 +36,7 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            RequireCollectorRole413(requester, ManagedCollectorKind413.Trace);
+            RequireCollectorRole413(requester, ManagedCollectorKind.Trace);
             CollectorOwnership413.RequireIndependentTraceRoots425();
             if (target is Pid pid && ReferenceEquals(pid.LocalIdentity, LocalIdentity))
             {
@@ -69,7 +69,7 @@ public sealed partial class ProcessRuntime
         bool trace
     )
     {
-        var request = new ManagedCollectorRequest413(
+        var request = new ManagedCollectorRequest(
             requester,
             recipient,
             reply,
@@ -85,7 +85,7 @@ public sealed partial class ProcessRuntime
                 // Same real runtime.AdmitSignals path as saved-call/info/code requests.
                 // This runs after the target's preceding signals under runtime.gate.
                 if (!System.Threading.Monitor.IsEntered(gate))
-                    throw new InvalidOperationException(ManagedCollectorNames413.Gate);
+                    throw new InvalidOperationException(ManagedCollectorNames.Gate);
                 SettleCollectorRequest413(request, true);
 
                 return null;
@@ -101,7 +101,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private void SettleCollectorRequest413(ManagedCollectorRequest413 request, bool reply)
+    private void SettleCollectorRequest413(ManagedCollectorRequest request, bool reply)
     {
         if (!collectorRequests413.Remove(request)) return;
         ProcessContext? requester = request.Requester;

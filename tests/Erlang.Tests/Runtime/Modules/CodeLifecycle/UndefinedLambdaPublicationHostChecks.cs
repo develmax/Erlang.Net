@@ -284,7 +284,7 @@ internal static class UndefinedLambdaPublicationHostChecks
                 Require(arguments.Count == 3
                     && arguments[0].Equals(Term.A(UndefinedLambdaPublicationHostNames.Module))
                     && arguments[2].Equals(Term.List(Term.A(UndefinedLambdaPublicationHostNames.Argument))));
-                _ = KnownHostGraph384Checks.RequireLogicalFunction(context, arguments[1], restored);
+                _ = KnownHostGraphChecks.RequireLogicalFunction(context, arguments[1], restored);
                 Interlocked.Increment(ref callbacks);
 
                 return ValueTask.FromResult<Term>(Term.A(UndefinedLambdaPublicationHostNames.Handled));
@@ -368,7 +368,7 @@ internal static class UndefinedLambdaPublicationHostChecks
         {
             CheckFactoryGates(executing);
             Require(retryInsideHandler && arguments.Count == UndefinedLambdaPublicationHostNames.CallbackArity);
-            FunctionTerm received = KnownHostGraph384Checks.RequireLogicalFunction(context, arguments[1], restored);
+            FunctionTerm received = KnownHostGraphChecks.RequireLogicalFunction(context, arguments[1], restored);
             Require(arguments[0].Equals(Term.A(UndefinedLambdaPublicationHostNames.Module)) && arguments[2].Equals(Term.List(Term.A(UndefinedLambdaPublicationHostNames.Argument))));
             Require(Interlocked.Increment(ref callbacks) == 1);
             compiled.Definition.Register(executing.Modules);

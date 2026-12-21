@@ -50,7 +50,7 @@ internal sealed partial class RuntimeMicrostateAccounting
             switch (request.Action)
             {
                 case RuntimeMicrostateAction.Enable when !record.ManagedAttached:
-                    record.LastCounter = ErlangClockUnits413.PerformanceCounter;
+                    record.LastCounter = ErlangClockUnits.PerformanceCounter;
                     record.State = RuntimeMicrostate.Other;
                     record.ManagedAttached = true;
                     break;
@@ -82,7 +82,7 @@ internal sealed partial class RuntimeMicrostateAccounting
             lock (gate)
             {
                 if (!record.LastCounter.IsZero)
-                    Flush(record, ErlangClockUnits413.PerformanceCounter);
+                    Flush(record, ErlangClockUnits.PerformanceCounter);
             }
             RuntimeMicrostateSnapshot snapshot;
             // Pinned gather unlocks after update, then send_reply reacquires the
@@ -97,7 +97,7 @@ internal sealed partial class RuntimeMicrostateAccounting
             switch (request.Action)
             {
                 case RuntimeMicrostateAction.Enable:
-                    record.LastCounter = ErlangClockUnits413.PerformanceCounter;
+                    record.LastCounter = ErlangClockUnits.PerformanceCounter;
                     // Exact source request initializes unmanaged state to Sleep.
                     // This does not create a thread or claim a missing idle row.
                     record.State = RuntimeMicrostate.Sleep;
@@ -105,7 +105,7 @@ internal sealed partial class RuntimeMicrostateAccounting
                 case RuntimeMicrostateAction.Disable:
                     // Source does this unconditionally, including concurrent
                     // opposite requests; do not silently add a perf!=0 guard.
-                    Flush(record, ErlangClockUnits413.PerformanceCounter);
+                    Flush(record, ErlangClockUnits.PerformanceCounter);
                     record.LastCounter = 0;
                     break;
                 case RuntimeMicrostateAction.Reset:

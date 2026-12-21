@@ -28,7 +28,7 @@ internal static class AsyncDriverPositiveChecks
             ProcessRuntime actual = runtime;
 
             await actual.InitializeModulesAsync(registry => RuntimeNativePrimitiveProviders.RegisterCatalog(actual, registry));
-            await Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+            await Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
                 actual,
                 (registry, scope) =>
             {

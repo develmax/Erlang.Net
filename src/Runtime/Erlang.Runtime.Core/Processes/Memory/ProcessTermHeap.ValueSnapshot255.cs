@@ -1,12 +1,12 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
-    internal BitString CopyHeapValue255(ProcessTermSequence506 block)
+    internal BitString CopyHeapValue255(ProcessTermSequence block)
     {
         if (LiteralDomain800 is { IsSealed800: true } domain)
         {
-            using ModuleLiteralRead800 read = domain.EnterRead800(block);
+            using ModuleLiteralRead read = domain.EnterRead800(block);
 
             return CopyHeapValueCore255(block);
         }
@@ -16,7 +16,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    private BitString CopyHeapValueCore255(ProcessTermSequence506 block)
+    private BitString CopyHeapValueCore255(ProcessTermSequence block)
     {
         int bits = RequireHeapBitLength(block);
         byte[] bytes = CopyLiteralHeapBytesCore800(block);
@@ -24,36 +24,36 @@ internal sealed partial class ProcessTermHeap506
         return new BitString(bytes, bits);
     }
 
-    internal BitString CopyResourceValue255(ProcessTermSequence506 block)
+    internal BitString CopyResourceValue255(ProcessTermSequence block)
     {
         IDisposable? copyRead = null;
         try
         {
             if (LiteralDomain800 is { IsSealed800: true } domain)
             {
-                using ModuleLiteralRead800 read = domain.EnterRead800(block);
-                ResourceBinaryDescriptor577 descriptor = RequireImmutableModuleDescriptor805(block);
-                using ModuleLiteralRead800 referenceRead = domain.EnterRead800(descriptor.BinRef.Block);
+                using ModuleLiteralRead read = domain.EnterRead800(block);
+                ResourceBinaryDescriptor descriptor = RequireImmutableModuleDescriptor805(block);
+                using ModuleLiteralRead referenceRead = domain.EnterRead800(descriptor.BinRef.Block);
                 // Existing immutable validation checks the genuine SubBits,
                 // BinRef, runtime/backing binding and complete source range.
-                ResourceBitsRead577 range = ReadImmutableModuleBinary805(block, domain);
+                ResourceBitsRead range = ReadImmutableModuleBinary805(block, domain);
                 copyRead = descriptor.Backing.RetainNativeCopyRead524();
 
                 return descriptor.Backing.CopyValueBits255(range.BitOffset, range.BitLength);
             }
             lock (Gate)
             {
-                ResourceBinaryDescriptor577 descriptor = RequireResourceBitsDescriptor577(block);
-                ResourceBitsRead577 range = ReadResourceBits577(block);
-                INativeBinaryStorage524 native = descriptor.Backing.NativeStorage524
-                    ?? throw new InvalidOperationException(ResourceBinary577Names.Invalid);
+                ResourceBinaryDescriptor descriptor = RequireResourceBitsDescriptor577(block);
+                ResourceBitsRead range = ReadResourceBits577(block);
+                INativeBinaryStorage native = descriptor.Backing.NativeStorage524
+                    ?? throw new InvalidOperationException(ResourceBinaryNames.Invalid);
                 if (descriptor.BinRef.OrdinaryBinary is { } ordinary)
                 {
                     if (!ReferenceEquals(native, ordinary))
-                        throw new InvalidOperationException(ResourceBinary577Names.Invalid);
+                        throw new InvalidOperationException(ResourceBinaryNames.Invalid);
                 }
                 else if (!ReferenceEquals(native.ResourceIdentity524, descriptor.BinRef.Payload))
-                    throw new InvalidOperationException(ResourceBinary577Names.Invalid);
+                    throw new InvalidOperationException(ResourceBinaryNames.Invalid);
                 copyRead = descriptor.Backing.RetainNativeCopyRead524();
 
                 return descriptor.Backing.CopyValueBits255(range.BitOffset, range.BitLength);

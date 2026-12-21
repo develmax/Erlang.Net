@@ -44,11 +44,11 @@ internal sealed class NifImageCall : IDisposable
             throw new ArgumentException(NifImageBindingNames.InvalidFunction, nameof(arguments));
         if (Interlocked.CompareExchange(ref state, NifImageCallStates.Running, NifImageCallStates.Reserved) != NifImageCallStates.Reserved)
             throw new ObjectDisposedException(nameof(NifImageCall));
-        NifImagePhysicalScope521 physical;
+        NifImagePhysicalScope physical;
         try
         {
             // Both delegates and the scope are allocated before dispatch/queueing.
-            physical = new NifImagePhysicalScope521(ReleasePhysical521, RetainPhysicalFailure521);
+            physical = new NifImagePhysicalScope(ReleasePhysical521, RetainPhysicalFailure521);
         }
         catch
         {

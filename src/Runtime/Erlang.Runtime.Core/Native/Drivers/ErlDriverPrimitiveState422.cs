@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices;
 namespace Erlang;
 
-internal sealed unsafe partial class ErlDriverPrimitiveServices422
+internal sealed unsafe partial class ErlDriverPrimitiveServices
 {
-    [DllImport(ErlDriverPrimitiveNames422.Kernel, EntryPoint = "WideCharToMultiByte", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+    [DllImport(ErlDriverPrimitiveNames.Kernel, EntryPoint = "WideCharToMultiByte", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
     private static extern int EncodeAcp(
         uint page,
         uint flags,
@@ -17,17 +17,17 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
 
     private static long Frequency(int unit) => unit switch
     {
-        ErlDriverPrimitiveNames422.Second => 1,
-        ErlDriverPrimitiveNames422.Millisecond => 1000,
-        ErlDriverPrimitiveNames422.Microsecond => 1000000,
-        ErlDriverPrimitiveNames422.Nanosecond => 1000000000,
+        ErlDriverPrimitiveNames.Second => 1,
+        ErlDriverPrimitiveNames.Millisecond => 1000,
+        ErlDriverPrimitiveNames.Microsecond => 1000000,
+        ErlDriverPrimitiveNames.Nanosecond => 1000000000,
         _ => 0
     };
 
     private static long ConvertTime(long value, int from, int to)
     {
         long input = Frequency(from), output = Frequency(to);
-        if (input == 0 || output == 0) return ErlDriverPrimitiveNames422.TimeError;
+        if (input == 0 || output == 0) return ErlDriverPrimitiveNames.TimeError;
         if (output >= input) return unchecked(value * (output / input));
         long denominator = input / output;
 
@@ -37,16 +37,16 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
     }
 
     private long ReadClock(bool offset, int unit)
-        => !schedulerThread() || Frequency(unit) == 0 ? ErlDriverPrimitiveNames422.TimeError : host.Clock(offset, unit);
+        => !schedulerThread() || Frequency(unit) == 0 ? ErlDriverPrimitiveNames.TimeError : host.Clock(offset, unit);
 
     private int GetNow(nint buffer)
     {
         if (buffer == nint.Zero) return -1;
         long value = host.GetNowMicroseconds();
         long seconds = value / ErlangClockParameters.MicrosecondsPerSecond;
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.NowMega), unchecked((int)(seconds / ErlangClockParameters.SecondsPerMegaSecond)));
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.NowSeconds), unchecked((int)(seconds % ErlangClockParameters.SecondsPerMegaSecond)));
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.NowMicro), unchecked((int)(value % ErlangClockParameters.MicrosecondsPerSecond)));
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.NowMega), unchecked((int)(seconds / ErlangClockParameters.SecondsPerMegaSecond)));
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.NowSeconds), unchecked((int)(seconds % ErlangClockParameters.SecondsPerMegaSecond)));
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.NowMicro), unchecked((int)(value % ErlangClockParameters.MicrosecondsPerSecond)));
 
         return 0;
     }
@@ -60,7 +60,7 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
         if (text.Length == 0) return 0;
         if (capacity > (nuint)int.MaxValue || text.Length > (long)capacity * 2 || capacity <= 1) return 1;
         int count = EncodeAcp(
-            ErlDriverPrimitiveNames422.Acp,
+            ErlDriverPrimitiveNames.Acp,
             0,
             text,
             text.Length,
@@ -69,7 +69,7 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
             nint.Zero,
             nint.Zero
         );
-        if (count == 0) return Marshal.GetLastPInvokeError() == ErlDriverPrimitiveNames422.InsufficientBuffer ? 1 : -1;
+        if (count == 0) return Marshal.GetLastPInvokeError() == ErlDriverPrimitiveNames.InsufficientBuffer ? 1 : -1;
         ((byte*)value)[count] = 0;
         Marshal.WriteInt64(lengthPointer, count);
 
@@ -78,26 +78,26 @@ internal sealed unsafe partial class ErlDriverPrimitiveServices422
 
     private void SystemInfo(nint buffer, nuint length)
     {
-        if (buffer == nint.Zero || length < (nuint)checked(Field(ErlDriverLayoutNames422.SysSmp) + sizeof(int)))
-            throw new ArgumentException(ErlDriverPrimitiveNames422.InvalidSystemInfo);
-        ErlDriverSystemInfo422 info = host.SystemInfo;
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysDriverMajor), ErlDriverPrimitiveNames422.DriverMajor);
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysDriverMinor), ErlDriverPrimitiveNames422.DriverMinor);
-        Marshal.WriteIntPtr(buffer, Field(ErlDriverLayoutNames422.SysErts), PermanentString(info.ErtsVersion));
-        Marshal.WriteIntPtr(buffer, Field(ErlDriverLayoutNames422.SysOtp), PermanentString(info.OtpRelease));
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysThreads), 1);
-        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysSmp), 1);
-        if (length >= (nuint)checked(Field(ErlDriverLayoutNames422.SysSchedulers) + sizeof(int)))
+        if (buffer == nint.Zero || length < (nuint)checked(Field(ErlDriverLayoutNames.SysSmp) + sizeof(int)))
+            throw new ArgumentException(ErlDriverPrimitiveNames.InvalidSystemInfo);
+        ErlDriverSystemInfo info = host.SystemInfo;
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysDriverMajor), ErlDriverPrimitiveNames.DriverMajor);
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysDriverMinor), ErlDriverPrimitiveNames.DriverMinor);
+        Marshal.WriteIntPtr(buffer, Field(ErlDriverLayoutNames.SysErts), PermanentString(info.ErtsVersion));
+        Marshal.WriteIntPtr(buffer, Field(ErlDriverLayoutNames.SysOtp), PermanentString(info.OtpRelease));
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysThreads), 1);
+        Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysSmp), 1);
+        if (length >= (nuint)checked(Field(ErlDriverLayoutNames.SysSchedulers) + sizeof(int)))
         {
-            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysAsync), info.AsyncThreads);
-            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysSchedulers), info.SchedulerThreads);
+            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysAsync), info.AsyncThreads);
+            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysSchedulers), info.SchedulerThreads);
         }
-        if (length >= (nuint)checked(Field(ErlDriverLayoutNames422.SysNifMinor) + sizeof(int)))
+        if (length >= (nuint)checked(Field(ErlDriverLayoutNames.SysNifMinor) + sizeof(int)))
         {
-            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysNifMajor), info.NifMajorVersion);
-            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysNifMinor), info.NifMinorVersion);
+            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysNifMajor), info.NifMajorVersion);
+            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysNifMinor), info.NifMinorVersion);
         }
-        if (length >= (nuint)checked(Field(ErlDriverLayoutNames422.SysDirty) + sizeof(int)))
-            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames422.SysDirty), info.DirtySchedulerSupport ? 1 : 0);
+        if (length >= (nuint)checked(Field(ErlDriverLayoutNames.SysDirty) + sizeof(int)))
+            Marshal.WriteInt32(buffer, Field(ErlDriverLayoutNames.SysDirty), info.DirtySchedulerSupport ? 1 : 0);
     }
 }

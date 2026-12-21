@@ -2,10 +2,10 @@ namespace Erlang;
 
 public sealed partial class ProcessDictionary
 {
-    internal Term ValueForProcessInfo611(ProcessInfoSnapshot601 origin, Term key)
+    internal Term ValueForProcessInfo611(ProcessInfoSnapshot origin, Term key)
     {
         Term portableKey = Detach(key);
-        ProcessTermBorrow506 borrow;
+        ProcessTermBorrow borrow;
         lock (gate)
         {
             CheckOpen();
@@ -17,9 +17,9 @@ public sealed partial class ProcessDictionary
         }
         using (borrow)
         {
-            AtomicsHostCopyTransaction591 copies = origin.CreateDictionaryHostCopies611();
+            AtomicsHostCopyTransaction copies = origin.CreateDictionaryHostCopies611();
 
-            return OwnedTermDetachedCopy506.CopyAtomics586(
+            return OwnedTermDetachedCopy.CopyAtomics586(
                 context.Runtime,
                 borrow.Value,
                 exportHostAtomics586: true,
@@ -28,9 +28,9 @@ public sealed partial class ProcessDictionary
         }
     }
 
-    internal Term SnapshotForProcessInfo611(ProcessInfoSnapshot601 origin)
+    internal Term SnapshotForProcessInfo611(ProcessInfoSnapshot origin)
     {
-        ProcessTermBorrow506 borrow;
+        ProcessTermBorrow borrow;
         lock (gate)
         {
             CheckOpen();
@@ -46,8 +46,8 @@ public sealed partial class ProcessDictionary
             // Register the empty transaction BEFORE the first new Host clone.
             // On any later failure origin cleanup still owns those exact
             // carriers and releases them outside runtime/mailbox monitors.
-            AtomicsHostCopyTransaction591 copies = origin.CreateDictionaryHostCopies611();
-            var portable = (TupleTerm)OwnedTermDetachedCopy506.CopyAtomics586(
+            AtomicsHostCopyTransaction copies = origin.CreateDictionaryHostCopies611();
+            var portable = (TupleTerm)OwnedTermDetachedCopy.CopyAtomics586(
                 context.Runtime,
                 borrow.Value,
                 exportHostAtomics586: true,

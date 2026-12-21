@@ -2,16 +2,16 @@ namespace Erlang;
 
 // Owns both the candidate register snapshot and metadata until interpreter
 // admission. Rejected, cancelled and post-return selections must be disposed.
-internal sealed class BeamReceiveSelection : IGuestMailboxSelection593
+internal sealed class BeamReceiveSelection : IGuestMailboxSelection
 {
     private BeamRegisterState? registers;
     private IDisposable? metadata;
-    private ProcessTermFrame506? mailboxCandidate593;
+    private ProcessTermFrame? mailboxCandidate593;
 
-    public void AttachMailboxCandidate593(ProcessTermFrame506 candidate)
+    public void AttachMailboxCandidate593(ProcessTermFrame candidate)
     {
         if (mailboxCandidate593 is not null)
-            throw new InvalidOperationException(MailboxCustody593Names.DuplicateReceiveCandidate);
+            throw new InvalidOperationException(MailboxCustodyNames.DuplicateReceiveCandidate);
         mailboxCandidate593 = candidate;
     }
 
@@ -46,9 +46,9 @@ internal sealed class BeamReceiveSelection : IGuestMailboxSelection593
         registers = null;
         IDisposable? capturedMetadata = metadata;
         metadata = null;
-        ProcessTermFrame506? capturedCandidate = mailboxCandidate593;
+        ProcessTermFrame? capturedCandidate = mailboxCandidate593;
         mailboxCandidate593 = null;
-        MailboxReceiveCleanup593.Dispose(
+        MailboxReceiveCleanup.Dispose(
             captured,
             capturedMetadata,
             capturedCandidate,

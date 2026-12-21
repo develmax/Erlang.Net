@@ -9,6 +9,13 @@ namespace Erlang;
 
 internal static partial class ErlCommentScan
 {
+    private const int EncodingDeclarationLines = 2;
+    private const int ConversionArity = 2;
+    private const string ExitTag = "EXIT";
+    private const int BadFilenamePrintDepth = 25;
+    private const string ErrorAtom = "error";
+    private const string SuccessAtom = "ok";
+    private const string CaseClauseReason = "case_clause";
     private const string ErrorLogger = "error_logger";
     private const string ErrorMessage = "error_msg";
     private const string ReadOperation = "read";
@@ -30,9 +37,9 @@ internal static partial class ErlCommentScan
                 registry,
                 context,
                 BadFilenameFormat,
-                Term.List(path, Term.I(25))
+                Term.List(path, Term.I(BadFilenamePrintDepth))
             );
-            throw new ErlangException(Term.A("error"), ErlangExceptionClasses.Exit);
+            throw new ErlangException(Term.A(ErrorAtom), ErlangExceptionClasses.Exit);
         }
 
         Term read;
@@ -62,7 +69,7 @@ internal static partial class ErlCommentScan
             throw new ErlangException(reason, ErlangExceptionClasses.Exit);
         }
 
-        if (read is TupleTerm { Items: [Atom { Name: "error" }, var fileError] })
+        if (read is TupleTerm { Items: [Atom { Name: ErrorAtom }, var fileError] })
         {
             await Report(
                 registry,
@@ -73,15 +80,15 @@ internal static partial class ErlCommentScan
             throw new ErlangException(Term.Tuple(Term.A(ReadOperation), fileError), ErlangExceptionClasses.Exit);
         }
 
-        if (read is not TupleTerm { Items: [Atom { Name: "ok" }, BitString { IsBinary: true } bytes] })
-            throw new ErlangException(Term.Tuple(Term.A("case_clause"), read));
+        if (read is not TupleTerm { Items: [Atom { Name: SuccessAtom }, BitString { IsBinary: true } bytes] })
+            throw new ErlangException(Term.Tuple(Term.A(CaseClauseReason), read));
 
         string? declared = ReadDeclaredEncoding(bytes.ByteSpan);
         _ = UnicodeNative.TryCapture(
             registry,
             UnicodeNativeNames.Module,
             UnicodeNativeNames.ToList,
-            2,
+            ConversionArity,
             out var convert
         );
         Term decoded = await ConvertFile(
@@ -130,7 +137,7 @@ internal static partial class ErlCommentScan
                 return failure.Reason;
 
             return Term.Tuple(
-                Term.A("EXIT"),
+                Term.A(ExitTag),
                 failure.ExceptionClass == ErlangExceptionClasses.Error
                 ? Term.Tuple(failure.Reason, failure.StackTraceTerm ?? Nil.Value)
                 : failure.Reason
@@ -161,7 +168,7 @@ internal static partial class ErlCommentScan
         bool inComment = false;
         int lines = 0;
         int cursor = 0;
-        while (cursor < input.Length && lines < 2)
+        while (cursor < input.Length && lines < EncodingDeclarationLines)
         {
             byte current = input[cursor++];
             if (current == '\n')

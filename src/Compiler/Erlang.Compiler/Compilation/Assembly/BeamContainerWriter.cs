@@ -8,14 +8,14 @@ internal static class BeamContainerWriter
     private const int ChunkAlignment = 4;
 
     internal static byte[] DefaultDebugInfo() => ExternalTermFormat.Encode(Term.Tuple(
-            Term.A("debug_info_v1"),
-            Term.A("erl_abstract_code"),
-            Term.Tuple(Term.A("none"), Cons.From([Term.A("deterministic")]))
-        ));
+        Term.A(CompilerOptionNames.DebugInfoVersion),
+        Term.A(CompilerOptionNames.AbstractCode),
+        Term.Tuple(Term.A(CompilerOptionNames.None), Cons.From([Term.A(CompilerOptionNames.Deterministic)]))
+    ));
 
     internal static (string Id, byte[] Payload) MaybeFeatureMetadata() =>
         ("Meta", ExternalTermFormat.Encode(Cons.From([
-            Term.Tuple(Term.A("enabled_features"), Cons.From([Term.A(CompilerOptionNames.MaybeExpressionFeature)]))
+            Term.Tuple(Term.A(CompilerOptionNames.EnabledFeatures), Cons.From([Term.A(CompilerOptionNames.MaybeExpressionFeature)]))
         ])));
 
     internal static byte[] Write(IEnumerable<(string Id, byte[] Payload)> chunks)

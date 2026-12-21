@@ -14,7 +14,7 @@ public sealed partial class ProcessRuntime
         while (true)
         {
             ProcessContext recipient;
-            ProcessMessageQueueDataMode411 mode;
+            ProcessMessageQueueDataMode mode;
             long revision;
             lock (gate)
             {
@@ -55,7 +55,7 @@ public sealed partial class ProcessRuntime
             Exception? primary = null;
             try
             {
-                using var publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+                using var publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                 lock (gate)
                 {
                     if (!processes.TryGetValue(target, out var current)

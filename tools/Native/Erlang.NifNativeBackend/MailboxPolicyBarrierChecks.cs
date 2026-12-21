@@ -13,7 +13,7 @@ public static class MailboxPolicyBarrierChecks
 
     private static async Task Run(bool owned)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
+        await using var runtime = NativeOwnedProfile.Create(owned);
         var ready = new TaskCompletionSource<ProcessContext>(TaskCreationOptions.RunContinuationsAsynchronously);
         var start = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         ProcessHandle actor = runtime.Spawn(async context =>
@@ -24,10 +24,10 @@ public static class MailboxPolicyBarrierChecks
                 context,
                 ErlangModuleNames.Module,
                 ErlangModuleNames.ProcessFlag,
-                Term.A(ProcessMessageQueueDataNames411.Flag),
-                ProcessMessageQueueData411.Atom(ProcessMessageQueueDataMode411.OffHeap)
+                Term.A(ProcessMessageQueueDataNames.Flag),
+                ProcessMessageQueueData.Atom(ProcessMessageQueueDataMode.OffHeap)
             );
-            Require(old.Equals(ProcessMessageQueueData411.Atom(ProcessMessageQueueDataMode411.OnHeap)));
+            Require(old.Equals(ProcessMessageQueueData.Atom(ProcessMessageQueueDataMode.OnHeap)));
             bool laterAdmitted = false;
             context.Mailbox.SendPendingSnapshot593(
                 Nil.Value,

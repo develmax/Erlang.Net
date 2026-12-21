@@ -20,7 +20,7 @@ public sealed partial class ProcessRuntime
         {
             RequireNativePrimitiveRegistration();
             ObjectDisposedException.ThrowIf(regex411Closing, this);
-            if (regex411Installing is not null) throw new InvalidOperationException(ReDiagnosticNames411.RegexInstallationAlreadyPending);
+            if (regex411Installing is not null) throw new InvalidOperationException(ReDiagnosticNames.RegexInstallationAlreadyPending);
             if (regex411 is not null) return regex411;
             regex411Installing = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -53,7 +53,7 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             if (regex411 is not null && !ReferenceEquals(regex411, failed))
-                throw new InvalidOperationException(ReMagicNames597.UnpublishedDispose599);
+                throw new InvalidOperationException(ReMagicNames.UnpublishedDispose599);
             // A cleanup failure must not orphan its API/dispatcher participant.
             // Do not await global heap retirement from this installing actor.
             regex411 = failed;

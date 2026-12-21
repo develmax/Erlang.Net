@@ -5,7 +5,7 @@ public sealed partial class ProcessRuntime
     internal async ValueTask<Term> QueryProcessAlive499(ProcessContext requester, Term argument)
     {
         ProcessContext? target = null;
-        ProcessAliveRequest425? request = null;
+        ProcessAliveRequest? request = null;
         TaskCompletionSource<bool>? completion = null;
         bool alive;
         lock (gate)

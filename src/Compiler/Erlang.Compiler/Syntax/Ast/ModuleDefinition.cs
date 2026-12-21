@@ -51,7 +51,7 @@ public sealed partial record ModuleDefinition(
 
     public void Register(ModuleRegistry registry) => RegisterLiteralView819(registry, null);
 
-    internal void RegisterLiteralView819(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
+    internal void RegisterLiteralView819(ModuleRegistry registry, PreparedSourceLiteralView? literalView)
     {
         if (OnLoadFunction is not null)
             throw new InvalidOperationException(CodeGenerationDiagnostics.OnLoadRequiresAsyncRegistration);
@@ -89,7 +89,7 @@ public sealed partial record ModuleDefinition(
         return true;
     }
 
-    private void PublishSource(ModuleRegistry registry, PreparedSourceLiteralView819? literalView)
+    private void PublishSource(ModuleRegistry registry, PreparedSourceLiteralView? literalView)
     {
         using var source = registry.EnterSourceMutation();
         Otp.OtpModules.Register(registry);

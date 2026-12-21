@@ -1,0 +1,40 @@
+Original Asn1 packaging: 65 checks passed; 26 complete outcomes/stacks match OTP
+Erlang.Otp.Asn1.Library.Tests exit=0
+Original ERTS/SASL packaging: 104 checks passed; 19 complete outcomes/stacks match OTP; cleanup passed
+Erlang.Otp.Boot.Library.Tests exit=0
+Original compiler packaging: 138 checks passed; 20 complete outcomes/stacks match OTP
+Erlang.Otp.Compiler.Library.Tests exit=0
+Original eunit/edoc/xmerl packaging: 182 checks passed; 30 complete outcomes/stacks match OTP
+Erlang.Otp.Documentation.Library.Tests exit=0
+Original debugger/et/observer/reltool/wx packaging: 975 checks passed; 1415 complete outcomes/stacks match OTP
+Original GUI float store479: 66 complete outcomes/stacks match OTP
+Original GUI closed wait480: 12 complete outcomes/stacks match OTP
+Original GUI comparison482: 180 complete comparison/crashdump outcomes and stacks match OTP
+Original receive483: 54 complete selections and unmatched mailbox queues match OTP
+Erlang.Otp.Gui.Library.Tests exit=0
+[{ok,{127,0,0,1}},{ok,{127,0,0,1}},{error,einval},{ok,{0,0,0,0,0,0,0,1}},{error,einval},{error,einval},[49,50,55,46,48,46,48,46,49],[58,58,49]]
+Original kernel packaging: 218 checks passed
+Erlang.Otp.Kernel.Library.Tests exit=0
+Original diameter/snmp packaging: 439 checks passed; 768 complete outcomes/stacks match OTP
+Erlang.Otp.Management.Library.Tests exit=0
+Original megaco packaging: 150 checks passed; 2003 complete outcomes/stacks match OTP
+Original receive484: 576 complete selections and unmatched mailbox queues match OTP
+Erlang.Otp.Megaco.Library.Tests exit=0
+Original Mnesia packaging: 82 checks passed; 24 complete outcomes/stacks match OTP
+Erlang.Otp.Mnesia.Library.Tests exit=0
+Original inets/ftp/tftp/eldap packaging: 207 checks passed; 1337 complete outcomes/stacks match OTP
+Erlang.Otp.Network.Library.Tests exit=0
+Original os_mon/odbc packaging: 65 checks passed; 875 complete outcomes/stacks match OTP
+Original os_mon/odbc packagingLegacy.: 65 checks passed; 875 complete outcomes/stacks match OTP
+Erlang.Otp.Platform.Library.Tests exit=0
+Original crypto/public_key packaging: 115 checks passed; 213 complete outcomes/stacks match OTP
+Erlang.Otp.Security.Library.Tests exit=0
+Original syntax_tools/parsetools packaging: 53 checks passed; 19 complete outcomes/stacks match OTP
+Erlang.Otp.Syntax.Library.Tests exit=0
+Original common_test/dialyzer packaging: 235 checks passed; 2463 complete outcomes/stacks match OTP
+Erlang.Otp.TestAnalysis.Library.Tests exit=0
+Original tools/runtime_tools packaging: 86 checks passed; 24 complete outcomes/stacks match OTP
+Erlang.Otp.Tools.Library.Tests exit=0
+Original ssl/ssh packaging: 272 checks passed; 1107 complete outcomes/stacks match OTP
+Original SSL frame481: 96 complete outcomes/stacks match OTP
+Erlang.Otp.Transport.Library.Tests exit=0

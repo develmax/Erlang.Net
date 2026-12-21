@@ -6,7 +6,7 @@ public sealed partial class Mailbox
         Func<Term, ValueTask<T?>> select,
         Term? timeout,
         CancellationToken cancellation,
-        MailboxSelectionAdmission593? admission
+        MailboxSelectionAdmission? admission
     ) where T : class
     {
         try

@@ -10,7 +10,7 @@ public static class OwnedListAppendChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(OwnedListAppendCaseNames.Source, OwnedListAppendCaseNames.File);
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
             bool opaqueReplay = false;
             int observed = 0;

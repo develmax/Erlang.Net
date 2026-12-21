@@ -41,7 +41,7 @@ Reject(() => OtpKernel.ReadImage("../net_kernel"));
 Reject(() => OtpKernel.ReadImage("missing"));
 Reject(() => OtpKernel.Beam("net_kernel", null!));
 await using var runtime = new ProcessRuntime();
-await global::Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+await global::Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
     runtime,
     (registry, scope) =>
 {

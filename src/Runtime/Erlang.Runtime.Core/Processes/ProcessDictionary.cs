@@ -11,7 +11,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
     private readonly object gate = new();
     private Dictionary<Term, Term> data = new();
     private Dictionary<Term, (int Key, int Value)> slots = new();
-    private ProcessTermFrame506? frame;
+    private ProcessTermFrame? frame;
     private bool closed;
 
     internal ProcessDictionary(ProcessContext context)
@@ -34,7 +34,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                     return;
                 snapshot = data.ToArray();
             }
-            ProcessTermFrame506? selected = context.TermHeap506.Enter();
+            ProcessTermFrame? selected = context.TermHeap506.Enter();
             try
             {
                 var copied = new Dictionary<Term, Term>();
@@ -104,14 +104,14 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
 
     private Term Detach(Term value)
     {
-        using PreparedTermTransfer506? prepared = PrepareDetachedInput586(value, out Term portable);
+        using PreparedTermTransfer? prepared = PrepareDetachedInput586(value, out Term portable);
 
         return portable;
     }
 
-    private PreparedTermTransfer506? PrepareDetachedInput586(Term value, out Term portable)
+    private PreparedTermTransfer? PrepareDetachedInput586(Term value, out Term portable)
     {
-        ProcessTermBorrow506 borrow;
+        ProcessTermBorrow borrow;
         lock (gate)
         {
             CheckOpen();
@@ -125,7 +125,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
             }
             borrow = context.TermHeap506.Borrow(frame, value);
         }
-        PreparedTermTransfer506 prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, false);
+        PreparedTermTransfer prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, false);
         portable = prepared.Portable;
 
         return prepared;
@@ -145,7 +145,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
     public bool TryGetValue(Term key, [MaybeNullWhen(false)] out Term value)
     {
         Term portable = Detach(key);
-        ProcessTermBorrow506? borrow = null;
+        ProcessTermBorrow? borrow = null;
         lock (gate)
         {
             CheckOpen();
@@ -163,7 +163,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
             }
             borrow = context.TermHeap506.Borrow(frame, found);
         }
-        using PreparedTermTransfer506 prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, true);
+        using PreparedTermTransfer prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, true);
         value = prepared.Portable;
 
         return true;
@@ -176,12 +176,12 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
         bool duplicateReturnsFalse
     )
     {
-        using PreparedTermTransfer506? prepared = PrepareDetachedInput586(Term.Tuple(key, value), out Term portable);
+        using PreparedTermTransfer? prepared = PrepareDetachedInput586(Term.Tuple(key, value), out Term portable);
         var pair = (TupleTerm)portable;
         Term portableKey = pair.Items[0], portableValue = pair.Items[1];
         while (true)
         {
-            ProcessTermFrame506? target;
+            ProcessTermFrame? target;
             lock (gate)
             {
                 CheckOpen();
@@ -327,7 +327,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
 
     private KeyValuePair<Term, Term>[] Snapshot()
     {
-        ProcessTermBorrow506? borrow;
+        ProcessTermBorrow? borrow;
         lock (gate)
         {
             CheckOpen();
@@ -337,7 +337,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
             // factory or detached-copy callback runs under the dictionary gate.
             borrow = context.TermHeap506.Borrow(frame, Term.Tuple(data.SelectMany(pair => new[] { pair.Key, pair.Value }).ToArray()));
         }
-        using PreparedTermTransfer506 prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, true);
+        using PreparedTermTransfer prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, true);
         var copied = (TupleTerm)prepared.Portable;
 
         return Enumerable.Range(0, copied.Items.Count / 2).Select(index =>

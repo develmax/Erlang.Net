@@ -1,18 +1,18 @@
 namespace Erlang;
 
-public sealed partial class ProcessContext : ITermInvocationBoundary506
+public sealed partial class ProcessContext : ITermInvocationBoundary
 {
-    bool ITermInvocationBoundary506.OwnedInvocationEnabled506 => OwnedExecutionEnabled683;
+    bool ITermInvocationBoundary.OwnedInvocationEnabled506 => OwnedExecutionEnabled683;
 
-    async ValueTask<Term> ITermInvocationBoundary506.InvokeOwnedFunction506(FunctionTerm function, IReadOnlyList<Term> arguments)
+    async ValueTask<Term> ITermInvocationBoundary.InvokeOwnedFunction506(FunctionTerm function, IReadOnlyList<Term> arguments)
     {
         // Public FunctionTerm.Invoke is always a new host boundary. Inherited
         // ExecutionContext data is never accepted as caller/root admission.
-        using var owned = OwnedTermInvocation506.CreatePublic414(this, arguments);
+        using var owned = OwnedTermInvocation.CreatePublic414(this, arguments);
         bool genuine = RuntimeActorExecutionTurn.IsOwnedBy(this)
             && (Runtime.Functions.IsExternalEntry(function)
                 || RuntimeStoredFunctionRecipes.TryCaptureTransfer506(Runtime, function, out var recipe)
-                    && recipe is ICanonicalGuestRecipe507 admitted && admitted.AdmittedTo507(Runtime));
+                    && recipe is ICanonicalGuestRecipe admitted && admitted.AdmittedTo507(Runtime));
         if (genuine)
             return await InvokePublicGuestFunction(function, owned);
 
@@ -34,7 +34,7 @@ public sealed partial class ProcessContext : ITermInvocationBoundary506
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }

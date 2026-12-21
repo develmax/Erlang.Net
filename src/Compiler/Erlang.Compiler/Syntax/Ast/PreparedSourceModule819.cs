@@ -4,9 +4,9 @@ public sealed class PreparedSourceModule819 : IDisposable, IAsyncDisposable
 {
     private readonly ModuleDefinition template;
     private readonly ModuleRegistry registry;
-    private readonly PreparedSourceLiteralView819 literals;
+    private readonly PreparedSourceLiteralView literals;
 
-    internal PreparedSourceModule819(ModuleDefinition template, ModuleRegistry registry, PreparedSourceLiteralView819 literals)
+    internal PreparedSourceModule819(ModuleDefinition template, ModuleRegistry registry, PreparedSourceLiteralView literals)
     {
         this.template = template;
         this.registry = registry;

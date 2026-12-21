@@ -2,10 +2,10 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private RuntimeProcessPayload641 PrepareMonitorInput641(ProcessContext observer, Term target, ProcessMonitorOptions options)
-        => RuntimeProcessPayload641.Prepare641(this, observer, Term.Tuple(target, options.Tag));
+    private RuntimeProcessPayload PrepareMonitorInput641(ProcessContext observer, Term target, ProcessMonitorOptions options)
+        => RuntimeProcessPayload.Prepare641(this, observer, Term.Tuple(target, options.Tag));
 
-    private static ProcessMonitorOptions PreparedMonitorOptions641(ProcessMonitorOptions options, RuntimeProcessPayload641 input)
+    private static ProcessMonitorOptions PreparedMonitorOptions641(ProcessMonitorOptions options, RuntimeProcessPayload input)
         => options with { Tag = ((TupleTerm)input.Value641).Items[1], Custody641 = input };
 
     internal ReferenceTerm MonitorSource(
@@ -47,7 +47,7 @@ public sealed partial class ProcessRuntime
         PortTerm? port = null
     )
     {
-        RuntimeProcessPayload641? custody = options.Custody641?.Borrow641(observer);
+        RuntimeProcessPayload? custody = options.Custody641?.Borrow641(observer);
         try
         {
             return new(
@@ -108,8 +108,8 @@ public sealed partial class ProcessRuntime
         ProcessContext observer,
         Term completeMessage,
         Func<bool?>? admission,
-        RuntimeProcessPayload641? first,
-        RuntimeProcessPayload641? second = null,
+        RuntimeProcessPayload? first,
+        RuntimeProcessPayload? second = null,
         SequenceTraceToken? token = null,
         bool preserve = true,
         Term? from = null
@@ -124,7 +124,7 @@ public sealed partial class ProcessRuntime
                 || !processes.TryGetValue(observer.Self, out var owned) || !ReferenceEquals(owned, observer))
                 return;
 
-            var publication = RuntimeProcessPayload641.CombinePublication641(
+            var publication = RuntimeProcessPayload.CombinePublication641(
                 this,
                 observer,
                 completeMessage,

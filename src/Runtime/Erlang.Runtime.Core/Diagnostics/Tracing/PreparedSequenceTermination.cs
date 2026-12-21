@@ -7,8 +7,8 @@ internal sealed class PreparedSequenceTermination : IAsyncDisposable
     internal ProcessContext Process { get; }
     internal SequenceTerminationSnapshot Snapshot { get; }
     internal Term Reason { get; }
-    internal RuntimeProcessPayload641? Reason641 { get; }
-    internal PreparedSequenceTraceTransport641? Token641 { get; }
+    internal RuntimeProcessPayload? Reason641 { get; }
+    internal PreparedSequenceTraceTransport? Token641 { get; }
     private readonly PreparedSequenceTraceOutput?[] output;
     private readonly PreparedMailboxMessage?[] signals;
     private readonly bool ownsSignals;
@@ -32,8 +32,8 @@ internal sealed class PreparedSequenceTermination : IAsyncDisposable
         ProcessContext process,
         SequenceTerminationSnapshot snapshot,
         Term reason,
-        RuntimeProcessPayload641? reason641,
-        PreparedSequenceTraceTransport641? token641,
+        RuntimeProcessPayload? reason641,
+        PreparedSequenceTraceTransport? token641,
         PreparedSequenceTraceOutput?[] output,
         PreparedMailboxMessage?[] signals,
         bool ownsSignals = true,
@@ -121,8 +121,8 @@ internal sealed class PreparedSequenceTermination : IAsyncDisposable
         );
         var plans = selected.Select(index => output[index]).ToArray();
         var packets = selected.Select(index => signals[index]).ToArray();
-        PreparedSequenceTraceTransport641? token = null;
-        RuntimeProcessPayload641? reason = null;
+        PreparedSequenceTraceTransport? token = null;
+        RuntimeProcessPayload? reason = null;
         try
         {
             if (Token641 is { } original)
@@ -139,8 +139,8 @@ internal sealed class PreparedSequenceTermination : IAsyncDisposable
             for (int index = 0; index < packets.Length; index++)
                 if (packets[index]?.Token is { PhysicalTuple: { } tuple } packet)
                 {
-                    var block = (ProcessTermSequence506)ProcessTermHeap506.Storage(tuple)!;
-                    var heap = (ProcessTermHeap506)block.Owner;
+                    var block = (ProcessTermSequence)ProcessTermHeap.Storage(tuple)!;
+                    var heap = (ProcessTermHeap)block.Owner;
                     heap.RewriteSequenceToken(tuple, packet, packet with
                     {
                         Serial = SequenceTraceParameters.Signed(unchecked(Snapshot.Clock + (ulong)index + 1))
@@ -174,8 +174,8 @@ internal sealed class PreparedSequenceTermination : IAsyncDisposable
     internal async ValueTask<PreparedSequenceTermination> RefreshOutputsAsync()
     {
         Process.Runtime.AssertSequenceTracePreparation();
-        PreparedSequenceTraceTransport641? token = null;
-        RuntimeProcessPayload641? reason = null;
+        PreparedSequenceTraceTransport? token = null;
+        RuntimeProcessPayload? reason = null;
         var plans = new PreparedSequenceTraceOutput?[Snapshot.Count];
         try
         {

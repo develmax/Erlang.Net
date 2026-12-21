@@ -60,7 +60,7 @@ public static class MicrostateWorkerIdentityChecks
             secondEntered,
             records
         );
-        var owner = new DirtyNativeOwner419(2, accounting, policy);
+        var owner = new DirtyNativeOwner(2, accounting, policy);
         try
         {
             await owner.EnsureWallTimeReady(CancellationToken.None).WaitAsync(MicrostateWorkerIdentityNames.Timeout);

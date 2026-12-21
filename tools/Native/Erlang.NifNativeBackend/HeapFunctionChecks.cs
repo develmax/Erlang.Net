@@ -10,7 +10,7 @@ public static class HeapFunctionChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(HeapFunctionCaseNames.Source, HeapFunctionCaseNames.SourceFile);
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
             runtime.Modules.Register(
                 HeapFunctionCaseNames.ProbeModule,
@@ -42,8 +42,8 @@ public static class HeapFunctionChecks
     {
         // Real public opaque zero-argument callback: no canonical permission,
         // guessed actor, fake guest frame, private writes or Header counter.
-        ProcessTermHeap506 heap = context.TermHeap506;
-        var blocks = (Dictionary<long, ProcessTermSequence506>)typeof(ProcessTermHeap506)
+        ProcessTermHeap heap = context.TermHeap506;
+        var blocks = (Dictionary<long, ProcessTermSequence>)typeof(ProcessTermHeap)
             .GetField(HeapFunctionCaseNames.HeapBlocks, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(heap)!;
         int count = 0;
         long words = 0;

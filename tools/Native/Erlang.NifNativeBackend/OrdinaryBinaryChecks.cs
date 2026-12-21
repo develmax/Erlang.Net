@@ -7,7 +7,7 @@ public static class OrdinaryBinaryChecks
     public static async Task PhysicalBirthAndReclaim()
     {
         await using var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
+        var heap = new ProcessTermHeap(runtime);
         try
         {
             using var frame = heap.Enter();
@@ -15,8 +15,8 @@ public static class OrdinaryBinaryChecks
             byte[] expected = Bytes();
             frame.SetPrepared(slot, new BitString(expected));
             var value = (BitString)frame.Read(slot);
-            CpuStatisticsAccess.Require(OrdinaryBinaryTestAccess.Storage(value) is ProcessTermSequence506);
-            var storage = (ProcessTermSequence506)OrdinaryBinaryTestAccess.Storage(value)!;
+            CpuStatisticsAccess.Require(OrdinaryBinaryTestAccess.Storage(value) is ProcessTermSequence);
+            var storage = (ProcessTermSequence)OrdinaryBinaryTestAccess.Storage(value)!;
             CpuStatisticsAccess.Require(heap.AllocationSnapshot567.NurseryAllocationWords == OrdinaryBinaryCaseNames.HeaderWords);
             CpuStatisticsAccess.Require(storage.AllocationWords526 == OrdinaryBinaryCaseNames.SubBitsWords);
             OrdinaryBinaryBacking owner = (OrdinaryBinaryBacking)OrdinaryBinaryTestAccess.Owner(value)!;
@@ -39,11 +39,11 @@ public static class OrdinaryBinaryChecks
                 compressed: true
             ))
                 CpuStatisticsAccess.Require(compressed.Materialize(CancellationToken.None).Equals(stored));
-            Term exported = OwnedTermDetachedCopy506.CopyAtomics586(runtime, value, true);
+            Term exported = OwnedTermDetachedCopy.CopyAtomics586(runtime, value, true);
             CpuStatisticsAccess.Require(exported is BitString exportedBits && OrdinaryBinaryTestAccess.Storage(exportedBits) is null && OrdinaryBinaryTestAccess.Owner(exportedBits) is null);
             CpuStatisticsAccess.Require(heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 0);
             frame.Clear(slot);
-            ProcessTermCollection508 result = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
+            ProcessTermCollection result = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
             CpuStatisticsAccess.Require(result.ReclaimedPayloadWords == 0 && result.ReclaimedAllocationWords567 == OrdinaryBinaryCaseNames.HeaderWords);
             await owner.Retired.WaitAsync(OrdinaryBinaryCaseNames.Timeout);
             CpuStatisticsAccess.Require(((BitString)exported).ToArray().SequenceEqual(expected));
@@ -68,7 +68,7 @@ public static class OrdinaryBinaryChecks
     public static async Task PreserveSmallReferenceShape()
     {
         await using var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
+        var heap = new ProcessTermHeap(runtime);
         try
         {
             using var frame = heap.Enter();
@@ -78,7 +78,7 @@ public static class OrdinaryBinaryChecks
             frame.SetPrepared(slot, input);
             var value = (BitString)frame.Read(slot);
             CpuStatisticsAccess.Require(HeapBitStringTestAccess.Storage(value) is null);
-            CpuStatisticsAccess.Require(OrdinaryBinaryTestAccess.Storage(value) is ProcessTermSequence506);
+            CpuStatisticsAccess.Require(OrdinaryBinaryTestAccess.Storage(value) is ProcessTermSequence);
             CpuStatisticsAccess.Require(HeapBitStringTestAccess.HasSubBits(value)
                 && OrdinaryBinaryTestAccess.ReferencedBytes(value) == OrdinaryBinaryCaseNames.Bytes);
             CpuStatisticsAccess.Require(heap.AllocationSnapshot567.NurseryAllocationWords == OrdinaryBinaryCaseNames.HeaderWords);
@@ -100,9 +100,9 @@ public static class OrdinaryBinaryChecks
     public static async Task GraphTransferAndHostEscape()
     {
         await using var runtime = new ProcessRuntime();
-        var source = new ProcessTermHeap506(runtime);
-        var target = new ProcessTermHeap506(runtime);
-        RuntimeProcessPayload641? graph = null;
+        var source = new ProcessTermHeap(runtime);
+        var target = new ProcessTermHeap(runtime);
+        RuntimeProcessPayload? graph = null;
         try
         {
             using var first = source.Enter();
@@ -112,7 +112,7 @@ public static class OrdinaryBinaryChecks
             first.SetPrepared(sourceSlot, new BitString(expected));
             var original = (BitString)first.Read(sourceSlot);
             var owner = (OrdinaryBinaryBacking)OrdinaryBinaryTestAccess.Owner(original)!;
-            graph = RuntimeProcessPayload641.Prepare641(runtime, null, original);
+            graph = RuntimeProcessPayload.Prepare641(runtime, null, original);
             CpuStatisticsAccess.Require(graph.Graph641 is not null);
             first.Clear(sourceSlot);
             CpuStatisticsAccess.Require(source.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == OrdinaryBinaryCaseNames.HeaderWords);
@@ -126,7 +126,7 @@ public static class OrdinaryBinaryChecks
             graph.Close641();
             await graph.Completion641.WaitAsync(OrdinaryBinaryCaseNames.Timeout);
             CpuStatisticsAccess.Require(!owner.Retired.IsCompleted && value.ToArray().SequenceEqual(expected));
-            Term host = OwnedTermDetachedCopy506.CopyAtomics586(runtime, value, true);
+            Term host = OwnedTermDetachedCopy.CopyAtomics586(runtime, value, true);
             second.Clear(targetSlot);
             CpuStatisticsAccess.Require(target.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == OrdinaryBinaryCaseNames.HeaderWords);
             await owner.Retired.WaitAsync(OrdinaryBinaryCaseNames.Timeout);
@@ -145,8 +145,8 @@ public static class OrdinaryBinaryChecks
     public static async Task VmCloseWaitsRealInterest()
     {
         var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
-        ProcessTermFrame506? frame = heap.Enter();
+        var heap = new ProcessTermHeap(runtime);
+        ProcessTermFrame? frame = heap.Enter();
         Task? shutdown = null;
         try
         {

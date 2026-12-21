@@ -3,7 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessRuntime
 {
     private readonly object ownedTermOwnersGate506 = new();
-    private readonly Dictionary<ProcessContext, ProcessTermHeap506> ownedTermOwners506 = new();
+    private readonly Dictionary<ProcessContext, ProcessTermHeap> ownedTermOwners506 = new();
     private bool ownedTermOwnersClosing506;
 
     private void RegisterOwnedTermContext506(ProcessContext context)
@@ -21,7 +21,7 @@ public sealed partial class ProcessRuntime
     {
         if (!ReferenceEquals(context.Runtime, this) || !RuntimeActorExecutionTurn.IsOwnedBy(context)
             || !context.OwnedExecutionEnabled683 || OwnedTermsPilot506)
-            throw new InvalidOperationException(RuntimeProcessPayloadNames641.Invalid);
+            throw new InvalidOperationException(RuntimeProcessPayloadNames.Invalid);
         lock (ownedTermOwnersGate506)
         {
             // Same gate as the real closing snapshot. A losing entrant creates
@@ -55,7 +55,7 @@ public sealed partial class ProcessRuntime
 
     private Task DrainOwnedTermContexts506()
     {
-        KeyValuePair<ProcessContext, ProcessTermHeap506>[] owners;
+        KeyValuePair<ProcessContext, ProcessTermHeap>[] owners;
         lock (ownedTermOwnersGate506)
         {
             ownedTermOwnersClosing506 = true;
@@ -71,7 +71,7 @@ public sealed partial class ProcessRuntime
 
     private void RequireOwnedTermShutdownCaller506()
     {
-        if (OwnedTermInvocation506.HasActiveFor506(this))
-            throw new InvalidOperationException(ProcessTerm506Names.SelfShutdown);
+        if (OwnedTermInvocation.HasActiveFor506(this))
+            throw new InvalidOperationException(ProcessTermNames.SelfShutdown);
     }
 }

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // Provenance is established by the internal runtime constructor, never by
     // matching public node/creation/numeric values or reading a foreign heap.
@@ -9,23 +9,23 @@ internal sealed partial class ProcessTermHeap506
             && value is ReferenceTerm { IsLocalPid775: true } reference
             && ReferenceEquals(reference.LocalIdentity, runtime.LocalIdentity);
 
-    internal ReferenceTerm CreatePidReference775(ReferenceTerm source, ProcessTermConstruction514 construction)
+    internal ReferenceTerm CreatePidReference775(ReferenceTerm source, ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate))
-            throw new InvalidOperationException(CellStorage526Names.GateRequired);
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
         if (!IsLocalPidReference775(source)
             || source.OwnedStorage562 is { } storage && !ReferenceEquals(storage.Owner, this))
-            throw new InvalidOperationException(PidReference775Names.Provenance);
+            throw new InvalidOperationException(PidReferenceNames.Provenance);
         RequireReferencePlatform562();
         IReadOnlyList<uint> words = source.Words;
         if (!ReferenceTerm.HasLocalPidNumbers775(words))
-            throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
-        ProcessTermSequence506 payload = AllocateEncoded526(
+            throw new InvalidOperationException(CellStorageNames.InvalidHeader);
+        ProcessTermSequence payload = AllocateEncoded526(
             [],
-            [PidReference775Names.Header],
+            [PidReferenceNames.Header],
             IntPtr.Size == sizeof(uint)
                 ? NativeWordLayout.PackUints([words[0], words[1], words[2], checked((uint)(words[3] | ((ulong)words[4] << ReferenceIdentityLayout.WordBits)))])
-                : [((nuint)words[0] << ReferenceIdentityLayout.WordBits) | OrdinaryReference562Names.Marker,
+                : [((nuint)words[0] << ReferenceIdentityLayout.WordBits) | OrdinaryReferenceNames.Marker,
                 words[1] | ((nuint)words[2] << ReferenceIdentityLayout.WordBits),
                 words[ReferenceIdentityLayout.PidOwnerLowWord] | ((nuint)words[ReferenceIdentityLayout.PidOwnerHighWord] << ReferenceIdentityLayout.WordBits)]
         );
@@ -45,15 +45,15 @@ internal sealed partial class ProcessTermHeap506
 
     // Caller already validated this registered live block under H. Header and
     // all five numbers are read from native cells on every public numeric read.
-    private bool TryReadPidReferenceWords775(ProcessTermSequence506 payload, out IReadOnlyList<uint>? numbers)
+    private bool TryReadPidReferenceWords775(ProcessTermSequence payload, out IReadOnlyList<uint>? numbers)
     {
         numbers = null;
-        if (payload.RawPayloadWords556 != PidReference775Names.DataWords)
+        if (payload.RawPayloadWords556 != PidReferenceNames.DataWords)
             return false;
-        if (payload.Count != 0 || payload.HeaderWords526 != PidReference775Names.HeaderWords
-            || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != PidReference775Names.Header)
-            throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
-        int start = checked(payload.AllocationOffset526 + PidReference775Names.HeaderWords);
+        if (payload.Count != 0 || payload.HeaderWords526 != PidReferenceNames.HeaderWords
+            || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != PidReferenceNames.Header)
+            throw new InvalidOperationException(CellStorageNames.InvalidHeader);
+        int start = checked(payload.AllocationOffset526 + PidReferenceNames.HeaderWords);
         if (IntPtr.Size == sizeof(uint))
         {
             uint[] native = [(uint)payload.Slab.Cells.ReadNumeric556(start),
@@ -61,7 +61,7 @@ internal sealed partial class ProcessTermHeap506
                 (uint)payload.Slab.Cells.ReadNumeric556(start + 2),
                 (uint)payload.Slab.Cells.ReadNumeric556(start + 3), 0];
             if (!ReferenceTerm.HasLocalPidNumbers775(native))
-                throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+                throw new InvalidOperationException(CellStorageNames.InvalidHeader);
             numbers = Array.AsReadOnly(native);
 
             return true;
@@ -69,13 +69,13 @@ internal sealed partial class ProcessTermHeap506
         nuint first = payload.Slab.Cells.ReadNumeric556(start);
         nuint second = payload.Slab.Cells.ReadNumeric556(checked(start + 1));
         nuint third = payload.Slab.Cells.ReadNumeric556(checked(start + 2));
-        if ((uint)first != OrdinaryReference562Names.Marker)
-            throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+        if ((uint)first != OrdinaryReferenceNames.Marker)
+            throw new InvalidOperationException(CellStorageNames.InvalidHeader);
         uint[] words = [(uint)(first >> ReferenceIdentityLayout.WordBits),
             (uint)second, (uint)(second >> ReferenceIdentityLayout.WordBits),
             (uint)third, (uint)(third >> ReferenceIdentityLayout.WordBits)];
         if (!ReferenceTerm.HasLocalPidNumbers775(words))
-            throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+            throw new InvalidOperationException(CellStorageNames.InvalidHeader);
         numbers = Array.AsReadOnly(words);
 
         return true;

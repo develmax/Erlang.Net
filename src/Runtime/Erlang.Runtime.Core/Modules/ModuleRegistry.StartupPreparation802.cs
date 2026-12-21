@@ -35,12 +35,12 @@ public sealed partial class ModuleRegistry
                 ModuleCodeImage? current = RequireStartupOwner(choice);
                 ModuleCodeImage? expected = plan.BootstrapImages.GetValueOrDefault(choice.Module);
                 if (!ReferenceEquals(current, expected))
-                    throw new InvalidOperationException(StartupPreparation802Names.Changed);
+                    throw new InvalidOperationException(StartupPreparationNames.Changed);
                 var actualBindings = functions.Where(entry => entry.Key.Module == choice.Module).ToArray();
                 var expectedBindings = plan.BootstrapBindings802.Where(entry => entry.Key.Module == choice.Module).ToArray();
                 if (actualBindings.Length != expectedBindings.Length || actualBindings.Any(entry =>
                     !plan.BootstrapBindings802.TryGetValue(entry.Key, out ErlangFunction? body) || !ReferenceEquals(body, entry.Value)))
-                    throw new InvalidOperationException(StartupPreparation802Names.Changed);
+                    throw new InvalidOperationException(StartupPreparationNames.Changed);
             }
         }
     }

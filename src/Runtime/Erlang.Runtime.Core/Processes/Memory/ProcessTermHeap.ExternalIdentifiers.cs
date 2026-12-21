@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal bool CanOwnExternalIdentifier(Term source)
         => source switch
@@ -11,7 +11,7 @@ internal sealed partial class ProcessTermHeap506
             _ => false
         };
 
-    internal Term CreateExternalIdentifier(Term source, ProcessTermConstruction514 construction, PreparedExternalIdentifier prepared)
+    internal Term CreateExternalIdentifier(Term source, ProcessTermConstruction construction, PreparedExternalIdentifier prepared)
     {
         if (!Monitor.IsEntered(Gate) || closing || !frames.Contains(construction.Frame517)
             || construction.Frame517.IsDisposed || !construction.Contains(source) || !CanOwnExternalIdentifier(source))
@@ -21,8 +21,8 @@ internal sealed partial class ProcessTermHeap506
         magicReferences576.EnsureCapacity(checked(magicReferences576.Count + 1));
         magicAddresses576.EnsureCapacity(checked(magicAddresses576.Count + 1));
         PhysicalNodeLease? lease = prepared.Node.Retain();
-        NativeOffheapHeader576? owned = null;
-        ProcessTermSequence506? block = null;
+        NativeOffheapHeader? owned = null;
+        ProcessTermSequence? block = null;
         nint previous = magicOffHeap576;
         bool byIdentity = false, byAddress = false, linked = false;
         try
@@ -50,9 +50,9 @@ internal sealed partial class ProcessTermHeap506
             lease = null;
             Term result = prepared.Kind switch
             {
-                NativeOffheapKind576.ExternalPid => new Pid(block),
-                NativeOffheapKind576.ExternalPort => new PortTerm(block),
-                NativeOffheapKind576.ExternalReference => new ReferenceTerm((IOwnedExternalIdentifierStorage)block),
+                NativeOffheapKind.ExternalPid => new Pid(block),
+                NativeOffheapKind.ExternalPort => new PortTerm(block),
+                NativeOffheapKind.ExternalReference => new ReferenceTerm((IOwnedExternalIdentifierStorage)block),
                 _ => throw new InvalidOperationException(ExternalIdentifierLayout.Invalid)
             };
             construction.Publish(result);
@@ -71,27 +71,27 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    private NativeOffheapHeader576 RequireExternalIdentifier(ProcessTermSequence506 block)
+    private NativeOffheapHeader RequireExternalIdentifier(ProcessTermSequence block)
     {
         if (!ReferenceEquals(block.Owner, this) || !blocks.TryGetValue(block.Identity, out var live) || !ReferenceEquals(live, block))
-            throw new ObjectDisposedException(nameof(ProcessTermSequence506));
+            throw new ObjectDisposedException(nameof(ProcessTermSequence));
         if (!magicReferences576.TryGetValue(block.Identity, out var entry) || !ExternalIdentifierLayout.IsKind(entry.Kind))
             throw new InvalidOperationException(ExternalIdentifierLayout.Invalid);
 
         return RequireNativeOffheapHeader576(block, entry.Kind);
     }
 
-    internal LocalNodeSnapshot ReadExternalIdentity(ProcessTermSequence506 block)
+    internal LocalNodeSnapshot ReadExternalIdentity(ProcessTermSequence block)
     {
         lock (Gate) return RequireExternalIdentifier(block).ExternalNode!.Snapshot;
     }
 
-    internal ulong ReadExternalId(ProcessTermSequence506 block)
+    internal ulong ReadExternalId(ProcessTermSequence block)
     {
         lock (Gate)
         {
             var entry = RequireExternalIdentifier(block);
-            if (entry.Kind == NativeOffheapKind576.ExternalReference || block.AllocationWords526 != ExternalIdentifierLayout.HeadWords + NativeWordLayout.DoubleWords)
+            if (entry.Kind == NativeOffheapKind.ExternalReference || block.AllocationWords526 != ExternalIdentifierLayout.HeadWords + NativeWordLayout.DoubleWords)
                 throw new InvalidOperationException(ExternalIdentifierLayout.Invalid);
 
             int start = block.AllocationOffset526 + ExternalIdentifierLayout.DataWord;
@@ -102,12 +102,12 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal IReadOnlyList<uint> ReadExternalReferenceWords(ProcessTermSequence506 block)
+    internal IReadOnlyList<uint> ReadExternalReferenceWords(ProcessTermSequence block)
     {
         lock (Gate)
         {
             var entry = RequireExternalIdentifier(block);
-            if (entry.Kind != NativeOffheapKind576.ExternalReference) throw new InvalidOperationException(ExternalIdentifierLayout.Invalid);
+            if (entry.Kind != NativeOffheapKind.ExternalReference) throw new InvalidOperationException(ExternalIdentifierLayout.Invalid);
             int start = block.AllocationOffset526 + ExternalIdentifierLayout.DataWord;
             uint count = (uint)block.Slab.Cells.ReadNumeric556(start);
             if (count < ReferenceIdentityLayout.MinimumWords || count > ReferenceIdentityLayout.MaximumWords

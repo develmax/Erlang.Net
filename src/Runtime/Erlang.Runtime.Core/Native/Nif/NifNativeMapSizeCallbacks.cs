@@ -13,7 +13,7 @@ internal static unsafe class NifNativeMapSizeCallbacks
             var owner = NifNativeCallEnvironment.ResolveTermOwner(term, env);
             var value = owner.GetValue(term);
             int count = value.StaticTerm is MapTerm map ? map.Entries.Count
-                : value.Pending is NifNativeMapNode504 pending ? pending.Entries.Count : -1;
+                : value.Pending is NifNativeMapNode pending ? pending.Entries.Count : -1;
             if (count < 0)
                 return 0;
             if (size == null)

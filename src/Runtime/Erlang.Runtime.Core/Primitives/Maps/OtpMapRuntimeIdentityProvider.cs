@@ -234,13 +234,13 @@ internal sealed class OtpMapRuntimeIdentityProvider(
         runtime.RequireMapHashOpen();
     }
 
-    internal HamtHashLeases429 TransferHamtLeases429(HamtIndexOwner429 owner)
+    internal HamtHashLeases TransferHamtLeases429(HamtIndexOwner owner)
     {
         lock (scopeGate)
         {
             RequireOpen();
-            var row = new HamtHashLeaseRow429(nodeLeases.Values.ToArray(), owner);
-            var transferred = new HamtHashLeases429(row);
+            var row = new HamtHashLeaseRow(nodeLeases.Values.ToArray(), owner);
+            var transferred = new HamtHashLeases(row);
             owner.RegisterLeases(row);
             closed = true;
             nodeLeases.Clear();

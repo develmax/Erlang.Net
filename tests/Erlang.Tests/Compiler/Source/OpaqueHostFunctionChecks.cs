@@ -11,7 +11,7 @@ internal static class OpaqueHostFunctionChecks
     private static async Task Run(bool provider)
     {
         using var artifact = GeneratedModuleCompiler.Compile(OpaqueHostFunctionNames.Source);
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(false);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(false);
         artifact.Definition.Register(runtime.Modules);
         int invoked = 0, metadataCalls = 0;
         Term captured = Term.Tuple(Term.A(OpaqueHostFunctionNames.State), Term.I(OpaqueHostFunctionNames.Result));

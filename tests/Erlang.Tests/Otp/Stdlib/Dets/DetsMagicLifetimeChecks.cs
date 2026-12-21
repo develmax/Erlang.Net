@@ -15,7 +15,7 @@ internal static class DetsMagicLifetimeChecks
         byte[] observer = File.ReadAllBytes(Path.Combine(capture, "dets_magic_cases.beam"));
         Term expected = ExternalTermFormat.Decode(File.ReadAllBytes(Path.Combine(capture, "original.etf")));
         await using var runtime = new ProcessRuntime();
-        await EtsCompiled419Access.Initialize(runtime);
+        await EtsCompiledAccess.Initialize(runtime);
         using PreparedBeamImage image = runtime.Modules.PrepareBeam(observer,
             new BeamDependencySelection(["dets_magic_cases", "erlang", "ets"]));
         await runtime.InitializeModulesAsync(registry =>

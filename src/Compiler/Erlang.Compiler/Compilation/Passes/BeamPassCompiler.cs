@@ -66,7 +66,7 @@ internal sealed partial class BeamPassCompiler
             ".",
             [],
             [],
-            RecordedCompileOptions: [Term.A("deterministic")],
+            RecordedCompileOptions: [Term.A(CompilerOptionNames.Deterministic)],
             EmitAbstractCode: false
         );
 
@@ -252,13 +252,13 @@ internal sealed partial class BeamPassCompiler
         // compile:forms/2 adds binary when entering the driver. The release
         // options themselves are preserved separately in CInf and Dbgi.
         var arguments = Cons.From([
-            Term.A("binary"),
+            Term.A(CompilerOptionNames.Binary),
             .. BeamReleaseMetadataWriter.ReadCompileOptions(profile),
-            Term.Tuple(Term.A("source"), Term.String(profile.SourcePath)),
-            Term.A("binary"),
-            Term.A("no_spawn_compiler_process"),
-            Term.A("return_errors"),
-            Term.A("return_warnings")
+            Term.Tuple(Term.A(CompilerOptionNames.Source), Term.String(profile.SourcePath)),
+            Term.A(CompilerOptionNames.Binary),
+            Term.A(CompilerOptionNames.NoSpawnCompilerProcess),
+            Term.A(CompilerOptionNames.ReturnErrors),
+            Term.A(CompilerOptionNames.ReturnWarnings)
         ]);
 
         return Pass_compile.Run_expand_opts_1(ToValue(arguments));

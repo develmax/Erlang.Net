@@ -31,10 +31,10 @@ internal static class BeamReleaseMetadataWriter
         IReadOnlyDictionary<Term, Term> executableFiles
     )
     {
-        Term debugOption = Term.A("debug_info");
-        Term[] includes = profile.IncludeDirectories.Select(path => (Term)Term.Tuple(Term.A("i"), Term.String(path))).ToArray();
+        Term debugOption = Term.A(CompilerOptionNames.DebugInfo);
+        Term[] includes = profile.IncludeDirectories.Select(path => (Term)Term.Tuple(Term.A(CompilerOptionNames.IncludeDirectory), Term.String(path))).ToArray();
         Term[] warnings = profile.WarningOptions.Select(option => (Term)Term.A(option)).ToArray();
-        var debugOptions = new List<Term> { Term.Tuple(Term.A("cwd"), Term.String(profile.WorkingDirectory)) };
+        var debugOptions = new List<Term> { Term.Tuple(Term.A(CompilerOptionNames.WorkingDirectory), Term.String(profile.WorkingDirectory)) };
         debugOptions.AddRange(includes);
         debugOptions.Add(debugOption);
         int beforeInsertion = profile.WarningsBeforeInsertion ?? warnings.Length;
@@ -60,8 +60,8 @@ internal static class BeamReleaseMetadataWriter
     }
 
     private static Term DebugTerm(Term forms, Term options) => Term.Tuple(
-        Term.A("debug_info_v1"),
-        Term.A("erl_abstract_code"),
+        Term.A(CompilerOptionNames.DebugInfoVersion),
+        Term.A(CompilerOptionNames.AbstractCode),
         Term.Tuple(forms, options)
     );
 
@@ -87,13 +87,13 @@ internal static class BeamReleaseMetadataWriter
     )
     {
         var options = ReadCompileOptions(profile);
-        Term fromAssembly = Term.A("from_asm");
+        Term fromAssembly = Term.A(CompilerOptionNames.FromAssembly);
         if (companion is null)
         {
             var effectiveOptions = options.Where(option => !option.Equals(fromAssembly)).ToArray();
             var payload = Term.Tuple(
-                Term.A("debug_info_v1"),
-                Term.A("erl_abstract_code"),
+                Term.A(CompilerOptionNames.DebugInfoVersion),
+                Term.A(CompilerOptionNames.AbstractCode),
                 Term.Tuple(Nil.Value, Cons.From(effectiveOptions))
             );
 
@@ -122,8 +122,8 @@ internal static class BeamReleaseMetadataWriter
 
     private static Term InsertedAttribute(BeamReleaseBuildProfile profile) =>
         Term.Tuple(
-            Term.A("attribute"),
-            Term.A("insert"),
+            Term.A(CompilerOptionNames.Attribute),
+            Term.A(CompilerOptionNames.Insert),
             Term.A(profile.InsertedAttributeName),
             Term.String(profile.InsertedVersion!)
         );
@@ -137,18 +137,18 @@ internal static class BeamReleaseMetadataWriter
             return recorded;
         }
 
-        var options = new List<Term> { Term.A("debug_info") };
+        var options = new List<Term> { Term.A(CompilerOptionNames.DebugInfo) };
         if (profile.RecordedDefinitions is not null)
         {
-            options.AddRange(profile.RecordedDefinitions.Select(entry => Term.Tuple(Term.A("d"), Term.A(entry.Key), entry.Value)));
+            options.AddRange(profile.RecordedDefinitions.Select(entry => Term.Tuple(Term.A(CompilerOptionNames.Definition), Term.A(entry.Key), entry.Value)));
         }
 
-        options.AddRange(profile.IncludeDirectories.Select(path => Term.Tuple(Term.A("i"), Term.String(path))));
+        options.AddRange(profile.IncludeDirectories.Select(path => Term.Tuple(Term.A(CompilerOptionNames.IncludeDirectory), Term.String(path))));
         int beforeInsertion = profile.WarningsBeforeInsertion ?? profile.WarningOptions.Count;
         options.AddRange(profile.WarningOptions.Take(beforeInsertion).Select(option => Term.A(option)));
         if (profile.InsertedVersion is not null)
         {
-            options.Add(Term.Tuple(Term.A("parse_transform"), Term.A("sys_pre_attributes")));
+            options.Add(Term.Tuple(Term.A(CompilerOptionNames.ParseTransform), Term.A(CompilerOptionNames.PreAttributes)));
             options.Add(InsertedAttribute(profile));
         }
 
@@ -159,8 +159,8 @@ internal static class BeamReleaseMetadataWriter
 
     private static byte[] CompileInfo(BeamReleaseBuildProfile profile, IReadOnlyList<Term> options) =>
         ExternalTermFormat.Encode(Cons.From([
-            Term.Tuple(Term.A("version"), Term.String(profile.CompilerVersion)),
-            Term.Tuple(Term.A("options"), Cons.From(options)),
-            Term.Tuple(Term.A("source"), Term.String(profile.SourcePath))
+            Term.Tuple(Term.A(CompilerOptionNames.Version), Term.String(profile.CompilerVersion)),
+            Term.Tuple(Term.A(CompilerOptionNames.Options), Cons.From(options)),
+            Term.Tuple(Term.A(CompilerOptionNames.Source), Term.String(profile.SourcePath))
         ]));
 }

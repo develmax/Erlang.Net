@@ -14,7 +14,7 @@ internal sealed partial class SequenceTracing
         }
         while (true)
         {
-            ProcessMessageQueueDataMode411 mode;
+            ProcessMessageQueueDataMode mode;
             long policy;
             lock (gate)
             {
@@ -137,7 +137,7 @@ internal sealed partial class SequenceTracing
             message
         );
         PreparedMailboxMessage prepared = plan!.BindNotification(notification);
-        using var publication = MailboxPublicationScope593.Forward(runtime, prepared.Graph);
+        using var publication = MailboxPublicationScope.Forward(runtime, prepared.Graph);
         plan.Recipient.Mailbox.SendTracedSnapshot593(
             prepared.Value,
             null,

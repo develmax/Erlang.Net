@@ -8,20 +8,20 @@ public sealed partial class ProcessRuntime
         string reason,
         bool monitor,
         bool request,
-        RuntimeProcessPayload641? input641 = null
+        RuntimeProcessPayload? input641 = null
     )
     {
         lock (gate)
         {
             owner.Cancellation.ThrowIfCancellationRequested();
             RequireAlive(owner.Self);
-            ReferenceTerm reference = reason == DistSpawn430Names.BadOptions ? MakeReference() : ReserveConnectedSpawnReference(owner, options.Spawn);
+            ReferenceTerm reference = reason == DistSpawnNames.BadOptions ? MakeReference() : ReserveConnectedSpawnReference(owner, options.Spawn);
             if (options.ErrorReply) SendMonitorPayload641(
                 owner,
                 Term.Tuple(
                     input641 is null ? options.Tag : ((TupleTerm)input641.Value641).Items[0],
                     reference,
-                    Term.A(DistSpawn430Names.Error),
+                    Term.A(DistSpawnNames.Error),
                     Term.A(reason)
                 ),
                 null,

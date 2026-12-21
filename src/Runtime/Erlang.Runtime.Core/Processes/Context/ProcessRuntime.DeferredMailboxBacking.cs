@@ -10,7 +10,7 @@ public sealed partial class ProcessRuntime
     {
         DeferredMailboxAdmission? ready = null;
         PreparedMailboxMessage? prepared = null, sourceHold = null;
-        MailboxPublicationScope593? publication = null;
+        MailboxPublicationScope? publication = null;
         Exception? failure = null, inputFailure = null, completionFailure = null;
         Exception? publicationFailure = null, preparedFailure = null, sourceHoldFailure = null, payloadFailure = null;
         bool primaryAfterInput = false;
@@ -142,7 +142,7 @@ public sealed partial class ProcessRuntime
             Term source = ready.Message;
             while (true)
             {
-                ProcessMessageQueueDataMode411 mode;
+                ProcessMessageQueueDataMode mode;
                 long revision;
                 lock (gate)
                 {
@@ -217,7 +217,7 @@ public sealed partial class ProcessRuntime
                     sourceHold = null;
                     old.DisposeAsync().GetAwaiter().GetResult();
                 }
-                publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+                publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                 var actual = ready with { Message = prepared.Value, BackingPublication = publication };
                 ReleaseInput(); // BEFORE admission, OUTSIDE R/M, exactly once.
                 if (inputFailure is not null) ExceptionDispatchInfo.Capture(inputFailure).Throw();
@@ -254,7 +254,7 @@ public sealed partial class ProcessRuntime
             var held = prepared ?? sourceHold!;
             if (held.Graph.RootWork593.TakeRecipientPreparation(owner.Mailbox.PayloadRetirements593) is { } fragment)
                 fragment.DisposeAsync().GetAwaiter().GetResult();
-            publication ??= MailboxPublicationScope593.Forward(this, held.Graph);
+            publication ??= MailboxPublicationScope.Forward(this, held.Graph);
             var portable = ready with { Message = held.Graph.ObservationValue!, BackingPublication = publication };
             ReleaseInput();
             if (inputFailure is not null) ExceptionDispatchInfo.Capture(inputFailure).Throw();

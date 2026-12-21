@@ -1,11 +1,11 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     private bool IsImmutableLiteralEdges397(Term value)
     {
         if (IsImmutableReadonlyCaptureClosure138(value)) return true;
-        if (Storage(value) is ProcessTermSequence506 block)
+        if (Storage(value) is ProcessTermSequence block)
         {
             if (!ReferenceEquals(block.Owner, this)) return false;
             _ = IsOwnedLocal(value);
@@ -15,7 +15,7 @@ internal sealed partial class ProcessTermHeap506
         }
 
         // Exact sealed CLR leaf used by new_connection. Its Entry payload is
-        // not a term edge in NativeMapOwnedRoots510/ReadChildren. This grants
+        // not a term edge in NativeMapOwnedRoots/ReadChildren. This grants
         // ONLY stable literal traversal shape, never lifetime/copy authority.
         return value is ResourceReferenceTerm { ResourceKind: ReferenceResourceKind.DistributionEntry } resource
             && Storage(resource) is null && ReferenceEquals(resource.Entry.Owner, runtime.ReferenceResources)

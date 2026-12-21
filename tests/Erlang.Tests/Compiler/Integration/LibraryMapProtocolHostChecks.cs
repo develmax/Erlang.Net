@@ -43,7 +43,7 @@ internal static class LibraryMapProtocolHostChecks
         var map = new MapTerm(new Dictionary<Term, Term> { [first] = Term.I(1), [second] = Term.I(2) });
         Term pairs = Cons.From(keys.Select(key => Term.Tuple(key, map.Get(key))));
         await using ProcessRuntime runtime = await Start();
-        await DebugSame420HostAccess.Initialize(runtime);
+        await DebugSameHostAccess.Initialize(runtime);
         using var guest = Erlang.Differential.GeneratedModuleCompiler.Compile(GuestSource520, GuestFile520);
         guest.Definition.Register(runtime.Modules);
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);

@@ -303,8 +303,8 @@ public static class NifReallocationHostChecks
             Require(retained.JoinedOwners == NifAllocationDomainHostParameters.SimultaneousOwners && retained.Allocations.Count == 2);
             Read(pointer, NifReallocationHostParameters.AfterZero);
             Read(other, NifReallocationHostParameters.OtherGrown);
-            NativeResourceArena528Access.Free(pointer);
-            NativeResourceArena528Access.Free(other);
+            NativeResourceArenaAccess.Free(pointer);
+            NativeResourceArenaAccess.Free(other);
             var closed = NifAllocationDomainHostBridge.Snapshot(runtime);
             Require(closed.JoinedOwners == 0 && closed.Allocations.Count == 0);
             Coherent(closed.Allocations);

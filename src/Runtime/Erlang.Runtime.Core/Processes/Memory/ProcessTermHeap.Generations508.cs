@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     private readonly HashSet<long> oldBlocks508 = new();
     private long highWaterIdentity508;
@@ -9,7 +9,7 @@ internal sealed partial class ProcessTermHeap506
     private long reclaimedPayloadWords508;
     private long reclaimedAllocationWords567;
 
-    internal ProcessTermGenerationSnapshot508 GenerationSnapshot508
+    internal ProcessTermGenerationSnapshot GenerationSnapshot508
     {
         get
         {
@@ -41,9 +41,9 @@ internal sealed partial class ProcessTermHeap506
     // block child, so no write barrier or unregistered CLR-stack root is assumed.
     // Only explicit safe points may call it; Allocate cannot collect while a
     // partially imported graph has unpublished intermediate payload blocks.
-    internal ProcessTermCollection508 CollectGeneration508(bool requestedMajor, ushort fullSweepAfter)
+    internal ProcessTermCollection CollectGeneration508(bool requestedMajor, ushort fullSweepAfter)
     {
-        if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteral800Names.Immutable);
+        if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
         int participant = runtime.CurrentGcParticipant();
         using var microstate = RuntimeMicrostateExecution.EnterState(runtime.Statistics.Microstates, RuntimeMicrostate.Gc);
         lock (Gate)
@@ -59,7 +59,7 @@ internal sealed partial class ProcessTermHeap506
                 // retire that whole unreachable old graph.
                 foreach (long id in oldBlocks508)
                 {
-                    ProcessTermSequence506 block = blocks[id];
+                    ProcessTermSequence block = blocks[id];
                     if (recordDefinitions.TryGetValue(id, out var recordDefinition)) pending.Push(recordDefinition);
                     for (int index = 0; index < block.Count; index++)
                         pending.Push(block.Slab.Cells[block.Offset + index]!);
@@ -75,12 +75,12 @@ internal sealed partial class ProcessTermHeap506
                     _ = IsOwnedLocal(term);
                     marked.Add(block.Identity);
                 }
-                foreach (Term child in NativeMapOwnedRoots510.Children(term))
+                foreach (Term child in NativeMapOwnedRoots.Children(term))
                     pending.Push(child);
             }
             MarkResourceBinaryNodes577(seen, major, marked);
-            ProcessNativeCollection524? nativeCollection = PrepareNativeCollection524(seen, major, marked);
-            MagicReferenceSweep576? magicCollection = PrepareMagicCollection576(marked, major);
+            ProcessNativeCollection? nativeCollection = PrepareNativeCollection524(seen, major, marked);
+            MagicReferenceSweep? magicCollection = PrepareMagicCollection576(marked, major);
             using WritableBinaryCollection writableCollection = PrepareWritableCollection(marked, major);
             long[] dead = blocks.Keys.Where(id => !marked.Contains(id)
                 && (major || !oldBlocks508.Contains(id))).ToArray();
@@ -99,7 +99,7 @@ internal sealed partial class ProcessTermHeap506
             ForgetRecordDefinitions(dead);
             foreach (long id in dead)
             {
-                ProcessTermSequence506 block = blocks[id];
+                ProcessTermSequence block = blocks[id];
                 ReleaseAllocation519(block.Slab, block.AllocationOffset526, block.AllocationWords526);
                 blocks.Remove(id);
                 ReleaseLiteralBlock801(id);

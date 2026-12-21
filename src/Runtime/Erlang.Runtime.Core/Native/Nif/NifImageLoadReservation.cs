@@ -10,12 +10,12 @@ internal sealed class NifImageLoadReservation : IAsyncDisposable
     private readonly NifImageBindingReservation bindingReservation;
     private readonly TaskCompletionSource<Task> operation = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private int state;
-    private NifNativeUpgradeOperation544? nativeUpgrade544;
+    private NifNativeUpgradeOperation? nativeUpgrade544;
 
-    internal void AttachNativeUpgrade544(NifNativeUpgradeOperation544 operation)
+    internal void AttachNativeUpgrade544(NifNativeUpgradeOperation operation)
     {
         if (Interlocked.CompareExchange(ref nativeUpgrade544, operation, null) is not null)
-            throw new InvalidOperationException(NifNativeTransition544Names.Admission);
+            throw new InvalidOperationException(NifNativeTransitionNames.Admission);
     }
 
     internal NifImageLoadReservation(
@@ -45,10 +45,10 @@ internal sealed class NifImageLoadReservation : IAsyncDisposable
 
     internal bool DriverIsRunning => Volatile.Read(ref state) != NifImageAdmissionStates.Closed;
 
-    internal NifNativeBindingTransition544 PrepareNativeUpgrade544(
-        NifPreparedImageBindings544 prepared,
+    internal NifNativeBindingTransition PrepareNativeUpgrade544(
+        NifPreparedImageBindings prepared,
         NifNativeLibraryOwner candidate,
-        NativeResourceLoadTransaction527 resources
+        NativeResourceLoadTransaction resources
     ) => permission.Run(() => registry.PrepareNativeUpgrade544(
         this,
         bindingReservation,

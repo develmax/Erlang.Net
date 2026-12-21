@@ -9,7 +9,7 @@ internal sealed class PreparedOrdinarySequenceSend : IAsyncDisposable
     private readonly Term destination;
     private readonly Term message;
     internal SequenceTraceSendPreview Preview { get; }
-    internal PreparedSequenceTraceTransport641? Transport641 { get; }
+    internal PreparedSequenceTraceTransport? Transport641 { get; }
     internal PreparedSequenceTraceOutput? Output { get; }
     internal SequenceTraceToken? Token => Transport641?.Token;
 
@@ -18,7 +18,7 @@ internal sealed class PreparedOrdinarySequenceSend : IAsyncDisposable
         Term destination,
         Term message,
         SequenceTraceSendPreview preview,
-        PreparedSequenceTraceTransport641? transport,
+        PreparedSequenceTraceTransport? transport,
         PreparedSequenceTraceOutput? output
     )
     {
@@ -57,20 +57,20 @@ internal sealed class PreparedOrdinarySequenceSend : IAsyncDisposable
         Term destination,
         Term message,
         SequenceTraceSendPreview preview,
-        ProcessTermBorrow506? borrow
+        ProcessTermBorrow? borrow
     )
     {
         ProcessRuntime runtime = sender.Runtime;
         runtime.AssertSequenceTracePreparation();
         using (borrow)
         {
-            PreparedSequenceTraceTransport641? transport = null;
+            PreparedSequenceTraceTransport? transport = null;
             PreparedSequenceTraceOutput? output = null;
             try
             {
                 if (preview.Next is { } token)
                 {
-                    transport = PreparedSequenceTraceTransport641.Capture(runtime, token);
+                    transport = PreparedSequenceTraceTransport.Capture(runtime, token);
                     if ((token.Flags & SequenceTraceFlags.Send) != 0)
                         output = await runtime.SequenceTracing.PrepareOutputAsync(
                             [token.Label, token.Sender, destination, message], sender.Self

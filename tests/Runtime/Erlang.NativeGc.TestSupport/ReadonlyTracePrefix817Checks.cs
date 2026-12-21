@@ -10,15 +10,15 @@ public static class ReadonlyTracePrefix817Checks
     public static async Task ActualAliasProcessInfoAliasOrder()
     {
         foreach (bool owned in new[] { false, true })
-            foreach (ProcessMessageQueueDataMode411 mode in new[] { ProcessMessageQueueDataMode411.OffHeap, ProcessMessageQueueDataMode411.OnHeap })
+            foreach (ProcessMessageQueueDataMode mode in new[] { ProcessMessageQueueDataMode.OffHeap, ProcessMessageQueueDataMode.OnHeap })
                 await Exercise(owned, mode);
     }
 
-    private static async Task Exercise(bool owned, ProcessMessageQueueDataMode411 mode)
+    private static async Task Exercise(bool owned, ProcessMessageQueueDataMode mode)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
-        await using var target = new ReadonlyTrace817Actor(runtime, ProcessMessageQueueDataMode411.OffHeap);
-        await using var requester = new ReadonlyTrace817Actor(runtime, mode);
+        await using var runtime = NativeOwnedProfile.Create(owned);
+        await using var target = new ReadonlyTraceActor(runtime, ProcessMessageQueueDataMode.OffHeap);
+        await using var requester = new ReadonlyTraceActor(runtime, mode);
         ProcessContext targetContext = await target.Ready.WaitAsync(ReadonlyTracePrefix817CaseNames.Deadline);
         ProcessContext requesterContext = await requester.Ready.WaitAsync(ReadonlyTracePrefix817CaseNames.Deadline);
         ReferenceTerm alias = runtime.CreateAlias(targetContext, false, false);
@@ -38,9 +38,9 @@ public static class ReadonlyTracePrefix817Checks
         runtime.Send(alias, input);
         Mailbox.Entry[] sourceEntries = ReadEntries(targetContext.Mailbox);
         Require(sourceEntries.Length == ReadonlyTracePrefix817CaseNames.ExpectedQueuedEntries
-            && sourceEntries[0].Admission?.Target is PendingAliasAdmission817
-            && sourceEntries[1].Admission?.Target is PendingProcessInfoAdmission817
-            && sourceEntries[2].Admission?.Target is PendingAliasAdmission817);
+            && sourceEntries[0].Admission?.Target is PendingAliasAdmission
+            && sourceEntries[1].Admission?.Target is PendingProcessInfoAdmission
+            && sourceEntries[2].Admission?.Target is PendingAliasAdmission);
         var owners = new[] { BinaryOwner(sourceEntries[0].Value), BinaryOwner(sourceEntries[2].Value) };
         long[] baseline = owners.Select(References).ToArray();
         var states = owners.Select(owner => owner.WritableState).ToArray();
@@ -117,7 +117,7 @@ public static class ReadonlyTracePrefix817Checks
         Require(tuple.Items[0].Equals(Term.A(ProcessTraceNames.Message)) && tuple.Items[1].Equals(target)
             && tuple.Items[2].Equals(Term.A(ProcessTraceNames.Receive)));
         var block = MailboxBackingProbe.Storage(value)!;
-        var heap = (ProcessTermHeap506)block.Owner;
+        var heap = (ProcessTermHeap)block.Owner;
         Require(heap.PhysicalWordSnapshot526.LivePhysicalWords == ReadonlyTracePrefix817CaseNames.OutputPhysicalWords
             && ReferenceEquals(BinaryOwner(tuple.Items[3]), source));
     }

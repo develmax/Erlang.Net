@@ -6,7 +6,7 @@ internal sealed class MailboxPolicyMoveClaim : IDisposable
     internal Term Value { get; }
     internal SequenceTraceToken? Token { get; }
     internal Term? RawToken { get; }
-    internal MailboxEntryCustody593 Custody { get; }
+    internal MailboxEntryCustody Custody { get; }
     internal MailboxPolicyScan Scan { get; }
     internal long ScanRevision { get; }
     private IDisposable? operation;
@@ -14,7 +14,7 @@ internal sealed class MailboxPolicyMoveClaim : IDisposable
     internal MailboxPolicyMoveClaim(
         object node,
         Term value,
-        MailboxEntryCustody593 custody,
+        MailboxEntryCustody custody,
         IDisposable operation,
         MailboxPolicyScan scan,
         long revision,

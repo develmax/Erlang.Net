@@ -7,15 +7,15 @@ public sealed partial class ProcessRuntime
         result = Nil.Value;
         if (query is not Atom atom) return false;
         if (atom.Name == ProcessSchedulerNames.Identity
-            && DirtyNativeThread419.Read(context) != DirtyNativeKind419.Normal)
+            && DirtyNativeThread.Read(context) != DirtyNativeKind.Normal)
         {
-            result = Term.I(DirtyNativeSchedulerNames419.DirtySchedulerIdentity);
+            result = Term.I(DirtyNativeSchedulerNames.DirtySchedulerIdentity);
 
             return true;
         }
-        if (atom.Name is not (DirtyNativeSchedulerNames419.Cpu
-            or DirtyNativeSchedulerNames419.CpuOnline or DirtyNativeSchedulerNames419.Io)) return false;
-        DirtyNativeOwner419 owner;
+        if (atom.Name is not (DirtyNativeSchedulerNames.Cpu
+            or DirtyNativeSchedulerNames.CpuOnline or DirtyNativeSchedulerNames.Io)) return false;
+        DirtyNativeOwner owner;
         lock (gate)
         {
             RequireEtsFoundationActor(context);
@@ -25,8 +25,8 @@ public sealed partial class ProcessRuntime
         // Queries admit the configured physical lanes too. Counts therefore
         // never borrow normal dispatcher capacity or claim nonexistent lanes.
         owner.EnsureStarted();
-        result = Term.I(atom.Name == DirtyNativeSchedulerNames419.Io
-            ? owner.IoWorkerCount522 : DirtyNativeSchedulerNames419.WorkersPerKind);
+        result = Term.I(atom.Name == DirtyNativeSchedulerNames.Io
+            ? owner.IoWorkerCount522 : DirtyNativeSchedulerNames.WorkersPerKind);
 
         return true;
     }

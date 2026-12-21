@@ -9,7 +9,7 @@ internal static class BinarySearchPatterns
         try
         {
             ResourceReferenceTerm identity = context.Runtime.ReferenceResources.CreateBinarySearchPattern(pattern);
-            admitted = OwnedTermInvocation506.AdmitRehydratedBinary598(identity, pattern.Backing598);
+            admitted = OwnedTermInvocation.AdmitRehydratedBinary598(identity, pattern.Backing598);
 
             return Term.Tuple(Term.A(pattern.Tag), admitted);
         }
@@ -36,7 +36,7 @@ internal static class BinarySearchPatterns
         if (input is not TupleTerm tuple)
         {
             BinarySearchPattern built = await BinarySearchCompiler.Compile(context, input);
-            BinaryArenaReader598? reader = null;
+            BinaryArenaReader? reader = null;
             try
             {
                 reader = built.Backing598.Read598();
@@ -64,11 +64,11 @@ internal static class BinarySearchPatterns
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         ReferenceResourceLease<BinarySearchPattern>? resource = context.Runtime.ReferenceResources.AcquireBinarySearchPattern(reference);
         if (resource is null) throw new ErlangException(ErlangErrorReasons.BadArgument);
-        BinaryArenaReader598? pin = null;
+        BinaryArenaReader? pin = null;
         try
         {
             BinarySearchPattern pattern = resource.Value;
-            if (pattern.Tag != tag.Name || !ReferenceEquals(BinaryProgramRoots598.Direct598(reference, context.Runtime), pattern.Backing598))
+            if (pattern.Tag != tag.Name || !ReferenceEquals(BinaryProgramRoots.Direct598(reference, context.Runtime), pattern.Backing598))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             pin = pattern.Backing598.Read598();
             GC.KeepAlive(reference);

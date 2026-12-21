@@ -7,8 +7,8 @@ public sealed partial class ProcessRuntime
         RequireBeamfileActor418(context);
         bool major = argument switch
         {
-            Atom { Name: InternalGarbageCollectionNames428.Minor } => false,
-            Atom { Name: InternalGarbageCollectionNames428.Major } => true,
+            Atom { Name: InternalGarbageCollectionNames.Minor } => false,
+            Atom { Name: InternalGarbageCollectionNames.Major } => true,
             _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
         };
         // Same actor-safe target collector as public process GC; no R/M walk.

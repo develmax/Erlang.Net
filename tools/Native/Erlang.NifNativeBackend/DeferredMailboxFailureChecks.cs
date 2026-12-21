@@ -13,7 +13,7 @@ public static class DeferredMailboxFailureChecks
 
     private static async Task Run(bool prepareFails, bool releaseFails)
     {
-        foreach (ProcessMessageQueueDataMode411 mode in Enum.GetValues<ProcessMessageQueueDataMode411>())
+        foreach (ProcessMessageQueueDataMode mode in Enum.GetValues<ProcessMessageQueueDataMode>())
         {
             await using var runtime = new ProcessRuntime(2);
             var prepareError = new InvalidOperationException();
@@ -79,8 +79,8 @@ public static class DeferredMailboxFailureChecks
                     if (physical is not null)
                     {
                         var storage = MailboxBackingProbe.Storage(physical)!;
-                        if (mode == ProcessMessageQueueDataMode411.OffHeap)
-                            Require(((ProcessTermHeap506)storage.Owner).Snapshot.CapacityWords == 0);
+                        if (mode == ProcessMessageQueueDataMode.OffHeap)
+                            Require(((ProcessTermHeap)storage.Owner).Snapshot.CapacityWords == 0);
                         else
                             _ = context.CollectOwnedGeneration508(true);
                         bool retired = false;

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2632 - Internal type names
+
+[Internal names and evidence](validation/part-2632-types/README.md) cover 2,505 renamed identifiers and two shared test fixture variants. Debug and Release builds passed. All 744 registered MFA cases passed with unchanged inventory.
+
 ## Part 2631 - Multiple library roots and archives
 
 [Windows OTP 29.1.1](validation/part-2631/README.md) matched all 38 library cases including 30 executions per mode and eight compiler rejections. Ordered roots and archive selection are shared by file compilers. P1 passed 30/30 in each mode.

@@ -166,14 +166,14 @@ public static class ListLengthHostChecks
         if (compiled is not null)
             compiled.Definition.Register(runtime.Modules);
         else
-            await PreparedBeamFixtureImages825.PrepareAndPublishAsync(
+            await PreparedBeamFixtureImages.PrepareAndPublishAsync(
                 runtime,
-                [ReceiveLength484Checks.Read(ReceiveLength484Names.HostImage)],
+                [ReceiveLengthChecks.Read(ReceiveLengthNames.HostImage)],
                 new BeamDependencySelection([ErlangModuleNames.Module, ListLengthHostNames.Module]),
                 (registry, images) =>
                 {
                     if (registry.PublishPreparedBeam(images).Status != BeamPublicationStatus.Published)
-                        throw new InvalidOperationException(ReceiveLength484Names.Failure);
+                        throw new InvalidOperationException(ReceiveLengthNames.Failure);
                 }
             );
         await using var observer = new RuntimeNodeFoundationHostActor(runtime);
@@ -310,10 +310,10 @@ public static class ListLengthHostChecks
                     if (priority)
                     {
                         byte[] encoded = ExternalTermFormat.Encode(actual);
-                        Directory.CreateDirectory(ReceiveLength484Names.Output);
-                        File.WriteAllBytes(Path.Combine(ReceiveLength484Names.Output, ReceiveLength484Names.PriorityManaged), encoded);
-                        if (!encoded.AsSpan().SequenceEqual(ReceiveLength484Checks.Read(ReceiveLength484Names.PriorityGolden)))
-                            throw new InvalidOperationException(ReceiveLength484Names.Failure);
+                        Directory.CreateDirectory(ReceiveLengthNames.Output);
+                        File.WriteAllBytes(Path.Combine(ReceiveLengthNames.Output, ReceiveLengthNames.PriorityManaged), encoded);
+                        if (!encoded.AsSpan().SequenceEqual(ReceiveLengthChecks.Read(ReceiveLengthNames.PriorityGolden)))
+                            throw new InvalidOperationException(ReceiveLengthNames.Failure);
                     }
                 }
                 if (!actual.Equals(expected))

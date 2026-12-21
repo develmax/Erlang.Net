@@ -3,13 +3,13 @@ namespace Erlang;
 internal sealed class PreparedConnectedSequenceSend : IAsyncDisposable
 {
     internal SequenceTraceSendPreview Preview { get; }
-    internal PreparedSequenceTraceTransport641? Transport641 { get; }
+    internal PreparedSequenceTraceTransport? Transport641 { get; }
     internal PreparedSequenceTraceOutput? Header { get; }
     internal PreparedSequenceTraceOutput? Arguments { get; }
 
     private PreparedConnectedSequenceSend(
         SequenceTraceSendPreview preview,
-        PreparedSequenceTraceTransport641? transport,
+        PreparedSequenceTraceTransport? transport,
         PreparedSequenceTraceOutput? header,
         PreparedSequenceTraceOutput? arguments
     )
@@ -31,17 +31,17 @@ internal sealed class PreparedConnectedSequenceSend : IAsyncDisposable
         ProcessRuntime runtime = parent.Runtime;
         runtime.AssertSequenceTracePreparation();
         SequenceTraceSendPreview preview;
-        ProcessTermBorrow506? borrow;
+        ProcessTermBorrow? borrow;
         runtime.CaptureSequenceSendPreparation(parent, out preview, out borrow);
         using (borrow)
         {
-            PreparedSequenceTraceTransport641? transport = null;
+            PreparedSequenceTraceTransport? transport = null;
             PreparedSequenceTraceOutput? header = null, arguments = null;
             try
             {
                 if (preview.Next is { } token)
                 {
-                    transport = PreparedSequenceTraceTransport641.Capture(runtime, token);
+                    transport = PreparedSequenceTraceTransport.Capture(runtime, token);
                     if ((token.Flags & SequenceTraceFlags.Send) != 0)
                     {
                         header = await runtime.SequenceTracing.PrepareOutputAsync(

@@ -11,7 +11,7 @@ public static partial class RuntimeNativePrimitiveProviders
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(ReNames411.Foreign);
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(ReNames.Foreign);
         registry.RequireRegexRegistrationCaller411();
         cancellation.ThrowIfCancellationRequested();
         RuntimeRegexEngine411? engine = runtime.BeginRegexInstall411();

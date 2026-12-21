@@ -9,11 +9,11 @@ public sealed partial class RuntimeDistributionPending
         string node,
         SequenceSpawnDescription description,
         ProcessSpawnRequestOptions options,
-        RuntimeProcessPayload641? prepared641 = null
+        RuntimeProcessPayload? prepared641 = null
     )
     {
         var input641 = prepared641?.Borrow641(owner)
-            ?? RuntimeProcessPayload641.Prepare641(runtime, owner, Term.Tuple(options.Tag, options.Spawn.MonitorOptions.Tag));
+            ?? RuntimeProcessPayload.Prepare641(runtime, owner, Term.Tuple(options.Tag, options.Spawn.MonitorOptions.Tag));
         try
         {
             DistributionSpawnRequest request;
@@ -213,7 +213,7 @@ public sealed partial class RuntimeDistributionPending
         }
     }
 
-    private void ConnectedSpawnOwnerTerminated(ProcessContext owner, Term reason, RuntimeProcessPayload641? reason641)
+    private void ConnectedSpawnOwnerTerminated(ProcessContext owner, Term reason, RuntimeProcessPayload? reason641)
     {
         foreach (var request in connectedSpawnRequests.Values.Where(value => ReferenceEquals(value.Owner, owner)).ToArray())
         {

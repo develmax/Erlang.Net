@@ -9,9 +9,9 @@ internal sealed partial class HamtViewNode
     private readonly ushort bitmap;
     internal ushort Bitmap => owned517 is { } owned ? owned.Header.Bitmap : bitmap;
     private readonly bool collision;
-    internal bool IsCollision => owned517 is { } owned ? owned.Header.Kind == OwnedMapHeaderKind517.HamtCollision : collision;
+    internal bool IsCollision => owned517 is { } owned ? owned.Header.Kind == OwnedMapHeaderKind.HamtCollision : collision;
     private readonly bool head;
-    internal bool IsHead => owned517 is { } owned ? owned.Header.Kind == OwnedMapHeaderKind517.HamtHead : head;
+    internal bool IsHead => owned517 is { } owned ? owned.Header.Kind == OwnedMapHeaderKind.HamtHead : head;
     private readonly Term? storedTerm;
     internal Term? StoredTerm => owned517 is { } owned ? owned.StoredTerm : storedTerm;
 
@@ -33,7 +33,7 @@ internal sealed partial class HamtViewNode
         if (!head && domain is not null && ownership is not null)
             storedTerm = leaf is { } pair ? new Cons(pair.Key, pair.Value)
                 : collision ? new TupleTerm(Children.Select(child => child.StoredTerm!).ToArray())
-                : new HamtBitmapTerm429(
+                : new HamtBitmapTerm(
                     domain,
                     ownership,
                     bitmap,

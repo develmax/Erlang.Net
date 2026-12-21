@@ -13,14 +13,14 @@ internal sealed partial class RuntimeEtsFoundation
     {
         lock (gate)
         {
-            using var comparisonCopies = new AtomicsHostCopyTransaction591();
+            using var comparisonCopies = new AtomicsHostCopyTransaction();
             var table = CoreResolve407(context, identifier, false);
-            var options = coreOptions407.GetValue(table, _ => throw new InvalidOperationException(EtsIndexNames420.InvalidIndex));
-            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames420.InvalidIndex);
-            EtsKeyGroup420? selected = null;
-            if (options.Kind == EtsCoreTableKind407.OrderedSet)
+            var options = coreOptions407.GetValue(table, _ => throw new InvalidOperationException(EtsIndexNames.InvalidIndex));
+            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
+            EtsKeyGroup? selected = null;
+            if (options.Kind == EtsCoreTableKind.OrderedSet)
             {
-                if (step && key is Atom { Name: EtsTraversalNames416.End }) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                if (step && key is Atom { Name: EtsTraversalNames.End }) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
                 for (int scan = 0; scan < index.Ordered.Length; scan++)
                 {
                     context.Cancellation.ThrowIfCancellationRequested();
@@ -35,8 +35,8 @@ internal sealed partial class RuntimeEtsFoundation
             }
             else
             {
-                EtsKeyGroup420? current = step ? CoreKeyGroup420(table, key, context.Cancellation) : null;
-                if (step && current is null) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                EtsKeyGroup? current = step ? CoreKeyGroup420(table, key, context.Cancellation) : null;
+                if (step && current is null) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
                 bool after = !step;
                 foreach (var group in index.Groups)
                 {
@@ -53,7 +53,7 @@ internal sealed partial class RuntimeEtsFoundation
                     }
                 }
             }
-            if (selected is null) return Term.A(EtsTraversalNames416.End);
+            if (selected is null) return Term.A(EtsTraversalNames.End);
             Term actualKey = CoreKey407(CoreRead407(selected.Rows[0].Payload, context.Cancellation), options.KeyPosition);
             if (!lookup) return actualKey;
 

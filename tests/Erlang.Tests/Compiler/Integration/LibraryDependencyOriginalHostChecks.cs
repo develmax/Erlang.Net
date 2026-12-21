@@ -12,9 +12,9 @@ internal static class LibraryDependencyOriginalHostChecks
 {
     private static readonly Lazy<IReadOnlyDictionary<string, string>> Digests = new(ManifestDigests);
 
-    internal static Task WarningMap398Owner() => WarningMap398HostChecks.Run(
-        Read(WarningMap398HostNames.ModuleName + Beam),
-        JsonSerializer.Deserialize<string[]>(Read(WarningMap398HostNames.ImportsResource))!
+    internal static Task WarningMap398Owner() => WarningMapHostChecks.Run(
+        Read(WarningMapHostNames.ModuleName + Beam),
+        JsonSerializer.Deserialize<string[]>(Read(WarningMapHostNames.ImportsResource))!
     );
 
     internal static Task FixedWhole() => Compare(Fixed);
@@ -35,7 +35,7 @@ internal static class LibraryDependencyOriginalHostChecks
 
     internal static Task Frame395Whole() => Compare(Frame395);
 
-    internal static Task FileEncoding396Owner() => FileNameEncoding395HostChecks.Run(Read(FileNameEncoding396TestNames.FileModule + Beam), JsonSerializer.Deserialize<string[]>(Read(Dependencies))!);
+    internal static Task FileEncoding396Owner() => FileNameEncodingHostChecks.Run(Read(FileNameEncodingTestNames.FileModule + Beam), JsonSerializer.Deserialize<string[]>(Read(Dependencies))!);
 
     internal static Task Receive396Whole() => Compare(Receive396);
 
@@ -167,42 +167,42 @@ internal static class LibraryDependencyOriginalHostChecks
 
     private static async Task<ProcessRuntime> Start(LibraryDependencyOriginalSuite suite, bool managedMath = false)
     {
-        bool requiresCodeServer = suite.AdditionalLibraries.Contains(IoPrintableOriginal404Names.CodeModule, StringComparer.Ordinal);
+        bool requiresCodeServer = suite.AdditionalLibraries.Contains(IoPrintableOriginalNames.CodeModule, StringComparer.Ordinal);
         var runtime = suite.PrintableRange is { } range
             ? new ProcessRuntime(
                 ProcessNodeDefaults.Local,
                 null,
-                IoPrintableRange404Names.ProcessLimit,
+                IoPrintableRangeNames.ProcessLimit,
                 null,
-                IoPrintableRange404Names.ActorConcurrency,
+                IoPrintableRangeNames.ActorConcurrency,
                 new ProcessRuntimeOptions(suite.WarningMapping ?? RuntimeWarningMapping.Warning, range)
             )
             : suite.WarningMapping is { } mapping
             ? new ProcessRuntime(
                 ProcessNodeDefaults.Local,
                 null,
-                WarningMap398HostNames.ProcessLimit,
+                WarningMapHostNames.ProcessLimit,
                 null,
-                WarningMap398HostNames.ActorConcurrency,
+                WarningMapHostNames.ActorConcurrency,
                 new ProcessRuntimeOptions(mapping)
             )
             : new ProcessRuntime();
         try
         {
             if (requiresCodeServer)
-                await CodeServerRuntime410Checks.Prepare(runtime, suite.Fixtures);
+                await CodeServerRuntimeChecks.Prepare(runtime, suite.Fixtures);
             await runtime.InitializeModulesAsync(Erlang.Otp.OtpModules.Register);
             string[] declared = JsonSerializer.Deserialize<string[]>(Read(Dependencies)) ?? throw new InvalidDataException(Failure);
             Require(declared.Length >= 180 && declared.Distinct(StringComparer.Ordinal).Count() == declared.Length);
             var dependencies = new BeamDependencySelection(declared.Concat([ErlangModuleNames.Module]).Concat(suite.Fixtures));
             string[] modules = Libraries.Concat(suite.AdditionalLibraries).Concat(suite.Fixtures)
                 .Where(module => !managedMath || module != MathModule)
-                .Where(module => !requiresCodeServer || !CodeServerRuntime410Names.Modules.Contains(module, StringComparer.Ordinal))
+                .Where(module => !requiresCodeServer || !CodeServerRuntimeNames.Modules.Contains(module, StringComparer.Ordinal))
                 .ToArray();
-            await PreparedBeamFixtureImages825.PrepareAndPublishAsync(
+            await PreparedBeamFixtureImages.PrepareAndPublishAsync(
                 runtime,
-                modules.Select(module => module == IoPrintableOriginal404Names.CodeModule
-                    ? InterpreterCode411Resources.Read() : Read(module + Beam)),
+                modules.Select(module => module == IoPrintableOriginalNames.CodeModule
+                    ? InterpreterCodeResources.Read() : Read(module + Beam)),
                 dependencies,
                 (registry, images) =>
                 {
@@ -218,11 +218,11 @@ internal static class LibraryDependencyOriginalHostChecks
                             Unicode => 3,
                             MathModule => 24,
                             NetKernelModule => 1,
-                            IoPrintableRange404Names.ModuleName => 1,
-                            IoPrintableOriginal404Names.CodeModule => InterpreterCode411Names.NativeCount,
+                            IoPrintableRangeNames.ModuleName => 1,
+                            IoPrintableOriginalNames.CodeModule => InterpreterCodeNames.NativeCount,
                             LibraryDependencyOriginalNames.FileModule => 1,
-                            PrimFileEncodingOriginal410Names.ModuleName => PrimFileEncodingOriginal410Names.NativeCount,
-                            WarningMap398HostNames.ModuleName => 1,
+                            PrimFileEncodingOriginalNames.ModuleName => PrimFileEncodingOriginalNames.NativeCount,
+                            WarningMapHostNames.ModuleName => 1,
                             OsModule when OperatingSystem.IsWindows() => 10,
                             _ => 0
                         };
@@ -237,12 +237,12 @@ internal static class LibraryDependencyOriginalHostChecks
             if (requiresCodeServer)
             {
                 string output = Path.GetFullPath(Path.Combine(
-                    IoPrintableOriginal404Names.CodeServerBootRoot,
-                    Guid.NewGuid().ToString(IoPrintableOriginal404Names.GuidFormat)
+                    IoPrintableOriginalNames.CodeServerBootRoot,
+                    Guid.NewGuid().ToString(IoPrintableOriginalNames.GuidFormat)
                 ));
                 Directory.CreateDirectory(output);
                 using var startup = new CancellationTokenSource(LibraryDependencyOriginalNames.Deadline);
-                RuntimeOtpBootSession session = await runtime.StartOtpBootAsync(CodeServerOriginal410Fixture.Create(output), startup.Token);
+                RuntimeOtpBootSession session = await runtime.StartOtpBootAsync(CodeServerOriginalFixture.Create(output), startup.Token);
                 Require(!session.Completion.IsCompleted);
             }
 

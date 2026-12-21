@@ -20,27 +20,27 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch432.cs",
-      "Sha256": "F120480FCDC8B5F842F58014920C9B440FD4D3F1F7F936CF7CDA1248EEA22793"
+      "Sha256": "19C47230759D65B242252215495F418A16F4F831AA0B7EDC26BE498F2701277A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
-      "Sha256": "2A8661BE8BA2EBA6D285C5DE44B122DA96ECF91175D46E52824E10CCEBB3501B"
+      "Sha256": "94117AFE2255895DD28A70AC0737F28A6A5A0344095DA633FC7E694C842D6AEC"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.cs",
-      "Sha256": "2E6AC42C04E15FEFBAF246DD7787DB342A61F07488BC76AA2E4A64DBAE63634C"
+      "Sha256": "7D0B599B22BC5869508318C055D25A62C69773AF7F3612E4F8B938382AEE44DB"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/BeamFunAdmissionSite650.cs",
-      "Sha256": "DCA0A203648433BA8AF18699A057E337BAC3CBC5338B9C57331284A0DEC40DF4"
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/BeamFunAdmissionSite.cs",
+      "Sha256": "F1EE37811C42AFA73F07D0C7B359D16EF666642D6065C65A96298E1A8017A5BB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.BeamFunAdmission650.cs",
-      "Sha256": "87C0DC0CD2871F4AF74504505B93C26B5FE9DECCC62662AE63A7BB466998C56C"
+      "Sha256": "378EDDA6085156F072AB54B52ACB63A2F41AD516466FCC55F3CE6EC2EDB14308"
     },
     {
-      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamStoredFunction406Checks.cs",
-      "Sha256": "449B8846F994B810CF4FC2A75BB24D865E55B5B952AB9E1FA9048B9C6357E390"
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamStoredFunctionChecks.cs",
+      "Sha256": "9C0D7BA6B732BA01F7F0762A849FD313F04FF2ED8F0EB9F26D019A33872DED69"
     },
     {
       "Path": "tests/Erlang.Tests/Erlang.Tests.csproj",
@@ -104,15 +104,15 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "0D1C3522928E5F2150E94E6304E4FC5B61DC4E488E75FF4934A6DCC58FEAC475"
+      "Sha256": "924A65367832082C933497F025855582FDBF9C56C60FFB5F5176753E8D2C6D83"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/BeamPassive647Checks.cs",
-      "Sha256": "B17F9AA3CDB8922A1AF7E91CF2460EDAD56CC643F9C6A4B0015A7A165DE14D0E"
+      "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/BeamPassiveChecks.cs",
+      "Sha256": "70E470361F3C264B4CF1F646E176E03584A90CA37DC12242EA5D7ED118F334C9"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/BeamPassive647Names.cs",
-      "Sha256": "A6E587E88DD16A3F2A763A98E241559B593BE28FE8DB6602CF0795F25A56003C"
+      "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/BeamPassiveNames.cs",
+      "Sha256": "ABD790D9BFB6E8229C6C6BABA7A2F477F8082591FA1ED83825C510FA5663D90E"
     },
     {
       "Path": "tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/owned.py",
@@ -148,15 +148,15 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.FunctionBoundary506.cs",
-      "Sha256": "C2C57CE6D143EB36608826B6696466B422E0C13C4C2AC578A3DAA6BCD6AA0737"
+      "Sha256": "7B52716B50E15CB5A58FF6D3FD320DD109E1B802F4F21189A6A5084D69B2D857"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/CodePurger432Fixture.cs",
-      "Sha256": "91E8237491348D83301078DA2FF55E597EFE4260E82CDD393F5D2BBCDC1BC74F"
+      "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/CodePurgerFixture.cs",
+      "Sha256": "BE28F27C848B29C455552257BBE7C5DAB1E69522E01CFFD679A6622AF431C3E2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.NativeCallerScope.cs",
-      "Sha256": "FEB454DCF08BA793D2C366FE30A3C978E016EA10CCB560C3BE0F7E6CD1CA3653"
+      "Sha256": "CABDE3C908421BEAC2FD1037A9EA69DED741C492ADEE7DC8CC3CB49F0C9AC13C"
     }
   ],
   "OwnedCases": [

@@ -65,7 +65,7 @@ internal static class QueueHigherListCalls
                 line,
                 [],
                 guest507: all && context.CurrentOwned506 is
-                { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind507.ReviewedManagedLibrary }
+                { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind.ReviewedManagedLibrary }
             );
             if (!QueueHigherExecution.True(value) && !QueueHigherExecution.False(value))
                 throw QueueHigherTrace.Case(

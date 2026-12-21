@@ -6,7 +6,7 @@ internal sealed partial class RuntimeEtsFoundation
         RuntimeEtsStoredObject value,
         long position,
         CancellationToken cancellation,
-        AtomicsHostCopyTransaction591 transaction
+        AtomicsHostCopyTransaction transaction
     )
     {
         using var lease = value.Acquire();

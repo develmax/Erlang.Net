@@ -1,6 +1,6 @@
 namespace Erlang.Compiler;
 
-internal sealed class SourceStoredFunctionRecipe : IRuntimeStoredFunctionRecipe, ICanonicalGuestRecipe507
+internal sealed class SourceStoredFunctionRecipe : IRuntimeStoredFunctionRecipe, ICanonicalGuestRecipe
 {
     private readonly RuntimeFunctionEntries owner;
     private readonly ModuleDefinition? module;
@@ -96,7 +96,7 @@ internal sealed class SourceStoredFunctionRecipe : IRuntimeStoredFunctionRecipe,
         ).Create(environment);
     }
 
-    bool ICanonicalGuestRecipe507.AdmittedTo507(ProcessRuntime runtime)
+    bool ICanonicalGuestRecipe.AdmittedTo507(ProcessRuntime runtime)
         => module?.UsesHostPassBindings != true && ReferenceEquals(owner, runtime.Functions);
 
     public FunctionTerm Rebind(IReadOnlyList<Term> environment) => Create(environment);

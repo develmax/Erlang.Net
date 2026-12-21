@@ -2,13 +2,13 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private Task RetireSystemTaskOwner428(ProcessContext target, ProcessSystemTaskOwner428 owner)
+    private Task RetireSystemTaskOwner428(ProcessContext target, ProcessSystemTaskOwner owner)
     {
         if (!owner.RetirementStarted)
         {
             // Queue allocation precedes publication of the closing transition.
             // Worker takes runtime.gate before it reads the actual owner state.
-            _ = SystemTaskFlow428.Start(() => RunSystemTaskRetirement428(target, owner));
+            _ = SystemTaskFlow.Start(() => RunSystemTaskRetirement428(target, owner));
             owner.RetirementStarted = true;
             owner.Closing = true;
             target.SetSystemTaskPriority428(-1);
@@ -18,7 +18,7 @@ public sealed partial class ProcessRuntime
         return owner.Retired.Task;
     }
 
-    private async Task RunSystemTaskRetirement428(ProcessContext target, ProcessSystemTaskOwner428 owner)
+    private async Task RunSystemTaskRetirement428(ProcessContext target, ProcessSystemTaskOwner owner)
     {
         try
         {
@@ -26,7 +26,7 @@ public sealed partial class ProcessRuntime
             {
                 Task? physical = null;
                 bool done = false;
-                for (int step = 0; step < SystemTaskNames428.SignalBudget; step++)
+                for (int step = 0; step < SystemTaskNames.SignalBudget; step++)
                 {
                     lock (gate)
                     {

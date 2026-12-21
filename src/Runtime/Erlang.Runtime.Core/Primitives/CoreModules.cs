@@ -170,7 +170,7 @@ public static class CoreModules
             ErlangModuleNames.Module,
             ErlangModuleNames.IsMap,
             1,
-            (c, a) => Boolean(a[0] is MapTerm or HamtBitmapTerm429)
+            (c, a) => Boolean(a[0] is MapTerm or HamtBitmapTerm)
         );
         Add(
             ErlangModuleNames.Module,
@@ -303,8 +303,8 @@ public static class CoreModules
          return c.Runtime.ChangeErrorHandler(c, a[1]);
      if (a[0] is Atom { Name: ProcessSchedulerNames.Binding })
          return await c.Runtime.ChangeSchedulerBinding(c, a[1]);
-     if (a[0] is Atom { Name: ProcessMessageQueueDataNames411.Flag })
-         return ProcessMessageQueueData411.ChangeSelf(c, a[1]);
+     if (a[0] is Atom { Name: ProcessMessageQueueDataNames.Flag })
+         return ProcessMessageQueueData.ChangeSelf(c, a[1]);
      if (a[0] is Atom { Name: ProcessFullSweepNames.Flag })
          return ProcessFullSweepAfter.SetSelf(c, a[1]);
      if (a[0] is Atom { Name: ProcessPriorityNames.Flag })
@@ -351,10 +351,10 @@ public static class CoreModules
             1,
             (c, a) => throw new ErlangException(a[0], ErlangExceptionClasses.Throw)
         );
-        AddDictionary507(ErlangModuleNames.Put, 2, OwnedDictionaryBifs507.Put);
-        AddDictionary507(ErlangModuleNames.Get, 1, OwnedDictionaryBifs507.Get);
-        AddDictionary507(ErlangModuleNames.Erase, 1, OwnedDictionaryBifs507.Erase);
-        RuntimeManagedLibraries456.Register(r, RuntimeManagedLibraryStage456.Collections);
+        AddDictionary507(ErlangModuleNames.Put, 2, OwnedDictionaryBifs.Put);
+        AddDictionary507(ErlangModuleNames.Get, 1, OwnedDictionaryBifs.Get);
+        AddDictionary507(ErlangModuleNames.Erase, 1, OwnedDictionaryBifs.Erase);
+        RuntimeManagedLibraries.Register(r, RuntimeManagedLibraryStage456.Collections);
         ErlangBasicRegistrations.Register(r);
         ErlangDataRegistrations.Register(r);
         BinaryModule.Register(r);
@@ -421,7 +421,7 @@ public static class CoreModules
         ErlangErrorRegistrations.Register(r);
         r.SealCanonicalNoReturnContracts();
         ErlangLoadNifRegistrations.Register(r);
-        RuntimeManagedLibraries456.Register(r, RuntimeManagedLibraryStage456.Modules);
+        RuntimeManagedLibraries.Register(r, RuntimeManagedLibraryStage456.Modules);
         foreach (string operation in new[] { TimerModuleNames.SendAfter, TimerModuleNames.StartTimer })
             r.RegisterCanonicalRuntimeRead535(
                 ErlangModuleNames.Module,

@@ -22,7 +22,7 @@ internal static class HeapFunctionImport
             );
         }
         if (source.HasRuntimeLocalTransferDescriptor)
-            throw new NotSupportedException(ProcessTerm506Names.UnknownClosure);
+            throw new NotSupportedException(ProcessTermNames.UnknownClosure);
         FunctionTerm opaque = source.CopyOpaqueForHeapStorage(environment);
         Validate(opaque, environment);
 

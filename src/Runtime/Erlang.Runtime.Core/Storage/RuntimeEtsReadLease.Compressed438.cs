@@ -15,7 +15,7 @@ internal sealed partial class RuntimeEtsReadLease
     internal Term MaterializeKeySelected594(
         long position,
         CancellationToken cancellation,
-        AtomicsHostCopyTransaction591 transaction
+        AtomicsHostCopyTransaction transaction
     )
     {
         lock (gate)

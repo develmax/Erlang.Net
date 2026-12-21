@@ -189,7 +189,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
         }
     }
 
-    private void Close(RuntimePort port, Term reason, RuntimeProcessPayload641? reason641 = null)
+    private void Close(RuntimePort port, Term reason, RuntimeProcessPayload? reason641 = null)
     {
         if (!ports.Remove(port.Identity))
             return;
@@ -246,7 +246,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
         if (runtime.DriverFrontendForPort422(identity) is not null)
         {
             if (destination is not Pid target || !runtime.DriverTargetAlive422(target)) throw new ErlangException(ErlangErrorReasons.BadArgument);
-            throw new NotSupportedException(NativeDriverPortNames422.ConnectUnsupported);
+            throw new NotSupportedException(NativeDriverPortNames.ConnectUnsupported);
         }
         lock (gate)
         {
@@ -315,7 +315,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
     internal void OwnerTerminated641(
         ProcessContext owner,
         Term reason,
-        RuntimeProcessPayload641? reason641
+        RuntimeProcessPayload? reason641
     )
     {
         foreach (PortTerm identity in owner.PortLinks.ToArray())
@@ -398,7 +398,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
         var nativeFlags = ParseCommandFlags(flags);
         if (runtime.DriverFrontendForPort422(identity) is { } native)
         {
-            if (caller is null) throw new NotSupportedException(NativeDriverPortNames422.CallerRequired);
+            if (caller is null) throw new NotSupportedException(NativeDriverPortNames.CallerRequired);
 
             return await native.Command(
                 caller,
@@ -698,7 +698,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
         ProcessContext sender,
         PortTerm identity,
         Term reason,
-        RuntimeProcessPayload641? reason641
+        RuntimeProcessPayload? reason641
     )
     {
         if (runtime.DriverFrontendForPort422(identity) is { } native)
@@ -759,7 +759,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
                 if (target is Pid recipient)
                 {
                     runtime.SendTraced(
-                        caller ?? throw new NotSupportedException(NativeDriverPortNames422.CallerRequired),
+                        caller ?? throw new NotSupportedException(NativeDriverPortNames.CallerRequired),
                         recipient,
                         message,
                         identity
@@ -771,16 +771,16 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
             }
             if (runtime.DriverFrontendForPort422(identity) is { } frontend)
             {
-                NativeDriverRawSendResult454 result = await frontend.SendRaw(
-                    caller ?? throw new NotSupportedException(NativeDriverPortNames422.CallerRequired),
+                NativeDriverRawSendResult result = await frontend.SendRaw(
+                    caller ?? throw new NotSupportedException(NativeDriverPortNames.CallerRequired),
                     identity,
                     message,
                     noSuspend,
                     cancellation
                 ).ConfigureAwait(false);
-                if (result == NativeDriverRawSendResult454.RetryTarget) continue;
+                if (result == NativeDriverRawSendResult.RetryTarget) continue;
 
-                return result == NativeDriverRawSendResult454.Accepted;
+                return result == NativeDriverRawSendResult.Accepted;
             }
             Task? wait;
             bool accepted = false;
@@ -827,7 +827,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
                 identity,
                 message,
                 false,
-                caller?.Cancellation ?? throw new NotSupportedException(NativeDriverPortNames422.CallerRequired),
+                caller?.Cancellation ?? throw new NotSupportedException(NativeDriverPortNames.CallerRequired),
                 caller
             ).GetAwaiter().GetResult();
 

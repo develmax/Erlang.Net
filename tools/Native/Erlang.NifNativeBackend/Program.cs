@@ -3,70 +3,70 @@ using Erlang.NifNativeBackend;
 
 try
 {
-    if (args.Length != 0 && args[0] == NormalNative697PhysicalNames.Mode)
+    if (args.Length != 0 && args[0] == NormalNativePhysicalNames.Mode)
     {
-        await NifVersion651Driver.Run(args[1..], normalNativePhysical697: true);
+        await NifVersionDriver.Run(args[1..], normalNativePhysical697: true);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == NativeCallbacks552Names.Mode)
+    if (args.Length != 0 && args[0] == NativeCallbacksNames.Mode)
     {
-        await NativeCallbacks552Checks.Run(args[1..]);
+        await NativeCallbacksChecks.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == NifMutexLifecycle795DriverNames.Mode)
+    if (args.Length != 0 && args[0] == NifMutexLifecycleDriverNames.Mode)
     {
-        await NifMutexLifecycle795Driver.Run(args[1..]);
+        await NifMutexLifecycleDriver.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == NifLinuxMutex795Names.Mode)
+    if (args.Length != 0 && args[0] == NifLinuxMutexNames.Mode)
     {
-        await NifLinuxMutex795Driver.Run(args[1..]);
+        await NifLinuxMutexDriver.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == GcBinary818Names.Mode)
+    if (args.Length != 0 && args[0] == GcBinaryNames.Mode)
     {
-        await GcBinary818Driver.Run(args[1..]);
+        await GcBinaryDriver.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == NifVersion651DriverNames.Mode)
+    if (args.Length != 0 && args[0] == NifVersionDriverNames.Mode)
     {
-        await NifVersion651Driver.Run(args[1..]);
+        await NifVersionDriver.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == ResourceQueue593Names.Mode)
+    if (args.Length != 0 && args[0] == ResourceQueueNames.Mode)
     {
-        await Resource529Driver.RunProtocol(args[1..], protocol: Resource529ProtocolKind.Queue593);
+        await ResourceProtocolDriver.RunProtocol(args[1..], protocol: ResourceProtocolKind.Queue593);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == Resource529Names.Mode)
+    if (args.Length != 0 && args[0] == ResourceProtocolNames.Mode)
     {
-        await Resource529Driver.Run(args[1..]);
+        await ResourceProtocolDriver.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == NifDirty521Names.Mode)
+    if (args.Length != 0 && args[0] == NifDirtyNames.Mode)
     {
-        await NifDirty521Driver.Run(
+        await NifDirtyDriver.Run(
             args[1..],
             enabled => Task.FromResult(new ProcessRuntime(new ProcessRuntimeOptions
             {
                 OwnedTermsPilot506 = enabled,
-                DirtyIoSchedulerCount = NifDirty521Names.IoWorkers
+                DirtyIoSchedulerCount = NifDirtyNames.IoWorkers
             }))
         );
 
@@ -131,42 +131,42 @@ try
         return;
     }
 
-    if (args.Length != 0 && args[0] == MapCollision504CallbackNames.Mode)
+    if (args.Length != 0 && args[0] == MapCollisionCallbackNames.Mode)
     {
         await MapCollision504CallbackEntry.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == MapMaterialized505CallbackNames.Mode)
+    if (args.Length != 0 && args[0] == MapMaterializedCallbackNames.Mode)
     {
         await MapMaterialized505CallbackEntry.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == MapReentry505CallbackNames.Mode)
+    if (args.Length != 0 && args[0] == MapReentryCallbackNames.Mode)
     {
         await MapReentry505CallbackEntry.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == MapFamily504CallbackNames.Mode)
+    if (args.Length != 0 && args[0] == MapFamilyCallbackNames.Mode)
     {
         await MapFamily504CallbackEntry.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == MapValue503CallbackNames.Mode)
+    if (args.Length != 0 && args[0] == MapValueCallbackNames.Mode)
     {
         await MapValue503CallbackEntry.Run(args[1..]);
 
         return;
     }
 
-    if (args.Length != 0 && args[0] == MapCreation501CallbackNames.Mode)
+    if (args.Length != 0 && args[0] == MapCreationCallbackNames.Mode)
     {
         await MapCreation501CallbackEntry.Run(args[1..]);
 

@@ -4,10 +4,10 @@ public sealed partial class ProcessRuntime
 {
     internal async ValueTask<Term> CodePurge432(ProcessContext context, string module, string operation)
     {
-        bool prepare = operation is CodePurgerNames432.Prepare or CodePurgerNames432.PrepareOnLoad;
-        if (!prepare && operation is not (CodePurgerNames432.Abort or CodePurgerNames432.Complete))
+        bool prepare = operation is CodePurgerNames.Prepare or CodePurgerNames.PrepareOnLoad;
+        if (!prepare && operation is not (CodePurgerNames.Abort or CodePurgerNames.Complete))
             throw new ErlangException(ErlangErrorReasons.BadArgument);
-        CodePurgerOperation432 invocation = new();
+        CodePurgerOperation invocation = new();
         SourcePurgeFenceSession? session;
         lock (gate)
         {
@@ -16,8 +16,8 @@ public sealed partial class ProcessRuntime
                 || !prepare && (sourceCodePurgerSession432 is null || sourceCodePurgerSession432.Module != module))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             session = sourceCodePurgerSession432;
-            if (session?.OnLoad432 is not null && operation == CodePurgerNames432.Abort)
-                throw new InvalidOperationException(CodePurgerNames432.OnLoadAbort);
+            if (session?.OnLoad432 is not null && operation == CodePurgerNames.Abort)
+                throw new InvalidOperationException(CodePurgerNames.OnLoadAbort);
             sourceCodePurgerOperation432 = invocation;
             if (!prepare) sourceCodePurgerSession432 = null;
         }
@@ -26,7 +26,7 @@ public sealed partial class ProcessRuntime
         {
             if (prepare)
             {
-                session = await Modules.PreparePurgeAsync432(context, module, operation == CodePurgerNames432.PrepareOnLoad).ConfigureAwait(false);
+                session = await Modules.PreparePurgeAsync432(context, module, operation == CodePurgerNames.PrepareOnLoad).ConfigureAwait(false);
                 bool admitted;
                 bool prepared = session is not null;
                 lock (gate)
@@ -39,11 +39,11 @@ public sealed partial class ProcessRuntime
                     }
                 }
                 if (!admitted) context.Cancellation.ThrowIfCancellationRequested();
-                if (!admitted) throw new InvalidOperationException(CodePurgerNames432.Invariant);
+                if (!admitted) throw new InvalidOperationException(CodePurgerNames.Invariant);
 
                 return CoreModules.Boolean(prepared);
             }
-            bool result = await Modules.FinishPurgeAsync(session!, operation == CodePurgerNames432.Complete).ConfigureAwait(false);
+            bool result = await Modules.FinishPurgeAsync(session!, operation == CodePurgerNames.Complete).ConfigureAwait(false);
             session = null;
 
             return CoreModules.Boolean(result);

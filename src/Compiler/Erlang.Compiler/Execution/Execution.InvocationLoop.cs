@@ -8,7 +8,7 @@ public static partial class Execution
         IReadOnlyList<Term> arguments
     )
     {
-        OwnedTermInvocation506? trampoline = null;
+        OwnedTermInvocation? trampoline = null;
         var module = target.Module;
         var image = target.Image;
         var lease = target.Lease;
@@ -18,7 +18,7 @@ public static partial class Execution
             arguments = trampoline?.Arguments ?? arguments;
             if (trampoline is not null)
             {
-                var initial = SourceContinuationPayload506.Target(target, arguments, trampoline.HoldControl506);
+                var initial = SourceContinuationPayload.Target(target, arguments, trampoline.HoldControl506);
                 target = initial.Target;
                 arguments = initial.Arguments;
             }
@@ -62,7 +62,7 @@ public static partial class Execution
                     arguments = next.Arguments;
                     image = next.Image;
                     if (trampoline is not null)
-                        await OwnedTrampolineCheckpoint506.Reach(context, nameof(TailCall));
+                        await OwnedTrampolineCheckpoint.Reach(context, nameof(TailCall));
                 }
                 catch (SourceTailCall next)
                 {
@@ -80,14 +80,14 @@ public static partial class Execution
                     );
                     arguments = next.Arguments;
                     if (trampoline is not null)
-                        await OwnedTrampolineCheckpoint506.Reach(context, nameof(SourceTailCall));
+                        await OwnedTrampolineCheckpoint.Reach(context, nameof(SourceTailCall));
                 }
                 catch (RuntimeTailCall next)
                 {
                     lease?.Dispose();
                     lease = null;
                     if (trampoline is not null)
-                        await OwnedTrampolineCheckpoint506.Reach(context, nameof(RuntimeTailCall));
+                        await OwnedTrampolineCheckpoint.Reach(context, nameof(RuntimeTailCall));
                     Term result = await CallRuntime(
                         context,
                         next.Module,
@@ -100,7 +100,7 @@ public static partial class Execution
                 catch (FunctionTailCall next)
                 {
                     if (trampoline is not null)
-                        await OwnedTrampolineCheckpoint506.Reach(context, nameof(FunctionTailCall));
+                        await OwnedTrampolineCheckpoint.Reach(context, nameof(FunctionTailCall));
                     if (!SourceFunctionTailDispatch.IsSource(context, next.Function))
                     {
                         lease?.Dispose();
@@ -125,7 +125,7 @@ public static partial class Execution
                                 rooted = (transfer.Target, next.Arguments);
                             else
                             {
-                                var published = SourceContinuationPayload506.Target(transfer.Target, next.Arguments, trampoline.HoldControl506);
+                                var published = SourceContinuationPayload.Target(transfer.Target, next.Arguments, trampoline.HoldControl506);
                                 rooted = (published.Target, published.Arguments);
                             }
                         }
@@ -141,7 +141,7 @@ public static partial class Execution
                         image = target.Image;
                         lease = target.Lease;
                         if (trampoline is not null)
-                            await OwnedTrampolineCheckpoint506.Reach(context, nameof(SourceFunctionTransfer));
+                            await OwnedTrampolineCheckpoint.Reach(context, nameof(SourceFunctionTransfer));
                     }
                 }
             }
@@ -150,7 +150,7 @@ public static partial class Execution
         {
             throw trampoline.Transfer(error);
         }
-        catch (Exception control) when (trampoline is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (trampoline is not null && control is IOwnedControlTransfer)
         {
             throw trampoline.TransferControl506(control);
         }

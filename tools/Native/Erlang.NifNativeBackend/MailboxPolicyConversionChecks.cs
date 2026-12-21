@@ -15,9 +15,9 @@ public static class MailboxPolicyConversionChecks
 
     private static async Task Run(bool toOffHeap, bool owned)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
-        var initial = toOffHeap ? ProcessMessageQueueDataMode411.OnHeap : ProcessMessageQueueDataMode411.OffHeap;
-        var target = toOffHeap ? ProcessMessageQueueDataMode411.OffHeap : ProcessMessageQueueDataMode411.OnHeap;
+        await using var runtime = NativeOwnedProfile.Create(owned);
+        var initial = toOffHeap ? ProcessMessageQueueDataMode.OnHeap : ProcessMessageQueueDataMode.OffHeap;
+        var target = toOffHeap ? ProcessMessageQueueDataMode.OffHeap : ProcessMessageQueueDataMode.OnHeap;
         var ready = new TaskCompletionSource<ProcessContext>(TaskCreationOptions.RunContinuationsAsynchronously);
         var change = Signal();
         var changed = Signal();
@@ -35,10 +35,10 @@ public static class MailboxPolicyConversionChecks
                     context,
                     ErlangModuleNames.Module,
                     ErlangModuleNames.ProcessFlag,
-                    Term.A(ProcessMessageQueueDataNames411.Flag),
-                    ProcessMessageQueueData411.Atom(target)
+                    Term.A(ProcessMessageQueueDataNames.Flag),
+                    ProcessMessageQueueData.Atom(target)
                 );
-                CpuStatisticsAccess.Require(old.Equals(ProcessMessageQueueData411.Atom(initial)));
+                CpuStatisticsAccess.Require(old.Equals(ProcessMessageQueueData.Atom(initial)));
                 _ = context.Mailbox.Count; // Real owner signal boundary, not manual conversion.
                 if (toOffHeap)
                 {

@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    internal ProcessMessageQueueDataMode411 ChangeMessageQueuePolicy(ProcessContext owner, ProcessMessageQueueDataMode411 mode)
+    internal ProcessMessageQueueDataMode ChangeMessageQueuePolicy(ProcessContext owner, ProcessMessageQueueDataMode mode)
     {
         lock (gate)
         {
@@ -99,7 +99,7 @@ public sealed partial class ProcessRuntime
         MailboxPolicyScan scan
     )
     {
-        ProcessTermHeap506 processHeap = owner.TermHeap506;
+        ProcessTermHeap processHeap = owner.TermHeap506;
         for (int count = 0; count < budget; count++)
         {
             MailboxPolicyMoveClaim? claim;
@@ -109,7 +109,7 @@ public sealed partial class ProcessRuntime
             {
                 if (owner.Terminated || IsHaltRequested || !processes.TryGetValue(owner.Self, out var actual)
                     || !ReferenceEquals(actual, owner)) return false;
-                toOffHeap = owner.Mailbox.MessageQueueData411 == ProcessMessageQueueDataMode411.OffHeap;
+                toOffHeap = owner.Mailbox.MessageQueueData411 == ProcessMessageQueueDataMode.OffHeap;
                 if (afterGc ? toOffHeap : !toOffHeap)
                 {
                     if (!afterGc) owner.Mailbox.CompleteMessageQueuePolicyMove();
@@ -138,7 +138,7 @@ public sealed partial class ProcessRuntime
                 Term? portableRaw = claim.RawToken;
                 try
                 {
-                    var mode = toOffHeap ? ProcessMessageQueueDataMode411.OffHeap : ProcessMessageQueueDataMode411.OnHeap;
+                    var mode = toOffHeap ? ProcessMessageQueueDataMode.OffHeap : ProcessMessageQueueDataMode.OnHeap;
                     if (claim.RawToken is { } raw)
                     {
                         var rawPrepared = mailboxRoots593.PrepareRawDistributionMailboxMessageAsync(
@@ -178,7 +178,7 @@ public sealed partial class ProcessRuntime
                 Exception? primary = null;
                 try
                 {
-                    using var publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+                    using var publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                     lock (gate)
                     {
                         if (!owner.Terminated && !IsHaltRequested && processes.TryGetValue(owner.Self, out var actual) && ReferenceEquals(actual, owner))

@@ -10,50 +10,50 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugDirtyNames424.Foreign);
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugDirtyNames.Foreign);
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
         }
-        int arity = function == DebugDirtyNames424.Dispatch ? 3 : 2;
-        if (arguments.Count != arity) throw new ArgumentException(DebugDirtyNames424.Arguments);
-        DirtyNativeKind419 kind;
+        int arity = function == DebugDirtyNames.Dispatch ? 3 : 2;
+        if (arguments.Count != arity) throw new ArgumentException(DebugDirtyNames.Arguments);
+        DirtyNativeKind kind;
         int first = 0;
-        if (function == DebugDirtyNames424.Dispatch)
+        if (function == DebugDirtyNames.Dispatch)
         {
             first = 1;
             kind = arguments[0] is Atom mode ? mode.Name switch
             {
-                DebugDirtyNames424.Normal => DirtyNativeKind419.Normal,
-                DebugDirtyNames424.Cpu => DirtyNativeKind419.Cpu,
-                DebugDirtyNames424.Io => DirtyNativeKind419.Io,
+                DebugDirtyNames.Normal => DirtyNativeKind.Normal,
+                DebugDirtyNames.Cpu => DirtyNativeKind.Cpu,
+                DebugDirtyNames.Io => DirtyNativeKind.Io,
                 _ => throw context.CaptureNativeFailure(
                     new ErlangException(ErlangErrorReasons.BadArgument),
-                    DebugDirtyNames424.Module,
+                    DebugDirtyNames.Module,
                     function,
                     arguments
                 )
             } : throw context.CaptureNativeFailure(
                 new ErlangException(ErlangErrorReasons.BadArgument),
-                DebugDirtyNames424.Module,
+                DebugDirtyNames.Module,
                 function,
                 arguments
             );
         }
-        else kind = function == DebugDirtyNames424.Cpu ? DirtyNativeKind419.Cpu : DirtyNativeKind419.Io;
-        var step = new DebugDirtyStep424(kind, arguments[first], arguments[first + 1]);
+        else kind = function == DebugDirtyNames.Cpu ? DirtyNativeKind.Cpu : DirtyNativeKind.Io;
+        var step = new DebugDirtyStep(kind, arguments[first], arguments[first + 1]);
         // OTP retains the original BIF and original argv across every nested
         // schedule_bif transition (dirty_bif_SUITE multischedule_exception).
         IReadOnlyList<Term> sourceArguments = arguments;
         string sourceFunction = function;
-        BeamNativeCallSite419? sourceSite = context.ScheduledNativeSite419;
+        BeamNativeCallSite? sourceSite = context.ScheduledNativeSite419;
         bool rescheduled = false;
         while (true)
         {
-            DebugDirtyStep424 active = step;
+            DebugDirtyStep active = step;
             Term result;
-            if (active.Kind == DirtyNativeKind419.Normal)
+            if (active.Kind == DirtyNativeKind.Normal)
             {
-                var scheduler = context.ActorTaskScheduler ?? throw new InvalidOperationException(DebugDirtyNames424.NormalScheduler);
+                var scheduler = context.ActorTaskScheduler ?? throw new InvalidOperationException(DebugDirtyNames.NormalScheduler);
                 // Queue an actual normal actor turn, including after dirty IO.
                 // Task.Run/ambient scheduler flags cannot implement this edge.
                 string currentFunction = sourceFunction;
@@ -66,17 +66,17 @@ public sealed partial class ProcessRuntime
                         RequireEtsFoundationActor(context);
                         context.Cancellation.ThrowIfCancellationRequested();
                     }
-                    if (!RuntimeActorExecutionTurn.IsOwnedBy(context)) throw new InvalidOperationException(DebugDirtyNames424.NormalScheduler);
+                    if (!RuntimeActorExecutionTurn.IsOwnedBy(context)) throw new InvalidOperationException(DebugDirtyNames.NormalScheduler);
                     using var scheduled = scheduledContinuation ? context.EnterScheduledNativeSource419(sourceSite) : null;
                     try
                     {
-                        return ValueTask.FromResult(DebugDirtyOperations424.Execute(this, context, active));
+                        return ValueTask.FromResult(DebugDirtyOperations.Execute(this, context, active));
                     }
                     catch (ErlangException error)
                     {
                         throw context.CaptureNativeFailure(
                             error,
-                            DebugDirtyNames424.Module,
+                            DebugDirtyNames.Module,
                             currentFunction,
                             currentArguments
                         );
@@ -88,10 +88,10 @@ public sealed partial class ProcessRuntime
                 result = await ScheduleDirtyNative419(
                     context,
                     active.Kind,
-                    DebugDirtyNames424.Module,
+                    DebugDirtyNames.Module,
                     sourceFunction,
                     sourceArguments,
-                    (owner, _) => DebugDirtyOperations424.Execute(this, owner, active)
+                    (owner, _) => DebugDirtyOperations.Execute(this, owner, active)
                 ).ConfigureAwait(false);
             }
             if (active.Next is null) return result;

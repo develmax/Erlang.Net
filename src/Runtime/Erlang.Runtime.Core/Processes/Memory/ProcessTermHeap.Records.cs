@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // This table resolves the real native definition pointer; it is NOT a GC
     // root. Only actual record/root traversal marks the pointed definition.
@@ -10,23 +10,23 @@ internal sealed partial class ProcessTermHeap506
         NativeRecordTerm source,
         PreparedHeapRecord plan,
         Term[] copied,
-        ProcessTermConstruction514 construction
+        ProcessTermConstruction construction
     )
     {
         if (!Monitor.IsEntered(Gate) || !ReferenceEquals(plan.Source, source) || !construction.Contains(source)
             || copied.Length != plan.Children.Length || copied.Length == 0 || copied[0] is not TupleTerm definition)
             throw new InvalidOperationException(NativeRecordHeapLayout.Invalid);
         foreach (Term value in copied)
-            if (!construction.Contains(value)) throw new InvalidOperationException(ProcessTermConstruction514Names.UnadmittedChild);
+            if (!construction.Contains(value)) throw new InvalidOperationException(ProcessTermConstructionNames.UnadmittedChild);
         _ = IsOwnedLocal(definition);
-        ProcessTermSequence506 definitionBlock = Storage(definition) as ProcessTermSequence506
+        ProcessTermSequence definitionBlock = Storage(definition) as ProcessTermSequence
             ?? throw new InvalidOperationException(NativeRecordHeapLayout.Invalid);
         int count = copied.Length - 1;
         ValidateRecordDefinition(definition, count);
         nuint pointer = (nuint)CaptureRawAddress571(definitionBlock, 0, NativeRecordHeapLayout.DefinitionHeaderWords).Address571
             | NativeRecordHeapLayout.BoxedPointerTag;
         recordDefinitions.EnsureCapacity(checked(recordDefinitions.Count + 1));
-        ProcessTermSequence506 block = AllocateEncoded526(
+        ProcessTermSequence block = AllocateEncoded526(
             copied[1..],
             [NativeRecordHeapLayout.Header(count)],
             [pointer]
@@ -66,17 +66,17 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    private TupleTerm RequireRecordDefinition(ProcessTermSequence506 block)
+    private TupleTerm RequireRecordDefinition(ProcessTermSequence block)
     {
         if (!ReferenceEquals(block.Owner, this) || !blocks.TryGetValue(block.Identity, out var live) || !ReferenceEquals(live, block))
-            throw new ObjectDisposedException(nameof(ProcessTermSequence506));
+            throw new ObjectDisposedException(nameof(ProcessTermSequence));
         if (block.HeaderWords526 != NativeRecordHeapLayout.HeaderWords
             || block.RawPayloadWords556 != NativeRecordHeapLayout.DefinitionPointerWords
             || block.Slab.Cells.ReadHeader526(block.AllocationOffset526) != NativeRecordHeapLayout.Header(block.Count)
             || !recordDefinitions.TryGetValue(block.Identity, out var definition))
             throw new InvalidOperationException(NativeRecordHeapLayout.Invalid);
         _ = IsOwnedLocal(definition);
-        var definitionBlock = Storage(definition) as ProcessTermSequence506
+        var definitionBlock = Storage(definition) as ProcessTermSequence
             ?? throw new InvalidOperationException(NativeRecordHeapLayout.Invalid);
         nuint expected = (nuint)CaptureRawAddress571(definitionBlock, 0, NativeRecordHeapLayout.DefinitionHeaderWords).Address571
             | NativeRecordHeapLayout.BoxedPointerTag;
@@ -87,27 +87,27 @@ internal sealed partial class ProcessTermHeap506
         return definition;
     }
 
-    internal TupleTerm ReadRecordDefinition(ProcessTermSequence506 block)
+    internal TupleTerm ReadRecordDefinition(ProcessTermSequence block)
     {
         lock (Gate) return RequireRecordDefinition(block);
     }
 
-    internal Atom ReadRecordModule(ProcessTermSequence506 block)
+    internal Atom ReadRecordModule(ProcessTermSequence block)
     {
         lock (Gate) return (Atom)RequireRecordDefinition(block).Items[NativeRecordHeapLayout.DefinitionModule];
     }
 
-    internal Atom ReadRecordName(ProcessTermSequence506 block)
+    internal Atom ReadRecordName(ProcessTermSequence block)
     {
         lock (Gate) return (Atom)RequireRecordDefinition(block).Items[NativeRecordHeapLayout.DefinitionName];
     }
 
-    internal bool ReadRecordExported(ProcessTermSequence506 block)
+    internal bool ReadRecordExported(ProcessTermSequence block)
     {
         lock (Gate) return ((Atom)RequireRecordDefinition(block).Items[NativeRecordHeapLayout.DefinitionExported]).Name == ErlangBooleanAtoms.True;
     }
 
-    internal IReadOnlyList<Atom> ReadRecordFieldNames(ProcessTermSequence506 block)
+    internal IReadOnlyList<Atom> ReadRecordFieldNames(ProcessTermSequence block)
     {
         lock (Gate)
         {
@@ -121,7 +121,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal IReadOnlyList<Term> ReadRecordValues(ProcessTermSequence506 block)
+    internal IReadOnlyList<Term> ReadRecordValues(ProcessTermSequence block)
     {
         lock (Gate)
         {

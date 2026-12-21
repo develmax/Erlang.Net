@@ -5,23 +5,23 @@ internal sealed partial class MailboxMessageFragment
     // Preparation only: called before R/M while this fragment is unpublished.
     internal Term ImportSequenceTraceLeaf(Term portable)
     {
-        ProcessTermFrame506 current = frame ?? throw new ObjectDisposedException(nameof(MailboxMessageFragment));
+        ProcessTermFrame current = frame ?? throw new ObjectDisposedException(nameof(MailboxMessageFragment));
         int slot = current.Reserve();
         current.SetPrepared(slot, portable);
 
         return current.Read(slot);
     }
 
-    internal ProcessTermConstruction514 BeginSequenceTraceConstruction()
+    internal ProcessTermConstruction BeginSequenceTraceConstruction()
         => (frame ?? throw new ObjectDisposedException(nameof(MailboxMessageFragment))).BeginConstruction514(Nil.Value);
 
     internal Term BindSequenceTraceNotification(
         Term notification,
         IReadOnlyDictionary<Term, Term> preparedLeaves,
-        ProcessTermConstruction514 custody
+        ProcessTermConstruction custody
     )
     {
-        ProcessTermFrame506 current = frame ?? throw new ObjectDisposedException(nameof(MailboxMessageFragment));
+        ProcessTermFrame current = frame ?? throw new ObjectDisposedException(nameof(MailboxMessageFragment));
         var built = new Dictionary<Term, Term>(ReferenceEqualityComparer.Instance);
         int budget = SequenceTraceRootNames.MaximumOutputWrapperNodes;
         lock (heap.Gate)
@@ -39,7 +39,7 @@ internal sealed partial class MailboxMessageFragment
             if (depth > SequenceTraceRootNames.MaximumOutputWrapperDepth || --budget < 0)
                 throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
             // Never inspect a foreign/owned header that was not prepared.
-            if (ProcessTermHeap506.Storage(source) is not null)
+            if (ProcessTermHeap.Storage(source) is not null)
                 throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
             Term value;
             if (source is Atom or Nil || source is Pid pid && ReferenceEquals(pid.LocalIdentity, heap.Runtime524.LocalIdentity))

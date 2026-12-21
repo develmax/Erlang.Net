@@ -8,7 +8,7 @@ internal sealed partial class RuntimeActorDispatcher
     private Task ObserveNormalWorkers(ProcessContext requester, Action<int> body, Action? prepare)
     {
         ArgumentNullException.ThrowIfNull(body);
-        var batch = new RuntimeSchedulerAuxiliaryBatch420(this, Capacity, body);
+        var batch = new RuntimeSchedulerAuxiliaryBatch(this, Capacity, body);
         int ownLane;
         lock (gate)
         {
@@ -17,7 +17,7 @@ internal sealed partial class RuntimeActorDispatcher
             var scheduler = requester.ActorTaskScheduler;
             if (!requester.Runtime.OwnsActorDispatcher428(this)
                 || !RuntimeActorExecutionTurn.IsOwnedBy(requester)
-                || DirtyNativeThread419.Owner is not null
+                || DirtyNativeThread.Owner is not null
                 || scheduler is null || !ReferenceEquals(scheduler.Owner, requester)
                 || !scheduler.Running || !ReferenceEquals(scheduler.Lane.Running, scheduler))
                 throw new InvalidOperationException(RuntimeNormalObservationNames.Requester);
@@ -27,7 +27,7 @@ internal sealed partial class RuntimeActorDispatcher
             try
             {
                 prepare?.Invoke();
-                batch.State = RuntimeSchedulerAuxiliaryState420.Published;
+                batch.State = RuntimeSchedulerAuxiliaryState.Published;
                 for (int index = 0; index < lanes.Length; index++)
                     if (lanes[index].Identity != ownLane)
                         lanes[index].Auxiliary420.AddLast(batch.Work[index].Node);
@@ -35,8 +35,8 @@ internal sealed partial class RuntimeActorDispatcher
             }
             catch (Exception error)
             {
-                batch.State = RuntimeSchedulerAuxiliaryState420.Aborted;
-                foreach (RuntimeSchedulerAuxiliary420 work in batch.Work)
+                batch.State = RuntimeSchedulerAuxiliaryState.Aborted;
+                foreach (RuntimeSchedulerAuxiliary work in batch.Work)
                 {
                     work.Node.List?.Remove(work.Node);
                     work.Fail(error);

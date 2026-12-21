@@ -8,7 +8,7 @@ public sealed partial class ProcessContext
             if ((templateOwner is null || ReferenceEquals(current.Owner, templateOwner))
                 && current.Image.SourceLiteralView819 is { } view)
             {
-                ModuleLiteralLease800 lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteral819Names.Invalid);
+                ModuleLiteralLease lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteralNames.Invalid);
                 if (view.TryReadConstant820(
                     node,
                     current.Image,

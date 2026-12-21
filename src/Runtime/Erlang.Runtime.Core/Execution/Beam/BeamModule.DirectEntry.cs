@@ -15,7 +15,7 @@ public sealed partial class BeamModule
         context.AdmitOrdinaryGuestCollector();
         using var boundary = context.EnterOwnedInvocation506(arguments, true)!;
         using var guest = context.EnterOwnedInvocation506(boundary.Arguments)!;
-        guest.BindingKind507 = OwnedBindingKind507.PreparedGuest;
+        guest.BindingKind507 = OwnedBindingKind.PreparedGuest;
         try
         {
             Term result = await BeamRegisterInterpreter.Execute(
@@ -32,7 +32,7 @@ public sealed partial class BeamModule
         {
             throw boundary.Transfer(guest.Transfer(error));
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw boundary.TransferControl506(guest.TransferControl506(control));
         }

@@ -15,9 +15,9 @@ public sealed partial class ModuleRegistry
             if ((selection & RuntimeNativePrimitives.InternalScalars413) != 0)
             {
                 InstallInternalScalars413(runtime);
-                foreach (var signature in ErtsInternalScalarNativeNames413.Signatures)
+                foreach (var signature in ErtsInternalScalarNativeNames.Signatures)
                 {
-                    var key = (ErtsInternalScalarNativeNames413.Module, signature.Function, signature.Arity);
+                    var key = (ErtsInternalScalarNativeNames.Module, signature.Function, signature.Arity);
                     runtimeErrorBindings[key] = runtimeErrorBindings[key] with { Provider = RuntimeNativePrimitives.InternalScalars413 };
                 }
             }
@@ -39,8 +39,8 @@ public sealed partial class ModuleRegistry
                 InstallNativeProvider(PersistentTermNativeNames.Module, RuntimeNativePrimitives.PersistentTermCore, bodies);
             }
             if ((selection & RuntimeNativePrimitives.EtsStorageCore) != 0)
-                InstallNativeProvider(RuntimeEtsFacetNames407.Module, RuntimeNativePrimitives.EtsStorageCore,
-                    RuntimeEtsCoreFacet407.CreateBodies(runtime));
+                InstallNativeProvider(RuntimeEtsFacetNames.Module, RuntimeNativePrimitives.EtsStorageCore,
+                    RuntimeEtsCoreFacet.CreateBodies(runtime));
         });
     }
 
@@ -52,7 +52,7 @@ public sealed partial class ModuleRegistry
     {
         var signatures = provider == RuntimeNativePrimitives.PersistentTermCore
             ? RuntimeNativePrimitiveNames.PersistentSignatures
-            : provider == RuntimeNativePrimitives.RegexCore411 ? ReFacetNames411.Signatures
+            : provider == RuntimeNativePrimitives.RegexCore411 ? ReFacetNames.Signatures
             : RuntimeNativePrimitiveNames.EtsSignatures;
         if (bodies.Count != signatures.Length || bodies.Keys.Any(signature => !signatures.Contains(signature)))
             throw new InvalidOperationException(RuntimeNativePrimitiveNames.Missing);
@@ -163,15 +163,15 @@ public sealed partial class ModuleRegistry
                 RuntimeNativePrimitiveNames.PersistentSignatures
             ))
                 selection |= RuntimeNativePrimitives.PersistentTermCore;
-            if (Complete(RuntimeEtsFacetNames407.Module, RuntimeNativePrimitives.EtsStorageCore, RuntimeNativePrimitiveNames.EtsSignatures))
+            if (Complete(RuntimeEtsFacetNames.Module, RuntimeNativePrimitives.EtsStorageCore, RuntimeNativePrimitiveNames.EtsSignatures))
                 selection |= RuntimeNativePrimitives.EtsStorageCore;
 
-            if (Complete(ReNames411.Module, RuntimeNativePrimitives.RegexCore411, ReFacetNames411.Signatures))
+            if (Complete(ReNames.Module, RuntimeNativePrimitives.RegexCore411, ReFacetNames.Signatures))
                 selection |= RuntimeNativePrimitives.RegexCore411;
             if (Complete(
-                ErtsInternalScalarNativeNames413.Module,
+                ErtsInternalScalarNativeNames.Module,
                 RuntimeNativePrimitives.InternalScalars413,
-                ErtsInternalScalarNativeNames413.Signatures
+                ErtsInternalScalarNativeNames.Signatures
             ))
                 selection |= RuntimeNativePrimitives.InternalScalars413;
 

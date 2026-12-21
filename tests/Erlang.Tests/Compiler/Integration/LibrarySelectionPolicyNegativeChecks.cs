@@ -79,7 +79,7 @@ internal static class LibrarySelectionPolicyNegativeChecks
     internal static async Task SourceOwnerAndOldGeneration()
     {
         await using var runtime = new ProcessRuntime();
-        await global::Erlang.Tests.PreparedBeamFixtureScope171.RunOutsideAsync(
+        await global::Erlang.Tests.PreparedBeamFixtureScope.RunOutsideAsync(
             runtime,
             async (registry, scope) =>
         {

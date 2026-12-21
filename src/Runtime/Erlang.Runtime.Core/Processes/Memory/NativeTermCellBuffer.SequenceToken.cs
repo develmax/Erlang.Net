@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 namespace Erlang;
 
-internal sealed unsafe partial class NativeTermCellBuffer526
+internal sealed unsafe partial class NativeTermCellBuffer
 {
     // Allocate every replacement handle before changing any physical cell.
     // Caller owns H. Commit only frees handles and writes native words; no
@@ -24,7 +24,7 @@ internal sealed unsafe partial class NativeTermCellBuffer526
             for (int index = 0; index < indices.Length; index++)
             {
                 Require526(indices[index]);
-                if (kinds[indices[index]] != CellStorage526Names.TermKind)
+                if (kinds[indices[index]] != CellStorageNames.TermKind)
                     throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
                 replacements[index] = GCHandle.Alloc(values[index], GCHandleType.Normal);
                 allocated++;

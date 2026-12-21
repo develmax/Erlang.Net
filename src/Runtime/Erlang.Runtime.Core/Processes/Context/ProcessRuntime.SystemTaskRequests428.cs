@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly Dictionary<ProcessContext, ProcessSystemTaskOwner428> systemTaskOwners428 = new();
+    private readonly Dictionary<ProcessContext, ProcessSystemTaskOwner> systemTaskOwners428 = new();
 
     internal Term RequestSystemTask428(ProcessContext caller, IReadOnlyList<Term> arguments)
     {
@@ -14,32 +14,32 @@ public sealed partial class ProcessRuntime
             if (arguments[offset] is not Pid pid || pid.Node != Node)
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             if (pid.LocalIdentity is not null && !ReferenceEquals(pid.LocalIdentity, LocalIdentity))
-                throw new InvalidOperationException(SystemTaskNames428.Foreign);
+                throw new InvalidOperationException(SystemTaskNames.Foreign);
             ProcessSchedulingPriority priority = arguments[offset + 1] switch
             {
-                Atom { Name: SystemTaskNames428.Maximum } => ProcessSchedulingPriority.Maximum,
-                Atom { Name: SystemTaskNames428.High } => ProcessSchedulingPriority.High,
-                Atom { Name: SystemTaskNames428.Normal } => ProcessSchedulingPriority.Normal,
-                Atom { Name: SystemTaskNames428.Low } => ProcessSchedulingPriority.Low,
-                Atom { Name: SystemTaskNames428.Inherit } => caller.SchedulingPriorityLevel,
+                Atom { Name: SystemTaskNames.Maximum } => ProcessSchedulingPriority.Maximum,
+                Atom { Name: SystemTaskNames.High } => ProcessSchedulingPriority.High,
+                Atom { Name: SystemTaskNames.Normal } => ProcessSchedulingPriority.Normal,
+                Atom { Name: SystemTaskNames.Low } => ProcessSchedulingPriority.Low,
+                Atom { Name: SystemTaskNames.Inherit } => caller.SchedulingPriorityLevel,
                 _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
             };
             if (arguments[offset + 2] is not TupleTerm { Items.Count: >= 2 and <= 4 } operation
                 || operation.Items[0] is not Atom tag)
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             string kind = tag.Name;
-            if (kind == SystemTaskNames428.GarbageCollect)
+            if (kind == SystemTaskNames.GarbageCollect)
             {
-                if (operation.Items.Count < 3 || operation.Items[2] is not Atom { Name: SystemTaskNames428.Minor or SystemTaskNames428.Major })
+                if (operation.Items.Count < 3 || operation.Items[2] is not Atom { Name: SystemTaskNames.Minor or SystemTaskNames.Major })
                     throw new ErlangException(ErlangErrorReasons.BadArgument);
             }
-            else if (kind == SystemTaskNames428.CheckCode)
+            else if (kind == SystemTaskNames.CheckCode)
             {
                 if (operation.Items.Count < 3 || operation.Items[2] is not Atom)
                     throw new ErlangException(ErlangErrorReasons.BadArgument);
             }
-            else if (kind != SystemTaskNames428.Test) throw new ErlangException(ErlangErrorReasons.BadArgument);
-            var request = new SystemTaskRequest428(
+            else if (kind != SystemTaskNames.Test) throw new ErlangException(ErlangErrorReasons.BadArgument);
+            var request = new SystemTaskRequest(
                 requester,
                 operation,
                 kind,
@@ -54,7 +54,7 @@ public sealed partial class ProcessRuntime
 
                 return Term.A(CommonAtomNames.Ok);
             }
-            if (kind == SystemTaskNames428.CheckCode && dirtyNative419?.IsExecuting423(target) == true)
+            if (kind == SystemTaskNames.CheckCode && dirtyNative419?.IsExecuting423(target) == true)
             {
                 Term result = DispatchDirtySystemTask428(caller, target, request);
                 request.Clear();
@@ -66,11 +66,11 @@ public sealed partial class ProcessRuntime
                 owner = new();
                 systemTaskOwners428.Add(target, owner);
             }
-            if (owner.Closing) throw new InvalidOperationException(SystemTaskNames428.Foreign);
+            if (owner.Closing) throw new InvalidOperationException(SystemTaskNames.Foreign);
             owner.Pending.AddLast(request.PendingNode);
             try
             {
-                if (kind != SystemTaskNames428.Test && requester is Pid requesterPid && requesterPid.Equals(caller.Self))
+                if (kind != SystemTaskNames.Test && requester is Pid requesterPid && requesterPid.Equals(caller.Self))
                 {
                     target.Mailbox.SendPendingPriority428(
                         Nil.Value,
@@ -99,16 +99,16 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private void ReplySystemTask428(SystemTaskRequest428 request, bool result)
+    private void ReplySystemTask428(SystemTaskRequest request, bool result)
     {
         if (request.Requester is Pid requester && IsCurrentLocal(requester))
             SendSystem(requester, Term.Tuple(Term.A(request.Kind), request.Id!, CoreModules.Boolean(result)));
     }
 
-    private Term DispatchDirtySystemTask428(ProcessContext caller, ProcessContext target, SystemTaskRequest428 request)
+    private Term DispatchDirtySystemTask428(ProcessContext caller, ProcessContext target, SystemTaskRequest request)
     {
         var handler = DirtySystemHandler428(request.Priority);
-        if (ReferenceEquals(handler, caller)) return Term.A(SystemTaskNames428.DirtyExecution);
+        if (ReferenceEquals(handler, caller)) return Term.A(SystemTaskNames.DirtyExecution);
         SendSystem(
             handler.Self,
             Term.Tuple(
@@ -117,13 +117,13 @@ public sealed partial class ProcessRuntime
                 ProcessPriorityValues.ToAtom(request.Priority),
                 request.Operation!
             ),
-            Term.A(SystemTaskNames428.System)
+            Term.A(SystemTaskNames.System)
         );
 
         return Term.A(CommonAtomNames.Ok);
     }
 
-    private void ReadySystemTask428(ProcessContext target, ProcessSystemTaskOwner428 owner, SystemTaskRequest428 request)
+    private void ReadySystemTask428(ProcessContext target, ProcessSystemTaskOwner owner, SystemTaskRequest request)
     {
         if (owner.Closing || request.PendingNode.List is null) return;
         owner.Ready[(int)request.Priority].AddLast(request.ReadyNode);
@@ -131,16 +131,16 @@ public sealed partial class ProcessRuntime
         ScheduleSystemTaskPump428(target, owner);
     }
 
-    private void UpdateSystemTaskPriority428(ProcessContext target, ProcessSystemTaskOwner428 owner)
+    private void UpdateSystemTaskPriority428(ProcessContext target, ProcessSystemTaskOwner owner)
     {
         target.SetSystemTaskPriority428(owner.HighestPriority);
         actorDispatcher.PriorityChanged(target);
     }
 
-    private void ScheduleSystemTaskPump428(ProcessContext target, ProcessSystemTaskOwner428 owner)
+    private void ScheduleSystemTaskPump428(ProcessContext target, ProcessSystemTaskOwner owner)
     {
         if (owner.PumpQueued || owner.Closing || owner.HighestPriority < 0) return;
-        var scheduler = target.ActorTaskScheduler ?? throw new InvalidOperationException(SystemTaskNames428.Foreign);
+        var scheduler = target.ActorTaskScheduler ?? throw new InvalidOperationException(SystemTaskNames.Foreign);
         owner.PumpQueued = true;
         try
         {
@@ -155,9 +155,9 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private ValueTask<Term> PumpSystemTask428(ProcessContext target, ProcessSystemTaskOwner428 owner)
+    private ValueTask<Term> PumpSystemTask428(ProcessContext target, ProcessSystemTaskOwner owner)
     {
-        SystemTaskRequest428? request = null;
+        SystemTaskRequest? request = null;
         lock (gate)
         {
             owner.PumpQueued = false;
@@ -172,7 +172,7 @@ public sealed partial class ProcessRuntime
                 }
             if (request is null) return ValueTask.FromResult<Term>(Nil.Value);
             UpdateSystemTaskPriority428(target, owner);
-            if (request.Kind == SystemTaskNames428.CheckCode && dirtyNative419?.IsExecuting423(target) == true)
+            if (request.Kind == SystemTaskNames.CheckCode && dirtyNative419?.IsExecuting423(target) == true)
             {
                 try
                 {
@@ -181,7 +181,7 @@ public sealed partial class ProcessRuntime
                 catch (Exception error)
                 {
                     owner.Failures.Add(error);
-                    if (!target.Terminated) Terminate(target, Term.A(SystemTaskNames428.TaskFailure));
+                    if (!target.Terminated) Terminate(target, Term.A(SystemTaskNames.TaskFailure));
                 }
                 finally
                 {
@@ -200,13 +200,13 @@ public sealed partial class ProcessRuntime
         Exception? failure = null;
         try
         {
-            if (request.Kind == SystemTaskNames428.GarbageCollect)
+            if (request.Kind == SystemTaskNames.GarbageCollect)
             {
-                bool major = request.Operation!.Items[2] is Atom { Name: SystemTaskNames428.Major };
+                bool major = request.Operation!.Items[2] is Atom { Name: SystemTaskNames.Major };
                 CollectAtProcessSafePoint(target, major);
                 result = true;
             }
-            else if (request.Kind == SystemTaskNames428.CheckCode)
+            else if (request.Kind == SystemTaskNames.CheckCode)
                 result = Modules.IsExecutingOldCode(target, ((Atom)request.Operation!.Items[2]).Name);
             else result = true; // Genuine TEST task is executed in this actual target turn.
         }
@@ -236,7 +236,7 @@ public sealed partial class ProcessRuntime
                 request.Clear();
                 request.PhysicalDone.TrySetResult();
                 UpdateSystemTaskPriority428(target, owner);
-                if (failure is not null && !target.Terminated) Terminate(target, Term.A(SystemTaskNames428.TaskFailure));
+                if (failure is not null && !target.Terminated) Terminate(target, Term.A(SystemTaskNames.TaskFailure));
                 else ScheduleSystemTaskPump428(target, owner);
             }
         }

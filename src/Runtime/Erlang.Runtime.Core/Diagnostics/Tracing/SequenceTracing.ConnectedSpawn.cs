@@ -59,7 +59,7 @@ internal sealed partial class SequenceTracing
         Pid groupLeader,
         TupleTerm mfa,
         Term options,
-        PreparedSequenceTraceTransport641? prepared641,
+        PreparedSequenceTraceTransport? prepared641,
         PreparedSequenceTraceOutput? headerPlan,
         PreparedSequenceTraceOutput? replyPlan
     )
@@ -124,7 +124,7 @@ internal sealed partial class SequenceTracing
         TupleTerm mfa,
         Term options,
         Term error,
-        PreparedSequenceTraceTransport641? prepared641,
+        PreparedSequenceTraceTransport? prepared641,
         PreparedSequenceTraceOutput? headerPlan,
         PreparedSequenceTraceOutput? replyPlan
     )

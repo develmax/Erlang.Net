@@ -12,7 +12,7 @@ public sealed partial class ModuleRegistry
         IDisposable? code,
         bool handler,
         bool hostErrorHandler,
-        OwnedBindingKind507 ownedKind,
+        OwnedBindingKind ownedKind,
         Func<ProcessContext, IDisposable> createScope
     )
     {

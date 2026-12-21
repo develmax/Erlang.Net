@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class PreparedMapGraph517
+internal sealed partial class PreparedMapGraph
 {
     private readonly Dictionary<FunctionTerm, PreparedCanonicalFunction> canonicalFunctions = new(ReferenceEqualityComparer.Instance);
 
@@ -10,7 +10,7 @@ internal sealed partial class PreparedMapGraph517
     {
         if (value is not FunctionTerm { ExternalIdentity: null, StoredLocalIdentity: not null, OwnedFunctionStorage: null } function
             || runtime.IsSharingLiteral425(function) || !RuntimeStoredFunctionRecipes.TryCaptureTransfer506(runtime, function, out var recipe)
-            || recipe is not ICanonicalGuestRecipe507 admitted || !admitted.AdmittedTo507(runtime)) return;
+            || recipe is not ICanonicalGuestRecipe admitted || !admitted.AdmittedTo507(runtime)) return;
         int arity = function.Arity;
         Term[] environment = function.Environment.ToArray();
         if (arity > byte.MaxValue || environment.Length > byte.MaxValue) return;

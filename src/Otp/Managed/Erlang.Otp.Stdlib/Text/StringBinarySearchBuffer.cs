@@ -24,7 +24,7 @@ internal sealed class StringBinarySearchBuffer(IReadOnlyList<Term> needle)
             return binary.ByteSpan.ToArray();
 
         object identity = ordinary is not null ? ordinary : current;
-        ResourceBitsRead577 range = binary.CaptureResourceBits577();
+        ResourceBitsRead range = binary.CaptureResourceBits577();
         if (range.BitLength < 0 || range.BitLength % BitStringLayout.BitsPerByte != 0)
             return binary.ByteSpan.ToArray();
 

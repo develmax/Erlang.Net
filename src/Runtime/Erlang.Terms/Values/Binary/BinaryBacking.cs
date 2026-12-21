@@ -17,7 +17,7 @@ internal sealed partial class BinaryBacking
         lock (gate)
         {
             if (!writableOrigin || native524 is not null)
-                throw new InvalidOperationException(NativeBinary524Names.ArrayRequired);
+                throw new InvalidOperationException(NativeBinaryNames.ArrayRequired);
 
             return new(buffer.ToArray(), apparentBytes, token is not null && ReferenceEquals(writer, token));
         }
@@ -25,7 +25,7 @@ internal sealed partial class BinaryBacking
 
     internal bool IsReference { get; }
     internal byte[] Buffer => native524 is null ? Volatile.Read(ref buffer)
-        : throw new NotSupportedException(NativeBinary524Names.ArrayRequired);
+        : throw new NotSupportedException(NativeBinaryNames.ArrayRequired);
     internal ReadOnlySpan<byte> ReadSpan524 => native524 is { } native ? native.Bytes524 : Buffer;
     internal int Length524 => native524?.DataLength524 ?? Buffer.Length;
     internal long ReferencedCapacity524 => native524?.AllocatedBytes524 ?? Buffer.LongLength;

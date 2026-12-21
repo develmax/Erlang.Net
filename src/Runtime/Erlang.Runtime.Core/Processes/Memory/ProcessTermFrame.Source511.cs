@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
     private readonly HashSet<int> sourceExpressionSlots511 = new();
 
@@ -25,30 +25,30 @@ internal sealed partial class ProcessTermFrame506
         }
     }
 
-    internal ProcessTermFrame506 EnterSourceLexicalRoots511() => owner.Enter();
+    internal ProcessTermFrame EnterSourceLexicalRoots511() => owner.Enter();
 
-    private ProcessTermConstruction514? constructionCustody514;
+    private ProcessTermConstruction? constructionCustody514;
 
-    internal ProcessTermConstruction514 BeginConstruction514(Term source)
+    internal ProcessTermConstruction BeginConstruction514(Term source)
         => BeginConstructionCore145(source, false);
 
-    internal ProcessTermConstruction514 BeginGuestAdoptionConstruction145(Term source)
+    internal ProcessTermConstruction BeginGuestAdoptionConstruction145(Term source)
         => BeginConstructionCore145(source, true);
 
-    private ProcessTermConstruction514 BeginConstructionCore145(Term source, bool preserveLocal145)
+    private ProcessTermConstruction BeginConstructionCore145(Term source, bool preserveLocal145)
     {
         lock (owner.Gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
             if (constructionCustody514 is not null)
-                throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody);
+                throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody);
         }
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner, source);
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, source);
         lock (owner.Gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
             if (constructionCustody514 is not null)
-                throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody);
+                throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody);
             using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
             owner.ValidateGuestGraph507(source);
             int slot = Reserve();
@@ -69,13 +69,13 @@ internal sealed partial class ProcessTermFrame506
         }
     }
 
-    internal void PublishConstructedNode511(Term value, ProcessTermConstruction514 custody)
+    internal void PublishConstructedNode511(Term value, ProcessTermConstruction custody)
     {
         lock (owner.Gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
             if (!ReferenceEquals(custody, constructionCustody514))
-                throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody);
+                throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody);
             if (owner.IsAuthenticatedEmptyTuple803(value))
             {
                 custody.Admit(value);
@@ -84,14 +84,14 @@ internal sealed partial class ProcessTermFrame506
             }
             if (!owner.IsOwnedLocal(value))
                 return;
-            if (value is not (Cons or TupleTerm or MapTerm or HamtBitmapTerm429 or FloatTerm or Integer or ReferenceTerm or BitString or FunctionTerm or Pid or PortTerm or NativeRecordTerm))
-                throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody);
+            if (value is not (Cons or TupleTerm or MapTerm or HamtBitmapTerm or FloatTerm or Integer or ReferenceTerm or BitString or FunctionTerm or Pid or PortTerm or NativeRecordTerm))
+                throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody);
             // Admitted containers and zero-child boxed numerics are created here.
             // Direct children must come from the rooted input or earlier nodes;
             // no new binary backing can enter through this capability.
-            foreach (Term child in ProcessTermHeap506.DirectConstructionChildren517(value))
+            foreach (Term child in ProcessTermHeap.DirectConstructionChildren517(value))
                 if (!custody.Contains(child))
-                    throw new InvalidOperationException(ProcessTermConstruction514Names.UnadmittedChild);
+                    throw new InvalidOperationException(ProcessTermConstructionNames.UnadmittedChild);
             int slot = Reserve();
             bool added = custody.Admit(value);
             try
@@ -109,8 +109,8 @@ internal sealed partial class ProcessTermFrame506
         }
     }
 
-    internal ProcessTermFrame506 PublishLexicalAndRetire511(
-        ProcessTermFrame506 lexical,
+    internal ProcessTermFrame PublishLexicalAndRetire511(
+        ProcessTermFrame lexical,
         int watermark,
         int completedCallResult,
         IReadOnlyList<Term> roots
@@ -121,7 +121,7 @@ internal sealed partial class ProcessTermFrame506
             ObjectDisposedException.ThrowIf(disposed, this);
             ObjectDisposedException.ThrowIf(lexical.disposed, lexical);
             if (!ReferenceEquals(owner, lexical.owner))
-                throw new InvalidOperationException(ProcessTerm506Names.ForeignRoot);
+                throw new InvalidOperationException(ProcessTermNames.ForeignRoot);
             ValidateSlot(completedCallResult);
             foreach (Term root in roots)
                 owner.ValidateGuestGraph507(root);
@@ -129,7 +129,7 @@ internal sealed partial class ProcessTermFrame506
             // This private lexical frame exports no logical slot handles.
             // Validate every replacement before changing either root set.
             int[] retired = sourceExpressionSlots511.Where(slot => slot >= watermark).ToArray();
-            ProcessTermFrame506 replacement = owner.Enter();
+            ProcessTermFrame replacement = owner.Enter();
             try
             {
                 replacement.nextSlot = roots.Count;

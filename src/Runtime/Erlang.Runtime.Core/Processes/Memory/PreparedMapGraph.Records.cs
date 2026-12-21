@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class PreparedMapGraph517
+internal sealed partial class PreparedMapGraph
 {
     private readonly Dictionary<NativeRecordTerm, PreparedHeapRecord> records = new(ReferenceEqualityComparer.Instance);
 

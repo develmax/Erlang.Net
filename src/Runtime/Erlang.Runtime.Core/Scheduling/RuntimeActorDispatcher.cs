@@ -473,7 +473,7 @@ internal sealed partial class RuntimeActorDispatcher
             {
                 RuntimeProcessTaskScheduler? scheduler = null;
                 RuntimeScheduledTask? task = null;
-                RuntimeSchedulerAuxiliary420? auxiliary = null;
+                RuntimeSchedulerAuxiliary? auxiliary = null;
                 lock (gate)
                 {
                     if (normalBarrier696 is null && lane.Auxiliary420.First is { } first
@@ -517,7 +517,7 @@ internal sealed partial class RuntimeActorDispatcher
                 {
                     try
                     {
-                        using var normalAuxiliary536 = RuntimeNormalAuxiliaryTurn536.Enter536(
+                        using var normalAuxiliary536 = RuntimeNormalAuxiliaryTurn.Enter536(
                             auxiliary.ResourceRuntime536, lane.Identity);
                         using var state = microstates is null ? null
                             : RuntimeMicrostateExecution.EnterState(microstates, RuntimeMicrostate.Aux);
@@ -577,7 +577,7 @@ internal sealed partial class RuntimeActorDispatcher
 
     public Task CompleteWhenIdle()
     {
-        var normalBarrierFailure696 = new ObjectDisposedException(RuntimeNormalBarrierNames696.Lease);
+        var normalBarrierFailure696 = new ObjectDisposedException(RuntimeNormalBarrierNames.Lease);
         lock (gate)
         {
             if (completion.Task.IsCompleted)

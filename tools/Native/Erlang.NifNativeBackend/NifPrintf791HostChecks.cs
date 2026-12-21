@@ -34,26 +34,26 @@ public static class NifPrintf791HostChecks
             == NifPrintf791HostNames.QuoteText);
         Require(Render(environment.Add(Term.List(Term.I('a'), Term.I('b'), Term.I('c'))), NifPrintf791HostNames.DefaultTermBudget)
             == NifPrintf791HostNames.PrintableText);
-        var render = (delegate* unmanaged[Cdecl]<nuint, long, nint, nint, int>)&NifNativePrintf791Callbacks.RenderTerm;
+        var render = (delegate* unmanaged[Cdecl]<nuint, long, nint, nint, int>)&NifNativePrintfCallbacks.RenderTerm;
         var reject = (delegate* unmanaged[Cdecl]<nint, byte*, nuint, int>)&Reject;
         Require(render(
             tuple,
             NifPrintf791HostNames.DefaultTermBudget,
             (nint)reject,
             0
-        ) == -NifNativePrintf791Names.InvalidArgument);
+        ) == -NifNativePrintfNames.InvalidArgument);
         failure.ThrowPending();
         Require(allocations.Count == 0);
-        NifPrintf791StreamingChecks.Check(context);
+        NifPrintfStreamingChecks.Check(context);
     }
 
     private static unsafe string Render(nuint value, long precision)
     {
-        var capture = new NifPrintf791Capture();
+        var capture = new NifPrintfCapture();
         GCHandle handle = GCHandle.Alloc(capture);
         try
         {
-            var render = (delegate* unmanaged[Cdecl]<nuint, long, nint, nint, int>)&NifNativePrintf791Callbacks.RenderTerm;
+            var render = (delegate* unmanaged[Cdecl]<nuint, long, nint, nint, int>)&NifNativePrintfCallbacks.RenderTerm;
             var write = (delegate* unmanaged[Cdecl]<nint, byte*, nuint, int>)&Write;
             int returned = render(
                 value,
@@ -74,10 +74,10 @@ public static class NifPrintf791HostChecks
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static unsafe int Write(nint state, byte* bytes, nuint count)
     {
-        NifPrintf791Capture? capture = null;
+        NifPrintfCapture? capture = null;
         try
         {
-            capture = (NifPrintf791Capture)GCHandle.FromIntPtr(state).Target!;
+            capture = (NifPrintfCapture)GCHandle.FromIntPtr(state).Target!;
             capture.Bytes.AddRange(new ReadOnlySpan<byte>(bytes, checked((int)count)).ToArray());
 
             return checked((int)count);
@@ -86,13 +86,13 @@ public static class NifPrintf791HostChecks
         {
             if (capture is not null) capture.Failure = failure;
 
-            return -NifNativePrintf791Names.InvalidArgument;
+            return -NifNativePrintfNames.InvalidArgument;
         }
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static unsafe int Reject(nint state, byte* bytes, nuint count)
-        => -NifNativePrintf791Names.InvalidArgument;
+        => -NifNativePrintfNames.InvalidArgument;
 
     private static void Require(bool condition)
     {

@@ -14,7 +14,7 @@ internal static class BeamGeneralTests
             BeamGeneralOpcodeNames.ListTest => value is Cons or Nil,
             BeamGeneralOpcodeNames.TupleTest => value is TupleTerm,
             BeamGeneralOpcodeNames.FloatTest => value is FloatTerm,
-            BeamGeneralOpcodeNames.MapTest => value is MapTerm or HamtBitmapTerm429,
+            BeamGeneralOpcodeNames.MapTest => value is MapTerm or HamtBitmapTerm,
             BeamGeneralOpcodeNames.NumberTest => value is Integer or FloatTerm,
             BeamGeneralOpcodeNames.BinaryTest => value is BitString bits && bits.BitLength % 8 == 0,
             BeamGeneralOpcodeNames.ArithmeticEqual => value.NumericEquals(BeamRegisterInterpreter.Read(code, registers, operands[2])),

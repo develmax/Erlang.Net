@@ -31,7 +31,10 @@
     <Reference Include="Microsoft.CodeAnalysis.CSharp"><HintPath>$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll</HintPath><Private>true</Private></Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../../Erlang.Tests/Runtime/Native/Regex/RegexNative411Access.cs" Link="Fixtures/Runtime/Native/Regex/RegexNative411Access.cs" />
-    <Compile Include="../../Erlang.Tests/Runtime/Native/Regex/RegexNative411Names.cs" Link="Fixtures/Runtime/Native/Regex/RegexNative411Names.cs" />
+    <Compile Include="../../Erlang.Tests/Runtime/Native/Regex/RegexNativeAccess.cs" Link="Fixtures/Runtime/Native/Regex/RegexNativeAccess.cs" />
+    <Compile Include="../../Erlang.Tests/Runtime/Native/Regex/RegexNativeNames.cs" Link="Fixtures/Runtime/Native/Regex/RegexNativeNames.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Erlang.Tests/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
   </ItemGroup>
 </Project>

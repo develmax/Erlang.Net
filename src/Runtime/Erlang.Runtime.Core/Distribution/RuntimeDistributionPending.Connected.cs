@@ -353,7 +353,7 @@ public sealed partial class RuntimeDistributionPending
             );
             admission.Observe(Term.Tuple(message.Control, message.Payload));
             using var spawn641 = DistributionPassThroughCodec.IsSpawnRequest(message.Control)
-                ? PreparedConnectedSpawnInput641.Capture(runtime, message.Control, message.Payload) : null;
+                ? PreparedConnectedSpawnInput.Capture(runtime, message.Control, message.Payload) : null;
             while (true)
             {
                 using var outputs641 = spawn641?.PrepareOutputs(runtime);

@@ -5,12 +5,12 @@ internal sealed partial class RuntimeEtsFoundation
     internal async ValueTask<Term> CoreSetopts419(ProcessContext context, Term identifier, Term options)
     {
         RuntimeEtsFoundationTable admitted;
-        EtsSetoptsPlan419 plan;
+        EtsSetoptsPlan plan;
         lock (gate)
         {
             admitted = CoreResolve407(context, identifier, true);
-            plan = EtsSetoptsPlan419.Parse(runtime, options, context.Cancellation);
-            if (!admitted.Owner.Equals(context.Self)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            plan = EtsSetoptsPlan.Parse(runtime, options, context.Cancellation);
+            if (!admitted.Owner.Equals(context.Self)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         }
         RuntimeEtsStoredObject? staged = null;
         bool consumed = false, committed = false;
@@ -28,9 +28,9 @@ internal sealed partial class RuntimeEtsFoundation
             lock (gate)
             {
                 var table = CoreResolve407(context, admitted.Handle, true);
-                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
-                if (!table.Owner.Equals(context.Self)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
-                RuntimeEtsHeir419? replacement = null;
+                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
+                if (!table.Owner.Equals(context.Self)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
+                RuntimeEtsHeir? replacement = null;
                 if (plan.ChangeHeir && plan.Heir is { } pid && runtime.ReadEtsHeirProcess419(pid) is { } generation)
                     replacement = new(pid, new(generation), staged);
                 if (plan.ChangeHeir && table.Heir419?.Data is { } old) prepared = CorePrepareRetirement407(context.Self, new[] { old });

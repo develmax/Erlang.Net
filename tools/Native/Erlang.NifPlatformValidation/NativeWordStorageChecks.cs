@@ -7,7 +7,7 @@ internal static class NativeWordStorageChecks
 {
     internal static async Task Run()
     {
-        using (var cells = new NativeTermCellBuffer526(4))
+        using (var cells = new NativeTermCellBuffer(4))
         {
             cells.WriteTerms526([Term.Tuple(new Integer(42))], 0);
             GC.Collect();
@@ -22,13 +22,13 @@ internal static class NativeWordStorageChecks
                 cells.ReadNumeric556(0);
                 throw new InvalidOperationException(NifNativeDiagnostics.ManagedLayout);
             }
-            catch (InvalidOperationException error) when (error.Message == CellStorage526Names.NotNumeric556) { }
+            catch (InvalidOperationException error) when (error.Message == CellStorageNames.NotNumeric556) { }
             cells.Clear526(0, 4);
             if (cells.RawHeaders526 != 0 || cells.RootedTerms526 != 0)
                 throw new InvalidOperationException(NifNativeDiagnostics.ManagedLayout);
         }
         await using var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
+        var heap = new ProcessTermHeap(runtime);
         using var roots = heap.Enter();
         int slot = roots.Reserve();
         try
@@ -80,7 +80,7 @@ internal static class NativeWordStorageChecks
             new ReferenceTerm("remote@word", new uint[] { uint.MaxValue, 0x87654321, 0xabcdef01 }, uint.MaxValue),
             new ReferenceTerm("remote@word", new uint[] { 0x12345678, uint.MaxValue, 0, 0xabcdef01 }, 17),
             new ReferenceTerm("remote@word", new uint[] { 1, 2, 3, 4, uint.MaxValue }, 23)];
-            var receivingHeap = new ProcessTermHeap506(runtime);
+            var receivingHeap = new ProcessTermHeap(runtime);
             using var receivingRoots = receivingHeap.Enter();
             int receivingSlot = receivingRoots.Reserve();
             try

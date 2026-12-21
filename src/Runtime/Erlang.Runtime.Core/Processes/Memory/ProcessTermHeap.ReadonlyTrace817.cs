@@ -1,23 +1,23 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // Inspect raw flags BEFORE the ordinary reader: a volatile reader may
     // repair a SubBits base, which is not an allowed reservation side effect.
-    internal bool TryCaptureReadonlyTraceBinary817(BitString source, out ReadonlyTraceBinary817? result)
+    internal bool TryCaptureReadonlyTraceBinary817(BitString source, out ReadonlyTraceBinary? result)
     {
         result = null;
-        if (!Monitor.IsEntered(Gate)) throw new InvalidOperationException(CellStorage526Names.GateRequired);
-        if (source.OwnedStorage577 is not ProcessTermSequence506 block || !IsOwnedLocal(source)
+        if (!Monitor.IsEntered(Gate)) throw new InvalidOperationException(CellStorageNames.GateRequired);
+        if (source.OwnedStorage577 is not ProcessTermSequence block || !IsOwnedLocal(source)
             || source.ResourceSliceOrigin577 is not null || LiteralDomain800 is not null) return false;
-        ResourceBinaryDescriptor577 descriptor = RequireResourceBitsDescriptor577(block);
-        nuint flags = block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + ResourceBinary577Names.BaseWord)
-            & ResourceBinary577Names.FlagMask;
+        ResourceBinaryDescriptor descriptor = RequireResourceBitsDescriptor577(block);
+        nuint flags = block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + ResourceBinaryNames.BaseWord)
+            & ResourceBinaryNames.FlagMask;
         if (flags != 0 || descriptor.BinRef.OrdinaryBinary is not { } binary
             || !ReferenceEquals(binary.Runtime, runtime) || binary.IsWritable || binary.WritableBinding is not null) return false;
-        _ = RequireNativeOffheapHeader576(descriptor.BinRef.Block, NativeOffheapKind576.BinaryReference);
+        _ = RequireNativeOffheapHeader576(descriptor.BinRef.Block, NativeOffheapKind.BinaryReference);
         if (descriptor.Bytes > int.MaxValue / BitStringLayout.BitsPerByte) return false;
-        ResourceBitsRead577 read = ReadResourceBits577(block);
+        ResourceBitsRead read = ReadResourceBits577(block);
         if (read.BitOffset != 0 || read.BitLength != checked(descriptor.Bytes * BitStringLayout.BitsPerByte)) return false;
         result = new(
             source,
@@ -33,22 +33,22 @@ internal sealed partial class ProcessTermHeap506
     // still owns the existing Entry operation. No independent native share is
     // claimed until selected-event RetainReadonlyReserved817 succeeds.
     internal BitString CreateReservedReadonlyTraceBinary817(
-        ReadonlyTraceArena817 arena,
+        ReadonlyTraceArena arena,
         BitString value,
-        ProcessTermConstruction514 construction
+        ProcessTermConstruction construction
     )
     {
         if (!Monitor.IsEntered(Gate) || closing || !ReferenceEquals(arena.Heap, this)
             || !ReferenceEquals(arena.Frame, construction.Frame517) || !frames.Contains(construction.Frame517)
             || construction.Frame517.IsDisposed || !ReferenceEquals(arena.Source.Runtime, runtime))
-            throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
-        ReadonlyTraceSource817 source = arena.Source;
+            throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
+        ReadonlyTraceSource source = arena.Source;
         List<OrdinaryBinaryLease> reserved = arena.Leases;
         source.RequireValidated();
-        ReadonlyTraceBinary817 input = source.Binary(value);
+        ReadonlyTraceBinary input = source.Binary(value);
         OrdinaryBinaryBacking binary = input.Owner;
         if (binary.IsWritable || binary.WritableBinding is not null)
-            throw new InvalidOperationException(ReadonlyTrace817Names.Unsupported);
+            throw new InvalidOperationException(ReadonlyTraceNames.Unsupported);
         RequireReferencePlatform562();
         construction.PrepareMagicTracking576();
         construction.PrepareResourceBitsTracking577();
@@ -57,15 +57,15 @@ internal sealed partial class ProcessTermHeap506
         resourceBits577.EnsureCapacity(checked(resourceBits577.Count + 1));
         reserved.EnsureCapacity(checked(reserved.Count + 1));
         OrdinaryBinaryLease? lease = binary.ReserveLease();
-        ProcessTermSequence506? binBlock = null, bitsBlock = null;
-        NativeOffheapHeader576? node = null;
+        ProcessTermSequence? binBlock = null, bitsBlock = null;
+        NativeOffheapHeader? node = null;
         bool byId = false, byAddress = false, linked = false;
         nint previous = magicOffHeap576;
         try
         {
             nint binaryPointer = binary.BinaryPointer;
-            binBlock = AllocateEncoded526([], [NativeOffheap576Names.BinaryHeader], [(nuint)binaryPointer, (nuint)previous]);
-            nint address = CaptureRawAddress571(binBlock, 0, NativeOffheap576Names.Words).Address571;
+            binBlock = AllocateEncoded526([], [NativeOffheapNames.BinaryHeader], [(nuint)binaryPointer, (nuint)previous]);
+            nint address = CaptureRawAddress571(binBlock, 0, NativeOffheapNames.Words).Address571;
             node = new(
                 this,
                 binBlock,
@@ -80,18 +80,18 @@ internal sealed partial class ProcessTermHeap506
             construction.TrackMagic576(node);
             magicOffHeap576 = address;
             linked = true;
-            nint data = ((INativeBinaryStorage524)binary).Pointer524;
+            nint data = ((INativeBinaryStorage)binary).Pointer524;
             nuint start = checked((nuint)input.Bits.BitOffset);
             nuint end = checked(start + (nuint)input.Bits.BitLength);
-            bitsBlock = AllocateEncoded526([], [ResourceBinary577Names.Header],
-                [(nuint)data, start, end, (nuint)address | ResourceBinary577Names.BoxedTag]);
-            var descriptor = new ResourceBinaryDescriptor577(
+            bitsBlock = AllocateEncoded526([], [ResourceBinaryNames.Header],
+                [(nuint)data, start, end, (nuint)address | ResourceBinaryNames.BoxedTag]);
+            var descriptor = new ResourceBinaryDescriptor(
                 this,
                 bitsBlock,
                 node,
                 input.Backing,
                 data,
-                ((INativeBinaryStorage524)binary).DataLength524
+                ((INativeBinaryStorage)binary).DataLength524
             );
             resourceBits577.Add(bitsBlock.Identity, descriptor);
             construction.TrackResourceBits577(descriptor);

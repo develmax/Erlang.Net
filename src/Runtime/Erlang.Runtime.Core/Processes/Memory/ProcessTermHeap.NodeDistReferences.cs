@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal void CaptureNodeDistReferences(NodeDistReferenceSnapshot snapshot, Term owner, string kind)
     {

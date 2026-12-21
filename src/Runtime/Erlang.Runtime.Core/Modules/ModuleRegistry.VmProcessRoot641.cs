@@ -7,7 +7,7 @@ public sealed partial class ModuleRegistry
         string module,
         string function,
         IReadOnlyList<Term> arguments,
-        RuntimeProcessPayload641? resumedArguments641 = null
+        RuntimeProcessPayload? resumedArguments641 = null
     )
     {
         bool genuine;
@@ -15,7 +15,7 @@ public sealed partial class ModuleRegistry
         {
             var key = (module, function, arguments.Count);
             genuine = functions.TryGetValue(key, out var body)
-                && SelectedOwnedBinding507(key, body) is OwnedBindingKind507.CompilerGuest or OwnedBindingKind507.PreparedGuest;
+                && SelectedOwnedBinding507(key, body) is OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest;
         }
         if (!genuine)
             return CallLegacyVmRoot641(
@@ -52,12 +52,12 @@ public sealed partial class ModuleRegistry
         ProcessContext context,
         Term callback,
         IReadOnlyList<Term> arguments,
-        RuntimeProcessPayload641? resumedArguments641 = null
+        RuntimeProcessPayload? resumedArguments641 = null
     )
     {
         if (callback is FunctionTerm callable && callable.Arity == arguments.Count
             && RuntimeStoredFunctionRecipes.TryCaptureTransfer506(context.Runtime, callable, out var recipe)
-            && recipe is ICanonicalGuestRecipe507 admitted && admitted.AdmittedTo507(context.Runtime))
+            && recipe is ICanonicalGuestRecipe admitted && admitted.AdmittedTo507(context.Runtime))
         {
             if (!context.OwnedExecutionEnabled683)
                 context.AdmitOrdinaryGuestCollector();
@@ -85,7 +85,7 @@ public sealed partial class ModuleRegistry
         string module,
         string function,
         IReadOnlyList<Term> arguments,
-        RuntimeProcessPayload641? resumed
+        RuntimeProcessPayload? resumed
     )
     {
         try
@@ -110,16 +110,16 @@ public sealed partial class ModuleRegistry
                     ? Term.Tuple(Term.A(ErlangErrorReasons.NoCatch), error.Reason) : error.Reason,
                     error.StackTraceTerm
                 );
-            RuntimeProcessPayload641 captured = RuntimeProcessPayload641.PrepareWithLiteral814(
+            RuntimeProcessPayload captured = RuntimeProcessPayload.PrepareWithLiteral814(
                 context.Runtime,
                 context,
                 reason,
                 resumed.Graph641?.LiteralRoots801
             );
-            ProcessVmFailure641 failure;
+            ProcessVmFailure failure;
             try
             {
-                failure = new ProcessVmFailure641(context, captured);
+                failure = new ProcessVmFailure(context, captured);
             }
             catch (Exception allocationFailure)
             {
@@ -144,14 +144,14 @@ public sealed partial class ModuleRegistry
     private async ValueTask<Term> ExecuteVmRoot641(
         ProcessContext context,
         IReadOnlyList<Term> arguments,
-        RuntimeProcessPayload641? resumed,
+        RuntimeProcessPayload? resumed,
         Func<IReadOnlyList<Term>, FunctionTerm?, ValueTask<Term>> body,
         FunctionTerm? callable
     )
     {
-        RuntimeProcessPayload641? payload = null;
-        ProcessVmFailure641? failure = null;
-        OwnedTermInvocation506? root = null;
+        RuntimeProcessPayload? payload = null;
+        ProcessVmFailure? failure = null;
+        OwnedTermInvocation? root = null;
         Exception? flow = null;
         bool transferred = false;
         bool previous = context.VmSourceRoot641;
@@ -159,9 +159,9 @@ public sealed partial class ModuleRegistry
         {
             if (!ReferenceEquals(context.Runtime.Modules, this) || context.CurrentOwned506 is not null
                 || !RuntimeActorExecutionTurn.IsOwnedBy(context))
-                throw new InvalidOperationException(RuntimeProcessPayloadNames641.Invalid);
-            payload = RuntimeProcessPayload641.Reserve641(context.Runtime, context);
-            failure = new ProcessVmFailure641(context, payload); // BEFORE native capture
+                throw new InvalidOperationException(RuntimeProcessPayloadNames.Invalid);
+            payload = RuntimeProcessPayload.Reserve641(context.Runtime, context);
+            failure = new ProcessVmFailure(context, payload); // BEFORE native capture
             root = context.EnterOwnedInvocationWithLiteral801(
                 arguments,
                 resumed?.Graph641?.LiteralRoots801
@@ -213,7 +213,7 @@ public sealed partial class ModuleRegistry
             }
             catch (Exception teardown)
             {
-                if (flow is ProcessVmFailure641 captured) captured.Teardown641 = teardown;
+                if (flow is ProcessVmFailure captured) captured.Teardown641 = teardown;
                 else if (flow is ProcessHibernateTransfer hibernate && transferred) hibernate.Teardown641 = teardown;
                 else flow = flow is null ? teardown : new AggregateException(flow, teardown);
             }

@@ -141,24 +141,24 @@ internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBina
     {
         PinWritable();
         using var lease = Retain();
-        ResourceBitsRead577 read = source.CaptureResourceBits577();
-        byte[] bytes = ((INativeBinaryStorage524)this).Bytes524.ToArray();
+        ResourceBitsRead read = source.CaptureResourceBits577();
+        byte[] bytes = ((INativeBinaryStorage)this).Bytes524.ToArray();
 
         return BitString.FromPersistentBacking416(new BinaryBacking(bytes, true), read.BitOffset, read.BitLength);
     }
 
-    object INativeBinaryStorage524.ResourceIdentity524 => this;
-    nint INativeBinaryStorage524.Pointer524
+    object INativeBinaryStorage.ResourceIdentity524 => this;
+    nint INativeBinaryStorage.Pointer524
     {
         get
         {
             lock (gate) return Require() + sizeof(OrdinaryBinaryHeader);
         }
     }
-    int INativeBinaryStorage524.DataLength524 => capacity;
-    long INativeBinaryStorage524.AllocatedBytes524 => capacity;
-    long INativeBinaryStorage524.ReferencedBytes524 => capacity;
-    ReadOnlySpan<byte> INativeBinaryStorage524.Bytes524
+    int INativeBinaryStorage.DataLength524 => capacity;
+    long INativeBinaryStorage.AllocatedBytes524 => capacity;
+    long INativeBinaryStorage.ReferencedBytes524 => capacity;
+    ReadOnlySpan<byte> INativeBinaryStorage.Bytes524
     {
         get
         {
@@ -179,7 +179,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBina
     // This short copy-read lease owns lifetime only; it never exports a pointer.
     IDisposable INativeWritableBinaryStorage.RetainCopyRead() => Retain();
 
-    IDisposable INativeBinaryStorage524.RetainRoot524()
+    IDisposable INativeBinaryStorage.RetainRoot524()
     {
         PinWritable();
 

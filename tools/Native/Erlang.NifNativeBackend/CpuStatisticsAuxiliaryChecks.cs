@@ -71,7 +71,7 @@ public static class CpuStatisticsAuxiliaryChecks
         {
             var before = counter.SampleMilliseconds();
             CpuWorkMeasurement measured = default;
-            RuntimeSchedulerAuxiliaryBatch420 batch = CpuStatisticsAccess.Dispatcher(runtime).PrepareAuxiliary420(_ =>
+            RuntimeSchedulerAuxiliaryBatch batch = CpuStatisticsAccess.Dispatcher(runtime).PrepareAuxiliary420(_ =>
                 measured = CpuUserTimeProbe.Burn(work));
             // This REAL generic batch has ResourceRuntime536=null. Actor-only
             // instrumentation cannot account for its actual CPU work.

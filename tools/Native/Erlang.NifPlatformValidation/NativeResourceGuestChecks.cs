@@ -13,11 +13,11 @@ internal static class NativeResourceGuestChecks
             ResourceReferenceTerm? atomics = null, counters = null;
             try
             {
-                atomics = (ResourceReferenceTerm)await new AtomicsConstructorBinding413(runtime, runtime.Modules).Body(context, [new Integer(2), new Integer(1)]);
-                NativeResourceStorageChecks.Require(CountersNative421.TryCapture(
+                atomics = (ResourceReferenceTerm)await new AtomicsConstructorBinding(runtime, runtime.Modules).Body(context, [new Integer(2), new Integer(1)]);
+                NativeResourceStorageChecks.Require(CountersNative.TryCapture(
                     runtime,
-                    CountersNames421.Module,
-                    CountersNames421.New,
+                    CountersNames.Module,
+                    CountersNames.New,
                     1,
                     out var createCounters
                 ));
@@ -37,33 +37,33 @@ internal static class NativeResourceGuestChecks
                     counters.CountersHost596!.Dispose();
                     Term a = roots.Read(aSlot), c = roots.Read(cSlot);
                     NativeResourceStorageChecks.Require(heap.PhysicalWordSnapshot526.Blocks == 2 && heap.PhysicalWordSnapshot526.LiveRawNumericWords556 == 4);
-                    NativeResourceStorageChecks.Require(AtomicsNative413.TryCapture(
+                    NativeResourceStorageChecks.Require(AtomicsNative.TryCapture(
                         runtime,
-                        AtomicsNames413.Module,
-                        AtomicsNames413.Put,
+                        AtomicsNames.Module,
+                        AtomicsNames.Put,
                         3,
                         out var put
                     ));
-                    NativeResourceStorageChecks.Require(AtomicsNative413.TryCapture(
+                    NativeResourceStorageChecks.Require(AtomicsNative.TryCapture(
                         runtime,
-                        AtomicsNames413.Module,
-                        AtomicsNames413.AddGet,
+                        AtomicsNames.Module,
+                        AtomicsNames.AddGet,
                         3,
                         out var add
                     ));
                     await put(context, [a, new Integer(1), new Integer(long.MaxValue)]);
                     NativeResourceStorageChecks.Require((await add(context, [a, new Integer(1), new Integer(1)])).Equals(new Integer(long.MinValue)));
-                    NativeResourceStorageChecks.Require(CountersNative421.TryCapture(
+                    NativeResourceStorageChecks.Require(CountersNative.TryCapture(
                         runtime,
-                        CountersNames421.Module,
-                        CountersNames421.Add,
+                        CountersNames.Module,
+                        CountersNames.Add,
                         3,
                         out var counterAdd
                     ));
-                    NativeResourceStorageChecks.Require(CountersNative421.TryCapture(
+                    NativeResourceStorageChecks.Require(CountersNative.TryCapture(
                         runtime,
-                        CountersNames421.Module,
-                        CountersNames421.Get,
+                        CountersNames.Module,
+                        CountersNames.Get,
                         2,
                         out var counterGet
                     ));

@@ -1,0 +1,1812 @@
+{
+  "Partial": true,
+  "SelectedCount": 300,
+  "TotalCount": 10745,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/application:ensure_started/1",
+    "mfa/application:get_env/2",
+    "mfa/application:get_env/3",
+    "mfa/application:load/1",
+    "mfa/application:set_env/3",
+    "mfa/application:start/1",
+    "mfa/application:stop/1",
+    "mfa/application:unload/1",
+    "mfa/application:unset_env/2",
+    "mfa/application_controller:get_env/2",
+    "mfa/application_controller:get_env/3",
+    "mfa/application_controller:load_application/1",
+    "mfa/application_controller:start_application/2",
+    "mfa/application_controller:stop_application/1",
+    "mfa/application_controller:unload_application/1",
+    "mfa/binary:at/2",
+    "mfa/binary:bin_to_list/1",
+    "mfa/binary:bin_to_list/2",
+    "mfa/binary:bin_to_list/3",
+    "mfa/binary:compile_pattern/1",
+    "mfa/binary:copy/1",
+    "mfa/binary:copy/2",
+    "mfa/binary:decode_hex/1",
+    "mfa/binary:decode_unsigned/1",
+    "mfa/binary:decode_unsigned/2",
+    "mfa/binary:encode_hex/1",
+    "mfa/binary:encode_hex/2",
+    "mfa/binary:encode_unsigned/1",
+    "mfa/binary:encode_unsigned/2",
+    "mfa/binary:first/1",
+    "mfa/binary:join/2",
+    "mfa/binary:last/1",
+    "mfa/binary:list_to_bin/1",
+    "mfa/binary:longest_common_prefix/1",
+    "mfa/binary:longest_common_suffix/1",
+    "mfa/binary:match/2",
+    "mfa/binary:match/3",
+    "mfa/binary:matches/2",
+    "mfa/binary:matches/3",
+    "mfa/binary:part/2",
+    "mfa/binary:part/3",
+    "mfa/binary:referenced_byte_size/1",
+    "mfa/binary:replace/3",
+    "mfa/binary:replace/4",
+    "mfa/binary:split/2",
+    "mfa/binary:split/3",
+    "mfa/erlang:!/2",
+    "mfa/erlang:*/2",
+    "mfa/erlang:\u002B\u002B/2",
+    "mfa/erlang:\u002B/1",
+    "mfa/erlang:\u002B/2",
+    "mfa/erlang:--/2",
+    "mfa/erlang:-/1",
+    "mfa/erlang:-/2",
+    "mfa/erlang://2",
+    "mfa/erlang:/=/2",
+    "mfa/erlang:\u003C/2",
+    "mfa/erlang:=/=/2",
+    "mfa/erlang:=:=/2",
+    "mfa/erlang:=\u003C/2",
+    "mfa/erlang:==/2",
+    "mfa/erlang:\u003E/2",
+    "mfa/erlang:\u003E=/2",
+    "mfa/erlang:abs/1",
+    "mfa/erlang:adler32/1",
+    "mfa/erlang:adler32/2",
+    "mfa/erlang:adler32_combine/3",
+    "mfa/erlang:alias/0",
+    "mfa/erlang:alias/1",
+    "mfa/erlang:alloc_info/1",
+    "mfa/erlang:alloc_sizes/1",
+    "mfa/erlang:and/2",
+    "mfa/erlang:append/2",
+    "mfa/erlang:append_element/2",
+    "mfa/erlang:apply/2",
+    "mfa/erlang:apply/3",
+    "mfa/erlang:atom_to_binary/1",
+    "mfa/erlang:atom_to_binary/2",
+    "mfa/erlang:atom_to_list/1",
+    "mfa/erlang:band/2",
+    "mfa/erlang:binary_part/2",
+    "mfa/erlang:binary_part/3",
+    "mfa/erlang:binary_to_atom/1",
+    "mfa/erlang:binary_to_atom/2",
+    "mfa/erlang:binary_to_existing_atom/1",
+    "mfa/erlang:binary_to_existing_atom/2",
+    "mfa/erlang:binary_to_float/1",
+    "mfa/erlang:binary_to_integer/1",
+    "mfa/erlang:binary_to_integer/2",
+    "mfa/erlang:binary_to_list/1",
+    "mfa/erlang:binary_to_list/3",
+    "mfa/erlang:binary_to_term/1",
+    "mfa/erlang:binary_to_term/2",
+    "mfa/erlang:bit_size/1",
+    "mfa/erlang:bitstring_to_list/1",
+    "mfa/erlang:bnot/1",
+    "mfa/erlang:bor/2",
+    "mfa/erlang:bsl/2",
+    "mfa/erlang:bsr/2",
+    "mfa/erlang:bump_reductions/1",
+    "mfa/erlang:bxor/2",
+    "mfa/erlang:byte_size/1",
+    "mfa/erlang:cancel_timer/1",
+    "mfa/erlang:cancel_timer/2",
+    "mfa/erlang:ceil/1",
+    "mfa/erlang:check_old_code/1",
+    "mfa/erlang:check_process_code/2",
+    "mfa/erlang:check_process_code/3",
+    "mfa/erlang:convert_time_unit/3",
+    "mfa/erlang:crc32/1",
+    "mfa/erlang:crc32/2",
+    "mfa/erlang:crc32_combine/3",
+    "mfa/erlang:date/0",
+    "mfa/erlang:decode_packet/3",
+    "mfa/erlang:delay_trap/2",
+    "mfa/erlang:delete_element/2",
+    "mfa/erlang:delete_module/1",
+    "mfa/erlang:demonitor/1",
+    "mfa/erlang:demonitor/2",
+    "mfa/erlang:disconnect_node/1",
+    "mfa/erlang:display/1",
+    "mfa/erlang:display_string/1",
+    "mfa/erlang:display_string/2",
+    "mfa/erlang:dist_ctrl_get_data/1",
+    "mfa/erlang:dist_ctrl_get_data_notification/1",
+    "mfa/erlang:dist_ctrl_get_opt/2",
+    "mfa/erlang:dist_ctrl_input_handler/2",
+    "mfa/erlang:dist_ctrl_put_data/2",
+    "mfa/erlang:dist_ctrl_set_opt/3",
+    "mfa/erlang:dist_get_stat/1",
+    "mfa/erlang:div/2",
+    "mfa/erlang:dmonitor_node/3",
+    "mfa/erlang:dt_append_vm_tag_data/1",
+    "mfa/erlang:dt_get_tag/0",
+    "mfa/erlang:dt_get_tag_data/0",
+    "mfa/erlang:dt_prepend_vm_tag_data/1",
+    "mfa/erlang:dt_put_tag/1",
+    "mfa/erlang:dt_restore_tag/1",
+    "mfa/erlang:dt_spread_tag/1",
+    "mfa/erlang:element/2",
+    "mfa/erlang:erase/0",
+    "mfa/erlang:erase/1",
+    "mfa/erlang:error/1",
+    "mfa/erlang:error/2",
+    "mfa/erlang:error/3",
+    "mfa/erlang:exit/1",
+    "mfa/erlang:exit/2",
+    "mfa/erlang:exit/3",
+    "mfa/erlang:exit_signal/2",
+    "mfa/erlang:exit_signal/3",
+    "mfa/erlang:external_size/1",
+    "mfa/erlang:external_size/2",
+    "mfa/erlang:float/1",
+    "mfa/erlang:float_to_binary/1",
+    "mfa/erlang:float_to_binary/2",
+    "mfa/erlang:float_to_list/1",
+    "mfa/erlang:float_to_list/2",
+    "mfa/erlang:floor/1",
+    "mfa/erlang:format_cpu_topology/1",
+    "mfa/erlang:fun_info/1",
+    "mfa/erlang:fun_info/2",
+    "mfa/erlang:fun_info_mfa/1",
+    "mfa/erlang:fun_to_list/1",
+    "mfa/erlang:function_exported/3",
+    "mfa/erlang:garbage_collect/0",
+    "mfa/erlang:garbage_collect/1",
+    "mfa/erlang:garbage_collect/2",
+    "mfa/erlang:garbage_collect_message_area/0",
+    "mfa/erlang:gather_gc_info_result/1",
+    "mfa/erlang:get/0",
+    "mfa/erlang:get/1",
+    "mfa/erlang:get_cookie/0",
+    "mfa/erlang:get_cookie/1",
+    "mfa/erlang:get_keys/0",
+    "mfa/erlang:get_keys/1",
+    "mfa/erlang:get_module_info/1",
+    "mfa/erlang:get_module_info/2",
+    "mfa/erlang:group_leader/0",
+    "mfa/erlang:group_leader/2",
+    "mfa/erlang:hd/1",
+    "mfa/erlang:hibernate/0",
+    "mfa/erlang:hibernate/3",
+    "mfa/erlang:insert_element/3",
+    "mfa/erlang:integer_to_binary/1",
+    "mfa/erlang:integer_to_binary/2",
+    "mfa/erlang:integer_to_list/1",
+    "mfa/erlang:integer_to_list/2",
+    "mfa/erlang:iolist_size/1",
+    "mfa/erlang:iolist_to_binary/1",
+    "mfa/erlang:iolist_to_iovec/1",
+    "mfa/erlang:is_alive/0",
+    "mfa/erlang:is_atom/1",
+    "mfa/erlang:is_binary/1",
+    "mfa/erlang:is_bitstring/1",
+    "mfa/erlang:is_boolean/1",
+    "mfa/erlang:is_builtin/3",
+    "mfa/erlang:is_float/1",
+    "mfa/erlang:is_function/1",
+    "mfa/erlang:is_function/2",
+    "mfa/erlang:is_integer/1",
+    "mfa/erlang:is_integer/3",
+    "mfa/erlang:is_list/1",
+    "mfa/erlang:is_map/1",
+    "mfa/erlang:is_map_key/2",
+    "mfa/erlang:is_number/1",
+    "mfa/erlang:is_pid/1",
+    "mfa/erlang:is_port/1",
+    "mfa/erlang:is_process_alive/1",
+    "mfa/erlang:is_record/1",
+    "mfa/erlang:is_record/2",
+    "mfa/erlang:is_record/3",
+    "mfa/erlang:is_reference/1",
+    "mfa/erlang:is_tuple/1",
+    "mfa/erlang:length/1",
+    "mfa/erlang:link/1",
+    "mfa/erlang:link/2",
+    "mfa/erlang:list_to_atom/1",
+    "mfa/erlang:list_to_binary/1",
+    "mfa/erlang:list_to_bitstring/1",
+    "mfa/erlang:list_to_existing_atom/1",
+    "mfa/erlang:list_to_float/1",
+    "mfa/erlang:list_to_integer/1",
+    "mfa/erlang:list_to_integer/2",
+    "mfa/erlang:list_to_pid/1",
+    "mfa/erlang:list_to_port/1",
+    "mfa/erlang:list_to_ref/1",
+    "mfa/erlang:list_to_tuple/1",
+    "mfa/erlang:load_nif/2",
+    "mfa/erlang:loaded/0",
+    "mfa/erlang:localtime/0",
+    "mfa/erlang:localtime_to_universaltime/1",
+    "mfa/erlang:localtime_to_universaltime/2",
+    "mfa/erlang:make_fun/3",
+    "mfa/erlang:make_ref/0",
+    "mfa/erlang:make_tuple/2",
+    "mfa/erlang:make_tuple/3",
+    "mfa/erlang:map_get/2",
+    "mfa/erlang:map_size/1",
+    "mfa/erlang:match_spec_test/3",
+    "mfa/erlang:max/2",
+    "mfa/erlang:md5/1",
+    "mfa/erlang:md5_final/1",
+    "mfa/erlang:md5_init/0",
+    "mfa/erlang:md5_update/2",
+    "mfa/erlang:memory/0",
+    "mfa/erlang:memory/1",
+    "mfa/erlang:min/2",
+    "mfa/erlang:module_loaded/1",
+    "mfa/erlang:monitor/2",
+    "mfa/erlang:monitor/3",
+    "mfa/erlang:monitor_node/2",
+    "mfa/erlang:monitor_node/3",
+    "mfa/erlang:monotonic_time/0",
+    "mfa/erlang:monotonic_time/1",
+    "mfa/erlang:nif_error/1",
+    "mfa/erlang:nif_error/2",
+    "mfa/erlang:node/0",
+    "mfa/erlang:node/1",
+    "mfa/erlang:nodes/0",
+    "mfa/erlang:nodes/1",
+    "mfa/erlang:nodes/2",
+    "mfa/erlang:not/1",
+    "mfa/erlang:now/0",
+    "mfa/erlang:open_port/2",
+    "mfa/erlang:or/2",
+    "mfa/erlang:phash/2",
+    "mfa/erlang:phash2/1",
+    "mfa/erlang:phash2/2",
+    "mfa/erlang:pid_to_list/1",
+    "mfa/erlang:port_call/2",
+    "mfa/erlang:port_call/3",
+    "mfa/erlang:port_close/1",
+    "mfa/erlang:port_command/2",
+    "mfa/erlang:port_command/3",
+    "mfa/erlang:port_connect/2",
+    "mfa/erlang:port_control/3",
+    "mfa/erlang:port_get_data/1",
+    "mfa/erlang:port_info/1",
+    "mfa/erlang:port_info/2",
+    "mfa/erlang:port_set_data/2",
+    "mfa/erlang:port_to_list/1",
+    "mfa/erlang:ports/0",
+    "mfa/erlang:posixtime_to_universaltime/1",
+    "mfa/erlang:pre_loaded/0",
+    "mfa/erlang:process_display/2",
+    "mfa/erlang:process_flag/2",
+    "mfa/erlang:process_flag/3",
+    "mfa/erlang:process_info/1",
+    "mfa/erlang:process_info/2",
+    "mfa/erlang:processes/0",
+    "mfa/erlang:processes_iterator/0",
+    "mfa/erlang:processes_next/1",
+    "mfa/erlang:purge_module/1",
+    "mfa/erlang:put/2",
+    "mfa/erlang:raise/3",
+    "mfa/erlang:read_timer/1",
+    "mfa/erlang:read_timer/2",
+    "mfa/erlang:ref_to_list/1",
+    "mfa/erlang:register/2",
+    "mfa/erlang:registered/0"
+  ],
+  "Passed": 300,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "mfa/application:ensure_started/1",
+      "Status": "Passed",
+      "Milliseconds": 1408
+    },
+    {
+      "Name": "mfa/application:get_env/2",
+      "Status": "Passed",
+      "Milliseconds": 5656
+    },
+    {
+      "Name": "mfa/application:get_env/3",
+      "Status": "Passed",
+      "Milliseconds": 1817
+    },
+    {
+      "Name": "mfa/application:load/1",
+      "Status": "Passed",
+      "Milliseconds": 224
+    },
+    {
+      "Name": "mfa/application:set_env/3",
+      "Status": "Passed",
+      "Milliseconds": 175
+    },
+    {
+      "Name": "mfa/application:start/1",
+      "Status": "Passed",
+      "Milliseconds": 833
+    },
+    {
+      "Name": "mfa/application:stop/1",
+      "Status": "Passed",
+      "Milliseconds": 755
+    },
+    {
+      "Name": "mfa/application:unload/1",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "mfa/application:unset_env/2",
+      "Status": "Passed",
+      "Milliseconds": 2020
+    },
+    {
+      "Name": "mfa/application_controller:get_env/2",
+      "Status": "Passed",
+      "Milliseconds": 429
+    },
+    {
+      "Name": "mfa/application_controller:get_env/3",
+      "Status": "Passed",
+      "Milliseconds": 1019
+    },
+    {
+      "Name": "mfa/application_controller:load_application/1",
+      "Status": "Passed",
+      "Milliseconds": 483
+    },
+    {
+      "Name": "mfa/application_controller:start_application/2",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "mfa/application_controller:stop_application/1",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/application_controller:unload_application/1",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/binary:at/2",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/binary:bin_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/binary:bin_to_list/2",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/binary:bin_to_list/3",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/binary:compile_pattern/1",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mfa/binary:copy/1",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/binary:copy/2",
+      "Status": "Passed",
+      "Milliseconds": 584
+    },
+    {
+      "Name": "mfa/binary:decode_hex/1",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "mfa/binary:decode_unsigned/1",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/binary:decode_unsigned/2",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/binary:encode_hex/1",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/binary:encode_hex/2",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/binary:encode_unsigned/1",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "mfa/binary:encode_unsigned/2",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/binary:first/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/binary:join/2",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "mfa/binary:last/1",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/binary:list_to_bin/1",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/binary:longest_common_prefix/1",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "mfa/binary:longest_common_suffix/1",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "mfa/binary:match/2",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "mfa/binary:match/3",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/binary:matches/2",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/binary:matches/3",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/binary:part/2",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "mfa/binary:part/3",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/binary:referenced_byte_size/1",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/binary:replace/3",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "mfa/binary:replace/4",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/binary:split/2",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "mfa/binary:split/3",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/erlang:-/1",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/erlang:-/2",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "mfa/erlang:--/2",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:!/2",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "mfa/erlang:*/2",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang://2",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "mfa/erlang:/=/2",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:\u002B/1",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:\u002B/2",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "mfa/erlang:\u002B\u002B/2",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:\u003C/2",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/erlang:=:=/2",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/erlang:=/=/2",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:=\u003C/2",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:==/2",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:\u003E/2",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "mfa/erlang:\u003E=/2",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:abs/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:adler32/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:adler32/2",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "mfa/erlang:adler32_combine/3",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "mfa/erlang:alias/0",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "mfa/erlang:alias/1",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "mfa/erlang:alloc_info/1",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:alloc_sizes/1",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/erlang:and/2",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "mfa/erlang:append/2",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "mfa/erlang:append_element/2",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:apply/2",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "mfa/erlang:apply/3",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "mfa/erlang:atom_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/erlang:atom_to_binary/2",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "mfa/erlang:atom_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "mfa/erlang:band/2",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:binary_part/2",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "mfa/erlang:binary_part/3",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/erlang:binary_to_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "mfa/erlang:binary_to_atom/2",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "mfa/erlang:binary_to_existing_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:binary_to_existing_atom/2",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:binary_to_float/1",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:binary_to_integer/1",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:binary_to_integer/2",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mfa/erlang:binary_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "mfa/erlang:binary_to_list/3",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "mfa/erlang:binary_to_term/1",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "mfa/erlang:binary_to_term/2",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "mfa/erlang:bit_size/1",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "mfa/erlang:bitstring_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:bnot/1",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:bor/2",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/erlang:bsl/2",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "mfa/erlang:bsr/2",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:bump_reductions/1",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:bxor/2",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:byte_size/1",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "mfa/erlang:cancel_timer/1",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/erlang:cancel_timer/2",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:ceil/1",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "mfa/erlang:check_old_code/1",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:check_process_code/2",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:check_process_code/3",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "mfa/erlang:convert_time_unit/3",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "mfa/erlang:crc32/1",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/erlang:crc32/2",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "mfa/erlang:crc32_combine/3",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:date/0",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "mfa/erlang:decode_packet/3",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "mfa/erlang:delay_trap/2",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:delete_element/2",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "mfa/erlang:delete_module/1",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:demonitor/1",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/erlang:demonitor/2",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "mfa/erlang:disconnect_node/1",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "mfa/erlang:display/1",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "mfa/erlang:display_string/1",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "mfa/erlang:display_string/2",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:dist_ctrl_get_data/1",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:dist_ctrl_get_data_notification/1",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:dist_ctrl_get_opt/2",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "mfa/erlang:dist_ctrl_input_handler/2",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/erlang:dist_ctrl_put_data/2",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/erlang:dist_ctrl_set_opt/3",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "mfa/erlang:dist_get_stat/1",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/erlang:div/2",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:dmonitor_node/3",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:dt_append_vm_tag_data/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:dt_get_tag/0",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:dt_get_tag_data/0",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:dt_prepend_vm_tag_data/1",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:dt_put_tag/1",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:dt_restore_tag/1",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "mfa/erlang:dt_spread_tag/1",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "mfa/erlang:element/2",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/erlang:erase/0",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/erlang:erase/1",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/erlang:error/1",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/erlang:error/2",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:error/3",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "mfa/erlang:exit/1",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "mfa/erlang:exit/2",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "mfa/erlang:exit/3",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "mfa/erlang:exit_signal/2",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "mfa/erlang:exit_signal/3",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/erlang:external_size/1",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "mfa/erlang:external_size/2",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "mfa/erlang:float/1",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "mfa/erlang:float_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "mfa/erlang:float_to_binary/2",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "mfa/erlang:float_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:float_to_list/2",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/erlang:floor/1",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "mfa/erlang:format_cpu_topology/1",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:fun_info/1",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:fun_info/2",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:fun_info_mfa/1",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:fun_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/erlang:function_exported/3",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect/0",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect/1",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect/2",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect_message_area/0",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:gather_gc_info_result/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:get/0",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/erlang:get/1",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "mfa/erlang:get_cookie/0",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:get_cookie/1",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "mfa/erlang:get_keys/0",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:get_keys/1",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/erlang:get_module_info/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:get_module_info/2",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "mfa/erlang:group_leader/0",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "mfa/erlang:group_leader/2",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "mfa/erlang:hd/1",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "mfa/erlang:hibernate/0",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "mfa/erlang:hibernate/3",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "mfa/erlang:insert_element/3",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:integer_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:integer_to_binary/2",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mfa/erlang:integer_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/erlang:integer_to_list/2",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:iolist_size/1",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:iolist_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:iolist_to_iovec/1",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "mfa/erlang:is_alive/0",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "mfa/erlang:is_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/erlang:is_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "mfa/erlang:is_bitstring/1",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/erlang:is_boolean/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:is_builtin/3",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:is_float/1",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/erlang:is_function/1",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:is_function/2",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:is_integer/1",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "mfa/erlang:is_integer/3",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang:is_list/1",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "mfa/erlang:is_map/1",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/erlang:is_map_key/2",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "mfa/erlang:is_number/1",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "mfa/erlang:is_pid/1",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "mfa/erlang:is_port/1",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "mfa/erlang:is_process_alive/1",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:is_record/1",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang:is_record/2",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "mfa/erlang:is_record/3",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:is_reference/1",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "mfa/erlang:is_tuple/1",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/erlang:length/1",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/erlang:link/1",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/erlang:link/2",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "mfa/erlang:list_to_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:list_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "mfa/erlang:list_to_bitstring/1",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "mfa/erlang:list_to_existing_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:list_to_float/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:list_to_integer/1",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:list_to_integer/2",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/erlang:list_to_pid/1",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:list_to_port/1",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "mfa/erlang:list_to_ref/1",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "mfa/erlang:list_to_tuple/1",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "mfa/erlang:load_nif/2",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "mfa/erlang:loaded/0",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "mfa/erlang:localtime/0",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:localtime_to_universaltime/1",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "mfa/erlang:localtime_to_universaltime/2",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "mfa/erlang:make_fun/3",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "mfa/erlang:make_ref/0",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "mfa/erlang:make_tuple/2",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "mfa/erlang:make_tuple/3",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:map_get/2",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "mfa/erlang:map_size/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/erlang:match_spec_test/3",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:max/2",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:md5/1",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "mfa/erlang:md5_final/1",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/erlang:md5_init/0",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:md5_update/2",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "mfa/erlang:memory/0",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "mfa/erlang:memory/1",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "mfa/erlang:min/2",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:module_loaded/1",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:monitor/2",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/erlang:monitor/3",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "mfa/erlang:monitor_node/2",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:monitor_node/3",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang:monotonic_time/0",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:monotonic_time/1",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "mfa/erlang:nif_error/1",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mfa/erlang:nif_error/2",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:node/0",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "mfa/erlang:node/1",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:nodes/0",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:nodes/1",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "mfa/erlang:nodes/2",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:not/1",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "mfa/erlang:now/0",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:open_port/2",
+      "Status": "Passed",
+      "Milliseconds": 159
+    },
+    {
+      "Name": "mfa/erlang:or/2",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:phash/2",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:phash2/1",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mfa/erlang:phash2/2",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:pid_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:port_call/2",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "mfa/erlang:port_call/3",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "mfa/erlang:port_close/1",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "mfa/erlang:port_command/2",
+      "Status": "Passed",
+      "Milliseconds": 208
+    },
+    {
+      "Name": "mfa/erlang:port_command/3",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "mfa/erlang:port_connect/2",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "mfa/erlang:port_control/3",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/erlang:port_get_data/1",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "mfa/erlang:port_info/1",
+      "Status": "Passed",
+      "Milliseconds": 158
+    },
+    {
+      "Name": "mfa/erlang:port_info/2",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/erlang:port_set_data/2",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/erlang:port_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "mfa/erlang:ports/0",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "mfa/erlang:posixtime_to_universaltime/1",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:pre_loaded/0",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:process_display/2",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:process_flag/2",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/erlang:process_flag/3",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/erlang:process_info/1",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:process_info/2",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:processes/0",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:processes_iterator/0",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/erlang:processes_next/1",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:purge_module/1",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:put/2",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/erlang:raise/3",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "mfa/erlang:read_timer/1",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "mfa/erlang:read_timer/2",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/erlang:ref_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/erlang:register/2",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "mfa/erlang:registered/0",
+      "Status": "Passed",
+      "Milliseconds": 58
+    }
+  ]
+}

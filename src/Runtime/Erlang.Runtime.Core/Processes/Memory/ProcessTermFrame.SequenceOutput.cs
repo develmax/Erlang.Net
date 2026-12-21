@@ -1,11 +1,11 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
     // A pre-created construction capability owns every arbitrary input leaf.
     // These operations allocate only real wrapper cells; they never import,
     // export, resolve maps/functions or acquire foreign/native ownership.
-    internal Term CreateSequenceTraceTuple(ProcessTermConstruction514 custody, Term[] children)
+    internal Term CreateSequenceTraceTuple(ProcessTermConstruction custody, Term[] children)
     {
         lock (owner.Gate)
         {
@@ -19,7 +19,7 @@ internal sealed partial class ProcessTermFrame506
         }
     }
 
-    internal Term CreateSequenceTraceCons(ProcessTermConstruction514 custody, Term head, Term tail)
+    internal Term CreateSequenceTraceCons(ProcessTermConstruction custody, Term head, Term tail)
     {
         lock (owner.Gate)
         {

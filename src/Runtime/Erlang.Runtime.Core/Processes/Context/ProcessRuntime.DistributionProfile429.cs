@@ -3,7 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessRuntime
 {
     private readonly TupleTerm distributionProfile429 = Term.Tuple(
-        Term.A(InternalDistributionProfile429Names.Record),
+        Term.A(InternalDistributionProfileNames.Record),
         new Integer(DistributionCapabilityProfile429.Preferred),
         new Integer(DistributionCapabilityProfile429.Mandatory),
         new Integer(DistributionCapabilityProfile429.Addable),

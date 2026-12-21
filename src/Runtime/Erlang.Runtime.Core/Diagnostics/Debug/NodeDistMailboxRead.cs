@@ -9,7 +9,7 @@ internal sealed class NodeDistMailboxRead(int capacity) : IDisposable
     private int count;
     internal Exception? Failure { get; set; }
 
-    internal void Add(Term value, MailboxEntryCustody593? custody)
+    internal void Add(Term value, MailboxEntryCustody? custody)
     {
         IDisposable? borrowed = custody?.BorrowOperation();
         entries[count++] = (value, custody?.RecipientFragment, borrowed);

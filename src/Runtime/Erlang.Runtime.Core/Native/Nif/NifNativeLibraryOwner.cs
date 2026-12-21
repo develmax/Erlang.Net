@@ -6,7 +6,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
     private readonly ModuleCodeImage image;
     private readonly ProcessContext initializationContext;
     private readonly NifNativeAllocationOwner allocations = new();
-    private readonly Dictionary<(string Name, int Arity), NifNativeFunction521> functions = new();
+    private readonly Dictionary<(string Name, int Arity), NifNativeFunction> functions = new();
     private NifNativeWindowsCallbacks? windowsCallbacks;
     private NifNativeLinuxCapsuleLease? linuxCapsule;
     private NifNativeAbiEntry entry;
@@ -14,13 +14,13 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
     private FileStream? libraryFile;
     private nint privateData;
     private bool initializationStarted;
-    private NifNativeInitializationPhase616 phase616;
+    private NifNativeInitializationPhase phase616;
     private bool reallocationEnabled;
     private bool initialized;
     private bool disposed;
     private Exception? disposalFailure;
     internal bool RequiresUpgrade544 { private get; set; }
-    internal NifNativeUpgradeOperation544? UpgradeOperation544 { get; set; }
+    internal NifNativeUpgradeOperation? UpgradeOperation544 { get; set; }
     internal int OutstandingAfterNativeUnload { get; private set; } = -1;
 
     internal NifNativeLibraryOwner(ModuleCodeImage image, ProcessContext context)
@@ -33,7 +33,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
         NifNativeCapabilityProfile profile,
         ModuleCodeDescriptor descriptor,
         CancellationToken cancellation,
-        NifNativeLifecyclePermit616 permit
+        NifNativeLifecyclePermit permit
     )
     {
         using var lifecycle = permit.Enter616();
@@ -121,21 +121,21 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
             failure.ThrowPending();
             entry = NifNativeEntryReader.Read(entryPointer, image.Module);
             ValidateEntry(descriptor);
-            phase616 = NifNativeInitializationPhase616.Opened;
+            phase616 = NifNativeInitializationPhase.Opened;
         }
     }
 
     internal IReadOnlyList<KeyValuePair<(string Name, int Arity), ErlangFunction>> InitializeLoad616(
         Term loadInfo,
         CancellationToken cancellation,
-        NifNativeLifecyclePermit616 permit
+        NifNativeLifecyclePermit permit
     )
     {
         using var lifecycle = permit.Enter616();
         lock (gate)
         {
-            if (disposed || RequiresUpgrade544 || phase616 != NifNativeInitializationPhase616.Opened)
-                throw new InvalidOperationException(NifNativeTransition544Names.Admission);
+            if (disposed || RequiresUpgrade544 || phase616 != NifNativeInitializationPhase.Opened)
+                throw new InvalidOperationException(NifNativeTransitionNames.Admission);
             cancellation.ThrowIfCancellationRequested();
             var failure = new NifNativeFailureState();
             using var scope = new NifNativeCallbackScope(allocations, failure, reallocationEnabled);
@@ -148,12 +148,12 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
             environment.AttachGuestRoots516(initializationContext);
             using var invocation = scope.BindEnvironment(environment);
             nuint info = environment.Add(loadInfo);
-            phase616 = NifNativeInitializationPhase616.Invoking;
+            phase616 = NifNativeInitializationPhase.Invoking;
             int result = InvokeLoadCallback557(environment, info);
             if (result == 0)
             {
                 initialized = true;
-                phase616 = NifNativeInitializationPhase616.NativeSucceeded;
+                phase616 = NifNativeInitializationPhase.NativeSucceeded;
             }
             failure.ThrowPending();
             if (result != 0)
@@ -178,11 +178,11 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
     {
         lock (gate)
         {
-            if (disposed || !RequiresUpgrade544 || phase616 != NifNativeInitializationPhase616.Opened
+            if (disposed || !RequiresUpgrade544 || phase616 != NifNativeInitializationPhase.Opened
                 || UpgradeOperation544 is not { } operation || entry.Upgrade == 0)
                 throw new NifImageAdmissionException(NifImageAdmissionFailure.UpgradeUnsupported);
             operation.Prepare544(this, PrepareBindings616(), resourceLoad527!);
-            phase616 = NifNativeInitializationPhase616.Prepared;
+            phase616 = NifNativeInitializationPhase.Prepared;
         }
     }
 
@@ -234,9 +234,9 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
         return environment.ExportResult516(returned);
     }
 
-    private ValueTask DisposeSynchronous616(NifNativeLifecyclePermit616 permit)
+    private ValueTask DisposeSynchronous616(NifNativeLifecyclePermit permit)
     {
-        var errors = new Exception?[NifNativePhaseNames616.RetirementFailureSlots];
+        var errors = new Exception?[NifNativePhaseNames.RetirementFailureSlots];
         var lifecycle = permit.Enter616();
         lock (gate)
         {
@@ -253,7 +253,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                     }
                     catch (Exception error)
                     {
-                        errors[NifNativePhaseNames616.ResourceRollbackFailure] = error;
+                        errors[NifNativePhaseNames.ResourceRollbackFailure] = error;
                     }
                     var state = new NifNativeFailureState();
                     scope = new(allocations, state, reallocationEnabled);
@@ -265,7 +265,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                     );
                     invocation = scope.BindEnvironment(environment);
                     disposed = true;
-                    phase616 = NifNativeInitializationPhase616.Closing;
+                    phase616 = NifNativeInitializationPhase.Closing;
                     bool failedInitialization795 = !initialized;
                     bool nativeClosed = false;
                     bool retainMutexCallbacks795 = false;
@@ -284,7 +284,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                     }
                     catch (Exception error)
                     {
-                        errors[NifNativePhaseNames616.UnloadFailure] = error;
+                        errors[NifNativePhaseNames.UnloadFailure] = error;
                     }
                     try
                     {
@@ -301,7 +301,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                     }
                     catch (Exception error)
                     {
-                        errors[NifNativePhaseNames616.LibraryCloseFailure] = error;
+                        errors[NifNativePhaseNames.LibraryCloseFailure] = error;
                     }
                     if (nativeClosed)
                     {
@@ -313,7 +313,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                         catch (Exception error)
                         {
                             retainMutexCallbacks795 = true;
-                            errors[NifNativePhaseNames616.MutexCloseFailure] = error;
+                            errors[NifNativePhaseNames.MutexCloseFailure] = error;
                         }
                         FileStream? previousFile = libraryFile;
                         libraryFile = null;
@@ -323,7 +323,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                         }
                         catch (Exception error)
                         {
-                            errors[NifNativePhaseNames616.LibraryFileFailure] = error;
+                            errors[NifNativePhaseNames.LibraryFileFailure] = error;
                         }
                         if (retainMutexCallbacks795)
                         {
@@ -333,7 +333,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                             }
                             catch (Exception error)
                             {
-                                errors[NifNativePhaseNames616.RetentionFailure] = error;
+                                errors[NifNativePhaseNames.RetentionFailure] = error;
                             }
                         }
                         else
@@ -346,7 +346,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                             }
                             catch (Exception error)
                             {
-                                errors[NifNativePhaseNames616.WindowsCallbacksFailure] = error;
+                                errors[NifNativePhaseNames.WindowsCallbacksFailure] = error;
                             }
                         }
                         functions.Clear();
@@ -356,7 +356,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                         }
                         catch (Exception error)
                         {
-                            errors[NifNativePhaseNames616.DomainMembershipFailure] = error;
+                            errors[NifNativePhaseNames.DomainMembershipFailure] = error;
                         }
                     }
                     else
@@ -367,14 +367,14 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                         }
                         catch (Exception error)
                         {
-                            errors[NifNativePhaseNames616.RetentionFailure] = error;
+                            errors[NifNativePhaseNames.RetentionFailure] = error;
                         }
                     }
                 }
             }
             catch (Exception error)
             {
-                errors[NifNativePhaseNames616.RetirementSetupFailure] = error;
+                errors[NifNativePhaseNames.RetirementSetupFailure] = error;
             }
             finally
             {
@@ -384,7 +384,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                 }
                 catch (Exception error)
                 {
-                    errors[NifNativePhaseNames616.InvocationDisposeFailure] = error;
+                    errors[NifNativePhaseNames.InvocationDisposeFailure] = error;
                 }
                 try
                 {
@@ -392,7 +392,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                 }
                 catch (Exception error)
                 {
-                    errors[NifNativePhaseNames616.EnvironmentDisposeFailure] = error;
+                    errors[NifNativePhaseNames.EnvironmentDisposeFailure] = error;
                 }
                 try
                 {
@@ -400,7 +400,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                 }
                 catch (Exception error)
                 {
-                    errors[NifNativePhaseNames616.ScopeDisposeFailure] = error;
+                    errors[NifNativePhaseNames.ScopeDisposeFailure] = error;
                 }
                 try
                 {
@@ -408,7 +408,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                 }
                 catch (Exception error)
                 {
-                    errors[NifNativePhaseNames616.LifecycleScopeFailure] = error;
+                    errors[NifNativePhaseNames.LifecycleScopeFailure] = error;
                 }
             }
             Exception[] failures = errors.Where(error => error is not null).Cast<Exception>().ToArray();
@@ -418,7 +418,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner : IAsyncDisposable
                 disposalFailure = disposalFailure is null ? failure : new AggregateException(disposalFailure, failure);
             }
             if (disposed)
-                phase616 = library == 0 ? NifNativeInitializationPhase616.Closed : NifNativeInitializationPhase616.RetainedFailure;
+                phase616 = library == 0 ? NifNativeInitializationPhase.Closed : NifNativeInitializationPhase.RetainedFailure;
 
             return disposalFailure is null ? ValueTask.CompletedTask : ValueTask.FromException(disposalFailure);
         }

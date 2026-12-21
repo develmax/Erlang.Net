@@ -150,7 +150,7 @@ public static class NifAllocationDomainHostChecks
         var retained = NifAllocationDomainHostBridge.Snapshot(runtime);
         Require(retained.JoinedOwners == 1 && retained.Allocations.Count == 1 && library.OwnerSnapshot.Count == 1);
         Require(Marshal.ReadByte(zero) == NifAllocationDomainHostParameters.PayloadMarker);
-        NativeResourceArena528Access.Free(zero);
+        NativeResourceArenaAccess.Free(zero);
         var closed = NifAllocationDomainHostBridge.Snapshot(runtime);
         Require(closed.JoinedOwners == 0 && closed.Allocations.Count == 0 && library.OwnerSnapshot.Count == 0);
         Require(closed.Allocations.AllocatedRequestedBytes == both.Allocations.AllocatedRequestedBytes && closed.Allocations.PeakBackingRequestBytes == both.Allocations.PeakBackingRequestBytes);
@@ -186,8 +186,8 @@ public static class NifAllocationDomainHostChecks
         Require(NifAllocationDomainHostBridge.Snapshot(runtime).JoinedOwners == 1);
         await second.DisposeAsync();
         Require(NifAllocationDomainHostBridge.Snapshot(runtime).Allocations.Count == 2);
-        NativeResourceArena528Access.Free(secondPointer);
-        NativeResourceArena528Access.Free(later);
+        NativeResourceArenaAccess.Free(secondPointer);
+        NativeResourceArenaAccess.Free(later);
         Require(NifAllocationDomainHostBridge.Snapshot(runtime).JoinedOwners == 0);
         Coherent(NifAllocationDomainHostBridge.Snapshot(runtime));
         passed.Add(NifAllocationDomainHostNames.AggregateCase);
@@ -216,7 +216,7 @@ public static class NifAllocationDomainHostChecks
                 entered.SetResult();
                 await release.Task.WaitAsync(NifAllocationDomainHostNames.Deadline);
                 Require(Marshal.ReadByte(pointer) == NifAllocationDomainHostParameters.PayloadMarker);
-                NativeResourceArena528Access.Free(pointer);
+                NativeResourceArenaAccess.Free(pointer);
             }
             catch (Exception failure)
             {

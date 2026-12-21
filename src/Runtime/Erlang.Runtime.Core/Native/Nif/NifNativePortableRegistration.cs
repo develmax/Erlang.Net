@@ -10,7 +10,7 @@ internal static unsafe class NifNativePortableRegistration
     private static ProcessRuntime? owner;
     private static NifNativeBridgeTable* table;
     private static nint library;
-    private static NifNativeLinuxMutex795? mutexes;
+    private static NifNativeLinuxMutex? mutexes;
     private static System.Runtime.ExceptionServices.ExceptionDispatchInfo? initializationFailure;
 
     internal static void RetireWorkerOwner(ProcessRuntime runtime)
@@ -80,7 +80,7 @@ internal static unsafe class NifNativePortableRegistration
             {
                 if (NifNativePlatformPolicy.UseLinuxNamespace)
                     NifNativeLinuxPthreadControl.Bind(library);
-                mutexes = NifNativeLinuxMutex795.TryBind(runtime.NativeAllocationDomain, library);
+                mutexes = NifNativeLinuxMutex.TryBind(runtime.NativeAllocationDomain, library);
             }
             catch (Exception failure)
             {

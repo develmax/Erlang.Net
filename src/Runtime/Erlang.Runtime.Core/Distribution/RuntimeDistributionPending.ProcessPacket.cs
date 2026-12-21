@@ -6,7 +6,7 @@ public sealed partial class RuntimeDistributionPending
         Term handle,
         ProcessContext? caller,
         ReadOnlySpan<byte> packet,
-        NativeDistributionBinding457? nativePort = null
+        NativeDistributionBinding? nativePort = null
     )
     {
         RuntimeDistributionPendingEntry entry;
@@ -91,7 +91,7 @@ public sealed partial class RuntimeDistributionPending
             );
             admission.Observe(Term.Tuple(decoded.Control, decoded.Payload ?? Nil.Value));
             using var spawn641 = DistributionPassThroughCodec.IsSpawnRequest(decoded.Control)
-                ? PreparedConnectedSpawnInput641.Capture(runtime, decoded.Control, decoded.Payload!) : null;
+                ? PreparedConnectedSpawnInput.Capture(runtime, decoded.Control, decoded.Payload!) : null;
             while (true)
             {
                 using var outputs641 = spawn641?.PrepareOutputs(runtime);

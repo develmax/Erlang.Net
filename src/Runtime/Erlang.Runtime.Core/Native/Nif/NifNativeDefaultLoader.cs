@@ -56,7 +56,7 @@ internal static class NifNativeDefaultLoader
         {
             return Error(failure.PublicReason.Category, failure.PublicReason.Format(context.Runtime));
         }
-        catch (NifNativeUpgradeVetoException544 failure)
+        catch (NifNativeUpgradeVetoException failure)
         {
             return Error(failure.Category544, failure.Reason544);
         }
@@ -70,7 +70,7 @@ internal static class NifNativeDefaultLoader
                 _ => NifNativeDefaultLoaderNames.Upgrade
             };
 
-            return Error(category, NifNativeAdmissionReason544.Format(failure.Failure, context.Runtime, caller.Image.Module));
+            return Error(category, NifNativeAdmissionReason.Format(failure.Failure, context.Runtime, caller.Image.Module));
         }
         catch (NotSupportedException failure) when (failure.Message is
             NifNativeDiagnostics.UnsupportedNativeEntry or NifNativeDiagnostics.NoDeclaredNif or

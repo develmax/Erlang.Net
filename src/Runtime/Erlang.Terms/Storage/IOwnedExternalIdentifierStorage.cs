@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal interface IOwnedExternalIdentifierStorage : IOwnedTermSequence506
+internal interface IOwnedExternalIdentifierStorage : IOwnedTermSequence
 {
     LocalNodeSnapshot ReadExternalIdentity();
 

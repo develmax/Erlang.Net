@@ -2,10 +2,10 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    internal bool? AdmitAlias817(PendingAliasAdmission817 admission)
+    internal bool? AdmitAlias817(PendingAliasAdmission admission)
     {
         if (!System.Threading.Monitor.IsEntered(gate) || !ReferenceEquals(admission.Runtime, this))
-            throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+            throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
         if (!aliases.TryGetValue(admission.Reference, out var current)) return null;
         if (current.Reply)
         {
@@ -17,10 +17,10 @@ public sealed partial class ProcessRuntime
         return admission.Priority && current.Priority;
     }
 
-    internal bool? AdmitProcessInfo817(PendingProcessInfoAdmission817 admission)
+    internal bool? AdmitProcessInfo817(PendingProcessInfoAdmission admission)
     {
         if (!System.Threading.Monitor.IsEntered(gate) || !ReferenceEquals(admission.Runtime, this))
-            throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+            throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
         lock (gate)
             if (admission.Owner.PendingInfoRequests.Remove(admission.Request))
             {
@@ -36,12 +36,12 @@ public sealed partial class ProcessRuntime
         return null;
     }
 
-    internal bool IsReadonlyAliasAdmission817(PendingAliasAdmission817 admission, ProcessContext owner)
+    internal bool IsReadonlyAliasAdmission817(PendingAliasAdmission admission, ProcessContext owner)
         => System.Threading.Monitor.IsEntered(gate) && ReferenceEquals(admission.Runtime, this) && ReferenceEquals(admission.Owner, owner)
             && !admission.Priority && aliases.TryGetValue(admission.Reference, out var current)
             && current.Owner.Equals(owner.Self) && !current.Reply && !current.Priority;
 
-    internal bool IsReadonlyInfoAdmission817(PendingProcessInfoAdmission817 admission, ProcessContext owner)
+    internal bool IsReadonlyInfoAdmission817(PendingProcessInfoAdmission admission, ProcessContext owner)
         => System.Threading.Monitor.IsEntered(gate) && ReferenceEquals(admission.Runtime, this) && ReferenceEquals(admission.Owner, owner)
             && admission.Target.Equals(owner.Self)
             && admission.Request.Keys.All(key => key.Name is ProcessInfoNames.MessageQueueLength or ProcessInfoNames.Status)
