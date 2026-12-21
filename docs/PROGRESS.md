@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2639 - Isolated OTP update candidate
+
+The [OTP updater](../tools/Build/Erlang.OtpUpdate/README.md) stages a disposable target tree. The active release remains OTP-29.1.1.
+
 ## Part 2638 - Isolated package consumers
 
 [Package consumer checks](validation/part-2638/initial-checks.json) cover catalog publication and initial library runs after copying the shared fixture.

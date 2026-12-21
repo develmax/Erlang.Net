@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2639 - Isolated OTP update candidate
+
+The staged OTP-29.2.1 comparison identifies a new cmp_term/4 primitive and a failure branch on put_record/6. Neither change is applied to the active runtime.
+
 ## Part 2636 - Domain constants
 
 [All 10,745 cases](validation/part-2636-literals/README.md) passed. No change to OTP contracts or classifications.

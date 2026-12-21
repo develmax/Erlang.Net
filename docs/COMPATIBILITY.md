@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2639 - Isolated OTP update candidate
+
+The update tool prepares a candidate separately from the active runtime. Its export delta is measured before preprocessing. It does not certify the Managed or Original backends.
+
 ## Part 2636 - Domain constants
 
 [All 10,745 cases](validation/part-2636-literals/README.md) passed. No change to OTP contracts or classifications.

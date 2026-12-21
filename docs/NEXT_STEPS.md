@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2639 - Isolated OTP update candidate
+
+Review the [staged-update checks](validation/part-2639/README.md), especially cmp_term/4 and put_record/6. Rebuild the execution manifest and boot atoms before considering a pin change.
+
 ## Part 2638 - Isolated package consumers
 
 Check all isolated package consumers and the complete PR matrix before merging [PR 163](https://github.com/develmax/Erlang.Net/pull/163).

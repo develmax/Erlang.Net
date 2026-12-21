@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2639 - Isolated OTP update candidate
+
+Reuse the existing Erlang.CompilerPasses and Erlang.Tool projects under Apache-2.0 for translation and inventory. Use SDK-provided System.IO.Compression, System.Text.Json, HttpClient and SHA256 plus the existing Git executable. No additional NuGet dependency or redistributed release archive. Preserve upstream notices in the isolated candidate.
+
 ## Part 2606 - CLR profile
 
 The validation reader uses Microsoft.Diagnostics.Tracing.TraceEvent 3.1.21 (MIT, Microsoft PerfView) to resolve EventPipe stacks offline. No shipped dependency.
