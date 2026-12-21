@@ -1,0 +1,20 @@
+{
+  "compiler": "Erlang/OTP 29 [erts-17.1.4] [source] [64-bit] [smp:2:2] [ds:2:2:10] [async-threads:2] [jit:ns]\n",
+  "counts": {
+    "new": 41,
+    "changed": 507
+  },
+  "binaryOnly": [
+    "./beam_entry_initialization.beam",
+    "./beam_fixture_load_nif_opcodes.beam",
+    "./beam_import_probe_debug.beam",
+    "./beam_record_guard_probe_debug.beam",
+    "./beam_string_sigils_debug.beam",
+    "./constructor_singleton_probe.beam",
+    "./guest_connected_bang322.beam",
+    "./native_metadata527_erlang.beam",
+    "./nif_pending_varargs_fixture.beam",
+    "./otp_lists374.beam",
+    "./otp_queue373.beam"
+  ]
+}

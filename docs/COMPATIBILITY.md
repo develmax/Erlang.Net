@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2640 - Full OTP upgrade rehearsal
+
+All 1,366 [29.2.1 candidates](validation/part-2640/README.md) generated C#, built and initialized. Four generated calls and six Managed/native samples matched OTP. Full semantic compatibility remains unverified.
+
 ## Part 2639 - Isolated OTP update candidate
 
 The update tool prepares a candidate separately from the active runtime. Its export delta is measured before preprocessing. It does not certify the Managed or Original backends.

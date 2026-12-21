@@ -1,0 +1,160 @@
+{
+  "modules": {
+    "application": {
+      "extra": [],
+      "missing": [],
+      "matched": 39
+    },
+    "binary": {
+      "extra": [],
+      "missing": [],
+      "matched": 31
+    },
+    "code": {
+      "failure": "Selected library ownership changed during startup: init "
+    },
+    "dets": {
+      "failure": "Startup library selection failed: dets_server The BEAM external import is outside the supported host subset"
+    },
+    "erl_comment_scan": {
+      "extra": [],
+      "missing": [],
+      "matched": 4
+    },
+    "erlang": {
+      "extra": [],
+      "missing": [],
+      "matched": 351
+    },
+    "erpc": {
+      "extra": [],
+      "missing": [],
+      "matched": 33
+    },
+    "error_logger": {
+      "extra": [],
+      "missing": [],
+      "matched": 29
+    },
+    "erts_internal": {
+      "extra": [],
+      "missing": [
+        "cmp_term/4"
+      ],
+      "matched": 98
+    },
+    "ets": {
+      "extra": [],
+      "missing": [],
+      "matched": 76
+    },
+    "file": {
+      "extra": [],
+      "missing": [],
+      "matched": 69
+    },
+    "gen_event": {
+      "extra": [],
+      "missing": [],
+      "matched": 44
+    },
+    "gen_server": {
+      "extra": [],
+      "missing": [],
+      "matched": 42
+    },
+    "gen_statem": {
+      "extra": [],
+      "missing": [],
+      "matched": 40
+    },
+    "io": {
+      "failure": "Startup library selection failed: erl_parse The BEAM external import is outside the supported host subset"
+    },
+    "lists": {
+      "extra": [],
+      "missing": [],
+      "matched": 91
+    },
+    "logger": {
+      "extra": [],
+      "missing": [],
+      "matched": 77
+    },
+    "maps": {
+      "extra": [],
+      "missing": [],
+      "matched": 34
+    },
+    "math": {
+      "extra": [],
+      "missing": [],
+      "matched": 26
+    },
+    "ordsets": {
+      "extra": [],
+      "missing": [],
+      "matched": 21
+    },
+    "proplists": {
+      "extra": [],
+      "missing": [],
+      "matched": 22
+    },
+    "queue": {
+      "extra": [],
+      "missing": [],
+      "matched": 38
+    },
+    "rpc": {
+      "extra": [],
+      "missing": [],
+      "matched": 35
+    },
+    "string": {
+      "extra": [],
+      "missing": [],
+      "matched": 71
+    },
+    "supervisor": {
+      "extra": [],
+      "missing": [],
+      "matched": 24
+    },
+    "sys": {
+      "extra": [],
+      "missing": [],
+      "matched": 37
+    },
+    "timer": {
+      "extra": [],
+      "missing": [],
+      "matched": 36
+    },
+    "unicode": {
+      "extra": [],
+      "missing": [],
+      "matched": 22
+    },
+    "unicode_util": {
+      "extra": [],
+      "missing": [],
+      "matched": 20
+    }
+  },
+  "images": 1366,
+  "failures": {
+    "code": "Selected library ownership changed during startup: init ",
+    "dets": "Startup library selection failed: dets_server The BEAM external import is outside the supported host subset",
+    "io": "Startup library selection failed: erl_parse The BEAM external import is outside the supported host subset"
+  },
+  "absent": [],
+  "samples": {
+    "lists:reverse": true,
+    "ordsets:union": true,
+    "queue:reverse": true,
+    "re:run": true,
+    "re:version": true,
+    "string:uppercase": true
+  }
+}

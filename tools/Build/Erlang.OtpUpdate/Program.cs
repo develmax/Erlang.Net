@@ -2,6 +2,11 @@ using System.Text.RegularExpressions;
 
 try
 {
+    if (args.Length > 0 && args[0] is not ("analyze" or "stage"))
+    {
+        return OtpUpdate.Automate(args);
+    }
+
     if (args.Length < 4 || args[0] is not ("analyze" or "stage") ||
         !Regex.IsMatch(args[1], @"\A[0-9]+(?:\.[0-9]+){1,4}\z") ||
         (args[0] == "analyze" ? args.Length != 4 : args.Length is not (4 or 6)))

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2640 - Full OTP upgrade rehearsal
+
+The [upgrade rehearsal](validation/part-2640/README.md) covers release admission, boot regeneration, active workflow pins, fixtures, Managed exports, full-corpus comparisons and reversible transfer. The active release remains OTP-29.1.1.
+
 ## Part 2639 - Isolated OTP update candidate
 
 The [OTP updater](../tools/Build/Erlang.OtpUpdate/README.md) stages a disposable target tree. The active release remains OTP-29.1.1.

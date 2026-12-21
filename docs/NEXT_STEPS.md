@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2640 - Full OTP upgrade rehearsal
+
+Review the [29.2.1 rehearsal](validation/part-2640/README.md) before promotion. Resolve target compiler differences, cmp_term/4 and code, io and dets startup. Revalidate frozen inputs and variant provenance with their owners. Run the pinned SDK and required platform workflows.
+
 ## Part 2639 - Isolated OTP update candidate
 
 Review the [staged-update checks](validation/part-2639/README.md), especially cmp_term/4 and put_record/6. Rebuild the execution manifest and boot atoms before considering a pin change.

@@ -57,3 +57,42 @@ For future releases, compare four independently compiled probes against the matc
 ```powershell
 pwsh -File tools/Build/Erlang.OtpUpdate/test-oracle.ps1 -Stage C:/work/otp-offline -OtpHome C:/otp-29.2.1 -Output C:/work/otp-comparison
 ```
+
+## Rehearse a full Windows x64 upgrade
+
+Start from the repository root with PowerShell 7, Git, the .NET SDK, Python 3 via the Windows launcher and tar. Use a short local path with space for several source snapshots and the generated assemblies. The cached ZIP, Git tags, stage, release metadata, work directories and patch must all come from trusted sources. The admitted runtime executes native code. Keep the parent repository and source mirror available while using the local shared clones. Use fresh directories for every run.
+
+```powershell
+$tool = (Resolve-Path tools/Build/Erlang.OtpUpdate/bin/Debug/net10.0/Erlang.OtpUpdate.dll).Path
+$git = 'C:/otp-git'
+$work = 'C:/work/otp-update'
+$run = 'C:/work/otp-full'
+Invoke-WebRequest 'https://api.github.com/repos/erlang/otp/releases/tags/OTP-29.2.1' -OutFile C:/cache/release.json
+dotnet $tool prepare C:/work/otp-offline $git C:/cache/otp_win64_29.2.1.zip C:/cache/release.json $work
+if ($LASTEXITCODE) { throw 'Preparation failed' }
+pwsh -File tools/Build/Erlang.OtpUpdate/test-corpus.ps1 -Tool $tool -Work $work -OtpGit $git -Output $run -Jobs 4 -Control
+```
+
+**Preparation** checks the release metadata, ZIP, baseline, Git tag and import hashes. It creates a detached sparse clone without a remote, rebinds the Windows regex provider, reruns admission, reads PCRE2 from that installation, updates runtime resource hashes and proposes workflow and tool pin changes. It derives the full queue from ZIP entries, exports the existing header inventory at the target revision, regenerates public_key ASN.1 headers and runs the independent verifier. Shard weights estimate work from image size. Review newly required headers, new modules, build flags and platform layouts separately.
+
+**Contracts** checks direct workflow pins. It places JSON proposals in WORK/review outside the patch. WORK/contracts.json lists drafts and retained references. For supported Path/Sha256 records the updater verifies old content before changing a digest or byte count. Missing bindings, indirect hashes, reviews, executions, approvals and historical artifacts require independent review. Never copy the review directory wholesale. Use `contracts WORK OTP_GIT` to refresh these proposals after changing generated files. Use `refresh WORK` to recompute embedded ERTS bindings.
+
+**Corpus** builds the driver and regenerates boot atoms from freshly compiled modules until the table stabilizes. Loader membership starts from the checked-in table. A membership change requires review. The script checks individually selectable Managed modules against actual BEAM exports and compares selected ETF results, including native regex. It recompiles test sources using deterministic flags into a separate directory. Binary-only files and historical source-build proof remain untouched. Run the source-build fixture workflow separately for its original evidence contract.
+
+The script generates and builds per-module C#, loads each definition, compares four directly invoked functions with OTP, and independently compares every generated BEAM byte and chunk with the pinned installation. A nonzero result means at least one gate failed. Inspect failures.json, runtime-summary.json, fixtures/fixtures.json, target-results/summary.json and target-results/modules.json. A process interruption may leave only the progress logs. Never reuse a partial output directory.
+
+Optional `-Control` uses the base project's compiler passes with target release recipes for the prebuilt queue. Prebuild skip lists and assembler sources determine the platform queue before comparison. The combined profiles report uses fresh target outputs for those paths. A further regenerated report independently rebuilds schema-only ASN.1 inputs with the target generator when no intermediate Erlang source ships. Its queue is determined by the installation layout. The base compiler approximates the older Windows build and does not prove the original compiler identity. No comparison selects a result by matching its hash. Both the target and initial control reports remain visible even if the regenerated report matches every byte.
+
+## Inspect, apply and reverse an unpromoted patch
+
+A rehearsal is allowed with reported incompatibilities. It cannot approve a release. Check prepared.json, boot.json, contracts.json, the staged changes and the corpus reports separately. Packaging requires stable boot output and a current contract receipt. Use a fresh prepared tree without unrelated edits. The package includes candidate source changes only. It excludes installed providers, evidence and review drafts.
+
+```powershell
+dotnet $tool package $work
+pwsh -File tools/Build/Erlang.OtpUpdate/test-transfer.ps1 -Tool $tool -Work $work -Checkout C:/work/otp-rehearsal
+dotnet $tool apply $work C:/work/otp-inspection
+git -C C:/work/otp-inspection diff --cached --stat
+dotnet $tool rollback $work C:/work/otp-inspection
+```
+
+The tool checks the patch digest, dedicated checkout marker, detached HEAD, clean worktree and exact Git trees in both directions. Rollback reverses tracked changes. It does not remove ignored build products. The command never advances a branch or publishes a package. The bundle always records promotionReady=false. A trusted reviewer must address remaining gates before any baseline change.

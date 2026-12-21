@@ -6,5 +6,8 @@ internal static class UpdateMessages
     internal const string WrongArchive = "Windows release SHA-256 mismatch.";
     internal const string Asset = "Missing, ambiguous or invalid release input: ";
     internal const string Failed = "Command failed: ";
+    internal const string Commands = "prepare STAGE OTP_GIT ZIP RELEASE_JSON WORK | refresh WORK | contracts WORK OTP_GIT | " +
+        "queues WORK OUTPUT | boot WORK INSTALLATION RUN | profiles WORK TARGET CONTROL OUTPUT [SCHEMAS] | " +
+        "compare WORK BEAM MANAGED RESULT | package WORK | apply|rollback WORK CHECKOUT";
     internal const string Review = "Candidate only. Review manual gates before promoting.";
 }

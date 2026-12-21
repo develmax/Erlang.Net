@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2640 - Full OTP upgrade rehearsal
+
+The [isolated upgrade audit](validation/part-2640/managed.json) found an absent erts_internal:cmp_term/4 and startup failures for code, io and dets under the tested dependency choices. Export presence alone does not verify behavior.
+
 ## Part 2639 - Isolated OTP update candidate
 
 The staged OTP-29.2.1 comparison identifies a new cmp_term/4 primitive and a failure branch on put_record/6. Neither change is applied to the active runtime.
