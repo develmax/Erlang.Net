@@ -28,7 +28,7 @@ Expect `ETF g2Eq` twice. The host prints the Erlang External Term Format as Base
 
 ## Erlang to BEAM
 
-`compile-beam INPUT.erl OUTPUT.beam [otp-lib-directory] [-pa directory] [-pz directory]`
+`compile-beam INPUT.erl OUTPUT.beam [otp-lib-path] [-pa directory] [-pz directory]`
 
 The [CLI](../tools/Build/Erlang.Tool/Program.cs) calls the [compiler passes](../src/Compiler/Erlang.Compiler/Compilation/README.md) to preprocess source, transform forms and emit instructions and BEAM chunks. Use the OTP installation's `lib` directory for application headers. Put it before any code paths. For transform lookup, `-pa` prepends and `-pz` appends a directory. Keep the Windows x64 native zlib library alongside the compiler for compressed sections.
 
@@ -42,9 +42,23 @@ The host spawns a process and calls the last module's exported `value/0` through
 
 ## Erlang to C#
 
-`compile INPUT.erl OUTPUT.g.cs [otp-lib-directory]`
+`compile INPUT.erl OUTPUT.g.cs [otp-lib-path]`
 
-Match the filename to the module name. `CompileModuleFile` resolves relative headers, expands macros and runs supported transforms and lint. For `-include_lib`, supply the parent of the application directories. When several installed versions share this root, the compiler follows OTP bundle ordering (for example, 1.10 wins over 1.9). The selected version must have an ebin directory and the requested header. No older version supplies missing headers. A single source directory can still be used before building its ebin. The string API `CompileModule` expects preprocessed input.
+Match the filename to the module name. `CompileModuleFile` resolves relative headers, expands macros and runs supported transforms and lint. The same library search applies to `compile` and `compile-beam`.
+
+For `-include_lib`, set `ERL_LIBS` to the parent directories of your applications. Separate roots with `;` on Windows or `:` on Unix. Passing the optional library path argument overrides the environment and accepts the same list syntax. Explicit release profiles continue to use only their configured inputs.
+
+```powershell
+$env:ERL_LIBS = 'C:\project\lib;C:\shared\lib'
+erlang compile sample.erl sample.g.cs
+erlang compile-beam sample.erl sample.beam
+```
+
+Local include paths come first. For each application, the first root with a usable code path wins. Versions compete within each root (1.10 wins over 1.9). A single explicitly supplied source root still works before building its ebin.
+
+An archive such as `garden-2.ez` can supply `garden/ebin` or `garden-2/ebin`. OTP 29.1.1 EPP opens `garden/include/settings.hrl` at `garden-2/include/settings.hrl` beside the archive. A header stored only inside the archive fails, even if a later root has a usable copy.
+
+The string API `CompileModule` expects preprocessed input.
 
 The generated source constructs syntax trees for evaluation by the runtime. Build it into the consumer assembly. In `clr` mode the host finds `Erlang.Generated.ErlangModule_answer`, registers it and calls the same export. Rebuild after regenerating the source. For MSBuild integration see [HelloHybrid](../examples/HelloHybrid) and [the integration project](../src/Integration/Erlang.CSharp.MSBuild).
 

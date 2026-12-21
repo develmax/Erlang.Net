@@ -1,0 +1,1621 @@
+{
+  "options": [
+    "deterministic"
+  ],
+  "otpRelease": "29.1.1",
+  "packages": {
+    "Erlang.Net.CSharp.0.1.0.nupkg": "0c99c80794fba281270004574b0fb8cc50c03c16b9f43285e27a91599fdea438",
+    "Erlang.Net.Tool.0.1.0.nupkg": "c45b4b95ce81adbd0ef1c6b6afdd6342d82be0a4d64a62fc4c0dc46172bd2b4c"
+  },
+  "otpVersion": {
+    "exit": 0,
+    "log": "Erlang/OTP 29 [erts-17.1] [source] [64-bit] [smp:2:2] [ds:2:2:10] [async-threads:1] [jit:ns]"
+  },
+  "roslyn": {
+    "exit": 0,
+    "log": "Determining projects to restore...\n  Restored $RUN\\Probe.csproj (in 1,37 sec).\n  Probe -> $RUN\\bin\\Debug\\net10.0\\Probe.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.51"
+  },
+  "rows": {
+    "absent": {
+      "source": "e3dcd8227000168f88b8e705e95dc19ad530221da80b1a6b7636c66400368e8b",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "7f14ab3182a14d15e818111e296704b92a605ad3d702d24394cad10883b2cba7"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cLdW5hdmFpbGFibGU=\nVALUE unavailable"
+        },
+        "term": "g3cLdW5hdmFpbGFibGU=",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "36cdea2705e3a7a6ab8851c4b225d89b4fd8a6880fa07c4be9c05637aa857827"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cLdW5hdmFpbGFibGU="
+        },
+        "term": "g3cLdW5hdmFpbGFibGU=",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "7f14ab3182a14d15e818111e296704b92a605ad3d702d24394cad10883b2cba7"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cLdW5hdmFpbGFibGU=\nVALUE unavailable"
+        },
+        "term": "g3cLdW5hdmFpbGFibGU=",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cLdW5hdmFpbGFibGU="
+        },
+        "term": "g3cLdW5hdmFpbGFibGU=",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "broken": {
+      "source": "e357947836cc79b101a2f8418d0c45c247a817446bdf9a327b02e1be5ab93b40",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN/src/broken.erl: error in parse transform 'merl_transform':\nexception error: undefined function merl:unknown/1\n  in function  merl_transform:eval_call/4 (merl_transform.erl:164)\n  in call from merl_transform:'-expand/1-lc$^1/1-1-'/1 (merl_transform.erl:71)\n  in call from merl_transform:'-expand/1-lc$^0/1-0-'/1 (merl_transform.erl:71)\n  in call from merl_transform:'-expand/1-lc$^0/1-0-'/1 (merl_transform.erl:71)\n  in call from merl_transform:expand/1 (merl_transform.erl:71)\n  in call from merl_transform:'-expand/1-lc$^1/1-1-'/1 (merl_transform.erl:71)\n  in call from merl_transform:'-expand/1-lc$^0/1-0-'/1 (merl_transform.erl:71)",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 1,
+          "log": "erlang: error ERL999: The transform did not return a valid annotation-preserving module: undef",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 1,
+          "log": "erlang: error ERL999: The transform did not return a valid annotation-preserving module: undef",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      }
+    },
+    "brook": {
+      "source": "7570ec9f123d57082355d7587114273c0225ed9b59c1665a1404feee53fb37bb",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "667a5fbbc445b9c62d113da6eeda62ddade5f4056de469333b0cf06d95866b60"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ\nVALUE [4,16]"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "45e1ab687b9fa93ea003c5a5750230440c12aea148033e1db5e7f79981b14e03"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "667a5fbbc445b9c62d113da6eeda62ddade5f4056de469333b0cf06d95866b60"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ\nVALUE [4,16]"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "bundle": {
+      "source": "cdd78a9d87e67966feea70a11e78168bc77de2586820aa32dcb48ed792208390",
+      "dependencies": [
+        "river",
+        "worker",
+        "channel"
+      ],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "d85bc42cbbbb70aebe03252f25332b1b7b453e3adff732f0b182c93b3d97d010"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDawACBBBhEWgCdwZzdGF0dXNhAA==\nVALUE {[4,16],17,{status,0}}"
+        },
+        "term": "g2gDawACBBBhEWgCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "a3e8f9f49ab506bd06f1569bd4d16f9fe62de39ea0b731ddbfbc9945fcec5730"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDawACBBBhEWgCdwZzdGF0dXNhAA=="
+        },
+        "term": "g2gDawACBBBhEWgCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "d85bc42cbbbb70aebe03252f25332b1b7b453e3adff732f0b182c93b3d97d010"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDawACBBBhEWgCdwZzdGF0dXNhAA==\nVALUE {[4,16],17,{status,0}}"
+        },
+        "term": "g2gDawACBBBhEWgCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "on_load ok\nETF g2gDawACBBBhEWgCdwZzdGF0dXNhAA=="
+        },
+        "term": "g2gDawACBBBhEWgCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "channel": {
+      "source": "91184e3f047130dca94b1fcf4489d3f996458ec87333bd37f79c222506cec817",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "e1f827fe0225c4d6a0d831acab45e51ea5b10f17cb7ffaa1af439019612ff03b"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCdwZzdGF0dXNhAA==\nVALUE {status,0}"
+        },
+        "term": "g2gCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "eee086fde034958a4359612009078afa3de16ab4e272c2e0a2ecf3e2599c5968"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCdwZzdGF0dXNhAA=="
+        },
+        "term": "g2gCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "e1f827fe0225c4d6a0d831acab45e51ea5b10f17cb7ffaa1af439019612ff03b"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCdwZzdGF0dXNhAA==\nVALUE {status,0}"
+        },
+        "term": "g2gCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCdwZzdGF0dXNhAA=="
+        },
+        "term": "g2gCdwZzdGF0dXNhAA==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "conditional": {
+      "source": "26b26f721505e26763dbc9715ee6cf7d5a33613ca27f0010afaf22e2d1896b9e",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "a5e8fa0dae209bdbe0ef5c6b7ccb1b679b76159ec1564143f559b44249b10681"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Et\nVALUE 45"
+        },
+        "term": "g2Et",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "03e8386e99faddbf9e071bddcdc62c066fd85af11a3311a83535afa2a7fceb74"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Et"
+        },
+        "term": "g2Et",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "a5e8fa0dae209bdbe0ef5c6b7ccb1b679b76159ec1564143f559b44249b10681"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Et\nVALUE 45"
+        },
+        "term": "g2Et",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Et"
+        },
+        "term": "g2Et",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "denied": {
+      "source": "924dde313e0db31f1fdb14b2a990681cd7b289a13aa4674707457b16bbeb2330",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "2e90239bd85b0ebfb142c1599d0460ec5cff18f12d505589242e5543d9f1237a"
+        },
+        "run": {
+          "exit": 2,
+          "log": "REJECT on_load"
+        },
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "9afe2c5252e69229182f8c329a0ac8c048378886a299c1db8e5c4d6060399839"
+        },
+        "run": {
+          "exit": 2,
+          "log": "REJECT on_load"
+        },
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "2e90239bd85b0ebfb142c1599d0460ec5cff18f12d505589242e5543d9f1237a"
+        },
+        "run": {
+          "exit": 2,
+          "log": "REJECT on_load"
+        },
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 2,
+          "log": "on_load refused\nREJECT on_load"
+        },
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "disabled": {
+      "source": "baf71d0576e54eca265f8c60b73b8e01d3a776676734fada6bce95a054942ea3",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "83b72ef5630248d33b6fd3533b530288406043744c137202afae9d99d964af33"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cDb2Zm\nVALUE off"
+        },
+        "term": "g3cDb2Zm",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "a6ef3da0c32110f8b647a0b525496917aa1c833bfda9c6b7386aff3bf6d0f870"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cDb2Zm"
+        },
+        "term": "g3cDb2Zm",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "83b72ef5630248d33b6fd3533b530288406043744c137202afae9d99d964af33"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cDb2Zm\nVALUE off"
+        },
+        "term": "g3cDb2Zm",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cDb2Zm"
+        },
+        "term": "g3cDb2Zm",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "fallback": {
+      "source": "5d59df65cb7a6f78252ca94359bd299b185b8198f3c41e341237ca748cc028e5",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "90525a8f04ae622ed03f4b0300ddf0ab83074b2def86d3a6267d96f628bc0d85"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc21hbGxlcg==\nVALUE smaller"
+        },
+        "term": "g3cHc21hbGxlcg==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "208cc794c554558bcbb2c02a022841765873e9bffba9106418352df940bba2f3"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc21hbGxlcg=="
+        },
+        "term": "g3cHc21hbGxlcg==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "90525a8f04ae622ed03f4b0300ddf0ab83074b2def86d3a6267d96f628bc0d85"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc21hbGxlcg==\nVALUE smaller"
+        },
+        "term": "g3cHc21hbGxlcg==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc21hbGxlcg=="
+        },
+        "term": "g3cHc21hbGxlcg==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "lantern": {
+      "source": "25158b41677aebefbe6cbad6677813eedbecf1f75a1177787ec5e4abadb3aed0",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "b32fc8a6adfd9e970933e3cffd4445156e37cf5bd56298a88010b3cffaa05e59"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ==\nVALUE {5,9}"
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "68fb9e487e62658243a9a12e2ad4b4dd040724c2a9e109b9314301bcf5c2af06"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ=="
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "b32fc8a6adfd9e970933e3cffd4445156e37cf5bd56298a88010b3cffaa05e59"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ==\nVALUE {5,9}"
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ=="
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "library": {
+      "source": "b2c0c0b1c31abb8e5fa91f3bfc05df062dee36844bc69fa27fa1bb4735e3db47",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "720fd246fdd79b0532dca235349e563020441f4c9294eb9146df5b9245ea38c1"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Es\nVALUE 44"
+        },
+        "term": "g2Es",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "a96572173633553e07749b6046501cc10f33282ed35782c3e62cb5708015d053"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Es"
+        },
+        "term": "g2Es",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "720fd246fdd79b0532dca235349e563020441f4c9294eb9146df5b9245ea38c1"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Es\nVALUE 44"
+        },
+        "term": "g2Es",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Es"
+        },
+        "term": "g2Es",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "linked": {
+      "source": "ceb773b7c0f1ce0a5cb00d63a2f681dfbff3a5dd482d857e0a2c1235c6ab459e",
+      "dependencies": [
+        "river"
+      ],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "c9b51f3e838461ba4442f60787664e44bf180db530eaef52aa1599c4ad1d2605"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ\nVALUE [4,16]"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "848c7222d372c3d2973a71d317149a471ef6438cff1d620f07193cde16dd4b4a"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "c9b51f3e838461ba4442f60787664e44bf180db530eaef52aa1599c4ad1d2605"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ\nVALUE [4,16]"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "mismatch": {
+      "source": "170a1a1141d3d5d95b283c198aeb880e9f25365374e3a2169bde247f0f01c867",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 1,
+          "log": "native/mismatch.beam: Module name 'different' does not match file name 'mismatch'",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 1,
+          "log": "erlang: error ERL999: BEAM emission requires a source basename that matches the module name.",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 1,
+          "log": "erlang: error ERL999: BEAM emission requires a source basename that matches the module name.",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      }
+    },
+    "missing": {
+      "source": "967bd844c45f3b6e8480e69bcc385c9ca124753c139f3fe993142aa6a9fa662c",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 1,
+          "log": "missing.erl:3:10: can't find include file \"absent.hrl\"",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\missing.erl(3,10): error ERL002: Source parsing failed: {error,{{3,10},epp,{include,file,[97,98,115,101,110,116,46,104,114,108]}}}",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\missing.erl(3,10): error ERL002: Source parsing failed: {error,{{3,10},epp,{include,file,[97,98,115,101,110,116,46,104,114,108]}}}",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      }
+    },
+    "nested": {
+      "source": "7190264dd3a0c87f5544f3a36c940a5cd2763dd4fb8f1c856cebfaae5ab22865",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "06814923f6f4365a9df944b932adbc8fefcb9d31016a1468007bc23dbb1b3565"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Er\nVALUE 43"
+        },
+        "term": "g2Er",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "8deb70bdde870f58e089b8a72ed2a9cfb923f48d035d9e064b0355e2728b111c"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Er"
+        },
+        "term": "g2Er",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "06814923f6f4365a9df944b932adbc8fefcb9d31016a1468007bc23dbb1b3565"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Er\nVALUE 43"
+        },
+        "term": "g2Er",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Er"
+        },
+        "term": "g2Er",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "noheader": {
+      "source": "a55a52b1a7903d788fd2e2b468bb5f88d254a505590c43c80f38d93de678cd9a",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 1,
+          "log": "noheader.erl:3:14: can't find include lib \"sample/include/absent.hrl\"",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\noheader.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[115,97,109,112,108,101,47,105,110,99,108,117|...]}}}",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\noheader.erl(3,14): error ERL002: Source parsing failed: {error,{{3,14},epp,{include,lib,[115,97,109,112,108,101,47,105,110,99,108,117|...]}}}",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      }
+    },
+    "plain": {
+      "source": "4b764708012dd47541533dc70c115b1bd675aa3d0433099f36b3acf6366c25cd",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "b9f2d76990f22750559fa17978568d1c24ab2accac31237c59a5bd1719f40c78"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Ep\nVALUE 41"
+        },
+        "term": "g2Ep",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "a2d49f6da9c5e6b03b4aa40dd7f0b677de3254a3e8c77862fc50dbaab19727a2"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Ep"
+        },
+        "term": "g2Ep",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "b9f2d76990f22750559fa17978568d1c24ab2accac31237c59a5bd1719f40c78"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Ep\nVALUE 41"
+        },
+        "term": "g2Ep",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Ep"
+        },
+        "term": "g2Ep",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "qualified": {
+      "source": "50a4410213c051fb8d1d2789d7ed5981287d0eb8627b6d3f0bd8e4569aecb504",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "4809408cab46f38eaeff07472a96a5f4ed059c27d275a778c1837ef0b84cf248"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI=\nVALUE {local,boolean,other}"
+        },
+        "term": "g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI=",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "08228463eebcfbd09b615a00b04e64c9b150c882a714b16f681b77b214f626fb"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI="
+        },
+        "term": "g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI=",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "4809408cab46f38eaeff07472a96a5f4ed059c27d275a778c1837ef0b84cf248"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI=\nVALUE {local,boolean,other}"
+        },
+        "term": "g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI=",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI="
+        },
+        "term": "g2gDdwVsb2NhbHcHYm9vbGVhbncFb3RoZXI=",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "quoted": {
+      "source": "0318dd10b0c691eb567201de2e1ebd8f42784e2483c0c16b4563dd3071819b37",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "4bf92d259c200dcb1b7436b27e23463f7e47fbd72e75a66ca3476b795cd64ae5"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwRhdG9tYQF3A2Zvbw==\nVALUE {atom,1,foo}"
+        },
+        "term": "g2gDdwRhdG9tYQF3A2Zvbw==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "052591a2d437668d73b1809bdd930ec59f6b7f5cda456afe667128841f94a22a"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwRhdG9tYQF3A2Zvbw=="
+        },
+        "term": "g2gDdwRhdG9tYQF3A2Zvbw==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "4bf92d259c200dcb1b7436b27e23463f7e47fbd72e75a66ca3476b795cd64ae5"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwRhdG9tYQF3A2Zvbw==\nVALUE {atom,1,foo}"
+        },
+        "term": "g2gDdwRhdG9tYQF3A2Zvbw==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gDdwRhdG9tYQF3A2Zvbw=="
+        },
+        "term": "g2gDdwRhdG9tYQF3A2Zvbw==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "ready": {
+      "source": "3a13ec207ee90e07cb013adc95f95849bb2c221b6d4320ecb4f58e2499f98bd5",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "86693322302a9950a586a3bfa0296e3908f46884239545d0024200a524f371ea"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc3RhcnRlZA==\nVALUE started"
+        },
+        "term": "g3cHc3RhcnRlZA==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "273ab1b21dacac42cd523526e38b7d91c6764d0aaff541ad5b689c0cf9183b6f"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc3RhcnRlZA=="
+        },
+        "term": "g3cHc3RhcnRlZA==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "86693322302a9950a586a3bfa0296e3908f46884239545d0024200a524f371ea"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHc3RhcnRlZA==\nVALUE started"
+        },
+        "term": "g3cHc3RhcnRlZA==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "on_load ok\nETF g3cHc3RhcnRlZA=="
+        },
+        "term": "g3cHc3RhcnRlZA==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "relative": {
+      "source": "3edbd56fb419e30c00e05b426f017c9322da6c5acbf87289725e2bec4cca224d",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "75a2f294dc8d678e1c998f98898a8ce8c1a4d4ced1a4a055d888801fcf568623"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Eq\nVALUE 42"
+        },
+        "term": "g2Eq",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "fdc2e0b51b0ec9d520167cabc6bb1034f5839b24db8efb1120ae9e57d02d6123"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Eq"
+        },
+        "term": "g2Eq",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "75a2f294dc8d678e1c998f98898a8ce8c1a4d4ced1a4a055d888801fcf568623"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Eq\nVALUE 42"
+        },
+        "term": "g2Eq",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2Eq"
+        },
+        "term": "g2Eq",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "repeated": {
+      "source": "1be097221a5bb18b1b1303395742db7d487772a740d610a89b206a4a6b76b33e",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "9473a98b18dc642e0d5a1b2f72f37a65639689399dfae0ca421119a6e40a3987"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cEc2FtZQ==\nVALUE same"
+        },
+        "term": "g3cEc2FtZQ==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "eeb9f9ecfcc69656ab161e657b88f5c055a7852d1be6a61b18bdc8c40d6fd891"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cEc2FtZQ=="
+        },
+        "term": "g3cEc2FtZQ==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "9473a98b18dc642e0d5a1b2f72f37a65639689399dfae0ca421119a6e40a3987"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cEc2FtZQ==\nVALUE same"
+        },
+        "term": "g3cEc2FtZQ==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cEc2FtZQ=="
+        },
+        "term": "g3cEc2FtZQ==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "river": {
+      "source": "c50c31e2ba49a916c9cd0247e8b6f7b52cd33b21bf626139b1ee707cda80615a",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "35fd271142520be80dcbac87b2f3e867e4186e52a8405b5a4f0431c3f4df42ce"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ\nVALUE [4,16]"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "338edaee82eb0715bef64d2cfad7bc2afb23a35b9843d4b8d56b4e2fbfc8d8df"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "35fd271142520be80dcbac87b2f3e867e4186e52a8405b5a4f0431c3f4df42ce"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ\nVALUE [4,16]"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2sAAgQQ"
+        },
+        "term": "g2sAAgQQ",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "signal": {
+      "source": "3c38b7b911bf8fe1d8dbaf97deebe9bb9146dd00aa5fe1e2798dba868ff65b0d",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "b1952a6599771961d59125d7153d52810650cb402dd34c227ad93a856ca63e07"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ==\nVALUE {5,9}"
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "39647a5bb88c5244138743ab8046f2622a540cb8484f808093046db6e18b28c6"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ=="
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "b1952a6599771961d59125d7153d52810650cb402dd34c227ad93a856ca63e07"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ==\nVALUE {5,9}"
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCYQVhCQ=="
+        },
+        "term": "g2gCYQVhCQ==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "tinyapp": {
+      "source": "1b4574474b82a657da2a17ef12142c623ffb47778402f92a7f73491795f72ce9",
+      "dependencies": [
+        "river",
+        "worker"
+      ],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "018247568e2579067e05f1265aab4bf497915460ddfe11cb1b1b630e81492dc7"
+        },
+        "run": {
+          "exit": 0,
+          "log": "=INFO REPORT==== 21-Dec-2026::10:46:28.683000 ===\n    application: p1demo\n    exited: stopped\n    type: temporary\n\nETF g2gCawACBBBhEQ==\nVALUE {[4,16],17}"
+        },
+        "term": "g2gCawACBBBhEQ==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "5ec7d4c8bf5ab00410195380152c2c695ce1db4dc165037855ea9bffb123d279"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCawACBBBhEQ=="
+        },
+        "term": "g2gCawACBBBhEQ==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "018247568e2579067e05f1265aab4bf497915460ddfe11cb1b1b630e81492dc7"
+        },
+        "run": {
+          "exit": 0,
+          "log": "=INFO REPORT==== 21-Dec-2026::10:46:29.772000 ===\n    application: p1demo\n    exited: stopped\n    type: temporary\n\nETF g2gCawACBBBhEQ==\nVALUE {[4,16],17}"
+        },
+        "term": "g2gCawACBBBhEQ==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2gCawACBBBhEQ=="
+        },
+        "term": "g2gCawACBBBhEQ==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "twice": {
+      "source": "81a4de573790af04f463f485472e0921e13d86917883760324d0a60c333702ca",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "twice.erl:3:26: Warning: this clause cannot match because its guard evaluates to 'false'",
+          "artifact": true,
+          "sha256": "c98adecf6964ddfc1dd383f5ebab7c47481ea03bc71946deb0c845dfeb3358fd"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cIZGlzdGluY3Q=\nVALUE distinct"
+        },
+        "term": "g3cIZGlzdGluY3Q=",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "d5c939a775f04cd3df237b9fd103b8da8ad2d38b63f47865d71e7fed9a442534"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cIZGlzdGluY3Q="
+        },
+        "term": "g3cIZGlzdGluY3Q=",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "c98adecf6964ddfc1dd383f5ebab7c47481ea03bc71946deb0c845dfeb3358fd"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cIZGlzdGluY3Q=\nVALUE distinct"
+        },
+        "term": "g3cIZGlzdGluY3Q=",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cIZGlzdGluY3Q="
+        },
+        "term": "g3cIZGlzdGluY3Q=",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "unbound": {
+      "source": "cb06efe9035deb43f58e682c7964739792eec68ec14ef32e370da039602d3e41",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 1,
+          "log": "unbound.erl:3:12: variable 'Missing' is unbound",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\unbound.erl(3,12): error ERL002: Source validation failed: {error,[{[117,110,98,111,117,110,100,46,101,114,108],[{{3,12},erl_lint,{unbound_var,Missing}}]}],[]}",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\unbound.erl(3,12): error ERL002: Source validation failed: {error,[{[117,110,98,111,117,110,100,46,101,114,108],[{{3,12},erl_lint,{unbound_var,Missing}}]}],[]}",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      }
+    },
+    "unknown": {
+      "source": "0ff06a9d027c3ed3720ec3db9086de416e83e9c14ab662932c7b425bacac4af0",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN/src/unknown.erl: undefined parse transform 'no_such_transform'",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\unknown.erl(1,1): error ERL003: No parse transform selected for no_such_transform.",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 1,
+          "log": "$RUN\\src\\unknown.erl(1,1): error ERL003: No parse transform selected for no_such_transform.",
+          "artifact": false
+        },
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "excluded": "compilation failed for module or dependency",
+        "match": true
+      }
+    },
+    "waiting": {
+      "source": "1cebce6139d0106a5f04404c6415adbaf635408b3723d4871a34299c8a0e1dc8",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "769297ef8d610e3b0c679f331b32018112af06278377a0f48563337e44e71994"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHZXhwaXJlZA==\nVALUE expired"
+        },
+        "term": "g3cHZXhwaXJlZA==",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "89f399c5e8b0d36605dd076a02c1d939de583319e861c2c4b3853905ead11401"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHZXhwaXJlZA=="
+        },
+        "term": "g3cHZXhwaXJlZA==",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "769297ef8d610e3b0c679f331b32018112af06278377a0f48563337e44e71994"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHZXhwaXJlZA==\nVALUE expired"
+        },
+        "term": "g3cHZXhwaXJlZA==",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g3cHZXhwaXJlZA=="
+        },
+        "term": "g3cHZXhwaXJlZA==",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    },
+    "worker": {
+      "source": "76b08cec10866e224bd3d7e474afe792207b7332c9e2e32debf72211f0e0085d",
+      "dependencies": [],
+      "otp": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "49a64bcaf0476dae341a87e2ff00e030752db4701438188413117ae52e3956ae"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2ER\nVALUE 17"
+        },
+        "term": "g2ER",
+        "match": true
+      },
+      "clr": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "55b4827285ae55af24a6b0f5ea1a5781e89f97aa78c4d1c6eacf517881b8ac4d"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2ER"
+        },
+        "term": "g2ER",
+        "match": true
+      },
+      "beam": {
+        "build": {
+          "exit": 0,
+          "log": "",
+          "artifact": true,
+          "sha256": "49a64bcaf0476dae341a87e2ff00e030752db4701438188413117ae52e3956ae"
+        },
+        "run": {
+          "exit": 0,
+          "log": "ETF g2ER\nVALUE 17"
+        },
+        "term": "g2ER",
+        "match": true
+      },
+      "dotnetBeam": {
+        "build": "beam",
+        "run": {
+          "exit": 0,
+          "log": "ETF g2ER"
+        },
+        "term": "g2ER",
+        "match": true
+      },
+      "differentChunks": [],
+      "sameBytes": true
+    }
+  },
+  "selectedApplication": {
+    "selected-clr": {
+      "exit": 0,
+      "log": "ETF g2gCawACBBBhEQ==",
+      "match": true
+    },
+    "selected-beam": {
+      "exit": 0,
+      "log": "ETF g2gCawACBBBhEQ==",
+      "match": true
+    }
+  }
+}

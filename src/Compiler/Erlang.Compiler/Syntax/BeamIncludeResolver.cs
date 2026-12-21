@@ -1,3 +1,5 @@
+using System.IO.Compression;
+
 namespace Erlang.Compiler;
 
 internal sealed class BeamIncludeResolver(
@@ -5,9 +7,29 @@ internal sealed class BeamIncludeResolver(
     IReadOnlyList<string> includeDirectories,
     IReadOnlyDictionary<int, string>? recordedIncludeSearchDirectories = null,
     BeamIncludePathMap? pathMap = null,
-    string? mainPhysicalPath = null
+    string? mainPhysicalPath = null,
+    bool useEnvironment = false
 )
 {
+    private const string LibraryPathVariable = "ERL_LIBS";
+    private const string ArchiveExtension = ".ez";
+    private const string Ebin = "ebin";
+    private readonly string[] libraryRoots = LibraryRoots(otpLibraryDirectory, useEnvironment);
+    private readonly bool allowUnbuiltSource = otpLibraryDirectory is not null
+        && !otpLibraryDirectory.Contains(Path.PathSeparator);
+
+    private static string[] LibraryRoots(string? supplied, bool useEnvironment)
+    {
+        string? paths = supplied ?? (useEnvironment ? Environment.GetEnvironmentVariable(LibraryPathVariable) : null);
+        if (string.IsNullOrEmpty(paths))
+            return [];
+
+        return paths.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
+            .Where(Directory.Exists)
+            .Select(Path.GetFullPath)
+            .ToArray();
+    }
+
     internal string? SourceArgument => pathMap?.SourceArgument;
 
     internal Action<string, ReadOnlyMemory<byte>>? VerifyInput { get; init; }
@@ -187,7 +209,7 @@ internal sealed class BeamIncludeResolver(
             return null;
         }
 
-        if (otpLibraryDirectory is null || !Directory.Exists(otpLibraryDirectory))
+        if (libraryRoots.Length == 0)
         {
             return null;
         }
@@ -197,7 +219,7 @@ internal sealed class BeamIncludeResolver(
         {
             return null;
         }
-        string? application = SelectApplication(otpLibraryDirectory, parts[0]);
+        string? application = FindApplication(parts[0]);
         if (application is null)
         {
             return null;
@@ -211,17 +233,37 @@ internal sealed class BeamIncludeResolver(
             : header;
     }
 
+    private string? FindApplication(string application)
+    {
+        // ERL_LIBS order takes precedence over versions in later roots.
+        foreach (string root in libraryRoots)
+        {
+            try
+            {
+                string? directory = SelectApplication(root, application);
+                if (directory is not null)
+                    return directory;
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                // The code server skips roots it cannot list.
+            }
+        }
+
+        return null;
+    }
+
     // OTP code_server chooses a bundle for each name before checking ebin.
     // The first path for the application (the prefix before '-') owns all its
     // headers, even when the requested file exists only in an older version.
-    private static string? SelectApplication(string root, string application)
+    private string? SelectApplication(string root, string application)
     {
         var winners = new Dictionary<string, Bundle>(StringComparer.Ordinal);
         int count = 0;
         foreach (string path in Directory.EnumerateFileSystemEntries(root, application + "*"))
         {
             string name = Path.GetFileName(path);
-            if (name != application && !name.StartsWith(application + "-", StringComparison.Ordinal))
+            if (name != application && name != application + ArchiveExtension && !name.StartsWith(application + "-", StringComparison.Ordinal))
                 continue;
             count++;
             Bundle candidate = Bundle.Parse(name);
@@ -231,20 +273,53 @@ internal sealed class BeamIncludeResolver(
 
         foreach (var bundle in winners.Values.OrderByDescending(item => item.Name, StringComparer.Ordinal))
         {
-            string directory = Path.Combine(root, bundle.DirectoryName);
-            // Explicit source roots can contain a single unbuilt application.
-            if (count == 1 || Directory.Exists(Path.Combine(directory, "ebin")))
+            string name = bundle.DirectoryName;
+            bool archive = name.EndsWith(ArchiveExtension, StringComparison.Ordinal);
+            string basename = archive ? name[..^ArchiveExtension.Length] : name;
+            string directory = Path.Combine(root, basename);
+            // Preserve the single explicit source tree API without admitting
+            // unbuilt trees into the installed application search path.
+            if (!archive && (allowUnbuiltSource && count == 1 && Directory.Exists(directory)
+                || Directory.Exists(Path.Combine(directory, Ebin))))
+                return directory;
+
+            // code:lib_dir/1 removes the archive extension. EPP opens the
+            // header on disk beside the archive, never from its ZIP contents.
+            if (HasArchiveCode(directory + ArchiveExtension, basename))
                 return directory;
         }
 
         return null;
     }
 
+    private static bool HasArchiveCode(string path, string basename)
+    {
+        if (!File.Exists(path))
+            return false;
+
+        string[] parts = basename.Split('-', StringSplitOptions.RemoveEmptyEntries);
+        string shortName = parts.Length > 1 ? string.Join('-', parts[..^1]) : basename;
+        string fullPrefix = basename + "/" + Ebin + "/";
+        string shortPrefix = shortName + "/" + Ebin + "/";
+        try
+        {
+            using var archive = ZipFile.OpenRead(path);
+
+            return archive.Entries.Any(entry =>
+                entry.FullName.StartsWith(fullPrefix, StringComparison.Ordinal)
+                || entry.FullName.StartsWith(shortPrefix, StringComparison.Ordinal));
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
     private sealed record Bundle(string Name, string[] Version, string DirectoryName)
     {
         internal static Bundle Parse(string directory)
         {
-            string basename = directory.EndsWith(".ez", StringComparison.Ordinal) ? directory[..^3] : directory;
+            string basename = directory.EndsWith(ArchiveExtension, StringComparison.Ordinal) ? directory[..^ArchiveExtension.Length] : directory;
             string[] parts = basename.Split('-', StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length > 1)
             {
@@ -272,8 +347,8 @@ internal sealed class BeamIncludeResolver(
             if (Version.Length != other.Version.Length)
                 return Version.Length > other.Version.Length;
 
-            bool archive = DirectoryName.EndsWith(".ez", StringComparison.Ordinal);
-            if (archive != other.DirectoryName.EndsWith(".ez", StringComparison.Ordinal))
+            bool archive = DirectoryName.EndsWith(ArchiveExtension, StringComparison.Ordinal);
+            if (archive != other.DirectoryName.EndsWith(ArchiveExtension, StringComparison.Ordinal))
                 return !archive;
 
             return string.CompareOrdinal(DirectoryName, other.DirectoryName) > 0;

@@ -201,11 +201,12 @@ public static partial class CodeGeneration
         IReadOnlyList<string>? includeDirectories,
         BeamReleaseBuildProfile? buildProfile
     ) => new(
-        otpLibraryDirectory is null ? null : Path.GetFullPath(otpLibraryDirectory),
+        otpLibraryDirectory,
         includeDirectories?.Select(Path.GetFullPath).ToArray() ?? [],
         buildProfile?.RecordedIncludeSearchDirectories,
         buildProfile?.IncludePathMap,
-        sourcePath
+        sourcePath,
+        useEnvironment: buildProfile is null
     );
 
     internal static Task<byte[]> CompileWithTransformsAsync(
