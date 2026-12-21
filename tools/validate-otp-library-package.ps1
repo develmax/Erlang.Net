@@ -48,6 +48,7 @@ try {
         Write-Output "Original $Library source/support package assets: $verifiedAssets byte-verified"
     }
     Copy-Item -LiteralPath (Get-ChildItem -LiteralPath $consumerDirectory -File | Where-Object Extension -In '.cs', '.csproj').FullName -Destination $work
+    if ($Library -ne 'Stdlib') { Copy-Item -LiteralPath tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs -Destination $work }
     if ($Library -in @('Boot', 'Syntax', 'Compiler', 'Tools', 'Documentation', 'Mnesia', 'Asn1', 'Security', 'Transport', 'Network', 'Management', 'Megaco', 'TestAnalysis', 'Platform', 'Gui')) { Copy-Item -LiteralPath (Join-Path $consumerDirectory 'Fixtures') -Destination (Join-Path $work 'Fixtures') -Recurse }
     Invoke-LibraryDotNet @('publish', "$work/$consumerProject.csproj", '-c', $Configuration, '-m:1', '--nologo', '-p:ImportDirectoryBuildProps=false', '-p:ImportDirectoryBuildTargets=false', '-p:UseInstalledPackage=true', "-p:RestoreSources=$feedPath", "-p:RestorePackagesPath=$work/consumer-cache", '-o', "$work/published")
     $dotnetHost = (Get-Command dotnet -CommandType Application | Select-Object -First 1).Source

@@ -13,6 +13,6 @@
     <PackageReference Include="Erlang.Otp.Kernel.Beam" Version="0.1.0" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
   </ItemGroup>
 </Project>

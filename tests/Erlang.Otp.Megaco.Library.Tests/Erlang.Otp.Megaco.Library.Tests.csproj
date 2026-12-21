@@ -21,6 +21,6 @@
   </ItemGroup>
 <ItemGroup><EmbeddedResource Include="Fixtures/ReceiveLength484/*" LogicalName="Erlang.Otp.Megaco.Library.Tests.ReceiveLength484.%(Filename)%(Extension)" /></ItemGroup>
   <ItemGroup>
-    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
   </ItemGroup>
 </Project>

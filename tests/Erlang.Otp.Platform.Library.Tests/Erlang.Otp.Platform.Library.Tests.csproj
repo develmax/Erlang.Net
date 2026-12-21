@@ -23,6 +23,6 @@
     <EmbeddedResource Include="Fixtures/ApplyLegacy477/*" LogicalName="Erlang.Otp.Platform.Library.Tests.Legacy.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
   </ItemGroup>
 </Project>

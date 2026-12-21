@@ -3,6 +3,6 @@
   <ItemGroup Condition="'$(UseInstalledPackage)' != 'true'"><ProjectReference Include="../../../src/Runtime/Erlang.Runtime/Erlang.Runtime.csproj" /></ItemGroup>
   <ItemGroup Condition="'$(UseInstalledPackage)' == 'true'"><PackageReference Include="Erlang.Net.CSharp" Version="0.1.0" /></ItemGroup>
   <ItemGroup>
-    <Compile Include="../../Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" />
+    <Compile Include="../../Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
   </ItemGroup>
 </Project>

@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2638 - Isolated package consumers
+
+Check all isolated package consumers and the complete PR matrix before merging [PR 163](https://github.com/develmax/Erlang.Net/pull/163).
+
 ## Part 2637 - Windows checkout
 
 Confirm the corrected monitor snapshot passes on hosted Windows and check [PR 163](https://github.com/develmax/Erlang.Net/pull/163) before merge.

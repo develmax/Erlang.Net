@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2638 - Isolated package consumers
+
+[Package consumer checks](validation/part-2638/initial-checks.json) cover catalog publication and initial library runs after copying the shared fixture.
+
 ## Part 2637 - Windows checkout
 
 Both monitor snapshots retain their hashes with Windows line ending conversion enabled. [13 plans passed](validation/part-2637/fixed-plans.json).
