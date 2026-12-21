@@ -1,23 +1,23 @@
 namespace Erlang;
 
-internal sealed partial class RuntimeMailboxRootOwner593
+internal sealed partial class RuntimeMailboxRootOwner
 {
-    internal async ValueTask<ReadonlyTraceOutput817> ReserveReadonlyTraceOutput817Async(
+    internal async ValueTask<ReadonlyTraceOutput> ReserveReadonlyTraceOutput817Async(
         ProcessContext tracee,
         ProcessContext tracer,
-        ReadonlyTraceSource817 source
+        ReadonlyTraceSource source
     )
     {
         ProcessRuntime runtime = tracee.Runtime;
         runtime.AssertSequenceTracePreparation();
         if (tracee.Mailbox.DeferredGateHeld || tracer.Mailbox.DeferredGateHeld)
-            throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+            throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
         source.RequireValidated();
         if (!ReferenceEquals(tracer.Runtime, runtime) || !ReferenceEquals(source.Runtime, runtime)
             || !ReferenceEquals(source.Receiver817, tracee)
-            || ReferenceEquals(tracer, tracee)) throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
-        ReadonlyTraceSource817 held = source.Retain();
-        var work = new MailboxPayloadLease593(this);
+            || ReferenceEquals(tracer, tracee)) throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
+        ReadonlyTraceSource held = source.Retain();
+        var work = new MailboxPayloadLease(this);
         bool registered = false;
         try
         {
@@ -30,7 +30,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
             }
             var prepared = await MailboxMessageFragment.ReserveReadonlyTrace817Async(tracee, source).ConfigureAwait(false);
             work.AttachRecipientPreparation(prepared.Fragment, tracer.Mailbox.PayloadRetirements593);
-            var graph = new MailboxGraphSnapshot593(runtime, work);
+            var graph = new MailboxGraphSnapshot(runtime, work);
             lock (gate) ObjectDisposedException.ThrowIf(closed, this);
 
             return new(
@@ -50,7 +50,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
                 if (registered)
                 {
                     work.ReleaseOwner();
-                    await MailboxRootSettlement593.SettleAsync(work).ConfigureAwait(false);
+                    await MailboxRootSettlement.SettleAsync(work).ConfigureAwait(false);
                 }
             }
             catch (Exception failure)

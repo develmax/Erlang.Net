@@ -44,10 +44,10 @@ public sealed partial class ModuleRegistry
             {
                 if (!knownModules.Contains(module)) return null;
                 // Native asserts a real on_load image on this privileged source path.
-                throw new InvalidOperationException(CodePurgerNames432.OnLoadState);
+                throw new InvalidOperationException(CodePurgerNames.OnLoadState);
             }
             if (!loaderPendingImages.TryGetValue(module, out var loader) || !ReferenceEquals(loader, pending) || pending.HasDeferredExports)
-                throw new InvalidOperationException(CodePurgerNames432.OnLoadState);
+                throw new InvalidOperationException(CodePurgerNames.OnLoadState);
             ModuleCodeImage image = pending.CodeImage;
             var state = purgeStates.GetOrCreateValue(image);
             if (state.Pending is not null || sourcePurgeSessions.ContainsKey(image))

@@ -9,11 +9,11 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             if (!ReferenceEquals(context.Runtime, this))
-                throw new ArgumentException(DebugUnaligned421Names.Foreign, nameof(context));
+                throw new ArgumentException(DebugUnalignedNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
             if (arguments.Count != 2)
-                throw new ArgumentException(DebugUnaligned421Names.Arguments);
+                throw new ArgumentException(DebugUnalignedNames.Arguments);
             if (arguments[0] is not BitString bits || arguments[1] is not Integer integer
                 || integer.Value <= 0 || integer.Value >= 8)
                 throw new ErlangException(ErlangErrorReasons.BadArgument);

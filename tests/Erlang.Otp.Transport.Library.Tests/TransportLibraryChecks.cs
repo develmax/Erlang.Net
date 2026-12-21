@@ -84,7 +84,7 @@ internal static class TransportLibraryChecks
         var runtime = new ProcessRuntime();
         try
         {
-            await global::Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+            await global::Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
                 runtime,
                 (registry, scope) =>
             {

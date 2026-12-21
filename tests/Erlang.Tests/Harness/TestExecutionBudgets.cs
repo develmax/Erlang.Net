@@ -8,13 +8,13 @@ internal static class TestExecutionBudgets
             or DetsBackendChecks.ManagedSuiteTest or DetsBackendChecks.OriginalSuiteTest => TimeSpan.FromSeconds(600),
         // The 601 source cases compile a guest module before starting the
         // mailbox exchange. Keep the fixture's own receive and retirement deadlines.
-        MailboxSnapshot601TestNames.SourceCase or MailboxSnapshot601TestNames.SelfCase
-            or MailboxSnapshot601TestNames.OverrideCase => MailboxSnapshot601TestNames.Deadline
+        MailboxSnapshotTestNames.SourceCase or MailboxSnapshotTestNames.SelfCase
+            or MailboxSnapshotTestNames.OverrideCase => MailboxSnapshotTestNames.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
         // Cold native fixture/source compilation, the gated callback phase and
         // final physical drain need separate allowances. Phase watchdogs stay fixed.
-        TimerCallback539Names.Cancel or TimerCallback539Names.Close => TimerCallback539Names.Deadline
-            + TimerCallback539Names.Deadline
+        TimerCallbackNames.Cancel or TimerCallbackNames.Close => TimerCallbackNames.Deadline
+            + TimerCallbackNames.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
         UnicodeUtilUnalignedNames.Test => UnicodeUtilUnalignedNames.Deadline,
         _ when name.StartsWith(UnicodeUtilBackendNames.Managed + "/", StringComparison.Ordinal)
@@ -23,17 +23,17 @@ internal static class TestExecutionBudgets
         HaltSubprocessHostNames.Test => TimeSpan.FromSeconds(HaltSubprocessHostNames.OuterHostBudgetSeconds),
         BeamLifecycleHostNames.DeepTest or BeamLifecycleHostNames.AlternatingTest => BeamLifecycleHostNames.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.DeepPreparationAndCleanupSeconds),
-        DebugDirtyOriginal424Names.Test => TimeSpan.FromSeconds(DebugDirtyOriginal424Names.OuterBudgetSeconds),
-        HamtOriginal430Names.Test => TimeSpan.FromSeconds(HamtOriginal430Names.BudgetSeconds),
-        KernelBootOriginal453Names.Test => TimeSpan.FromSeconds(KernelBootOriginal453Names.BudgetSeconds),
-        ReUnicodeCancellation453Names.Test => TimeSpan.FromSeconds(ReUnicodeCancellation453Names.BudgetSeconds),
-        NumericContract487Names.Test => TimeSpan.FromSeconds(NumericContract487Names.BudgetSeconds),
+        DebugDirtyOriginalNames.Test => TimeSpan.FromSeconds(DebugDirtyOriginalNames.OuterBudgetSeconds),
+        HamtOriginalNames.Test => TimeSpan.FromSeconds(HamtOriginalNames.BudgetSeconds),
+        KernelBootOriginalNames.Test => TimeSpan.FromSeconds(KernelBootOriginalNames.BudgetSeconds),
+        ReUnicodeCancellationNames.Test => TimeSpan.FromSeconds(ReUnicodeCancellationNames.BudgetSeconds),
+        NumericContractNames.Test => TimeSpan.FromSeconds(NumericContractNames.BudgetSeconds),
         _ when name.StartsWith(OrdsetsTermContractNames.TestPrefix, StringComparison.Ordinal) => OrdsetsTermContractNames.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
         LibraryDependencyOriginalNames.FixedTest or LibraryDependencyOriginalNames.Os399Test => LibraryDependencyOriginalNames.Deadline
             + RuntimeNodeFoundationHostActorParameters.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
-        TupleContract488Names.Test => BeamOrdsetsCoreHostNames.Deadline + BeamOrdsetsCoreHostNames.Deadline
+        TupleContractNames.Test => BeamOrdsetsCoreHostNames.Deadline + BeamOrdsetsCoreHostNames.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
         _ when name.StartsWith(OrdsetsCompatibilityNames.ManagedCase + "/", StringComparison.Ordinal)
             || name.StartsWith(OrdsetsCompatibilityNames.BeamCase + "/", StringComparison.Ordinal) => OrdsetsCompatibilityNames.Deadline

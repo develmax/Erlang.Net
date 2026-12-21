@@ -11,7 +11,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal ResourceReferenceTerm PublishMatchSpec419(ProcessContext context, EtsCompiledProgram419 program)
+    internal ResourceReferenceTerm PublishMatchSpec419(ProcessContext context, EtsCompiledProgram program)
     {
         lock (gate)
         {

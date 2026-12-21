@@ -6,7 +6,7 @@ public static class RuntimeBootstrapProcessAlive425
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(ProcessAliveNames425.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(ProcessAliveNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallProcessAlive425(runtime);
     }

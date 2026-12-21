@@ -2,6 +2,12 @@ namespace Erlang;
 
 internal static class DetsFailureNames
 {
+    internal const string OldVersion = "old_version";
+
+    internal const int Win32CodeMask = 0xffff;
+    internal const int DiskFull = 112;
+    internal const int HandleDiskFull = 39;
+
     internal const string InvalidTypeName = "badtype";
     internal const string AccessDenied = "eacces";
     internal const string InvalidArgument = "einval";

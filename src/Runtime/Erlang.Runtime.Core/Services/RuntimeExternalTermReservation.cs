@@ -10,14 +10,14 @@ public sealed class RuntimeExternalTermReservation : IDisposable
     {
         // The caller retains the existing runtime admission monitor through
         // construction, so VM close cannot invalidate Host custody mid-copy.
-        native524 = NativeResourceRoots524.RetainGraph524(value, owner, hostAtomics586: hostAtomics586);
-        AtomicsHostCopyTransaction591? transaction = null;
+        native524 = NativeResourceRoots.RetainGraph524(value, owner, hostAtomics586: hostAtomics586);
+        AtomicsHostCopyTransaction? transaction = null;
         try
         {
-            if (hostAtomics586 && (AtomicsRoots586.Contains586(value) || CountersRoots596.Contains596(value) || ReMagicRoots597.Contains597(value) || BinaryProgramRoots598.Contains598(value)))
+            if (hostAtomics586 && (AtomicsRoots.Contains586(value) || CountersRoots.Contains596(value) || ReMagicRoots.Contains597(value) || BinaryProgramRoots.Contains598(value)))
             {
-                transaction = new AtomicsHostCopyTransaction591();
-                this.value = OwnedTermDetachedCopy506.CopyAtomics586(
+                transaction = new AtomicsHostCopyTransaction();
+                this.value = OwnedTermDetachedCopy.CopyAtomics586(
                     owner,
                     value,
                     exportHostAtomics586: true,

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class MailboxPublicationScope593
+internal sealed partial class MailboxPublicationScope
 {
     // Only a Forward scope: release/schedule exact rejected work under R,
     // never execute its disposal or synchronously join native callbacks here.
@@ -9,7 +9,7 @@ internal sealed partial class MailboxPublicationScope593
         if (ownsProducer || sender is not null) throw new InvalidOperationException();
         if (Interlocked.Exchange(ref disposed, 1) != 0) return;
         Exception? first = null;
-        foreach (MailboxPayloadLease593 work in works)
+        foreach (MailboxPayloadLease work in works)
         {
             work.MarkSuspensionAckCleanup172();
             if (work.Published593 || !work.Registered593) continue;

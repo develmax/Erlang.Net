@@ -10,10 +10,10 @@ public sealed partial class ModuleRegistry
         ErlangFunction body,
         ModuleCodeImage? image,
         IDisposable? code,
-        OwnedBindingKind507 kind
+        OwnedBindingKind kind
     )
     {
-        OwnedTermInvocation506? boundary = null;
+        OwnedTermInvocation? boundary = null;
         bool selectedOwnsCode = false;
         try
         {
@@ -21,7 +21,7 @@ public sealed partial class ModuleRegistry
             // Add that actual Host boundary around the ALREADY selected body;
             // its inner canonical frame can borrow instead of exporting inputs
             // into hidden Host carriers. Do not redispatch or reselect an image.
-            boundary = OwnedTermInvocation506.CreatePublic414(context, arguments);
+            boundary = OwnedTermInvocation.CreatePublic414(context, arguments);
             selectedOwnsCode = true;
             Term result = await InvokeSelectedOwned506(
                 context,
@@ -40,7 +40,7 @@ public sealed partial class ModuleRegistry
         {
             throw boundary.Transfer(error);
         }
-        catch (Exception control) when (boundary is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (boundary is not null && control is IOwnedControlTransfer)
         {
             throw boundary.TransferControl506(control);
         }

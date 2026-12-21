@@ -3,7 +3,7 @@ namespace Erlang;
 internal sealed partial class RuntimePersistentTerms
 {
     private readonly object gate = new();
-    private readonly PersistentArenaStore416 arena;
+    private readonly PersistentArenaStore arena;
     private readonly TaskCompletionSource<bool> closeRequested = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly Task retirement;
     private bool ownerClosing;
@@ -11,7 +11,7 @@ internal sealed partial class RuntimePersistentTerms
     internal RuntimePersistentTerms(ProcessRuntime runtime)
     {
         // Prepare the tracked async state before acquiring the first native block.
-        retirement = PersistentTermOwnerFlow417.Start(RetireOnRequest);
+        retirement = PersistentTermOwnerFlow.Start(RetireOnRequest);
         try
         {
             arena = new(runtime);
@@ -67,15 +67,15 @@ internal sealed partial class RuntimePersistentTerms
 
     internal Term Info(ProcessContext context)
     {
-        PersistentArenaInfo416 info = arena.Info(context);
+        PersistentArenaInfo info = arena.Info(context);
 
         return new MapTerm([
-            new KeyValuePair<Term, Term>(Term.A(PersistentArenaNames416.Count), new Integer(info.Count)),
-            new KeyValuePair<Term, Term>(Term.A(PersistentArenaNames416.Memory), new Integer(info.Memory))
+            new KeyValuePair<Term, Term>(Term.A(PersistentArenaNames.Count), new Integer(info.Count)),
+            new KeyValuePair<Term, Term>(Term.A(PersistentArenaNames.Memory), new Integer(info.Memory))
         ]);
     }
 
-    private PersistentTermArenaSnapshot417 Snapshot()
+    private PersistentTermArenaSnapshot Snapshot()
     {
         var read = arena.AcquireSnapshot();
         try
@@ -89,9 +89,9 @@ internal sealed partial class RuntimePersistentTerms
         }
     }
 
-    internal PersistentTermArenaReport417 OwnedStorageReport()
+    internal PersistentTermArenaReport OwnedStorageReport()
     {
-        PersistentArenaOwnerState417 state = arena.OwnerState417();
+        PersistentArenaOwnerState state = arena.OwnerState417();
         var allocations = state.Allocations;
 
         return new(

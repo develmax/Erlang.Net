@@ -121,7 +121,7 @@ public sealed partial class Mailbox
 
                 return;
             }
-            MailboxEntryCustody593? custody641 = PrepareCustody593(result.BackingPublication ?? result.Payload641?.Publication641);
+            MailboxEntryCustody? custody641 = PrepareCustody593(result.BackingPublication ?? result.Payload641?.Publication641);
             node.Value = node.Value with { Value = result.Message, Control = false, Custody593 = custody641 };
             custody641?.Publish();
             admittedCount++;
@@ -151,7 +151,7 @@ public sealed partial class Mailbox
                 // Node allocation precedes the extra interest. Linking the
                 // preallocated node cannot allocate after custody is acquired.
                 var copied593 = new LinkedListNode<Entry>(node.Value with { Custody593 = null });
-                MailboxEntryCustody593? interest593 = node.Value.Custody593?.CloneForSameMailbox();
+                MailboxEntryCustody? interest593 = node.Value.Custody593?.CloneForSameMailbox();
                 try
                 {
                     copied593.Value = node.Value with { Custody593 = interest593 };

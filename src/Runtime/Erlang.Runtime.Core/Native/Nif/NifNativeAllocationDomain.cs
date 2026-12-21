@@ -28,7 +28,7 @@ internal sealed partial class NifNativeAllocationDomain
         Monitor.Enter(gate);
         try
         {
-            ObjectDisposedException.ThrowIf(finalRetirement528, NifNativeAllocationArena528Names.Closed);
+            ObjectDisposedException.ThrowIf(finalRetirement528, NifNativeAllocationArenaNames.Closed);
             long membership = checked(nextMembership + 1);
             owners.Add(membership, default);
             nextMembership = membership;

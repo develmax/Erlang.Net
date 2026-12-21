@@ -5,7 +5,7 @@ namespace Erlang;
 
 internal static unsafe class NifNativeEntryFunctions
 {
-    internal static IReadOnlyDictionary<(string Name, int Arity), NifNativeFunction521> Read(
+    internal static IReadOnlyDictionary<(string Name, int Arity), NifNativeFunction> Read(
         NifNativeAbiEntry entry,
         string module,
         ModuleCodeDescriptor descriptor
@@ -26,15 +26,15 @@ internal static unsafe class NifNativeEntryFunctions
             );
         if (entry.FunctionCount < 0 || entry.FunctionCount > 0 && entry.Functions == 0)
             throw new NotSupportedException(NifNativeDiagnostics.UnsupportedNativeEntry);
-        var functions = new Dictionary<(string Name, int Arity), NifNativeFunction521>();
+        var functions = new Dictionary<(string Name, int Arity), NifNativeFunction>();
         for (int index = 0; index < entry.FunctionCount; index++)
         {
             NifNativeAbiFunction function;
-            if (entry.Minor >= NifNativeVersion651.FlagsMinor)
+            if (entry.Minor >= NifNativeVersion.FlagsMinor)
                 function = ((NifNativeAbiFunction*)entry.Functions)[index];
             else
             {
-                var legacy = ((NifNativeAbiFunctionLegacy651*)entry.Functions)[index];
+                var legacy = ((NifNativeAbiFunctionLegacy*)entry.Functions)[index];
                 function = new NifNativeAbiFunction
                 {
                     Name = legacy.Name,
@@ -68,7 +68,7 @@ internal static unsafe class NifNativeEntryFunctions
                     name,
                     function.Arity
                 );
-            DirtyNativeKind419 kind = NifNativeFunction521.ReadKind(
+            DirtyNativeKind kind = NifNativeFunction.ReadKind(
                 function.Flags,
                 module,
                 name,
@@ -76,7 +76,7 @@ internal static unsafe class NifNativeEntryFunctions
             );
             if (function.Function == 0)
                 throw new NotSupportedException(NifNativeDiagnostics.UntrustedFunction);
-            if (!functions.TryAdd(key, new NifNativeFunction521(function.Function, kind)))
+            if (!functions.TryAdd(key, new NifNativeFunction(function.Function, kind)))
                 throw FunctionError(
                     NifNativeLoadReasonKind.DuplicateFunction,
                     NifNativeDiagnostics.UntrustedFunction,

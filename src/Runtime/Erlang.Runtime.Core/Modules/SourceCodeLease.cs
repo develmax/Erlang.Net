@@ -4,7 +4,7 @@ public sealed class SourceCodeLease : IDisposable
 {
     private ProcessContext? context;
 
-    internal SourceCodeLease(ProcessContext context, ModuleCodeImage image, ModuleLiteralLease800? literals800 = null)
+    internal SourceCodeLease(ProcessContext context, ModuleCodeImage image, ModuleLiteralLease? literals800 = null)
     {
         this.context = context;
         Image = image;
@@ -12,7 +12,7 @@ public sealed class SourceCodeLease : IDisposable
     }
 
     public ModuleCodeImage Image { get; }
-    internal ModuleLiteralLease800? LiteralLease800 { get; }
+    internal ModuleLiteralLease? LiteralLease800 { get; }
 
     public IDisposable Attach(object owner) => (context ?? throw new ObjectDisposedException(nameof(SourceCodeLease))).AttachSourceCode(Image, owner, LiteralLease800);
 

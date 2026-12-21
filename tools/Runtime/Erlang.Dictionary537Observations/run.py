@@ -17,7 +17,7 @@ def preflight(repo,tool):
     plan=json.loads((tool/'inputs.json').read_bytes());need(plan['Pin']==PIN,'Wrong pin')
     for row in plan['Inputs']:need(sha(repo/row['Path'])==row['Sha256'],'Reviewed input differs: '+row['Path'])
     for name,h in plan['Fixtures'].items():need(sha(tool/'fixtures'/name)==h,'Fixture differs: '+name)
-    text=(repo/'tests/Erlang.Tests/Runtime/Storage/Dictionary/DictionaryOriginal631Names.cs').read_text()
+    text=(repo/'tests/Erlang.Tests/Runtime/Storage/Dictionary/DictionaryOriginalNames.cs').read_text()
     for k,n in [('SourceBase64','dictionary_keys605.erl'),('CaptureBase64','dictionary_keys605_capture631.erl')]:
         found=re.search(r'const string '+k+r' = "([^"]+)"',text);need(found is not None and base64.b64decode(found.group(1))==(tool/'fixtures'/n).read_bytes(),'Managed embedded source differs: '+k)
     return plan

@@ -7276,7 +7276,7 @@ internal static class BeamModuleEmissionChecks
         );
         await using var runtime = new ProcessRuntime();
         using PreparedBeamImage lists = runtime.Modules.PrepareBeam(
-            EtsTraversalOriginal416Access.Resource(EtsTraversalOriginal416Names.ListsBeam),
+            EtsTraversalOriginalAccess.Resource(EtsTraversalOriginalNames.ListsBeam),
             dependencies
         );
         if (runtime.Modules.PublishPreparedBeam(lists).Status != BeamPublicationStatus.Published)
@@ -7339,7 +7339,7 @@ internal static class BeamModuleEmissionChecks
         );
         await using var runtime = new ProcessRuntime();
         PreparedBeamImage lists = runtime.Modules.PrepareBeam(
-            EtsTraversalOriginal416Access.Resource(EtsTraversalOriginal416Names.ListsBeam),
+            EtsTraversalOriginalAccess.Resource(EtsTraversalOriginalNames.ListsBeam),
             dependencies
         );
         if (runtime.Modules.PublishPreparedBeam(lists).Status != BeamPublicationStatus.Published)
@@ -11329,7 +11329,7 @@ internal static class BeamModuleEmissionChecks
         );
         await using var runtime = new ProcessRuntime();
         PreparedBeamImage lists = runtime.Modules.PrepareBeam(
-            EtsTraversalOriginal416Access.Resource(EtsTraversalOriginal416Names.ListsBeam),
+            EtsTraversalOriginalAccess.Resource(EtsTraversalOriginalNames.ListsBeam),
             dependencies
         );
         if (runtime.Modules.PublishPreparedBeam(lists).Status != BeamPublicationStatus.Published)

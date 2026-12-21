@@ -71,7 +71,7 @@ internal static class BeamBinaryHostBytes
         string[] names = [BeamOpcodeEdgeNames.Module, BeamOpcodeEdgeNames.Run,
             BeamOpcodeEdgeNames.Middle, BeamOpcodeEdgeNames.Leaf,
             BeamOpcodeEdgeNames.Erlang, BeamOpcodeEdgeNames.Length,
-            DebugSame420HostNames.Module, DebugSame420HostNames.Function,
+            DebugSameHostNames.Module, DebugSameHostNames.Function,
             .. BeamBinaryHostNames.ExtraAtoms];
         Write32(atoms, names.Length);
         foreach (string name in names)

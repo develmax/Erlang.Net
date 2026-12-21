@@ -18,7 +18,7 @@ internal static class StringPatternAllocationImages
                 throw new InvalidDataException(StringPatternAllocationNames.PublicationFailure);
             PreparedBeamImage candidate = runtime.Modules.PrepareBeam(
                 bytes,
-                new BeamDependencySelection(DynamicApplyBoundary520Imports.Read(bytes))
+                new BeamDependencySelection(DynamicApplyBoundaryImports.Read(bytes))
             );
             if (candidate.Name != image.Module)
                 throw new InvalidDataException(StringPatternAllocationNames.PublicationFailure);

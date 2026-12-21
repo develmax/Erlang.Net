@@ -8,7 +8,7 @@ internal static class OtpMapHashLayoutProtocol
         Func<Term, ulong> internalHash
     )
     {
-        if (NativeMapMaterialization505.TryRead(map, state.Runtime505, out var saved) && saved.Root is { } preserved)
+        if (NativeMapMaterialization.TryRead(map, state.Runtime505, out var saved) && saved.Root is { } preserved)
         {
             state.Alpha((ulong)(preserved.Children.Count == OtpMapHashLayoutNames.FullRootSlots
                 ? OtpMapHashNames.HashMapHeadArray : OtpMapHashNames.HashMapHeadBitmap));
@@ -53,7 +53,7 @@ internal static class OtpMapHashLayoutProtocol
     {
         if (map.PreservedFlatPairs426 is { } preserved)
             return preserved;
-        if (NativeMapMaterialization505.TryRead(map, null, out var saved))
+        if (NativeMapMaterialization.TryRead(map, null, out var saved))
             return saved.PhysicalEntries;
         var state = new OtpMapHashState64(new OtpMapOwnAtomIdentityProvider());
 
@@ -64,7 +64,7 @@ internal static class OtpMapHashLayoutProtocol
     {
         if (map.PreservedFlatPairs426 is { } preserved)
             return preserved;
-        if (NativeMapMaterialization505.TryRead(map, runtime, out var saved))
+        if (NativeMapMaterialization.TryRead(map, runtime, out var saved))
             return saved.PhysicalEntries;
         var state = new OtpMapHashState64(new OtpMapOwnAtomIdentityProvider());
 
@@ -75,7 +75,7 @@ internal static class OtpMapHashLayoutProtocol
     {
         if (map.PreservedFlatPairs426 is { } preserved)
             return preserved;
-        if (NativeMapMaterialization505.TryRead(map, state.Runtime505, out var saved))
+        if (NativeMapMaterialization.TryRead(map, state.Runtime505, out var saved))
             return saved.PhysicalEntries;
 
         return SortedFlatEntries(map, state);

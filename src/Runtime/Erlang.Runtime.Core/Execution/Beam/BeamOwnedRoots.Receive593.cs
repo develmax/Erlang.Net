@@ -1,15 +1,15 @@
 namespace Erlang;
 
-internal sealed partial class BeamOwnedRoots507
+internal sealed partial class BeamOwnedRoots
 {
-    internal MailboxSelectionAdmission593? ReceiveAdmission593()
+    internal MailboxSelectionAdmission? ReceiveAdmission593()
     {
         RequireOpen553();
 
-        return MailboxSelectionAdmission593.Beam(context, frame);
+        return MailboxSelectionAdmission.Beam(context, frame);
     }
 
-    internal PreparedSendArguments593 PrepareSend593(Term target, Term message)
+    internal PreparedSendArguments PrepareSend593(Term target, Term message)
     {
         RequireOpen553();
 

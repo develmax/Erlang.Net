@@ -1,19 +1,19 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // This guard is exact literal-instance provenance, never double equality.
     // For a FloatTerm the existing CWT lookup performs no registry callback.
     internal bool IsLiteralFloat556(Term value)
         => value is FloatTerm && runtime.IsSharingLiteral425(value);
 
-    internal FloatTerm CreateFloat556(double value, ProcessTermConstruction514 construction)
+    internal FloatTerm CreateFloat556(double value, ProcessTermConstruction construction)
     {
         if (!double.IsFinite(value))
             throw new ErlangException(ErlangErrorReasons.BadArithmetic);
-        ProcessTermSequence506 payload = AllocateEncoded526(
+        ProcessTermSequence payload = AllocateEncoded526(
             [],
-            [BoxedFloat556Names.Header],
+            [BoxedFloatNames.Header],
             NativeWordLayout.Encode64(unchecked((ulong)BitConverter.DoubleToInt64Bits(value)))
         );
         try
@@ -30,7 +30,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal double ReadFloat556(ProcessTermSequence506 payload)
+    internal double ReadFloat556(ProcessTermSequence payload)
     {
         if (LiteralDomain800 is { IsSealed800: true } domain)
         {
@@ -41,22 +41,22 @@ internal sealed partial class ProcessTermHeap506
         lock (Gate) return ReadLiteralFloatCore800(payload);
     }
 
-    private double ReadLiteralFloatCore800(ProcessTermSequence506 payload)
+    private double ReadLiteralFloatCore800(ProcessTermSequence payload)
     {
         if (!ReferenceEquals(payload.Owner, this)
             || !blocks.TryGetValue(payload.Identity, out var active)
             || !ReferenceEquals(active, payload))
-            throw new ObjectDisposedException(nameof(ProcessTermSequence506));
-        if (payload.Count != 0 || payload.HeaderWords526 != BoxedFloat556Names.HeaderWords
-            || payload.RawPayloadWords556 != BoxedFloat556Names.PayloadWords
-            || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != BoxedFloat556Names.Header)
-            throw new InvalidOperationException(CellStorage526Names.InvalidHeader);
+            throw new ObjectDisposedException(nameof(ProcessTermSequence));
+        if (payload.Count != 0 || payload.HeaderWords526 != BoxedFloatNames.HeaderWords
+            || payload.RawPayloadWords556 != BoxedFloatNames.PayloadWords
+            || payload.Slab.Cells.ReadHeader526(payload.AllocationOffset526) != BoxedFloatNames.Header)
+            throw new InvalidOperationException(CellStorageNames.InvalidHeader);
         nuint bits = payload.Slab.Cells.ReadNumeric556(
-            checked(payload.AllocationOffset526 + BoxedFloat556Names.HeaderWords)
+            checked(payload.AllocationOffset526 + BoxedFloatNames.HeaderWords)
         );
 
         nuint high = NativeWordLayout.DoubleWords == 2
-            ? payload.Slab.Cells.ReadNumeric556(payload.AllocationOffset526 + BoxedFloat556Names.HeaderWords + 1) : 0;
+            ? payload.Slab.Cells.ReadNumeric556(payload.AllocationOffset526 + BoxedFloatNames.HeaderWords + 1) : 0;
 
         return BitConverter.Int64BitsToDouble(unchecked((long)NativeWordLayout.Decode64(bits, high)));
     }

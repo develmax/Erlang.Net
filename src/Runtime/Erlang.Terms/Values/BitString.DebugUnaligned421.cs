@@ -12,7 +12,7 @@ public sealed partial class BitString
         byte[] target = new byte[allocatedBytes];
         for (int index = 0; index < BitLength; index++)
         {
-            if ((index & DebugUnalignedLayout421.CancellationMask) == 0)
+            if ((index & DebugUnalignedLayout.CancellationMask) == 0)
                 cancellation.ThrowIfCancellationRequested();
             if (Bit(index) != 0)
             {

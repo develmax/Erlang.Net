@@ -6,7 +6,7 @@ public sealed partial class ProcessRuntime
 
     internal MapTerm BuildSourceBulkMap(IReadOnlyList<KeyValuePair<Term, Term>> pairs)
     {
-        HamtIndexOwner429 owner;
+        HamtIndexOwner owner;
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(hamtAdmissionClosed429 || disposed || IsHaltRequested, this);

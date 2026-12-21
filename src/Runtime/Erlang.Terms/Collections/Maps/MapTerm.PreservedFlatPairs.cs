@@ -7,5 +7,5 @@ public sealed partial class MapTerm
     // Owned maps read the registered slots on demand. Never keep a second
     // boxed child array alive beyond the heap owner's lifetime.
     internal IReadOnlyList<KeyValuePair<Term, Term>>? PreservedFlatPairs426 =>
-        FlatKeys426 is null ? null : OwnedMapPayload517?.Physical ?? preservedFlatPairs426;
+        FlatKeys426 is null ? null : OwnedMapPayload?.Physical ?? preservedFlatPairs426;
 }

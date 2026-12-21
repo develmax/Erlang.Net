@@ -21,7 +21,7 @@ public sealed partial class ProcessRuntime
         ModuleCodeImage image,
         BeamLinkedFunction function,
         IReadOnlyList<Term> arguments,
-        DebugBreakpointExecution432 execution
+        DebugBreakpointExecution execution
     )
     {
         if (!Modules.HasDebugBreakpoint432(image, function.EntryLabel)) return;
@@ -56,7 +56,7 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugDispatchNames432.Foreign);
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugDispatchNames.Foreign);
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
         }

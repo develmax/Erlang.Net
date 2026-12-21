@@ -2,6 +2,12 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Erlang;
 
+const string ExportMismatch = "Export inventory differs";
+const string BackendMismatch = "Backend owner differs: ";
+const string PublicationFailed = "Registration fixture publication failed";
+const string SelectionChanged = "Legacy registration displaced error_logger selection";
+const string InputChanged = "Input changed: ";
+
 string repository = Path.GetFullPath(args[0]);
 string directory = Path.GetFullPath(args[1]);
 bool managed = args[2] == nameof(RuntimeModuleBackend.Managed);
@@ -68,14 +74,14 @@ var exports = Cons.Items(ExternalTermFormat.Decode(File.ReadAllBytes(Path.Combin
     .Cast<TupleTerm>().Select(row => (((Atom)row.Items[0]).Name, (int)((Integer)row.Items[1]).Value)).ToHashSet();
 if (!exports.SetEquals(ErrorLoggerModule.Exports))
 {
-    throw new InvalidOperationException("Export inventory differs");
+    throw new InvalidOperationException(ExportMismatch);
 }
 foreach (var export in ErrorLoggerModule.Exports)
 {
     bool beamOwner = runtime.Modules.SourceOwner(ErrorLoggerModule.Name, export.Name, export.Arity) is PreparedBeamImage;
     if (!runtime.Modules.HasExport(ErrorLoggerModule.Name, export.Name, export.Arity) || beamOwner == managed)
     {
-        throw new InvalidOperationException("Backend owner differs: " + export);
+        throw new InvalidOperationException(BackendMismatch + export);
     }
 }
 Term[] rows = Cons.Items(runtime.ImportExternalTerm(File.ReadAllBytes(Path.Combine(directory, corpus))).Term).ToArray();
@@ -129,7 +135,7 @@ await using (ProcessRuntime registrationRuntime = await ProcessRuntime.CreateAsy
         {
             if (registry.PublishPreparedBeam(selectedBeam).Status != BeamPublicationStatus.Published)
             {
-                throw new InvalidOperationException("Registration fixture publication failed");
+                throw new InvalidOperationException(PublicationFailed);
             }
         });
     }
@@ -139,13 +145,13 @@ await using (ProcessRuntime registrationRuntime = await ProcessRuntime.CreateAsy
 }
 if (!registrationPreserved)
 {
-    throw new InvalidOperationException("Legacy registration displaced error_logger selection");
+    throw new InvalidOperationException(SelectionChanged);
 }
 foreach (var input in inputs.Concat(sources))
 {
     if (Hash(Path.Combine(repository, input.Key)) != input.Value)
     {
-        throw new InvalidOperationException("Input changed: " + input.Key);
+        throw new InvalidOperationException(InputChanged + input.Key);
     }
 }
 File.WriteAllText(

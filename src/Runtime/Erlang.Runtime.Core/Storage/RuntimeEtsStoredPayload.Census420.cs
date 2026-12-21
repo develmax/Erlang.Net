@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class RuntimeEtsStoredPayload
 {
-    internal void AddOwnedCensus420(EtsOwnedCensus420 census)
+    internal void AddOwnedCensus420(EtsOwnedCensus census)
     {
         if (!census.Add(this)) return;
         if (Volatile.Read(ref compressed438) is { } compressed)

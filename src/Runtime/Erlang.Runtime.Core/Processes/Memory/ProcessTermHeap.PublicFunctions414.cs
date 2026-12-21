@@ -1,13 +1,13 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
-    internal PreparedTermTransfer506 PreparePublicFunctions414(ProcessTermFrame506 caller, Term value, PublicReceiverFunction414 receiver)
+    internal PreparedTermTransfer PreparePublicFunctions414(ProcessTermFrame caller, Term value, PublicReceiverFunction receiver)
     {
-        ProcessTermBorrow506 borrow = Borrow(caller, value);
+        ProcessTermBorrow borrow = Borrow(caller, value);
         try
         {
-            Term portable = OwnedTermDetachedCopy506.CopyPublicFunctions414(runtime, borrow.Value, receiver);
+            Term portable = OwnedTermDetachedCopy.CopyPublicFunctions414(runtime, borrow.Value, receiver);
 
             return new(borrow, portable);
         }

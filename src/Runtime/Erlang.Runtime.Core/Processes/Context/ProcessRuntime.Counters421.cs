@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private RuntimeCountersOwner421? counters421;
+    private RuntimeCountersOwner? counters421;
     private bool countersAdmissionClosed421;
     private Task? countersShutdown596;
     public RuntimeCountersReport421 CountersStorage421
@@ -20,7 +20,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal RuntimeCountersOwner421 CountersOwner421
+    internal RuntimeCountersOwner CountersOwner421
     {
         get
         {
@@ -37,13 +37,13 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(CountersNames421.Foreign, nameof(context));
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(CountersNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
-            if (!RuntimeActorExecutionTurn.IsOwnedBy(context)) throw new InvalidOperationException(CountersNames421.Foreign);
+            if (!RuntimeActorExecutionTurn.IsOwnedBy(context)) throw new InvalidOperationException(CountersNames.Foreign);
             int lane = RuntimeActorExecutionTurn.LaneIdentity;
             if (lane < ProcessSchedulerNames.First || lane > ActorDispatchCapacity)
-                throw new InvalidOperationException(CountersNames421.Foreign);
+                throw new InvalidOperationException(CountersNames.Foreign);
 
             return lane;
         }
@@ -56,7 +56,7 @@ public sealed partial class ProcessRuntime
             countersAdmissionClosed421 = true;
             if (countersShutdown596 is not null)
                 return countersShutdown596;
-            RuntimeCountersOwner421? selected = counters421;
+            RuntimeCountersOwner? selected = counters421;
             if (selected is null)
                 return countersShutdown596 = Task.CompletedTask;
             selected.StopAdmission596();
@@ -67,7 +67,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private async Task CloseCountersAfterRoots596(RuntimeCountersOwner421 selected)
+    private async Task CloseCountersAfterRoots596(RuntimeCountersOwner selected)
     {
         // Join logical transition publication, then drain real roots without Runtime.gate.
         lock (gate)

@@ -1,8 +1,8 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
-    private ProcessBinaryFrame512? binaryRoots512;
+    private ProcessBinaryFrame? binaryRoots512;
 
     internal BitString AllocateBinaryInto512(int slot, int byteLength)
     {
@@ -23,17 +23,17 @@ internal sealed partial class ProcessTermFrame506
     private void PublishRoot512(int slot, Term value, bool finalNativeOwnership576 = true)
     {
         ObjectDisposedException.ThrowIf(disposed || publicationsClosed553, this);
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner, value);
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, value);
         using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
         if (literalRoots is not null) literalSlots801.EnsureCapacity(checked(literalSlots801.Count + 1));
-        ModuleLiteralRoots801? preparedLiteral = literalRoots?.Retain801();
+        ModuleLiteralRoots? preparedLiteral = literalRoots?.Retain801();
         bool literalPublished = false;
         try
         {
-            using ProcessNativePublication524? native = owner.PrepareNativeHeaders524(value, finalNativeOwnership576);
-            using ProcessBinaryPublication512 publication = (binaryRoots512 ??= owner.EnterBinaryFrame512()).Prepare512(slot, value);
+            using ProcessNativePublication? native = owner.PrepareNativeHeaders524(value, finalNativeOwnership576);
+            using ProcessBinaryPublication publication = (binaryRoots512 ??= owner.EnterBinaryFrame512()).Prepare512(slot, value);
             values[slot] = value;
-            ModuleLiteralRoots801? previousLiteral = literalSlots801.GetValueOrDefault(slot);
+            ModuleLiteralRoots? previousLiteral = literalSlots801.GetValueOrDefault(slot);
             if (preparedLiteral is null) literalSlots801.Remove(slot);
             else literalSlots801[slot] = preparedLiteral;
             literalPublished = true;

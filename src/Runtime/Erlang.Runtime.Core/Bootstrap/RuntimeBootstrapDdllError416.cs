@@ -7,9 +7,9 @@ public static class RuntimeBootstrapDdllError416
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(DdllErrorNames416.Foreign, nameof(registry));
+            throw new ArgumentException(DdllErrorNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
-        if (!runtime.HasWindowsDdllError416) throw new PlatformNotSupportedException(DdllErrorNames416.Profile);
+        if (!runtime.HasWindowsDdllError416) throw new PlatformNotSupportedException(DdllErrorNames.Profile);
         registry.InstallDdllError416(runtime);
     }
 }

@@ -196,8 +196,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     {
         workerCreation = creation;
         ArgumentNullException.ThrowIfNull(options);
-        ArgumentOutOfRangeException.ThrowIfLessThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters522.MinimumIoWorkers, nameof(options.DirtyIoSchedulerCount));
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters522.MaximumIoWorkers, nameof(options.DirtyIoSchedulerCount));
+        ArgumentOutOfRangeException.ThrowIfLessThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters.MinimumIoWorkers, nameof(options.DirtyIoSchedulerCount));
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters.MaximumIoWorkers, nameof(options.DirtyIoSchedulerCount));
         dirtyIoSchedulerCount522 = options.DirtyIoSchedulerCount;
         OwnedTermsPilot506 = options.OwnedTermsPilot506;
         NativeMetadataImage527 = options.NativeMetadataImage;
@@ -212,7 +212,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         OsEnvironment = OperatingSystem.IsWindows() ? RuntimeOsEnvironment.CaptureWindows() : null;
         try
         {
-            emptyTuple803 = new RuntimeEmptyTupleDomain803(this);
+            emptyTuple803 = new RuntimeEmptyTupleDomain(this);
             workerCreation?.ConstructorCheckpoint(RuntimeWorkerCreationNames.BeforeDispatcher, this);
             actorDispatcher = new(
                 maximumActorConcurrency,
@@ -286,11 +286,11 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         int schedulerBinding = ProcessSchedulerNames.Unbound,
         ushort? initialFullSweepAfter = null,
         bool systemProcess = false,
-        ProcessMessageQueueDataMode411 initialMessageQueueData = ProcessMessageQueueData411.Default,
-        PreparedLocalSpawnTrace641? preparedTrace641 = null
+        ProcessMessageQueueDataMode initialMessageQueueData = ProcessMessageQueueData.Default,
+        PreparedLocalSpawnTrace? preparedTrace641 = null
     )
     {
-        using var spawnInput641 = RuntimeVmSpawnInput641.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
+        using var spawnInput641 = RuntimeVmSpawnInput.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
         ProcessContext ctx;
         while (true)
         {
@@ -301,7 +301,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     asynchronousSpawn,
                     successSpawnReply
                 ) : null;
-            PreparedLocalSpawnTrace641? trace641 = preparedTrace641 ?? directTrace641;
+            PreparedLocalSpawnTrace? trace641 = preparedTrace641 ?? directTrace641;
             lock (gate)
             {
                 ObjectDisposedException.ThrowIf(disposed, this);
@@ -335,7 +335,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 try
                 {
                     RegisterOwnedTermContext506(ctx);
-                    if (body.Target is RuntimeVmSpawnInput641 input641) input641.Claim641(ctx);
+                    if (body.Target is RuntimeVmSpawnInput input641) input641.Claim641(ctx);
                     _ = actorDispatcher.Dispatch(
                         ctx,
                         async () =>
@@ -343,7 +343,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         lock (gate)
                             ctx.ExecutionStarted = true;
                         Term reason = Term.A(ProcessExitReasons.Normal);
-                        RuntimeProcessPayload641? reason641 = null;
+                        RuntimeProcessPayload? reason641 = null;
                         ProcessHibernateTransfer? waitingHibernate641 = null;
                         Exception? sourceTeardown641 = null;
                         try
@@ -388,7 +388,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         {
                             return;
                         }
-                        catch (ReOwnerClosing411 closing) when (ReferenceEquals(closing.Owner, this))
+                        catch (ReOwnerClosing closing) when (ReferenceEquals(closing.Owner, this))
                         {
                             reason = Term.A(ProcessExitReasons.Shutdown);
                         }
@@ -400,7 +400,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         {
                             return;
                         }
-                        catch (ProcessVmFailure641 failure641) when (
+                        catch (ProcessVmFailure failure641) when (
                             ReferenceEquals(failure641.Runtime641, this) && failure641.Process641.Equals(ctx.Self))
                         {
                             reason641 = failure641.Origin641;
@@ -417,7 +417,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                             // Capture a detached process-owned reason while its genuine producer is alive.
                             try
                             {
-                                reason641 = RuntimeProcessPayload641.Prepare641(this, ctx, reason);
+                                reason641 = RuntimeProcessPayload.Prepare641(this, ctx, reason);
                                 reason = reason641.Value641;
                             }
                             catch (Exception preparation641)
@@ -494,7 +494,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         SequenceSpawnDescription? description = null
     )
     {
-        using var spawnInput641 = RuntimeVmSpawnInput641.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
+        using var spawnInput641 = RuntimeVmSpawnInput.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
         var input641 = PrepareMonitorInput641(parent, Nil.Value, options.MonitorOptions);
         try
         {
@@ -565,7 +565,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         SequenceSpawnDescription? description
     )
     {
-        using var spawnInput641 = RuntimeVmSpawnInput641.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
+        using var spawnInput641 = RuntimeVmSpawnInput.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
         var input641 = PrepareMonitorInput641(observer, Nil.Value, ProcessMonitorOptions.Default);
         try
         {
@@ -618,7 +618,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         SequenceSpawnDescription description
     )
     {
-        using var spawnInput641 = RuntimeVmSpawnInput641.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
+        using var spawnInput641 = RuntimeVmSpawnInput.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
         var input641 = PrepareMonitorInput641(owner, Nil.Value, options.Spawn.MonitorOptions);
         try
         {
@@ -1014,9 +1014,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     internal Term ProcessInfo(Pid pid, IReadOnlyList<ProcessInfoItem> keys, bool singleton)
         => CaptureProcessInfoSnapshot601(pid, keys, singleton).CompleteAndDispose(this, null);
 
-    private ProcessInfoSnapshot601 CaptureProcessInfoSnapshot601(Pid pid, IReadOnlyList<ProcessInfoItem> keys, bool singleton)
+    private ProcessInfoSnapshot CaptureProcessInfoSnapshot601(Pid pid, IReadOnlyList<ProcessInfoItem> keys, bool singleton)
     {
-        var captured = new ProcessInfoSnapshot601();
+        var captured = new ProcessInfoSnapshot();
         FillProcessInfoSnapshot601(
             captured,
             pid,
@@ -1028,7 +1028,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     }
 
     private void FillProcessInfoSnapshot601(
-        ProcessInfoSnapshot601 captured,
+        ProcessInfoSnapshot captured,
         Pid pid,
         IReadOnlyList<ProcessInfoItem> keys,
         bool singleton,
@@ -1055,7 +1055,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         Pid pid,
         IReadOnlyList<ProcessInfoItem> keys,
         bool singleton,
-        ProcessInfoSnapshot601 captured,
+        ProcessInfoSnapshot captured,
         Term? binary823
     )
     {
@@ -1068,7 +1068,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         }
         if (keys.Any(key => key.Name == ProcessInfoNames.Links || key.RequiresOwnerSnapshot || key.Name == ProcessInfoNames.MessageQueueLength))
             AdmitSignals(observed);
-        if (binary823 is null && keys.Any(key => key.Name == ProcessBinaryInfo823Names.Binary))
+        if (binary823 is null && keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
         {
             binary823 = CaptureLiveBinaryInfo823(observed);
             if (binary823 is null) return ProcessInfoAtoms.Undefined;
@@ -1084,14 +1084,14 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             {
                 Term value = key.Name switch
                 {
-                    ProcessBinaryInfo823Names.Binary => binary823 ?? throw new InvalidOperationException(ProcessBinaryInfo823Names.InvalidAdmission),
+                    ProcessBinaryInfoNames.Binary => binary823 ?? throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission),
                     ProcessInfoLogicalNames.Suspending => Suspensions.SnapshotOwned(process.Self),
                     ProcessInfoLogicalNames.InitialCall => process.InitialCall,
                     ProcessInfoLogicalNames.ErrorHandler => process.ErrorHandler,
                     ProcessInfoLogicalNames.Priority => process.SchedulingPriority,
                     ProcessFullSweepNames.Flag => Term.I(process.GarbageCollectionPolicy.Threshold),
                     ProcessAsyncDistributionNames.Flag => CoreModules.Boolean(process.AsyncDistribution),
-                    ProcessMessageQueueDataNames411.Flag => ProcessMessageQueueData411.Atom(process.Mailbox.MessageQueueData411),
+                    ProcessMessageQueueDataNames.Flag => ProcessMessageQueueData.Atom(process.Mailbox.MessageQueueData411),
                     ProcessInfoLogicalNames.Reductions => Term.I(process.CumulativeReductions),
                     ProcessInfoNames.Links => Cons.From(process.Links.Cast<Term>().Concat(process.PortLinks)),
                     ProcessInfoNames.PriorityMessages => Term.A(PriorityPermissionCount(process) != 0 ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
@@ -1536,7 +1536,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ReferenceTerm reference,
         ProcessMonitorEntry entry,
         Term reason,
-        RuntimeProcessPayload641? reason641 = null
+        RuntimeProcessPayload? reason641 = null
     )
     {
         SendMonitorPayload641(
@@ -1597,7 +1597,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
 
     public void Exit(ProcessContext sender, Pid target, Term reason)
     {
-        var origin641 = RuntimeProcessPayload641.Prepare641(this, sender, reason);
+        var origin641 = RuntimeProcessPayload.Prepare641(this, sender, reason);
         try
         {
             if (TryPublishBackedLocalExitAsync(sender, target, origin641.Value641)
@@ -1620,7 +1620,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ProcessContext sender,
         Pid target,
         Term reason,
-        RuntimeProcessPayload641 origin641
+        RuntimeProcessPayload origin641
     ) => ExitWithSequencePreparation(
         sender,
         target,
@@ -1636,7 +1636,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         bool priority
     )
     {
-        var captured641 = RuntimeProcessPayload641.Prepare641(this, sender, Term.Tuple(destination, reason));
+        var captured641 = RuntimeProcessPayload.Prepare641(this, sender, Term.Tuple(destination, reason));
         var pair641 = (TupleTerm)captured641.Value641;
         var origin641 = captured641.Borrow641(null);
         try
@@ -1663,7 +1663,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         Term reason,
         bool legacy,
         bool priority,
-        RuntimeProcessPayload641 complete641
+        RuntimeProcessPayload complete641
     ) => SendPreparedExitWithSequence(
         sender,
         destination,
@@ -1683,7 +1683,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ReferenceTerm? alias,
         bool linked,
         SequenceTraceToken? token = null,
-        RuntimeProcessPayload641? reason641 = null
+        RuntimeProcessPayload? reason641 = null
     ) => QueueExitWithSequenceControl(
         target,
         sender,
@@ -1702,7 +1702,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         Pid sender,
         Term reason,
         bool explicitSignal,
-        RuntimeProcessPayload641? reason641 = null
+        RuntimeProcessPayload? reason641 = null
     ) => Signal(
         target,
         sender,
@@ -1715,7 +1715,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     private void Terminate(
         ProcessContext ctx,
         Term reason,
-        RuntimeProcessPayload641? reason641 = null,
+        RuntimeProcessPayload? reason641 = null,
         Exception? sourceTeardown641 = null
     ) => Terminate(
         ctx,
@@ -1731,7 +1731,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         Term reason,
         List<Exception> failures,
         ProcessExitContinuation? exit,
-        RuntimeProcessPayload641? reason641 = null
+        RuntimeProcessPayload? reason641 = null
     ) => FinishTermination(
         ctx,
         reason,
@@ -1900,7 +1900,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         PortTerm port,
         IReadOnlyList<Pid> links,
         Term reason,
-        RuntimeProcessPayload641? reason641 = null
+        RuntimeProcessPayload? reason641 = null
     )
     {
         SystemProfiling.Terminated(port);
@@ -1910,7 +1910,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         {
             if (!processes.TryGetValue(pid, out var process))
                 continue;
-            var publication641 = RuntimeProcessPayload641.CombinePublication641(
+            var publication641 = RuntimeProcessPayload.CombinePublication641(
                 this,
                 null,
                 Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), port, reason),

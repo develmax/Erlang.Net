@@ -36,7 +36,7 @@ public sealed partial class ProcessRuntime
                 links.Concat(origins).Select(pid => processes.GetValueOrDefault(pid)).ToArray()
             );
         }
-        RuntimeProcessPayload641 prepared = RuntimeProcessPayload641.Prepare641(this, null, reason);
+        RuntimeProcessPayload prepared = RuntimeProcessPayload.Prepare641(this, null, reason);
         try
         {
             return ValueTask.FromResult<PreparedSequenceTermination?>(new(

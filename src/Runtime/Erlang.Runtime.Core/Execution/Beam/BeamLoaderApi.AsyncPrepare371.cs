@@ -4,10 +4,10 @@ internal static partial class BeamLoaderApi
 {
     // Explicit per-operation result carrier also preserves partially assigned
     // private owners for the existing LoadModule finally cleanup on failure.
-    private sealed class PreparedImageAdmission371
+    private sealed class PreparedImageAdmission
     {
         internal PreparedBeamImage? Image;
-        internal PreparedLoaderOwner807? Owner;
+        internal PreparedLoaderOwner? Owner;
     }
 
     internal static async ValueTask<Term> PrepareAsync371(ProcessContext context, Term module, Term bytes)
@@ -20,7 +20,7 @@ internal static partial class BeamLoaderApi
                 module,
                 code,
                 false,
-                new PreparedImageAdmission371()
+                new PreparedImageAdmission()
             );
         }
         catch (ErlangException exception) when (exception.ExceptionClass == ErlangExceptionClasses.Error)
@@ -38,7 +38,7 @@ internal static partial class BeamLoaderApi
         ProcessContext context,
         Term module,
         Term bytes,
-        PreparedImageAdmission371 admission
+        PreparedImageAdmission admission
     )
     {
         Term code = Decompress(bytes);
@@ -68,7 +68,7 @@ internal static partial class BeamLoaderApi
         Term module,
         Term bytes,
         bool privateHandle,
-        PreparedImageAdmission371 admission
+        PreparedImageAdmission admission
     )
     {
         if (module is not Atom name || bytes is not BitString { IsBinary: true } binary)

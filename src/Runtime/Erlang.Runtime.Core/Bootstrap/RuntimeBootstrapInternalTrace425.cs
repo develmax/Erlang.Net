@@ -6,7 +6,7 @@ public static class RuntimeBootstrapInternalTrace425
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(InternalTraceNames425.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(InternalTraceNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallInternalTrace425(runtime);
     }

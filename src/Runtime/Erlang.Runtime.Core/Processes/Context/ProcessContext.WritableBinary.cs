@@ -5,7 +5,7 @@ public sealed partial class ProcessContext
     internal BitString AppendGuestBinary(BitString prefix, BitString complete)
     {
         if (complete.BitLength == prefix.BitLength) return prefix;
-        OwnedTermInvocation506? invocation = CurrentOwned506;
+        OwnedTermInvocation? invocation = CurrentOwned506;
         if (invocation is not { CanBorrow507: true } || !invocation.OwnsContext507(this)
             || !RuntimeActorExecutionTurn.IsOwnedBy(this))
             return BitString.FromValidatedAppend(prefix, complete);

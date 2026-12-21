@@ -2,9 +2,9 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
-    private readonly HashSet<ModuleLiteralDomain800> moduleLiteralDomains800 = new(ReferenceEqualityComparer.Instance);
+    private readonly HashSet<ModuleLiteralDomain> moduleLiteralDomains800 = new(ReferenceEqualityComparer.Instance);
 
-    internal void OwnModuleLiteral800(ModuleLiteralDomain800 domain)
+    internal void OwnModuleLiteral800(ModuleLiteralDomain domain)
     {
         // Existing callers preparing images from an Apply/configure callback
         // need an outer preparation phase before this feature can be enabled.
@@ -17,7 +17,7 @@ public sealed partial class ModuleRegistry
             ThrowIfSourceClosing();
             ThrowIfNifClosing();
             if (!ReferenceEquals(owningRuntime, domain.Runtime800))
-                throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+                throw new InvalidOperationException(ModuleLiteralNames.Invalid);
             moduleLiteralDomains800.Add(domain);
         }
     }
@@ -40,7 +40,7 @@ public sealed partial class ModuleRegistry
         if (TryReleasePreparedProducer807(prepared)) return Task.CompletedTask;
         lock (gate)
         {
-            if (!ReferenceEquals(prepared.Owner, this)) throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+            if (!ReferenceEquals(prepared.Owner, this)) throw new InvalidOperationException(ModuleLiteralNames.Invalid);
             if (prepared.Consumed) return Task.CompletedTask;
             prepared.Disposed800 = true;
 
@@ -48,7 +48,7 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    internal void ModuleLiteralRetired800(ModuleLiteralDomain800 domain)
+    internal void ModuleLiteralRetired800(ModuleLiteralDomain domain)
     {
         lock (gate) moduleLiteralDomains800.Remove(domain);
     }

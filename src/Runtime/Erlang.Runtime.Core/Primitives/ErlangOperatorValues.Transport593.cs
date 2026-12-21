@@ -8,12 +8,12 @@ public static partial class ErlangOperatorValues
             return true;
         var source = context.CurrentOwned506;
         if (!context.OwnedExecutionEnabled683 || source is not { IsDisposed: false, CanBorrow507: true }
-            || source.BindingKind507 is not (OwnedBindingKind507.CompilerGuest or OwnedBindingKind507.PreparedGuest)
+            || source.BindingKind507 is not (OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest)
             || !source.OwnsContext507(context) || !RuntimeActorExecutionTurn.IsOwnedBy(context)
             || !context.Runtime.CanBeginMessageSnapshot593(context, target))
             return await TrySendAsync(context, target, message);
 
-        PreparedSendArguments593 outgoing = PrepareInternalSend593(
+        PreparedSendArguments outgoing = PrepareInternalSend593(
             context,
             source.Frame,
             target,
@@ -41,7 +41,7 @@ public static partial class ErlangOperatorValues
                 message
             );
 
-        PreparedSendArguments593 outgoing = registers.PrepareSend593(target, message);
+        PreparedSendArguments outgoing = registers.PrepareSend593(target, message);
 
         return await TrySendPreparedCore593Async(context, outgoing, registers).ConfigureAwait(false);
     }
@@ -54,21 +54,21 @@ public static partial class ErlangOperatorValues
     )
         => TrySendAsync(context, registers.Export507(target), registers.Export507(message));
 
-    internal static PreparedSendArguments593 PrepareInternalSend593(
+    internal static PreparedSendArguments PrepareInternalSend593(
         ProcessContext context,
-        ProcessTermFrame506 caller,
+        ProcessTermFrame caller,
         Term target,
         Term message
     )
     {
         var borrowed = context.TermHeap506.Borrow(caller, Term.Tuple(target, message));
-        PreparedTermTransfer506 prepared = context.TermHeap506.PrepareGuestSendBorrow824(borrowed);
-        PreparedSendArguments593? outgoing = null;
+        PreparedTermTransfer prepared = context.TermHeap506.PrepareGuestSendBorrow824(borrowed);
+        PreparedSendArguments? outgoing = null;
         try
         {
             outgoing = new(prepared);
             outgoing.SetOriginal593(target, message);
-            outgoing.AttachPublication593(MailboxPublicationScope593.Capture(context.Runtime, prepared.Portable));
+            outgoing.AttachPublication593(MailboxPublicationScope.Capture(context.Runtime, prepared.Portable));
 
             return outgoing;
         }
@@ -86,10 +86,10 @@ public static partial class ErlangOperatorValues
         }
     }
 
-    internal static ValueTask<bool> TrySendPrepared593Async(ProcessContext context, PreparedSendArguments593 outgoing)
+    internal static ValueTask<bool> TrySendPrepared593Async(ProcessContext context, PreparedSendArguments outgoing)
         => TrySendPreparedCore593Async(context, outgoing, null);
 
-    private static async ValueTask<bool> TrySendPreparedCore593Async(ProcessContext context, PreparedSendArguments593 outgoing, BeamRegisterState? legacyBeam)
+    private static async ValueTask<bool> TrySendPreparedCore593Async(ProcessContext context, PreparedSendArguments outgoing, BeamRegisterState? legacyBeam)
     {
         bool sent;
         Exception? primary = null;

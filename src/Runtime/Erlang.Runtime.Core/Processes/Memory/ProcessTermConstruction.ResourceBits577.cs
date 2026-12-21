@@ -1,16 +1,16 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermConstruction514
+internal sealed partial class ProcessTermConstruction
 {
-    private List<ResourceBinaryDescriptor577>? createdResourceBits577;
+    private List<ResourceBinaryDescriptor>? createdResourceBits577;
 
     internal void PrepareResourceBitsTracking577()
     {
-        ProcessTermConstruction514 owner = magicOwner576 ?? this;
+        ProcessTermConstruction owner = magicOwner576 ?? this;
         (owner.createdResourceBits577 ??= new()).EnsureCapacity(checked((owner.createdResourceBits577?.Count ?? 0) + 1));
     }
 
-    internal void TrackResourceBits577(ResourceBinaryDescriptor577 descriptor)
+    internal void TrackResourceBits577(ResourceBinaryDescriptor descriptor)
         => (magicOwner576 ?? this).createdResourceBits577!.Add(descriptor);
 
     internal void RollbackResourceBits577()

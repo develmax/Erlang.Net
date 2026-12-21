@@ -14,17 +14,17 @@ using Erlang.Compiler;
 
 using Erlang.Otp;
 
-if (args.Length > 0 && args[0] == Erlang.Tests.ResourceBoot540Names.ChildSwitch)
-    return await Erlang.Tests.ResourceBoot540ChildMain.Run(args);
+if (args.Length > 0 && args[0] == Erlang.Tests.ResourceBootValidationNames.ChildSwitch)
+    return await Erlang.Tests.ResourceBootChildMain.Run(args);
 
-if (args.Length > 0 && args[0] == Erlang.Tests.ManagedContractBatch513Names.ChildSwitch)
-    return await Erlang.Tests.ManagedContractBatch513ChildMain.Run(args);
-
-
+if (args.Length > 0 && args[0] == Erlang.Tests.ManagedContractBatchNames.ChildSwitch)
+    return await Erlang.Tests.ManagedContractBatchChildMain.Run(args);
 
 
 
-if (args is [Erlang.Tests.OriginalCounters610Names.ChildSwitch, var countersRepository610,
+
+
+if (args is [Erlang.Tests.OriginalCountersNames.ChildSwitch, var countersRepository610,
 
     var countersAdmission610, var countersAdmissionSha610, var countersMetadata610, var countersMetadataSha610,
 
@@ -36,7 +36,7 @@ if (args is [Erlang.Tests.OriginalCounters610Names.ChildSwitch, var countersRepo
 
     {
 
-        await Erlang.Tests.OriginalReference563Replay.RunCounters610(
+        await Erlang.Tests.OriginalReferenceReplay.RunCounters610(
 
             countersRepository610,
 
@@ -78,7 +78,7 @@ if (args is [Erlang.Tests.OriginalCounters610Names.ChildSwitch, var countersRepo
 
 
 
-if (args is [Erlang.Tests.AtomicsInternalSend593Names.ChildSwitch, var send593Repository,
+if (args is [Erlang.Tests.AtomicsInternalSendNames.ChildSwitch, var send593Repository,
 
     var send593Admission, var send593AdmissionSha, var send593Metadata, var send593MetadataSha,
 
@@ -86,7 +86,7 @@ if (args is [Erlang.Tests.AtomicsInternalSend593Names.ChildSwitch, var send593Re
 
 {
 
-    await Erlang.Tests.AtomicsInternalSend593Checks.Run(
+    await Erlang.Tests.AtomicsInternalSendChecks.Run(
 
         send593Repository,
 
@@ -110,13 +110,13 @@ if (args is [Erlang.Tests.AtomicsInternalSend593Names.ChildSwitch, var send593Re
 
 
 
-if (args is [Erlang.Tests.OriginalAtomics590Names.ChildSwitch, var ownRefRepository, var ownRefAdmission,
+if (args is [Erlang.Tests.OriginalAtomicsIdentityNames.ChildSwitch, var ownRefRepository, var ownRefAdmission,
 
     var ownRefAdmissionSha, var ownRefMetadata, var ownRefMetadataSha, var ownRefOwned, var ownRefOutput])
 
 {
 
-    await Erlang.Tests.OriginalReference563Replay.RunAtomics590(
+    await Erlang.Tests.OriginalReferenceReplay.RunAtomics590(
 
         ownRefRepository,
 
@@ -142,7 +142,7 @@ if (args is [Erlang.Tests.OriginalAtomics590Names.ChildSwitch, var ownRefReposit
 
 
 
-if (args is [Erlang.Tests.OriginalAtomics588Names.ChildSwitch, var atomicsRepository,
+if (args is [Erlang.Tests.OriginalAtomicsChildNames.ChildSwitch, var atomicsRepository,
 
     var atomicsAdmission, var atomicsAdmissionSha, var atomicsMetadata, var atomicsMetadataSha,
 
@@ -150,7 +150,7 @@ if (args is [Erlang.Tests.OriginalAtomics588Names.ChildSwitch, var atomicsReposi
 
 {
 
-    await Erlang.Tests.OriginalReference563Replay.RunAtomics588(
+    await Erlang.Tests.OriginalReferenceReplay.RunAtomics588(
 
         atomicsRepository,
 
@@ -184,39 +184,39 @@ if (args.Length > 0 && args[0] == Erlang.Tests.TermOrderHostNames.ChildSwitch)
 
 
 
-if (args.Length > 0 && args[0] == Erlang.Tests.PrimTtyOriginal412Names.ChildSwitch)
+if (args.Length > 0 && args[0] == Erlang.Tests.PrimTtyOriginalNames.ChildSwitch)
 
-    return await Erlang.Tests.PrimTtyOriginal412ChildMain.Run(args);
-
-
-
-if (args.Length > 0 && args[0] == Erlang.Tests.StandardBootPersistent417Names.ChildSwitch)
-
-    return await Erlang.Tests.StandardBootPersistent417ChildMain.Run(args);
+    return await Erlang.Tests.PrimTtyOriginalChildMain.Run(args);
 
 
 
-if (args.Length > 0 && args[0] == Erlang.Tests.StandardBootCollectors415Names.ChildSwitch)
+if (args.Length > 0 && args[0] == Erlang.Tests.StandardBootPersistentNames.ChildSwitch)
 
-    return await Erlang.Tests.StandardBootCollectors415ChildMain.Run(args);
-
-
-
-if (args.Length > 0 && args[0] == Erlang.Tests.CollectorHibernate415Names.ChildSwitch)
-
-    return await Erlang.Tests.CollectorHibernate415ChildMain.Run(args);
+    return await Erlang.Tests.StandardBootPersistentChildMain.Run(args);
 
 
 
-if (args.Length > 0 && args[0] == Erlang.Tests.StandardBootOriginal412Names.ChildSwitch)
+if (args.Length > 0 && args[0] == Erlang.Tests.StandardBootCollectorsNames.ChildSwitch)
 
-    return await Erlang.Tests.StandardBootOriginal412ChildMain.Run(args);
+    return await Erlang.Tests.StandardBootCollectorsChildMain.Run(args);
 
 
 
-if (args.Length > 0 && args[0] == Erlang.Tests.AtomicsOriginal413Names.ChildSwitch)
+if (args.Length > 0 && args[0] == Erlang.Tests.CollectorHibernateNames.ChildSwitch)
 
-    return await Erlang.Tests.AtomicsOriginal413ChildMain.Run(args);
+    return await Erlang.Tests.CollectorHibernateChildMain.Run(args);
+
+
+
+if (args.Length > 0 && args[0] == Erlang.Tests.StandardBootOriginalNames.ChildSwitch)
+
+    return await Erlang.Tests.StandardBootOriginalChildMain.Run(args);
+
+
+
+if (args.Length > 0 && args[0] == Erlang.Tests.AtomicsOriginalNames.ChildSwitch)
+
+    return await Erlang.Tests.AtomicsOriginalChildMain.Run(args);
 
 
 
@@ -224,11 +224,11 @@ if (args.Length > 0 && args[0] == Erlang.Tests.AtomicsOriginal413Names.ChildSwit
 
 // Ordinary/Private methods into the canonical checkout test list.
 
-if (args is [Erlang.Tests.DynamicApplyBoundary520Names.ChildSwitch, var repository, var completion, var sha, var owned, var output])
+if (args is [Erlang.Tests.DynamicApplyBoundaryNames.ChildSwitch, var repository, var completion, var sha, var owned, var output])
 
 {
 
-    await Erlang.Tests.DynamicApplyBoundary520Checks.Run(
+    await Erlang.Tests.DynamicApplyBoundaryChecks.Run(
 
         repository,
 
@@ -250,11 +250,11 @@ if (args is [Erlang.Tests.DynamicApplyBoundary520Names.ChildSwitch, var reposito
 
 
 
-if (args is [Erlang.Tests.MapRouting517TestNames.OriginalChildMode, var admission, var admissionSha])
+if (args is [Erlang.Tests.MapRoutingTestNames.OriginalChildMode, var admission, var admissionSha])
 
 {
 
-    await Erlang.Tests.MapRouting517Checks.OriginalBeamProducer(admission, admissionSha);
+    await Erlang.Tests.MapRoutingChecks.OriginalBeamProducer(admission, admissionSha);
 
 
 
@@ -264,7 +264,7 @@ if (args is [Erlang.Tests.MapRouting517TestNames.OriginalChildMode, var admissio
 
 
 
-if (args is [Erlang.Tests.SpawnResource541Names.ChildSwitch, var spawnRepository,
+if (args is [Erlang.Tests.SpawnResourceWorkerNames.ChildSwitch, var spawnRepository,
 
     var spawnAdmission, var spawnAdmissionSha, var spawnMetadata, var spawnMetadataSha,
 
@@ -272,7 +272,7 @@ if (args is [Erlang.Tests.SpawnResource541Names.ChildSwitch, var spawnRepository
 
 {
 
-    await Erlang.Tests.SpawnResource541Replay.Run(
+    await Erlang.Tests.SpawnResourceReplay.Run(
 
         spawnRepository,
 
@@ -298,7 +298,7 @@ if (args is [Erlang.Tests.SpawnResource541Names.ChildSwitch, var spawnRepository
 
 
 
-if (args is [Erlang.Tests.SpawnResource542Names.ChildSwitch, var resourceRepository,
+if (args is [Erlang.Tests.SpawnResourceBackendNames.ChildSwitch, var resourceRepository,
 
     var resourceAdmission, var resourceAdmissionSha, var resourceMetadata, var resourceMetadataSha,
 
@@ -306,7 +306,7 @@ if (args is [Erlang.Tests.SpawnResource542Names.ChildSwitch, var resourceReposit
 
 {
 
-    await Erlang.Tests.SpawnResource541Replay.Run(
+    await Erlang.Tests.SpawnResourceReplay.Run(
 
         resourceRepository,
 
@@ -334,7 +334,7 @@ if (args is [Erlang.Tests.SpawnResource542Names.ChildSwitch, var resourceReposit
 
 
 
-if (args is [Erlang.Tests.OriginalFloat556Names.ChildSwitch, var floatRepository,
+if (args is [Erlang.Tests.OriginalFloatNames.ChildSwitch, var floatRepository,
 
     var floatAdmission, var floatAdmissionSha, var floatMetadata, var floatMetadataSha,
 
@@ -342,7 +342,7 @@ if (args is [Erlang.Tests.OriginalFloat556Names.ChildSwitch, var floatRepository
 
 {
 
-    await Erlang.Tests.OriginalFloat556Replay.Run(
+    await Erlang.Tests.OriginalFloatReplay.Run(
 
         floatRepository,
 
@@ -368,7 +368,7 @@ if (args is [Erlang.Tests.OriginalFloat556Names.ChildSwitch, var floatRepository
 
 
 
-if (args is [Erlang.Tests.OriginalInteger559Names.ChildSwitch, var integerRepository,
+if (args is [Erlang.Tests.OriginalIntegerNames.ChildSwitch, var integerRepository,
 
     var integerAdmission, var integerAdmissionSha, var integerMetadata, var integerMetadataSha,
 
@@ -376,7 +376,7 @@ if (args is [Erlang.Tests.OriginalInteger559Names.ChildSwitch, var integerReposi
 
 {
 
-    await Erlang.Tests.OriginalInteger559Replay.Run(
+    await Erlang.Tests.OriginalIntegerReplay.Run(
 
         integerRepository,
 
@@ -402,7 +402,7 @@ if (args is [Erlang.Tests.OriginalInteger559Names.ChildSwitch, var integerReposi
 
 
 
-if (args is [Erlang.Tests.OriginalReference563Names.ChildSwitch, var referenceRepository,
+if (args is [Erlang.Tests.OriginalReferenceNames.ChildSwitch, var referenceRepository,
 
     var referenceAdmission, var referenceAdmissionSha, var referenceMetadata, var referenceMetadataSha,
 
@@ -410,7 +410,7 @@ if (args is [Erlang.Tests.OriginalReference563Names.ChildSwitch, var referenceRe
 
 {
 
-    await Erlang.Tests.OriginalReference563Replay.Run(
+    await Erlang.Tests.OriginalReferenceReplay.Run(
 
         referenceRepository,
 
@@ -542,415 +542,415 @@ foreach (int termShard in Enumerable.Range(0, Erlang.Tests.OrdsetsTermContractNa
     );
 }
 Test(
-    Erlang.Tests.ManagedCaptureTrace520Names.FailureTest,
-    Erlang.Tests.ManagedCaptureTrace520Checks.TraceFailuresNeverSkipRetirement
+    Erlang.Tests.ManagedCaptureTraceNames.FailureTest,
+    Erlang.Tests.ManagedCaptureTraceChecks.TraceFailuresNeverSkipRetirement
 );
 Test(
-    Erlang.Tests.ManagedCaptureTrace520Names.CleanTest,
-    Erlang.Tests.ManagedCaptureTrace520Checks.TraceFailureDoesNotMislabelCleanRetirement
+    Erlang.Tests.ManagedCaptureTraceNames.CleanTest,
+    Erlang.Tests.ManagedCaptureTraceChecks.TraceFailureDoesNotMislabelCleanRetirement
 );
-Test(Erlang.Tests.BuildProfile521Names.BuildTest, Erlang.Tests.BuildProfile521Checks.OwnBuildProfile);
-Test(Erlang.Tests.BuildProfile521Names.SmpTest, Erlang.Tests.BuildProfile521Checks.SmpAtOneOnline);
+Test(Erlang.Tests.BuildProfileNames.BuildTest, Erlang.Tests.BuildProfileChecks.OwnBuildProfile);
+Test(Erlang.Tests.BuildProfileNames.SmpTest, Erlang.Tests.BuildProfileChecks.SmpAtOneOnline);
 Test(
-    Erlang.Tests.ManagedContractBatch513Names.CleanupTest,
-    Erlang.Tests.ManagedCaptureEvidence520Checks.CleanupFailuresRetainPrimary
+    Erlang.Tests.ManagedContractBatchNames.CleanupTest,
+    Erlang.Tests.ManagedCaptureEvidenceChecks.CleanupFailuresRetainPrimary
 );
 Test(
-    Erlang.Tests.ManagedContractBatch513Names.WitnessTest,
-    Erlang.Tests.ManagedCaptureEvidence520Checks.WitnessAttemptPrecedesFailure
-);
-
-Test(
-
-    Erlang.Tests.MailboxOpaqueRemove601Names.Case,
-
-    Erlang.Tests.MailboxOpaqueRemove601Checks.BulkCallbackHasNoLaterGuestOperations
-
-);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.SnapshotCase, Erlang.Tests.MailboxSnapshot601Checks.PublicSnapshot);
-
-Test(Erlang.Tests.SnapshotIdentity601Names.PlainCase, Erlang.Tests.SnapshotIdentity601Checks.Plain);
-
-Test(Erlang.Tests.SnapshotIdentity601Names.MixedCase, Erlang.Tests.SnapshotIdentity601Checks.Mixed);
-
-Test(Erlang.Tests.ProcessInfoMixed601Names.Case, Erlang.Tests.ProcessInfoMixed601Checks.Run);
-
-Test(Erlang.Tests.ProcessInfoLate601Names.CancelCase, Erlang.Tests.ProcessInfoLate601Checks.CancelAfterPublication);
-
-Test(Erlang.Tests.ProcessInfoLate601Names.ExitBeforeCase, Erlang.Tests.ProcessInfoLate601Checks.ExitBeforeCapture);
-
-Test(Erlang.Tests.ProcessInfoLate601Names.ExitAfterCase, Erlang.Tests.ProcessInfoLate601Checks.ExitAfterCapture);
-
-Test(Erlang.Tests.SchedulerRetirement607Names.Case, Erlang.Tests.SchedulerRetirement607Checks.Run);
-
-Test(Erlang.Tests.ForeignRuntimeDrain606Names.Case, Erlang.Tests.ForeignRuntimeDrain606Checks.Run);
-
-Test(Erlang.Tests.MailboxBulkClose606Names.Case, Erlang.Tests.MailboxBulkClose606Checks.Run);
-
-Test(Erlang.Tests.MailboxReentrantExit606Names.PendingCase, Erlang.Tests.MailboxReentrantExit606Checks.Pending);
-
-Test(Erlang.Tests.MailboxReentrantExit606Names.DeferredCase, Erlang.Tests.MailboxReentrantExit606Checks.Deferred);
-
-Test(Erlang.Tests.MailboxReentrantExit606Names.LateCase, Erlang.Tests.MailboxReentrantExit606Checks.Late);
-
-Test(Erlang.Tests.ProcessInfoStorageGap601Names.Case, Erlang.Tests.ProcessInfoStorageGap601Checks.Run);
-
-Test(Erlang.Tests.OpaqueBoundary602Names.RejectionCase, Erlang.Tests.OpaqueBoundary602Checks.RejectionRollback);
-
-Test(Erlang.Tests.OpaqueBoundary602Names.RetainedCase, Erlang.Tests.OpaqueBoundary602Checks.RetainedFalseAndThrow);
-
-Test(Erlang.Tests.OpaqueBoundary602Names.CloseCase, Erlang.Tests.OpaqueBoundary602Checks.PredicateClosesVm);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.SourceCase, Erlang.Tests.MailboxSnapshot601Checks.SourceRemoteInfo);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.SelfCase, Erlang.Tests.MailboxSnapshot601Checks.SourceSelfInfo);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.OverrideCase, Erlang.Tests.MailboxSnapshot601Checks.PublicReregister);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.DefaultCase, Erlang.Tests.MailboxSnapshot601Checks.DefaultProfile);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.MutualCase, Erlang.Tests.ProcessInfo601ProtocolChecks.Mutual);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.OrderingCase, Erlang.Tests.ProcessInfo601ProtocolChecks.ReplyOrdering);
-
-Test(Erlang.Tests.MailboxSnapshot601TestNames.CancellationCase, Erlang.Tests.ProcessInfo601ProtocolChecks.Cancellation);
-
-
-
-Test(Erlang.Tests.NativeStore600Names.EtsCase, Erlang.Tests.NativeStore600Checks.Ets);
-
-Test(Erlang.Tests.NativeStore600Names.PersistentCase, Erlang.Tests.NativeStore600Checks.Persistent);
-
-
-
-Test(
-
-    Erlang.Tests.MailboxCustody593CaseNames.RecipientFallback,
-
-    Erlang.Tests.MailboxRootRetirement593Checks.RecipientFallbackAndErrors
-
+    Erlang.Tests.ManagedContractBatchNames.WitnessTest,
+    Erlang.Tests.ManagedCaptureEvidenceChecks.WitnessAttemptPrecedesFailure
 );
 
 Test(
 
-    Erlang.Tests.MailboxCustody593CaseNames.RecipientIsolation,
+    Erlang.Tests.MailboxOpaqueRemoveNames.Case,
 
-    Erlang.Tests.MailboxRootRetirement593Checks.RecipientDrainDoesNotJoinOtherMailbox
-
-);
-
-Test(
-
-    Erlang.Tests.MailboxCustody593CaseNames.LastRecipient,
-
-    Erlang.Tests.MailboxSnapshotSettlement593Checks.SharedSnapshotFinalRecipientSettlesActualRoots
+    Erlang.Tests.MailboxOpaqueRemoveChecks.BulkCallbackHasNoLaterGuestOperations
 
 );
 
-Test(
+Test(Erlang.Tests.MailboxSnapshotTestNames.SnapshotCase, Erlang.Tests.MailboxSnapshotChecks.PublicSnapshot);
 
-    Erlang.Tests.MailboxCustody593CaseNames.SpecificRootFallback,
+Test(Erlang.Tests.SnapshotIdentityNames.PlainCase, Erlang.Tests.SnapshotIdentityChecks.Plain);
 
-    Erlang.Tests.MailboxSnapshotSettlement593Checks.SpecificReadyRootFallbackRetainsFailure
+Test(Erlang.Tests.SnapshotIdentityNames.MixedCase, Erlang.Tests.SnapshotIdentityChecks.Mixed);
 
-);
+Test(Erlang.Tests.ProcessInfoMixedNames.Case, Erlang.Tests.ProcessInfoMixedChecks.Run);
 
+Test(Erlang.Tests.ProcessInfoLateNames.CancelCase, Erlang.Tests.ProcessInfoLateChecks.CancelAfterPublication);
 
+Test(Erlang.Tests.ProcessInfoLateNames.ExitBeforeCase, Erlang.Tests.ProcessInfoLateChecks.ExitBeforeCapture);
 
-Test(Erlang.Tests.OriginalAtomics590Names.IdentityCase, Erlang.Tests.OriginalAtomics590Checks.AliasDomainAndStackRefusal);
+Test(Erlang.Tests.ProcessInfoLateNames.ExitAfterCase, Erlang.Tests.ProcessInfoLateChecks.ExitAfterCapture);
 
-Test(
+Test(Erlang.Tests.SchedulerRetirementNames.Case, Erlang.Tests.SchedulerRetirementChecks.Run);
 
-    Erlang.Tests.OriginalAtomics588Names.CoverageCase,
+Test(Erlang.Tests.ForeignRuntimeDrainNames.Case, Erlang.Tests.ForeignRuntimeDrainChecks.Run);
 
-    Erlang.Tests.OriginalAtomics588CaseChecks.HiddenFailureAndMissingCoverage
+Test(Erlang.Tests.MailboxBulkCloseNames.Case, Erlang.Tests.MailboxBulkCloseChecks.Run);
 
-);
+Test(Erlang.Tests.MailboxReentrantExitNames.PendingCase, Erlang.Tests.MailboxReentrantExitChecks.Pending);
 
-Test(
+Test(Erlang.Tests.MailboxReentrantExitNames.DeferredCase, Erlang.Tests.MailboxReentrantExitChecks.Deferred);
 
-    Erlang.Tests.AtomicsDictionaryHost589Names.GetterCase,
+Test(Erlang.Tests.MailboxReentrantExitNames.LateCase, Erlang.Tests.MailboxReentrantExitChecks.Late);
 
-    Erlang.Tests.AtomicsDictionaryHost589Checks.GetterSurvivesEraseAndCollection
+Test(Erlang.Tests.ProcessInfoStorageGapNames.Case, Erlang.Tests.ProcessInfoStorageGapChecks.Run);
 
-);
+Test(Erlang.Tests.OpaqueBoundaryNames.RejectionCase, Erlang.Tests.OpaqueBoundaryChecks.RejectionRollback);
 
-Test(
+Test(Erlang.Tests.OpaqueBoundaryNames.RetainedCase, Erlang.Tests.OpaqueBoundaryChecks.RetainedFalseAndThrow);
 
-    Erlang.Tests.AtomicsDictionaryHost589Names.SnapshotCase,
+Test(Erlang.Tests.OpaqueBoundaryNames.CloseCase, Erlang.Tests.OpaqueBoundaryChecks.PredicateClosesVm);
 
-    Erlang.Tests.AtomicsDictionaryHost589Checks.SnapshotSurvivesEraseAndCollection
+Test(Erlang.Tests.MailboxSnapshotTestNames.SourceCase, Erlang.Tests.MailboxSnapshotChecks.SourceRemoteInfo);
 
-);
+Test(Erlang.Tests.MailboxSnapshotTestNames.SelfCase, Erlang.Tests.MailboxSnapshotChecks.SourceSelfInfo);
 
-Test(Erlang.Tests.AtomicsStore590Names.SendCase, Erlang.Tests.AtomicsStore590Checks.QueueHandoff);
+Test(Erlang.Tests.MailboxSnapshotTestNames.OverrideCase, Erlang.Tests.MailboxSnapshotChecks.PublicReregister);
 
-Test(Erlang.Tests.AtomicsStore590Names.EtsCase, Erlang.Tests.AtomicsStore590Checks.EtsHandoff);
+Test(Erlang.Tests.MailboxSnapshotTestNames.DefaultCase, Erlang.Tests.MailboxSnapshotChecks.DefaultProfile);
 
-Test(Erlang.Tests.AtomicsStore590Names.PersistentCase, Erlang.Tests.AtomicsStore590Checks.PersistentHandoff);
+Test(Erlang.Tests.MailboxSnapshotTestNames.MutualCase, Erlang.Tests.ProcessInfoProtocolChecks.Mutual);
 
-Test(Erlang.Tests.AtomicsRetirement590Names.Test, Erlang.Tests.AtomicsRetirement590Checks.PhysicalFailureForgetsReference);
+Test(Erlang.Tests.MailboxSnapshotTestNames.OrderingCase, Erlang.Tests.ProcessInfoProtocolChecks.ReplyOrdering);
 
-Test(
+Test(Erlang.Tests.MailboxSnapshotTestNames.CancellationCase, Erlang.Tests.ProcessInfoProtocolChecks.Cancellation);
 
-    Erlang.Tests.AtomicsPersistentSelection591Names.KeyCase,
 
-    Erlang.Tests.AtomicsPersistentSelection591Checks.UnusedKeyDoesNotEscape
 
-);
+Test(Erlang.Tests.NativeStoreNames.EtsCase, Erlang.Tests.NativeStoreChecks.Ets);
 
-Test(
-
-    Erlang.Tests.AtomicsPersistentSelection591Names.AliasCase,
-
-    Erlang.Tests.AtomicsPersistentSelection591Checks.EscapingAliasRetainsBacking
-
-);
-
-Test(Erlang.Tests.AtomicsReservation591Names.ValueCase, Erlang.Tests.AtomicsReservation591Checks.PublicValueAndClose);
-
-Test(Erlang.Tests.AtomicsReservation591Names.PinCase, Erlang.Tests.AtomicsReservation591Checks.ActivePinStillJoins);
-
-Test(
-
-    Erlang.Tests.AtomicsReservation591Names.CloseCase,
-
-    Erlang.Tests.AtomicsReservation591Checks.RetainedReservationCloseOnly
-
-);
-
-Test(
-
-    Erlang.Tests.AtomicsExportRollback593Names.RollbackCase,
-
-    Erlang.Tests.AtomicsExportRollback593Checks.LateFailureReleasesActualBacking
-
-);
-
-Test(
-
-    Erlang.Tests.AtomicsExportRollback593Names.CommitCase,
-
-    Erlang.Tests.AtomicsExportRollback593Checks.SuccessfulCopyTransfersToWrappers
-
-);
-
-Test(Erlang.Tests.AtomicsAggregate594Names.GetAllCase, Erlang.Tests.AtomicsAggregate594Checks.GetAllLaterAreaFailure);
-
-Test(Erlang.Tests.AtomicsAggregate594Names.SnapshotCase, Erlang.Tests.AtomicsAggregate594Checks.SnapshotLaterAreaFailure);
-
-Test(Erlang.Tests.AtomicsAggregate594Names.PairsCase, Erlang.Tests.AtomicsAggregate594Checks.PairsLaterAreaFailure);
-
-Test(Erlang.Tests.AtomicsEtsAggregate594Names.Case, Erlang.Tests.AtomicsEtsAggregate594Checks.LaterRowFailure);
-
-Test(Erlang.Tests.AtomicsMagic586Names.PhysicalTest, Erlang.Tests.AtomicsMagic586Checks.PhysicalHeaders);
-
-Test(Erlang.Tests.AtomicsMagic586Names.GenerationsTest, Erlang.Tests.AtomicsMagic586Checks.Generations);
-
-Test(Erlang.Tests.AtomicsMagic586Names.ForeignTest, Erlang.Tests.AtomicsMagic586Checks.ForeignBeforeStale);
-
-Test(Erlang.Tests.AtomicsP2a586Names.GuestTest, Erlang.Tests.AtomicsP2a586Checks.GuestRetirementIgnoresStaleClrEntry);
-
-Test(Erlang.Tests.AtomicsP2a586Names.PinTest, Erlang.Tests.AtomicsP2a586Checks.ActivePinOutlivesLastGuestRoot);
-
-Test(Erlang.Tests.AtomicsP2a586Names.HostTest, Erlang.Tests.AtomicsP2a586Checks.HostCustodyIndependentOfGuest);
-
-Test(Erlang.Tests.AtomicsLifecycle586Names.GateTest, Erlang.Tests.AtomicsLifecycle586Checks.ShutdownWaitsOutsideRuntimeGate);
-
-Test(
-
-    Erlang.Tests.AtomicsLifecycle586Names.HeapTest,
-
-    Erlang.Tests.AtomicsLifecycle586Checks.BackingSurvivesOwnedHeapRetirement
-
-);
-
-Test(
-
-    Erlang.Tests.NativeResourceTypeRetirement575Names.RepeatedCase,
-
-    Erlang.Tests.NativeResourceTypeRetirement575Checks.RepeatedEmptyRetirement
-
-);
-
-Test(
-
-    Erlang.Tests.NativeResourceTypeRetirement575Names.PendingCase,
-
-    Erlang.Tests.NativeResourceTypeRetirement575Checks.PendingRollbackAndNewOwner
-
-);
-
-Test(
-
-    Erlang.Tests.NativeResourceTypeRetirement575Names.HeldCase,
-
-    Erlang.Tests.NativeResourceTypeRetirement575Checks.HeldPayloadAndInvocation
-
-);
-
-
-
-Test(Erlang.Tests.NativeMagicCleanup576Names.Test, Erlang.Tests.NativeMagicCleanup576Checks.EarlyFailureRestoresAndDrains);
+Test(Erlang.Tests.NativeStoreNames.PersistentCase, Erlang.Tests.NativeStoreChecks.Persistent);
 
 
 
 Test(
 
-    Erlang.Tests.ResourceBinary577TestNames.NestedRecipeCase,
+    Erlang.Tests.MailboxCustodyCaseNames.RecipientFallback,
 
-    Erlang.Tests.ResourceBinary577Checks.NestedRecipeRetainsOriginalBinRef
-
-);
-
-
-
-Test(Erlang.Tests.ResourceBinary577TestNames.HeaderCase, Erlang.Tests.ResourceBinary577Checks.HeaderReadersAndCorruption);
-
-Test(Erlang.Tests.ResourceBinary577TestNames.SharingCase, Erlang.Tests.ResourceBinary577Checks.SliceSharingAndGenerations);
-
-Test(Erlang.Tests.ResourceBinary577TestNames.EscapeCase, Erlang.Tests.ResourceBinary577Checks.RollbackAndHostEscape);
-
-Test(
-
-    Erlang.Tests.ResourceBinary577TestNames.BoundaryCase,
-
-    Erlang.Tests.ResourceBinary577Checks.CanonicalPartAndOpaqueReregister
-
-);
-
-
-
-Test(Erlang.Tests.BeamMixedNative580Names.IdentityCase, Erlang.Tests.BeamMixedNative580Checks.IdentityAndCapture);
-
-Test(Erlang.Tests.BeamMixedNative580Names.OpaqueCase, Erlang.Tests.BeamMixedNative580Checks.OpaqueDirectAndClosure);
-
-Test(Erlang.Tests.BeamMixedNative580Names.PublicCase, Erlang.Tests.BeamMixedNative580Checks.PublicReregister);
-
-
-
-Test(Erlang.Tests.BeamMixedNative580Names.PredicateCase, Erlang.Tests.BeamMixedNative580Checks.PublicPredicateReregister);
-
-
-
-Test(Erlang.Tests.NativeResult582Names.Case, Erlang.Tests.NativeResult582Checks.RefusalsWithoutPublication);
-
-
-
-Test(
-
-    Erlang.Tests.NativeMagicReference576Names.PhysicalCase,
-
-    Erlang.Tests.NativeMagicReference576Checks.PhysicalAliasAndReader
+    Erlang.Tests.MailboxRootRetirementChecks.RecipientFallbackAndErrors
 
 );
 
 Test(
 
-    Erlang.Tests.NativeMagicReference576Names.RollbackCase,
+    Erlang.Tests.MailboxCustodyCaseNames.RecipientIsolation,
 
-    Erlang.Tests.NativeMagicReference576Checks.GenerationsAndRollback
+    Erlang.Tests.MailboxRootRetirementChecks.RecipientDrainDoesNotJoinOtherMailbox
 
 );
 
 Test(
 
-    Erlang.Tests.NativeMagicReference576Names.HostCase,
+    Erlang.Tests.MailboxCustodyCaseNames.LastRecipient,
 
-    Erlang.Tests.NativeMagicReference576Checks.HostEscapeAndForeignCustody
+    Erlang.Tests.MailboxSnapshotSettlementChecks.SharedSnapshotFinalRecipientSettlesActualRoots
+
+);
+
+Test(
+
+    Erlang.Tests.MailboxCustodyCaseNames.SpecificRootFallback,
+
+    Erlang.Tests.MailboxSnapshotSettlementChecks.SpecificReadyRootFallbackRetainsFailure
 
 );
 
 
 
-Test(Erlang.Tests.NativeRawAddress571TestNames.LiveCase, Erlang.Tests.NativeRawAddress571Checks.LiveCellsAndRanges);
+Test(Erlang.Tests.OriginalAtomicsIdentityNames.IdentityCase, Erlang.Tests.OriginalAtomicsChecks.AliasDomainAndStackRefusal);
 
 Test(
 
-    Erlang.Tests.NativeRawAddress571TestNames.RetirementCase,
+    Erlang.Tests.OriginalAtomicsChildNames.CoverageCase,
 
-    Erlang.Tests.NativeRawAddress571Checks.ForeignStaleAndRetirement
+    Erlang.Tests.OriginalAtomicsCaseChecks.HiddenFailureAndMissingCoverage
+
+);
+
+Test(
+
+    Erlang.Tests.AtomicsDictionaryHostNames.GetterCase,
+
+    Erlang.Tests.AtomicsDictionaryHostChecks.GetterSurvivesEraseAndCollection
+
+);
+
+Test(
+
+    Erlang.Tests.AtomicsDictionaryHostNames.SnapshotCase,
+
+    Erlang.Tests.AtomicsDictionaryHostChecks.SnapshotSurvivesEraseAndCollection
+
+);
+
+Test(Erlang.Tests.AtomicsStoreNames.SendCase, Erlang.Tests.AtomicsStoreChecks.QueueHandoff);
+
+Test(Erlang.Tests.AtomicsStoreNames.EtsCase, Erlang.Tests.AtomicsStoreChecks.EtsHandoff);
+
+Test(Erlang.Tests.AtomicsStoreNames.PersistentCase, Erlang.Tests.AtomicsStoreChecks.PersistentHandoff);
+
+Test(Erlang.Tests.AtomicsRetirementNames.Test, Erlang.Tests.AtomicsRetirementChecks.PhysicalFailureForgetsReference);
+
+Test(
+
+    Erlang.Tests.AtomicsPersistentSelectionNames.KeyCase,
+
+    Erlang.Tests.AtomicsPersistentSelectionChecks.UnusedKeyDoesNotEscape
+
+);
+
+Test(
+
+    Erlang.Tests.AtomicsPersistentSelectionNames.AliasCase,
+
+    Erlang.Tests.AtomicsPersistentSelectionChecks.EscapingAliasRetainsBacking
+
+);
+
+Test(Erlang.Tests.AtomicsReservationNames.ValueCase, Erlang.Tests.AtomicsReservationChecks.PublicValueAndClose);
+
+Test(Erlang.Tests.AtomicsReservationNames.PinCase, Erlang.Tests.AtomicsReservationChecks.ActivePinStillJoins);
+
+Test(
+
+    Erlang.Tests.AtomicsReservationNames.CloseCase,
+
+    Erlang.Tests.AtomicsReservationChecks.RetainedReservationCloseOnly
+
+);
+
+Test(
+
+    Erlang.Tests.AtomicsExportRollbackNames.RollbackCase,
+
+    Erlang.Tests.AtomicsExportRollbackChecks.LateFailureReleasesActualBacking
+
+);
+
+Test(
+
+    Erlang.Tests.AtomicsExportRollbackNames.CommitCase,
+
+    Erlang.Tests.AtomicsExportRollbackChecks.SuccessfulCopyTransfersToWrappers
+
+);
+
+Test(Erlang.Tests.AtomicsAggregateNames.GetAllCase, Erlang.Tests.AtomicsAggregateChecks.GetAllLaterAreaFailure);
+
+Test(Erlang.Tests.AtomicsAggregateNames.SnapshotCase, Erlang.Tests.AtomicsAggregateChecks.SnapshotLaterAreaFailure);
+
+Test(Erlang.Tests.AtomicsAggregateNames.PairsCase, Erlang.Tests.AtomicsAggregateChecks.PairsLaterAreaFailure);
+
+Test(Erlang.Tests.AtomicsEtsAggregateNames.Case, Erlang.Tests.AtomicsEtsAggregateChecks.LaterRowFailure);
+
+Test(Erlang.Tests.AtomicsMagicNames.PhysicalTest, Erlang.Tests.AtomicsMagicChecks.PhysicalHeaders);
+
+Test(Erlang.Tests.AtomicsMagicNames.GenerationsTest, Erlang.Tests.AtomicsMagicChecks.Generations);
+
+Test(Erlang.Tests.AtomicsMagicNames.ForeignTest, Erlang.Tests.AtomicsMagicChecks.ForeignBeforeStale);
+
+Test(Erlang.Tests.AtomicsP2aNames.GuestTest, Erlang.Tests.AtomicsP2aChecks.GuestRetirementIgnoresStaleClrEntry);
+
+Test(Erlang.Tests.AtomicsP2aNames.PinTest, Erlang.Tests.AtomicsP2aChecks.ActivePinOutlivesLastGuestRoot);
+
+Test(Erlang.Tests.AtomicsP2aNames.HostTest, Erlang.Tests.AtomicsP2aChecks.HostCustodyIndependentOfGuest);
+
+Test(Erlang.Tests.AtomicsLifecycleNames.GateTest, Erlang.Tests.AtomicsLifecycleChecks.ShutdownWaitsOutsideRuntimeGate);
+
+Test(
+
+    Erlang.Tests.AtomicsLifecycleNames.HeapTest,
+
+    Erlang.Tests.AtomicsLifecycleChecks.BackingSurvivesOwnedHeapRetirement
+
+);
+
+Test(
+
+    Erlang.Tests.NativeResourceTypeRetirementNames.RepeatedCase,
+
+    Erlang.Tests.NativeResourceTypeRetirementChecks.RepeatedEmptyRetirement
+
+);
+
+Test(
+
+    Erlang.Tests.NativeResourceTypeRetirementNames.PendingCase,
+
+    Erlang.Tests.NativeResourceTypeRetirementChecks.PendingRollbackAndNewOwner
+
+);
+
+Test(
+
+    Erlang.Tests.NativeResourceTypeRetirementNames.HeldCase,
+
+    Erlang.Tests.NativeResourceTypeRetirementChecks.HeldPayloadAndInvocation
 
 );
 
 
 
-Test(Erlang.Tests.SpawnWorker546Names.Test, Erlang.Tests.SpawnWorker546Checks.Run);
-
-Test(Erlang.Tests.SpawnResource540Names.ValidationTest, Erlang.Tests.SpawnResource540Checks.Validation);
-
-Test(Erlang.Tests.SpawnResource540Names.InternalTest, Erlang.Tests.SpawnResource540Checks.InternalErrors);
-
-Test(Erlang.Tests.SpawnResource540Names.MetadataTest, Erlang.Tests.SpawnResource540Checks.PublicMetadata);
-
-Test(Erlang.Tests.SpawnResource541ComparisonChecks.TestName, Erlang.Tests.SpawnResource541ComparisonChecks.Run);
+Test(Erlang.Tests.NativeMagicCleanupNames.Test, Erlang.Tests.NativeMagicCleanupChecks.EarlyFailureRestoresAndDrains);
 
 
-
-Test(Erlang.Tests.EtsQueriesOriginal414Names.Test, Erlang.Tests.EtsQueriesOriginal414Checks.Run);
-
-Test(Erlang.Tests.CollectorsOriginal415Names.Test, Erlang.Tests.CollectorsOriginal415Checks.Run);
-
-Test(Erlang.Tests.InternalPortsOriginal416Names.Test, Erlang.Tests.InternalPortsOriginal416Checks.Run);
-
-Test(Erlang.Tests.InternalPorts416Names.AdmissionTest, Erlang.Tests.InternalPorts416Checks.Admission);
-
-Test(Erlang.Tests.InternalPorts416Names.LiveTest, Erlang.Tests.InternalPorts416Checks.Live);
-
-Test(Erlang.Tests.InternalPortOrder416Names.BadFlagsTest, Erlang.Tests.InternalPortOrder416Checks.BadFlags);
-
-Test(Erlang.Tests.InternalPortOrder416Names.ConnectTest, Erlang.Tests.InternalPortOrder416Checks.ConnectOrdering);
-
-Test(Erlang.Tests.EtsTraversal416HostNames.OrderedTest, Erlang.Tests.EtsTraversal416HostChecks.Ordered);
-
-Test(Erlang.Tests.EtsTraversal416HostNames.HashTest, Erlang.Tests.EtsTraversal416HostChecks.HashGroups);
-
-Test(Erlang.Tests.EtsTraversal416HostNames.RightsTest, Erlang.Tests.EtsTraversal416HostChecks.RightsAndDetached);
-
-Test(Erlang.Tests.EtsTraversal416HostNames.RegistrationTest, Erlang.Tests.EtsTraversal416HostChecks.Registration);
-
-Test(Erlang.Tests.EtsTraversalOriginal416Names.Test, Erlang.Tests.EtsTraversalOriginal416Checks.Run);
-
-Test(Erlang.Tests.ApplyTailOriginal416Names.Test, Erlang.Tests.ApplyTailOriginal416Checks.Run);
-
-Test(Erlang.Tests.ApplyTailReturn416Names.Test, Erlang.Tests.ApplyTailReturn416Checks.Run);
-
-Test(Erlang.Tests.DynamicApplyOriginal477Names.Test, Erlang.Tests.DynamicApplyOriginal477Checks.Run);
-
-Test(Erlang.Tests.DynamicApplyOriginal477Names.HostTest, Erlang.Tests.DynamicApplyOriginal477Checks.HostBindings);
-
-Test(Erlang.Tests.FloatStoreOriginal479Names.Test, Erlang.Tests.FloatStoreOriginal479Checks.Run);
-
-Test(Erlang.Tests.ClosedWaitOriginal480Names.Test, Erlang.Tests.ClosedWaitOriginal480Checks.Run);
-
-Test(Erlang.Tests.ClosedWaitOriginal480Names.AdmissionTest, Erlang.Tests.ClosedWaitOriginal480Checks.Admission);
-
-Test(Erlang.Tests.FrameOriginal481Names.ContextTest, Erlang.Tests.FrameOriginal481Checks.Context);
-
-Test(Erlang.Tests.FrameOriginal481Names.RecordTest, Erlang.Tests.FrameOriginal481Checks.Record);
-
-Test(Erlang.Tests.FrameOriginal481Names.TlsTest, Erlang.Tests.FrameOriginal481Checks.Tls);
-
-Test(Erlang.Tests.FrameOriginal481Names.AdmissionTest, Erlang.Tests.FrameOriginal481Checks.Admission);
-
-Test(Erlang.Tests.ComparisonOriginal482Names.ComparisonTest, Erlang.Tests.ComparisonOriginal482Checks.Comparison);
-
-Test(Erlang.Tests.ComparisonOriginal482Names.CrashdumpTest, Erlang.Tests.ComparisonOriginal482Checks.Crashdump);
-
-Test(Erlang.Tests.ComparisonOriginal482Names.AdmissionTest, Erlang.Tests.ComparisonOriginal482Checks.Admission);
-
-Test(Erlang.Tests.ReceiveLength484Names.Case, Erlang.Tests.ReceiveLength484Checks.Capture);
-
-Test(Erlang.Tests.RegexCaptures485Names.Test, Erlang.Tests.RegexCaptures485Checks.Whole);
-
-Test(Erlang.Tests.ReceiveLength484Names.AdmissionCase, Erlang.Tests.ReceiveLength484Checks.MegacoAdmission);
-
-Test(Erlang.Tests.ReceiveLength484Names.HostPrefix + "progress", () => Erlang.Tests.ListLengthHostChecks.BeamReceiveBoundary());
 
 Test(
 
-    Erlang.Tests.ReceiveLength484Names.HostPrefix + "cancel",
+    Erlang.Tests.ResourceBinaryTestNames.NestedRecipeCase,
+
+    Erlang.Tests.ResourceBinaryChecks.NestedRecipeRetainsOriginalBinRef
+
+);
+
+
+
+Test(Erlang.Tests.ResourceBinaryTestNames.HeaderCase, Erlang.Tests.ResourceBinaryChecks.HeaderReadersAndCorruption);
+
+Test(Erlang.Tests.ResourceBinaryTestNames.SharingCase, Erlang.Tests.ResourceBinaryChecks.SliceSharingAndGenerations);
+
+Test(Erlang.Tests.ResourceBinaryTestNames.EscapeCase, Erlang.Tests.ResourceBinaryChecks.RollbackAndHostEscape);
+
+Test(
+
+    Erlang.Tests.ResourceBinaryTestNames.BoundaryCase,
+
+    Erlang.Tests.ResourceBinaryChecks.CanonicalPartAndOpaqueReregister
+
+);
+
+
+
+Test(Erlang.Tests.BeamMixedNativeNames.IdentityCase, Erlang.Tests.BeamMixedNativeChecks.IdentityAndCapture);
+
+Test(Erlang.Tests.BeamMixedNativeNames.OpaqueCase, Erlang.Tests.BeamMixedNativeChecks.OpaqueDirectAndClosure);
+
+Test(Erlang.Tests.BeamMixedNativeNames.PublicCase, Erlang.Tests.BeamMixedNativeChecks.PublicReregister);
+
+
+
+Test(Erlang.Tests.BeamMixedNativeNames.PredicateCase, Erlang.Tests.BeamMixedNativeChecks.PublicPredicateReregister);
+
+
+
+Test(Erlang.Tests.NativeResultNames.Case, Erlang.Tests.NativeResultChecks.RefusalsWithoutPublication);
+
+
+
+Test(
+
+    Erlang.Tests.NativeMagicReferenceNames.PhysicalCase,
+
+    Erlang.Tests.NativeMagicReferenceChecks.PhysicalAliasAndReader
+
+);
+
+Test(
+
+    Erlang.Tests.NativeMagicReferenceNames.RollbackCase,
+
+    Erlang.Tests.NativeMagicReferenceChecks.GenerationsAndRollback
+
+);
+
+Test(
+
+    Erlang.Tests.NativeMagicReferenceNames.HostCase,
+
+    Erlang.Tests.NativeMagicReferenceChecks.HostEscapeAndForeignCustody
+
+);
+
+
+
+Test(Erlang.Tests.NativeRawAddressTestNames.LiveCase, Erlang.Tests.NativeRawAddressChecks.LiveCellsAndRanges);
+
+Test(
+
+    Erlang.Tests.NativeRawAddressTestNames.RetirementCase,
+
+    Erlang.Tests.NativeRawAddressChecks.ForeignStaleAndRetirement
+
+);
+
+
+
+Test(Erlang.Tests.SpawnWorkerNames.Test, Erlang.Tests.SpawnWorkerChecks.Run);
+
+Test(Erlang.Tests.SpawnResourceValidationNames.ValidationTest, Erlang.Tests.SpawnResourceChecks.Validation);
+
+Test(Erlang.Tests.SpawnResourceValidationNames.InternalTest, Erlang.Tests.SpawnResourceChecks.InternalErrors);
+
+Test(Erlang.Tests.SpawnResourceValidationNames.MetadataTest, Erlang.Tests.SpawnResourceChecks.PublicMetadata);
+
+Test(Erlang.Tests.SpawnResourceComparisonChecks.TestName, Erlang.Tests.SpawnResourceComparisonChecks.Run);
+
+
+
+Test(Erlang.Tests.EtsQueriesOriginalNames.Test, Erlang.Tests.EtsQueriesOriginalChecks.Run);
+
+Test(Erlang.Tests.CollectorsOriginalNames.Test, Erlang.Tests.CollectorsOriginalChecks.Run);
+
+Test(Erlang.Tests.InternalPortsOriginalNames.Test, Erlang.Tests.InternalPortsOriginalChecks.Run);
+
+Test(Erlang.Tests.InternalPortsNames.AdmissionTest, Erlang.Tests.InternalPortsChecks.Admission);
+
+Test(Erlang.Tests.InternalPortsNames.LiveTest, Erlang.Tests.InternalPortsChecks.Live);
+
+Test(Erlang.Tests.InternalPortOrderNames.BadFlagsTest, Erlang.Tests.InternalPortOrderChecks.BadFlags);
+
+Test(Erlang.Tests.InternalPortOrderNames.ConnectTest, Erlang.Tests.InternalPortOrderChecks.ConnectOrdering);
+
+Test(Erlang.Tests.EtsTraversalHostNames.OrderedTest, Erlang.Tests.EtsTraversalHostChecks.Ordered);
+
+Test(Erlang.Tests.EtsTraversalHostNames.HashTest, Erlang.Tests.EtsTraversalHostChecks.HashGroups);
+
+Test(Erlang.Tests.EtsTraversalHostNames.RightsTest, Erlang.Tests.EtsTraversalHostChecks.RightsAndDetached);
+
+Test(Erlang.Tests.EtsTraversalHostNames.RegistrationTest, Erlang.Tests.EtsTraversalHostChecks.Registration);
+
+Test(Erlang.Tests.EtsTraversalOriginalNames.Test, Erlang.Tests.EtsTraversalOriginalChecks.Run);
+
+Test(Erlang.Tests.ApplyTailOriginalNames.Test, Erlang.Tests.ApplyTailOriginalChecks.Run);
+
+Test(Erlang.Tests.ApplyTailReturnNames.Test, Erlang.Tests.ApplyTailReturnChecks.Run);
+
+Test(Erlang.Tests.DynamicApplyOriginalNames.Test, Erlang.Tests.DynamicApplyOriginalChecks.Run);
+
+Test(Erlang.Tests.DynamicApplyOriginalNames.HostTest, Erlang.Tests.DynamicApplyOriginalChecks.HostBindings);
+
+Test(Erlang.Tests.FloatStoreOriginalNames.Test, Erlang.Tests.FloatStoreOriginalChecks.Run);
+
+Test(Erlang.Tests.ClosedWaitOriginalValidationNames.Test, Erlang.Tests.ClosedWaitOriginalValidationChecks.Run);
+
+Test(Erlang.Tests.ClosedWaitOriginalValidationNames.AdmissionTest, Erlang.Tests.ClosedWaitOriginalValidationChecks.Admission);
+
+Test(Erlang.Tests.FrameOriginalNames.ContextTest, Erlang.Tests.FrameOriginalChecks.Context);
+
+Test(Erlang.Tests.FrameOriginalNames.RecordTest, Erlang.Tests.FrameOriginalChecks.Record);
+
+Test(Erlang.Tests.FrameOriginalNames.TlsTest, Erlang.Tests.FrameOriginalChecks.Tls);
+
+Test(Erlang.Tests.FrameOriginalNames.AdmissionTest, Erlang.Tests.FrameOriginalChecks.Admission);
+
+Test(Erlang.Tests.ComparisonOriginalNames.ComparisonTest, Erlang.Tests.ComparisonOriginalChecks.Comparison);
+
+Test(Erlang.Tests.ComparisonOriginalNames.CrashdumpTest, Erlang.Tests.ComparisonOriginalChecks.Crashdump);
+
+Test(Erlang.Tests.ComparisonOriginalNames.AdmissionTest, Erlang.Tests.ComparisonOriginalChecks.Admission);
+
+Test(Erlang.Tests.ReceiveLengthNames.Case, Erlang.Tests.ReceiveLengthChecks.Capture);
+
+Test(Erlang.Tests.RegexCapturesNames.Test, Erlang.Tests.RegexCapturesChecks.Whole);
+
+Test(Erlang.Tests.ReceiveLengthNames.AdmissionCase, Erlang.Tests.ReceiveLengthChecks.MegacoAdmission);
+
+Test(Erlang.Tests.ReceiveLengthNames.HostPrefix + "progress", () => Erlang.Tests.ListLengthHostChecks.BeamReceiveBoundary());
+
+Test(
+
+    Erlang.Tests.ReceiveLengthNames.HostPrefix + "cancel",
 
     () => Erlang.Tests.ListLengthHostChecks.BeamReceiveBoundary(cancel: true)
 
@@ -958,7 +958,7 @@ Test(
 
 Test(
 
-    Erlang.Tests.ReceiveLength484Names.HostPrefix + "priority",
+    Erlang.Tests.ReceiveLengthNames.HostPrefix + "priority",
 
     () => Erlang.Tests.ListLengthHostChecks.BeamReceiveBoundary(priority: true)
 
@@ -966,7 +966,7 @@ Test(
 
 Test(
 
-    Erlang.Tests.ReceiveLength484Names.HostPrefix + "removal",
+    Erlang.Tests.ReceiveLengthNames.HostPrefix + "removal",
 
     () => Erlang.Tests.ListLengthHostChecks.BeamReceiveBoundary(removal: true)
 
@@ -974,83 +974,83 @@ Test(
 
 Test(
 
-    Erlang.Tests.ReceiveLength484Names.HostPrefix + "suspend",
+    Erlang.Tests.ReceiveLengthNames.HostPrefix + "suspend",
 
     () => Erlang.Tests.ListLengthHostChecks.BeamReceiveBoundary(suspend: true)
 
 );
 
-Test(Erlang.Tests.ReceiveOriginal483Names.Case, Erlang.Tests.ReceiveOriginal483Checks.Capture);
+Test(Erlang.Tests.ReceiveOriginalNames.Case, Erlang.Tests.ReceiveOriginalChecks.Capture);
 
-Test(Erlang.Tests.ReceiveControl483Names.SubjectTest, Erlang.Tests.ReceiveControl483Checks.Subject);
+Test(Erlang.Tests.ReceiveControlNames.SubjectTest, Erlang.Tests.ReceiveControlChecks.Subject);
 
-Test(Erlang.Tests.ReceiveControl483Names.ArityTest, Erlang.Tests.ReceiveControl483Checks.Arity);
+Test(Erlang.Tests.ReceiveControlNames.ArityTest, Erlang.Tests.ReceiveControlChecks.Arity);
 
-Test(Erlang.Tests.ReceiveControl483Names.KindTest, Erlang.Tests.ReceiveControl483Checks.Kind);
+Test(Erlang.Tests.ReceiveControlNames.KindTest, Erlang.Tests.ReceiveControlChecks.Kind);
 
-Test(Erlang.Tests.ReceiveControl483Names.BranchTest, Erlang.Tests.ReceiveControl483Checks.Branch);
+Test(Erlang.Tests.ReceiveControlNames.BranchTest, Erlang.Tests.ReceiveControlChecks.Branch);
 
-foreach (string module483 in Erlang.Tests.ReceiveOriginal483Names.Modules)
+foreach (string module483 in Erlang.Tests.ReceiveOriginalNames.Modules)
 
     Test(
 
-        Erlang.Tests.ReceiveOriginal483Names.AdmissionPrefix + module483,
+        Erlang.Tests.ReceiveOriginalNames.AdmissionPrefix + module483,
 
-        () => Erlang.Tests.ReceiveOriginal483Checks.Admission(module483)
+        () => Erlang.Tests.ReceiveOriginalChecks.Admission(module483)
 
     );
 
 
 
-Test(Erlang.Tests.ComparisonFrame482Names.UninitializedTest, Erlang.Tests.ComparisonFrame482Checks.Uninitialized);
+Test(Erlang.Tests.ComparisonFrameNames.UninitializedTest, Erlang.Tests.ComparisonFrameChecks.Uninitialized);
 
-Test(Erlang.Tests.ComparisonFrame482Names.OpaqueTest, Erlang.Tests.ComparisonFrame482Checks.Opaque);
+Test(Erlang.Tests.ComparisonFrameNames.OpaqueTest, Erlang.Tests.ComparisonFrameChecks.Opaque);
 
-Test(Erlang.Tests.ComparisonFrame482Names.RootsTest, Erlang.Tests.ComparisonFrame482Checks.Roots);
+Test(Erlang.Tests.ComparisonFrameNames.RootsTest, Erlang.Tests.ComparisonFrameChecks.Roots);
 
-Test(Erlang.Tests.ComparisonFrame482Names.FailableTest, Erlang.Tests.ComparisonFrame482Checks.Failable);
+Test(Erlang.Tests.ComparisonFrameNames.FailableTest, Erlang.Tests.ComparisonFrameChecks.Failable);
 
-Test(Erlang.Tests.ComparisonFrame482Names.DestinationTest, Erlang.Tests.ComparisonFrame482Checks.Destination);
+Test(Erlang.Tests.ComparisonFrameNames.DestinationTest, Erlang.Tests.ComparisonFrameChecks.Destination);
 
-Test(Erlang.Tests.BeamContextForward481Names.Transport, Erlang.Tests.BeamContextForward481Checks.Transport);
+Test(Erlang.Tests.BeamContextForwardTransportNames.Transport, Erlang.Tests.BeamContextForwardTransportChecks.Transport);
 
-Test(Erlang.Tests.BeamContextForward481Names.Refusals, Erlang.Tests.BeamContextForward481Checks.Refusals);
+Test(Erlang.Tests.BeamContextForwardTransportNames.Refusals, Erlang.Tests.BeamContextForwardTransportChecks.Refusals);
 
-Test(Erlang.Tests.BeamNoReturnSwap481Names.Execution, Erlang.Tests.BeamNoReturnSwap481Checks.Execution);
+Test(Erlang.Tests.BeamNoReturnSwapNames.Execution, Erlang.Tests.BeamNoReturnSwapChecks.Execution);
 
-Test(Erlang.Tests.BeamNoReturnSwap481Names.Refusals, Erlang.Tests.BeamNoReturnSwap481Checks.Refusals);
+Test(Erlang.Tests.BeamNoReturnSwapNames.Refusals, Erlang.Tests.BeamNoReturnSwapChecks.Refusals);
 
-Test(Erlang.Tests.BeamClosedWait480Names.Valid, Erlang.Tests.BeamClosedWait480Checks.Valid);
+Test(Erlang.Tests.BeamClosedWaitValidationNames.Valid, Erlang.Tests.BeamClosedWaitValidationChecks.Valid);
 
-Test(Erlang.Tests.BeamClosedWait480Names.Returning, Erlang.Tests.BeamClosedWait480Checks.Returning);
+Test(Erlang.Tests.BeamClosedWaitValidationNames.Returning, Erlang.Tests.BeamClosedWaitValidationChecks.Returning);
 
-Test(Erlang.Tests.BeamClosedWait480Names.Foreign, Erlang.Tests.BeamClosedWait480Checks.Foreign);
+Test(Erlang.Tests.BeamClosedWaitValidationNames.Foreign, Erlang.Tests.BeamClosedWaitValidationChecks.Foreign);
 
-Test(Erlang.Tests.BeamClosedWait480Names.Roots, Erlang.Tests.BeamClosedWait480Checks.Roots);
+Test(Erlang.Tests.BeamClosedWaitValidationNames.Roots, Erlang.Tests.BeamClosedWaitValidationChecks.Roots);
 
-Test(Erlang.Tests.BeamClosedWait480Names.Unknown, Erlang.Tests.BeamClosedWait480Checks.Unknown);
+Test(Erlang.Tests.BeamClosedWaitValidationNames.Unknown, Erlang.Tests.BeamClosedWaitValidationChecks.Unknown);
 
-Test(Erlang.Tests.BeamFloatStore479Names.Store, Erlang.Tests.BeamFloatStore479Checks.Store);
+Test(Erlang.Tests.BeamFloatStoreNames.Store, Erlang.Tests.BeamFloatStoreChecks.Store);
 
-Test(Erlang.Tests.BeamFloatStore479Names.Trimmed, Erlang.Tests.BeamFloatStore479Checks.Trim);
+Test(Erlang.Tests.BeamFloatStoreNames.Trimmed, Erlang.Tests.BeamFloatStoreChecks.Trim);
 
-Test(Erlang.Tests.BeamFloatStore479Names.Gc, Erlang.Tests.BeamFloatStore479Checks.GcRoots);
+Test(Erlang.Tests.BeamFloatStoreNames.Gc, Erlang.Tests.BeamFloatStoreChecks.GcRoots);
 
-Test(Erlang.Tests.BeamFloatStore479Names.YRead, Erlang.Tests.BeamFloatStore479Checks.UninitializedRead);
+Test(Erlang.Tests.BeamFloatStoreNames.YRead, Erlang.Tests.BeamFloatStoreChecks.UninitializedRead);
 
-Test(Erlang.Tests.BeamFloatStore479Names.FloatRead, Erlang.Tests.BeamFloatStore479Checks.UninitializedFloat);
+Test(Erlang.Tests.BeamFloatStoreNames.FloatRead, Erlang.Tests.BeamFloatStoreChecks.UninitializedFloat);
 
-Test(Erlang.Tests.BeamFloatStore479Names.Bounds, Erlang.Tests.BeamFloatStore479Checks.DestinationBounds);
+Test(Erlang.Tests.BeamFloatStoreNames.Bounds, Erlang.Tests.BeamFloatStoreChecks.DestinationBounds);
 
-Test(Erlang.Tests.BeamFloatStore479Names.Handler, Erlang.Tests.BeamFloatStore479Checks.HandlerOwnership);
+Test(Erlang.Tests.BeamFloatStoreNames.Handler, Erlang.Tests.BeamFloatStoreChecks.HandlerOwnership);
 
-Test(Erlang.Tests.EtsCounter417HostNames.Basics, Erlang.Tests.EtsCounter417HostChecks.Basics);
+Test(Erlang.Tests.EtsCounterHostNames.Basics, Erlang.Tests.EtsCounterHostChecks.Basics);
 
-Test(Erlang.Tests.EtsCounter417HostNames.Atomic, Erlang.Tests.EtsCounter417HostChecks.AtomicAndRollback);
+Test(Erlang.Tests.EtsCounterHostNames.Atomic, Erlang.Tests.EtsCounterHostChecks.AtomicAndRollback);
 
-Test(Erlang.Tests.EtsCounter417HostNames.Admission, Erlang.Tests.EtsCounter417HostChecks.Admission);
+Test(Erlang.Tests.EtsCounterHostNames.Admission, Erlang.Tests.EtsCounterHostChecks.Admission);
 
-Test(Erlang.Tests.EtsCountersOriginal417Names.Test, Erlang.Tests.EtsCountersOriginal417Checks.Run);
+Test(Erlang.Tests.EtsCountersOriginalNames.Test, Erlang.Tests.EtsCountersOriginalChecks.Run);
 
 
 
@@ -1058,1065 +1058,1065 @@ if (OperatingSystem.IsWindows() && Environment.Is64BitProcess)
 
 {
 
-    Test(Erlang.Tests.DdllErrorOriginal416Names.Test, Erlang.Tests.DdllErrorOriginal416Checks.Run);
+    Test(Erlang.Tests.DdllErrorOriginalNames.Test, Erlang.Tests.DdllErrorOriginalChecks.Run);
 
-    Test(Erlang.Tests.DdllErrorHost416Names.Test, Erlang.Tests.DdllErrorHost416Checks.Run);
+    Test(Erlang.Tests.DdllErrorHostNames.Test, Erlang.Tests.DdllErrorHostChecks.Run);
 
 }
 
 
 
-Test(Erlang.Tests.EtsMutationsOriginal414Names.Test, Erlang.Tests.EtsMutationsOriginal414Checks.Run);
+Test(Erlang.Tests.EtsMutationsOriginalNames.Test, Erlang.Tests.EtsMutationsOriginalChecks.Run);
 
-Test(Erlang.Tests.EtsMutations414Names.ValuesTest, Erlang.Tests.EtsMutations414Checks.Values);
+Test(Erlang.Tests.EtsMutationsNames.ValuesTest, Erlang.Tests.EtsMutationsChecks.Values);
 
-Test(Erlang.Tests.EtsMutations414Names.RaceTest, Erlang.Tests.EtsMutations414RaceChecks.SingleWinners);
+Test(Erlang.Tests.EtsMutationsNames.RaceTest, Erlang.Tests.EtsMutationsRaceChecks.SingleWinners);
 
-Test(Erlang.Tests.EtsMutations414Names.UpdateRaceTest, Erlang.Tests.EtsMutations414RaceChecks.Updates);
+Test(Erlang.Tests.EtsMutationsNames.UpdateRaceTest, Erlang.Tests.EtsMutationsRaceChecks.Updates);
 
-Test(Erlang.Tests.EtsMutations414Names.ReaderTest, Erlang.Tests.EtsMutations414Checks.HeldReader);
+Test(Erlang.Tests.EtsMutationsNames.ReaderTest, Erlang.Tests.EtsMutationsChecks.HeldReader);
 
-Test(Erlang.Tests.EtsMutations414Names.RightsTest, Erlang.Tests.EtsMutations414AdmissionChecks.Rights);
+Test(Erlang.Tests.EtsMutationsNames.RightsTest, Erlang.Tests.EtsMutationsAdmissionChecks.Rights);
 
-Test(Erlang.Tests.EtsMutations414Names.RegistrationTest, Erlang.Tests.EtsMutations414AdmissionChecks.Registration);
+Test(Erlang.Tests.EtsMutationsNames.RegistrationTest, Erlang.Tests.EtsMutationsAdmissionChecks.Registration);
 
-Test(Erlang.Tests.EtsQueries414Names.ValuesTest, Erlang.Tests.EtsQueries414Checks.Values);
+Test(Erlang.Tests.EtsQueriesNames.ValuesTest, Erlang.Tests.EtsQueriesChecks.Values);
 
-Test(Erlang.Tests.EtsQueries414Names.CallbackTest, Erlang.Tests.EtsQueries414CallbackChecks.ReverseBeforeCallback);
+Test(Erlang.Tests.EtsQueriesNames.CallbackTest, Erlang.Tests.EtsQueriesCallbackChecks.ReverseBeforeCallback);
 
-Test(Erlang.Tests.EtsQueries414Names.PermissionsTest, Erlang.Tests.EtsQueries414Checks.Permissions);
+Test(Erlang.Tests.EtsQueriesNames.PermissionsTest, Erlang.Tests.EtsQueriesChecks.Permissions);
 
-Test(Erlang.Tests.EtsQueries414Names.RegistrationTest, Erlang.Tests.EtsQueries414Checks.Registration);
+Test(Erlang.Tests.EtsQueriesNames.RegistrationTest, Erlang.Tests.EtsQueriesChecks.Registration);
 
-Test(Erlang.Tests.ClockUnit413Names.Test, Erlang.Tests.ClockUnit413Checks.Run);
+Test(Erlang.Tests.ClockUnitNames.Test, Erlang.Tests.ClockUnitChecks.Run);
 
-Test(Erlang.Tests.AtomicsHost413Names.AdmissionTest, Erlang.Tests.AtomicsHost413Checks.AdmissionAndValues);
+Test(Erlang.Tests.AtomicsHostNames.AdmissionTest, Erlang.Tests.AtomicsHostChecks.AdmissionAndValues);
 
-Test(Erlang.Tests.AtomicsHost413Names.ConcurrencyTest, Erlang.Tests.AtomicsHost413Checks.ConcurrentTickets);
+Test(Erlang.Tests.AtomicsHostNames.ConcurrencyTest, Erlang.Tests.AtomicsHostChecks.ConcurrentTickets);
 
-Test(Erlang.Tests.AtomicsHost413Names.LifetimeTest, Erlang.Tests.AtomicsHost413Checks.ResourceLifetime);
+Test(Erlang.Tests.AtomicsHostNames.LifetimeTest, Erlang.Tests.AtomicsHostChecks.ResourceLifetime);
 
-Test(Erlang.Tests.AtomicsHost413Names.CloseTest, Erlang.Tests.AtomicsHost413Checks.CloseBarriers);
+Test(Erlang.Tests.AtomicsHostNames.CloseTest, Erlang.Tests.AtomicsHostChecks.CloseBarriers);
 
-Test(Erlang.Tests.AtomicsHost413Names.RollbackTest, Erlang.Tests.AtomicsHost413Checks.RollbackAndBinding);
+Test(Erlang.Tests.AtomicsHostNames.RollbackTest, Erlang.Tests.AtomicsHostChecks.RollbackAndBinding);
 
-Test(Erlang.Tests.AtomicsHost413Names.GcTest, Erlang.Tests.AtomicsHost413Checks.GcNoGuestRoots);
+Test(Erlang.Tests.AtomicsHostNames.GcTest, Erlang.Tests.AtomicsHostChecks.GcNoGuestRoots);
 
-Test(Erlang.Tests.RegexThreeOriginal413Names.Test, Erlang.Tests.RegexThreeOriginal413Checks.Whole);
+Test(Erlang.Tests.RegexThreeOriginalNames.Test, Erlang.Tests.RegexThreeOriginalChecks.Whole);
 
-Test(Erlang.Tests.ReUnicodeOriginal453Names.Test, Erlang.Tests.ReUnicodeOriginal453Checks.Whole);
+Test(Erlang.Tests.ReUnicodeOriginalNames.Test, Erlang.Tests.ReUnicodeOriginalChecks.Whole);
 
-Test(Erlang.Tests.BeamTupleReceive454Names.Test, Erlang.Tests.BeamTupleReceive454Checks.Run);
+Test(Erlang.Tests.BeamTupleReceiveNames.Test, Erlang.Tests.BeamTupleReceiveChecks.Run);
 
-Test(Erlang.Tests.NativeDistribution457Names.Test, Erlang.Tests.NativeDistribution457Checks.Run);
+Test(Erlang.Tests.NativeDistributionNames.Test, Erlang.Tests.NativeDistributionChecks.Run);
 
-Test(Erlang.Tests.NodeMonitor458Names.Test, Erlang.Tests.NodeMonitor458Checks.Run);
+Test(Erlang.Tests.NodeMonitorConnectionNames.Test, Erlang.Tests.NodeMonitorConnectionChecks.Run);
 
-Test(Erlang.Tests.NodeMonitor459Names.Test, Erlang.Tests.NodeMonitor459Checks.Run);
+Test(Erlang.Tests.NodeMonitorTraceNames.Test, Erlang.Tests.NodeMonitorTraceChecks.Run);
 
-Test(Erlang.Tests.NodeAutoConnect460Names.Test, Erlang.Tests.NodeAutoConnect460Checks.Run);
+Test(Erlang.Tests.NodeAutoConnectNames.Test, Erlang.Tests.NodeAutoConnectChecks.Run);
 
-Test(Erlang.Tests.NodeMonitor458Names.SourceTest, Erlang.Tests.SourceMonitor458Checks.Run);
+Test(Erlang.Tests.NodeMonitorConnectionNames.SourceTest, Erlang.Tests.SourceMonitorChecks.Run);
 
-Test(Erlang.Tests.DriverIndependentTurn455Names.Test, Erlang.Tests.DriverIndependentTurn455Checks.Run);
+Test(Erlang.Tests.DriverIndependentTurnNames.Test, Erlang.Tests.DriverIndependentTurnChecks.Run);
 
-Test(Erlang.Tests.DriverExternal455Names.Test, Erlang.Tests.DriverExternal455Checks.Run);
+Test(Erlang.Tests.DriverExternalNames.Test, Erlang.Tests.DriverExternalChecks.Run);
 
-Test(Erlang.Tests.DriverOwnTerm455Names.Test, Erlang.Tests.DriverOwnTerm455Checks.Run);
+Test(Erlang.Tests.DriverOwnTermNames.Test, Erlang.Tests.DriverOwnTermChecks.Run);
 
-Test(Erlang.Tests.ReUnicodeOriginal453Names.RefusalTest, Erlang.Tests.ReUnicodeTrap453OwnerHostChecks.Run);
+Test(Erlang.Tests.ReUnicodeOriginalNames.RefusalTest, Erlang.Tests.ReUnicodeTrapOwnerHostChecks.Run);
 
-Test(Erlang.Tests.ReUnicodeCancellation453Names.Test, Erlang.Tests.ReUnicodeCancellation453Checks.Run);
+Test(Erlang.Tests.ReUnicodeCancellationNames.Test, Erlang.Tests.ReUnicodeCancellationChecks.Run);
 
-Test(Erlang.Tests.KernelBootOriginal453Names.Test, Erlang.Tests.KernelBootOriginal453Checks.Run);
+Test(Erlang.Tests.KernelBootOriginalNames.Test, Erlang.Tests.KernelBootOriginalChecks.Run);
 
-Test(Erlang.Tests.BootstrapOwnership453Names.Test, Erlang.Tests.BootstrapOwnership453Checks.Run);
+Test(Erlang.Tests.BootstrapOwnershipNames.Test, Erlang.Tests.BootstrapOwnershipChecks.Run);
 
-Test(Erlang.Tests.InternalScalarOriginal413Names.Test, Erlang.Tests.InternalScalarOriginal413Checks.Whole);
+Test(Erlang.Tests.InternalScalarOriginalNames.Test, Erlang.Tests.InternalScalarOriginalChecks.Whole);
 
-Test(Erlang.Tests.InternalScalar413Names.IntegerTest, Erlang.Tests.InternalScalar413Checks.Integers);
+Test(Erlang.Tests.InternalScalarNames.IntegerTest, Erlang.Tests.InternalScalarChecks.Integers);
 
-Test(Erlang.Tests.InternalScalar413Names.OwnerTest, Erlang.Tests.InternalScalar413Checks.Ownership);
+Test(Erlang.Tests.InternalScalarNames.OwnerTest, Erlang.Tests.InternalScalarChecks.Ownership);
 
-Test(Erlang.Tests.EtsDeleteOutside412Names.ReentryTest, Erlang.Tests.EtsDeleteOutside412Checks.ReentryAndUnchanged);
+Test(Erlang.Tests.EtsDeleteOutsideNames.ReentryTest, Erlang.Tests.EtsDeleteOutsideChecks.ReentryAndUnchanged);
 
-Test(Erlang.Tests.EtsDeleteOutside412Names.ReplaceTest, Erlang.Tests.EtsDeleteOutside412Checks.ReplacedPayload);
+Test(Erlang.Tests.EtsDeleteOutsideNames.ReplaceTest, Erlang.Tests.EtsDeleteOutsideChecks.ReplacedPayload);
 
-Test(Erlang.Tests.EtsDeletionOriginal412Names.Test, Erlang.Tests.EtsDeletionOriginal412Checks.Run);
+Test(Erlang.Tests.EtsDeletionOriginalNames.Test, Erlang.Tests.EtsDeletionOriginalChecks.Run);
 
-Test(Erlang.Tests.EtsDeletion412Names.KernelTest, Erlang.Tests.EtsDeletion412Checks.Kernels);
+Test(Erlang.Tests.EtsDeletionNames.KernelTest, Erlang.Tests.EtsDeletionChecks.Kernels);
 
-Test(Erlang.Tests.EtsDeletion412Names.InvalidTest, Erlang.Tests.EtsDeletion412Checks.InvalidDoesNotMutate);
+Test(Erlang.Tests.EtsDeletionNames.InvalidTest, Erlang.Tests.EtsDeletionChecks.InvalidDoesNotMutate);
 
-Test(Erlang.Tests.EtsDeletion412Names.AccessTest, Erlang.Tests.EtsDeletion412AccessChecks.Permissions);
+Test(Erlang.Tests.EtsDeletionNames.AccessTest, Erlang.Tests.EtsDeletionAccessChecks.Permissions);
 
-Test(Erlang.Tests.EtsDeletion412Names.RegistrationTest, Erlang.Tests.EtsDeletion412AccessChecks.Registration);
+Test(Erlang.Tests.EtsDeletionNames.RegistrationTest, Erlang.Tests.EtsDeletionAccessChecks.Registration);
 
-Test(Erlang.Tests.BootstrapSchedulerOriginal412Names.Test, Erlang.Tests.BootstrapSchedulerOriginal412Checks.Run);
+Test(Erlang.Tests.BootstrapSchedulerOriginalNames.Test, Erlang.Tests.BootstrapSchedulerOriginalChecks.Run);
 
-Test(Erlang.Tests.BootstrapScheduler412Names.BindingTest, Erlang.Tests.BootstrapScheduler412Checks.Binding);
+Test(Erlang.Tests.BootstrapSchedulerNames.BindingTest, Erlang.Tests.BootstrapSchedulerChecks.Binding);
 
-Test(Erlang.Tests.BootstrapScheduler412Names.MeasurementTest, Erlang.Tests.BootstrapScheduler412Checks.Measurement);
+Test(Erlang.Tests.BootstrapSchedulerNames.MeasurementTest, Erlang.Tests.BootstrapSchedulerChecks.Measurement);
 
-Test(Erlang.Tests.BootstrapScheduler412Names.ValuesTest, Erlang.Tests.BootstrapScheduler412Checks.Values);
+Test(Erlang.Tests.BootstrapSchedulerNames.ValuesTest, Erlang.Tests.BootstrapSchedulerChecks.Values);
 
-Test(Erlang.Tests.SystemLoggerOriginal412Names.Test, Erlang.Tests.SystemLoggerOriginal412Checks.Run);
+Test(Erlang.Tests.SystemLoggerOriginalNames.Test, Erlang.Tests.SystemLoggerOriginalChecks.Run);
 
-Test(Erlang.Tests.SystemLogger412Names.ValuesTest, Erlang.Tests.SystemLogger412Checks.Values);
+Test(Erlang.Tests.SystemLoggerNames.ValuesTest, Erlang.Tests.SystemLoggerChecks.Values);
 
-Test(Erlang.Tests.SystemLogger412Names.IdentityTest, Erlang.Tests.SystemLogger412Checks.Identity);
+Test(Erlang.Tests.SystemLoggerNames.IdentityTest, Erlang.Tests.SystemLoggerChecks.Identity);
 
-Test(Erlang.Tests.SystemLogger412Names.InvalidTest, Erlang.Tests.SystemLogger412Checks.Invalid);
+Test(Erlang.Tests.SystemLoggerNames.InvalidTest, Erlang.Tests.SystemLoggerChecks.Invalid);
 
-Test(Erlang.Tests.RaiseEmptyOriginal412Names.Test, Erlang.Tests.RaiseEmptyOriginal412Checks.Run);
+Test(Erlang.Tests.RaiseEmptyOriginalNames.Test, Erlang.Tests.RaiseEmptyOriginalChecks.Run);
 
-Test(Erlang.Tests.BeamRaiseEmpty412Names.OverrideTest, Erlang.Tests.BeamRaiseEmpty412Checks.ChangedBinding);
+Test(Erlang.Tests.BeamRaiseEmptyNames.OverrideTest, Erlang.Tests.BeamRaiseEmptyChecks.ChangedBinding);
 
-Test(Erlang.Tests.BeamRaiseEmpty412Names.ValidTest, Erlang.Tests.BeamRaiseEmpty412Checks.Valid);
+Test(Erlang.Tests.BeamRaiseEmptyNames.ValidTest, Erlang.Tests.BeamRaiseEmptyChecks.Valid);
 
-Test(Erlang.Tests.BeamRaiseEmpty412Names.NegativeTest, Erlang.Tests.BeamRaiseEmpty412Checks.Negatives);
+Test(Erlang.Tests.BeamRaiseEmptyNames.NegativeTest, Erlang.Tests.BeamRaiseEmptyChecks.Negatives);
 
-Test(Erlang.Tests.BeamRaiseEmpty412Names.ReturnTest, Erlang.Tests.BeamRaiseEmpty412Checks.OrdinaryReturn);
+Test(Erlang.Tests.BeamRaiseEmptyNames.ReturnTest, Erlang.Tests.BeamRaiseEmptyChecks.OrdinaryReturn);
 
-Test(Erlang.Tests.RegexNativeOriginal411Names.Test, Erlang.Tests.RegexNativeOriginal411Checks.Whole);
+Test(Erlang.Tests.RegexNativeOriginalNames.Test, Erlang.Tests.RegexNativeOriginalChecks.Whole);
 
-Test(Erlang.Tests.RegexNative411Names.NativeResultsTest, Erlang.Tests.RegexNative411Checks.NativeAndErrors);
+Test(Erlang.Tests.RegexNativeNames.NativeResultsTest, Erlang.Tests.RegexNativeChecks.NativeAndErrors);
 
-Test(Erlang.Tests.RegexNative411Names.OwnershipTest, Erlang.Tests.RegexNative411Checks.OwnershipAndRollback);
+Test(Erlang.Tests.RegexNativeNames.OwnershipTest, Erlang.Tests.RegexNativeChecks.OwnershipAndRollback);
 
-Test(Erlang.Tests.RegexNative411Names.UnicodeTest, Erlang.Tests.RegexNative411ConcurrencyChecks.LargeUnicodeResume);
+Test(Erlang.Tests.RegexNativeNames.UnicodeTest, Erlang.Tests.RegexNativeConcurrencyChecks.LargeUnicodeResume);
 
 Test(
 
-    Erlang.Tests.RegexNative411Names.ConcurrentTest,
+    Erlang.Tests.RegexNativeNames.ConcurrentTest,
 
-    Erlang.Tests.RegexNative411ConcurrencyChecks.ConcurrentRunsAndHeldCapability
+    Erlang.Tests.RegexNativeConcurrencyChecks.ConcurrentRunsAndHeldCapability
 
 );
 
-Test(Erlang.Tests.RegexNative411Names.CancellationTest, Erlang.Tests.RegexNative411LifecycleChecks.RealCancellation);
+Test(Erlang.Tests.RegexNativeNames.CancellationTest, Erlang.Tests.RegexNativeLifecycleChecks.RealCancellation);
 
-Test(Erlang.Tests.RegexNative411Names.DisposeTest, Erlang.Tests.RegexNative411LifecycleChecks.DisposeClose);
+Test(Erlang.Tests.RegexNativeNames.DisposeTest, Erlang.Tests.RegexNativeLifecycleChecks.DisposeClose);
 
-Test(Erlang.Tests.RegexNative411Names.HaltTest, Erlang.Tests.RegexNative411LifecycleChecks.HaltClose);
+Test(Erlang.Tests.RegexNativeNames.HaltTest, Erlang.Tests.RegexNativeLifecycleChecks.HaltClose);
 
-Test(Erlang.Tests.RegexNative411Names.InitializerTest, Erlang.Tests.RegexNative411LifecycleChecks.InitializerClose);
+Test(Erlang.Tests.RegexNativeNames.InitializerTest, Erlang.Tests.RegexNativeLifecycleChecks.InitializerClose);
 
-Test(Erlang.Tests.ClosedWaitOriginal412Names.Test, Erlang.Tests.ClosedWaitOriginal412Checks.Run);
+Test(Erlang.Tests.ClosedWaitOriginalExecutionNames.Test, Erlang.Tests.ClosedWaitOriginalExecutionChecks.Run);
 
-Test(Erlang.Tests.ClosedWaitOriginal412Names.AdmissionTest, Erlang.Tests.ClosedWaitOriginal412Admission.Run);
+Test(Erlang.Tests.ClosedWaitOriginalExecutionNames.AdmissionTest, Erlang.Tests.ClosedWaitOriginalAdmission.Run);
 
-Test(Erlang.Tests.BeamClosedWait412Names.ExecutionTest, Erlang.Tests.BeamClosedWait412Checks.Execution);
+Test(Erlang.Tests.BeamClosedWaitExecutionNames.ExecutionTest, Erlang.Tests.BeamClosedWaitExecutionChecks.Execution);
 
-Test(Erlang.Tests.BeamClosedWait412Names.ComponentTest, Erlang.Tests.BeamClosedWait412Checks.Component);
+Test(Erlang.Tests.BeamClosedWaitExecutionNames.ComponentTest, Erlang.Tests.BeamClosedWaitExecutionChecks.Component);
 
-Test(Erlang.Tests.BeamClosedWait412Names.NegativeTest, Erlang.Tests.BeamClosedWait412Checks.Negatives);
+Test(Erlang.Tests.BeamClosedWaitExecutionNames.NegativeTest, Erlang.Tests.BeamClosedWaitExecutionChecks.Negatives);
 
-Test(Erlang.Tests.NativeProviderMetadataOriginal411Names.Test, Erlang.Tests.NativeProviderMetadataOriginal411Checks.Run);
+Test(Erlang.Tests.NativeProviderMetadataOriginalNames.Test, Erlang.Tests.NativeProviderMetadataOriginalChecks.Run);
 
-Test(Erlang.Tests.NativeProviderMetadata411Names.ValuesTest, Erlang.Tests.NativeProviderMetadata411Checks.Values);
+Test(Erlang.Tests.NativeProviderMetadataNames.ValuesTest, Erlang.Tests.NativeProviderMetadataChecks.Values);
 
-Test(Erlang.Tests.NativeProviderMetadata411Names.ErrorsTest, Erlang.Tests.NativeProviderMetadata411Checks.Errors);
+Test(Erlang.Tests.NativeProviderMetadataNames.ErrorsTest, Erlang.Tests.NativeProviderMetadataChecks.Errors);
 
-Test(Erlang.Tests.NativeProviderMetadata411Names.OwnershipTest, Erlang.Tests.NativeProviderMetadata411Checks.Ownership);
+Test(Erlang.Tests.NativeProviderMetadataNames.OwnershipTest, Erlang.Tests.NativeProviderMetadataChecks.Ownership);
 
-Test(Erlang.Tests.WritableReceiveOriginal411Names.Test, Erlang.Tests.WritableReceiveOriginal411Checks.Run);
+Test(Erlang.Tests.WritableReceiveOriginalNames.Test, Erlang.Tests.WritableReceiveOriginalChecks.Run);
 
-Test(Erlang.Tests.WritableReceiveOriginal411Names.AdmissionTest, Erlang.Tests.WritableReceiveOriginal411Admission.Run);
+Test(Erlang.Tests.WritableReceiveOriginalNames.AdmissionTest, Erlang.Tests.WritableReceiveOriginalAdmission.Run);
 
-Test(Erlang.Tests.StandaloneTimeout411Names.Positive, Erlang.Tests.StandaloneTimeout411Checks.Positive);
+Test(Erlang.Tests.StandaloneTimeoutNames.Positive, Erlang.Tests.StandaloneTimeoutChecks.Positive);
 
-Test(Erlang.Tests.StandaloneTimeout411Names.Refusal, Erlang.Tests.StandaloneTimeout411Checks.Refusal);
+Test(Erlang.Tests.StandaloneTimeoutNames.Refusal, Erlang.Tests.StandaloneTimeoutChecks.Refusal);
 
 
 
-Test(Erlang.Tests.BeamWritableReceive411Names.AfterTest, Erlang.Tests.BeamWritableReceive411Checks.After);
+Test(Erlang.Tests.BeamWritableReceiveNames.AfterTest, Erlang.Tests.BeamWritableReceiveChecks.After);
 
-Test(Erlang.Tests.BeamWritableReceive411Names.BeforeTest, Erlang.Tests.BeamWritableReceive411Checks.Before);
+Test(Erlang.Tests.BeamWritableReceiveNames.BeforeTest, Erlang.Tests.BeamWritableReceiveChecks.Before);
 
-Test(Erlang.Tests.BeamWritableReceive411Names.RefuseTest, Erlang.Tests.BeamWritableReceive411Checks.Refuse);
+Test(Erlang.Tests.BeamWritableReceiveNames.RefuseTest, Erlang.Tests.BeamWritableReceiveChecks.Refuse);
 
-Test(Erlang.Tests.DelayBinaryOriginal411Names.Test, Erlang.Tests.DelayBinaryOriginal411Checks.Run);
+Test(Erlang.Tests.DelayBinaryOriginalNames.Test, Erlang.Tests.DelayBinaryOriginalChecks.Run);
 
-Test(Erlang.Tests.DelayBinaryOriginal411Names.AdmissionTest, Erlang.Tests.DelayBinaryOriginal411Admission.Run);
+Test(Erlang.Tests.DelayBinaryOriginalNames.AdmissionTest, Erlang.Tests.DelayBinaryOriginalAdmission.Run);
 
-Test(Erlang.Tests.BeamDelayBinary411Names.SafeTest, Erlang.Tests.BeamDelayBinary411Checks.Safe);
+Test(Erlang.Tests.BeamDelayBinaryNames.SafeTest, Erlang.Tests.BeamDelayBinaryChecks.Safe);
 
-Test(Erlang.Tests.BeamDelayBinary411Names.OpaqueTest, Erlang.Tests.BeamDelayBinary411Checks.Opaque);
+Test(Erlang.Tests.BeamDelayBinaryNames.OpaqueTest, Erlang.Tests.BeamDelayBinaryChecks.Opaque);
 
-Test(Erlang.Tests.BeamDelayBinary411Names.JoinTest, Erlang.Tests.BeamDelayBinary411Checks.Join);
+Test(Erlang.Tests.BeamDelayBinaryNames.JoinTest, Erlang.Tests.BeamDelayBinaryChecks.Join);
 
-tests.Add((Erlang.Tests.EtsMatchOriginal411Names.Test, Erlang.Tests.EtsMatchOriginal411Checks.Run));
+tests.Add((Erlang.Tests.EtsMatchOriginalNames.Test, Erlang.Tests.EtsMatchOriginalChecks.Run));
 
 
 
-Test(Erlang.Tests.EtsMatch411Names.ValuesTest, Erlang.Tests.EtsMatch411Checks.Values);
+Test(Erlang.Tests.EtsMatchNames.ValuesTest, Erlang.Tests.EtsMatchChecks.Values);
 
-Test(Erlang.Tests.EtsMatch411Names.ErrorsTest, Erlang.Tests.EtsMatch411Checks.Errors);
+Test(Erlang.Tests.EtsMatchNames.ErrorsTest, Erlang.Tests.EtsMatchChecks.Errors);
 
-Test(Erlang.Tests.EtsMatch411Names.ResourcesTest, Erlang.Tests.EtsMatch411Checks.Resources);
+Test(Erlang.Tests.EtsMatchNames.ResourcesTest, Erlang.Tests.EtsMatchChecks.Resources);
 
 
 
-tests.Add((Erlang.Tests.EtsLookupOriginal411Names.Test, Erlang.Tests.EtsLookupOriginal411Checks.Run));
+tests.Add((Erlang.Tests.EtsLookupOriginalNames.Test, Erlang.Tests.EtsLookupOriginalChecks.Run));
 
 
 
-tests.Add((Erlang.Tests.MessageQueueOriginal411Names.Test, Erlang.Tests.MessageQueueOriginal411Checks.Run));
+tests.Add((Erlang.Tests.MessageQueueOriginalNames.Test, Erlang.Tests.MessageQueueOriginalChecks.Run));
 
 
 
-Test(Erlang.Tests.EtsLookupElement411Names.ValuesTest, Erlang.Tests.EtsLookupElement411Checks.Values);
+Test(Erlang.Tests.EtsLookupElementNames.ValuesTest, Erlang.Tests.EtsLookupElementChecks.Values);
 
-Test(Erlang.Tests.EtsLookupElement411Names.ErrorsTest, Erlang.Tests.EtsLookupElement411Checks.Errors);
+Test(Erlang.Tests.EtsLookupElementNames.ErrorsTest, Erlang.Tests.EtsLookupElementChecks.Errors);
 
-Test(Erlang.Tests.EtsLookupElement411Names.ResourcesTest, Erlang.Tests.EtsLookupElement411Checks.Resources);
+Test(Erlang.Tests.EtsLookupElementNames.ResourcesTest, Erlang.Tests.EtsLookupElementChecks.Resources);
 
-Test(Erlang.Tests.EtsLookupElement411Names.BoundaryTest, Erlang.Tests.EtsLookupElement411Checks.Boundary);
+Test(Erlang.Tests.EtsLookupElementNames.BoundaryTest, Erlang.Tests.EtsLookupElementChecks.Boundary);
 
-tests.Add((Erlang.Tests.UnicodeSkipOriginal411Names.Test, Erlang.Tests.UnicodeSkipOriginal411Checks.Run));
+tests.Add((Erlang.Tests.UnicodeSkipOriginalNames.Test, Erlang.Tests.UnicodeSkipOriginalChecks.Run));
 
 
 
-Test(Erlang.Tests.BeamUnicodeSkip411Names.Success, Erlang.Tests.BeamUnicodeSkip411Checks.Success);
+Test(Erlang.Tests.BeamUnicodeSkipNames.Success, Erlang.Tests.BeamUnicodeSkipChecks.Success);
 
-Test(Erlang.Tests.BeamUnicodeSkip411Names.Failure, Erlang.Tests.BeamUnicodeSkip411Checks.Failure);
+Test(Erlang.Tests.BeamUnicodeSkipNames.Failure, Erlang.Tests.BeamUnicodeSkipChecks.Failure);
 
-Test(Erlang.Tests.BeamUnicodeSkip411Names.Admission, Erlang.Tests.BeamUnicodeSkip411Checks.Admission);
+Test(Erlang.Tests.BeamUnicodeSkipNames.Admission, Erlang.Tests.BeamUnicodeSkipChecks.Admission);
 
-tests.Add((Erlang.Tests.EtsConcurrencyOriginal411Names.Test, Erlang.Tests.EtsConcurrencyOriginal411Checks.Run));
+tests.Add((Erlang.Tests.EtsConcurrencyOriginalNames.Test, Erlang.Tests.EtsConcurrencyOriginalChecks.Run));
 
 
 
-Test(Erlang.Tests.EtsConcurrency411Names.FlagsTest, Erlang.Tests.EtsConcurrency411Checks.Flags);
+Test(Erlang.Tests.EtsConcurrencyTestNames.FlagsTest, Erlang.Tests.EtsConcurrencyChecks.Flags);
 
-Test(Erlang.Tests.EtsConcurrency411Names.InvalidTest, Erlang.Tests.EtsConcurrency411Checks.Invalid);
+Test(Erlang.Tests.EtsConcurrencyTestNames.InvalidTest, Erlang.Tests.EtsConcurrencyChecks.Invalid);
 
-Test(Erlang.Tests.EtsCompressed441Names.StorageTest, Erlang.Tests.EtsCompressed441Checks.Storage);
+Test(Erlang.Tests.EtsCompressedTestNames.StorageTest, Erlang.Tests.EtsCompressedChecks.Storage);
 
-Test(Erlang.Tests.EtsCompressed441Names.LeaseTest, Erlang.Tests.EtsCompressed441Checks.LeaseAndCancellation);
+Test(Erlang.Tests.EtsCompressedTestNames.LeaseTest, Erlang.Tests.EtsCompressedChecks.LeaseAndCancellation);
 
-Test(Erlang.Tests.EtsCompressed441Names.FunctionTest, Erlang.Tests.EtsCompressed441Checks.FunctionsAndCensus);
+Test(Erlang.Tests.EtsCompressedTestNames.FunctionTest, Erlang.Tests.EtsCompressedChecks.FunctionsAndCensus);
 
-Test(Erlang.Tests.EtsCompressed441Names.CollectionTest, Erlang.Tests.EtsCompressed441Checks.SourceRootsAndRelease);
+Test(Erlang.Tests.EtsCompressedTestNames.CollectionTest, Erlang.Tests.EtsCompressedChecks.SourceRootsAndRelease);
 
-Test(Erlang.Tests.EtsCodecCancellation442Names.EncodeTest, Erlang.Tests.EtsCompressed441Checks.MidEncodeCancellation442);
+Test(Erlang.Tests.EtsCodecCancellationNames.EncodeTest, Erlang.Tests.EtsCompressedChecks.MidEncodeCancellation442);
 
-Test(Erlang.Tests.EtsCodecCancellation442Names.DecodeTest, Erlang.Tests.EtsCompressed441Checks.MidDecodeCancellation442);
+Test(Erlang.Tests.EtsCodecCancellationNames.DecodeTest, Erlang.Tests.EtsCompressedChecks.MidDecodeCancellation442);
 
-Test(Erlang.Tests.EtsCodecCancellation442Names.ForeignTest, Erlang.Tests.EtsCompressed441Checks.ForeignOwners442);
+Test(Erlang.Tests.EtsCodecCancellationNames.ForeignTest, Erlang.Tests.EtsCompressedChecks.ForeignOwners442);
 
-Test(Erlang.Tests.EtsCompressedMutations442Names.Test, Erlang.Tests.EtsCompressedMutations442Checks.Run);
+Test(Erlang.Tests.EtsCompressedMutationsNames.Test, Erlang.Tests.EtsCompressedMutationsChecks.Run);
 
-Test(Erlang.Tests.PortPumpTeardown442Names.Test, Erlang.Tests.PortPumpTeardown442Checks.Run);
+Test(Erlang.Tests.PortPumpTeardownNames.Test, Erlang.Tests.PortPumpTeardownChecks.Run);
 
-Test(Erlang.Tests.EtsConcurrency411Names.ConcurrentTest, Erlang.Tests.EtsConcurrency411Checks.ConcurrentRoundTrip);
+Test(Erlang.Tests.EtsConcurrencyTestNames.ConcurrentTest, Erlang.Tests.EtsConcurrencyChecks.ConcurrentRoundTrip);
 
-tests.Add((Erlang.Tests.CodeServerInteractive410Names.EmptyTest, Erlang.Tests.CodeServerInteractive410Checks.Empty));
+tests.Add((Erlang.Tests.CodeServerInteractiveNames.EmptyTest, Erlang.Tests.CodeServerInteractiveChecks.Empty));
 
-tests.Add((Erlang.Tests.CodeServerInteractive410Names.AppTest, Erlang.Tests.CodeServerInteractive410Checks.App));
+tests.Add((Erlang.Tests.CodeServerInteractiveNames.AppTest, Erlang.Tests.CodeServerInteractiveChecks.App));
 
 
 
-Test(Erlang.Tests.BeamLoaderDependencies410Names.Positive, Erlang.Tests.BeamLoaderDependencies410Checks.Declared);
+Test(Erlang.Tests.BeamLoaderDependenciesNames.Positive, Erlang.Tests.BeamLoaderDependenciesChecks.Declared);
 
-Test(Erlang.Tests.BeamLoaderDependencies410Names.Undeclared, Erlang.Tests.BeamLoaderDependencies410Checks.Undeclared);
+Test(Erlang.Tests.BeamLoaderDependenciesNames.Undeclared, Erlang.Tests.BeamLoaderDependenciesChecks.Undeclared);
 
-Test(Erlang.Tests.BeamLoaderDependencies410Names.Host, Erlang.Tests.BeamLoaderDependencies410Checks.Host);
+Test(Erlang.Tests.BeamLoaderDependenciesNames.Host, Erlang.Tests.BeamLoaderDependenciesChecks.Host);
 
-Test(Erlang.Tests.BeamLoaderDependencies410Names.Foreign, Erlang.Tests.BeamLoaderDependencies410Checks.Foreign);
+Test(Erlang.Tests.BeamLoaderDependenciesNames.Foreign, Erlang.Tests.BeamLoaderDependenciesChecks.Foreign);
 
-Test(Erlang.Tests.BeamLoaderDependencies410Names.Ended, Erlang.Tests.BeamLoaderDependencies410Checks.Ended);
+Test(Erlang.Tests.BeamLoaderDependenciesNames.Ended, Erlang.Tests.BeamLoaderDependenciesChecks.Ended);
 
-Test(Erlang.Tests.BeamLoaderDependencies410Names.Nearest, Erlang.Tests.BeamLoaderDependencies410Checks.Nearest);
+Test(Erlang.Tests.BeamLoaderDependenciesNames.Nearest, Erlang.Tests.BeamLoaderDependenciesChecks.Nearest);
 
 
 
-Test(Erlang.Tests.CodeServerBootstrap410LifecycleNames.Test, Erlang.Tests.CodeServerBootstrap410LifecycleChecks.Run);
+Test(Erlang.Tests.CodeServerBootstrapLifecycleNames.Test, Erlang.Tests.CodeServerBootstrapLifecycleChecks.Run);
 
-Test(Erlang.Tests.BeamNifMarkers410Names.ActualTest, Erlang.Tests.BeamNifMarkers410Checks.ActualPrimFile);
+Test(Erlang.Tests.BeamNifMarkersNames.ActualTest, Erlang.Tests.BeamNifMarkersChecks.ActualPrimFile);
 
-Test(Erlang.Tests.BeamNifMarkers410Names.VariantsTest, Erlang.Tests.BeamNifMarkers410Checks.Variants);
+Test(Erlang.Tests.BeamNifMarkersNames.VariantsTest, Erlang.Tests.BeamNifMarkersChecks.Variants);
 
-Test(Erlang.Tests.BootstrapPid410Names.Test, Erlang.Tests.BootstrapPid410Checks.Run);
+Test(Erlang.Tests.BootstrapPidNames.Test, Erlang.Tests.BootstrapPidChecks.Run);
 
 if (OperatingSystem.IsWindows())
 
-    Test(Erlang.Tests.PrimFileEncodingOriginal410Names.Test, Erlang.Tests.PrimFileEncodingOriginal410Checks.Whole);
+    Test(Erlang.Tests.PrimFileEncodingOriginalNames.Test, Erlang.Tests.PrimFileEncodingOriginalChecks.Whole);
 
-Test(Erlang.Tests.CodeServerRuntime410Names.Test, Erlang.Tests.CodeServerRuntime410Checks.Run);
+Test(Erlang.Tests.CodeServerRuntimeNames.Test, Erlang.Tests.CodeServerRuntimeChecks.Run);
 
-Test(Erlang.Tests.MessageQueuePolicy411Names.FlagsTest, Erlang.Tests.MessageQueuePolicy411Checks.Flags);
+Test(Erlang.Tests.MessageQueuePolicyNames.FlagsTest, Erlang.Tests.MessageQueuePolicyChecks.Flags);
 
-Test(Erlang.Tests.MessageQueuePolicy411Names.SpawnTest, Erlang.Tests.MessageQueuePolicy411Checks.Spawn);
+Test(Erlang.Tests.MessageQueuePolicyNames.SpawnTest, Erlang.Tests.MessageQueuePolicyChecks.Spawn);
 
-Test(Erlang.Tests.MessageQueuePolicy411Names.InvalidTest, Erlang.Tests.MessageQueuePolicy411Checks.Invalid);
+Test(Erlang.Tests.MessageQueuePolicyNames.InvalidTest, Erlang.Tests.MessageQueuePolicyChecks.Invalid);
 
-Test(Erlang.Tests.InterpreterCode411Names.Test, Erlang.Tests.InterpreterCode411Checks.Run);
+Test(Erlang.Tests.InterpreterCodeNames.Test, Erlang.Tests.InterpreterCodeChecks.Run);
 
-Test(Erlang.Tests.DebuggerDisabled413Names.Test, Erlang.Tests.DebuggerDisabled413Checks.Run);
+Test(Erlang.Tests.DebuggerDisabledTestNames.Test, Erlang.Tests.DebuggerDisabledChecks.Run);
 
-Test(Erlang.Tests.ManagedCollectors413Names.AuthorityTest, Erlang.Tests.ManagedCollectors413Checks.Authority);
+Test(Erlang.Tests.ManagedCollectorsNames.AuthorityTest, Erlang.Tests.ManagedCollectorsChecks.Authority);
 
-Test(Erlang.Tests.ManagedCollectorPrestart415Names.Test, Erlang.Tests.ManagedCollectorPrestart415Checks.Run);
+Test(Erlang.Tests.ManagedCollectorPrestartNames.Test, Erlang.Tests.ManagedCollectorPrestartChecks.Run);
 
-Test(Erlang.Tests.ManagedCollectors413Names.ProtocolTest, Erlang.Tests.ManagedCollectors413Checks.Protocol);
+Test(Erlang.Tests.ManagedCollectorsNames.ProtocolTest, Erlang.Tests.ManagedCollectorsChecks.Protocol);
 
-Test(Erlang.Tests.ManagedCollectors413Names.ShutdownTest, Erlang.Tests.ManagedCollectors413Checks.Shutdown);
+Test(Erlang.Tests.ManagedCollectorsNames.ShutdownTest, Erlang.Tests.ManagedCollectorsChecks.Shutdown);
 
-Test(Erlang.Tests.PersistentArena416HostNames.ValuesTest, Erlang.Tests.PersistentArena416ValuesChecks.Run);
+Test(Erlang.Tests.PersistentArenaHostNames.ValuesTest, Erlang.Tests.PersistentArenaValuesChecks.Run);
 
-Test(Erlang.Tests.PersistentArena416HostNames.RetiredTest, Erlang.Tests.PersistentArena416RetirementChecks.Run);
+Test(Erlang.Tests.PersistentArenaHostNames.RetiredTest, Erlang.Tests.PersistentArenaRetirementChecks.Run);
 
-Test(Erlang.Tests.PersistentArena416HostNames.RollbackTest, Erlang.Tests.PersistentArena416RollbackChecks.Run);
+Test(Erlang.Tests.PersistentArenaHostNames.RollbackTest, Erlang.Tests.PersistentArenaRollbackChecks.Run);
 
-Test(Erlang.Tests.PersistentArena416HostNames.WeakTest, Erlang.Tests.PersistentArena416WeakChecks.Run);
+Test(Erlang.Tests.PersistentArenaHostNames.WeakTest, Erlang.Tests.PersistentArenaWeakChecks.Run);
 
-Test(Erlang.Tests.PersistentArena416HostNames.WritersTest, Erlang.Tests.PersistentArena416WritersChecks.Run);
+Test(Erlang.Tests.PersistentArenaHostNames.WritersTest, Erlang.Tests.PersistentArenaWritersChecks.Run);
 
-Test(Erlang.Tests.PersistentArena416HostNames.SlotsTest, Erlang.Tests.PersistentArena416SlotsChecks.Run);
+Test(Erlang.Tests.PersistentArenaHostNames.SlotsTest, Erlang.Tests.PersistentArenaSlotsChecks.Run);
 
-Test(Erlang.Tests.PersistentEpoch416HostNames.PidTest, Erlang.Tests.PersistentEpoch416HostChecks.PidKey);
+Test(Erlang.Tests.PersistentEpochHostNames.PidTest, Erlang.Tests.PersistentEpochHostChecks.PidKey);
 
-Test(Erlang.Tests.PersistentEpoch416HostNames.PortTest, Erlang.Tests.PersistentEpoch416HostChecks.PortKey);
+Test(Erlang.Tests.PersistentEpochHostNames.PortTest, Erlang.Tests.PersistentEpochHostChecks.PortKey);
 
-Test(Erlang.Tests.PersistentEpoch416HostNames.ReferenceTest, Erlang.Tests.PersistentEpoch416HostChecks.ReferenceKey);
+Test(Erlang.Tests.PersistentEpochHostNames.ReferenceTest, Erlang.Tests.PersistentEpochHostChecks.ReferenceKey);
 
-Test(Erlang.Tests.PersistentEpoch416HostNames.CreationTest, Erlang.Tests.PersistentEpoch416HostChecks.CreationReuse);
+Test(Erlang.Tests.PersistentEpochHostNames.CreationTest, Erlang.Tests.PersistentEpochHostChecks.CreationReuse);
 
-Test(Erlang.Tests.PersistentNative417Names.ImageTest, Erlang.Tests.PersistentNative417Checks.OriginalImage);
+Test(Erlang.Tests.PersistentNativeNames.ImageTest, Erlang.Tests.PersistentNativeChecks.OriginalImage);
 
-Test(Erlang.Tests.PersistentNative417Names.OwnerTest, Erlang.Tests.PersistentNative417Checks.Owner);
+Test(Erlang.Tests.PersistentNativeNames.OwnerTest, Erlang.Tests.PersistentNativeChecks.Owner);
 
-Test(Erlang.Tests.PersistentNative417Names.HaltHeldTest, Erlang.Tests.PersistentNative417Checks.HaltHeld);
+Test(Erlang.Tests.PersistentNativeNames.HaltHeldTest, Erlang.Tests.PersistentNativeChecks.HaltHeld);
 
-Test(Erlang.Tests.PersistentNative417Names.InitHeldTest, Erlang.Tests.PersistentNative417Checks.InitializerHeld);
+Test(Erlang.Tests.PersistentNativeNames.InitHeldTest, Erlang.Tests.PersistentNativeChecks.InitializerHeld);
 
-Test(Erlang.Tests.PersistentNative417Names.AmbientTest, Erlang.Tests.PersistentNative417AmbientChecks.Run);
+Test(Erlang.Tests.PersistentNativeNames.AmbientTest, Erlang.Tests.PersistentNativeAmbientChecks.Run);
 
-Test(Erlang.Tests.BeamfileChunk418Names.ValidTest, Erlang.Tests.BeamfileChunk418Checks.Valid);
+Test(Erlang.Tests.BeamfileChunkNames.ValidTest, Erlang.Tests.BeamfileChunkChecks.Valid);
 
-Test(Erlang.Tests.BeamfileChunk418Names.MalformedTest, Erlang.Tests.BeamfileChunk418Checks.Malformed);
+Test(Erlang.Tests.BeamfileChunkNames.MalformedTest, Erlang.Tests.BeamfileChunkChecks.Malformed);
 
-Test(Erlang.Tests.BeamfileChunk418Names.OwnerTest, Erlang.Tests.BeamfileChunk418Checks.Owner);
+Test(Erlang.Tests.BeamfileChunkNames.OwnerTest, Erlang.Tests.BeamfileChunkChecks.Owner);
 
-Test(Erlang.Tests.CountersOriginal421Names.Test, Erlang.Tests.CountersOriginal421Checks.Run);
+Test(Erlang.Tests.CountersOriginalNames.Test, Erlang.Tests.CountersOriginalChecks.Run);
 
-Test(Erlang.Tests.CountersHost421Names.ValuesTest, Erlang.Tests.CountersHost421Checks.Values);
+Test(Erlang.Tests.CountersHostNames.ValuesTest, Erlang.Tests.CountersHostChecks.Values);
 
-Test(Erlang.Tests.CountersHost421Names.UnusedInitializerTest, Erlang.Tests.CountersHost421Checks.UnusedInitializer);
+Test(Erlang.Tests.CountersHostNames.UnusedInitializerTest, Erlang.Tests.CountersHostChecks.UnusedInitializer);
 
-Test(Erlang.Tests.CountersHost421Names.ConcurrencyTest, Erlang.Tests.CountersHost421Checks.Concurrency);
+Test(Erlang.Tests.CountersHostNames.ConcurrencyTest, Erlang.Tests.CountersHostChecks.Concurrency);
 
-Test(Erlang.Tests.CountersHost421Names.GcTest, Erlang.Tests.CountersHost421Checks.Gc);
+Test(Erlang.Tests.CountersHostNames.GcTest, Erlang.Tests.CountersHostChecks.Gc);
 
-Test(Erlang.Tests.CountersHost421Names.CloseTest, Erlang.Tests.CountersHost421Checks.Shutdown);
+Test(Erlang.Tests.CountersHostNames.CloseTest, Erlang.Tests.CountersHostChecks.Shutdown);
 
-Test(Erlang.Tests.EtsReplace420Names.BindingTest, Erlang.Tests.EtsReplace420Checks.Binding);
+Test(Erlang.Tests.EtsReplaceTestNames.BindingTest, Erlang.Tests.EtsReplaceChecks.Binding);
 
-Test(Erlang.Tests.EtsReplace420Names.BasicsTest, Erlang.Tests.EtsReplace420Checks.Basics);
+Test(Erlang.Tests.EtsReplaceTestNames.BasicsTest, Erlang.Tests.EtsReplaceChecks.Basics);
 
-Test(Erlang.Tests.EtsReplace420Names.MutableTest, Erlang.Tests.EtsReplace420Checks.Mutable);
+Test(Erlang.Tests.EtsReplaceTestNames.MutableTest, Erlang.Tests.EtsReplaceChecks.Mutable);
 
-Test(Erlang.Tests.EtsReplaceOriginal420Names.Test, Erlang.Tests.EtsReplaceOriginal420Checks.Run);
+Test(Erlang.Tests.EtsReplaceOriginalNames.Test, Erlang.Tests.EtsReplaceOriginalChecks.Run);
 
-Test(Erlang.Tests.EtsInspection420Names.BindingTest, Erlang.Tests.EtsInspection420Checks.Binding);
+Test(Erlang.Tests.EtsInspectionTestNames.BindingTest, Erlang.Tests.EtsInspectionChecks.Binding);
 
-Test(Erlang.Tests.EtsInspection420Names.PrivilegeTest, Erlang.Tests.EtsInspection420Checks.Privilege);
+Test(Erlang.Tests.EtsInspectionTestNames.PrivilegeTest, Erlang.Tests.EtsInspectionChecks.Privilege);
 
-Test(Erlang.Tests.EtsInspection420Names.RawTest, Erlang.Tests.EtsInspection420Checks.Raw);
+Test(Erlang.Tests.EtsInspectionTestNames.RawTest, Erlang.Tests.EtsInspectionChecks.Raw);
 
-Test(Erlang.Tests.EtsInfo420Names.BindingTest, Erlang.Tests.EtsInfo420Checks.Binding);
+Test(Erlang.Tests.EtsInfoTestNames.BindingTest, Erlang.Tests.EtsInfoChecks.Binding);
 
-Test(Erlang.Tests.EtsInfo420Names.MemoryTest, Erlang.Tests.EtsInfo420Checks.MemoryGraph);
+Test(Erlang.Tests.EtsInfoTestNames.MemoryTest, Erlang.Tests.EtsInfoChecks.MemoryGraph);
 
-Test(Erlang.Tests.EtsInfo420Names.CensusTest, Erlang.Tests.EtsInfo420Checks.CensusBoundaries);
+Test(Erlang.Tests.EtsInfoTestNames.CensusTest, Erlang.Tests.EtsInfoChecks.CensusBoundaries);
 
-Test(Erlang.Tests.EtsInfoOriginal422Names.Test, Erlang.Tests.EtsInfoOriginal422Checks.Run);
+Test(Erlang.Tests.EtsInfoOriginalNames.Test, Erlang.Tests.EtsInfoOriginalChecks.Run);
 
-Test(Erlang.Tests.DirtyQueryOriginal423Names.Test, Erlang.Tests.DirtyQueryOriginal423Checks.Run);
+Test(Erlang.Tests.DirtyQueryOriginalNames.Test, Erlang.Tests.DirtyQueryOriginalChecks.Run);
 
-Test(Erlang.Tests.CheckProcessCodeHost423Names.BindingTest, Erlang.Tests.CheckProcessCodeHost423Checks.Bindings);
+Test(Erlang.Tests.CheckProcessCodeHostNames.BindingTest, Erlang.Tests.CheckProcessCodeHostChecks.Bindings);
 
-Test(Erlang.Tests.CheckProcessCodeHost423Names.OwnershipTest, Erlang.Tests.CheckProcessCodeHost423Checks.Ownership);
+Test(Erlang.Tests.CheckProcessCodeHostNames.OwnershipTest, Erlang.Tests.CheckProcessCodeHostChecks.Ownership);
 
-Test(Erlang.Tests.CheckProcessCodeHost423Names.ExitTest, Erlang.Tests.CheckProcessCodeHost423Checks.Exit);
+Test(Erlang.Tests.CheckProcessCodeHostNames.ExitTest, Erlang.Tests.CheckProcessCodeHostChecks.Exit);
 
-Test(Erlang.Tests.CheckProcessCodeOriginal424Names.Test, Erlang.Tests.CheckProcessCodeOriginal424Checks.Run);
+Test(Erlang.Tests.CheckProcessCodeOriginalNames.Test, Erlang.Tests.CheckProcessCodeOriginalChecks.Run);
 
-Test(Erlang.Tests.ProcessAlive425HostNames.BindingTest, Erlang.Tests.ProcessAlive425HostChecks.Binding);
+Test(Erlang.Tests.ProcessAliveHostNames.BindingTest, Erlang.Tests.ProcessAliveHostChecks.Binding);
 
-Test(Erlang.Tests.ProcessAlive425HostNames.OrderingTest, Erlang.Tests.ProcessAlive425HostChecks.Ordering);
+Test(Erlang.Tests.ProcessAliveHostNames.OrderingTest, Erlang.Tests.ProcessAliveHostChecks.Ordering);
 
-Test(Erlang.Tests.ProcessAliveOriginal425Names.Test, Erlang.Tests.ProcessAliveOriginal425Checks.Run);
+Test(Erlang.Tests.ProcessAliveOriginalNames.Test, Erlang.Tests.ProcessAliveOriginalChecks.Run);
 
-Test(Erlang.Tests.InternalProcess425HostNames.StateTest, Erlang.Tests.InternalProcess425HostChecks.StateAndReplies);
+Test(Erlang.Tests.InternalProcessHostNames.StateTest, Erlang.Tests.InternalProcessHostChecks.StateAndReplies);
 
-Test(Erlang.Tests.InternalProcess425HostNames.SuspendTest, Erlang.Tests.InternalProcess425HostChecks.Suspension);
+Test(Erlang.Tests.InternalProcessHostNames.SuspendTest, Erlang.Tests.InternalProcessHostChecks.Suspension);
 
-Test(Erlang.Tests.InternalProcess425HostNames.OwnerTest, Erlang.Tests.InternalProcess425HostChecks.OwnersAndMonitor);
+Test(Erlang.Tests.InternalProcessHostNames.OwnerTest, Erlang.Tests.InternalProcessHostChecks.OwnersAndMonitor);
 
-Test(Erlang.Tests.InternalProcessOriginal425Names.Test, Erlang.Tests.InternalProcessOriginal425Checks.Run);
+Test(Erlang.Tests.InternalProcessOriginalNames.Test, Erlang.Tests.InternalProcessOriginalChecks.Run);
 
-Test(Erlang.Tests.InternalProcess425HostNames.TerminationTest, Erlang.Tests.InternalProcess425HostChecks.TerminationReplies);
+Test(Erlang.Tests.InternalProcessHostNames.TerminationTest, Erlang.Tests.InternalProcessHostChecks.TerminationReplies);
 
-Test(Erlang.Tests.InternalTraceOriginal427Names.Test, Erlang.Tests.InternalTraceOriginal427Checks.Run);
+Test(Erlang.Tests.InternalTraceOriginalNames.Test, Erlang.Tests.InternalTraceOriginalChecks.Run);
 
-Test(Erlang.Tests.MailboxCompletion427Names.Test, Erlang.Tests.MailboxCompletion427Checks.Run);
+Test(Erlang.Tests.MailboxCompletionNames.Test, Erlang.Tests.MailboxCompletionChecks.Run);
 
-Test(Erlang.Tests.ExportGlobal431Names.Test, Erlang.Tests.ExportGlobal431Checks.Run);
+Test(Erlang.Tests.ExportGlobalNames.Test, Erlang.Tests.ExportGlobalChecks.Run);
 
-Test(Erlang.Tests.CodePurger432HostNames.TestRole, Erlang.Tests.CodePurger432HostChecks.RoleAndWindow);
+Test(Erlang.Tests.CodePurgerHostNames.TestRole, Erlang.Tests.CodePurgerHostChecks.RoleAndWindow);
 
-Test(Erlang.Tests.CodePurger432HostNames.TestFence, Erlang.Tests.CodePurger432HostChecks.PrepareAbortFence);
+Test(Erlang.Tests.CodePurgerHostNames.TestFence, Erlang.Tests.CodePurgerHostChecks.PrepareAbortFence);
 
-Test(Erlang.Tests.CodePurger432HostNames.TestOnLoad, Erlang.Tests.CodePurger432HostChecks.OnLoadSavedOld);
+Test(Erlang.Tests.CodePurgerHostNames.TestOnLoad, Erlang.Tests.CodePurgerHostChecks.OnLoadSavedOld);
 
-Test(Erlang.Tests.CodePurger432HostNames.TestDeath, Erlang.Tests.CodePurger432HostChecks.OwnerDeath);
+Test(Erlang.Tests.CodePurgerHostNames.TestDeath, Erlang.Tests.CodePurgerHostChecks.OwnerDeath);
 
-Test(Erlang.Tests.CodePurger432HostNames.TestShutdown, Erlang.Tests.CodePurger432HostChecks.Shutdown);
+Test(Erlang.Tests.CodePurgerHostNames.TestShutdown, Erlang.Tests.CodePurgerHostChecks.Shutdown);
 
-Test(Erlang.Tests.CodePurgerOriginal432Names.Test, Erlang.Tests.CodePurgerOriginal432Checks.Run);
+Test(Erlang.Tests.CodePurgerOriginalNames.Test, Erlang.Tests.CodePurgerOriginalChecks.Run);
 
-Test(Erlang.Tests.DebugUniqueOriginal436Names.Test, Erlang.Tests.DebugUniqueOriginal436Checks.Run);
+Test(Erlang.Tests.DebugUniqueOriginalNames.Test, Erlang.Tests.DebugUniqueOriginalChecks.Run);
 
-Test(Erlang.Tests.SpawnMonitor431Names.LifeTest, Erlang.Tests.SpawnMonitor431Checks.Lifetime);
+Test(Erlang.Tests.SpawnMonitorNames.LifeTest, Erlang.Tests.SpawnMonitorChecks.Lifetime);
 
-Test(Erlang.Tests.SpawnMonitor431Names.DemonitorTest, Erlang.Tests.SpawnMonitor431Checks.Demonitor);
+Test(Erlang.Tests.SpawnMonitorNames.DemonitorTest, Erlang.Tests.SpawnMonitorChecks.Demonitor);
 
-Test(Erlang.Tests.SpawnMonitor431Names.AbandonTest, Erlang.Tests.SpawnMonitor431Checks.Abandon);
+Test(Erlang.Tests.SpawnMonitorNames.AbandonTest, Erlang.Tests.SpawnMonitorChecks.Abandon);
 
-Test(Erlang.Tests.SpawnMonitorOriginal431Names.Test, Erlang.Tests.SpawnMonitorOriginal431Checks.Run);
+Test(Erlang.Tests.SpawnMonitorOriginalNames.Test, Erlang.Tests.SpawnMonitorOriginalChecks.Run);
 
-Test(Erlang.Tests.EtsCounterHintsOriginal436Names.Test, Erlang.Tests.EtsCounterHintsOriginal436Checks.Run);
+Test(Erlang.Tests.EtsCounterHintsOriginalNames.Test, Erlang.Tests.EtsCounterHintsOriginalChecks.Run);
 
-Test(Erlang.Tests.EtsCompressedOriginal442Names.Test, Erlang.Tests.EtsCompressedOriginal442Checks.Run);
+Test(Erlang.Tests.EtsCompressedOriginalNames.Test, Erlang.Tests.EtsCompressedOriginalChecks.Run);
 
-Test(Erlang.Tests.DebugUnique436HostNames.Isolation, Erlang.Tests.DebugUnique436HostChecks.Isolation);
+Test(Erlang.Tests.DebugUniqueHostNames.Isolation, Erlang.Tests.DebugUniqueHostChecks.Isolation);
 
-Test(Erlang.Tests.DebugUnique436HostNames.Parallel, Erlang.Tests.DebugUnique436HostChecks.Parallel);
+Test(Erlang.Tests.DebugUniqueHostNames.Parallel, Erlang.Tests.DebugUniqueHostChecks.Parallel);
 
-Test(Erlang.Tests.DistSpawnOriginal430Names.Test, Erlang.Tests.DistSpawnOriginal430Checks.Run);
+Test(Erlang.Tests.DistSpawnOriginalNames.Test, Erlang.Tests.DistSpawnOriginalChecks.Run);
 
-Test(Erlang.Tests.AllocatorGatherOriginal434Names.Test, Erlang.Tests.AllocatorGatherOriginal434Checks.Run);
+Test(Erlang.Tests.AllocatorGatherOriginalNames.Test, Erlang.Tests.AllocatorGatherOriginalChecks.Run);
 
-Test(Erlang.Tests.AllocatorGatherHost434Names.HistTest, Erlang.Tests.AllocatorGatherHost434Checks.NifSpans);
+Test(Erlang.Tests.AllocatorGatherHostNames.HistTest, Erlang.Tests.AllocatorGatherHostChecks.NifSpans);
 
-Test(Erlang.Tests.AllocatorGatherHost434Names.ArrayTest, Erlang.Tests.AllocatorGatherHost434Checks.ArrayAndPersistent);
+Test(Erlang.Tests.AllocatorGatherHostNames.ArrayTest, Erlang.Tests.AllocatorGatherHostChecks.ArrayAndPersistent);
 
-Test(Erlang.Tests.AllocatorGatherHost434Names.RetirementTest, Erlang.Tests.AllocatorGatherHost434Checks.PhysicalRetirement);
+Test(Erlang.Tests.AllocatorGatherHostNames.RetirementTest, Erlang.Tests.AllocatorGatherHostChecks.PhysicalRetirement);
 
-Test(Erlang.Tests.DistChannel429HostNames.SameTest, Erlang.Tests.DistChannel429HostChecks.Same);
+Test(Erlang.Tests.DistChannelHostNames.SameTest, Erlang.Tests.DistChannelHostChecks.Same);
 
-Test(Erlang.Tests.DistChannel429HostNames.CrossTest, Erlang.Tests.DistChannel429HostChecks.Cross);
+Test(Erlang.Tests.DistChannelHostNames.CrossTest, Erlang.Tests.DistChannelHostChecks.Cross);
 
-Test(Erlang.Tests.DistChannel429HostNames.GenerationTest, Erlang.Tests.DistChannel429HostChecks.Generation);
+Test(Erlang.Tests.DistChannelHostNames.GenerationTest, Erlang.Tests.DistChannelHostChecks.Generation);
 
-Test(Erlang.Tests.DistChannel429HostNames.LegacyTest, Erlang.Tests.DistChannel429HostChecks.Legacy);
+Test(Erlang.Tests.DistChannelHostNames.LegacyTest, Erlang.Tests.DistChannelHostChecks.Legacy);
 
-Test(Erlang.Tests.DistChannelOriginal429Names.Test, Erlang.Tests.DistChannelOriginal429Checks.Run);
+Test(Erlang.Tests.DistChannelOriginalNames.Test, Erlang.Tests.DistChannelOriginalChecks.Run);
 
-Test(Erlang.Tests.DistSpawn430HostNames.ErrorTest, Erlang.Tests.DistSpawn430HostChecks.Errors);
+Test(Erlang.Tests.DistSpawnHostNames.ErrorTest, Erlang.Tests.DistSpawnHostChecks.Errors);
 
-Test(Erlang.Tests.DistSpawn430HostNames.RoundTripTest, Erlang.Tests.DistSpawn430HostChecks.RoundTrip);
+Test(Erlang.Tests.DistSpawnHostNames.RoundTripTest, Erlang.Tests.DistSpawnHostChecks.RoundTrip);
 
-Test(Erlang.Tests.DistSpawn430HostNames.FrontierTest, Erlang.Tests.DistSpawn430HostChecks.Frontier);
+Test(Erlang.Tests.DistSpawnHostNames.FrontierTest, Erlang.Tests.DistSpawnHostChecks.Frontier);
 
-Test(Erlang.Tests.DistSpawn430HostNames.AsyncTest, Erlang.Tests.DistSpawn430HostChecks.AsyncBusy);
+Test(Erlang.Tests.DistSpawnHostNames.AsyncTest, Erlang.Tests.DistSpawnHostChecks.AsyncBusy);
 
-Test(Erlang.Tests.DistributionProfileOriginal429Names.Test, Erlang.Tests.DistributionProfileOriginal429Checks.Run);
+Test(Erlang.Tests.DistributionProfileOriginalNames.Test, Erlang.Tests.DistributionProfileOriginalChecks.Run);
 
-Test(Erlang.Tests.DebugDispatch432Names.Test, Erlang.Tests.DebugDispatch432Checks.Run);
+Test(Erlang.Tests.DebugDispatchTestNames.Test, Erlang.Tests.DebugDispatchChecks.Run);
 
-Test(Erlang.Tests.DebugDispatchOriginal432Names.Test, Erlang.Tests.DebugDispatchOriginal432Checks.Run);
+Test(Erlang.Tests.DebugDispatchOriginalNames.Test, Erlang.Tests.DebugDispatchOriginalChecks.Run);
 
-Test(Erlang.Tests.DebugDispatch432Names.CloseTest, Erlang.Tests.DebugDispatch432LifecycleChecks.Run);
+Test(Erlang.Tests.DebugDispatchTestNames.CloseTest, Erlang.Tests.DebugDispatchLifecycleChecks.Run);
 
-Test(Erlang.Tests.DistributionProfile429Names.BindingTest, Erlang.Tests.DistributionProfile429Checks.Binding);
+Test(Erlang.Tests.DistributionProfileNames.BindingTest, Erlang.Tests.DistributionProfileChecks.Binding);
 
-Test(Erlang.Tests.DistributionProfile429Names.CodecTest, Erlang.Tests.DistributionProfile429Checks.Codec);
+Test(Erlang.Tests.DistributionProfileNames.CodecTest, Erlang.Tests.DistributionProfileChecks.Codec);
 
-Test(Erlang.Tests.DistributionProfile429Names.SourceTest, Erlang.Tests.DistributionProfile429Checks.OriginalReaders);
+Test(Erlang.Tests.DistributionProfileNames.SourceTest, Erlang.Tests.DistributionProfileChecks.OriginalReaders);
 
-Test(Erlang.Tests.HamtIndex429HostNames.Graph, Erlang.Tests.HamtIndex429HostChecks.Graph);
+Test(Erlang.Tests.HamtIndexHostNames.Graph, Erlang.Tests.HamtIndexHostChecks.Graph);
 
-Test(Erlang.Tests.HamtIndex429HostNames.Lifetime, Erlang.Tests.HamtIndex429HostChecks.Lifetime);
+Test(Erlang.Tests.HamtIndexHostNames.Lifetime, Erlang.Tests.HamtIndexHostChecks.Lifetime);
 
-Test(Erlang.Tests.HamtIndex429HostNames.Close, Erlang.Tests.HamtIndex429HostChecks.Close);
+Test(Erlang.Tests.HamtIndexHostNames.Close, Erlang.Tests.HamtIndexHostChecks.Close);
 
-Test(Erlang.Tests.ActorControlOwner428Names.Test, Erlang.Tests.ActorControlOwner428Checks.Exclusion);
+Test(Erlang.Tests.ActorControlOwnerNames.Test, Erlang.Tests.ActorControlOwnerChecks.Exclusion);
 
-Test(Erlang.Tests.SystemTaskOwner428Names.BindingTest, Erlang.Tests.SystemTaskOwner428Checks.Binding);
+Test(Erlang.Tests.SystemTaskOwnerNames.BindingTest, Erlang.Tests.SystemTaskOwnerChecks.Binding);
 
-Test(Erlang.Tests.SystemTaskOwner428Names.PriorityTest, Erlang.Tests.SystemTaskOwner428Checks.Priority);
+Test(Erlang.Tests.SystemTaskOwnerNames.PriorityTest, Erlang.Tests.SystemTaskOwnerChecks.Priority);
 
-Test(Erlang.Tests.SystemTaskOwner428Names.DeathTest, Erlang.Tests.SystemTaskOwner428Checks.Death);
+Test(Erlang.Tests.SystemTaskOwnerNames.DeathTest, Erlang.Tests.SystemTaskOwnerChecks.Death);
 
-Test(Erlang.Tests.SystemTaskOwner428Names.DirtyTest, Erlang.Tests.SystemTaskOwner428Checks.DirtySignals);
+Test(Erlang.Tests.SystemTaskOwnerNames.DirtyTest, Erlang.Tests.SystemTaskOwnerChecks.DirtySignals);
 
-Test(Erlang.Tests.HamtNative430Names.Graph, Erlang.Tests.HamtNative430Checks.Graph);
+Test(Erlang.Tests.HamtNativeTestNames.Graph, Erlang.Tests.HamtNativeChecks.Graph);
 
-Test(Erlang.Tests.HamtNative430Names.Types, Erlang.Tests.HamtNative430Checks.Types);
+Test(Erlang.Tests.HamtNativeTestNames.Types, Erlang.Tests.HamtNativeChecks.Types);
 
-Test(Erlang.Tests.HamtOriginal430Names.Test, Erlang.Tests.HamtOriginal430Checks.Run);
+Test(Erlang.Tests.HamtOriginalNames.Test, Erlang.Tests.HamtOriginalChecks.Run);
 
-Test(Erlang.Tests.InternalPortLoader428HostNames.StatusTest, Erlang.Tests.InternalPortLoader428HostChecks.StatusAndOwner);
+Test(Erlang.Tests.InternalPortLoaderHostNames.StatusTest, Erlang.Tests.InternalPortLoaderHostChecks.StatusAndOwner);
 
-Test(Erlang.Tests.InternalPortLoader428HostNames.PrepareTest, Erlang.Tests.InternalPortLoader428HostChecks.PreparedImage);
+Test(Erlang.Tests.InternalPortLoaderHostNames.PrepareTest, Erlang.Tests.InternalPortLoaderHostChecks.PreparedImage);
 
-Test(Erlang.Tests.InternalSpawnRequest429HostNames.StatusTest, Erlang.Tests.InternalSpawnRequest429HostChecks.StatusAndOwner);
+Test(Erlang.Tests.InternalSpawnRequestHostNames.StatusTest, Erlang.Tests.InternalSpawnRequestHostChecks.StatusAndOwner);
 
-Test(Erlang.Tests.InternalSpawnRequest429HostNames.AbandonTest, Erlang.Tests.InternalSpawnRequest429HostChecks.Abandonment);
+Test(Erlang.Tests.InternalSpawnRequestHostNames.AbandonTest, Erlang.Tests.InternalSpawnRequestHostChecks.Abandonment);
 
-Test(Erlang.Tests.InternalSpawnRequest429HostNames.OwnerTest, Erlang.Tests.InternalSpawnRequest429HostChecks.OwnerDeath);
+Test(Erlang.Tests.InternalSpawnRequestHostNames.OwnerTest, Erlang.Tests.InternalSpawnRequestHostChecks.OwnerDeath);
 
-Test(Erlang.Tests.InternalSpawnOriginal429Names.Test, Erlang.Tests.InternalSpawnOriginal429Checks.Run);
+Test(Erlang.Tests.InternalSpawnOriginalNames.Test, Erlang.Tests.InternalSpawnOriginalChecks.Run);
 
-Test(Erlang.Tests.InternalTextAux430HostNames.TextTest, Erlang.Tests.InternalTextAux430HostChecks.TextBudget);
+Test(Erlang.Tests.InternalTextAuxHostNames.TextTest, Erlang.Tests.InternalTextAuxHostChecks.TextBudget);
 
-Test(Erlang.Tests.InternalTextAux430HostNames.OwnerTest, Erlang.Tests.InternalTextAux430HostChecks.OwnerAndFailure);
+Test(Erlang.Tests.InternalTextAuxHostNames.OwnerTest, Erlang.Tests.InternalTextAuxHostChecks.OwnerAndFailure);
 
-Test(Erlang.Tests.InternalTextAux430HostNames.AuxiliaryTest, Erlang.Tests.InternalTextAux430HostChecks.AuxiliaryParticipants);
+Test(Erlang.Tests.InternalTextAuxHostNames.AuxiliaryTest, Erlang.Tests.InternalTextAuxHostChecks.AuxiliaryParticipants);
 
-Test(Erlang.Tests.InternalTextAuxOriginal430Names.Test, Erlang.Tests.InternalTextAuxOriginal430Checks.Run);
+Test(Erlang.Tests.InternalTextAuxOriginalNames.Test, Erlang.Tests.InternalTextAuxOriginalChecks.Run);
 
-Test(Erlang.Tests.InternalSystemCheck431HostNames.StatusTest, Erlang.Tests.InternalSystemCheck431HostChecks.StatusAndOwner);
+Test(Erlang.Tests.InternalSystemCheckHostNames.StatusTest, Erlang.Tests.InternalSystemCheckHostChecks.StatusAndOwner);
 
-Test(Erlang.Tests.InternalSystemCheck431HostNames.AckTest, Erlang.Tests.InternalSystemCheck431HostChecks.ActualAcks);
+Test(Erlang.Tests.InternalSystemCheckHostNames.AckTest, Erlang.Tests.InternalSystemCheckHostChecks.ActualAcks);
 
-Test(Erlang.Tests.InternalSystemCheck431HostNames.CancelTest, Erlang.Tests.InternalSystemCheck431HostChecks.CallerExitJoin);
+Test(Erlang.Tests.InternalSystemCheckHostNames.CancelTest, Erlang.Tests.InternalSystemCheckHostChecks.CallerExitJoin);
 
-Test(Erlang.Tests.InternalSystemCheckOriginal431Names.Test, Erlang.Tests.InternalSystemCheckOriginal431Checks.Run);
+Test(Erlang.Tests.InternalSystemCheckOriginalNames.Test, Erlang.Tests.InternalSystemCheckOriginalChecks.Run);
 
-Test(Erlang.Tests.SystemTasksOriginal428Names.Test, Erlang.Tests.SystemTasksOriginal428Checks.Run);
+Test(Erlang.Tests.SystemTasksOriginalNames.Test, Erlang.Tests.SystemTasksOriginalChecks.Run);
 
-Test(Erlang.Tests.ExportGlobalOriginal431Names.Test, Erlang.Tests.ExportGlobalOriginal431Checks.Run);
+Test(Erlang.Tests.ExportGlobalOriginalNames.Test, Erlang.Tests.ExportGlobalOriginalChecks.Run);
 
 Test(
 
-    Erlang.Tests.InternalGarbageCollection428HostNames.KernelTest,
+    Erlang.Tests.InternalGarbageCollectionHostNames.KernelTest,
 
-    Erlang.Tests.InternalGarbageCollection428HostChecks.Kernel
+    Erlang.Tests.InternalGarbageCollectionHostChecks.Kernel
 
 );
 
 Test(
 
-    Erlang.Tests.InternalGarbageCollection428HostNames.BindingTest,
+    Erlang.Tests.InternalGarbageCollectionHostNames.BindingTest,
 
-    Erlang.Tests.InternalGarbageCollection428HostChecks.Binding
-
-);
-
-Test(Erlang.Tests.InternalGcOriginal428Names.Test, Erlang.Tests.InternalGcOriginal428Checks.Run);
-
-
-
-Test(Erlang.Tests.InternalMonitor425HostNames.Test, Erlang.Tests.InternalMonitor425HostChecks.Run);
-
-
-
-Test(Erlang.Tests.TraceOriginIdentity427Names.IdentityTest, Erlang.Tests.TraceOriginIdentity427Checks.Identity);
-
-Test(Erlang.Tests.TraceOriginIdentity427Names.OriginTest, Erlang.Tests.TraceOriginIdentity427Checks.Origin);
-
-
-
-Test(Erlang.Tests.InternalTrace425HostNames.EventsTest, Erlang.Tests.InternalTrace425HostChecks.Events);
-
-Test(Erlang.Tests.InternalTrace425HostNames.CallsTest, Erlang.Tests.InternalTrace425HostChecks.Calls);
-
-Test(Erlang.Tests.InternalTrace425HostNames.LifetimeTest, Erlang.Tests.InternalTrace425HostChecks.Lifetime);
-
-
-
-Test(Erlang.Tests.MapKeysOriginal426Names.StorageTest, Erlang.Tests.MapKeysHost426Checks.Storage);
-
-Test(Erlang.Tests.MapKeysOriginal426Names.OwnerTest, Erlang.Tests.MapKeysHost426Checks.Ownership);
-
-Test(Erlang.Tests.MapKeysOriginal426Names.Test, Erlang.Tests.MapKeysOriginal426Checks.Run);
-
-Test(
-
-    Erlang.Tests.DebugDirtyAtomics595Names.ValueCase,
-
-    Erlang.Tests.DebugDirtyAtomics595Checks.CopiedWrapperSurvivesSourceDrop
+    Erlang.Tests.InternalGarbageCollectionHostChecks.Binding
 
 );
 
-Test(Erlang.Tests.DebugDirtyAtomics595Names.ForeignCase, Erlang.Tests.DebugDirtyAtomics595Checks.ForeignBeforeStale);
+Test(Erlang.Tests.InternalGcOriginalNames.Test, Erlang.Tests.InternalGcOriginalChecks.Run);
 
-Test(Erlang.Tests.DebugDirtyOriginal424Names.Test, Erlang.Tests.DebugDirtyOriginal424Checks.Run);
 
-Test(Erlang.Tests.DebugDirty424Names.Values, Erlang.Tests.DebugDirty424Checks.Values);
 
-Test(Erlang.Tests.DebugDirty424Names.Copies, Erlang.Tests.DebugDirty424Checks.Copies);
+Test(Erlang.Tests.InternalMonitorHostNames.Test, Erlang.Tests.InternalMonitorHostChecks.Run);
 
-Test(Erlang.Tests.DebugDirty424Names.Reschedule, Erlang.Tests.DebugDirty424Checks.Reschedule);
 
-Test(Erlang.Tests.DebugDirty424Names.Messages, Erlang.Tests.DebugDirty424Checks.Messages);
 
-Test(Erlang.Tests.DebugDirty424Names.Exiting, Erlang.Tests.DebugDirty424Checks.Exiting);
+Test(Erlang.Tests.TraceOriginIdentityNames.IdentityTest, Erlang.Tests.TraceOriginIdentityChecks.Identity);
 
-Test(Erlang.Tests.DebugDirty424Names.Binding, Erlang.Tests.DebugDirty424Checks.Binding);
+Test(Erlang.Tests.TraceOriginIdentityNames.OriginTest, Erlang.Tests.TraceOriginIdentityChecks.Origin);
 
-Test(Erlang.Tests.DebugSharing425Names.Graph, Erlang.Tests.DebugSharing425Checks.Graph);
 
-Test(Erlang.Tests.DebugSharing425Names.Storage, Erlang.Tests.DebugSharing425Checks.Storage);
 
-Test(Erlang.Tests.DebugSharing425Names.Functions, Erlang.Tests.DebugSharing425Checks.Functions);
+Test(Erlang.Tests.InternalTraceHostNames.EventsTest, Erlang.Tests.InternalTraceHostChecks.Events);
 
-Test(Erlang.Tests.DebugSharing425Names.Source, Erlang.Tests.DebugSharing425Checks.Source);
+Test(Erlang.Tests.InternalTraceHostNames.CallsTest, Erlang.Tests.InternalTraceHostChecks.Calls);
 
-Test(Erlang.Tests.DebugSharing425Names.Binding, Erlang.Tests.DebugSharing425Checks.Binding);
+Test(Erlang.Tests.InternalTraceHostNames.LifetimeTest, Erlang.Tests.InternalTraceHostChecks.Lifetime);
 
-Test(Erlang.Tests.DebugSharingOriginal425Names.Test, Erlang.Tests.DebugSharingOriginal425Checks.Run);
 
-Test(Erlang.Tests.DebugCode427Names.Owner, Erlang.Tests.DebugCode427Checks.Owner);
 
-Test(Erlang.Tests.DebugCode427Names.Values, Erlang.Tests.DebugCode427Checks.Values);
+Test(Erlang.Tests.MapKeysOriginalNames.StorageTest, Erlang.Tests.MapKeysHostChecks.Storage);
 
-Test(Erlang.Tests.DebugCodeOriginal427Names.Test, Erlang.Tests.DebugCodeOriginal427Checks.Run);
+Test(Erlang.Tests.MapKeysOriginalNames.OwnerTest, Erlang.Tests.MapKeysHostChecks.Ownership);
 
-Test(Erlang.Tests.DistDecode423Names.CacheTest, Erlang.Tests.DistDecode423Checks.Cache);
-
-Test(Erlang.Tests.DistDecode423Names.EpochTest, Erlang.Tests.DistDecode423Checks.Epoch);
-
-Test(Erlang.Tests.DistDecode423Names.LocalTest, Erlang.Tests.DistDecode423Checks.Local);
-
-Test(Erlang.Tests.DistDecode423Names.OwnerTest, Erlang.Tests.DistDecode423Checks.Owner);
-
-Test(Erlang.Tests.DistDecode423Names.RawAtomTest, Erlang.Tests.DistDecode423Checks.RawAtom);
-
-Test(Erlang.Tests.LocalFunctionScalars423Names.LocalTest, Erlang.Tests.LocalFunctionScalars423Checks.Local);
-
-Test(Erlang.Tests.LocalFunctionScalars423Names.ExportTest, Erlang.Tests.LocalFunctionScalars423Checks.Export);
-
-Test(Erlang.Tests.BeamfileMd5Host423Names.RawTest, Erlang.Tests.BeamfileMd5Host423Checks.Raw);
-
-Test(Erlang.Tests.BeamfileMd5Host423Names.OwnerTest, Erlang.Tests.BeamfileMd5Host423Checks.Owner);
-
-Test(Erlang.Tests.BeamfileMd5Host423Names.LiteralTest, Erlang.Tests.BeamfileMd5Host423Checks.Literals);
-
-Test(Erlang.Tests.BeamfileMd5WidthOriginal423Names.Test, Erlang.Tests.BeamfileMd5WidthOriginal423Checks.Run);
-
-Test(Erlang.Tests.BeamfileMd5Original423Names.Test, Erlang.Tests.BeamfileMd5Original423Checks.Run);
-
-Test(Erlang.Tests.DistDecodeOriginal423Names.Test, Erlang.Tests.DistDecodeOriginal423Checks.Run);
-
-Test(Erlang.Tests.DirtyQuery423Names.CpuTest, Erlang.Tests.DirtyQuery423Checks.Cpu);
-
-Test(Erlang.Tests.DirtyQuery423Names.IoTest, Erlang.Tests.DirtyQuery423Checks.Io);
-
-Test(Erlang.Tests.DirtyQuery423Names.BindingTest, Erlang.Tests.DirtyQuery423Checks.Binding);
-
-Test(Erlang.Tests.EtsCursorEnd420Names.Test, Erlang.Tests.EtsCursorEnd420Checks.Run);
-
-Test(Erlang.Tests.EtsCursors420Names.Binding, Erlang.Tests.EtsCursors420Checks.Binding);
-
-Test(Erlang.Tests.EtsCursors420Names.Tree, Erlang.Tests.EtsCursors420Checks.Tree);
-
-Test(Erlang.Tests.EtsCursors420Names.Hash, Erlang.Tests.EtsCursors420Checks.Hash);
-
-Test(Erlang.Tests.EtsCursors420Names.Mutable, Erlang.Tests.EtsCursors420Checks.Mutable);
-
-Test(Erlang.Tests.EtsCursorsOriginal420Names.Test, Erlang.Tests.EtsCursorsOriginal420Checks.Run);
-
-Test(Erlang.Tests.MatchSpecLeafOriginal420Names.Test, Erlang.Tests.MatchSpecLeafOriginal420Checks.Run);
-
-Test(Erlang.Tests.EtsIndex420Names.Binding, Erlang.Tests.EtsIndex420Checks.Binding);
-
-Test(Erlang.Tests.EtsIndex420Names.Buckets, Erlang.Tests.EtsIndex420Checks.Buckets);
-
-Test(Erlang.Tests.EtsIndex420Names.ExactIntegerKeys, Erlang.Tests.EtsIndex420Checks.ExactIntegerKeys);
-
-Test(Erlang.Tests.EtsIndex420Names.Fixed, Erlang.Tests.EtsIndex420Checks.Fixed);
-
-Test(Erlang.Tests.EtsIndex420Names.Death, Erlang.Tests.EtsIndex420Checks.Death);
-
-Test(Erlang.Tests.EtsIndex420Names.Mutations, Erlang.Tests.EtsIndex420Checks.Mutations);
-
-Test(Erlang.Tests.EtsIndexOriginal420Names.Test, Erlang.Tests.EtsIndexOriginal420Checks.Run);
-
-Test(Erlang.Tests.EtsAll420Names.Binding, Erlang.Tests.EtsAll420Checks.Binding);
-
-Test(Erlang.Tests.EtsAll420Names.Directory, Erlang.Tests.EtsAll420Checks.Directory);
-
-Test(Erlang.Tests.EtsAll420Names.Auxiliary, Erlang.Tests.EtsAll420Checks.Auxiliary);
-
-Test(Erlang.Tests.EtsAll420Names.Close, Erlang.Tests.EtsAll420Checks.Close);
-
-Test(Erlang.Tests.EtsAllOriginal420Names.Test, Erlang.Tests.EtsAllOriginal420Checks.Run);
-
-Test(Erlang.Tests.DirtyNative419Names.Lanes, Erlang.Tests.DirtyNative419Checks.Lanes);
-
-
-
-Test(Erlang.Tests.DirtyNative419Names.Cancellation, Erlang.Tests.DirtyNative419Checks.Cancellation);
-
-
-
-Test(Erlang.Tests.DirtyNative419Names.Close, Erlang.Tests.DirtyNative419Checks.Close);
-
-
-
-Test(Erlang.Tests.DirtyNative419Names.Roots, Erlang.Tests.DirtyNative419Checks.Roots);
-
-
-
-Test(Erlang.Tests.DirtyNative419Names.Shutdown, Erlang.Tests.DirtyNative419Checks.Shutdown);
-
-
-
-Test(Erlang.Tests.DebugDirtyRouting420Names.Test, Erlang.Tests.DebugDirtyRouting420Checks.Run);
-
-
-
-Test(Erlang.Tests.DebugLoggerLiveness420Names.Test, Erlang.Tests.DebugLoggerLiveness420Checks.Run);
-
-
-
-Test(Erlang.Tests.DebugInternal420Names.SourceTest, Erlang.Tests.DebugInternal420Checks.Source);
-
-
-
-
-
-Test(Erlang.Tests.DebugInternal420Names.OwnerTest, Erlang.Tests.DebugInternal420Checks.Owner);
-
-
-
-
-
-Test(Erlang.Tests.DebugInternal420Names.WarningTest, Erlang.Tests.DebugInternal420Checks.Warning);
-
-
-
-
-
-Test(Erlang.Tests.DebugInternalOriginal420Names.Test, Erlang.Tests.DebugInternalOriginal420Checks.Run);
-
-
-
-
-
-Test(Erlang.Tests.DebugSame420HostNames.SourceTest, Erlang.Tests.DebugSame420HostChecks.Source);
-
-
-
-Test(Erlang.Tests.DebugSame420HostNames.OwnerTest, Erlang.Tests.DebugSame420HostChecks.Owner);
-
-
-
-Test(Erlang.Tests.DebugSameOriginal420Names.Test, Erlang.Tests.DebugSameOriginal420Checks.Run);
-
-
-
-Test(Erlang.Tests.DebugUnaligned421Names.SourceTest, Erlang.Tests.DebugUnaligned421Checks.Source);
-
-
-
-Test(Erlang.Tests.DebugUnaligned421Names.OwnerTest, Erlang.Tests.DebugUnaligned421Checks.Owner);
-
-
-
-Test(Erlang.Tests.DebugUnalignedOriginal421Names.Test, Erlang.Tests.DebugUnalignedOriginal421Checks.Run);
-
-
-
-
-
-Test(Erlang.Tests.DebugLocks419Names.SourceTest, Erlang.Tests.DebugLocks419Checks.Source);
-
-Test(Erlang.Tests.DebugLocks419Names.OwnerTest, Erlang.Tests.DebugLocks419Checks.Owner);
-
-Test(Erlang.Tests.DebugLocksOriginal419Names.Test, Erlang.Tests.DebugLocksOriginal419Checks.Run);
-
-Test(Erlang.Tests.EtsCompiledOriginal419Names.StrictTest, Erlang.Tests.EtsCompiledOriginal419Checks.Strict);
-
-Test(Erlang.Tests.EtsCompiledOriginal419Names.OwnTest, Erlang.Tests.EtsCompiledOriginal419Checks.Own);
-
-Test(Erlang.Tests.InternalOwner419HostNames.ResetTest, Erlang.Tests.InternalOwner419HostChecks.Reset);
-
-Test(Erlang.Tests.InternalOwner419HostNames.CursorTest, Erlang.Tests.InternalOwner419HostChecks.Cursor);
-
-Test(Erlang.Tests.InternalOwnerOriginal419Names.Test, Erlang.Tests.InternalOwnerOriginal419Checks.Run);
-
-Test(Erlang.Tests.EtsNewHeirOriginal419Names.Test, Erlang.Tests.EtsNewHeirOriginal419Checks.Run);
-
-Test(Erlang.Tests.EtsNewHeir419Names.Lifetime, Erlang.Tests.EtsNewHeir419Checks.Lifetime);
-
-Test(Erlang.Tests.EtsNewHeir419Names.Rollback, Erlang.Tests.EtsNewHeir419Checks.Rollback);
-
-Test(Erlang.Tests.EtsCompiled419Names.BasicTest, Erlang.Tests.EtsCompiled419Checks.Basic);
-
-Test(Erlang.Tests.EtsCompiled419Names.CanonicalTest, Erlang.Tests.EtsCompiled419Checks.Canonical);
-
-Test(Erlang.Tests.EtsCompiled419Names.TrapTest, Erlang.Tests.EtsCompiled419Checks.Trap);
-
-Test(Erlang.Tests.EtsCompiled419Names.OwnerTest, Erlang.Tests.EtsCompiled419OwnerChecks.Run);
-
-Test(Erlang.Tests.EtsCompiled419Names.LifetimeTest, Erlang.Tests.EtsCompiled419LifetimeChecks.Run);
-
-Test(Erlang.Tests.EtsHeir419HostNames.Lifetime, Erlang.Tests.EtsHeir419HostChecks.Lifetime);
-
-Test(Erlang.Tests.EtsHeir419HostNames.AtomicQueue, Erlang.Tests.EtsHeir419HostChecks.AtomicQueue);
-
-Test(Erlang.Tests.EtsHeir419HostNames.DeadHeir, Erlang.Tests.EtsHeir419HostChecks.DeadHeir);
-
-Test(Erlang.Tests.EtsHeir419HostNames.Options, Erlang.Tests.EtsHeir419HostChecks.Options);
-
-Test(Erlang.Tests.EtsHeir419HostNames.Monitor, Erlang.Tests.EtsHeir419MonitorChecks.Run);
-
-Test(Erlang.Tests.EtsHeir419HostNames.Lease, Erlang.Tests.EtsHeir419LeaseChecks.Run);
-
-Test(Erlang.Tests.EtsHeir419HostNames.Deferred, Erlang.Tests.EtsHeir419DeferredChecks.Run);
-
-Test(Erlang.Tests.EtsHeirOriginal419Names.Test, Erlang.Tests.EtsHeirOriginal419Checks.Run);
-
-Test(Erlang.Tests.EtsRename418HostNames.Basics, Erlang.Tests.EtsRename418HostChecks.Basics);
-
-Test(Erlang.Tests.EtsRename418HostNames.Access, Erlang.Tests.EtsRename418HostChecks.Access);
-
-Test(Erlang.Tests.EtsRename418HostNames.RetiredName, Erlang.Tests.EtsRename418HostChecks.RetiredName);
-
-Test(Erlang.Tests.EtsRename418HostNames.Admission, Erlang.Tests.EtsRename418HostChecks.Admission);
-
-Test(Erlang.Tests.EtsRenameOriginal418Names.Test, Erlang.Tests.EtsRenameOriginal418Checks.Run);
-
-Test(Erlang.Tests.BeamfileChunkOriginal418Names.Test, Erlang.Tests.BeamfileChunkOriginal418Checks.Run);
-
-Test(Erlang.Tests.DebuggerOriginal413Names.Test, Erlang.Tests.DebuggerOriginal413Checks.Default);
-
-Test(Erlang.Tests.StrictChain411Names.OrderTest, Erlang.Tests.StrictChain411Checks.OrderAndMixedImports);
-
-Test(Erlang.Tests.StrictChain411Names.RefusalTest, Erlang.Tests.StrictChain411Checks.Refusals);
-
-Test(Erlang.Tests.StrictChain411Names.PreCanceledTest, Erlang.Tests.StrictChain411Checks.PreCanceled);
-
-Test(Erlang.Tests.StrictChain411Names.HeldTest, Erlang.Tests.StrictChain411Checks.CancelActualBlockedCallback);
-
-Test(Erlang.Tests.PrimFileEncoding410Names.RoutingTest, Erlang.Tests.PrimFileEncoding410Checks.Routing);
-
-Test(Erlang.Tests.PrimFileEncoding410Names.WordTest, Erlang.Tests.PrimFileEncoding410Checks.Words);
-
-Test(Erlang.Tests.PrimFileEncoding410Names.NormalizeTest, Erlang.Tests.PrimFileEncoding410Checks.NormalizeSource);
-
-Test(Erlang.Tests.PrimFileWindows410HostNames.Test, Erlang.Tests.PrimFileWindows410HostChecks.Run);
-
-tests.Add((Erlang.Tests.NativeProvider408Names.DefaultTest, Erlang.Tests.NativeProvider408Checks.DefaultUnchanged));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.ActualTest, Erlang.Tests.NativeProvider408Checks.ConfiguredActual));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.InvalidTest, Erlang.Tests.NativeProvider408Checks.InvalidAndForeign));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.SourceTest, Erlang.Tests.NativeProvider408Checks.ExistingSourceRefused));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.DriftTest, Erlang.Tests.NativeProvider408Checks.IdempotentAndDriftRefused));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.RollbackTest, Erlang.Tests.NativeProvider408Checks.OuterRollback));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.StubTest, Erlang.Tests.NativeProvider408Checks.WholeStubRefused));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.LifecycleTest, Erlang.Tests.NativeProvider408Checks.Lifecycle));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.FactoryTest, Erlang.Tests.NativeProvider408Checks.FactoryGuards));
-
-tests.Add((Erlang.Tests.NativeProvider408Names.ConsumerTest, Erlang.Tests.NativeProvider408ConsumerChecks.Run));
-
-
-
-Test(Erlang.Tests.EtsSelectOriginal409Names.Test, Erlang.Tests.EtsSelectOriginal409Checks.Whole);
-
-Test(Erlang.Tests.EtsSelect409Names.GeneralTest, Erlang.Tests.EtsSelect409Checks.General);
-
-Test(Erlang.Tests.EtsSelect409Names.ErrorTest, Erlang.Tests.EtsSelect409Checks.Errors);
-
-Test(Erlang.Tests.EtsSelect409Names.CopyTest, Erlang.Tests.EtsSelect409Checks.DetachedFunction);
-
-Test(Erlang.Tests.PersistentLifecycle408Names.Test, Erlang.Tests.PersistentLifecycle408Checks.Whole);
-
-
-
-Test(Erlang.Tests.EtsKernelOriginal407Names.Test, Erlang.Tests.EtsKernelOriginal407Checks.Whole);
+Test(Erlang.Tests.MapKeysOriginalNames.Test, Erlang.Tests.MapKeysOriginalChecks.Run);
 
 Test(
 
-    Erlang.Tests.PersistentTerm408HostNames.ValueTest,
+    Erlang.Tests.DebugDirtyAtomicsNames.ValueCase,
 
-    Erlang.Tests.PersistentTerm408HostChecks.ExactValues
+    Erlang.Tests.DebugDirtyAtomicsChecks.CopiedWrapperSurvivesSourceDrop
 
 );
 
+Test(Erlang.Tests.DebugDirtyAtomicsNames.ForeignCase, Erlang.Tests.DebugDirtyAtomicsChecks.ForeignBeforeStale);
+
+Test(Erlang.Tests.DebugDirtyOriginalNames.Test, Erlang.Tests.DebugDirtyOriginalChecks.Run);
+
+Test(Erlang.Tests.DebugDirtyTestNames.Values, Erlang.Tests.DebugDirtyChecks.Values);
+
+Test(Erlang.Tests.DebugDirtyTestNames.Copies, Erlang.Tests.DebugDirtyChecks.Copies);
+
+Test(Erlang.Tests.DebugDirtyTestNames.Reschedule, Erlang.Tests.DebugDirtyChecks.Reschedule);
+
+Test(Erlang.Tests.DebugDirtyTestNames.Messages, Erlang.Tests.DebugDirtyChecks.Messages);
+
+Test(Erlang.Tests.DebugDirtyTestNames.Exiting, Erlang.Tests.DebugDirtyChecks.Exiting);
+
+Test(Erlang.Tests.DebugDirtyTestNames.Binding, Erlang.Tests.DebugDirtyChecks.Binding);
+
+Test(Erlang.Tests.DebugSharingTestNames.Graph, Erlang.Tests.DebugSharingChecks.Graph);
+
+Test(Erlang.Tests.DebugSharingTestNames.Storage, Erlang.Tests.DebugSharingChecks.Storage);
+
+Test(Erlang.Tests.DebugSharingTestNames.Functions, Erlang.Tests.DebugSharingChecks.Functions);
+
+Test(Erlang.Tests.DebugSharingTestNames.Source, Erlang.Tests.DebugSharingChecks.Source);
+
+Test(Erlang.Tests.DebugSharingTestNames.Binding, Erlang.Tests.DebugSharingChecks.Binding);
+
+Test(Erlang.Tests.DebugSharingOriginalNames.Test, Erlang.Tests.DebugSharingOriginalChecks.Run);
+
+Test(Erlang.Tests.DebugCodeTestNames.Owner, Erlang.Tests.DebugCodeChecks.Owner);
+
+Test(Erlang.Tests.DebugCodeTestNames.Values, Erlang.Tests.DebugCodeChecks.Values);
+
+Test(Erlang.Tests.DebugCodeOriginalNames.Test, Erlang.Tests.DebugCodeOriginalChecks.Run);
+
+Test(Erlang.Tests.DistDecodeTestNames.CacheTest, Erlang.Tests.DistDecodeChecks.Cache);
+
+Test(Erlang.Tests.DistDecodeTestNames.EpochTest, Erlang.Tests.DistDecodeChecks.Epoch);
+
+Test(Erlang.Tests.DistDecodeTestNames.LocalTest, Erlang.Tests.DistDecodeChecks.Local);
+
+Test(Erlang.Tests.DistDecodeTestNames.OwnerTest, Erlang.Tests.DistDecodeChecks.Owner);
+
+Test(Erlang.Tests.DistDecodeTestNames.RawAtomTest, Erlang.Tests.DistDecodeChecks.RawAtom);
+
+Test(Erlang.Tests.LocalFunctionScalarsNames.LocalTest, Erlang.Tests.LocalFunctionScalarsChecks.Local);
+
+Test(Erlang.Tests.LocalFunctionScalarsNames.ExportTest, Erlang.Tests.LocalFunctionScalarsChecks.Export);
+
+Test(Erlang.Tests.BeamfileMd5HostNames.RawTest, Erlang.Tests.BeamfileMd5HostChecks.Raw);
+
+Test(Erlang.Tests.BeamfileMd5HostNames.OwnerTest, Erlang.Tests.BeamfileMd5HostChecks.Owner);
+
+Test(Erlang.Tests.BeamfileMd5HostNames.LiteralTest, Erlang.Tests.BeamfileMd5HostChecks.Literals);
+
+Test(Erlang.Tests.BeamfileMd5WidthOriginalNames.Test, Erlang.Tests.BeamfileMd5WidthOriginalChecks.Run);
+
+Test(Erlang.Tests.BeamfileMd5OriginalNames.Test, Erlang.Tests.BeamfileMd5OriginalChecks.Run);
+
+Test(Erlang.Tests.DistDecodeOriginalNames.Test, Erlang.Tests.DistDecodeOriginalChecks.Run);
+
+Test(Erlang.Tests.DirtyQueryTestNames.CpuTest, Erlang.Tests.DirtyQueryChecks.Cpu);
+
+Test(Erlang.Tests.DirtyQueryTestNames.IoTest, Erlang.Tests.DirtyQueryChecks.Io);
+
+Test(Erlang.Tests.DirtyQueryTestNames.BindingTest, Erlang.Tests.DirtyQueryChecks.Binding);
+
+Test(Erlang.Tests.EtsCursorEndNames.Test, Erlang.Tests.EtsCursorEndChecks.Run);
+
+Test(Erlang.Tests.EtsCursorsNames.Binding, Erlang.Tests.EtsCursorsChecks.Binding);
+
+Test(Erlang.Tests.EtsCursorsNames.Tree, Erlang.Tests.EtsCursorsChecks.Tree);
+
+Test(Erlang.Tests.EtsCursorsNames.Hash, Erlang.Tests.EtsCursorsChecks.Hash);
+
+Test(Erlang.Tests.EtsCursorsNames.Mutable, Erlang.Tests.EtsCursorsChecks.Mutable);
+
+Test(Erlang.Tests.EtsCursorsOriginalNames.Test, Erlang.Tests.EtsCursorsOriginalChecks.Run);
+
+Test(Erlang.Tests.MatchSpecLeafOriginalNames.Test, Erlang.Tests.MatchSpecLeafOriginalChecks.Run);
+
+Test(Erlang.Tests.EtsIndexTestNames.Binding, Erlang.Tests.EtsIndexChecks.Binding);
+
+Test(Erlang.Tests.EtsIndexTestNames.Buckets, Erlang.Tests.EtsIndexChecks.Buckets);
+
+Test(Erlang.Tests.EtsIndexTestNames.ExactIntegerKeys, Erlang.Tests.EtsIndexChecks.ExactIntegerKeys);
+
+Test(Erlang.Tests.EtsIndexTestNames.Fixed, Erlang.Tests.EtsIndexChecks.Fixed);
+
+Test(Erlang.Tests.EtsIndexTestNames.Death, Erlang.Tests.EtsIndexChecks.Death);
+
+Test(Erlang.Tests.EtsIndexTestNames.Mutations, Erlang.Tests.EtsIndexChecks.Mutations);
+
+Test(Erlang.Tests.EtsIndexOriginalNames.Test, Erlang.Tests.EtsIndexOriginalChecks.Run);
+
+Test(Erlang.Tests.EtsAllTestNames.Binding, Erlang.Tests.EtsAllChecks.Binding);
+
+Test(Erlang.Tests.EtsAllTestNames.Directory, Erlang.Tests.EtsAllChecks.Directory);
+
+Test(Erlang.Tests.EtsAllTestNames.Auxiliary, Erlang.Tests.EtsAllChecks.Auxiliary);
+
+Test(Erlang.Tests.EtsAllTestNames.Close, Erlang.Tests.EtsAllChecks.Close);
+
+Test(Erlang.Tests.EtsAllOriginalNames.Test, Erlang.Tests.EtsAllOriginalChecks.Run);
+
+Test(Erlang.Tests.DirtyNativeTestNames.Lanes, Erlang.Tests.DirtyNativeChecks.Lanes);
+
+
+
+Test(Erlang.Tests.DirtyNativeTestNames.Cancellation, Erlang.Tests.DirtyNativeChecks.Cancellation);
+
+
+
+Test(Erlang.Tests.DirtyNativeTestNames.Close, Erlang.Tests.DirtyNativeChecks.Close);
+
+
+
+Test(Erlang.Tests.DirtyNativeTestNames.Roots, Erlang.Tests.DirtyNativeChecks.Roots);
+
+
+
+Test(Erlang.Tests.DirtyNativeTestNames.Shutdown, Erlang.Tests.DirtyNativeChecks.Shutdown);
+
+
+
+Test(Erlang.Tests.DebugDirtyRoutingNames.Test, Erlang.Tests.DebugDirtyRoutingChecks.Run);
+
+
+
+Test(Erlang.Tests.DebugLoggerLivenessNames.Test, Erlang.Tests.DebugLoggerLivenessChecks.Run);
+
+
+
+Test(Erlang.Tests.DebugInternalTestNames.SourceTest, Erlang.Tests.DebugInternalChecks.Source);
+
+
+
+
+
+Test(Erlang.Tests.DebugInternalTestNames.OwnerTest, Erlang.Tests.DebugInternalChecks.Owner);
+
+
+
+
+
+Test(Erlang.Tests.DebugInternalTestNames.WarningTest, Erlang.Tests.DebugInternalChecks.Warning);
+
+
+
+
+
+Test(Erlang.Tests.DebugInternalOriginalNames.Test, Erlang.Tests.DebugInternalOriginalChecks.Run);
+
+
+
+
+
+Test(Erlang.Tests.DebugSameHostNames.SourceTest, Erlang.Tests.DebugSameHostChecks.Source);
+
+
+
+Test(Erlang.Tests.DebugSameHostNames.OwnerTest, Erlang.Tests.DebugSameHostChecks.Owner);
+
+
+
+Test(Erlang.Tests.DebugSameOriginalNames.Test, Erlang.Tests.DebugSameOriginalChecks.Run);
+
+
+
+Test(Erlang.Tests.DebugUnalignedNames.SourceTest, Erlang.Tests.DebugUnalignedChecks.Source);
+
+
+
+Test(Erlang.Tests.DebugUnalignedNames.OwnerTest, Erlang.Tests.DebugUnalignedChecks.Owner);
+
+
+
+Test(Erlang.Tests.DebugUnalignedOriginalNames.Test, Erlang.Tests.DebugUnalignedOriginalChecks.Run);
+
+
+
+
+
+Test(Erlang.Tests.DebugLocksNames.SourceTest, Erlang.Tests.DebugLocksChecks.Source);
+
+Test(Erlang.Tests.DebugLocksNames.OwnerTest, Erlang.Tests.DebugLocksChecks.Owner);
+
+Test(Erlang.Tests.DebugLocksOriginalNames.Test, Erlang.Tests.DebugLocksOriginalChecks.Run);
+
+Test(Erlang.Tests.EtsCompiledOriginalNames.StrictTest, Erlang.Tests.EtsCompiledOriginalChecks.Strict);
+
+Test(Erlang.Tests.EtsCompiledOriginalNames.OwnTest, Erlang.Tests.EtsCompiledOriginalChecks.Own);
+
+Test(Erlang.Tests.InternalOwnerHostNames.ResetTest, Erlang.Tests.InternalOwnerHostChecks.Reset);
+
+Test(Erlang.Tests.InternalOwnerHostNames.CursorTest, Erlang.Tests.InternalOwnerHostChecks.Cursor);
+
+Test(Erlang.Tests.InternalOwnerOriginalNames.Test, Erlang.Tests.InternalOwnerOriginalChecks.Run);
+
+Test(Erlang.Tests.EtsNewHeirOriginalNames.Test, Erlang.Tests.EtsNewHeirOriginalChecks.Run);
+
+Test(Erlang.Tests.EtsNewHeirNames.Lifetime, Erlang.Tests.EtsNewHeirChecks.Lifetime);
+
+Test(Erlang.Tests.EtsNewHeirNames.Rollback, Erlang.Tests.EtsNewHeirChecks.Rollback);
+
+Test(Erlang.Tests.EtsCompiledTestNames.BasicTest, Erlang.Tests.EtsCompiledChecks.Basic);
+
+Test(Erlang.Tests.EtsCompiledTestNames.CanonicalTest, Erlang.Tests.EtsCompiledChecks.Canonical);
+
+Test(Erlang.Tests.EtsCompiledTestNames.TrapTest, Erlang.Tests.EtsCompiledChecks.Trap);
+
+Test(Erlang.Tests.EtsCompiledTestNames.OwnerTest, Erlang.Tests.EtsCompiledOwnerChecks.Run);
+
+Test(Erlang.Tests.EtsCompiledTestNames.LifetimeTest, Erlang.Tests.EtsCompiledLifetimeChecks.Run);
+
+Test(Erlang.Tests.EtsHeirHostNames.Lifetime, Erlang.Tests.EtsHeirHostChecks.Lifetime);
+
+Test(Erlang.Tests.EtsHeirHostNames.AtomicQueue, Erlang.Tests.EtsHeirHostChecks.AtomicQueue);
+
+Test(Erlang.Tests.EtsHeirHostNames.DeadHeir, Erlang.Tests.EtsHeirHostChecks.DeadHeir);
+
+Test(Erlang.Tests.EtsHeirHostNames.Options, Erlang.Tests.EtsHeirHostChecks.Options);
+
+Test(Erlang.Tests.EtsHeirHostNames.Monitor, Erlang.Tests.EtsHeirMonitorChecks.Run);
+
+Test(Erlang.Tests.EtsHeirHostNames.Lease, Erlang.Tests.EtsHeirLeaseChecks.Run);
+
+Test(Erlang.Tests.EtsHeirHostNames.Deferred, Erlang.Tests.EtsHeirDeferredChecks.Run);
+
+Test(Erlang.Tests.EtsHeirOriginalNames.Test, Erlang.Tests.EtsHeirOriginalChecks.Run);
+
+Test(Erlang.Tests.EtsRenameHostNames.Basics, Erlang.Tests.EtsRenameHostChecks.Basics);
+
+Test(Erlang.Tests.EtsRenameHostNames.Access, Erlang.Tests.EtsRenameHostChecks.Access);
+
+Test(Erlang.Tests.EtsRenameHostNames.RetiredName, Erlang.Tests.EtsRenameHostChecks.RetiredName);
+
+Test(Erlang.Tests.EtsRenameHostNames.Admission, Erlang.Tests.EtsRenameHostChecks.Admission);
+
+Test(Erlang.Tests.EtsRenameOriginalNames.Test, Erlang.Tests.EtsRenameOriginalChecks.Run);
+
+Test(Erlang.Tests.BeamfileChunkOriginalNames.Test, Erlang.Tests.BeamfileChunkOriginalChecks.Run);
+
+Test(Erlang.Tests.DebuggerOriginalNames.Test, Erlang.Tests.DebuggerOriginalChecks.Default);
+
+Test(Erlang.Tests.StrictChainNames.OrderTest, Erlang.Tests.StrictChainChecks.OrderAndMixedImports);
+
+Test(Erlang.Tests.StrictChainNames.RefusalTest, Erlang.Tests.StrictChainChecks.Refusals);
+
+Test(Erlang.Tests.StrictChainNames.PreCanceledTest, Erlang.Tests.StrictChainChecks.PreCanceled);
+
+Test(Erlang.Tests.StrictChainNames.HeldTest, Erlang.Tests.StrictChainChecks.CancelActualBlockedCallback);
+
+Test(Erlang.Tests.PrimFileEncodingTestNames.RoutingTest, Erlang.Tests.PrimFileEncodingChecks.Routing);
+
+Test(Erlang.Tests.PrimFileEncodingTestNames.WordTest, Erlang.Tests.PrimFileEncodingChecks.Words);
+
+Test(Erlang.Tests.PrimFileEncodingTestNames.NormalizeTest, Erlang.Tests.PrimFileEncodingChecks.NormalizeSource);
+
+Test(Erlang.Tests.PrimFileWindowsHostNames.Test, Erlang.Tests.PrimFileWindowsHostChecks.Run);
+
+tests.Add((Erlang.Tests.NativeProviderNames.DefaultTest, Erlang.Tests.NativeProviderChecks.DefaultUnchanged));
+
+tests.Add((Erlang.Tests.NativeProviderNames.ActualTest, Erlang.Tests.NativeProviderChecks.ConfiguredActual));
+
+tests.Add((Erlang.Tests.NativeProviderNames.InvalidTest, Erlang.Tests.NativeProviderChecks.InvalidAndForeign));
+
+tests.Add((Erlang.Tests.NativeProviderNames.SourceTest, Erlang.Tests.NativeProviderChecks.ExistingSourceRefused));
+
+tests.Add((Erlang.Tests.NativeProviderNames.DriftTest, Erlang.Tests.NativeProviderChecks.IdempotentAndDriftRefused));
+
+tests.Add((Erlang.Tests.NativeProviderNames.RollbackTest, Erlang.Tests.NativeProviderChecks.OuterRollback));
+
+tests.Add((Erlang.Tests.NativeProviderNames.StubTest, Erlang.Tests.NativeProviderChecks.WholeStubRefused));
+
+tests.Add((Erlang.Tests.NativeProviderNames.LifecycleTest, Erlang.Tests.NativeProviderChecks.Lifecycle));
+
+tests.Add((Erlang.Tests.NativeProviderNames.FactoryTest, Erlang.Tests.NativeProviderChecks.FactoryGuards));
+
+tests.Add((Erlang.Tests.NativeProviderNames.ConsumerTest, Erlang.Tests.NativeProviderConsumerChecks.Run));
+
+
+
+Test(Erlang.Tests.EtsSelectOriginalNames.Test, Erlang.Tests.EtsSelectOriginalChecks.Whole);
+
+Test(Erlang.Tests.EtsSelectNames.GeneralTest, Erlang.Tests.EtsSelectChecks.General);
+
+Test(Erlang.Tests.EtsSelectNames.ErrorTest, Erlang.Tests.EtsSelectChecks.Errors);
+
+Test(Erlang.Tests.EtsSelectNames.CopyTest, Erlang.Tests.EtsSelectChecks.DetachedFunction);
+
+Test(Erlang.Tests.PersistentLifecycleNames.Test, Erlang.Tests.PersistentLifecycleChecks.Whole);
+
+
+
+Test(Erlang.Tests.EtsKernelOriginalNames.Test, Erlang.Tests.EtsKernelOriginalChecks.Whole);
+
 Test(
 
-    Erlang.Tests.PersistentTerm408HostNames.LifetimeTest,
+    Erlang.Tests.PersistentTermHostNames.ValueTest,
 
-    Erlang.Tests.PersistentTerm408HostChecks.ProcessIndependentAndAtomicNew
+    Erlang.Tests.PersistentTermHostChecks.ExactValues
 
 );
 
 Test(
 
-    Erlang.Tests.PersistentTerm408HostNames.LeaseTest,
+    Erlang.Tests.PersistentTermHostNames.LifetimeTest,
 
-    Erlang.Tests.PersistentTerm408HostChecks.RetiredReaderAndClose
-
-);
-
-Test(
-
-    Erlang.Tests.FunEntryPublication407Names.HistoryTest,
-
-    Erlang.Tests.FunEntryPublication407Checks.History
+    Erlang.Tests.PersistentTermHostChecks.ProcessIndependentAndAtomicNew
 
 );
 
 Test(
 
-    Erlang.Tests.FunEntryPublication407Names.PreflightTest,
+    Erlang.Tests.PersistentTermHostNames.LeaseTest,
 
-    Erlang.Tests.FunEntryPublication407Checks.Preflight
-
-);
-
-Test(
-
-    Erlang.Tests.FunEntryPublication407Names.ConcurrencyTest,
-
-    Erlang.Tests.FunEntryPublication407Checks.LockOrder
-
-);
-
-Test(Erlang.Tests.EtsKeyKernel407Names.DefaultTest, Erlang.Tests.EtsKeyKernel407Checks.CodeServerDefaultVectors);
-
-Test(Erlang.Tests.EtsKeyKernel407Names.KindsTest, Erlang.Tests.EtsKeyKernel407Checks.FourFamiliesAndAtomicBatch);
-
-Test(Erlang.Tests.EtsKeyKernel407Names.AccessTest, Erlang.Tests.EtsKeyKernel407Checks.ProtectionAndPublicDelete);
-
-
-
-Test(
-
-    Erlang.Tests.OwnedFunctionOriginal407Names.Test,
-
-    Erlang.Tests.OwnedFunctionOriginal407Checks.Whole
+    Erlang.Tests.PersistentTermHostChecks.RetiredReaderAndClose
 
 );
 
 Test(
 
-    Erlang.Tests.GuestStoredFunction407Names.AstTest,
+    Erlang.Tests.FunEntryPublicationNames.HistoryTest,
 
-    Erlang.Tests.GuestStoredFunction407Checks.SourceAndExternal
-
-);
-
-Test(
-
-    Erlang.Tests.GuestStoredFunction407Names.RestoredTest,
-
-    Erlang.Tests.GuestStoredFunction407Checks.RestoredHasNoReadCallback
+    Erlang.Tests.FunEntryPublicationChecks.History
 
 );
 
 Test(
 
-    Erlang.Tests.GuestStoredFunction407Names.BeamTest,
+    Erlang.Tests.FunEntryPublicationNames.PreflightTest,
 
-    Erlang.Tests.GuestStoredFunction407Checks.OriginalBeamRestored
-
-);
-
-Test(Erlang.Tests.EtsRetirement407Names.OwnerTest, Erlang.Tests.EtsRetirement407Checks.OwnerDown);
-
-Test(Erlang.Tests.EtsRetirement407Names.DeleteTest, Erlang.Tests.EtsRetirement407Checks.ExplicitDelete);
-
-Test(Erlang.Tests.EtsRetirement407Names.LeaseTest, Erlang.Tests.EtsRetirement407Checks.SparseAndReader);
-
-Test(Erlang.Tests.EtsRetirement407Names.ShutdownTest, Erlang.Tests.EtsRetirement407Checks.GlobalShutdown);
-
-Test(
-
-    Erlang.Tests.BeamStoredFunction406Names.GraphTest,
-
-    Erlang.Tests.BeamStoredFunction406Checks.GraphAndAuthenticity
+    Erlang.Tests.FunEntryPublicationChecks.Preflight
 
 );
 
 Test(
 
-    Erlang.Tests.BeamStoredFunction406Names.PurgeTest,
+    Erlang.Tests.FunEntryPublicationNames.ConcurrencyTest,
 
-    Erlang.Tests.BeamStoredFunction406Checks.OriginalImageAndPurge
-
-);
-
-Test(Erlang.Tests.EtsPayloadDrop406Names.LeaseTest, Erlang.Tests.EtsPayloadDrop406Checks.LastReadLeaseRoots);
-
-Test(Erlang.Tests.EtsPayloadDrop406Names.CopyTest, Erlang.Tests.EtsPayloadDrop406Checks.CopyOutRoots);
-
-Test(
-
-    Erlang.Tests.EtsFoundation405Names.GraphTest,
-
-    Erlang.Tests.EtsFoundation405Checks.DetachedGraphAndRollback
+    Erlang.Tests.FunEntryPublicationChecks.LockOrder
 
 );
 
+Test(Erlang.Tests.EtsKeyKernelNames.DefaultTest, Erlang.Tests.EtsKeyKernelChecks.CodeServerDefaultVectors);
+
+Test(Erlang.Tests.EtsKeyKernelNames.KindsTest, Erlang.Tests.EtsKeyKernelChecks.FourFamiliesAndAtomicBatch);
+
+Test(Erlang.Tests.EtsKeyKernelNames.AccessTest, Erlang.Tests.EtsKeyKernelChecks.ProtectionAndPublicDelete);
+
+
+
 Test(
 
-    Erlang.Tests.EtsFoundation405Names.LifetimeTest,
+    Erlang.Tests.OwnedFunctionOriginalNames.Test,
 
-    Erlang.Tests.EtsFoundation405Checks.IdentityAndOwnerDeath
+    Erlang.Tests.OwnedFunctionOriginalChecks.Whole
 
 );
 
 Test(
 
-    Erlang.Tests.EtsFoundation405Names.ResourceTest,
+    Erlang.Tests.GuestStoredFunctionNames.AstTest,
 
-    Erlang.Tests.EtsFoundation405Checks.ResourceRetentionAndReadLease
-
-);
-
-Test(
-
-    Erlang.Tests.EtsFoundation405Names.CancellationTest,
-
-    Erlang.Tests.EtsFoundation405Checks.CancellationCloseAndHalt
+    Erlang.Tests.GuestStoredFunctionChecks.SourceAndExternal
 
 );
 
 Test(
 
-    Erlang.Tests.IoPrintableOriginal404Names.DefaultTest,
+    Erlang.Tests.GuestStoredFunctionNames.RestoredTest,
 
-    Erlang.Tests.IoPrintableOriginal404Checks.Default
-
-);
-
-Test(
-
-    Erlang.Tests.IoPrintableOriginal404Names.Latin1Test,
-
-    Erlang.Tests.IoPrintableOriginal404Checks.Latin1
+    Erlang.Tests.GuestStoredFunctionChecks.RestoredHasNoReadCallback
 
 );
 
 Test(
 
-    Erlang.Tests.IoPrintableOriginal404Names.UnicodeTest,
+    Erlang.Tests.GuestStoredFunctionNames.BeamTest,
 
-    Erlang.Tests.IoPrintableOriginal404Checks.Unicode
+    Erlang.Tests.GuestStoredFunctionChecks.OriginalBeamRestored
+
+);
+
+Test(Erlang.Tests.EtsRetirementNames.OwnerTest, Erlang.Tests.EtsRetirementChecks.OwnerDown);
+
+Test(Erlang.Tests.EtsRetirementNames.DeleteTest, Erlang.Tests.EtsRetirementChecks.ExplicitDelete);
+
+Test(Erlang.Tests.EtsRetirementNames.LeaseTest, Erlang.Tests.EtsRetirementChecks.SparseAndReader);
+
+Test(Erlang.Tests.EtsRetirementNames.ShutdownTest, Erlang.Tests.EtsRetirementChecks.GlobalShutdown);
+
+Test(
+
+    Erlang.Tests.BeamStoredFunctionNames.GraphTest,
+
+    Erlang.Tests.BeamStoredFunctionChecks.GraphAndAuthenticity
 
 );
 
 Test(
 
-    Erlang.Tests.IoPrintableRange404Names.Test,
+    Erlang.Tests.BeamStoredFunctionNames.PurgeTest,
 
-    Erlang.Tests.IoPrintableRange404Checks.Run
+    Erlang.Tests.BeamStoredFunctionChecks.OriginalImageAndPurge
+
+);
+
+Test(Erlang.Tests.EtsPayloadDropNames.LeaseTest, Erlang.Tests.EtsPayloadDropChecks.LastReadLeaseRoots);
+
+Test(Erlang.Tests.EtsPayloadDropNames.CopyTest, Erlang.Tests.EtsPayloadDropChecks.CopyOutRoots);
+
+Test(
+
+    Erlang.Tests.EtsFoundationNames.GraphTest,
+
+    Erlang.Tests.EtsFoundationChecks.DetachedGraphAndRollback
+
+);
+
+Test(
+
+    Erlang.Tests.EtsFoundationNames.LifetimeTest,
+
+    Erlang.Tests.EtsFoundationChecks.IdentityAndOwnerDeath
+
+);
+
+Test(
+
+    Erlang.Tests.EtsFoundationNames.ResourceTest,
+
+    Erlang.Tests.EtsFoundationChecks.ResourceRetentionAndReadLease
+
+);
+
+Test(
+
+    Erlang.Tests.EtsFoundationNames.CancellationTest,
+
+    Erlang.Tests.EtsFoundationChecks.CancellationCloseAndHalt
+
+);
+
+Test(
+
+    Erlang.Tests.IoPrintableOriginalNames.DefaultTest,
+
+    Erlang.Tests.IoPrintableOriginalChecks.Default
+
+);
+
+Test(
+
+    Erlang.Tests.IoPrintableOriginalNames.Latin1Test,
+
+    Erlang.Tests.IoPrintableOriginalChecks.Latin1
+
+);
+
+Test(
+
+    Erlang.Tests.IoPrintableOriginalNames.UnicodeTest,
+
+    Erlang.Tests.IoPrintableOriginalChecks.Unicode
+
+);
+
+Test(
+
+    Erlang.Tests.IoPrintableRangeNames.Test,
+
+    Erlang.Tests.IoPrintableRangeChecks.Run
 
 );
 
@@ -2182,41 +2182,41 @@ Test(
 
 Test(
 
-    Erlang.Tests.IdentifierOriginal403Names.PidTest,
+    Erlang.Tests.IdentifierOriginalNames.PidTest,
 
-    Erlang.Tests.IdentifierOriginal403Checks.PidWhole
-
-);
-
-Test(
-
-    Erlang.Tests.IdentifierOriginal403Names.PortTest,
-
-    Erlang.Tests.IdentifierOriginal403Checks.PortWhole
+    Erlang.Tests.IdentifierOriginalChecks.PidWhole
 
 );
 
 Test(
 
-    Erlang.Tests.IdentifierOriginal403Names.ReferenceTest,
+    Erlang.Tests.IdentifierOriginalNames.PortTest,
 
-    Erlang.Tests.IdentifierOriginal403Checks.ReferenceWhole
-
-);
-
-Test(
-
-    Erlang.Tests.IdentifierOriginal403Names.FunctionPidTest,
-
-    Erlang.Tests.IdentifierOriginal403Checks.FunctionPidWhole
+    Erlang.Tests.IdentifierOriginalChecks.PortWhole
 
 );
 
 Test(
 
-    Erlang.Tests.IdentifierOriginal403Names.NestedFunctionReferenceTest,
+    Erlang.Tests.IdentifierOriginalNames.ReferenceTest,
 
-    Erlang.Tests.IdentifierOriginal403Checks.NestedFunctionReferenceWhole
+    Erlang.Tests.IdentifierOriginalChecks.ReferenceWhole
+
+);
+
+Test(
+
+    Erlang.Tests.IdentifierOriginalNames.FunctionPidTest,
+
+    Erlang.Tests.IdentifierOriginalChecks.FunctionPidWhole
+
+);
+
+Test(
+
+    Erlang.Tests.IdentifierOriginalNames.NestedFunctionReferenceTest,
+
+    Erlang.Tests.IdentifierOriginalChecks.NestedFunctionReferenceWhole
 
 );
 
@@ -2364,25 +2364,25 @@ Test(
 
 Test(
 
-    Erlang.Tests.DistributionOriginal402Names.CoreTest,
+    Erlang.Tests.DistributionOriginalNames.CoreTest,
 
-    Erlang.Tests.DistributionOriginal402Checks.CorePortable
-
-);
-
-Test(
-
-    Erlang.Tests.DistributionOriginal402Names.ConnectedTest,
-
-    Erlang.Tests.DistributionOriginal402Checks.ConnectedPortable
+    Erlang.Tests.DistributionOriginalChecks.CorePortable
 
 );
 
 Test(
 
-    Erlang.Tests.DistributionOriginal402Names.ReuseTest,
+    Erlang.Tests.DistributionOriginalNames.ConnectedTest,
 
-    Erlang.Tests.DistributionOriginal402Checks.CreationReuse
+    Erlang.Tests.DistributionOriginalChecks.ConnectedPortable
+
+);
+
+Test(
+
+    Erlang.Tests.DistributionOriginalNames.ReuseTest,
+
+    Erlang.Tests.DistributionOriginalChecks.CreationReuse
 
 );
 
@@ -2422,41 +2422,41 @@ Test(
 
 Test(
 
-    Erlang.Tests.DistributionState402Names.PendingTest,
+    Erlang.Tests.DistributionStateNames.PendingTest,
 
-    Erlang.Tests.DistributionState402Checks.PendingIdleStaleAndForeign
-
-);
-
-Test(
-
-    Erlang.Tests.DistributionState402Names.CreationTest,
-
-    Erlang.Tests.DistributionState402Checks.CreationAndConnected
+    Erlang.Tests.DistributionStateChecks.PendingIdleStaleAndForeign
 
 );
 
 Test(
 
-    Erlang.Tests.DistributionState402Names.ExitingTest,
+    Erlang.Tests.DistributionStateNames.CreationTest,
 
-    Erlang.Tests.DistributionState402Checks.RealExitingTransition
-
-);
-
-Test(
-
-    Erlang.Tests.NativeStubShape400Names.Test,
-
-    Erlang.Tests.NativeStubShape400Checks.Run
+    Erlang.Tests.DistributionStateChecks.CreationAndConnected
 
 );
 
 Test(
 
-    Erlang.Tests.ExternalTermTraversal400Names.Test,
+    Erlang.Tests.DistributionStateNames.ExitingTest,
 
-    Erlang.Tests.ExternalTermTraversal400Checks.Run
+    Erlang.Tests.DistributionStateChecks.RealExitingTransition
+
+);
+
+Test(
+
+    Erlang.Tests.NativeStubShapeNames.Test,
+
+    Erlang.Tests.NativeStubShapeChecks.Run
+
+);
+
+Test(
+
+    Erlang.Tests.ExternalTermTraversalNames.Test,
+
+    Erlang.Tests.ExternalTermTraversalChecks.Run
 
 );
 
@@ -2470,9 +2470,9 @@ Test(
 
 Test(
 
-    Erlang.Tests.NewConnection400HostNames.Test,
+    Erlang.Tests.NewConnectionHostNames.Test,
 
-    Erlang.Tests.NewConnection400HostChecks.Run
+    Erlang.Tests.NewConnectionHostChecks.Run
 
 );
 
@@ -2486,25 +2486,25 @@ Test(
 
 Test(
 
-    Erlang.Tests.NetKernel400HostNames.Test,
+    Erlang.Tests.NetKernelHostNames.Test,
 
-    Erlang.Tests.NetKernel400HostChecks.Run
-
-);
-
-Test(
-
-    Erlang.Tests.PortErrorStack399Names.CompleteStacksTest,
-
-    Erlang.Tests.PortErrorStack399Checks.CompleteOpenAndUnchangedCloseStacks
+    Erlang.Tests.NetKernelHostChecks.Run
 
 );
 
 Test(
 
-    Erlang.Tests.PortErrorStack399Names.SourceWrapperTest,
+    Erlang.Tests.PortErrorStackNames.CompleteStacksTest,
 
-    Erlang.Tests.PortErrorStack399Checks.OptionalPrefixPreservesSourceWrapperRule
+    Erlang.Tests.PortErrorStackChecks.CompleteOpenAndUnchangedCloseStacks
+
+);
+
+Test(
+
+    Erlang.Tests.PortErrorStackNames.SourceWrapperTest,
+
+    Erlang.Tests.PortErrorStackChecks.OptionalPrefixPreservesSourceWrapperRule
 
 );
 
@@ -2526,85 +2526,85 @@ Test(
 
 Test(
 
-    Erlang.Tests.MailboxBeamCallback399TestNames.CurrentSavePriority,
+    Erlang.Tests.MailboxBeamCallbackTestNames.CurrentSavePriority,
 
-    Erlang.Tests.MailboxBeamCallback399Checks.PriorityConsumesCurrentSave
-
-);
-
-Test(
-
-    Erlang.Tests.MailboxBeamCallback399TestNames.PrioritySourceRepeats,
-
-    Erlang.Tests.MailboxBeamCallback399Checks.PriorityRejectionRepeatsSourceAttempt
+    Erlang.Tests.MailboxBeamCallbackChecks.PriorityConsumesCurrentSave
 
 );
 
 Test(
 
-    Erlang.Tests.MailboxBeamCallback399TestNames.ExceptionNestedSave,
+    Erlang.Tests.MailboxBeamCallbackTestNames.PrioritySourceRepeats,
 
-    Erlang.Tests.MailboxBeamCallback399Checks.ExceptionAndNestedShareCursor
-
-);
-
-Test(
-
-    Erlang.Tests.MailboxBeamCallback399TestNames.CancellationReset,
-
-    Erlang.Tests.MailboxBeamCallback399Checks.VisibilityCancellationAndReset
+    Erlang.Tests.MailboxBeamCallbackChecks.PriorityRejectionRepeatsSourceAttempt
 
 );
 
 Test(
 
-    Erlang.Tests.MailboxBeamCallback399TestNames.MarkerPriority,
+    Erlang.Tests.MailboxBeamCallbackTestNames.ExceptionNestedSave,
 
-    Erlang.Tests.MailboxBeamCallback399Checks.MarkerReferencePriorityComposition
-
-);
-
-Test(
-
-    Erlang.Tests.BeamCallbackPlan399TestNames.ShapeFrameOpaque,
-
-    Erlang.Tests.BeamCallbackPlan399Checks.ExactShapeAndFrameProof
+    Erlang.Tests.MailboxBeamCallbackChecks.ExceptionAndNestedShareCursor
 
 );
 
 Test(
 
-    Erlang.Tests.MailboxBeamCallback399TestNames.DeferredPriority,
+    Erlang.Tests.MailboxBeamCallbackTestNames.CancellationReset,
 
-    Erlang.Tests.MailboxBeamCallback399Checks.DeferredPriorityRetainsAdmissionOwnership
+    Erlang.Tests.MailboxBeamCallbackChecks.VisibilityCancellationAndReset
 
 );
 
 Test(
 
-    Erlang.Tests.MailboxBeamCallback399TestNames.NestedCurrentConsume,
+    Erlang.Tests.MailboxBeamCallbackTestNames.MarkerPriority,
 
-    Erlang.Tests.MailboxBeamCallback399Checks.NestedConsumesCurrentBeforeOuterCommit
+    Erlang.Tests.MailboxBeamCallbackChecks.MarkerReferencePriorityComposition
+
+);
+
+Test(
+
+    Erlang.Tests.BeamCallbackPlanTestNames.ShapeFrameOpaque,
+
+    Erlang.Tests.BeamCallbackPlanChecks.ExactShapeAndFrameProof
+
+);
+
+Test(
+
+    Erlang.Tests.MailboxBeamCallbackTestNames.DeferredPriority,
+
+    Erlang.Tests.MailboxBeamCallbackChecks.DeferredPriorityRetainsAdmissionOwnership
+
+);
+
+Test(
+
+    Erlang.Tests.MailboxBeamCallbackTestNames.NestedCurrentConsume,
+
+    Erlang.Tests.MailboxBeamCallbackChecks.NestedConsumesCurrentBeforeOuterCommit
 
 );
 
 Test(Erlang.Tests.LibraryDependencyOriginalNames.Sofs398Test, Erlang.Tests.LibraryDependencyOriginalHostChecks.Sofs398Whole);
 
-Test(Erlang.Tests.Library398TestNames.TupleGuarded, Erlang.Tests.BeamGuardedTuple398Checks.GuardedKernelAndRemoteOverride);
+Test(Erlang.Tests.LibraryPositionTestNames.TupleGuarded, Erlang.Tests.BeamGuardedTupleChecks.GuardedKernelAndRemoteOverride);
 
 Test(
 
-    Erlang.Tests.Library398TestNames.TupleRefusals,
+    Erlang.Tests.LibraryPositionTestNames.TupleRefusals,
 
-    Erlang.Tests.BeamGuardedTuple398Checks.UnprovedMutationEntryAndRootsRefuse
+    Erlang.Tests.BeamGuardedTupleChecks.UnprovedMutationEntryAndRootsRefuse
 
 );
 
 Test(
 
-    Erlang.Tests.Library398TestNames.TupleIdentity,
+    Erlang.Tests.LibraryPositionTestNames.TupleIdentity,
 
-    Erlang.Tests.BeamTupleProofIdentity398Checks.WarmedCacheStillRejectsForeignInstruction
+    Erlang.Tests.BeamTupleProofIdentityChecks.WarmedCacheStillRejectsForeignInstruction
 
 );
 
@@ -2658,55 +2658,58 @@ Test(
 
 Test(
 
-    Erlang.Tests.Library398TestNames.PositionGuarded,
+    Erlang.Tests.LibraryPositionTestNames.PositionGuarded,
 
-    Erlang.Tests.BeamGuardedTail398Checks.AlignedTailAfterPositionOverwrite
+    Erlang.Tests.BeamGuardedTailChecks.AlignedTailAfterPositionOverwrite
 
 );
 
-Test(Erlang.Tests.Library398TestNames.PositionRealFailures, Erlang.Tests.BeamGuardedTail398Checks.RealFailuresStillRefuse);
+Test(Erlang.Tests.LibraryPositionTestNames.PositionRealFailures, Erlang.Tests.BeamGuardedTailChecks.RealFailuresStillRefuse);
 
-Test(Erlang.Tests.Library398TestNames.PositionOwner, Erlang.Tests.BeamPositionOwner398Checks.SourceIdentityStillRequired);
-
-Test(Erlang.Tests.Library398TestNames.BinaryFresh, Erlang.Tests.BeamReceiveBinary398Checks.FreshContextAndCandidateRollback);
+Test(Erlang.Tests.LibraryPositionTestNames.PositionOwner, Erlang.Tests.BeamPositionOwnerChecks.SourceIdentityStillRequired);
 
 Test(
-
-    Erlang.Tests.Library398TestNames.BinaryOpaque,
-
-    Erlang.Tests.BeamReceiveBinary398Checks.IncomingOpaqueContextAndPositionRefused
-
+    Erlang.Tests.LibraryPositionTestNames.BinaryFresh,
+    Erlang.Tests.BeamReceiveBinaryChecks.FreshContextAndCandidateRollback
 );
 
 Test(
 
-    Erlang.Tests.Library398TestNames.BinaryRefusals,
+    Erlang.Tests.LibraryPositionTestNames.BinaryOpaque,
 
-    Erlang.Tests.BeamReceiveBinary398Checks.UnconsumedAndMutatingPairsRefused
+    Erlang.Tests.BeamReceiveBinaryChecks.IncomingOpaqueContextAndPositionRefused
 
 );
 
 Test(
 
-    Erlang.Tests.Library398TestNames.BinaryBoundary,
+    Erlang.Tests.LibraryPositionTestNames.BinaryRefusals,
 
-    Erlang.Tests.BeamReceiveBinaryBoundary398Checks.StandaloneLegacyOutsideMatcherRefused
+    Erlang.Tests.BeamReceiveBinaryChecks.UnconsumedAndMutatingPairsRefused
 
 );
 
-Test(Erlang.Tests.Library398TestNames.WarningOwner, Erlang.Tests.LibraryDependencyOriginalHostChecks.WarningMap398Owner);
+Test(
+
+    Erlang.Tests.LibraryPositionTestNames.BinaryBoundary,
+
+    Erlang.Tests.BeamReceiveBinaryBoundaryChecks.StandaloneLegacyOutsideMatcherRefused
+
+);
+
+Test(Erlang.Tests.LibraryPositionTestNames.WarningOwner, Erlang.Tests.LibraryDependencyOriginalHostChecks.WarningMap398Owner);
 
 Test(Erlang.Tests.LibraryDependencyOriginalNames.Os399Test, Erlang.Tests.LibraryDependencyOriginalHostChecks.Os399Whole);
 
-Test(Erlang.Tests.CanonicalOsEnv401Names.Case, Erlang.Tests.CanonicalOsEnv401Checks.Run);
+Test(Erlang.Tests.CanonicalOsEnvNames.Case, Erlang.Tests.CanonicalOsEnvChecks.Run);
 
 Test(Erlang.Tests.LibraryDependencyOriginalNames.Port399Test, Erlang.Tests.LibraryDependencyOriginalHostChecks.Port399Whole);
 
-Test(Erlang.Tests.Os399HostNames.ClockTest, () =>
+Test(Erlang.Tests.OsHostNames.ClockTest, () =>
 
  {
 
-     Erlang.Tests.OsClock399HostChecks.Run();
+     Erlang.Tests.OsClockHostChecks.Run();
 
 
 
@@ -2714,15 +2717,15 @@ Test(Erlang.Tests.Os399HostNames.ClockTest, () =>
 
  });
 
-Test(Erlang.Tests.Os399HostNames.CodecTest, Erlang.Tests.Os399HostChecks.Codec);
+Test(Erlang.Tests.OsHostNames.CodecTest, Erlang.Tests.OsHostChecks.Codec);
 
-Test(Erlang.Tests.Os399HostNames.StoreTest, Erlang.Tests.Os399HostChecks.StoreCancelClose);
+Test(Erlang.Tests.OsHostNames.StoreTest, Erlang.Tests.OsHostChecks.StoreCancelClose);
 
-Test(Erlang.Tests.Os399HostNames.TreeTest, Erlang.Tests.Os399HostChecks.Tree);
+Test(Erlang.Tests.OsHostNames.TreeTest, Erlang.Tests.OsHostChecks.Tree);
 
-Test(Erlang.Tests.Os399HostNames.OwnerTest, Erlang.Tests.Os399HostChecks.Owner);
+Test(Erlang.Tests.OsHostNames.OwnerTest, Erlang.Tests.OsHostChecks.Owner);
 
-Test(Erlang.Tests.Os399HostNames.ImageTest, Erlang.Tests.Os399ImageHostChecks.Run);
+Test(Erlang.Tests.OsHostNames.ImageTest, Erlang.Tests.OsImageHostChecks.Run);
 
 
 
@@ -2744,61 +2747,64 @@ Test(
 
 );
 
-Test(Erlang.Tests.Library397TestNames.HandlerAdmission, Erlang.Tests.BeamHandlerRouting396Checks.Admission);
+Test(Erlang.Tests.LibraryHandlerTestNames.HandlerAdmission, Erlang.Tests.BeamHandlerRoutingChecks.Admission);
 
-Test(Erlang.Tests.Library397TestNames.HandlerRuntime, Erlang.Tests.BeamHandlerRouting396Checks.CaughtRuntime);
+Test(Erlang.Tests.LibraryHandlerTestNames.HandlerRuntime, Erlang.Tests.BeamHandlerRoutingChecks.CaughtRuntime);
 
 Test(
 
-    Erlang.Tests.Library397TestNames.HandlerOverride,
+    Erlang.Tests.LibraryHandlerTestNames.HandlerOverride,
 
-    Erlang.Tests.BeamHandlerRouting396Checks.ReturningImportCannotForgeHandler
+    Erlang.Tests.BeamHandlerRoutingChecks.ReturningImportCannotForgeHandler
 
 );
 
-Test(Erlang.Tests.Library397TestNames.ContextTransport, Erlang.Tests.BeamContextForward397Checks.OptionalAndRequired);
+Test(
+    Erlang.Tests.LibraryHandlerTestNames.ContextTransport,
+    Erlang.Tests.BeamContextForwardOptionalChecks.OptionalAndRequired
+);
 
-Test(Erlang.Tests.Library397TestNames.ContextRefusals, Erlang.Tests.BeamContextForward397Checks.Refusals);
+Test(Erlang.Tests.LibraryHandlerTestNames.ContextRefusals, Erlang.Tests.BeamContextForwardOptionalChecks.Refusals);
 
-Test(Erlang.Tests.BeamContextTail412Names.TransportTest, Erlang.Tests.BeamContextTail412Checks.Transport);
+Test(Erlang.Tests.BeamContextTailNames.TransportTest, Erlang.Tests.BeamContextTailChecks.Transport);
 
-Test(Erlang.Tests.BeamContextTail412Names.RefusalsTest, Erlang.Tests.BeamContextTail412Checks.Refusals);
+Test(Erlang.Tests.BeamContextTailNames.RefusalsTest, Erlang.Tests.BeamContextTailChecks.Refusals);
 
-Test(Erlang.Tests.BeamOpaqueJoin412Names.TransportTest, Erlang.Tests.BeamOpaqueJoin412Checks.Transport);
+Test(Erlang.Tests.BeamOpaqueJoinNames.TransportTest, Erlang.Tests.BeamOpaqueJoinChecks.Transport);
 
-Test(Erlang.Tests.BeamOpaqueJoin412Names.RefusalsTest, Erlang.Tests.BeamOpaqueJoin412Checks.Refusals);
+Test(Erlang.Tests.BeamOpaqueJoinNames.RefusalsTest, Erlang.Tests.BeamOpaqueJoinChecks.Refusals);
 
-Test(Erlang.Tests.BeamOpaqueJoin412Names.BudgetTest, Erlang.Tests.BeamOpaqueJoin412Checks.Budget);
+Test(Erlang.Tests.BeamOpaqueJoinNames.BudgetTest, Erlang.Tests.BeamOpaqueJoinChecks.Budget);
 
 if (OperatingSystem.IsWindows())
 
 {
 
-    Test(Erlang.Tests.PrimTtyNative412Names.PureTest, Erlang.Tests.PrimTtyNative412Checks.Pure);
+    Test(Erlang.Tests.PrimTtyNativeNames.PureTest, Erlang.Tests.PrimTtyNativeChecks.Pure);
 
-    Test(Erlang.Tests.PrimTtyNative412Names.ResourceTest, Erlang.Tests.PrimTtyNative412Checks.Resource);
+    Test(Erlang.Tests.PrimTtyNativeNames.ResourceTest, Erlang.Tests.PrimTtyNativeChecks.Resource);
 
-    Test(Erlang.Tests.PrimTtyNative412Names.BarrierTest, Erlang.Tests.PrimTtyNative412Checks.Barrier);
+    Test(Erlang.Tests.PrimTtyNativeNames.BarrierTest, Erlang.Tests.PrimTtyNativeChecks.Barrier);
 
-    Test(Erlang.Tests.PrimTtyNative412Names.BlockedReadTest, Erlang.Tests.PrimTtyNative412Checks.BlockedRead);
+    Test(Erlang.Tests.PrimTtyNativeNames.BlockedReadTest, Erlang.Tests.PrimTtyNativeChecks.BlockedRead);
 
 }
 
-Test(Erlang.Tests.Library397TestNames.MapAlias, Erlang.Tests.BeamReceiveMap397Checks.AliasAndCandidateRollback);
+Test(Erlang.Tests.LibraryHandlerTestNames.MapAlias, Erlang.Tests.BeamReceiveMapChecks.AliasAndCandidateRollback);
 
 Test(
 
-    Erlang.Tests.Library397TestNames.MapAtomic,
+    Erlang.Tests.LibraryHandlerTestNames.MapAtomic,
 
-    Erlang.Tests.BeamReceiveMap397Checks.FailureWritesNoDestinationsAndOpaqueReadRefused
+    Erlang.Tests.BeamReceiveMapChecks.FailureWritesNoDestinationsAndOpaqueReadRefused
 
 );
 
 Test(
 
-    Erlang.Tests.Library397TestNames.MapRefusals,
+    Erlang.Tests.LibraryHandlerTestNames.MapRefusals,
 
-    Erlang.Tests.BeamReceiveMap397Checks.FrameDestinationAndCallbackRemainRefused
+    Erlang.Tests.BeamReceiveMapChecks.FrameDestinationAndCallbackRemainRefused
 
 );
 
@@ -2820,17 +2826,17 @@ Test(
 
 Test(
 
-    Erlang.Tests.BeamPureReceive396Names.CandidateRollbackAndOpaqueSlots,
+    Erlang.Tests.BeamPureReceiveNames.CandidateRollbackAndOpaqueSlots,
 
-    Erlang.Tests.BeamPureReceive396Checks.CandidateRollbackAndOpaqueSlots
+    Erlang.Tests.BeamPureReceiveChecks.CandidateRollbackAndOpaqueSlots
 
 );
 
 Test(
 
-    Erlang.Tests.BeamPureReceive396Names.PureBoundariesAndCallbackRefusal,
+    Erlang.Tests.BeamPureReceiveNames.PureBoundariesAndCallbackRefusal,
 
-    Erlang.Tests.BeamPureReceive396Checks.PureBoundariesAndCallbackRefusal
+    Erlang.Tests.BeamPureReceiveChecks.PureBoundariesAndCallbackRefusal
 
 );
 
@@ -2864,25 +2870,25 @@ Test(
 
 Test(
 
-    Erlang.Tests.BeamBinaryFlags395Names.IntegerEndianSignAndOffset,
+    Erlang.Tests.BeamBinaryFlagsNames.IntegerEndianSignAndOffset,
 
-    Erlang.Tests.BeamBinaryFlags395Checks.IntegerEndianSignAndOffset
-
-);
-
-Test(
-
-    Erlang.Tests.BeamBinaryFlags395Names.NativeFlagsAndRefusals,
-
-    Erlang.Tests.BeamBinaryFlags395Checks.NativeFlagsAndRefusals
+    Erlang.Tests.BeamBinaryFlagsChecks.IntegerEndianSignAndOffset
 
 );
 
 Test(
 
-    Erlang.Tests.BeamBinaryFlags395Names.DynamicFloatBytesAndHalfRounding,
+    Erlang.Tests.BeamBinaryFlagsNames.NativeFlagsAndRefusals,
 
-    Erlang.Tests.BeamBinaryFlags395Checks.DynamicFloatBytesAndHalfRounding
+    Erlang.Tests.BeamBinaryFlagsChecks.NativeFlagsAndRefusals
+
+);
+
+Test(
+
+    Erlang.Tests.BeamBinaryFlagsNames.DynamicFloatBytesAndHalfRounding,
+
+    Erlang.Tests.BeamBinaryFlagsChecks.DynamicFloatBytesAndHalfRounding
 
 );
 
@@ -2902,11 +2908,11 @@ Test(
 
 );
 
-Test("runtime/library395/frame-Admission", Erlang.Tests.BeamFrameJoin394Checks.Admission);
+Test("runtime/library395/frame-Admission", Erlang.Tests.BeamFrameJoinChecks.Admission);
 
-Test(Erlang.Tests.BeamLiteralFailure467Names.AdmissionTest, Erlang.Tests.BeamLiteralFailure467Checks.Admission);
+Test(Erlang.Tests.BeamLiteralFailureNames.AdmissionTest, Erlang.Tests.BeamLiteralFailureChecks.Admission);
 
-Test("runtime/library395/frame-ActualBodyOverride", Erlang.Tests.BeamFrameJoin394Checks.ActualBodyOverride);
+Test("runtime/library395/frame-ActualBodyOverride", Erlang.Tests.BeamFrameJoinChecks.ActualBodyOverride);
 
 Test(Erlang.Tests.LibraryDependencyOriginalNames.Math394Test, Erlang.Tests.LibraryDependencyOriginalHostChecks.Math394Whole);
 
@@ -2918,11 +2924,11 @@ Test(
 
 );
 
-Test(Erlang.Tests.MathNative392Names.ErrorsAndConversion, Erlang.Tests.MathNative392Checks.ErrorsAndConversion);
+Test(Erlang.Tests.MathNativeTestNames.ErrorsAndConversion, Erlang.Tests.MathNativeChecks.ErrorsAndConversion);
 
-Test(Erlang.Tests.MathNative392Names.SignedZeroUnderflowAndFmod, Erlang.Tests.MathNative392Checks.SignedZeroUnderflowAndFmod);
+Test(Erlang.Tests.MathNativeTestNames.SignedZeroUnderflowAndFmod, Erlang.Tests.MathNativeChecks.SignedZeroUnderflowAndFmod);
 
-Test(Erlang.Tests.MathNative392Names.HostSpecialFunctions, Erlang.Tests.MathNative392Checks.HostSpecialFunctions);
+Test(Erlang.Tests.MathNativeTestNames.HostSpecialFunctions, Erlang.Tests.MathNativeChecks.HostSpecialFunctions);
 
 Test(
 
@@ -3058,19 +3064,19 @@ Test(
 
 Test(
 
-    Erlang.Tests.BeamFloatString392Names.FloatWidthsEndianAndZero,
+    Erlang.Tests.BeamFloatStringTestNames.FloatWidthsEndianAndZero,
 
-    Erlang.Tests.BeamFloatString392Checks.FloatWidthsEndianAndZero
+    Erlang.Tests.BeamFloatStringChecks.FloatWidthsEndianAndZero
 
 );
 
-Test(Erlang.Tests.BeamFloatString392Names.FloatFailuresAndFlags, Erlang.Tests.BeamFloatString392Checks.FloatFailuresAndFlags);
+Test(Erlang.Tests.BeamFloatStringTestNames.FloatFailuresAndFlags, Erlang.Tests.BeamFloatStringChecks.FloatFailuresAndFlags);
 
 Test(
 
-    Erlang.Tests.BeamFloatString392Names.StringOffsetBoundsAndFailure,
+    Erlang.Tests.BeamFloatStringTestNames.StringOffsetBoundsAndFailure,
 
-    Erlang.Tests.BeamFloatString392Checks.StringOffsetBoundsAndFailure
+    Erlang.Tests.BeamFloatStringChecks.StringOffsetBoundsAndFailure
 
 );
 
@@ -3092,17 +3098,17 @@ Test(
 
 Test(Erlang.Tests.UnicodeTraversalCancellationNames.Test, Erlang.Tests.UnicodeTraversalCancellationHostChecks.Run);
 
-Test(Erlang.Tests.BeamUnicodeField392Names.RoundTrip, Erlang.Tests.BeamUnicodeField392Checks.RoundTrip);
+Test(Erlang.Tests.BeamUnicodeFieldTestNames.RoundTrip, Erlang.Tests.BeamUnicodeFieldChecks.RoundTrip);
 
 Test(
 
-    Erlang.Tests.BeamUnicodeField392Names.IndependentBytesAndOffset,
+    Erlang.Tests.BeamUnicodeFieldTestNames.IndependentBytesAndOffset,
 
-    Erlang.Tests.BeamUnicodeField392Checks.IndependentBytesAndOffset
+    Erlang.Tests.BeamUnicodeFieldChecks.IndependentBytesAndOffset
 
 );
 
-Test(Erlang.Tests.BeamUnicodeField392Names.InvalidAndFlags, Erlang.Tests.BeamUnicodeField392Checks.InvalidAndFlags);
+Test(Erlang.Tests.BeamUnicodeFieldTestNames.InvalidAndFlags, Erlang.Tests.BeamUnicodeFieldChecks.InvalidAndFlags);
 
 
 
@@ -3128,41 +3134,41 @@ Test(
 
 Test(Erlang.Tests.LibraryDependencyOriginalNames.FixedTest, Erlang.Tests.LibraryDependencyOriginalHostChecks.FixedWhole);
 
-Test(Erlang.Tests.BeamFixedBinary392Names.LargeAndUnaligned, Erlang.Tests.BeamFixedBinary392Checks.LargeAndUnaligned);
+Test(Erlang.Tests.BeamFixedBinaryNames.LargeAndUnaligned, Erlang.Tests.BeamFixedBinaryChecks.LargeAndUnaligned);
 
 Test(
 
-    Erlang.Tests.BeamFixedBinary392Names.EmptyBitstringAndAlias,
+    Erlang.Tests.BeamFixedBinaryNames.EmptyBitstringAndAlias,
 
-    Erlang.Tests.BeamFixedBinary392Checks.EmptyBitstringAndAlias
+    Erlang.Tests.BeamFixedBinaryChecks.EmptyBitstringAndAlias
 
 );
 
-Test(Erlang.Tests.BeamFixedBinary392Names.ShortFlagsAndOverflow, Erlang.Tests.BeamFixedBinary392Checks.ShortFlagsAndOverflow);
+Test(Erlang.Tests.BeamFixedBinaryNames.ShortFlagsAndOverflow, Erlang.Tests.BeamFixedBinaryChecks.ShortFlagsAndOverflow);
 
 
 
-Test(Erlang.Tests.BeamPrettyEquality392Names.Width16, Erlang.Tests.BeamPrettyEquality392Checks.Width16);
+Test(Erlang.Tests.BeamPrettyEqualityNames.Width16, Erlang.Tests.BeamPrettyEqualityChecks.Width16);
 
-Test(Erlang.Tests.BeamPrettyEquality392Names.Unaligned16, Erlang.Tests.BeamPrettyEquality392Checks.Unaligned16);
+Test(Erlang.Tests.BeamPrettyEqualityNames.Unaligned16, Erlang.Tests.BeamPrettyEqualityChecks.Unaligned16);
 
-Test(Erlang.Tests.BeamPrettyEquality392Names.ParserBounds, Erlang.Tests.BeamPrettyEquality392Checks.ParserBounds);
+Test(Erlang.Tests.BeamPrettyEqualityNames.ParserBounds, Erlang.Tests.BeamPrettyEqualityChecks.ParserBounds);
 
-Test(Erlang.Tests.BeamPrettyEquality392Names.WideHost, Erlang.Tests.BeamPrettyEquality392Checks.WideHost);
+Test(Erlang.Tests.BeamPrettyEqualityNames.WideHost, Erlang.Tests.BeamPrettyEqualityChecks.WideHost);
 
-Test(Erlang.Tests.BeamWideInteger392Names.Values, Erlang.Tests.BeamWideInteger392Checks.Values);
+Test(Erlang.Tests.BeamWideIntegerNames.Values, Erlang.Tests.BeamWideIntegerChecks.Values);
 
-Test(Erlang.Tests.BeamWideInteger392Names.OffsetAndUnit, Erlang.Tests.BeamWideInteger392Checks.OffsetAndUnit);
+Test(Erlang.Tests.BeamWideIntegerNames.OffsetAndUnit, Erlang.Tests.BeamWideIntegerChecks.OffsetAndUnit);
 
-Test(Erlang.Tests.BeamWideInteger392Names.ShortAndBounds, Erlang.Tests.BeamWideInteger392Checks.ShortAndBounds);
+Test(Erlang.Tests.BeamWideIntegerNames.ShortAndBounds, Erlang.Tests.BeamWideIntegerChecks.ShortAndBounds);
 
-Test(Erlang.Tests.BeamTailFailure392Names.UnitOne, Erlang.Tests.BeamTailFailure392Checks.UnitOne);
+Test(Erlang.Tests.BeamTailFailureNames.UnitOne, Erlang.Tests.BeamTailFailureChecks.UnitOne);
 
 Test(
 
-    Erlang.Tests.BeamTailFailure392Names.RealFailuresStillRefuse,
+    Erlang.Tests.BeamTailFailureNames.RealFailuresStillRefuse,
 
-    Erlang.Tests.BeamTailFailure392Checks.RealFailuresStillRefuse
+    Erlang.Tests.BeamTailFailureChecks.RealFailuresStillRefuse
 
 );
 
@@ -3176,17 +3182,17 @@ Test(Erlang.Tests.BeamCatchProtocolControlNames.Test3, Erlang.Tests.BeamPureMail
 
 Test(Erlang.Tests.LibraryProcessNames.ConstructionTest, Erlang.Tests.LibraryProcessHostChecks.Construction);
 
-Test(Erlang.Tests.BeamBinaryField391Names.Utf8Failures, Erlang.Tests.BeamBinaryField391Checks.Utf8Failures);
+Test(Erlang.Tests.BeamBinaryFieldTestNames.Utf8Failures, Erlang.Tests.BeamBinaryFieldChecks.Utf8Failures);
 
-Test(Erlang.Tests.BeamBinaryField391Names.Utf8Unaligned, Erlang.Tests.BeamBinaryField391Checks.Utf8Unaligned);
+Test(Erlang.Tests.BeamBinaryFieldTestNames.Utf8Unaligned, Erlang.Tests.BeamBinaryFieldChecks.Utf8Unaligned);
 
-Test(Erlang.Tests.BeamBinaryField391Names.IntegerWide, Erlang.Tests.BeamBinaryField391Checks.IntegerWide);
+Test(Erlang.Tests.BeamBinaryFieldTestNames.IntegerWide, Erlang.Tests.BeamBinaryFieldChecks.IntegerWide);
 
-Test(Erlang.Tests.BeamBinaryField391Names.SkipBounds, Erlang.Tests.BeamBinaryField391Checks.SkipBounds);
+Test(Erlang.Tests.BeamBinaryFieldTestNames.SkipBounds, Erlang.Tests.BeamBinaryFieldChecks.SkipBounds);
 
-Test(Erlang.Tests.BeamBinaryField391Names.RoleRefusals, Erlang.Tests.BeamBinaryField391Checks.RoleRefusals);
+Test(Erlang.Tests.BeamBinaryFieldTestNames.RoleRefusals, Erlang.Tests.BeamBinaryFieldChecks.RoleRefusals);
 
-Test(Erlang.Tests.BeamBinaryField391Names.OpaqueContext, Erlang.Tests.BeamBinaryField391Checks.OpaqueContext);
+Test(Erlang.Tests.BeamBinaryFieldTestNames.OpaqueContext, Erlang.Tests.BeamBinaryFieldChecks.OpaqueContext);
 
 
 
@@ -3222,35 +3228,35 @@ Test(Erlang.Tests.BeamInitializedRootNames.OverwriteThenReadTest, Erlang.Tests.B
 
 Test(Erlang.Tests.BeamMissingHeaderLineNames.Test, Erlang.Tests.BeamMissingHeaderLineHostChecks.Run);
 
-Test(Erlang.Tests.BeamBinaryProtocol390Names.PositionRoundtrip, Erlang.Tests.BeamBinaryProtocol390Checks.PositionRoundtrip);
+Test(Erlang.Tests.BeamBinaryProtocolNames.PositionRoundtrip, Erlang.Tests.BeamBinaryProtocolChecks.PositionRoundtrip);
 
 Test(
 
-    Erlang.Tests.BeamBinaryProtocol390Names.OpaquePositionEscape,
+    Erlang.Tests.BeamBinaryProtocolNames.OpaquePositionEscape,
 
-    Erlang.Tests.BeamBinaryProtocol390Checks.OpaquePositionEscape
+    Erlang.Tests.BeamBinaryProtocolChecks.OpaquePositionEscape
 
 );
 
 Test(
 
-    Erlang.Tests.BeamBinaryProtocol390Names.ResumeRejectsOrdinary,
+    Erlang.Tests.BeamBinaryProtocolNames.ResumeRejectsOrdinary,
 
-    Erlang.Tests.BeamBinaryProtocol390Checks.ResumeRejectsOrdinary
+    Erlang.Tests.BeamBinaryProtocolChecks.ResumeRejectsOrdinary
 
 );
 
 Test(
 
-    Erlang.Tests.BeamBinaryProtocol390Names.LocalContextTransport,
+    Erlang.Tests.BeamBinaryProtocolNames.LocalContextTransport,
 
-    Erlang.Tests.BeamBinaryProtocol390Checks.LocalContextTransport
+    Erlang.Tests.BeamBinaryProtocolChecks.LocalContextTransport
 
 );
 
-Test(Erlang.Tests.BeamBinaryProtocol390Names.UnitTwo, Erlang.Tests.BeamBinaryProtocol390Checks.UnitTwo);
+Test(Erlang.Tests.BeamBinaryProtocolNames.UnitTwo, Erlang.Tests.BeamBinaryProtocolChecks.UnitTwo);
 
-Test(Erlang.Tests.BeamBinaryProtocol390Names.LiteralNoFail, Erlang.Tests.BeamBinaryProtocol390Checks.LiteralNoFail);
+Test(Erlang.Tests.BeamBinaryProtocolNames.LiteralNoFail, Erlang.Tests.BeamBinaryProtocolChecks.LiteralNoFail);
 
 Test(Erlang.Tests.LibraryMapProtocolNames.Test, Erlang.Tests.LibraryMapProtocolHostChecks.RunIndependent);
 
@@ -3766,25 +3772,25 @@ Test(Erlang.Tests.BeamOnLoadCallbackFaultHostNames.Test, Erlang.Tests.BeamOnLoad
 
 Test(Erlang.Tests.NifAdmissionHostNames.Test, Erlang.Tests.NifAdmissionHostChecks.Run);
 
-Test(Erlang.Tests.NormalBarrier696Names.ActualTest, Erlang.Tests.NormalBarrier696Checks.ActualTurnsAuxiliaryAndDirty);
+Test(Erlang.Tests.NormalBarrierNames.ActualTest, Erlang.Tests.NormalBarrierChecks.ActualTurnsAuxiliaryAndDirty);
 
-Test(Erlang.Tests.NormalBarrier696Names.CancellationTest, Erlang.Tests.NormalBarrier696Checks.ConcurrentCancellation);
+Test(Erlang.Tests.NormalBarrierNames.CancellationTest, Erlang.Tests.NormalBarrierChecks.ConcurrentCancellation);
 
-Test(Erlang.Tests.NormalBarrier696Names.RetirementTest, Erlang.Tests.NormalBarrier696Checks.ReentrantAndRetirement);
+Test(Erlang.Tests.NormalBarrierNames.RetirementTest, Erlang.Tests.NormalBarrierChecks.ReentrantAndRetirement);
 
-Test(Erlang.Tests.NifAdmission626Names.GateExit, Erlang.Tests.NifAdmission626Checks.GateActorExit);
+Test(Erlang.Tests.NifAdmissionNames.GateExit, Erlang.Tests.NifAdmissionChecks.GateActorExit);
 
-Test(Erlang.Tests.NifAdmission626Names.Scoped, Erlang.Tests.NifAdmission626Checks.ClaimedScope);
+Test(Erlang.Tests.NifAdmissionNames.Scoped, Erlang.Tests.NifAdmissionChecks.ClaimedScope);
 
-Test(Erlang.Tests.NifAdmission626Names.BarrierExit, Erlang.Tests.NifAdmission626Checks.BarrierActorExit);
+Test(Erlang.Tests.NifAdmissionNames.BarrierExit, Erlang.Tests.NifAdmissionChecks.BarrierActorExit);
 
-Test(Erlang.Tests.NifAdmission626Names.BarrierPending, Erlang.Tests.NifAdmission626Checks.PendingBarrierCancellation);
+Test(Erlang.Tests.NifAdmissionNames.BarrierPending, Erlang.Tests.NifAdmissionChecks.PendingBarrierCancellation);
 
-Test(Erlang.Tests.NormalNative697Names.HostTest, Erlang.Tests.NormalNative697Checks.CountedHostAndSameContext);
+Test(Erlang.Tests.NormalNativeNames.HostTest, Erlang.Tests.NormalNativeChecks.CountedHostAndSameContext);
 
-Test(Erlang.Tests.NormalNative697Names.AuxiliaryTest, Erlang.Tests.NormalNative697Checks.PendingAuxiliaryContinuation);
+Test(Erlang.Tests.NormalNativeNames.AuxiliaryTest, Erlang.Tests.NormalNativeChecks.PendingAuxiliaryContinuation);
 
-Test(Erlang.Tests.NormalNative697Names.CloseTest, Erlang.Tests.NormalNative697Checks.QueuedCancellationAndEarlyClose);
+Test(Erlang.Tests.NormalNativeNames.CloseTest, Erlang.Tests.NormalNativeChecks.QueuedCancellationAndEarlyClose);
 
 Test(Erlang.Tests.NifSourceEntryHostNames.Test, Erlang.Tests.NifSourceEntryHostChecks.Run);
 
@@ -3924,7 +3930,7 @@ Test(Erlang.Tests.FunctionReloadHostNames.Test, Erlang.Tests.FunctionReloadHostC
 
 Test(Erlang.Tests.CodePurgeHostNames.Test, Erlang.Tests.CodePurgeHostChecks.Run);
 
-Test(Erlang.Tests.CodePurgeOutcome706Names.Test, Erlang.Tests.CodePurgeOutcome706Checks.Run);
+Test(Erlang.Tests.CodePurgeOutcomeNames.Test, Erlang.Tests.CodePurgeOutcomeChecks.Run);
 
 Test(Erlang.Tests.ExactImageCodeHostNames.Test, Erlang.Tests.ExactImageCodeHostChecks.Run);
 
@@ -7285,15 +7291,15 @@ Test(Erlang.Tests.ConnectedDependencyHostNames.Host1, Erlang.Tests.ConnectedSpaw
 
 Test(Erlang.Tests.ConnectedDependencyHostNames.Host2, Erlang.Tests.ConnectedSpawnHostChecks.RealRequestReplyAndDeath);
 
-Test(Erlang.Tests.ConnectedRegisteredSendHostNames448.Test, Erlang.Tests.ConnectedRegisteredSendHostChecks448.Run);
+Test(Erlang.Tests.ConnectedRegisteredSendHostNames.Test, Erlang.Tests.ConnectedRegisteredSendHostChecks.Run);
 
-Test(Erlang.Tests.ConnectedRemoteEpochHostNames449.Test, Erlang.Tests.ConnectedRemoteEpochHostChecks449.Run);
+Test(Erlang.Tests.ConnectedRemoteEpochHostNames.Test, Erlang.Tests.ConnectedRemoteEpochHostChecks.Run);
 
-Test(Erlang.Tests.ConnectedCandidateHostNames450.Test, Erlang.Tests.ConnectedCandidateHostChecks450.Run);
+Test(Erlang.Tests.ConnectedCandidateHostNames.Test, Erlang.Tests.ConnectedCandidateHostChecks.Run);
 
-Test(Erlang.Tests.PendingCandidateHostNames451.Test, Erlang.Tests.PendingCandidateHostChecks451.Run);
+Test(Erlang.Tests.PendingCandidateHostNames.Test, Erlang.Tests.PendingCandidateHostChecks.Run);
 
-Test(Erlang.Tests.RetiredCandidateHostNames452.Test, Erlang.Tests.RetiredCandidateHostChecks452.Run);
+Test(Erlang.Tests.RetiredCandidateHostNames.Test, Erlang.Tests.RetiredCandidateHostChecks.Run);
 
 Test(Erlang.Tests.ConnectedDependencyHostNames.Host3, Erlang.Tests.ConnectedSpawnRetirementHostChecks.StaleReplyCannotRebind);
 
@@ -7444,11 +7450,11 @@ foreach (var export in exportRegistry.Exports.Where(export => Erlang.Tests.Funct
 
         }
 
-        if (Erlang.Tests.DistributionState402MfaContracts.Owns(export.Module, export.Function, export.Arity))
+        if (Erlang.Tests.DistributionStateMfaContracts.Owns(export.Module, export.Function, export.Arity))
 
         {
 
-            await Erlang.Tests.DistributionState402MfaContracts.Run(export.Function);
+            await Erlang.Tests.DistributionStateMfaContracts.Run(export.Function);
 
 
 
@@ -7456,11 +7462,11 @@ foreach (var export in exportRegistry.Exports.Where(export => Erlang.Tests.Funct
 
         }
 
-        if (Erlang.Tests.NewConnection400MfaContracts.Owns(export.Module, export.Function, export.Arity))
+        if (Erlang.Tests.NewConnectionMfaContracts.Owns(export.Module, export.Function, export.Arity))
 
         {
 
-            await Erlang.Tests.NewConnection400MfaContracts.Run();
+            await Erlang.Tests.NewConnectionMfaContracts.Run();
 
 
 
@@ -14871,17 +14877,17 @@ Test(
 
     "runtime/exception828/explicit-native-counter-still-transfers",
 
-    Erlang.Tests.PortableExceptionIdentity828Checks.NativeCounter
+    Erlang.Tests.PortableExceptionIdentityChecks.NativeCounter
 
 );
 
-Test(Erlang.Tests.VmCallbackLiteral825Checks.OrdinaryTest, Erlang.Tests.VmCallbackLiteral825Checks.Ordinary);
+Test(Erlang.Tests.VmCallbackLiteralChecks.OrdinaryTest, Erlang.Tests.VmCallbackLiteralChecks.Ordinary);
 
-Test(Erlang.Tests.VmCallbackLiteral825Checks.PilotTest, Erlang.Tests.VmCallbackLiteral825Checks.Pilot);
+Test(Erlang.Tests.VmCallbackLiteralChecks.PilotTest, Erlang.Tests.VmCallbackLiteralChecks.Pilot);
 
 
 
-Test("runtime/beam/prepared-validation-cache825", Erlang.Tests.PreparedBeamValidationCache825Checks.Run);
+Test("runtime/beam/prepared-validation-cache825", Erlang.Tests.PreparedBeamValidationCacheChecks.Run);
 
 
 
@@ -16699,109 +16705,109 @@ try
 
 
 
-    Test(Erlang.Tests.ContractReaudit487Names.Test, Erlang.Tests.ContractReaudit487Checks.Run);
+    Test(Erlang.Tests.ContractReauditNames.Test, Erlang.Tests.ContractReauditChecks.Run);
 
-    Test(Erlang.Tests.NumericContract487Names.Test, Erlang.Tests.NumericContract487Checks.Run);
+    Test(Erlang.Tests.NumericContractNames.Test, Erlang.Tests.NumericContractChecks.Run);
 
-    Test(Erlang.Tests.TupleContract488Names.Test, Erlang.Tests.TupleContract488Checks.Run);
+    Test(Erlang.Tests.TupleContractNames.Test, Erlang.Tests.TupleContractChecks.Run);
 
-    foreach (var group in Erlang.Tests.TupleMutation489Names.Groups)
+    foreach (var group in Erlang.Tests.TupleMutationNames.Groups)
 
-        Test(Erlang.Tests.TupleMutation489Names.TestPrefix + group.Group, () => Erlang.Tests.TupleMutation489Checks.Run(group));
+        Test(Erlang.Tests.TupleMutationNames.TestPrefix + group.Group, () => Erlang.Tests.TupleMutationChecks.Run(group));
 
-    foreach (var group in Erlang.Tests.OperatorContract490Names.Groups)
+    foreach (var group in Erlang.Tests.OperatorContractNames.Groups)
 
-        Test(Erlang.Tests.OperatorContract490Names.TestPrefix + group.Group, () => Erlang.Tests.OperatorContract490Checks.Run(group));
+        Test(Erlang.Tests.OperatorContractNames.TestPrefix + group.Group, () => Erlang.Tests.OperatorContractChecks.Run(group));
 
-    foreach (var group in Erlang.Tests.ArithmeticContract491Names.Groups)
+    foreach (var group in Erlang.Tests.ArithmeticContractNames.Groups)
 
-        Test(Erlang.Tests.ArithmeticContract491Names.TestPrefix + group.Group, () => Erlang.Tests.ArithmeticContract491Checks.Run(group));
+        Test(Erlang.Tests.ArithmeticContractNames.TestPrefix + group.Group, () => Erlang.Tests.ArithmeticContractChecks.Run(group));
 
-    foreach (var group in Erlang.Tests.AtomContract492Names.Groups)
+    foreach (var group in Erlang.Tests.AtomContractNames.Groups)
 
-        Test(Erlang.Tests.AtomContract492Names.TestPrefix + group.Group, () => Erlang.Tests.AtomContract492Checks.Run(group));
+        Test(Erlang.Tests.AtomContractNames.TestPrefix + group.Group, () => Erlang.Tests.AtomContractChecks.Run(group));
 
-    foreach (var group in Erlang.Tests.IntegerContract493Names.Groups)
+    foreach (var group in Erlang.Tests.IntegerContractNames.Groups)
 
-        Test(Erlang.Tests.IntegerContract493Names.TestPrefix + group.Group, () => Erlang.Tests.IntegerContract493Checks.Run(group));
-
-
-
-    Test(Erlang.Tests.AtomVm494Names.Isolation, Erlang.Tests.AtomVm494Checks.Isolation);
-
-    Test(Erlang.Tests.AtomVm494Names.Import, Erlang.Tests.AtomVm494Checks.Import);
-
-    Test(Erlang.Tests.AtomVm494Names.BinaryIdentity, Erlang.Tests.AtomVm494Checks.BinaryIdentity);
-
-    Test(Erlang.Tests.AtomVm494Names.Exhaustion, Erlang.Tests.AtomVm494Checks.Exhaustion);
-
-    Test(Erlang.Tests.AtomVm494Names.BinaryExhaustion, Erlang.Tests.AtomVm494Checks.BinaryExhaustion);
-
-    Test(Erlang.Tests.AtomVm494Names.EncodedExhaustion, Erlang.Tests.AtomVm494Checks.EncodedExhaustion);
-
-    Test(Erlang.Tests.AtomVm494Names.SafeDecode, Erlang.Tests.AtomVm494Checks.SafeDecode);
+        Test(Erlang.Tests.IntegerContractNames.TestPrefix + group.Group, () => Erlang.Tests.IntegerContractChecks.Run(group));
 
 
 
-    foreach (var group in Erlang.Tests.MapContract495Names.Groups)
+    Test(Erlang.Tests.AtomVmNames.Isolation, Erlang.Tests.AtomVmChecks.Isolation);
 
-        Test(Erlang.Tests.MapContract495Names.TestPrefix + group.Group, () => Erlang.Tests.MapContract495Checks.Run(group));
+    Test(Erlang.Tests.AtomVmNames.Import, Erlang.Tests.AtomVmChecks.Import);
+
+    Test(Erlang.Tests.AtomVmNames.BinaryIdentity, Erlang.Tests.AtomVmChecks.BinaryIdentity);
+
+    Test(Erlang.Tests.AtomVmNames.Exhaustion, Erlang.Tests.AtomVmChecks.Exhaustion);
+
+    Test(Erlang.Tests.AtomVmNames.BinaryExhaustion, Erlang.Tests.AtomVmChecks.BinaryExhaustion);
+
+    Test(Erlang.Tests.AtomVmNames.EncodedExhaustion, Erlang.Tests.AtomVmChecks.EncodedExhaustion);
+
+    Test(Erlang.Tests.AtomVmNames.SafeDecode, Erlang.Tests.AtomVmChecks.SafeDecode);
 
 
 
-    foreach (var group in Erlang.Tests.RecordContract496Names.Groups)
+    foreach (var group in Erlang.Tests.MapContractNames.Groups)
 
-        Test(Erlang.Tests.RecordContract496Names.TestPrefix + group.Group, () => Erlang.Tests.RecordContract496Checks.Run(group));
+        Test(Erlang.Tests.MapContractNames.TestPrefix + group.Group, () => Erlang.Tests.MapContractChecks.Run(group));
 
 
 
-    foreach (var group in Erlang.Tests.BuiltinContract497Names.Groups)
+    foreach (var group in Erlang.Tests.RecordContractNames.Groups)
 
-        Test(Erlang.Tests.BuiltinContract497Names.TestPrefix + group.Group, () => Erlang.Tests.BuiltinContract497Checks.Run(group));
+        Test(Erlang.Tests.RecordContractNames.TestPrefix + group.Group, () => Erlang.Tests.RecordContractChecks.Run(group));
+
+
+
+    foreach (var group in Erlang.Tests.BuiltinContractNames.Groups)
+
+        Test(Erlang.Tests.BuiltinContractNames.TestPrefix + group.Group, () => Erlang.Tests.BuiltinContractChecks.Run(group));
 
 
 
     Test(
 
-        Erlang.Tests.ProcessLiveness499Names.Test,
+        Erlang.Tests.ProcessLivenessReferenceNames.Test,
 
-        () => Erlang.Tests.ProcessLiveness499Checks.Run(("", "process_liveness499", 65, 325))
+        () => Erlang.Tests.ProcessLivenessReferenceChecks.Run(("", "process_liveness499", 65, 325))
 
     );
 
-    Test(Erlang.Tests.ProcessLiveness499Names.OrderingTest, Erlang.Tests.ProcessLiveness499OrderingChecks.Run);
+    Test(Erlang.Tests.ProcessLivenessReferenceNames.OrderingTest, Erlang.Tests.ProcessLivenessOrderingChecks.Run);
 
-    Test(Erlang.Tests.ProcessRetirement500Names.Test, Erlang.Tests.ProcessRetirement500Checks.Run);
+    Test(Erlang.Tests.ProcessRetirementNames.Test, Erlang.Tests.ProcessRetirementChecks.Run);
 
-    Test(Erlang.Tests.LogicalRetirement502Names.Test, Erlang.Tests.LogicalRetirement502Checks.Run);
+    Test(Erlang.Tests.LogicalRetirementNames.Test, Erlang.Tests.LogicalRetirementChecks.Run);
 
-    Test(Erlang.Tests.LogicalAllocatorRetirement502Names.Test, Erlang.Tests.LogicalAllocatorRetirement502Checks.Run);
+    Test(Erlang.Tests.LogicalAllocatorRetirementNames.Test, Erlang.Tests.LogicalAllocatorRetirementChecks.Run);
 
-    Test(Erlang.Tests.LogicalStorageRetirement502Names.Test, Erlang.Tests.LogicalStorageRetirement502Checks.Run);
+    Test(Erlang.Tests.LogicalStorageRetirementNames.Test, Erlang.Tests.LogicalStorageRetirementChecks.Run);
 
-    foreach (var group in Erlang.Tests.NodeNative501Names.Groups)
+    foreach (var group in Erlang.Tests.NodeNativeNames.Groups)
 
-        Test(Erlang.Tests.NodeNative501Names.TestPrefix + group.Family, () => Erlang.Tests.NodeNative501Checks.Run(group));
-
-    Test(
-
-        Erlang.Tests.NewConnection501CapacityNames.DefaultTest,
-
-        Erlang.Tests.NewConnection501CapacityChecks.DefaultRetainedCapacityAndCleanup
-
-    );
+        Test(Erlang.Tests.NodeNativeNames.TestPrefix + group.Family, () => Erlang.Tests.NodeNativeChecks.Run(group));
 
     Test(
 
-        Erlang.Tests.NewConnection501CapacityNames.ExplicitTest,
+        Erlang.Tests.NewConnectionCapacityNames.DefaultTest,
 
-        Erlang.Tests.NewConnection501CapacityChecks.ExplicitQuotaAndIsolation
+        Erlang.Tests.NewConnectionCapacityChecks.DefaultRetainedCapacityAndCleanup
 
     );
 
     Test(
 
-        Erlang.Tests.NifMapCreation501TestNames.Creation,
+        Erlang.Tests.NewConnectionCapacityNames.ExplicitTest,
+
+        Erlang.Tests.NewConnectionCapacityChecks.ExplicitQuotaAndIsolation
+
+    );
+
+    Test(
+
+        Erlang.Tests.NifMapCreationTestNames.Creation,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapCreation501HostEntry.CreationAndOwnership
 
@@ -16809,7 +16815,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapCreation501TestNames.Invalid,
+        Erlang.Tests.NifMapCreationTestNames.Invalid,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapCreation501HostEntry.InvalidEnvironments
 
@@ -16817,7 +16823,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapCreation501TestNames.Threads,
+        Erlang.Tests.NifMapCreationTestNames.Threads,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapCreation501HostEntry.ThreadAccess
 
@@ -16825,7 +16831,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapValue503TestNames.Shape,
+        Erlang.Tests.NifMapValueTestNames.Shape,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapValue503HostEntry.ShapeAndOutput
 
@@ -16833,7 +16839,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapValue503TestNames.Owners,
+        Erlang.Tests.NifMapValueTestNames.Owners,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapValue503HostEntry.OwnersAndHints
 
@@ -16841,7 +16847,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapValue503TestNames.Pending,
+        Erlang.Tests.NifMapValueTestNames.Pending,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapValue503HostEntry.PendingKeys
 
@@ -16849,7 +16855,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapValue503TestNames.Invalid,
+        Erlang.Tests.NifMapValueTestNames.Invalid,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapValue503HostEntry.InvalidOwnersAndThreads
 
@@ -16857,7 +16863,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapReview504TestNames.Functions,
+        Erlang.Tests.NifMapReviewTestNames.Functions,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapReview504HostEntry.SourceFunUniquePreconditions
 
@@ -16865,7 +16871,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapReview504TestNames.Static,
+        Erlang.Tests.NifMapReviewTestNames.Static,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapReview504HostEntry.StaticLookupAllocations
 
@@ -16873,7 +16879,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapReview504TestNames.Misses,
+        Erlang.Tests.NifMapReviewTestNames.Misses,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapReview504HostEntry.IndexedStaticLookupMisses
 
@@ -16881,7 +16887,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapReview504TestNames.Collision,
+        Erlang.Tests.NifMapReviewTestNames.Collision,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapReview504HostEntry.CollisionCmpUsesActualFirstRole
 
@@ -16889,7 +16895,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapMaterialized505TestNames.Flat,
+        Erlang.Tests.NifMapMaterializedTestNames.Flat,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapMaterialized505HostEntry.FlatPhysicalLayoutAndEquality
 
@@ -16897,7 +16903,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapMaterialized505TestNames.Saved,
+        Erlang.Tests.NifMapMaterializedTestNames.Saved,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapMaterialized505HostEntry.NativeBufferReleaseAndSavedIndex
 
@@ -16905,7 +16911,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapMaterialized505TestNames.Deep,
+        Erlang.Tests.NifMapMaterializedTestNames.Deep,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapMaterialized505HostEntry.DeepNativeMapEquality
 
@@ -16913,7 +16919,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapMaterialized505TestNames.Owners,
+        Erlang.Tests.NifMapMaterializedTestNames.Owners,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapMaterialized505HostEntry.CrossRuntimeAndClosedOwner
 
@@ -16921,7 +16927,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifNativeFlatDuplicate505TestNames.Materialized,
+        Erlang.Tests.NifNativeFlatDuplicateTestNames.Materialized,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeFlatDuplicate505HostEntry.MaterializedSameReferenceRows
 
@@ -16929,235 +16935,235 @@ try
 
     Test(
 
-        Erlang.Tests.NifNativeFlatDuplicate505TestNames.Factory,
+        Erlang.Tests.NifNativeFlatDuplicateTestNames.Factory,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeFlatDuplicate505HostEntry.FactoryRowsAndPeerEquality
 
     );
 
-    Test(Erlang.Tests.OwnedTrampoline506Names.CarriersTest, Erlang.Tests.OwnedTrampoline506Checks.AllCarriers);
+    Test(Erlang.Tests.OwnedTrampolineNames.CarriersTest, Erlang.Tests.OwnedTrampolineChecks.AllCarriers);
 
-    Test(Erlang.Tests.OwnedTrampoline506Names.PlateauTest, Erlang.Tests.OwnedTrampoline506Checks.TailPlateau);
+    Test(Erlang.Tests.OwnedTrampolineNames.PlateauTest, Erlang.Tests.OwnedTrampolineChecks.TailPlateau);
 
-    Test(Erlang.Tests.OwnedTrampoline506Names.CancelTest, Erlang.Tests.OwnedTrampoline506Checks.CancelHandoff);
+    Test(Erlang.Tests.OwnedTrampolineNames.CancelTest, Erlang.Tests.OwnedTrampolineChecks.CancelHandoff);
 
-    Test(Erlang.Tests.OwnedTrampoline506Names.CancelFunctionTest, Erlang.Tests.OwnedTrampoline506Checks.CancelFunctionTransfer);
+    Test(Erlang.Tests.OwnedTrampolineNames.CancelFunctionTest, Erlang.Tests.OwnedTrampolineChecks.CancelFunctionTransfer);
 
-    Test(Erlang.Tests.OwnedGuest506Names.Test, Erlang.Tests.OwnedGuest506Checks.Payload);
+    Test(Erlang.Tests.OwnedGuestNames.Test, Erlang.Tests.OwnedGuestChecks.Payload);
 
-    Test(Erlang.Tests.OwnedGuest506Names.MessageTest, Erlang.Tests.OwnedGuest506Checks.SourceMessageRetirement);
+    Test(Erlang.Tests.OwnedGuestNames.MessageTest, Erlang.Tests.OwnedGuestChecks.SourceMessageRetirement);
 
-    Test(Erlang.Tests.OwnedGuestOriginal506Names.Test, Erlang.Tests.OwnedGuestOriginal506Checks.Run);
+    Test(Erlang.Tests.OwnedGuestOriginalNames.Test, Erlang.Tests.OwnedGuestOriginalChecks.Run);
 
-    Test(Erlang.Tests.OwnedShutdown506Names.Test, Erlang.Tests.OwnedShutdown506Checks.NestedForeignInvocation);
+    Test(Erlang.Tests.OwnedShutdownNames.Test, Erlang.Tests.OwnedShutdownChecks.NestedForeignInvocation);
 
-    Test(Erlang.Tests.TrustedGuest507Names.SharingTest, Erlang.Tests.TrustedGuest507Checks.Sharing);
+    Test(Erlang.Tests.TrustedGuestNames.SharingTest, Erlang.Tests.TrustedGuestChecks.Sharing);
 
-    Test(Erlang.Tests.TrustedGuest507Names.AllocationTest, Erlang.Tests.TrustedGuest507Checks.AllocationAndSlots);
+    Test(Erlang.Tests.TrustedGuestNames.AllocationTest, Erlang.Tests.TrustedGuestChecks.AllocationAndSlots);
 
-    Test(Erlang.Tests.TrustedGuest507Names.OverrideTest, Erlang.Tests.TrustedGuest507Checks.OpaqueOverride);
+    Test(Erlang.Tests.TrustedGuestNames.OverrideTest, Erlang.Tests.TrustedGuestChecks.OpaqueOverride);
 
-    Test(Erlang.Tests.HybridBoundary507Names.Test, Erlang.Tests.HybridBoundary507Checks.MutablePatterns);
+    Test(Erlang.Tests.HybridBoundaryNames.Test, Erlang.Tests.HybridBoundaryChecks.MutablePatterns);
 
-    Test(Erlang.Tests.HybridKeyScope507Names.Test, Erlang.Tests.HybridKeyScope507Checks.Parity);
+    Test(Erlang.Tests.HybridKeyScopeNames.Test, Erlang.Tests.HybridKeyScopeChecks.Parity);
 
-    Test(Erlang.Tests.WindowsVariadic526Names.Test, Erlang.Tests.WindowsVariadic526Checks.RequiredSlots);
+    Test(Erlang.Tests.WindowsVariadicNames.Test, Erlang.Tests.WindowsVariadicChecks.RequiredSlots);
 
-    Test(Erlang.Tests.BeamOrdinaryBinaryReceive525Names.Test, Erlang.Tests.BeamOrdinaryBinaryReceive525Checks.OriginalWholeImage);
+    Test(Erlang.Tests.BeamOrdinaryBinaryReceiveNames.Test, Erlang.Tests.BeamOrdinaryBinaryReceiveChecks.OriginalWholeImage);
 
-    Test(Erlang.Tests.DirtyIoConcurrency522Names.HeldTest, Erlang.Tests.DirtyIoConcurrency522Checks.HeldIoLeavesRealControlLane);
+    Test(Erlang.Tests.DirtyIoConcurrencyNames.HeldTest, Erlang.Tests.DirtyIoConcurrencyChecks.HeldIoLeavesRealControlLane);
 
-    Test(Erlang.Tests.DirtyIoConcurrency522Names.CloseTest, Erlang.Tests.DirtyIoConcurrency522Checks.CloseJoinsEveryIoWorker);
+    Test(Erlang.Tests.DirtyIoConcurrencyNames.CloseTest, Erlang.Tests.DirtyIoConcurrencyChecks.CloseJoinsEveryIoWorker);
 
-    Test(Erlang.Tests.NifPhysicalCustody521Names.ReleaseTest, Erlang.Tests.NifPhysicalCustody521Checks.DeferredPhysicalRelease);
+    Test(Erlang.Tests.NifPhysicalCustodyNames.ReleaseTest, Erlang.Tests.NifPhysicalCustodyChecks.DeferredPhysicalRelease);
 
     Test(
 
-        Erlang.Tests.NifPhysicalCustody521Names.CleanupTest,
+        Erlang.Tests.NifPhysicalCustodyNames.CleanupTest,
 
-        Erlang.Tests.NifPhysicalCustody521Checks.CleanupFailureStillReleasesImage
+        Erlang.Tests.NifPhysicalCustodyChecks.CleanupFailureStillReleasesImage
 
     );
 
     Test(
 
-        Erlang.Tests.NifPhysicalCustody521Names.RetentionTest,
+        Erlang.Tests.NifPhysicalCustodyNames.RetentionTest,
 
-        Erlang.Tests.NifPhysicalCustody521Checks.FinalBookkeepingFailureRetainsImage
-
-    );
-
-    Test(
-
-        Erlang.Tests.DynamicApplyBoundary520Names.SourceHashTest,
-
-        Erlang.Tests.DynamicApplySourceAdmission520Checks.DeclaredLineEndings
-
-    );
-
-    Test(Erlang.Tests.NativeMetadataWitness527Names.Test, Erlang.Tests.NativeMetadataWitness527Checks.Run);
-
-    Test(Erlang.Tests.NativeMetadataImage527Names.Test, Erlang.Tests.NativeMetadataImage527Checks.Original);
-
-    Test(Erlang.Tests.NativeMetadataImage527Names.LinelessTest, Erlang.Tests.NativeMetadataImage527Checks.Lineless);
-
-    Test(
-
-        Erlang.Tests.BoxedInteger559TestNames.TransferCase,
-
-        Erlang.Tests.BoxedInteger559Checks.ImmediateChildrenImportAndAdoption
-
-    );
-
-    Test(Erlang.Tests.Allocation567TestNames.ScalarCase, Erlang.Tests.Allocation567Checks.ScalarGenerationsAndReclaim);
-
-    Test(Erlang.Tests.Allocation567TestNames.MapCase, Erlang.Tests.Allocation567Checks.SharedMapCustody);
-
-    Test(Erlang.Tests.Allocation567TestNames.RollbackCase, Erlang.Tests.Allocation567Checks.FailedPublicationRollback);
-
-    Test(Erlang.Tests.Allocation567TestNames.RetirementCase, Erlang.Tests.Allocation567Checks.IsolationAndRetirement);
-
-    Test(Erlang.Tests.OrdinaryReference562TestNames.PhysicalCase, Erlang.Tests.OrdinaryReference562Checks.PhysicalAndRetirement);
-
-    Test(
-
-        Erlang.Tests.OrdinaryReference562TestNames.ImportCase,
-
-        Erlang.Tests.OrdinaryReference562Checks.AdoptionImportAndRollback
+        Erlang.Tests.NifPhysicalCustodyChecks.FinalBookkeepingFailureRetainsImage
 
     );
 
     Test(
 
-        Erlang.Tests.OrdinaryReference562TestNames.ProvenanceCase,
+        Erlang.Tests.DynamicApplyBoundaryNames.SourceHashTest,
 
-        Erlang.Tests.OrdinaryReference562Checks.ProvenanceIdentityAndForeign
+        Erlang.Tests.DynamicApplySourceAdmissionChecks.DeclaredLineEndings
+
+    );
+
+    Test(Erlang.Tests.NativeMetadataWitnessNames.Test, Erlang.Tests.NativeMetadataWitnessChecks.Run);
+
+    Test(Erlang.Tests.NativeMetadataImageNames.Test, Erlang.Tests.NativeMetadataImageChecks.Original);
+
+    Test(Erlang.Tests.NativeMetadataImageNames.LinelessTest, Erlang.Tests.NativeMetadataImageChecks.Lineless);
+
+    Test(
+
+        Erlang.Tests.BoxedIntegerTestNames.TransferCase,
+
+        Erlang.Tests.BoxedIntegerChecks.ImmediateChildrenImportAndAdoption
+
+    );
+
+    Test(Erlang.Tests.AllocationTestNames.ScalarCase, Erlang.Tests.AllocationChecks.ScalarGenerationsAndReclaim);
+
+    Test(Erlang.Tests.AllocationTestNames.MapCase, Erlang.Tests.AllocationChecks.SharedMapCustody);
+
+    Test(Erlang.Tests.AllocationTestNames.RollbackCase, Erlang.Tests.AllocationChecks.FailedPublicationRollback);
+
+    Test(Erlang.Tests.AllocationTestNames.RetirementCase, Erlang.Tests.AllocationChecks.IsolationAndRetirement);
+
+    Test(Erlang.Tests.OrdinaryReferenceTestNames.PhysicalCase, Erlang.Tests.OrdinaryReferenceChecks.PhysicalAndRetirement);
+
+    Test(
+
+        Erlang.Tests.OrdinaryReferenceTestNames.ImportCase,
+
+        Erlang.Tests.OrdinaryReferenceChecks.AdoptionImportAndRollback
 
     );
 
     Test(
 
-        Erlang.Tests.BeamLoaderMapKeys565Names.CustodyCase,
+        Erlang.Tests.OrdinaryReferenceTestNames.ProvenanceCase,
 
-        Erlang.Tests.BeamLoaderMapKeys565Checks.HiddenKeyCustodyRefusals
-
-    );
-
-    Test(
-
-        Erlang.Tests.BeamLoaderMapKeys565Names.PredicateCase,
-
-        Erlang.Tests.BeamLoaderMapKeys565Checks.SyntacticPredicateAndImages
-
-    );
-
-    Test(Erlang.Tests.BeamLoaderMapKeys565Names.PhysicalCase, Erlang.Tests.BeamLoaderMapKeys565Checks.PhysicalCustodyAndExport);
-
-    Test(Erlang.Tests.BoxedInteger559TestNames.PhysicalCase, Erlang.Tests.BoxedInteger559Checks.PayloadAndCollection);
-
-    Test(Erlang.Tests.BoxedInteger559TestNames.AdoptionCase, Erlang.Tests.BoxedInteger559Checks.ImmediateAliasLiteralAndLimits);
-
-    Test(Erlang.Tests.BoxedInteger559TestNames.LifetimeCase, Erlang.Tests.BoxedInteger559Checks.ForeignAndHeldRetirement);
-
-    Test(Erlang.Tests.BoxedFloat556Names.PhysicalCase, Erlang.Tests.BoxedFloat556Checks.PhysicalGetterAndGc);
-
-    Test(Erlang.Tests.BoxedFloat556Names.AdoptionCase, Erlang.Tests.BoxedFloat556Checks.AdoptionAndRootOnly);
-
-    Test(Erlang.Tests.BoxedFloat556Names.LifetimeCase, Erlang.Tests.BoxedFloat556Checks.ForeignAndHeldRetirement);
-
-    Test(Erlang.Tests.BeamListCurrentRoot550Names.MatrixTest, Erlang.Tests.BeamListCurrentRoot550Checks.Matrix);
-
-    Test(Erlang.Tests.BeamReceiveCustody557Names.LifetimeTest, Erlang.Tests.BeamReceiveCustody557Checks.CloseOrder);
-
-    Test(Erlang.Tests.BeamReceiveCustody557Names.GenerationsTest, Erlang.Tests.BeamReceiveCustody557Checks.GenerationsAndAba);
-
-    Test(Erlang.Tests.BeamReceiveCustody557Names.CandidateTest, Erlang.Tests.BeamReceiveCustody557Checks.CandidateAndRollback);
-
-    Test(Erlang.Tests.BeamReceiveCustody557Names.RetentionTest, Erlang.Tests.BeamReceiveCustody557Checks.RetentionAndBaseline);
-
-    Test(Erlang.Tests.BeamListCurrentRoot550Names.CustodyTest, Erlang.Tests.BeamListCurrentRoot550Checks.Custody);
-
-    Test(Erlang.Tests.BeamListCurrentRoot550Names.FailureTest, Erlang.Tests.BeamListCurrentRoot550Checks.ClosedYStore);
-
-    Test(
-
-        Erlang.Tests.BeamConstructedCommit548TestNames.MatrixTest,
-
-        Erlang.Tests.BeamConstructedCommit548Checks.PublicationMatrix
+        Erlang.Tests.OrdinaryReferenceChecks.ProvenanceIdentityAndForeign
 
     );
 
     Test(
 
-        Erlang.Tests.BeamConstructedCommit548TestNames.RollbackTest,
+        Erlang.Tests.BeamLoaderMapKeysNames.CustodyCase,
 
-        Erlang.Tests.BeamConstructedCommit548Checks.ClosedPhysicalStoreRollsBack
-
-    );
-
-    Test(
-
-        Erlang.Tests.BeamConstructedCommit548TestNames.GuardTest,
-
-        Erlang.Tests.BeamConstructedCommit548Checks.StaleCandidateRejected
-
-    );
-
-    Test(Erlang.Tests.MapPayload517Names.FlatTest, Erlang.Tests.MapPayload517Checks.FlatOccurrenceCustody);
-
-    Test(Erlang.Tests.MapPayload517Names.HamtTest, Erlang.Tests.MapPayload517Checks.HamtNodeCustody);
-
-    Test(Erlang.Tests.MapPayload517Names.RawTest, Erlang.Tests.MapPayload517Checks.RawInteriorRetainsOnlySubtree);
-
-    Test(Erlang.Tests.MapPayload517Names.RollbackTest, Erlang.Tests.MapPayload517Checks.PostAllocationHeaderFaultRollsBack);
-
-    Test(Erlang.Tests.MapPayload517Names.BoundaryTest, Erlang.Tests.MapPayload517Checks.FlatHamtBoundaryRoutes);
-
-    Test(Erlang.Tests.MapRouting517TestNames.SourceTest, Erlang.Tests.MapRouting517Checks.SourceProducer);
-
-    Test(Erlang.Tests.OwnedWords526Names.Test, Erlang.Tests.OwnedWords526Checks.PhysicalHeadersAndRetirement);
-
-    Test(Erlang.Tests.MapSharingSize528Names.Test, Erlang.Tests.MapSharingSize528Checks.Run);
-
-    Test(Erlang.Tests.NativeResourceLogical529Names.UnlinkTest, Erlang.Tests.NativeResourceLogical529Checks.UnlinkLivePayload);
-
-    Test(Erlang.Tests.NativeResourceLogical529Names.CallbackTest, Erlang.Tests.NativeResourceLogical529Checks.HeldCallbackPin);
-
-    Test(Erlang.Tests.NativeHostScope531Names.Test, Erlang.Tests.NativeHostScope531Checks.ParallelExports);
-
-    Test(Erlang.Tests.NativeGuest535Names.ReadersTest, Erlang.Tests.NativeGuest535Checks.ReadersAndPublicRefusal);
-
-    Test(Erlang.Tests.NativeGuest535Names.ReregisterTest, Erlang.Tests.NativeGuest535Checks.PublicReregisterStaysOpaque);
-
-    Test(Erlang.Tests.NativeGuest535Names.FakeTest, Erlang.Tests.NativeGuest535Checks.ManagedNifProviderStaysOpaque);
-
-    Test(
-
-        Erlang.Tests.NativeResource536TestNames.NormalTest,
-
-        Erlang.Tests.NativeResource536Checks.GuestGcUsesActualNormalAuxiliaryOnce
+        Erlang.Tests.BeamLoaderMapKeysChecks.HiddenKeyCustodyRefusals
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResource536TestNames.HeldTest,
+        Erlang.Tests.BeamLoaderMapKeysNames.PredicateCase,
 
-        Erlang.Tests.NativeResource536Checks.HeldNormalDestructorKeepsImageAndClosePhysical
+        Erlang.Tests.BeamLoaderMapKeysChecks.SyntacticPredicateAndImages
+
+    );
+
+    Test(Erlang.Tests.BeamLoaderMapKeysNames.PhysicalCase, Erlang.Tests.BeamLoaderMapKeysChecks.PhysicalCustodyAndExport);
+
+    Test(Erlang.Tests.BoxedIntegerTestNames.PhysicalCase, Erlang.Tests.BoxedIntegerChecks.PayloadAndCollection);
+
+    Test(Erlang.Tests.BoxedIntegerTestNames.AdoptionCase, Erlang.Tests.BoxedIntegerChecks.ImmediateAliasLiteralAndLimits);
+
+    Test(Erlang.Tests.BoxedIntegerTestNames.LifetimeCase, Erlang.Tests.BoxedIntegerChecks.ForeignAndHeldRetirement);
+
+    Test(Erlang.Tests.BoxedFloatNames.PhysicalCase, Erlang.Tests.BoxedFloatChecks.PhysicalGetterAndGc);
+
+    Test(Erlang.Tests.BoxedFloatNames.AdoptionCase, Erlang.Tests.BoxedFloatChecks.AdoptionAndRootOnly);
+
+    Test(Erlang.Tests.BoxedFloatNames.LifetimeCase, Erlang.Tests.BoxedFloatChecks.ForeignAndHeldRetirement);
+
+    Test(Erlang.Tests.BeamListCurrentRootNames.MatrixTest, Erlang.Tests.BeamListCurrentRootChecks.Matrix);
+
+    Test(Erlang.Tests.BeamReceiveCustodyNames.LifetimeTest, Erlang.Tests.BeamReceiveCustodyChecks.CloseOrder);
+
+    Test(Erlang.Tests.BeamReceiveCustodyNames.GenerationsTest, Erlang.Tests.BeamReceiveCustodyChecks.GenerationsAndAba);
+
+    Test(Erlang.Tests.BeamReceiveCustodyNames.CandidateTest, Erlang.Tests.BeamReceiveCustodyChecks.CandidateAndRollback);
+
+    Test(Erlang.Tests.BeamReceiveCustodyNames.RetentionTest, Erlang.Tests.BeamReceiveCustodyChecks.RetentionAndBaseline);
+
+    Test(Erlang.Tests.BeamListCurrentRootNames.CustodyTest, Erlang.Tests.BeamListCurrentRootChecks.Custody);
+
+    Test(Erlang.Tests.BeamListCurrentRootNames.FailureTest, Erlang.Tests.BeamListCurrentRootChecks.ClosedYStore);
+
+    Test(
+
+        Erlang.Tests.BeamConstructedCommitTestNames.MatrixTest,
+
+        Erlang.Tests.BeamConstructedCommitChecks.PublicationMatrix
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResource536TestNames.ForeignTest,
+        Erlang.Tests.BeamConstructedCommitTestNames.RollbackTest,
 
-        Erlang.Tests.NativeResource536Checks.NonGcRouteIsNotSilentlyReclassified
+        Erlang.Tests.BeamConstructedCommitChecks.ClosedPhysicalStoreRollsBack
 
     );
 
     Test(
 
-        Erlang.Tests.NativeCons539CaseNames.Shape,
+        Erlang.Tests.BeamConstructedCommitTestNames.GuardTest,
+
+        Erlang.Tests.BeamConstructedCommitChecks.StaleCandidateRejected
+
+    );
+
+    Test(Erlang.Tests.MapPayloadNames.FlatTest, Erlang.Tests.MapPayloadChecks.FlatOccurrenceCustody);
+
+    Test(Erlang.Tests.MapPayloadNames.HamtTest, Erlang.Tests.MapPayloadChecks.HamtNodeCustody);
+
+    Test(Erlang.Tests.MapPayloadNames.RawTest, Erlang.Tests.MapPayloadChecks.RawInteriorRetainsOnlySubtree);
+
+    Test(Erlang.Tests.MapPayloadNames.RollbackTest, Erlang.Tests.MapPayloadChecks.PostAllocationHeaderFaultRollsBack);
+
+    Test(Erlang.Tests.MapPayloadNames.BoundaryTest, Erlang.Tests.MapPayloadChecks.FlatHamtBoundaryRoutes);
+
+    Test(Erlang.Tests.MapRoutingTestNames.SourceTest, Erlang.Tests.MapRoutingChecks.SourceProducer);
+
+    Test(Erlang.Tests.OwnedWordsNames.Test, Erlang.Tests.OwnedWordsChecks.PhysicalHeadersAndRetirement);
+
+    Test(Erlang.Tests.MapSharingSizeNames.Test, Erlang.Tests.MapSharingSizeChecks.Run);
+
+    Test(Erlang.Tests.NativeResourceLogicalNames.UnlinkTest, Erlang.Tests.NativeResourceLogicalChecks.UnlinkLivePayload);
+
+    Test(Erlang.Tests.NativeResourceLogicalNames.CallbackTest, Erlang.Tests.NativeResourceLogicalChecks.HeldCallbackPin);
+
+    Test(Erlang.Tests.NativeHostScopeNames.Test, Erlang.Tests.NativeHostScopeChecks.ParallelExports);
+
+    Test(Erlang.Tests.NativeGuestNames.ReadersTest, Erlang.Tests.NativeGuestChecks.ReadersAndPublicRefusal);
+
+    Test(Erlang.Tests.NativeGuestNames.ReregisterTest, Erlang.Tests.NativeGuestChecks.PublicReregisterStaysOpaque);
+
+    Test(Erlang.Tests.NativeGuestNames.FakeTest, Erlang.Tests.NativeGuestChecks.ManagedNifProviderStaysOpaque);
+
+    Test(
+
+        Erlang.Tests.NativeResourceTestNames.NormalTest,
+
+        Erlang.Tests.NativeResourceThreadChecks.GuestGcUsesActualNormalAuxiliaryOnce
+
+    );
+
+    Test(
+
+        Erlang.Tests.NativeResourceTestNames.HeldTest,
+
+        Erlang.Tests.NativeResourceThreadChecks.HeldNormalDestructorKeepsImageAndClosePhysical
+
+    );
+
+    Test(
+
+        Erlang.Tests.NativeResourceTestNames.ForeignTest,
+
+        Erlang.Tests.NativeResourceThreadChecks.NonGcRouteIsNotSilentlyReclassified
+
+    );
+
+    Test(
+
+        Erlang.Tests.NativeConsCaseNames.Shape,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifConsCell539HostEntry.ShapeAndAbi
 
@@ -17165,7 +17171,7 @@ try
 
     Test(
 
-        Erlang.Tests.NativeCons539CaseNames.Pending,
+        Erlang.Tests.NativeConsCaseNames.Pending,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifConsCell539HostEntry.PendingHeadAndImproperTail
 
@@ -17173,7 +17179,7 @@ try
 
     Test(
 
-        Erlang.Tests.NativeCons539CaseNames.Owners,
+        Erlang.Tests.NativeConsCaseNames.Owners,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifConsCell539HostEntry.InvalidOwnersAndThreads
 
@@ -17181,245 +17187,245 @@ try
 
     Test(
 
-        Erlang.Tests.NativeCons539CaseNames.Resource,
+        Erlang.Tests.NativeConsCaseNames.Resource,
 
-        Erlang.Tests.NativeCons539ResourceChecks.CopiedCellKeepsResourceUntilLastEnvironmentClear
-
-    );
-
-    Test(
-
-        Erlang.Tests.NativeResourceScope528Names.ViewAndGuestCollection,
-
-        Erlang.Tests.NativeResource524Checks.ViewAndGuestCollection
+        Erlang.Tests.NativeConsResourceChecks.CopiedCellKeepsResourceUntilLastEnvironmentClear
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResourceScope528Names.PhysicalDestructorPinsImage,
+        Erlang.Tests.NativeResourceScopeNames.ViewAndGuestCollection,
 
-        Erlang.Tests.NativeResource524Checks.PhysicalDestructorPinsImage
-
-    );
-
-    Test(
-
-        Erlang.Tests.NativeResourceScope528Names.PhysicalMagicHeaderAndIdentity,
-
-        Erlang.Tests.NativeResource527Checks.PhysicalMagicHeaderAndIdentity
+        Erlang.Tests.NativeResourceLifetimeChecks.ViewAndGuestCollection
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResourceScope528Names.CreateDuplicateOrderAndRollback,
+        Erlang.Tests.NativeResourceScopeNames.PhysicalDestructorPinsImage,
 
-        Erlang.Tests.NativeResource527Checks.CreateDuplicateOrderAndRollback
-
-    );
-
-    Test(
-
-        Erlang.Tests.NativeResourceScope528Names.TakeoverUsesNewPhysicalDestructor,
-
-        Erlang.Tests.NativeResource527Checks.TakeoverUsesNewPhysicalDestructor
+        Erlang.Tests.NativeResourceLifetimeChecks.PhysicalDestructorPinsImage
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResourceUpgrade705Names.AcrossCloseTest,
+        Erlang.Tests.NativeResourceScopeNames.PhysicalMagicHeaderAndIdentity,
 
-        Erlang.Tests.NativeResourceUpgrade705Checks.PreadmittedAcrossDomainClose
-
-    );
-
-    Test(
-
-        Erlang.Tests.NativeResourceUpgrade705Names.RejectCloseTest,
-
-        Erlang.Tests.NativeResourceUpgrade705Checks.CloseBeforeAdmissionRejected
+        Erlang.Tests.NativeResourceMagicChecks.PhysicalMagicHeaderAndIdentity
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResourceScope528Names.ArenaSurvivesImageCloseAndSupportsForeignFree,
+        Erlang.Tests.NativeResourceScopeNames.CreateDuplicateOrderAndRollback,
 
-        Erlang.Tests.NativeResourceArena528Checks.ArenaSurvivesImageCloseAndSupportsForeignFree
-
-    );
-
-    Test(
-
-        Erlang.Tests.NativeResourceScope528Names.NewDestructorFreesOldImageChildAllocation,
-
-        Erlang.Tests.NativeResourceArena528Checks.NewDestructorFreesOldImageChildAllocation
+        Erlang.Tests.NativeResourceMagicChecks.CreateDuplicateOrderAndRollback
 
     );
 
     Test(
 
-        Erlang.Tests.NativeResourceAllocation570Names.Test,
+        Erlang.Tests.NativeResourceScopeNames.TakeoverUsesNewPhysicalDestructor,
 
-        Erlang.Tests.NativeResourceAllocation570Checks.SeparateNativeBytesAndGuestCells
-
-    );
-
-    Test(Erlang.Tests.AllocatorFirstFit519Names.MixedTest, Erlang.Tests.AllocatorFirstFit519Checks.MixedFirstFit);
-
-    Test(Erlang.Tests.AllocatorFirstFit519Names.FragmentedTest, Erlang.Tests.AllocatorFirstFit519Checks.FragmentedLinearScan);
-
-    Test(Erlang.Tests.AllocatorFirstFit519Names.HeapTest, Erlang.Tests.AllocatorFirstFit519Checks.HeapLinearScan);
-
-    Test(
-
-        Erlang.Tests.AllocatorFirstFit519Names.ReuseTest,
-
-        Erlang.Tests.AllocatorFirstFit519Checks.CollectionAndRollbackReuse
-
-    );
-
-    Test(Erlang.Tests.PrivateSelfGc519Names.BifTest, Erlang.Tests.PrivateSelfGc519Checks.RealBifReclaims);
-
-    Test(Erlang.Tests.PrivateSelfGc519Names.LiveTest, Erlang.Tests.PrivateSelfGc519Checks.LiveHiddenAndBinary);
-
-    Test(Erlang.Tests.PrivateSelfGc519Names.OrdinaryTest, Erlang.Tests.PrivateSelfGc519Checks.OrdinaryNoHeap);
-
-    Test(Erlang.Tests.PrivateSelfGc519Names.Test, Erlang.Tests.PrivateSelfGc519Checks.ExplicitCollection);
-
-    Test(Erlang.Tests.NifAppendOnly516Names.ScalingTest, Erlang.Tests.NifAppendOnly516Checks.StaticTailScaling);
-
-    Test(Erlang.Tests.NifAppendOnly516Names.HiddenTest, Erlang.Tests.NifAppendOnly516Checks.HiddenAndNewComposite);
-
-    Test(Erlang.Tests.NifAppendOnly516Names.UnknownTest, Erlang.Tests.NifAppendOnly516Checks.UnknownRemainsConservative);
-
-    Test(Erlang.Tests.NifEnvironmentRoots516Names.BoundTest, Erlang.Tests.NifEnvironmentRoots516Checks.BoundPendingAndCopy);
-
-    Test(Erlang.Tests.NifEnvironmentRoots516Names.RetirementTest, Erlang.Tests.NifEnvironmentRoots516Checks.HeldRetirement);
-
-    Test(Erlang.Tests.NifEnvironmentRoots516Names.OrdinaryTest, Erlang.Tests.NifEnvironmentRoots516Checks.OrdinaryProfile);
-
-    Test(Erlang.Tests.LinearConstruction514Names.ScalingTest, Erlang.Tests.LinearConstruction514Checks.Scaling);
-
-    Test(Erlang.Tests.LinearConstruction514Names.EmptyTest, Erlang.Tests.LinearConstruction514Checks.NestedEmptyTuples);
-
-    Test(Erlang.Tests.LinearConstruction514Names.HiddenTest, Erlang.Tests.LinearConstruction514Checks.HiddenPhysicalMap);
-
-    Test(Erlang.Tests.LinearConstruction514Names.RollbackTest, Erlang.Tests.LinearConstruction514Checks.RejectAndRollback);
-
-    Test(Erlang.Tests.ResourcePolicy508TestNames.TableTest, Erlang.Tests.ResourcePolicy508Checks.Table);
-
-    Test(Erlang.Tests.ResourcePolicy508TestNames.DefaultsTest, Erlang.Tests.ResourcePolicy508Checks.DefaultsAndConversion);
-
-    Test(Erlang.Tests.ResourcePolicy508TestNames.GenerationsTest, Erlang.Tests.ResourcePolicy508Checks.Generations);
-
-    Test(Erlang.Tests.NativeMapOwned510Names.FlatDuplicateTest, Erlang.Tests.NativeMapOwned510Checks.FlatDuplicateOccurrences);
-
-    Test(Erlang.Tests.NativeMapOwned510Names.HiddenHamtTest, Erlang.Tests.NativeMapOwned510Checks.HiddenHamtRootsAndTopology);
-
-    Test(Erlang.Tests.NativeMapOwned510Names.ForeignDomainTest, Erlang.Tests.NativeMapOwned510Checks.ForeignDomainFailsClosed);
-
-    Test(Erlang.Tests.SourceLiveness511Names.Test, Erlang.Tests.SourceLiveness511Checks.Run);
-
-    Test(Erlang.Tests.BinaryOwned512Names.SharingTest, Erlang.Tests.BinaryOwned512Checks.SharingAndEscapes);
-
-    Test(Erlang.Tests.BinaryOwned512Names.SourceTest, Erlang.Tests.BinaryOwned512Checks.SourceAndRollback);
-
-    Test(Erlang.Tests.BinaryOwned512Names.NativeTest, Erlang.Tests.BinaryOwned512Checks.NativeLifetime);
-
-    Test(Erlang.Tests.NativeMapComposition510Names.Test, Erlang.Tests.NativeMapComposition510Checks.HiddenMajorBinaryAndClose);
-
-    Test(Erlang.Tests.SourceBinaryComposition511Names.Test, Erlang.Tests.SourceBinaryComposition511Checks.RetirementAndHiddenMap);
-
-    Test(
-
-        Erlang.Tests.TrustedCapabilities507Names.Test,
-
-        Erlang.Tests.TrustedCapabilities507Checks.FactoryInheritedAndPublicOverride
+        Erlang.Tests.NativeResourceMagicChecks.TakeoverUsesNewPhysicalDestructor
 
     );
 
     Test(
 
-        Erlang.Tests.TrustedCapabilities507Names.EmptyTest,
+        Erlang.Tests.NativeResourceUpgradeNames.AcrossCloseTest,
 
-        Erlang.Tests.TrustedCapabilities507Checks.RepeatedGuestOnlyPreparation
-
-    );
-
-    Test(Erlang.Tests.BeamGuestReturn507Names.Test, Erlang.Tests.BeamGuestReturn507Checks.AliasAndHost);
-
-    Test(Erlang.Tests.BeamOwnedRoots507Names.ReplayTest, Erlang.Tests.BeamOwnedRoots507Checks.OriginalTryReplay);
-
-    Test(Erlang.Tests.BeamOwnedRoots507Names.AliasTest, Erlang.Tests.BeamOwnedRoots507Checks.AliasAndTrim);
-
-    Test(Erlang.Tests.BeamOwnedRoots507Names.CancelTest, Erlang.Tests.BeamOwnedRoots507Checks.CancelAtTuple);
-
-    Test(Erlang.Tests.BeamLazyRootSlots825Names.Case, Erlang.Tests.BeamLazyRootSlots825Checks.Run);
-
-    Test(Erlang.Tests.BeamOwnedReceive507Names.ProtectedTest, Erlang.Tests.BeamOwnedReceive507Checks.OriginalProtectedReceive);
-
-    Test(Erlang.Tests.BeamOwnedReceive507Names.BeforeCallbackTest, Erlang.Tests.BeamOwnedReceive507Checks.CancelBeforeCallback);
-
-    Test(Erlang.Tests.BeamOwnedReceive507Names.AfterSelectionTest, Erlang.Tests.BeamOwnedReceive507Checks.CancelAfterSelection);
-
-    Test(
-
-        Erlang.Tests.BeamOwnedReceive507Names.SourceRetirementTest,
-
-        Erlang.Tests.BeamOwnedReceive507Checks.MixedSourceSenderRetirement
+        Erlang.Tests.NativeResourceUpgradeChecks.PreadmittedAcrossDomainClose
 
     );
 
-    Test(Erlang.Tests.BeamOwnedReceive507Names.MetadataTest, Erlang.Tests.BeamOwnedReceive507Checks.MetadataRootOnly);
+    Test(
 
-    Test(Erlang.Tests.BeamOwnedReceive507Names.RollbackTest, Erlang.Tests.BeamOwnedReceive507Checks.RemovedCandidateRollback);
+        Erlang.Tests.NativeResourceUpgradeNames.RejectCloseTest,
 
-    Test(Erlang.Tests.BeamOwnedReceive507Names.PendingTest, Erlang.Tests.BeamOwnedReceive507Checks.PendingAdmissionCancellation);
+        Erlang.Tests.NativeResourceUpgradeChecks.CloseBeforeAdmissionRejected
 
-    Test(Erlang.Tests.BeamOwnedReceive507Names.TraceFailureTest, Erlang.Tests.BeamOwnedReceive507Checks.TraceFailureBothRoutes);
-
-    Test(Erlang.Tests.OwnedGuest506Names.HeldTest, Erlang.Tests.OwnedGuest506Checks.AwaitAndClosure);
-
-    Test(Erlang.Tests.OwnedGuest506Names.CapturedTaskTest, Erlang.Tests.OwnedGuest506Checks.CapturedTask);
-
-    Test(Erlang.Tests.OwnedGuest506Names.DictionaryTest, Erlang.Tests.OwnedGuest506Checks.ConcurrentDictionary);
-
-    Test(Erlang.Tests.OwnedGuest506Names.DescriptorTest, Erlang.Tests.OwnedGuest506Checks.DescriptorLockOrder);
-
-    Test(Erlang.Tests.OwnedGuest506Names.ErrorsTest, Erlang.Tests.OwnedGuest506Checks.Errors);
-
-    Test(Erlang.Tests.OwnedGuest506Names.PhysicalTest, Erlang.Tests.OwnedGuest506Checks.PhysicalRetirement);
-
-    Test(Erlang.Tests.OwnedGuest506Names.LifecycleInfoTest, Erlang.Tests.OwnedGuest506Checks.LifecycleInfo);
-
-    Test(Erlang.Tests.ProcessOwnedWord504Names.RootsTest, Erlang.Tests.ProcessOwnedWord504Checks.Roots);
-
-    Test(Erlang.Tests.ProcessOwnedTerm504Names.GraphTest, Erlang.Tests.ProcessOwnedTerm504Checks.Graph);
-
-    Test(Erlang.Tests.ProcessOwnedTerm504Names.RetirementTest, Erlang.Tests.ProcessOwnedTerm504Checks.Retirement);
+    );
 
     Test(
 
-        Erlang.Tests.RuntimeQueueStatistics504TestNames.Held,
+        Erlang.Tests.NativeResourceScopeNames.ArenaSurvivesImageCloseAndSupportsForeignFree,
+
+        Erlang.Tests.NativeResourceArenaChecks.ArenaSurvivesImageCloseAndSupportsForeignFree
+
+    );
+
+    Test(
+
+        Erlang.Tests.NativeResourceScopeNames.NewDestructorFreesOldImageChildAllocation,
+
+        Erlang.Tests.NativeResourceArenaChecks.NewDestructorFreesOldImageChildAllocation
+
+    );
+
+    Test(
+
+        Erlang.Tests.NativeResourceAllocationNames.Test,
+
+        Erlang.Tests.NativeResourceAllocationChecks.SeparateNativeBytesAndGuestCells
+
+    );
+
+    Test(Erlang.Tests.AllocatorFirstFitNames.MixedTest, Erlang.Tests.AllocatorFirstFitChecks.MixedFirstFit);
+
+    Test(Erlang.Tests.AllocatorFirstFitNames.FragmentedTest, Erlang.Tests.AllocatorFirstFitChecks.FragmentedLinearScan);
+
+    Test(Erlang.Tests.AllocatorFirstFitNames.HeapTest, Erlang.Tests.AllocatorFirstFitChecks.HeapLinearScan);
+
+    Test(
+
+        Erlang.Tests.AllocatorFirstFitNames.ReuseTest,
+
+        Erlang.Tests.AllocatorFirstFitChecks.CollectionAndRollbackReuse
+
+    );
+
+    Test(Erlang.Tests.PrivateSelfGcNames.BifTest, Erlang.Tests.PrivateSelfGcChecks.RealBifReclaims);
+
+    Test(Erlang.Tests.PrivateSelfGcNames.LiveTest, Erlang.Tests.PrivateSelfGcChecks.LiveHiddenAndBinary);
+
+    Test(Erlang.Tests.PrivateSelfGcNames.OrdinaryTest, Erlang.Tests.PrivateSelfGcChecks.OrdinaryNoHeap);
+
+    Test(Erlang.Tests.PrivateSelfGcNames.Test, Erlang.Tests.PrivateSelfGcChecks.ExplicitCollection);
+
+    Test(Erlang.Tests.NifAppendOnlyNames.ScalingTest, Erlang.Tests.NifAppendOnlyChecks.StaticTailScaling);
+
+    Test(Erlang.Tests.NifAppendOnlyNames.HiddenTest, Erlang.Tests.NifAppendOnlyChecks.HiddenAndNewComposite);
+
+    Test(Erlang.Tests.NifAppendOnlyNames.UnknownTest, Erlang.Tests.NifAppendOnlyChecks.UnknownRemainsConservative);
+
+    Test(Erlang.Tests.NifEnvironmentRootsNames.BoundTest, Erlang.Tests.NifEnvironmentRootsChecks.BoundPendingAndCopy);
+
+    Test(Erlang.Tests.NifEnvironmentRootsNames.RetirementTest, Erlang.Tests.NifEnvironmentRootsChecks.HeldRetirement);
+
+    Test(Erlang.Tests.NifEnvironmentRootsNames.OrdinaryTest, Erlang.Tests.NifEnvironmentRootsChecks.OrdinaryProfile);
+
+    Test(Erlang.Tests.LinearConstructionNames.ScalingTest, Erlang.Tests.LinearConstructionChecks.Scaling);
+
+    Test(Erlang.Tests.LinearConstructionNames.EmptyTest, Erlang.Tests.LinearConstructionChecks.NestedEmptyTuples);
+
+    Test(Erlang.Tests.LinearConstructionNames.HiddenTest, Erlang.Tests.LinearConstructionChecks.HiddenPhysicalMap);
+
+    Test(Erlang.Tests.LinearConstructionNames.RollbackTest, Erlang.Tests.LinearConstructionChecks.RejectAndRollback);
+
+    Test(Erlang.Tests.ResourcePolicyTestNames.TableTest, Erlang.Tests.ResourcePolicyChecks.Table);
+
+    Test(Erlang.Tests.ResourcePolicyTestNames.DefaultsTest, Erlang.Tests.ResourcePolicyChecks.DefaultsAndConversion);
+
+    Test(Erlang.Tests.ResourcePolicyTestNames.GenerationsTest, Erlang.Tests.ResourcePolicyChecks.Generations);
+
+    Test(Erlang.Tests.NativeMapOwnedNames.FlatDuplicateTest, Erlang.Tests.NativeMapOwnedChecks.FlatDuplicateOccurrences);
+
+    Test(Erlang.Tests.NativeMapOwnedNames.HiddenHamtTest, Erlang.Tests.NativeMapOwnedChecks.HiddenHamtRootsAndTopology);
+
+    Test(Erlang.Tests.NativeMapOwnedNames.ForeignDomainTest, Erlang.Tests.NativeMapOwnedChecks.ForeignDomainFailsClosed);
+
+    Test(Erlang.Tests.SourceLivenessNames.Test, Erlang.Tests.SourceLivenessChecks.Run);
+
+    Test(Erlang.Tests.BinaryOwnedNames.SharingTest, Erlang.Tests.BinaryOwnedChecks.SharingAndEscapes);
+
+    Test(Erlang.Tests.BinaryOwnedNames.SourceTest, Erlang.Tests.BinaryOwnedChecks.SourceAndRollback);
+
+    Test(Erlang.Tests.BinaryOwnedNames.NativeTest, Erlang.Tests.BinaryOwnedChecks.NativeLifetime);
+
+    Test(Erlang.Tests.NativeMapCompositionNames.Test, Erlang.Tests.NativeMapCompositionChecks.HiddenMajorBinaryAndClose);
+
+    Test(Erlang.Tests.SourceBinaryCompositionNames.Test, Erlang.Tests.SourceBinaryCompositionChecks.RetirementAndHiddenMap);
+
+    Test(
+
+        Erlang.Tests.TrustedCapabilitiesNames.Test,
+
+        Erlang.Tests.TrustedCapabilitiesChecks.FactoryInheritedAndPublicOverride
+
+    );
+
+    Test(
+
+        Erlang.Tests.TrustedCapabilitiesNames.EmptyTest,
+
+        Erlang.Tests.TrustedCapabilitiesChecks.RepeatedGuestOnlyPreparation
+
+    );
+
+    Test(Erlang.Tests.BeamGuestReturnNames.Test, Erlang.Tests.BeamGuestReturnChecks.AliasAndHost);
+
+    Test(Erlang.Tests.BeamOwnedRootsNames.ReplayTest, Erlang.Tests.BeamOwnedRootsChecks.OriginalTryReplay);
+
+    Test(Erlang.Tests.BeamOwnedRootsNames.AliasTest, Erlang.Tests.BeamOwnedRootsChecks.AliasAndTrim);
+
+    Test(Erlang.Tests.BeamOwnedRootsNames.CancelTest, Erlang.Tests.BeamOwnedRootsChecks.CancelAtTuple);
+
+    Test(Erlang.Tests.BeamLazyRootSlotsNames.Case, Erlang.Tests.BeamLazyRootSlotsChecks.Run);
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.ProtectedTest, Erlang.Tests.BeamOwnedReceiveChecks.OriginalProtectedReceive);
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.BeforeCallbackTest, Erlang.Tests.BeamOwnedReceiveChecks.CancelBeforeCallback);
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.AfterSelectionTest, Erlang.Tests.BeamOwnedReceiveChecks.CancelAfterSelection);
+
+    Test(
+
+        Erlang.Tests.BeamOwnedReceiveNames.SourceRetirementTest,
+
+        Erlang.Tests.BeamOwnedReceiveChecks.MixedSourceSenderRetirement
+
+    );
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.MetadataTest, Erlang.Tests.BeamOwnedReceiveChecks.MetadataRootOnly);
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.RollbackTest, Erlang.Tests.BeamOwnedReceiveChecks.RemovedCandidateRollback);
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.PendingTest, Erlang.Tests.BeamOwnedReceiveChecks.PendingAdmissionCancellation);
+
+    Test(Erlang.Tests.BeamOwnedReceiveNames.TraceFailureTest, Erlang.Tests.BeamOwnedReceiveChecks.TraceFailureBothRoutes);
+
+    Test(Erlang.Tests.OwnedGuestNames.HeldTest, Erlang.Tests.OwnedGuestChecks.AwaitAndClosure);
+
+    Test(Erlang.Tests.OwnedGuestNames.CapturedTaskTest, Erlang.Tests.OwnedGuestChecks.CapturedTask);
+
+    Test(Erlang.Tests.OwnedGuestNames.DictionaryTest, Erlang.Tests.OwnedGuestChecks.ConcurrentDictionary);
+
+    Test(Erlang.Tests.OwnedGuestNames.DescriptorTest, Erlang.Tests.OwnedGuestChecks.DescriptorLockOrder);
+
+    Test(Erlang.Tests.OwnedGuestNames.ErrorsTest, Erlang.Tests.OwnedGuestChecks.Errors);
+
+    Test(Erlang.Tests.OwnedGuestNames.PhysicalTest, Erlang.Tests.OwnedGuestChecks.PhysicalRetirement);
+
+    Test(Erlang.Tests.OwnedGuestNames.LifecycleInfoTest, Erlang.Tests.OwnedGuestChecks.LifecycleInfo);
+
+    Test(Erlang.Tests.ProcessOwnedWordTestNames.RootsTest, Erlang.Tests.ProcessOwnedWordChecks.Roots);
+
+    Test(Erlang.Tests.ProcessOwnedTermTestNames.GraphTest, Erlang.Tests.ProcessOwnedTermChecks.Graph);
+
+    Test(Erlang.Tests.ProcessOwnedTermTestNames.RetirementTest, Erlang.Tests.ProcessOwnedTermChecks.Retirement);
+
+    Test(
+
+        Erlang.Tests.RuntimeQueueStatisticsTestNames.Held,
 
         NifNativeBackend::Erlang.NifNativeBackend.RuntimeQueueStatistics504HostEntry.HeldDirtyQueues
 
     );
 
-    Test(Erlang.Tests.ProcessOwnedWord504Names.FramesTest, Erlang.Tests.ProcessOwnedWord504Checks.Frames);
+    Test(Erlang.Tests.ProcessOwnedWordTestNames.FramesTest, Erlang.Tests.ProcessOwnedWordChecks.Frames);
 
-    Test(Erlang.Tests.ProcessOwnedWord504Names.OperationTest, Erlang.Tests.ProcessOwnedWord504Checks.ActiveOperation);
+    Test(Erlang.Tests.ProcessOwnedWordTestNames.OperationTest, Erlang.Tests.ProcessOwnedWordChecks.ActiveOperation);
 
-    Test(Erlang.Tests.BeamOwnedWord504Names.ReplayTest, Erlang.Tests.BeamOwnedWord504Checks.Replay);
+    Test(Erlang.Tests.BeamOwnedWordNames.ReplayTest, Erlang.Tests.BeamOwnedWordChecks.Replay);
 
-    Test(Erlang.Tests.BeamOwnedWord504Names.HeldTest, Erlang.Tests.BeamOwnedWord504Checks.Held);
+    Test(Erlang.Tests.BeamOwnedWordNames.HeldTest, Erlang.Tests.BeamOwnedWordChecks.Held);
 
     Test(
 
-        Erlang.Tests.NifMapFamily504TestNames.Mutation,
+        Erlang.Tests.NifMapFamilyTestNames.Mutation,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapFamily504HostEntry.MutationAndOutput
 
@@ -17427,7 +17433,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapFamily504TestNames.Arrays,
+        Erlang.Tests.NifMapFamilyTestNames.Arrays,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapFamily504HostEntry.ArraysAndAliases
 
@@ -17435,7 +17441,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapFamily504TestNames.Pending,
+        Erlang.Tests.NifMapFamilyTestNames.Pending,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapFamily504HostEntry.PendingValuesAndReplacement
 
@@ -17443,7 +17449,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapFamily504TestNames.Copy,
+        Erlang.Tests.NifMapFamilyTestNames.Copy,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapFamily504HostEntry.CopyBoundariesAndOwnerLifetime
 
@@ -17451,17 +17457,17 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapFamily504TestNames.Invalid,
+        Erlang.Tests.NifMapFamilyTestNames.Invalid,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapFamily504HostEntry.InvalidOwnersAndThreads
 
     );
 
-    Test(Erlang.Tests.ProcessOwnedWord504Names.RetirementTest, Erlang.Tests.ProcessOwnedWord504Checks.Retirement);
+    Test(Erlang.Tests.ProcessOwnedWordTestNames.RetirementTest, Erlang.Tests.ProcessOwnedWordChecks.Retirement);
 
     Test(
 
-        Erlang.Tests.NifMapIterator504TestNames.Shapes,
+        Erlang.Tests.NifMapIteratorTestNames.Shapes,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapIterator504HostEntry.ShapesAndBoundaries
 
@@ -17469,7 +17475,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapIterator504TestNames.Lifetime,
+        Erlang.Tests.NifMapIteratorTestNames.Lifetime,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapIterator504HostEntry.HintsAndLifetime
 
@@ -17477,7 +17483,7 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapIterator504TestNames.Pending,
+        Erlang.Tests.NifMapIteratorTestNames.Pending,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapIterator504HostEntry.PendingPairs
 
@@ -17485,123 +17491,123 @@ try
 
     Test(
 
-        Erlang.Tests.NifMapIterator504TestNames.Containment,
+        Erlang.Tests.NifMapIteratorTestNames.Containment,
 
         NifNativeBackend::Erlang.NifNativeBackend.NifNativeMapIterator504HostEntry.ContainmentAndThreads
 
     );
 
-    Test(Erlang.Tests.ReviewFollowup498Names.ParserTest, Erlang.Tests.ReviewFollowup498Checks.ParserHostArguments);
+    Test(Erlang.Tests.ReviewFollowupNames.ParserTest, Erlang.Tests.ReviewFollowupChecks.ParserHostArguments);
 
-    Test(Erlang.Tests.ReviewFollowup498Names.MapTest, Erlang.Tests.ReviewFollowup498Checks.ImportedFlatMaps);
+    Test(Erlang.Tests.ReviewFollowupNames.MapTest, Erlang.Tests.ReviewFollowupChecks.ImportedFlatMaps);
 
 
 
     Test(
 
-        Erlang.Tests.CountersCustody596Names.GuestTest,
+        Erlang.Tests.CountersCustodyNames.GuestTest,
 
-        Erlang.Tests.CountersCustody596Checks.GuestRetirementIgnoresStaleClrEntry
+        Erlang.Tests.CountersCustodyChecks.GuestRetirementIgnoresStaleClrEntry
 
     );
 
-    Test(Erlang.Tests.CountersCustody596Names.PinTest, Erlang.Tests.CountersCustody596Checks.ActivePinOutlivesLastGuestRoot);
+    Test(Erlang.Tests.CountersCustodyNames.PinTest, Erlang.Tests.CountersCustodyChecks.ActivePinOutlivesLastGuestRoot);
 
-    Test(Erlang.Tests.CountersCustody596Names.HostTest, Erlang.Tests.CountersCustody596Checks.HostCustodyIndependentOfGuest);
+    Test(Erlang.Tests.CountersCustodyNames.HostTest, Erlang.Tests.CountersCustodyChecks.HostCustodyIndependentOfGuest);
 
-    Test(Erlang.Tests.CountersMagic596Names.PhysicalTest, Erlang.Tests.CountersMagic596Checks.PhysicalHeaders);
+    Test(Erlang.Tests.CountersMagicNames.PhysicalTest, Erlang.Tests.CountersMagicChecks.PhysicalHeaders);
 
-    Test(Erlang.Tests.CountersMagic596Names.GenerationsTest, Erlang.Tests.CountersMagic596Checks.Generations);
+    Test(Erlang.Tests.CountersMagicNames.GenerationsTest, Erlang.Tests.CountersMagicChecks.Generations);
 
-    Test(Erlang.Tests.CountersMagic596Names.ForeignTest, Erlang.Tests.CountersMagic596Checks.ForeignBeforeStale);
+    Test(Erlang.Tests.CountersMagicNames.ForeignTest, Erlang.Tests.CountersMagicChecks.ForeignBeforeStale);
 
-    Test(Erlang.Tests.CountersStore596Names.SendCase, Erlang.Tests.CountersStore596Checks.QueueHandoff);
+    Test(Erlang.Tests.CountersStoreNames.SendCase, Erlang.Tests.CountersStoreChecks.QueueHandoff);
 
-    Test(Erlang.Tests.CountersStore596Names.EtsCase, Erlang.Tests.CountersStore596Checks.EtsHandoff);
+    Test(Erlang.Tests.CountersStoreNames.EtsCase, Erlang.Tests.CountersStoreChecks.EtsHandoff);
 
-    Test(Erlang.Tests.CountersStore596Names.PersistentCase, Erlang.Tests.CountersStore596Checks.PersistentHandoff);
-
-    Test(
-
-        Erlang.Tests.CountersDictionary596Names.GetterCase,
-
-        Erlang.Tests.CountersDictionary596Checks.GetterSurvivesEraseAndCollection
-
-    );
+    Test(Erlang.Tests.CountersStoreNames.PersistentCase, Erlang.Tests.CountersStoreChecks.PersistentHandoff);
 
     Test(
 
-        Erlang.Tests.CountersDictionary596Names.SnapshotCase,
+        Erlang.Tests.CountersDictionaryNames.GetterCase,
 
-        Erlang.Tests.CountersDictionary596Checks.SnapshotSurvivesEraseAndCollection
-
-    );
-
-    Test(Erlang.Tests.CountersNative596Names.Case, Erlang.Tests.CountersNative596Checks.RealNativeFamily);
-
-    Test(Erlang.Tests.CountersCapability596Names.Case, Erlang.Tests.CountersCapability596Checks.ExactPublicationAuthority);
-
-    Test(
-
-        Erlang.Tests.CountersExportRollback596Names.RollbackCase,
-
-        Erlang.Tests.CountersExportRollback596Checks.LateFailureReleasesActualBacking
+        Erlang.Tests.CountersDictionaryChecks.GetterSurvivesEraseAndCollection
 
     );
 
     Test(
 
-        Erlang.Tests.CountersExportRollback596Names.CommitCase,
+        Erlang.Tests.CountersDictionaryNames.SnapshotCase,
 
-        Erlang.Tests.CountersExportRollback596Checks.SuccessfulCopyTransfersToWrappers
+        Erlang.Tests.CountersDictionaryChecks.SnapshotSurvivesEraseAndCollection
 
     );
 
-    Test(Erlang.Tests.CountersPrefix591Names.PrefixCase, Erlang.Tests.CountersPrefix591Checks.ActualPrefix);
+    Test(Erlang.Tests.CountersNativeNames.Case, Erlang.Tests.CountersNativeChecks.RealNativeFamily);
 
-    Test(Erlang.Tests.CountersPrefix591Names.GeometryCase, Erlang.Tests.CountersPrefix591Checks.ActualLaneGeometry);
+    Test(Erlang.Tests.CountersCapabilityNames.Case, Erlang.Tests.CountersCapabilityChecks.ExactPublicationAuthority);
 
-    Test(Erlang.Tests.InitializerClose615Names.ClosedCase, Erlang.Tests.InitializerClose615Checks.ClosedBeforeCancellation);
+    Test(
 
-    Test(Erlang.Tests.InitializerClose615Names.LiveCase, Erlang.Tests.InitializerClose615Checks.LiveCancellationRemainsVisible);
+        Erlang.Tests.CountersExportRollbackNames.RollbackCase,
 
-    Test(Erlang.Tests.CountersPublic611Names.InfoKeyedCase, Erlang.Tests.CountersPublic611Checks.InfoKeyedHost);
+        Erlang.Tests.CountersExportRollbackChecks.LateFailureReleasesActualBacking
 
-    Test(Erlang.Tests.CountersPublic611Names.ComponentCase, Erlang.Tests.CountersPublic611Checks.ComponentHost);
+    );
 
-    Test(Erlang.Tests.CountersPublic611Names.CallbackCase, Erlang.Tests.CountersPublic611Checks.CallbackHost);
+    Test(
 
-    Test(Erlang.Tests.CountersPublic611Names.ReturnedCase, Erlang.Tests.CountersPublic611Checks.ReturnedHost);
+        Erlang.Tests.CountersExportRollbackNames.CommitCase,
 
-    Test(Erlang.Tests.CountersPublic611Names.SnapshotCase, Erlang.Tests.CountersPublic611Checks.SnapshotHost);
+        Erlang.Tests.CountersExportRollbackChecks.SuccessfulCopyTransfersToWrappers
 
-    Test(Erlang.Tests.CountersPublic611Names.InfoSingleCase, Erlang.Tests.CountersPublic611Checks.InfoSingleHost);
+    );
 
-    Test(Erlang.Tests.CountersPublic611Names.InfoFullCase, Erlang.Tests.CountersPublic611Checks.InfoFullHost);
+    Test(Erlang.Tests.CountersPrefixNames.PrefixCase, Erlang.Tests.CountersPrefixChecks.ActualPrefix);
 
-    Test(Erlang.Tests.CountersPublic611Names.InfoListCase, Erlang.Tests.CountersPublic611Checks.InfoListHost);
+    Test(Erlang.Tests.CountersPrefixNames.GeometryCase, Erlang.Tests.CountersPrefixChecks.ActualLaneGeometry);
 
-    Test(Erlang.Tests.BinarySearchAuthority621Names.Test, Erlang.Tests.BinarySearchAuthority621Checks.Run);
+    Test(Erlang.Tests.InitializerCloseNames.ClosedCase, Erlang.Tests.InitializerCloseChecks.ClosedBeforeCancellation);
 
-    Test(Erlang.Tests.TimerCallback539Names.Cancel, Erlang.Tests.TimerCallback539Checks.FireClaimBeforeCancel);
+    Test(Erlang.Tests.InitializerCloseNames.LiveCase, Erlang.Tests.InitializerCloseChecks.LiveCancellationRemainsVisible);
 
-    Test(Erlang.Tests.TimerCallback539Names.Close, Erlang.Tests.TimerCallback539Checks.VmCloseDuringPublication);
+    Test(Erlang.Tests.CountersPublicNames.InfoKeyedCase, Erlang.Tests.CountersPublicChecks.InfoKeyedHost);
 
-    Test(Erlang.Tests.DictionaryKeys538Names.NativeCase, Erlang.Tests.DictionaryKeys538Checks.Native);
+    Test(Erlang.Tests.CountersPublicNames.ComponentCase, Erlang.Tests.CountersPublicChecks.ComponentHost);
 
-    Test(Erlang.Tests.DictionaryKeys538Names.AtomicsCase, Erlang.Tests.DictionaryKeys538Checks.Atomics);
+    Test(Erlang.Tests.CountersPublicNames.CallbackCase, Erlang.Tests.CountersPublicChecks.CallbackHost);
 
-    Test(Erlang.Tests.DictionaryKeys538Names.CountersCase, Erlang.Tests.DictionaryKeys538Checks.Counters);
+    Test(Erlang.Tests.CountersPublicNames.ReturnedCase, Erlang.Tests.CountersPublicChecks.ReturnedHost);
 
-    Test(Erlang.Tests.DictionaryKeys538Names.RegexCase, Erlang.Tests.DictionaryKeys538Checks.Regex);
+    Test(Erlang.Tests.CountersPublicNames.SnapshotCase, Erlang.Tests.CountersPublicChecks.SnapshotHost);
 
-    Test(Erlang.Tests.DictionaryKeys538Names.BinaryCase, Erlang.Tests.DictionaryKeys538Checks.Binary);
+    Test(Erlang.Tests.CountersPublicNames.InfoSingleCase, Erlang.Tests.CountersPublicChecks.InfoSingleHost);
 
-    Test(Erlang.Tests.DictionaryProjection635Names.Test, Erlang.Tests.DictionaryProjection635Checks.Scaling);
+    Test(Erlang.Tests.CountersPublicNames.InfoFullCase, Erlang.Tests.CountersPublicChecks.InfoFullHost);
+
+    Test(Erlang.Tests.CountersPublicNames.InfoListCase, Erlang.Tests.CountersPublicChecks.InfoListHost);
+
+    Test(Erlang.Tests.BinarySearchAuthorityNames.Test, Erlang.Tests.BinarySearchAuthorityChecks.Run);
+
+    Test(Erlang.Tests.TimerCallbackNames.Cancel, Erlang.Tests.TimerCallbackChecks.FireClaimBeforeCancel);
+
+    Test(Erlang.Tests.TimerCallbackNames.Close, Erlang.Tests.TimerCallbackChecks.VmCloseDuringPublication);
+
+    Test(Erlang.Tests.DictionaryKeysPayloadNames.NativeCase, Erlang.Tests.DictionaryKeysPayloadChecks.Native);
+
+    Test(Erlang.Tests.DictionaryKeysPayloadNames.AtomicsCase, Erlang.Tests.DictionaryKeysPayloadChecks.Atomics);
+
+    Test(Erlang.Tests.DictionaryKeysPayloadNames.CountersCase, Erlang.Tests.DictionaryKeysPayloadChecks.Counters);
+
+    Test(Erlang.Tests.DictionaryKeysPayloadNames.RegexCase, Erlang.Tests.DictionaryKeysPayloadChecks.Regex);
+
+    Test(Erlang.Tests.DictionaryKeysPayloadNames.BinaryCase, Erlang.Tests.DictionaryKeysPayloadChecks.Binary);
+
+    Test(Erlang.Tests.DictionaryProjectionNames.Test, Erlang.Tests.DictionaryProjectionChecks.Scaling);
 
     // Opt-in component registrations; not active until owner compiles/reviews.
 
-    foreach (string family in new[] { Erlang.Tests.ReasonInput645Names.NativeFamily, Erlang.Tests.ReasonInput645Names.AtomicsFamily, Erlang.Tests.ReasonInput645Names.CountersFamily, Erlang.Tests.ReasonInput645Names.RegexFamily, Erlang.Tests.ReasonInput645Names.BinaryFamily })
+    foreach (string family in new[] { Erlang.Tests.ReasonInputNames.NativeFamily, Erlang.Tests.ReasonInputNames.AtomicsFamily, Erlang.Tests.ReasonInputNames.CountersFamily, Erlang.Tests.ReasonInputNames.RegexFamily, Erlang.Tests.ReasonInputNames.BinaryFamily })
 
     {
 
@@ -17609,17 +17615,17 @@ try
 
         Test(
 
-            Erlang.Tests.ReasonInput645Names.ClosureCase + "/" + selectedFamily,
+            Erlang.Tests.ReasonInputNames.ClosureCase + "/" + selectedFamily,
 
-            () => Erlang.Tests.ReasonInput645Checks.Run(Erlang.Tests.ReasonInput645Mode.Closure, selectedFamily)
+            () => Erlang.Tests.ReasonInputChecks.Run(Erlang.Tests.ReasonInputMode.Closure, selectedFamily)
 
         );
 
         Test(
 
-            Erlang.Tests.ReasonInput645Names.MfaCase + "/" + selectedFamily,
+            Erlang.Tests.ReasonInputNames.MfaCase + "/" + selectedFamily,
 
-            () => Erlang.Tests.ReasonInput645Checks.Run(Erlang.Tests.ReasonInput645Mode.Mfa, selectedFamily)
+            () => Erlang.Tests.ReasonInputChecks.Run(Erlang.Tests.ReasonInputMode.Mfa, selectedFamily)
 
         );
 
@@ -17627,169 +17633,169 @@ try
 
 
 
-    Test(Erlang.Tests.Nonblocking641Names.Case, Erlang.Tests.Nonblocking641Checks.Settlement);
+    Test(Erlang.Tests.NonblockingNames.Case, Erlang.Tests.NonblockingChecks.Settlement);
 
-    Test(Erlang.Tests.OrdinaryCounterMfa680Names.Case, Erlang.Tests.OrdinaryCounterMfa680Checks.Run);
+    Test(Erlang.Tests.OrdinaryCounterMfaNames.Case, Erlang.Tests.OrdinaryCounterMfaChecks.Run);
 
-    Test(Erlang.Tests.OrdinaryCounterMfa680Names.CaseHibernate, Erlang.Tests.OrdinaryCounterMfa680Checks.DictionaryHibernate);
+    Test(Erlang.Tests.OrdinaryCounterMfaNames.CaseHibernate, Erlang.Tests.OrdinaryCounterMfaChecks.DictionaryHibernate);
 
-    Test(Erlang.Tests.OrdinaryOpaque682Names.RegisteredCase, Erlang.Tests.OrdinaryOpaque682Checks.RegisteredHost);
+    Test(Erlang.Tests.OrdinaryOpaqueNames.RegisteredCase, Erlang.Tests.OrdinaryOpaqueChecks.RegisteredHost);
 
-    Test(Erlang.Tests.OrdinaryOpaque682Names.FunctionCase, Erlang.Tests.OrdinaryOpaque682Checks.PublicOpaqueFunction);
+    Test(Erlang.Tests.OrdinaryOpaqueNames.FunctionCase, Erlang.Tests.OrdinaryOpaqueChecks.PublicOpaqueFunction);
 
-    Test(Erlang.Tests.OrdinaryOpaque682Names.CaptureCase, Erlang.Tests.OrdinaryOpaque682Checks.SourceFunctionCapture);
+    Test(Erlang.Tests.OrdinaryOpaqueNames.CaptureCase, Erlang.Tests.OrdinaryOpaqueChecks.SourceFunctionCapture);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.PureCase, Erlang.Tests.OrdinaryVm686Checks.PureFastPath);
+    Test(Erlang.Tests.OrdinaryVmNames.PureCase, Erlang.Tests.OrdinaryVmChecks.PureFastPath);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.ActiveCase, Erlang.Tests.OrdinaryVm686Checks.ActiveShutdown);
+    Test(Erlang.Tests.OrdinaryVmNames.ActiveCase, Erlang.Tests.OrdinaryVmChecks.ActiveShutdown);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.QueuedCase, Erlang.Tests.OrdinaryVm686Checks.QueuedShutdown);
+    Test(Erlang.Tests.OrdinaryVmNames.QueuedCase, Erlang.Tests.OrdinaryVmChecks.QueuedShutdown);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.HibernateCase, Erlang.Tests.OrdinaryVm686Checks.HibernateArgument);
+    Test(Erlang.Tests.OrdinaryVmNames.HibernateCase, Erlang.Tests.OrdinaryVmChecks.HibernateArgument);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.ErrorCase, Erlang.Tests.OrdinaryVm686Checks.ErrorReason);
+    Test(Erlang.Tests.OrdinaryVmNames.ErrorCase, Erlang.Tests.OrdinaryVmChecks.ErrorReason);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.ThrowCase, Erlang.Tests.OrdinaryVm686Checks.ThrowReason);
+    Test(Erlang.Tests.OrdinaryVmNames.ThrowCase, Erlang.Tests.OrdinaryVmChecks.ThrowReason);
 
-    Test(Erlang.Tests.OrdinaryVm686Names.ExitCase, Erlang.Tests.OrdinaryVm686Checks.ExitReason);
+    Test(Erlang.Tests.OrdinaryVmNames.ExitCase, Erlang.Tests.OrdinaryVmChecks.ExitReason);
 
-    Test(Erlang.Tests.MixedNif686Names.Case, Erlang.Tests.MixedNif686Checks.Run);
+    Test(Erlang.Tests.MixedNifNames.Case, Erlang.Tests.MixedNifChecks.Run);
 
-    Test(Erlang.Tests.CancellationFailure669Names.Case, Erlang.Tests.CancellationFailure669Checks.Run);
+    Test(Erlang.Tests.CancellationFailureNames.Case, Erlang.Tests.CancellationFailureChecks.Run);
 
-    Test(Erlang.Tests.MonitorShutdown652Names.Case, Erlang.Tests.MonitorShutdown652Checks.EarlierTarget);
+    Test(Erlang.Tests.MonitorShutdownNames.Case, Erlang.Tests.MonitorShutdownChecks.EarlierTarget);
 
-    Test(Erlang.Tests.ProcessPayloadCore641Names.FailureCase, Erlang.Tests.ProcessPayloadCore641Checks.CompletedFailureIsolation);
+    Test(Erlang.Tests.ProcessPayloadCoreNames.FailureCase, Erlang.Tests.ProcessPayloadCoreChecks.CompletedFailureIsolation);
 
-    Test(Erlang.Tests.ProcessPayloadCore641Names.StopCase, Erlang.Tests.ProcessPayloadCore641Checks.UnusedStopDrain);
+    Test(Erlang.Tests.ProcessPayloadCoreNames.StopCase, Erlang.Tests.ProcessPayloadCoreChecks.UnusedStopDrain);
 
-    Test(Erlang.Tests.ProcessPayloadCore641Names.SealCase, Erlang.Tests.ProcessPayloadCore641Checks.ContextSeal);
+    Test(Erlang.Tests.ProcessPayloadCoreNames.SealCase, Erlang.Tests.ProcessPayloadCoreChecks.ContextSeal);
 
     Test(
 
-        Erlang.Tests.ProcessPayloadCore641Names.EmptyPublicationCase,
+        Erlang.Tests.ProcessPayloadCoreNames.EmptyPublicationCase,
 
-        Erlang.Tests.ProcessPayloadCore641Checks.RootlessPublicationAfterClose
+        Erlang.Tests.ProcessPayloadCoreChecks.RootlessPublicationAfterClose
 
     );
 
     Test(
 
-        Erlang.Tests.MonitorOriginal645.MonitorOriginal645Names.Case,
+        Erlang.Tests.MonitorOriginal645.MonitorOriginalNames.Case,
 
-        Erlang.Tests.MonitorOriginal645.MonitorOriginal645Checks.Run
-
-    );
-
-    Test(
-
-        Erlang.Tests.BeamPassive647Names.CompleteCase,
-
-        () => Erlang.Tests.BeamPassive647Checks.Run(Erlang.Tests.BeamPassive647Names.Complete)
+        Erlang.Tests.MonitorOriginal645.MonitorOriginalChecks.Run
 
     );
 
     Test(
 
-        Erlang.Tests.BeamPassive647Names.AbortCase,
+        Erlang.Tests.BeamPassiveNames.CompleteCase,
 
-        () => Erlang.Tests.BeamPassive647Checks.Run(Erlang.Tests.BeamPassive647Names.Abort)
-
-    );
-
-    Test(
-
-        Erlang.Tests.BeamPassive647Names.ReloadCase,
-
-        () => Erlang.Tests.BeamPassive647Checks.Run(Erlang.Tests.BeamPassive647Names.Reload)
-
-    );
-
-
-
-    Test(
-
-        Erlang.Tests.BeamPassive647Names.OwnedCompleteCase,
-
-        () => Erlang.Tests.BeamPassive647Checks.Run(Erlang.Tests.BeamPassive647Names.Complete, true)
+        () => Erlang.Tests.BeamPassiveChecks.Run(Erlang.Tests.BeamPassiveNames.Complete)
 
     );
 
     Test(
 
-        Erlang.Tests.BeamPassive647Names.OwnedAbortCase,
+        Erlang.Tests.BeamPassiveNames.AbortCase,
 
-        () => Erlang.Tests.BeamPassive647Checks.Run(Erlang.Tests.BeamPassive647Names.Abort, true)
+        () => Erlang.Tests.BeamPassiveChecks.Run(Erlang.Tests.BeamPassiveNames.Abort)
 
     );
 
     Test(
 
-        Erlang.Tests.BeamPassive647Names.OwnedReloadCase,
+        Erlang.Tests.BeamPassiveNames.ReloadCase,
 
-        () => Erlang.Tests.BeamPassive647Checks.Run(Erlang.Tests.BeamPassive647Names.Reload, true)
+        () => Erlang.Tests.BeamPassiveChecks.Run(Erlang.Tests.BeamPassiveNames.Reload)
 
     );
 
 
 
-    Test(Erlang.Tests.MatchSaved634Names.ProtocolCase, Erlang.Tests.MatchSaved634Checks.Protocol);
+    Test(
 
-    Test(Erlang.Tests.MatchSaved634Names.MutationCase, Erlang.Tests.MatchSaved634Checks.MutationAndCopy);
+        Erlang.Tests.BeamPassiveNames.OwnedCompleteCase,
 
-    Test(Erlang.Tests.MatchSaved634Names.SourceCase, Erlang.Tests.MatchSaved634Checks.SourceReleased);
+        () => Erlang.Tests.BeamPassiveChecks.Run(Erlang.Tests.BeamPassiveNames.Complete, true)
 
-    Test(Erlang.Tests.MatchSaved634Names.RollbackCase, Erlang.Tests.MatchSaved634Checks.RollbackAndCancellation);
+    );
 
-    Test(Erlang.Tests.MatchSaved634Names.DisposeCase, Erlang.Tests.MatchSaved634Checks.DisposeWaitsReader);
+    Test(
 
-    Test(Erlang.Tests.MatchSaved634Names.HaltCase, Erlang.Tests.MatchSaved634Checks.HaltWaitsReader);
+        Erlang.Tests.BeamPassiveNames.OwnedAbortCase,
 
-    Test(Erlang.Tests.MatchSaved634Names.HeaderCase, Erlang.Tests.MatchSaved634Checks.HeaderRejection);
+        () => Erlang.Tests.BeamPassiveChecks.Run(Erlang.Tests.BeamPassiveNames.Abort, true)
 
-    Test(Erlang.Tests.EtsDispatch638Names.RunCase, Erlang.Tests.EtsDispatch638Checks.RunTrap);
+    );
 
-    Test(Erlang.Tests.EtsDispatch638Names.HashCase, Erlang.Tests.EtsDispatch638Checks.HashTrap);
+    Test(
 
-    Test(Erlang.Tests.EtsDispatch638Names.TreeCase, Erlang.Tests.EtsDispatch638Checks.TreeTrap);
+        Erlang.Tests.BeamPassiveNames.OwnedReloadCase,
 
-    Test(Erlang.Tests.EtsDispatch638Names.RunCancelCase, Erlang.Tests.EtsDispatch638Checks.RunCancellation);
+        () => Erlang.Tests.BeamPassiveChecks.Run(Erlang.Tests.BeamPassiveNames.Reload, true)
 
-    Test(Erlang.Tests.EtsDispatch638Names.TreeCancelCase, Erlang.Tests.EtsDispatch638Checks.TreeCancellation);
+    );
 
-    Test(Erlang.Tests.EtsDispatch638Names.LegacyCase, Erlang.Tests.EtsDispatch638Checks.LegacyDomainControls);
 
-    Test(Erlang.Tests.EtsDispatch638Names.ForeignCase, Erlang.Tests.EtsDispatch638Checks.ForeignPublication);
 
-    Test(Erlang.Tests.DictionaryOriginal631Names.Test, Erlang.Tests.DictionaryOriginal631Checks.Run);
+    Test(Erlang.Tests.MatchSavedTestNames.ProtocolCase, Erlang.Tests.MatchSavedChecks.Protocol);
 
-    Test(Erlang.Tests.DictionaryKeys605Names.NativeCase, Erlang.Tests.DictionaryKeys605Checks.NativeKeys);
+    Test(Erlang.Tests.MatchSavedTestNames.MutationCase, Erlang.Tests.MatchSavedChecks.MutationAndCopy);
 
-    Test(Erlang.Tests.DictionaryKeys605Names.ExitCase, Erlang.Tests.DictionaryKeys605Checks.NativeOwnerExit);
+    Test(Erlang.Tests.MatchSavedTestNames.SourceCase, Erlang.Tests.MatchSavedChecks.SourceReleased);
 
-    Test(Erlang.Tests.DictionaryKeys605Names.OpaqueCase, Erlang.Tests.DictionaryKeys605Checks.OpaqueReplacement);
+    Test(Erlang.Tests.MatchSavedTestNames.RollbackCase, Erlang.Tests.MatchSavedChecks.RollbackAndCancellation);
 
-    Test(Erlang.Tests.DictionaryKeys605Names.AtomicsCase, Erlang.Tests.DictionaryKeys605Checks.AtomicsKeys);
+    Test(Erlang.Tests.MatchSavedTestNames.DisposeCase, Erlang.Tests.MatchSavedChecks.DisposeWaitsReader);
 
-    Test(Erlang.Tests.DictionaryKeys627Names.CountersCase, Erlang.Tests.DictionaryKeys627Checks.Counters);
+    Test(Erlang.Tests.MatchSavedTestNames.HaltCase, Erlang.Tests.MatchSavedChecks.HaltWaitsReader);
 
-    Test(Erlang.Tests.DictionaryKeys627Names.RegexCase, Erlang.Tests.DictionaryKeys627Checks.Regex);
+    Test(Erlang.Tests.MatchSavedTestNames.HeaderCase, Erlang.Tests.MatchSavedChecks.HeaderRejection);
 
-    Test(Erlang.Tests.DictionaryKeys627Names.BinaryCase, Erlang.Tests.DictionaryKeys627Checks.Binary);
+    Test(Erlang.Tests.EtsDispatchNames.RunCase, Erlang.Tests.EtsDispatchChecks.RunTrap);
+
+    Test(Erlang.Tests.EtsDispatchNames.HashCase, Erlang.Tests.EtsDispatchChecks.HashTrap);
+
+    Test(Erlang.Tests.EtsDispatchNames.TreeCase, Erlang.Tests.EtsDispatchChecks.TreeTrap);
+
+    Test(Erlang.Tests.EtsDispatchNames.RunCancelCase, Erlang.Tests.EtsDispatchChecks.RunCancellation);
+
+    Test(Erlang.Tests.EtsDispatchNames.TreeCancelCase, Erlang.Tests.EtsDispatchChecks.TreeCancellation);
+
+    Test(Erlang.Tests.EtsDispatchNames.LegacyCase, Erlang.Tests.EtsDispatchChecks.LegacyDomainControls);
+
+    Test(Erlang.Tests.EtsDispatchNames.ForeignCase, Erlang.Tests.EtsDispatchChecks.ForeignPublication);
+
+    Test(Erlang.Tests.DictionaryOriginalNames.Test, Erlang.Tests.DictionaryOriginalChecks.Run);
+
+    Test(Erlang.Tests.DictionaryKeysOwnerNames.NativeCase, Erlang.Tests.DictionaryKeysOwnerChecks.NativeKeys);
+
+    Test(Erlang.Tests.DictionaryKeysOwnerNames.ExitCase, Erlang.Tests.DictionaryKeysOwnerChecks.NativeOwnerExit);
+
+    Test(Erlang.Tests.DictionaryKeysOwnerNames.OpaqueCase, Erlang.Tests.DictionaryKeysOwnerChecks.OpaqueReplacement);
+
+    Test(Erlang.Tests.DictionaryKeysOwnerNames.AtomicsCase, Erlang.Tests.DictionaryKeysOwnerChecks.AtomicsKeys);
+
+    Test(Erlang.Tests.DictionaryKeysCountersNames.CountersCase, Erlang.Tests.DictionaryKeysCountersChecks.Counters);
+
+    Test(Erlang.Tests.DictionaryKeysCountersNames.RegexCase, Erlang.Tests.DictionaryKeysCountersChecks.Regex);
+
+    Test(Erlang.Tests.DictionaryKeysCountersNames.BinaryCase, Erlang.Tests.DictionaryKeysCountersChecks.Binary);
 
     foreach (string family in new[]
 
     {
 
-        Erlang.Tests.TimerPayload628Names.NativeFamily,
+        Erlang.Tests.TimerPayloadNames.NativeFamily,
 
-        Erlang.Tests.TimerPayload628Names.AtomicsFamily,
+        Erlang.Tests.TimerPayloadNames.AtomicsFamily,
 
-        Erlang.Tests.TimerPayload628Names.CountersFamily,
+        Erlang.Tests.TimerPayloadNames.CountersFamily,
 
-        Erlang.Tests.TimerPayload628Names.RegexFamily,
+        Erlang.Tests.TimerPayloadNames.RegexFamily,
 
-        Erlang.Tests.TimerPayload628Names.BinaryFamily
+        Erlang.Tests.TimerPayloadNames.BinaryFamily
 
     })
 
@@ -17797,53 +17803,53 @@ try
 
         Test(
 
-            Erlang.Tests.TimerPayload628Names.FireCase + "/" + family,
+            Erlang.Tests.TimerPayloadNames.FireCase + "/" + family,
 
-            () => Erlang.Tests.TimerPayload628Checks.Run(Erlang.Tests.TimerPayload628Mode.Fire, family)
-
-        );
-
-        Test(
-
-            Erlang.Tests.TimerPayload628Names.CancelCase + "/" + family,
-
-            () => Erlang.Tests.TimerPayload628Checks.Run(Erlang.Tests.TimerPayload628Mode.Cancel, family)
+            () => Erlang.Tests.TimerPayloadChecks.Run(Erlang.Tests.TimerPayloadMode.Fire, family)
 
         );
 
         Test(
 
-            Erlang.Tests.TimerPayload628Names.ExitCase + "/" + family,
+            Erlang.Tests.TimerPayloadNames.CancelCase + "/" + family,
 
-            () => Erlang.Tests.TimerPayload628Checks.Run(Erlang.Tests.TimerPayload628Mode.OwnerExit, family)
+            () => Erlang.Tests.TimerPayloadChecks.Run(Erlang.Tests.TimerPayloadMode.Cancel, family)
 
         );
 
         Test(
 
-            Erlang.Tests.TimerPayload628Names.VmCase + "/" + family,
+            Erlang.Tests.TimerPayloadNames.ExitCase + "/" + family,
 
-            () => Erlang.Tests.TimerPayload628Checks.Run(Erlang.Tests.TimerPayload628Mode.VmClose, family)
+            () => Erlang.Tests.TimerPayloadChecks.Run(Erlang.Tests.TimerPayloadMode.OwnerExit, family)
+
+        );
+
+        Test(
+
+            Erlang.Tests.TimerPayloadNames.VmCase + "/" + family,
+
+            () => Erlang.Tests.TimerPayloadChecks.Run(Erlang.Tests.TimerPayloadMode.VmClose, family)
 
         );
 
     }
 
-    Test(Erlang.Tests.TimerPayload628Names.OpaqueCase, Erlang.Tests.TimerPayload628Checks.OpaqueAlias);
+    Test(Erlang.Tests.TimerPayloadNames.OpaqueCase, Erlang.Tests.TimerPayloadChecks.OpaqueAlias);
 
     foreach (string family in new[]
 
     {
 
-        Erlang.Tests.MonitorPayload641Names.NativeFamily,
+        Erlang.Tests.MonitorPayloadTestNames.NativeFamily,
 
-        Erlang.Tests.MonitorPayload641Names.AtomicsFamily,
+        Erlang.Tests.MonitorPayloadTestNames.AtomicsFamily,
 
-        Erlang.Tests.MonitorPayload641Names.CountersFamily,
+        Erlang.Tests.MonitorPayloadTestNames.CountersFamily,
 
-        Erlang.Tests.MonitorPayload641Names.RegexFamily,
+        Erlang.Tests.MonitorPayloadTestNames.RegexFamily,
 
-        Erlang.Tests.MonitorPayload641Names.BinaryFamily
+        Erlang.Tests.MonitorPayloadTestNames.BinaryFamily
 
     })
 
@@ -17851,33 +17857,33 @@ try
 
         Test(
 
-            Erlang.Tests.MonitorPayload641Names.DownCase + "/" + family,
+            Erlang.Tests.MonitorPayloadTestNames.DownCase + "/" + family,
 
-            () => Erlang.Tests.MonitorPayload641Checks.Run(Erlang.Tests.MonitorPayload641Mode.Down, family)
-
-        );
-
-        Test(
-
-            Erlang.Tests.MonitorPayload641Names.CancelCase + "/" + family,
-
-            () => Erlang.Tests.MonitorPayload641Checks.Run(Erlang.Tests.MonitorPayload641Mode.Cancel, family)
+            () => Erlang.Tests.MonitorPayloadChecks.Run(Erlang.Tests.MonitorPayloadMode.Down, family)
 
         );
 
         Test(
 
-            Erlang.Tests.MonitorPayload641Names.ExitCase + "/" + family,
+            Erlang.Tests.MonitorPayloadTestNames.CancelCase + "/" + family,
 
-            () => Erlang.Tests.MonitorPayload641Checks.Run(Erlang.Tests.MonitorPayload641Mode.OwnerExit, family)
+            () => Erlang.Tests.MonitorPayloadChecks.Run(Erlang.Tests.MonitorPayloadMode.Cancel, family)
 
         );
 
         Test(
 
-            Erlang.Tests.MonitorPayload641Names.VmCase + "/" + family,
+            Erlang.Tests.MonitorPayloadTestNames.ExitCase + "/" + family,
 
-            () => Erlang.Tests.MonitorPayload641Checks.Run(Erlang.Tests.MonitorPayload641Mode.VmClose, family)
+            () => Erlang.Tests.MonitorPayloadChecks.Run(Erlang.Tests.MonitorPayloadMode.OwnerExit, family)
+
+        );
+
+        Test(
+
+            Erlang.Tests.MonitorPayloadTestNames.VmCase + "/" + family,
+
+            () => Erlang.Tests.MonitorPayloadChecks.Run(Erlang.Tests.MonitorPayloadMode.VmClose, family)
 
         );
 
@@ -17885,55 +17891,55 @@ try
 
 
 
-    Test(Erlang.Tests.BinaryHalt629Names.Test, Erlang.Tests.BinaryHalt629Checks.Run);
+    Test(Erlang.Tests.BinaryHaltNames.Test, Erlang.Tests.BinaryHaltChecks.Run);
 
-    Test(Erlang.Tests.BinaryArena598Names.PhysicalCase, Erlang.Tests.BinaryArena598Checks.Physical);
+    Test(Erlang.Tests.BinaryArenaTestNames.PhysicalCase, Erlang.Tests.BinaryArenaChecks.Physical);
 
-    Test(Erlang.Tests.BinaryArena598Names.ActiveCase, Erlang.Tests.BinaryArena598Checks.Active);
+    Test(Erlang.Tests.BinaryArenaTestNames.ActiveCase, Erlang.Tests.BinaryArenaChecks.Active);
 
-    Test(Erlang.Tests.BinaryArena598Names.HostCase, Erlang.Tests.BinaryArena598Checks.HostReservation);
+    Test(Erlang.Tests.BinaryArenaTestNames.HostCase, Erlang.Tests.BinaryArenaChecks.HostReservation);
 
-    Test(Erlang.Tests.BinaryStore536Names.BinaryEtsCase, Erlang.Tests.BinaryStore536Checks.BinaryEts);
+    Test(Erlang.Tests.BinaryStoreNames.BinaryEtsCase, Erlang.Tests.BinaryStoreChecks.BinaryEts);
 
-    Test(Erlang.Tests.BinaryStore536Names.BinaryPersistentCase, Erlang.Tests.BinaryStore536Checks.BinaryPersistent);
+    Test(Erlang.Tests.BinaryStoreNames.BinaryPersistentCase, Erlang.Tests.BinaryStoreChecks.BinaryPersistent);
 
-    Test(Erlang.Tests.BinaryArena598Names.AcRootCase, Erlang.Tests.BinaryArena598Checks.AcRootMetadata);
+    Test(Erlang.Tests.BinaryArenaTestNames.AcRootCase, Erlang.Tests.BinaryArenaChecks.AcRootMetadata);
 
-    Test(Erlang.Tests.ProcessLiveness626Names.TerminalCase, Erlang.Tests.ProcessLiveness626Checks.ClosedBeforeToken);
+    Test(Erlang.Tests.ProcessLivenessTokenNames.TerminalCase, Erlang.Tests.ProcessLivenessTokenChecks.ClosedBeforeToken);
 
-    Test(Erlang.Tests.ProcessLiveness626Names.LiveCase, Erlang.Tests.ProcessLiveness626Checks.LiveCancellation);
+    Test(Erlang.Tests.ProcessLivenessTokenNames.LiveCase, Erlang.Tests.ProcessLivenessTokenChecks.LiveCancellation);
 
-    Test(Erlang.Tests.RegexCustody597Names.PhysicalCase, Erlang.Tests.RegexCustody597Checks.Physical);
+    Test(Erlang.Tests.RegexCustodyNames.PhysicalCase, Erlang.Tests.RegexCustodyChecks.Physical);
 
-    Test(Erlang.Tests.RegexCustody597Names.GenerationsCase, Erlang.Tests.RegexCustody597Checks.Generations);
+    Test(Erlang.Tests.RegexCustodyNames.GenerationsCase, Erlang.Tests.RegexCustodyChecks.Generations);
 
-    Test(Erlang.Tests.RegexCustody597Names.CompileImportCase, Erlang.Tests.RegexCustody597Checks.CompileImport);
+    Test(Erlang.Tests.RegexCustodyNames.CompileImportCase, Erlang.Tests.RegexCustodyChecks.CompileImport);
 
-    Test(Erlang.Tests.RegexLifecycle599Names.RollbackCase, Erlang.Tests.RegexLifecycle599Checks.FailedInstallRollback);
+    Test(Erlang.Tests.RegexLifecycleNames.RollbackCase, Erlang.Tests.RegexLifecycleChecks.FailedInstallRollback);
 
-    Test(Erlang.Tests.RegexLifecycle599Names.ReaderCase, Erlang.Tests.RegexLifecycle599Checks.HostReaderHandoff);
+    Test(Erlang.Tests.RegexLifecycleNames.ReaderCase, Erlang.Tests.RegexLifecycleChecks.HostReaderHandoff);
 
-    Test(Erlang.Tests.RegexLifecycle599Names.AdmissionCase, Erlang.Tests.RegexLifecycle599Checks.AdmissionOrders);
+    Test(Erlang.Tests.RegexLifecycleNames.AdmissionCase, Erlang.Tests.RegexLifecycleChecks.AdmissionOrders);
 
-    Test(Erlang.Tests.RegexLifecycle599Names.PublishedCase, Erlang.Tests.RegexLifecycle599Checks.PublishedRollbackRefused);
+    Test(Erlang.Tests.RegexLifecycleNames.PublishedCase, Erlang.Tests.RegexLifecycleChecks.PublishedRollbackRefused);
 
-    Test(Erlang.Tests.RegexForeignEngine605Names.Case, Erlang.Tests.RegexForeignEngine605Checks.DirectForeignActorDispose);
+    Test(Erlang.Tests.RegexForeignEngineNames.Case, Erlang.Tests.RegexForeignEngineChecks.DirectForeignActorDispose);
 
-    Test(Erlang.Tests.RegexStore535Names.RegexEtsCase, Erlang.Tests.RegexStore535Checks.RegexEts);
+    Test(Erlang.Tests.RegexStoreNames.RegexEtsCase, Erlang.Tests.RegexStoreChecks.RegexEts);
 
-    Test(Erlang.Tests.RegexStore535Names.RegexPersistentCase, Erlang.Tests.RegexStore535Checks.RegexPersistent);
+    Test(Erlang.Tests.RegexStoreNames.RegexPersistentCase, Erlang.Tests.RegexStoreChecks.RegexPersistent);
 
-    Test(Erlang.Tests.CountersExit603Names.InitializerTest, Erlang.Tests.CountersExit603Checks.InitializerDoneBeforeGlobalDrain);
+    Test(Erlang.Tests.CountersExitNames.InitializerTest, Erlang.Tests.CountersExitChecks.InitializerDoneBeforeGlobalDrain);
 
-    Test(Erlang.Tests.CountersExit603Names.OrdinaryTest, Erlang.Tests.CountersExit603Checks.OrdinaryExitPreservesIndependentHeap);
+    Test(Erlang.Tests.CountersExitNames.OrdinaryTest, Erlang.Tests.CountersExitChecks.OrdinaryExitPreservesIndependentHeap);
 
 
 
-    Test(Erlang.Tests.BitStringComparison139Names.BoundaryCase, Erlang.Tests.BitStringComparison139Checks.Boundaries);
+    Test(Erlang.Tests.BitStringComparisonNames.BoundaryCase, Erlang.Tests.BitStringComparisonChecks.Boundaries);
 
-    Test(Erlang.Tests.BitStringComparison139Names.OwnedCase, Erlang.Tests.BitStringComparison139Checks.OwnedAndModule);
+    Test(Erlang.Tests.BitStringComparisonNames.OwnedCase, Erlang.Tests.BitStringComparisonChecks.OwnedAndModule);
 
-    Test(Erlang.Tests.BitStringComparison139Names.ResourceCase, Erlang.Tests.ResourceBinary577Checks.Comparison139);
+    Test(Erlang.Tests.BitStringComparisonNames.ResourceCase, Erlang.Tests.ResourceBinaryChecks.Comparison139);
 
 
 
@@ -18028,7 +18034,7 @@ try
 
     Test(Erlang.Tests.CollectionRequestNames.OwnedBeamCase, Erlang.Tests.CollectionRequestChecks.OwnedBeam);
 
-    Test(Erlang.Tests.OrdinaryCollectorNames.BeamCase, Erlang.Tests.BeamOwnedRoots507Checks.OrdinaryTryReplay);
+    Test(Erlang.Tests.OrdinaryCollectorNames.BeamCase, Erlang.Tests.BeamOwnedRootsChecks.OrdinaryTryReplay);
 
     Test(Erlang.Tests.VmStorageBirthNames.Birth, Erlang.Tests.VmStorageBirthChecks.Birth);
 

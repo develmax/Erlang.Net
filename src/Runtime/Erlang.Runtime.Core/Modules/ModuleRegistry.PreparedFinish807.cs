@@ -6,27 +6,27 @@ public sealed partial class ModuleRegistry
 {
     internal bool PreparedModuleGateHeld807 => Monitor.IsEntered(gate) || CodeModification.IsOwned;
 
-    internal void RequirePreparedShutdownBinding807(PreparedBeamImage image, PreparedLoaderOwner807 owner)
+    internal void RequirePreparedShutdownBinding807(PreparedBeamImage image, PreparedLoaderOwner owner)
     {
         if (!Monitor.IsEntered(gate) || !preparedLoaderAdmissionClosed807
-            || !preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? actual)
+            || !preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? actual)
             || !ReferenceEquals(actual, owner))
-            throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+            throw new InvalidOperationException(PreparedLoaderNames.Invalid);
     }
 
-    internal Term CommitPreparedFinish807(PreparedLoaderFinishPlan807 plan)
+    internal Term CommitPreparedFinish807(PreparedLoaderFinishPlan plan)
     {
         lock (gate) return plan.CommitUnderGate807(this);
     }
 
-    private PreparedLoaderImageReservations807 ReservePreparedImagesUnderGate807(IReadOnlyList<PreparedBeamImage> images)
+    private PreparedLoaderImageReservations ReservePreparedImagesUnderGate807(IReadOnlyList<PreparedBeamImage> images)
     {
-        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
-        var reservations = new PreparedLoaderImageReservations807(images.Count);
+        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(PreparedLoaderNames.Invalid);
+        var reservations = new PreparedLoaderImageReservations(images.Count);
         try
         {
             for (int index = 0; index < images.Count; index++)
-                if (preparedLoaders807.TryGetValue(images[index], out PreparedLoaderOwner807? owner))
+                if (preparedLoaders807.TryGetValue(images[index], out PreparedLoaderOwner? owner))
                     reservations.Set807(index, ReservePreparedLoader807(owner));
 
             return reservations;
@@ -48,7 +48,7 @@ public sealed partial class ModuleRegistry
     private Term FinishPreparedWaiting807(RuntimeReferenceResources resources, IReadOnlyList<ReferenceTerm> references)
     {
         owningRuntime?.RequireModuleLiteralPreparation800();
-        PreparedLoaderFinishPlan807 plan = PreparedLoaderFinishPlan807.CaptureReferences807(resources, references);
+        PreparedLoaderFinishPlan plan = PreparedLoaderFinishPlan.CaptureReferences807(resources, references);
         Term? result = null;
         Exception? primary = null;
         try
@@ -81,34 +81,34 @@ public sealed partial class ModuleRegistry
         context.Runtime.ThrowIfHalted();
     }
 
-    internal async Task<PreparedLoaderCloseDisposition807> ResolvePreparedLoaderClose807(
+    internal async Task<PreparedLoaderCloseDisposition> ResolvePreparedLoaderClose807(
         PreparedBeamImage image,
-        PreparedLoaderOwner807 owner
+        PreparedLoaderOwner owner
     )
     {
-        if (owner.TryReadShutdownClose807(out PreparedLoaderCloseDisposition807? shutdown)) return shutdown!;
+        if (owner.TryReadShutdownClose807(out PreparedLoaderCloseDisposition? shutdown)) return shutdown!;
         if (Monitor.IsEntered(gate) || CodeModification.IsOwned)
             throw new ModuleSourceMutationAdmissionException(ModuleSourceMutationFailure.WriterOrder);
         owner.Runtime807.RequireModuleLiteralPreparation800();
         // Only the ordinary metadata decision can wait for M. Physical cleanup
         // races that decision against the privileged shutdown snapshot, so a
         // direct-M shutdown never waits for its own retained monitor.
-        Task<PreparedLoaderCloseDisposition807> ordinary = Task.Run(() => CapturePreparedLoaderClose807(image, owner));
-        Task<PreparedLoaderCloseDisposition807> winner = await Task.WhenAny(ordinary, owner.ShutdownClose807).ConfigureAwait(false);
+        Task<PreparedLoaderCloseDisposition> ordinary = Task.Run(() => CapturePreparedLoaderClose807(image, owner));
+        Task<PreparedLoaderCloseDisposition> winner = await Task.WhenAny(ordinary, owner.ShutdownClose807).ConfigureAwait(false);
 
         return await winner.ConfigureAwait(false);
     }
 
-    private PreparedLoaderCloseDisposition807 CapturePreparedLoaderClose807(PreparedBeamImage image, PreparedLoaderOwner807 owner)
+    private PreparedLoaderCloseDisposition CapturePreparedLoaderClose807(PreparedBeamImage image, PreparedLoaderOwner owner)
     {
-        if (owner.TryReadShutdownClose807(out PreparedLoaderCloseDisposition807? shutdown)) return shutdown!;
+        if (owner.TryReadShutdownClose807(out PreparedLoaderCloseDisposition? shutdown)) return shutdown!;
         lock (gate)
         {
             if (owner.TryReadShutdownClose807(out shutdown)) return shutdown!;
             if (!ReferenceEquals(image.Owner, this)
-                || !preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? registered)
+                || !preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? registered)
                 || !ReferenceEquals(registered, owner))
-                throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+                throw new InvalidOperationException(PreparedLoaderNames.Invalid);
             if (image.Consumed) return new(
                 owner,
                 image,
@@ -126,10 +126,10 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    private void CapturePreparedLoaderShutdown807(PreparedBeamImage image, PreparedLoaderOwner807 owner)
+    private void CapturePreparedLoaderShutdown807(PreparedBeamImage image, PreparedLoaderOwner owner)
     {
         if (!Monitor.IsEntered(gate) || !preparedLoaderAdmissionClosed807)
-            throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+            throw new InvalidOperationException(PreparedLoaderNames.Invalid);
         bool consumed = image.Consumed;
         Task close = Task.CompletedTask;
         if (!consumed)

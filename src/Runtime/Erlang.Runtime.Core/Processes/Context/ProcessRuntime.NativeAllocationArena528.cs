@@ -10,9 +10,9 @@ public sealed partial class ProcessRuntime
         {
             NifNativeAllocationDomain? arena = Volatile.Read(ref nativeAllocationDomain);
             if (arena?.Finalized528 == true) return;
-            NativeResourceDomain524? resources = Volatile.Read(ref nativeResources524);
+            NativeResourceDomain? resources = Volatile.Read(ref nativeResources524);
             if (!nativeImagesSettled || resources is not null && !resources.PhysicallyRetired528)
-                throw new InvalidOperationException(NifNativeAllocationArena528Names.PhysicalClosure);
+                throw new InvalidOperationException(NifNativeAllocationArenaNames.PhysicalClosure);
             arena?.ReclaimFinal528();
         }
     }

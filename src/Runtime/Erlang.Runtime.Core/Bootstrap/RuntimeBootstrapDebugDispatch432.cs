@@ -6,7 +6,7 @@ public static class RuntimeBootstrapDebugDispatch432
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(DebugDispatchNames432.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(DebugDispatchNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallDebugDispatch432(runtime);
     }

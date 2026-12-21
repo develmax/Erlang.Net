@@ -50,9 +50,9 @@ internal sealed unsafe partial class NifNativeAllocationOwner
 
             return;
         }
-        NifNativeAllocationOwner actual = NifNativeAllocationAddresses528.Resolve528(pointer);
+        NifNativeAllocationOwner actual = NifNativeAllocationAddresses.Resolve528(pointer);
         if (scope is not null && !ReferenceEquals(scope.Allocations.Arena528, actual.Arena528))
-            throw new InvalidOperationException(NifNativeAllocationArena528Names.Pointer);
+            throw new InvalidOperationException(NifNativeAllocationArenaNames.Pointer);
         actual.Free(pointer);
         if (actual.ImageHasClosed528) actual.TryEndDomainMembership();
     }
@@ -60,9 +60,9 @@ internal sealed unsafe partial class NifNativeAllocationOwner
     internal nint ReallocateShared528(nint pointer, nuint size)
     {
         if (pointer == 0 || Arena528 is null) return Reallocate(pointer, size);
-        NifNativeAllocationOwner actual = NifNativeAllocationAddresses528.Resolve528(pointer);
+        NifNativeAllocationOwner actual = NifNativeAllocationAddresses.Resolve528(pointer);
         if (!ReferenceEquals(Arena528, actual.Arena528))
-            throw new InvalidOperationException(NifNativeAllocationArena528Names.Pointer);
+            throw new InvalidOperationException(NifNativeAllocationArenaNames.Pointer);
 
         return actual.Reallocate(pointer, size);
     }

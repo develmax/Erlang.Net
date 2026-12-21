@@ -11,7 +11,7 @@ internal static class RuntimeNodeQueryRegistrations
             (context, _) => ValueTask.FromResult<Term>(CoreModules.Boolean(
                 context.Runtime.Node != ProcessNodeDefaults.Local || !context.Runtime.PersistentTerms.Get(
                     context,
-                    RuntimeProcessLivenessNames499.DynamicNodeNameKey,
+                    RuntimeProcessLivenessNames.DynamicNodeNameKey,
                     CoreModules.Boolean(false)
                 ).Equals(CoreModules.Boolean(false))
             ))

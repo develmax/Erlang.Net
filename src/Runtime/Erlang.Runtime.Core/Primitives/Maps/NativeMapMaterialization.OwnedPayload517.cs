@@ -1,25 +1,25 @@
 namespace Erlang;
 
-internal static partial class NativeMapMaterialization505
+internal static partial class NativeMapMaterialization
 {
     internal static MapTerm PublishOwned517(
         ProcessRuntime runtime,
         object domain,
-        OwnedMapPayload517 payload,
+        OwnedMapPayload payload,
         TupleTerm? flatKeys,
         HamtViewNode? root,
-        NifNativeMapHashRetention504? retention,
+        NifNativeMapHashRetention? retention,
         bool logicalOrigin
     )
     {
-        var layout = new NativeMapMaterializedLayout505(
+        var layout = new NativeMapMaterializedLayout(
             runtime,
             domain,
             payload,
             root,
             retention
         );
-        Func<Term, (bool Found, Term? Value)> lookup = root is null ? new OwnedFlatMapLookup517(payload.Physical).Find : layout.Lookup;
+        Func<Term, (bool Found, Term? Value)> lookup = root is null ? new OwnedFlatMapLookup(payload.Physical).Find : layout.Lookup;
         var map = MapTerm.FromOwnedPayload517(
             payload,
             flatKeys,

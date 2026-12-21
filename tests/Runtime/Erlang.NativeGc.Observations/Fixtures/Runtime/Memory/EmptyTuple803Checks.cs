@@ -12,7 +12,7 @@ public static class EmptyTuple803Checks
 
     public static async Task PhysicalHeaderAndLifetime()
     {
-        ProcessRuntime runtime = OwnedGuest506RuntimeFactory.Create();
+        ProcessRuntime runtime = OwnedGuestRuntimeFactory.Create();
         RuntimeNodeFoundationHostActor? first = null, second = null;
         IDisposable? roots = null, otherRoots = null, read = null, held = null;
         Task? closing = null;
@@ -27,7 +27,7 @@ public static class EmptyTuple803Checks
             Require((int)Get(cells, NativeLength) == 2 && (int)Get(cells, PadCount) == 1);
             Require((nuint)Call(cells, ReadPad, 1)! == 0);
             Require((nuint)Call(cells, ReadHeader, 0)! == 0 && canonical.Items.Count == 0);
-            PreparedBeamImage image = runtime.Modules.PrepareBeam(EmptyTuple803Bytes.Image());
+            PreparedBeamImage image = runtime.Modules.PrepareBeam(EmptyTupleBytes.Image());
             Require(runtime.Modules.PublishPreparedBeam(image).Status == BeamPublicationStatus.Published);
             object literals = Get(image, LiteralDomain);
             var map = (MapTerm)((IReadOnlyList<Term>)Get(literals, Literals))[0];
@@ -129,7 +129,7 @@ public static class EmptyTuple803Checks
 
                 return Task.FromResult<Term>(Nil.Value);
             });
-            await using (ProcessRuntime foreignRuntime = OwnedGuest506RuntimeFactory.Create())
+            await using (ProcessRuntime foreignRuntime = OwnedGuestRuntimeFactory.Create())
             {
                 await foreignRuntime.InitializeModulesAsync(_ => { });
                 TupleTerm alien = (TupleTerm)Get(Get(foreignRuntime, Domain), Value);

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal interface IOwnedHeapBitStringStorage : IOwnedTermSequence506
+internal interface IOwnedHeapBitStringStorage : IOwnedTermSequence
 {
     int ReadHeapBitLength();
 

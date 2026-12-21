@@ -10,35 +10,35 @@ public static class ReadonlyTrace817Checks
 {
     public static async Task RealCellsLateShareDiscardAndCollectorImport()
     {
-        await ReadonlyTraceTransition304Checks.Run();
+        await ReadonlyTraceTransitionChecks.Run();
 
         foreach (bool owned in new[] { false, true })
         {
             await FilteredEvent(owned);
-            foreach (ProcessMessageQueueDataMode411 mode in new[] { ProcessMessageQueueDataMode411.OffHeap, ProcessMessageQueueDataMode411.OnHeap })
+            foreach (ProcessMessageQueueDataMode mode in new[] { ProcessMessageQueueDataMode.OffHeap, ProcessMessageQueueDataMode.OnHeap })
                 await Exercise(owned, mode);
         }
     }
 
     private static async Task FilteredEvent(bool owned)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
-        await using var receiver = new ReadonlyTrace817Actor(runtime, ProcessMessageQueueDataMode411.OffHeap);
-        await using var tracer = new ReadonlyTrace817Actor(runtime, ProcessMessageQueueDataMode411.OnHeap);
+        await using var runtime = NativeOwnedProfile.Create(owned);
+        await using var receiver = new ReadonlyTraceActor(runtime, ProcessMessageQueueDataMode.OffHeap);
+        await using var tracer = new ReadonlyTraceActor(runtime, ProcessMessageQueueDataMode.OnHeap);
         ProcessContext receiverContext = await receiver.Ready.WaitAsync(ReadonlyTrace817CaseNames.Deadline);
         ProcessContext tracerContext = await tracer.Ready.WaitAsync(ReadonlyTrace817CaseNames.Deadline);
         Term input = Term.Tuple(Term.A(ReadonlyTrace817CaseNames.Payload), new BitString(new byte[ReadonlyTrace817CaseNames.BinaryBytes]));
         ReferenceTerm alias = runtime.CreateAlias(receiverContext, false, false);
         runtime.Send(alias, input);
         var original = MailboxBackingProbe.ReadSingle(receiverContext.Mailbox);
-        using ReadonlyTraceSource817 source = ReadonlyTraceSource817.CaptureEntry(receiverContext,
+        using ReadonlyTraceSource source = ReadonlyTraceSource.CaptureEntry(receiverContext,
             ReadCustody(receiverContext.Mailbox), original.Value)!;
         Require(source.ValidateOutsideGates());
         var native = (OrdinaryBinaryBacking)OrdinaryBinaryTestAccess.Owner((BitString)((TupleTerm)original.Value).Items[1])!;
         long baseline = References(native);
         var state = native.WritableState;
         long tracerWords = tracerContext.TermHeap506.PhysicalWordSnapshot526.LivePhysicalWords;
-        await using ReadonlyTraceOutput817 output = await runtime.MailboxRoots593.ReserveReadonlyTraceOutput817Async(
+        await using ReadonlyTraceOutput output = await runtime.MailboxRoots593.ReserveReadonlyTraceOutput817Async(
             receiverContext, tracerContext, source);
         runtime.ProcessTracing.Configure(
             tracerContext,
@@ -53,7 +53,7 @@ public static class ReadonlyTrace817Checks
         runtime.ProcessTracing.Pattern(tracerContext, [Term.A(ProcessTraceNames.Receive), spec, Nil.Value]);
         await receiver.InvokeAsync(context =>
         {
-            using var scope = new ReadonlyTraceOutputScope817(runtime.ProcessTracing, output);
+            using var scope = new ReadonlyTraceOutputScope(runtime.ProcessTracing, output);
             Require(context.Mailbox.Count == 1 && !scope.Consumed817);
 
             return Task.CompletedTask;
@@ -63,13 +63,13 @@ public static class ReadonlyTrace817Checks
             && tracerContext.Mailbox.Snapshot().Count == 0);
     }
 
-    private static async Task Exercise(bool owned, ProcessMessageQueueDataMode411 mode)
+    private static async Task Exercise(bool owned, ProcessMessageQueueDataMode mode)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
-        var receiver = new ReadonlyTrace817Actor(runtime, ProcessMessageQueueDataMode411.OffHeap);
-        var tracer = new ReadonlyTrace817Actor(runtime, mode);
-        ReadonlyTraceSource817? source = null;
-        ReadonlyTraceOutput817? discarded = null, selected = null;
+        await using var runtime = NativeOwnedProfile.Create(owned);
+        var receiver = new ReadonlyTraceActor(runtime, ProcessMessageQueueDataMode.OffHeap);
+        var tracer = new ReadonlyTraceActor(runtime, mode);
+        ReadonlyTraceSource? source = null;
+        ReadonlyTraceOutput? discarded = null, selected = null;
         OrdinaryBinaryBacking? native = null;
         List<Exception> failures = new();
         try
@@ -83,19 +83,19 @@ public static class ReadonlyTrace817Checks
             ReferenceTerm alias = runtime.CreateAlias(receiverContext, false, false);
             runtime.Send(alias, input);
             var original = MailboxBackingProbe.ReadSingle(receiverContext.Mailbox);
-            source = ReadonlyTraceSource817.CaptureEntry(receiverContext, ReadCustody(receiverContext.Mailbox), original.Value);
+            source = ReadonlyTraceSource.CaptureEntry(receiverContext, ReadCustody(receiverContext.Mailbox), original.Value);
             Require(source is not null && source.ValidateOutsideGates());
             BitString actualBinary = (BitString)((TupleTerm)original.Value).Items[1];
             native = (OrdinaryBinaryBacking)OrdinaryBinaryTestAccess.Owner(actualBinary)!;
             long baseline = References(native);
             var originalState = native.WritableState;
-            Require(ReadonlyTraceSource817.CaptureEntry(tracerContext, ReadCustody(receiverContext.Mailbox), original.Value) is null
+            Require(ReadonlyTraceSource.CaptureEntry(tracerContext, ReadCustody(receiverContext.Mailbox), original.Value) is null
                 && References(native) == baseline);
-            await using (var dead = new ReadonlyTrace817Actor(runtime, ProcessMessageQueueDataMode411.OffHeap))
+            await using (var dead = new ReadonlyTraceActor(runtime, ProcessMessageQueueDataMode.OffHeap))
             {
                 ProcessContext deadContext = await dead.Ready.WaitAsync(ReadonlyTrace817CaseNames.Deadline);
                 await dead.DisposeAsync();
-                await using ReadonlyTraceOutput817 deadOutput = await runtime.MailboxRoots593.ReserveReadonlyTraceOutput817Async(
+                await using ReadonlyTraceOutput deadOutput = await runtime.MailboxRoots593.ReserveReadonlyTraceOutput817Async(
                     receiverContext, deadContext, source!);
                 object deadGate = typeof(ProcessRuntime).GetField(ReadonlyTrace817CaseNames.RuntimeGateField,
                     BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(runtime)!;
@@ -129,10 +129,10 @@ public static class ReadonlyTrace817Checks
                 [receiverContext.Self, Term.A(ErlangBooleanAtoms.True),
                     Term.List(Term.A(ProcessTraceNames.Receive), Term.Tuple(Term.A(ProcessTraceNames.Tracer), tracerContext.Self))]
             );
-            ReadonlyTraceOutput817 selectedOutput = selected;
+            ReadonlyTraceOutput selectedOutput = selected;
             await receiver.InvokeAsync(context =>
             {
-                using var scope = new ReadonlyTraceOutputScope817(runtime.ProcessTracing, selectedOutput);
+                using var scope = new ReadonlyTraceOutputScope(runtime.ProcessTracing, selectedOutput);
                 Require(context.Mailbox.Count == 1 && scope.Consumed817);
 
                 return Task.CompletedTask;
@@ -140,7 +140,7 @@ public static class ReadonlyTrace817Checks
             var queued = MailboxBackingProbe.ReadSingle(tracerContext.Mailbox);
             Require(ReferenceEquals(queued.Value, exactOutput) && References(native) == baseline + 1
                 && native.WritableState == originalState);
-            ProcessTermHeap506 privateHeap = (ProcessTermHeap506)MailboxBackingProbe.Storage(queued.Value)!.Owner;
+            ProcessTermHeap privateHeap = (ProcessTermHeap)MailboxBackingProbe.Storage(queued.Value)!.Owner;
             Require(!ReferenceEquals(privateHeap, tracerContext.TermHeap506)
                 && privateHeap.PhysicalWordSnapshot526.LivePhysicalWords == ReadonlyTrace817CaseNames.OutputPhysicalWords);
             Require(queued.Value.Equals(Term.Tuple(
@@ -163,15 +163,15 @@ public static class ReadonlyTrace817Checks
                 return Task.CompletedTask;
             });
             var after = MailboxBackingProbe.ReadSingle(tracerContext.Mailbox);
-            ProcessTermHeap506 afterHeap = (ProcessTermHeap506)MailboxBackingProbe.Storage(after.Value)!.Owner;
-            Require(ReferenceEquals(afterHeap, tracerContext.TermHeap506) == (mode == ProcessMessageQueueDataMode411.OnHeap));
+            ProcessTermHeap afterHeap = (ProcessTermHeap)MailboxBackingProbe.Storage(after.Value)!.Owner;
+            Require(ReferenceEquals(afterHeap, tracerContext.TermHeap506) == (mode == ProcessMessageQueueDataMode.OnHeap));
             Require(after.Value.Equals(Term.Tuple(
                 Term.A(ProcessTraceNames.Message),
                 receiverContext.Self,
                 Term.A(ProcessTraceNames.Receive),
                 input
             )));
-            if (mode == ProcessMessageQueueDataMode411.OffHeap) Require(References(native) == 1);
+            if (mode == ProcessMessageQueueDataMode.OffHeap) Require(References(native) == 1);
             // On_heap's generic814 conversion retains its known extra input
             // graph anchor. This test does not call that debt OTP-refcount parity.
             await tracer.InvokeAsync(async context =>
@@ -257,7 +257,7 @@ public static class ReadonlyTrace817Checks
         if (failures.Count != 0) throw new AggregateException(failures);
     }
 
-    private static MailboxEntryCustody593 ReadCustody(Mailbox mailbox)
+    private static MailboxEntryCustody ReadCustody(Mailbox mailbox)
     {
         object gate = typeof(Mailbox).GetField(MailboxBackingCaseNames.GateField,
             BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(mailbox)!;
@@ -267,7 +267,7 @@ public static class ReadonlyTrace817Checks
                 BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(mailbox)!;
             object entry = entries.Cast<object>().Single();
 
-            return (MailboxEntryCustody593)entry.GetType().GetProperty(MailboxBackingCaseNames.CustodyProperty)!.GetValue(entry)!;
+            return (MailboxEntryCustody)entry.GetType().GetProperty(MailboxBackingCaseNames.CustodyProperty)!.GetValue(entry)!;
         }
     }
 

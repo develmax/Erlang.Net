@@ -321,7 +321,7 @@ public sealed partial class ModuleRegistry
         bool sourceWrapperBoundary = false;
         bool selectedNativeEntry = false;
         bool hostErrorHandler = false;
-        OwnedBindingKind507 ownedKind507 = OwnedBindingKind507.Opaque;
+        OwnedBindingKind ownedKind507 = OwnedBindingKind.Opaque;
         Atom selectedHandler = context.ErrorHandler;
         lock (gate)
         {
@@ -429,11 +429,11 @@ public sealed partial class ModuleRegistry
         ErlangFunction body,
         ModuleCodeImage? image,
         IDisposable? code,
-        OwnedBindingKind507 ownedKind507 = OwnedBindingKind507.Opaque
+        OwnedBindingKind ownedKind507 = OwnedBindingKind.Opaque
     )
     {
         if (!context.OwnedExecutionEnabled683
-            && ownedKind507 is OwnedBindingKind507.CompilerGuest or OwnedBindingKind507.PreparedGuest
+            && ownedKind507 is OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest
             && RuntimeActorExecutionTurn.IsOwnedBy(context))
         {
             try
@@ -490,16 +490,16 @@ public sealed partial class ModuleRegistry
         ErlangFunction body,
         ModuleCodeImage? image,
         IDisposable? code,
-        OwnedBindingKind507 ownedKind507 = OwnedBindingKind507.Opaque
+        OwnedBindingKind ownedKind507 = OwnedBindingKind.Opaque
     )
     {
-        OwnedTermInvocation506? owned = null;
+        OwnedTermInvocation? owned = null;
         bool coreOwnsCode = false;
         try
         {
             owned = context.EnterOwnedInvocation506(arguments)!;
-            bool borrow507 = owned.CanBorrow507 && ownedKind507 != OwnedBindingKind507.Opaque;
-            owned.BindingKind507 = borrow507 ? ownedKind507 : OwnedBindingKind507.Opaque;
+            bool borrow507 = owned.CanBorrow507 && ownedKind507 != OwnedBindingKind.Opaque;
+            owned.BindingKind507 = borrow507 ? ownedKind507 : OwnedBindingKind.Opaque;
             Term[] portable = borrow507 ? owned.Arguments : owned.Arguments.Select(owned.Export).ToArray();
             coreOwnsCode = true;
             Term result = await InvokeSelectedCore506(
@@ -512,7 +512,7 @@ public sealed partial class ModuleRegistry
                 code
             );
 
-            return borrow507 && ownedKind507 == OwnedBindingKind507.ReviewedManagedLibrary
+            return borrow507 && ownedKind507 == OwnedBindingKind.ReviewedManagedLibrary
                 ? owned.CompleteReviewedManagedLibrary789(result)
                 : borrow507 ? owned.CompleteGuest507(result) : owned.Complete(result);
         }
@@ -520,7 +520,7 @@ public sealed partial class ModuleRegistry
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer506)
+        catch (Exception control) when (owned is not null && control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }
@@ -873,7 +873,7 @@ public sealed partial class ModuleRegistry
             {
                 var previous = new Dictionary<(string Module, string Function, int Arity), ErlangFunction>(functions);
                 var previousNativeErrors = new Dictionary<(string Module, string Function, int Arity), RuntimeErrorBinding>(runtimeErrorBindings);
-                var previousOwned507 = new Dictionary<(string Module, string Function, int Arity), OwnedBinding507>(ownedBindings507);
+                var previousOwned507 = new Dictionary<(string Module, string Function, int Arity), OwnedBinding>(ownedBindings507);
                 var previousIntrinsics = new Dictionary<(string Module, string Function, int Arity), IntrinsicBinding>(intrinsicBindings);
                 var previousModules = new Dictionary<string, Atom>(loadedModules, StringComparer.Ordinal);
                 var previousPreloaded = new Dictionary<string, Atom>(preloadedModules, StringComparer.Ordinal);

@@ -15,9 +15,9 @@ public sealed partial class RuntimeDistributionPending
         {
             if (closed || !pending.TryGetValue(node.Name, out var entry)
                 || entry.State != DistributionPendingState.Pending || entry.Connected is not null || entry.ReservedController is not null)
-                return Term.A(DistChannel429Names.BadArgument);
+                return Term.A(DistChannelNames.BadArgument);
             ResourceReferenceTerm? handle = null;
-            NativeDistributionBinding457? binding = null;
+            NativeDistributionBinding? binding = null;
             HostDistribution? queue = null;
             try
             {
@@ -50,7 +50,7 @@ public sealed partial class RuntimeDistributionPending
                 ));
                 NotifyConnectedNode(entry, connected, RuntimeLocalNodeAdmissionNames.NodeUp);
 
-                return Term.Tuple(Term.A(DistChannel429Names.Ok), Term.Tuple(Term.I(entry.ConnectionId), handle));
+                return Term.Tuple(Term.A(DistChannelNames.Ok), Term.Tuple(Term.I(entry.ConnectionId), handle));
             }
             catch (ErlangException)
             {
@@ -62,7 +62,7 @@ public sealed partial class RuntimeDistributionPending
                 }
                 handle?.Entry.Close();
 
-                return Term.A(DistChannel429Names.BadArgument);
+                return Term.A(DistChannelNames.BadArgument);
             }
             catch
             {
@@ -78,7 +78,7 @@ public sealed partial class RuntimeDistributionPending
         }
     }
 
-    private void RequirePacketInput457(DistributionConnectedEntry connected, ProcessContext? caller, NativeDistributionBinding457? binding)
+    private void RequirePacketInput457(DistributionConnectedEntry connected, ProcessContext? caller, NativeDistributionBinding? binding)
     {
         if (binding is null)
         {
@@ -90,13 +90,13 @@ public sealed partial class RuntimeDistributionPending
             throw new InvalidOperationException(HostDistributionDiagnostics.InputHandler);
     }
 
-    private static void RecordPacketInput457(DistributionConnectedEntry connected, ProcessContext? caller, NativeDistributionBinding457? binding)
+    private static void RecordPacketInput457(DistributionConnectedEntry connected, ProcessContext? caller, NativeDistributionBinding? binding)
     {
         if (binding is null) connected.Queue.RecordAcceptedHostInput(connected.QueueHandle, caller!);
         else connected.Queue.RecordNativeInput457(connected.QueueHandle, binding);
     }
 
-    internal void AcceptNativePort457(NativeDistributionBinding457 binding, ReadOnlySpan<byte> packet)
+    internal void AcceptNativePort457(NativeDistributionBinding binding, ReadOnlySpan<byte> packet)
     {
         lock (gate)
         {
@@ -122,7 +122,7 @@ public sealed partial class RuntimeDistributionPending
         }
     }
 
-    internal void RetireNativePort457(NativeDistributionBinding457 binding, Term reason)
+    internal void RetireNativePort457(NativeDistributionBinding binding, Term reason)
     {
         lock (gate)
         {

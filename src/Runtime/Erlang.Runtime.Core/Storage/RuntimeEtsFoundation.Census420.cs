@@ -3,14 +3,14 @@ namespace Erlang;
 internal sealed partial class RuntimeEtsFoundation
 {
     // Caller holds the actual foundation gate. The extent function must be an authenticated internal allocator capability, never a mutable HOST callback.
-    private static EtsOwnedCensus420 CoreOwnedCensus420(
+    private static EtsOwnedCensus CoreOwnedCensus420(
         RuntimeEtsFoundationTable table,
-        RuntimeEtsCoreOptions407 options,
+        RuntimeEtsCoreOptions options,
         Func<object, nuint> allocatedExtent,
         CancellationToken cancellation
     )
     {
-        var census = new EtsOwnedCensus420(allocatedExtent, cancellation);
+        var census = new EtsOwnedCensus(allocatedExtent, cancellation);
         census.Add(table);
         census.Add(options);
         census.Add(table.OwnerLink);

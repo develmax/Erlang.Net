@@ -6,7 +6,7 @@ public static class RuntimeBootstrapEtsCursor420
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(EtsCursorNames420.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(EtsCursorNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallBootstrapEtsCursor420(runtime);
     }

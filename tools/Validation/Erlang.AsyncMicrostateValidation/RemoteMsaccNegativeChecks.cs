@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Erlang.Tests;
-using static Erlang.Tests.NativeResource524Access;
+using static Erlang.Tests.NativeResourceLifetimeAccess;
 namespace Erlang.Validation.AsyncMicrostates;
 
 internal static class RemoteMsaccNegativeChecks
@@ -52,9 +52,9 @@ internal static class RemoteMsaccNegativeChecks
     }
 
     private sealed record Witness(
-        RuntimeMicrostateOperation1171 Operation,
+        RuntimeMicrostateOperation Operation,
         StatisticsTrapRequest Trap,
-        RuntimeSchedulerAuxiliary420 Held,
+        RuntimeSchedulerAuxiliary Held,
         ulong Token,
         string Generation,
         int Count,
@@ -77,25 +77,25 @@ internal static class RemoteMsaccNegativeChecks
             foreach (StatisticsTrapRequest trap in (IEnumerable)requests[caller]!)
             {
                 var abort = (Action<Exception>?)Field(trap, RemoteMsaccNegativeNames.AbortPreparationField);
-                if (abort?.Target is not RuntimeMicrostateOperation1171 operation
+                if (abort?.Target is not RuntimeMicrostateOperation operation
                     || operation.CaptureTask is not { IsCompletedSuccessfully: true } captureTask
                     || captureTask.Result is not { } capture
-                    || operation.Batch is not { State: RuntimeSchedulerAuxiliaryState420.Published } batch
+                    || operation.Batch is not { State: RuntimeSchedulerAuxiliaryState.Published } batch
                     || !operation.SourceReady.IsCompletedSuccessfully || operation.SourceReady.Result is not null) continue;
                 object dispatcher = Field(runtime, RemoteMsaccNegativeNames.DispatcherField);
                 lock (Field(dispatcher, RemoteMsaccNegativeNames.DispatcherGateField))
                 {
                     Array lanes = (Array)Field(dispatcher, RemoteMsaccNegativeNames.DispatcherLanesField);
                     object lane = lanes.GetValue(heldLane - RemoteMsaccNegativeNames.FirstNormalLane)!;
-                    var queue = (LinkedList<RuntimeSchedulerAuxiliary420>)Property(lane, RemoteMsaccNegativeNames.LaneAuxiliaryProperty);
-                    RuntimeSchedulerAuxiliary420 held = batch.Work[heldLane - RemoteMsaccNegativeNames.FirstNormalLane];
+                    var queue = (LinkedList<RuntimeSchedulerAuxiliary>)Property(lane, RemoteMsaccNegativeNames.LaneAuxiliaryProperty);
+                    RuntimeSchedulerAuxiliary held = batch.Work[heldLane - RemoteMsaccNegativeNames.FirstNormalLane];
                     if (!ReferenceEquals(held.Node.List, queue) || held.Completion.IsCompleted)
                     {
                         continue;
                     }
                     lock (Field(capture, RemoteMsaccNegativeNames.CaptureGateField))
                     {
-                        var metadata = (ErlDriverAsyncAccountingCaptureReply1151)Field(capture, RemoteMsaccNegativeNames.CaptureMetadataField);
+                        var metadata = (ErlDriverAsyncAccountingCaptureReply)Field(capture, RemoteMsaccNegativeNames.CaptureMetadataField);
                         Require(
                             metadata.Token != RemoteMsaccNegativeNames.InvalidCaptureToken
                             && metadata.Count == RemoteMsaccNegativeNames.AsyncWorkers
@@ -192,8 +192,8 @@ internal static class RemoteMsaccNegativeChecks
         ProcessHandle? requester = null, killer = null;
         ProcessContext? caller = null;
         object? payload = null, bindings = null, actualResourceDomain = null;
-        RuntimeDriverFrontend422? frontend = null;
-        NativeResource524ImageOwner? image = null;
+        RuntimeDriverFrontend? frontend = null;
+        NativeResourceImageOwner? image = null;
         Destructor? destructor = null;
         Task? closing = null;
         Term? port = null;
@@ -230,15 +230,15 @@ internal static class RemoteMsaccNegativeChecks
                 Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(manifest))),
                 asyncThreads: RemoteMsaccNegativeNames.AsyncWorkers
             );
-            await RuntimeBootstrapDriverFrontend422.Register(
+            await RuntimeBootstrapDriverFrontend.Register(
                 actual,
                 actual.Modules,
                 options.Bind(actual, CancellationToken.None),
                 CancellationToken.None
             );
-            frontend = (RuntimeDriverFrontend422)Field(actual, RemoteMsaccNegativeNames.FrontendField);
+            frontend = (RuntimeDriverFrontend)Field(actual, RemoteMsaccNegativeNames.FrontendField);
             await actual.InitializeModulesAsync(registry => RuntimeNativePrimitiveProviders.RegisterCatalog(actual, registry));
-            await PreparedBeamFixtureScope171.RunAsync(
+            await PreparedBeamFixtureScope.RunAsync(
                 actual,
                 (registry, scope) =>
             {
@@ -311,11 +311,11 @@ internal static class RemoteMsaccNegativeChecks
             {
                 try
                 {
-                    kind = NativeResource536Access.ThreadType();
-                    lane = NativeResource536Access.AuxiliaryLane();
-                    actualAux = NativeResource536Access.ActualSelectedAuxiliary(actual, lane);
+                    kind = NativeResourceThreadAccess.ThreadType();
+                    lane = NativeResourceThreadAccess.AuxiliaryLane();
+                    actualAux = NativeResourceThreadAccess.ActualSelectedAuxiliary(actual, lane);
                     entered.Set();
-                    callbackReleased = release.Wait(global::Erlang.Tests.NativeResource524Names.Deadline);
+                    callbackReleased = release.Wait(global::Erlang.Tests.NativeResourceLifetimeNames.Deadline);
                     Interlocked.Increment(ref calls);
                 }
                 catch (Exception error)
@@ -330,11 +330,14 @@ internal static class RemoteMsaccNegativeChecks
             object actualPayload = payload;
             await firer.Invoke(context =>
  {
-     NativeResource536Access.ReleaseViaGuestGc(context, actualPayload, binary);
+     NativeResourceThreadAccess.ReleaseViaGuestGc(context, actualPayload, binary);
 
      return true;
  });
-            Require(entered.Wait(global::Erlang.Tests.NativeResource524Names.Deadline), RemoteMsaccNegativeNames.DestructorEnteredAssertion);
+            Require(
+                entered.Wait(global::Erlang.Tests.NativeResourceLifetimeNames.Deadline),
+                RemoteMsaccNegativeNames.DestructorEnteredAssertion
+            );
             Require(
                 callbackFailure is null
                 && kind == RemoteMsaccNegativeNames.NormalNativeThreadType

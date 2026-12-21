@@ -7,13 +7,13 @@ internal sealed partial class NifImageBindings
     internal void RecordResourcePublicationFailures527(Exception?[] failures)
         => Interlocked.CompareExchange(ref resourcePublicationFailures527, failures, null);
 
-    internal NifResourceImagePin524 RetainLoadingResource527(NifImageBindingReservation authority)
+    internal NifResourceImagePin RetainLoadingResource527(NifImageBindingReservation authority)
     {
-        var pin = new NifResourceImagePin524(this);
+        var pin = new NifResourceImagePin(this);
         lock (gate)
         {
             if (phase != NifImageBindingPhase.Initializing || !ReferenceEquals(reservation, authority))
-                throw new InvalidOperationException(NativeResource527Names.LoadPhase);
+                throw new InvalidOperationException(NativeResourceMagicNames.LoadPhase);
             activeCalls = checked(activeCalls + 1);
             pin.Admit524();
         }

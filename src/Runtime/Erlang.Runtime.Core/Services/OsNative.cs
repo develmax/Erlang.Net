@@ -44,11 +44,11 @@ internal static class OsNative
                 // All() has released its private environment gate before any
                 // genuine frame publication takes the process heap gate.
                 if (function == OsNativeNames.Env && arguments.Count == 0
-                    && context.CurrentOwned506 is { BindingKind507: OwnedBindingKind507.LocalOsEnvironment401 } invocation)
+                    && context.CurrentOwned506 is { BindingKind507: OwnedBindingKind.LocalOsEnvironment401 } invocation)
                 {
                     if (invocation.IsDisposed || !invocation.CanBorrow507 || !invocation.OwnsContext507(context)
                         || !RuntimeActorExecutionTurn.IsOwnedBy(context))
-                        throw new InvalidOperationException(OwnedBoundary507Names.PublicationChanged);
+                        throw new InvalidOperationException(OwnedBoundaryNames.PublicationChanged);
 
                     result = invocation.Frame.AdoptGuestInto507(invocation.ResultSlot507, result);
                 }

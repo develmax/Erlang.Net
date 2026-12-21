@@ -79,7 +79,7 @@ internal sealed partial class RuntimeEtsFoundation
         return retirement.Execution;
     }
 
-    internal bool RetireNext(RuntimeEtsRetirement retirement, out RuntimeEtsStoredObject? value, out RuntimeEtsHeirTransfer419? transfer)
+    internal bool RetireNext(RuntimeEtsRetirement retirement, out RuntimeEtsStoredObject? value, out RuntimeEtsHeirTransfer? transfer)
     {
         value = null;
         transfer = null;

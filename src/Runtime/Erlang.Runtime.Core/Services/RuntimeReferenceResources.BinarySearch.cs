@@ -2,13 +2,13 @@ namespace Erlang;
 
 public sealed partial class RuntimeReferenceResources
 {
-    private readonly Dictionary<BinaryProgramBacking598, ReferenceResourceEntry> binaryEntries598 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<BinaryProgramBacking, ReferenceResourceEntry> binaryEntries598 = new(ReferenceEqualityComparer.Instance);
 
     internal ResourceReferenceTerm CreateBinarySearchPattern(BinarySearchPattern pattern)
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(closed, BinaryArenaNames598.Closed);
+            ObjectDisposedException.ThrowIf(closed, BinaryArenaNames.Closed);
             if (binaryEntries598.TryGetValue(pattern.Backing598, out var previous)) return new ResourceReferenceTerm(previous);
             binaryEntries598.EnsureCapacity(checked(binaryEntries598.Count + 1));
             var reference = Create(ReferenceResourceKind.BinarySearchPattern, pattern);
@@ -31,7 +31,7 @@ public sealed partial class RuntimeReferenceResources
     internal ReferenceResourceLease<BinarySearchPattern>? AcquireBinarySearchPattern(ReferenceTerm reference)
         => Acquire<BinarySearchPattern>(reference, ReferenceResourceKind.BinarySearchPattern);
 
-    internal void ForgetBinaryProgram598(BinaryProgramBacking598 backing)
+    internal void ForgetBinaryProgram598(BinaryProgramBacking backing)
     {
         lock (gate)
         {

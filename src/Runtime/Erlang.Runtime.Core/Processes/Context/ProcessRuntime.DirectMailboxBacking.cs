@@ -24,7 +24,7 @@ public sealed partial class ProcessRuntime
     internal async ValueTask<bool> TrySendBackedLocalWithLiteral824Async(
         Term target,
         Term message,
-        ModuleLiteralRoots801? carriedLiteral801,
+        ModuleLiteralRoots? carriedLiteral801,
         ProcessContext? sender = null,
         bool recordSavedCall = false,
         bool priority = false,
@@ -39,10 +39,10 @@ public sealed partial class ProcessRuntime
         {
             ProcessContext recipient;
             Pid selectedPid;
-            ProcessMessageQueueDataMode411 mode;
+            ProcessMessageQueueDataMode mode;
             long policy;
             SequenceTraceSendPreview preview = default;
-            ProcessTermBorrow506? borrow = null;
+            ProcessTermBorrow? borrow = null;
             lock (gate)
             {
                 // Tracing/system/aliases/deferred producers are separate followup
@@ -115,7 +115,7 @@ public sealed partial class ProcessRuntime
             }
             await using (prepared.ConfigureAwait(false))
             {
-                using var publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+                using var publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                 lock (gate)
                 {
                     if (sequence is not null && !sequence.IsCurrent()) continue;

@@ -75,7 +75,7 @@ public sealed partial class ProcessRuntime
         Term arguments,
         ProcessSpawnOptions options,
         Term wireOptions,
-        PreparedConnectedSpawnInput641 prepared641,
+        PreparedConnectedSpawnInput prepared641,
         PreparedConnectedSpawnOutputs outputs641,
         out SequenceTraceToken? replyToken
     )
@@ -91,8 +91,8 @@ public sealed partial class ProcessRuntime
             prepared641.RequireArguments();
             var module = (Atom)mfa.Items[0];
             var function = (Atom)mfa.Items[1];
-            var body641 = RuntimeVmSpawnInput641.ConnectedMfa641(module.Name, function.Name, prepared641.Payload641);
-            using var input641 = RuntimeVmSpawnInput641.PrepareBody641(this, body641, false);
+            var body641 = RuntimeVmSpawnInput.ConnectedMfa641(module.Name, function.Name, prepared641.Payload641);
+            using var input641 = RuntimeVmSpawnInput.PrepareBody641(this, body641, false);
             var handle = SpawnTraced(
                 body641,
                 null,

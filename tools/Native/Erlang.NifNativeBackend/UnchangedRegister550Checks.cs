@@ -10,7 +10,7 @@ public static class UnchangedRegister550Checks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(UnchangedRegister550CaseNames.Source);
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             await runtime.InitializeModulesAsync(registry =>
             {
                 compiled.Definition.Register(registry);
@@ -134,7 +134,7 @@ public static class UnchangedRegister550Checks
         child.Dispose();
         _ = context.CollectOwnedGeneration508(true);
         CopyWithoutRetain(grandchild);
-        var roots = (BeamOwnedRoots507)typeof(BeamRegisterState).GetField(
+        var roots = (BeamOwnedRoots)typeof(BeamRegisterState).GetField(
             UnchangedRegister550CaseNames.RootsField, BindingFlags.Instance | BindingFlags.NonPublic
         )!.GetValue(grandchild)!;
         _ = roots.Prepare(UnchangedRegister550CaseNames.PendingSlot, BeamRegisterSlot.FromTerm(Term.I(7)), false);
@@ -145,7 +145,7 @@ public static class UnchangedRegister550Checks
             {
                 grandchild.CopyRegister(x, x);
             }
-            catch (InvalidOperationException error) when (error.Message == BeamOwnedRoots507Names.PendingPreparation553)
+            catch (InvalidOperationException error) when (error.Message == BeamOwnedRootsNames.PendingPreparation553)
             {
                 rejected = true;
             }

@@ -30,13 +30,13 @@ public sealed partial class ProcessRuntime
                 observedTarget601 = process;
                 process.DeferredSignalDrain?.RequireSafeNestedWait();
                 process.PendingInfoRequests.Add(request);
-                if (keys.Any(key => key.Name == ProcessBinaryInfo823Names.Binary))
+                if (keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
                     QueueBinaryInfo823(process, request);
                 else
                 {
                     process.Mailbox.SendPending(
                         Nil.Value,
-                        new PendingProcessInfoAdmission817(
+                        new PendingProcessInfoAdmission(
                             this,
                             process,
                             target,
@@ -95,7 +95,7 @@ public sealed partial class ProcessRuntime
             request.Snapshot601.RequireSuccess();
             request.Graph601 = MailboxRoots593.PrepareInterestGraph593(this, request.Snapshot601);
             request.SnapshotTransferred601 = true;
-            request.Publication601 = MailboxPublicationScope593.Forward(this, request.Graph601);
+            request.Publication601 = MailboxPublicationScope.Forward(this, request.Graph601);
             if (processes.TryGetValue(request.Requester.Self, out var receiver))
                 receiver.Mailbox.SendTracedSnapshot593(
                     Term.Tuple(request.Id, request.Snapshot601.Value),

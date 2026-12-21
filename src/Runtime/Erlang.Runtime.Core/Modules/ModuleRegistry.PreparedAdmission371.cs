@@ -12,7 +12,7 @@ public sealed partial class ModuleRegistry
     {
         RequireAsyncSourceCaller();
         if (!ReferenceEquals(owningRuntime, context.Runtime))
-            throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+            throw new InvalidOperationException(PreparedLoaderNames.Invalid);
         context.Runtime.ThrowIfHalted();
         context.Runtime.RequireModuleLiteralPreparation800();
         using ModuleSourceMutationTicket ticket = await AcquireSourceMutationAsync(context).ConfigureAwait(false);

@@ -77,14 +77,14 @@ internal static class MicrostateSourceTailLifecycleChecks
                     RuntimeMicrostateRequest request = actualRuntime.Statistics.Microstates.CreateRequest(
                         RuntimeMicrostateAction.Gather, actualRuntime.ActorDispatchCapacity);
                     await using var trap = new StatisticsTrapRequest(actualRuntime, context);
-                    RuntimeSchedulerAuxiliaryBatch420 batch = dispatcher.PrepareAuxiliary420(lane =>
+                    RuntimeSchedulerAuxiliaryBatch batch = dispatcher.PrepareAuxiliary420(lane =>
                     {
                         if (lane == sourceLane)
                         {
                             Interlocked.Increment(ref ownCalls);
                             RuntimeMicrostateRecord? current = RuntimeMicrostateExecution.Current?.Record;
-                            actualPhysicalSource = RuntimeNormalAuxiliaryTurn536.IsRuntime536(actualRuntime)
-                                && RuntimeNormalAuxiliaryTurn536.Lane536 == sourceLane
+                            actualPhysicalSource = RuntimeNormalAuxiliaryTurn.IsRuntime536(actualRuntime)
+                                && RuntimeNormalAuxiliaryTurn.Lane536 == sourceLane
                                 && current is not null && current.Managed
                                 && current.Identity == sourceLane
                                 && ReferenceEquals(current.Owner, actualRuntime.Statistics.Microstates)
@@ -99,15 +99,15 @@ internal static class MicrostateSourceTailLifecycleChecks
                         request.Normal(lane);
                     });
                     request.BindStatisticsTrap(batch, trap);
-                    RuntimeMicrostateSourceTail1149 tail = dispatcher.PrepareMicrostateSourceTail1149(
+                    RuntimeMicrostateSourceTail tail = dispatcher.PrepareMicrostateSourceTail1149(
                         context,
                         batch,
                         request,
                         () =>
                         {
                             Interlocked.Increment(ref finishCalls);
-                            Require(RuntimeNormalAuxiliaryTurn536.IsRuntime536(actualRuntime)
-                                && RuntimeNormalAuxiliaryTurn536.Lane536 == sourceLane
+                            Require(RuntimeNormalAuxiliaryTurn.IsRuntime536(actualRuntime)
+                                && RuntimeNormalAuxiliaryTurn.Lane536 == sourceLane
                                 && ReferenceEquals(RuntimeMicrostateThreadIdentity.Current, sourceThread));
                             if (mode == MicrostateSourceTailCaseNames.SuccessfulPhases)
                                 request.FinishSourcePhase1171();
@@ -237,7 +237,7 @@ internal static class MicrostateSourceTailLifecycleChecks
                 && finishCalls == (mode is MicrostateSourceTailCaseNames.FinishFailure or MicrostateSourceTailCaseNames.SuccessfulPhases ? 1 : 0));
             if (mode == MicrostateSourceTailCaseNames.SuccessfulPhases)
                 Require(helperRows == expectedRows && helperEtf is { Length: > 0 });
-            ProcessTermHeapSnapshot506 heap = prepared.Context.TermHeap506.Snapshot;
+            ProcessTermHeapSnapshot heap = prepared.Context.TermHeap506.Snapshot;
             Require(heap.RootFrames == 0 && heap.Blocks == 0 && heap.LivePayloadWords == 0);
             Require((int)typeof(ModuleRegistry).GetField(MicrostateSourceTailCaseNames.TrapUses, Members)!
                 .GetValue(runtime.Modules)! == 0);

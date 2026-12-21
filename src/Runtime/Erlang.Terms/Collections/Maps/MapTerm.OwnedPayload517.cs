@@ -2,13 +2,13 @@ namespace Erlang;
 
 public sealed partial class MapTerm
 {
-    internal IOwnedMapPayload517? OwnedMapPayload517 { get; }
+    internal IOwnedMapPayload? OwnedMapPayload { get; }
 
     internal static MapTerm FromOwnedPayload517(
-        IOwnedMapPayload517 payload,
+        IOwnedMapPayload payload,
         TupleTerm? flatKeys,
         Func<Term, (bool Found, Term? Value)> lookup,
-        Func<MapTerm, NativeMapEqualityPlan505?> equality,
+        Func<MapTerm, NativeMapEqualityPlan?> equality,
         bool logicalOrigin
     ) => new(
         payload,
@@ -19,10 +19,10 @@ public sealed partial class MapTerm
     );
 
     private MapTerm(
-        IOwnedMapPayload517 payload,
+        IOwnedMapPayload payload,
         TupleTerm? flatKeys,
         Func<Term, (bool Found, Term? Value)> nativeLookup,
-        Func<MapTerm, NativeMapEqualityPlan505?> nativeEquality,
+        Func<MapTerm, NativeMapEqualityPlan?> nativeEquality,
         bool logicalOrigin
     )
     {
@@ -33,7 +33,7 @@ public sealed partial class MapTerm
         // retain boxed children independently of the registered heap slots.
         lookup = new();
         IsOrdinaryLogicalMap517 = logicalOrigin;
-        OwnedMapPayload517 = payload;
+        OwnedMapPayload = payload;
         Entries = payload.Canonical;
         ArithmeticKeyEntries = payload.Arithmetic;
         FlatKeys426 = flatKeys;

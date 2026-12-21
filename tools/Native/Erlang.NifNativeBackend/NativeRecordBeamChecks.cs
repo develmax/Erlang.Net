@@ -8,8 +8,8 @@ public static class NativeRecordBeamChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
-            await Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+            await using var runtime = NativeOwnedProfile.Create(owned);
+            await Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
                 runtime,
                 (registry, scope) =>
             {

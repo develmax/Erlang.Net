@@ -12,37 +12,37 @@ internal sealed partial class RuntimeEtsFoundation
     )
     {
         RuntimeEtsFoundationTable admitted;
-        RuntimeEtsCoreOptions407 metadata;
+        RuntimeEtsCoreOptions metadata;
         lock (gate)
         {
             admitted = CoreResolve407(context, identifier, true);
             metadata = coreOptions407.GetValue(admitted, _ => throw new InvalidOperationException());
             // Pinned /4 validates the default before do_update_counter's kind check.
             if (hasDefault && (defaultValue is not TupleTerm initial || initial.Items.Count < metadata.KeyPosition))
-                throw new EtsMutationFailure414(EtsMutationNames414.Default);
-            if (metadata.Kind is not (EtsCoreTableKind407.Set or EtsCoreTableKind407.OrderedSet))
-                throw new EtsMutationFailure414(EtsCounterNames417.TableType);
+                throw new EtsMutationFailure(EtsMutationNames.Default);
+            if (metadata.Kind is not (EtsCoreTableKind.Set or EtsCoreTableKind.OrderedSet))
+                throw new EtsMutationFailure(EtsCounterNames.TableType);
         }
         while (true)
         {
-            using var planningCopies = new AtomicsHostCopyTransaction591();
+            using var planningCopies = new AtomicsHostCopyTransaction();
             context.Cancellation.ThrowIfCancellationRequested();
             RuntimeEtsObjectSlot? original = null;
             TupleTerm value;
             lock (gate)
             {
                 var table = CoreResolve407(context, admitted.Handle, true);
-                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
                 foreach (var slot in CoreRows420(table))
                 {
                     context.Cancellation.ThrowIfCancellationRequested();
                     var row = CoreReadSelected594(slot.Payload, context.Cancellation, planningCopies);
-                    if (!EtsCorePlanner407.SameKey(CoreKey407(row, metadata.KeyPosition), key, metadata.Kind)) continue;
+                    if (!EtsCorePlanner.SameKey(CoreKey407(row, metadata.KeyPosition), key, metadata.Kind)) continue;
                     original = slot;
                     break;
                 }
                 // Native lookup precedes list validation; absent /3 reports the source badkey cause.
-                if (original is null && !hasDefault) throw new EtsMutationFailure414(EtsCounterNames417.BadKey);
+                if (original is null && !hasDefault) throw new EtsMutationFailure(EtsCounterNames.BadKey);
                 if (original is null)
                 {
                     var fields = ((TupleTerm)defaultValue).Items.ToArray();
@@ -52,7 +52,7 @@ internal sealed partial class RuntimeEtsFoundation
                 else value = CoreReadSelected594(original.Payload, context.Cancellation, planningCopies);
             }
             // Source validates every operation against the original tuple before mutation.
-            TupleTerm changed = EtsCounterPlan417.Apply(
+            TupleTerm changed = EtsCounterPlan.Apply(
                 value,
                 metadata.KeyPosition,
                 updates,
@@ -79,13 +79,13 @@ internal sealed partial class RuntimeEtsFoundation
                 lock (gate)
                 {
                     var table = CoreResolve407(context, admitted.Handle, true);
-                    if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+                    if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
                     RuntimeEtsObjectSlot? current = null;
                     foreach (var slot in CoreRows420(table))
                     {
                         context.Cancellation.ThrowIfCancellationRequested();
                         var row = CoreReadSelected594(slot.Payload, context.Cancellation, planningCopies);
-                        if (EtsCorePlanner407.SameKey(CoreKey407(row, metadata.KeyPosition), key, metadata.Kind))
+                        if (EtsCorePlanner.SameKey(CoreKey407(row, metadata.KeyPosition), key, metadata.Kind))
                         {
                             current = slot;
                             break;

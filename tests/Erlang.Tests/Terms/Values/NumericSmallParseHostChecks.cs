@@ -174,7 +174,7 @@ internal static class NumericSmallParseHostChecks
                     [Term.A(NumericSmallParseHostNames.ModuleKey)] = Term.A(NumericSmallParseHostNames.Formatter)
                 })
             ));
-            Require(first.Items[3].Equals(IntegerParseError493Metadata.WithLocation(expectedInfo, big)));
+            Require(first.Items[3].Equals(IntegerParseErrorMetadata.WithLocation(expectedInfo, big)));
         }
         Require(caught);
     }

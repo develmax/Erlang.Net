@@ -4,7 +4,7 @@ namespace Erlang.Tests;
 
 internal static class ErlCommentScanBootChecks
 {
-    internal static async Task<int> Verify(ProcessRuntime owner, StandardBootOriginal412Actor actor, string output)
+    internal static async Task<int> Verify(ProcessRuntime owner, StandardBootOriginalActor actor, string output)
     {
         // The existing authentic boot creates its own registry; install this one
         // isolated candidate with the same registration used by library selection.

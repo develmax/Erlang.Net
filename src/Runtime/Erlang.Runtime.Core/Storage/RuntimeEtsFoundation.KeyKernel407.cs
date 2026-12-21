@@ -5,13 +5,13 @@ namespace Erlang;
 // Internal semantic kernel only. No native provider/module registration.
 internal sealed partial class RuntimeEtsFoundation
 {
-    private readonly ConditionalWeakTable<RuntimeEtsFoundationTable, RuntimeEtsCoreOptions407> coreOptions407 = new();
+    private readonly ConditionalWeakTable<RuntimeEtsFoundationTable, RuntimeEtsCoreOptions> coreOptions407 = new();
 
     internal Term CoreNew407(ProcessContext context, Term name, Term options)
     {
-        if (name is not Atom atom) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
-        RuntimeEtsNewHeirPlan419 requested = RuntimeEtsNewHeirPlan419.Parse(runtime, options, context.Cancellation);
-        RuntimeEtsCoreOptions407 parsed = RuntimeEtsCoreOptions407.Parse(requested.Options, context.Cancellation);
+        if (name is not Atom atom) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
+        RuntimeEtsNewHeirPlan requested = RuntimeEtsNewHeirPlan.Parse(runtime, options, context.Cancellation);
+        RuntimeEtsCoreOptions parsed = RuntimeEtsCoreOptions.Parse(requested.Options, context.Cancellation);
         RuntimeEtsStoredObject? staged = null;
         bool consumed = false;
         try
@@ -26,7 +26,7 @@ internal sealed partial class RuntimeEtsFoundation
             lock (gate)
             {
                 RequireActor(context);
-                RuntimeEtsHeir419? heir = requested.Heir is { } pid && runtime.ReadEtsHeirProcess419(pid) is { } generation
+                RuntimeEtsHeir? heir = requested.Heir is { } pid && runtime.ReadEtsHeirProcess419(pid) is { } generation
                     ? new(pid, new(generation), staged) : null;
                 ResourceReferenceTerm handle;
                 try
@@ -40,7 +40,7 @@ internal sealed partial class RuntimeEtsFoundation
                 }
                 catch (InvalidOperationException error) when (error.Message == RuntimeEtsFoundationNames.NameInUse)
                 {
-                    throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.AlreadyExists);
+                    throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.AlreadyExists);
                 }
                 var table = Resolve(handle);
                 try
@@ -78,7 +78,7 @@ internal sealed partial class RuntimeEtsFoundation
         lock (gate)
         {
             RequireActor(context);
-            if (name is not Atom atom) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            if (name is not Atom atom) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
 
             return names.TryGetValue(atom.Name, out var table) && IsTableVisible419(table)
                 ? table.Handle : Term.A(CommonAtomNames.Undefined);
@@ -88,7 +88,7 @@ internal sealed partial class RuntimeEtsFoundation
     private RuntimeEtsFoundationTable CoreResolve407(ProcessContext context, Term identifier, bool write)
     {
         RequireActor(context);
-        if (identifier is not (Atom or ReferenceTerm)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Type);
+        if (identifier is not (Atom or ReferenceTerm)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Type);
         RuntimeEtsFoundationTable table;
         try
         {
@@ -96,7 +96,7 @@ internal sealed partial class RuntimeEtsFoundation
         }
         catch (InvalidOperationException error) when (error.Message == RuntimeEtsFoundationNames.InvalidTable)
         {
-            throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+            throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
         }
         try
         {
@@ -104,9 +104,9 @@ internal sealed partial class RuntimeEtsFoundation
         }
         catch (InvalidOperationException error) when (error.Message == RuntimeEtsFoundationNames.AccessDenied)
         {
-            throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Access);
+            throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Access);
         }
-        if (!coreOptions407.TryGetValue(table, out _)) throw new NotSupportedException(RuntimeEtsCoreNames407.HostTable);
+        if (!coreOptions407.TryGetValue(table, out _)) throw new NotSupportedException(RuntimeEtsCoreNames.HostTable);
 
         return table;
     }
@@ -121,7 +121,7 @@ internal sealed partial class RuntimeEtsFoundation
     private static TupleTerm CoreReadSelected594(
         RuntimeEtsStoredObject value,
         CancellationToken cancellation,
-        AtomicsHostCopyTransaction591 transaction
+        AtomicsHostCopyTransaction transaction
     )
     {
         using var lease = value.Acquire();
@@ -131,7 +131,7 @@ internal sealed partial class RuntimeEtsFoundation
 
     private static Term CoreKey407(TupleTerm value, long position)
     {
-        if (position <= 0 || position > value.Items.Count) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.BadObject);
+        if (position <= 0 || position > value.Items.Count) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.BadObject);
 
         return value.Items[(int)position - 1];
     }
@@ -150,12 +150,12 @@ internal sealed partial class RuntimeEtsFoundation
         while (rest is Cons cell)
         {
             cancellation.ThrowIfCancellationRequested();
-            if (cell.Head is not TupleTerm row) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.BadObject);
+            if (cell.Head is not TupleTerm row) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.BadObject);
             _ = CoreKey407(row, position);
             result.Add(row);
             rest = cell.Tail;
         }
-        if (rest is not Nil) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.BadObject);
+        if (rest is not Nil) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.BadObject);
         cancellation.ThrowIfCancellationRequested();
 
         return result;
@@ -185,7 +185,7 @@ internal sealed partial class RuntimeEtsFoundation
     )
     {
         RuntimeEtsFoundationTable admitted;
-        RuntimeEtsCoreOptions407 metadata;
+        RuntimeEtsCoreOptions metadata;
         lock (gate)
         {
             admitted = CoreResolve407(context, identifier, true);
@@ -197,7 +197,7 @@ internal sealed partial class RuntimeEtsFoundation
             lock (gate)
             {
                 if (!ReferenceEquals(CoreResolve407(context, identifier, true), admitted))
-                    throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+                    throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
 
                 return Term.A(ErlangBooleanAtoms.True);
             }
@@ -221,12 +221,12 @@ internal sealed partial class RuntimeEtsFoundation
             lock (gate)
             {
                 var table = CoreResolve407(context, identifier, true);
-                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
                 var existing = CoreRows420(table).ToArray();
-                using var planningCopies = new AtomicsHostCopyTransaction591();
+                using var planningCopies = new AtomicsHostCopyTransaction();
                 var oldValues = existing.Select(slot => CoreReadSelected594(slot.Payload, context.Cancellation, planningCopies)).ToArray();
                 var newValues = staged.Select(payload => CoreReadSelected594(payload, context.Cancellation, planningCopies)).ToArray();
-                var plan = EtsCorePlanner407.Plan(
+                var plan = EtsCorePlanner.Plan(
                     oldValues,
                     newValues,
                     metadata.Kind,
@@ -316,7 +316,7 @@ internal sealed partial class RuntimeEtsFoundation
         Task retirement;
         lock (gate)
         {
-            using var planningCopies = new AtomicsHostCopyTransaction591();
+            using var planningCopies = new AtomicsHostCopyTransaction();
             var table = CoreResolve407(context, identifier, true);
             var metadata = coreOptions407.GetValue(table, _ => throw new InvalidOperationException());
             var next = new Dictionary<long, RuntimeEtsObjectSlot>();
@@ -325,7 +325,7 @@ internal sealed partial class RuntimeEtsFoundation
             {
                 context.Cancellation.ThrowIfCancellationRequested();
                 var value = CoreReadSelected594(old.Payload, context.Cancellation, planningCopies);
-                if (EtsCorePlanner407.SameKey(CoreKey407(value, metadata.KeyPosition), key, metadata.Kind)) removed.Add(old.Payload);
+                if (EtsCorePlanner.SameKey(CoreKey407(value, metadata.KeyPosition), key, metadata.Kind)) removed.Add(old.Payload);
                 else
                 {
                     var slot = new RuntimeEtsObjectSlot(old.Id, old.Payload);

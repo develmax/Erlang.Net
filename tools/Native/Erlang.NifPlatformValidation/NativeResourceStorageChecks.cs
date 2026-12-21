@@ -14,16 +14,16 @@ internal static class NativeResourceStorageChecks
 #else
         int expectedCounters = IntPtr.Size == 4 ? 48 : 64;
 #endif
-        Require(sizeof(NativeResourceMagicHeader527) == (IntPtr.Size == 4 ? 36 : 56));
-        Require(Marshal.OffsetOf<AtomicsMagicHeader413>(nameof(AtomicsMagicHeader413.Data)).ToInt32() == expectedData);
-        Require(Marshal.OffsetOf<CountersMagicHeader421>(nameof(CountersMagicHeader421.Data)).ToInt32() == expectedData);
-        Require(sizeof(AtomicsMagicHeader413) == expectedAtomics && sizeof(CountersMagicHeader421) == expectedCounters);
-        Require(NativeResourceMagic527.UserOffset527 == (IntPtr.Size == 4 ? 48 : 72));
-        Require(MagicReference576Names.Header == ((nuint)2 << 6 | OrdinaryReference562Names.ReferenceSubtag));
+        Require(sizeof(NativeResourceMagicHeader) == (IntPtr.Size == 4 ? 36 : 56));
+        Require(Marshal.OffsetOf<AtomicsMagicHeader>(nameof(AtomicsMagicHeader.Data)).ToInt32() == expectedData);
+        Require(Marshal.OffsetOf<CountersMagicHeader>(nameof(CountersMagicHeader.Data)).ToInt32() == expectedData);
+        Require(sizeof(AtomicsMagicHeader) == expectedAtomics && sizeof(CountersMagicHeader) == expectedCounters);
+        Require(NativeResourceMagic.UserOffset527 == (IntPtr.Size == 4 ? 48 : 72));
+        Require(MagicReferenceNames.Header == ((nuint)2 << 6 | OrdinaryReferenceNames.ReferenceSubtag));
         var tooWide = new Integer(new System.Numerics.BigInteger((ulong)nuint.MaxValue) + 1);
-        RejectWord(() => AtomicsValues413.Word(tooWide));
-        RejectWord(() => CountersValues421.Length(tooWide));
-        var atomics = new AtomicsArray413(2, true);
+        RejectWord(() => AtomicsValues.Word(tooWide));
+        RejectWord(() => CountersValues.Length(tooWide));
+        var atomics = new AtomicsArray(2, true);
         try
         {
             using var lease = atomics.Acquire()!;
@@ -41,7 +41,7 @@ internal static class NativeResourceStorageChecks
         {
             atomics.Close();
         }
-        var counters = new CountersArray421(2, 2);
+        var counters = new CountersArray(2, 2);
         try
         {
             using var lease = counters.Acquire()!;
@@ -54,7 +54,7 @@ internal static class NativeResourceStorageChecks
         {
             counters.Close();
         }
-        Console.WriteLine(JsonSerializer.Serialize(new { Passed = true, Architecture = RuntimeInformation.ProcessArchitecture.ToString(), WordBytes = IntPtr.Size, MagicDataOffset = expectedData, AtomicsBytes = expectedAtomics, CountersBytes = expectedCounters, NativeWordBounds = true, Atomic64ConcurrentIncrements = 20000, NativeResourceUserOffset = NativeResourceMagic527.UserOffset527 }));
+        Console.WriteLine(JsonSerializer.Serialize(new { Passed = true, Architecture = RuntimeInformation.ProcessArchitecture.ToString(), WordBytes = IntPtr.Size, MagicDataOffset = expectedData, AtomicsBytes = expectedAtomics, CountersBytes = expectedCounters, NativeWordBounds = true, Atomic64ConcurrentIncrements = 20000, NativeResourceUserOffset = NativeResourceMagic.UserOffset527 }));
 
         return Task.CompletedTask;
     }

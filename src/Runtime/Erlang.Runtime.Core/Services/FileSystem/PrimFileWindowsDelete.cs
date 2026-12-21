@@ -7,7 +7,7 @@ internal static class PrimFileWindowsDelete
 {
     internal static string? Delete(Term term)
     {
-        if (!PrimFileWindowsPaths410.Marshal(term, out string path, out string error))
+        if (!PrimFileWindowsPaths.Marshal(term, out string path, out string error))
         {
             return error;
         }
@@ -22,14 +22,14 @@ internal static class PrimFileWindowsDelete
         }
         if (nativeError == PrimFileDeleteNames.WindowsAccessDenied)
         {
-            uint attributes = PrimFileWindowsNative410.Attributes(path);
-            if (attributes != PrimFileWindowsNames410.InvalidAttributes
-                && (attributes & PrimFileWindowsNames410.DirectoryAttribute) != 0)
+            uint attributes = PrimFileWindowsNative.Attributes(path);
+            if (attributes != PrimFileWindowsNames.InvalidAttributes
+                && (attributes & PrimFileWindowsNames.DirectoryAttribute) != 0)
             {
                 return PrimFileDeleteNames.Permission;
             }
         }
 
-        return PrimFileWindowsErrors410.Map(nativeError);
+        return PrimFileWindowsErrors.Map(nativeError);
     }
 }

@@ -1,5 +1,17 @@
 # Project progress
 
+## Part 2638 - Isolated package consumers
+
+[Package consumer checks](validation/part-2638/initial-checks.json) cover catalog publication and initial library runs after copying the shared fixture.
+
+## Part 2637 - Windows checkout
+
+Both monitor snapshots retain their hashes with Windows line ending conversion enabled. [13 plans passed](validation/part-2637/fixed-plans.json).
+
+## Part 2636 - Source cleanup and validation
+
+[Internal type cleanup](validation/part-2632-types/README.md) and the [literal inventory](validation/part-2636-literals/README.md) passed 10,745 tests and preserved 744 registrations.
+
 ## Part 2634 - Unix include_lib
 
 [Ubuntu x86-64 and macOS ARM64](validation/part-2634/README.md) passed 38/38 per mode against native OTP 29.1.1. Both matched the Windows fixture outcomes.

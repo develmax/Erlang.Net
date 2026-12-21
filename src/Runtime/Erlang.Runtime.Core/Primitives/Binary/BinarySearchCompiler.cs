@@ -27,10 +27,10 @@ internal static class BinarySearchCompiler
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         if (words.Count == 0)
             throw new ErlangException(ErlangErrorReasons.BadArgument);
-        BinaryProgramOwner598 owner = context.Runtime.BinaryPrograms598(context);
-        using BinaryProgramOperation598 operation = owner.EnterBuild598();
-        BinaryProgramArena598 arena = await BinaryArenaCompiler598.Build598(words, work);
-        BinaryProgramBacking598 backing;
+        BinaryProgramOwner owner = context.Runtime.BinaryPrograms598(context);
+        using BinaryProgramOperation operation = owner.EnterBuild598();
+        BinaryProgramArena arena = await BinaryArenaCompiler.Build598(words, work);
+        BinaryProgramBacking backing;
         try
         {
             backing = owner.Register598(arena);

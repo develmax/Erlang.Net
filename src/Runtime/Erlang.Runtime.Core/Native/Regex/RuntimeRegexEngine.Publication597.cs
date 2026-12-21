@@ -4,8 +4,8 @@ public sealed partial class RuntimeRegexEngine411
 {
     private void CleanupPublication597(
         ProcessContext context,
-        ReCode411? producer,
-        ReMagicHost597? failedHost,
+        ReCode? producer,
+        ReMagicHost? failedHost,
         Exception? primary
     )
     {

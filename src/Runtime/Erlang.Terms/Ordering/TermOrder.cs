@@ -6,6 +6,11 @@ namespace Erlang;
 
 public static class TermOrder
 {
+    private const int FractionBits = 52;
+    private const int ExponentMask = 0x7ff;
+    private const int ExponentBias = 1023;
+    private const long FractionMask = (1L << FractionBits) - 1;
+
     private static int Rank(Term t) => t switch
     {
         Integer or FloatTerm => 0,
@@ -16,7 +21,7 @@ public static class TermOrder
         Pid => 5,
         TupleTerm => 6,
         NativeRecordTerm => 7,
-        MapTerm or HamtBitmapTerm429 => 8,
+        MapTerm or HamtBitmapTerm => 8,
         Nil => 9,
         Cons => 10,
         BitString => 11,
@@ -147,7 +152,7 @@ public static class TermOrder
                 pending.Push(RecordSteps(x, y, exact).GetEnumerator());
 
                 return 0;
-            case (HamtBitmapTerm429 x, HamtBitmapTerm429 y):
+            case (HamtBitmapTerm x, HamtBitmapTerm y):
                 {
                     int bitmap = x.Bitmap.CompareTo(y.Bitmap);
                     if (bitmap != 0) return bitmap;
@@ -157,8 +162,8 @@ public static class TermOrder
                 }
             // Interior source nodes have no complete-map size/key array. Keep
             // their own protocol ordering distinct; never read fake map fields.
-            case (HamtBitmapTerm429, MapTerm): return -1;
-            case (MapTerm, HamtBitmapTerm429): return 1;
+            case (HamtBitmapTerm, MapTerm): return -1;
+            case (MapTerm, HamtBitmapTerm): return 1;
             case (MapTerm x, MapTerm y):
                 {
                     int count = x.Entries.Count.CompareTo(y.Entries.Count);
@@ -516,10 +521,10 @@ public static class TermOrder
     private static int IntegerFloat(BigInteger i, double f)
     {
         long bits = BitConverter.DoubleToInt64Bits(f);
-        int exponent = (int)((bits >> 52) & 2047);
-        long fraction = bits & 0xfffffffffffff;
-        BigInteger numerator = exponent == 0 ? fraction : fraction | (1L << 52);
-        int power = (exponent == 0 ? -1022 : exponent - 1023) - 52;
+        int exponent = (int)((bits >> FractionBits) & ExponentMask);
+        long fraction = bits & FractionMask;
+        BigInteger numerator = exponent == 0 ? fraction : fraction | (1L << FractionBits);
+        int power = (exponent == 0 ? 1 - ExponentBias : exponent - ExponentBias) - FractionBits;
         if (bits < 0)
             numerator = -numerator;
 
@@ -623,7 +628,7 @@ public static class TermOrder
                 foreach (var value in x.Values)
                     yield return TermHashStep.Child(value);
                 break;
-            case HamtBitmapTerm429 x:
+            case HamtBitmapTerm x:
                 yield return TermHashStep.Scalar(x.Bitmap);
                 foreach (var child in x.Children) yield return TermHashStep.Child(child);
                 break;

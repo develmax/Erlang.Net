@@ -70,7 +70,7 @@ public static class MicrostateCacheChecks
         try
         {
             var before = MicrostateTestAccess.Sum(MicrostateTestAccess.Parse(MicrostateTestAccess.Sample(runtime).GetAwaiter().GetResult()), MicrostateCaseNames.Aux);
-            RuntimeSchedulerAuxiliaryBatch420 batch = CpuStatisticsAccess.Dispatcher(runtime).PrepareAuxiliary420(_ =>
+            RuntimeSchedulerAuxiliaryBatch batch = CpuStatisticsAccess.Dispatcher(runtime).PrepareAuxiliary420(_ =>
                 CpuUserTimeProbe.Burn(work));
             // This REAL generic batch has ResourceRuntime536=null. Actor-only
             // instrumentation cannot account for its actual auxiliary interval.

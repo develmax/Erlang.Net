@@ -4,19 +4,19 @@ namespace Erlang;
 
 internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate) : IDisposable
 {
-    private readonly Dictionary<ReferenceTerm, RuntimeTimerEntry628> timers = new();
+    private readonly Dictionary<ReferenceTerm, RuntimeTimerEntry> timers = new();
     private readonly HashSet<Task> retiringCallbacks = new();
     private bool disposed;
-    private RuntimeTimerCallbackPhase539? callbackPhase539;
+    private RuntimeTimerCallbackPhase? callbackPhase539;
 
-    internal void AttachCallbackPhase539(RuntimeTimerCallbackPhase539 phase)
+    internal void AttachCallbackPhase539(RuntimeTimerCallbackPhase phase)
     {
         ArgumentNullException.ThrowIfNull(phase);
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
             if (callbackPhase539 is not null || timers.Count != 0 || retiringCallbacks.Count != 0)
-                throw new InvalidOperationException(RuntimeTimerCallbackPhase539Names.AttachAfterAdmission);
+                throw new InvalidOperationException(RuntimeTimerCallbackPhaseNames.AttachAfterAdmission);
             phase.Bind539(gate);
             callbackPhase539 = phase;
         }
@@ -37,7 +37,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
         if (destination is not Atom && destination is not Pid || destination is Pid pid && !runtime.IsCurrentLocal(pid))
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         Term outgoing = wrap ? Term.Tuple(Term.A(TimerMessageAtoms.Timeout), reference, message) : message;
-        RuntimePendingPayload628 payload = RuntimePendingPayload628.Prepare(
+        RuntimePendingPayload payload = RuntimePendingPayload.Prepare(
             runtime,
             Term.Tuple(reference, destination, outgoing)
         );
@@ -50,7 +50,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
                 ObjectDisposedException.ThrowIf(disposed, this);
                 if (destination is Pid target && !runtime.IsAlive(target))
                     return reference;
-                var entry = new RuntimeTimerEntry628((long)time.Value, payload) { Started = started };
+                var entry = new RuntimeTimerEntry((long)time.Value, payload) { Started = started };
                 ReferenceTerm storedReference = entry.Reference;
                 entry.Timer = CreateTimer(storedReference, entry);
                 try
@@ -114,9 +114,9 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
         }
     }
 
-    private void Fire(ReferenceTerm reference, RuntimeTimerEntry628 entry)
+    private void Fire(ReferenceTerm reference, RuntimeTimerEntry entry)
     {
-        RuntimeTimerCallbackPhase539? phase539 = null;
+        RuntimeTimerCallbackPhase? phase539 = null;
         try
         {
             using var atoms = new AtomNameScope(runtime.AtomNames);
@@ -137,7 +137,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
                 RetireEntry(entry);
                 phase539 = callbackPhase539;
             }
-            using var publication = MailboxPublicationScope593.Forward(runtime, entry.Payload.Graph);
+            using var publication = MailboxPublicationScope.Forward(runtime, entry.Payload.Graph);
             phase539?.WaitAfterClaim539();
             runtime.SendTimerSnapshot628(entry.Destination, entry.Message, publication);
         }
@@ -163,7 +163,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
     public void PauseRecipient(Pid pid)
     {
         lock (gate)
-            foreach (RuntimeTimerEntry628 entry in timers.Values.Where(entry => entry.Destination.Equals(pid) && !entry.Paused))
+            foreach (RuntimeTimerEntry entry in timers.Values.Where(entry => entry.Destination.Equals(pid) && !entry.Paused))
             {
                 entry.Milliseconds = entry.Remaining;
                 entry.Paused = true;
@@ -176,7 +176,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
         lock (gate)
             foreach (var pair in timers.Where(pair => pair.Value.Destination.Equals(pid) && pair.Value.Paused).ToArray())
             {
-                RuntimeTimerEntry628 entry = pair.Value;
+                RuntimeTimerEntry entry = pair.Value;
                 timers.Remove(pair.Key);
                 ReferenceTerm? privateReference = null;
                 try
@@ -200,7 +200,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
             }
     }
 
-    private Timer CreateTimer(ReferenceTerm reference, RuntimeTimerEntry628 entry)
+    private Timer CreateTimer(ReferenceTerm reference, RuntimeTimerEntry entry)
     {
         // A system callback must not inherit an actor turn or a disposed Source
         // invocation through Timer's ExecutionContext capture.
@@ -220,7 +220,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
             );
     }
 
-    private static void Schedule(RuntimeTimerEntry628 entry)
+    private static void Schedule(RuntimeTimerEntry entry)
         => entry.Timer.Change((int)Math.Min(entry.Remaining, TimerSchedulingLimits.MaximumCallbackDelayMilliseconds), Timeout.Infinite);
 
     public void RecipientTerminated(Pid pid)
@@ -235,7 +235,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
 
     private void RetireTimer(Timer timer) => Track(timer.DisposeAsync().AsTask());
 
-    private void RetireEntry(RuntimeTimerEntry628 entry)
+    private void RetireEntry(RuntimeTimerEntry entry)
     {
         if (entry.RetirementStarted)
             return;
@@ -250,7 +250,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
         Track(retirement);
     }
 
-    private async Task CompleteEntry(RuntimeTimerEntry628 entry, Task callbacks)
+    private async Task CompleteEntry(RuntimeTimerEntry entry, Task callbacks)
     {
         // Always detach from the invoking actor's scheduler and ExecutionContext.
         // A foreign runtime may be synchronously disposed by that same actor.
@@ -311,7 +311,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
     private void Close()
     {
         disposed = true;
-        foreach (RuntimeTimerEntry628 entry in timers.Values)
+        foreach (RuntimeTimerEntry entry in timers.Values)
             RetireEntry(entry);
         timers.Clear();
     }

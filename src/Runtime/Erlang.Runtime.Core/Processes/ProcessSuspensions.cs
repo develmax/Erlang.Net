@@ -35,7 +35,7 @@ internal sealed class ProcessSuspensions(object gate, IReadOnlyDictionary<Pid, P
         public ProcessContext Context { get; } = context;
         public long Count = 1;
         public TaskCompletionSource<Atom> Acknowledged { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        public List<SuspensionAckTag172> Tags { get; } = new();
+        public List<SuspensionAckTag> Tags { get; } = new();
         public List<KeyValuePair<ReferenceTerm, bool>> NativeReplies { get; } = new();
     }
 
@@ -56,11 +56,11 @@ internal sealed class ProcessSuspensions(object gate, IReadOnlyDictionary<Pid, P
     {
         // Keep original portability validation ahead of cancellation, then
         // cancel before introduced native discovery or cleanup-pump work.
-        PortableControlTerm826? portableTag = options.Tag is null ? null
-            : PortableControlTerm826.Capture(options.Tag);
+        PortableControlTerm? portableTag = options.Tag is null ? null
+            : PortableControlTerm.Capture(options.Tag);
         caller.Cancellation.ThrowIfCancellationRequested();
         // Actual typed graph reservation is outside R while source inputs live.
-        SuspensionAckTag172? tag = portableTag is null ? null
+        SuspensionAckTag? tag = portableTag is null ? null
             : caller.Runtime.MailboxRoots593.PrepareSuspensionAck172(caller.Runtime, portableTag);
         bool installed = false;
         try
@@ -258,7 +258,7 @@ internal sealed class ProcessSuspensions(object gate, IReadOnlyDictionary<Pid, P
     {
         owner.Acknowledged.TrySetResult(result);
         Exception? first = null;
-        foreach (SuspensionAckTag172 tag in owner.Tags)
+        foreach (SuspensionAckTag tag in owner.Tags)
         {
             try
             {
@@ -307,7 +307,7 @@ internal sealed class ProcessSuspensions(object gate, IReadOnlyDictionary<Pid, P
     private static Exception? CancelTags172(Owner owner)
     {
         Exception? first = null;
-        foreach (SuspensionAckTag172 tag in owner.Tags)
+        foreach (SuspensionAckTag tag in owner.Tags)
             try
             {
                 tag.Dispose();

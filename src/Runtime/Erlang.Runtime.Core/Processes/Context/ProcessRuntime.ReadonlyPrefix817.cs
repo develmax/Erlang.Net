@@ -7,11 +7,11 @@ public sealed partial class ProcessRuntime
     private bool TryAdmitReadonlyPrefix817(ProcessContext owner)
     {
         if (System.Threading.Monitor.IsEntered(gate) || owner.Mailbox.DeferredGateHeld
-            || ReadonlyTraceOutputScope817.HasActiveScope817) return false;
+            || ReadonlyTraceOutputScope.HasActiveScope817) return false;
         while (true)
         {
             ProcessContext? tracer;
-            ReadonlyTracePrefix817? prefix;
+            ReadonlyTracePrefix? prefix;
             lock (gate)
             {
                 if (owner.Terminated || IsHaltRequested) return false;

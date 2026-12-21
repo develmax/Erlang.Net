@@ -12,14 +12,14 @@ internal static unsafe class WindowsAdapterChecks
 
     internal static void VerifyRuntimeBinding()
     {
-        nint native = NifWindowsVariadic526.SetOption;
+        nint native = NifWindowsVariadic.SetOption;
         if (native == 0)
-            throw new InvalidOperationException("The selected runtime asset has no native set_option adapter");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.MissingAdapter);
         nint* slots = stackalloc nint[NifNativeWindowsCallbackLayout.FunctionCount + NifNativeWindowsCallbackLayout.TailPointers];
-        NifNativeOptional793Registration.InstallWindows(slots);
-        if (slots[NifNativeOptional793Names.SetOptionSlot] != native
-            || ((delegate* unmanaged[Cdecl]<nint, int, int>)native)(0, 1) != NifNativeOptional793Names.InvalidArgument)
-            throw new InvalidOperationException("The runtime did not bind the native variadic set_option slot");
+        NifNativeOptionalRegistration.InstallWindows(slots);
+        if (slots[NifNativeOptionalNames.SetOptionSlot] != native
+            || ((delegate* unmanaged[Cdecl]<nint, int, int>)native)(0, 1) != NifNativeOptionalNames.InvalidArgument)
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.MissingSlot);
     }
 
     internal static void Run(string path, string? probePath = null)
@@ -27,11 +27,11 @@ internal static unsafe class WindowsAdapterChecks
         nint library = NativeLibrary.Load(path);
         try
         {
-            var register = (delegate* unmanaged[Cdecl]<NifWindowsVariadic526Table*, int>)NativeLibrary.GetExport(library, NifWindowsVariadic526Names.Register);
-            var table = new NifWindowsVariadic526Table
+            var register = (delegate* unmanaged[Cdecl]<NifWindowsVariadicTable*, int>)NativeLibrary.GetExport(library, NifWindowsVariadicNames.Register);
+            var table = new NifWindowsVariadicTable
             {
-                Version = NifWindowsVariadic526Names.Version,
-                Size = (uint)sizeof(NifWindowsVariadic526Table),
+                Version = NifWindowsVariadicNames.Version,
+                Size = (uint)sizeof(NifWindowsVariadicTable),
                 MaximumTuple = 32,
                 MaximumList = 32,
                 Tuple = &Collect,
@@ -40,20 +40,20 @@ internal static unsafe class WindowsAdapterChecks
                 FormatTerm791 = &Format
             };
             if (register(&table) != 0 || register(&table) != 0)
-                throw new InvalidOperationException("Native registration failed");
-            var setOption = (delegate* unmanaged[Cdecl]<nint, int, int>)NativeLibrary.GetExport(library, NifWindowsVariadic526Names.SetOption);
-            if (setOption(0, 1) != NifNativeOptional793Names.InvalidArgument)
-                throw new InvalidOperationException("Unsupported option was accepted");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.RegistrationFailed);
+            var setOption = (delegate* unmanaged[Cdecl]<nint, int, int>)NativeLibrary.GetExport(library, NifWindowsVariadicNames.SetOption);
+            if (setOption(0, 1) != NifNativeOptionalNames.InvalidArgument)
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.UnexpectedOption);
             // Empty variadic calls contain only named arguments on both Windows ABIs.
-            var tuple = (delegate* unmanaged[Cdecl]<nint, uint, nuint>)NativeLibrary.GetExport(library, NifWindowsVariadic526Names.Tuple);
+            var tuple = (delegate* unmanaged[Cdecl]<nint, uint, nuint>)NativeLibrary.GetExport(library, NifWindowsVariadicNames.Tuple);
             if (tuple(0, 0) != 0 || count != 0 || tuple(0, 33) != nuint.MaxValue)
-                throw new InvalidOperationException("Variadic empty/bounded tuple contract failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.TupleFailed);
             if (probePath is not null)
                 VerifyVariadicValues(library, probePath);
 
             table.MaximumTuple = 1;
             if (register(&table) == 0)
-                throw new InvalidOperationException("Native callback replacement was admitted");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.CallbackReplaced);
         }
         finally
         {
@@ -71,7 +71,7 @@ internal static unsafe class WindowsAdapterChecks
             {
                 expectedValues = Enumerable.Range(0, length).Select(index => nuint.MaxValue - (nuint)index).ToArray();
                 valuesMatched = false;
-                nint function = NativeLibrary.GetExport(library, length == 17 ? NifWindowsVariadic526Names.Tuple : NifWindowsVariadic526Names.List);
+                nint function = NativeLibrary.GetExport(library, length == 17 ? NifWindowsVariadicNames.Tuple : NifWindowsVariadicNames.List);
                 fixed (nuint* values = expectedValues)
                     if (invoke(
                         function,
@@ -83,7 +83,7 @@ internal static unsafe class WindowsAdapterChecks
             }
             expectedValues = null;
             var format = (delegate* unmanaged[Cdecl]<nint, nuint, int>)NativeLibrary.GetExport(probe, "nif_windows_format_probe");
-            nint printer = NativeLibrary.GetExport(library, NifWindowsVariadic526Names.Snprintf791);
+            nint printer = NativeLibrary.GetExport(library, NifWindowsVariadicNames.Snprintf791);
             if (format(printer, nuint.MaxValue) != 0 || formattedTerm != nuint.MaxValue || formattedDepth != 7)
                 throw new InvalidOperationException(NifPlatformValidationDiagnostics.VariadicProbe);
         }

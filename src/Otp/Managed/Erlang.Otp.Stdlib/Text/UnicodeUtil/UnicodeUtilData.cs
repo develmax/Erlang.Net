@@ -22,31 +22,31 @@ internal sealed class UnicodeUtilData
         using var gzip = new GZipStream(resource, CompressionMode.Decompress);
         using JsonDocument document = JsonDocument.Parse(gzip);
         JsonElement root = document.RootElement;
-        if (root.GetProperty("SourceSha256").GetString() != UnicodeUtilNames.PinnedSourceSha256
-            || root.GetProperty("Version")[0].GetInt32() != UnicodeUtilNames.VersionMajor
-            || root.GetProperty("Version")[1].GetInt32() != UnicodeUtilNames.VersionMinor)
+        if (root.GetProperty(UnicodeUtilNames.DataSourceSha256).GetString() != UnicodeUtilNames.PinnedSourceSha256
+            || root.GetProperty(UnicodeUtilNames.DataVersion)[0].GetInt32() != UnicodeUtilNames.VersionMajor
+            || root.GetProperty(UnicodeUtilNames.DataVersion)[1].GetInt32() != UnicodeUtilNames.VersionMinor)
             throw new InvalidDataException(UnicodeUtilNames.InvalidData);
-        categories = root.GetProperty("Categories").EnumerateArray().Select(row => (
+        categories = root.GetProperty(UnicodeUtilNames.DataCategories).EnumerateArray().Select(row => (
             row[RangeFirst].GetInt32(), row[RangeLast].GetInt32(), (Term)Term.Tuple(Term.A(row[CategoryMajor].GetString()!), Term.A(row[CategoryMinor].GetString()!)))).ToArray();
-        foreach (JsonElement row in root.GetProperty("Entries").EnumerateArray())
+        foreach (JsonElement row in root.GetProperty(UnicodeUtilNames.DataEntries).EnumerateArray())
         {
             Term canonical = Tagged(row[EntryCanonical]);
             JsonElement compat = row[EntryCompatibility];
             Term compatibility = compat.GetArrayLength() == 0 ? Nil.Value : Term.Tuple(Term.A(compat[CompatibilityTag].GetString()!), Tagged(compat[CompatibilityMapping]));
             entries.Add(row[EntryCodepoint].GetInt32(), new Entry(row[EntryCombining].GetInt32(), canonical, compatibility));
         }
-        foreach (JsonElement row in root.GetProperty("Cases").EnumerateArray())
+        foreach (JsonElement row in root.GetProperty(UnicodeUtilNames.DataCases).EnumerateArray())
         {
             cases.Add(
                 row[CaseCodepoint].GetInt32(),
                 [Mapping(row[CaseUpper]), Mapping(row[CaseLower]), Mapping(row[CaseTitle]), Mapping(row[CaseFold])]
             );
         }
-        foreach (JsonElement row in root.GetProperty("Pairs").EnumerateArray())
+        foreach (JsonElement row in root.GetProperty(UnicodeUtilNames.DataPairs).EnumerateArray())
         {
             pairs.Add(PairKey(row[PairLeft].GetInt32(), row[PairRight].GetInt32()), row[PairResult].GetInt32());
         }
-        foreach (JsonProperty property in root.GetProperty("Properties").EnumerateObject())
+        foreach (JsonProperty property in root.GetProperty(UnicodeUtilNames.DataProperties).EnumerateObject())
         {
             var ranges = property.Value.EnumerateArray().Select(row => (First: row[RangeFirst].GetInt32(), Last: row[RangeLast].GetInt32())).ToArray();
             int previous = -1;

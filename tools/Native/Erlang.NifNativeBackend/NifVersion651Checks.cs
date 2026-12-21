@@ -9,7 +9,7 @@ public static class NifVersion651Checks
     {
         for (int minor = 0; minor <= NifNativeAbi.MinorVersion; minor++)
         {
-            if (minor == NifNativeVersion651.RejectedMapsMinor)
+            if (minor == NifNativeVersion.RejectedMapsMinor)
                 continue;
             Check(minor, 0);
             Check(minor, NifNativeAbi.InitializerEntryOptions);
@@ -20,47 +20,47 @@ public static class NifVersion651Checks
 
     private static unsafe void Check(int minor, uint options)
     {
-        int bytes = minor >= NifNativeVersion651.MinimumErtsMinor ? NifNativeAbi.EntryBytes
-            : minor >= NifNativeVersion651.ResourceInitMinor ? NifVersion651Names.PrefixWithResourceBytes
-            : minor >= NifNativeVersion651.FlagsMinor ? NifVersion651Names.PrefixWithOptionsBytes
-            : minor >= NifNativeVersion651.VariantMinor ? NifVersion651Names.PrefixWithVariantBytes
-            : NifNativeVersion651.PrefixBytes;
-        int stride = minor >= NifNativeVersion651.FlagsMinor ? NifNativeAbi.FunctionBytes : NifNativeVersion651.LegacyFunctionBytes;
+        int bytes = minor >= NifNativeVersion.MinimumErtsMinor ? NifNativeAbi.EntryBytes
+            : minor >= NifNativeVersion.ResourceInitMinor ? NifVersionNames.PrefixWithResourceBytes
+            : minor >= NifNativeVersion.FlagsMinor ? NifVersionNames.PrefixWithOptionsBytes
+            : minor >= NifNativeVersion.VariantMinor ? NifVersionNames.PrefixWithVariantBytes
+            : NifNativeVersion.PrefixBytes;
+        int stride = minor >= NifNativeVersion.FlagsMinor ? NifNativeAbi.FunctionBytes : NifNativeVersion.LegacyFunctionBytes;
         nint pointer = 0, functions = 0, module = 0, variant = 0, first = 0, second = 0, minimum = 0;
         try
         {
             pointer = Marshal.AllocHGlobal(bytes);
             new Span<byte>((void*)pointer, bytes).Clear();
-            functions = Marshal.AllocHGlobal(stride * NifVersion651Names.FunctionCount);
-            new Span<byte>((void*)functions, stride * NifVersion651Names.FunctionCount).Clear();
-            module = Marshal.StringToCoTaskMemUTF8(NifVersion651Names.Module);
+            functions = Marshal.AllocHGlobal(stride * NifVersionNames.FunctionCount);
+            new Span<byte>((void*)functions, stride * NifVersionNames.FunctionCount).Clear();
+            module = Marshal.StringToCoTaskMemUTF8(NifVersionNames.Module);
             variant = Marshal.StringToCoTaskMemUTF8(NifNativeNames.Variant);
-            first = Marshal.StringToCoTaskMemUTF8(NifVersion651Names.Identity);
-            second = Marshal.StringToCoTaskMemUTF8(NifVersion651Names.Second);
-            minimum = Marshal.StringToCoTaskMemUTF8(NifVersion651Names.MinimumErts);
+            first = Marshal.StringToCoTaskMemUTF8(NifVersionNames.Identity);
+            second = Marshal.StringToCoTaskMemUTF8(NifVersionNames.Second);
+            minimum = Marshal.StringToCoTaskMemUTF8(NifVersionNames.MinimumErts);
             Marshal.StructureToPtr(
-                new NifNativeAbiEntryPrefix651
+                new NifNativeAbiEntryPrefix
                 {
                     Major = NifNativeAbi.MajorVersion,
                     Minor = minor,
                     Name = module,
-                    FunctionCount = NifVersion651Names.FunctionCount,
+                    FunctionCount = NifVersionNames.FunctionCount,
                     Functions = functions
                 },
                 pointer,
                 false
             );
-            if (minor >= NifNativeVersion651.VariantMinor)
-                Marshal.WriteIntPtr(pointer, NifNativeVersion651.VariantOffset, variant);
-            if (minor >= NifNativeVersion651.FlagsMinor)
-                Marshal.WriteInt32(pointer, NifNativeVersion651.OptionsOffset, unchecked((int)options));
-            if (minor >= NifNativeVersion651.ResourceInitMinor)
-                Marshal.WriteIntPtr(pointer, NifNativeVersion651.ResourceInitOffset, (nint)NifNativeAbi.PointerBytes);
-            if (minor >= NifNativeVersion651.MinimumErtsMinor)
-                Marshal.WriteIntPtr(pointer, NifNativeVersion651.MinimumErtsOffset, minimum);
-            for (int index = 0; index < NifVersion651Names.FunctionCount; index++)
+            if (minor >= NifNativeVersion.VariantMinor)
+                Marshal.WriteIntPtr(pointer, NifNativeVersion.VariantOffset, variant);
+            if (minor >= NifNativeVersion.FlagsMinor)
+                Marshal.WriteInt32(pointer, NifNativeVersion.OptionsOffset, unchecked((int)options));
+            if (minor >= NifNativeVersion.ResourceInitMinor)
+                Marshal.WriteIntPtr(pointer, NifNativeVersion.ResourceInitOffset, (nint)NifNativeAbi.PointerBytes);
+            if (minor >= NifNativeVersion.MinimumErtsMinor)
+                Marshal.WriteIntPtr(pointer, NifNativeVersion.MinimumErtsOffset, minimum);
+            for (int index = 0; index < NifVersionNames.FunctionCount; index++)
                 Marshal.StructureToPtr(
-                    new NifNativeAbiFunctionLegacy651
+                    new NifNativeAbiFunctionLegacy
                     {
                         Name = index == 0 ? first : second,
                         Arity = (uint)index,
@@ -69,18 +69,18 @@ public static class NifVersion651Checks
                     functions + index * stride,
                     false
                 );
-            NifNativeAbiEntry entry = NifNativeEntryReader.Read(pointer, NifVersion651Names.Module);
+            NifNativeAbiEntry entry = NifNativeEntryReader.Read(pointer, NifVersionNames.Module);
             NifNativeHarness.Require(entry.Minor == minor);
-            NifNativeHarness.Require(entry.Options == (minor >= NifNativeVersion651.FlagsMinor ? options : 0));
-            NifNativeHarness.Require(entry.ResourceInitSize == (minor >= NifNativeVersion651.ResourceInitMinor ? (nuint)NifNativeAbi.PointerBytes : 0));
-            NifNativeHarness.Require(entry.MinimumErts == (minor >= NifNativeVersion651.MinimumErtsMinor ? minimum : 0));
+            NifNativeHarness.Require(entry.Options == (minor >= NifNativeVersion.FlagsMinor ? options : 0));
+            NifNativeHarness.Require(entry.ResourceInitSize == (minor >= NifNativeVersion.ResourceInitMinor ? (nuint)NifNativeAbi.PointerBytes : 0));
+            NifNativeHarness.Require(entry.MinimumErts == (minor >= NifNativeVersion.MinimumErtsMinor ? minimum : 0));
             var descriptor = new ModuleCodeDescriptor(
-                [(NifVersion651Names.Identity, 0), (NifVersion651Names.Second, 1)],
+                [(NifVersionNames.Identity, 0), (NifVersionNames.Second, 1)],
                 [],
                 new BitString(new byte[MD5.HashSizeInBytes]),
                 Nil.Value
             );
-            NifNativeHarness.Require(NifNativeEntryFunctions.Read(entry, NifVersion651Names.Module, descriptor).Count == NifVersion651Names.FunctionCount);
+            NifNativeHarness.Require(NifNativeEntryFunctions.Read(entry, NifVersionNames.Module, descriptor).Count == NifVersionNames.FunctionCount);
         }
         finally
         {

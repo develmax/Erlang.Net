@@ -7,7 +7,7 @@ public static class RuntimeBootstrapDistChannel429
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(DistChannel429Names.Foreign, nameof(registry));
+            throw new ArgumentException(DistChannelNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallDistChannel429(runtime);
     }

@@ -5,12 +5,12 @@ internal sealed partial class RuntimeOsEnvironment
     private int driverLeases422;
     private bool driverStorageReleased422;
 
-    internal RuntimeOsEnvironmentDriverLease422 AcquireDriverLease422()
+    internal RuntimeOsEnvironmentDriverLease AcquireDriverLease422()
     {
         lock (gate)
         {
             RequireOpen();
-            var lease = new RuntimeOsEnvironmentDriverLease422(this);
+            var lease = new RuntimeOsEnvironmentDriverLease(this);
             driverLeases422 = checked(driverLeases422 + 1);
 
             return lease;
@@ -21,21 +21,21 @@ internal sealed partial class RuntimeOsEnvironment
     {
         lock (gate)
         {
-            if (driverLeases422 <= 0) throw new InvalidOperationException(DriverParentWireNames422.Invalid);
+            if (driverLeases422 <= 0) throw new InvalidOperationException(DriverParentWireNames.Invalid);
             driverLeases422--;
             if (closed && driverLeases422 == 0) ReleaseDriverStorage422();
         }
     }
 
-    private void RequireDriverLease422(RuntimeOsEnvironmentDriverLease422 lease)
+    private void RequireDriverLease422(RuntimeOsEnvironmentDriverLease lease)
     {
         if (!lease.IsOwnedBy(this) || driverStorageReleased422)
-            throw new ObjectDisposedException(nameof(RuntimeOsEnvironmentDriverLease422));
+            throw new ObjectDisposedException(nameof(RuntimeOsEnvironmentDriverLease));
     }
 
-    internal string? ReadDriverLeased422(RuntimeOsEnvironmentDriverLease422 lease, byte[] bytes)
+    internal string? ReadDriverLeased422(RuntimeOsEnvironmentDriverLease lease, byte[] bytes)
     {
-        string? key = WindowsDriverAcp422.Decode(bytes);
+        string? key = WindowsDriverAcp.Decode(bytes);
         lock (gate)
         {
             RequireDriverLease422(lease);
@@ -44,9 +44,9 @@ internal sealed partial class RuntimeOsEnvironment
         }
     }
 
-    internal int WriteDriverLeased422(RuntimeOsEnvironmentDriverLease422 lease, byte[] keyBytes, byte[] valueBytes)
+    internal int WriteDriverLeased422(RuntimeOsEnvironmentDriverLease lease, byte[] keyBytes, byte[] valueBytes)
     {
-        string? key = WindowsDriverAcp422.Decode(keyBytes), value = WindowsDriverAcp422.Decode(valueBytes);
+        string? key = WindowsDriverAcp.Decode(keyBytes), value = WindowsDriverAcp.Decode(valueBytes);
         lock (gate)
         {
             RequireDriverLease422(lease);

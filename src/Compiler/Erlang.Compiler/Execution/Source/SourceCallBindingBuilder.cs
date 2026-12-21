@@ -54,14 +54,14 @@ internal sealed class SourceCallBindingBuilder
 
             return;
         }
-        if (options is Atom { Name: "no_module_opt" })
+        if (options is Atom { Name: CompilerOptionNames.NoModuleOpt })
         {
             DisableModuleOptimization = true;
 
             return;
         }
         if (CompilerWarningOptions.IsSupported(options)
-            || options is Atom { Name: "no_native" or "verbose" or CompilerOptionNames.NoAutoImportTypes })
+            || options is Atom { Name: CompilerOptionNames.NoNative or CompilerOptionNames.Verbose or CompilerOptionNames.NoAutoImportTypes })
             return;
         if (options is Atom { Name: CompilerOptionNames.Inline or CompilerOptionNames.NoInline } inline)
         {
@@ -83,7 +83,7 @@ internal sealed class SourceCallBindingBuilder
 
             return;
         }
-        if (options is Atom { Name: "r26" or "r27" })
+        if (options is Atom { Name: CompilerOptionNames.R26 or CompilerOptionNames.R27 })
         {
             LegacyBeamTables = true;
 

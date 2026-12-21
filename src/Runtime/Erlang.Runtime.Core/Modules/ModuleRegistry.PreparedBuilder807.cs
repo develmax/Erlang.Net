@@ -2,15 +2,15 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
-    private PreparedLoaderGrant807 IssuePreparedLoaderGrant807(PreparedBeamImage image)
+    private PreparedLoaderGrant IssuePreparedLoaderGrant807(PreparedBeamImage image)
     {
         lock (gate)
         {
             RequirePreparedLoaderImage807(image);
-            ModuleLiteralLease800? literals = image.LiteralDomain800?.AcquireForImage800(image.ExecutionIdentity.Image);
+            ModuleLiteralLease? literals = image.LiteralDomain800?.AcquireForImage800(image.ExecutionIdentity.Image);
             try
             {
-                var grant = new PreparedLoaderGrant807(this, image, literals);
+                var grant = new PreparedLoaderGrant(this, image, literals);
                 preparedLoaderBuilders807.Add(grant);
 
                 return grant;
@@ -23,7 +23,7 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    private PreparedLoaderReservation807 CompletePreparedLoaderRegistration807(PreparedLoaderGrant807 grant, PreparedLoaderOwner807 candidate)
+    private PreparedLoaderReservation CompletePreparedLoaderRegistration807(PreparedLoaderGrant grant, PreparedLoaderOwner candidate)
     {
         Task registration = Task.Run(() => RegisterPreparedLoaderCandidate807(grant, candidate));
         _ = registration.ContinueWith(
@@ -37,27 +37,27 @@ public sealed partial class ModuleRegistry
         );
         Task winner = Task.WhenAny(registration, grant.Closed807.Task).GetAwaiter().GetResult();
         if (!ReferenceEquals(winner, registration))
-            throw new ObjectDisposedException(PreparedLoaderNames807.Closed);
+            throw new ObjectDisposedException(PreparedLoaderNames.Closed);
         registration.GetAwaiter().GetResult();
 
-        return grant.TakeReservation807() ?? throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+        return grant.TakeReservation807() ?? throw new InvalidOperationException(PreparedLoaderNames.Invalid);
     }
 
-    private void RegisterPreparedLoaderCandidate807(PreparedLoaderGrant807 grant, PreparedLoaderOwner807 candidate)
+    private void RegisterPreparedLoaderCandidate807(PreparedLoaderGrant grant, PreparedLoaderOwner candidate)
     {
         // This worker performs only the ordinary metadata decision. Shutdown
         // invalidates the authentic grant under M; after that this callback
         // cannot touch an aborted candidate, even when it was queued behind M.
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(grant.IsClosed807, PreparedLoaderNames807.Closed);
+            ObjectDisposedException.ThrowIf(grant.IsClosed807, PreparedLoaderNames.Closed);
             if (!ReferenceEquals(grant.Issuer807, this) || !preparedLoaderBuilders807.Contains(grant))
-                throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+                throw new InvalidOperationException(PreparedLoaderNames.Invalid);
             PreparedBeamImage image = grant.Image807;
             RequirePreparedLoaderImage807(image);
             bool registered = false;
-            PreparedLoaderReservation807 reservation;
-            if (preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? existing))
+            PreparedLoaderReservation reservation;
+            if (preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? existing))
                 reservation = ReservePreparedLoader807(existing);
             else
             {
@@ -79,7 +79,7 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    private void FinishPreparedBuilder807(PreparedLoaderGrant807 grant, Exception? cleanupFailure)
+    private void FinishPreparedBuilder807(PreparedLoaderGrant grant, Exception? cleanupFailure)
     {
         try
         {
@@ -114,7 +114,7 @@ public sealed partial class ModuleRegistry
         try
         {
             if (!ThreadPool.UnsafeQueueUserWorkItem(grant, preferLocal: false))
-                throw new InvalidOperationException(PreparedLoaderNames807.MetadataQueueFailure);
+                throw new InvalidOperationException(PreparedLoaderNames.MetadataQueueFailure);
         }
         catch (Exception error)
         {
@@ -122,7 +122,7 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    internal void CompletePreparedBuilderMetadata807(PreparedLoaderGrant807 grant)
+    internal void CompletePreparedBuilderMetadata807(PreparedLoaderGrant grant)
     {
         try
         {
@@ -134,10 +134,10 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    private void CompletePreparedBuilderMetadataCore807(PreparedLoaderGrant807 grant)
+    private void CompletePreparedBuilderMetadataCore807(PreparedLoaderGrant grant)
     {
         if (!ReferenceEquals(grant.Issuer807, this) || !preparedLoaderBuilders807.Contains(grant))
-            throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+            throw new InvalidOperationException(PreparedLoaderNames.Invalid);
         if (grant.CleanupFailure807 is null)
         {
             preparedLoaderBuilders807.Remove(grant);

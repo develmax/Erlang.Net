@@ -7,19 +7,19 @@ internal sealed unsafe partial class NifNativeLibraryOwner
     internal IReadOnlyList<KeyValuePair<(string Name, int Arity), ErlangFunction>> InitializeUpgrade616(
         Term loadInfo,
         CancellationToken cancellation,
-        NifNativeLifecyclePermit616 permit
+        NifNativeLifecyclePermit permit
     )
     {
         using var lifecycle = permit.Enter616();
         lock (gate)
         {
-            if (disposed || phase616 != NifNativeInitializationPhase616.Prepared
+            if (disposed || phase616 != NifNativeInitializationPhase.Prepared
                 || UpgradeOperation544 is not { } operation || entry.Upgrade == 0)
-                throw new InvalidOperationException(NifNativeTransition544Names.Admission);
+                throw new InvalidOperationException(NifNativeTransitionNames.Admission);
             cancellation.ThrowIfCancellationRequested();
             // Reserve cleanup bookkeeping before acquiring callback custody.
-            var errors = new Exception?[NifNativePhaseNames616.CleanupFailureSlots];
-            NifResourceImagePin524 callback = operation.Previous544.RetainCallback544(this, out var previous);
+            var errors = new Exception?[NifNativePhaseNames.CleanupFailureSlots];
+            NifResourceImagePin callback = operation.Previous544.RetainCallback544(this, out var previous);
             nint original = previous.privateData;
             bool returned = false;
             int result = 0;
@@ -38,21 +38,21 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                     environment.AttachGuestRoots516(initializationContext);
                     using var invocation = scope.BindEnvironment(environment);
                     nuint information = environment.Add(loadInfo);
-                    phase616 = NifNativeInitializationPhase616.Invoking;
+                    phase616 = NifNativeInitializationPhase.Invoking;
                     result = InvokeUpgradeCallback544(previous, environment, information);
                     returned = true;
                     if (result == 0)
                     {
                         // This precedes all throwable environment unwinding.
                         initialized = true;
-                        phase616 = NifNativeInitializationPhase616.NativeSucceeded;
+                        phase616 = NifNativeInitializationPhase.NativeSucceeded;
                         operation.NativeSucceeded544 = true;
                     }
                     failure.ThrowPending();
                 }
                 catch (Exception error)
                 {
-                    errors[NifNativePhaseNames616.NativeCallbackFailure] = error;
+                    errors[NifNativePhaseNames.NativeCallbackFailure] = error;
                 }
                 finally
                 {
@@ -64,7 +64,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                     }
                     catch (Exception error)
                     {
-                        errors[NifNativePhaseNames616.BarrierReleaseFailure] = error;
+                        errors[NifNativePhaseNames.BarrierReleaseFailure] = error;
                     }
                 }
                 if (!operation.NativeSucceeded544)
@@ -77,7 +77,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                     }
                     catch (Exception error)
                     {
-                        errors[NifNativePhaseNames616.VetoRestoreFailure] = error;
+                        errors[NifNativePhaseNames.VetoRestoreFailure] = error;
                     }
                 }
             }
@@ -89,7 +89,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                 }
                 catch (Exception error)
                 {
-                    errors[NifNativePhaseNames616.CallbackPinReleaseFailure] = error;
+                    errors[NifNativePhaseNames.CallbackPinReleaseFailure] = error;
                 }
             }
             Exception[] failures = errors.Where(error => error is not null).Cast<Exception>().ToArray();
@@ -102,7 +102,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                     ExceptionDispatchInfo.Capture(failure).Throw();
             }
             if (!returned || result != 0)
-                throw new NifNativeUpgradeVetoException544(result);
+                throw new NifNativeUpgradeVetoException(result);
 
             return operation.Result544.Bindings;
         }

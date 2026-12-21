@@ -2,13 +2,13 @@ namespace Erlang;
 
 public sealed partial class Mailbox
 {
-    private readonly LinkedList<EtsAdmission419> etsQueueObservations419 = new();
-    private readonly LinkedList<EtsAdmission419> etsCompletedQueueObservations419 = new();
+    private readonly LinkedList<EtsAdmission> etsQueueObservations419 = new();
+    private readonly LinkedList<EtsAdmission> etsCompletedQueueObservations419 = new();
     private int etsQueueObservationDepth419;
 
-    internal EtsAdmission419 PrepareEtsTransfer419(ProcessContext recipient, Term message, Pid from)
+    internal EtsAdmission PrepareEtsTransfer419(ProcessContext recipient, Term message, Pid from)
     {
-        if (!ReferenceEquals(recipient.Mailbox, this)) throw new ArgumentException(EtsHeirNames419.MailboxAdmission);
+        if (!ReferenceEquals(recipient.Mailbox, this)) throw new ArgumentException(EtsHeirNames.MailboxAdmission);
         IncomingTerm?.Invoke(message);
         IncomingTerm?.Invoke(from);
         BinarySharingCursor.Pin(message);

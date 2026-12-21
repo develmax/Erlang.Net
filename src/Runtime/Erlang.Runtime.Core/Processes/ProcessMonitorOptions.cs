@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed record ProcessMonitorOptions(bool Priority, string? AliasMode, Term Tag)
 {
-    internal RuntimeProcessPayload641? Custody641 { get; init; }
+    internal RuntimeProcessPayload? Custody641 { get; init; }
 
     public static ProcessMonitorOptions Default { get; } = new(false, null, Term.A(ProcessMessageTags.MonitorDown));
 

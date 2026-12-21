@@ -11,9 +11,9 @@ public sealed class Cons : Term
     // duplicate head/tail references beside the actual slab cells.
     private readonly object headOrOwned;
     private readonly Term? tail;
-    internal IOwnedTermSequence506? OwnedStorage506 => headOrOwned as IOwnedTermSequence506;
-    public Term Head => headOrOwned is Term value ? value : ((IOwnedTermSequence506)headOrOwned)[0];
-    public Term Tail => tail ?? ((IOwnedTermSequence506)headOrOwned)[1];
+    internal IOwnedTermSequence? OwnedStorage506 => headOrOwned as IOwnedTermSequence;
+    public Term Head => headOrOwned is Term value ? value : ((IOwnedTermSequence)headOrOwned)[0];
+    public Term Tail => tail ?? ((IOwnedTermSequence)headOrOwned)[1];
 
     public Cons(Term head, Term tail)
     {
@@ -21,7 +21,7 @@ public sealed class Cons : Term
         this.tail = tail;
     }
 
-    internal Cons(IOwnedTermSequence506 owned) => headOrOwned = owned;
+    internal Cons(IOwnedTermSequence owned) => headOrOwned = owned;
 
     public static Term From(IEnumerable<Term> items, Term? tail = null)
     {

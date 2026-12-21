@@ -9,7 +9,7 @@ public static class HeapFunctionImportChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(HeapFunctionImportCaseNames.Source, HeapFunctionImportCaseNames.SourceFile);
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
             runtime.Modules.Register(
                 HeapFunctionCaseNames.ProbeModule,

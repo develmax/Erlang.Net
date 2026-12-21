@@ -2,6 +2,8 @@ namespace Erlang;
 
 internal static class PrimTtyWindowsNames
 {
+    internal const int ConsoleColorCount = 16;
+
     internal const string KernelLibrary = "kernel32.dll", CrtLibrary = "ucrtbase.dll";
     internal const int StandardInput = -10;
     internal const int StandardOutput = -11;

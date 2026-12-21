@@ -62,7 +62,7 @@ internal static class NifNativeTypeCallbacks
                     NifNativeBinaryNode => kind == NifNativeTypeKind.Binary,
                     NifNativeTupleNode => kind == NifNativeTypeKind.Tuple,
                     NifNativeConsNode => kind == NifNativeTypeKind.List,
-                    NifNativeMapNode504 => kind == NifNativeTypeKind.Map,
+                    NifNativeMapNode => kind == NifNativeTypeKind.Map,
                     _ => false
                 };
 
@@ -81,7 +81,7 @@ internal static class NifNativeTypeCallbacks
                 NifNativeTypeKind.List => term is Cons or Nil,
                 NifNativeTypeKind.Tuple => term is TupleTerm,
                 NifNativeTypeKind.Number => term is Integer or FloatTerm,
-                NifNativeTypeKind.Map => term is MapTerm or HamtBitmapTerm429,
+                NifNativeTypeKind.Map => term is MapTerm or HamtBitmapTerm,
                 _ => false
             };
 

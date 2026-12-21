@@ -1,15 +1,15 @@
 namespace Erlang.Compiler;
 
-internal sealed class SourceFunctionTransfer(SourceFunctionTailScope scope, SourceInvocationTarget target) : Exception, IOwnedControlTransfer506
+internal sealed class SourceFunctionTransfer(SourceFunctionTailScope scope, SourceInvocationTarget target) : Exception, IOwnedControlTransfer
 {
     internal SourceFunctionTailScope Scope { get; } = scope;
     internal SourceInvocationTarget Target { get; } = target;
 
-    Exception IOwnedControlTransfer506.TransferTerms506(Func<Term, Term> publish)
+    Exception IOwnedControlTransfer.TransferTerms506(Func<Term, Term> publish)
     {
         try
         {
-            return new SourceFunctionTransfer(Scope, SourceContinuationPayload506.Target(Target, [], publish).Target);
+            return new SourceFunctionTransfer(Scope, SourceContinuationPayload.Target(Target, [], publish).Target);
         }
         catch
         {

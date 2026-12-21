@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed class ProcessGarbageCollectionRequest
 {
-    internal ProcessGarbageCollectionRequest(ProcessContext requester, bool major, RuntimeProcessPayload641 custody)
+    internal ProcessGarbageCollectionRequest(ProcessContext requester, bool major, RuntimeProcessPayload custody)
     {
         Requester = requester;
         Major = major;
@@ -13,7 +13,7 @@ internal sealed class ProcessGarbageCollectionRequest
     public ProcessContext Requester { get; }
     public Term Id => Custody.Value641;
     public bool Major { get; }
-    internal RuntimeProcessPayload641 Custody { get; }
+    internal RuntimeProcessPayload Custody { get; }
     internal LinkedListNode<ProcessGarbageCollectionRequest> QueueNode { get; }
     internal ProcessContext? Target { get; set; }
     internal ProcessCollectionRequestState State { get; set; }

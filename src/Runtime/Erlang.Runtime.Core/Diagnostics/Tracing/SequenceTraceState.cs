@@ -5,7 +5,7 @@ namespace Erlang;
 internal sealed class SequenceTraceState(ProcessContext context)
 {
     private SequenceTraceStorage? storage;
-    private PreparedSequenceTraceTransport641? pending;
+    private PreparedSequenceTraceTransport? pending;
     private bool closed;
 
     public SequenceTraceToken? Token
@@ -30,7 +30,7 @@ internal sealed class SequenceTraceState(ProcessContext context)
             {
                 if (!ReferenceEquals(value.Label, pending.Token.Label))
                     throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
-                PreparedSequenceTraceTransport641 replacement = pending.ForkMetadata(
+                PreparedSequenceTraceTransport replacement = pending.ForkMetadata(
                     value.Flags,
                     value.Serial,
                     value.Sender,
@@ -43,7 +43,7 @@ internal sealed class SequenceTraceState(ProcessContext context)
             }
             // EnsureToken's default tuple has only immediate fields. This is
             // the only creation admitted synchronously under the runtime gate.
-            if (value.Label is not Integer integer || !ProcessTermHeap506.IsImmediateInteger559(integer) ||
+            if (value.Label is not Integer integer || !ProcessTermHeap.IsImmediateInteger559(integer) ||
                 value.Sender is not Pid pid || !ReferenceEquals(pid.LocalIdentity, context.Runtime.LocalIdentity))
                 throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
             storage = SequenceTraceStorage.CreateLocal(context, value);
@@ -52,13 +52,13 @@ internal sealed class SequenceTraceState(ProcessContext context)
 
     public ulong Clock { get; set; }
     public ulong LastCount { get; set; }
-    internal PreparedSequenceTraceTransport641? Pending => pending;
+    internal PreparedSequenceTraceTransport? Pending => pending;
 
     internal void InstallPrepared(SequenceTraceStorage replacement)
     {
         ObjectDisposedException.ThrowIf(closed, this);
         SequenceTraceStorage? old = storage;
-        PreparedSequenceTraceTransport641? oldPending = pending;
+        PreparedSequenceTraceTransport? oldPending = pending;
         storage = replacement;
         pending = null;
         old?.Dispose();
@@ -67,13 +67,13 @@ internal sealed class SequenceTraceState(ProcessContext context)
 
     // Called under R only before this child executes any language operation.
     // Custody is independent of the parent frame and parent Done lifecycle.
-    internal void InstallPending(PreparedSequenceTraceTransport641 prepared)
+    internal void InstallPending(PreparedSequenceTraceTransport prepared)
     {
         ObjectDisposedException.ThrowIf(closed, this);
         if (context.ExecutionStarted || !ReferenceEquals(prepared.Payload641.Runtime641, context.Runtime))
             throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
         SequenceTraceToken token = prepared.Token;
-        PreparedSequenceTraceTransport641 replacement = prepared.ForkMetadata(
+        PreparedSequenceTraceTransport replacement = prepared.ForkMetadata(
             token.Flags,
             token.Serial,
             token.Sender,
@@ -83,12 +83,12 @@ internal sealed class SequenceTraceState(ProcessContext context)
         pending = replacement;
     }
 
-    internal ProcessTermBorrow506? BorrowPhysical() => storage?.Borrow();
+    internal ProcessTermBorrow? BorrowPhysical() => storage?.Borrow();
 
     private void Clear()
     {
         SequenceTraceStorage? old = storage;
-        PreparedSequenceTraceTransport641? oldPending = pending;
+        PreparedSequenceTraceTransport? oldPending = pending;
         storage = null;
         pending = null;
         old?.Dispose();

@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed unsafe partial class NifNativeBinaryStorage
 {
-    internal NifBinaryPayloadLease512 RetainPayload512() => new(this);
+    internal NifBinaryPayloadLease RetainPayload512() => new(this);
 
     internal void CopyPayload512(nuint offset, Span<byte> destination)
     {

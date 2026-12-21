@@ -153,7 +153,7 @@ internal sealed partial class TermDisplayWriter(ProcessRuntime runtime)
         }
         if (limited)
         {
-            if (remaining <= 0) Text(InternalTextAuxiliaryNames430.Truncated);
+            if (remaining <= 0) Text(InternalTextAuxiliaryNames.Truncated);
         }
         else Byte(TermDisplayParameters.LineFeed);
 
@@ -188,7 +188,7 @@ internal sealed partial class TermDisplayWriter(ProcessRuntime runtime)
     private void Number(System.Numerics.BigInteger value)
     {
         string text = value.ToString(CultureInfo.InvariantCulture);
-        if (printfSink791 is not null && value >= PrintfTermParameters791.SmallMinimum && value <= PrintfTermParameters791.SmallMaximum)
+        if (printfSink791 is not null && value >= PrintfTermParameters.SmallMinimum && value <= PrintfTermParameters.SmallMaximum)
             EmitPrintfNumber791(text);
         else Text(text);
     }

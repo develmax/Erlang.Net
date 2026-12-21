@@ -17,21 +17,21 @@ internal sealed partial class NifNativeAllocationDomain
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(finalRetirement528, NifNativeAllocationArena528Names.Closed);
+            ObjectDisposedException.ThrowIf(finalRetirement528, NifNativeAllocationArenaNames.Closed);
             long next = checked(ownerRevision528 + 1);
             actualOwners528.Add(membership, owner);
             ownerRevision528 = next;
         }
     }
 
-    internal NifNativeAllocationMutation528 BeginPointerMutation528(long membership,
+    internal NifNativeAllocationMutation BeginPointerMutation528(long membership,
         NifNativeAllocationOwner owner, int extra)
     {
-        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(NifNativeAllocationArena528Names.Gate);
+        if (!Monitor.IsEntered(gate)) throw new InvalidOperationException(NifNativeAllocationArenaNames.Gate);
         if (!actualOwners528.TryGetValue(membership, out var actual) || !ReferenceEquals(actual, owner))
-            throw new InvalidOperationException(NifNativeAllocationArena528Names.UnknownOwner);
+            throw new InvalidOperationException(NifNativeAllocationArenaNames.UnknownOwner);
         if (extra != 0 && finalRetirement528)
-            throw new ObjectDisposedException(NifNativeAllocationArena528Names.Closed);
+            throw new ObjectDisposedException(NifNativeAllocationArenaNames.Closed);
 
         // Object allocation and capacity reservation precede all destructive
         // native resize/free operations. Global pointer gate stays held until
@@ -43,7 +43,7 @@ internal sealed partial class NifNativeAllocationDomain
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(finalRetirement528, NifNativeAllocationArena528Names.Closed);
+            ObjectDisposedException.ThrowIf(finalRetirement528, NifNativeAllocationArenaNames.Closed);
             ownerRevision528 = checked(ownerRevision528 + 1);
         }
     }
@@ -64,7 +64,7 @@ internal sealed partial class NifNativeAllocationDomain
             // retirement attempt must not close a still-active image's arena.
             foreach (NifNativeAllocationOwner owner in selected)
                 if (!owner.PhysicalImageClosed528)
-                    throw new InvalidOperationException(NifNativeAllocationArena528Names.PhysicalClosure);
+                    throw new InvalidOperationException(NifNativeAllocationArenaNames.PhysicalClosure);
             lock (gate)
             {
                 if (revision != ownerRevision528) continue;
@@ -80,7 +80,7 @@ internal sealed partial class NifNativeAllocationDomain
         lock (gate)
         {
             if (snapshot.Count != 0 || actualOwners528.Count != 0 || owners.Count != 0)
-                throw new InvalidOperationException(NifNativeAllocationArena528Names.PhysicalClosure);
+                throw new InvalidOperationException(NifNativeAllocationArenaNames.PhysicalClosure);
             finalized528 = true;
         }
     }

@@ -34,24 +34,24 @@ internal static partial class PrimFileDataNative
         {
             if (sourceDirectory && !targetDirectory)
             {
-                return PrimFileWindowsErrors410.Tuple(PrimFileWindowsErrors410.NotDirectory);
+                return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.NotDirectory);
             }
             if (!sourceDirectory && targetDirectory)
             {
-                return PrimFileWindowsErrors410.Tuple(PrimFileWindowsNames410.IsDirectory);
+                return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.IsDirectory);
             }
             if (sourceDirectory)
             {
                 if (!RemoveEmptyDirectory(target))
                 {
-                    return PrimFileWindowsErrors410.Tuple(PrimFileWindowsErrors410.Exists);
+                    return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.Exists);
                 }
                 if (Move(source, target, flags))
                 {
                     return Term.A(CommonAtomNames.Ok);
                 }
 
-                return PrimFileWindowsErrors410.Last(Marshal.GetLastPInvokeError());
+                return PrimFileWindowsErrors.Last(Marshal.GetLastPInvokeError());
             }
             File.Move(source, target, overwrite: true);
 
@@ -60,9 +60,9 @@ internal static partial class PrimFileDataNative
         if (sourceDirectory && error == PrimFileDataNativeNames.AccessDenied
             && target.StartsWith(Path.TrimEndingDirectorySeparator(source) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
         {
-            return PrimFileWindowsErrors410.Tuple(PrimFileWindowsNames410.Invalid);
+            return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
         }
 
-        return PrimFileWindowsErrors410.Last(error);
+        return PrimFileWindowsErrors.Last(error);
     }
 }

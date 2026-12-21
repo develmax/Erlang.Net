@@ -30,7 +30,7 @@ internal static class DirectInterpreterEntryNames
     internal const string Blocks = "Blocks";
     internal const string Frames = "RootFrames";
     internal const string Storage = "OwnedStorage506";
-    internal const string CheckpointType = "Erlang.BeamOwnedCheckpoint507";
+    internal const string CheckpointType = "Erlang.BeamOwnedCheckpoint";
     internal const string Enter = "Enter";
     internal const string Unwound = "Unwound";
     internal const string Task = "Task";

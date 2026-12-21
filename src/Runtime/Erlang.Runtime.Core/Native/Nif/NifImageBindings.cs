@@ -68,10 +68,10 @@ internal sealed partial class NifImageBindings
         return pending;
     }
 
-    internal NifPreparedImageBindings544 Prepare(
+    internal NifPreparedImageBindings Prepare(
         NifImageBindingReservation pending,
         IEnumerable<KeyValuePair<(string Name, int Arity), ErlangFunction>> bindings
-    ) => NifPreparedImageBindings544.Create544(this, pending, bindings);
+    ) => NifPreparedImageBindings.Create544(this, pending, bindings);
 
     internal void Publish(
         NifImageBindingReservation pending,
@@ -81,7 +81,7 @@ internal sealed partial class NifImageBindings
     {
         ArgumentNullException.ThrowIfNull(bindings);
         ArgumentNullException.ThrowIfNull(owner);
-        NifPreparedImageBindings544 prepared = Prepare(pending, bindings);
+        NifPreparedImageBindings prepared = Prepare(pending, bindings);
         PublishPrepared(pending, prepared, owner);
     }
 
@@ -89,13 +89,13 @@ internal sealed partial class NifImageBindings
     // validation remain fallible; this is not an irrevocable native-success commit.
     internal void PublishPrepared(
         NifImageBindingReservation pending,
-        NifPreparedImageBindings544 prepared,
+        NifPreparedImageBindings prepared,
         IAsyncDisposable owner
     )
     {
         ArgumentNullException.ThrowIfNull(prepared);
         ArgumentNullException.ThrowIfNull(owner);
-        using NativeResourcePublication527? resourcePublication =
+        using NativeResourcePublication? resourcePublication =
             (owner as NifNativeLibraryOwner)?.PrepareResourcePublication527();
         lock (gate)
         {
@@ -116,7 +116,7 @@ internal sealed partial class NifImageBindings
         lock (gate)
         {
             if (nativeTransition544 is { } transition && ReferenceEquals(transition.Pending544, pending))
-                throw new InvalidOperationException(NifNativeTransition544Names.ActiveAbort);
+                throw new InvalidOperationException(NifNativeTransitionNames.ActiveAbort);
             if (ReferenceEquals(reservation, pending))
             {
                 reservation = null;
@@ -174,7 +174,7 @@ internal sealed partial class NifImageBindings
     internal Task RetireAsync()
     {
         CloseAdmission529();
-        NifImageRetirementState529 state;
+        NifImageRetirementState state;
         lock (gate)
         {
             state = retirementState529!;

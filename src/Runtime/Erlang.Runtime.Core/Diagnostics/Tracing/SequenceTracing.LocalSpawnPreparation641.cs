@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class SequenceTracing
 {
-    internal PreparedLocalSpawnTrace641 PrepareLocalSpawnTrace641(
+    internal PreparedLocalSpawnTrace PrepareLocalSpawnTrace641(
         ProcessContext parent,
         SequenceSpawnDescription? description,
         bool asynchronous,
@@ -11,7 +11,7 @@ internal sealed partial class SequenceTracing
     {
         runtime.AssertSequenceTracePreparation();
         SequenceTraceSendPreview preview;
-        ProcessTermBorrow506? borrow;
+        ProcessTermBorrow? borrow;
         Pid groupLeader;
         lock (gate)
         {
@@ -31,7 +31,7 @@ internal sealed partial class SequenceTracing
             );
     }
 
-    internal PreparedLocalSpawnTrace641[] PrepareLocalSpawnBatch641(
+    internal PreparedLocalSpawnTrace[] PrepareLocalSpawnBatch641(
         ProcessContext parent,
         SequenceSpawnDescription description,
         int count
@@ -39,10 +39,10 @@ internal sealed partial class SequenceTracing
     {
         runtime.AssertSequenceTracePreparation();
         ArgumentOutOfRangeException.ThrowIfNegative(count);
-        var result = new PreparedLocalSpawnTrace641[count];
+        var result = new PreparedLocalSpawnTrace[count];
         var failures = new List<Exception>(checked(count + 1));
         SequenceTraceSendPreview preview;
-        ProcessTermBorrow506? borrow;
+        ProcessTermBorrow? borrow;
         Pid groupLeader;
         lock (gate)
         {
@@ -73,7 +73,7 @@ internal sealed partial class SequenceTracing
             catch (Exception original)
             {
                 failures.Add(original);
-                foreach (PreparedLocalSpawnTrace641? item in result)
+                foreach (PreparedLocalSpawnTrace? item in result)
                 {
                     try
                     {
@@ -136,7 +136,7 @@ internal sealed partial class SequenceTracing
         }
     }
 
-    private PreparedLocalSpawnTrace641 PrepareLocalSpawnSnapshot641(
+    private PreparedLocalSpawnTrace PrepareLocalSpawnSnapshot641(
         ProcessContext parent,
         SequenceTraceSendPreview preview,
         SequenceSpawnDescription? description,
@@ -147,7 +147,7 @@ internal sealed partial class SequenceTracing
     )
     {
         SequenceSpawnDescription? normalized = asynchronous ? description?.Asynchronous() : description;
-        var result = new PreparedLocalSpawnTrace641(
+        var result = new PreparedLocalSpawnTrace(
             this,
             parent,
             preview,
@@ -160,7 +160,7 @@ internal sealed partial class SequenceTracing
         try
         {
             if (preview.Next is not null)
-                result.Transport641 = PreparedSequenceTraceTransport641.Capture(runtime, preview.Next);
+                result.Transport641 = PreparedSequenceTraceTransport.Capture(runtime, preview.Next);
             if (preview.Next is { } request && result.Transport641 is not null && normalized is not null)
             {
                 Term replyTag = normalized.ReplyTag ?? Term.A(SequenceTraceNames.SpawnReply);

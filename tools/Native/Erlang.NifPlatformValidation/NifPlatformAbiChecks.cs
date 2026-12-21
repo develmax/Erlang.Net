@@ -11,10 +11,10 @@ internal static class NifPlatformAbiChecks
         {
             ["PointerBytes"] = IntPtr.Size,
             ["LongBytes"] = OperatingSystem.IsWindows() ? sizeof(int) : IntPtr.Size,
-            ["PrefixBytes"] = NifNativeVersion651.PrefixBytes,
-            ["LegacyFunctionBytes"] = NifNativeVersion651.LegacyFunctionBytes,
-            ["ResourceInitBytes"] = Marshal.SizeOf<NativeResourceCallbacks527>(),
-            ["MapIteratorBytes"] = Marshal.SizeOf<NifNativeMapIterator504>(),
+            ["PrefixBytes"] = NifNativeVersion.PrefixBytes,
+            ["LegacyFunctionBytes"] = NifNativeVersion.LegacyFunctionBytes,
+            ["ResourceInitBytes"] = Marshal.SizeOf<NativeResourceCallbacks>(),
+            ["MapIteratorBytes"] = Marshal.SizeOf<NifNativeMapIterator>(),
             ["PidBytes"] = IntPtr.Size,
             ["PortBytes"] = IntPtr.Size,
             ["MonitorBytes"] = 4 * IntPtr.Size,
@@ -30,8 +30,8 @@ internal static class NifPlatformAbiChecks
             ["ResourceInitOffset"] = (int)Marshal.OffsetOf<NifNativeAbiEntry>(nameof(NifNativeAbiEntry.ResourceInitSize)),
             ["MinimumErtsOffset"] = (int)Marshal.OffsetOf<NifNativeAbiEntry>(nameof(NifNativeAbiEntry.MinimumErts))
         };
-        if (Marshal.SizeOf<NifNativeAbiEntryPrefix651>() != NifNativeVersion651.PrefixBytes
-            || Marshal.SizeOf<NifNativeAbiFunctionLegacy651>() != NifNativeVersion651.LegacyFunctionBytes)
+        if (Marshal.SizeOf<NifNativeAbiEntryPrefix>() != NifNativeVersion.PrefixBytes
+            || Marshal.SizeOf<NifNativeAbiFunctionLegacy>() != NifNativeVersion.LegacyFunctionBytes)
             throw new InvalidOperationException(NifNativeDiagnostics.ManagedLayout);
         foreach (var entry in expected)
             if (!actual.TryGetValue(entry.Key, out int value) || value != entry.Value)

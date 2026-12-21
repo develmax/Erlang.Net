@@ -351,8 +351,8 @@ public static class Supervisor
                     {
                         Term reply = call.Items[2] switch
                         {
-                            Atom { Name: OtpNames.WhichChildren } => SupervisorInspection456.WhichChildren(handle),
-                            Atom { Name: OtpNames.CountChildren } => SupervisorInspection456.CountChildren(handle, runtime),
+                            Atom { Name: OtpNames.WhichChildren } => SupervisorInspection.WhichChildren(handle),
+                            Atom { Name: OtpNames.CountChildren } => SupervisorInspection.CountChildren(handle, runtime),
                             TupleTerm { Items.Count: 2 } request when request.Items[0] is Atom { Name: OtpNames.StartChild or OtpNames.TerminateChild or OtpNames.RestartChild or OtpNames.DeleteChild or OtpNames.GetChildSpec or OtpNames.WhichChild } operation => await ManageChild(operation.Name, request.Items[1]),
                             _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
                         };

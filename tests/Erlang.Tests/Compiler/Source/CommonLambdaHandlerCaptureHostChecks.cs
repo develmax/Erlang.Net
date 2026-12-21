@@ -22,7 +22,7 @@ public static class CommonLambdaHandlerCaptureHostChecks
                 {
                     Require(arguments.Count == 3 && arguments[0].Equals(Term.A(target.Definition.Name))
                         && arguments[2].Equals(Term.List(Term.A(UndefinedLambdaLifecycleHostNames.Argument))));
-                    FunctionTerm received = KnownHostGraph384Checks.RequireLogicalFunction(context, arguments[1], restored!);
+                    FunctionTerm received = KnownHostGraphChecks.RequireLogicalFunction(context, arguments[1], restored!);
                     int call = ++calls;
                     if (!sourceHandler && call == 1)
                         return await received.Invoke(context, [Term.A(UndefinedLambdaLifecycleHostNames.Argument)]);

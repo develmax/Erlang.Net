@@ -43,11 +43,11 @@ internal sealed class RuntimeNumericMapLayout(ProcessRuntime runtime) : ITermMap
         return 0;
     }
 
-    public NativeMapEqualityPlan505? ReadExactEqualityPlan(MapTerm left, MapTerm right)
+    public NativeMapEqualityPlan? ReadExactEqualityPlan(MapTerm left, MapTerm right)
     {
-        if (NativeMapMaterialization505.TryRead(left, runtime, out var first))
+        if (NativeMapMaterialization.TryRead(left, runtime, out var first))
             return first.EqualityPlan(right);
-        if (NativeMapMaterialization505.TryRead(right, runtime, out var second))
+        if (NativeMapMaterialization.TryRead(right, runtime, out var second))
             return second.EqualityPlan(left);
 
         return null;

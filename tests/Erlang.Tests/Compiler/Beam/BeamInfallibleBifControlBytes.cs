@@ -66,7 +66,7 @@ internal static class BeamInfallibleBifControlBytes
         string[] names = [BeamOpcodeEdgeNames.Module, BeamOpcodeEdgeNames.Run,
             BeamOpcodeEdgeNames.Middle, BeamOpcodeEdgeNames.Leaf,
             BeamOpcodeEdgeNames.Erlang, function,
-            DebugSame420HostNames.Module, DebugSame420HostNames.Function];
+            DebugSameHostNames.Module, DebugSameHostNames.Function];
         using var atoms = new MemoryStream();
         WriteIdentityWord(atoms, names.Length);
         foreach (string name in names)

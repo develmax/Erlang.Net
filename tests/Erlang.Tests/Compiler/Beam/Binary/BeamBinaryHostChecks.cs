@@ -229,7 +229,7 @@ internal static class BeamBinaryHostChecks
         Validate(
             code,
             MatchName,
-            MatchOpcode,
+            BeamBinaryHostNames.MatchOpcode,
             3,
             ensureFailure
         );
@@ -239,7 +239,7 @@ internal static class BeamBinaryHostChecks
         Validate(
             code,
             MatchName,
-            MatchOpcode,
+            BeamBinaryHostNames.MatchOpcode,
             3,
             mismatch
         );
@@ -249,7 +249,7 @@ internal static class BeamBinaryHostChecks
         Validate(
             code,
             MatchName,
-            MatchOpcode,
+            BeamBinaryHostNames.MatchOpcode,
             3,
             tail
         );
@@ -310,7 +310,7 @@ internal static class BeamBinaryHostChecks
             Validate(
                 code,
                 MatchName,
-                MatchOpcode,
+                BeamBinaryHostNames.MatchOpcode,
                 3,
                 operands
             );
@@ -322,7 +322,7 @@ internal static class BeamBinaryHostChecks
             Refuses<NotSupportedException>(() => Validate(
                 code,
                 MatchName,
-                MatchOpcode,
+                BeamBinaryHostNames.MatchOpcode,
                 3,
                 operands
             ));
@@ -440,7 +440,7 @@ internal static class BeamBinaryHostChecks
         Refuses<NotSupportedException>(() => Validate(
             code,
             MatchName,
-            MatchOpcode,
+            BeamBinaryHostNames.MatchOpcode,
             3,
             Ops(MatchOps().Cast<object>().Take(13).ToArray())
         ));
@@ -467,7 +467,7 @@ internal static class BeamBinaryHostChecks
             Refuses<NotSupportedException>(() => Validate(
                 code,
                 MatchName,
-                MatchOpcode,
+                BeamBinaryHostNames.MatchOpcode,
                 3,
                 operands
             ));
@@ -505,9 +505,9 @@ internal static class BeamBinaryHostChecks
             source
         ).AsTask());
         Require(returned is BitString binary && binary.Equals(source));
-        await DebugSame420HostAccess.Initialize(runtime);
+        await DebugSameHostAccess.Initialize(runtime);
         BeamModule identity = BeamModule.Prepare(BeamBinaryHostBytes.RetainedSourceIdentity(),
-            new BeamDependencySelection([DebugSame420HostNames.Module]));
+            new BeamDependencySelection([DebugSameHostNames.Module]));
         Require(identity.Supports(BeamOpcodeEdgeNames.Run, 2));
         Require((await actor.InvokeAsync(context => identity.Invoke(
             context,

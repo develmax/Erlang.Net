@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class RuntimeDistributionPending
 {
-    private readonly HashSet<NativeDistChannelRequest429> nativeChannelRequests429 = new();
+    private readonly HashSet<NativeDistChannelRequest> nativeChannelRequests429 = new();
 
     internal Term CreateNativePidChannel429(
         ProcessContext caller,
@@ -15,15 +15,15 @@ public sealed partial class RuntimeDistributionPending
     {
         lock (gate)
         {
-            if (closed || !pending.TryGetValue(node.Name, out var entry)) return Term.A(DistChannel429Names.BadArgument);
-            if (entry.State == DistributionPendingState.Exiting) throw new NotSupportedException(DistChannel429Names.DownFrontier);
+            if (closed || !pending.TryGetValue(node.Name, out var entry)) return Term.A(DistChannelNames.BadArgument);
+            if (entry.State == DistributionPendingState.Exiting) throw new NotSupportedException(DistChannelNames.DownFrontier);
             if (entry.State != DistributionPendingState.Pending || entry.Connected is not null
              || entry.ReservedController is not null || controller.DistributionRole != RuntimeDistributionRole.None
-             || exitingInputControllers.Contains(controller) || ReferenceEquals(controller, kernel)) return Term.A(DistChannel429Names.BadArgument);
+             || exitingInputControllers.Contains(controller) || ReferenceEquals(controller, kernel)) return Term.A(DistChannelNames.BadArgument);
             ResourceReferenceTerm handle = runtime.ReferenceResources.CreateConnectedDistributionHandle(entry);
             try
             {
-                var request = new NativeDistChannelRequest429(
+                var request = new NativeDistChannelRequest(
                     entry,
                     controller,
                     kernel,
@@ -39,7 +39,7 @@ public sealed partial class RuntimeDistributionPending
                     {
                         Term result = CompleteNativeChannel429(request);
 
-                        return result is Atom ? result : Term.Tuple(Term.A(DistChannel429Names.Ok), result);
+                        return result is Atom ? result : Term.Tuple(Term.A(DistChannelNames.Ok), result);
                     }
                     catch
                     {
@@ -63,7 +63,7 @@ public sealed partial class RuntimeDistributionPending
                     }
                     );
 
-                    return Term.Tuple(Term.A(DistChannel429Names.Message), request.Reply);
+                    return Term.Tuple(Term.A(DistChannelNames.Message), request.Reply);
                 }
                 catch
                 {
@@ -80,7 +80,7 @@ public sealed partial class RuntimeDistributionPending
         }
     }
 
-    private Term CompleteNativeChannel429(NativeDistChannelRequest429 request)
+    private Term CompleteNativeChannel429(NativeDistChannelRequest request)
     {
         // Revalidate the actual captured generation, controller and kernel. No host
         // wrapper/error-stack projection is used for the native badarg result.
@@ -92,7 +92,7 @@ public sealed partial class RuntimeDistributionPending
         {
             request.Handle.Entry.Close();
 
-            return Term.A(DistChannel429Names.BadArgument);
+            return Term.A(DistChannelNames.BadArgument);
         }
         try
         {
@@ -114,8 +114,8 @@ public sealed partial class RuntimeDistributionPending
         }
     }
 
-    private void ReplyNativeChannel429(NativeDistChannelRequest429 request, Term value)
-     => runtime.SendSystem(request.Setup, Term.Tuple(request.Reply, value), Term.A(DistChannel429Names.System));
+    private void ReplyNativeChannel429(NativeDistChannelRequest request, Term value)
+     => runtime.SendSystem(request.Setup, Term.Tuple(request.Reply, value), Term.A(DistChannelNames.System));
 
     private void RetireNativeChannelRequests429(RuntimeDistributionPendingEntry? entry, ProcessContext? controller)
     {
@@ -123,7 +123,7 @@ public sealed partial class RuntimeDistributionPending
         {
             nativeChannelRequests429.Remove(request);
             request.Handle.Entry.Close();
-            ReplyNativeChannel429(request, Term.A(DistChannel429Names.BadArgument));
+            ReplyNativeChannel429(request, Term.A(DistChannelNames.BadArgument));
         }
     }
 

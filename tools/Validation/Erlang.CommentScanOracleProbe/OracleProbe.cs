@@ -1,5 +1,7 @@
 using Erlang;
 using System.Text;
+const string MalformedFixture = "Malformed oracle fixture: ";
+
 try
 {
     string dir = args[0];
@@ -68,7 +70,7 @@ try
             foreach (Term test in Cons.Items(corpus))
             {
                 if (test is not TupleTerm { Items: [Atom name, Atom function, var input, var expected] })
-                    throw new Exception("Malformed oracle fixture: " + test);
+                    throw new Exception(MalformedFixture + test);
                 if (scanFiles != function.Name.StartsWith("file", StringComparison.Ordinal)) continue;
                 string fn = function.Name;
                 if (fn == "file_binary_filename")

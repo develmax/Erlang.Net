@@ -1,5 +1,17 @@
 # Next steps
 
+## Part 2638 - Isolated package consumers
+
+Check all isolated package consumers and the complete PR matrix before merging [PR 163](https://github.com/develmax/Erlang.Net/pull/163).
+
+## Part 2637 - Windows checkout
+
+Confirm the corrected monitor snapshot passes on hosted Windows and check [PR 163](https://github.com/develmax/Erlang.Net/pull/163) before merge.
+
+## Part 2636 - Source cleanup and validation
+
+Check the [full local results](validation/part-2636-literals/README.md) against the PR matrix and review findings before merge.
+
 ## Part 2634 - Library roots and archives
 
 Use the [Unix comparison](validation/part-2634/README.md) to check future library resolver changes alongside Windows.

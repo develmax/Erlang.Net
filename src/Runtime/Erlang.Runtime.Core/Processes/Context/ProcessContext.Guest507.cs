@@ -5,7 +5,7 @@ public sealed partial class ProcessContext
     internal Term OwnEvaluationResult507(Term value)
     {
         var scope = CurrentOwned506;
-        if (scope is { CanBorrow507: true } && scope.BindingKind507 is OwnedBindingKind507.CompilerGuest or OwnedBindingKind507.PreparedGuest)
+        if (scope is { CanBorrow507: true } && scope.BindingKind507 is OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest)
             return scope.AdoptExpression507(value);
 
         return OwnGuestResult506(value);
@@ -23,15 +23,15 @@ public sealed partial class ProcessContext
     private async ValueTask<Term> AwaitNativePrimitive507(BeamExecutionIdentity? execution, ErlangFunction primitive, IReadOnlyList<Term> arguments)
     {
         using var owned = EnterOwnedInvocation506(arguments)!;
-        OwnedBindingKind507 kind = execution is null ? OwnedBindingKind507.Opaque : Runtime.Modules.NativeBorrowKind507(execution, primitive);
-        bool borrowed = owned.CanBorrow507 && kind != OwnedBindingKind507.Opaque;
-        owned.BindingKind507 = borrowed ? kind : OwnedBindingKind507.Opaque;
+        OwnedBindingKind kind = execution is null ? OwnedBindingKind.Opaque : Runtime.Modules.NativeBorrowKind507(execution, primitive);
+        bool borrowed = owned.CanBorrow507 && kind != OwnedBindingKind.Opaque;
+        owned.BindingKind507 = borrowed ? kind : OwnedBindingKind.Opaque;
         try
         {
             Term[] selected = borrowed ? owned.Arguments : owned.Arguments.Select(owned.Export).ToArray();
             Term value = await primitive(this, selected);
 
-            return borrowed && kind == OwnedBindingKind507.ReviewedManagedLibrary
+            return borrowed && kind == OwnedBindingKind.ReviewedManagedLibrary
                 ? owned.CompleteReviewedManagedLibrary789(value)
                 : borrowed ? owned.CompleteGuest507(value) : owned.Complete(value);
         }
@@ -39,7 +39,7 @@ public sealed partial class ProcessContext
         {
             throw owned.Transfer(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw owned.TransferControl506(control);
         }

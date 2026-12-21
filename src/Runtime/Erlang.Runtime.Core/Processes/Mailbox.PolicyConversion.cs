@@ -15,22 +15,22 @@ public sealed partial class Mailbox
     private volatile bool policyMoveReady;
     private bool policyMoveDraining;
 
-    internal ProcessMessageQueueDataMode411 MessageQueuePlacementMode
-        => (ProcessMessageQueueDataMode411)Volatile.Read(ref messageQueuePlacementMode);
+    internal ProcessMessageQueueDataMode MessageQueuePlacementMode
+        => (ProcessMessageQueueDataMode)Volatile.Read(ref messageQueuePlacementMode);
     internal bool HasMessageQueuePolicyWork => policyMovePending;
 
     // Runtime R is held by the caller, so sender final-publication revision
     // revalidation is a real fence against every admitted preparation.
-    internal ProcessMessageQueueDataMode411 RequestMessageQueuePolicy(ProcessMessageQueueDataMode411 mode)
+    internal ProcessMessageQueueDataMode RequestMessageQueuePolicy(ProcessMessageQueueDataMode mode)
     {
         bool notify = false;
-        ProcessMessageQueueDataMode411 previous;
+        ProcessMessageQueueDataMode previous;
         lock (gate)
         {
             previous = MessageQueueData411;
             if (previous == mode) return previous;
             if (Volatile.Read(ref closed593)) throw new OperationCanceledException();
-            if (mode == ProcessMessageQueueDataMode411.OffHeap && !policyMovePending)
+            if (mode == ProcessMessageQueueDataMode.OffHeap && !policyMovePending)
             {
                 // All fallible marker/index/signal allocation precedes state
                 // changes. The real marker lives in the ordinary signal order.
@@ -59,7 +59,7 @@ public sealed partial class Mailbox
             Volatile.Write(ref messageQueueData411, (int)mode);
             // OFF stays effective across requested off->on->off reversals until
             // the actual receiver marker and movement complete.
-            if (mode == ProcessMessageQueueDataMode411.OffHeap || !policyMovePending)
+            if (mode == ProcessMessageQueueDataMode.OffHeap || !policyMovePending)
                 Volatile.Write(ref messageQueuePlacementMode, (int)mode);
             Interlocked.Increment(ref messageQueuePolicyRevision);
         }
@@ -81,7 +81,7 @@ public sealed partial class Mailbox
         lock (gate)
         {
             if (Volatile.Read(ref closed593) || policyMoveDraining) return false;
-            if (afterGc ? MessageQueueData411 != ProcessMessageQueueDataMode411.OnHeap : !policyMoveReady)
+            if (afterGc ? MessageQueueData411 != ProcessMessageQueueDataMode.OnHeap : !policyMoveReady)
                 return false;
             policyMoveDraining = true;
 
@@ -89,7 +89,7 @@ public sealed partial class Mailbox
         }
     }
 
-    internal bool HasUnconvertedTokenPolicyRoots(ProcessTermHeap506 processHeap, bool toOffHeap)
+    internal bool HasUnconvertedTokenPolicyRoots(ProcessTermHeap processHeap, bool toOffHeap)
     {
         lock (gate)
             foreach (var entry in messages)
@@ -128,7 +128,7 @@ public sealed partial class Mailbox
         }
     }
 
-    internal MailboxPolicyMoveClaim? ClaimMessageQueuePolicyMove(ProcessTermHeap506 processHeap, bool toOffHeap, MailboxPolicyScan scan)
+    internal MailboxPolicyMoveClaim? ClaimMessageQueuePolicyMove(ProcessTermHeap processHeap, bool toOffHeap, MailboxPolicyScan scan)
     {
         lock (gate)
         {
@@ -164,7 +164,7 @@ public sealed partial class Mailbox
     internal bool CommitMessageQueuePolicyMove(
         MailboxPolicyMoveClaim claim,
         PreparedMailboxMessage prepared,
-        MailboxPublicationScope593 publication,
+        MailboxPublicationScope publication,
         long revision,
         bool toOffHeap,
         Term? portableRaw
@@ -173,13 +173,13 @@ public sealed partial class Mailbox
         lock (gate)
         {
             if (Volatile.Read(ref closed593) || MessageQueuePolicyRevision != revision
-                || MessageQueueData411 != (toOffHeap ? ProcessMessageQueueDataMode411.OffHeap : ProcessMessageQueueDataMode411.OnHeap)
+                || MessageQueueData411 != (toOffHeap ? ProcessMessageQueueDataMode.OffHeap : ProcessMessageQueueDataMode.OnHeap)
                 || claim.Node is not LinkedListNode<Entry> node || !ReferenceEquals(node.List, messages)
                 || !ReferenceEquals(node.Value.Value, claim.Value) || !ReferenceEquals(node.Value.Custody593, claim.Custody)
                 || !ReferenceEquals(node.Value.TraceToken, claim.Token) || !ReferenceEquals(node.Value.DistributionTraceToken, claim.RawToken)
                 || node.Value.Control || node.Value.Admission is not null || node.Value.Deferred)
                 return false;
-            MailboxEntryCustody593? next = PrepareCustody593(publication);
+            MailboxEntryCustody? next = PrepareCustody593(publication);
             if (next is null) throw new InvalidOperationException(MessageQueuePolicyParameters.Invalid);
             bool uncontendedScan = mutationRevision == claim.ScanRevision;
             node.Value = node.Value with

@@ -40,6 +40,6 @@ public static class BinaryModule
             (_, a) => ValueTask.FromResult<Term>(Term.I(ErlangIoData.Bits(a[0]).ReferencedByteSize))
         );
         BinarySearchModule.Register(registry);
-        RuntimeManagedLibraries456.Register(registry, RuntimeManagedLibraryStage456.BinaryWrappers);
+        RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.BinaryWrappers);
     }
 }

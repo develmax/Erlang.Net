@@ -22,8 +22,8 @@ internal static class RuntimeBootstrapSystemInfo
     internal static bool TryRead(Term query, out Term result)
     {
         result = Nil.Value;
-        if (query is Atom { Name: DebugLockNames419.LockCounting })
-            result = CoreModules.Boolean(DebugLockNames419.BuildHasLockCounting);
+        if (query is Atom { Name: DebugLockNames.LockCounting })
+            result = CoreModules.Boolean(DebugLockNames.BuildHasLockCounting);
         else if (query is Atom { Name: WordSize })
             result = Term.I(IntPtr.Size);
         else if (query is Atom { Name: DebugCompiled })
@@ -33,12 +33,12 @@ internal static class RuntimeBootstrapSystemInfo
         else if (query is Atom { Name: RuntimeVmMetadataNames.EmulatorFlavor })
             result = Term.A(RuntimeVmMetadataNames.Interpreter);
         else if (query is Atom { Name: RuntimeVmMetadataNames.OtpRelease })
-            result = Term.String(RuntimeDriverFrontendOptionNames424.OtpContractRelease);
-        else if (query is Atom { Name: RuntimeBootstrapBuildInfo521Names.EmulatorType })
-            result = Term.A(DebugBuild ? RuntimeBootstrapBuildInfo521Names.Debug
-                : DebugLockNames419.BuildHasLockCounting ? RuntimeBootstrapBuildInfo521Names.LockCounting
-                : RuntimeBootstrapBuildInfo521Names.Optimized);
-        else if (query is Atom { Name: RuntimeBootstrapBuildInfo521Names.SmpSupport })
+            result = Term.String(RuntimeDriverFrontendOptionNames.OtpContractRelease);
+        else if (query is Atom { Name: RuntimeBootstrapBuildInfoNames.EmulatorType })
+            result = Term.A(DebugBuild ? RuntimeBootstrapBuildInfoNames.Debug
+                : DebugLockNames.BuildHasLockCounting ? RuntimeBootstrapBuildInfoNames.LockCounting
+                : RuntimeBootstrapBuildInfoNames.Optimized);
+        else if (query is Atom { Name: RuntimeBootstrapBuildInfoNames.SmpSupport })
             result = CoreModules.Boolean(true);
         else if (query is Atom { Name: OsType })
             result = OperatingSystem.IsWindows() ? Term.Tuple(Term.A(Windows), Term.A(WindowsNt))

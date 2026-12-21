@@ -1,15 +1,15 @@
 namespace Erlang;
 
-internal sealed partial class RuntimeMailboxRootOwner593
+internal sealed partial class RuntimeMailboxRootOwner
 {
-    internal SuspensionAckTag172 PrepareSuspensionAck172(ProcessRuntime runtime, PortableControlTerm826 portable)
+    internal SuspensionAckTag PrepareSuspensionAck172(ProcessRuntime runtime, PortableControlTerm portable)
     {
         runtime.AssertSequenceTracePreparation();
         Term source = portable.Value;
         Term complete = SuspensionAckMetadataRoots172(source);
         EnsureSuspensionAckCleanup172();
-        var reservations = new List<NativeResourceRootLease524>();
-        var work = new MailboxPayloadLease593(this);
+        var reservations = new List<NativeResourceRootLease>();
+        var work = new MailboxPayloadLease(this);
         work.MarkSuspensionAckCleanup172();
         lock (gate)
         {
@@ -20,7 +20,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
         bool emptyCompleted = false;
         try
         {
-            IDisposable? roots = NativeResourceRoots524.ReserveSuspensionAckGraph172(complete, runtime, reservations);
+            IDisposable? roots = NativeResourceRoots.ReserveSuspensionAckGraph172(complete, runtime, reservations);
             if (roots is null)
             {
                 emptyCompleted = true;
@@ -30,7 +30,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
             }
             work.Attach(roots);
             var reserved = reservations.ToArray();
-            var graph = new MailboxGraphSnapshot593(runtime, work);
+            var graph = new MailboxGraphSnapshot(runtime, work);
             lock (gate) ObjectDisposedException.ThrowIf(closed, this);
 
             return new(portable, graph, reserved);
@@ -42,7 +42,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
                 work.ReleaseOwner();
                 try
                 {
-                    MailboxRootSettlement593.Settle(work);
+                    MailboxRootSettlement.Settle(work);
                 }
                 catch (Exception cleanup)
                 {
@@ -70,7 +70,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
                 identities.Add(identity.Unique);
                 pending.Push(identity.Unique);
             }
-            foreach (Term child in NativeMapOwnedRoots510.Children(value)) pending.Push(child);
+            foreach (Term child in NativeMapOwnedRoots.Children(value)) pending.Push(child);
         }
 
         return identities.Count == 0 ? source : Term.Tuple([source, .. identities]);

@@ -2,14 +2,14 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    private readonly AsyncLocal<BeamFunAdmissionSite650?> beamFunAdmissionSite650 = new();
+    private readonly AsyncLocal<BeamFunAdmissionSite?> beamFunAdmissionSite650 = new();
 
     internal IDisposable EnterBeamFunAdmission650(FunctionTerm function)
     {
         var previous = beamFunAdmissionSite650.Value;
         beamFunAdmissionSite650.Value = new(function, CaptureExecutionChain());
 
-        return new BeamFunAdmissionScope650(this, previous);
+        return new BeamFunAdmissionScope(this, previous);
     }
 
     internal IDisposable? EnterOwnedBeamFunAdmission650(FunctionTerm original, FunctionTerm selected)
@@ -19,7 +19,7 @@ public sealed partial class ProcessContext
             return null;
         beamFunAdmissionSite650.Value = site with { Function = selected };
 
-        return new BeamFunAdmissionScope650(this, site);
+        return new BeamFunAdmissionScope(this, site);
     }
 
     internal ErlangException CaptureBeamFunAdmissionFailure650(ErlangException error, FunctionTerm function)
@@ -43,7 +43,7 @@ public sealed partial class ProcessContext
             beamFunAdmissionSite650.Value = null;
     }
 
-    private sealed class BeamFunAdmissionScope650(ProcessContext context, BeamFunAdmissionSite650? previous) : IDisposable
+    private sealed class BeamFunAdmissionScope(ProcessContext context, BeamFunAdmissionSite? previous) : IDisposable
     {
         public void Dispose() => context.beamFunAdmissionSite650.Value = previous;
     }

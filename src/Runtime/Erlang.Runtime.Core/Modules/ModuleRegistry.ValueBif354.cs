@@ -9,7 +9,7 @@ public sealed partial class ModuleRegistry
         Func<ProcessContext, IReadOnlyList<Term>, Term> evaluate
     )
     {
-        var binding = new CanonicalValueBif354(evaluate);
+        var binding = new CanonicalValueBif(evaluate);
         ErlangFunction body = binding.Body;
         Register(
             ErlangModuleNames.Module,
@@ -26,7 +26,7 @@ public sealed partial class ModuleRegistry
                     body,
                     codeImages[ErlangModuleNames.Module],
                     null,
-                    OwnedBindingKind507.LocalValueBif354
+                    OwnedBindingKind.LocalValueBif354
                 );
         }
     }

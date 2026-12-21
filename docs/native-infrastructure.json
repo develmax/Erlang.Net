@@ -254,7 +254,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeDefaultLoader.cs",
-          "Sha256": "4FC946EC4F8E0C3128F75D0E33F91927A3D486EB213F43502BB39E83A3F06D6B"
+          "Sha256": "614E4A27CD59225B0209C54E99C708F863AE535B29732825E617E7B1E327EC62"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCapabilityProfile.cs",
@@ -295,27 +295,27 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeEntryReader.cs",
-          "Sha256": "57B9B131BE936A262D5926F5C660EEC9E5B15EA83674273E996D602209B6D431"
+          "Sha256": "6C156E1A6F479827C9A582AEF17E1AD9C2BF662CC7ACC2409FDC2879A0D43A1F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeEntryFunctions.cs",
-          "Sha256": "A53CA7E2C7CEBCF7052818A122AD755E13BED93ADD7C9B8F2FEC016C5E694F76"
+          "Sha256": "D40E22C9C55101D7D1EB6543ED5472037D20025E7C836077C219AD62D0B59846"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj",
           "Sha256": "51C29CE4F3EED36F063D54D1F485B0E2CBBBFFDC57137D9012AB1C391260DA5D"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifWindowsVariadic526.cs",
-          "Sha256": "C4A43921A3EB50850C5BF14F8303B38242797ABD847EED279494AE2CAF5EADF8"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifWindowsVariadic.cs",
+          "Sha256": "DCC09E27CAE7C2DDC3481A02C1F598102CFE04BBCE062009157C51F9FBECEE6B"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifWindowsVariadic526Names.cs",
-          "Sha256": "FA6492ED3B3099EDFF95F6688F7BBC10599FE9326882004EB54BCDECA28DC430"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifWindowsVariadicNames.cs",
+          "Sha256": "0F665271ECA783D409F17A42D38B58191342947A09F512A18186FCA2476F73D7"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifWindowsVariadic526Table.cs",
-          "Sha256": "9CF349A7E2C56D8077D2042550FF902E7799A0229CAA10ED0F4752472F992A33"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifWindowsVariadicTable.cs",
+          "Sha256": "E8E1F2C168A1F9CC5D13974D905CCE64DABB1AF05B0B24A3CDC76CC6F6D3FD62"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/native/windows_varargs526.c",
@@ -354,11 +354,11 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImageBindings.cs",
-          "Sha256": "0D92BFEA7D9D83F9DDE91412BDCD266539294C849690F4165494543DA1B296DF"
+          "Sha256": "40AD7F233E2D0912DA1A901A32E65FD2E957C2D9382885A4E1100C97D210129F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.NifAdmission.cs",
-          "Sha256": "6489021117940D8E924DE2B90AAEEE99A18D7D3D9175C2C11304E6ADBC93E17C"
+          "Sha256": "37819AB95CD0621DAEC9DBB74DE37D86300F4ED719B2B27FFDE8B5B6F8D4E2F1"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImageBindingStore.cs",
@@ -397,7 +397,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.cs",
-          "Sha256": "FB18D376F3D9E02327C6E2371CEB73A8E0A579D649C669EE153CE066FA0EEDCB"
+          "Sha256": "0F1A505D0B47B76B1F8507922CA19BCC5516DD2DD9F8A4A73D67B4E24931957F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallbackScope.cs",
@@ -443,7 +443,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.cs",
-          "Sha256": "84C34F3A6C90B05A7BB5CF452482E7201610F4EC42981E146A4EA6E1470FE788"
+          "Sha256": "4C64A91220EB925F4EEBFA5F9233B8A7C8907A14780D378A73D48C70DA50C6D4"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTermValue.cs",
@@ -488,7 +488,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeAllocationDomain.cs",
-          "Sha256": "D139CE85155D55B72F785793AC59BDD355B866866AFFB97988B22C5015551866"
+          "Sha256": "1F24B48B4EC644C47D17FDB0893D066F2474231EE48D2128BF3BE164B894ED92"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeReallocationExportRegistration.cs",
@@ -529,7 +529,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.cs",
-          "Sha256": "84C34F3A6C90B05A7BB5CF452482E7201610F4EC42981E146A4EA6E1470FE788"
+          "Sha256": "4C64A91220EB925F4EEBFA5F9233B8A7C8907A14780D378A73D48C70DA50C6D4"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.LoadPrivateData557.cs",
@@ -578,7 +578,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
-          "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+          "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
         }
       ],
       "EvidenceRefs": [
@@ -642,7 +642,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTypeCallbacks.cs",
-          "Sha256": "69BD961E88178C067AFAC52C72106D7379FC06E41B3AB6C319214D8C26D6C283"
+          "Sha256": "3F02982503FF994AEE4EFFFE659671D1547D0EDEA0CCE65FF3B35522DD47C81D"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeArrayCallbacks.cs",
@@ -687,7 +687,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
-          "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+          "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
         }
       ],
       "EvidenceRefs": [
@@ -761,7 +761,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapSizeCallbacks.cs",
-          "Sha256": "025989B3728E33AFBAAC57A0CCEDAC67315AA1465D8C25C34EE31448054A72F8"
+          "Sha256": "BCB9D25E2695E42495D7F0237E11F8FCAFA4BB5D68761C7030990A187BAB4121"
         }
       ],
       "EvidenceRefs": [
@@ -795,7 +795,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLinuxNamespace.cs",
-          "Sha256": "EAB7EB870F6C55A54CD84BC2361B89C98369FE444210993B06E7DDF5C1E459E6"
+          "Sha256": "7F5538BA2C99F1CE495999090B68D0A5D9CD7449F2A9966FB66FB6CC970A5535"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeElfCapsule.cs",
@@ -832,7 +832,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
-          "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+          "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbackLayout.cs",
@@ -868,11 +868,11 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImageBindings.cs",
-          "Sha256": "0D92BFEA7D9D83F9DDE91412BDCD266539294C849690F4165494543DA1B296DF"
+          "Sha256": "40AD7F233E2D0912DA1A901A32E65FD2E957C2D9382885A4E1100C97D210129F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.cs",
-          "Sha256": "FB18D376F3D9E02327C6E2371CEB73A8E0A579D649C669EE153CE066FA0EEDCB"
+          "Sha256": "0F1A505D0B47B76B1F8507922CA19BCC5516DD2DD9F8A4A73D67B4E24931957F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLinuxCapsuleLease.cs",
@@ -973,39 +973,39 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeEntryFunctions.cs",
-          "Sha256": "A53CA7E2C7CEBCF7052818A122AD755E13BED93ADD7C9B8F2FEC016C5E694F76"
+          "Sha256": "D40E22C9C55101D7D1EB6543ED5472037D20025E7C836077C219AD62D0B59846"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImagePhysicalPin521.cs",
-          "Sha256": "7D2D30D357A78E69B3FC442EEAA7E6638DAA5F059EC51BFC30E3CD652BD9D6AC"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImagePhysicalPin.cs",
+          "Sha256": "5BF8CD07F12BE7D2244E099B0DA299E184AEC2146E675E3B9EB2997D4D2211D3"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImagePhysicalScope521.cs",
-          "Sha256": "57628288304C02B62C7CAD87435978D0F8FEEED1D4FCF490227D960A43907828"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImagePhysicalScope.cs",
+          "Sha256": "4863049B5DD9886EFA4B3F16A7753A1497AD85FD1047437106D2BADF56810646"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeFlagReason521Names.cs",
-          "Sha256": "66B91280660D2A064A05992CB16913173C5E1DF998AF52F295935FE53D917839"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeFlagReasonNames.cs",
+          "Sha256": "9FE5BD96DBEA91F9DA8E1E93736EDABCD9F5518CC236098E3247F00248FDC21D"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeFunction521.cs",
-          "Sha256": "B28852863D1855977D5944EB51867567BA4CCD05672075FDE7CC417260FD4213"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeFunction.cs",
+          "Sha256": "523F468A92A81BE93EC840C92B1D8D18059C031DFE2DACE4B966E0C14E737901"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.Dirty521.cs",
-          "Sha256": "A5857EE9C6632C96D84885F6DD03500E921BBBCC93B6ED543B3C35CBC0027717"
+          "Sha256": "ED352F4264FE5216FFBEB48F1386AFD26909A8C05A564B9370FFBBD585D2CDFE"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeScheduling521Names.cs",
-          "Sha256": "66E885676336ADFB34348EEDAB61C6D1DA8537526DB67E78FE7F982B193A0FA9"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeSchedulingNames.cs",
+          "Sha256": "90D25761475F84FE4191E0FE5C2C2911E3DCD4022941FA713898E6147E56D5BE"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeThreadType521Callbacks.cs",
-          "Sha256": "7FE9A5C17B212299737C784C60D944A61E964F0F69E4D08A8B8DD7A68E74A092"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeThreadTypeCallbacks.cs",
+          "Sha256": "FC1CBDC20E647EC7664E936E0B62296B51F12B59ED1174E382E8315EFC905BD1"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DirtyNative419.cs",
-          "Sha256": "C4FD0E36DDA3FAC58A95599554F5CDEDE63DF3C806B0CA3B06789FBB4C6F8BC1"
+          "Sha256": "A6BAFDED89B504F7C1A274FDFA8910D59ADCE27E504170E3E0336266D627F7F2"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DirtyPoolConfiguration522.cs",
@@ -1013,43 +1013,43 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DirtySchedulerInfo419.cs",
-          "Sha256": "054213D55D648DD43CC8574DC73738206E4DD1CD34D1E573781B363F3C78D136"
+          "Sha256": "D83B7A50EF792CE68AF799BC7ED6FDFE75A1584EA262D27E10BC3518901A0E23"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-          "Sha256": "F21131216E7B5CF1C02A96342D5971B9DBD033E370E2A17CFC44153A47C1D450"
+          "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
-          "Sha256": "829DD85C958C4BC4F153F469B12C508634D8E454CE53432D7A980251E81262AF"
+          "Sha256": "705AC0C350D561CE43E00DC2EA9870113F51C73F5077DF46FD5C6EF97C9614D7"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeOwner419.PoolSnapshot522.cs",
-          "Sha256": "1E684E7DFF6AA148603C6C37CEA5D6F193D309DBC6D7E7F870BBB278A573CE28"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeOwner.PoolSnapshot522.cs",
+          "Sha256": "536C6F2402D944A515C85072010FCD33D64153F68807A7DFD325748F167B62FC"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeOwner419.cs",
-          "Sha256": "027A3B8B2185181598639EAD28182618B01414B4A7899C4358B29D178C131AA9"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeOwner.cs",
+          "Sha256": "7EA702A52BBC4E09FB61F3E024AF8017DBAC2D69058C26A6EB8536848F3695C9"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativePoolParameters522.cs",
-          "Sha256": "FD7F467711C6B62086058EF999E9849C588E4D1D8127F402C7A7CA8F8F46CE3E"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativePoolParameters.cs",
+          "Sha256": "0F8A07D0BC7CFAE9211949CF41BBB20B4F37810C842BCC6A96AD7C4EC4380814"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativePoolSnapshot522.cs",
-          "Sha256": "B6D1E68BBEEB91FE376CE1ADD1F1330561C81A38F17E911B013C3E495D74922F"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativePoolSnapshot.cs",
+          "Sha256": "8110CC0FF3C0E9A1C6AE007CBD4E0DD1AEA657B666D13DC9C9BBBF596ED0865B"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeQueue522.cs",
-          "Sha256": "922CA03025633F8FDAB5571A2092F6232B702FF8A486FA7E88DFE8BC3B1BB73C"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeQueue.cs",
+          "Sha256": "C2F283D238263810D52EE78F657A74E14022055222A88362A310D34C64F12B2A"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeWorker419.cs",
-          "Sha256": "1CFFBE7F23B1102D3B17501592D0265393C5CF6ACFC22EA40AA8A2EE423FB8AF"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeWorker.cs",
+          "Sha256": "590C292B30EFDC7F24FA7E7CDF53AFE04A70490A9BF05E0E397022B4A06E089A"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeWorkerSnapshot522.cs",
-          "Sha256": "3902F24005F987F9CFFE19F46550EF14013D6159AC8BF0DC7A47C729CBBD9030"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/Dirty/DirtyNativeWorkerSnapshot.cs",
+          "Sha256": "EA40FCF6942065003DED4F9728B2B2FA84F0E83140A515848716573F7F823B67"
         }
       ],
       "EvidenceRefs": [
@@ -1110,7 +1110,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.NifAdmission.cs",
-          "Sha256": "6489021117940D8E924DE2B90AAEEE99A18D7D3D9175C2C11304E6ADBC93E17C"
+          "Sha256": "37819AB95CD0621DAEC9DBB74DE37D86300F4ED719B2B27FFDE8B5B6F8D4E2F1"
         }
       ],
       "EvidenceRefs": [],
@@ -1133,27 +1133,27 @@
       "SourceBindings": [
         {
           "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
-          "Sha256": "E155D2FF603493A1F0EF3167C3828EDAE950AE03FB2A8C38B9E1EB34E785DF1F"
+          "Sha256": "EC78A233544ADD8C8E82AB51FE0BB3322861CD837F471F402FFD3449BD17A60E"
         },
         {
-          "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceContinuationLiveness511.cs",
-          "Sha256": "09E3D480CF4D0FE7EB4CFB064029111143A60D71B75A13662A10D432D8A12F18"
+          "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceContinuationLiveness.cs",
+          "Sha256": "E043E8B357FFCED4019345C50AB593F0EBD5EA7C85AB410338A98302614B088B"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSize425.cs",
-          "Sha256": "149A40DB4E11A44826C4B6CE99DD768D6D5D0AE80C5146FDE0C5AB4E6D12AE38"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSize.cs",
+          "Sha256": "12CDB34B0E90A17FA6DF9CB110BCD63226C487F038947540BFDF445BF788D288"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeFrame425.cs",
-          "Sha256": "7653BD37FF0CD6D7CA1F505CCBC41744AD3061F465AAF07394C4E8449A821A1A"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeFrame.cs",
+          "Sha256": "A12DFF09A6BFF7393A1E9DA2A3002A87859ADCDB3B3FCEF2207374E1549DAC53"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeGraph528.cs",
-          "Sha256": "11FE2F12506EBB7269D72D0B55D33001730E78754690992672128482E339EEF1"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeGraph.cs",
+          "Sha256": "1E300952E67FA646F6F8D7827178F5351DE20C4B08AE8AAED719D24C0F9C145F"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizePolicy528.cs",
-          "Sha256": "DB93AA8F123A00ADCE05292F6250F7FC1AB9433127A03B1EB3B5C1F04F896DE4"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizePolicy.cs",
+          "Sha256": "14596857D1B56D627A0945AD72A70F5CBBB1FE1E6E0D39D8E5723AC4CBA2F44F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
@@ -1161,27 +1161,27 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs",
-          "Sha256": "CF67E302E1CEFF0DED406F4B2164012B2C712F79DD0273C18F9FE887D6364356"
+          "Sha256": "4321CEB8FAD4F9E32EA351456AB62ED4599D571089953DB4D06BA6C9911AC434"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.DebugSharing425.cs",
-          "Sha256": "538287118E50F4A98D50F0235D45B7471A4EDA3E82CA52926FD32D0581416BBC"
+          "Sha256": "3A09380C18AF61A21C4756A9010B7475AA8DC068FC25F7DA1AA503B6C87B94FA"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.HamtMap430.cs",
-          "Sha256": "E73DF16D135B3D4B4C25374971B425710E9A96083B2D9EC348484331CE85D957"
+          "Sha256": "9B5E40DC8A065C7E9F92E2C20126F2F610C1F2DA1BF50D2447801420BD5AA350"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.MapKeys426.cs",
-          "Sha256": "554DD893A9074DF5F7FE712627C3D755CB997473AA43579488EE6876FC76DBFF"
+          "Sha256": "FE2C243BDD3B620E6770C74E22AA7857B9FE5BDDACABA08C27113A7BA04981BD"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifBinaryPayloadLease512.cs",
-          "Sha256": "EF313A260913E3A885928BEA70B8C44240019810370BCEC88923766436B6F7EB"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifBinaryPayloadLease.cs",
+          "Sha256": "7393DE8BA5FF16D2BD274A092AFE9758F6689B029BC4D0ED734D972BF0606177"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeBinaryStorage.Lease512.cs",
-          "Sha256": "2BEC9661A3A37436A203A689537BD022A1FB0B84D12A6D73695FC3EE1B4AA30F"
+          "Sha256": "CEE5C650483D6B21F233E09B2056AC93FE62FC6280FAA96BB46F408AB1E475DA"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeBinaryStorage.cs",
@@ -1193,15 +1193,15 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.MapIterator504.cs",
-          "Sha256": "D3EB8915DCD1F81339659F2ED3666FE0360A5DDE8755F99E771B189E567EA349"
+          "Sha256": "DA06B24013958A68F9C8E5F8455A7393FFD4F649F3FB488A59A8ED0793796A42"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.OwnedRoots516.cs",
-          "Sha256": "1AA92B6A5E0B9E147A778CF369305997A756053588527DC68BF9000BABA65639"
+          "Sha256": "5CB3FE21ABF3DC8E2D03DCB13760EAD21B6F6E39119F21D0560D735D07BD8E0D"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.cs",
-          "Sha256": "84C34F3A6C90B05A7BB5CF452482E7201610F4EC42981E146A4EA6E1470FE788"
+          "Sha256": "4C64A91220EB925F4EEBFA5F9233B8A7C8907A14780D378A73D48C70DA50C6D4"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeEnvironmentCallbacks.cs",
@@ -1212,88 +1212,88 @@
           "Sha256": "3D86003E3FE390754170E58491472DD2FB5214A47EB43BF4E2E57C08933CF9AD"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapArrays504Callbacks.cs",
-          "Sha256": "10BEDAA74A1A8F1F4A8A0FEB94723602B5508305321D93A95021C685AEB67407"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapArraysCallbacks.cs",
+          "Sha256": "B5165CBD0E8493FA535984D9B23A96F316C8456C88195EB97BAA9E84C55351E4"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapBranch504.cs",
-          "Sha256": "AF7951BCAB16BE177B35BE2120F823E324B76EC1B908542F1272454D16DB43A2"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapBranch.cs",
+          "Sha256": "AF021AADECE61129B7B96FAF4BDB33EE5CA5276FA24D1C8A6189F4D8F25CCAE8"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapCreation501Callbacks.cs",
-          "Sha256": "0DDFBD5D7CFAB7EE89D19DBEE7D8310460225ED5A1B3A2121759D44E9258B674"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapCreationCallbacks.cs",
+          "Sha256": "60A92D6DA521406310D3FAA93CB9086428533DBAFF7617037E0F82E567E42E38"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapCreation501Names.cs",
-          "Sha256": "1F51B43126E4FB600C628A5B2847CB6C780D079FD0D128169D611581E3AF2956"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapCreationNames.cs",
+          "Sha256": "DE6B0763497A62CC5884E1965FEF98E42647870AD4BB58F24F5429097CD8AFCE"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapFamily504Names.cs",
-          "Sha256": "94B4F9900A8A545889065AA8B548F02EAA77331FB037CF2D320A75E3C571B821"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapFamilyNames.cs",
+          "Sha256": "0A051EC1CC3E236F28D4A8A84506A842FADE09C48286E6E552F93E0D0138782E"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapGraph504.cs",
-          "Sha256": "86A0DEFCCEAD31EDBFDF5A7F1DE0A49EAF89CF7E4D0B5E0DC2C50CFAF886C217"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapGraph.cs",
+          "Sha256": "9848DEFCB162C53C9CBBF0D438DDB8BA190CE5DFF4F3087D8C5CB921FB95DF04"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapHashRetention504.cs",
-          "Sha256": "F24E3EDBA3ED7838CF7A558F225443181FF7A8F440DDEC27526BB41DB6BCBCBA"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapHashRetention.cs",
+          "Sha256": "BFF0F90BDB1DDDA62B95ED8919D56E7F6F4B939C81CAB4BD73BD2FD6748BA960"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIterator504.cs",
-          "Sha256": "E8289EF3086D975702A8E4F6AD5925C58AF08DB1211FE622A6E2C72274A30D74"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIterator.cs",
+          "Sha256": "68389A3C044E3376796E4B8018892E81885D611C1A851D084DDA73AB2FA4B4F5"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIterator504Callbacks.cs",
-          "Sha256": "3BC3C8690DD306AEE181B342824A72BCE523355845A8E9F34264A3D82665C976"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIteratorCallbacks.cs",
+          "Sha256": "86057D49CFECD5958E67A517151B45DC2D2CD80499B44CD09DCA18AD67C2E37A"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIterator504Names.cs",
-          "Sha256": "91D79B0539EB77399E576FF8048660D034D450EF9DE39038D485596D2BA78941"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIteratorNames.cs",
+          "Sha256": "3CC8C73538FE87D7F229E7B4BBB73C459BC553AE29163230A9DAF71D9D710FF3"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIterator504State.cs",
-          "Sha256": "DE1F458F852ABE8D18258AD5B13DBF01956F73DDDA996C0D60206E3AD2B802D5"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapIteratorState.cs",
+          "Sha256": "92659AF6A3F955B977F775D5ECDD571F01BCF3AF936506A8816BF9F97030926E"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapMutation504Callbacks.cs",
-          "Sha256": "9B8B63FC5FE61B66E233EB675123E0BFC221EA2F79E78056FCBDB3BF6F4148C2"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapMutationCallbacks.cs",
+          "Sha256": "509126800DF1C3661CBC234DC858172F4B2F3BB1FED40FD480DB54C85F7A2585"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapMutation504Kind.cs",
-          "Sha256": "599996B2D5B4953636A0EBC08E85EAD415B51275EFA2F2DD5230804E6948D1E8"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapMutationKind.cs",
+          "Sha256": "B0D49A02E5AF626840A58B5885527ABEAC8283C730D3BC39A26BD0F16BF39049"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapNode504.cs",
-          "Sha256": "006827E654EEEF275AEFC621174DA9FEAF6F9F895FABCB92523FEC673C494954"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapNode.cs",
+          "Sha256": "10A785C334884983E81A88ECD82CFB11E22DDED3BE2D1AB491994753D34FAA75"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapSizeCallbacks.cs",
-          "Sha256": "025989B3728E33AFBAAC57A0CCEDAC67315AA1465D8C25C34EE31448054A72F8"
+          "Sha256": "BCB9D25E2695E42495D7F0237E11F8FCAFA4BB5D68761C7030990A187BAB4121"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapTree504.cs",
-          "Sha256": "F045E1A940A3E94AC872BDD80B2BE948FB42518970DC1A82F08772279164CEFD"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapTree.cs",
+          "Sha256": "5480CCAB0E4EC0DAE676D8F7AA1D2A61697B4886B65FEDB1088F669EED310E6C"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValue503Callbacks.cs",
-          "Sha256": "59B5EEB47C899D4B3BBCD6ECC091AF61348EA54EEF4AB0D68F8B0AA538BCC490"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValueCallbacks.cs",
+          "Sha256": "413E0C69E7B25B19B838CA44EE9686687A92BBDB9ED6E545969C2393040EF7C9"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValue503Names.cs",
-          "Sha256": "DF32946BB761E484D068AD0E23E044B419C59EFC15FFA86E182B3861AD7D61B5"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValueNames.cs",
+          "Sha256": "7059AF70575EED703B69D7F0508D98B6F737D68F4ECF8BF52E5904D3864774D8"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTermCopy504.cs",
-          "Sha256": "0180D65A5881CC69A5C10D902EE63AEF6C7138BD555AEF8545EB22FAA62CBC1D"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTermCopy.cs",
+          "Sha256": "133A2038CDF1C35C12FAE0000DD2922F803459C51EC6BEB9AD5DD73C3392226B"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTermCopy504Names.cs",
-          "Sha256": "F68680A7E79A941BAB5D80D3A3B95EAD8BBF8D439CF3B2F46B1F002E87855829"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTermCopyNames.cs",
+          "Sha256": "8AF4FF6035AF508629D6CA912DB77978D41AD1813998F1479E77D49054CB52DB"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTypeCallbacks.cs",
-          "Sha256": "69BD961E88178C067AFAC52C72106D7379FC06E41B3AB6C319214D8C26D6C283"
+          "Sha256": "3F02982503FF994AEE4EFFFE659671D1547D0EDEA0CCE65FF3B35522DD47C81D"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbackLayout.cs",
@@ -1301,7 +1301,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
-          "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+          "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/ProcessRuntime.NativeMapDomain505.cs",
@@ -1309,91 +1309,91 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/ProcessRuntime.NativeMapHash504.cs",
-          "Sha256": "A579107CAC417D4D0DD5F499AD1F0C2CFC6403BDF1D42FEE5E46F19BBB804F25"
+          "Sha256": "FD652E74A2350FE0391D55CD46E16C3C069FD973340E747443C71434756B9D83"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtCursorDispatch.cs",
-          "Sha256": "94C07EF9DAD935333A799EE91A2D3FF01E757500F9DD6F56B4CFEEA93CD051CD"
+          "Sha256": "0CCB4FD76545CD74FB99B29C09AFE6D338208BFAEAD2A007B8830F82D0FB2118"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtCursorView.cs",
           "Sha256": "86243BD117A9656A10AB02046E2BBC63F7F68E15F2538605A4554E00E248B965"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndex429.cs",
-          "Sha256": "7268B23D3072B8D9638B6AEC5FBAAD574ACB843F9C661306534E4B9D553B1DB0"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndex.cs",
+          "Sha256": "392C87DB1ADA39AAC4BA78335E3241EFD4E5630DA4C6EACEDE165F32BFB8AB15"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndexOwner429.cs",
-          "Sha256": "B963E0B28D556D02CE54EE5670E477D676A4184D44021CE4D999847DA79E0532"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndexOwner.cs",
+          "Sha256": "7FD3522766D9B2D9ACBAB10432DF78969BFB38A18782F61C618473E3BB7D5CC4"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtViewNode.OwnedPayload517.cs",
-          "Sha256": "491601EE9D9B0B76927976E16FD65F5EA18C47F0BA33CCAD035D1AF30FE30C67"
+          "Sha256": "DCEEFAA1AA28B16961B449EA48F20763235D92CE298D90274C7E5109836BDFC5"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtViewNode.cs",
-          "Sha256": "FE0ED3CA9F2487CF7FC6F19AEA0A05FB5B0DD053232B9522AA6190B91DCFA483"
+          "Sha256": "B20B23614ECA3B0B465CA83470B6E006174AB5D4688A9A4A61B6267D593BDD2E"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapIteration.cs",
-          "Sha256": "FC998A4B6B71ADD3AF9961A7A5397BD7B2147E765E1E20F50285BA3960301B24"
+          "Sha256": "78B64C2C89485C4898B92B5851408B1FDC334B0EF0746399A730A0041BE11773"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridge.cs",
           "Sha256": "234064DCB3EA2B6B2897302875581F504BC6433E3BBBA61605CBEFB1BDD3A301"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopy510Names.cs",
-          "Sha256": "86DBA1B76A0CC6F3F32E1B79E1997FC9EF416058CE01D92D3E4BA6AA0342D5D8"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopyNames.cs",
+          "Sha256": "D5AFC860E868C54D69CC06D4A87FF3A9C7E2ADA5D6ECAD5ED1247E8631EA0DDB"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopyNode510.cs",
-          "Sha256": "57C4FC1E4CFF544D46990295B20FD57C804401F4C8DA77B427A3106AC27A36B3"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopyNode.cs",
+          "Sha256": "FFFB1BBF20C40C5224EEAA8750C349644D56899E2A1130376CBB89941B532B08"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopyPlan510.cs",
-          "Sha256": "3920725F8D3EFEF11043A105F496166C53F45C31F060482C5AB4475A82976790"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopyPlan.cs",
+          "Sha256": "1E680B49BDD5765C962334BB4F9DEDFD821F307E7056297401C93827FE01C573"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapFlatEntries505.cs",
-          "Sha256": "65ADC8AE402C549F52AA7931E907FA03C331E10E84D117969AA578EDE993461A"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapFlatEntries.cs",
+          "Sha256": "649DA92287C91F1DF226FAF640DEDE1DA062FA69690F7E5296F627230D5D7378"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.LogicalEscape517.cs",
-          "Sha256": "D47EF67ECFD929115732AD1DD30E7B73848C3DA7CE4CCB2CD2AF3D181679CDCC"
+          "Sha256": "E9F2EE6F9AEAF277AF8821A69E8A93974246DE60002BD80ECD153318466FA524"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.OwnedCopy510.cs",
-          "Sha256": "140806CD72900906CA3D6F3DC6F2E8F66B000C555ABCB51E321F52253A1A7228"
+          "Sha256": "081FFD84751086BC374B0E8760C8908E2EFF6BCF4CA616235ABA8C1F36D0A40F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.OwnedPayload517.cs",
-          "Sha256": "DA01F18E611F9483CCB44DDD8AF8D937B1CF9CF36CFC816F32E3FD4DD4610466"
+          "Sha256": "7501FA0FABF0463CE41F4D1D0C841BA0AB5F51525A4C404507797F893CD45486"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization505.cs",
-          "Sha256": "911A1F301A8B96CC4053F56D8E5111B438D1254D788FCE1AF251696623041A01"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.cs",
+          "Sha256": "FCB9B43AA2024E7D95243C6833F95A9D76AA4A87387CBD6B9DE94550516D52F4"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout505.Equality.cs",
-          "Sha256": "283C8D361B9F464CC0F7B03923210A2413B8D024FF087D2B7579FAFAFE5B1C9D"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout.Equality.cs",
+          "Sha256": "33B139CDAE854958A637D48ADAA05E756AA83172F07345E8D1821AB1370F91CB"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout505.OwnedPayload517.cs",
-          "Sha256": "908596A42B9D2B702DA01B5CDA787A406A0D2A454232059658E44D34450EE0B1"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout.OwnedPayload517.cs",
+          "Sha256": "1334CE5F8878F5102875F7F720BBE1F6A71075D693EB5761610AE2D96B5200EF"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout505.cs",
-          "Sha256": "441B79EBC564863A8F51127A930840D2EC00F1CF1DC7374EA5402B9F2E95161A"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout.cs",
+          "Sha256": "0DC6041D58F691CF5A1052B94EA4BD9CDF2554D7E1CE6C5A27BF82C6AFD0B892"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapRowReferenceComparer510.cs",
-          "Sha256": "6DBCB1D8605671E340EE8B80276CF16ADAC5A82384CBEEAFE4445534834BC8BA"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapRowReferenceComparer.cs",
+          "Sha256": "BE3AF6D8C85628662133756432B8A012A2C0E96420E7800EFF1A32D4D09A8E1F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OtpMapHashLayoutProtocol.cs",
-          "Sha256": "EF539A3409753A6CC38581303F599BEC3D9D0B507CF33A2D931FED66115251BB"
+          "Sha256": "9AED857BCBFF4C0E44B7B153C2546794FD567EA43812A79AB536D8A468C4B407"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OtpMapHashState64.cs",
@@ -1401,299 +1401,299 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OtpMapRuntimeIdentityProvider.cs",
-          "Sha256": "8FE4171666F5C2D1801ACCDC43FB3EC113434BE845D8C76CA6516E61C03FAD2C"
+          "Sha256": "41255FA712B37388CD019449AB96A8B86AD9FFEE16F5C14B016BCDD0DD8DDCF3"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OwnedFlatMapLookup517.cs",
-          "Sha256": "4B41B610D8CD3FB597CAD5AD322A61C3C4568F2EDE46826EF5A0D52709370CA0"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OwnedFlatMapLookup.cs",
+          "Sha256": "A1CFF9C91EACB38236C42476D70982A42CD754BA521A0236D13A021ACD822BD9"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedCollection508.cs",
-          "Sha256": "79C9FFD761488F82AD3BB06B9DC3251E1F447EFCBB0BB91371F467EADFB3B172"
+          "Sha256": "459AC29E04C993F8912330ECF7D6DF0E29E00123C97B22D6539F8DB800547584"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.Source511.cs",
-          "Sha256": "0ABCB4313CBA9B007E7DB19C4077D94B67EE7648B937D74A238F5B5DE0778070"
+          "Sha256": "374C92F51DF18EBFBC3D34C159A02639DD3E1AF4F9BE33550CD59A305DA6C00F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Binary512.cs",
-          "Sha256": "EF35471453DEFAAC05B74FB0C7DBC127BF5BBAB2B8B8D05520042733A794F02B"
+          "Sha256": "10D668A64FB587B1CF568E4C00CB4D8CA397B93F728FDE65EC09075A352D4636"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DebugSharing425.cs",
-          "Sha256": "4BDAD5DF83F4089ABA59BFD37FF4733AED80725739E51DAEB97FBF2D80A4FB0F"
+          "Sha256": "F5199C58219E30EED38A81746CA7EB0E891F1DDF89E979D43BF9EF5B760C676F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.GarbageCollection.cs",
-          "Sha256": "C427C3D46D285A1036AA132ED1B76D01AD24045D06660A3A46B7822DDCB0C955"
+          "Sha256": "C723B5E6594F97485CBFEB15884037468E8E02962D2FA9793D16EF433AAF3849"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/BinaryPayload512Names.cs",
-          "Sha256": "A8E1A08E76014B2C22DC317FF74CAD20624ECDF49442FC2AED1F09E1D22D8608"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/BinaryPayloadNames.cs",
+          "Sha256": "AAA92F6904EC824AA8F8E0AEB5BC30D2DE73BEA37B422CB2686CC556467116B5"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/BoxedInteger559Names.cs",
-          "Sha256": "D34FB36D7D95EF6F14E692A1E0B0A8856BBBDA12BC941AB3075027C63067CF24"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/BoxedIntegerNames.cs",
+          "Sha256": "9041107873854C3208DE95B8B567143DA1DFEF305647892C9EC71F410C49AD8A"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/CellStorage526Names.cs",
-          "Sha256": "7D272FA23343F9C7AF606309E8DE701BCDA07A5D87C5BA3B87D9C071A388E673"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/CellStorageNames.cs",
+          "Sha256": "FC7C558A38E4166EF8428CABD0CCC0BA297BF8EBE8430B396C61FA0E322A2C6D"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/EncodedMapHeader526.cs",
-          "Sha256": "9BD38A743D40ADDDD487686CD9C029D52BB4036B8E0D006F6EF1B3C3E30968F9"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/EncodedMapHeader.cs",
+          "Sha256": "897A432BA02204D908464EF0B31BF805DC41CE024CB90CE9619A68E4C565274C"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/GuestAdoptionFrame507.cs",
-          "Sha256": "AE2D1DCED876FF335FA646065C503B37FEF1A80D5C66160C3E89267268DA14C0"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/GuestAdoptionFrame.cs",
+          "Sha256": "7D944200A272B74F4C00B36D31706F28DED69AC42C81E734AC6E37D514741376"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRouting517Names.cs",
-          "Sha256": "34AE8E7DD58E7CEE25555466B87CA971E9324846D34569056DA2B1906E95612A"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRoutingNames.cs",
+          "Sha256": "155877E4A968B718F40054471054ED1332C9D67F8F72448729E6BC777857B605"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRoutingFallback517.cs",
-          "Sha256": "B72B2985238912471D7BFEC28C28157DAC229AD630DC8C6A95D6BACC7769E2E3"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRoutingFallback.cs",
+          "Sha256": "346D3C50BDAE4A36609A0637BB19A445EE54E8398C5A6634AC7602452BE247C4"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeMapOwnedRoots510.cs",
-          "Sha256": "1D33B70BC3281A6E7F6314D94041C50DCC1968678087EBB587D681F466DDD36C"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeMapOwnedRoots.cs",
+          "Sha256": "3C18182FEFC6E015B6CDD6EF5612E9246720DAE3577436FEC44FE530A7776F23"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer526.cs",
-          "Sha256": "95963BD11E14B1CF02A48EECBFE24BCEE27A1807102B3000A5675B3A4BB4C143"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer.cs",
+          "Sha256": "5E38E793E51603C61C0AED9ED03187F3FE440CC87D84CE8C3C3EA11351171CA5"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedDetachedCopyFrame510.cs",
-          "Sha256": "74FB13E1B8104AA1B4D7AA022A97218A71195FF6531DEA7E598A079F59F75316"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedDetachedCopyFrame.cs",
+          "Sha256": "A778DF563D6C32969BBB3AE8C2FDEEF0FE9057CAEC181B3708BFB6968D47D1E9"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapEntries517.cs",
-          "Sha256": "35692D1DDCD02B63CBE82BA3EEBC8F1A2E8F60266705A5C6E4893C5C9EDEABA0"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapEntries.cs",
+          "Sha256": "786F5DF69793BF98BE369EF3382C05EF4AD97D7306ABD9D3894288CBBE42F17D"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHamtView517.cs",
-          "Sha256": "CD39901FFCDC6F119DF73920B1BEDFC58127A10CE4575E46BE714531452D061D"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHamtView.cs",
+          "Sha256": "920B1DABE01098307E5D6BC5A3DE8B8F9CD51B264A3BEB08473FC3B63DAF31EF"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeader517.cs",
-          "Sha256": "8BFEBC6EB3226EF9A904D9E3F6677965FB8D1006826B1CFECCF54F377626B58E"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeader.cs",
+          "Sha256": "C38D561CA33479CA6E3017A21C7C72DC6DD776FB0B2BD9A64B1FF5872E29189B"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeaderKind517.cs",
-          "Sha256": "3B3DB7574E142840521A199D929665A1B8B7EFE0F0E7B2E14655EED67E810052"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeaderKind.cs",
+          "Sha256": "F8AE8293E23462997FB1B57DF53C69BD15D09759574F97903479C8F25F80E31E"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapNodePlan517.cs",
-          "Sha256": "B452F9615E84B8136F3F0468C0E0FB7BD1B61D031954B7486F37481FDB287574"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapNodePlan.cs",
+          "Sha256": "EE152CB82BA7AEFF9929F4BE73B46996E4E00D1F2878A1742A810881F40C3904"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayload517.cs",
-          "Sha256": "FD2ACA5666EF5DABC30375E46FDC4B08D42AFB1B86EC8D27AF2335452CE7478D"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayload.cs",
+          "Sha256": "C135544195AD4A5EA12E6D32DB9E5287A7A1BDF274AFAFA4743DDFC84708FF65"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayloadNames517.cs",
-          "Sha256": "7ECE4D9FF3C6E8916117C4BA475FD05874962AB64574D5EF3296CFE96C273C91"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayloadNames.cs",
+          "Sha256": "E5E4249D2B64D9D82AB8E5C9090FC87DD5504EF064C05285F47C7C54ED001651"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapRow517.cs",
-          "Sha256": "F5F262806D1520C17F374F9A963CA4EB5B8CB0C094BC7E940859936EF6620BA0"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapRow.cs",
+          "Sha256": "B2A9E05306106DDF6C08898541AD46CED4B4464A3D6ADD13E34A6B35C00AACBA"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPayloadCopyFrame506.cs",
-          "Sha256": "74C10BE3EADCDD208785997C0EB8FFA01BD44266286ADD0DE32362B9FB707042"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPayloadCopyFrame.cs",
+          "Sha256": "96FE48E13C97BD38C1938A33BFC5CD5F0C8301BA2D55B9A222B7A21BB23571D2"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPhysicalWordSnapshot526.cs",
-          "Sha256": "B7A5E561BB1AD735510A628DAEF285560515C8F7A0F76BD560EDF45E3EC2F743"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPhysicalWordSnapshot.cs",
+          "Sha256": "0ABB21B5FEA4EB508B9B0F212207BFB9CE73A39ADE7C231847C49594198D9985"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermDetachedCopy506.cs",
-          "Sha256": "30B789EB3F3A36FAC26596D2A6C1A4CE06111FEEB7E1F0A19937B81E86B3F9D8"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermDetachedCopy.cs",
+          "Sha256": "99CDB05199F9C09F43243DA6DBDF1337C0C8476E5F6F6BB74F2692401D38C3CF"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermInvocation.Guest507.cs",
-          "Sha256": "F0E45CB78D9A330DEBED7DBE612A39BCA311C9B7FBF58EEF26415B649E26692A"
+          "Sha256": "45A712A34BDCA5E9E84C7197D541E5830F680D7EBF8EE8F8C9CC9E503E07B74F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermInvocation.Source511.cs",
-          "Sha256": "688EDAE3DA7BF929C64B191AFC4BF790B70E54A30BA21FECDD9B7A7B328FF54D"
+          "Sha256": "4BF33F4D783407B44E3FC755FC82A0D4FBFDBEE667293BE48A43449F33CAF1AF"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer506.cs",
-          "Sha256": "DD020AE227B4082603D5404C4EBDD68EB118627348EB501E015BA97FCC0774F4"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer.cs",
+          "Sha256": "D21C7DCFCD0B5B729D577F3BFB2291037129D25369ACF1BC591D0408AF567967"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedWordSizeFrame526.cs",
-          "Sha256": "256437480DD654DFA276888A49D067BDD14FAF98FADF375A955242A04D0C34BA"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedWordSizeFrame.cs",
+          "Sha256": "CF4448AEB6D5798186ABA26A8D2132EBE4E24CF7220688D4D89E8C291F71F44D"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/PinnedHeapSizeClasses508.cs",
-          "Sha256": "0E89E0EBCC601FB0C2A3A32D2A01B416787FFA02ED539A7304B3AFCB0DE7ABCA"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/PinnedHeapSizeClasses.cs",
+          "Sha256": "3CD6D9D478CB09622A1C77986E968DFB6B5D2EC07AE9A7251D586F06C305161E"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/ProcessResourcePolicy508.cs",
-          "Sha256": "8D291906E3D394A4B1A824A036E400C694266D682F8DFD740500D504C57A4672"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/ProcessResourcePolicy.cs",
+          "Sha256": "C0A17156599485B7F8549875A24D884CB8B423274F611F3EBC522AF43C13ABC5"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/ProcessResourcePolicyParser508.cs",
-          "Sha256": "B23187DEE60033F5788C82C7DD2C11E1EDA5DAF529E440E0AC69BD2EA6AF3C31"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/ProcessResourcePolicyParser.cs",
+          "Sha256": "B8CA30C7F7B2DB1411FFAB267F6A8EFE8596C7A9EC7FFCBA96C7C345BFF391BC"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/ResourcePolicy508Names.cs",
-          "Sha256": "AD7F38BE17E32D69C188F38798A4BCB2690146253E20A763C9A58DD783BDB07C"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/ResourcePolicyNames.cs",
+          "Sha256": "46A17A41BDEE44E1D375F0A53FF61FBB8FE30A8E17FD4CF5AB8804FEFC605F93"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/RuntimeResourceDefaults508.cs",
-          "Sha256": "CF36005567A8CE1C34383E6C7142C82D10B88942534B1429995107940F0FA6A5"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/Policy/RuntimeResourceDefaults.cs",
+          "Sha256": "BE1C094285ED668B270E4AB3B0D48A5BFE44913BE72C9A56859AE0D7A9F03D8D"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraph517.cs",
-          "Sha256": "3673F7D182589CAF9BA817FAC94DDEFC8003D8281B2243000C4A5F2A9F2BDF21"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraph.cs",
+          "Sha256": "DE9DBA7BF633352759D0AF9B18AB7AE15CF4C0C3712204884EB45F2BD02CB4B3"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraphUse517.cs",
-          "Sha256": "BF4FED7CC19CD1B789AF9BE312CF960F61D48A0A6E39284243B9F5509F508479"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraphUse.cs",
+          "Sha256": "62850D2A3C0761A003E48A7BFB41906F3719A27909683C91CE528B33FB9870DB"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMap517.cs",
-          "Sha256": "8DC585CDAC9325E4C2D3C57D3F34364FEA4F2701603FF6E4A26C0BD8BA03AF61"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMap.cs",
+          "Sha256": "17A30D836168A06C3C2C4A57718747829F4F99D067A74956C79C09A850293803"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapNode526.cs",
-          "Sha256": "AF9D48C55597B570C4638BFC6FC22C4F63A98288EAFA98A8789945FBF1B1A702"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapNode.cs",
+          "Sha256": "96D524DA2F9F8235BD5C02ECA42650D42648579BFB42AF8368D2F0EC536803E8"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapUse517.cs",
-          "Sha256": "CC4862F6469D56669B0671116450AF0C35FDDAF708294DB088B14C8A19ED15BB"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapUse.cs",
+          "Sha256": "FF15ACB29F804170BCFD57C9AF61B1EE5DE807C8988C7FF2E288D1794AFDED4C"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryFrame512.cs",
-          "Sha256": "8823F742B413D119BEE0D7EE1CFE1DFC473D3B1020F6361B632B2FBAE7B309F2"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryFrame.cs",
+          "Sha256": "8BB2A5BBC33A9C92B9F287DAF8072AAA8C90D911A4D922FA0317F2B8E31E145B"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryLease512.cs",
-          "Sha256": "85BD32B7B0A4349C8CB4DEFF4C57C85FA5FADE95B9A0371C81C6312C3DB32D93"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryLease.cs",
+          "Sha256": "F43807B102E2D689F81987A216E3B17B97A9AAAA7B8E5D6C1AE690300D78C329"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryPublication512.cs",
-          "Sha256": "BAF4DF8337265330D8DEA3CBFF96372D3A4667D9EB2B5E3C6A1F488AC9E27087"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryPublication.cs",
+          "Sha256": "942C6F0CA8A911977436F93AB7E4A228627F20698E40CC418892B2ABC3C60F63"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryRegistry512.cs",
-          "Sha256": "003E68FA2F270E7809E9329186C524F3FC5DCB9B58EC4A8055EDF414DB0C21D5"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryRegistry.cs",
+          "Sha256": "9337113775580AD06C9FCE920B0983963919B8E4618C150EE13E643B2925A2D2"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinarySnapshot512.cs",
-          "Sha256": "3BBF654A49DF6153D667872249B4F64E69230CE5BFA7DAD00143E85F44F3F79B"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinarySnapshot.cs",
+          "Sha256": "0212FB22012995B94B853F1B4E61C2A625A38B2DAAE5122B519515F1109A94B8"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryTraversalSnapshot514.cs",
-          "Sha256": "2DF784B671F6DE513828D6FD8B86AA3F457A67E6660D87F40EBD6891A9B5EB86"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessBinaryTraversalSnapshot.cs",
+          "Sha256": "A42828CD31E36BDB33972CD07AB73613E613988BE36426D383790BC3CEBF81A3"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermCollection508.cs",
-          "Sha256": "E7A1A4CA1236B1EFD86D5906EDBFBFE346362CCB9C43728F24C715198D805DDE"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermCollection.cs",
+          "Sha256": "97D55D3C47351458506D6287A0F258C3EB1F8CE09DD8C0410CC1BFB8434E4E60"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction.MapFork517.cs",
-          "Sha256": "AD90BCC86FFBE75D36C8365E9CDC2D1FDD4020F2478F9C349B90037AE9936F60"
+          "Sha256": "D14697C10A133F2AFAA6A3DBE71C459895930FE8B05858A9E4E4EA3BA6CB107C"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction514.cs",
-          "Sha256": "C337AF6F455E551D05F96DCC020CD0B18B8331AA805ABA742DEDFA6B9446C522"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction.cs",
+          "Sha256": "64E05462534DDE6866CFE55389D44BFC479D66348721FF5F99784DB6D75FC7F8"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction514Names.cs",
-          "Sha256": "E9BA37BF9203F566C2D2C311390626EA541326E9309C767A6B7400C3C9AA70D4"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstructionNames.cs",
+          "Sha256": "DA1D8B336F159C0A30DA2BA9F303E3B0F4D4568344B1A90ABCD1AC3FA6298C46"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Binary512.cs",
-          "Sha256": "91497F626AF7F10AA97C255D7F8A8328473A46290C00D4DE5FD256BE9E867626"
+          "Sha256": "2524CD0195B73801DDC9A34F2B1BD700BBDB03A4ACACADE4E9F4CAE5C74138CB"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs",
-          "Sha256": "847020D8E7B827DA90E88F3BCABA1C0AF70023EE90EFBC430AF91E494C096710"
+          "Sha256": "9FD87C1352A572D6154235138C4076014B1068DAF3068DB3601A90CE9215292A"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.MapFork517.cs",
-          "Sha256": "7B553140DDD96EF3FDF8C919638241C06FAEFF6217534A19027C384618C8F9B6"
+          "Sha256": "8CF1F3D5597E0618B74F039C736A2AF83783F3B3AAD8756785A7A246605B2DC3"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Source511.cs",
-          "Sha256": "731B1913358E40309EA40346A21A00CFE2763D4B89F8ACED4EA4E5A8EB5A8D97"
+          "Sha256": "E43110585F39FEC0BFDC70B711D04FADC80E2110995913E4F599670343A7C3C4"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame506.cs",
-          "Sha256": "B1D171EE5D023C5BBD9EA096D87A8D0465FB1EEBC2DE8EAB7C88D64B59AB736E"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.cs",
+          "Sha256": "0C0401D04A1FFCBDA132CC2A0A0CCA3AE6A3BDCBF57BE18F4378C9182AFF43B7"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermGenerationSnapshot508.cs",
-          "Sha256": "F4D8BAACDBF1E512F143D8E3F0FAC46AA123D681903468274F5E06ABC86BAD8E"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermGenerationSnapshot.cs",
+          "Sha256": "5339A8E3A918EE93AC2806E6E58079E1AF65C8F6C444EA90ECD964A03CA91AB5"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Binary512.cs",
-          "Sha256": "88BABD8FB06B387D174B0A0A6EA085A602A254AB4605F86AAEDAAFC172A03213"
+          "Sha256": "612AC17E4F57272E337FDC6851088541C2A46FCA9ED46C04442D977B67277DA3"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.DebugWords526.cs",
-          "Sha256": "50B6A7B7A415D90791AA4755906F13659C83D49F9E0B4ACE0FA07764404B42D4"
+          "Sha256": "1D8014970C3F23488620E1C540E318953741A1358CA0F5ECE4112DD2122785B8"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
-          "Sha256": "9F5F0F8E6A6D9489FCB050CCE4CC76122E14B27370E3C6E9E6243E4E9CC67595"
+          "Sha256": "F5BB4E66D280FFA490204CFFF6E872763E328739994AF2E6573AC326BB07D02A"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
-          "Sha256": "FBD898FBB1A316F1834441F910D8FFDA5EC4AF4F84BF138BF1FFA1697DD220CC"
+          "Sha256": "68553ECC9759491B5A2A8BCEC55D8C32DEB8574C8CF7C77DD52BB9906FF8C7EE"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Integer559.cs",
-          "Sha256": "876ACF1D5435FD415D8F2FCC1BDD0FEE90B251FD274A4ACB1A3BA39638A1F78E"
+          "Sha256": "DFAB66148557A24C2F1991CDE2666C95E732539A89B50B8A98D867519CFFBAED"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.MapPayload517.cs",
-          "Sha256": "80978274E432FC13615FF8674464DB576754C406E7C047E3EA5FCBD54ECB6110"
+          "Sha256": "EBE1AD22A4022B7EE36C66E992469DDA58FF8E2FC8E94DF3E8D78710D4DE2424"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.MapRouting517.cs",
-          "Sha256": "46409011F177A803FBF57C2168672957FBC08FC4EA8B749027AD019EB4AB4A80"
+          "Sha256": "B3D7321E3740DF68162E218A06530DA72E318618A17DBA7BE99A8D0106B14517"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.NativeWords526.cs",
-          "Sha256": "2535D721F61E27AA57E0E4B835F7C4C30E88E7A0C77E010B787E4BA44FF6F153"
+          "Sha256": "7AC4AA49A3C6638376E9ADB01B4CBF35CF784B0E8CB8EAB3D77660FE803C08F0"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.SharedHamt526.cs",
-          "Sha256": "170E83AEC76E631281C7E9713D5CFC704C1BF522E9F13897B43920D26442CB7F"
+          "Sha256": "BE8145C56F1D901689FC9C8C36F63243461CDE9D0E7ECD8E99AEB09DD514CC05"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
-          "Sha256": "D860720584CF46DA3EDC05B11752E73FBC06BA1B77F1245CD6EDC652F3E25C04"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
+          "Sha256": "7E407D046B710F2EDB78FAB8C7C4B409B1331BDE9576B4882A166467BBD6C044"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence506.cs",
-          "Sha256": "2AAE119B28A03B5E4F880DAFDF0BBEFE37650FDA1D0E07DA095C5CFD3CBFECED"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs",
+          "Sha256": "31D1004D3A1480A85388A7FFF058B52BC0E09CB528F796BCCC0682EFD80ED6DB"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab506.cs",
-          "Sha256": "346B3BD054CA76E183C14E580F152F4DF65E00909314DDCC0C33D2901CEC12B9"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab.cs",
+          "Sha256": "486952162CA53872A9B8FB44B414AEF8012A9C37DFD5A53360FE394298214E8F"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/SourceEvaluationTurn511.cs",
-          "Sha256": "713B40DFDAA3A3AFBD6DF6A1CE26DC1F859FFBF0AE7EDDD53D1D7F5EA948A9CD"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/SourceEvaluationTurn.cs",
+          "Sha256": "955FE7AACA727B79D8DE3B482D35B4DD11BC2E44476E6394EAF8E99258D46135"
         },
         {
-          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/SourceStatementRoots511.cs",
-          "Sha256": "45FE0054E788BA663C94EB7F94CFBB7922936E5B9848414821D1DD9451F559F2"
+          "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/SourceStatementRoots.cs",
+          "Sha256": "0DC43B78E52ADB6C561AF8146DE327215DA7867627B9A2140D7D6112EDA431BD"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm429.OwnedPayload517.cs",
-          "Sha256": "75E3EF5C9A0580DA5470D77FBF20D74E9E934C10349D918823FE7F169261C758"
+          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm.OwnedPayload517.cs",
+          "Sha256": "2D4038E298E640020713616CAD5D7AA7F21ED40B4EDE145513B20EABB2DC2485"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm429.cs",
-          "Sha256": "C6210F7BEC1F4AADF7657A408E8157871D22F0398D6A10B475A95FFC395C7408"
+          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm.cs",
+          "Sha256": "E8844A1FFA9BB9CB1991AF569217ADD01B91F3599754D3ECF4E9B4F3B33556C1"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.MapOrigin517.cs",
@@ -1701,51 +1701,51 @@
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.Native504.cs",
-          "Sha256": "2117F96CB35BA2C15F97B8A13141D7F64B36BC6079C274DDA15951C40ADAFD7B"
+          "Sha256": "CDC1BECEC5B257E44B9311FA9F7A63B1AE200BAE2EAC3BA9F1CB61B3DAD6A7CA"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.NativeCopy510.cs",
-          "Sha256": "CE390BDE90D3F4E79F05CC5B417610709E5CB595761F48D1B52B02E2D9C4B954"
+          "Sha256": "9A54944120A4E2392D906B0738E9E72A5248368E2CFFC8F7C4364049E2CDECF8"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.OwnedPayload517.cs",
-          "Sha256": "90056FD42A48CD1BCC8C78594FE602940F73391FEBA9FDC8DE2D1F8768D1EB0A"
+          "Sha256": "7A893046C57EBD47CF5B8B0FD8129FD7A59B2B30432E88B78870041ED16A19D3"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.cs",
-          "Sha256": "4560D8C9739E6743E2C7A77C65632B417B68AB7A683C1814D8F6887F741CA62C"
+          "Sha256": "B1D1418764DBB0F42AD38CBDCC10D3CC5F9CC5DDE06785A00C95FB533819FE24"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/NativeMapEqualityPlan505.cs",
-          "Sha256": "244278C0756CB52A56D8E6C6F2AF53B200DC298CDD8F59F62A7280625B454854"
+          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/NativeMapEqualityPlan.cs",
+          "Sha256": "3EAE2875CD9FEAC6E791AABA33E227BE8462D817648AC729EE1D3E2CA4675BA5"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/NativeMapLayout504.cs",
-          "Sha256": "971E9C3E5005D343DB52D5416E8AFFCACE099C286122B33958915A5D73BA4E0D"
+          "Path": "src/Runtime/Erlang.Terms/Collections/Maps/NativeMapLayout.cs",
+          "Sha256": "6CEA3446F807EE222F7CCF5B3E024388C0D93A30BE3B0D6D200BE27BF68B5F15"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Ordering/TermOrder.cs",
-          "Sha256": "8A1AA922F7CBA59AEF93E796466251DF63125335EB813D738600426FD303FD07"
+          "Sha256": "3F48E77610BD82DD7736B3F564D71EC01211A20A314C8D5F7713C9FD871A0E77"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Protocols/Distribution/NodeIdentityTraversal.cs",
-          "Sha256": "EEA65826D68A4575481C6DF962A250996A355CD47DC33A3B28A52AEE466B8CB7"
+          "Sha256": "6F350448D8ED27A12B53EC5C54C2230EB2735C637C90B9BDCE6036201B6175D5"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Storage/IOwnedIntegerStorage559.cs",
-          "Sha256": "E3CB878B748CB61472EBE1D7922311E35A7C3B4B10160501D06B8FA7C201FA30"
+          "Path": "src/Runtime/Erlang.Terms/Storage/IOwnedIntegerStorage.cs",
+          "Sha256": "8D73C143A8604A0C5A05328F7EC3A3FBA9C01567BFA9E7D7314AD6756F9B9CE0"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Storage/IOwnedMapPayload517.cs",
-          "Sha256": "37F658263F6DCB44BCB89E699356C5CBC5A1020733EFA57D9FB3E6CD329F9AF5"
+          "Path": "src/Runtime/Erlang.Terms/Storage/IOwnedMapPayload.cs",
+          "Sha256": "D4534C47D9D1E1AEBA2AB21CA8C8F0A21D77AD99AE156C4B509C5DAA13D5D539"
         },
         {
-          "Path": "src/Runtime/Erlang.Terms/Values/Binary/BinaryPayloadHandle512.cs",
-          "Sha256": "E2CFEEDFACD61B17BDFE76C89DDDE850BFF3FBF5917478AC621411F4C340EEDA"
+          "Path": "src/Runtime/Erlang.Terms/Values/Binary/BinaryPayloadHandle.cs",
+          "Sha256": "4B52B4FAB6DB8C357E0399E28378FB764B7348C788EC907D215DC5C0AA8FEA55"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Values/BitString.OwnedPayload512.cs",
-          "Sha256": "CB1648CEF2C622E1A0F629B1FF202CF38CBDB22051E0F25841447A4004308A75"
+          "Sha256": "24ED8C221A72DB0855081BEDB93163C4D4A8583107AD78EF453D9E389E6C119F"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCollision504Observations/build-native.py",
@@ -1769,7 +1769,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapCollision504Observations/source-plan.json",
-          "Sha256": "1E9AFD3B7D49E6EB0D8B30C09C91C718821360533C610D87A62CBE8C056FFAC4"
+          "Sha256": "39C958D19676F0445AD297053F4460B3AB9F48EC36F4D33FDDA7421FF24A5D2D"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCreation501Observations/build-native.py",
@@ -1825,7 +1825,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
-          "Sha256": "AC5261C252048E38B25DA7FADACF95D494835695E4A246E003220C203D777C38"
+          "Sha256": "7A3F49AFA2B34B6B9F9EEAFEC2C21941476924DF372BA035F1CAD99BFFDF130D"
         },
         {
           "Path": "tools/Native/Erlang.NifMapValue503Observations/build-native.py",
@@ -1852,224 +1852,224 @@
           "Sha256": "D1A9BE80F21C40E7FD8D84489401BF18F673EA14A5A383FB0170C11766EA204A"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollision504CallbackAdmission.cs",
-          "Sha256": "CE9F393769BC26FF5B9CA3174BB9817BEA43A73B51898523BB6735CE52F282FC"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionCallbackAdmission.cs",
+          "Sha256": "9B6027F42542A674CE84594209CB63CE0A20A6671EA37F0B4078ED7560C12E96"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollision504CallbackDriver.cs",
-          "Sha256": "B661F4F0FD2808F72A1C212BC45581445597EBC61C54E669DEADC028BC99D320"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionCallbackDriver.cs",
+          "Sha256": "906F0BAC2BEA466E9ACE27DCB4F1564AA43C4294C93BCD2464693B09B58FE327"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCollision504CallbackEntry.cs",
-          "Sha256": "27160071808F8E56D8A87DFAF3B60117F636D6D820967DD63D952F74BB451397"
+          "Sha256": "1637FB1FE671BF3C5D11E6EBEF699F9736CEC90815DDE8D49D3161743B8CE8D9"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollision504CallbackNames.cs",
-          "Sha256": "2B6DEC64B8560E908A8ABCEED283369CBBE179F2627132D0B3798514D5233582"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionCallbackNames.cs",
+          "Sha256": "51568FA6A33AD0E0A6B9937616E315B92AFED5B6CE788ABC50D266999FE89328"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollision504NativeModuleHandle.cs",
-          "Sha256": "BD83CF83CD5F044AED5D1292602217CC243B61E968CF255646478041007E9C30"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionNativeModuleHandle.cs",
+          "Sha256": "ABFB30F78546A84698D8E16EF14014E71552BD671B4E9F3F9D5B9565400C8FF4"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreation501CallbackAdmission.cs",
-          "Sha256": "F7D980106F928BFD571B1826ECD391C6D7994DB2E8ECDD8C8FB5CB302A288BDA"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationCallbackAdmission.cs",
+          "Sha256": "E1B770A00F45582E646160A6018DB0509DF5701488BC721C0E1D151382920B4E"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreation501CallbackDriver.cs",
-          "Sha256": "DB953D4580B9724435402A81040B2191545D79ED5C815854539DFA68F1DBB8C6"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationCallbackDriver.cs",
+          "Sha256": "2C2B1CC125A3E61534D8640194C631162AD2BAFCC3774F46A9BD6D595B6B69FD"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCreation501CallbackEntry.cs",
-          "Sha256": "0F0A18651F3AEF743BEA751F6950BEB3B9E0AB045AFC093CA2183D69A0C056B1"
+          "Sha256": "265F3D2CF93DC9C3CE023F0F26D52618B79CD20CD94E0C5EC091396F58F58C9E"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreation501CallbackNames.cs",
-          "Sha256": "1FCC2C3533783BE9961AFAB21AB777A25D04E3A4D7C04AAC760BD3EF89DA4C7D"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationCallbackNames.cs",
+          "Sha256": "8FF04359006FFF939A1A71EBEB9D5CAB856CC434462C2F7BFDB0B40FE432344A"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreation501NativeModuleHandle.cs",
-          "Sha256": "DC535680C9E29AEE7D1F4320B6D9F63B142480B942BC256734BCE3D54210EF29"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationNativeModuleHandle.cs",
+          "Sha256": "B2A37742AD4573BFF6E7385AF6B87649D2961F963F2E2ABA63A7B743B023D620"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamily504CallbackAdmission.cs",
-          "Sha256": "D637BC63C84B5107CA73C1FA743E5867D45BD5ACBB336E5F9C74109B909FEAD6"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyCallbackAdmission.cs",
+          "Sha256": "A779006DFF22069D3E4CB9A4BCCC9E61270B7CAE1D7CAA8E2B4F001C29FA89CD"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamily504CallbackDriver.cs",
-          "Sha256": "E6084FC723FD07DB83EA75B2F21704F824BD281DBE4714D533027B96BA12F801"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyCallbackDriver.cs",
+          "Sha256": "13E7887E57B4983C09F5DF63296A79F502D62D2151B7D4D3AA869802F9B3C1FD"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapFamily504CallbackEntry.cs",
-          "Sha256": "B9BED050DF8CF9BE8E873B2D28804503A92F39A5916C8A79569BE7F46C581DB3"
+          "Sha256": "195D07FFEC66452E56CA286CFA8062B2BDE4B9AC5F9971F308675D231C793C23"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamily504CallbackNames.cs",
-          "Sha256": "EE0A4AD2B344E9F689977CB87C81BD69D102FDC30031726C9B10FD73BB5D2211"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyCallbackNames.cs",
+          "Sha256": "B63E064544905B4174641E8E0332AC65A5577B4B0F4E041BF1E2B8D260567100"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamily504NativeModuleHandle.cs",
-          "Sha256": "C942CA2AE9ADF21706651136C25DC5572147D9B4752769BBEFA524D527EE5D62"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyNativeModuleHandle.cs",
+          "Sha256": "8C2DE3FBB0C9CB20995329C7D171A855B8393B17683CC681487464056267B5AB"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackAdmission.cs",
-          "Sha256": "233533B4E0298BF1D1A5E2A133BB6D9A9887B36B366AAD46325588B1B2DF69B4"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackAdmission.cs",
+          "Sha256": "94D6F15DA0066E9E5BB71384E630FE52EF4796EC4355277D8C45EAAECD2CF48B"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackDriver.cs",
-          "Sha256": "C5AD524F002CFB8AC40BBC289C2EF1D32BD743691DA2A09C6FAA1C9201D17EFF"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackDriver.cs",
+          "Sha256": "EBE5908010419C57B10C2E883141A1400FC9A4531E22FE5F03AEE86B99C95FBB"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackEntry.cs",
-          "Sha256": "C6400242E0EF80EF1525AB7B3FA6DFB71F416C0987ED823E974E445907D9CF0D"
+          "Sha256": "0724D9F55531D40641D42893792634B0C44284EED2173685CAAD1B37A123CFB5"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackNames.cs",
-          "Sha256": "5D813B82EF8989B631AD9D5EE3D03104AE6C340B98AC63792D13800B730728D6"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackNames.cs",
+          "Sha256": "D9A80B73F8131119C8A16718A1446F6AC0797218021974BBF62961FA23440B4E"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterialized505NativeModuleHandle.cs",
-          "Sha256": "CDC217AFFA0CB830F078401856988CF30B17FEC22F595C84CB373FB363C34426"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedNativeModuleHandle.cs",
+          "Sha256": "92280FA68D450C9B1353E1BF6D89088A809B58B87EE6583B0534912453083F7B"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackAdmission.cs",
-          "Sha256": "336BBEED1AEEA238583526759AD09E7D721DE5BE884FE9A4AF63E50B451543A2"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackAdmission.cs",
+          "Sha256": "DAE3C1891970B390403069F1AFA7D19E96B2907A9FFC984BBEF84F9B6CC9877B"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackDriver.cs",
-          "Sha256": "1AB0FD44A5A579C1ABB1CE096C065798BFF8E384498449A05BE46BDF84F1B575"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackDriver.cs",
+          "Sha256": "F7834DCF8E9BD6571E959FC77482506CB9B357B8593576E806681B53FBA2617C"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackEntry.cs",
-          "Sha256": "F88F0DE1B30C6F799C57DE76FA425E59C12D97737F0F84F2EF7C097267572B91"
+          "Sha256": "7EF9338B14613C027EB2264DB55A803C8B88E38EB5088318750B4686291C3C60"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackNames.cs",
-          "Sha256": "0CEBEA97BAEFFA87F1C215117A9A68BA11B01D2F1320B7EBA912463651DC67ED"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackNames.cs",
+          "Sha256": "5AC5B706D84BC3960B53C05604096B5463CEB35E4989BCF3E381CEA7A8080A66"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentry505NativeModuleHandle.cs",
-          "Sha256": "E1E664BBB8AC7E24C564030461F360BED2A031B870C378E0180D25FB0D8BED30"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryNativeModuleHandle.cs",
+          "Sha256": "E5FA5B11A2AE45D53EF0F2AD2B6EA00DBB54F6686B6033D491447CB71B8A1281"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapValue503CallbackAdmission.cs",
-          "Sha256": "5D339C1931F3087B4699066A5B54713312CC273EF8EF252EC37D60A7DEE741FD"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapValueCallbackAdmission.cs",
+          "Sha256": "195D7B92DF24FD78CFE7C2BC677D5C8930DDD826D2CFA6CF9D253D8C7736BFB1"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapValue503CallbackDriver.cs",
-          "Sha256": "6E9335CB98CC9F98C1F37ED073F8F328A5D223BEA2C27415BC05371A0160157F"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapValueCallbackDriver.cs",
+          "Sha256": "E85D1F684D92CE900B35F04F627D218046F17FA7E9CC1E86236C9540559CC2C3"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapValue503CallbackEntry.cs",
-          "Sha256": "27B173ED38B1B6454E4A0C574136192F0F3227BBC1FB8373EBD5BF9D189107BB"
+          "Sha256": "885D56B5334FAB06558CC8FB67FED65AF9397087B6C18629B658883F86B86650"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapValue503CallbackNames.cs",
-          "Sha256": "E00C1EABC8C689CF9EDB8C812941779602EBC4FA8EDB7ECE7E78ACF91BF48D52"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapValueCallbackNames.cs",
+          "Sha256": "83681F18263062C58A0EDDC5A0035673415115B7711CF18FA187852F0A981F16"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/MapValue503NativeModuleHandle.cs",
-          "Sha256": "5253E2658D85F7093FC4DA2A6BA8220F164CCB674B13C1E206FBC76794CCEFE2"
+          "Path": "tools/Native/Erlang.NifNativeBackend/MapValueNativeModuleHandle.cs",
+          "Sha256": "D793030F7C8DB1E6C6277CD70F1BDF25B7412040B2DB302C0284100FE3BA8804"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicate505HostChecks.cs",
-          "Sha256": "E2C0E43E809A1093E0F98CBD6C4B1B3D971DDCFC366DD4C5F81DCA24029024BB"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicateHostChecks.cs",
+          "Sha256": "315CF546659B41DC54395609CF8C4843126331870CAA70DB06FE380F10A48FF3"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicate505HostEntry.cs",
-          "Sha256": "FBC8B91A15808724F76790D1A3832A75F261C0FB9EAF28DC1A97E1F690D853B2"
+          "Sha256": "5C133BC13EB02458D3D028674AB06E20E988E3E790B7900E3C2B6FCB3AE0E092"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicate505HostNames.cs",
-          "Sha256": "BC923271CABF8F51D2FACDB7377C433CE0D40F50E5B3C3DDADDF6F28FD66D80F"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicateHostNames.cs",
+          "Sha256": "6EF1FC1F1D6B956DA36AF7F77904B2FE8E580BA3F8BDCE7E93ADFEF80C764736"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapCreation501HostChecks.cs",
-          "Sha256": "A981146C8512250C22A328C45BD6711F49C1F9D8B9160E01BF88F612BD514D97"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapCreationHostChecks.cs",
+          "Sha256": "171AA10DF4C22407BE88BF98FB60F517B2186DC66728D12D50DC943E23204827"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapCreation501HostEntry.cs",
-          "Sha256": "C6A0CEB7ECC7296E7042580714782EE2F1027815D0CDB2DB2EC6761DEBFE2263"
+          "Sha256": "DDD7FED60B833A63A71AF6651F091AA0CB5757357C7A45C37DBA570E9E831A64"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapCreation501HostNames.cs",
-          "Sha256": "D54B47EC3D6F5C748BDC432BDEDF0A054B600954B34249D4E4337064B1F0F047"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapCreationHostNames.cs",
+          "Sha256": "F33FD4EE3033B71C0A94AF742DE7E65B65A1E836E266094DD7A4889F5EACFD90"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapFamily504HostChecks.cs",
-          "Sha256": "5EE14D20D510AD81EB92BB06FFE489193807B26C0BC44035C8602B635C61EC68"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapFamilyHostChecks.cs",
+          "Sha256": "A9BD7D17D14D17BBA83E2596940240F90F8AB28806984190D5CED0967EBF9114"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapFamily504HostEntry.cs",
-          "Sha256": "DADC671F4E4878759CD9DA2F4F53C84790C0C485BA1191C8E2160C5013166AEE"
+          "Sha256": "3DCC7B982A41CD85F027CCF31A104540A8930D37452709A0BA70296D64591B36"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapFamily504HostNames.cs",
-          "Sha256": "CDE319123FA73E2428FBB1DD03CA308659F37F88C16EA677436AF901B242150A"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapFamilyHostNames.cs",
+          "Sha256": "70E6D9334D510E701181A0FB09F37F9869DA0483D9384D3E5B5446C4340D94FB"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapIterator504HostChecks.cs",
-          "Sha256": "264D515DBC7656909971286D4E6354F50B5422377E87197998F3A110929EA773"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapIteratorHostChecks.cs",
+          "Sha256": "4719171046193B8D75705BE32739627C09A992D9012C353B551E11BD7FEB2E48"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapIterator504HostEntry.cs",
-          "Sha256": "D67E34913C2BCB44861E7B0015457C69524F7252CFB71459FC8B4E365F6117DB"
+          "Sha256": "6128CB7A2789523CA96797EAC6A693CC213A24615F49D71757DAE51B641FE08D"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapIterator504HostNames.cs",
-          "Sha256": "C42E63669137FC34277287A99163EC4E66E602382C402FF6CC7EE07F2B1762A3"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapIteratorHostNames.cs",
+          "Sha256": "3CA8C8A8865B681A43E7BE99592C4870FDBB15900D0826451CC6A12A0AF56B51"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterialized505HostChecks.cs",
-          "Sha256": "0B1769FD12F73F718092EB8D00E24F05DC9E07827A4FA601D7CFCB4D7623AA03"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterializedHostChecks.cs",
+          "Sha256": "D30B6F0C3E19F560074D24565B140233DBCB598AF08A0B33706A253AD6E47709"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterialized505HostEntry.cs",
-          "Sha256": "CE000549262C696FB81B20E4A321CCFEA1D73D096735E2F04E0BDF9BEFEEFF63"
+          "Sha256": "943D91378E2C26A9AE4349FC44CE569F8ED2EF1FAAF561BAEA82852932ED8C63"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterialized505HostNames.cs",
-          "Sha256": "8B948CD5E075687B98BA5AEB3944DC0C7DE33E7F5ACED0B120168073E1F5C3B6"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterializedHostNames.cs",
+          "Sha256": "E543D9E92A108E4746DACEE10DF72FEC6E7168722C27834AD0F9A98B21E06B68"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapReview504HostChecks.cs",
-          "Sha256": "1ED369F1ED5B08F59404FA6E71764FDDBD38C185A3AEE5064CF04885B6EAE972"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapReviewHostChecks.cs",
+          "Sha256": "3758914A4881850D69051682746D431EA471CE9F6ABBF6307ED9BA01AC76978B"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapReview504HostEntry.cs",
-          "Sha256": "04A61E2753B1FF4FFE4FF64791BA94A34EE9DC631C7B667A7854C3144FE25467"
+          "Sha256": "8584C4D14B5C7DAA37AD4180333AC070CB22ADEB0E6D24980BFCC8ED8F90F981"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapReview504HostNames.cs",
-          "Sha256": "BB2AD26CB2C740557273DC49997365A639013D03C8E8367B1190821E36EEF526"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapReviewHostNames.cs",
+          "Sha256": "FCC819EB1D624F4969C0FA411B926A7139F2D5789969A3E5ABEA68CE69CEC074"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapValue503HostChecks.cs",
-          "Sha256": "3B4983AB34482048828EB7460DF2CFEBF0E2143B28AFACF3F1EFB5018B3DF839"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapValueHostChecks.cs",
+          "Sha256": "923BAC13EBFB1DF2C56BD7F94E00FA525A502AA796784957AD33098082F4361E"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapValue503HostEntry.cs",
-          "Sha256": "72CF16ACA37EB0AD805C185CC3ADC59D6D0248F4A01EAD290B7750CA8594179D"
+          "Sha256": "DEBFA346ADF7FDCEB5A7F6BB955881BDDDC930ED732B6E946BCF915BEC1FCED5"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapValue503HostNames.cs",
-          "Sha256": "14A85A1B6F99BABD2C0C68C16F716B1ABEA9EB76ADA8594EC7411EEB090613A5"
+          "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeMapValueHostNames.cs",
+          "Sha256": "6F9CC50DC5AD9B201EBC262CC60DFFF9A14BF2A07849A0928231412984DFC5AB"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/Program.cs",
-          "Sha256": "981FB27BD1714915E56C3DAE623EE3E6C40913EB11F076D73531635A0D937B14"
+          "Sha256": "EB92E44459565DDB68191A17C7EF698EC207AD15F77C05AAD00C03E64CE7349D"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/RuntimeQueueStatistics504HostChecks.cs",
-          "Sha256": "62093D3FEDC5005B89AA646BE7A7CE6BB971C0095FA71A0AC1859E7A50CF0D40"
+          "Path": "tools/Native/Erlang.NifNativeBackend/RuntimeQueueStatisticsHostChecks.cs",
+          "Sha256": "75C6498EDC92D11733EB10CE9B9CFC46154017AC67232B34535CA07D84A55222"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/RuntimeQueueStatistics504HostEntry.cs",
-          "Sha256": "B6DF68561AA3E4BB5BCB7C4425B5B963FC1B5A6B86F3F12EAB7F9395563F79A6"
+          "Sha256": "F09C6F6BA3FC09CF658BF531901D9E7D530997A7CFF718973E1E918B07CA62C9"
         },
         {
-          "Path": "tools/Native/Erlang.NifNativeBackend/RuntimeQueueStatistics504HostNames.cs",
-          "Sha256": "63A4B21A51A28DD93C47D6803BDA2E02F1ED1550952D111EDD887F9DDDF0546E"
+          "Path": "tools/Native/Erlang.NifNativeBackend/RuntimeQueueStatisticsHostNames.cs",
+          "Sha256": "6A923CCE50C9BB57B5F36CB49F26FA81DD4D32B4E3B94151579A3FBAC4B524D6"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.ArithmeticOrder.cs",
@@ -2161,7 +2161,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.cs",
-          "Sha256": "FB18D376F3D9E02327C6E2371CEB73A8E0A579D649C669EE153CE066FA0EEDCB"
+          "Sha256": "0F1A505D0B47B76B1F8507922CA19BCC5516DD2DD9F8A4A73D67B4E24931957F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLinuxCapsuleLease.cs",
@@ -2197,19 +2197,19 @@
         "Id": "nif.binary-storage",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "8614F45DF22B222E780CA5A67830C16E34E7DFD59031ABEA64CF0DC4903D583F",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.comparison",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "8614F45DF22B222E780CA5A67830C16E34E7DFD59031ABEA64CF0DC4903D583F",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.windows-loader",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "8614F45DF22B222E780CA5A67830C16E34E7DFD59031ABEA64CF0DC4903D583F",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.windows-loader",
@@ -2234,19 +2234,19 @@
         "Id": "nif.binary-storage",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "BB88BE862E456190564DAEDAA9B0588305F903E174A381935412EDF7AE32A8C7",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.comparison",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "BB88BE862E456190564DAEDAA9B0588305F903E174A381935412EDF7AE32A8C7",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.windows-loader",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "BB88BE862E456190564DAEDAA9B0588305F903E174A381935412EDF7AE32A8C7",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.windows-loader",
@@ -2264,7 +2264,7 @@
         "Id": "nif.map-mutation-iteration",
         "Path": "tools/Native/Erlang.NifNativeBackend/Program.cs",
         "Previous": "5F4BA0CCFC1BE098AAF73E681CAB749C12D8E66CDC5237379BE17CCFD79C2BCB",
-        "Sha256": "981FB27BD1714915E56C3DAE623EE3E6C40913EB11F076D73531635A0D937B14"
+        "Sha256": "EB92E44459565DDB68191A17C7EF698EC207AD15F77C05AAD00C03E64CE7349D"
       }
     ],
     "SourceGuards": 1731,
@@ -2279,7 +2279,7 @@
         "Id": "nif.term-ownership",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.cs",
         "Previous": "52AA8BDB06D8BB924CDAC0B9F26398E53D5CD5BBDA48CF2A9FB889FEDC9FEBE9",
-        "Sha256": "84C34F3A6C90B05A7BB5CF452482E7201610F4EC42981E146A4EA6E1470FE788"
+        "Sha256": "4C64A91220EB925F4EEBFA5F9233B8A7C8907A14780D378A73D48C70DA50C6D4"
       },
       {
         "Id": "nif.independent-environments",
@@ -2291,37 +2291,37 @@
         "Id": "nif.independent-environments",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.cs",
         "Previous": "52AA8BDB06D8BB924CDAC0B9F26398E53D5CD5BBDA48CF2A9FB889FEDC9FEBE9",
-        "Sha256": "84C34F3A6C90B05A7BB5CF452482E7201610F4EC42981E146A4EA6E1470FE788"
+        "Sha256": "4C64A91220EB925F4EEBFA5F9233B8A7C8907A14780D378A73D48C70DA50C6D4"
       },
       {
         "Id": "nif.binary-storage",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "6F5FACD0B5B7370C7F352007C4EF5BCB7512D7D0BC3F3170465D53188F77FDD2",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.sequence-and-type-callbacks",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeTypeCallbacks.cs",
         "Previous": "042FBB3E13629A768FD943FE3D07F8A9AF5D6F393B5485C8DC4C8F5C034F8EFB",
-        "Sha256": "69BD961E88178C067AFAC52C72106D7379FC06E41B3AB6C319214D8C26D6C283"
+        "Sha256": "3F02982503FF994AEE4EFFFE659671D1547D0EDEA0CCE65FF3B35522DD47C81D"
       },
       {
         "Id": "nif.comparison",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "6F5FACD0B5B7370C7F352007C4EF5BCB7512D7D0BC3F3170465D53188F77FDD2",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.map-cardinality",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapSizeCallbacks.cs",
         "Previous": "DB96E5019CA273E1A2F67D156AD0462FEAE306DAE7E946AC630AA1BC4F8B8969",
-        "Sha256": "025989B3728E33AFBAAC57A0CCEDAC67315AA1465D8C25C34EE31448054A72F8"
+        "Sha256": "BCB9D25E2695E42495D7F0237E11F8FCAFA4BB5D68761C7030990A187BAB4121"
       },
       {
         "Id": "nif.windows-loader",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "6F5FACD0B5B7370C7F352007C4EF5BCB7512D7D0BC3F3170465D53188F77FDD2",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       },
       {
         "Id": "nif.windows-loader",
@@ -2333,7 +2333,7 @@
         "Id": "nif.map-mutation-iteration",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapSizeCallbacks.cs",
         "Previous": "DB96E5019CA273E1A2F67D156AD0462FEAE306DAE7E946AC630AA1BC4F8B8969",
-        "Sha256": "025989B3728E33AFBAAC57A0CCEDAC67315AA1465D8C25C34EE31448054A72F8"
+        "Sha256": "BCB9D25E2695E42495D7F0237E11F8FCAFA4BB5D68761C7030990A187BAB4121"
       },
       {
         "Id": "nif.map-mutation-iteration",
@@ -2345,19 +2345,19 @@
         "Id": "nif.map-mutation-iteration",
         "Path": "tools/Native/Erlang.NifNativeBackend/Program.cs",
         "Previous": "6203466C978DFC23489225303BFA64E140134AD999466B6458C5F3E1F23B3646",
-        "Sha256": "981FB27BD1714915E56C3DAE623EE3E6C40913EB11F076D73531635A0D937B14"
+        "Sha256": "EB92E44459565DDB68191A17C7EF698EC207AD15F77C05AAD00C03E64CE7349D"
       },
       {
         "Id": "nif.map-mutation-iteration",
-        "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValue503Callbacks.cs",
+        "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValueCallbacks.cs",
         "Previous": "359B848CBA729BC8C2C5FA80569FE9B36BAAE07CA13DF35212D02A9A4019896D",
-        "Sha256": "59B5EEB47C899D4B3BBCD6ECC091AF61348EA54EEF4AB0D68F8B0AA538BCC490"
+        "Sha256": "413E0C69E7B25B19B838CA44EE9686687A92BBDB9ED6E545969C2393040EF7C9"
       },
       {
         "Id": "nif.map-mutation-iteration",
         "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsCallbacks.cs",
         "Previous": "6F5FACD0B5B7370C7F352007C4EF5BCB7512D7D0BC3F3170465D53188F77FDD2",
-        "Sha256": "E7F5DA257A93A4C6488DAD231530BDDA2FFB173B5D48FECE992875F32B9C0224"
+        "Sha256": "36EB1F23FD10E7B4F40BB64393BB3B5B353C9EF1935DE7F7FCD55976DA252B12"
       }
     ],
     "SourceGuards": 1772,
@@ -2371,9 +2371,9 @@
     "SourceCommit": "25ea23b923a19cdeb09614f5de548f33c5a8ca2e",
     "ChangedBindings": [
       "tools/Native/Erlang.NifNativeBackend/Program.cs",
-      "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValue503Callbacks.cs",
-      "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapGraph504.cs",
-      "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapNode504.cs",
+      "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapValueCallbacks.cs",
+      "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapGraph.cs",
+      "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeMapNode.cs",
       "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.Native504.cs",
       "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.cs"
     ],
@@ -2381,35 +2381,35 @@
       "src/Runtime/Erlang.Runtime.Core/Native/Nif/ProcessRuntime.NativeMapDomain505.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtCursorDispatch.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtCursorView.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndex429.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndexOwner429.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndex.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtIndexOwner.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapIteration.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridge.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapFlatEntries505.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization505.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout505.Equality.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout505.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapFlatEntries.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout.Equality.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OtpMapHashLayoutProtocol.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OtpMapHashState64.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OtpMapRuntimeIdentityProvider.cs",
-      "src/Runtime/Erlang.Terms/Collections/Maps/NativeMapEqualityPlan505.cs",
+      "src/Runtime/Erlang.Terms/Collections/Maps/NativeMapEqualityPlan.cs",
       "src/Runtime/Erlang.Terms/Ordering/TermOrder.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackAdmission.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackDriver.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackAdmission.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackDriver.cs",
       "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackEntry.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapMaterialized505CallbackNames.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapMaterialized505NativeModuleHandle.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackAdmission.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackDriver.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackNames.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapMaterializedNativeModuleHandle.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackAdmission.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackDriver.cs",
       "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackEntry.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapReentry505CallbackNames.cs",
-      "tools/Native/Erlang.NifNativeBackend/MapReentry505NativeModuleHandle.cs",
-      "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicate505HostChecks.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackNames.cs",
+      "tools/Native/Erlang.NifNativeBackend/MapReentryNativeModuleHandle.cs",
+      "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicateHostChecks.cs",
       "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicate505HostEntry.cs",
-      "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicate505HostNames.cs",
-      "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterialized505HostChecks.cs",
+      "tools/Native/Erlang.NifNativeBackend/NifNativeFlatDuplicateHostNames.cs",
+      "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterializedHostChecks.cs",
       "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterialized505HostEntry.cs",
-      "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterialized505HostNames.cs"
+      "tools/Native/Erlang.NifNativeBackend/NifNativeMapMaterializedHostNames.cs"
     ],
     "CurrentBoundSourceFiles": 163,
     "FailedCiRun": 40425957213,
@@ -2437,10 +2437,10 @@
     "CandidateBase": "242c99b5df704d5f0805d5a2eb1b91c182f26ab8",
     "ExplicitMapSources": [
       "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
-      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSize425.cs",
-      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeFrame425.cs",
-      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeGraph528.cs",
-      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizePolicy528.cs",
+      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSize.cs",
+      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeFrame.cs",
+      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizeGraph.cs",
+      "src/Runtime/Erlang.Runtime.Core/Diagnostics/Debug/DebugSharingSizePolicy.cs",
       "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
       "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs",
       "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.DebugSharing425.cs",
@@ -2450,40 +2450,40 @@
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/HamtViewNode.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.LogicalEscape517.cs",
       "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterialization.OwnedPayload517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout505.OwnedPayload517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OwnedFlatMapLookup517.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapMaterializedLayout.OwnedPayload517.cs",
+      "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/OwnedFlatMapLookup.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DebugSharing425.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/CellStorage526Names.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/EncodedMapHeader526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/GuestAdoptionFrame507.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRouting517Names.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRoutingFallback517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedDetachedCopyFrame510.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapEntries517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHamtView517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeader517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeaderKind517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapNodePlan517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayload517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayloadNames517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapRow517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPayloadCopyFrame506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPhysicalWordSnapshot526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermDetachedCopy506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedWordSizeFrame526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraph517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraphUse517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMap517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapNode526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapUse517.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/CellStorageNames.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/EncodedMapHeader.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/GuestAdoptionFrame.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRoutingNames.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/MapRoutingFallback.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedDetachedCopyFrame.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapEntries.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHamtView.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeader.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapHeaderKind.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapNodePlan.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayload.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapPayloadNames.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapRow.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPayloadCopyFrame.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPhysicalWordSnapshot.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermDetachedCopy.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedWordSizeFrame.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraph.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedMapGraphUse.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMap.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapNode.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/PreparedOwnedMapUse.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction.MapFork517.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction514.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.MapFork517.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Source511.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame506.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.DebugWords526.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
@@ -2491,15 +2491,15 @@
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.MapRouting517.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.NativeWords526.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.SharedHamt526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab506.cs",
-      "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm429.OwnedPayload517.cs",
-      "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm429.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab.cs",
+      "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm.OwnedPayload517.cs",
+      "src/Runtime/Erlang.Terms/Collections/Maps/HamtBitmapTerm.cs",
       "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.MapOrigin517.cs",
       "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.OwnedPayload517.cs",
       "src/Runtime/Erlang.Terms/Collections/Maps/MapTerm.cs",
-      "src/Runtime/Erlang.Terms/Storage/IOwnedMapPayload517.cs"
+      "src/Runtime/Erlang.Terms/Storage/IOwnedMapPayload.cs"
     ],
     "WholeMfaContractsPromoted": 0,
     "WholeMapApisPromoted": 0
@@ -2509,17 +2509,17 @@
     "ChangedExistingSourceBindings": [
       "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCallEnvironment.cs",
       "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/CellStorage526Names.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPhysicalWordSnapshot526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer506.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/CellStorageNames.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedPhysicalWordSnapshot.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Source511.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.DebugWords526.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.NativeWords526.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence506.cs"
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs"
     ],
     "AddedSourceBindings": [
       "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLibraryOwner.LoadPrivateData557.cs",
@@ -2532,18 +2532,18 @@
   "CurrentSourceUpdate524": {
     "Scope": "Actual slab bignum digits/getter and immediate import custody; no classification or full-regression promotion",
     "ChangedSourceBindings": [
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer506.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedTermTransfer.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Source511.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.DebugWords526.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap506.cs",
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence506.cs"
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs"
     ],
     "AddedSourceBindings": [
-      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/BoxedInteger559Names.cs",
+      "src/Runtime/Erlang.Runtime.Core/Processes/Memory/BoxedIntegerNames.cs",
       "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Integer559.cs",
-      "src/Runtime/Erlang.Terms/Storage/IOwnedIntegerStorage559.cs"
+      "src/Runtime/Erlang.Terms/Storage/IOwnedIntegerStorage.cs"
     ],
     "ApiBindingCountChanged": false,
     "ClassificationsChanged": false,

@@ -2,6 +2,47 @@ namespace Erlang;
 
 internal static class UnicodeUtilNames
 {
+    internal const string FunctionCasefold = "casefold";
+    internal const string FunctionCp = "cp";
+    internal const string FunctionGc = "gc";
+    internal const string FunctionGetCase = "get_case";
+    internal const string FunctionIsLetterNotPatternSyntax = "is_letter_not_pattern_syntax";
+    internal const string FunctionIsOtherIdContinue = "is_other_id_continue";
+    internal const string FunctionIsOtherIdStart = "is_other_id_start";
+    internal const string FunctionIsWhitespace = "is_whitespace";
+    internal const string FunctionIsWide = "is_wide";
+    internal const string FunctionLookup = "lookup";
+    internal const string FunctionLowercase = "lowercase";
+    internal const string FunctionNfc = "nfc";
+    internal const string FunctionNfd = "nfd";
+    internal const string FunctionNfkc = "nfkc";
+    internal const string FunctionNfkd = "nfkd";
+    internal const string FunctionPatternWhitespace = "pattern_whitespace";
+    internal const string FunctionSpecVersion = "spec_version";
+    internal const string FunctionTitlecase = "titlecase";
+    internal const string FunctionUppercase = "uppercase";
+    internal const string FunctionCpl = "cpl";
+    internal const string FunctionGc1 = "gc_1";
+    internal const string FunctionGcExtPict = "gc_ext_pict";
+    internal const string FunctionGcExtPictZwj = "gc_ext_pict_zwj";
+    internal const string FunctionGcExtend = "gc_extend";
+    internal const string FunctionGcExtend2 = "gc_extend2";
+    internal const string FunctionGcHL = "gc_h_L";
+    internal const string FunctionGcHT = "gc_h_T";
+    internal const string FunctionGcHV = "gc_h_V";
+    internal const string FunctionGcHLvLvt = "gc_h_lv_lvt";
+    internal const string FunctionGcIndic = "gc_indic";
+    internal const string FunctionGcPrepend = "gc_prepend";
+    internal const string FunctionGcRegional = "gc_regional";
+
+    internal const string DataCases = "Cases";
+    internal const string DataCategories = "Categories";
+    internal const string DataEntries = "Entries";
+    internal const string DataPairs = "Pairs";
+    internal const string DataProperties = "Properties";
+    internal const string DataSourceSha256 = "SourceSha256";
+    internal const string DataVersion = "Version";
+
     internal const string Module = "unicode_util";
     internal const string SourceFile = "unicode_util.erl";
     internal const string DataResource = "Erlang.UnicodeUtil.Data";

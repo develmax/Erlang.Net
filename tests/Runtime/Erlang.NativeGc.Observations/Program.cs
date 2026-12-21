@@ -6,9 +6,9 @@ if (args.Length > 0 && args[0] == "--gc-binary818-child")
     return 0;
 }
 
-if (args.Length == 5 && args[0] == AckOriginal425ReplayNames.Command)
+if (args.Length == 5 && args[0] == AckOriginalReplayNames.Command)
 {
-    await AckOriginal425Replay.Run(
+    await AckOriginalReplay.Run(
         args[1],
         args[2],
         args[3],
@@ -18,9 +18,9 @@ if (args.Length == 5 && args[0] == AckOriginal425ReplayNames.Command)
     return 0;
 }
 
-if (args.Length == 5 && args[0] == AckTrace173ReplayNames.Command)
+if (args.Length == 5 && args[0] == AckTraceReplayNames.Command)
 {
-    await AckTrace173Replay.Run(
+    await AckTraceReplay.Run(
         args[1],
         args[2],
         args[3],
@@ -33,36 +33,36 @@ if (args.Length == 5 && args[0] == AckTrace173ReplayNames.Command)
 if (args.Length != 1) throw new ArgumentException("One exact control required");
 Func<Task> body = args[0] switch
 {
-    HostCopy827Names.Mode => HostCopy827Checks.Run,
-    FunctionUnique212Names.Mode => FunctionUnique212Checks.Run,
-    ControlRoot826Names.Mode => ControlRoot826Checks.Run,
-    RegisterCapacity273Names.Mode => RegisterCapacity273Checks.Run,
-    BeamLocation146Names.Mode => BeamLocation146Checks.Run,
-    "literal800" => ModuleLiteral800Checks.Run,
+    HostCopyNames.Mode => HostCopyChecks.Run,
+    FunctionUniqueNames.Mode => FunctionUniqueChecks.Run,
+    ControlRootNames.Mode => ControlRoot826Checks.Run,
+    RegisterCapacityNames.Mode => RegisterCapacityChecks.Run,
+    BeamLocationNames.Mode => BeamLocationChecks.Run,
+    "literal800" => ModuleLiteralChecks.Run,
     "lifetime801" => ModuleLiteral801Checks.PhysicalCustody,
     "empty803" => EmptyTuple803Checks.PhysicalHeaderAndLifetime,
-    "binary805" => ModuleBinary805Checks.Run,
+    "binary805" => ModuleBinaryChecks.Run,
     "halt811" => IntrinsicHalt811Checks.ActualHaltRetiresIntrinsic,
-    "otpLiteral815" => OtpLiteral815Checks.Run,
+    "otpLiteral815" => OtpLiteralChecks.Run,
     "tokenMutable550" => Erlang.NifNativeBackend.MutableSequenceToken550Checks.ActualMutableTokenAndEnclosingRoots,
-    "tokenLiteral814" => SequenceLiteral814Checks.ActualTokenLiteralCustody,
+    "tokenLiteral814" => SequenceLiteralChecks.ActualTokenLiteralCustody,
     "trace817" => Erlang.NifNativeBackend.ReadonlyTrace817Checks.RealCellsLateShareDiscardAndCollectorImport,
     "prefix817" => Erlang.NifNativeBackend.ReadonlyTracePrefix817Checks.ActualAliasProcessInfoAliasOrder,
     "priority817" => Erlang.NifNativeBackend.ReadonlyTracePriority817Checks.ActualPriorityPlacementAndTraceOrder,
     "onheap817" => Erlang.NifNativeBackend.ReadonlyTraceOnHeap817Checks.ActualOnHeapSourceGcAndSelectedShares,
-    "preparedNative810" => PreparedLoader807Checks.Run,
-    "preparedBuilder810" => Prepared810Entry.Builder,
-    "preparedAdmission810" => Prepared810Entry.Admission,
-    "sourceLiteral819" => SourceLiteral819Checks.Run,
-    "sourceParser820" => ParserConstant820Checks.Run,
-    "sourceDeep820" => ParserConstant820Checks.DeepPreparation,
-    "suspensionRoot821" => SuspensionRootLease821Checks.ReserveCommitCancel,
-    SuspensionAck286Names.Mode => SuspensionAck286Checks.RunAll,
-    "resource524Guest" => NativeResource524Checks.ViewAndGuestCollection,
-    "resource524Image" => NativeResource524Checks.PhysicalDestructorPinsImage,
-    BinaryInfo822ControlNames.Mode => BinaryInfo822Checks.Run,
-    BinaryOwner823Names.Mode => BinaryOwner823Checks.Run,
-    "sourceObserver820" => ParserConstant820Checks.OriginalObserver,
+    "preparedNative810" => PreparedLoaderChecks.Run,
+    "preparedBuilder810" => PreparedEntry.Builder,
+    "preparedAdmission810" => PreparedEntry.Admission,
+    "sourceLiteral819" => SourceLiteralChecks.Run,
+    "sourceParser820" => ParserConstantChecks.Run,
+    "sourceDeep820" => ParserConstantChecks.DeepPreparation,
+    "suspensionRoot821" => SuspensionRootLeaseChecks.ReserveCommitCancel,
+    SuspensionAckProfileNames.Mode => SuspensionAckProfileChecks.RunAll,
+    "resource524Guest" => NativeResourceLifetimeChecks.ViewAndGuestCollection,
+    "resource524Image" => NativeResourceLifetimeChecks.PhysicalDestructorPinsImage,
+    BinaryInfoControlNames.Mode => BinaryInfoChecks.Run,
+    BinaryOwnerNames.Mode => BinaryOwnerChecks.Run,
+    "sourceObserver820" => ParserConstantChecks.OriginalObserver,
     _ => throw new ArgumentException("Unknown control")
 };
 try

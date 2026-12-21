@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private RuntimeDriverFrontend422? driverFrontend422;
+    private RuntimeDriverFrontend? driverFrontend422;
     private TaskCompletionSource? driverFrontendInstalling422;
     private bool driverFrontendClosing422;
 
@@ -13,23 +13,23 @@ public sealed partial class ProcessRuntime
             RequireNativePrimitiveRegistration();
             ObjectDisposedException.ThrowIf(driverFrontendClosing422, this);
             if (driverFrontend422 is not null || driverFrontendInstalling422 is not null)
-                throw new InvalidOperationException(DriverParentWireNames422.Invalid);
+                throw new InvalidOperationException(DriverParentWireNames.Invalid);
             driverFrontendInstalling422 = new(TaskCreationOptions.RunContinuationsAsynchronously);
         }
     }
 
     internal async ValueTask InstallDriverFrontend422(
-        DriverFrontendConfiguration422 configuration,
+        DriverFrontendConfiguration configuration,
         CancellationToken cancellation,
-        ErlDriverHostResponseGate1427? responseAdmission = null
+        ErlDriverHostResponseGate? responseAdmission = null
     )
     {
         BeginDriverFrontendInstall422();
-        RuntimeDriverFrontend422? pending = null;
+        RuntimeDriverFrontend? pending = null;
         bool published = false;
         try
         {
-            pending = await RuntimeDriverFrontend422.Create(
+            pending = await RuntimeDriverFrontend.Create(
                 this,
                 gate,
                 configuration,
@@ -74,7 +74,7 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             body = null!;
-            if (module != DdllParentAtoms422.Module || driverFrontend422 is null || driverFrontendClosing422) return false;
+            if (module != DdllParentAtoms.Module || driverFrontend422 is null || driverFrontendClosing422) return false;
 
             return driverFrontend422.CreateDdllBodies().TryGetValue((function, arity), out body!);
         }
@@ -85,7 +85,7 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             RequireDriverParentActor422(context);
-            (driverFrontend422 ?? throw new InvalidOperationException(DriverParentWireNames422.Invalid)).RequireReady();
+            (driverFrontend422 ?? throw new InvalidOperationException(DriverParentWireNames.Invalid)).RequireReady();
         }
     }
 
@@ -109,7 +109,7 @@ public sealed partial class ProcessRuntime
     private Task DriverFrontendProcessRetirement422(
         ProcessContext context,
         Task previous,
-        RuntimeProcessPayload641? reason641 = null
+        RuntimeProcessPayload? reason641 = null
     )
     {
         if (driverFrontend422 is null && driverFrontendInstalling422 is null) return previous;

@@ -25,13 +25,13 @@ public sealed partial class ProcessRuntime
             RequireBeamfileActor418(caller);
             // Pinned native checks the genuine registered local kernel before arguments.
             ProcessContext? kernel = ReadNativeDistributionKernel429();
-            if (kernel is null) return Term.A(DistChannel429Names.BadArgument);
+            if (kernel is null) return Term.A(DistChannelNames.BadArgument);
             if (node is not Atom remote || !DistributionNodeIdentity.IsValid(remote) || remote.Name == Node
              || controller is not (Pid or PortTerm) || options is not TupleTerm { Items.Count: 2 } tuple
              || tuple.Items[0] is not Integer flags || flags.Value < 0 || flags.Value > ulong.MaxValue
              || tuple.Items[1] is not Integer creation || creation.Value < 0 || creation.Value > uint.MaxValue
-             || !DistributionCapabilityProfile429.HasMandatory((ulong)flags.Value)) return Term.A(DistChannel429Names.BadArgument);
-            if (DistributionCapabilityProfile429.HasUnsupported((ulong)flags.Value)) throw new NotSupportedException(DistChannel429Names.FlagsFrontier);
+             || !DistributionCapabilityProfile429.HasMandatory((ulong)flags.Value)) return Term.A(DistChannelNames.BadArgument);
+            if (DistributionCapabilityProfile429.HasUnsupported((ulong)flags.Value)) throw new NotSupportedException(DistChannelNames.FlagsFrontier);
             if (controller is PortTerm port) return distributionPending?.CreateNativePortChannel457(
                 caller,
                 remote,
@@ -40,11 +40,11 @@ public sealed partial class ProcessRuntime
                 (ulong)flags.Value,
                 (uint)creation.Value
             )
-                ?? Term.A(DistChannel429Names.BadArgument);
+                ?? Term.A(DistChannelNames.BadArgument);
             var pid = (Pid)controller;
-            if (pid.LocalIdentity is not null && !ReferenceEquals(pid.LocalIdentity, LocalIdentity)) throw new InvalidOperationException(DistChannel429Names.Foreign);
+            if (pid.LocalIdentity is not null && !ReferenceEquals(pid.LocalIdentity, LocalIdentity)) throw new InvalidOperationException(DistChannelNames.Foreign);
             ProcessContext? target = ReadNativeDistributionController429(pid);
-            if (target is null || distributionPending is null) return Term.A(DistChannel429Names.BadArgument);
+            if (target is null || distributionPending is null) return Term.A(DistChannelNames.BadArgument);
 
             return distributionPending.CreateNativePidChannel429(
                 caller,

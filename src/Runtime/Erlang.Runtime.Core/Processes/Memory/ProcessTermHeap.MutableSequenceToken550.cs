@@ -1,13 +1,13 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // A typed private token is mutable metadata, even when its first payload
     // happens to contain only small integers and atoms. Never certify it.
     internal TupleTerm CreateMutableSequenceToken550(SequenceTraceToken token)
     {
         if (!Monitor.IsEntered(Gate))
-            throw new InvalidOperationException(CellStorage526Names.GateRequired);
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
         SequenceTraceToken snapshot = SequenceTraceToken.FromPortable((TupleTerm)token.ToTerm());
         Term[] children =
         [
@@ -20,7 +20,7 @@ internal sealed partial class ProcessTermHeap506
 
         return new TupleTerm(AllocateEncoded526(
             children,
-            [EncodedMapHeader526.Tuple(SequenceTraceRootNames.Arity)],
+            [EncodedMapHeader.Tuple(SequenceTraceRootNames.Arity)],
             immutablePlainClosure550: false,
             mutableSequenceToken814: true
         ));

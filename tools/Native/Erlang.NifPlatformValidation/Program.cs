@@ -157,7 +157,7 @@ Check(
                 architecture,
                 8
             ))
-            throw new InvalidOperationException("64-bit target rejected");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.RejectedTarget);
     }
     if (!NifNativePlatformPolicy.Supports(
         true,
@@ -177,7 +177,7 @@ Check(
             Architecture.X64,
             8
         ))
-        throw new InvalidOperationException("Unsupported ABI admitted");
+        throw new InvalidOperationException(NifPlatformValidationDiagnostics.UnsupportedAbi);
 }
 );
 
@@ -189,7 +189,7 @@ Check(
         || Marshal.SizeOf<NifNativeAbiFunction>() != NifNativeAbi.FunctionBytes
         || Marshal.SizeOf<NifNativeBinaryDescriptor>() != NifNativeAbi.BinaryDescriptorBytes
         || Marshal.SizeOf<NifNativeBridgeTable>() != NifNativeAbi.BridgeTableBytes)
-        throw new InvalidOperationException("Host managed ABI differs from declared native layout");
+        throw new InvalidOperationException(NifPlatformValidationDiagnostics.LayoutMismatch);
 }
 );
 
@@ -204,12 +204,12 @@ Check(
             ? NifNativeCapsuleLayout.Arm64Machine : NifNativeCapsuleLayout.X64Machine;
         if (BinaryPrimitives.ReadUInt16LittleEndian(capsule.AsSpan(18, 2)) != expected
             || BinaryPrimitives.ReadUInt64LittleEndian(capsule.AsSpan(112, 8)) != (ulong)Environment.SystemPageSize)
-            throw new InvalidOperationException("ELF capsule architecture/page alignment differs from the host profile");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.InvalidElfProfile);
     }
     try
     {
         NifNativeElfCapsule.Create(Architecture.Arm, "/bridge.so"u8.ToArray(), "/nif.so"u8.ToArray());
-        throw new InvalidOperationException("Unsupported ELF architecture was accepted");
+        throw new InvalidOperationException(NifPlatformValidationDiagnostics.UnsupportedArchitecture);
     }
     catch (PlatformNotSupportedException)
     {
@@ -224,7 +224,7 @@ Check(
     try
     {
         NifNativePlatformLoader.OpenNifLibrary(null, Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".so"), false);
-        throw new InvalidOperationException("Missing library was admitted");
+        throw new InvalidOperationException(NifPlatformValidationDiagnostics.MissingLibrary);
     }
     catch (NifNativeLoadStageException)
     {

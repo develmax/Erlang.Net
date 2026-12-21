@@ -31,4 +31,7 @@
   <ItemGroup><EmbeddedResource Include="Fixtures/ClosedWait480/*" LogicalName="Erlang.Otp.Gui.Library.Tests.ClosedWait480.%(Filename)%(Extension)" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="Fixtures/Comparison482/*" LogicalName="Erlang.Otp.Gui.Library.Tests.Comparison482.%(Filename)%(Extension)" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="Fixtures/Receive483/*" LogicalName="Erlang.Otp.Gui.Library.Tests.Receive483.%(Filename)%(Extension)" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
+  </ItemGroup>
 </Project>

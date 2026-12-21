@@ -13,7 +13,7 @@ public static class MailboxPolicyReversalChecks
 
     private static async Task Run(bool owned)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
+        await using var runtime = NativeOwnedProfile.Create(owned);
         var ready = new TaskCompletionSource<ProcessContext>(TaskCreationOptions.RunContinuationsAsynchronously);
         var reverse = Signal();
         var reversed = Signal();
@@ -32,15 +32,15 @@ public static class MailboxPolicyReversalChecks
             {
                 ready.TrySetResult(context);
                 await reverse.Task.WaitAsync(context.Cancellation);
-                await Set(context, ProcessMessageQueueDataMode411.OffHeap, ProcessMessageQueueDataMode411.OnHeap);
-                await Set(context, ProcessMessageQueueDataMode411.OnHeap, ProcessMessageQueueDataMode411.OffHeap);
+                await Set(context, ProcessMessageQueueDataMode.OffHeap, ProcessMessageQueueDataMode.OnHeap);
+                await Set(context, ProcessMessageQueueDataMode.OnHeap, ProcessMessageQueueDataMode.OffHeap);
                 reversed.TrySetResult();
                 await offAgain.Task.WaitAsync(context.Cancellation);
-                await Set(context, ProcessMessageQueueDataMode411.OffHeap, ProcessMessageQueueDataMode411.OnHeap);
+                await Set(context, ProcessMessageQueueDataMode.OffHeap, ProcessMessageQueueDataMode.OnHeap);
                 _ = context.Mailbox.Count; // REAL control admission/move, no private mutation.
                 offMoved.TrySetResult();
                 await onAgain.Task.WaitAsync(context.Cancellation);
-                await Set(context, ProcessMessageQueueDataMode411.OnHeap, ProcessMessageQueueDataMode411.OffHeap);
+                await Set(context, ProcessMessageQueueDataMode.OnHeap, ProcessMessageQueueDataMode.OffHeap);
                 onRequested.TrySetResult();
                 await gc.Task.WaitAsync(context.Cancellation);
                 _ = context.CollectOwnedGeneration508(true);
@@ -73,8 +73,8 @@ public static class MailboxPolicyReversalChecks
             Require(ReferenceEquals(MailboxBackingProbe.Storage(initial.Value)!.Owner, context.TermHeap506));
             reverse.TrySetResult();
             await reversed.Task.WaitAsync(MailboxBackingCaseNames.Deadline);
-            Require(context.Mailbox.MessageQueueData411 == ProcessMessageQueueDataMode411.OnHeap
-                && context.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode411.OffHeap);
+            Require(context.Mailbox.MessageQueueData411 == ProcessMessageQueueDataMode.OnHeap
+                && context.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode.OffHeap);
             runtime.Send(actor.Pid, second);
             var mixed = Read(context.Mailbox);
             Require(mixed.Length == 2 && mixed[0].Value.Equals(first) && mixed[1].Value.Equals(second)
@@ -123,35 +123,35 @@ public static class MailboxPolicyReversalChecks
         }
         if (failure is not null) ExceptionDispatchInfo.Capture(failure).Throw();
 
-        async Task Set(ProcessContext context, ProcessMessageQueueDataMode411 mode, ProcessMessageQueueDataMode411 expected)
+        async Task Set(ProcessContext context, ProcessMessageQueueDataMode mode, ProcessMessageQueueDataMode expected)
         {
             Term old = await runtime.Modules.Call(
                 context,
                 ErlangModuleNames.Module,
                 ErlangModuleNames.ProcessFlag,
-                Term.A(ProcessMessageQueueDataNames411.Flag),
-                ProcessMessageQueueData411.Atom(mode)
+                Term.A(ProcessMessageQueueDataNames.Flag),
+                ProcessMessageQueueData.Atom(mode)
             );
-            Require(old.Equals(ProcessMessageQueueData411.Atom(expected)));
+            Require(old.Equals(ProcessMessageQueueData.Atom(expected)));
         }
     }
 
-    private static (Term Value, MailboxPayloadLease593 Work)[] Read(Mailbox mailbox)
+    private static (Term Value, MailboxPayloadLease Work)[] Read(Mailbox mailbox)
     {
         const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
         object gate = typeof(Mailbox).GetField(MailboxBackingCaseNames.GateField, members)!.GetValue(mailbox)!;
         lock (gate)
         {
-            var result = new List<(Term, MailboxPayloadLease593)>();
+            var result = new List<(Term, MailboxPayloadLease)>();
             var entries = (IEnumerable)typeof(Mailbox).GetField(MailboxBackingCaseNames.MessagesField, members)!.GetValue(mailbox)!;
             foreach (object entry in entries)
             {
                 Type type = entry.GetType();
                 if ((bool)type.GetProperty(MailboxPolicyConversionCaseNames.ControlProperty)!.GetValue(entry)! || type.GetProperty(MailboxPolicyConversionCaseNames.AdmissionProperty)!.GetValue(entry) is not null) continue;
                 Term value = (Term)type.GetProperty(MailboxBackingCaseNames.ValueProperty)!.GetValue(entry)!;
-                var custody = (MailboxEntryCustody593?)type.GetProperty(MailboxBackingCaseNames.CustodyProperty)!.GetValue(entry);
+                var custody = (MailboxEntryCustody?)type.GetProperty(MailboxBackingCaseNames.CustodyProperty)!.GetValue(entry);
                 Require(custody is not null);
-                var work = (MailboxPayloadLease593)typeof(MailboxEntryCustody593)
+                var work = (MailboxPayloadLease)typeof(MailboxEntryCustody)
                     .GetField(MailboxBackingCaseNames.WorkField, members)!.GetValue(custody)!;
                 result.Add((value, work));
             }

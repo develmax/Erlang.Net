@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // Capability is the exact private tuple owned by SequenceTraceStorage.
     // It is never returned as a language token and must not be used on an
@@ -10,7 +10,7 @@ internal sealed partial class ProcessTermHeap506
         lock (Gate)
         {
             if (!ReferenceEquals(previous.PhysicalTuple, tuple) ||
-                tuple.OwnedStorage506 is not ProcessTermSequence506 block ||
+                tuple.OwnedStorage506 is not ProcessTermSequence block ||
                 !IsOwnedLocal(tuple) || block.Count != SequenceTraceRootNames.Arity || block.HeaderWords526 != 1
                 || block.HasImmutablePlainClosure550 || block.HasImmutableNoBackingClosure192
                 || block.HasImmutableNoBinaryClosure192 || !block.IsMutableSequenceToken814 ||

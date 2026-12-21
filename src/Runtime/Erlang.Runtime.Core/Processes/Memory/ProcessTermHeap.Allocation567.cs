@@ -1,8 +1,8 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
-    internal ProcessTermAllocationSnapshot567 AllocationSnapshot567
+    internal ProcessTermAllocationSnapshot AllocationSnapshot567
     {
         get
         {

@@ -8,7 +8,7 @@ public sealed partial class RuntimeDistributionPending
         uint connectionId,
         TupleTerm control,
         Pid sender,
-        RuntimeProcessPayload641? custody641 = null
+        RuntimeProcessPayload? custody641 = null
     )
     {
         lock (gate)
@@ -17,7 +17,7 @@ public sealed partial class RuntimeDistributionPending
                 return;
             var resource = runtime.ReferenceResources.AcquireDistributionEntry(entry.Reference)
                 ?? throw new InvalidOperationException(DistributionOutputLifecycleDiagnostics.Retired);
-            RuntimeProcessPayload641? output641 = null;
+            RuntimeProcessPayload? output641 = null;
             DistributionOutputTicket? reserved641 = null;
             try
             {
@@ -72,7 +72,7 @@ public sealed partial class RuntimeDistributionPending
         TupleTerm control,
         Pid sender,
         LocalNodeSnapshot snapshot,
-        RuntimeProcessPayload641? output641
+        RuntimeProcessPayload? output641
     )
     {
         Exception? failure = null;

@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    internal ValueTask<T?> ReceiveBeamAdmitted593<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission593? admission593 = null) where T : class =>
+    internal ValueTask<T?> ReceiveBeamAdmitted593<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission? admission593 = null) where T : class =>
         ReceiveBeamSelectionAdmitted593(
             select,
             timeout,
@@ -10,7 +10,7 @@ public sealed partial class ProcessContext
             admission593
         );
 
-    internal ValueTask<T?> ReceiveBeamGuardAdmitted593<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission593? admission593 = null) where T : class =>
+    internal ValueTask<T?> ReceiveBeamGuardAdmitted593<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission? admission593 = null) where T : class =>
         ReceiveBeamSelectionAdmitted593(
             select,
             timeout,
@@ -22,7 +22,7 @@ public sealed partial class ProcessContext
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         bool rescanRemovedCandidate,
-        MailboxSelectionAdmission593? admission593
+        MailboxSelectionAdmission? admission593
     ) where T : class
     {
         Runtime.ThrowIfHalted();

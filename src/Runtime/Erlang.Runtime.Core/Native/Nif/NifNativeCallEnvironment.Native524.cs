@@ -18,7 +18,7 @@ internal sealed unsafe partial class NifNativeCallEnvironment
             {
                 nativeStaticRoots524 ??= new(ReferenceEqualityComparer.Instance);
                 if (nativeStaticRoots524.Contains(term)) continue;
-                IDisposable? lease = NativeResourceRoots524.RetainGraph524(term, Runtime, guestRoots516 is not null);
+                IDisposable? lease = NativeResourceRoots.RetainGraph524(term, Runtime, guestRoots516 is not null);
                 if (lease is not null)
                 {
                     try
@@ -39,7 +39,7 @@ internal sealed unsafe partial class NifNativeCallEnvironment
                 && retainedNativePending524?.Contains(node) != true
                 && seen.Add(node))
             {
-                stablePending &= node is NifNativeTupleNode or NifNativeConsNode or NifNativeBinaryNode or NifNativeMapNode504;
+                stablePending &= node is NifNativeTupleNode or NifNativeConsNode or NifNativeBinaryNode or NifNativeMapNode;
                 for (int index = node.ChildCount - 1; index >= 0; index--)
                     pending.Push(node.Child(index));
             }

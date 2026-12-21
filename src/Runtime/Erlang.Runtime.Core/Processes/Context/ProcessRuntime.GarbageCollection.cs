@@ -16,11 +16,11 @@ public sealed partial class ProcessRuntime
             return Term.A(ErlangBooleanAtoms.True);
         }
         if (System.Threading.Monitor.IsEntered(gate) || requester.Mailbox.DeferredGateHeld)
-            throw new InvalidOperationException(RuntimeActorControlNames428.Foreign);
+            throw new InvalidOperationException(RuntimeActorControlNames.Foreign);
         Term requestId = options.Async ? options.RequestId : MakeReference();
         // Capture while caller inputs are genuinely live and before R/M. This
         // runtime-owned queued operation outlives caller frame/cancellation.
-        var custody = RuntimeProcessPayload641.Prepare641(this, null, requestId);
+        var custody = RuntimeProcessPayload.Prepare641(this, null, requestId);
         ProcessGarbageCollectionRequest request;
         try
         {

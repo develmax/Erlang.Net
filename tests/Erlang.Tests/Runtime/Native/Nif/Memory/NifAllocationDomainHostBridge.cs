@@ -67,7 +67,7 @@ internal sealed class NifAllocationDomainHostBridge : IAsyncDisposable
                 NifAllocationDomainHostNames.Statics
             )!;
             // Allocate and validate the adapter before the real grant exists.
-            var admission = new NifAllocationDomainHostAdmission628(acquire.ReturnType);
+            var admission = new NifAllocationDomainHostAdmission(acquire.ReturnType);
             object?[] arguments = [cancellation];
             admission.Bind(Invoke(acquire, null, arguments)!);
             // Forward the actual admission awaiter: its GetResult claims the

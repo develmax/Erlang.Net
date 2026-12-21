@@ -1,3 +1,3 @@
 using Erlang;
 
-Environment.Exit(await ErlDriverHostServer420.RunAsync(args));
+Environment.Exit(await ErlDriverHostServer.RunAsync(args));

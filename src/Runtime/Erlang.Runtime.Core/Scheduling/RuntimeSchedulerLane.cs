@@ -8,7 +8,7 @@ internal sealed class RuntimeSchedulerLane(int identity)
     internal long WallTimeOrigin { get; set; }
     internal long WallTimeActiveStarted { get; set; }
     internal long WallTimeActiveTicks { get; set; }
-    internal LinkedList<RuntimeSchedulerAuxiliary420> Auxiliary420 { get; } = new();
+    internal LinkedList<RuntimeSchedulerAuxiliary> Auxiliary420 { get; } = new();
     internal bool AuxiliaryRunning420 { get; set; }
     internal bool HasRunningWork420 => Running is not null || AuxiliaryRunning420;
     internal bool Pumping { get; set; }

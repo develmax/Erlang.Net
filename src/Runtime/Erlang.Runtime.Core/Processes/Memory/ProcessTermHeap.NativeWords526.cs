@@ -1,8 +1,8 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
-    internal OwnedPhysicalWordSnapshot526 PhysicalWordSnapshot526
+    internal OwnedPhysicalWordSnapshot PhysicalWordSnapshot526
     {
         get
         {
@@ -19,23 +19,23 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal ProcessTermSequence506 AllocateNativeHeader526(nuint[] words)
+    internal ProcessTermSequence AllocateNativeHeader526(nuint[] words)
     {
         if (!Monitor.IsEntered(Gate))
-            throw new InvalidOperationException(CellStorage526Names.GateRequired);
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
         nuint[] snapshot = (nuint[])words.Clone();
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(snapshot.Length);
 
         return AllocateEncoded526([], snapshot);
     }
 
-    internal void ReleaseRegisteredHeader526(ProcessTermSequence506 payload)
+    internal void ReleaseRegisteredHeader526(ProcessTermSequence payload)
     {
         if (!Monitor.IsEntered(Gate))
-            throw new InvalidOperationException(CellStorage526Names.GateRequired);
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
         if (!ReferenceEquals(payload.Owner, this) || payload.Count != 0
             || !blocks.TryGetValue(payload.Identity, out var current) || !ReferenceEquals(current, payload))
-            throw new ObjectDisposedException(nameof(ProcessTermSequence506));
+            throw new ObjectDisposedException(nameof(ProcessTermSequence));
         ReleaseAllocation519(payload.Slab, payload.AllocationOffset526, payload.AllocationWords526);
         blocks.Remove(payload.Identity);
         ReleaseLiteralBlock801(payload.Identity);

@@ -12,13 +12,13 @@ internal sealed partial class ProcessTracing
                 // matching weak metadata, session liveness and directory membership.
                 _ = ResolveTraceSession425(descriptor, false);
             }
-            catch (TraceValidation425)
+            catch (TraceValidation)
             {
                 // system_monitor has plain BADARG in the pinned source; it does
                 // not reuse trace_info's session error_info metadata.
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             }
-            throw new NotSupportedException(InternalProcessMonitorNames425.Unsupported);
+            throw new NotSupportedException(InternalProcessMonitorNames.Unsupported);
         }
     }
 }

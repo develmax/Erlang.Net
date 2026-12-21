@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class HostDistribution
 {
-    internal HostDistributionHandle AttachNative457(string channel, NativeDistributionBinding457 binding)
+    internal HostDistributionHandle AttachNative457(string channel, NativeDistributionBinding binding)
     {
         lock (gate)
         {
@@ -16,7 +16,7 @@ public sealed partial class HostDistribution
         }
     }
 
-    internal HostDistributionBuffer? TakeNative457(HostDistributionHandle handle, NativeDistributionBinding457 binding)
+    internal HostDistributionBuffer? TakeNative457(HostDistributionHandle handle, NativeDistributionBinding binding)
     {
         lock (gate)
         {
@@ -28,7 +28,7 @@ public sealed partial class HostDistribution
         }
     }
 
-    internal void RecordNativeInput457(HostDistributionHandle handle, NativeDistributionBinding457 binding)
+    internal void RecordNativeInput457(HostDistributionHandle handle, NativeDistributionBinding binding)
     {
         lock (gate)
         {

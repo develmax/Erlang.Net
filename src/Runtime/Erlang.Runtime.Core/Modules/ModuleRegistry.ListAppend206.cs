@@ -7,23 +7,23 @@ public sealed partial class ModuleRegistry
     {
         if (function is not (ErlangOperators.Append or ErlangBasicBifNames.Append))
             throw new ArgumentException(nameof(function));
-        ErlangFunction body = ErlangListAppend206.Invoke;
+        ErlangFunction body = ErlangListAppend.Invoke;
         Register(
             ErlangModuleNames.Module,
             function,
-            ErlangListAppend206Names.Arity,
+            ErlangListAppendNames.Arity,
             body
         );
         lock (gate)
         {
-            var key = (ErlangModuleNames.Module, function, ErlangListAppend206Names.Arity);
+            var key = (ErlangModuleNames.Module, function, ErlangListAppendNames.Arity);
             if (owningRuntime is not null && functions.TryGetValue(key, out var selected)
                 && ReferenceEquals(selected, body) && !sourceOwners.ContainsKey(key))
                 ownedBindings507[key] = new(
                     body,
                     codeImages[ErlangModuleNames.Module],
                     null,
-                    OwnedBindingKind507.LocalListAppend
+                    OwnedBindingKind.LocalListAppend
                 );
         }
     }

@@ -10,12 +10,12 @@ public static class NativeRecordHeapChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             await CpuStatisticsAccess.Actor<Term>(
                 runtime,
                 async context =>
             {
-                var heap = new ProcessTermHeap506(runtime);
+                var heap = new ProcessTermHeap(runtime);
                 try
                 {
                     using var frame = heap.Enter();
@@ -23,7 +23,7 @@ public static class NativeRecordHeapChecks
                     NativeRecordTerm input = Input();
                     frame.SetPrepared(slot, input);
                     var value = (NativeRecordTerm)frame.Read(slot);
-                    ProcessTermSequence506 block = Inspect(heap, value);
+                    ProcessTermSequence block = Inspect(heap, value);
                     Require(value.Equals(input) && !ReferenceEquals(value.Values[0], input.Values[0]) && !ReferenceEquals(value.Values[1], input.Values[1]));
                     TupleTerm definition = heap.ReadRecordDefinition(block);
                     var order = (TupleTerm)definition.Items[0];
@@ -38,7 +38,7 @@ public static class NativeRecordHeapChecks
                         out ulong words
                     ) && words == NativeRecordHeapCaseNames.LocalTwoFieldWords);
                     Require(heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 0);
-                    NativeRecordTerm escaped = (NativeRecordTerm)OwnedTermDetachedCopy506.CopyAtomics586(runtime, value, true);
+                    NativeRecordTerm escaped = (NativeRecordTerm)OwnedTermDetachedCopy.CopyAtomics586(runtime, value, true);
                     Require(Storage(escaped) is null && escaped.Equals(input));
                     frame.Clear(slot);
                     var collected = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
@@ -63,9 +63,9 @@ public static class NativeRecordHeapChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
-            var source = new ProcessTermHeap506(runtime);
-            var target = new ProcessTermHeap506(runtime);
+            await using var runtime = NativeOwnedProfile.Create(owned);
+            var source = new ProcessTermHeap(runtime);
+            var target = new ProcessTermHeap(runtime);
             try
             {
                 using var first = source.Enter();
@@ -76,14 +76,14 @@ public static class NativeRecordHeapChecks
                 var original = (NativeRecordTerm)first.Read(a);
                 using (var transfer = source.Prepare(first, original)) second.SetPrepared(b, transfer.Portable);
                 var copied = (NativeRecordTerm)second.Read(b);
-                ProcessTermSequence506 firstBlock = Inspect(source, original), secondBlock = Inspect(target, copied);
+                ProcessTermSequence firstBlock = Inspect(source, original), secondBlock = Inspect(target, copied);
                 Require(!ReferenceEquals(firstBlock, secondBlock) && copied.Equals(input)
                     && !ReferenceEquals(copied.Values[0], original.Values[0]) && !ReferenceEquals(copied.Values[1], original.Values[1]));
                 first.Clear(a);
                 Require(source.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == NativeRecordHeapCaseNames.LocalTwoFieldWords);
                 RequireStale(() => _ = original.Name);
                 Require(copied.Equals(input) && target.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 0);
-                NativeRecordTerm escaped = (NativeRecordTerm)OwnedTermDetachedCopy506.CopyAtomics586(runtime, copied, true);
+                NativeRecordTerm escaped = (NativeRecordTerm)OwnedTermDetachedCopy.CopyAtomics586(runtime, copied, true);
                 second.Clear(b);
                 Require(target.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == NativeRecordHeapCaseNames.LocalTwoFieldWords);
                 RequireStale(() => _ = copied.Values);
@@ -103,7 +103,7 @@ public static class NativeRecordHeapChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(NativeRecordHeapCaseNames.Program, NativeRecordHeapCaseNames.File);
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
             var phases = new List<int>();
             runtime.Modules.Register(
@@ -153,9 +153,9 @@ public static class NativeRecordHeapChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(NativeRecordHeapCaseNames.Program, NativeRecordHeapCaseNames.File);
-            var runtime = NativeOwned516Profile.Create(owned);
+            var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
-            var ready = new TaskCompletionSource<(ProcessTermHeap506 Heap, ProcessTermSequence506 Record, Task Unwound)>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var ready = new TaskCompletionSource<(ProcessTermHeap Heap, ProcessTermSequence Record, Task Unwound)>(TaskCreationOptions.RunContinuationsAsynchronously);
             runtime.Modules.Register(
                 NativeRecordHeapCaseNames.Probe,
                 NativeRecordHeapCaseNames.Check,

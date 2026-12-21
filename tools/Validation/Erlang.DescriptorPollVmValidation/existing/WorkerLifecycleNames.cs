@@ -12,7 +12,7 @@ internal static class WorkerLifecycleNames
     internal const string Failure = "Actual worker startup, physical join or owned-resource rollback differs";
     internal const string Policy = "Erlang.RuntimeWorkerCreationPolicy";
     internal const string Dispatcher = "Erlang.RuntimeActorDispatcher";
-    internal const string DirtyOwner = "Erlang.DirtyNativeOwner419";
+    internal const string DirtyOwner = "Erlang.DirtyNativeOwner";
     internal const string Normal = "normal";
     internal const string DirtyCpu = "dirty-cpu";
     internal const string DirtyIo = "dirty-io";

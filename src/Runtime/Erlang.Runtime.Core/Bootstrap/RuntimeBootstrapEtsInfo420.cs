@@ -6,7 +6,7 @@ public static class RuntimeBootstrapEtsInfo420
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
-        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(EtsInfoNames420.Foreign, nameof(registry));
+        if (!ReferenceEquals(runtime.Modules, registry)) throw new ArgumentException(EtsInfoNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         // The exact allocator admission belongs to memory measurement. Installing
         // the other ETS information operations must not require that provider.

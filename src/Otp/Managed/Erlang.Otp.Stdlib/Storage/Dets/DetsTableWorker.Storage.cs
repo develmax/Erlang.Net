@@ -20,7 +20,7 @@ internal sealed partial class DetsTableWorker
             {
                 case Nil: break;
                 case Cons cell: pendingNames.Push(cell.Tail); pendingNames.Push(cell.Head); break;
-                case Integer character when character.Value > 0 && character.Value <= 0x10ffff && Rune.IsValid((int)character.Value):
+                case Integer character when character.Value > 0 && character.Value <= UnicodeNames.Maximum && Rune.IsValid((int)character.Value):
                     text.Append(new Rune((int)character.Value));
                     break;
                 default: throw new DetsFileException(DetsFailureNames.InvalidArgument);
@@ -304,7 +304,7 @@ internal sealed partial class DetsTableWorker
             FileNotFoundException or DirectoryNotFoundException => DetsFailureNames.NoEntry,
             UnauthorizedAccessException => DetsFailureNames.AccessDenied,
             ArgumentException => DetsFailureNames.InvalidArgument,
-            IOException io when (io.HResult & 0xffff) is 112 or 39 => DetsFailureNames.NoSpace,
+            IOException io when (io.HResult & DetsFailureNames.Win32CodeMask) is DetsFailureNames.DiskFull or DetsFailureNames.HandleDiskFull => DetsFailureNames.NoSpace,
             _ => DetsFailureNames.IoError
         };
 

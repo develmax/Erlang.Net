@@ -7,7 +7,7 @@ public static class RuntimeBootstrapEtsDeletion
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(RuntimeEtsSelectDeleteNames412.Foreign, nameof(registry));
+            throw new ArgumentException(RuntimeEtsSelectDeleteNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallBootstrapEtsDeletion(runtime);
     }

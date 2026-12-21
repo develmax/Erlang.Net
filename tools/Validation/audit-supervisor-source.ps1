@@ -18,7 +18,7 @@ try {
         $rows += [ordered]@{Path=$check.Local.Replace('\','/');Upstream=$check.Upstream;GitBlob=$actual;Sha256=(Get-FileHash -LiteralPath $check.Local).Hash}
     }
     $managed = @(Get-ChildItem src/Otp/Managed/Erlang.Otp.Stdlib/Processes/Supervision -Filter 'Supervisor*.cs' | Where-Object {
-        $_.Name -notin 'Supervisor.cs','SupervisorAtoms.cs','SupervisorConfiguration.cs','SupervisorErrorReasons.cs','SupervisorHandle.cs','SupervisorInspection456.cs','SupervisorMessageTags.cs'
+        $_.Name -notin 'Supervisor.cs','SupervisorAtoms.cs','SupervisorConfiguration.cs','SupervisorErrorReasons.cs','SupervisorHandle.cs','SupervisorInspection.cs','SupervisorMessageTags.cs'
     } | ForEach-Object {
         [ordered]@{Path=[IO.Path]::GetRelativePath($repository,$_.FullName).Replace('\','/');Sha256=(Get-FileHash $_.FullName).Hash}
     })

@@ -11,7 +11,7 @@ internal sealed partial class RuntimeMicrostateRequest
     private readonly List<RuntimeMicrostateSnapshot> snapshots = new();
     private readonly List<Exception> failures = new();
     private StatisticsTrapRequest? statisticsTrap;
-    private NativeResourceMicrostateWork989? auxiliary989;
+    private NativeResourceMicrostateWork? auxiliary989;
     internal int ReplyCount => checked(normalCapacity + (auxiliary989 is null ? 0 : 1) + (Action == RuntimeMicrostateAction.Gather ? checked(Unmanaged.Length + remoteCount1171) : 0));
     internal RuntimeMicrostateAction Action { get; }
     internal bool Previous { get; set; }
@@ -29,17 +29,17 @@ internal sealed partial class RuntimeMicrostateRequest
     internal void ReserveUnmanaged(int count)
     {
         snapshots.EnsureCapacity(checked(normalCapacity + count + (auxiliary989 is null ? 0 : 1) + (Action == RuntimeMicrostateAction.Gather ? remoteCount1171 : 0)));
-        failures.EnsureCapacity(checked(count + remoteCount1171 + RuntimeMicrostateOperationNames1171.SourceFailureReserve));
+        failures.EnsureCapacity(checked(count + remoteCount1171 + RuntimeMicrostateOperationNames.SourceFailureReserve));
     }
 
-    internal void BindAuxiliary989(NativeResourceMicrostateWork989? auxiliary) => auxiliary989 = auxiliary;
+    internal void BindAuxiliary989(NativeResourceMicrostateWork? auxiliary) => auxiliary989 = auxiliary;
 
     internal void PublishAuxiliary989() => auxiliary989?.Publish();
 
     internal void Bind(Task normalCompletion)
         => Completion = Task.WhenAll(normalCompletion, synchronous.Task, auxiliary989?.Completion ?? Task.CompletedTask);
 
-    internal void BindStatisticsTrap(RuntimeSchedulerAuxiliaryBatch420 batch, StatisticsTrapRequest trap)
+    internal void BindStatisticsTrap(RuntimeSchedulerAuxiliaryBatch batch, StatisticsTrapRequest trap)
     {
         statisticsTrap = trap;
         trap.BindPreparationAbort(AbortStatisticsTrap);

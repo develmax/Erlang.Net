@@ -10,7 +10,7 @@ internal static class DistributionEntryCreationHostChecks
     {
         await using var runtime = new ProcessRuntime();
         await using var reader = new RuntimeNodeFoundationHostActor(runtime);
-        Check((await Read(runtime, reader)).Equals(DistributionState402Atoms.Undefined));
+        Check((await Read(runtime, reader)).Equals(DistributionStateAtoms.Undefined));
         // Reading a DistEntry creation must not eagerly consume pending-service initialization.
         Check(runtime.InitializeDistributionPending(DistributionEntryCreationHostNames.MaximumNodes).MaximumNodes ==
             DistributionEntryCreationHostNames.MaximumNodes);

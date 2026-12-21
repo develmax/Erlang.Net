@@ -7,13 +7,13 @@ bool passed = true;
 try
 {
     if (args.Length != 2 || !OperatingSystem.IsLinux() || RuntimeInformation.ProcessArchitecture != Architecture.X64)
-        throw new PlatformNotSupportedException(PollHarnessNames1557.Contract);
-    string[] selected = args[0] == PollHarnessNames1557.All ? PollHarnessNames1557.Cases : [args[0]];
+        throw new PlatformNotSupportedException(PollHarnessNames.Contract);
+    string[] selected = args[0] == PollHarnessNames.All ? PollHarnessNames.Cases : [args[0]];
     foreach (string name in selected)
     {
         try
         {
-            object result = await PollHarnessCases1557.Run(name);
+            object result = await PollHarnessCases.Run(name);
             cases.Add(new { Name = name, Passed = true, Result = result });
         }
         catch (Exception error)
@@ -25,10 +25,10 @@ try
                 Passed = false,
                 ErrorType = error.GetType().FullName,
                 Error = error.ToString(),
-                CleanupSucceeded = error.Data[PollHarnessNames1557.CleanupSucceeded],
-                PhysicalLifetimeEnded = error.Data[PollHarnessNames1557.PhysicalEnded],
-                ActualThreadJoined = error.Data[PollHarnessNames1557.ThreadJoined],
-                LostWakePendingBeforeCleanup = error.Data[PollHarnessNames1557.LostWakePending]
+                CleanupSucceeded = error.Data[PollHarnessNames.CleanupSucceeded],
+                PhysicalLifetimeEnded = error.Data[PollHarnessNames.PhysicalEnded],
+                ActualThreadJoined = error.Data[PollHarnessNames.ThreadJoined],
+                LostWakePendingBeforeCleanup = error.Data[PollHarnessNames.LostWakePending]
             });
         }
     }

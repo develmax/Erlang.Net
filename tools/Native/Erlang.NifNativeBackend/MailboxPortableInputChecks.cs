@@ -6,7 +6,7 @@ public static class MailboxPortableInputChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             await CpuStatisticsAccess.Actor<Term>(
                 runtime,
                 async context =>
@@ -33,7 +33,7 @@ public static class MailboxPortableInputChecks
                 await using var prepared = await runtime.MailboxRoots593.PrepareMailboxMessageAsync(
                     runtime,
                     context,
-                    ProcessMessageQueueDataMode411.OnHeap,
+                    ProcessMessageQueueDataMode.OnHeap,
                     source
                 );
                 var value = (TupleTerm)prepared.Value;

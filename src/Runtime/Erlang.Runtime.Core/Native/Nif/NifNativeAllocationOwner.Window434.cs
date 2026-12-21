@@ -6,12 +6,12 @@ internal sealed unsafe partial class NifNativeAllocationOwner
     {
         lock (gate)
         {
-            if (domain is null || domainEnded) throw new InvalidOperationException(AllocatorGatherNames434.Membership);
+            if (domain is null || domainEnded) throw new InvalidOperationException(AllocatorGatherNames.Membership);
             domain.RegisterScanOwner434(domainMembership, this, module);
         }
     }
 
-    internal AllocatorBlockWindow434[] CaptureWindow434(long membership, string module)
+    internal AllocatorBlockWindow[] CaptureWindow434(long membership, string module)
     {
         lock (gate)
         {
@@ -19,9 +19,9 @@ internal sealed unsafe partial class NifNativeAllocationOwner
 
             // This actual pointer->size table is also the source of real
             // reallocate/free ownership validation. No shadow Term graph.
-            return owned.Values.Select(size => new AllocatorBlockWindow434(
+            return owned.Values.Select(size => new AllocatorBlockWindow(
                 AllocatorBackendNames.Driver,
-                AllocatorGatherNames434.NifType,
+                AllocatorGatherNames.NifType,
                 Term.A(module),
                 BackingRequest(size)
             )).ToArray();

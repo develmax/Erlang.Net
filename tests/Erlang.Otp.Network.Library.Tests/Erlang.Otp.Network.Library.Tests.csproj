@@ -27,4 +27,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Fixtures/*" LogicalName="Erlang.Otp.Network.Library.Tests.%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../tools/Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
+  </ItemGroup>
 </Project>

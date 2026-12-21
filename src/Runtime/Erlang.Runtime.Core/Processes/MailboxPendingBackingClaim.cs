@@ -25,7 +25,7 @@ internal sealed class MailboxPendingBackingClaim : IDisposable
             && Original.Custody593?.RecipientFragment is { } actual
             && ReferenceEquals(actual.Value, Value) ? this : null;
 
-    internal ProcessTermBorrow506 BorrowPreparationSource(
+    internal ProcessTermBorrow BorrowPreparationSource(
         ProcessRuntime runtime,
         Term exactValue,
         SequenceTraceToken? exactToken,
@@ -39,7 +39,7 @@ internal sealed class MailboxPendingBackingClaim : IDisposable
             || !ReferenceEquals(actual.Value, exactValue)
             || !ReferenceEquals(actual.HeapOwner.Runtime524, runtime)
             || exactToken is not null && !ReferenceEquals(actual.Token, exactToken))
-            throw new InvalidOperationException(ProcessTerm506Names.ForeignRoot);
+            throw new InvalidOperationException(ProcessTermNames.ForeignRoot);
 
         return actual.BorrowValueForConversion817(exactValue);
     }

@@ -7,7 +7,7 @@ internal sealed partial class SequenceTracing
     internal void SpawnedPrepared(
         ProcessContext parent,
         ProcessContext child,
-        PreparedLocalSpawnTrace641 prepared,
+        PreparedLocalSpawnTrace prepared,
         ReferenceTerm? spawnReference
     )
     {

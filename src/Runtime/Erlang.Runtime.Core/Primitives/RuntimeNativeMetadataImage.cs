@@ -19,11 +19,11 @@ public sealed class RuntimeNativeMetadataImage
     {
         byte[] owned = originalErlangBeam.ToArray();
         BeamLinkedCode code = BeamLinkedCodeReader.Read(BeamStructureReader.Read(owned));
-        if (code.Structure.Atoms[1] != RuntimeNativeMetadataNames527.Module)
-            throw new InvalidDataException(RuntimeNativeMetadataNames527.Invalid);
+        if (code.Structure.Atoms[1] != RuntimeNativeMetadataNames.Module)
+            throw new InvalidDataException(RuntimeNativeMetadataNames.Invalid);
         BeamLinkedFunction function = code.Exports.Single(value =>
-            value.Name == RuntimeNativeMetadataNames527.LoadModule
-            && value.Arity == RuntimeNativeMetadataNames527.LoadModuleArity);
+            value.Name == RuntimeNativeMetadataNames.LoadModule
+            && value.Arity == RuntimeNativeMetadataNames.LoadModuleArity);
         IReadOnlyList<Term> locations = BeamInstructionLocations.Read(code);
         Term? selected = null;
         bool found = false;
@@ -34,23 +34,23 @@ public sealed class RuntimeNativeMetadataImage
                 or BeamLinkNames.ExternalTailCall or BeamOnLoadNames.ExternalLast))
                 continue;
             BeamImport import = code.Structure.Imports[(int)instruction.Operands[1].Value];
-            if (code.Structure.Atoms[import.ModuleAtomIndex] != RuntimeNativeMetadataNames527.Module
-                || code.Structure.Atoms[import.FunctionAtomIndex] != RuntimeNativeMetadataNames527.Error
-                || import.Arity != RuntimeNativeMetadataNames527.ErrorArity)
+            if (code.Structure.Atoms[import.ModuleAtomIndex] != RuntimeNativeMetadataNames.Module
+                || code.Structure.Atoms[import.FunctionAtomIndex] != RuntimeNativeMetadataNames.Error
+                || import.Arity != RuntimeNativeMetadataNames.ErrorArity)
                 continue;
             Term location = locations[index];
             if (found && !selected!.Equals(location))
-                throw new InvalidDataException(RuntimeNativeMetadataNames527.Invalid);
+                throw new InvalidDataException(RuntimeNativeMetadataNames.Invalid);
             selected = location;
             found = true;
         }
         if (!found)
-            throw new InvalidDataException(RuntimeNativeMetadataNames527.Invalid);
+            throw new InvalidDataException(RuntimeNativeMetadataNames.Invalid);
         LoadModuleErrorLocation527 = selected!;
-        InheritedErrorLocation545 = RuntimeNativeErrorMetadata545.Inherited(code);
-        BadargInfoLocation545 = RuntimeNativeErrorMetadata545.BadargInfo(code);
-        BadargCauseLocation545 = RuntimeNativeErrorMetadata545.BadargCause(code);
-        ErrorInfoLocation545 = RuntimeNativeErrorMetadata545.ErrorInfo(code);
+        InheritedErrorLocation545 = RuntimeNativeErrorMetadata.Inherited(code);
+        BadargInfoLocation545 = RuntimeNativeErrorMetadata.BadargInfo(code);
+        BadargCauseLocation545 = RuntimeNativeErrorMetadata.BadargCause(code);
+        ErrorInfoLocation545 = RuntimeNativeErrorMetadata.ErrorInfo(code);
         NativeMd5 = BeamChecksumReader.Read(code);
         OriginalBeamSha256 = Convert.ToHexString(SHA256.HashData(owned));
     }

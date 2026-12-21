@@ -134,7 +134,7 @@ internal static partial class BeamRegisterInterpreter
     )
     {
         context.Cancellation.ThrowIfCancellationRequested();
-        using var debugExecution432 = new DebugBreakpointExecution432();
+        using var debugExecution432 = new DebugBreakpointExecution();
         using var lease = admittedLease647 ?? await context.Runtime.Modules.AcquireSourceEntry(
             context,
             execution.Image,
@@ -144,11 +144,11 @@ internal static partial class BeamRegisterInterpreter
         using var flow = lease.Attach(execution.Owner);
         BeamRegisterValidation.Validate(code, function);
         context.Runtime.RegisterLoaderMapKeys565(code);
-        await using var wordExecution504 = new ProcessWordExecution504(context.OwnedWords504);
+        await using var wordExecution504 = new ProcessWordExecution(context.OwnedWords504);
         var registers = new BeamRegisterState(
             wordExecution504,
             context,
-            BeamRegisterCapacity273.ForEntry(
+            BeamRegisterCapacity.ForEntry(
                 code,
                 function,
                 arguments.Count,
@@ -1227,7 +1227,7 @@ internal static partial class BeamRegisterInterpreter
                                         context
                                     )
                                     : _ => null;
-                                MailboxSelectionAdmission593? admission593 = before.ReceiveAdmission593();
+                                MailboxSelectionAdmission? admission593 = before.ReceiveAdmission593();
                                 BeamReceiveSelection? selected;
                                 if (plan.Callback is { } callback)
                                 {
@@ -1431,7 +1431,7 @@ internal static partial class BeamRegisterInterpreter
                             throw new NotSupportedException(BeamRegisterNames.Unsupported);
                     }
                     if (registers.HasOwnedRoots507)
-                        await BeamOwnedCheckpoint507.Reach(context, instruction.Definition.Name);
+                        await BeamOwnedCheckpoint.Reach(context, instruction.Definition.Name);
                 }
                 catch (ErlangException error) when (handlers.Count != 0)
                 {

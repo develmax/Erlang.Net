@@ -8,7 +8,7 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugInternalNames419.Foreign, nameof(context));
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugInternalNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
         }
@@ -29,39 +29,39 @@ public sealed partial class ProcessRuntime
             {
                 switch (name.Name)
                 {
-                    case DebugInternalNames419.Available: return Term.A(ErlangBooleanAtoms.True);
-                    case DebugUniqueNames436.Minimum:
-                    case DebugUniqueNames436.MonotonicMinimum: return Term.I(ErlangClockParameters.SmallIntegerMinimum);
-                    case DebugUniqueNames436.MonotonicState: return UniqueMonotonic436.State;
-                    case DebugInternalNames419.Reds: return Term.I(context.DebugRemainingReductions419);
-                    case DebugInternalNames419.Processes: return processSlots.DebugList419();
-                    case DebugInternalNames419.NextPid: return new Integer(new System.Numerics.BigInteger(unchecked((ulong)(nextPid + 1))));
-                    case DebugInternalNames419.NextPort: return Ports.DebugNextIdentity419;
-                    case DebugInternalNames419.Debugger: return CoreModules.Boolean(!HasDisabledDebugger413);
-                    case DebugInternalNames419.ForceFragments:
-                    case DebugInternalNames419.CollisionBonanza: return Term.A(ErlangBooleanAtoms.False);
-                    case DebugInternalNames419.LockGraph: return Term.A(DebugInternalNames419.NotSupported);
+                    case DebugInternalNames.Available: return Term.A(ErlangBooleanAtoms.True);
+                    case DebugUniqueNames.Minimum:
+                    case DebugUniqueNames.MonotonicMinimum: return Term.I(ErlangClockParameters.SmallIntegerMinimum);
+                    case DebugUniqueNames.MonotonicState: return UniqueMonotonic436.State;
+                    case DebugInternalNames.Reds: return Term.I(context.DebugRemainingReductions419);
+                    case DebugInternalNames.Processes: return processSlots.DebugList419();
+                    case DebugInternalNames.NextPid: return new Integer(new System.Numerics.BigInteger(unchecked((ulong)(nextPid + 1))));
+                    case DebugInternalNames.NextPort: return Ports.DebugNextIdentity419;
+                    case DebugInternalNames.Debugger: return CoreModules.Boolean(!HasDisabledDebugger413);
+                    case DebugInternalNames.ForceFragments:
+                    case DebugInternalNames.CollisionBonanza: return Term.A(ErlangBooleanAtoms.False);
+                    case DebugInternalNames.LockGraph: return Term.A(DebugInternalNames.NotSupported);
                 }
-                if (DebugInternalKeys419.GetAtoms.Contains(name.Name)) throw new NotSupportedException(DebugInternalNames419.Unimplemented);
+                if (DebugInternalKeys.GetAtoms.Contains(name.Name)) throw new NotSupportedException(DebugInternalNames.Unimplemented);
             }
             else if (query is TupleTerm { Items.Count: 2 } tuple && tuple.Items[0] is Atom key)
             {
-                if (key.Name == DebugInternalNames419.ProcessStatus)
+                if (key.Name == DebugInternalNames.ProcessStatus)
                 {
                     if (tuple.Items[1] is not Pid pid || !ReferenceEquals(pid.LocalIdentity, LocalIdentity)) throw new ErlangException(ErlangErrorReasons.BadArgument);
                     if (!processes.TryGetValue(pid, out var process) || process.Terminated) return Term.A(ProcessRegistryAtoms.Undefined);
 
                     return Term.A(process.SuspensionRequested ? ProcessInfoStatusNames.Suspended : process.WaitingForMessage ? ProcessInfoStatusNames.Waiting : !process.ExecutionStarted || process.Yielding ? ProcessInfoStatusNames.Runnable : ProcessInfoStatusNames.Running);
                 }
-                if (key.Name == DebugInternalNames419.InternalHash)
+                if (key.Name == DebugInternalNames.InternalHash)
                 {
                     using var scope = MapHashIdentityProvider(OtpMapHashLayoutProtocol.Append);
 
                     return new Integer(new System.Numerics.BigInteger(scope.Hash(tuple.Items[1])));
                 }
-                if (DebugInternalKeys419.GetTuple2.Contains(key.Name)) throw new NotSupportedException(DebugInternalNames419.Unimplemented);
+                if (DebugInternalKeys.GetTuple2.Contains(key.Name)) throw new NotSupportedException(DebugInternalNames.Unimplemented);
             }
-            else if (query is TupleTerm { Items.Count: 3 } triple && triple.Items[0] is Atom tripleKey && DebugInternalKeys419.GetTuple3.Contains(tripleKey.Name)) throw new NotSupportedException(DebugInternalNames419.Unimplemented);
+            else if (query is TupleTerm { Items.Count: 3 } triple && triple.Items[0] is Atom tripleKey && DebugInternalKeys.GetTuple3.Contains(tripleKey.Name)) throw new NotSupportedException(DebugInternalNames.Unimplemented);
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         }
     }
@@ -73,7 +73,7 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             RequireDebugInternalActor419(context);
-            if (key is Atom { Name: DebugInternalNames419.Available } && value is Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } enabled)
+            if (key is Atom { Name: DebugInternalNames.Available } && value is Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } enabled)
             {
                 previous = internalStateEnabled419;
                 internalStateEnabled419 = enabled.Name == ErlangBooleanAtoms.True;
@@ -84,18 +84,18 @@ public sealed partial class ProcessRuntime
                 RequireDebugInternalEnabled419(context);
                 // The only available_internal_state handler is the boolean special case
                 // before the enable gate; other values fall through to native BADARG.
-                if (key is Atom { Name: DebugInternalNames419.Available }) throw new ErlangException(ErlangErrorReasons.BadArgument);
-                if (key is Atom { Name: DebugUniqueNames436.MonotonicState })
+                if (key is Atom { Name: DebugInternalNames.Available }) throw new ErlangException(ErlangErrorReasons.BadArgument);
+                if (key is Atom { Name: DebugUniqueNames.MonotonicState })
                     return CoreModules.Boolean(UniqueMonotonic436.Set(value));
-                if (key is Atom { Name: DebugInternalNames419.Reds })
+                if (key is Atom { Name: DebugInternalNames.Reds })
                 {
                     if (value is not Integer integer || integer.Value < long.MinValue || integer.Value > long.MaxValue) throw new ErlangException(ErlangErrorReasons.BadArgument);
-                    if (integer.Value >= 0 && integer.Value <= DebugInternalNames419.NativeContextReductions) context.DebugSetRemainingReductions419((int)integer.Value);
+                    if (integer.Value >= 0 && integer.Value <= DebugInternalNames.NativeContextReductions) context.DebugSetRemainingReductions419((int)integer.Value);
 
                     return Term.A(ErlangBooleanAtoms.True);
                 }
-                if (key is Atom atom && DebugInternalKeys419.SetAtoms.Contains(atom.Name)) throw new NotSupportedException(DebugInternalNames419.Unimplemented);
-                if (key is TupleTerm tuple && tuple.Items.Count >= 1 && tuple.Items[0] is Atom head && DebugInternalKeys419.SetTuples.Contains(head.Name)) throw new NotSupportedException(DebugInternalNames419.Unimplemented);
+                if (key is Atom atom && DebugInternalKeys.SetAtoms.Contains(atom.Name)) throw new NotSupportedException(DebugInternalNames.Unimplemented);
+                if (key is TupleTerm tuple && tuple.Items.Count >= 1 && tuple.Items[0] is Atom head && DebugInternalKeys.SetTuples.Contains(head.Name)) throw new NotSupportedException(DebugInternalNames.Unimplemented);
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             }
         }

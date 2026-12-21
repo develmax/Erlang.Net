@@ -6,7 +6,7 @@ public sealed partial class MapTerm
 
     internal IReadOnlyList<KeyValuePair<Term, Term>> FlatArithmeticPairs()
     {
-        bool cache = OwnedMapPayload517 is null;
+        bool cache = OwnedMapPayload is null;
         var known = cache ? Volatile.Read(ref flatArithmeticPairs) : null;
         if (known is not null)
             return known;

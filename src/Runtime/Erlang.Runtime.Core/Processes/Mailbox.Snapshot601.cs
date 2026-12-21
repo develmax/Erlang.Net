@@ -2,12 +2,12 @@ namespace Erlang;
 
 public sealed partial class Mailbox
 {
-    internal MailboxSnapshot601 CaptureSnapshot601()
+    internal MailboxSnapshot CaptureSnapshot601()
     {
         lock (gate)
         {
             // Both arrays are allocated before the first interest acquisition.
-            var captured = new MailboxSnapshot601(messages.Count);
+            var captured = new MailboxSnapshot(messages.Count);
             try
             {
                 foreach (Entry entry in messages)
@@ -22,7 +22,7 @@ public sealed partial class Mailbox
         }
     }
 
-    private IReadOnlyList<Term> CompletePublicSnapshot601(MailboxSnapshot601 captured)
+    private IReadOnlyList<Term> CompletePublicSnapshot601(MailboxSnapshot captured)
         => captured.With(() =>
         {
             Term[] values = captured.Values.ToArray();
@@ -31,7 +31,7 @@ public sealed partial class Mailbox
             while (first < values.Length && !MailboxValueEscape.RequiresDetach(values[first])) first++;
             if (first == values.Length) return (IReadOnlyList<Term>)values;
 
-            return AtomicsHostAggregate594.Publish(transaction =>
+            return AtomicsHostAggregate.Publish(transaction =>
             {
                 // Preserve ordinary public term/callback identities. Only the
                 // messages needing real Host custody require portable copying.
@@ -39,13 +39,13 @@ public sealed partial class Mailbox
                 {
                     Term value = values[index];
                     if (!MailboxValueEscape.RequiresDetach(value)) continue;
-                    Term portable = OwnedTermDetachedCopy506.CopyAtomics586(
+                    Term portable = OwnedTermDetachedCopy.CopyAtomics586(
                         runtime,
                         value,
                         exportHostAtomics586: true,
                         hostCopies591: transaction
                     );
-                    values[index] = NativeResourceRoots524.Contains524(portable)
+                    values[index] = NativeResourceRoots.Contains524(portable)
                         ? NativeTermHostScope524.AdmitCurrent524(runtime, portable) : portable;
                 }
 

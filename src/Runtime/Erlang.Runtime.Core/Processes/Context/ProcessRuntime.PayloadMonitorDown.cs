@@ -55,10 +55,10 @@ public sealed partial class ProcessRuntime
                 if (candidate is null || candidate.SpawnOptions && !monitors.ContainsKey(reference))
                     return null;
             }
-            RuntimeProcessPayload641 decoded641;
+            RuntimeProcessPayload decoded641;
             try
             {
-                decoded641 = RuntimeProcessPayload641.Prepare641(this, observer, decoded.Term);
+                decoded641 = RuntimeProcessPayload.Prepare641(this, observer, decoded.Term);
             }
             catch (ObjectDisposedException)
             {
@@ -67,7 +67,7 @@ public sealed partial class ProcessRuntime
                         return null;
                 throw;
             }
-            RuntimeProcessPayload641? publication641 = null;
+            RuntimeProcessPayload? publication641 = null;
             try
             {
                 lock (gate)
@@ -90,7 +90,7 @@ public sealed partial class ProcessRuntime
                         reported,
                         decoded641.Value641
                     );
-                    publication641 = RuntimeProcessPayload641.CombinePublication641(
+                    publication641 = RuntimeProcessPayload.CombinePublication641(
                         this,
                         observer,
                         message,

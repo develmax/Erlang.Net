@@ -6,13 +6,13 @@ public sealed partial class ProcessRuntime
     {
         // The native VM starts both preloaded actors before init. A small explicit
         // bootstrap which did not select their images must not invent them.
-        if (Modules.SourceOwner(ManagedCollectorNames413.LiteralModule, ManagedCollectorNames413.Start, 0)
+        if (Modules.SourceOwner(ManagedCollectorNames.LiteralModule, ManagedCollectorNames.Start, 0)
                 is not PreparedBeamImage literal
-            || Modules.SourceOwner(ManagedCollectorNames413.TraceModule, ManagedCollectorNames413.Start, 0)
+            || Modules.SourceOwner(ManagedCollectorNames.TraceModule, ManagedCollectorNames.Start, 0)
                 is not PreparedBeamImage trace
             || !ReferenceEquals(literal.Owner, Modules) || !ReferenceEquals(trace.Owner, Modules)
-            || !ManagedCollectorSource413.Matches(literal, ManagedCollectorKind413.Literal, this)
-            || !ManagedCollectorSource413.Matches(trace, ManagedCollectorKind413.Trace, this))
+            || !ManagedCollectorSource.Matches(literal, ManagedCollectorKind.Literal, this)
+            || !ManagedCollectorSource.Matches(trace, ManagedCollectorKind.Trace, this))
             return;
 
         ProcessContext parent;
@@ -24,18 +24,18 @@ public sealed partial class ProcessRuntime
         }
         if (!TrySpawnManagedCollector413(
             parent,
-            ManagedCollectorNames413.LiteralModule,
-            ManagedCollectorNames413.Start,
+            ManagedCollectorNames.LiteralModule,
+            ManagedCollectorNames.Start,
             [],
             out _
         )
             || !TrySpawnManagedCollector413(
                 parent,
-                ManagedCollectorNames413.TraceModule,
-                ManagedCollectorNames413.Start,
+                ManagedCollectorNames.TraceModule,
+                ManagedCollectorNames.Start,
                 [],
                 out _
             ))
-            throw new InvalidOperationException(ManagedCollectorNames413.Startup);
+            throw new InvalidOperationException(ManagedCollectorNames.Startup);
     }
 }

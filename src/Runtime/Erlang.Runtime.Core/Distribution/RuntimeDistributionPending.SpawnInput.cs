@@ -7,7 +7,7 @@ public sealed partial class RuntimeDistributionPending
         DistributionConnectedEntry connected,
         TupleTerm control,
         Term arguments,
-        PreparedConnectedSpawnInput641 prepared641,
+        PreparedConnectedSpawnInput prepared641,
         PreparedConnectedSpawnOutputs outputs641
     )
     {

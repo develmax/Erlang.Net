@@ -3,7 +3,7 @@ namespace Erlang;
 internal sealed partial class RuntimeEtsFoundation
 {
     private readonly LinkedList<RuntimeEtsFoundationTable>[] creationLanes420 = Enumerable.Range(0, runtime.ActorDispatchCapacity).Select(_ => new LinkedList<RuntimeEtsFoundationTable>()).ToArray();
-    private readonly HashSet<RuntimeEtsAllRequest420> allRequests420 = new();
+    private readonly HashSet<RuntimeEtsAllRequest> allRequests420 = new();
 
     internal ReferenceTerm CoreRequestAll420(ProcessContext context)
     {
@@ -13,7 +13,7 @@ internal sealed partial class RuntimeEtsFoundation
             RequireActor(context);
             reference = runtime.MakeReference();
         }
-        var request = new RuntimeEtsAllRequest420(this, context, reference);
+        var request = new RuntimeEtsAllRequest(this, context, reference);
         try
         {
             lock (gate)
@@ -29,12 +29,12 @@ internal sealed partial class RuntimeEtsFoundation
         }
         catch (Exception error)
         {
-            if (request.Batch.State == RuntimeSchedulerAuxiliaryState420.Prepared) request.Batch.Abort(error);
+            if (request.Batch.State == RuntimeSchedulerAuxiliaryState.Prepared) request.Batch.Abort(error);
             throw;
         }
     }
 
-    internal void ReplyAllLane420(RuntimeEtsAllRequest420 request, int identity)
+    internal void ReplyAllLane420(RuntimeEtsAllRequest request, int identity)
     {
         Term[] tables;
         lock (gate)
@@ -56,7 +56,7 @@ internal sealed partial class RuntimeEtsFoundation
         admission.Notify();
     }
 
-    internal void AllRequestEnded420(RuntimeEtsAllRequest420 request, IEnumerable<Exception>? failures)
+    internal void AllRequestEnded420(RuntimeEtsAllRequest request, IEnumerable<Exception>? failures)
     {
         lock (gate)
         {

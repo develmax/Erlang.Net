@@ -84,7 +84,7 @@ internal static class BeamReceiveMatcher
         {
             registers.Write(plan.MessageRegister, message);
             if (context is not null)
-                await registers.ReceiveCheckpoint507(BeamOwnedReceive507Names.GuardEntered);
+                await registers.ReceiveCheckpoint507(BeamOwnedReceiveNames.GuardEntered);
             var clearMarkers = new List<Term>();
             int pc = plan.ScanInstructionIndex + 1;
             while (plan.MatcherInstructions.Contains(pc))

@@ -5,7 +5,7 @@ internal sealed class RuntimeNormalWorkSelection(RuntimeSchedulerLane lane)
 {
     internal RuntimeSchedulerLane Lane { get; } = lane;
     internal RuntimeProcessTaskScheduler? Scheduler { get; private set; }
-    internal RuntimeSchedulerAuxiliary420? Auxiliary { get; private set; }
+    internal RuntimeSchedulerAuxiliary? Auxiliary { get; private set; }
     internal LinkedList<RuntimeProcessTaskScheduler>? OriginalReadyQueue { get; private set; }
     internal LinkedListNode<RuntimeProcessTaskScheduler>? OriginalReadyNode { get; private set; }
     internal RuntimeScheduledTask? Work { get; private set; }
@@ -24,7 +24,7 @@ internal sealed class RuntimeNormalWorkSelection(RuntimeSchedulerLane lane)
         PreviousExecutedEpoch = node.Value.LastExecutedEpoch;
     }
 
-    internal void Acquire(RuntimeSchedulerAuxiliary420 auxiliary) => Auxiliary = auxiliary;
+    internal void Acquire(RuntimeSchedulerAuxiliary auxiliary) => Auxiliary = auxiliary;
 
     internal RuntimeScheduledTask Dequeue(Queue<RuntimeScheduledTask> queue)
     {

@@ -20,12 +20,12 @@ internal static class ErlangClockState
     public static BigInteger Unit(Term value) => value switch
     {
         Integer integer when integer.Value > 0 => integer.Value,
-        Atom { Name: ErlangClockNames.Native } => ErlangClockUnits413.NativeFrequency,
+        Atom { Name: ErlangClockNames.Native } => ErlangClockUnits.NativeFrequency,
         Atom { Name: ErlangClockNames.Nanosecond or ErlangClockNames.NanoSeconds } => ErlangClockParameters.NanosecondsPerSecond,
         Atom { Name: ErlangClockNames.Microsecond or ErlangClockNames.MicroSeconds } => ErlangClockParameters.MicrosecondsPerSecond,
         Atom { Name: ErlangClockNames.Millisecond or ErlangClockNames.MilliSeconds } => ErlangClockParameters.MillisecondsPerSecond,
         Atom { Name: ErlangClockNames.Second or ErlangClockNames.Seconds } => BigInteger.One,
-        Atom { Name: ErlangClockNames.PerfCounter } => ErlangClockUnits413.PerformanceFrequency,
+        Atom { Name: ErlangClockNames.PerfCounter } => ErlangClockUnits.PerformanceFrequency,
         _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
     };
 
@@ -48,7 +48,7 @@ internal static class ErlangClockState
 
     public static Term Clock(string name, IReadOnlyList<Term> arguments)
     {
-        BigInteger unit = arguments.Count == 0 ? ErlangClockUnits413.NativeFrequency : Unit(arguments[0]);
+        BigInteger unit = arguments.Count == 0 ? ErlangClockUnits.NativeFrequency : Unit(arguments[0]);
         BigInteger time = name switch
         {
             ErlangClockNames.MonotonicTime => MonotonicNanoseconds,

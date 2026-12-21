@@ -50,34 +50,34 @@ internal sealed partial class PrimFileBuiltinOwner
             }
             if (operation is PrimFileBuiltinNames.Rename or PrimFileBuiltinNames.MakeDirectory or PrimFileBuiltinNames.RemoveDirectory)
             {
-                if (!PrimFileWindowsPaths410.Marshal(arguments[0], out string path, out string error))
+                if (!PrimFileWindowsPaths.Marshal(arguments[0], out string path, out string error))
                 {
-                    return PrimFileWindowsErrors410.Tuple(error);
+                    return PrimFileWindowsErrors.Tuple(error);
                 }
                 if (operation is PrimFileBuiltinNames.MakeDirectory or PrimFileBuiltinNames.RemoveDirectory)
                 {
                     bool success = operation == PrimFileBuiltinNames.MakeDirectory
                         ? PrimFileDataNative.MakeDirectory(path) : PrimFileDataNative.DeleteDirectory(path);
 
-                    return success ? Term.A(CommonAtomNames.Ok) : PrimFileWindowsErrors410.Last(Marshal.GetLastPInvokeError());
+                    return success ? Term.A(CommonAtomNames.Ok) : PrimFileWindowsErrors.Last(Marshal.GetLastPInvokeError());
                 }
-                if (!PrimFileWindowsPaths410.Marshal(arguments[1], out string target, out error))
+                if (!PrimFileWindowsPaths.Marshal(arguments[1], out string target, out error))
                 {
-                    return PrimFileWindowsErrors410.Tuple(error);
+                    return PrimFileWindowsErrors.Tuple(error);
                 }
 
                 return PrimFileDataNative.Rename(path, target);
             }
             if (operation == PrimFileBuiltinNames.Open)
             {
-                if (!PrimFileWindowsPaths410.Marshal(arguments[0], out string path, out string error))
+                if (!PrimFileWindowsPaths.Marshal(arguments[0], out string path, out string error))
                 {
-                    return PrimFileWindowsErrors410.Tuple(error);
+                    return PrimFileWindowsErrors.Tuple(error);
                 }
                 Term[] modes = Cons.Items(arguments[1]).ToArray();
                 if (Directory.Exists(path))
                 {
-                    return PrimFileWindowsErrors410.Tuple(PrimFileWindowsNames410.IsDirectory);
+                    return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.IsDirectory);
                 }
 
                 bool Has(string name) => modes.Any(term => term is Atom atom && atom.Name == name);
@@ -101,7 +101,7 @@ internal sealed partial class PrimFileBuiltinOwner
                     fileResources.Add(new(resource));
                 }
 
-                return PrimFileWindowsErrors410.Ok(runtime.ReferenceResources.CreateFile(resource));
+                return PrimFileWindowsErrors.Ok(runtime.ReferenceResources.CreateFile(resource));
             }
             if (arguments[0] is not ReferenceTerm reference)
             {
@@ -117,7 +117,7 @@ internal sealed partial class PrimFileBuiltinOwner
             {
                 if (file.Closed || file.IsClosing)
                 {
-                    return PrimFileWindowsErrors410.Tuple(PrimFileWindowsErrors410.BadDescriptor);
+                    return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.BadDescriptor);
                 }
                 if (!OperatingSystem.IsWindows()) return PrimFilePosixOperations.Storage(file, operation, arguments);
                 var stream = file.Stream;
@@ -138,7 +138,7 @@ internal sealed partial class PrimFileBuiltinOwner
                             _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
                         };
 
-                        return PrimFileWindowsErrors410.Ok(Term.I(stream.Seek(offset, origin)));
+                        return PrimFileWindowsErrors.Ok(Term.I(stream.Seek(offset, origin)));
                     case PrimFileBuiltinNames.Sync:
                         _ = Long(arguments[1]);
                         stream.Flush(flushToDisk: true);
@@ -167,7 +167,7 @@ internal sealed partial class PrimFileBuiltinOwner
                         {
                             if (!stream.CanWrite)
                             {
-                                return PrimFileWindowsErrors410.Tuple(PrimFileWindowsErrors410.BadDescriptor);
+                                return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.BadDescriptor);
                             }
                             bool positioned = operation == PrimFileBuiltinNames.Pwrite;
                             // Preserve the cursor behavior of Windows OTP efile_pwritev.
@@ -182,7 +182,7 @@ internal sealed partial class PrimFileBuiltinOwner
                                     int error = PrimFileDataNative.Append(stream, bytes.ByteSpan);
                                     if (error != 0)
                                     {
-                                        return PrimFileWindowsErrors410.Last(error);
+                                        return PrimFileWindowsErrors.Last(error);
                                     }
                                 }
                                 else
@@ -201,7 +201,7 @@ internal sealed partial class PrimFileBuiltinOwner
                             long max = Long(arguments[2]);
                             if (pointer < 0 || max >= PrimFileStorageLayout.MaximumIndirectReadBytes)
                             {
-                                return PrimFileWindowsErrors410.Tuple(PrimFileWindowsNames410.Invalid);
+                                return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
                             }
                             long position = stream.Position;
                             try
@@ -223,7 +223,7 @@ internal sealed partial class PrimFileBuiltinOwner
                                 Term payload = data is TupleTerm { Items.Count: 2 } tuple && tuple.Items[0] is Atom { Name: CommonAtomNames.Ok }
                                     ? tuple.Items[1] : data;
 
-                                return PrimFileWindowsErrors410.Ok(Term.Tuple(Term.I(size), Term.I(address), payload));
+                                return PrimFileWindowsErrors.Ok(Term.Tuple(Term.I(size), Term.I(address), payload));
                             }
                             finally
                             {
@@ -231,7 +231,7 @@ internal sealed partial class PrimFileBuiltinOwner
                             }
                         }
                     case PrimFileBuiltinNames.HandleInfo:
-                        return PrimFileWindowsInfo410.ReadHandle(stream.SafeFileHandle, file.Path, context.Cancellation);
+                        return PrimFileWindowsInfo.ReadHandle(stream.SafeFileHandle, file.Path, context.Cancellation);
                     case PrimFileBuiltinNames.Handle:
                         return new BitString(BitConverter.GetBytes(stream.SafeFileHandle.DangerousGetHandle().ToInt64()));
                     default: throw new ErlangException(ErlangErrorReasons.BadArgument);
@@ -240,10 +240,10 @@ internal sealed partial class PrimFileBuiltinOwner
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or OverflowException)
         {
-            return PrimFileWindowsErrors410.Tuple(error is UnauthorizedAccessException ? PrimFileWindowsNames410.Denied
-                : error is ArgumentException or OverflowException ? PrimFileWindowsNames410.Invalid
-                : error is NotSupportedException ? PrimFileWindowsErrors410.BadDescriptor
-                : PrimFileWindowsErrors410.Map(error.HResult & PrimFileBuiltinNames.Win32ErrorCodeMask));
+            return PrimFileWindowsErrors.Tuple(error is UnauthorizedAccessException ? PrimFileWindowsNames.Denied
+                : error is ArgumentException or OverflowException ? PrimFileWindowsNames.Invalid
+                : error is NotSupportedException ? PrimFileWindowsErrors.BadDescriptor
+                : PrimFileWindowsErrors.Map(error.HResult & PrimFileBuiltinNames.Win32ErrorCodeMask));
         }
     }
 
@@ -265,7 +265,7 @@ internal sealed partial class PrimFileBuiltinOwner
     {
         if (!stream.CanRead)
         {
-            return PrimFileWindowsErrors410.Tuple(PrimFileWindowsErrors410.BadDescriptor);
+            return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.BadDescriptor);
         }
         var bytes = new byte[count];
         int read = stream.ReadAtLeast(bytes, count, throwOnEndOfStream: false);
@@ -274,6 +274,6 @@ internal sealed partial class PrimFileBuiltinOwner
             return Term.A(PrimFileBuiltinNames.EndOfFile);
         }
 
-        return PrimFileWindowsErrors410.Ok(new BitString(bytes.AsSpan(0, read)));
+        return PrimFileWindowsErrors.Ok(new BitString(bytes.AsSpan(0, read)));
     }
 }

@@ -8,7 +8,7 @@ public sealed partial class MapTerm
         KeyValuePair<Term, Term>[] arithmetic,
         TupleTerm? flatKeys,
         Func<Term, (bool Found, Term? Value)>? nativeLookup,
-        Func<MapTerm, NativeMapEqualityPlan505?> nativeEquality
+        Func<MapTerm, NativeMapEqualityPlan?> nativeEquality
     ) => new(
         physical,
         canonical,
@@ -24,7 +24,7 @@ public sealed partial class MapTerm
         KeyValuePair<Term, Term>[] arithmetic,
         TupleTerm? flatKeys,
         Func<Term, (bool Found, Term? Value)>? nativeLookup,
-        Func<MapTerm, NativeMapEqualityPlan505?> nativeEquality
+        Func<MapTerm, NativeMapEqualityPlan?> nativeEquality
     )
     {
         // Lookup is only the existing flat-map shadow. It never supplies or

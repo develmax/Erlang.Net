@@ -36,7 +36,7 @@ internal static class HaltPhysicalEndpoint
         return result.Status;
     }
 
-    private static void WriteWindowsDump(string dump) => HaltWindowsDumpParent437.Write(dump);
+    private static void WriteWindowsDump(string dump) => HaltWindowsDumpParent.Write(dump);
 
     [DllImport(HaltProbeNames.WindowsRuntime, EntryPoint = "abort", CallingConvention = CallingConvention.Cdecl)]
     private static extern void WindowsAbort();

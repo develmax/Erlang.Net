@@ -109,11 +109,11 @@ public sealed partial class Parser
             if (Take(ErlangSyntaxTokens.AttributeIntroducer))
             {
                 string attr = Name();
-                if (IsTypeDefinition(attr) || attr is "spec" or "callback" or ModuleAttributeNames.ExportType or "optional_callbacks")
+                if (IsTypeDefinition(attr) || attr is ModuleAttributeNames.Spec or ModuleAttributeNames.Callback or ModuleAttributeNames.ExportType or ModuleAttributeNames.OptionalCallbacks)
                 {
                     var typeForm = new ModuleAttribute(attr, ReadTypeForm(attr));
                     typeForms.Add(typeForm);
-                    if (attr == "nominal")
+                    if (attr == ModuleAttributeNames.Nominal)
                     {
                         attributes.Add(typeForm);
                     }

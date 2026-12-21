@@ -30,7 +30,7 @@ internal sealed partial class BeamPassCompiler
             options,
             new Closure(1, args => Pass_erl_scan.Run_f_reserved_word_1(args[0]))
         );
-        if (initial is not object[] { Length: 2 } state || state[0] is not "ok"
+        if (initial is not object[] { Length: 2 } state || state[0] is not PassOk
             || state[1] is not object[] { Length: 2 } features)
         {
             throw PassDiagnostics.ParseFailed(Show(initial));
@@ -52,18 +52,18 @@ internal sealed partial class BeamPassCompiler
 
         object start = Truth(Pass_compile.Run_with_columns_1(options)) ? new object[] { 1L, 1L } : 1L;
         object arguments = From([
-            new object[] { "includes", paths },
-            new object[] { "source_name", Text(BeamReleaseMetadataWriter.SourceName(profile)) },
-            new object[] { "deterministic", Bool(Each(options).Contains("deterministic")) },
-            new object[] { "macros", definitions },
-            new object[] { "default_encoding", "utf8" },
-            new object[] { "location", start },
-            new object[] { "reserved_word_fun", features[1] },
-            new object[] { "features", features[0] },
-            "extra"
+            new object[] { PassIncludes, paths },
+            new object[] { PassSourceName, Text(BeamReleaseMetadataWriter.SourceName(profile)) },
+            new object[] { CompilerOptionNames.Deterministic, Bool(Each(options).Contains(CompilerOptionNames.Deterministic)) },
+            new object[] { PassMacros, definitions },
+            new object[] { PassDefaultEncoding, PassUtf8 },
+            new object[] { PassLocation, start },
+            new object[] { PassReservedWordFun, features[1] },
+            new object[] { PassFeatures, features[0] },
+            PassExtra
         ]);
         object result = Pass_epp.Run_parse_file_2(name, arguments);
-        if (result is not object[] { Length: 3 } parsed || parsed[0] is not "ok")
+        if (result is not object[] { Length: 3 } parsed || parsed[0] is not PassOk)
         {
             throw PassDiagnostics.ParseFailed(Show(result));
         }
@@ -71,12 +71,12 @@ internal sealed partial class BeamPassCompiler
         object forms = parsed[1];
         foreach (object form in Each(forms))
         {
-            if (form is object[] { Length: 2 } error && error[0] is "error")
+            if (form is object[] { Length: 2 } error && error[0] is PassError)
             {
                 if (error[1] is object[] { Length: 3 } diagnostic)
                 {
                     int offset = files.Offset(diagnostic[0]);
-                    if (diagnostic[1] is "erl_scan" && diagnostic[2] is "string_concat")
+                    if (diagnostic[1] is PassErlScan && diagnostic[2] is PassStringConcat)
                     {
                         throw PassDiagnostics.AdjacentStrings(offset);
                     }
@@ -95,13 +95,13 @@ internal sealed partial class BeamPassCompiler
             forms = Pass_compile.Run_strip_columns_1(forms);
         }
 
-        object enabled = Pass_proplists.Run_get_value_3("features", parsed[2], Empty);
+        object enabled = Pass_proplists.Run_get_value_3(PassFeatures, parsed[2], Empty);
         var executable = new Dictionary<Term, Term>();
         if (files.ExecutablePaths.Count != 0)
         {
             foreach (object form in Each(forms))
             {
-                if (form is object[] { Length: 4 } attribute && attribute[0] is "attribute" && attribute[2] is "file"
+                if (form is object[] { Length: 4 } attribute && attribute[0] is PassAttribute && attribute[2] is PassFile
                     && attribute[3] is object[] { Length: 2 } value
                     && files.ExecutablePaths.TryGetValue(Chars(value[0]), out string? file))
                 {

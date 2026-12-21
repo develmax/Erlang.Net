@@ -4,7 +4,7 @@ public sealed partial class ProcessRuntime
 {
     internal async ValueTask<Term> OpenConfiguredPort422(ProcessContext owner, Term specification, Term settings)
     {
-        RuntimeDriverFrontend422? frontend;
+        RuntimeDriverFrontend? frontend;
         lock (gate) frontend = driverFrontend422;
         if (frontend is not null)
         {
@@ -15,7 +15,7 @@ public sealed partial class ProcessRuntime
         return Ports.Open(owner, specification, settings);
     }
 
-    internal RuntimeDriverFrontend422? DriverFrontendForPort422(Term identity)
+    internal RuntimeDriverFrontend? DriverFrontendForPort422(Term identity)
     {
         lock (gate)
             return driverFrontend422?.ContainsPort(identity) == true ? driverFrontend422 : null;

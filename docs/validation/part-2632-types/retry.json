@@ -1,0 +1,108 @@
+{
+  "Partial": true,
+  "SelectedCount": 16,
+  "TotalCount": 10745,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/re412/active-actor-cancellation",
+    "runtime/re412/concurrent-runs-and-held-capability",
+    "runtime/re412/dispose-close",
+    "runtime/re412/halt-close",
+    "runtime/re412/initializer-close",
+    "runtime/re412/large-unicode-native-resumption",
+    "runtime/re412/native-results-and-errors",
+    "runtime/re412/ownership-and-installation-rollback",
+    "runtime/regex597/actual-prefix-header-and-guest-retirement",
+    "runtime/regex597/minor-major-foreign-and-code-reader",
+    "runtime/regex597/public-compile-import-and-closed-host",
+    "runtime/regex599/actual-host-reader-handoff-and-native-info",
+    "runtime/regex599/failed-install-actor-rollback-cleans-real-api",
+    "runtime/regex599/published-empty-engine-refuses-privileged-rollback",
+    "runtime/regex599/real-header-wins-or-manual-close-latches-before-guest",
+    "runtime/regex605/direct-foreign-actor-engine-disposal-settles"
+  ],
+  "Passed": 16,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/re412/native-results-and-errors",
+      "Status": "Passed",
+      "Milliseconds": 104569
+    },
+    {
+      "Name": "runtime/re412/ownership-and-installation-rollback",
+      "Status": "Passed",
+      "Milliseconds": 3757
+    },
+    {
+      "Name": "runtime/re412/large-unicode-native-resumption",
+      "Status": "Passed",
+      "Milliseconds": 2093
+    },
+    {
+      "Name": "runtime/re412/concurrent-runs-and-held-capability",
+      "Status": "Passed",
+      "Milliseconds": 1848
+    },
+    {
+      "Name": "runtime/re412/active-actor-cancellation",
+      "Status": "Passed",
+      "Milliseconds": 1882
+    },
+    {
+      "Name": "runtime/re412/dispose-close",
+      "Status": "Passed",
+      "Milliseconds": 2015
+    },
+    {
+      "Name": "runtime/re412/halt-close",
+      "Status": "Passed",
+      "Milliseconds": 1956
+    },
+    {
+      "Name": "runtime/re412/initializer-close",
+      "Status": "Passed",
+      "Milliseconds": 2227
+    },
+    {
+      "Name": "runtime/regex597/actual-prefix-header-and-guest-retirement",
+      "Status": "Passed",
+      "Milliseconds": 1901
+    },
+    {
+      "Name": "runtime/regex597/minor-major-foreign-and-code-reader",
+      "Status": "Passed",
+      "Milliseconds": 1994
+    },
+    {
+      "Name": "runtime/regex597/public-compile-import-and-closed-host",
+      "Status": "Passed",
+      "Milliseconds": 3037
+    },
+    {
+      "Name": "runtime/regex599/failed-install-actor-rollback-cleans-real-api",
+      "Status": "Passed",
+      "Milliseconds": 4365
+    },
+    {
+      "Name": "runtime/regex599/actual-host-reader-handoff-and-native-info",
+      "Status": "Passed",
+      "Milliseconds": 3979
+    },
+    {
+      "Name": "runtime/regex599/real-header-wins-or-manual-close-latches-before-guest",
+      "Status": "Passed",
+      "Milliseconds": 5035
+    },
+    {
+      "Name": "runtime/regex599/published-empty-engine-refuses-privileged-rollback",
+      "Status": "Passed",
+      "Milliseconds": 4395
+    },
+    {
+      "Name": "runtime/regex605/direct-foreign-actor-engine-disposal-settles",
+      "Status": "Passed",
+      "Milliseconds": 11267
+    }
+  ]
+}

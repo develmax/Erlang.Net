@@ -27,8 +27,8 @@ public sealed partial class ProcessRuntime
     private void QueueBinaryInfo823(ProcessContext owner, ProcessInfoRequest request)
     {
         if (!System.Threading.Monitor.IsEntered(gate))
-            throw new InvalidOperationException(ProcessBinaryInfo823Names.InvalidAdmission);
-        var admission = new PendingBinaryInfoAdmission823(this, owner, request);
+            throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission);
+        var admission = new PendingBinaryInfoAdmission(this, owner, request);
         owner.DeferredSignalDrain ??= new();
         if (!owner.Mailbox.TrySendDeferred606(
             admission.Prepare,
@@ -42,7 +42,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal DeferredMailboxAdmission? PrepareBinaryInfo823(PendingBinaryInfoAdmission823 admission)
+    internal DeferredMailboxAdmission? PrepareBinaryInfo823(PendingBinaryInfoAdmission admission)
     {
         RequireBinaryInfoCapture822();
         ProcessContext owner = admission.Owner;
@@ -50,7 +50,7 @@ public sealed partial class ProcessRuntime
         lock (gate)
         {
             if (!ReferenceEquals(admission.Runtime, this))
-                throw new InvalidOperationException(ProcessBinaryInfo823Names.InvalidAdmission);
+                throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission);
             if (!Current()) return null;
         }
         Term? binary = null;

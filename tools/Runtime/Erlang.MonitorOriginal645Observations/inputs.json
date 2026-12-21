@@ -1,17 +1,17 @@
 {
   "Pin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
   "Count": 10,
-  "Names": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginal645Names.cs",
+  "Names": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
   "ObserverSha256": "A5204669630446B4451BA726EA6A86F186469D9F748EEDDB35922B53061C6745",
   "RunnerSha256": "1091AAEFF5BAF4DC316B79ADC2BB86D1955A22B13C16F97D6E039F047B2EF3D3",
   "Inputs": [
     {
-      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginal645Names.cs",
-      "Sha256": "424D0B51A4731FD2DF079429696744BC69AE86F9BA7E71B7FFEC0748965BF67D"
+      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
+      "Sha256": "EB72767FE60A85EF36883379B313D41217AD1F6FCB44ED2D11CF87F4E91C2D87"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginal645Checks.cs",
-      "Sha256": "A2B5AA9B0414A1AE673BF522388D5A1AE2E55CBEBE4641EC5BA73B33B85AC1CC"
+      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalChecks.cs",
+      "Sha256": "E7A022032145E7F5EF9132B763B2FDC3366CB61D4F756260AEC516F3B3210776"
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
@@ -30,20 +30,20 @@
       "Sha256": "23FCE0D6B77DF1B55A94846B2250B18F8BE1DAC35642D390B9969CA8CCFE8156"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Storage/Counters/CountersCustody596Fixture.cs",
-      "Sha256": "30628AFF767A09F092A88DDC4F518C8FAF4618225B02F4CD3AE45B6A5DCFA657"
+      "Path": "tests/Erlang.Tests/Runtime/Storage/Counters/CountersCustodyFixture.cs",
+      "Sha256": "3AE5DD755FD06998ADCDF9D9338C5616DCE90D0D438A4EA603C827C1ACB9177C"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Native/Regex/RegexCustody597Fixture.cs",
-      "Sha256": "FDE967E4B7EA882292575C9F0F7237ACCEBD373575FEE7920A0834372FA07D16"
+      "Path": "tests/Erlang.Tests/Runtime/Native/Regex/RegexCustodyFixture.cs",
+      "Sha256": "C2B1F2B2D847AB209F6DBB97C9E4817E2FC3D1C9F497E811A238AA0727CAE7EC"
     },
     {
-      "Path": "tests/Erlang.Tests/Otp/Stdlib/Binary/BinaryArena598Fixture.cs",
-      "Sha256": "DF1E45C3E3C8100E3BB060C82698D6001C386968599523A5BE9E3B71EAB95FA9"
+      "Path": "tests/Erlang.Tests/Otp/Stdlib/Binary/BinaryArenaFixture.cs",
+      "Sha256": "5677640889E3C82B51E97A78F309F179989C20C75234F7904C180B4341508C79"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Storage/Atomics/AtomicsP2a586Fixture.cs",
-      "Sha256": "DE7200B45DED7A7E3A65DB99A691D542BE76CED458F98FEB68218932E4817497"
+      "Path": "tests/Erlang.Tests/Runtime/Storage/Atomics/AtomicsP2aFixture.cs",
+      "Sha256": "03B001E17E32A4E68523EE8F8A5C1599475FC810913792340543B4414C303E0D"
     },
     {
       "Path": "Directory.Build.props",
@@ -58,7 +58,7 @@
       "Sha256": "FD3E87BDA68B95DD97FB92AFC5D6B87EDDC0463F478BC5426484CE18ADDC0543"
     }
   ],
-  "SourceFreezePath": "docs/validation/part-2610/monitor-current-source.json",
-  "SourceFreezeSha256": "DC8E8C8C6409640917040A2880E996A0EAE31B119AA5B51C42E776FA7CA7508C",
+  "SourceFreezePath": "docs/validation/part-2636-literals/monitor-current-source.json",
+  "SourceFreezeSha256": "F554D8F6E047A271C23292C163C53B13AE4DC0D8AEFE3A4B36CDA2929504B121",
   "SourceFreezeRows": 488
 }

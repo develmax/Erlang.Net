@@ -32,7 +32,7 @@ public sealed partial class ProcessDictionary
     }
 
     internal bool TryReadGuest507(
-        OwnedTermInvocation506 invocation,
+        OwnedTermInvocation invocation,
         Term key,
         bool remove,
         out Term result
@@ -41,7 +41,7 @@ public sealed partial class ProcessDictionary
         result = Nil.Value;
         if (!Admitted507(invocation) || !IsDirectKey507(key))
             return false;
-        Term undefined = ProcessDictionary507Atoms.Undefined;
+        Term undefined = ProcessDictionaryAtomValues.Undefined;
         lock (gate)
         {
             CheckOpen();
@@ -56,7 +56,7 @@ public sealed partial class ProcessDictionary
     }
 
     internal bool TryPutGuest507(
-        OwnedTermInvocation506 invocation,
+        OwnedTermInvocation invocation,
         Term key,
         Term value,
         out Term previous
@@ -65,11 +65,11 @@ public sealed partial class ProcessDictionary
         previous = Nil.Value;
         if (!Admitted507(invocation) || !IsDirectKey507(key))
             return false;
-        Term undefined = ProcessDictionary507Atoms.Undefined;
+        Term undefined = ProcessDictionaryAtomValues.Undefined;
         lock (gate)
         {
             CheckOpen();
-            ProcessTermFrame506 ownedFrame = frame!;
+            ProcessTermFrame ownedFrame = frame!;
             previous = invocation.HoldGuestResult507(data.TryGetValue(key, out Term? found) ? found : undefined);
             if (slots.TryGetValue(key, out var existing))
             {
@@ -107,7 +107,7 @@ public sealed partial class ProcessDictionary
         }
     }
 
-    internal bool TrySnapshotGuest507(OwnedTermInvocation506 invocation, bool erase, out Term result)
+    internal bool TrySnapshotGuest507(OwnedTermInvocation invocation, bool erase, out Term result)
     {
         result = Nil.Value;
         if (!Admitted507(invocation))
@@ -135,7 +135,7 @@ public sealed partial class ProcessDictionary
         }
     }
 
-    private bool Admitted507(OwnedTermInvocation506 invocation)
-        => frame is not null && invocation is { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind507.LocalDictionary }
+    private bool Admitted507(OwnedTermInvocation invocation)
+        => frame is not null && invocation is { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind.LocalDictionary }
             && invocation.OwnsContext507(context) && RuntimeActorExecutionTurn.IsOwnedBy(context);
 }

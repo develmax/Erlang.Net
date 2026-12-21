@@ -35,7 +35,7 @@ internal static class AsyncChildRollbackChecks
             );
             ProcessRuntime actual = runtime;
             await actual.InitializeModulesAsync(registry => RuntimeNativePrimitiveProviders.RegisterCatalog(actual, registry));
-            await Erlang.Tests.PreparedBeamFixtureScope171.RunAsync(
+            await Erlang.Tests.PreparedBeamFixtureScope.RunAsync(
                 actual,
                 (registry, scope) =>
             {
@@ -183,39 +183,39 @@ internal static class AsyncChildRollbackChecks
 
     private static async Task<object> Prove(ProcessRuntime runtime, ProcessContext context, PortTerm creator)
     {
-        RuntimeDriverFrontend422 frontend = runtime.DriverFrontendForPort422(creator)
+        RuntimeDriverFrontend frontend = runtime.DriverFrontendForPort422(creator)
             ?? throw new InvalidDataException(AsyncChildRollbackNames.Failure);
         object gate = Field<object>(frontend, AsyncChildRollbackNames.GateField);
-        var registry = Field<NativeDriverPortRegistry422>(frontend, AsyncChildRollbackNames.RegistryField);
-        var drivers = Field<RuntimeDdllParent422>(frontend, AsyncChildRollbackNames.DriversField);
-        var actors = Field<DriverParentActorHandles422>(frontend, AsyncChildRollbackNames.ActorsField);
-        var transport = Field<DriverParentPeerTransport422>(frontend, AsyncChildRollbackNames.TransportField);
-        var native = Field<Dictionary<ErlDriverPortIdentity420, NativeDriverPortRow422>>(
+        var registry = Field<NativeDriverPortRegistry>(frontend, AsyncChildRollbackNames.RegistryField);
+        var drivers = Field<RuntimeDdllParent>(frontend, AsyncChildRollbackNames.DriversField);
+        var actors = Field<DriverParentActorHandles>(frontend, AsyncChildRollbackNames.ActorsField);
+        var transport = Field<DriverParentPeerTransport>(frontend, AsyncChildRollbackNames.TransportField);
+        var native = Field<Dictionary<ErlDriverPortIdentity, NativeDriverPortRow>>(
             registry,
             AsyncChildRollbackNames.NativeRowsField
         );
-        var driverRows = Field<Dictionary<ulong, DdllParentRow422>>(drivers, AsyncChildRollbackNames.DriverRowsField);
-        NativeDriverPortRow422 parent;
-        NativeDriverPortRow422 child;
-        ErlDriverChildReservation455 reservation;
+        var driverRows = Field<Dictionary<ulong, DdllParentRow>>(drivers, AsyncChildRollbackNames.DriverRowsField);
+        NativeDriverPortRow parent;
+        NativeDriverPortRow child;
+        ErlDriverChildReservation reservation;
         int physicalBefore;
         int activeBefore;
-        ErlDriverChildReservation455? rollbackReservation = null;
-        ErlDriverPortIdentity420? rollbackCreator = null;
+        ErlDriverChildReservation? rollbackReservation = null;
+        ErlDriverPortIdentity? rollbackCreator = null;
         Exception? operationFailure = null;
-        RuntimeProcessPayload641? reasonOrigin = null;
-        RuntimeProcessPayload641? reasonBorrow = null;
+        RuntimeProcessPayload? reasonOrigin = null;
+        RuntimeProcessPayload? reasonBorrow = null;
         try
         {
             lock (gate)
             {
                 parent = native.Values.Single(row => row.Identity.Equals(creator));
-                DdllParentRow422 image = driverRows[parent.Native.Driver];
+                DdllParentRow image = driverRows[parent.Native.Driver];
                 physicalBefore = image.Ports.Count;
                 activeBefore = image.ActivePortCount1311;
                 reservation = registry.ReserveChild455(
                     parent.Native,
-                    new ErlDriverChildReserve455(
+                    new ErlDriverChildReserve(
                         AsyncChildRollbackNames.Attempt,
                         actors.Get(context.Self),
                         Encoding.UTF8.GetBytes(AsyncChildRollbackNames.ChildName)
@@ -239,7 +239,7 @@ internal static class AsyncChildRollbackChecks
                 Require(!child.Closed1311.Task.IsCompleted && !child.Stopped.Task.IsCompleted);
             }
             Term reason = Term.Tuple(Term.A(AsyncChildRollbackNames.ReasonAtom), Term.I(AsyncChildRollbackNames.ReasonValue));
-            reasonOrigin = RuntimeProcessPayload641.Prepare641(runtime, context, reason);
+            reasonOrigin = RuntimeProcessPayload.Prepare641(runtime, context, reason);
             lock (gate)
             {
                 child.SetReason641(reason, reasonOrigin);
@@ -248,15 +248,15 @@ internal static class AsyncChildRollbackChecks
                 Require(!reasonBorrow.Completion641.IsCompleted);
             }
             reasonOrigin.Close641();
-            MethodInfo close = typeof(NativeDriverPortRegistry422).GetMethod(
+            MethodInfo close = typeof(NativeDriverPortRegistry).GetMethod(
                 AsyncChildRollbackNames.CloseMethod,
                 BindingFlags.Instance | BindingFlags.NonPublic,
                 null,
-                new[] { typeof(NativeDriverPortRow422), typeof(DriverParentPeerTransport422) },
+                new[] { typeof(NativeDriverPortRow), typeof(DriverParentPeerTransport) },
                 null
             ) ?? throw new MissingMethodException(AsyncChildRollbackNames.CloseMethod);
             Task actualClose = (Task)close.Invoke(registry, new object[] { child, transport })!;
-            var transition = new ErlDriverChildTransition455(AsyncChildRollbackNames.Attempt, reservation.Port, false);
+            var transition = new ErlDriverChildTransition(AsyncChildRollbackNames.Attempt, reservation.Port, false);
             // Real reservation, real Close invocation and real authenticated rollback
             // entry. Reflection only captures witnesses/invokes the existing entry;
             // no dictionary, flag, native pointer or completion is forged.
@@ -269,7 +269,7 @@ internal static class AsyncChildRollbackChecks
                     Require(child.NativeReferenceReleased && !native.ContainsKey(child.Native));
                     Require(child.Reason641 is null);
                     Require(child.ChildAttempt455 is { Aborted: true, Row: null });
-                    DdllParentRow422 image = driverRows[parent.Native.Driver];
+                    DdllParentRow image = driverRows[parent.Native.Driver];
                     Require(image.Ports.Count == physicalBefore && image.ActivePortCount1311 == activeBefore);
                     registry.AbortChild455(parent.Native, transition);
                     Require(image.Ports.Count == physicalBefore && image.ActivePortCount1311 == activeBefore);

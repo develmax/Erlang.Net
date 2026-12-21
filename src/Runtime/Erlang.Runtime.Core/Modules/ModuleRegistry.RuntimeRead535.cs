@@ -25,7 +25,7 @@ public sealed partial class ModuleRegistry
                     body,
                     codeImages[module],
                     null,
-                    OwnedBindingKind507.RuntimeRead535
+                    OwnedBindingKind.RuntimeRead535
                 );
         }
     }

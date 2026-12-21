@@ -125,14 +125,14 @@ internal static class BeamUnicodeFields
             );
         if (backing.NativeStorage524 is not OrdinaryBinaryBacking ordinary)
             return false;
-        if (source.OwnedStorage577 is ProcessTermSequence506 block && block.Owner is ProcessTermHeap506 heap)
+        if (source.OwnedStorage577 is ProcessTermSequence block && block.Owner is ProcessTermHeap heap)
         {
             if (heap.LiteralDomain800 is not null) return false;
             lock (heap.Gate)
             {
                 _ = heap.IsOwnedLocal(source);
-                nuint flags = block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + ResourceBinary577Names.BaseWord)
-                    & ResourceBinary577Names.FlagMask;
+                nuint flags = block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + ResourceBinaryNames.BaseWord)
+                    & ResourceBinaryNames.FlagMask;
                 if (flags != 0 || ordinary.IsWritable || ordinary.WritableBinding is not null) return false;
 
                 return source.TryReadAlignedWord492(

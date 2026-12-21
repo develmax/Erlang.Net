@@ -47,7 +47,7 @@ public static class MapIteration
             {
                 IReadOnlyList<KeyValuePair<Term, Term>>? flatEntries = map.PreservedFlatPairs426;
                 if (flatEntries is null && map.Entries.Count <= MapIteratorLayout.FlatMapMaximumEntries
-                    && NativeMapMaterialization505.TryRead(map, runtime, out var saved))
+                    && NativeMapMaterialization.TryRead(map, runtime, out var saved))
                     flatEntries = saved.PhysicalEntries;
                 if (flatEntries is not null)
                 {

@@ -2,20 +2,20 @@ namespace Erlang;
 
 public sealed partial class RuntimeReferenceResources
 {
-    private readonly Dictionary<PreparedLoaderOwner807, ReferenceResourceEntry> preparedEntries807 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<PreparedLoaderOwner, ReferenceResourceEntry> preparedEntries807 = new(ReferenceEqualityComparer.Instance);
 
     private ResourceReferenceTerm CreatePreparedNative807(PreparedBeamImage image)
         => CreatePreparedNativeCore807(image, false, out _);
 
-    internal ResourceReferenceTerm CreatePrivatePrepared807(PreparedBeamImage image, out PreparedLoaderOwner807? privateOwner)
+    internal ResourceReferenceTerm CreatePrivatePrepared807(PreparedBeamImage image, out PreparedLoaderOwner? privateOwner)
         => CreatePreparedNativeCore807(image, true, out privateOwner);
 
-    private ResourceReferenceTerm CreatePreparedNativeCore807(PreparedBeamImage image, bool privateHandle, out PreparedLoaderOwner807? privateOwner)
+    private ResourceReferenceTerm CreatePreparedNativeCore807(PreparedBeamImage image, bool privateHandle, out PreparedLoaderOwner? privateOwner)
     {
         privateOwner = null;
         lock (gate) ObjectDisposedException.ThrowIf(closed, ReferenceResourceNames.Registry);
-        using PreparedLoaderReservation807 operation = modules.PrepareNativeLoader807(image);
-        PreparedLoaderOwner807 owner = operation.Owner807;
+        using PreparedLoaderReservation operation = modules.PrepareNativeLoader807(image);
+        PreparedLoaderOwner owner = operation.Owner807;
         privateOwner = owner;
         ResourceReferenceTerm reference;
         ResourceReferenceTerm? admitted = null;
@@ -46,8 +46,8 @@ public sealed partial class RuntimeReferenceResources
             // The factory owns a real Operation until an actual process header
             // or Host carrier has been installed; registry presence adds none.
             admitted = privateHandle
-                ? PreparedLoaderRoots807.HostCopy807(reference)
-                : OwnedTermInvocation506.AdmitRehydratedPrepared807(reference, owner);
+                ? PreparedLoaderRoots.HostCopy807(reference)
+                : OwnedTermInvocation.AdmitRehydratedPrepared807(reference, owner);
             owner.CompleteHandoff807();
 
             return admitted;
@@ -79,7 +79,7 @@ public sealed partial class RuntimeReferenceResources
         }
     }
 
-    internal PreparedLoaderReservation807? ReservePreparedNative807(ReferenceTerm reference)
+    internal PreparedLoaderReservation? ReservePreparedNative807(ReferenceTerm reference)
     {
         ResourceReferenceTerm resource;
         lock (gate)
@@ -91,12 +91,12 @@ public sealed partial class RuntimeReferenceResources
         }
         try
         {
-            PreparedLoaderOwner807 owner = PreparedLoaderRoots807.Direct807(resource)
-                ?? throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+            PreparedLoaderOwner owner = PreparedLoaderRoots.Direct807(resource)
+                ?? throw new InvalidOperationException(PreparedLoaderNames.Invalid);
             lock (gate)
             {
                 if (closed || !resource.Entry.IsAlive || !ReferenceEquals(resource.PreparedBacking807, owner)) return null;
-                PreparedLoaderLease807 lease = owner.Retain807(PreparedLoaderLeaseKind807.Operation);
+                PreparedLoaderLease lease = owner.Retain807(PreparedLoaderLeaseKind.Operation);
                 try
                 {
                     return new(owner, lease);
@@ -120,13 +120,13 @@ public sealed partial class RuntimeReferenceResources
 
     internal bool ReadPreparedOnLoad807(ReferenceTerm reference)
     {
-        using PreparedLoaderReservation807? operation = ReservePreparedNative807(reference);
+        using PreparedLoaderReservation? operation = ReservePreparedNative807(reference);
         if (operation is null) throw new ErlangException(ErlangErrorReasons.BadArgument);
 
         return operation.Image807.HasOnLoad;
     }
 
-    internal PreparedLoaderWaiting807? ReservePreparedWaiting807(ReferenceTerm reference)
+    internal PreparedLoaderWaiting? ReservePreparedWaiting807(ReferenceTerm reference)
     {
         ResourceReferenceTerm resource;
         lock (gate)
@@ -143,9 +143,9 @@ public sealed partial class RuntimeReferenceResources
             throw new ModuleSourceMutationAdmissionException(ModuleSourceMutationFailure.WriterOrder);
         try
         {
-            PreparedLoaderOwner807 owner = PreparedLoaderRoots807.Direct807(resource)
-                ?? throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
-            var host = new PreparedLoaderHost807(owner);
+            PreparedLoaderOwner owner = PreparedLoaderRoots.Direct807(resource)
+                ?? throw new InvalidOperationException(PreparedLoaderNames.Invalid);
+            var host = new PreparedLoaderHost(owner);
             try
             {
                 return new(resource.Entry, owner, host);
@@ -162,17 +162,17 @@ public sealed partial class RuntimeReferenceResources
         }
     }
 
-    internal PreparedLoaderReservation807 UpgradePreparedWaiting807(PreparedLoaderWaiting807 waiting)
+    internal PreparedLoaderReservation UpgradePreparedWaiting807(PreparedLoaderWaiting waiting)
     {
         lock (gate)
         {
             ReferenceResourceEntry entry = waiting.Entry807;
             if (closed || !ReferenceEquals(entry.Owner, this) || entry.Kind != ReferenceResourceKind.PreparedBeam
-                || !entry.IsAlive || !waiting.IsHeld807 || !ReferenceEquals(entry.Read<PreparedLoaderOwner807>(), waiting.Owner807))
+                || !entry.IsAlive || !waiting.IsHeld807 || !ReferenceEquals(entry.Read<PreparedLoaderOwner>(), waiting.Owner807))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             try
             {
-                PreparedLoaderLease807 lease = waiting.Owner807.Retain807(PreparedLoaderLeaseKind807.Operation);
+                PreparedLoaderLease lease = waiting.Owner807.Retain807(PreparedLoaderLeaseKind.Operation);
                 try
                 {
                     return new(waiting.Owner807, lease);
@@ -192,15 +192,15 @@ public sealed partial class RuntimeReferenceResources
 
     private ReferenceResourceLease<PreparedBeamImage>? AcquirePreparedNative807(ReferenceTerm reference)
     {
-        using PreparedLoaderReservation807? operation = ReservePreparedNative807(reference);
+        using PreparedLoaderReservation? operation = ReservePreparedNative807(reference);
         if (operation is null) return null;
         var resource = (ResourceReferenceTerm)reference;
-        PreparedLoaderOwner807 owner = operation.Owner807;
-        PreparedLoaderHost807? host = null;
+        PreparedLoaderOwner owner = operation.Owner807;
+        PreparedLoaderHost? host = null;
         try
         {
             if (operation.Image807.IsConsumed) return null;
-            host = new PreparedLoaderHost807(owner);
+            host = new PreparedLoaderHost(owner);
             lock (gate)
             {
                 if (closed || !resource.Entry.IsAlive) return null;
@@ -220,7 +220,7 @@ public sealed partial class RuntimeReferenceResources
         }
     }
 
-    internal void ForgetPreparedLoader807(PreparedLoaderOwner807 owner)
+    internal void ForgetPreparedLoader807(PreparedLoaderOwner owner)
     {
         lock (gate)
         {

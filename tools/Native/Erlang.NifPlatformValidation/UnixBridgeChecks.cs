@@ -26,7 +26,7 @@ internal static class UnixBridgeChecks
         try
         {
             NifNativePortableRegistration.EnsureRegistered(other, NifNativeCapabilityProfile.ForHostLibrary(Path.GetFullPath(probePath)));
-            throw new InvalidOperationException("Foreign VM borrowed the process bridge");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.ForeignBridge);
         }
         catch (InvalidOperationException error) when (error.Message == NifNativePortableNames.SingleRuntime)
         {
@@ -48,18 +48,18 @@ internal static class UnixBridgeChecks
         }
         nint env = allocate();
         if (env == 0)
-            throw new InvalidOperationException("Independent native environment allocation failed");
+            throw new InvalidOperationException(NifPlatformValidationDiagnostics.EnvironmentFailed);
         nint probe = 0;
         try
         {
             int value;
             nuint term = makeInt(env, -123456);
             if (getInt(env, term, &value) != 1 || value != -123456)
-                throw new InvalidOperationException("Native integer callback roundtrip failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.IntegerRoundtripFailed);
             probe = NifNativePortableUnixApi.Open(System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(probePath) + '\0'), false);
             nint alias = NifNativePlatformLoader.NifInitializer(probe);
             if (((delegate* unmanaged[Cdecl]<nint>)alias)() == 0)
-                throw new InvalidOperationException("Initializer alias failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.AliasFailed);
             nuint* values = stackalloc nuint[17];
             for (int index = 0; index < 17; index++)
                 values[index] = makeInt(env, index + 1);
@@ -67,10 +67,10 @@ internal static class UnixBridgeChecks
             nuint result = tuple(env, values);
             var owner = NifNativeCallEnvironment.Resolve(env);
             if (owner.Get(result) is not TupleTerm items || items.Items.Count != 17)
-                throw new InvalidOperationException("Native tuple17 varargs callback failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.TupleCallbackFailed);
             for (int index = 0; index < 17; index++)
                 if (!items.Items[index].Equals(new Integer(index + 1)))
-                    throw new InvalidOperationException("Native tuple17 element order differs");
+                    throw new InvalidOperationException(NifPlatformValidationDiagnostics.TupleOrderMismatch);
         }
         finally
         {

@@ -4,19 +4,19 @@ namespace Erlang;
 internal sealed partial class MailboxMessageFragment : IAsyncDisposable
 {
     private readonly object closeGate = new();
-    private readonly ProcessTermHeap506 heap;
+    private readonly ProcessTermHeap heap;
     private readonly bool ownsHeap;
-    private ProcessTermFrame506? frame;
+    private ProcessTermFrame? frame;
     private Task? closing;
-    internal ProcessTermHeap506 HeapOwner => heap;
+    internal ProcessTermHeap HeapOwner => heap;
     internal bool OwnsHeap => ownsHeap;
     internal Term Value { get; private set; }
     internal SequenceTraceToken? Token { get; }
-    internal ProcessTermHeapSnapshot506 StorageSnapshot => heap.Snapshot;
+    internal ProcessTermHeapSnapshot StorageSnapshot => heap.Snapshot;
 
     private MailboxMessageFragment(
-        ProcessTermHeap506 heap,
-        ProcessTermFrame506 frame,
+        ProcessTermHeap heap,
+        ProcessTermFrame frame,
         Term value,
         bool ownsHeap,
         SequenceTraceToken? token = null
@@ -31,7 +31,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
 
     internal static async ValueTask<MailboxMessageFragment> RetainSameHeapAsync(ProcessContext context, Term source)
     {
-        ProcessTermFrame506? root = null;
+        ProcessTermFrame? root = null;
         try
         {
             root = context.TermHeap506.Enter();
@@ -63,7 +63,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     internal static ValueTask<MailboxMessageFragment> CreateAsync(ProcessRuntime runtime, Term source)
         => CreateAsync(
             runtime,
-            new ProcessTermHeap506(runtime),
+            new ProcessTermHeap(runtime),
             source,
             true,
             false
@@ -92,11 +92,11 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         ProcessRuntime runtime,
         ProcessContext? target,
         Term portable,
-        ModuleLiteralRoots801? carriedLiteral801
+        ModuleLiteralRoots? carriedLiteral801
     )
         => CreateFragmentCore801Async(
             runtime,
-            target?.TermHeap506 ?? new ProcessTermHeap506(runtime),
+            target?.TermHeap506 ?? new ProcessTermHeap(runtime),
             portable,
             target is null,
             true,
@@ -111,7 +111,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         ProcessContext? target,
         Term portable,
         SequenceTraceToken? portableToken,
-        ModuleLiteralRoots801? carriedLiteral801 = null
+        ModuleLiteralRoots? carriedLiteral801 = null
     )
     {
         if (portableToken is null)
@@ -121,9 +121,9 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
                 portable,
                 carriedLiteral801
             ).ConfigureAwait(false);
-        ProcessTermHeap506 heap = target?.TermHeap506 ?? new ProcessTermHeap506(runtime);
+        ProcessTermHeap heap = target?.TermHeap506 ?? new ProcessTermHeap(runtime);
         bool ownsHeap = target is null;
-        ProcessTermFrame506? frame = null;
+        ProcessTermFrame? frame = null;
         try
         {
             frame = heap.Enter();
@@ -168,7 +168,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
 
     private static ValueTask<MailboxMessageFragment> CreateAsync(
         ProcessRuntime runtime,
-        ProcessTermHeap506 heap,
+        ProcessTermHeap heap,
         Term source,
         bool ownsHeap,
         bool alreadyPortable
@@ -184,18 +184,18 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
 
     private static async ValueTask<MailboxMessageFragment> CreateFragmentCore801Async(
         ProcessRuntime runtime,
-        ProcessTermHeap506 heap,
+        ProcessTermHeap heap,
         Term source,
         bool ownsHeap,
         bool alreadyPortable,
-        ModuleLiteralRoots801? carriedLiteral801 = null
+        ModuleLiteralRoots? carriedLiteral801 = null
     )
     {
-        ProcessTermFrame506? frame = null;
+        ProcessTermFrame? frame = null;
         try
         {
             frame = heap.Enter();
-            Term portable = alreadyPortable ? source : OwnedTermDetachedCopy506.CopyAtomics586(runtime, source,
+            Term portable = alreadyPortable ? source : OwnedTermDetachedCopy.CopyAtomics586(runtime, source,
                 exportHostAtomics586: false);
             int slot = frame.Reserve();
             frame.SetPreparedWithLiteral801(slot, portable, carriedLiteral801);

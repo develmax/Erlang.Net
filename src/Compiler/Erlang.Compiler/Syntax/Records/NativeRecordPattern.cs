@@ -6,7 +6,7 @@ public sealed record NativeRecordPattern(
     string Caller,
     bool External,
     IReadOnlyList<NativeRecordPatternField> Fields
-) : Pattern, ICanonicalPattern507
+) : Pattern, ICanonicalPattern
 {
     protected override bool MatchCore(
         Term value,

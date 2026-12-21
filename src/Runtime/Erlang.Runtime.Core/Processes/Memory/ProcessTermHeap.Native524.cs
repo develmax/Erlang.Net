@@ -1,23 +1,23 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
-    private readonly Dictionary<Term, ProcessNativeHeader524> nativeHeaders524 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<Term, ProcessNativeHeader> nativeHeaders524 = new(ReferenceEqualityComparer.Instance);
     private long nativeIdentity524, nativeHighWater524;
     internal ProcessRuntime Runtime524 => runtime;
 
     // Caller owns Gate and keeps the complete input graph rooted during admission.
-    internal ProcessNativePublication524? PrepareNativeHeaders524(Term graph, bool legacyHeaders576 = true)
+    internal ProcessNativePublication? PrepareNativeHeaders524(Term graph, bool legacyHeaders576 = true)
     {
-        if (ImmediateTermRoot161.IsEmpty(graph)) return null;
+        if (ImmediateTermRoot.IsEmpty(graph)) return null;
         if (CanSkipNativePublication441(graph)) return null;
-        if (!NativeResourceAddresses524.AnyLive524 && magicReferences576.Count == 0 && functionEntries.Count == 0)
+        if (!NativeResourceAddresses.AnyLive524 && magicReferences576.Count == 0 && functionEntries.Count == 0)
             return null;
         var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
         var pending = new Stack<Term>();
-        var targets = new List<(Term Term, NativeResourcePayload524 Payload)>();
-        var promotions = new List<NativeOffheapHeader576>();
-        var binaryPromotions = new List<ResourceBinaryDescriptor577>();
+        var targets = new List<(Term Term, NativeResourcePayload Payload)>();
+        var promotions = new List<NativeOffheapHeader>();
+        var binaryPromotions = new List<ResourceBinaryDescriptor>();
         var functionPromotions = new List<ManagedFunctionDispatchEntry>();
         pending.Push(graph);
         while (pending.TryPop(out Term? value))
@@ -27,24 +27,24 @@ internal sealed partial class ProcessTermHeap506
             if (!seen.Add(value)) continue;
             // An ENV certificate never hides this function's own dispatch
             // promotion. Unpublished entries are staged before any self skip.
-            if (value is FunctionTerm { OwnedFunctionStorage: ProcessTermSequence506 functionBlock })
+            if (value is FunctionTerm { OwnedFunctionStorage: ProcessTermSequence functionBlock })
             {
                 var entry = RequireFunctionEntry(functionBlock, out _);
                 if (!entry.Published) functionPromotions.Add(entry);
             }
             // Certified immutable Cons/Tuple graphs contain no native backing/header
             // descendants. The actual live same-heap check precedes the shortcut.
-            if (value is Cons or TupleTerm or FunctionTerm or MapTerm or HamtBitmapTerm429 && Monitor.IsEntered(Gate)
-                && Storage(value) is ProcessTermSequence506 immutableClosure
+            if (value is Cons or TupleTerm or FunctionTerm or MapTerm or HamtBitmapTerm && Monitor.IsEntered(Gate)
+                && Storage(value) is ProcessTermSequence immutableClosure
                 && (immutableClosure.HasImmutablePlainClosure550 || immutableClosure.HasImmutableNoBackingClosure192)
                 && IsOwnedLocal(value) && CanUseImmutableClosure293(value, immutableClosure)) continue;
-            if (value is Cons or TupleTerm or FunctionTerm or MapTerm or HamtBitmapTerm429 && Monitor.IsEntered(Gate)
-                && Storage(value) is ProcessTermSequence506 literalOnly
+            if (value is Cons or TupleTerm or FunctionTerm or MapTerm or HamtBitmapTerm && Monitor.IsEntered(Gate)
+                && Storage(value) is ProcessTermSequence literalOnly
                 && IsOwnedLocal(value) && literalOnly.HasImmutableLiteralOnlyClosure132
                 && CanUseImmutableClosure293(value, literalOnly)) continue;
             if (value is ResourceReferenceTerm { OwnedStorage562: { } storage } && !ReferenceEquals(storage.Owner, this))
-                throw new InvalidOperationException(ProcessTerm506Names.ForeignRoot);
-            if (Storage(value) is ProcessTermSequence506 externalBlock
+                throw new InvalidOperationException(ProcessTermNames.ForeignRoot);
+            if (Storage(value) is ProcessTermSequence externalBlock
                 && magicReferences576.TryGetValue(externalBlock.Identity, out var externalEntry)
                 && ExternalIdentifierLayout.IsKind(externalEntry.Kind))
             {
@@ -52,9 +52,9 @@ internal sealed partial class ProcessTermHeap506
                 if (!externalEntry.Published) promotions.Add(externalEntry);
             }
             bool actualMagic = HasOwnedMagicReference576(value);
-            if (actualMagic && value is ResourceReferenceTerm { OwnedStorage562: ProcessTermSequence506 block })
+            if (actualMagic && value is ResourceReferenceTerm { OwnedStorage562: ProcessTermSequence block })
             {
-                NativeOffheapHeader576 descriptor = RequireMagicReference576(block);
+                NativeOffheapHeader descriptor = RequireMagicReference576(block);
                 if (!descriptor.Published)
                     promotions.Add(descriptor);
             }
@@ -64,19 +64,19 @@ internal sealed partial class ProcessTermHeap506
                 if (!resourceBits!.Published) binaryPromotions.Add(resourceBits);
                 if (!resourceBits.BinRef.Published) promotions.Add(resourceBits.BinRef);
             }
-            if (NativeResourceRoots524.Direct524(value, runtime) is { } payload
+            if (NativeResourceRoots.Direct524(value, runtime) is { } payload
                 && legacyHeaders576 && !actualMagic && !actualBinary && !nativeHeaders524.ContainsKey(value))
             {
                 if (!ReferenceEquals(runtime, payload.Runtime))
-                    throw new NotSupportedException(NativeResource524Names.Foreign);
+                    throw new NotSupportedException(NativeResourceLifetimeNames.Foreign);
                 targets.Add((value, payload));
             }
-            foreach (Term child in NativeMapOwnedRoots510.SnapshotChildren542(value)) pending.Push(child);
+            foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(value)) pending.Push(child);
         }
         if (targets.Count == 0 && promotions.Count == 0 && binaryPromotions.Count == 0 && functionPromotions.Count == 0) return null;
         nativeHeaders524.EnsureCapacity(checked(nativeHeaders524.Count + targets.Count));
-        var inserted = new ProcessNativeHeader524[targets.Count];
-        var publication = new ProcessNativePublication524(
+        var inserted = new ProcessNativeHeader[targets.Count];
+        var publication = new ProcessNativePublication(
             this,
             inserted,
             promotions.ToArray(),
@@ -90,7 +90,7 @@ internal sealed partial class ProcessTermHeap506
             {
                 long next = checked(nativeIdentity524 + 1);
                 IDisposable lease = target.Payload.RetainRoot524();
-                ProcessNativeHeader524 header;
+                ProcessNativeHeader header;
                 try
                 {
                     header = new(next, target.Term, lease);
@@ -122,9 +122,9 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal void RollbackNativeHeaders524(ProcessNativeHeader524[] inserted)
+    internal void RollbackNativeHeaders524(ProcessNativeHeader[] inserted)
     {
-        foreach (ProcessNativeHeader524? header in inserted)
+        foreach (ProcessNativeHeader? header in inserted)
         {
             if (header is null) continue;
             nativeHeaders524.Remove(header.Term524);
@@ -134,12 +134,12 @@ internal sealed partial class ProcessTermHeap506
 
     // Preparation may allocate; no lease or generation state changes yet. The
     // marked set is supplied before common dead-block enumeration for 526.
-    private ProcessNativeCollection524? PrepareNativeCollection524(HashSet<Term> seen, bool major, HashSet<long> marked)
+    private ProcessNativeCollection? PrepareNativeCollection524(HashSet<Term> seen, bool major, HashSet<long> marked)
     {
         if (nativeHeaders524.Count == 0) return null;
-        ProcessNativeHeader524[] dead = nativeHeaders524.Values
+        ProcessNativeHeader[] dead = nativeHeaders524.Values
             .Where(header => !seen.Contains(header.Term524) && (major || !header.Old524)).ToArray();
-        ProcessNativeHeader524[] survivors = nativeHeaders524.Values
+        ProcessNativeHeader[] survivors = nativeHeaders524.Values
             .Where(header => seen.Contains(header.Term524) || (!major && header.Old524)).ToArray();
 
         // 526 must mark each survivor's actual raw-header block here, including
@@ -156,26 +156,26 @@ internal sealed partial class ProcessTermHeap506
     }
 
     internal void CommitNativeCollection524(
-        ProcessNativeHeader524[] dead,
-        ProcessNativeHeader524[] survivors,
+        ProcessNativeHeader[] dead,
+        ProcessNativeHeader[] survivors,
         bool major,
         long nextHighWater,
         long previousHighWater
     )
     {
-        foreach (ProcessNativeHeader524 header in dead)
+        foreach (ProcessNativeHeader header in dead)
         {
             nativeHeaders524.Remove(header.Term524);
             header.DisposeGuestGc536();
         }
-        foreach (ProcessNativeHeader524 header in survivors)
+        foreach (ProcessNativeHeader header in survivors)
             header.Old524 = !major && (header.Old524 || header.Identity524 <= previousHighWater);
         nativeHighWater524 = nextHighWater;
     }
 
     private void RetireNativeHeaders524()
     {
-        foreach (ProcessNativeHeader524 header in nativeHeaders524.Values) header.DisposeGuestGc536();
+        foreach (ProcessNativeHeader header in nativeHeaders524.Values) header.DisposeGuestGc536();
         nativeHeaders524.Clear();
         nativeHighWater524 = nativeIdentity524;
     }

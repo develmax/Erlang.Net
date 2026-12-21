@@ -51,7 +51,7 @@ internal static partial class BeamLoaderApi
         Term module,
         Term bytes,
         out PreparedBeamImage? image,
-        out PreparedLoaderOwner807? owner
+        out PreparedLoaderOwner? owner
     )
     {
         Term code = Decompress(bytes);
@@ -83,7 +83,7 @@ internal static partial class BeamLoaderApi
         Term bytes,
         bool privateHandle,
         out PreparedBeamImage? preparedImage,
-        out PreparedLoaderOwner807? privateOwner
+        out PreparedLoaderOwner? privateOwner
     )
     {
         preparedImage = null;
@@ -139,7 +139,7 @@ internal static partial class BeamLoaderApi
     internal static ValueTask<Term> FinishAsync807(ProcessContext context, Term list)
     {
         context.Runtime.Modules.RequirePreparedFinishCaller807(context);
-        PreparedLoaderFinishPlan807 plan = PreparedLoaderFinishPlan807.Capture807(context.Runtime.ReferenceResources, list);
+        PreparedLoaderFinishPlan plan = PreparedLoaderFinishPlan.Capture807(context.Runtime.ReferenceResources, list);
 
         return plan.Run807(context);
     }
@@ -160,7 +160,7 @@ internal static partial class BeamLoaderApi
 
     internal static async ValueTask<Term> LoadModuleAsync(ProcessContext context, Term module, Term bytes)
     {
-        var preparation371 = new PreparedImageAdmission371();
+        var preparation371 = new PreparedImageAdmission();
         ResourceReferenceTerm? privateHandle807 = null;
         Exception? primary807 = null;
         try
@@ -204,7 +204,7 @@ internal static partial class BeamLoaderApi
         }
         finally
         {
-            await PrivatePreparedLoaderScope807.CloseAsync(
+            await PrivatePreparedLoaderScope.CloseAsync(
                 preparation371.Image,
                 privateHandle807,
                 preparation371.Owner,

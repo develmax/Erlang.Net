@@ -11,7 +11,7 @@ internal static class DirectInterpreterEntryChecks
 
     private static async Task EvaluateProfile(bool enabled)
     {
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(enabled);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(enabled);
         bool matched = false, invoked = false;
         Term? captured = null;
         var pattern = new DirectInterpreterPattern((context, value) =>
@@ -45,7 +45,7 @@ internal static class DirectInterpreterEntryChecks
 
     private static async Task InvokeProfile(bool enabled)
     {
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(enabled);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(enabled);
         ModuleDefinition module = new Parser(DirectInterpreterEntryNames.Source).ParseModule();
         bool observed = false, invoked = false;
         runtime.Modules.Register(
@@ -94,7 +94,7 @@ internal static class DirectInterpreterEntryChecks
 
     private static async Task BeamProfile(bool enabled)
     {
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(enabled);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(enabled);
         BeamModule module = BeamModule.Prepare(Resource(DirectInterpreterEntryNames.BeamFile));
         bool observed = false;
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -119,7 +119,7 @@ internal static class DirectInterpreterEntryChecks
 
     private static async Task ErrorProfile(bool enabled)
     {
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(enabled);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(enabled);
         ModuleDefinition module = new Parser(DirectInterpreterEntryNames.Source).ParseModule();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         ErlangException? captured = null;
@@ -166,7 +166,7 @@ internal static class DirectInterpreterEntryChecks
 
     private static async Task CancelProfile(bool enabled)
     {
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(enabled);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(enabled);
         var entered = new TaskCompletionSource<ProcessContext>(TaskCreationOptions.RunContinuationsAsynchronously);
         bool unwound = false, cancellationObserved = false;
         var callback = new FunctionTerm(
@@ -210,7 +210,7 @@ internal static class DirectInterpreterEntryChecks
 
     internal static async Task OffActor()
     {
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(false);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(false);
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         ProcessContext context = await actor.Ready;
         object? originalHeap = typeof(ProcessContext).GetField(DirectInterpreterEntryNames.Heap, Members)!.GetValue(context);

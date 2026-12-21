@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly DirtySystemHandlerSlot428[] dirtySystemHandlers428 =
+    private readonly DirtySystemHandlerSlot[] dirtySystemHandlers428 =
     [new(ProcessSchedulingPriority.Normal), new(ProcessSchedulingPriority.High), new(ProcessSchedulingPriority.Maximum)];
     private bool systemTasksClosed428;
 
@@ -10,22 +10,22 @@ public sealed partial class ProcessRuntime
     {
         RequireBeamfileActor418(caller);
         if (systemTasksClosed428 || !dirtySystemHandlers428.Any(slot => ReferenceEquals(slot.Actor, caller)))
-            throw new ErlangException(SystemTaskNames428.NotSupported);
+            throw new ErlangException(SystemTaskNames.NotSupported);
     }
 
     private void StartDirtySystemHandlersBeforeBoot428()
     {
-        if (Modules.SourceOwner(SystemTaskNames428.HandlerModule, SystemTaskNames428.Start, 0) is not PreparedBeamImage image
-            || !DirtySystemHandlerSource428.Matches(image, Modules)) return;
+        if (Modules.SourceOwner(SystemTaskNames.HandlerModule, SystemTaskNames.Start, 0) is not PreparedBeamImage image
+            || !DirtySystemHandlerSource.Matches(image, Modules)) return;
         StartDirtySystemHandlers428(image);
     }
 
     internal void StartDirtySystemHandlers428(PreparedBeamImage image)
     {
         // Registry identity and actual byte hashing precede runtime.gate.
-        if (!ReferenceEquals(Modules.SourceOwner(SystemTaskNames428.HandlerModule, SystemTaskNames428.Start, 0), image)
-            || !DirtySystemHandlerSource428.Matches(image, Modules))
-            throw new InvalidOperationException(SystemTaskNames428.Startup);
+        if (!ReferenceEquals(Modules.SourceOwner(SystemTaskNames.HandlerModule, SystemTaskNames.Start, 0), image)
+            || !DirtySystemHandlerSource.Matches(image, Modules))
+            throw new InvalidOperationException(SystemTaskNames.Startup);
         var reservation = new object();
         ProcessContext?[] started = new ProcessContext?[dirtySystemHandlers428.Length];
         ProcessContext parent;
@@ -35,7 +35,7 @@ public sealed partial class ProcessRuntime
             ThrowIfHalted();
             if (dirtySystemHandlers428.All(slot => slot.Actor is { Terminated: false } && ReferenceEquals(slot.Source, image))) return;
             if (systemTasksClosed428 || dirtySystemHandlers428.Any(slot => slot.Actor is not null || slot.Reservation is not null))
-                throw new InvalidOperationException(SystemTaskNames428.RoleConflict);
+                throw new InvalidOperationException(SystemTaskNames.RoleConflict);
             parent = processes[InitializationPid];
             foreach (var slot in dirtySystemHandlers428)
             {
@@ -46,8 +46,8 @@ public sealed partial class ProcessRuntime
         try
         {
             var description = SequenceSpawnDescription.Module(
-                Term.A(SystemTaskNames428.HandlerModule),
-                Term.A(SystemTaskNames428.Start),
+                Term.A(SystemTaskNames.HandlerModule),
+                Term.A(SystemTaskNames.Start),
                 Nil.Value,
                 Nil.Value
             );
@@ -56,7 +56,7 @@ public sealed partial class ProcessRuntime
                 // Trace/native custody preparation must precede R. The existing
                 // batch predicts consecutive spawn previews without mutating them.
                 var cleanupFailures = new List<Exception>(checked(dirtySystemHandlers428.Length + 1));
-                PreparedLocalSpawnTrace641[] preparedTraces = SequenceTracing.PrepareLocalSpawnBatch641(
+                PreparedLocalSpawnTrace[] preparedTraces = SequenceTracing.PrepareLocalSpawnBatch641(
                     parent,
                     description,
                     dirtySystemHandlers428.Length
@@ -70,7 +70,7 @@ public sealed partial class ProcessRuntime
                         ThrowIfHalted();
                         if (systemTasksClosed428 || dirtySystemHandlers428.Any(slot =>
                             !ReferenceEquals(slot.Reservation, reservation) || !ReferenceEquals(slot.Source, image)))
-                            throw new InvalidOperationException(SystemTaskNames428.RoleConflict);
+                            throw new InvalidOperationException(SystemTaskNames.RoleConflict);
                         if (!preparedTraces[0].IsCurrent() || preparedTraces.Any(trace => !trace.AreOutputPlansCurrent()))
                             continue;
                         int index = 0;
@@ -84,13 +84,13 @@ public sealed partial class ProcessRuntime
                                 {
                                     if (systemTasksClosed428 || !ReferenceEquals(selected.Reservation, reservation)
                                         || !ReferenceEquals(selected.Actor, child))
-                                        throw new InvalidOperationException(SystemTaskNames428.Startup);
+                                        throw new InvalidOperationException(SystemTaskNames.Startup);
                                 }
 
                                 return await BeamRegisterInterpreter.Execute(
                                     child,
                                     image.Code,
-                                    SystemTaskNames428.Start,
+                                    SystemTaskNames.Start,
                                     [],
                                     image.ExecutionIdentity
                                 );
@@ -100,7 +100,7 @@ public sealed partial class ProcessRuntime
                                 description,
                                 initialPriority: selected.Priority,
                                 systemProcess: true,
-                                initialMessageQueueData: ProcessMessageQueueDataMode411.OffHeap,
+                                initialMessageQueueData: ProcessMessageQueueDataMode.OffHeap,
                                 preparedTrace641: preparedTraces[index]
                             );
                             selected.Actor = processes[handle.Pid];
@@ -119,7 +119,7 @@ public sealed partial class ProcessRuntime
                 {
                     // Every output/transport owner is released outside R, also
                     // on stale-preview retries or a partially spawned set.
-                    foreach (PreparedLocalSpawnTrace641 trace in preparedTraces)
+                    foreach (PreparedLocalSpawnTrace trace in preparedTraces)
                         try
                         {
                             trace.Dispose();
@@ -160,7 +160,7 @@ public sealed partial class ProcessRuntime
         };
 
         return slot.Actor is { Terminated: false } actor ? actor
-            : throw new NotSupportedException(SystemTaskNames428.Startup);
+            : throw new NotSupportedException(SystemTaskNames.Startup);
     }
 
     private void DirtySystemHandlerEnded428(ProcessContext target)

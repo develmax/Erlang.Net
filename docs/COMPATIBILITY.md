@@ -1,5 +1,13 @@
 # Compatibility overview
 
+## Part 2636 - Domain constants
+
+[All 10,745 cases](validation/part-2636-literals/README.md) passed. No change to OTP contracts or classifications.
+
+## Part 2635 - Internal type names
+
+[Part 2635 evidence](validation/part-2632-types/README.md) preserves public names, OTP 29.1.1 and existing MFA classifications. No compatibility promotion.
+
 ## Part 2613 - Contributing
 
 The [contribution guide](../CONTRIBUTING.md) explains what evidence to provide. No compatibility classification changed.

@@ -14,7 +14,7 @@ internal static class RuntimeMapHashTraversal
                 foreach (Term item in tuple.Items)
                     yield return item;
                 break;
-            case HamtBitmapTerm429 node:
+            case HamtBitmapTerm node:
                 foreach (Term child in node.Children) yield return child;
                 break;
             case MapTerm map:

@@ -7,7 +7,7 @@ public static class RuntimeBootstrapDistSpawn430
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(DistSpawn430Names.Foreign, nameof(registry));
+            throw new ArgumentException(DistSpawnNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallDistSpawn430(runtime);
     }

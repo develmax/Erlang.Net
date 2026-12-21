@@ -5,7 +5,7 @@ internal sealed partial class RuntimeEtsFoundation
     private bool IsTableVisible419(RuntimeEtsFoundationTable table)
      => !table.Retired && (!table.Ownership.Retired || !closed && table.Heir419 is { } heir && !table.Owner.Equals(heir.Pid) && runtime.ReadEtsHeirProcess419(heir) is not null);
 
-    private RuntimeEtsHeirTransfer419? PrepareHeirTransfer419(RuntimeEtsFoundationTable table, RuntimeEtsOwnerTables group)
+    private RuntimeEtsHeirTransfer? PrepareHeirTransfer419(RuntimeEtsFoundationTable table, RuntimeEtsOwnerTables group)
     {
         if (closed || table.Retired || table.Heir419 is not { } heir || table.Owner.Equals(heir.Pid) || runtime.ReadEtsHeirProcess419(heir) is null) return null;
         RuntimeEtsReadLease? read = heir.Data?.Acquire();
@@ -49,7 +49,7 @@ internal sealed partial class RuntimeEtsFoundation
         table.Owner = target.Self;
     }
 
-    internal void CompleteHeirTransfer419(RuntimeEtsRetirement retirement, RuntimeEtsHeirTransfer419 work)
+    internal void CompleteHeirTransfer419(RuntimeEtsRetirement retirement, RuntimeEtsHeirTransfer work)
     {
         try
         {
@@ -75,9 +75,9 @@ internal sealed partial class RuntimeEtsFoundation
                     identifier = table.Named ? name : table.Handle;
                 }
                 // All observer callbacks, sharing pins and queue-node/signal allocations precede publication.
-                Mailbox.EtsAdmission419? admission = gift is null ? null : target.Mailbox.PrepareEtsTransfer419(target,
+                Mailbox.EtsAdmission? admission = gift is null ? null : target.Mailbox.PrepareEtsTransfer419(target,
                  Term.Tuple(
-                     Term.A(EtsHeirNames419.Transfer),
+                     Term.A(EtsHeirNames.Transfer),
                      identifier,
                      work.Group.Owner,
                      gift

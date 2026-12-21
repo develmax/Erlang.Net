@@ -2,7 +2,7 @@ namespace Erlang.Compiler;
 
 public sealed partial class Parser
 {
-    internal static bool IsTypeDefinition(string name) => name is "type" or "opaque" or "nominal";
+    internal static bool IsTypeDefinition(string name) => name is ModuleAttributeNames.Type or ModuleAttributeNames.Opaque or ModuleAttributeNames.Nominal;
 
     private Term ReadTypeDefinition(string name)
     {
@@ -26,7 +26,7 @@ public sealed partial class Parser
 
     private Term ReadTypeForm(string attribute)
     {
-        if (attribute is ModuleAttributeNames.ExportType or "optional_callbacks")
+        if (attribute is ModuleAttributeNames.ExportType or ModuleAttributeNames.OptionalCallbacks)
         {
             Expect(ErlangSyntaxTokens.OpenParenthesis);
             int offset = Current.Start;
@@ -39,11 +39,11 @@ public sealed partial class Parser
 
         bool parenthesized = Take(ErlangSyntaxTokens.OpenParenthesis);
         string name = Name();
-        if (attribute is "spec" or "callback")
+        if (attribute is ModuleAttributeNames.Spec or ModuleAttributeNames.Callback)
         {
             if (Take(ErlangSyntaxTokens.ModuleQualifier))
             {
-                if (attribute == "callback" || parsingModule is not null && name != parsingModule)
+                if (attribute == ModuleAttributeNames.Callback || parsingModule is not null && name != parsingModule)
                 {
                     throw Error(ParserDiagnostics.InvalidTypeFormQualifier);
                 }

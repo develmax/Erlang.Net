@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal interface IOwnedNativeRecordStorage : IOwnedTermSequence506
+internal interface IOwnedNativeRecordStorage : IOwnedTermSequence
 {
     TupleTerm ReadRecordDefinition();
 

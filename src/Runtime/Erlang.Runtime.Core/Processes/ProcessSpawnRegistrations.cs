@@ -29,7 +29,7 @@ internal static class ProcessSpawnRegistrations
                 string function = CoreModules.AtomName(arguments[1]);
                 Term[] values = Cons.Items(arguments[2]).ToArray();
 
-                Func<ProcessContext, ValueTask<Term>> Body = RuntimeVmSpawnInput641.Mfa641(module, function, values);
+                Func<ProcessContext, ValueTask<Term>> Body = RuntimeVmSpawnInput.Mfa641(module, function, values);
                 if (name == ErlangModuleNames.SpawnMonitor)
                 {
                     var monitored = context.Runtime.SpawnMonitorTraced(
@@ -68,7 +68,7 @@ internal static class ProcessSpawnRegistrations
             throw new ErlangException(ErlangErrorReasons.BadArgument);
 
         return context.Runtime.SpawnTraced(
-            RuntimeVmSpawnInput641.Callback641(callback, Array.Empty<Term>()),
+            RuntimeVmSpawnInput.Callback641(callback, Array.Empty<Term>()),
             context,
             false,
             SequenceSpawnDescription.Callback(callback)

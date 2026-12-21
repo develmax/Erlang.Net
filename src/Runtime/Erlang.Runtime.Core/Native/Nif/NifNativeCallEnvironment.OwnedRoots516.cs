@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed unsafe partial class NifNativeCallEnvironment
 {
-    private ProcessTermFrame506? guestRoots516;
+    private ProcessTermFrame? guestRoots516;
     private bool attachedGuestExecution683;
     internal bool UsesOwnedExecution683 => Runtime.OwnedTermsPilot506 || attachedGuestExecution683;
     private HashSet<Term>? retainedGuestIdentities516;
@@ -28,7 +28,7 @@ internal sealed unsafe partial class NifNativeCallEnvironment
     private void RetainGuestValue516(NifNativeTermValue value)
     {
         RetainNativeValue524(value);
-        ProcessTermFrame506? roots = guestRoots516;
+        ProcessTermFrame? roots = guestRoots516;
         if (roots is null)
             return;
         if (value.StaticTerm is { } existing && retainedGuestIdentities516?.Contains(existing) == true
@@ -48,7 +48,7 @@ internal sealed unsafe partial class NifNativeCallEnvironment
             }
             else if (next.Pending is { } node && retainedGuestPending516?.Contains(node) != true && nodes.Add(node))
             {
-                stablePending &= node is NifNativeTupleNode or NifNativeConsNode or NifNativeBinaryNode or NifNativeMapNode504;
+                stablePending &= node is NifNativeTupleNode or NifNativeConsNode or NifNativeBinaryNode or NifNativeMapNode;
                 for (int index = node.ChildCount - 1; index >= 0; index--)
                     pending.Push(node.Child(index));
             }
@@ -84,11 +84,11 @@ internal sealed unsafe partial class NifNativeCallEnvironment
             if (!graph.Add(current))
                 continue;
             stable &= current is Nil or Atom or Integer or FloatTerm or Cons or TupleTerm or MapTerm
-                or BitString or NativeRecordTerm or FunctionTerm or HamtBitmapTerm429 or Pid or PortTerm or ResourceReferenceTerm
+                or BitString or NativeRecordTerm or FunctionTerm or HamtBitmapTerm or Pid or PortTerm or ResourceReferenceTerm
                 || current.GetType() == typeof(ReferenceTerm);
             // Callback-free physical rows/tree/CWT reads; no hash, runtime or
             // native-owner acquisition. Unknown graphs remain uncached.
-            foreach (Term child in NativeMapOwnedRoots510.Children(current))
+            foreach (Term child in NativeMapOwnedRoots.Children(current))
                 pending.Push(child);
         }
 
@@ -107,12 +107,12 @@ internal sealed unsafe partial class NifNativeCallEnvironment
     internal nuint CopyValueFromOwnedSource683(NifNativeTermValue value, bool sourceOwnedExecution683)
     {
         if (!UsesOwnedExecution683 && !sourceOwnedExecution683)
-            return AddValue(NifNativeTermCopy504.Copy(value));
+            return AddValue(NifNativeTermCopy.Copy(value));
         // The source environment remains admitted while copying. New wrappers
         // must not retain another process's physical tuple/list cells.
-        NifNativeTermValue copied = NifNativeTermCopy504.CopyWithStatic516(
+        NifNativeTermValue copied = NifNativeTermCopy.CopyWithStatic516(
             value,
-            term => OwnedTermDetachedCopy506.CopyAtomics586(Runtime, term, exportHostAtomics586: false)
+            term => OwnedTermDetachedCopy.CopyAtomics586(Runtime, term, exportHostAtomics586: false)
         );
 
         return AddValue(copied);
@@ -122,8 +122,8 @@ internal sealed unsafe partial class NifNativeCallEnvironment
     {
         Term value = Get(handle);
 
-        if (UsesOwnedExecution683 && ModuleImage709 is { } moduleImage && (NativeResourceRoots524.Contains524(value) || AtomicsRoots586.Contains586(value) || CountersRoots596.Contains596(value) || ReMagicRoots597.Contains597(value) || BinaryProgramRoots598.Contains598(value))
-            && OwnedTermInvocation506.TryAdmitNativeGuestResult535(
+        if (UsesOwnedExecution683 && ModuleImage709 is { } moduleImage && (NativeResourceRoots.Contains524(value) || AtomicsRoots.Contains586(value) || CountersRoots.Contains596(value) || ReMagicRoots.Contains597(value) || BinaryProgramRoots.Contains598(value))
+            && OwnedTermInvocation.TryAdmitNativeGuestResult535(
                 Runtime,
                 moduleImage,
                 value,
@@ -131,30 +131,30 @@ internal sealed unsafe partial class NifNativeCallEnvironment
             ))
             return guest;
 
-        if (!UsesOwnedExecution683 && ResourceHostCopy611.Requires(value))
-            return AtomicsHostAggregate594.Publish(transaction =>
+        if (!UsesOwnedExecution683 && ResourceHostCopy.Requires(value))
+            return AtomicsHostAggregate.Publish(transaction =>
             {
                 // All builtin carriers must roll back if the existing native
                 // resource Host admission fails for a composite result.
-                Term host = OwnedTermDetachedCopy506.CopyAtomics586(
+                Term host = OwnedTermDetachedCopy.CopyAtomics586(
                     Runtime,
                     value,
                     exportHostAtomics586: true,
                     hostCopies591: transaction
                 );
 
-                return NativeResourceRoots524.Contains524(host)
+                return NativeResourceRoots.Contains524(host)
                     ? NativeTermHostScope524.AdmitCurrent524(Runtime, host) : host;
             });
 
         // Export opaque results while the environment frame still owns every
         // source graph/root and backing.
         Term exported = UsesOwnedExecution683
-            ? OwnedTermDetachedCopy506.CopyAtomics586(Runtime, value, exportHostAtomics586: false) : value;
-        if (!NativeResourceRoots524.Contains524(exported)) return exported;
+            ? OwnedTermDetachedCopy.CopyAtomics586(Runtime, value, exportHostAtomics586: false) : value;
+        if (!NativeResourceRoots.Contains524(exported)) return exported;
 
         return UsesOwnedExecution683
-            ? OwnedTermInvocation506.AdmitNativeResult524(Runtime, exported)
+            ? OwnedTermInvocation.AdmitNativeResult524(Runtime, exported)
             : NativeTermHostScope524.AdmitCurrent524(Runtime, exported);
     }
 }

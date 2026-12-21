@@ -12,7 +12,7 @@ public static class MicrostateProducerChecks
         MicrostateSample[] normal = MicrostateTestAccess.Parse(await MicrostateTestAccess.Sample(runtime));
         CpuStatisticsAccess.Require(MicrostateTestAccess.Sum(normal, MicrostateCaseNames.Emulator)
             > MicrostateTestAccess.Sum(before, MicrostateCaseNames.Emulator));
-        RuntimeSchedulerAuxiliaryBatch420 batch = CpuStatisticsAccess.Dispatcher(runtime)
+        RuntimeSchedulerAuxiliaryBatch batch = CpuStatisticsAccess.Dispatcher(runtime)
             .PrepareAuxiliary420(_ => CpuUserTimeProbe.Burn(work));
         batch.Publish();
         await batch.Completion.WaitAsync(CpuStatisticsParameters.Deadline);
@@ -27,13 +27,13 @@ public static class MicrostateProducerChecks
                 runtime,
                 async context => await runtime.ScheduleDirtyNative419(
                     context,
-                    DirtyNativeKind419.Io,
+                    DirtyNativeKind.Io,
                     CpuStatisticsParameters.DirtyModule,
                     CpuStatisticsParameters.DirtyFunction,
                     Array.Empty<Term>(),
                     (owner, _) =>
                 {
-                    CpuStatisticsAccess.Require(DirtyNativeThread419.Read(owner) == DirtyNativeKind419.Io);
+                    CpuStatisticsAccess.Require(DirtyNativeThread.Read(owner) == DirtyNativeKind.Io);
                     CpuUserTimeProbe.Burn(work);
 
                     return Nil.Value;

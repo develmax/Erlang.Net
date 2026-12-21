@@ -6,7 +6,7 @@ namespace Erlang;
 internal sealed partial class RuntimeEtsStoredPayload : IDisposable
 {
     private RuntimeEtsStoredNode[]? nodes;
-    private RuntimeEtsCompressed438? compressed438;
+    private RuntimeEtsCompressed? compressed438;
 
     private RuntimeEtsStoredPayload(RuntimeEtsStoredNode[] nodes)
     {
@@ -29,8 +29,8 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
         long keyPosition = 1
     )
     {
-        if (compressed && NativeResourceRoots524.ContainsNativeResourceOnly524(root))
-            throw new NotSupportedException(NativeResource524Names.CompressedStorage);
+        if (compressed && NativeResourceRoots.ContainsNativeResourceOnly524(root))
+            throw new NotSupportedException(NativeResourceLifetimeNames.CompressedStorage);
         var indices = new Dictionary<Term, int>(ReferenceEqualityComparer.Instance);
         var completed = new HashSet<Term>(ReferenceEqualityComparer.Instance);
         var nodes = new List<RuntimeEtsStoredNode>();
@@ -101,7 +101,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
 
             RuntimeEtsStoredNode[] owned = nodes.ToArray();
 
-            return compressed ? new(EtsCompressedWriter438.Encode(owned, keyPosition, cancellation)) : new(owned);
+            return compressed ? new(EtsCompressedWriter.Encode(owned, keyPosition, cancellation)) : new(owned);
         }
         catch (Exception primary)
         {
@@ -131,14 +131,14 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
     }
 
     internal Term Materialize(CancellationToken cancellation)
-        => AtomicsHostAggregate594.Publish(transaction => MaterializeSelected594(cancellation, transaction));
+        => AtomicsHostAggregate.Publish(transaction => MaterializeSelected594(cancellation, transaction));
 
-    internal Term MaterializeSelected594(CancellationToken cancellation, AtomicsHostCopyTransaction591 transaction)
+    internal Term MaterializeSelected594(CancellationToken cancellation, AtomicsHostCopyTransaction transaction)
     {
-        RuntimeEtsCompressed438? compressed = Volatile.Read(ref compressed438);
+        RuntimeEtsCompressed? compressed = Volatile.Read(ref compressed438);
         RuntimeEtsStoredNode[] owned = compressed is null
             ? Volatile.Read(ref nodes) ?? throw new ObjectDisposedException(nameof(RuntimeEtsStoredPayload))
-            : EtsCompressedReader438.Decode(compressed, cancellation);
+            : EtsCompressedReader.Decode(compressed, cancellation);
 
         return MaterializeNodesSelected594(
             owned,
@@ -149,7 +149,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
     }
 
     internal static Term MaterializeNodes438(RuntimeEtsStoredNode[] owned, int root, CancellationToken cancellation)
-        => AtomicsHostAggregate594.Publish(transaction => MaterializeNodesSelected594(
+        => AtomicsHostAggregate.Publish(transaction => MaterializeNodesSelected594(
             owned,
             root,
             cancellation,
@@ -160,7 +160,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
         RuntimeEtsStoredNode[] owned,
         int root,
         CancellationToken cancellation,
-        AtomicsHostCopyTransaction591 transaction
+        AtomicsHostCopyTransaction transaction
     )
     {
         var values = new Term?[owned.Length];
@@ -186,7 +186,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
                 RuntimeEtsStoredKind.Atom => Term.A(node.Names![0]),
                 RuntimeEtsStoredKind.Integer => new Integer(new BigInteger(node.Bytes!)),
                 RuntimeEtsStoredKind.Float => new FloatTerm(BitConverter.Int64BitsToDouble(node.FloatBits)),
-                RuntimeEtsStoredKind.NativeBinary524 => OwnedTermInvocation506.AdmitNativeStoredResult524(
+                RuntimeEtsStoredKind.NativeBinary524 => OwnedTermInvocation.AdmitNativeStoredResult524(
                     node.NativeBinary524!.Value.Backing!.Materialize(
                         node.NativeBinary524.Value.BitOffset, node.NativeBinary524.Value.BitLength)),
                 RuntimeEtsStoredKind.Binary => new BitString(node.Bytes!, node.BitLength),
@@ -201,7 +201,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
                     node.Children!.Select((child, index) => new KeyValuePair<Atom, Term>(Term.A(node.Names[index + 2]), values[child]!))
                 ),
                 RuntimeEtsStoredKind.Function => node.Function!.Rebind(Children().ToArray()),
-                RuntimeEtsStoredKind.Identity => OwnedTermInvocation506.AdmitNativeStoredResultSelected594(node.Identity!.Value, transaction),
+                RuntimeEtsStoredKind.Identity => OwnedTermInvocation.AdmitNativeStoredResultSelected594(node.Identity!.Value, transaction),
                 _ => throw new InvalidOperationException()
             };
         }
@@ -211,7 +211,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
 
     public void Dispose()
     {
-        RuntimeEtsCompressed438? compressed = Interlocked.Exchange(ref compressed438, null);
+        RuntimeEtsCompressed? compressed = Interlocked.Exchange(ref compressed438, null);
         if (compressed is not null)
         {
             compressed.Dispose();

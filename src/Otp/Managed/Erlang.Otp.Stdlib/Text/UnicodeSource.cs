@@ -11,10 +11,13 @@ internal static class UnicodeSource
         bool fake = false
     )
     {
-        Term info = Term.Tuple(Term.A("error_info"), new MapTerm([new KeyValuePair<Term, Term>(Term.A("module"), Term.A("erl_stdlib_errors"))]));
+        Term info = Term.Tuple(
+            Term.A(UnicodeNames.StackErrorInfo),
+            new MapTerm([new KeyValuePair<Term, Term>(Term.A(UnicodeNames.StackModule), Term.A(UnicodeNames.ErrorFormatter))])
+        );
         Term location = fake ? Term.List(info) : Term.List(
-            Term.Tuple(Term.A("file"), Term.String(UnicodeNames.SourceFile)),
-            Term.Tuple(Term.A("line"), Term.I(badarg ? 1373 : 1376)),
+            Term.Tuple(Term.A(UnicodeNames.StackFile), Term.String(UnicodeNames.SourceFile)),
+            Term.Tuple(Term.A(UnicodeNames.StackLine), Term.I(badarg ? UnicodeNames.BadArgumentLine : UnicodeNames.ErrorLine)),
             info
         );
 
@@ -39,8 +42,9 @@ internal static class UnicodeSource
             [argument],
             Term.A(ErlangErrorReasons.FunctionClause),
             Term.List(
-            Term.Tuple(Term.A("file"), Term.String(UnicodeNames.SourceFile)),
-            Term.Tuple(Term.A("line"), Term.I(line)))
+                Term.Tuple(Term.A(UnicodeNames.StackFile), Term.String(UnicodeNames.SourceFile)),
+                Term.Tuple(Term.A(UnicodeNames.StackLine), Term.I(line))
+            )
         );
 
     private static ErlangException Capture(

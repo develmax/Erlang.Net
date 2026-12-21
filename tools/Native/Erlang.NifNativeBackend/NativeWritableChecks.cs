@@ -9,7 +9,7 @@ public static class NativeWritableChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(NativeWritableCaseNames.Source, NativeWritableCaseNames.File);
-            var runtime = NativeOwned516Profile.Create(owned);
+            var runtime = NativeOwnedProfile.Create(owned);
             var snapshots = new Dictionary<int, NativeWritableObservation>();
             compiled.Definition.Register(runtime.Modules);
             runtime.Modules.Register(
@@ -83,7 +83,7 @@ public static class NativeWritableChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(NativeWritableCaseNames.Source, NativeWritableCaseNames.File);
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
             NativeWritableObservation? snapshot = null;
             runtime.Modules.Register(
@@ -113,7 +113,7 @@ public static class NativeWritableChecks
         foreach (bool owned in new[] { false, true })
         {
             using var compiled = GeneratedModuleCompiler.Compile(NativeWritableCaseNames.Source, NativeWritableCaseNames.File);
-            var runtime = NativeOwned516Profile.Create(owned);
+            var runtime = NativeOwnedProfile.Create(owned);
             compiled.Definition.Register(runtime.Modules);
             var ready = new TaskCompletionSource<NativeWritableObservation>(TaskCreationOptions.RunContinuationsAsynchronously);
             Task? unwound = null;
@@ -151,7 +151,7 @@ public static class NativeWritableChecks
     // and COMPLETE outcome. No historical bytes/expected values are fabricated.
     public static async Task<Term> ReplayOriginalBeam(byte[] beam, bool owned)
     {
-        await using var runtime = NativeOwned516Profile.Create(owned);
+        await using var runtime = NativeOwnedProfile.Create(owned);
         var image = runtime.Modules.PrepareBeam(beam);
         NativeWritableTestAccess.Require(runtime.Modules.PublishPreparedBeam(image).Status == BeamPublicationStatus.Published);
 

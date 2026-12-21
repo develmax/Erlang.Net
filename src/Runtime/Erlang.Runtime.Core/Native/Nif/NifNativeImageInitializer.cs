@@ -14,13 +14,13 @@ internal static class NifNativeImageInitializer
         ArgumentNullException.ThrowIfNull(profile);
         var owner = new NifNativeLibraryOwner(reservation.Image, reservation.Generation.Context);
         owner.RequiresUpgrade544 = reservation.Generation.PreviousNativeImage544 is not null;
-        RuntimeNormalBarrierRequest696? barrier = null;
-        NifNativePreviousOwnerLease544? previous = null;
-        var cleanupErrors616 = new Exception?[NifNativePhaseNames616.InitializationFailureSlots];
+        RuntimeNormalBarrierRequest? barrier = null;
+        NifNativePreviousOwnerLease? previous = null;
+        var cleanupErrors616 = new Exception?[NifNativePhaseNames.InitializationFailureSlots];
 
         void ReleaseBarrier616()
         {
-            RuntimeNormalBarrierRequest696? pending = barrier;
+            RuntimeNormalBarrierRequest? pending = barrier;
             barrier = null;
             try
             {
@@ -40,12 +40,12 @@ internal static class NifNativeImageInitializer
         }
         try
         {
-            NativeResourceImages524.Register524(owner.ResourceAdapter524());
+            NativeResourceImages.Register524(owner.ResourceAdapter524());
             owner.BeginResourceLoad527(reservation);
             // The durable permit spans phases, but never installs a physical
             // thread-local scope or holds an owner monitor across an await.
-            using NifNativeLifecyclePermit616 permit = await NifNativeLifecycleGate.AcquireAsync616(cancellation);
-            NativeResourceUpgradeCommit544? resources = null;
+            using NifNativeLifecyclePermit permit = await NifNativeLifecycleGate.AcquireAsync616(cancellation);
+            NativeResourceUpgradeCommit? resources = null;
             if (reservation.Generation.PreviousNativeImage544 is { } previousImage)
             {
                 ProcessContext context = reservation.Generation.Context;
@@ -87,7 +87,7 @@ internal static class NifNativeImageInitializer
             }
             catch (Exception cleanupFailure)
             {
-                cleanupErrors616[NifNativePhaseNames616.PendingBarrierFailure] = cleanupFailure;
+                cleanupErrors616[NifNativePhaseNames.PendingBarrierFailure] = cleanupFailure;
             }
             // Native zero may have freed old storage. Never send this owner
             // through the uncommitted load rollback path after that cutpoint.
@@ -110,7 +110,7 @@ internal static class NifNativeImageInitializer
             }
             catch (Exception cleanupFailure)
             {
-                cleanupErrors616[NifNativePhaseNames616.VetoEndFailure] = cleanupFailure;
+                cleanupErrors616[NifNativePhaseNames.VetoEndFailure] = cleanupFailure;
             }
             try
             {
@@ -118,7 +118,7 @@ internal static class NifNativeImageInitializer
             }
             catch (Exception cleanupFailure)
             {
-                cleanupErrors616[NifNativePhaseNames616.OwnerRollbackFailure] = cleanupFailure;
+                cleanupErrors616[NifNativePhaseNames.OwnerRollbackFailure] = cleanupFailure;
             }
             System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(Failure616(failure, cleanupErrors616)).Throw();
             throw;

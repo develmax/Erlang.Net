@@ -3,7 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessDictionary
 {
     internal bool TryKeysGuest605(
-        OwnedTermInvocation506 invocation,
+        OwnedTermInvocation invocation,
         Term? expectedValue,
         bool filter,
         out Term result
@@ -14,7 +14,7 @@ public sealed partial class ProcessDictionary
             return false;
 
         KeyValuePair<Term, Term>[] captured;
-        ProcessTermBorrow506 borrow;
+        ProcessTermBorrow borrow;
         lock (gate)
         {
             CheckOpen();

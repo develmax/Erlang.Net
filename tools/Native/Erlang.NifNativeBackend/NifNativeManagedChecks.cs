@@ -33,7 +33,7 @@ internal static class NifNativeManagedChecks
         nint shortEntry = Marshal.AllocHGlobal(NifNativeAbi.EntryVersionPrefixBytes);
         try
         {
-            Marshal.WriteInt32(shortEntry, NifNativeVersion651.MinimumMajor - 1);
+            Marshal.WriteInt32(shortEntry, NifNativeVersion.MinimumMajor - 1);
             Marshal.WriteInt32(shortEntry, sizeof(int), NifNativeAbi.MinorVersion - 1);
             try
             {

@@ -3,6 +3,10 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using Erlang;
 
+const string ProcessFailed = "Benchmark process failed";
+const string ReceiveFailed = "Benchmark receive failed";
+const string RoundtripFailed = "Benchmark ETF roundtrip failed";
+
 if (args.Length != 1)
 {
     Console.Error.WriteLine("Usage: Erlang.Benchmarks <report.json>");
@@ -52,7 +56,7 @@ await Measure(
          r.Send(p.Pid, Term.A("go"));
      var reasons = await Task.WhenAll(processes.Select(p => p.Completion));
      if (reasons.Any(reason => !reason.Equals(Term.A("normal"))))
-         throw new InvalidOperationException("Benchmark process failed");
+         throw new InvalidOperationException(ProcessFailed);
  }
 );
 await Measure(
@@ -66,7 +70,7 @@ await Measure(
          m.Send(Term.I(i));
      m.Send(Term.A("match"));
      if (await m.ReceiveAsync(t => t is Atom ? t : null, TimeSpan.Zero) is null)
-         throw new InvalidOperationException("Benchmark receive failed");
+         throw new InvalidOperationException(ReceiveFailed);
  }
 );
 var term = Term.Tuple(Term.A("payload"), Term.List(Enumerable.Range(0, 100).Select(i => (Term)Term.I(i)).ToArray()));
@@ -78,7 +82,7 @@ await Measure(
  {
      for (int i = 0; i < count; i++)
          if (!ExternalTermFormat.Decode(ExternalTermFormat.Encode(term)).Equals(term))
-             throw new InvalidOperationException("Benchmark ETF roundtrip failed");
+             throw new InvalidOperationException(RoundtripFailed);
 
      return Task.CompletedTask;
  }

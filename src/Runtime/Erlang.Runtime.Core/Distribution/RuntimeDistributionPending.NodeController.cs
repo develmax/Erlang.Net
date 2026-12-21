@@ -22,7 +22,7 @@ public sealed partial class RuntimeDistributionPending
                 controller,
                 options
             );
-            if (native is TupleTerm { Items: [Atom { Name: DistChannel429Names.Ok }, var handle] }) return handle;
+            if (native is TupleTerm { Items: [Atom { Name: DistChannelNames.Ok }, var handle] }) return handle;
             throw new ErlangException(native is Atom nativeReason ? nativeReason.Name : ErlangErrorReasons.BadArgument);
         }
         if (node is not Atom remoteNode || !DistributionNodeIdentity.IsValid(remoteNode) ||

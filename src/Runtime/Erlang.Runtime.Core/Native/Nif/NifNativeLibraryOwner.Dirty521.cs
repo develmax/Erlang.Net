@@ -2,9 +2,9 @@ namespace Erlang;
 
 internal sealed unsafe partial class NifNativeLibraryOwner
 {
-    private ErlangFunction BindFunction521((string Name, int Arity) signature, NifNativeFunction521 function)
+    private ErlangFunction BindFunction521((string Name, int Arity) signature, NifNativeFunction function)
     {
-        if (function.Kind == DirtyNativeKind419.Normal)
+        if (function.Kind == DirtyNativeKind.Normal)
             return (context, arguments) => ValueTask.FromResult(InvokeNormal697(
                 context,
                 arguments,
@@ -18,7 +18,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                 throw new InvalidOperationException(NifNativeDiagnostics.ForeignRuntime);
             if (arguments.Count != signature.Arity)
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
-            ProcessTermFrame506? custody = null;
+            ProcessTermFrame? custody = null;
             bool transferred = false;
             try
             {
@@ -29,7 +29,7 @@ internal sealed unsafe partial class NifNativeLibraryOwner
                         custody.RetainLocalGraph507(argument);
                 }
 
-                NifImagePhysicalPin521 pin = NifImagePhysicalScope521.Prepare521(custody);
+                NifImagePhysicalPin pin = NifImagePhysicalScope.Prepare521(custody);
                 transferred = true;
 
                 return context.Runtime.ScheduleDirtyNative419(

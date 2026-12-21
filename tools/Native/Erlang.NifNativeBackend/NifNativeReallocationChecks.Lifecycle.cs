@@ -165,7 +165,7 @@ internal static partial class NifNativeReallocationChecks
         CancellationToken cancellation
     )
     {
-        using NifNativeLifecyclePermit616 permit = await NifNativeLifecycleGate.AcquireAsync616(cancellation);
+        using NifNativeLifecyclePermit permit = await NifNativeLifecycleGate.AcquireAsync616(cancellation);
         owner.OpenAndValidate616(
             profile,
             descriptor,

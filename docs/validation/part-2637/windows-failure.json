@@ -1,0 +1,122 @@
+{
+  "Passed": false,
+  "Checks": [
+    {
+      "Plan": "Erlang.NifMapFamily504Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "7A3F49AFA2B34B6B9F9EEAFEC2C21941476924DF372BA035F1CAD99BFFDF130D",
+        "VerifiedRows": 560,
+        "NativeExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.NifMapMaterialized505Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "A31619272E9EE86CFD366F01C01F5C834610E1ED505DCBBF5EC56AE6D18B2555",
+        "VerifiedRows": 567,
+        "NativeExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.NifMapReentry505Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "772DFDDB13DAB79F28ABBD8C8EB2005D2D999EF9D86C1500F55C20FEEB2BC81B",
+        "VerifiedRows": 567,
+        "NativeExecuted": false
+      }
+    },
+    {
+      "Plan": "tools/Runtime/Erlang.OwnedGuest506Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "5F940B099D09F5A6896EEF2378A130859E5AC8A1B90088D5A699770E9C0D69E3",
+        "VerifiedRows": 1001
+      }
+    },
+    {
+      "Plan": "tools/Native/Erlang.NifVariadic526Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "B64090C62F12C60510AA9CDF16946F9A4863DE9A20AE9776726C36E8E510D4E1",
+        "VerifiedRows": 916
+      }
+    },
+    {
+      "Plan": "Pending",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "EC09E01A52823F9902127C30CA3677814B34568CC83CAD7B1D1A0E34E4D2177C",
+        "VerifiedRows": 5552,
+        "CompleteGitMembershipChecked": false
+      }
+    },
+    {
+      "Plan": "Reallocation",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "3ECB6C92D4DE01EE8BB3822A10060B2BCBF562C34D8C8C481990A009FF0891F9",
+        "VerifiedRows": 3720
+      }
+    },
+    {
+      "Plan": "Private557",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "ECF345C7CF30A2DBDD4C83EBD37E254F9D6C55266C83551DB05513A24A4AA805",
+        "VerifiedFiles": 3236
+      }
+    },
+    {
+      "Plan": "Erlang.Dictionary537Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "E4963AB466057F42C5475273ED6D97143716487AB772843A24C8D8915E81353C",
+        "VerifiedRows": 5,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.MatchSaved634Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "E949D8DE665AF15746F548DDE86DA6E0707BB34A83BD71C3B25D0B1BB68D9A99",
+        "VerifiedRows": 31,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.EtsDispatch540Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "EC0897E8E6CEF7E960A4961F537818D76476C4ABD3322B56C5C24BC968482926",
+        "VerifiedRows": 130,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.MonitorOriginal645Observations",
+      "Passed": false,
+      "Error": "ValueError('Focused freeze hash differs')"
+    },
+    {
+      "Plan": "Erlang.BeamFunction542Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "7CE1955DA59D8686225DF8403FB00F8D0BCC8FD95D2CD14694731F88C47386A1",
+        "VerifiedRows": 38,
+        "BuildOrVmExecuted": false
+      }
+    }
+  ],
+  "ExpectedPlans": 13,
+  "ExpectedNativePlans": 8,
+  "FocusedInputPlans": 5,
+  "BuildOrVmExecuted": false,
+  "NativeExecuted": false,
+  "SourceHeadAuthenticityClaimed": false,
+  "FullSourceMembershipClaimed": false,
+  "WholeContractsClosed": 0
+}

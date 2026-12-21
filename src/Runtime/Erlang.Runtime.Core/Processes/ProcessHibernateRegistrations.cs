@@ -37,7 +37,7 @@ internal static class ProcessHibernateRegistrations
                 module.Name,
                 function.Name,
                 values,
-                context.VmSourceRoot641 && context.CurrentOwned506 is { CanBorrow507: true, BindingKind507: OwnedBindingKind507.RuntimeRead535 }
+                context.VmSourceRoot641 && context.CurrentOwned506 is { CanBorrow507: true, BindingKind507: OwnedBindingKind.RuntimeRead535 }
             );
         }
         );

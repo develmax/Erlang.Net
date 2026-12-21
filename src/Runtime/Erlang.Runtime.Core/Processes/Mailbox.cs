@@ -24,7 +24,7 @@ public sealed partial class Mailbox
     internal Func<bool>? ExecutionBlocked { get; init; }
     internal Action? MessageReceived { get; init; }
     internal Action<Term, Term?>? MessageAdmitted { get; init; }
-    internal Action<Term, Term?, MailboxPublicationScope593>? MessageAdmittedSnapshot593 { get; init; }
+    internal Action<Term, Term?, MailboxPublicationScope>? MessageAdmittedSnapshot593 { get; init; }
     internal Action<int>? QueueLengthChanged { get; init; }
     internal Action<Term, SequenceTraceToken?, bool>? TraceReceived { get; init; }
     internal Action? ReceiveTimedOut { get; init; }
@@ -43,7 +43,7 @@ public sealed partial class Mailbox
         Action? DeferredRelease = null,
         bool Deferred = false,
         BeamReceiveMarker? ReceiveMarker = null,
-        MailboxEntryCustody593? Custody593 = null,
+        MailboxEntryCustody? Custody593 = null,
         Exception? RetirementFailure593 = null,
         bool PendingBacking = false
     );
@@ -124,13 +124,13 @@ public sealed partial class Mailbox
         Term? from = null,
         bool traceAdmission = true,
         Term? distributionTraceToken = null,
-        MailboxPublicationScope593? publication593 = null
+        MailboxPublicationScope? publication593 = null
     )
     {
         IncomingTerm?.Invoke(message);
         if (from is not null)
             IncomingTerm?.Invoke(from);
-        MailboxEntryCustody593? custody593 = PrepareCustody593(publication593);
+        MailboxEntryCustody? custody593 = PrepareCustody593(publication593);
         lock (gate)
         {
             if (Volatile.Read(ref closed593) || HaltRequested?.Invoke() == true)
@@ -206,7 +206,7 @@ public sealed partial class Mailbox
         Term? from = null,
         bool traceAdmission = true,
         Term? distributionTraceToken = null,
-        MailboxPublicationScope593? publication593 = null,
+        MailboxPublicationScope? publication593 = null,
         bool prepareBacking = false
     )
         => SendPendingCore593(
@@ -249,14 +249,14 @@ public sealed partial class Mailbox
         Term? distributionTraceToken = null
         ,
         ProcessSchedulingPriority? notificationPriority428 = null,
-        MailboxPublicationScope593? publication593 = null,
+        MailboxPublicationScope? publication593 = null,
         bool prepareBacking = false
     )
     {
         IncomingTerm?.Invoke(message);
         if (from is not null)
             IncomingTerm?.Invoke(from);
-        MailboxEntryCustody593? custody593 = PrepareCustody593(publication593);
+        MailboxEntryCustody? custody593 = PrepareCustody593(publication593);
         lock (gate)
         {
             if (Volatile.Read(ref closed593) || HaltRequested?.Invoke() == true)
@@ -440,7 +440,7 @@ public sealed partial class Mailbox
                 }
                 finally
                 {
-                    MailboxReceiveCleanup593.Dispose(
+                    MailboxReceiveCleanup.Dispose(
                         null,
                         null,
                         operation,
@@ -486,7 +486,7 @@ public sealed partial class Mailbox
             Exception? primary = null;
             try
             {
-                Term[]? opaqueInputs = opaque ? AtomicsHostAggregate594.Publish(transaction =>
+                Term[]? opaqueInputs = opaque ? AtomicsHostAggregate.Publish(transaction =>
                 {
                     var inputs = new Term[candidates.Length];
                     for (int index = 0; index < candidates.Length; index++)
@@ -687,7 +687,7 @@ public sealed partial class Mailbox
         CancellationToken cancellation,
         Func<TimeSpan?>? resolveTimeout,
         ReceiveMarkerState? markerSelection,
-        MailboxSelectionAdmission593? admission593
+        MailboxSelectionAdmission? admission593
     ) where T : class
     {
         if (timeout < TimeSpan.Zero)
@@ -762,7 +762,7 @@ public sealed partial class Mailbox
                     operation593 = candidate.Custody593?.BorrowOperation();
                 }
                 T? match = null;
-                MailboxGuestCandidate593? guest593 = null;
+                MailboxGuestCandidate? guest593 = null;
                 Exception? primary593 = null;
                 bool transferred504 = false;
                 try
@@ -825,8 +825,8 @@ public sealed partial class Mailbox
                 }
                 finally
                 {
-                    MailboxReceiveCleanup593.Dispose(
-                        !transferred504 ? match as IGuestMailboxSelection593 : null,
+                    MailboxReceiveCleanup.Dispose(
+                        !transferred504 ? match as IGuestMailboxSelection : null,
                         guest593,
                         operation593,
                         primary593
@@ -870,8 +870,8 @@ public sealed partial class Mailbox
                 }
                 finally
                 {
-                    MailboxReceiveCleanup593.Dispose(
-                        traceFailure593 is not null ? selected as IGuestMailboxSelection593 : null,
+                    MailboxReceiveCleanup.Dispose(
+                        traceFailure593 is not null ? selected as IGuestMailboxSelection : null,
                         null,
                         receivedOperation593,
                         traceFailure593

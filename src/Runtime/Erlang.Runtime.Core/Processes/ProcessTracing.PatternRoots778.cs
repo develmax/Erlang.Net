@@ -2,25 +2,25 @@ namespace Erlang;
 
 internal sealed partial class ProcessTracing
 {
-    private readonly Dictionary<ProcessTracePattern, RuntimeProcessPayload641> patternRoots778 = new(ReferenceEqualityComparer.Instance);
-    private readonly List<RuntimeProcessPayload641> retiredPatternRoots778 = new();
+    private readonly Dictionary<ProcessTracePattern, RuntimeProcessPayload> patternRoots778 = new(ReferenceEqualityComparer.Instance);
+    private readonly List<RuntimeProcessPayload> retiredPatternRoots778 = new();
     private readonly List<ProcessTracing> retiredPatternViews778 = new();
     private bool patternRootsClosed778;
 
     // Configuration prepares this independent context-null owner BEFORE R.
     // Only the actual registry installation transfers ownership here.
-    private void InstallPatternRoot778(ProcessTracePattern pattern, RuntimeProcessPayload641 owner)
+    private void InstallPatternRoot778(ProcessTracePattern pattern, RuntimeProcessPayload owner)
     {
         if (!System.Threading.Monitor.IsEntered(gate) || patternRootsClosed778)
-            throw new InvalidOperationException(ProcessTraceRootNames778.Invalid);
+            throw new InvalidOperationException(ProcessTraceRootNames.Invalid);
         patternRoots778.EnsureCapacity(checked(patternRoots778.Count + 1));
         patternRoots778.Add(pattern, owner.Borrow641(null));
     }
 
-    private RuntimeProcessPayload641? BorrowPatternRoot778(ProcessTracePattern? pattern)
+    private RuntimeProcessPayload? BorrowPatternRoot778(ProcessTracePattern? pattern)
     {
         if (!System.Threading.Monitor.IsEntered(gate))
-            throw new InvalidOperationException(ProcessTraceRootNames778.Invalid);
+            throw new InvalidOperationException(ProcessTraceRootNames.Invalid);
 
         return pattern is not null && patternRoots778.TryGetValue(pattern, out var owner) ? owner.Borrow641(null) : null;
     }
@@ -78,7 +78,7 @@ internal sealed partial class ProcessTracing
     internal void RetirePatternRoots778()
     {
         runtime.AssertSequenceTracePreparation();
-        var owners = new List<RuntimeProcessPayload641>();
+        var owners = new List<RuntimeProcessPayload>();
         lock (gate)
         {
             int count = retiredPatternRoots778.Count;
@@ -86,7 +86,7 @@ internal sealed partial class ProcessTracing
                 count = checked(count + view.retiredPatternRoots778.Count + view.patternRoots778.Count);
             // No queue/dictionary is cleared until the ENTIRE detached batch fits.
             owners.EnsureCapacity(count);
-            foreach (RuntimeProcessPayload641 owner in retiredPatternRoots778) owners.Add(owner);
+            foreach (RuntimeProcessPayload owner in retiredPatternRoots778) owners.Add(owner);
             retiredPatternRoots778.Clear();
             foreach (ProcessTracing view in retiredPatternViews778)
             {
@@ -97,13 +97,13 @@ internal sealed partial class ProcessTracing
                 view.patterns.Clear();
                 view.sendPattern = null;
                 view.receivePattern = null;
-                foreach (RuntimeProcessPayload641 owner in view.retiredPatternRoots778) owners.Add(owner);
+                foreach (RuntimeProcessPayload owner in view.retiredPatternRoots778) owners.Add(owner);
                 view.retiredPatternRoots778.Clear();
             }
             retiredPatternViews778.Clear();
         }
         List<Exception>? failures = null;
-        foreach (RuntimeProcessPayload641 owner in owners)
+        foreach (RuntimeProcessPayload owner in owners)
         {
             try
             {

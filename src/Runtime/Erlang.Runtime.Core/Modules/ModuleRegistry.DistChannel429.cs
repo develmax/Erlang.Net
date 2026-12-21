@@ -7,15 +7,15 @@ public sealed partial class ModuleRegistry
         using var mutation = EnterSourceMutation();
         Apply(_ =>
         {
-            var key = (DistChannel429Names.Module,
-                DistChannel429Names.Function, DistChannel429Names.Arity);
+            var key = (DistChannelNames.Module,
+                DistChannelNames.Function, DistChannelNames.Arity);
             if (functions.TryGetValue(key, out var body)
-                && body.Target is DistChannel429Binding binding
+                && body.Target is DistChannelBinding binding
                 && ReferenceEquals(binding.Runtime, runtime) && ReferenceEquals(body, binding.Body)
                 && !sourceOwners.ContainsKey(key) && IsNativeEntry(key.Item1, key.Item2, key.Item3)) return;
             if (functions.ContainsKey(key) || sourceOwners.ContainsKey(key))
-                throw new InvalidOperationException(DistChannel429Names.Conflict);
-            var next = new DistChannel429Binding(runtime);
+                throw new InvalidOperationException(DistChannelNames.Conflict);
+            var next = new DistChannelBinding(runtime);
             InstallPreloaded(target => target.Register(
                 key.Item1,
                 key.Item2,
@@ -23,7 +23,7 @@ public sealed partial class ModuleRegistry
                 next.Body
             ));
             if (!IsNativeEntry(key.Item1, key.Item2, key.Item3) || !ReferenceEquals(functions[key], next.Body))
-                throw new InvalidOperationException(DistChannel429Names.Conflict);
+                throw new InvalidOperationException(DistChannelNames.Conflict);
         });
     }
 }

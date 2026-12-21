@@ -2,18 +2,18 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    private readonly AsyncLocal<BeamNativeCallSite419?> nativeSite419 = new();
-    internal BeamNativeCallSite419? ScheduledNativeSite419 => nativeSite419.Value;
+    private readonly AsyncLocal<BeamNativeCallSite?> nativeSite419 = new();
+    internal BeamNativeCallSite? ScheduledNativeSite419 => nativeSite419.Value;
 
     internal IDisposable EnterBeamNativeCallSite419(BeamLinkedCode code, int instruction)
     {
         var previous = nativeSite419.Value;
-        nativeSite419.Value = executionFrame.Value is { } frame ? BeamNativeCallSites419.Capture(code, instruction, frame) : null;
+        nativeSite419.Value = executionFrame.Value is { } frame ? BeamNativeCallSites.Capture(code, instruction, frame) : null;
 
-        return new DirtyNativeSiteScope419(this, previous);
+        return new DirtyNativeSiteScope(this, previous);
     }
 
-    internal IDisposable? EnterScheduledNativeSource419(BeamNativeCallSite419? site)
+    internal IDisposable? EnterScheduledNativeSource419(BeamNativeCallSite? site)
     {
         if (site is null) return null;
         var previous = executionFrame.Value;
@@ -24,5 +24,5 @@ public sealed partial class ProcessContext
         return new ExecutionFrameScope(this, previous);
     }
 
-    internal void RestoreNativeCallSite419(BeamNativeCallSite419? previous) => nativeSite419.Value = previous;
+    internal void RestoreNativeCallSite419(BeamNativeCallSite? previous) => nativeSite419.Value = previous;
 }

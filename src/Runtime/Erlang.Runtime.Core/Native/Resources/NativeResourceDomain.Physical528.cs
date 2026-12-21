@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class NativeResourceDomain524
+internal sealed partial class NativeResourceDomain
 {
     internal bool PhysicallyRetired528
     {

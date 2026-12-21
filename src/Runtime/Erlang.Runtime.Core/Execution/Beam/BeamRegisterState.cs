@@ -5,19 +5,19 @@ internal sealed partial class BeamRegisterState : IDisposable
     private readonly BeamRegisterSlot[] values;
     private readonly Stack<BeamLocalFrame> frames = new();
     private double?[]? floating;
-    private readonly ProcessWordExecution504? words504;
+    private readonly ProcessWordExecution? words504;
     private readonly ProcessContext? context507;
-    private readonly BeamOwnedRoots507? roots507;
+    private readonly BeamOwnedRoots? roots507;
     private Exception?[]? disposeFailures558;
 
     internal BeamRegisterState() : this(null, null) { }
 
-    internal BeamRegisterState(ProcessWordExecution504? words, ProcessContext? context = null)
+    internal BeamRegisterState(ProcessWordExecution? words, ProcessContext? context = null)
         : this(words, context, BeamOperandParameters.MaximumRegister) { }
 
-    internal BeamRegisterState(ProcessWordExecution504? words, ProcessContext? context, int capacity)
+    internal BeamRegisterState(ProcessWordExecution? words, ProcessContext? context, int capacity)
     {
-        if (capacity < BeamRegisterCapacity273.MinimumCapacity || capacity > BeamOperandParameters.MaximumRegister)
+        if (capacity < BeamRegisterCapacity.MinimumCapacity || capacity > BeamOperandParameters.MaximumRegister)
             throw new ArgumentOutOfRangeException(nameof(capacity));
         values = new BeamRegisterSlot[capacity];
         words504 = words;

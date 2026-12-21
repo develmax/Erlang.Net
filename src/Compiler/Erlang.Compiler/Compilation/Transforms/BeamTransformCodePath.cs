@@ -6,6 +6,14 @@ namespace Erlang.Compiler;
 
 internal sealed class BeamTransformCodePath : IAsyncDisposable
 {
+    private const string ErrorTag = "error";
+    private const string ModuleTag = "module";
+    private const string DeadlockReason = "deadlock";
+    private const string MissingFileReason = "nofile";
+    private const string OnLoadFailureReason = "on_load_failure";
+    private const string NotPurgedReason = "not_purged";
+    private const string BadFileReason = "badfile";
+
     private readonly string[] directories;
     private readonly CancellationToken cancellation;
     private const string ErrorHandler = "error_handler";
@@ -172,7 +180,7 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
                 );
                 request.Result.TrySetResult(result);
             }
-            catch (Exception error) when (error is not IOwnedControlTransfer506 and not OperationCanceledException)
+            catch (Exception error) when (error is not IOwnedControlTransfer and not OperationCanceledException)
             {
                 request.Result.TrySetException(error);
                 _ = request.Result.Task.Exception;
@@ -264,17 +272,17 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
 
     private async ValueTask<Term> CodeLoad(ProcessContext context, string operation, IReadOnlyList<Term> args)
     {
-        static Term Error(string reason) => Term.Tuple(Term.A("error"), Term.A(reason));
+        static Term Error(string reason) => Term.Tuple(Term.A(ErrorTag), Term.A(reason));
 
         if (args[0] is not Atom name || operation == LoadBinary &&
             (args[1] is not (Atom or Cons or Nil) || args[2] is not BitString { IsBinary: true }))
         {
-            throw new ErlangException("function_clause");
+            throw new ErlangException(ErlangErrorReasons.FunctionClause);
         }
 
         var registry = runtime!.Modules;
         string module = name.Name;
-        Term success = Term.Tuple(Term.A("module"), name);
+        Term success = Term.Tuple(Term.A(ModuleTag), name);
         if (operation == Ensure && registry.IsModuleLoaded(module))
         {
             return success;
@@ -282,13 +290,13 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
 
         if (registry.IsOnLoadCaller(module, context.Self))
         {
-            return Error("deadlock");
+            return Error(DeadlockReason);
         }
 
         string? path = operation == LoadBinary ? null : Find(module);
         if (path is null && operation != LoadBinary)
         {
-            return Error("nofile");
+            return Error(MissingFileReason);
         }
 
         var gate = gates.GetOrAdd(module, _ => new SemaphoreSlim(1, 1));
@@ -312,15 +320,15 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
                     operation == LoadBinary
                 ).ConfigureAwait(false);
 
-                return image is null ? Error("on_load_failure") : success;
+                return image is null ? Error(OnLoadFailureReason) : success;
             }
-            catch (ErlangException error) when (error.Reason.Equals(Term.A("not_purged")))
+            catch (ErlangException error) when (error.Reason.Equals(Term.A(NotPurgedReason)))
             {
-                return Error("not_purged");
+                return Error(NotPurgedReason);
             }
             catch (Exception error) when (error is InvalidDataException or NotSupportedException or BadImageFormatException or CompileException)
             {
-                return Error("badfile");
+                return Error(BadFileReason);
             }
         }
         finally
@@ -356,7 +364,7 @@ internal sealed class BeamTransformCodePath : IAsyncDisposable
             {
                 if (!purge)
                 {
-                    throw new ErlangException("not_purged");
+                    throw new ErlangException(NotPurgedReason);
                 }
 
                 await runtime.PurgeModule(context, module);

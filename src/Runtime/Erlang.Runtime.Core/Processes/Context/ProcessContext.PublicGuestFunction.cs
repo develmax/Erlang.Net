@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    private async ValueTask<Term> InvokePublicGuestFunction(FunctionTerm function, OwnedTermInvocation506 boundary)
+    private async ValueTask<Term> InvokePublicGuestFunction(FunctionTerm function, OwnedTermInvocation boundary)
     {
         // Import/root the real callable without manufacturing an unreturned
         // Host copy of its captured resources. The caller already has a Host
@@ -19,7 +19,7 @@ public sealed partial class ProcessContext
         {
             throw boundary.Transfer(error);
         }
-        catch (Exception control) when (control is IOwnedControlTransfer506)
+        catch (Exception control) when (control is IOwnedControlTransfer)
         {
             throw boundary.TransferControl506(control);
         }

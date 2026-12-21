@@ -2,15 +2,15 @@ namespace Erlang;
 
 internal sealed partial class NifImageBindings
 {
-    internal NifResourceImagePin524 RetainResourceImage524(NifResourceImagePin524? authority = null)
+    internal NifResourceImagePin RetainResourceImage524(NifResourceImagePin? authority = null)
     {
         // Allocate before admitting a new physical library reference.
-        var pin = new NifResourceImagePin524(this);
+        var pin = new NifResourceImagePin(this);
         lock (gate)
         {
             bool inherited = authority is not null && authority.IsActiveFor524(this);
             if (!inherited && phase != NifImageBindingPhase.Ready)
-                throw new InvalidOperationException(NativeResource524Names.ImageUnavailable);
+                throw new InvalidOperationException(NativeResourceLifetimeNames.ImageUnavailable);
             checked
             {
                 activeCalls++;

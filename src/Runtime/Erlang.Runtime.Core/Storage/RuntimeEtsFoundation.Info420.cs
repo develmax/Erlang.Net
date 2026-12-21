@@ -16,7 +16,7 @@ internal sealed partial class RuntimeEtsFoundation
         lock (gate)
         {
             RequireActor(context);
-            if (identifier is not Atom && (identifier is not ResourceReferenceTerm resource || resource.Entry.Kind != ReferenceResourceKind.EtsTable)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Type);
+            if (identifier is not Atom && (identifier is not ResourceReferenceTerm resource || resource.Entry.Kind != ReferenceResourceKind.EtsTable)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Type);
             RuntimeEtsFoundationTable table;
             try
             {
@@ -24,14 +24,14 @@ internal sealed partial class RuntimeEtsFoundation
             }
             catch (InvalidOperationException error) when (error.Message == RuntimeEtsFoundationNames.InvalidTable)
             {
-                return Term.A(EtsInfoNames420.Undefined);
+                return Term.A(EtsInfoNames.Undefined);
             }
-            if (!coreOptions407.TryGetValue(table, out var options)) throw new NotSupportedException(RuntimeEtsCoreNames407.HostTable);
+            if (!coreOptions407.TryGetValue(table, out var options)) throw new NotSupportedException(RuntimeEtsCoreNames.HostTable);
             // DB_INFO permits nonowners of private tables. Read/write access is deliberately not requested here.
             if (requested is null)
             {
                 Term result = Nil.Value;
-                foreach (string field in EtsInfoNames420.Fields) result = new Cons(Term.Tuple(Term.A(field), CoreInfoItem420(
+                foreach (string field in EtsInfoNames.Fields) result = new Cons(Term.Tuple(Term.A(field), CoreInfoItem420(
                     context,
                     table,
                     options,
@@ -40,8 +40,8 @@ internal sealed partial class RuntimeEtsFoundation
 
                 return result;
             }
-            if (requested is not Atom item) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
-            if (item.Name == EtsInfoNames420.Data)
+            if (requested is not Atom item) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
+            if (item.Name == EtsInfoNames.Data)
             {
                 printed = CorePrintTable420(context, table, options);
 
@@ -60,7 +60,7 @@ internal sealed partial class RuntimeEtsFoundation
     private Term CoreInfoItem420(
         ProcessContext context,
         RuntimeEtsFoundationTable table,
-        RuntimeEtsCoreOptions407 options,
+        RuntimeEtsCoreOptions options,
         string item
     )
     {
@@ -68,40 +68,40 @@ internal sealed partial class RuntimeEtsFoundation
 
         return item switch
         {
-            EtsInfoNames420.Protection => Term.A(table.Protection switch
+            EtsInfoNames.Protection => Term.A(table.Protection switch
             {
-                RuntimeEtsProtection.Private => RuntimeEtsCoreNames407.Private,
-                RuntimeEtsProtection.Public => RuntimeEtsCoreNames407.Public,
-                _ => RuntimeEtsCoreNames407.Protected
+                RuntimeEtsProtection.Private => RuntimeEtsCoreNames.Private,
+                RuntimeEtsProtection.Public => RuntimeEtsCoreNames.Public,
+                _ => RuntimeEtsCoreNames.Protected
             }),
-            EtsInfoNames420.KeyPosition => Term.I(options.KeyPosition),
-            EtsInfoNames420.Type => Term.A(options.Kind switch
+            EtsInfoNames.KeyPosition => Term.I(options.KeyPosition),
+            EtsInfoNames.Type => Term.A(options.Kind switch
             {
-                EtsCoreTableKind407.OrderedSet => RuntimeEtsCoreNames407.OrderedSet,
-                EtsCoreTableKind407.Bag => RuntimeEtsCoreNames407.Bag,
-                EtsCoreTableKind407.DuplicateBag => RuntimeEtsCoreNames407.DuplicateBag,
-                _ => RuntimeEtsCoreNames407.Set
+                EtsCoreTableKind.OrderedSet => RuntimeEtsCoreNames.OrderedSet,
+                EtsCoreTableKind.Bag => RuntimeEtsCoreNames.Bag,
+                EtsCoreTableKind.DuplicateBag => RuntimeEtsCoreNames.DuplicateBag,
+                _ => RuntimeEtsCoreNames.Set
             }),
-            EtsInfoNames420.Named => Term.A(table.Named ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
-            EtsInfoNames420.Node => runtime.NodeAtom,
-            EtsInfoNames420.Size => Term.I(table.Objects.Count),
-            EtsInfoNames420.Name => table.Name,
-            EtsInfoNames420.Heir => table.Heir419 is { } heir ? heir.Pid : Term.A(EtsInfoNames420.None),
-            EtsInfoNames420.Owner => table.Owner,
-            EtsInfoNames420.Memory => new Integer((new BigInteger(CoreOwnedCensus420(
+            EtsInfoNames.Named => Term.A(table.Named ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
+            EtsInfoNames.Node => runtime.NodeAtom,
+            EtsInfoNames.Size => Term.I(table.Objects.Count),
+            EtsInfoNames.Name => table.Name,
+            EtsInfoNames.Heir => table.Heir419 is { } heir ? heir.Pid : Term.A(EtsInfoNames.None),
+            EtsInfoNames.Owner => table.Owner,
+            EtsInfoNames.Memory => new Integer((new BigInteger(CoreOwnedCensus420(
                 table,
                 options,
-                RuntimeManagedObjectExtent420.Measure,
+                RuntimeManagedObjectExtent.Measure,
                 context.Cancellation
             ).Bytes) + IntPtr.Size - 1) / IntPtr.Size),
-            EtsInfoNames420.Compressed => CoreModules.Boolean(options.Compressed),
-            EtsInfoNames420.WriteConcurrency or EtsInfoNames420.ReadConcurrency or EtsInfoNames420.Decentralized => Term.A(ErlangBooleanAtoms.False),
-            EtsInfoNames420.Id => table.Handle,
-            EtsInfoNames420.Fixed => Term.A(table.FixedCount420 != 0 ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
-            EtsInfoNames420.SafeFixed => CoreFixedInfo420(table, false),
-            EtsInfoNames420.MonotonicFixed => CoreFixedInfo420(table, true),
-            EtsInfoNames420.Stats => CoreStats420(table, options),
-            _ => throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None)
+            EtsInfoNames.Compressed => CoreModules.Boolean(options.Compressed),
+            EtsInfoNames.WriteConcurrency or EtsInfoNames.ReadConcurrency or EtsInfoNames.Decentralized => Term.A(ErlangBooleanAtoms.False),
+            EtsInfoNames.Id => table.Handle,
+            EtsInfoNames.Fixed => Term.A(table.FixedCount420 != 0 ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
+            EtsInfoNames.SafeFixed => CoreFixedInfo420(table, false),
+            EtsInfoNames.MonotonicFixed => CoreFixedInfo420(table, true),
+            EtsInfoNames.Stats => CoreStats420(table, options),
+            _ => throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None)
         };
     }
 
@@ -109,7 +109,7 @@ internal sealed partial class RuntimeEtsFoundation
     {
         if (table.FixedCount420 == 0) return Term.A(ErlangBooleanAtoms.False);
         Term time;
-        if (monotonic) time = new Integer(ErlangClockState.Floor(table.FixedAtMonotonic420 * ErlangClockUnits413.NativeFrequency, ErlangClockParameters.NanosecondsPerSecond));
+        if (monotonic) time = new Integer(ErlangClockState.Floor(table.FixedAtMonotonic420 * ErlangClockUnits.NativeFrequency, ErlangClockParameters.NanosecondsPerSecond));
         else
         {
             var micros = ErlangClockState.Floor(
@@ -128,10 +128,10 @@ internal sealed partial class RuntimeEtsFoundation
         return Term.Tuple(time, fixers);
     }
 
-    private static Term CoreStats420(RuntimeEtsFoundationTable table, RuntimeEtsCoreOptions407 options)
+    private static Term CoreStats420(RuntimeEtsFoundationTable table, RuntimeEtsCoreOptions options)
     {
-        if (options.Kind == EtsCoreTableKind407.OrderedSet) return Term.A(ErlangBooleanAtoms.False);
-        var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames420.InvalidIndex);
+        if (options.Kind == EtsCoreTableKind.OrderedSet) return Term.A(ErlangBooleanAtoms.False);
+        var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
         ulong sum = 0, squares = 0, kept = 0;
         int min = int.MaxValue, max = 0;
         foreach (var bucket in index.Buckets)
@@ -163,9 +163,9 @@ internal sealed partial class RuntimeEtsFoundation
         );
     }
 
-    private byte[] CorePrintTable420(ProcessContext context, RuntimeEtsFoundationTable table, RuntimeEtsCoreOptions407 options)
+    private byte[] CorePrintTable420(ProcessContext context, RuntimeEtsFoundationTable table, RuntimeEtsCoreOptions options)
     {
-        using var displayCopies = new AtomicsHostCopyTransaction591();
+        using var displayCopies = new AtomicsHostCopyTransaction();
         var text = new StringBuilder();
 
         string Display(Term value)
@@ -175,59 +175,59 @@ internal sealed partial class RuntimeEtsFoundation
             return Encoding.UTF8.GetString(bytes.AsSpan(0, bytes.Length - 1));
         }
 
-        void Line(string label, Term value) => text.Append(label).Append(Display(value)).Append(EtsInfoNames420.NewLine);
-        Line(EtsInfoNames420.TableLabel, table.Named ? table.Name : table.Handle);
-        Line(EtsInfoNames420.NameLabel, table.Name);
-        var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames420.InvalidIndex);
-        if (options.Kind == EtsCoreTableKind407.OrderedSet)
+        void Line(string label, Term value) => text.Append(label).Append(Display(value)).Append(EtsInfoNames.NewLine);
+        Line(EtsInfoNames.TableLabel, table.Named ? table.Name : table.Handle);
+        Line(EtsInfoNames.NameLabel, table.Name);
+        var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
+        if (options.Kind == EtsCoreTableKind.OrderedSet)
         {
-            foreach (var group in index.Ordered) foreach (var row in group.Rows) text.Append(Display(CoreReadSelected594(row.Payload, context.Cancellation, displayCopies))).Append(EtsInfoNames420.NewLine);
+            foreach (var group in index.Ordered) foreach (var row in group.Rows) text.Append(Display(CoreReadSelected594(row.Payload, context.Cancellation, displayCopies))).Append(EtsInfoNames.NewLine);
         }
         else for (int bucket = 0; bucket < index.Buckets.Length; bucket++)
         {
             if (index.Buckets[bucket].Length == 0) continue;
-            text.Append(bucket.ToString(CultureInfo.InvariantCulture)).Append(EtsInfoNames420.BucketSeparator);
+            text.Append(bucket.ToString(CultureInfo.InvariantCulture)).Append(EtsInfoNames.BucketSeparator);
             bool first = true;
             foreach (var group in index.Buckets[bucket])
             {
                 var rows = group.Tombstone is { } dead ? new[] { dead } : group.Rows.Reverse();
                 foreach (var row in rows)
                 {
-                    if (!first) text.Append(EtsInfoNames420.Comma);
-                    if (group.Deleted) text.Append(EtsInfoNames420.Deleted);
+                    if (!first) text.Append(EtsInfoNames.Comma);
+                    if (group.Deleted) text.Append(EtsInfoNames.Deleted);
                     text.Append(Display(CoreReadSelected594(row.Payload, context.Cancellation, displayCopies)));
                     first = false;
                 }
             }
-            text.Append(EtsInfoNames420.CloseBucket).Append(EtsInfoNames420.NewLine);
+            text.Append(EtsInfoNames.CloseBucket).Append(EtsInfoNames.NewLine);
         }
-        Line(EtsInfoNames420.ObjectsLabel, CoreInfoItem420(
+        Line(EtsInfoNames.ObjectsLabel, CoreInfoItem420(
             context,
             table,
             options,
-            EtsInfoNames420.Size
+            EtsInfoNames.Size
         ));
-        Line(EtsInfoNames420.WordsLabel, CoreInfoItem420(
+        Line(EtsInfoNames.WordsLabel, CoreInfoItem420(
             context,
             table,
             options,
-            EtsInfoNames420.Memory
+            EtsInfoNames.Memory
         ));
-        Line(EtsInfoNames420.TypeLabel, CoreInfoItem420(
+        Line(EtsInfoNames.TypeLabel, CoreInfoItem420(
             context,
             table,
             options,
-            EtsInfoNames420.Type
+            EtsInfoNames.Type
         ));
-        Line(EtsInfoNames420.ProtectionLabel, CoreInfoItem420(
+        Line(EtsInfoNames.ProtectionLabel, CoreInfoItem420(
             context,
             table,
             options,
-            EtsInfoNames420.Protection
+            EtsInfoNames.Protection
         ));
-        Line(EtsInfoNames420.CompressedLabel, CoreModules.Boolean(options.Compressed));
-        Line(EtsInfoNames420.WriteLabel, Term.A(ErlangBooleanAtoms.False));
-        Line(EtsInfoNames420.ReadLabel, Term.A(ErlangBooleanAtoms.False));
+        Line(EtsInfoNames.CompressedLabel, CoreModules.Boolean(options.Compressed));
+        Line(EtsInfoNames.WriteLabel, Term.A(ErlangBooleanAtoms.False));
+        Line(EtsInfoNames.ReadLabel, Term.A(ErlangBooleanAtoms.False));
 
         return NativePrintfOutput.Encode(Encoding.UTF8.GetBytes(text.ToString()));
     }

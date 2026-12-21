@@ -1,8 +1,8 @@
 namespace Erlang;
 
-internal sealed partial class NativeResourceDomain524
+internal sealed partial class NativeResourceDomain
 {
-    private NativeResourceTypeTable527? resourceTypes527;
+    private NativeResourceTypeTable? resourceTypes527;
     private bool closePrepared527;
     private int pendingLoads527;
 
@@ -10,7 +10,7 @@ internal sealed partial class NativeResourceDomain524
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(closing, NativeResource524Names.Closed);
+            ObjectDisposedException.ThrowIf(closing, NativeResourceLifetimeNames.Closed);
             pendingLoads527 = checked(pendingLoads527 + 1);
         }
     }
@@ -19,13 +19,13 @@ internal sealed partial class NativeResourceDomain524
     {
         lock (gate)
         {
-            if (pendingLoads527 == 0) throw new InvalidOperationException(NativeResource524Names.Unbalanced);
+            if (pendingLoads527 == 0) throw new InvalidOperationException(NativeResourceLifetimeNames.Unbalanced);
             pendingLoads527--;
             if (closePrepared527 && pendingLoads527 == 0 && live.Count == 0) signal.Release();
         }
     }
 
-    internal NativeResourceTypeTable527 ResourceTypes527
+    internal NativeResourceTypeTable ResourceTypes527
     {
         get
         {
@@ -33,12 +33,12 @@ internal sealed partial class NativeResourceDomain524
         }
     }
 
-    internal NativeResourceType524 CreatePendingType527(string name, NifNativeResourceImage524 image)
+    internal NativeResourceType CreatePendingType527(string name, NifNativeResourceImage image)
     {
         lock (gate)
         {
-            ObjectDisposedException.ThrowIf(closing, NativeResource524Names.Closed);
-            var type = new NativeResourceType524(
+            ObjectDisposedException.ThrowIf(closing, NativeResourceLifetimeNames.Closed);
+            var type = new NativeResourceType(
                 name,
                 image,
                 0,
@@ -60,7 +60,7 @@ internal sealed partial class NativeResourceDomain524
         }
     }
 
-    internal void RetireDetachedType575(NativeResourceType524 type)
+    internal void RetireDetachedType575(NativeResourceType type)
     {
         lock (gate)
         {
@@ -73,7 +73,7 @@ internal sealed partial class NativeResourceDomain524
         }
     }
 
-    internal void DiscardPendingType527(NativeResourceType524 type)
+    internal void DiscardPendingType527(NativeResourceType type)
     {
         lock (gate) types.Remove(type);
         type.Dispose();

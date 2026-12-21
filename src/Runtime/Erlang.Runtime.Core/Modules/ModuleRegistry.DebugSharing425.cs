@@ -8,26 +8,26 @@ public sealed partial class ModuleRegistry
         Apply(_ =>
         {
             bool installed = true;
-            foreach (var signature in DebugSharingNames425.Signatures)
+            foreach (var signature in DebugSharingNames.Signatures)
             {
-                var key = (DebugSharingNames425.Module, signature.Function, signature.Arity);
-                bool same = functions.TryGetValue(key, out ErlangFunction? body) && body.Target is DebugSharingBinding425 binding
+                var key = (DebugSharingNames.Module, signature.Function, signature.Arity);
+                bool same = functions.TryGetValue(key, out ErlangFunction? body) && body.Target is DebugSharingBinding binding
                     && ReferenceEquals(binding.Runtime, runtime) && ReferenceEquals(body, binding.Body)
                     && !sourceOwners.ContainsKey(key) && IsNativeEntry(key.Item1, key.Item2, key.Item3);
                 if (!same && (functions.ContainsKey(key) || sourceOwners.ContainsKey(key)))
-                    throw new InvalidOperationException(DebugSharingNames425.Conflict);
+                    throw new InvalidOperationException(DebugSharingNames.Conflict);
                 installed &= same;
             }
             if (installed) return;
-            var staged = DebugSharingNames425.Signatures.Select(signature =>
-                (Signature: signature, Binding: new DebugSharingBinding425(runtime, signature.Function, signature.Arity))).ToArray();
+            var staged = DebugSharingNames.Signatures.Select(signature =>
+                (Signature: signature, Binding: new DebugSharingBinding(runtime, signature.Function, signature.Arity))).ToArray();
             InstallPreloaded(registry =>
             {
                 foreach (var entry in staged)
                 {
-                    if (entry.Signature.Function is DebugSharingNames425.Flat or DebugSharingNames425.Shared)
+                    if (entry.Signature.Function is DebugSharingNames.Flat or DebugSharingNames.Shared)
                         registry.RegisterCanonicalRead507(
-                            DebugSharingNames425.Module,
+                            DebugSharingNames.Module,
                             entry.Signature.Function,
                             entry.Signature.Arity,
                             entry.Binding.Body

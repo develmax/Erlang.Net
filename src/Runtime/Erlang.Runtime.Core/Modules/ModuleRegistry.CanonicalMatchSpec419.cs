@@ -37,9 +37,9 @@ public sealed partial class ModuleRegistry
         }
         var selected = canonicalMatchSpecGuards419;
         if (selected is null || !selected.TryGetValue((function, arguments.Length), out var body))
-            throw new NotSupportedException(EtsCompiledNames419.MissingCanonical);
+            throw new NotSupportedException(EtsCompiledNames.MissingCanonical);
         ValueTask<Term> result = body(context, arguments);
-        if (!result.IsCompleted) throw new NotSupportedException(EtsCompiledNames419.AsyncCanonical);
+        if (!result.IsCompleted) throw new NotSupportedException(EtsCompiledNames.AsyncCanonical);
 
         return result.GetAwaiter().GetResult();
     }

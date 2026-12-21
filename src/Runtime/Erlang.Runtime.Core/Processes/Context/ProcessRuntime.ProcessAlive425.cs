@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly Dictionary<ProcessContext, HashSet<ProcessAliveRequest425>> processAliveRequests425 = new();
+    private readonly Dictionary<ProcessContext, HashSet<ProcessAliveRequest>> processAliveRequests425 = new();
 
     internal Term RequestProcessAlive425(ProcessContext requester, IReadOnlyList<Term> arguments)
     {
@@ -13,7 +13,7 @@ public sealed partial class ProcessRuntime
             if (arguments[0] is not Pid target || !IsCurrentLocal(target)
                 || arguments[1] is not ReferenceTerm reference || reference is ResourceReferenceTerm || !IsCurrentLocal(reference))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
-            var request = new ProcessAliveRequest425(requester.Self, reference);
+            var request = new ProcessAliveRequest(requester.Self, reference);
             ProcessContext? process = FindProcessAliveTarget425(target);
             if (process is null)
             {
@@ -21,11 +21,11 @@ public sealed partial class ProcessRuntime
                 // The pinned failed-send return handles already queued incoming signals.
                 requester.Mailbox.AdmitPending();
 
-                return Term.A(ProcessAliveNames425.Ok);
+                return Term.A(ProcessAliveNames.Ok);
             }
             QueueProcessAlive425(process, request);
 
-            return Term.A(ProcessAliveNames425.Ok);
+            return Term.A(ProcessAliveNames.Ok);
         }
     }
 
@@ -40,7 +40,7 @@ public sealed partial class ProcessRuntime
         return null;
     }
 
-    private void QueueProcessAlive425(ProcessContext process, ProcessAliveRequest425 request)
+    private void QueueProcessAlive425(ProcessContext process, ProcessAliveRequest request)
     {
         if (!processAliveRequests425.TryGetValue(process, out var requests))
         {
@@ -98,13 +98,13 @@ public sealed partial class ProcessRuntime
         if (failures is not null) throw new AggregateException(failures);
     }
 
-    private void ReplyProcessAlive425(ProcessAliveRequest425 request, bool result)
+    private void ReplyProcessAlive425(ProcessAliveRequest request, bool result)
     {
         if (request.Completion is { } completion)
             completion.TrySetResult(result);
         else
             SendSystem(request.Requester, Term.Tuple(request.Reference!,
-                Term.A(result ? ProcessAliveNames425.True : ProcessAliveNames425.False)));
+                Term.A(result ? ProcessAliveNames.True : ProcessAliveNames.False)));
     }
 
     // Halt discards all pending signals and guest replies, matching existing request classes.

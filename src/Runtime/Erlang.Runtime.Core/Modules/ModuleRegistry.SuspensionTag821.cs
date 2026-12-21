@@ -26,7 +26,7 @@ public sealed partial class ModuleRegistry
                     body,
                     codeImages[module],
                     null,
-                    OwnedBindingKind507.SuspensionTag821
+                    OwnedBindingKind.SuspensionTag821
                 );
         }
     }

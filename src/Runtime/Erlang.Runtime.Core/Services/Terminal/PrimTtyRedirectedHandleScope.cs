@@ -87,7 +87,7 @@ internal sealed class PrimTtyRedirectedHandleScope : IDisposable
             var info = new PrimTtyWindowsNative.ScreenInfo
             {
                 Size = (uint)Marshal.SizeOf<PrimTtyWindowsNative.ScreenInfo>(),
-                Colors = new uint[16]
+                Colors = new uint[PrimTtyWindowsNames.ConsoleColorCount]
             };
             if (!PrimTtyWindowsNative.GetConsoleScreenBufferInfoEx(output, ref info))
                 return (0, 0, new(nameof(PrimTtyWindowsNative.GetConsoleScreenBufferInfoEx),

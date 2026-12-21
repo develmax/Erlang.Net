@@ -1,15 +1,15 @@
 namespace Erlang;
 
-internal sealed partial class OwnedTermInvocation506
+internal sealed partial class OwnedTermInvocation
 {
     private NifImageCall? nativeGuestResult535;
 
     internal void BindNativeGuestResult535(NifImageCall native)
     {
         if (!native.GuestNative535 || nativeGuestResult535 is not null || IsDisposed)
-            throw new InvalidOperationException(OwnedBoundary507Names.PublicationChanged);
+            throw new InvalidOperationException(OwnedBoundaryNames.PublicationChanged);
         nativeGuestResult535 = native;
-        BindingKind507 = OwnedBindingKind507.NativeGuest535;
+        BindingKind507 = OwnedBindingKind.NativeGuest535;
     }
 
     internal static bool TryAdmitNativeGuestResult535(
@@ -22,8 +22,8 @@ internal sealed partial class OwnedTermInvocation506
         result = null!;
         // The nearest captured invocation must own this exact running image
         // call. An older guest frame cannot authorize an opaque nested call.
-        OwnedTermInvocation506? invocation = Active;
-        if (invocation is not { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind507.NativeGuest535 }
+        OwnedTermInvocation? invocation = Active;
+        if (invocation is not { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind.NativeGuest535 }
             || !ReferenceEquals(invocation.Runtime, runtime)
             || invocation.nativeGuestResult535?.CanRetainGuestResult535(image) != true)
             return false;

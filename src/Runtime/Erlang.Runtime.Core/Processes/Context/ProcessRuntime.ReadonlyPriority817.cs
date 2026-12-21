@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    internal bool TryGetReadonlyAliasPriority817(PendingAliasAdmission817 admission, ProcessContext owner, out bool priority)
+    internal bool TryGetReadonlyAliasPriority817(PendingAliasAdmission admission, ProcessContext owner, out bool priority)
     {
         priority = false;
         if (!System.Threading.Monitor.IsEntered(gate) || !ReferenceEquals(admission.Runtime, this)

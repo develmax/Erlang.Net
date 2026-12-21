@@ -2,6 +2,13 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class PassPrimitives
 {
+    private const string BitOptionAll = "all";
+    private const string BitOptionBinary = "binary";
+    private const string BitOptionCompressed = "compressed";
+    private const string BitOptionDeterministic = "deterministic";
+    private const string BitOptionInteger = "integer";
+    private const string BitOptionMinorVersion = "minor_version";
+
     private static readonly Expr Placeholder = new Expr.Literal(Nil.Value);
 
     // Delegate sized, signed, UTF and non-byte-aligned fields to the existing bit syntax implementation.
@@ -15,12 +22,12 @@ internal static partial class PassPrimitives
         bool text
     )
     {
-        if (type == "binary" && t is BitString b && (size == null || size is "all") && b.BitLength % unit == 0)
+        if (type == BitOptionBinary && t is BitString b && (size == null || size is BitOptionAll) && b.BitLength % unit == 0)
         {
             return b;
         }
 
-        if (type == "integer" && !text && t is long n && size == null && unit == 1)
+        if (type == BitOptionInteger && !text && t is long n && size == null && unit == 1)
         {
             return new BitString(new byte[] { unchecked((byte)n) });
         }
@@ -66,7 +73,7 @@ internal static partial class PassPrimitives
         var spec = new BitSegment(
             Placeholder,
             null,
-            "binary",
+            BitOptionBinary,
             1
         );
 
@@ -183,23 +190,23 @@ internal static partial class PassPrimitives
         var opts = new EtfEncodingOptions { MapEntries = BeamOtpEtfCompression.MapEntries };
         foreach (var o in Each(options))
         {
-            opts = o is "deterministic" ? opts with
+            opts = o is BitOptionDeterministic ? opts with
             {
                 Deterministic = true
             }
 
-            : o is "compressed" ? opts with
+            : o is BitOptionCompressed ? opts with
             {
                 CompressionLevel = 6
             }
 
             : (o as object[]) switch
             {
-                ["minor_version", var n] => opts with
+                [BitOptionMinorVersion, var n] => opts with
                 {
                     MinorVersion = Int(n)
                 },
-                ["compressed", var n] => opts with
+                [BitOptionCompressed, var n] => opts with
                 {
                     CompressionLevel = Int(n)
                 },

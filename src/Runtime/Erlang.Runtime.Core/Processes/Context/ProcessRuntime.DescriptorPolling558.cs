@@ -3,7 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessRuntime
 {
     private LinuxDescriptorPollService? descriptorPolling558;
-    private DescriptorPollRuntimeLifetime558? descriptorPollingLifetime558;
+    private DescriptorPollRuntimeLifetime? descriptorPollingLifetime558;
 
     internal LinuxDescriptorPollService? DescriptorPolling558 => descriptorPolling558;
 

@@ -103,7 +103,7 @@ internal static class StringCaseExecution
         => source == StringCaseSource.Upper ? cp.Value >= 'a' && cp.Value <= 'z' : cp.Value >= 'A' && cp.Value <= 'Z';
 
     private static Term AsciiResult(Integer cp, StringCaseSource source)
-        => new Integer(cp.Value + (source == StringCaseSource.Upper ? -32 : 32));
+        => new Integer(cp.Value + (source == StringCaseSource.Upper ? -StringDecodingLimits.CaseOffset : StringDecodingLimits.CaseOffset));
 
     private static async ValueTask<Term> List(ProcessContext context, Term original, StringCaseSource source)
     {
@@ -122,8 +122,8 @@ internal static class StringCaseExecution
                 }
                 int recursion;
                 if (input is Cons { Head: Integer cp, Tail: Cons { Head: Integer second } } cell
-                    && second.Value >= 0 && second.Value < 256
-                    && (AsciiChange(cp, source) || cp.Value >= 0 && cp.Value < 128))
+                    && second.Value >= 0 && second.Value < StringDecodingLimits.Latin1Limit
+                    && (AsciiChange(cp, source) || cp.Value >= 0 && cp.Value < StringDecodingLimits.AsciiLimit))
                 {
                     bool maps = AsciiChange(cp, source);
                     output.Add(maps ? AsciiResult(cp, source) : cp);
@@ -202,7 +202,7 @@ internal static class StringCaseExecution
             {
                 int recursion;
                 if (StringModernExecution.Decode(rest, out Integer next, out BitString following)
-                    && next.Value < 256 && (AsciiChange(cp, source) || cp.Value >= 0 && cp.Value < 128))
+                    && next.Value < StringDecodingLimits.Latin1Limit && (AsciiChange(cp, source) || cp.Value >= 0 && cp.Value < StringDecodingLimits.AsciiLimit))
                 {
                     bool maps = AsciiChange(cp, source);
                     output.Add(maps ? AsciiResult(cp, source) : cp);

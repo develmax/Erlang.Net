@@ -18,7 +18,7 @@ public sealed partial class ProcessRuntime
         Capture(() => CloseNativeResources524());
         Capture(StopDescriptorPollingForRollback558);
         Capture(() => actorDispatcher.CompleteWhenIdle());
-        DirtyNativeOwner419? dirty;
+        DirtyNativeOwner? dirty;
         lock (gate)
             dirty = dirtyNative419;
         Capture(() => dirty?.BeginClose() ?? Task.CompletedTask);

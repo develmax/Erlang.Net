@@ -85,11 +85,11 @@ internal sealed class NodeDistReferenceSnapshot
                     );
                     break;
                 case ResourceReferenceTerm resource when resource.Entry.Kind == ReferenceResourceKind.CompiledMatchSpecification419:
-                    if (resource.Entry.Read<EtsCompiledProgram419>().Executable.NodeDistReferenceProgram is { } program)
+                    if (resource.Entry.Read<EtsCompiledProgram>().Executable.NodeDistReferenceProgram is { } program)
                         MatchProgram(program, Owner(NodeDistReferenceNames.MatchSpec, new Integer(resource.FullId)));
                     break;
             }
-            foreach (Term child in DebugSharingGraph425.Children(value)) pending.Push(child);
+            foreach (Term child in DebugSharingGraph.Children(value)) pending.Push(child);
         }
     }
 

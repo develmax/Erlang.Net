@@ -1,37 +1,37 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
-    private ResourceReferenceTerm CreateBinaryMagic598(ResourceReferenceTerm source, ProcessTermConstruction514 construction)
+    private ResourceReferenceTerm CreateBinaryMagic598(ResourceReferenceTerm source, ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate))
-            throw new InvalidOperationException(CellStorage526Names.GateRequired);
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
         if (closing || !frames.Contains(construction.Frame517) || construction.Frame517.IsDisposed
             || !construction.Contains(source))
-            throw new InvalidOperationException(MagicReference576Names.MissingCustody);
-        BinaryProgramBacking598 backing = BinaryProgramRoots598.Direct598(source, runtime)
-            ?? throw new InvalidOperationException(BinaryArenaNames598.Invalid);
+            throw new InvalidOperationException(MagicReferenceNames.MissingCustody);
+        BinaryProgramBacking backing = BinaryProgramRoots.Direct598(source, runtime)
+            ?? throw new InvalidOperationException(BinaryArenaNames.Invalid);
         if (!ReferenceEquals(source.Entry.Owner, runtime.ReferenceResources))
-            throw new NotSupportedException(NativeResource524Names.Foreign);
+            throw new NotSupportedException(NativeResourceLifetimeNames.Foreign);
         RequireReferencePlatform562();
         construction.PrepareMagicTracking576();
         magicReferences576.EnsureCapacity(checked(magicReferences576.Count + 1));
         magicAddresses576.EnsureCapacity(checked(magicAddresses576.Count + 1));
-        BinaryProgramLease598? lease = backing.Retain598(BinaryProgramLeaseKind598.Guest);
-        ProcessTermSequence506? block = null;
-        NativeOffheapHeader576? node = null;
+        BinaryProgramLease? lease = backing.Retain598(BinaryProgramLeaseKind.Guest);
+        ProcessTermSequence? block = null;
+        NativeOffheapHeader? node = null;
         nint previous = magicOffHeap576;
         bool byIdentity = false, byAddress = false, linked = false;
         try
         {
             nint binary = backing.Binary598(lease);
             IReadOnlyList<uint> numbers = backing.Numbers598(lease);
-            if (numbers.Count != OrdinaryReference562Names.NumberCount
+            if (numbers.Count != OrdinaryReferenceNames.NumberCount
                 || (numbers[1] & ReferenceNumberLayout.MagicMarker) == 0
                 || binary == 0 || ((nuint)binary & (nuint)(IntPtr.Size - 1)) != 0)
-                throw new InvalidOperationException(MagicReference576Names.Invalid);
-            block = AllocateEncoded526([], [NativeOffheap576Names.Header(NativeOffheapKind576.MagicReference)], [(nuint)binary, (nuint)previous]);
-            nint address = CaptureRawAddress571(block, 0, MagicReference576Names.Words).Address571;
+                throw new InvalidOperationException(MagicReferenceNames.Invalid);
+            block = AllocateEncoded526([], [NativeOffheapNames.Header(NativeOffheapKind.MagicReference)], [(nuint)binary, (nuint)previous]);
+            nint address = CaptureRawAddress571(block, 0, MagicReferenceNames.Words).Address571;
             node = new(
                 this,
                 block,
@@ -74,15 +74,15 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal BinaryProgramBacking598 ReadBinaryMagic598(ResourceReferenceTerm reference, BinaryProgramBacking598 expected)
+    internal BinaryProgramBacking ReadBinaryMagic598(ResourceReferenceTerm reference, BinaryProgramBacking expected)
     {
         lock (Gate)
         {
-            if (reference.OwnedStorage562 is not ProcessTermSequence506 block)
-                throw new InvalidOperationException(MagicReference576Names.Invalid);
-            NativeOffheapHeader576 node = RequireMagicReference576(block);
+            if (reference.OwnedStorage562 is not ProcessTermSequence block)
+                throw new InvalidOperationException(MagicReferenceNames.Invalid);
+            NativeOffheapHeader node = RequireMagicReference576(block);
             if (!ReferenceEquals(node.MagicTerm, reference) || !ReferenceEquals(node.Binary598, expected))
-                throw new InvalidOperationException(MagicReference576Names.Invalid);
+                throw new InvalidOperationException(MagicReferenceNames.Invalid);
             _ = node.ReadNumbers586();
 
             return expected;

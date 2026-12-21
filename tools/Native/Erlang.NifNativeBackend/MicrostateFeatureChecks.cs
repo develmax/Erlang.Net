@@ -32,7 +32,7 @@ public static class MicrostateFeatureChecks
     {
         CpuStatisticsAccess.Require(!runtime.HasNativeResources524);
         MicrostateTestAccess.Boolean(await MicrostateTestAccess.Set(runtime, CoreModules.Boolean(true)), false);
-        NativeResourceDomain524 auxiliary = runtime.NativeResources524;
+        NativeResourceDomain auxiliary = runtime.NativeResources524;
         await auxiliary.Ready989.WaitAsync(CpuStatisticsParameters.Deadline);
         MicrostateSample first = MicrostateTestAccess.Parse(await MicrostateTestAccess.Sample(runtime))
             .Single(value => value.Type == MicrostateCaseNames.Aux);

@@ -11,7 +11,7 @@ internal sealed class RuntimeEtsRetirement(
     internal LinkedList<RuntimeEtsOwnerTables> Groups { get; } = groups;
     internal Pid? Actor { get; } = actor;
     internal LinkedList<RuntimeEtsObjectSlot>? Objects { get; set; }
-    internal LinkedList<RuntimeEtsFixation420>? Fixations420 { get; set; }
+    internal LinkedList<RuntimeEtsFixation>? Fixations420 { get; set; }
     internal Task Execution { get; set; } = Task.CompletedTask;
 
     internal async Task ExecuteAsync()
@@ -21,7 +21,7 @@ internal sealed class RuntimeEtsRetirement(
         {
             await Task.Yield();
             int units = 0;
-            while (owner.RetireNext(this, out RuntimeEtsStoredObject? value, out RuntimeEtsHeirTransfer419? transfer))
+            while (owner.RetireNext(this, out RuntimeEtsStoredObject? value, out RuntimeEtsHeirTransfer? transfer))
             {
                 try
                 {

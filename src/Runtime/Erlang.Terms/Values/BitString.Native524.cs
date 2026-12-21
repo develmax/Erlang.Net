@@ -19,7 +19,7 @@ public sealed partial class BitString
         return backing.RetainNative524();
     }
 
-    internal static BitString FromNativeStorage524(INativeBinaryStorage524 storage)
+    internal static BitString FromNativeStorage524(INativeBinaryStorage storage)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(storage.DataLength524);
         int bits = checked(storage.DataLength524 * BitStringLayout.BitsPerByte);

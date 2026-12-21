@@ -3,7 +3,7 @@ namespace Erlang;
 internal sealed partial class RuntimeActorDispatcher
 {
     private void SelectNormalAuxiliary(RuntimeSchedulerLane lane,
-        LinkedListNode<RuntimeSchedulerAuxiliary420> node, RuntimeNormalWorkSelection selection)
+        LinkedListNode<RuntimeSchedulerAuxiliary> node, RuntimeNormalWorkSelection selection)
     {
         selection.Acquire(node.Value);
         lane.Auxiliary420.Remove(node);

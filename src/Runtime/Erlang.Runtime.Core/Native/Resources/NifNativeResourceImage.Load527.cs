@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed unsafe partial class NifNativeResourceImage524
+internal sealed unsafe partial class NifNativeResourceImage
 {
-    internal NativeResourceLoadTransaction527? ResourceLoad527 { get; set; }
+    internal NativeResourceLoadTransaction? ResourceLoad527 { get; set; }
 }

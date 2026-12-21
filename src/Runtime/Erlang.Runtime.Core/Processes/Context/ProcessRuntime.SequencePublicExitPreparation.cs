@@ -6,7 +6,7 @@ public sealed partial class ProcessRuntime
         ProcessContext sender,
         Pid target,
         Term reason,
-        RuntimeProcessPayload641 origin641
+        RuntimeProcessPayload origin641
     )
     {
         if (TryExitImmediateWithoutSequencePreparation(
@@ -68,7 +68,7 @@ public sealed partial class ProcessRuntime
         ProcessContext sender,
         Pid target,
         Term reason,
-        RuntimeProcessPayload641 origin641
+        RuntimeProcessPayload origin641
     )
     {
         if (!System.Threading.Monitor.IsEntered(gate)
@@ -101,7 +101,7 @@ public sealed partial class ProcessRuntime
         Term reason,
         bool legacy,
         bool priority,
-        RuntimeProcessPayload641 complete641
+        RuntimeProcessPayload complete641
     )
     {
         AssertSequenceTracePreparation();

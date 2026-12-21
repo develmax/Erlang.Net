@@ -2,4 +2,7 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><LangVersion>14.0</LangVersion></PropertyGroup>
   <ItemGroup Condition="'$(UseInstalledPackage)' != 'true'"><ProjectReference Include="../../../src/Runtime/Erlang.Runtime/Erlang.Runtime.csproj" /></ItemGroup>
   <ItemGroup Condition="'$(UseInstalledPackage)' == 'true'"><PackageReference Include="Erlang.Net.CSharp" Version="0.1.0" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Native/Erlang.NifNativeBackend/PreparedBeamFixtureScope.cs" Link="PreparedBeamFixtureScope.cs" Condition="!Exists('PreparedBeamFixtureScope.cs')" />
+  </ItemGroup>
 </Project>

@@ -3,8 +3,8 @@ using Erlang.Otp.Gui.Library.Tests;
 try
 {
     await GuiLibraryChecks.Run(args);
-    await GuiComparison482Checks.Run(args);
-    await GuiReceive483Checks.Run(args);
+    await GuiComparisonChecks.Run(args);
+    await GuiReceiveChecks.Run(args);
 
     return 0;
 }

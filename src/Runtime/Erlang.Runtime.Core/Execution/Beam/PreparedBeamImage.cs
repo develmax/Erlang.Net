@@ -23,7 +23,7 @@ public sealed partial class PreparedBeamImage : ISourceLocalFunctionResolver, ID
         BeamLinkedCode code,
         BeamPreparedMetadata metadata,
         string originalBeamSha256,
-        ModuleLiteralDomain800? literals800,
+        ModuleLiteralDomain? literals800,
         IReadOnlyList<Term>? recordDefaults313 = null
     )
     {
@@ -104,7 +104,7 @@ public sealed partial class PreparedBeamImage : ISourceLocalFunctionResolver, ID
         get;
     }
     public bool IsConsumed => Owner.IsPreparedBeamConsumed(this);
-    internal ModuleLiteralDomain800? LiteralDomain800 { get; }
+    internal ModuleLiteralDomain? LiteralDomain800 { get; }
     internal bool Disposed800 { get; set; }
 
     public void Dispose() => _ = Owner.DisposePreparedModuleLiteral800(this);

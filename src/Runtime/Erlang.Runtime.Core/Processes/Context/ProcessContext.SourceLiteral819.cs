@@ -9,7 +9,7 @@ public sealed partial class ProcessContext
             if (ReferenceEquals(current.Owner, templateOwner))
             {
                 if (current.Image.SourceLiteralView819 is not { } view) return template;
-                ModuleLiteralLease800 lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteral819Names.Invalid);
+                ModuleLiteralLease lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteralNames.Invalid);
 
                 return view.Read819(template, current.Image, lease);
             }
@@ -22,7 +22,7 @@ public sealed partial class ProcessContext
         for (SourceExecution? current = sourceExecution.Value; current is not null; current = current.Parent)
             if (current.Image.SourceLiteralView819 is { } view && view.ContainsPattern819(pattern))
             {
-                ModuleLiteralLease800 lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteral819Names.Invalid);
+                ModuleLiteralLease lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteralNames.Invalid);
 
                 return view.Read819(pattern.Value, current.Image, lease);
             }
@@ -37,7 +37,7 @@ public sealed partial class ProcessContext
         for (SourceExecution? current = sourceExecution.Value; current is not null; current = current.Parent)
             if (current.Image.SourceLiteralView819 is { } view)
             {
-                ModuleLiteralLease800 lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteral819Names.Invalid);
+                ModuleLiteralLease lease = current.Literals800 ?? throw new InvalidOperationException(SourceLiteralNames.Invalid);
 
                 return view.Read819(template, current.Image, lease);
             }

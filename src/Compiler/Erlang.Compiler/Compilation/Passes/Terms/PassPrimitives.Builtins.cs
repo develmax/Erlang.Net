@@ -8,6 +8,8 @@ namespace Erlang.Compiler.Passes;
 
 internal static partial class PassPrimitives
 {
+    private const string ErlangModuleName = "erlang";
+
     private const string RuntimeVersion = "17.1";
 
     private static object Dyn(string module, string function, object[] arguments)
@@ -61,7 +63,7 @@ internal static partial class PassPrimitives
                 return ListFunction(f, args);
             case "maps":
                 return Maps(f, args);
-            case "erlang":
+            case ErlangModuleName:
                 break;
             case "binary" when f == "encode_unsigned":
                 if (Big(a) < 0)
@@ -400,6 +402,6 @@ internal static partial class PassPrimitives
                 return Binary(f, a, b);
         }
 
-        throw new MissingPrimitiveException("erlang", f, args.Length);
+        throw new MissingPrimitiveException(ErlangModuleName, f, args.Length);
     }
 }

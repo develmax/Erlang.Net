@@ -2,20 +2,20 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private BinaryProgramOwner598? binaryPrograms598;
+    private BinaryProgramOwner? binaryPrograms598;
     private Task? binaryShutdown598;
     private bool binaryClosing598;
 
-    internal BinaryProgramOwner598 BinaryPrograms598(ProcessContext context)
+    internal BinaryProgramOwner BinaryPrograms598(ProcessContext context)
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(NativeResource524Names.Foreign, nameof(context));
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(NativeResourceLifetimeNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
             ObjectDisposedException.ThrowIf(binaryClosing598, this);
 
-            return binaryPrograms598 ??= new BinaryProgramOwner598(this);
+            return binaryPrograms598 ??= new BinaryProgramOwner(this);
         }
     }
 
@@ -35,7 +35,7 @@ public sealed partial class ProcessRuntime
     {
         lock (gate) { }
         await DrainOwnedTermContexts506().ConfigureAwait(false);
-        BinaryProgramOwner598? selected;
+        BinaryProgramOwner? selected;
         lock (gate) selected = binaryPrograms598;
         if (selected is not null) await selected.Drain598().ConfigureAwait(false);
     }

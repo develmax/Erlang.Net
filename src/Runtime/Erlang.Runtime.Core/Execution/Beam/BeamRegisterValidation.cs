@@ -484,13 +484,13 @@ internal static class BeamRegisterValidation
 
     // A single fresh owned preparation phase shares structural traversal only.
     // It publishes no certificate and cannot be reused after any failed entry.
-    internal sealed class PreparationBatch476
+    internal sealed class PreparationBatch
     {
         private readonly BeamLinkedCode code;
         private readonly HashSet<(int EntryLabel, bool Context)> visited = new();
         private bool failed;
 
-        internal PreparationBatch476(BeamLinkedCode code)
+        internal PreparationBatch(BeamLinkedCode code)
         {
             this.code = code;
         }

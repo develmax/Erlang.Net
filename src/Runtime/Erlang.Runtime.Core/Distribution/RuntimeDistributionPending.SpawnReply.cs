@@ -127,7 +127,7 @@ public sealed partial class RuntimeDistributionPending
         }
     }
 
-    private void CleanupUndeliveredSpawnReply(DistributionSpawnRequest request, RuntimeProcessPayload641? terminal641)
+    private void CleanupUndeliveredSpawnReply(DistributionSpawnRequest request, RuntimeProcessPayload? terminal641)
     {
         if (request.Child is not { } child ||
             !IsConnectedSignalGeneration(request.Entry, request.Connection, request.ConnectionId))

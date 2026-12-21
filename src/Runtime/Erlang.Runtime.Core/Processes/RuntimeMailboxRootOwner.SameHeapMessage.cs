@@ -1,10 +1,10 @@
 namespace Erlang;
 
-internal sealed partial class RuntimeMailboxRootOwner593
+internal sealed partial class RuntimeMailboxRootOwner
 {
     internal async ValueTask<PreparedMailboxMessage> PrepareSameHeapMessageAsync(ProcessContext context, Term source)
     {
-        var work = new MailboxPayloadLease593(this);
+        var work = new MailboxPayloadLease(this);
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(closed, this);
@@ -15,12 +15,12 @@ internal sealed partial class RuntimeMailboxRootOwner593
         {
             // This route intentionally avoids general RetainGraph524: that
             // route correctly pins writable bits when actually shared/exported.
-            work.Attach(NativeResourceRoots524.RetainSameHeapObservation(context, source));
-            Term observation = OwnedTermDetachedCopy506.CopySameHeapMailboxObservation(context.Runtime, source);
+            work.Attach(NativeResourceRoots.RetainSameHeapObservation(context, source));
+            Term observation = OwnedTermDetachedCopy.CopySameHeapMailboxObservation(context.Runtime, source);
             MailboxMessageFragment fragment = await MailboxMessageFragment.RetainSameHeapAsync(context, source)
                 .ConfigureAwait(false);
             work.AttachRecipientPreparation(fragment, context.Mailbox.PayloadRetirements593);
-            var graph = new MailboxGraphSnapshot593(context.Runtime, work, observation);
+            var graph = new MailboxGraphSnapshot(context.Runtime, work, observation);
             lock (gate) ObjectDisposedException.ThrowIf(closed, this);
 
             return new(graph, source);
@@ -30,7 +30,7 @@ internal sealed partial class RuntimeMailboxRootOwner593
             work.ReleaseOwner();
             try
             {
-                await MailboxRootSettlement593.SettleAsync(work).ConfigureAwait(false);
+                await MailboxRootSettlement.SettleAsync(work).ConfigureAwait(false);
             }
             catch (Exception cleanup) when (!ReferenceEquals(primary, cleanup))
             {

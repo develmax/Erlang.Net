@@ -4,29 +4,29 @@ internal sealed partial class RuntimeActorDispatcher
 {
     private int nativeResourceOwners536;
 
-    internal NativeResourceDispatcherLease536 AcquireNativeResourceOwner536(ProcessRuntime runtime)
+    internal NativeResourceDispatcherLease AcquireNativeResourceOwner536(ProcessRuntime runtime)
     {
-        if (!runtime.OwnsActorDispatcher428(this)) throw new ArgumentException(NativeResource536Names.InvalidLease);
+        if (!runtime.OwnsActorDispatcher428(this)) throw new ArgumentException(NativeResourceThreadNames.InvalidLease);
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(retiring, this);
-            var lease = new NativeResourceDispatcherLease536(this, runtime);
+            var lease = new NativeResourceDispatcherLease(this, runtime);
             nativeResourceOwners536 = checked(nativeResourceOwners536 + 1);
 
             return lease;
         }
     }
 
-    internal Task DispatchNativeResource536(NativeResourceDispatcherLease536 lease, Action body)
+    internal Task DispatchNativeResource536(NativeResourceDispatcherLease lease, Action body)
         => DispatchNativeResourceCore989(lease, body, false);
 
-    internal Task DispatchNativeResourceWithWait989(NativeResourceDispatcherLease536 lease, Action body)
+    internal Task DispatchNativeResourceWithWait989(NativeResourceDispatcherLease lease, Action body)
         => DispatchNativeResourceCore989(lease, body, true);
 
-    private Task DispatchNativeResourceCore989(NativeResourceDispatcherLease536 lease, Action body, bool prepareWait)
+    private Task DispatchNativeResourceCore989(NativeResourceDispatcherLease lease, Action body, bool prepareWait)
     {
         ArgumentNullException.ThrowIfNull(body);
-        var work = new RuntimeSchedulerAuxiliary420(_ => body(), lease.Runtime536);
+        var work = new RuntimeSchedulerAuxiliary(_ => body(), lease.Runtime536);
         WaitHandle? ownedWait = null;
         Exception? admissionFailure = null;
         try
@@ -36,7 +36,7 @@ internal sealed partial class RuntimeActorDispatcher
             if (prepareWait) ownedWait = ((IAsyncResult)work.Completion).AsyncWaitHandle;
             lock (gate)
             {
-                if (!lease.IsOwnedBy536(this)) throw new ObjectDisposedException(NativeResource536Names.InvalidLease);
+                if (!lease.IsOwnedBy536(this)) throw new ObjectDisposedException(NativeResourceThreadNames.InvalidLease);
                 // Existing admitted owner can finish true GC retirement after close.
                 // One actual queue node, never an all-lanes batch/double destructor.
                 RuntimeSchedulerLane lane = lanes.FirstOrDefault(candidate => candidate.Online) ?? lanes[0];
@@ -76,12 +76,12 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
-    internal void ReleaseNativeResourceOwner536(NativeResourceDispatcherLease536 lease)
+    internal void ReleaseNativeResourceOwner536(NativeResourceDispatcherLease lease)
     {
         lock (gate)
         {
             if (!lease.IsOwnedBy536(this)) return;
-            if (nativeResourceOwners536 <= 0) throw new InvalidOperationException(NativeResource536Names.InvalidLease);
+            if (nativeResourceOwners536 <= 0) throw new InvalidOperationException(NativeResourceThreadNames.InvalidLease);
             if (!lease.MarkReleased536()) return;
             nativeResourceOwners536--;
             CompleteIfIdle();

@@ -2,10 +2,10 @@ namespace Erlang;
 
 internal sealed class PreparedHeapImport : IDisposable
 {
-    private ProcessTermFrame506? roots;
+    private ProcessTermFrame? roots;
     private readonly Term value;
 
-    internal PreparedHeapImport(ProcessTermFrame506 roots, Term value)
+    internal PreparedHeapImport(ProcessTermFrame roots, Term value)
     {
         this.roots = roots;
         this.value = value;

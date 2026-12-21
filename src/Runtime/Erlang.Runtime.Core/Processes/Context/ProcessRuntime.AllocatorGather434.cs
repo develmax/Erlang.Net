@@ -3,15 +3,15 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private AllocatorGatherOwner434? allocatorGather434;
+    private AllocatorGatherOwner? allocatorGather434;
     private bool allocatorGatherClosed434;
 
-    internal RuntimeSchedulerAuxiliaryBatch420 PrepareAllocatorAux434(Action<int> body) => actorDispatcher.PrepareAuxiliary420(body);
+    internal RuntimeSchedulerAuxiliaryBatch PrepareAllocatorAux434(Action<int> body) => actorDispatcher.PrepareAuxiliary420(body);
 
-    internal AllocatorBlockWindow434[] CaptureAllocatorWindow434(string allocator)
+    internal AllocatorBlockWindow[] CaptureAllocatorWindow434(string allocator)
     {
         NifNativeAllocationDomain? nif;
-        RuntimeCountersOwner421? counters;
+        RuntimeCountersOwner? counters;
         RuntimePersistentTerms? persistent;
         lock (gate)
         {
@@ -25,7 +25,7 @@ public sealed partial class ProcessRuntime
             AllocatorBackendNames.Driver => nif?.CaptureWindow434() ?? [],
             AllocatorBackendNames.Standard => atomics413.CaptureWindow434().Concat(counters?.CaptureWindow434() ?? []).ToArray(),
             AllocatorBackendNames.Literal or AllocatorBackendNames.LongLived => persistent?.CaptureAllocatorWindow434().Where(block => block.Allocator == allocator).ToArray() ?? [],
-            _ => throw new NotSupportedException(AllocatorGatherNames434.Frontier)
+            _ => throw new NotSupportedException(AllocatorGatherNames.Frontier)
         };
     }
 
@@ -33,12 +33,12 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new InvalidOperationException(AllocatorGatherNames434.Foreign);
+            if (!ReferenceEquals(context.Runtime, this)) throw new InvalidOperationException(AllocatorGatherNames.Foreign);
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
             ObjectDisposedException.ThrowIf(allocatorGatherClosed434, this);
             RequireExternalTermDomain(argument);
-            if (argument is not TupleTerm { Items.Count: 6 } tuple || tuple.Items[0] is not Atom allocator || !AllocatorGatherNames434.Allocators.Contains(allocator.Name))
+            if (argument is not TupleTerm { Items.Count: 6 } tuple || tuple.Items[0] is not Atom allocator || !AllocatorGatherNames.Allocators.Contains(allocator.Name))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             long index = Small(tuple.Items[1]), widthValue = Small(tuple.Items[2]), startValue = Small(tuple.Items[3]), flags = Small(tuple.Items[4]);
             if (index < 0 || index >= actorDispatcher.AuxiliaryParticipants430() || tuple.Items[5] is not ReferenceTerm reference || !IsCurrentLocal(reference))
@@ -46,9 +46,9 @@ public sealed partial class ProcessRuntime
             // Real own backend has global, thread-safe owner instances, no
             // separate per-normal/dirty allocator instances. No invented lanes.
             if (index != 0) return Term.I(0);
-            if (allocator.Name == AllocatorBackendNames.Binary) throw new NotSupportedException(AllocatorGatherNames434.Frontier);
+            if (allocator.Name == AllocatorBackendNames.Binary) throw new NotSupportedException(AllocatorGatherNames.Frontier);
             if (allocator.Name == AllocatorBackendNames.Driver && driverFrontend422 is not null)
-                throw new NotSupportedException(AllocatorGatherNames434.Frontier);
+                throw new NotSupportedException(AllocatorGatherNames.Frontier);
             bool enabled = allocator.Name switch
             {
                 AllocatorBackendNames.Standard => true,
@@ -59,7 +59,7 @@ public sealed partial class ProcessRuntime
             if (!enabled) return Term.I(0);
             if (widthValue < 0 || widthValue > Array.MaxLength || !carriers && startValue == 0)
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
-            var request = new AllocatorGatherRequest434(
+            var request = new AllocatorGatherRequest(
                 context,
                 reference,
                 allocator.Name,
@@ -76,7 +76,7 @@ public sealed partial class ProcessRuntime
 
     private static long Small(Term value)
     {
-        if (value is not Integer integer || integer.Value < -(BigInteger.One << 59) || integer.Value >= (BigInteger.One << 59))
+        if (value is not Integer integer || integer.Value < -(BigInteger.One << AllocatorGatherNames.SmallIntegerMagnitudeBits) || integer.Value >= (BigInteger.One << AllocatorGatherNames.SmallIntegerMagnitudeBits))
             throw new ErlangException(ErlangErrorReasons.BadArgument);
 
         return (long)integer.Value;

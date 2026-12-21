@@ -3,7 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessContext
 {
     private readonly object groupLeaderRootsGate = new();
-    private ProcessTermFrame506? groupLeaderRoots;
+    private ProcessTermFrame? groupLeaderRoots;
     private int groupLeaderSlot;
     private Pid? directGroupLeader;
     private bool groupLeaderRootsClosed;
@@ -26,7 +26,7 @@ public sealed partial class ProcessContext
             // wire fields before entering the destination heap; never pass a
             // descriptor owned by another process into the local frame.
             bool direct = ReferenceEquals(value.LocalIdentity, Runtime.LocalIdentity) || Runtime.IsSharingLiteral425(value);
-            bool sameHeap = !direct && ProcessTermHeap506.Storage(value) is { } storage && ReferenceEquals(storage.Owner, termHeap506);
+            bool sameHeap = !direct && ProcessTermHeap.Storage(value) is { } storage && ReferenceEquals(storage.Owner, termHeap506);
             Pid selected = value;
             if (!direct && !sameHeap)
             {
@@ -52,7 +52,7 @@ public sealed partial class ProcessContext
 
                     return;
                 }
-                ProcessTermFrame506 prepared = TermHeap506.Enter();
+                ProcessTermFrame prepared = TermHeap506.Enter();
                 try
                 {
                     int slot = prepared.Reserve();

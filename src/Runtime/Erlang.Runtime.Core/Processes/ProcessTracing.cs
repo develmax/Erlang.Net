@@ -254,7 +254,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         Term destination,
         Term message,
         bool exists,
-        MailboxPublicationScope593 publication
+        MailboxPublicationScope publication
     )
         => SentCore593(
             sender,
@@ -269,7 +269,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         Term destination,
         Term message,
         bool exists,
-        MailboxPublicationScope593? publication593
+        MailboxPublicationScope? publication593
     )
     {
         foreach (var view in LiveTraceViews425()) view.SentCore593(
@@ -316,7 +316,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         ProcessContext receiver,
         Term message,
         Term? from,
-        MailboxPublicationScope593 publication
+        MailboxPublicationScope publication
     )
         => AdmittedCore593(
             receiver,
@@ -329,7 +329,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         ProcessContext receiver,
         Term message,
         Term? from,
-        MailboxPublicationScope593? publication593
+        MailboxPublicationScope? publication593
     )
     {
         foreach (var view in LiveTraceViews425()) view.AdmittedCore593(
@@ -389,7 +389,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                     function,
                     arguments
                 );
-            var children = new List<ProcessTraceChildInvocation425>();
+            var children = new List<ProcessTraceChildInvocation>();
             foreach (var view in LiveTraceViews425())
                 if (view.CalledLocal425(
                     context,
@@ -569,13 +569,13 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         ProcessTraceFlags flag,
         IReadOnlyList<Term> details,
         Term? matchValue = null,
-        MailboxPublicationScope593? publication593 = null
+        MailboxPublicationScope? publication593 = null
     )
     {
         ProcessTraceSettings? current = Current(tracee);
         if (current is null || (current.Flags & flag) == 0 || current.Tracer.Equals(tracee))
             return;
-        if (ReadonlyTraceOutputScope817.TryPublish(
+        if (ReadonlyTraceOutputScope.TryPublish(
             this,
             tracee,
             current,
@@ -645,7 +645,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
             fields.Add(new(Term.A(ProcessTraceNames.Cause), Term.A(cause)));
 
         var info = new MapTerm(fields);
-        if (TraceErrorOrigin427.TryCapture(caller, info, out ErlangException nativeError)) return nativeError;
+        if (TraceErrorOrigin.TryCapture(caller, info, out ErlangException nativeError)) return nativeError;
 
         return new ErlangException(ErlangErrorReasons.BadArgument)
         {

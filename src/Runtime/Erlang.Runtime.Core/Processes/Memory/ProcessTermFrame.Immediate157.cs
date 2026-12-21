@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
     private bool TryPublishImmediate157(
         int slot,
@@ -13,7 +13,7 @@ internal sealed partial class ProcessTermFrame506
         // Check metadata storage BEFORE Integer.Value: a foreign/stale native
         // integer must never be inspected by this path. Use the canonical VM
         // small-integer range, not an arbitrary CLR integer bound.
-        if (!ImmediateTermRoot161.IsEmpty(value)) return false;
+        if (!ImmediateTermRoot.IsEmpty(value)) return false;
         lock (owner.Gate)
         {
             ValidateSlot(slot);

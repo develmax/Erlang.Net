@@ -18,30 +18,30 @@ internal sealed class RuntimeBootstrapEtsDeletionBinding
     private async ValueTask<Term> Invoke(ProcessContext context, IReadOnlyList<Term> arguments)
     {
         if (!ReferenceEquals(context.Runtime, Runtime) || !ReferenceEquals(context.Runtime.Modules, registry))
-            throw new ArgumentException(RuntimeEtsSelectDeleteNames412.Foreign, nameof(context));
-        if (arguments.Count != 2) throw new ArgumentException(RuntimeEtsSelectDeleteNames412.Signature);
+            throw new ArgumentException(RuntimeEtsSelectDeleteNames.Foreign, nameof(context));
+        if (arguments.Count != 2) throw new ArgumentException(RuntimeEtsSelectDeleteNames.Signature);
         context.Cancellation.ThrowIfCancellationRequested();
         try
         {
-            return function == RuntimeEtsSelectDeleteNames412.Function
+            return function == RuntimeEtsSelectDeleteNames.Function
                 ? await Runtime.EtsFoundation.CoreSelectDelete412(context, arguments[0], arguments[1]).ConfigureAwait(false)
                 : await Runtime.EtsFoundation.CoreDeleteAll412(context, arguments[0], arguments[1]).ConfigureAwait(false);
         }
-        catch (RuntimeEtsCoreFailure407 failure)
+        catch (RuntimeEtsCoreFailure failure)
         {
             var entries = new List<KeyValuePair<Term, Term>> {
-                new(Term.A(RuntimeExceptionNames.Module), Term.A(RuntimeEtsFacetNames407.Formatter)) };
+                new(Term.A(RuntimeExceptionNames.Module), Term.A(RuntimeEtsFacetNames.Formatter)) };
             string? cause = failure.Cause switch
             {
-                RuntimeEtsCoreCause407.Type => RuntimeEtsFacetNames407.Type,
-                RuntimeEtsCoreCause407.Id => RuntimeEtsFacetNames407.Id,
-                RuntimeEtsCoreCause407.Access => RuntimeEtsFacetNames407.Access,
+                RuntimeEtsCoreCause.Type => RuntimeEtsFacetNames.Type,
+                RuntimeEtsCoreCause.Id => RuntimeEtsFacetNames.Id,
+                RuntimeEtsCoreCause.Access => RuntimeEtsFacetNames.Access,
                 _ => null
             };
-            if (cause is not null) entries.Add(new(Term.A(RuntimeEtsFacetNames407.Cause), Term.A(cause)));
+            if (cause is not null) entries.Add(new(Term.A(RuntimeEtsFacetNames.Cause), Term.A(cause)));
             throw context.CaptureNativeFailureWithInfo(
                 new ErlangException(ErlangErrorReasons.BadArgument),
-                RuntimeEtsSelectDeleteNames412.Module,
+                RuntimeEtsSelectDeleteNames.Module,
                 function,
                 arguments,
                 new MapTerm(entries)

@@ -6,7 +6,7 @@ internal sealed partial class MailboxMessageFragment
     // and are deliberately not admitted by this first single-Value domain.
     internal bool HasSingleReadonlyValueSlot817()
     {
-        ProcessTermFrame506? current = Volatile.Read(ref frame);
+        ProcessTermFrame? current = Volatile.Read(ref frame);
 
         return Token is null && current is not null && current.IssuedRootSlotIds507 == 1;
     }
@@ -16,33 +16,33 @@ internal sealed partial class MailboxMessageFragment
     // ordinary leases are real one-shot reservations, not admitted shares.
     internal static async ValueTask<(MailboxMessageFragment Fragment, OrdinaryBinaryLease[] Leases)> ReserveReadonlyTrace817Async(
         ProcessContext tracee,
-        ReadonlyTraceSource817 source
+        ReadonlyTraceSource source
     )
     {
         ProcessRuntime runtime = tracee.Runtime;
         runtime.AssertSequenceTracePreparation();
         source.RequireValidated();
         if (!ReferenceEquals(source.Runtime, runtime) || !ReferenceEquals(source.Receiver817, tracee))
-            throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
-        ReadonlyTraceArena817 arena = await ReadonlyTraceArena817.CreateAsync(source).ConfigureAwait(false);
-        ProcessTermHeap506 heap = arena.Heap;
-        ProcessTermFrame506? frame = arena.Frame;
+            throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
+        ReadonlyTraceArena arena = await ReadonlyTraceArena.CreateAsync(source).ConfigureAwait(false);
+        ProcessTermHeap heap = arena.Heap;
+        ProcessTermFrame? frame = arena.Frame;
         try
         {
-            ProcessTermConstruction514 custody = frame.BeginConstruction514(Nil.Value);
-            var stack = new Stack<ReadonlyTraceBuildFrame817>();
+            ProcessTermConstruction custody = frame.BeginConstruction514(Nil.Value);
+            var stack = new Stack<ReadonlyTraceBuildFrame>();
             stack.Push(new(source.Value));
             Term copied;
-            int remaining = ReadonlyTrace817Names.MaximumSourceNodes;
+            int remaining = ReadonlyTraceNames.MaximumSourceNodes;
             while (true)
             {
-                ReadonlyTraceBuildFrame817 current = stack.Peek();
+                ReadonlyTraceBuildFrame current = stack.Peek();
                 if (current.Index < current.Children.Length)
                 {
                     stack.Push(new(current.Children[current.Index]));
                     continue;
                 }
-                if (--remaining < 0) throw new InvalidOperationException(ReadonlyTrace817Names.Unsupported);
+                if (--remaining < 0) throw new InvalidOperationException(ReadonlyTraceNames.Unsupported);
                 lock (heap.Gate)
                 {
                     if (current.Source is BitString bits)
@@ -61,16 +61,16 @@ internal sealed partial class MailboxMessageFragment
                         copied = heap.CreateTuple(current.Built);
                         custody.Publish(copied);
                     }
-                    else if (current.Source is Atom or Nil || current.Source is Integer integer && ProcessTermHeap506.IsImmediateInteger559(integer))
+                    else if (current.Source is Atom or Nil || current.Source is Integer integer && ProcessTermHeap.IsImmediateInteger559(integer))
                     {
                         copied = current.Source;
                         custody.Admit(copied);
                     }
-                    else throw new InvalidOperationException(ReadonlyTrace817Names.Unsupported);
+                    else throw new InvalidOperationException(ReadonlyTraceNames.Unsupported);
                 }
                 stack.Pop();
                 if (stack.Count == 0) break;
-                ReadonlyTraceBuildFrame817 parent = stack.Peek();
+                ReadonlyTraceBuildFrame parent = stack.Peek();
                 parent.Built[parent.Index++] = copied;
             }
             int slot = frame.Reserve();

@@ -2,12 +2,12 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private RuntimeProcessPayloadOwner641? processPayloads641;
-    internal RuntimeProcessPayloadOwner641 ProcessPayloads641
+    private RuntimeProcessPayloadOwner? processPayloads641;
+    internal RuntimeProcessPayloadOwner ProcessPayloads641
     {
         get
         {
-            lock (gate) return processPayloads641 ??= new RuntimeProcessPayloadOwner641(this);
+            lock (gate) return processPayloads641 ??= new RuntimeProcessPayloadOwner(this);
         }
     }
 

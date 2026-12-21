@@ -6,9 +6,9 @@ public sealed partial class ProcessContext
 {
     internal async ValueTask<Term> ReceiveProcessInfoReply601(ReferenceTerm id)
     {
-        var matcher = new ProcessInfoReplyMatcher601(this, id);
-        MailboxSelectionAdmission593 admission = MailboxSelectionAdmission593.ProcessInfoReply601(this, matcher);
-        ProcessInfoReplySelection601? selected = null;
+        var matcher = new ProcessInfoReplyMatcher(this, id);
+        MailboxSelectionAdmission admission = MailboxSelectionAdmission.ProcessInfoReply601(this, matcher);
+        ProcessInfoReplySelection? selected = null;
         Exception? primary = null;
         try
         {
@@ -16,9 +16,9 @@ public sealed partial class ProcessContext
                 value => admission.InvokeProcessInfo601(matcher, value), null, admission);
             Runtime.ThrowIfHalted();
             Cancellation.ThrowIfCancellationRequested();
-            if (selected is null) throw new InvalidOperationException(MailboxSnapshot601Names.InvalidAdmission);
+            if (selected is null) throw new InvalidOperationException(MailboxSnapshotNames.InvalidAdmission);
             // The received origin interest remains held until result publication.
-            var captured = new ProcessInfoSnapshot601 { Value = selected.Tuple.Items[1] };
+            var captured = new ProcessInfoSnapshot { Value = selected.Tuple.Items[1] };
 
             return captured.CompleteWithLiteral801(Runtime, this, selected.LiteralRoots801);
         }
@@ -40,40 +40,40 @@ public sealed partial class ProcessContext
         }
     }
 
-    private sealed class ProcessInfoReplyMatcher601(ProcessContext context, ReferenceTerm id)
-        : IProcessInfoMailboxSelector601<ProcessInfoReplySelection601>
+    private sealed class ProcessInfoReplyMatcher(ProcessContext context, ReferenceTerm id)
+        : IProcessInfoMailboxSelector<ProcessInfoReplySelection>
     {
         public ProcessContext Context => context;
 
-        public ValueTask<ProcessInfoReplySelection601?> Select(Term value)
+        public ValueTask<ProcessInfoReplySelection?> Select(Term value)
             => ValueTask.FromResult(value is TupleTerm { Items.Count: 2 } tuple && tuple.Items[0].Equals(id)
-                ? new ProcessInfoReplySelection601(tuple) : null);
+                ? new ProcessInfoReplySelection(tuple) : null);
     }
 
-    private sealed class ProcessInfoReplySelection601(TupleTerm tuple)
-        : IGuestMailboxSelection593, IProtocolMailboxSelection601
+    private sealed class ProcessInfoReplySelection(TupleTerm tuple)
+        : IGuestMailboxSelection, IProtocolMailboxSelection
     {
-        private IMailboxRootInterest593? interest;
-        private MailboxGraphSnapshot593? graph601;
+        private IMailboxRootInterest? interest;
+        private MailboxGraphSnapshot? graph601;
         private bool attached;
         internal TupleTerm Tuple => tuple;
-        internal ModuleLiteralRoots801? LiteralRoots801 => graph601?.LiteralRoots801;
+        internal ModuleLiteralRoots? LiteralRoots801 => graph601?.LiteralRoots801;
 
-        public void AttachSnapshotInterest601(IMailboxRootInterest593? value, MailboxGraphSnapshot593? graph)
+        public void AttachSnapshotInterest601(IMailboxRootInterest? value, MailboxGraphSnapshot? graph)
         {
-            if (attached) throw new InvalidOperationException(MailboxSnapshot601Names.DoubleSelection);
+            if (attached) throw new InvalidOperationException(MailboxSnapshotNames.DoubleSelection);
             interest = value;
             graph601 = graph;
             attached = true;
         }
 
-        public void AttachMailboxCandidate593(ProcessTermFrame506 candidate)
-            => throw new InvalidOperationException(MailboxSnapshot601Names.InvalidAdmission);
+        public void AttachMailboxCandidate593(ProcessTermFrame candidate)
+            => throw new InvalidOperationException(MailboxSnapshotNames.InvalidAdmission);
 
         public void Dispose()
         {
             graph601 = null;
-            MailboxRootSettlement593.Settle(Interlocked.Exchange(ref interest, null)?.ReleaseLast());
+            MailboxRootSettlement.Settle(Interlocked.Exchange(ref interest, null)?.ReleaseLast());
         }
     }
 }

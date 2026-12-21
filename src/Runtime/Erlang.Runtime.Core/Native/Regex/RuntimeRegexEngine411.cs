@@ -3,11 +3,11 @@ namespace Erlang;
 public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
 {
     private readonly ProcessRuntime runtime;
-    private readonly ReEngineApi411 api;
-    private readonly ReMagicOwner597 magic597;
+    private readonly ReEngineApi api;
+    private readonly ReMagicOwner magic597;
     private readonly object gate = new();
-    private readonly HashSet<ReCode411> codes = new();
-    private readonly Dictionary<ProcessContext, ReInvocation411> invocations = new();
+    private readonly HashSet<ReCode> codes = new();
+    private readonly Dictionary<ProcessContext, ReInvocation> invocations = new();
     private readonly TaskCompletionSource drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly TaskCompletionSource disposed = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private int active;
@@ -20,22 +20,22 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
     private long createdCodes, freedCodes, createdData, freedData, matchYields;
     private bool libraryFreed;
 
-    internal RuntimeRegexEngine411(ProcessRuntime runtime, ReEngineApi411 api)
+    internal RuntimeRegexEngine411(ProcessRuntime runtime, ReEngineApi api)
     {
         this.runtime = runtime;
         this.api = api;
-        magic597 = new ReMagicOwner597(runtime, api.FreeCode, PhysicalCodeRetired597);
+        magic597 = new ReMagicOwner(runtime, api.FreeCode, PhysicalCodeRetired597);
     }
 
     internal static RuntimeRegexEngine411 Open(ProcessRuntime runtime, string officialAdmission)
     {
         ArgumentNullException.ThrowIfNull(runtime);
         runtime.RequireNativePrimitiveRegistration();
-        string image = ReAdmission411.Validate(officialAdmission);
-        var api = new ReEngineApi411(image);
+        string image = ReAdmission.Validate(officialAdmission);
+        var api = new ReEngineApi(image);
         try
         {
-            ReAdmission411.Validate(officialAdmission);
+            ReAdmission.Validate(officialAdmission);
 
             return new(runtime, api);
         }
@@ -66,14 +66,14 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
 
     private void Enter(ProcessContext context)
     {
-        if (!ReferenceEquals(context.Runtime, runtime)) throw new ArgumentException(ReNames411.Foreign);
+        if (!ReferenceEquals(context.Runtime, runtime)) throw new ArgumentException(ReNames.Foreign);
         runtime.AdmitRegex411(
             context,
             () =>
         {
             lock (gate)
             {
-                if (closed) throw new ReOwnerClosing411(runtime);
+                if (closed) throw new ReOwnerClosing(runtime);
                 active++;
                 if (!invocations.TryGetValue(context, out var invocation)) invocations.Add(context, invocation = new());
                 invocation.Count++;
@@ -95,7 +95,7 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
                     invocation.Completion.TrySetResult();
                 }
             }
-            if (--active < 0) throw new InvalidOperationException(ReDiagnosticNames411.RegexActiveLeaseUnderflow);
+            if (--active < 0) throw new InvalidOperationException(ReDiagnosticNames.RegexActiveLeaseUnderflow);
             if (closed && active == 0) drained.TrySetResult();
         }
     }
@@ -110,16 +110,16 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
     private void Check(ProcessContext context)
     {
         context.Cancellation.ThrowIfCancellationRequested();
-        lock (gate) if (closed) throw new ReOwnerClosing411(runtime);
+        lock (gate) if (closed) throw new ReOwnerClosing(runtime);
     }
 
-    internal void ReleaseGuest(ReCode411 code)
+    internal void ReleaseGuest(ReCode code)
     {
         code.GuestReleased = true; // Legacy diagnostic flag; not guest-GC authority.
         code.Backing597.ReleaseProducer597();
     }
 
-    private void Read(ReCode411 code)
+    private void Read(ReCode code)
     {
         lock (gate)
         {
@@ -129,14 +129,14 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
         }
     }
 
-    private void EndRead(ReCode411 code)
+    private void EndRead(ReCode code)
     {
         lock (gate)
-            if (--code.Readers < 0) throw new InvalidOperationException(ReDiagnosticNames411.RegexReadLeaseUnderflow);
+            if (--code.Readers < 0) throw new InvalidOperationException(ReDiagnosticNames.RegexReadLeaseUnderflow);
         code.Backing597.ReleaseReader597();
     }
 
-    private void PhysicalCodeRetired597(ReCode411 code)
+    private void PhysicalCodeRetired597(ReCode code)
     {
         lock (gate)
             if (codes.Remove(code)) Interlocked.Increment(ref freedCodes);
@@ -153,8 +153,8 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        if (RuntimeActorExecutionTurn.IsRuntime(runtime) || OwnedTermInvocation506.HasActiveFor506(runtime))
-            throw new InvalidOperationException(ReMagicNames597.ActiveDispose);
+        if (RuntimeActorExecutionTurn.IsRuntime(runtime) || OwnedTermInvocation.HasActiveFor506(runtime))
+            throw new InvalidOperationException(ReMagicNames.ActiveDispose);
         if (!runtime.RegexShutdown597) magic597.BeginManualClose599();
         await DisposeCore599Async().ConfigureAwait(false);
     }
@@ -176,7 +176,7 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
             try
             {
                 if (!magic597.AllPhysicalFreed597)
-                    throw new InvalidOperationException(ReMagicNames597.UnpublishedDispose599);
+                    throw new InvalidOperationException(ReMagicNames.UnpublishedDispose599);
                 api.Dispose();
                 libraryFreed = true;
             }
@@ -211,7 +211,7 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
     {
         lock (gate)
         {
-            if (closed) throw new ReOwnerClosing411(runtime);
+            if (closed) throw new ReOwnerClosing(runtime);
             published599 = true;
         }
     }
@@ -221,7 +221,7 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
         lock (gate)
         {
             if (published599 || active != 0 || codes.Count != 0 || Volatile.Read(ref createdCodes) != 0)
-                throw new InvalidOperationException(ReMagicNames597.UnpublishedDispose599);
+                throw new InvalidOperationException(ReMagicNames.UnpublishedDispose599);
             // No native body/code escaped. Engine -> owner -> backing is the
             // existing admission order; no reverse callback holds owner.gate.
             magic597.BeginUnpublishedClose599();
@@ -258,7 +258,7 @@ public sealed partial class RuntimeRegexEngine411 : IAsyncDisposable
                     failures.Add(error);
                 }
                 if (!magic597.AllPhysicalFreed597)
-                    throw new AggregateException(failures.Prepend(new InvalidOperationException(ReMagicNames597.DestructorFailure)));
+                    throw new AggregateException(failures.Prepend(new InvalidOperationException(ReMagicNames.DestructorFailure)));
                 try
                 {
                     api.Dispose();

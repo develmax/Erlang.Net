@@ -35,7 +35,7 @@ public sealed partial class ModuleRegistry
                 .ToFrozenSet(StringComparer.Ordinal)
         };
         var validatedEntries = new List<BeamLinkedFunction>();
-        var initialValidation476 = new BeamRegisterValidation.PreparationBatch476(code);
+        var initialValidation476 = new BeamRegisterValidation.PreparationBatch(code);
         if (owningRuntime is not null)
             foreach (string? atom in code.Structure.Atoms)
                 if (atom is not null)
@@ -56,7 +56,7 @@ public sealed partial class ModuleRegistry
                 validatedEntries.Add(function);
             }
 
-        ModuleLiteralDomain800? literals800 = null;
+        ModuleLiteralDomain? literals800 = null;
         IReadOnlyList<Term>? recordDefaults313 = null;
         try
         {
@@ -65,7 +65,7 @@ public sealed partial class ModuleRegistry
                 (code, literals800, recordDefaults313) = PrepareModuleLiteralCode802(owningRuntime, code);
                 // Native literal conversion creates the FINAL code identity.
                 // Validation reads literals, so certify its actual values too.
-                var finalValidation476 = new BeamRegisterValidation.PreparationBatch476(code);
+                var finalValidation476 = new BeamRegisterValidation.PreparationBatch(code);
                 foreach (BeamLinkedFunction entry in validatedEntries)
                     finalValidation476.Validate(entry);
             }
@@ -111,7 +111,7 @@ public sealed partial class ModuleRegistry
                 if (pendingBeamImages.ContainsKey(image.Name))
                     throw new InvalidOperationException(BeamOnLoadDiagnostics.BusyModule);
             }
-            using PreparedLoaderImageReservations807 nativePreparations = ReservePreparedImagesUnderGate807(owned);
+            using PreparedLoaderImageReservations nativePreparations = ReservePreparedImagesUnderGate807(owned);
             var seen = new HashSet<string>(StringComparer.Ordinal);
             string[] duplicates = owned.Where(image => !seen.Add(image.Name)).Select(image => image.Name).Reverse().ToArray();
             if (duplicates.Length != 0)

@@ -22,7 +22,7 @@ internal static class CollectionRequestChecks
         // fixed module-name macro, exactly as the original OTP worker does.
         string prepared = Source.Replace(ModuleMacro, GuestModule, StringComparison.Ordinal);
         using var artifact = beam ? null : GeneratedModuleCompiler.Compile(prepared, GuestModule + ".erl");
-        await using var runtime = OwnedGuest506RuntimeFactory.Create(enabled);
+        await using var runtime = OwnedGuestRuntimeFactory.Create(enabled);
         if (beam)
         {
             PreparedBeamImage image = runtime.Modules.PrepareBeam(CollectionRequestOriginal.Beam());

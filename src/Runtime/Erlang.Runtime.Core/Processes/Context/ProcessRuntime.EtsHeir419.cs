@@ -12,7 +12,7 @@ public sealed partial class ProcessRuntime
              && processes.TryGetValue(pid, out var target) && !target.Terminated ? target : null;
     }
 
-    internal ProcessContext? ReadEtsHeirProcess419(RuntimeEtsHeir419 heir)
+    internal ProcessContext? ReadEtsHeirProcess419(RuntimeEtsHeir heir)
     {
         lock (gate)
         {

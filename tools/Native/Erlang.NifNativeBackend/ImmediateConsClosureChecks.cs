@@ -8,13 +8,13 @@ public static class ImmediateConsClosureChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             await CpuStatisticsAccess.Actor<Term>(
                 runtime,
                 async context =>
             {
-                var heap = new ProcessTermHeap506(runtime);
-                var foreign = new ProcessTermHeap506(runtime);
+                var heap = new ProcessTermHeap(runtime);
+                var foreign = new ProcessTermHeap(runtime);
                 try
                 {
                     using var frame = heap.Enter();
@@ -40,7 +40,7 @@ public static class ImmediateConsClosureChecks
                     RejectForeign(() => frame.SetLocalGraph507(slot, foreignList));
                     // Current physical constructors reject foreign descendants
                     // before publishing any local block or closure certificate.
-                    ProcessTermHeapSnapshot506 beforeForeign = heap.Snapshot;
+                    ProcessTermHeapSnapshot beforeForeign = heap.Snapshot;
                     RejectForeign(() =>
                     {
                         lock (heap.Gate) _ = heap.CreateCons(Term.Tuple(foreignList), Nil.Value);
@@ -70,13 +70,13 @@ public static class ImmediateConsClosureChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             await CpuStatisticsAccess.Actor<Term>(
                 runtime,
                 async context =>
             {
-                var heap = new ProcessTermHeap506(runtime);
-                var foreign = new ProcessTermHeap506(runtime);
+                var heap = new ProcessTermHeap(runtime);
+                var foreign = new ProcessTermHeap(runtime);
                 try
                 {
                     using var frame = heap.Enter();
@@ -109,10 +109,10 @@ public static class ImmediateConsClosureChecks
                     children[0] = new BitString(new byte[ImmediateConsClosureCaseNames.BinaryBytes]);
                     Require(ReferenceEquals(((TupleTerm)parent).Items[0], list));
                     Require(MailboxBackingProbe.Storage(parent)!.HasImmutablePlainClosure550);
-                    Require(ReferenceEquals(DebugDirtyCopyFrame424.ReadChildren(parent)[0], list));
-                    ProcessTermSequence506 parentBlock = MailboxBackingProbe.Storage(parent)!;
+                    Require(ReferenceEquals(DebugDirtyCopyFrame.ReadChildren(parent)[0], list));
+                    ProcessTermSequence parentBlock = MailboxBackingProbe.Storage(parent)!;
                     lock (heap.Gate) parentBlock.Slab.Cells.WriteTerms526(new Term[] { Term.I(ImmediateConsClosureCaseNames.CellMutationValue) }, parentBlock.Offset);
-                    Require(((Integer)DebugDirtyCopyFrame424.ReadChildren(parent)[0]).Value == ImmediateConsClosureCaseNames.CellMutationValue);
+                    Require(((Integer)DebugDirtyCopyFrame.ReadChildren(parent)[0]).Value == ImmediateConsClosureCaseNames.CellMutationValue);
                     int excludedSlot = frame.Reserve();
                     frame.SetPrepared(excludedSlot, new Integer(BigInteger.One << ImmediateConsClosureCaseNames.BoxedShift));
                     Term excluded = frame.CreateTupleInto507(parentSlot, new Term[] { frame.Read(excludedSlot), list });
@@ -126,7 +126,7 @@ public static class ImmediateConsClosureChecks
                     Term foreignTuple = other.CreateTupleInto507(foreignSlot, new Term[] { Term.I(1) });
                     Require(MailboxBackingProbe.Storage(foreignTuple)!.HasImmutablePlainClosure550);
                     RejectForeign(() => frame.SetLocalGraph507(parentSlot, foreignTuple));
-                    ProcessTermHeapSnapshot506 beforeForeign = heap.Snapshot;
+                    ProcessTermHeapSnapshot beforeForeign = heap.Snapshot;
                     RejectForeign(() =>
                     {
                         lock (heap.Gate) _ = heap.CreateTuple([foreignTuple]);
@@ -161,7 +161,7 @@ public static class ImmediateConsClosureChecks
         {
             action();
         }
-        catch (InvalidOperationException error) when (error.Message == ProcessTerm506Names.ForeignRoot)
+        catch (InvalidOperationException error) when (error.Message == ProcessTermNames.ForeignRoot)
         {
             return;
         }

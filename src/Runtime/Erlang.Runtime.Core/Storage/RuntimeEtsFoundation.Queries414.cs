@@ -18,7 +18,7 @@ internal sealed partial class RuntimeEtsFoundation
             if (cell.Head is Atom { Name: ErlangBooleanAtoms.True }) count++;
             result = cell.Tail;
         }
-        if (result is not Nil) throw new InvalidOperationException(EtsQueryNames414.Signature);
+        if (result is not Nil) throw new InvalidOperationException(EtsQueryNames.Signature);
 
         return Term.I(count);
     }

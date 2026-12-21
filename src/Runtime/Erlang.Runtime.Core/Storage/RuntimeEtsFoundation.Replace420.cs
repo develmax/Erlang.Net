@@ -5,27 +5,27 @@ internal sealed partial class RuntimeEtsFoundation
     internal async ValueTask<Term> CoreReplace420(ProcessContext context, Term identifier, Term specification)
     {
         RuntimeEtsFoundationTable admitted;
-        RuntimeEtsCoreOptions407 options;
+        RuntimeEtsCoreOptions options;
         lock (gate)
         {
             admitted = CoreResolve407(context, identifier, true);
-            options = coreOptions407.GetValue(admitted, _ => throw new InvalidOperationException(EtsIndexNames420.InvalidIndex));
-            if (options.Kind == EtsCoreTableKind407.Bag) throw new EtsMutationFailure414(EtsCounterNames417.TableType);
+            options = coreOptions407.GetValue(admitted, _ => throw new InvalidOperationException(EtsIndexNames.InvalidIndex));
+            if (options.Kind == EtsCoreTableKind.Bag) throw new EtsMutationFailure(EtsCounterNames.TableType);
             if (specification is Nil) return Term.I(0);
         }
         MatchSpecProgram program = MatchSpecCompiler.Compile(specification, MatchSpecDialect.Table).Program
-            ?? throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         foreach (Term item in Cons.Items(specification))
-            if (item is not TupleTerm clause || !EtsReplaceKeyProof420.KeepsKey(clause, options.KeyPosition))
-                throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+            if (item is not TupleTerm clause || !EtsReplaceKeyProof.KeepsKey(clause, options.KeyPosition))
+                throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         RuntimeEtsObjectSlot[] snapshot;
         RuntimeEtsReadLease?[] leases;
         lock (gate)
         {
             var table = CoreResolve407(context, admitted.Handle, true);
-            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
-            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames420.InvalidIndex);
-            snapshot = (options.Kind == EtsCoreTableKind407.OrderedSet
+            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
+            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
+            snapshot = (options.Kind == EtsCoreTableKind.OrderedSet
                 ? index.Ordered.Reverse().SelectMany(group => group.Rows)
                 : index.Buckets.SelectMany(bucket => bucket).SelectMany(group => group.Rows.Reverse())).ToArray();
             leases = new RuntimeEtsReadLease?[snapshot.Length];
@@ -39,7 +39,7 @@ internal sealed partial class RuntimeEtsFoundation
             }
             catch (Exception error)
             {
-                EtsSelectRows409.Release(leases, error);
+                EtsSelectRows.Release(leases, error);
                 throw;
             }
         }
@@ -47,7 +47,7 @@ internal sealed partial class RuntimeEtsFoundation
         Exception? materializeFailure = null;
         try
         {
-            values = EtsSelectRows409.Materialize(leases, context.Cancellation);
+            values = EtsSelectRows.Materialize(leases, context.Cancellation);
         }
         catch (Exception error)
         {
@@ -56,7 +56,7 @@ internal sealed partial class RuntimeEtsFoundation
         }
         finally
         {
-            EtsSelectRows409.Release(leases, materializeFailure);
+            EtsSelectRows.Release(leases, materializeFailure);
         }
         var staged = new Dictionary<long, (RuntimeEtsStoredObject Original, RuntimeEtsStoredObject Replacement)>();
         var transferred = new HashSet<RuntimeEtsStoredObject>(ReferenceEqualityComparer.Instance);
@@ -75,7 +75,7 @@ internal sealed partial class RuntimeEtsFoundation
                 var selected = program.Run(context, values[i], MatchSpecRunMode.Production);
                 if (!selected.Matched) continue;
                 if (selected.Value is not TupleTerm tuple || tuple.Items.Count < options.KeyPosition)
-                    throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.None);
+                    throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
                 var copy = RuntimeEtsStoredObject.CaptureCompressed438(
                     accounting,
                     runtime,
@@ -97,7 +97,7 @@ internal sealed partial class RuntimeEtsFoundation
             lock (gate)
             {
                 var table = CoreResolve407(context, admitted.Handle, true);
-                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure407(RuntimeEtsCoreCause407.Id);
+                if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
                 context.Cancellation.ThrowIfCancellationRequested();
                 var order = new LinkedList<RuntimeEtsObjectSlot>();
                 var removed = new List<RuntimeEtsStoredObject>();

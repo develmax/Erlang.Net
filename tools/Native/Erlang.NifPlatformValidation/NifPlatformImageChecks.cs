@@ -13,7 +13,7 @@ internal static class NifPlatformImageChecks
         await runtime.InitializeModulesAsync(registry =>
         {
             if (registry.PublishPreparedBeam(prepared).Status != BeamPublicationStatus.Published)
-                throw new InvalidOperationException("NIF fixture BEAM publication failed");
+                throw new InvalidOperationException(NifPlatformValidationDiagnostics.PublicationFailed);
         });
         var result = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
         var actor = runtime.Spawn(async context =>
@@ -28,7 +28,7 @@ internal static class NifPlatformImageChecks
                     Term.String(stem)
                 );
                 if (!loaded.Equals(Term.A("ok")))
-                    throw new InvalidOperationException("Native image load returned " + loaded);
+                    throw new InvalidOperationException(NifPlatformValidationDiagnostics.LoadFailed + loaded);
                 Term sum = await runtime.Modules.Call(
                     context,
                     module,
@@ -40,10 +40,10 @@ internal static class NifPlatformImageChecks
                 Term generation = await runtime.Modules.Call(context, module, "generation");
                 if (!sum.Equals(new Integer(42)) || !generation.Equals(new Integer(1))
                     || tuple is not TupleTerm items || items.Items.Count != 17)
-                    throw new InvalidOperationException("Native fixture values differ from OTP");
+                    throw new InvalidOperationException(NifPlatformValidationDiagnostics.ResultMismatch);
                 for (int index = 0; index < items.Items.Count; index++)
                     if (!items.Items[index].Equals(new Integer(index + 1)))
-                        throw new InvalidOperationException("Native varargs tuple element order differs");
+                        throw new InvalidOperationException(NifPlatformValidationDiagnostics.VarargsOrderMismatch);
                 result.TrySetResult(ExternalTermFormat.Encode(Term.Tuple(sum, tuple, generation)));
             }
             catch (Exception error)

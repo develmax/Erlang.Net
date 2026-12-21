@@ -76,7 +76,7 @@ internal static class BeamParseTransformRunner
                 RequireExpectedImage();
                 result.TrySetResult(value);
             }
-            catch (Exception error) when (error is not IOwnedControlTransfer506 and not OperationCanceledException)
+            catch (Exception error) when (error is not IOwnedControlTransfer and not OperationCanceledException)
             {
                 result.TrySetException(error);
                 _ = result.Task.Exception;

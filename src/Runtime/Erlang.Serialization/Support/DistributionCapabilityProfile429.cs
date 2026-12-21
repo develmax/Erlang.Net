@@ -10,8 +10,8 @@ public static class DistributionCapabilityProfile429
         | DistributionPassThroughFlags.SendSender | DistributionPassThroughFlags.BigSequenceTraceLabels
         | DistributionPassThroughFlags.AlternativeActionSignal | DistributionPassThroughFlags.ExitPayload
         | DistributionPassThroughFlags.Alias | DistributionPassThroughFlags.Spawn
-        | DistributionPassThroughFlags.NativeRecords | DistributionCapabilityWire429.UnicodeIo
-        | DistributionCapabilityWire429.SmallAtomTags | DistributionCapabilityWire429.Mandatory25Digest;
+        | DistributionPassThroughFlags.NativeRecords | DistributionCapabilityWire.UnicodeIo
+        | DistributionCapabilityWire.SmallAtomTags | DistributionCapabilityWire.Mandatory25Digest;
     public const ulong Addable = Preferred;
     // Removing an already unsupported transport capability is permitted. It is
     // never advertised in Preferred/Addable and cannot be enabled by validation.

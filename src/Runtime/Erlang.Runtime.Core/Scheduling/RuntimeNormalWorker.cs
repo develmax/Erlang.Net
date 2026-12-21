@@ -66,7 +66,7 @@ internal sealed class RuntimeNormalWorker
             if (started)
                 return;
             creation?.BeforeStart(RuntimeWorkerCreationNames.Normal, identity);
-            DirtyNativeOwnerFlow419.StartThread(thread);
+            DirtyNativeOwnerFlow.StartThread(thread);
             started = true;
         }
     }

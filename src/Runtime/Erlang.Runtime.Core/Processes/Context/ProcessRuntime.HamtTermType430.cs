@@ -19,7 +19,7 @@ public sealed partial class ProcessRuntime
         {
             using var owned = AcquireHamtIndex429(map);
 
-            return Term.A(HamtTermTypeNames430.Head);
+            return Term.A(HamtTermTypeNames.Head);
         }
         lock (gate)
         {
@@ -30,22 +30,22 @@ public sealed partial class ProcessRuntime
                 ? ReferenceEquals(owner, LocalIdentity) : value.WireIdentity == local;
             string type = source switch
             {
-                Cons => HamtTermTypeNames430.List,
-                TupleTerm => HamtTermTypeNames430.Tuple,
-                HamtBitmapTerm429 => HamtTermTypeNames430.Node,
-                MapTerm mapValue => mapValue.FlatKeys426 is null ? HamtTermTypeNames430.Head : HamtTermTypeNames430.Flat,
-                FunctionTerm function => function.ExternalIdentity is null ? HamtTermTypeNames430.Fun : HamtTermTypeNames430.Export,
-                BitString binary => binary.HasSubBitsStorage430 ? HamtTermTypeNames430.SubBits : HamtTermTypeNames430.HeapBits,
-                Integer integer => integer.Value >= -(BigInteger.One << HamtTermTypeNames430.SmallBits)
-                    && integer.Value < (BigInteger.One << HamtTermTypeNames430.SmallBits)
-                    ? HamtTermTypeNames430.Small : HamtTermTypeNames430.Big,
-                FloatTerm => HamtTermTypeNames430.Float,
-                ReferenceTerm reference => IsCurrentLocal(reference) ? HamtTermTypeNames430.Reference : HamtTermTypeNames430.ExternalReference,
-                Pid pid => IsCurrentLocal(pid) ? HamtTermTypeNames430.Pid : HamtTermTypeNames430.ExternalPid,
-                PortTerm port => LocalPort(port) ? HamtTermTypeNames430.Port : HamtTermTypeNames430.ExternalPort,
-                Atom => HamtTermTypeNames430.Atom,
-                Nil => HamtTermTypeNames430.Nil,
-                _ => throw new NotSupportedException(HamtNativeNames430.Unsupported)
+                Cons => HamtTermTypeNames.List,
+                TupleTerm => HamtTermTypeNames.Tuple,
+                HamtBitmapTerm => HamtTermTypeNames.Node,
+                MapTerm mapValue => mapValue.FlatKeys426 is null ? HamtTermTypeNames.Head : HamtTermTypeNames.Flat,
+                FunctionTerm function => function.ExternalIdentity is null ? HamtTermTypeNames.Fun : HamtTermTypeNames.Export,
+                BitString binary => binary.HasSubBitsStorage430 ? HamtTermTypeNames.SubBits : HamtTermTypeNames.HeapBits,
+                Integer integer => integer.Value >= -(BigInteger.One << HamtTermTypeNames.SmallBits)
+                    && integer.Value < (BigInteger.One << HamtTermTypeNames.SmallBits)
+                    ? HamtTermTypeNames.Small : HamtTermTypeNames.Big,
+                FloatTerm => HamtTermTypeNames.Float,
+                ReferenceTerm reference => IsCurrentLocal(reference) ? HamtTermTypeNames.Reference : HamtTermTypeNames.ExternalReference,
+                Pid pid => IsCurrentLocal(pid) ? HamtTermTypeNames.Pid : HamtTermTypeNames.ExternalPid,
+                PortTerm port => LocalPort(port) ? HamtTermTypeNames.Port : HamtTermTypeNames.ExternalPort,
+                Atom => HamtTermTypeNames.Atom,
+                Nil => HamtTermTypeNames.Nil,
+                _ => throw new NotSupportedException(HamtNativeNames.Unsupported)
             };
 
             return Term.A(type);

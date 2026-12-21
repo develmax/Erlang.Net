@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     private bool IsImmutableNoBackingClosure192(Term value)
         => IsImmutableNoBackingClosure192(value, allowInlineHeapBits: true);
@@ -11,7 +11,7 @@ internal sealed partial class ProcessTermHeap506
     private bool IsImmutableNoBackingClosure192(Term value, bool allowInlineHeapBits)
     {
         if (IsImmutablePlainClosure550(value)) return true;
-        // This exact sealed CLR resource is a leaf in NativeMapOwnedRoots510.
+        // This exact sealed CLR resource is a leaf in NativeMapOwnedRoots.
         // It has no native magic/header/binary/typed-resource backing. The
         // actual DistributionEntry operation still validates owner/liveness;
         // this grants only immutable empty-backing traversal shape.
@@ -19,13 +19,13 @@ internal sealed partial class ProcessTermHeap506
             && Storage(resource) is null && ReferenceEquals(resource.Entry.Owner, runtime.ReferenceResources)
             && resource.Entry.IsAlive)
             return true;
-        if (Storage(value) is not ProcessTermSequence506 block || !ReferenceEquals(block.Owner, this))
+        if (Storage(value) is not ProcessTermSequence block || !ReferenceEquals(block.Owner, this))
             return false;
         // Other-owner module literals remain lawful through their existing
         // real literal admission, but never receive this process-only proof.
         // Authenticate actual owner/activity BEFORE any numeric/binary reader.
         _ = IsOwnedLocal(value);
-        if (value is Cons or TupleTerm or FunctionTerm or MapTerm or HamtBitmapTerm429)
+        if (value is Cons or TupleTerm or FunctionTerm or MapTerm or HamtBitmapTerm)
             return CanUseImmutableClosure293(value, block) && (allowInlineHeapBits
                 ? block.HasImmutableNoBackingClosure192 : block.HasImmutableNoBinaryClosure192);
         if (value is FloatTerm number && ReferenceEquals(number.OwnedStorage556, block))

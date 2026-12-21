@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed unsafe partial class NativeResourcePayload524
+internal sealed unsafe partial class NativeResourcePayload
 {
     // Caller already retained an actual root. This is the real allocation's
     // magic-binary address, not the userdata address or a managed object handle.
@@ -20,11 +20,11 @@ internal sealed unsafe partial class NativeResourcePayload524
         {
             RequireLive524();
             if (allocation == 0 || allocation != expectedBinary)
-                throw new InvalidOperationException(MagicReference576Names.Invalid);
-            var header = (NativeResourceMagicHeader527*)allocation;
-            if (header->Flags != NativeResourceMagic527.Magic || header->RefCount <= 0
+                throw new InvalidOperationException(MagicReferenceNames.Invalid);
+            var header = (NativeResourceMagicHeader*)allocation;
+            if (header->Flags != NativeResourceMagic.Magic || header->RefCount <= 0
                 || (header->Ref1 & ReferenceNumberLayout.MagicMarker) == 0)
-                throw new InvalidOperationException(MagicReference576Names.Invalid);
+                throw new InvalidOperationException(MagicReferenceNames.Invalid);
 
             return Array.AsReadOnly(new[] { header->Ref0, header->Ref1, header->Ref2 });
         }

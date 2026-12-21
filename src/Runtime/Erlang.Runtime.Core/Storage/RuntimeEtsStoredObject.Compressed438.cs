@@ -12,7 +12,7 @@ internal sealed partial class RuntimeEtsStoredObject
     internal Term MaterializeKeySelected594(
         long position,
         CancellationToken cancellation,
-        AtomicsHostCopyTransaction591 transaction
+        AtomicsHostCopyTransaction transaction
     )
     {
         var owned = Volatile.Read(ref payload) ?? throw new ObjectDisposedException(nameof(RuntimeEtsStoredObject));

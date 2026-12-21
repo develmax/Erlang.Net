@@ -72,7 +72,7 @@ internal static class StringTrim
     {
         StringSeparatorSet pattern = StringSeparatorSet.From(separators);
         separators = pattern;
-        bool single = pattern.Original is Cons { Head: Integer one, Tail: Nil } && one.Value >= 0 && one.Value <= 255 && input is Cons or Nil;
+        bool single = pattern.Original is Cons { Head: Integer one, Tail: Nil } && one.Value >= 0 && one.Value < StringDecodingLimits.Latin1Limit && input is Cons or Nil;
         using var singlePending = new StringSourceContinuations(context, StringSeparatorSource.TrimSingleTrailing, 2);
         using var sourcePending = new StringSourceContinuations(context, StringSeparatorSource.TrimTrailing, 3);
         var pending = new List<(Term Character, bool Separator, bool Raw)>();

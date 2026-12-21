@@ -1,15 +1,15 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     // Called only while this heap gate is held; no code/image/runtime callback.
     internal void ValidateGuestGraph507(Term value) => ValidateLocalGraph(value);
 
     internal Term AdoptGuest507(
         Term source,
-        ProcessTermConstruction514? construction = null,
-        PreparedMapGraph517? maps = null,
-        PreparedMapGraphUse517? admitted = null
+        ProcessTermConstruction? construction = null,
+        PreparedMapGraph? maps = null,
+        PreparedMapGraphUse? admitted = null
     ) => AdoptGuestCore800(
         source,
         construction,
@@ -20,19 +20,19 @@ internal sealed partial class ProcessTermHeap506
 
     private Term AdoptGuestCore800(
         Term source,
-        ProcessTermConstruction514? construction,
-        PreparedMapGraph517? maps,
-        PreparedMapGraphUse517? admitted,
+        ProcessTermConstruction? construction,
+        PreparedMapGraph? maps,
+        PreparedMapGraphUse? admitted,
         Dictionary<Term, Term>? literalCopies800
     )
     {
         if (literalCopies800 is not null && LiteralDomain800 is not { IsSealed800: false })
-            throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+            throw new InvalidOperationException(ModuleLiteralNames.Invalid);
         var copies = literalCopies800 ?? new Dictionary<Term, Term>(ReferenceEqualityComparer.Instance);
         if (copies.TryGetValue(source, out Term? previous800)) return previous800;
-        var pending = new Stack<GuestAdoptionFrame507>();
+        var pending = new Stack<GuestAdoptionFrame>();
         pending.Push(new(source, maps));
-        while (pending.TryPeek(out GuestAdoptionFrame507? frame))
+        while (pending.TryPeek(out GuestAdoptionFrame? frame))
         {
             if (IsAuthenticatedLiteral801(frame.Source))
             {
@@ -49,13 +49,13 @@ internal sealed partial class ProcessTermHeap506
                 continue;
             }
             if (frame.Next == 0 && frame.RecordPlan is { } recordMetadata)
-                recordMetadata.AdmitMetadata(construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody));
+                recordMetadata.AdmitMetadata(construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody));
             if (frame.Source is FunctionTerm function && !IsOwnedLocal(function))
             {
                 PreparedCanonicalFunction? prepared = maps?.FindCanonicalFunction(function);
                 if (prepared is not null && HasActualFunctionEnvironment(prepared))
                 {
-                    var authority = construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody);
+                    var authority = construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody);
                     if (!authority.Contains(function)) throw new InvalidOperationException(HeapFunctionLayout.Invalid);
                     // The map is keyed by the admitted source, but only its
                     // private fresh clone receives actual guest storage.
@@ -95,58 +95,58 @@ internal sealed partial class ProcessTermHeap506
             Term built = frame.NodePlan526 is { } nodePlan
                 ? CreateSharedMapNode526(
                     nodePlan,
-                    construction ?? throw new InvalidOperationException(MapRouting517Names.MissingPlan),
+                    construction ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan),
                     frame.Built,
-                    admitted?.For(nodePlan.Owner) ?? throw new InvalidOperationException(MapRouting517Names.MissingPlan)
+                    admitted?.For(nodePlan.Owner) ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan)
                 )
                 : frame.BitmapPlan785 is { } bitmapPlan
                 ? CreateHamtBitmap785(
                     bitmapPlan,
-                    construction ?? throw new InvalidOperationException(MapRouting517Names.MissingPlan),
+                    construction ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan),
                     frame.Built,
-                    admitted?.For(bitmapPlan) ?? throw new InvalidOperationException(MapRouting517Names.MissingPlan)
+                    admitted?.For(bitmapPlan) ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan)
                 )
                 : frame.MapPlan is { } mapPlan
                 ? CreateMapWithCustody517(
                     mapPlan,
-                    construction ?? throw new InvalidOperationException(MapRouting517Names.MissingPlan),
+                    construction ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan),
                     frame.Built,
-                    admitted?.For(mapPlan) ?? throw new InvalidOperationException(MapRouting517Names.MissingPlan)
+                    admitted?.For(mapPlan) ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan)
                 )
                 : frame.Source is BitString binary
                 ? CanOwnHeapBitString(binary)
-                    ? CreateHeapBitString(binary, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                    ? CreateHeapBitString(binary, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                     : CanOwnOrdinaryBinary(binary)
                         ? CreateOrdinaryBinary(
                             binary,
-                            construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody),
+                            construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody),
                             maps!.FindOrdinaryBinary(binary),
                             true
                         )
-                        : CreateResourceBits577(binary, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                        : CreateResourceBits577(binary, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : frame.Source is NativeRecordTerm record
                 ? CreateNativeRecord(
                     record,
                     frame.RecordPlan ?? throw new InvalidOperationException(NativeRecordHeapLayout.MissingPlan),
                     frame.Built,
-                    construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody)
+                    construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody)
                 )
                 : frame.Source is FloatTerm number
-                ? CreateFloat556(number.Value, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                ? CreateFloat556(number.Value, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : frame.Source is Integer integer
-                ? CreateInteger559(integer.Value, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                ? CreateInteger559(integer.Value, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : CanOwnExternalIdentifier(frame.Source)
                 ? CreateExternalIdentifier(
                     frame.Source,
-                    construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody),
+                    construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody),
                     maps!.FindExternalIdentifier(frame.Source)
                 )
                 : frame.Source is ResourceReferenceTerm resource && IsNativeMagicReference576(resource)
-                ? CreateMagicReference576(resource, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                ? CreateMagicReference576(resource, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : frame.Source is ReferenceTerm pidReference && IsLocalPidReference775(pidReference)
-                ? CreatePidReference775(pidReference, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                ? CreatePidReference775(pidReference, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : frame.Source is ReferenceTerm reference
-                ? CreateReference562(reference, construction ?? throw new InvalidOperationException(ProcessTermConstruction514Names.InvalidCustody))
+                ? CreateReference562(reference, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : frame.Source is Cons ? CreateCons(frame.Built[0], frame.Built[1]) : CreateTuple(frame.Built);
             if (frame.MapPlan is null && frame.NodePlan526 is null && frame.BitmapPlan785 is null && frame.Source is not (FloatTerm or Integer or BitString)
                 && !IsLocalPidReference775(frame.Source) && !IsOrdinaryLocalReference562(frame.Source) && !IsNativeMagicReference576(frame.Source))

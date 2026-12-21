@@ -5,7 +5,7 @@ public static class HeapBitStringChecks
     public static async Task PhysicalBirthAndReclaim()
     {
         await using var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
+        var heap = new ProcessTermHeap(runtime);
         try
         {
             using var frame = heap.Enter();
@@ -16,11 +16,11 @@ public static class HeapBitStringChecks
                 var portable = new BitString(input, bits);
                 byte[] expected = portable.ToArray();
                 int slot = frame.Reserve();
-                ProcessTermAllocationSnapshot567 before = heap.AllocationSnapshot567;
+                ProcessTermAllocationSnapshot before = heap.AllocationSnapshot567;
                 frame.SetPrepared(slot, portable);
                 var value = (BitString)frame.Read(slot);
-                Require(HeapBitStringTestAccess.Storage(value) is ProcessTermSequence506);
-                var actual = (ProcessTermSequence506)HeapBitStringTestAccess.Storage(value)!;
+                Require(HeapBitStringTestAccess.Storage(value) is ProcessTermSequence);
+                var actual = (ProcessTermSequence)HeapBitStringTestAccess.Storage(value)!;
                 int words = vector.AllocationWords;
                 Require(actual.Count == 0 && actual.AllocationWords526 == words);
                 Require(actual.Slab.Cells.ReadHeader526(actual.AllocationOffset526) == vector.Header);
@@ -28,12 +28,12 @@ public static class HeapBitStringChecks
                 Require(value.BitLength == bits && value.ToArray().SequenceEqual(expected));
                 for (int index = 0; index < bits; index++)
                     Require(HeapBitStringTestAccess.Bit(value, index) == HeapBitStringTestAccess.Bit(portable, index));
-                Term detached = OwnedTermDetachedCopy506.CopyAtomics586(runtime, value, false);
+                Term detached = OwnedTermDetachedCopy.CopyAtomics586(runtime, value, false);
                 Require(detached is BitString detachedBits && HeapBitStringTestAccess.Storage(detachedBits) is null
                     && HeapBitStringTestAccess.ResourceStorage(detachedBits) is null);
                 Require(heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 0);
                 frame.Clear(slot);
-                ProcessTermCollection508 collected = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
+                ProcessTermCollection collected = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
                 Require(collected.ReclaimedPayloadWords == 0 && collected.ReclaimedAllocationWords567 == words);
                 Require(((BitString)detached).ToArray().SequenceEqual(expected));
                 bool staleRejected = false;
@@ -58,8 +58,8 @@ public static class HeapBitStringChecks
     public static async Task TransferAndEscape()
     {
         await using var runtime = new ProcessRuntime();
-        var source = new ProcessTermHeap506(runtime);
-        var target = new ProcessTermHeap506(runtime);
+        var source = new ProcessTermHeap(runtime);
+        var target = new ProcessTermHeap(runtime);
         try
         {
             using var sourceFrame = source.Enter();
@@ -72,12 +72,12 @@ public static class HeapBitStringChecks
             int selectedSlot = sourceFrame.Reserve();
             sourceFrame.SetPrepared(selectedSlot, selected);
             var backed = (BitString)sourceFrame.Read(selectedSlot);
-            using (PreparedTermTransfer506 transfer = source.Prepare(sourceFrame, backed))
+            using (PreparedTermTransfer transfer = source.Prepare(sourceFrame, backed))
             {
                 int targetSlot = targetFrame.Reserve();
                 targetFrame.SetPrepared(targetSlot, transfer.Portable);
                 var result = (BitString)targetFrame.Read(targetSlot);
-                Require(HeapBitStringTestAccess.Storage(result) is ProcessTermSequence506 block && ReferenceEquals(block.Owner, target));
+                Require(HeapBitStringTestAccess.Storage(result) is ProcessTermSequence block && ReferenceEquals(block.Owner, target));
                 Require(!ReferenceEquals(HeapBitStringTestAccess.Storage(backed), HeapBitStringTestAccess.Storage(result)));
                 sourceFrame.Clear(slot);
                 sourceFrame.Clear(selectedSlot);
@@ -100,7 +100,7 @@ public static class HeapBitStringChecks
     public static async Task PreserveReferenceShape()
     {
         await using var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
+        var heap = new ProcessTermHeap(runtime);
         try
         {
             using var frame = heap.Enter();

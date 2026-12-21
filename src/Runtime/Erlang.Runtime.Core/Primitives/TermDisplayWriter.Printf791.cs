@@ -19,7 +19,7 @@ internal sealed partial class TermDisplayWriter
     private int EmitPrintf791(byte[] bytes)
     {
         int copied = printfSink791!(bytes);
-        if (copied < 0) throw new PrintfTermSinkFailure791(copied);
+        if (copied < 0) throw new PrintfTermSinkFailure(copied);
         printfCount791 = checked(printfCount791 + copied);
 
         return copied;

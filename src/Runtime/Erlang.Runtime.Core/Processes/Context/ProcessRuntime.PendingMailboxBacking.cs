@@ -4,13 +4,13 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private MailboxSignalBatch428 PrepareAndAdmitPendingMailboxBacking(ProcessContext owner,
+    private MailboxSignalBatch PrepareAndAdmitPendingMailboxBacking(ProcessContext owner,
         MailboxPendingBackingClaim claim, int? budget)
     {
         PreparedMailboxMessage? prepared = null;
-        MailboxPublicationScope593? publication = null;
+        MailboxPublicationScope? publication = null;
         Exception? failure = null;
-        MailboxSignalBatch428 result = default;
+        MailboxSignalBatch result = default;
         PendingSequenceTerminationControl? terminal = FindPendingSequenceTermination(claim);
         try
         {
@@ -71,7 +71,7 @@ public sealed partial class ProcessRuntime
             => !owner.Terminated && ReferenceEquals(claim.Owner, owner.Mailbox)
                 && processes.TryGetValue(owner.Self, out var actual) && ReferenceEquals(actual, owner);
 
-        MailboxSignalBatch428 Admit()
+        MailboxSignalBatch Admit()
         {
             if (budget is int maximum)
                 return owner.Mailbox.AdmitPendingBounded428(maximum);
@@ -80,7 +80,7 @@ public sealed partial class ProcessRuntime
             return new(0, false, owner.Mailbox.HasPendingSignals428);
         }
 
-        MailboxSignalBatch428 PrepareAndAdmit()
+        MailboxSignalBatch PrepareAndAdmit()
         {
             bool materializable = MailboxValueEscape.CanMaterialize(this, claim.Value)
                 && (claim.Original.DistributionTraceToken is not { } rawInput || MailboxValueEscape.CanMaterialize(this, rawInput));
@@ -93,7 +93,7 @@ public sealed partial class ProcessRuntime
             {
                 terminal?.ReleaseOutsideRuntimeGate();
                 terminal?.PrepareOutsideRuntimeGate();
-                ProcessMessageQueueDataMode411 mode;
+                ProcessMessageQueueDataMode mode;
                 long revision;
                 lock (gate)
                 {
@@ -163,7 +163,7 @@ public sealed partial class ProcessRuntime
                     }
                     throw;
                 }
-                publication = MailboxPublicationScope593.Forward(this, prepared.Graph);
+                publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                 bool retry;
                 lock (gate)
                 {

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal static partial class NativeResourceRoots524
+internal static partial class NativeResourceRoots
 {
     internal static IDisposable? RetainGraph524(
         Term source,
@@ -17,7 +17,7 @@ internal static partial class NativeResourceRoots524
         );
 
     internal static IDisposable? ReserveSuspensionAckGraph172(
-        Term source, ProcessRuntime expected, List<NativeResourceRootLease524> reservations)
+        Term source, ProcessRuntime expected, List<NativeResourceRootLease> reservations)
         => RetainGraphCore172(
             source,
             expected,
@@ -31,7 +31,7 @@ internal static partial class NativeResourceRoots524
         ProcessRuntime? expected,
         bool skipOwnedMagic576,
         bool hostAtomics586,
-        List<NativeResourceRootLease524>? reservations172
+        List<NativeResourceRootLease>? reservations172
     )
     {
         IDisposable? ordinary = OrdinaryBinaryRoots.Retain(source, expected, skipOwnedMagic576);
@@ -48,7 +48,7 @@ internal static partial class NativeResourceRoots524
             if (ordinary is null) return existing;
             if (existing is null) return ordinary;
 
-            return new NativeResourceRootSet524([ordinary, existing]);
+            return new NativeResourceRootSet([ordinary, existing]);
         }
         catch (Exception original)
         {

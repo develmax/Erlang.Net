@@ -52,7 +52,7 @@ def main():
  parser.add_argument('--route',choices=['ordinary','reviewed'],default='ordinary')
  parser.add_argument('--execute-private-family533',action='store_true')
  x=parser.parse_args();assert os.name=='nt'
- repository=Path(x.repository).resolve();assert (repository/'src').is_dir() and (repository/'tools/Native/Erlang.NifNativeBackend/Resource529Driver.cs').is_file()
+ repository=Path(x.repository).resolve();assert (repository/'src').is_dir() and (repository/'tools/Native/Erlang.NifNativeBackend/ResourceProtocolDriver.cs').is_file()
  backend=admitted(x.backend,x.backend_sha256);assert backend.name=='Erlang.NifNativeBackend.dll'
  original=Path(x.original).resolve();assert original.is_relative_to(ROOT/'artifacts/nif-resource529')
  admitted(original/'completion.json',x.approved_original_completion_sha256)

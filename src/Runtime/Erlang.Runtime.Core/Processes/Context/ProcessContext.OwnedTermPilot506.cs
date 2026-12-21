@@ -2,10 +2,10 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    private ProcessTermHeap506? termHeap506;
-    private readonly AsyncLocal<OwnedTermInvocation506?> currentOwned506 = new();
-    internal ProcessTermHeap506 TermHeap506 => LazyInitializer.EnsureInitialized(ref termHeap506, () => new(Runtime));
-    internal OwnedTermInvocation506? CurrentOwned506
+    private ProcessTermHeap? termHeap506;
+    private readonly AsyncLocal<OwnedTermInvocation?> currentOwned506 = new();
+    internal ProcessTermHeap TermHeap506 => LazyInitializer.EnsureInitialized(ref termHeap506, () => new(Runtime));
+    internal OwnedTermInvocation? CurrentOwned506
     {
         get => currentOwned506.Value;
         set => currentOwned506.Value = value;
@@ -14,7 +14,7 @@ public sealed partial class ProcessContext
     private volatile bool genuineVmExecution683;
     internal bool OwnedExecutionEnabled683 => Runtime.OwnedTermsPilot506 || genuineVmExecution683 || ordinaryGuestCollector;
 
-    internal void ActivateGenuineVmExecution683(RuntimeProcessPayload641 source)
+    internal void ActivateGenuineVmExecution683(RuntimeProcessPayload source)
     {
         if (OwnedExecutionEnabled683)
             return;
@@ -22,7 +22,7 @@ public sealed partial class ProcessContext
             || source.Graph641 is not { HasGraphReferences593: true } graph || !ReferenceEquals(graph.Runtime, Runtime)
             || CurrentOwned506 is not null || !RuntimeActorExecutionTurn.IsOwnedBy(this)
             || Volatile.Read(ref Terminated) || Runtime.IsHaltRequested)
-            throw new InvalidOperationException(RuntimeProcessPayloadNames641.Invalid);
+            throw new InvalidOperationException(RuntimeProcessPayloadNames.Invalid);
         Cancellation.ThrowIfCancellationRequested();
         // Enrollment precedes ANY physical frame/slab allocation. Failure still
         // leaves the actual context lifecycle responsible for partial teardown.
@@ -32,7 +32,7 @@ public sealed partial class ProcessContext
     }
 
 
-    internal OwnedTermInvocation506? EnterOwnedInvocation506(IReadOnlyList<Term> arguments, bool hostBoundary = false)
+    internal OwnedTermInvocation? EnterOwnedInvocation506(IReadOnlyList<Term> arguments, bool hostBoundary = false)
     {
         if (!OwnedExecutionEnabled683)
             return null;
@@ -47,9 +47,9 @@ public sealed partial class ProcessContext
 
     // The VM root importer receives only the actual still-live resumed payload's
     // module-literal custody. Existing Host/guest entry points stay unchanged.
-    internal OwnedTermInvocation506? EnterOwnedInvocationWithLiteral801(
+    internal OwnedTermInvocation? EnterOwnedInvocationWithLiteral801(
         IReadOnlyList<Term> arguments,
-        ModuleLiteralRoots801? carriedLiteral801
+        ModuleLiteralRoots? carriedLiteral801
     ) => !OwnedExecutionEnabled683 ? null : new(
         this,
         arguments,

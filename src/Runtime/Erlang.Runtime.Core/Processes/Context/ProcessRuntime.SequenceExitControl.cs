@@ -12,7 +12,7 @@ public sealed partial class ProcessRuntime
         ReferenceTerm? alias,
         bool linked,
         SequenceTraceToken? token = null,
-        RuntimeProcessPayload641? reason641 = null,
+        RuntimeProcessPayload? reason641 = null,
         PreparedMailboxMessage? preparedMessage = null
     )
     {
@@ -27,15 +27,15 @@ public sealed partial class ProcessRuntime
         Func<bool?> admission = Admit;
         RegisterPendingSequenceTermination(admission, terminal);
         Term value = preparedMessage?.Value ?? Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), sender, reason);
-        var publication641 = RuntimeProcessPayload641.CombinePublication641(
+        var publication641 = RuntimeProcessPayload.CombinePublication641(
             this,
             null,
             value,
             reason641,
             null
         );
-        MailboxPublicationScope593? physical = preparedMessage is null ? null
-            : MailboxPublicationScope593.Forward(this, preparedMessage.Graph);
+        MailboxPublicationScope? physical = preparedMessage is null ? null
+            : MailboxPublicationScope.Forward(this, preparedMessage.Graph);
         try
         {
             target.DeferredSignalDrain ??= new();

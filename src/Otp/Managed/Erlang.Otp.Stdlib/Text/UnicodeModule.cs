@@ -14,10 +14,10 @@ public static class UnicodeModule
         (UnicodeNames.List, 1), (UnicodeNames.List, 2),
         (UnicodeNames.BinaryTrap, 2), (UnicodeNames.ListTrap, 2),
         (UnicodeNames.SevenBit, 1), (UnicodeNames.Bom, 1), (UnicodeNames.EncodingBom, 1),
-        ("characters_to_nfd_list", 1), ("characters_to_nfd_binary", 1),
-        ("characters_to_nfc_list", 1), ("characters_to_nfc_binary", 1),
-        ("characters_to_nfkd_list", 1), ("characters_to_nfkd_binary", 1),
-        ("characters_to_nfkc_list", 1), ("characters_to_nfkc_binary", 1),
+        (UnicodeNames.CharactersToNfdList, 1), (UnicodeNames.CharactersToNfdBinary, 1),
+        (UnicodeNames.CharactersToNfcList, 1), (UnicodeNames.CharactersToNfcBinary, 1),
+        (UnicodeNames.CharactersToNfkdList, 1), (UnicodeNames.CharactersToNfkdBinary, 1),
+        (UnicodeNames.CharactersToNfkcList, 1), (UnicodeNames.CharactersToNfkcBinary, 1),
         (UnicodeNames.Whitespace, 1), (UnicodeNames.Start, 1), (UnicodeNames.Continue, 1), (UnicodeNames.Category, 1)
     });
 
@@ -69,7 +69,7 @@ public static class UnicodeModule
         {
             return await Property(context, function, data);
         }
-        if (function.StartsWith("characters_to_nf", StringComparison.Ordinal))
+        if (function.StartsWith(UnicodeNames.NormalizationPrefix, StringComparison.Ordinal))
         {
             try
             {
@@ -192,8 +192,8 @@ public static class UnicodeModule
 
     private static async ValueTask<Term> Normalize(ProcessContext context, string function, Term data)
     {
-        string form = function["characters_to_".Length..function.LastIndexOf('_')];
-        bool binary = function.EndsWith("_binary", StringComparison.Ordinal);
+        string form = function[UnicodeNames.ConversionPrefix.Length..function.LastIndexOf('_')];
+        bool binary = function.EndsWith(UnicodeNames.BinarySuffix, StringComparison.Ordinal);
         var result = new List<Term>();
         var row = new List<Term>();
         var chunks = new List<byte>();
@@ -272,34 +272,34 @@ public static class UnicodeModule
         if (function == UnicodeNames.Whitespace)
         {
             return scalar is 9 or 10 or 11 or 12 or 13 or 32 or 133 or 160 ? Term.A(ErlangBooleanAtoms.True)
-                : scalar <= 5000 ? Term.A(ErlangBooleanAtoms.False) : await Utility(context, function, data);
+                : scalar <= UnicodeNames.WhitespaceFastPathLimit ? Term.A(ErlangBooleanAtoms.False) : await Utility(context, function, data);
         }
         bool continuation = function == UnicodeNames.Continue;
-        if (scalar <= 127)
+        if (scalar <= UnicodeUtilNames.AsciiMaximum)
         {
-            bool valid = scalar is >= 65 and <= 90 or >= 97 and <= 122 || continuation && scalar is >= 48 and <= 57 or 95;
+            bool valid = scalar is >= 'A' and <= 'Z' or >= 'a' and <= 'z' || continuation && scalar is >= '0' and <= '9' or '_';
 
             return Term.A(valid ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False);
         }
         var category = (TupleTerm)await Utility(context, UnicodeNames.Category, data);
         string major = ((Atom)category.Items[0]).Name;
         string minor = ((Atom)category.Items[1]).Name;
-        if (major == "letter")
+        if (major == UnicodeNames.Letter)
         {
-            return minor == "modifier" ? await Utility(context, "is_letter_not_pattern_syntax", data) : Term.A(ErlangBooleanAtoms.True);
+            return minor == UnicodeNames.Modifier ? await Utility(context, UnicodeUtilNames.FunctionIsLetterNotPatternSyntax, data) : Term.A(ErlangBooleanAtoms.True);
         }
-        if (major == "number" && minor == "letter" || continuation && (major == "number" && minor != "other"
-            || major == "punctuation" && minor == "connector" || major == "mark" && minor is "non_spacing" or "spacing_combining"))
+        if (major == UnicodeNames.Number && minor == UnicodeNames.Letter || continuation && (major == UnicodeNames.Number && minor != UnicodeNames.Other
+            || major == UnicodeNames.Punctuation && minor == UnicodeNames.Connector || major == UnicodeNames.Mark && minor is UnicodeNames.NonSpacing or UnicodeNames.SpacingCombining))
         {
             return Term.A(ErlangBooleanAtoms.True);
         }
-        if (continuation && major == "number" && minor == "other")
+        if (continuation && major == UnicodeNames.Number && minor == UnicodeNames.Other)
         {
-            return await Utility(context, "is_other_id_continue", data);
+            return await Utility(context, UnicodeUtilNames.FunctionIsOtherIdContinue, data);
         }
-        Term start = await Utility(context, "is_other_id_start", data);
+        Term start = await Utility(context, UnicodeUtilNames.FunctionIsOtherIdStart, data);
 
-        return !continuation || start.Equals(Term.A(ErlangBooleanAtoms.True)) ? start : await Utility(context, "is_other_id_continue", data);
+        return !continuation || start.Equals(Term.A(ErlangBooleanAtoms.True)) ? start : await Utility(context, UnicodeUtilNames.FunctionIsOtherIdContinue, data);
     }
 
     private static ValueTask<Term> Utility(ProcessContext context, string function, Term data)
@@ -318,7 +318,7 @@ public static class UnicodeModule
                 context,
                 UnicodeNames.Bom,
                 data,
-                386
+                UnicodeNames.ReadBomClauseLine
             );
         }
         ReadOnlySpan<byte> bytes = binary.ByteSpan;
@@ -353,7 +353,7 @@ public static class UnicodeModule
             context,
             UnicodeNames.EncodingBom,
             data,
-            416
+            UnicodeNames.WriteBomClauseLine
         );
     }
 

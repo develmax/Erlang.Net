@@ -1,5 +1,13 @@
 # Semantic differences
 
+## Part 2636 - Domain constants
+
+[All 10,745 cases](validation/part-2636-literals/README.md) passed. No change to OTP contracts or classifications.
+
+## Part 2635 - Internal type names
+
+[Internal type renames](validation/part-2632-types/README.md) change private CLR names visible to reflection and diagnostics. No Erlang semantic change is intended. External tools inspecting private names must use the new mapping.
+
 ## Part 2613 - Contributing
 
 Use the [reporting checklist](../CONTRIBUTING.md#report-a-problem) to describe new discrepancies. Existing findings remain open.

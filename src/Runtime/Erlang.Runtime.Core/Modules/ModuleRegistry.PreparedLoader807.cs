@@ -3,31 +3,31 @@ namespace Erlang;
 public sealed partial class ModuleRegistry
 {
     // Identity/drain bookkeeping only: this dictionary never adds a native ref.
-    private readonly Dictionary<PreparedBeamImage, PreparedLoaderOwner807> preparedLoaders807 = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<PreparedBeamImage, PreparedLoaderOwner> preparedLoaders807 = new(ReferenceEqualityComparer.Instance);
     private readonly List<Exception> preparedLoaderFailures807 = new();
     private bool preparedLoaderAdmissionClosed807;
-    private readonly HashSet<PreparedLoaderGrant807> preparedLoaderBuilders807 = new(ReferenceEqualityComparer.Instance);
+    private readonly HashSet<PreparedLoaderGrant> preparedLoaderBuilders807 = new(ReferenceEqualityComparer.Instance);
 
-    internal PreparedLoaderReservation807 PrepareNativeLoader807(PreparedBeamImage image)
+    internal PreparedLoaderReservation PrepareNativeLoader807(PreparedBeamImage image)
     {
         if (Monitor.IsEntered(gate) || CodeModification.IsOwned)
             throw new ModuleSourceMutationAdmissionException(ModuleSourceMutationFailure.WriterOrder);
-        ProcessRuntime runtime = owningRuntime ?? throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+        ProcessRuntime runtime = owningRuntime ?? throw new InvalidOperationException(PreparedLoaderNames.Invalid);
         runtime.RequireModuleLiteralPreparation800();
         lock (gate)
         {
             RequirePreparedLoaderImage807(image);
-            if (preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? existing))
+            if (preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? existing))
                 return ReservePreparedLoader807(existing);
         }
-        PreparedLoaderGrant807 grant = IssuePreparedLoaderGrant807(image);
-        PreparedLoaderOwner807? candidate = null;
-        PreparedLoaderReservation807? reservation = null;
+        PreparedLoaderGrant grant = IssuePreparedLoaderGrant807(image);
+        PreparedLoaderOwner? candidate = null;
+        PreparedLoaderReservation? reservation = null;
         bool registered = false;
         Exception? cleanupFailure = null;
         try
         {
-            candidate = new PreparedLoaderOwner807(
+            candidate = new PreparedLoaderOwner(
                 this,
                 runtime,
                 image,
@@ -78,14 +78,14 @@ public sealed partial class ModuleRegistry
         }
     }
 
-    internal ModuleLiteralLease800? ClaimPreparedLoaderLiteral807(PreparedLoaderGrant807 grant, PreparedBeamImage image)
+    internal ModuleLiteralLease? ClaimPreparedLoaderLiteral807(PreparedLoaderGrant grant, PreparedBeamImage image)
         => grant.Claim807(this, image);
 
     internal void PreparedLoaderImageConsumed807(PreparedBeamImage image)
     {
         if (!Monitor.IsEntered(gate) || !image.Consumed)
-            throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
-        if (preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? owner))
+            throw new InvalidOperationException(PreparedLoaderNames.Invalid);
+        if (preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? owner))
             owner.ReleasePreparedLiterals807(image);
     }
 
@@ -93,14 +93,14 @@ public sealed partial class ModuleRegistry
     {
         ThrowIfSourceClosing();
         ThrowIfNifClosing();
-        ObjectDisposedException.ThrowIf(preparedLoaderAdmissionClosed807, PreparedLoaderNames807.Closed);
+        ObjectDisposedException.ThrowIf(preparedLoaderAdmissionClosed807, PreparedLoaderNames.Closed);
         if (!ReferenceEquals(image.Owner, this) || image.Consumed || image.Disposed800)
-            throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+            throw new InvalidOperationException(PreparedLoaderNames.Invalid);
     }
 
-    private static PreparedLoaderReservation807 ReservePreparedLoader807(PreparedLoaderOwner807 owner)
+    private static PreparedLoaderReservation ReservePreparedLoader807(PreparedLoaderOwner owner)
     {
-        PreparedLoaderLease807 lease = owner.Retain807(PreparedLoaderLeaseKind807.Operation);
+        PreparedLoaderLease lease = owner.Retain807(PreparedLoaderLeaseKind.Operation);
         try
         {
             return new(owner, lease);
@@ -114,12 +114,12 @@ public sealed partial class ModuleRegistry
 
     // Used by direct image publication/disposal after native handoff. The
     // caller retains its original module validation/Consumed serialization.
-    internal bool TryReservePreparedLoader807(PreparedBeamImage image, out PreparedLoaderReservation807? reservation)
+    internal bool TryReservePreparedLoader807(PreparedBeamImage image, out PreparedLoaderReservation? reservation)
     {
         lock (gate)
         {
-            if (!ReferenceEquals(image.Owner, this)) throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
-            reservation = preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? owner)
+            if (!ReferenceEquals(image.Owner, this)) throw new InvalidOperationException(PreparedLoaderNames.Invalid);
+            reservation = preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? owner)
                 ? ReservePreparedLoader807(owner) : null;
 
             return reservation is not null;
@@ -130,8 +130,8 @@ public sealed partial class ModuleRegistry
     {
         lock (gate)
         {
-            if (!ReferenceEquals(image.Owner, this)) throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
-            if (!preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? owner)) return false;
+            if (!ReferenceEquals(image.Owner, this)) throw new InvalidOperationException(PreparedLoaderNames.Invalid);
+            if (!preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? owner)) return false;
             owner.ReleaseProducer807();
 
             return true;
@@ -140,7 +140,7 @@ public sealed partial class ModuleRegistry
 
     internal void PreparedLoaderSettled807(
         PreparedBeamImage? image,
-        PreparedLoaderOwner807 owner,
+        PreparedLoaderOwner owner,
         bool freed,
         Exception? failure
     )
@@ -149,9 +149,9 @@ public sealed partial class ModuleRegistry
         lock (gate)
         {
             image ??= preparedLoaders807.FirstOrDefault(pair => ReferenceEquals(pair.Value, owner)).Key;
-            if (image is null || !preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner807? actual)
+            if (image is null || !preparedLoaders807.TryGetValue(image, out PreparedLoaderOwner? actual)
                 || !ReferenceEquals(actual, owner))
-                throw new InvalidOperationException(PreparedLoaderNames807.Invalid);
+                throw new InvalidOperationException(PreparedLoaderNames.Invalid);
             if (!freed) return; // The actual failed native owner remains visible.
             if (failure is not null) preparedLoaderFailures807.Add(failure);
             preparedLoaders807.Remove(image);
@@ -162,7 +162,7 @@ public sealed partial class ModuleRegistry
     // happen after M is released; lifecycle integration remains mandatory.
     internal Task[] ClosePreparedLoaderOwners807(bool direct)
     {
-        KeyValuePair<PreparedBeamImage, PreparedLoaderOwner807>[] owners;
+        KeyValuePair<PreparedBeamImage, PreparedLoaderOwner>[] owners;
         Exception[] failures;
         Task[] builders;
         lock (gate)
@@ -170,7 +170,7 @@ public sealed partial class ModuleRegistry
             preparedLoaderAdmissionClosed807 = true;
             owners = preparedLoaders807.ToArray();
             failures = preparedLoaderFailures807.ToArray();
-            foreach (PreparedLoaderGrant807 grant in preparedLoaderBuilders807) grant.CloseAdmission807();
+            foreach (PreparedLoaderGrant grant in preparedLoaderBuilders807) grant.CloseAdmission807();
             builders = preparedLoaderBuilders807.Select(grant => direct
                 ? grant.PhysicalCompleted807.Task : grant.Completed807.Task).ToArray();
             foreach (var entry in owners) CapturePreparedLoaderShutdown807(entry.Key, entry.Value);

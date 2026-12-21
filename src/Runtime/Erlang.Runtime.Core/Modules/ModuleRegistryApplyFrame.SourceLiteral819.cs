@@ -2,12 +2,12 @@ namespace Erlang;
 
 internal sealed partial class ModuleRegistryApplyFrame
 {
-    private List<PreparedSourceLiteralView819>? sourceLiteralPublications819;
+    private List<PreparedSourceLiteralView>? sourceLiteralPublications819;
 
-    internal void TrackSourceLiteral819(PreparedSourceLiteralView819 view)
+    internal void TrackSourceLiteral819(PreparedSourceLiteralView view)
     {
         if (!ReferenceEquals(root, this) || exited || thread != Environment.CurrentManagedThreadId)
-            throw new InvalidOperationException(SourceLiteral819Names.Invalid);
+            throw new InvalidOperationException(SourceLiteralNames.Invalid);
         (sourceLiteralPublications819 ??= new()).Add(view);
     }
 
@@ -37,7 +37,7 @@ internal sealed partial class ModuleRegistryApplyFrame
 
     private void ReleaseSourceLiterals819()
     {
-        List<PreparedSourceLiteralView819>? views = sourceLiteralPublications819;
+        List<PreparedSourceLiteralView>? views = sourceLiteralPublications819;
         sourceLiteralPublications819 = null;
         if (views is not null) registry.SettleSourceLiteralPublications819(views);
     }

@@ -288,7 +288,7 @@ internal static class StdlibProcessModules
     private static ValueTask<Term> SupervisorCall(ProcessContext context, Term request, Term supervisor)
         => Call(context, new[] { supervisor, request, Term.A(BehaviourAtoms.Infinity) });
 
-    internal static Term WhichChildren(SupervisorHandle handle) => SupervisorInspection456.WhichChildren(handle);
+    internal static Term WhichChildren(SupervisorHandle handle) => SupervisorInspection.WhichChildren(handle);
 
-    internal static Term CountChildren(SupervisorHandle handle, ProcessRuntime runtime) => SupervisorInspection456.CountChildren(handle, runtime);
+    internal static Term CountChildren(SupervisorHandle handle, ProcessRuntime runtime) => SupervisorInspection.CountChildren(handle, runtime);
 }

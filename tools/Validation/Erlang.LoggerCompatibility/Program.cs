@@ -3,6 +3,12 @@ using System.Text;
 using System.Text.Json;
 using Erlang;
 
+const string InvalidBaseline = "Unadmitted Logger corpus baseline.";
+const string InputChanged = "Logger corpus input changed: ";
+const string MissingExport = "Logger export is missing: ";
+const string OwnerMismatch = "Logger backend owner mismatch: ";
+const string ExportMismatch = "Logger export set differs from OTP.";
+
 if (args.Length != 3 || args[2] is not ("Managed" or "Beam"))
 {
     Console.Error.WriteLine("Usage: Erlang.LoggerCompatibility REPOSITORY CORPUS Managed|Beam");
@@ -20,7 +26,7 @@ JsonElement manifest = corpusManifest.RootElement;
 if (manifest.GetProperty("Baseline").GetString() != "OTP-29.1.1"
     || manifest.GetProperty("Commit").GetString() != "ad05823719d77c8faee87348ea39513d4e2f99c5")
 {
-    throw new InvalidOperationException("Unadmitted Logger corpus baseline.");
+    throw new InvalidOperationException(InvalidBaseline);
 }
 foreach (string category in new[] { "Files", "Sources" })
 {
@@ -28,7 +34,7 @@ foreach (string category in new[] { "Files", "Sources" })
     {
         if (Hash(Path.Combine(category == "Files" ? directory : repository, property.Name)) != property.Value.GetString())
         {
-            throw new InvalidOperationException("Logger corpus input changed: " + property.Name);
+            throw new InvalidOperationException(InputChanged + property.Name);
         }
     }
 }
@@ -78,19 +84,19 @@ foreach (var export in LoggerModule.Exports)
 {
     if (!runtime.Modules.HasExport(LoggerModule.Name, export.Name, export.Arity))
     {
-        throw new InvalidOperationException("Logger export is missing: " + export);
+        throw new InvalidOperationException(MissingExport + export);
     }
     object? owner = runtime.Modules.SourceOwner(LoggerModule.Name, export.Name, export.Arity);
     if (managed ? owner is not null : owner is not PreparedBeamImage image || image.OriginalBeamSha256 != Hash(Find(LoggerModule.Name)))
     {
-        throw new InvalidOperationException("Logger backend owner mismatch: " + export);
+        throw new InvalidOperationException(OwnerMismatch + export);
     }
 }
 Term declared = ExternalTermFormat.Decode(File.ReadAllBytes(Path.Combine(directory, "exports.etf")));
 if (!LoggerModule.Exports.ToHashSet().SetEquals(Cons.Items(declared).Cast<TupleTerm>()
     .Select(tuple => (((Atom)tuple.Items[0]).Name, (int)((Integer)tuple.Items[1]).Value))))
 {
-    throw new InvalidOperationException("Logger export set differs from OTP.");
+    throw new InvalidOperationException(ExportMismatch);
 }
 // Real OTP init/code_server boot; no replacement logger/configuration server.
 string bootRoot = Path.Combine(directory, "boot-" + args[2] + "-" + Guid.NewGuid().ToString("N"));

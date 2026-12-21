@@ -40,7 +40,7 @@ def preflight(repo, tool):
         need(sha(repo / row["Path"]) == row["Sha256"], "Reviewed source/helper differs: " + row["Path"])
     fixture = tool / "fixtures/match_saved634.erl"
     need(sha(fixture) == plan["OriginalFixtureSha256"], "Original fixture changed")
-    names = (repo / "tests/Erlang.Tests/Runtime/Storage/MatchSpecs/MatchSaved634Names.cs").read_text()
+    names = (repo / "tests/Erlang.Tests/Runtime/Storage/MatchSpecs/MatchSavedTestNames.cs").read_text()
     for key, expected in [("ProtocolSchema", SCHEMA), ("OriginalPin", PIN), ("OriginalObserverSha256", sha(fixture))]:
         found = re.search(r"const string " + key + r' = "([^"]+)"', names)
         need(found is not None and found.group(1) == expected, "Managed declared protocol differs: " + key)

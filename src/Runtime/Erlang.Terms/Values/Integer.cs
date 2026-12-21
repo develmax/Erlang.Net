@@ -6,13 +6,16 @@ namespace Erlang;
 
 public sealed class Integer : Term
 {
+    private const int DoublePrecisionBits = 53;
+    private const int MaximumDoubleIntegerBits = 1024;
+
     private readonly BigInteger portableValue;
-    internal IOwnedIntegerStorage559? OwnedStorage559 { get; }
+    internal IOwnedIntegerStorage? OwnedStorage559 { get; }
     public BigInteger Value => OwnedStorage559?.ReadInteger559() ?? portableValue;
 
     public Integer(BigInteger value) => portableValue = value;
 
-    internal Integer(IOwnedIntegerStorage559 storage) => OwnedStorage559 = storage;
+    internal Integer(IOwnedIntegerStorage storage) => OwnedStorage559 = storage;
 
     public bool TryToDouble(out double result)
     {
@@ -20,21 +23,21 @@ public sealed class Integer : Term
         BigInteger magnitude = BigInteger.Abs(value);
         long width = magnitude.GetBitLength();
 
-        if (width <= 53)
+        if (width <= DoublePrecisionBits)
         {
             result = (double)value;
 
             return true;
         }
 
-        if (width > 1024)
+        if (width > MaximumDoubleIntegerBits)
         {
             result = 0;
 
             return false;
         }
 
-        int shift = (int)width - 53;
+        int shift = (int)width - DoublePrecisionBits;
         BigInteger significant = magnitude >> shift;
         BigInteger remainder = magnitude - (significant << shift), halfway = BigInteger.One << (shift - 1);
         if (remainder > halfway || remainder == halfway && !significant.IsEven)

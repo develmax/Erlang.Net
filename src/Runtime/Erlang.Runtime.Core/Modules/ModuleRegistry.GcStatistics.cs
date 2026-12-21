@@ -152,7 +152,7 @@ public sealed partial class ModuleRegistry
         );
         // A runtime helper does not enroll an opaque C# Host stack in physical
         // guest collection. Existing guest contexts retain their real roots.
-        OwnedBindingKind507 kind = caller.OwnedExecutionEnabled683 ? OwnedBindingKind507.PreparedGuest : OwnedBindingKind507.Opaque;
+        OwnedBindingKind kind = caller.OwnedExecutionEnabled683 ? OwnedBindingKind.PreparedGuest : OwnedBindingKind.Opaque;
 
         return InvokeSelected(
             caller,

@@ -6,7 +6,7 @@ public sealed partial class ProcessRuntime
     private Task RetireCodePurger432()
     {
         SourcePurgeFenceSession? session = sourceCodePurgerSession432;
-        CodePurgerOperation432? invocation = sourceCodePurgerOperation432;
+        CodePurgerOperation? invocation = sourceCodePurgerOperation432;
         sourceCodePurger432 = null;
         sourceCodePurgerImage432 = null;
         sourceCodePurgerReservation432 = null;
@@ -23,7 +23,7 @@ public sealed partial class ProcessRuntime
     {
         try
         {
-            return CodePurgerOwnerFlow432.Start(async () =>
+            return CodePurgerOwnerFlow.Start(async () =>
             {
                 // Rejected on_load has no source-level soft-abort path.
                 await Modules.FinishPurgeAsync(session, session.OnLoad432 is not null).ConfigureAwait(false);

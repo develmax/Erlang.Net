@@ -38,7 +38,7 @@ public sealed partial class FunctionTerm(int arity, Func<ITermExecutionContext, 
         if (arguments.Count != Arity)
             throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadArity), Term.Tuple(this, Cons.From(arguments))));
 
-        return context is ITermInvocationBoundary506 { OwnedInvocationEnabled506: true } boundary
+        return context is ITermInvocationBoundary { OwnedInvocationEnabled506: true } boundary
             ? boundary.InvokeOwnedFunction506(this, arguments)
             : InvokeDirect506(context, arguments);
     }

@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed unsafe partial class NifNativeResourceImage524
+internal sealed unsafe partial class NifNativeResourceImage
 {
     internal NifNativeAllocationOwner AllocationOwner528 => allocations;
 }

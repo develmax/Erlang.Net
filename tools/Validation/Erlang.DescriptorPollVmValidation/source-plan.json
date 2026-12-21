@@ -1,6 +1,6 @@
 {
   "Base": "381868fee71e09c31bf14a21c7dc401e254c466c",
-  "ExpectedProductionSourceTree": "b746f2534ada55c717c4a07889b0e58744b5b8b8",
+  "ExpectedProductionSourceTree": "a84e3067a511c2e253bae8eb9bfa06214068b49a",
   "Inputs": [
     {
       "Path": ".github/workflows/descriptor-poll-validation.yml",
@@ -18,9 +18,9 @@
       "Sha256": "750EBAD6DC0E68585911AADB88502B3F2E671A2BD5EBBD409B3A07A53B615045"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/Descriptors/Polling/DescriptorPollRuntimeLifetime558.cs",
-      "Bytes": 1624,
-      "Sha256": "B63E6D68D8657FD932E08B87785D0107898533C51E2ABC5CCD876C6D7086CCEA"
+      "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/Descriptors/Polling/DescriptorPollRuntimeLifetime.cs",
+      "Bytes": 1618,
+      "Sha256": "64B6FDCEDB8E219BD05D9F7AFDBB32FA5BE9E016FA0CA72C4BD6753B5E709C70"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/Descriptors/Polling/LinuxDescriptorPollNames.cs",
@@ -54,18 +54,18 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ConstructorRollback.cs",
-      "Bytes": 4307,
-      "Sha256": "E73AA8FB3CAFA942744A55C001EC1B76D9C763C94F85782131F039DE86A691D1"
+      "Bytes": 4304,
+      "Sha256": "477603AC50AA59CC19517D5469CABB317D3DC1DE794C1248743B24E300656C4B"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Bytes": 75035,
-      "Sha256": "F21131216E7B5CF1C02A96342D5971B9DBD033E370E2A17CFC44153A47C1D450"
+      "Bytes": 74927,
+      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DescriptorPolling558.cs",
-      "Bytes": 2590,
-      "Sha256": "983F86A88487200E5B0B70BDD932419318F6CBE299383EC58F1F678CDCAE1F3C"
+      "Bytes": 2587,
+      "Sha256": "CB5B79644D6E1404A3B08ABA91A1CB95B2F3E8857349DCD866D881617E73A52C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Halt.cs",
@@ -99,8 +99,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimePorts.cs",
-      "Bytes": 34692,
-      "Sha256": "A6F36060ACB8D0C7D3D1BB2EB8AE65A6007D956C1637B60BEF973F9E11EC4BD4"
+      "Bytes": 34659,
+      "Sha256": "E422B538EC85AA54F302CEDB3BDC1EAF51E36A99E1DB4E4E81226D3154DA34B9"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollFdValidation/DescriptorPollFdValidationNames.cs",
@@ -129,8 +129,8 @@
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollFdValidation/source-plan.json",
-      "Bytes": 6658,
-      "Sha256": "FB30A3A7FAE75559290E44DD95545252C71174A71020FE904D01CA7871D52B11"
+      "Bytes": 6655,
+      "Sha256": "A1064F7BADF667F8B173BA79E623BDA4AA33846E966EF42B20224A9256F3B3E3"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/ADAPTATION.md",
@@ -143,39 +143,39 @@
       "Sha256": "0F6B3C5A715E2D38A424A45F5ECA5A1D24619CA088F13D48F846A2DA4E415347"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/LinuxDescriptorPollProbe1557.cs",
-      "Bytes": 843,
-      "Sha256": "9FE8416A7300F85C2FC5B01A2CA6E355DE662321E87ABF2DE16CA7501838F656"
+      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/LinuxDescriptorPollProbe.cs",
+      "Bytes": 839,
+      "Sha256": "12CAB8ACB4A75DD69A1A28C4F9706000A37F1E60A50AA15601EAE9269C87BD10"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessCases1557.cs",
-      "Bytes": 16678,
-      "Sha256": "D5A7FB28548020D4967F2586147C637D49FF2A9BFB9140E06FBD9F2EBA5CDF7B"
+      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessCases.cs",
+      "Bytes": 16386,
+      "Sha256": "9FF2F66A3ED91EC25046EBE918FC10F6D229B0DF0E54E34CCEA46DDAF8864A0B"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessFixture1557.cs",
-      "Bytes": 2791,
-      "Sha256": "048A8C362BFBD7524BABF5A2344DE6558D30EC70F5403439CA77EC2CCBF67278"
+      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessFixture.cs",
+      "Bytes": 2747,
+      "Sha256": "84F3C17B6B6806765941E98DA7E5473ECD88C21BC14BF70453DF6C76EA418461"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessNames1557.cs",
-      "Bytes": 2596,
-      "Sha256": "B67AF89A0DE0A94C140C3C29EE63C994F685D99EA2A5808F2DE04D3A0D8877BF"
+      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessNames.cs",
+      "Bytes": 2592,
+      "Sha256": "17C5D2F002F31997F6B0A1CA41FF536D6C985695B18A9D78DE06F82A9D71B2B5"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessNative1557.cs",
-      "Bytes": 249,
-      "Sha256": "50BD560D765126F92060C4DD3DCD74BFDA6805CE516E3A5950C06C21F2E438FD"
+      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessNative.cs",
+      "Bytes": 245,
+      "Sha256": "A2902695A425C0224A8CA77C805D9A9803DFB5F6735BA28D41CB7DA74FCB15DC"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessPipe1557.cs",
-      "Bytes": 2437,
-      "Sha256": "9E9961332D8E9BC2BAABC29C0A075A71429AE1DEAB3F11A7D963546B015F5201"
+      "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/PollHarnessPipe.cs",
+      "Bytes": 2409,
+      "Sha256": "034E2D4E9D411D492E917794039304821624DA64F753B5A0270B84551E773D8F"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/harness/Program.cs",
-      "Bytes": 2092,
-      "Sha256": "1266E6AC48D68D4F210FD541FEF0AB740C077E5C88ACB1B370AE969ED920A2DF"
+      "Bytes": 2060,
+      "Sha256": "D73232B036C9C07800B53408FF3DBDDCC5C15A2BF059F9AAE0306F0FC4441617"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/Erlang.DescriptorPollVmValidation.csproj",
@@ -189,28 +189,28 @@
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/existing/WorkerLifecycleNames.cs",
-      "Bytes": 2110,
-      "Sha256": "9BC77EE9637606509811A8B5598F2E1BA8673DBD50CD3F8E9627EF684CABB113"
+      "Bytes": 2107,
+      "Sha256": "53071520CD636BE54C4277B9BACC09832E8A83177A8927006BE946958705A65B"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/harness/PollVmChecks1570.cs",
-      "Bytes": 12370,
-      "Sha256": "9EAB896179BE1AF01BD8CA13469FA48CDE5B4743CF0032EC283D10D65260C4D6"
+      "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/harness/PollVmChecks.cs",
+      "Bytes": 12167,
+      "Sha256": "2AFA350FD3C9F5F85D701749887A9F3732E3A29C048E26A2CDD9006534B6977B"
     },
     {
-      "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/harness/PollVmNames1570.cs",
-      "Bytes": 1555,
-      "Sha256": "D1907A2FE312D8EA33C942443A95BB8BAAF4EF9A32A2E6C2DFBB7165729828F1"
+      "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/harness/PollVmNames.cs",
+      "Bytes": 1551,
+      "Sha256": "28CD97E9D224585443AF93C98B2D2B29D0C85977F290671FB04E61C0EC4E2844"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/harness/Program.cs",
-      "Bytes": 1425,
-      "Sha256": "FC79AD6E36A88F43431CF80677A6B5CD22AE56040D817FD46E768A64746D2AB0"
+      "Bytes": 1409,
+      "Sha256": "07950F60C588D2D870DBD46C6E3C423FD6F55341EC45043E915A7FE61D6D9F4D"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/README.md",
-      "Bytes": 3283,
-      "Sha256": "C05B3B023CE0BAF9AB60B4EFBE801C6A1EF1769D92724719416037485B19B9A1"
+      "Bytes": 3280,
+      "Sha256": "A2F28D8247931A21851B44A23F9330CDE4C287D387E5868723D50C608BEC612B"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollVmValidation/run-ci.py",
@@ -239,13 +239,13 @@
     },
     {
       "Path": "AGENTS.md",
-      "Bytes": 13154,
-      "Sha256": "E6223531E9032B2600FA8865C5D135A6CE157A1045AFF0E403E12B76A9B115C1"
+      "Bytes": 13152,
+      "Sha256": "967B2C56E03DA5C990FF7014D910CBD3AFF217F89BCDFD7A15C55ED11265DA5C"
     },
     {
       "Path": "CHANGELOG.md",
-      "Bytes": 14148,
-      "Sha256": "782E871C78D3BE20A5D5570F63A2FC9F841A26B6DE21B00A5F5C9227445D8B9C"
+      "Bytes": 17571,
+      "Sha256": "1D24C04A4749C4E2D90C23F96FFEC81867A98A567C64C533EC7D9486A215939F"
     },
     {
       "Path": "Directory.Build.props",
@@ -259,8 +259,8 @@
     },
     {
       "Path": "README.md",
-      "Bytes": 9861,
-      "Sha256": "922A3792BD2F5EB70E6E245C03BCEE21E63B64E466762F190DBF2749C927AD81",
+      "Bytes": 3126,
+      "Sha256": "7936D97C44BB81316FCF7C811F17EAFE7F5B34934B3E33079E48201DE48F7132",
       "Scope": "Repository"
     },
     {

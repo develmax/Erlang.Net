@@ -6,17 +6,17 @@ public sealed partial class Mailbox
 {
     private bool closed593;
     internal ProcessRuntime? Runtime593 { get; init; }
-    internal MailboxRetirementTracker593 PayloadRetirements593 { get; } = new();
+    internal MailboxRetirementTracker PayloadRetirements593 { get; } = new();
 
-    private MailboxEntryCustody593? PrepareCustody593(MailboxPublicationScope593? publication)
+    private MailboxEntryCustody? PrepareCustody593(MailboxPublicationScope? publication)
     {
         if (publication is null || Volatile.Read(ref closed593))
             return null;
 
         if (!ReferenceEquals(Runtime593, publication.Runtime))
-            throw new NotSupportedException(ProcessTerm506Names.ForeignRoot);
+            throw new NotSupportedException(ProcessTermNames.ForeignRoot);
 
-        MailboxForkResult593 prepared = publication.Runtime.MailboxRoots593.ForkForPublication(publication, PayloadRetirements593);
+        MailboxForkResult prepared = publication.Runtime.MailboxRoots593.ForkForPublication(publication, PayloadRetirements593);
         if (prepared.Failure is not null)
         {
             // A target that closed during admission remains a dropped send;
@@ -27,13 +27,13 @@ public sealed partial class Mailbox
             ExceptionDispatchInfo.Capture(prepared.Failure).Throw();
         }
 
-        return prepared.Admitted is { } work ? new MailboxEntryCustody593(work) : null;
+        return prepared.Admitted is { } work ? new MailboxEntryCustody(work) : null;
     }
 
     // Preserve both original reflection-visible helper signatures.
     private Term OpaqueCandidate593(Term value) => OpaqueCandidateWithCustody292(value, null, null);
 
-    private Term OpaqueCandidate593(Term value, AtomicsHostCopyTransaction591 transaction)
+    private Term OpaqueCandidate593(Term value, AtomicsHostCopyTransaction transaction)
         => OpaqueCandidateWithCustody292(
             value,
             transaction,
@@ -41,7 +41,7 @@ public sealed partial class Mailbox
             null
         );
 
-    private Term OpaqueCandidateWithCustody292(Term value, MailboxEntryCustody593? custody, IDisposable? operation)
+    private Term OpaqueCandidateWithCustody292(Term value, MailboxEntryCustody? custody, IDisposable? operation)
     {
         if (Runtime593 is not { MessageSnapshotRouteReady593: true } runtime)
             return value;
@@ -49,7 +49,7 @@ public sealed partial class Mailbox
         if (!MailboxValueEscape.RequiresDetach(value))
             return value;
 
-        return AtomicsHostAggregate594.Publish(transaction => OpaqueCandidateWithCustody292(
+        return AtomicsHostAggregate.Publish(transaction => OpaqueCandidateWithCustody292(
             value,
             transaction,
             custody,
@@ -59,8 +59,8 @@ public sealed partial class Mailbox
 
     private Term OpaqueCandidateWithCustody292(
         Term value,
-        AtomicsHostCopyTransaction591 transaction,
-        MailboxEntryCustody593? custody,
+        AtomicsHostCopyTransaction transaction,
+        MailboxEntryCustody? custody,
         IDisposable? operation
     )
     {
@@ -70,22 +70,22 @@ public sealed partial class Mailbox
         if (!MailboxValueEscape.RequiresDetach(value))
             return value;
 
-        using MailboxPreparedLoaderRead292? preparedRead = custody?.BorrowPreparedRead292(runtime, value, operation);
+        using MailboxPreparedLoaderRead? preparedRead = custody?.BorrowPreparedRead292(runtime, value, operation);
         Term portable = preparedRead is null
-            ? OwnedTermDetachedCopy506.CopyAtomics586(
+            ? OwnedTermDetachedCopy.CopyAtomics586(
                 runtime,
                 value,
                 exportHostAtomics586: true,
                 hostCopies591: transaction
             )
-            : OwnedTermDetachedCopy506.CopyMailboxPrepared292(
+            : OwnedTermDetachedCopy.CopyMailboxPrepared292(
                 runtime,
                 value,
                 transaction,
                 preparedRead
             );
 
-        return NativeResourceRoots524.Contains524(portable)
+        return NativeResourceRoots.Contains524(portable)
             ? NativeTermHostScope524.AdmitCurrent524(runtime, portable) : portable;
     }
 

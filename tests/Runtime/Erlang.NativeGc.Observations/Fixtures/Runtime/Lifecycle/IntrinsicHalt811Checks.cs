@@ -12,7 +12,7 @@ public static class IntrinsicHalt811Checks
 
     public static async Task ActualHaltRetiresIntrinsic()
     {
-        ProcessRuntime runtime = OwnedGuest506RuntimeFactory.Create();
+        ProcessRuntime runtime = OwnedGuestRuntimeFactory.Create();
         RuntimeNodeFoundationHostActor? actor = null;
         IDisposable? frame = null, holder = null, reader = null;
         try

@@ -7,7 +7,7 @@ public static class RuntimeBootstrapDistributionProfile429
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(registry);
         if (!ReferenceEquals(runtime.Modules, registry))
-            throw new ArgumentException(InternalDistributionProfile429Names.Foreign, nameof(registry));
+            throw new ArgumentException(InternalDistributionProfileNames.Foreign, nameof(registry));
         runtime.RequireNativePrimitiveRegistration();
         registry.InstallDistributionProfile429(runtime);
     }

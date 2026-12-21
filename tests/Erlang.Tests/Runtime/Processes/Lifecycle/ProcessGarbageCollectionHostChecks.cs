@@ -10,7 +10,7 @@ public static class ProcessGarbageCollectionHostChecks
         {
             try
             {
-                using var witness = new InternalGarbageCollection428HostChecks.PhysicalCollectionWitness(context);
+                using var witness = new InternalGarbageCollectionHostChecks.PhysicalCollectionWitness(context);
                 long majorBefore = witness.Prepare();
                 Require((await runtime.Modules.Call(context, ErlangModuleNames.Module, ProcessGarbageCollectionNames.Function)).Equals(Term.A(ErlangBooleanAtoms.True)));
                 witness.Verify(majorBefore);

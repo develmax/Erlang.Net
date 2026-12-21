@@ -9,7 +9,7 @@ public sealed partial class ProcessRuntime
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
             if (!OperatingSystem.IsWindows() || !Environment.Is64BitProcess)
-                throw new PlatformNotSupportedException(DdllErrorNames416.Profile);
+                throw new PlatformNotSupportedException(DdllErrorNames.Profile);
         }
     }
 

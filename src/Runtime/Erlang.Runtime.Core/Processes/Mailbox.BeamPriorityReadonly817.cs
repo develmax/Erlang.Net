@@ -5,11 +5,11 @@ public sealed partial class Mailbox
     // The sealed source validation has traversed the complete actual immutable
     // family and rejects ALL ReferenceTerm/mutable/native-record descendants.
     // This is not an exemption for arbitrary graphs or a cached guest root.
-    private void BeforeBeamPriorityInsertReadonly817(ReadonlyTraceSource817 source)
+    private void BeforeBeamPriorityInsertReadonly817(ReadonlyTraceSource source)
     {
         source.RequireValidated();
         if (!ReferenceEquals(source.Receiver817.Mailbox, this) || !ReferenceEquals(source.Runtime, Runtime593))
-            throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+            throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
         if (beamSave is not { } save)
             return;
         if (lastPriority is null)

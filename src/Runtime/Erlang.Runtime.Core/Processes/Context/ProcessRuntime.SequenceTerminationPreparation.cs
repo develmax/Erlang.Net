@@ -80,8 +80,8 @@ public sealed partial class ProcessRuntime
     {
         AssertSequenceTracePreparation();
         SequenceTerminationSnapshot snapshot;
-        ProcessTermBorrow506? physical;
-        PreparedSequenceTraceTransport641? pending;
+        ProcessTermBorrow? physical;
+        PreparedSequenceTraceTransport? pending;
         lock (gate)
         {
             if (!processes.TryGetValue(context.Self, out ProcessContext? current) || !ReferenceEquals(current, context)) return null;
@@ -114,7 +114,7 @@ public sealed partial class ProcessRuntime
             );
             if (snapshot.Token is null || snapshot.Count == 0) return null;
             physical = context.SequentialTrace.BorrowPhysical();
-            PreparedSequenceTraceTransport641? existingPending = context.SequentialTrace.Pending;
+            PreparedSequenceTraceTransport? existingPending = context.SequentialTrace.Pending;
             pending = existingPending?.ForkMetadata(
                 existingPending.Token.Flags,
                 existingPending.Token.Serial,
@@ -125,8 +125,8 @@ public sealed partial class ProcessRuntime
         using (physical)
         using (pending)
         {
-            PreparedSequenceTraceTransport641? token = null;
-            RuntimeProcessPayload641? reason641 = null;
+            PreparedSequenceTraceTransport? token = null;
+            RuntimeProcessPayload? reason641 = null;
             var output = new PreparedSequenceTraceOutput?[snapshot.Count];
             var signals = new PreparedMailboxMessage?[snapshot.Count];
             try
@@ -142,10 +142,10 @@ public sealed partial class ProcessRuntime
                         Serial = SequenceTraceParameters.Signed(unchecked(snapshot.Clock + 1)),
                         LastCount = SequenceTraceParameters.Signed(snapshot.LastCount)
                     };
-                    token = PreparedSequenceTraceTransport641.Capture(this, first);
-                    reason641 = RuntimeProcessPayload641.Prepare641(this, null, reason);
+                    token = PreparedSequenceTraceTransport.Capture(this, first);
+                    reason641 = RuntimeProcessPayload.Prepare641(this, null, reason);
                     portableReason = reason641.Value641;
-                    using ModuleLiteralRoots801? exitLiterals = ModuleLiteralRoots801.RetainCombined801(
+                    using ModuleLiteralRoots? exitLiterals = ModuleLiteralRoots.RetainCombined801(
                         [token.LiteralRoots814, reason641.Graph641?.LiteralRoots801]);
                     for (int index = 0; index < signals.Length; index++)
                     {
@@ -160,7 +160,7 @@ public sealed partial class ProcessRuntime
                             signals[index] = await MailboxRoots593.PrepareMailboxMessageAsync(
                                 this,
                                 recipient,
-                                ProcessMessageQueueDataMode411.OffHeap,
+                                ProcessMessageQueueDataMode.OffHeap,
                                 Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), context.Self, exitReason),
                                 exitToken,
                                 exitLiterals

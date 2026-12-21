@@ -33,9 +33,9 @@ internal static partial class BeamRegisterInterpreter
 
     internal static Term ActiveInstructions432()
     {
-        DebugCodeProfile427? profile = ManagedDebugCodeProfile427;
+        DebugCodeProfile? profile = ManagedDebugCodeProfile427;
         if (profile is null || !executionHandler432.Method.Equals(profile.Entry))
-            throw new NotSupportedException(DebugDispatchNames432.Profile);
+            throw new NotSupportedException(DebugDispatchNames.Profile);
 
         return Cons.From(new[] { Term.String(executionHandler432.Method.Name) });
     }

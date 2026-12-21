@@ -7,10 +7,10 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugSame420Names.Foreign, nameof(context));
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugSameNames.Foreign, nameof(context));
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
-            if (arguments.Count != 2) throw new ArgumentException(DebugSame420Names.WrongArguments);
+            if (arguments.Count != 2) throw new ArgumentException(DebugSameNames.WrongArguments);
             Term first = arguments[0], second = arguments[1];
             ArgumentNullException.ThrowIfNull(first);
             ArgumentNullException.ThrowIfNull(second);
@@ -21,7 +21,7 @@ public sealed partial class ProcessRuntime
             if (first is Nil && second is Nil) return true;
             if (first is Integer left && second is Integer right)
             {
-                BigInteger bound = DebugSame420Names.SmallMagnitude;
+                BigInteger bound = DebugSameNames.SmallMagnitude;
 
                 return left.Value >= -bound && left.Value < bound && right.Value >= -bound && right.Value < bound && left.Value == right.Value;
             }

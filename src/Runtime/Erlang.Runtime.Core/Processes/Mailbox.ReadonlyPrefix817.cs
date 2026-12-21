@@ -5,12 +5,12 @@ public sealed partial class Mailbox
     internal void EmitReadonlyAdmission817(Term value, Term? from) => MessageAdmitted?.Invoke(value, from);
 
     // Only metadata/capability acquisition while the genuine source Entry lives.
-    internal ReadonlyTracePrefix817? CaptureReadonlyPrefix817(ProcessContext receiver)
+    internal ReadonlyTracePrefix? CaptureReadonlyPrefix817(ProcessContext receiver)
     {
         lock (gate)
         {
             if (Volatile.Read(ref closed593) || policyMoveReady || pendingSignals428.Count == 0) return null;
-            var nodes = new List<ReadonlyTracePrefixNode817>();
+            var nodes = new List<ReadonlyTracePrefixNode>();
             bool anyAlias = false;
             try
             {
@@ -20,12 +20,12 @@ public sealed partial class Mailbox
                     Entry entry = node.Value;
                     if (entry.PendingBacking || entry.Deferred || entry.TraceToken is not null
                         || entry.DistributionTraceToken is not (null or Nil)) return Abort();
-                    if (entry.Admission?.Target is PendingAliasAdmission817 alias
+                    if (entry.Admission?.Target is PendingAliasAdmission alias
                         && ReferenceEquals(entry.Admission, alias.Callback)
                         && receiver.Runtime.TryGetReadonlyAliasPriority817(alias, receiver, out bool priority)
                         && entry.TraceAdmission && entry.Custody593 is { } custody)
                     {
-                        var source = ReadonlyTraceSource817.CaptureEntry(receiver, custody, entry.Value);
+                        var source = ReadonlyTraceSource.CaptureEntry(receiver, custody, entry.Value);
                         if (source is null) return Abort();
                         try
                         {
@@ -38,7 +38,7 @@ public sealed partial class Mailbox
                         }
                         anyAlias = true;
                     }
-                    else if (entry.Admission?.Target is PendingProcessInfoAdmission817 info
+                    else if (entry.Admission?.Target is PendingProcessInfoAdmission info
                         && ReferenceEquals(entry.Admission, info.Callback)
                         && receiver.Runtime.IsReadonlyInfoAdmission817(info, receiver)) nodes.Add(new(node, null));
                     else return Abort();
@@ -48,22 +48,22 @@ public sealed partial class Mailbox
             }
             catch (Exception primary)
             {
-                ReadonlyTracePrefix817.ReleaseSourceOperations817(nodes, primary);
+                ReadonlyTracePrefix.ReleaseSourceOperations817(nodes, primary);
                 throw;
             }
 
-            ReadonlyTracePrefix817? Abort()
+            ReadonlyTracePrefix? Abort()
             {
                 // Only operation metadata. Actual source work cannot close while
                 // the original Entry owner still lives; native teardown is queued.
-                ReadonlyTracePrefix817.ReleaseSourceOperations817(nodes, null);
+                ReadonlyTracePrefix.ReleaseSourceOperations817(nodes, null);
 
                 return null;
             }
         }
     }
 
-    internal bool IsCurrentReadonlyPrefix817(ProcessContext receiver, ReadonlyTracePrefix817 prefix)
+    internal bool IsCurrentReadonlyPrefix817(ProcessContext receiver, ReadonlyTracePrefix prefix)
     {
         lock (gate)
         {
@@ -75,12 +75,12 @@ public sealed partial class Mailbox
                     || !ReferenceEquals(item.Node.Value.Value, item.Before.Value)
                     || !ReferenceEquals(item.Node.Value.Admission, item.Before.Admission)
                     || !ReferenceEquals(item.Node.Value.Custody593, item.Before.Custody593)) return false;
-                if (item.Before.Admission?.Target is PendingAliasAdmission817 alias)
+                if (item.Before.Admission?.Target is PendingAliasAdmission alias)
                 {
                     if (!receiver.Runtime.TryGetReadonlyAliasPriority817(alias, receiver, out bool priority)
                         || priority != item.Priority817) return false;
                 }
-                else if (item.Before.Admission?.Target is PendingProcessInfoAdmission817 info)
+                else if (item.Before.Admission?.Target is PendingProcessInfoAdmission info)
                 {
                     if (!receiver.Runtime.IsReadonlyInfoAdmission817(info, receiver)) return false;
                 }
@@ -91,7 +91,7 @@ public sealed partial class Mailbox
         }
     }
 
-    internal void AdmitReadonlyPrefix817(ProcessTracing tracing, ReadonlyTracePrefix817 prefix)
+    internal void AdmitReadonlyPrefix817(ProcessTracing tracing, ReadonlyTracePrefix prefix)
     {
         foreach (var item in prefix.Nodes)
         {
@@ -101,7 +101,7 @@ public sealed partial class Mailbox
                 if (Volatile.Read(ref closed593) || policyMoveReady) return;
                 var node = item.Node;
                 if (!ReferenceEquals(node.List, messages) || node.Value.Admission is not { } admission)
-                    throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+                    throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
                 RemovePendingSignal428(node);
                 pending--;
                 mutationRevision++;
@@ -112,7 +112,7 @@ public sealed partial class Mailbox
                 if (priority is null) RemoveNode(node);
                 else
                 {
-                    if (priority.Value != item.Priority817) throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+                    if (priority.Value != item.Priority817) throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
                     promote = priority.Value;
                     if (!promote)
                     {
@@ -135,7 +135,7 @@ public sealed partial class Mailbox
                     if (Volatile.Read(ref closed593)) return;
                     var node = item.Node;
                     if (!ReferenceEquals(node.List, messages) || !node.Value.Control || item.Source is null)
-                        throw new InvalidOperationException(ReadonlyTrace817Names.Invalid);
+                        throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
                     receiveMarkerPriorityRevision++;
                     BeforeBeamPriorityInsertReadonly817(item.Source);
                     BeforeBeamSaveUnlink(node);

@@ -12,19 +12,19 @@ internal sealed partial record BeamLinkedCode
             .Where(operand => operand.Kind == BeamOperandParameters.Integer)
             .Select(operand => operand.Value).Distinct()
             .Select(value => integerConstants.GetOrAdd(value, static number => new Integer(number)))
-            .Where(value => !ProcessTermHeap506.IsImmediateInteger559(value)).ToArray();
+            .Where(value => !ProcessTermHeap.IsImmediateInteger559(value)).ToArray();
 
-    internal void BindNativeInlineIntegers360(FrozenDictionary<BigInteger, Integer> actual, ModuleLiteralDomain800 domain)
+    internal void BindNativeInlineIntegers360(FrozenDictionary<BigInteger, Integer> actual, ModuleLiteralDomain domain)
     {
         Integer[] expected = CaptureInlineIntegerTemplates360();
         if (actual.Count != expected.Length)
-            throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+            throw new InvalidOperationException(ModuleLiteralNames.Invalid);
         foreach (Integer template in expected)
             if (!actual.TryGetValue(template.Value, out Integer? value)
                 || !domain.IsPreparedLiteral800(value) || value.Value != template.Value)
-                throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+                throw new InvalidOperationException(ModuleLiteralNames.Invalid);
         if (Interlocked.CompareExchange(ref inlineIntegerLiterals360, actual, null) is not null)
-            throw new InvalidOperationException(ModuleLiteral800Names.Invalid);
+            throw new InvalidOperationException(ModuleLiteralNames.Invalid);
     }
 
     private Integer ReadIntegerConstant360(BigInteger value)

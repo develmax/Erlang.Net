@@ -3,8 +3,8 @@ namespace Erlang.NifNativeBackend;
 public static class NifNativeFlatDuplicate505HostEntry
 {
     public static Task MaterializedSameReferenceRows()
-        => NifNativeBinaryHostChecks.Run(NifNativeFlatDuplicate505HostChecks.MaterializedSameReferenceRows);
+        => NifNativeBinaryHostChecks.Run(NifNativeFlatDuplicateHostChecks.MaterializedSameReferenceRows);
 
     public static Task FactoryRowsAndPeerEquality()
-        => NifNativeBinaryHostChecks.Run(NifNativeFlatDuplicate505HostChecks.FactoryRowsAndPeerEquality);
+        => NifNativeBinaryHostChecks.Run(NifNativeFlatDuplicateHostChecks.FactoryRowsAndPeerEquality);
 }

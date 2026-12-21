@@ -5,7 +5,7 @@ public sealed partial class ProcessRuntime
     internal void SendTimerSnapshot628(
         Term destination,
         Term message,
-        MailboxPublicationScope593 publication
+        MailboxPublicationScope publication
     )
     {
         // The active timer publication owns the source while the destination

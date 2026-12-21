@@ -16,7 +16,7 @@ internal static class LoaderProcess
         };
         foreach (string argument in arguments)
             start.ArgumentList.Add(argument);
-        using var process = Process.Start(start) ?? throw new IOException("Loader oracle did not start");
+        using var process = Process.Start(start) ?? throw new IOException(LoaderContrastNames.OracleStartFailed);
         using var captureStop = new CancellationTokenSource();
         await using var stdoutFile = File.Create(prefix + ".stdout");
         await using var stderrFile = File.Create(prefix + ".stderr");

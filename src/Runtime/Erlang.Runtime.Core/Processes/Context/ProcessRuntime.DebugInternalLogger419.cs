@@ -5,26 +5,26 @@ public sealed partial class ProcessRuntime
 {
     private void SendDebugInternalWarning419(ProcessContext context)
     {
-        string message = DebugInternalNames419.ProcessPrefix + DebugInternalTermFormatting420.Text(this, context.Self) + DebugInternalNames419.Space;
-        if (IsDistributionAlive) message += DebugInternalNames419.NodePrefix + DebugInternalTermFormatting420.Text(this, NodeAtom) + DebugInternalNames419.Space;
-        message += DebugInternalNames419.EnableMessage;
+        string message = DebugInternalNames.ProcessPrefix + DebugInternalTermFormatting.Text(this, context.Self) + DebugInternalNames.Space;
+        if (IsDistributionAlive) message += DebugInternalNames.NodePrefix + DebugInternalTermFormatting.Text(this, NodeAtom) + DebugInternalNames.Space;
+        message += DebugInternalNames.EnableMessage;
         Term level = WarningMapNative.Value(WarningMapping);
         string tag = WarningMapping switch
         {
-            RuntimeWarningMapping.Info => DebugInternalNames419.InfoMessage,
-            RuntimeWarningMapping.Warning => DebugInternalNames419.WarningMessage,
-            _ => DebugInternalNames419.Error
+            RuntimeWarningMapping.Info => DebugInternalNames.InfoMessage,
+            RuntimeWarningMapping.Warning => DebugInternalNames.WarningMessage,
+            _ => DebugInternalNames.Error
         };
         Term text = Cons.From(Encoding.UTF8.GetBytes(message).Select(value => (Term)Term.I(value)));
-        var origin = new MapTerm([new(Term.A(DebugInternalNames419.Emulator), Term.A(ErlangBooleanAtoms.True)), new(Term.A(DebugInternalNames419.Tag), Term.A(tag))]);
-        var metadata = new MapTerm([new(Term.A(DebugInternalNames419.ErrorLogger),origin),new(Term.A(DebugInternalNames419.GroupLeader),context.GroupLeader),new(Term.A(DebugInternalNames419.Pid),context.Self),new(
-            Term.A(DebugInternalNames419.Time),
+        var origin = new MapTerm([new(Term.A(DebugInternalNames.Emulator), Term.A(ErlangBooleanAtoms.True)), new(Term.A(DebugInternalNames.Tag), Term.A(tag))]);
+        var metadata = new MapTerm([new(Term.A(DebugInternalNames.ErrorLogger),origin),new(Term.A(DebugInternalNames.GroupLeader),context.GroupLeader),new(Term.A(DebugInternalNames.Pid),context.Self),new(
+            Term.A(DebugInternalNames.Time),
             new Integer(ErlangClockState.SystemNanoseconds/(ErlangClockParameters.NanosecondsPerSecond/ErlangClockParameters.MicrosecondsPerSecond))
         )]);
         Term notice = Term.Tuple(
-            Term.A(DebugInternalNames419.Log),
+            Term.A(DebugInternalNames.Log),
             level,
-            Term.String(DebugInternalNames419.Format),
+            Term.String(DebugInternalNames.Format),
             Term.List(text),
             metadata
         );
@@ -54,12 +54,12 @@ public sealed partial class ProcessRuntime
                 notice,
                 null,
                 preserve: true,
-                from: Term.A(DebugInternalNames419.System)
+                from: Term.A(DebugInternalNames.System)
             );
         }
         if (fallback)
         {
-            byte[] bytes = [.. Encoding.UTF8.GetBytes(DebugInternalNames419.NoLogger), .. DebugInternalTermFormatting420.Bytes(this, notice).Span, .. Encoding.UTF8.GetBytes(DebugInternalNames419.Newline)];
+            byte[] bytes = [.. Encoding.UTF8.GetBytes(DebugInternalNames.NoLogger), .. DebugInternalTermFormatting.Bytes(this, notice).Span, .. Encoding.UTF8.GetBytes(DebugInternalNames.Newline)];
             StandardStreams.Write(
                 ErlangStandardStreamNames.StandardError,
                 BitString.FromOwnedBytes(OperatingSystem.IsWindows() ? NativePrintfOutput.Encode(bytes) : bytes)

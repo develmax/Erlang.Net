@@ -41,12 +41,12 @@ public sealed partial class ProcessRuntime
         while (true)
         {
             await using var trap = new StatisticsTrapRequest(this, context);
-            var operation = new RuntimeMicrostateOperation1171();
+            var operation = new RuntimeMicrostateOperation();
             try
             {
                 trap.OwnPreparation1171(operation.Completion);
                 trap.BindPreparationAbort(operation.AbortPreparation);
-                NativeResourceDomain524? auxiliary;
+                NativeResourceDomain? auxiliary;
                 ulong epoch;
                 lock (gate)
                 {
@@ -56,7 +56,7 @@ public sealed partial class ProcessRuntime
                     epoch = checked(++nextMicrostateCapture1171);
                 }
                 operation.CaptureTask = CaptureAsyncAccounting1170Async(context, epoch);
-                RuntimeAsyncAccountingCapture1170? capture = await operation.CaptureTask;
+                RuntimeAsyncAccountingCapture? capture = await operation.CaptureTask;
                 if (auxiliary is not null) await auxiliary.Ready989.WaitAsync(context.Cancellation);
                 string helper = action == RuntimeMicrostateAction.Gather
                     ? StatisticsTrapNames.GatherMicrostates : StatisticsTrapNames.AwaitMicrostates;
@@ -65,7 +65,7 @@ public sealed partial class ProcessRuntime
                 RuntimeMicrostateRequest request = Statistics.Microstates.CreateRequest(action, ActorDispatchCapacity);
                 request.BindRemoteCount1171(capture?.Count ?? 0);
                 request.BindAuxiliary989(auxiliary?.PrepareMicrostate989(request));
-                RuntimeSchedulerAuxiliaryBatch420 batch = actorDispatcher.PrepareAuxiliary420(request.Normal);
+                RuntimeSchedulerAuxiliaryBatch batch = actorDispatcher.PrepareAuxiliary420(request.Normal);
                 operation.Attach(request, batch);
                 request.BindStatisticsTrapLifetime1171(
                     batch,

@@ -16,8 +16,8 @@ public sealed partial class ProcessRuntime
         AssertSequenceTracePreparation();
         while (true)
         {
-            PreparedSequenceTraceTransport641? expected;
-            PreparedSequenceTraceTransport641? source;
+            PreparedSequenceTraceTransport? expected;
+            PreparedSequenceTraceTransport? source;
             lock (gate)
             {
                 expected = context.SequentialTrace.Pending;

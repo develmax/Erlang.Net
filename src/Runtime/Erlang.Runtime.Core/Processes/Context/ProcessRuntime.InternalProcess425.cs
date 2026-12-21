@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private readonly Dictionary<ProcessContext, HashSet<InternalGroupLeaderRequest425>> internalGroupLeaderRequests425 = new();
+    private readonly Dictionary<ProcessContext, HashSet<InternalGroupLeaderRequest>> internalGroupLeaderRequests425 = new();
 
     internal void RequireInternalProcessActor425(ProcessContext context)
     {
@@ -21,9 +21,9 @@ public sealed partial class ProcessRuntime
             lock (gate)
             {
                 if (leader.LocalIdentity is not null && !ReferenceEquals(leader.LocalIdentity, LocalIdentity))
-                    throw new InvalidOperationException(InternalProcessNames425.Foreign);
+                    throw new InvalidOperationException(InternalProcessNames.Foreign);
                 if (target.LocalIdentity is not null && !ReferenceEquals(target.LocalIdentity, LocalIdentity))
-                    throw new InvalidOperationException(InternalProcessNames425.Foreign);
+                    throw new InvalidOperationException(InternalProcessNames.Foreign);
                 if (IsCurrentLocal(target))
                 {
                     if (!processes.TryGetValue(target, out var process) || process.Terminated) return Term.A(ErlangErrorReasons.BadArgument);
@@ -42,8 +42,8 @@ public sealed partial class ProcessRuntime
                 || arguments[2] is not ReferenceTerm reference || !IsCurrentLocal(reference))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             if (leader.LocalIdentity is not null && !ReferenceEquals(leader.LocalIdentity, LocalIdentity))
-                throw new InvalidOperationException(InternalProcessNames425.Foreign);
-            var request = new InternalGroupLeaderRequest425(caller.Self, reference, leader);
+                throw new InvalidOperationException(InternalProcessNames.Foreign);
+            var request = new InternalGroupLeaderRequest(caller.Self, reference, leader);
             if (!processes.TryGetValue(target, out var process) || process.Terminated)
             {
                 ReplyInternalGroupLeader425(request, false);
@@ -87,7 +87,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    private void ReplyInternalGroupLeader425(InternalGroupLeaderRequest425 request, bool alive)
+    private void ReplyInternalGroupLeader425(InternalGroupLeaderRequest request, bool alive)
         => SendSystem(request.Requester, Term.Tuple(request.Reference, Term.A(alive ? ErlangBooleanAtoms.True : ErlangErrorReasons.BadArgument)));
 
     private void FinishInternalGroupLeader425(ProcessContext target)
@@ -137,7 +137,7 @@ public sealed partial class ProcessRuntime
 
     internal Term InternalSystemMonitor425(IReadOnlyList<Term> arguments)
     {
-        if (arguments[0] is not Atom { Name: InternalProcessNames425.Legacy })
+        if (arguments[0] is not Atom { Name: InternalProcessNames.Legacy })
             return ProcessTracing.RefuseNamedMonitor425(arguments[0]);
         if (arguments.Count == 1) return SystemMonitoring.Get();
         lock (gate)
@@ -153,7 +153,7 @@ public sealed partial class ProcessRuntime
             }
             catch (ErlangException error) when (error.Reason is TupleTerm { Items: [Atom { Name: SystemMonitorNames.Unsupported }, _] })
             {
-                throw new NotSupportedException(InternalProcessNames425.PhysicalMonitor, error);
+                throw new NotSupportedException(InternalProcessNames.PhysicalMonitor, error);
             }
         }
     }

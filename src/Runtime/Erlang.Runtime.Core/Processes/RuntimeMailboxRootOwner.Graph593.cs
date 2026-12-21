@@ -1,29 +1,29 @@
 namespace Erlang;
 
-internal sealed partial class RuntimeMailboxRootOwner593
+internal sealed partial class RuntimeMailboxRootOwner
 {
     // Only this entry performs actual producer/header validation and typed
     // graph retention. Caller must execute it before runtime/mailbox monitors.
-    internal MailboxGraphSnapshot593? PrepareGraph(ProcessRuntime runtime, Term completeGraph)
+    internal MailboxGraphSnapshot? PrepareGraph(ProcessRuntime runtime, Term completeGraph)
         => PrepareGraphWithLiteral814(runtime, completeGraph, null);
 
-    internal MailboxGraphSnapshot593? PrepareGraphWithLiteral814(
-        ProcessRuntime runtime, Term completeGraph, ModuleLiteralRoots801? carriedLiteral801)
+    internal MailboxGraphSnapshot? PrepareGraphWithLiteral814(
+        ProcessRuntime runtime, Term completeGraph, ModuleLiteralRoots? carriedLiteral801)
     {
-        MailboxPayloadLease593? roots = CaptureWithLiteral814(runtime, completeGraph, carriedLiteral801);
+        MailboxPayloadLease? roots = CaptureWithLiteral814(runtime, completeGraph, carriedLiteral801);
         if (roots is null)
             return null;
 
         try
         {
-            return new MailboxGraphSnapshot593(runtime, roots);
+            return new MailboxGraphSnapshot(runtime, roots);
         }
         catch (Exception original)
         {
             roots.ReleaseOwner();
             try
             {
-                MailboxRootSettlement593.Settle(roots);
+                MailboxRootSettlement.Settle(roots);
             }
             catch (Exception cleanup)
             {
@@ -37,8 +37,8 @@ internal sealed partial class RuntimeMailboxRootOwner593
     // runtime and cover every native-bearing leaf of the new queue payload.
     // The recipient gets its OWN work item, never an operation reference to
     // another recipient. Thus local exit does not wait for a trace recipient.
-    internal MailboxForkResult593 ForkForRecipient(
-        ProcessRuntime runtime, MailboxGraphSnapshot593? graph, MailboxRetirementTracker593 recipient
+    internal MailboxForkResult ForkForRecipient(
+        ProcessRuntime runtime, MailboxGraphSnapshot? graph, MailboxRetirementTracker recipient
     ) => ForkCore593(
         runtime,
         graph,
@@ -46,8 +46,8 @@ internal sealed partial class RuntimeMailboxRootOwner593
         null
     );
 
-    internal MailboxForkResult593 ForkForPublication(
-        MailboxPublicationScope593 publication, MailboxRetirementTracker593 recipient
+    internal MailboxForkResult ForkForPublication(
+        MailboxPublicationScope publication, MailboxRetirementTracker recipient
     ) => ForkCore593(
         publication.Runtime,
         publication.Graph,
@@ -55,23 +55,23 @@ internal sealed partial class RuntimeMailboxRootOwner593
         publication
     );
 
-    private MailboxForkResult593 ForkCore593(
+    private MailboxForkResult ForkCore593(
         ProcessRuntime runtime,
-        MailboxGraphSnapshot593? graph,
-        MailboxRetirementTracker593 recipient,
-        MailboxPublicationScope593? publication
+        MailboxGraphSnapshot? graph,
+        MailboxRetirementTracker recipient,
+        MailboxPublicationScope? publication
     )
     {
         if (graph is null)
             return default;
 
         if (!ReferenceEquals(graph.Runtime, runtime))
-            return new(null, null, new NotSupportedException(ProcessTerm506Names.ForeignRoot));
+            return new(null, null, new NotSupportedException(ProcessTermNames.ForeignRoot));
 
         // Any failure before registering work has retained no extra graph
         // reference. After registration every unwind returns this specific
         // work token for outside-monitor progress, including scheduling failure.
-        var work = new MailboxPayloadLease593(this);
+        var work = new MailboxPayloadLease(this);
         bool registered = false;
         try
         {

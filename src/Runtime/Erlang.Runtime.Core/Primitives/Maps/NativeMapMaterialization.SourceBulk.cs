@@ -1,16 +1,16 @@
 namespace Erlang;
 
-internal static partial class NativeMapMaterialization505
+internal static partial class NativeMapMaterialization
 {
     internal static MapTerm BuildSourceBulk(
         ProcessRuntime runtime,
         IReadOnlyList<KeyValuePair<Term, Term>> physical,
         HamtViewNode root,
-        HamtHashLeases429 ownership
+        HamtHashLeases ownership
     )
     {
-        var retention = new NifNativeMapHashRetention504(ownership);
-        var layout = new NativeMapMaterializedLayout505(
+        var retention = new NifNativeMapHashRetention(ownership);
+        var layout = new NativeMapMaterializedLayout(
             runtime,
             runtime.NativeMapDomain505(),
             physical,

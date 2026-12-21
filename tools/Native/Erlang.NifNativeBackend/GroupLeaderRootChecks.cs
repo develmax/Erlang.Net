@@ -8,7 +8,7 @@ public static class GroupLeaderRootChecks
         {
             Pid? host = null;
             Pid? stale = null;
-            await using (var runtime = NativeOwned516Profile.Create(owned))
+            await using (var runtime = NativeOwnedProfile.Create(owned))
             {
                 await CpuStatisticsAccess.Actor<Term>(
                     runtime,
@@ -17,7 +17,7 @@ public static class GroupLeaderRootChecks
                     var expected = Foreign();
                     Require(runtime.SetGroupLeader(expected, context.Self));
                     Pid actual = stale = context.GroupLeader;
-                    ProcessTermSequence506 block = Block(actual);
+                    ProcessTermSequence block = Block(actual);
                     Require(ReferenceEquals(block.Owner, context.TermHeap506) && actual.Equals(expected));
                     Require(runtime.SetGroupLeader(actual, context.Self) && ReferenceEquals(context.GroupLeader, actual));
                     host = runtime.GetGroupLeader(context);
@@ -45,7 +45,7 @@ public static class GroupLeaderRootChecks
     {
         foreach (bool owned in new[] { false, true })
         {
-            await using var runtime = NativeOwned516Profile.Create(owned);
+            await using var runtime = NativeOwnedProfile.Create(owned);
             Pid? escaped = null;
             await CpuStatisticsAccess.Actor<Term>(
                 runtime,
@@ -53,11 +53,11 @@ public static class GroupLeaderRootChecks
             {
                 Require(runtime.SetGroupLeader(Foreign(), parent.Self));
                 Pid first = parent.GroupLeader;
-                ProcessTermSequence506 parentBlock = Block(first);
+                ProcessTermSequence parentBlock = Block(first);
                 var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 ProcessContext? childContext = null;
-                ProcessTermSequence506? childBlock = null;
+                ProcessTermSequence? childBlock = null;
                 Exception? childFailure = null;
                 ProcessHandle child = runtime.Spawn(
                     async context =>
@@ -69,9 +69,9 @@ public static class GroupLeaderRootChecks
                         childBlock = Block(value);
                         Require(!ReferenceEquals(parentBlock, childBlock) && ReferenceEquals(childBlock.Owner, context.TermHeap506));
                         Require(value.Equals(first));
-                        NativeOffheapHeader576 parentNode, childNode;
-                        lock (parent.TermHeap506.Gate) parentNode = parent.TermHeap506.RequireNativeOffheapHeader576(parentBlock, NativeOffheapKind576.ExternalPid);
-                        lock (context.TermHeap506.Gate) childNode = context.TermHeap506.RequireNativeOffheapHeader576(childBlock, NativeOffheapKind576.ExternalPid);
+                        NativeOffheapHeader parentNode, childNode;
+                        lock (parent.TermHeap506.Gate) parentNode = parent.TermHeap506.RequireNativeOffheapHeader576(parentBlock, NativeOffheapKind.ExternalPid);
+                        lock (context.TermHeap506.Gate) childNode = context.TermHeap506.RequireNativeOffheapHeader576(childBlock, NativeOffheapKind.ExternalPid);
                         Require(parentNode.Binary == childNode.Binary && childNode.ExternalNode!.Read().References == 2);
                         escaped = runtime.GetGroupLeader(context);
                         ready.TrySetResult();
@@ -115,10 +115,10 @@ public static class GroupLeaderRootChecks
 
     private static Pid Foreign() => new(GroupLeaderRootCaseNames.Node, GroupLeaderRootCaseNames.Id, GroupLeaderRootCaseNames.Creation);
 
-    private static ProcessTermSequence506 Block(Pid value)
+    private static ProcessTermSequence Block(Pid value)
     {
-        Require(ExternalIdentifierTestAccess.Storage(value) is ProcessTermSequence506);
-        var block = (ProcessTermSequence506)ExternalIdentifierTestAccess.Storage(value)!;
+        Require(ExternalIdentifierTestAccess.Storage(value) is ProcessTermSequence);
+        var block = (ProcessTermSequence)ExternalIdentifierTestAccess.Storage(value)!;
         Require(block.AllocationWords526 == GroupLeaderRootCaseNames.ExternalPidWords && block.Count == 0
             && block.Slab.Cells.ReadHeader526(block.AllocationOffset526) == GroupLeaderRootCaseNames.ExternalPidHeader
             && block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + 3) == unchecked((nuint)GroupLeaderRootCaseNames.Id));

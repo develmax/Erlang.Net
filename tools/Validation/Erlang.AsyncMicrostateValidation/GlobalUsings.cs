@@ -1,3 +1,3 @@
 global using Erlang;
 global using System.Diagnostics.CodeAnalysis;
-global using NativeResource524Checks = Erlang.Validation.AsyncMicrostates.RemoteMsaccNegativeChecks;
+global using NativeResourceLifetimeChecks = Erlang.Validation.AsyncMicrostates.RemoteMsaccNegativeChecks;

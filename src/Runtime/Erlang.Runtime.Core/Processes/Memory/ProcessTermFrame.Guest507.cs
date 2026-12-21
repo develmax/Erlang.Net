@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermFrame506
+internal sealed partial class ProcessTermFrame
 {
     // Logical root-slot identifiers, not physical heap/stack capacity.
     internal int IssuedRootSlotIds507
@@ -21,7 +21,7 @@ internal sealed partial class ProcessTermFrame506
             requireOutsideHeap: false
         )) return value;
         value = owner.CanonicalizeEmptyTuple803(value);
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner, value);
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, value);
         lock (owner.Gate)
         {
             using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
@@ -38,10 +38,10 @@ internal sealed partial class ProcessTermFrame506
     internal Term CreateTupleInto507(int slot, IReadOnlyList<Term> children)
     {
         if (children is not Term[] input)
-            throw new ArgumentException(OwnedBoundary507Names.ArraySnapshotRequired, nameof(children));
+            throw new ArgumentException(OwnedBoundaryNames.ArraySnapshotRequired, nameof(children));
         Term[] copied = (Term[])input.Clone();
         lock (owner.Gate) ValidateSlot(slot);
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner, new TupleTerm(copied));
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, new TupleTerm(copied));
         lock (owner.Gate)
         {
             using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
@@ -58,7 +58,7 @@ internal sealed partial class ProcessTermFrame506
     internal Term CreateConsInto507(int slot, Term head, Term tail)
     {
         lock (owner.Gate) ValidateSlot(slot);
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner, new TupleTerm([head, tail]));
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, new TupleTerm([head, tail]));
         lock (owner.Gate)
         {
             using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
@@ -76,9 +76,9 @@ internal sealed partial class ProcessTermFrame506
     {
         lock (owner.Gate) ValidateSlot(slot);
         value = owner.CanonicalizeEmptyTuple803(value);
-        using ModuleLiteralRoots801? literalRoots = ModuleLiteralRoots801.Capture801(owner, value);
-        ProcessTermFrame506 construction;
-        ProcessTermConstruction514 custody;
+        using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, value);
+        ProcessTermFrame construction;
+        ProcessTermConstruction custody;
         lock (owner.Gate)
         {
             using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
@@ -86,10 +86,10 @@ internal sealed partial class ProcessTermFrame506
             owner.ValidateGuestGraph507(value);
             if (owner.IsAuthenticatedLiteral801(value) || value is Pid or PortTerm && !owner.CanOwnExternalIdentifier(value)
                 || owner.IsOwnedLocal(value) || owner.IsLoaderMapKeys565(value) || owner.IsLiteralFloat556(value)
-                || owner.IsLiteralInteger559(value) || ProcessTermHeap506.IsImmediateInteger559(value)
+                || owner.IsLiteralInteger559(value) || ProcessTermHeap.IsImmediateInteger559(value)
                 || value is BitString candidate && !owner.IsNativeResourceBinary577(candidate) && !owner.CanOwnHeapBitString(candidate) && !owner.CanOwnOrdinaryBinary(candidate)
                 || value is ReferenceTerm && !owner.IsLocalPidReference775(value) && !owner.IsOrdinaryLocalReference562(value) && !owner.IsNativeMagicReference576(value) && !owner.CanOwnExternalIdentifier(value)
-                || value is not (TupleTerm or Cons or MapTerm or FloatTerm or Integer or ReferenceTerm or BitString or FunctionTerm or Pid or PortTerm or NativeRecordTerm or HamtBitmapTerm429)
+                || value is not (TupleTerm or Cons or MapTerm or FloatTerm or Integer or ReferenceTerm or BitString or FunctionTerm or Pid or PortTerm or NativeRecordTerm or HamtBitmapTerm)
                 || value is TupleTerm { Items.Count: 0 } || value is MapTerm { Entries.Count: 0 })
             {
                 PublishRoot512(slot, value);
@@ -108,8 +108,8 @@ internal sealed partial class ProcessTermFrame506
             }
         }
         using (construction)
-        using (PreparedMapGraph517 maps = owner.PrepareMapGraph517(value, true))
-        using (PreparedMapGraphUse517 admitted = maps.AdmitBuilds517())
+        using (PreparedMapGraph maps = owner.PrepareMapGraph517(value, true))
+        using (PreparedMapGraphUse admitted = maps.AdmitBuilds517())
         {
             Term adopted;
             lock (owner.Gate)

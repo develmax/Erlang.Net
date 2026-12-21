@@ -98,8 +98,8 @@ internal static class DetsBackendChecks
         {
             File.Copy(legacy, Path.Combine(output, Path.GetFileName(legacy)));
         }
-        await using ProcessRuntime runtime = await KernelBootOriginal453Runtime.Create(
-            RegexNative411Access.Admission(),
+        await using ProcessRuntime runtime = await KernelBootOriginalRuntime.Create(
+            RegexNativeAccess.Admission(),
             (owner, registry) =>
         {
             owner.InitializeModulesAsync(_ =>

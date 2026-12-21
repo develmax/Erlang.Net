@@ -32,7 +32,7 @@ internal static class SequenceTraceRegistrations
             ErlangModuleNames.Module,
             SequenceTraceNames.SystemFlag,
             2,
-            (context, arguments) => RuntimeSystemFlag504.TrySet(arguments[0], out Term flagResult)
+            (context, arguments) => RuntimeSystemFlag.TrySet(arguments[0], out Term flagResult)
             ? ValueTask.FromResult(flagResult)
             : arguments[0] is Atom { Name: RuntimeMultiSchedulingNames.Flag }
             ? context.Runtime.ChangeMultiScheduling(context, arguments[1])
@@ -50,7 +50,7 @@ internal static class SequenceTraceRegistrations
             ? context.Runtime.SetPublicSchedulerWallTime(context, arguments[1])
             : arguments[0] is Atom { Name: ProcessSchedulerNames.Online }
             ? context.Runtime.ChangeSchedulersOnline(context, arguments[1])
-            : arguments[0] is Atom { Name: CodePurgerNames432.Outstanding }
+            : arguments[0] is Atom { Name: CodePurgerNames.Outstanding }
             ? ValueTask.FromResult(context.Runtime.ExchangeSystemRequestWindow432(context, arguments[1]))
             : CpuTopologyStateRegistrations.TrySystemFlag(
                 context,
@@ -71,18 +71,18 @@ internal static class SequenceTraceRegistrations
             ? ValueTask.FromResult(multiSchedulingInfo)
             : arguments[0] is Atom { Name: RuntimeSystemLoggerNames.Flag }
             ? ValueTask.FromResult(context.Runtime.ReadSystemLogger())
-            : arguments[0] is Atom { Name: ProcessMessageQueueDataNames411.Flag }
-            ? ValueTask.FromResult<Term>(ProcessMessageQueueData411.Atom(ProcessMessageQueueData411.Default))
+            : arguments[0] is Atom { Name: ProcessMessageQueueDataNames.Flag }
+            ? ValueTask.FromResult<Term>(ProcessMessageQueueData.Atom(ProcessMessageQueueData.Default))
             : arguments[0] is Atom { Name: ProcessFullSweepNames.Flag }
             ? ValueTask.FromResult<Term>(Term.Tuple(Term.A(ProcessFullSweepNames.Flag), Term.I(context.Runtime.DefaultFullSweepAfter)))
             : arguments[0] is Atom { Name: AtomRegistryInfoNames.AtomCount }
             ? ValueTask.FromResult<Term>(Term.I(context.Runtime.AtomCount))
             : arguments[0] is Atom { Name: AtomRegistryInfoNames.AtomLimit }
             ? ValueTask.FromResult<Term>(Term.I(context.Runtime.AtomLimit))
-            : arguments[0] is Atom { Name: RuntimeDriverSystemInfoNames1195.ThreadPoolSize }
+            : arguments[0] is Atom { Name: RuntimeDriverSystemInfoNames.ThreadPoolSize }
             ? ValueTask.FromResult(context.Runtime.ReadDriverThreadPoolSize1195(context))
             : arguments[0] is Atom { Name: RuntimeLocalNodeAdmissionNames.Creation } ? ValueTask.FromResult<Term>(Term.I(context.Runtime.LocalIdentity.Snapshot.Creation))
-            : arguments[0] is Atom { Name: CodePurgerNames432.Outstanding }
+            : arguments[0] is Atom { Name: CodePurgerNames.Outstanding }
             ? ValueTask.FromResult(context.Runtime.ReadSystemRequestWindow432(context))
             : context.Runtime.TryReadVmBuildMetadata(arguments[0], out Term buildInfo)
             ? ValueTask.FromResult(buildInfo)

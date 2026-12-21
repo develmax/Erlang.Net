@@ -35,19 +35,19 @@ internal sealed partial class BeamPassCompiler
         while (true)
         {
             object scanned = input.Scan(location, Empty);
-            if (scanned is object[] { Length: 2 } end && end[0] is "eof")
+            if (scanned is object[] { Length: 2 } end && end[0] is PassEof)
             {
                 forms.Add(end);
                 break;
             }
 
-            if (scanned is not object[] { Length: 3 } tokens || tokens[0] is not "ok")
+            if (scanned is not object[] { Length: 3 } tokens || tokens[0] is not PassOk)
             {
                 throw PassDiagnostics.ParseFailed(Show(scanned), input.Offset(location));
             }
 
             object parsed = Pass_erl_parse.Run_parse_form_1(tokens[1]);
-            if (parsed is not object[] { Length: 2 } form || form[0] is not "ok")
+            if (parsed is not object[] { Length: 2 } form || form[0] is not PassOk)
             {
                 throw PassDiagnostics.ParseFailed(Show(parsed), input.Offset(location));
             }
@@ -70,14 +70,14 @@ internal sealed partial class BeamPassCompiler
         var source = new StringBuilder();
         foreach (object form in Each(pipeline.code))
         {
-            if (form is object[] { Length: 2 } marker && marker[0] is "eof" or "warning"
-                || form is object[] { Length: 4 } attribute && attribute[0] is "attribute" && attribute[2] is "file")
+            if (form is object[] { Length: 2 } marker && marker[0] is PassEof or PassWarning
+                || form is object[] { Length: 4 } attribute && attribute[0] is PassAttribute && attribute[2] is PassFile)
             {
                 continue;
             }
 
             object text = Pass_erl_pp.ManagedForm(form, Empty);
-            source.Append(Chars(Builtin("lists", "flatten", [text])));
+            source.Append(Chars(Builtin(PassLists, PassFlatten, [text])));
         }
 
         return Parser.ParseTransformedForms(source.ToString());

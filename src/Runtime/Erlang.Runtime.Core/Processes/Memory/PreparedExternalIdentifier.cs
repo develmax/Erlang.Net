@@ -3,7 +3,7 @@ namespace Erlang;
 internal sealed class PreparedExternalIdentifier : IDisposable
 {
     internal PhysicalNodeLease Node { get; }
-    internal NativeOffheapKind576 Kind { get; }
+    internal NativeOffheapKind Kind { get; }
     internal nuint[] Data { get; }
 
     internal PreparedExternalIdentifier(ProcessRuntime runtime, Term source)
@@ -14,17 +14,17 @@ internal sealed class PreparedExternalIdentifier : IDisposable
         switch (source)
         {
             case Pid pid:
-                Kind = NativeOffheapKind576.ExternalPid;
+                Kind = NativeOffheapKind.ExternalPid;
                 snapshot = pid.WireIdentity;
                 Data = NativeWordLayout.Encode64(pid.Id);
                 break;
             case PortTerm port:
-                Kind = NativeOffheapKind576.ExternalPort;
+                Kind = NativeOffheapKind.ExternalPort;
                 snapshot = port.WireIdentity;
                 Data = NativeWordLayout.Encode64(port.Id);
                 break;
             case ReferenceTerm reference:
-                Kind = NativeOffheapKind576.ExternalReference;
+                Kind = NativeOffheapKind.ExternalReference;
                 snapshot = reference.WireIdentity;
                 uint[] numbers = reference.Words.ToArray();
                 Data = NativeWordLayout.PackUints(new uint[] { (uint)numbers.Length }.Concat(numbers).ToArray());

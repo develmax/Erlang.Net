@@ -18,7 +18,7 @@ internal static class MultiSchedulingProbeNames
     internal const string Binding = "scheduler";
     internal const string Cpu = "Cpu";
     internal const string Io = "Io";
-    internal const string Kind = "Erlang.DirtyNativeKind419";
+    internal const string Kind = "Erlang.DirtyNativeKind";
     internal const string Schedule = "ScheduleDirtyNative419";
     internal const string DirtyOwner = "dirtyNative419";
     internal const string Paused = "schedulingPaused";

@@ -15,9 +15,9 @@ public sealed class TupleTerm : Term
         get;
     }
 
-    internal IOwnedTermSequence506? OwnedStorage506 => Items as IOwnedTermSequence506;
+    internal IOwnedTermSequence? OwnedStorage506 => Items as IOwnedTermSequence;
 
-    internal TupleTerm(IOwnedTermSequence506 owned)
+    internal TupleTerm(IOwnedTermSequence owned)
     {
         Items = owned;
     }

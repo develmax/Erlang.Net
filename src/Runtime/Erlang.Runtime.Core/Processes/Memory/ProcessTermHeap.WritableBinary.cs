@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     private nint writableOffHeap;
 
@@ -9,7 +9,7 @@ internal sealed partial class ProcessTermHeap506
         lock (Gate)
         {
             if (!ReferenceEquals(owner.WritableBinding, binding)) return false;
-            var node = RequireNativeOffheapHeader576(binding.BinRef.Block, NativeOffheapKind576.BinaryReference);
+            var node = RequireNativeOffheapHeader576(binding.BinRef.Block, NativeOffheapKind.BinaryReference);
             if (!ReferenceEquals(node, binding.BinRef) || !ReferenceEquals(node.OrdinaryBinary, owner))
                 throw new InvalidOperationException(NativeWritableBinaryLayout.Invalid);
             var state = owner.WritableState;
@@ -24,7 +24,7 @@ internal sealed partial class ProcessTermHeap506
     }
 
     internal BitString? AppendWritableBinary(
-        OwnedTermInvocation506 invocation,
+        OwnedTermInvocation invocation,
         BitString source,
         byte[] complete,
         int totalBits,
@@ -35,20 +35,20 @@ internal sealed partial class ProcessTermHeap506
         {
             cancellation.ThrowIfCancellationRequested();
             ObjectDisposedException.ThrowIf(closing, this);
-            if (source.OwnedStorage577 is not ProcessTermSequence506 original || !ReferenceEquals(original.Owner, this)) return null;
-            ResourceBinaryDescriptor577 descriptor = RequireResourceBitsDescriptor577(original);
+            if (source.OwnedStorage577 is not ProcessTermSequence original || !ReferenceEquals(original.Owner, this)) return null;
+            ResourceBinaryDescriptor descriptor = RequireResourceBitsDescriptor577(original);
             OrdinaryBinaryBacking? owner = descriptor.BinRef.OrdinaryBinary;
             if (owner?.WritableBinding is not { } binding || !ReferenceEquals(binding.Heap, this)
                 || !ReferenceEquals(binding.BinRef, descriptor.BinRef) || !owner.IsWritable) return null;
             int sourceOffset = original.AllocationOffset526;
-            nuint oldBase = original.Slab.Cells.ReadNumeric556(sourceOffset + ResourceBinary577Names.BaseWord);
-            if ((oldBase & ResourceBinary577Names.FlagMask) != NativeWritableBinaryLayout.CurrentWriter) return null;
-            ResourceBitsRead577 read = ReadResourceBits577(original);
+            nuint oldBase = original.Slab.Cells.ReadNumeric556(sourceOffset + ResourceBinaryNames.BaseWord);
+            if ((oldBase & ResourceBinaryNames.FlagMask) != NativeWritableBinaryLayout.CurrentWriter) return null;
+            ResourceBitsRead read = ReadResourceBits577(original);
             if (read.BitOffset != 0 || totalBits < read.BitLength || complete.Length != checked((totalBits + 7) / 8))
                 throw new InvalidOperationException(NativeWritableBinaryLayout.Invalid);
             if (totalBits == read.BitLength) return source;
-            using ProcessTermFrame506 staging = Enter();
-            ProcessTermConstruction514 custody = staging.BeginConstruction514(source);
+            using ProcessTermFrame staging = Enter();
+            ProcessTermConstruction custody = staging.BeginConstruction514(source);
             custody.PrepareResourceBitsTracking577();
             resourceBits577.EnsureCapacity(checked(resourceBits577.Count + 1));
             var state = owner.WritableState;
@@ -56,7 +56,7 @@ internal sealed partial class ProcessTermHeap506
             if (complete.Length > capacity)
             {
                 double desired = complete.Length <= BinaryBackingParameters.LargeGrowthThreshold
-                    ? complete.Length * 2d : complete.Length * BinaryBackingParameters.LargeGrowthFactor;
+                    ? complete.Length * BinaryBackingParameters.SmallGrowthFactor : complete.Length * BinaryBackingParameters.LargeGrowthFactor;
                 if (desired > Array.MaxLength) throw new ErlangException(ErlangErrorReasons.SystemLimit);
                 capacity = (int)desired;
             }
@@ -69,16 +69,16 @@ internal sealed partial class ProcessTermHeap506
             nuint[] oldFlags = [oldBase & ~NativeWritableBinaryLayout.Mutable];
             nuint[] nextFlags = [mutation.PointerCell[0] + (nuint)System.Runtime.InteropServices.Marshal.SizeOf<OrdinaryBinaryHeader>() | NativeWritableBinaryLayout.CurrentWriter];
             nuint[] nextEnd = [(nuint)totalBits];
-            nuint origin = (nuint)descriptor.BinRef.Address | ResourceBinary577Names.BoxedTag;
-            ProcessTermSequence506? block = null;
-            ResourceBinaryDescriptor577? created = null;
+            nuint origin = (nuint)descriptor.BinRef.Address | ResourceBinaryNames.BoxedTag;
+            ProcessTermSequence? block = null;
+            ResourceBinaryDescriptor? created = null;
             try
             {
                 // Start with the old valid range so all fallible root publication
                 // can finish BEFORE touching writer flags, payload or pointers.
                 block = AllocateEncoded526(
                     [],
-                    [ResourceBinary577Names.Header],
+                    [ResourceBinaryNames.Header],
                     [(nuint)descriptor.Data | NativeWritableBinaryLayout.CurrentWriter, 0, (nuint)read.BitLength, origin]
                 );
                 created = new(
@@ -96,9 +96,9 @@ internal sealed partial class ProcessTermHeap506
                 invocation.HoldGuestResult507(result);
                 cancellation.ThrowIfCancellationRequested();
                 owner.CommitMutation(mutation, binding);
-                original.Slab.Cells.WriteNumeric556(oldFlags, sourceOffset + ResourceBinary577Names.BaseWord);
-                block.Slab.Cells.WriteNumeric556(nextFlags, block.AllocationOffset526 + ResourceBinary577Names.BaseWord);
-                block.Slab.Cells.WriteNumeric556(nextEnd, block.AllocationOffset526 + ResourceBinary577Names.EndWord);
+                original.Slab.Cells.WriteNumeric556(oldFlags, sourceOffset + ResourceBinaryNames.BaseWord);
+                block.Slab.Cells.WriteNumeric556(nextFlags, block.AllocationOffset526 + ResourceBinaryNames.BaseWord);
+                block.Slab.Cells.WriteNumeric556(nextEnd, block.AllocationOffset526 + ResourceBinaryNames.EndWord);
 
                 return result;
             }

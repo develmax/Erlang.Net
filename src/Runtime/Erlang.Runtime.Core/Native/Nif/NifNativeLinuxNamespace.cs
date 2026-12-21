@@ -6,10 +6,10 @@ internal sealed unsafe class NifNativeLinuxNamespace : IDisposable
 {
     private readonly object gate = new();
     private readonly NifNativeLinuxBridgeInput bridge;
-    private readonly NifNativeVmEnvironmentAllocator709 allocator;
+    private readonly NifNativeVmEnvironmentAllocator allocator;
     private readonly nint identity;
     private NifNativeLinuxReallocationExtension? reallocation;
-    private NifNativeLinuxMutex795? mutexes795;
+    private NifNativeLinuxMutex? mutexes795;
     private NifNativeBridgeTable* table;
     private nint library;
     private int capsules;
@@ -34,7 +34,7 @@ internal sealed unsafe class NifNativeLinuxNamespace : IDisposable
             var register = (delegate* unmanaged[Cdecl]<NifNativeBridgeTable*, int>)NifNativeLinuxNamespaceApi.Symbol(library, NifNativeNames.BridgeRegister);
             if (register(table) != 0)
                 throw new InvalidOperationException(NifNativeDiagnostics.BridgeContract);
-            mutexes795 = NifNativeLinuxMutex795.TryBind(runtime.NativeAllocationDomain, library);
+            mutexes795 = NifNativeLinuxMutex.TryBind(runtime.NativeAllocationDomain, library);
             Reader = NifNativeLinuxNamespaceApi.Symbol(library, NifNativeNames.BridgeReadTerm);
         }
         catch (Exception creationFailure)

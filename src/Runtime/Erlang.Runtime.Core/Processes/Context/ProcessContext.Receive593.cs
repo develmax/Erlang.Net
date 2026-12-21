@@ -2,24 +2,24 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    internal ValueTask<T?> ReceiveSourceSelecting593<T>(ISourceMailboxSelector593<T> matcher, Term? timeout = null)
+    internal ValueTask<T?> ReceiveSourceSelecting593<T>(ISourceMailboxSelector<T> matcher, Term? timeout = null)
         where T : class
     {
         if (!ReferenceEquals(matcher.Context, this))
-            throw new InvalidOperationException(MailboxCustody593Names.InvalidReceiveAdmission);
-        MailboxSelectionAdmission593? admission = MailboxSelectionAdmission593.Source(this, matcher);
+            throw new InvalidOperationException(MailboxCustodyNames.InvalidReceiveAdmission);
+        MailboxSelectionAdmission? admission = MailboxSelectionAdmission.Source(this, matcher);
 
         return ReceiveAdmittedSelecting593(
             value => admission is null ? matcher.Select(value) : admission.InvokeSource(matcher, value), timeout, admission);
     }
 
     internal ValueTask<T?> ReceiveBeamPure593<T>(
-        Func<Term, T?> select, Term? timeout, MailboxSelectionAdmission593? admission
+        Func<Term, T?> select, Term? timeout, MailboxSelectionAdmission? admission
     ) where T : class
         => ReceiveAdmittedSelecting593(value => ValueTask.FromResult(select(value)), timeout, admission);
 
     private async ValueTask<T?> ReceiveAdmittedSelecting593<T>(
-        Func<Term, ValueTask<T?>> select, Term? timeout, MailboxSelectionAdmission593? admission
+        Func<Term, ValueTask<T?>> select, Term? timeout, MailboxSelectionAdmission? admission
     ) where T : class
     {
         Runtime.ThrowIfHalted();
@@ -41,7 +41,7 @@ public sealed partial class ProcessContext
         {
             try
             {
-                (selected as IGuestMailboxSelection593)?.Dispose();
+                (selected as IGuestMailboxSelection)?.Dispose();
             }
             catch (Exception cleanup)
             {
@@ -55,11 +55,11 @@ public sealed partial class ProcessContext
 
     internal void PublishSourceReceiveBindings593(IEnumerable<Term> values)
     {
-        OwnedTermInvocation506? active = CurrentOwned506;
+        OwnedTermInvocation? active = CurrentOwned506;
         if (active is not { CanBorrow507: true, IsDisposed: false }
-            || active.BindingKind507 is not (OwnedBindingKind507.CompilerGuest or OwnedBindingKind507.PreparedGuest)
+            || active.BindingKind507 is not (OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest)
             || !active.OwnsContext507(this) || !RuntimeActorExecutionTurn.IsOwnedBy(this))
-            throw new InvalidOperationException(MailboxCustody593Names.InvalidReceiveAdmission);
+            throw new InvalidOperationException(MailboxCustodyNames.InvalidReceiveAdmission);
 
         foreach (Term value in values)
             active.Frame.AdoptExpression511(value);

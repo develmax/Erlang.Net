@@ -86,7 +86,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
         }
     }
 
-    internal void DetachWritable(NativeOffheapHeader576 binRef)
+    internal void DetachWritable(NativeOffheapHeader binRef)
     {
         lock (gate)
         {
@@ -171,7 +171,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
             header->Flags = mutation.Flags;
             header->ApparentSize = mutation.Apparent;
             mutationGeneration = next;
-            binding.BinRef.Block.Slab.Cells.WriteNumeric556(mutation.PointerCell, binding.BinRef.Block.AllocationOffset526 + NativeOffheap576Names.BinaryWord);
+            binding.BinRef.Block.Slab.Cells.WriteNumeric556(mutation.PointerCell, binding.BinRef.Block.AllocationOffset526 + NativeOffheapNames.BinaryWord);
             if ((mutation.Flags & NativeWritableBinaryLayout.Writable) == 0) writableBinding = null;
             if (replacement != 0) NativeMemory.Free((void*)previous);
         }

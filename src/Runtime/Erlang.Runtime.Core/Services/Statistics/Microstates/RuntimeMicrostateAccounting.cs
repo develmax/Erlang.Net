@@ -142,7 +142,7 @@ internal sealed partial class RuntimeMicrostateAccounting
             record.Active = true;
             if (EnabledFor(record))
             {
-                record.LastCounter = ErlangClockUnits413.PerformanceCounter;
+                record.LastCounter = ErlangClockUnits.PerformanceCounter;
                 record.State = state;
             }
             else if (!record.Managed && Volatile.Read(ref instrumentationEnabled) != 0)
@@ -158,7 +158,7 @@ internal sealed partial class RuntimeMicrostateAccounting
     {
         lock (gate)
         {
-            if (EnabledFor(record)) Flush(record, ErlangClockUnits413.PerformanceCounter);
+            if (EnabledFor(record)) Flush(record, ErlangClockUnits.PerformanceCounter);
             record.Active = false;
 
             return record.State;
@@ -180,7 +180,7 @@ internal sealed partial class RuntimeMicrostateAccounting
             }
             if (previous != state)
             {
-                Flush(record, ErlangClockUnits413.PerformanceCounter);
+                Flush(record, ErlangClockUnits.PerformanceCounter);
                 record.State = state;
             }
 

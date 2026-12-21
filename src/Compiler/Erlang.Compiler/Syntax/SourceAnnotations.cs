@@ -2,6 +2,9 @@ namespace Erlang.Compiler;
 
 internal static class SourceAnnotations
 {
+    private const string AnnotationLocation = "location";
+    private const string AnnotationText = "text";
+
     private const string QuotedMaybe = "'" + ErlangKeywords.Maybe + "'";
     private const string QuotedElse = "'" + ErlangKeywords.Else + "'";
 
@@ -37,8 +40,8 @@ internal static class SourceAnnotations
 
     private static Term WithTextAnnotation(Term location, string spelling) =>
         Term.List(
-            Term.Tuple(Term.A("text"), Term.String(spelling)),
-            Term.Tuple(Term.A("location"), location)
+            Term.Tuple(Term.A(AnnotationText), Term.String(spelling)),
+            Term.Tuple(Term.A(AnnotationLocation), location)
         );
 
     internal static Term Annotation(Token token, string source)

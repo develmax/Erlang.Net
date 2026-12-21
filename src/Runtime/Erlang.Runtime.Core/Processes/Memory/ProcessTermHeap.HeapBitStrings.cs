@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class ProcessTermHeap506
+internal sealed partial class ProcessTermHeap
 {
     internal bool CanOwnHeapBitString(BitString source)
         => source.ResourceBacking577.NativeStorage524 is null
@@ -8,7 +8,7 @@ internal sealed partial class ProcessTermHeap506
             && source.BitLength is >= 0 and <= HeapBitStringLayout.MaximumBytes * HeapBitStringLayout.BitsPerByte
             && !runtime.IsSharingLiteral425(source);
 
-    internal BitString CreateHeapBitString(BitString source, ProcessTermConstruction514 construction)
+    internal BitString CreateHeapBitString(BitString source, ProcessTermConstruction construction)
     {
         if (!Monitor.IsEntered(Gate) || !construction.Contains(source) || !CanOwnHeapBitString(source))
             throw new InvalidOperationException(HeapBitStringLayout.Invalid);
@@ -22,7 +22,7 @@ internal sealed partial class ProcessTermHeap506
                 * HeapBitStringLayout.BitsPerByte;
             words[HeapBitStringLayout.SizeWords + index / IntPtr.Size] |= (nuint)bytes[index] << shift;
         }
-        ProcessTermSequence506 block = AllocateEncoded526([], [HeapBitStringLayout.Header(bits)], words);
+        ProcessTermSequence block = AllocateEncoded526([], [HeapBitStringLayout.Header(bits)], words);
         try
         {
             var result = new BitString(block);
@@ -37,7 +37,7 @@ internal sealed partial class ProcessTermHeap506
         }
     }
 
-    internal int ReadHeapBitLength(ProcessTermSequence506 block)
+    internal int ReadHeapBitLength(ProcessTermSequence block)
     {
         if (LiteralDomain800 is { IsSealed800: true } domain)
         {
@@ -48,11 +48,11 @@ internal sealed partial class ProcessTermHeap506
         lock (Gate) return RequireHeapBitLength(block);
     }
 
-    private int RequireHeapBitLength(ProcessTermSequence506 block)
+    private int RequireHeapBitLength(ProcessTermSequence block)
     {
         if (!ReferenceEquals(block.Owner, this) || !blocks.TryGetValue(block.Identity, out var current)
             || !ReferenceEquals(block, current))
-            throw new ObjectDisposedException(nameof(ProcessTermSequence506));
+            throw new ObjectDisposedException(nameof(ProcessTermSequence));
         if (block.Count != 0 || block.HeaderWords526 != HeapBitStringLayout.HeaderWords
             || block.RawPayloadWords556 < HeapBitStringLayout.SizeWords)
             throw new InvalidOperationException(HeapBitStringLayout.Invalid);
@@ -67,7 +67,7 @@ internal sealed partial class ProcessTermHeap506
         return bits;
     }
 
-    internal byte ReadHeapBitByte(ProcessTermSequence506 block, int index)
+    internal byte ReadHeapBitByte(ProcessTermSequence block, int index)
     {
         if (LiteralDomain800 is { IsSealed800: true } domain)
         {
@@ -78,7 +78,7 @@ internal sealed partial class ProcessTermHeap506
         lock (Gate) return ReadLiteralHeapByteCore800(block, index);
     }
 
-    private byte ReadLiteralHeapByteCore800(ProcessTermSequence506 block, int index)
+    private byte ReadLiteralHeapByteCore800(ProcessTermSequence block, int index)
     {
         int bits = RequireHeapBitLength(block);
         ArgumentOutOfRangeException.ThrowIfNegative(index);
@@ -87,7 +87,7 @@ internal sealed partial class ProcessTermHeap506
         return ReadHeapBitByteCore(block, index);
     }
 
-    private static byte ReadHeapBitByteCore(ProcessTermSequence506 block, int index)
+    private static byte ReadHeapBitByteCore(ProcessTermSequence block, int index)
     {
         nuint word = block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + HeapBitStringLayout.HeaderWords
             + HeapBitStringLayout.SizeWords + index / IntPtr.Size);
@@ -97,7 +97,7 @@ internal sealed partial class ProcessTermHeap506
         return (byte)(word >> shift);
     }
 
-    internal byte[] CopyHeapBitBytes(ProcessTermSequence506 block)
+    internal byte[] CopyHeapBitBytes(ProcessTermSequence block)
     {
         if (LiteralDomain800 is { IsSealed800: true } domain)
         {
@@ -108,7 +108,7 @@ internal sealed partial class ProcessTermHeap506
         lock (Gate) return CopyLiteralHeapBytesCore800(block);
     }
 
-    private byte[] CopyLiteralHeapBytesCore800(ProcessTermSequence506 block)
+    private byte[] CopyLiteralHeapBytesCore800(ProcessTermSequence block)
     {
         int bits = RequireHeapBitLength(block);
         var result = new byte[(bits + HeapBitStringLayout.BitsPerByte - 1) / HeapBitStringLayout.BitsPerByte];

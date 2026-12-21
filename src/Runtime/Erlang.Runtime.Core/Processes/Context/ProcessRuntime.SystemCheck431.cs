@@ -6,9 +6,9 @@ public sealed partial class ProcessRuntime
     {
         // The native C trap executes this unchanged preloaded Erlang helper too.
         // Do not substitute an immediate ok or translate its receive loop to C#.
-        if (Modules.SourceOwner(InternalSystemCheckNames431.Module, InternalSystemCheckNames431.Gather, 1) is not PreparedBeamImage image
-            || !ReferenceEquals(image.Owner, Modules)) throw new NotSupportedException(InternalSystemCheckNames431.SourceHelper);
-        RuntimeSchedulerAuxiliaryBatch420 batch;
+        if (Modules.SourceOwner(InternalSystemCheckNames.Module, InternalSystemCheckNames.Gather, 1) is not PreparedBeamImage image
+            || !ReferenceEquals(image.Owner, Modules)) throw new NotSupportedException(InternalSystemCheckNames.SourceHelper);
+        RuntimeSchedulerAuxiliaryBatch batch;
         ReferenceTerm reference;
         Exception? publicationFailure = null;
         lock (gate)
@@ -17,7 +17,7 @@ public sealed partial class ProcessRuntime
             caller.Cancellation.ThrowIfCancellationRequested();
             reference = MakeReference();
             Pid requester = caller.Self;
-            batch = actorDispatcher.PrepareAuxiliary420(_ => SendSystem(requester, reference, Term.A(InternalSystemCheckNames431.System)));
+            batch = actorDispatcher.PrepareAuxiliary420(_ => SendSystem(requester, reference, Term.A(InternalSystemCheckNames.System)));
             try
             {
                 batch.Publish();
@@ -74,8 +74,8 @@ public sealed partial class ProcessRuntime
             // helper consumes all N actual messages before the native returns.
             return await Modules.Call(
                 caller,
-                InternalSystemCheckNames431.Module,
-                InternalSystemCheckNames431.Gather,
+                InternalSystemCheckNames.Module,
+                InternalSystemCheckNames.Gather,
                 reference
             );
         }

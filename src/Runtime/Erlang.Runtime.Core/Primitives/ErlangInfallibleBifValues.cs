@@ -4,7 +4,7 @@ internal static class ErlangInfallibleBifValues
 {
     internal static Term Get(ProcessContext context, Term key)
     {
-        OwnedTermInvocation506? current = context.CurrentOwned506;
+        OwnedTermInvocation? current = context.CurrentOwned506;
         if (current is not null && context.Dictionary.TryReadGuest507(
             current,
             key,
@@ -12,14 +12,14 @@ internal static class ErlangInfallibleBifValues
             out Term existing
         ))
             return existing;
-        if (current is { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind507.PreparedGuest }
+        if (current is { IsDisposed: false, CanBorrow507: true, BindingKind507: OwnedBindingKind.PreparedGuest }
             && current.OwnsContext507(context) && context.OwnedExecutionEnabled683
             && RuntimeActorExecutionTurn.IsOwnedBy(context) && ProcessDictionary.IsDirectKey507(key))
         {
             // The validated canonical opcode narrows only a fresh real child
             // operation. The parent and opaque/public facade keep their authority.
-            using OwnedTermInvocation506 operation = context.EnterOwnedInvocation506([key])!;
-            operation.BindingKind507 = OwnedBindingKind507.LocalDictionary;
+            using OwnedTermInvocation operation = context.EnterOwnedInvocation506([key])!;
+            operation.BindingKind507 = OwnedBindingKind.LocalDictionary;
             if (context.Dictionary.TryReadGuest507(
                 operation,
                 key,

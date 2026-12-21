@@ -5,7 +5,7 @@ public static class ExternalIdentifierChecks
     public static async Task PhysicalBirthAndReclaim()
     {
         await using var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
+        var heap = new ProcessTermHeap(runtime);
         try
         {
             using var frame = heap.Enter();
@@ -15,20 +15,20 @@ public static class ExternalIdentifierChecks
                 Term expected = ExternalIdentifierTestAccess.Snapshot(vector.Input);
                 frame.SetPrepared(slot, vector.Input);
                 Term value = frame.Read(slot);
-                CpuStatisticsAccess.Require(ExternalIdentifierTestAccess.Storage(value) is ProcessTermSequence506);
-                var block = (ProcessTermSequence506)ExternalIdentifierTestAccess.Storage(value)!;
+                CpuStatisticsAccess.Require(ExternalIdentifierTestAccess.Storage(value) is ProcessTermSequence);
+                var block = (ProcessTermSequence)ExternalIdentifierTestAccess.Storage(value)!;
                 CpuStatisticsAccess.Require(block.Count == 0 && block.AllocationWords526 == 3 + vector.Data.Length
                     && block.Slab.Cells.ReadHeader526(block.AllocationOffset526) == vector.Header);
                 for (int index = 0; index < vector.Data.Length; index++)
                     CpuStatisticsAccess.Require(block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + 3 + index) == vector.Data[index]);
-                NativeOffheapHeader576 entry;
+                NativeOffheapHeader entry;
                 lock (heap.Gate) entry = heap.RequireNativeOffheapHeader576(block, vector.Kind);
                 CpuStatisticsAccess.Require(entry.ExternalNode is not null && entry.Binary != 0
                     && block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + 1) == (nuint)entry.ExternalNode.Address
                     && entry.ExternalNode.Read().References == 1);
                 CpuStatisticsAccess.Require(ExternalIdentifierTestAccess.Snapshot(value).Equals(expected));
                 CpuStatisticsAccess.Require(heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 0);
-                Term escaped = OwnedTermDetachedCopy506.CopyAtomics586(runtime, value, true);
+                Term escaped = OwnedTermDetachedCopy.CopyAtomics586(runtime, value, true);
                 CpuStatisticsAccess.Require(ExternalIdentifierTestAccess.Storage(escaped) is null);
                 frame.Clear(slot);
                 var collected = heap.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold);
@@ -58,8 +58,8 @@ public static class ExternalIdentifierChecks
     public static async Task CrossHeapLeaseAndHostEscape()
     {
         await using var runtime = new ProcessRuntime();
-        var source = new ProcessTermHeap506(runtime);
-        var target = new ProcessTermHeap506(runtime);
+        var source = new ProcessTermHeap(runtime);
+        var target = new ProcessTermHeap(runtime);
         try
         {
             using var first = source.Enter();
@@ -70,9 +70,9 @@ public static class ExternalIdentifierChecks
             Term original = first.Read(sourceSlot);
             using (var transfer = source.Prepare(first, original)) second.SetPrepared(targetSlot, transfer.Portable);
             Term copied = second.Read(targetSlot);
-            var sourceBlock = (ProcessTermSequence506)ExternalIdentifierTestAccess.Storage(original)!;
-            var targetBlock = (ProcessTermSequence506)ExternalIdentifierTestAccess.Storage(copied)!;
-            NativeOffheapHeader576 sourceEntry, targetEntry;
+            var sourceBlock = (ProcessTermSequence)ExternalIdentifierTestAccess.Storage(original)!;
+            var targetBlock = (ProcessTermSequence)ExternalIdentifierTestAccess.Storage(copied)!;
+            NativeOffheapHeader sourceEntry, targetEntry;
             lock (source.Gate) sourceEntry = source.RequireNativeOffheapHeader576(sourceBlock, vector.Kind);
             lock (target.Gate) targetEntry = target.RequireNativeOffheapHeader576(targetBlock, vector.Kind);
             CpuStatisticsAccess.Require(!ReferenceEquals(sourceBlock, targetBlock) && sourceEntry.Binary == targetEntry.Binary
@@ -81,7 +81,7 @@ public static class ExternalIdentifierChecks
             CpuStatisticsAccess.Require(source.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 4);
             CpuStatisticsAccess.Require(targetEntry.ExternalNode!.Read().References == 1
                 && ExternalIdentifierTestAccess.Snapshot(copied).Equals(ExternalIdentifierTestAccess.Snapshot(vector.Input)));
-            Term escaped = OwnedTermDetachedCopy506.CopyAtomics586(runtime, copied, true);
+            Term escaped = OwnedTermDetachedCopy.CopyAtomics586(runtime, copied, true);
             second.Clear(targetSlot);
             CpuStatisticsAccess.Require(target.CollectGeneration508(true, ProcessFullSweepNames.DefaultThreshold).ReclaimedAllocationWords567 == 4);
             CpuStatisticsAccess.Require(ExternalIdentifierTestAccess.NodeCount(runtime) == 0
@@ -98,8 +98,8 @@ public static class ExternalIdentifierChecks
     public static async Task VmCloseWaitsForRealNode()
     {
         var runtime = new ProcessRuntime();
-        var heap = new ProcessTermHeap506(runtime);
-        ProcessTermFrame506? frame = heap.Enter();
+        var heap = new ProcessTermHeap(runtime);
+        ProcessTermFrame? frame = heap.Enter();
         Task? dispose = null;
         try
         {

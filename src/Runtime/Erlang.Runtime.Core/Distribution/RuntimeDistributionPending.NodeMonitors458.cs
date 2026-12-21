@@ -2,7 +2,7 @@ namespace Erlang;
 
 public sealed partial class RuntimeDistributionPending
 {
-    private readonly List<RuntimeNodeRegistration458> nodeMonitors458 = [];
+    private readonly List<RuntimeNodeRegistration> nodeMonitors458 = [];
 
     internal bool TryMonitorNode458(
         ProcessContext owner,

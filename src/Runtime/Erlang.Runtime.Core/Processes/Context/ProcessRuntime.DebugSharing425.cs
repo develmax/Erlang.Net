@@ -8,31 +8,31 @@ public sealed partial class ProcessRuntime
     {
         lock (gate)
         {
-            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugSharingNames425.Foreign);
+            if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugSharingNames.Foreign);
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
         }
-        int arity = function == DebugSharingNames425.Copy ? 2 : 1;
-        if (arguments.Count != arity) throw new ArgumentException(DebugSharingNames425.Arity);
+        int arity = function == DebugSharingNames.Copy ? 2 : 1;
+        if (arguments.Count != arity) throw new ArgumentException(DebugSharingNames.Arity);
         try
         {
-            if (function == DebugSharingNames425.Copy)
+            if (function == DebugSharingNames.Copy)
             {
                 if (arguments[1] is not Atom flag || flag.Name is not (ErlangBooleanAtoms.True or ErlangBooleanAtoms.False))
                     throw new ErlangException(ErlangErrorReasons.BadArgument);
 
-                return DebugCopy377.Copy(context, arguments[0], flag.Name == ErlangBooleanAtoms.True);
+                return DebugCopy.Copy(context, arguments[0], flag.Name == ErlangBooleanAtoms.True);
             }
             ulong words = 0;
             if (!(context.OwnedExecutionEnabled683 && RuntimeActorExecutionTurn.IsOwnedBy(context)
                 && context.TermHeap506.TryReadPhysicalSize526(
                     context,
                     arguments[0],
-                    function == DebugSharingNames425.Flat,
+                    function == DebugSharingNames.Flat,
                     out words
                 )))
-                words = function == DebugSharingNames425.Flat
-                    ? DebugSharingSize425.Flat(this, arguments[0]) : DebugSharingSize425.Shared(this, arguments[0]);
+                words = function == DebugSharingNames.Flat
+                    ? DebugSharingSize.Flat(this, arguments[0]) : DebugSharingSize.Shared(this, arguments[0]);
 
             return new Integer(new BigInteger(words));
         }
@@ -40,7 +40,7 @@ public sealed partial class ProcessRuntime
         {
             throw context.CaptureNativeFailure(
                 failure,
-                DebugSharingNames425.Module,
+                DebugSharingNames.Module,
                 function,
                 arguments
             );
