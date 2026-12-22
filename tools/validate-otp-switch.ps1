@@ -52,6 +52,14 @@ try {
         if ($LASTEXITCODE) { throw "Publish $label" }
         $result = dotnet "$dest/app.dll" --erlang-backend=clr
         if ($LASTEXITCODE -or $result -ne '3') { throw "Run $label $result" }
+        $report = Get-Content 'app/obj/Release/net10.0/erlang-publish/report.json' -Raw | ConvertFrom-Json
+        $middle = $report.Packages | Where-Object Id -eq Switch.Middle
+        $kind = if ($mode -eq 'Package') { 'package' } else { 'project' }
+        if ($middle.Kind -ne $kind -or $middle.Files -notcontains 'middle.dll' -or
+            ($report.Modules | Where-Object Name -eq leaf).Selected -ne 'Beam' -or
+            ($report.Modules | Where-Object Name -eq queue).Reason -ne 'Switch.Leaf/1.0.0') {
+            throw "Incorrect publish report for $mode"
+        }
         $dir = 'app/obj/Release/net10.0/otp'
         $plan = Get-Content "$dir/plan.json" -Raw | ConvertFrom-Json
         if ($plan.queue.Backend -ne 'Beam' -or $plan.lists.Backend -ne 'Clr' -or $plan.queue.RequestedBy -ne 'Switch.Leaf/1.0.0') { throw "Wrong plan $label $plan" }

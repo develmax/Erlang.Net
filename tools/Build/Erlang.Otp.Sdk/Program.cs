@@ -1,3 +1,6 @@
+if (args is ["publish-report", var request])
+    return PublishReport.Run(request);
+
 if (args is ["variants", var variantAssets, var variantFramework, var variantInput])
     return VariantResolver.Run(variantAssets, variantFramework, variantInput);
 

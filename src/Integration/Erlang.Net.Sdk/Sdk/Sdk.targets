@@ -23,8 +23,8 @@
     <_ErlangBeam Remove="@(ErlangSource->WithMetadataValue('Backend', 'Clr'))" />
   </ItemGroup>
   <ItemGroup Condition="'$(_ErlangCatalogOnly)' != 'true'">
-    <PackageReference Include="@(_ErlangClr->'Erlang.Net.Runtime.Clr'->Distinct())" Version="[0.1.0]" />
-    <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" Version="[0.1.0]" />
+    <PackageReference Include="@(_ErlangClr->'Erlang.Net.Runtime.Clr'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
+    <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>

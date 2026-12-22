@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2654 - Publication report
+
+Generate publication diagnostics in the build tool from NuGet assets, final publish items and catalog metadata. Read PE metadata without loading user assemblies. Keep reports outside the deployment by default. [Evidence](validation/part-2654/README.md)
+
 ## Part 2653 - User library variant selection
 
 Keep the user dependency graph on each catalog root. Select whole sibling packages at executable restore using the resolved root version and per-module choices. [Evidence](validation/part-2653/README.md)

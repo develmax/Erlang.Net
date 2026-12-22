@@ -15,6 +15,7 @@
     </PropertyGroup>
     <!-- Ask NuGet for the exact user graph before adding any OTP implementation. -->
     <ItemGroup>
+      <_ReportDirect Include="@(PackageReference)" />
       <_OtpUserPackage Include="@(PackageReference)" Exclude="Erlang.Net.Runtime;Erlang.Net.Runtime.Clr;Erlang.Net.Runtime.Core" />
     </ItemGroup>
     <PropertyGroup Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true'">
@@ -45,5 +46,29 @@
       <PackageReference Include="@(_VariantReference)" />
       <ErlangModuleOverride Include="@(_VariantDefault)" Backend="$(_LibraryMode)" />
     </ItemGroup>
+  </Target>
+  <Target Name="ErlangPublishReport" AfterTargets="Publish"
+          Condition="'$(OutputType)' != 'Library' And '$(TargetFramework)' != '' And '$(ErlangPublishReport)' != 'false'">
+    <PropertyGroup>
+      <_ReportDir>$(IntermediateOutputPath)erlang-publish/</_ReportDir>
+      <_ReportOutput Condition="'$(ErlangPublishReportDirectory)' == ''">$(_ReportDir)</_ReportOutput>
+      <_ReportOutput Condition="'$(ErlangPublishReportDirectory)' != ''">$(ErlangPublishReportDirectory)</_ReportOutput>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ReportLine Include="App|$(AssemblyName)|$(TargetFramework)|$(RuntimeIdentifier)|$(ErlangHost)|$(_LibraryMode)" />
+      <_ReportLine Include="Assets|$(ProjectAssetsFile)" />
+      <_ReportLine Include="Destination|$(_ReportOutput)" />
+      <_ReportLine Include="Otp|$(_OtpDir)plan.json" Condition="'$(_OtpDir)' != ''" />
+      <_ReportLine Include="@(_ReportDirect->'Direct|%(Identity)|%(ErlangImplicit)')" />
+      <_ReportLine Include="@(_VariantReference->'Variant|%(Identity)')" />
+      <_ReportLine Include="@(_VariantDefault->'Default|%(Identity)')" />
+      <_ReportLine Include="@(ErlangModuleOverride->'Pin|%(Identity)|%(Backend)')" />
+      <_ReportLine Include="@(_ResolvedProjectReferencePaths->'Project|%(FullPath)|%(MSBuildSourceProjectFile)')" />
+      <_ReportLine Include="@(ResolvedFileToPublish->'File|%(RelativePath)|%(NuGetPackageId)|%(FullPath)')" />
+    </ItemGroup>
+    <MakeDir Directories="$(_ReportDir)" />
+    <WriteLinesToFile File="$(_ReportDir)input.txt" Lines="@(_ReportLine)" Overwrite="true" />
+    <Exec Command="dotnet &quot;$(_ErlangVariantTool)&quot; publish-report &quot;$(_ReportDir)input.txt&quot;" />
+    <Message Importance="high" Text="Erlang publish report: $(_ReportOutput)/report.md" />
   </Target>
 </Project>

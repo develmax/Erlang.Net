@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2654 - Publication report
+
+Check report attribution for bundled and trimmed deployments. Keep restore and startup explanations distinct from runtime tracing. [Evidence](validation/part-2654/README.md)
+
 ## Part 2653 - User library variant selection
 
 Exercise split catalogs under locked restore, central package management and static graph builds. Compare local and packaged outputs when a local project compiles both formats. [Evidence](validation/part-2653/README.md)

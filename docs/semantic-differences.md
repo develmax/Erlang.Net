@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2654 - Publication report
+
+The report describes the planned startup before command-line changes or dynamic registrations. Exported ERTS modules and .NET startup choices have separate rows. [Evidence](validation/part-2654/README.md)
+
 ## Part 2653 - User library variant selection
 
 Delivery operates on whole assemblies. A mixed family includes both assemblies even when each module runs in just one format. A local project still supplies the formats it compiled. [Evidence](validation/part-2653/README.md)

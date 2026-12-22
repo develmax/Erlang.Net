@@ -1,0 +1,225 @@
+{
+  "Schema": 1,
+  "Application": "Orders",
+  "Framework": "net10.0",
+  "RuntimeIdentifier": "",
+  "Host": "Otp",
+  "LibraryPolicy": "Both",
+  "Engines": [
+    {
+      "Name": "Clr",
+      "Published": false,
+      "Paths": [
+        "Erlang.Net.Runtime.Clr"
+      ]
+    },
+    {
+      "Name": "Beam",
+      "Published": false,
+      "Paths": [
+        "Erlang.Net.Runtime -> Erlang.Net.Runtime.Beam",
+        "Example.Pricing.Beam -> Erlang.Net.Runtime -> Erlang.Net.Runtime.Beam"
+      ]
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "orders",
+      "Kind": "ERTS",
+      "Selected": "Beam",
+      "Reason": "OTP export",
+      "Providers": [
+        "ebin/orders.beam"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "pricing",
+      "Kind": "ERTS",
+      "Selected": "Beam",
+      "Reason": "OTP export",
+      "Providers": [
+        "ebin/pricing.beam"
+      ],
+      "Dependencies": []
+    }
+  ],
+  "Packages": [
+    {
+      "Id": "Erlang.Net.Beam.Format",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Serialization"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime.Core"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [
+        "Application source backend"
+      ],
+      "Files": [],
+      "Parents": [
+        "Example.Pricing.Beam"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Beam",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Clr",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Otp.Behaviours"
+      ],
+      "Reasons": [
+        "Application source backend"
+      ],
+      "Files": [],
+      "Parents": []
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Core",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.Serialization",
+        "Erlang.Net.Terms"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Serialization",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Terms"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.Runtime.Core"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Terms",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Net.Serialization"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Behaviours",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime.Clr"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Kernel.Managed",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Otp.Behaviours"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Stdlib.Managed",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core"
+      ],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed"
+      ]
+    },
+    {
+      "Id": "Example.Pricing",
+      "Version": "1.0.0",
+      "Kind": "package",
+      "Dependencies": [],
+      "Reasons": [
+        "PackageReference"
+      ],
+      "Files": [],
+      "Parents": []
+    },
+    {
+      "Id": "Example.Pricing.Beam",
+      "Version": "1.0.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime"
+      ],
+      "Reasons": [
+        "Split catalog Example.Pricing"
+      ],
+      "Files": [],
+      "Parents": []
+    }
+  ],
+  "UninspectedCatalogs": [],
+  "Files": [
+    "ebin/orders.beam",
+    "ebin/pricing.beam"
+  ]
+}

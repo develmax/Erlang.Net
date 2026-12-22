@@ -96,6 +96,28 @@ try {
             if ((Test-Path "$dest/Erlang.Runtime.$engine.dll") -ne $needed) { throw "$label engine $engine" }
         }
         if (Get-ChildItem $dest -Recurse -File | Where-Object Name -match 'Erlang\.(Compiler|Otp\.Sdk|Net\.Sdk)\.dll|\.erl$|modules\.v1\.txt') { throw 'Build asset in publish' }
+        $dir = 'app/obj/Release/net10.0/erlang-publish'
+        $report = Get-Content "$dir/report.json" -Raw | ConvertFrom-Json
+        if (!(Test-Path "$dir/report.md") -or (Test-Path "$dest/report.json") -or
+            $report.Modules.Count -ne 4 -or $report.UninspectedCatalogs.Count -or
+            ($report.Packages | Where-Object Id -eq Sample.mathlib).Parents -notcontains 'Sample.orders') {
+            throw "$label incomplete report"
+        }
+        foreach ($engine in $report.Engines) {
+            if ($engine.Published -ne (Test-Path "$dest/Erlang.Runtime.$($engine.Name).dll") -or
+                ($engine.Published -and !$engine.Paths.Count)) { throw "$label engine paths" }
+        }
+        if ($label -in 'mixed','reverse') {
+            $price = $report.Modules | Where-Object Name -eq price
+            $fee = $report.Modules | Where-Object Name -eq fee
+            $other = if ($backend -eq 'Clr') { 'Beam' } else { 'Clr' }
+            if ($price.Selected -ne $other -or $fee.Selected -ne $backend -or
+                $price.Reason -ne 'ErlangModuleOverride' -or $fee.Reason -ne 'ErlangLibraryBackend' -or
+                !(($report.Engines | Where-Object Name -eq $other).Paths -like "Sample.mathlib.$other -> *")) {
+                throw "$label wrong module selection or retention path"
+            }
+        }
+        Copy-Item $dir "$Work/report-$label" -Recurse
         $result = dotnet "$dest/app.dll"
         if ($LASTEXITCODE -or $result -notmatch '^\{42,(<<[^>]+>>),(<<[^>]+>>)\}$') { throw "$label failed $result" }
         $identities[$label] = @($Matches[1],$Matches[2])

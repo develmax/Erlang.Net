@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2654 - Publication report
+
+Reports cover ordinary net10.0 executable publication. New catalogs carry defaults. Legacy dual-format catalogs can have unknown preferences. A C# host determines user module registration. [Evidence](validation/part-2654/README.md)
+
 ## Part 2653 - User library variant selection
 
 Use the updated SDK and repack old split roots at a new version for automatic selection. Existing unconditional dependencies continue to restore both implementations. [Evidence](validation/part-2653/README.md)

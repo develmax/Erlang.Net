@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2654 - Publication report
+
+The publication report shares one implementation across both SDKs. It uses the existing .NET metadata and JSON libraries without new runtime dependencies or a change to the OTP baseline. [Evidence](validation/part-2654/README.md)
+
 ## Part 2653 - User library variant selection
 
 Both SDKs share the catalog resolver. It reads NuGet assets and text manifests with the .NET libraries already in use. No additional dependency or change to OTP licensing. [Evidence](validation/part-2653/README.md)

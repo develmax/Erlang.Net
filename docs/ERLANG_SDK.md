@@ -141,6 +141,26 @@ Use the updated SDK for catalog references. Explicit child references such as Ex
 
 For dynamic compilation reference Erlang.Net.Compiler explicitly. For hybrid projects Erlang.Net brings in Erlang.Net.CSharp. The existing explicit OTP compiler admission workflow for ErlangBeamSource remains separate.
 
+## Explain a publication
+
+Publish an executable with Erlang.Net.Sdk or Erlang.Otp.Sdk. For a Release net10.0 build, the default reports are `obj/Release/net10.0/erlang-publish/report.md` and `report.json`. A runtime identifier adds its usual intermediate directory. Publish prints the Markdown path. To choose a different output directory for the two reports, use the following command.
+
+```powershell
+dotnet publish app.erlproj -c Release -p:ErlangPublishReportDirectory=reports
+$report = Get-Content reports/report.json -Raw | ConvertFrom-Json
+$report.Engines | Where-Object Name -eq Beam | Select-Object -ExpandProperty Paths
+$report.Modules | Where-Object Selected -eq Beam
+$report.Packages | Where-Object Id -eq Sample.mathlib.Beam
+```
+
+For the mixed orders example, price runs on Beam because of ErlangModuleOverride. Fee stays on Clr under the library policy. The Beam dependency path is `Sample.mathlib.Beam -> Erlang.Net.Runtime -> Erlang.Net.Runtime.Beam`. The format reader alone does not imply an interpreter. [Local project and OTP example](validation/part-2654/local.md) shows two independent paths to the Beam engine. [Sample Markdown](validation/part-2654/mixed.md) and [JSON](validation/part-2654/mixed.json) show the same publish.
+
+* **Engines** records whether the corresponding DLL is present in the publish items. Paths show one shortest NuGet chain per retaining root. For an ERTS-only export these describe build dependencies even though both .NET engines are absent from the output. The package table preserves all immediate parents, including alternative routes. Managed OTP modules use the shared runtime and do not need a separate Managed engine.
+* **Modules** describes the planned startup without launch flags. The report distinguishes source or library defaults, pins, single implementations and the OTP request origin. An OTP export has separate ERTS rows. C# user registrations are host-controlled. For old catalogs, generated types and resources can establish availability. An unknown preference or unreadable inventory is marked explicitly.
+* **Packages** includes the restore graph, project references, versions, parents, reasons, dependency IDs and attributed publish files. A catalog can have zero files in the publish directory. **Files** lists the complete MSBuild publish items, including application files with no package owner.
+
+JSON schema 1 describes ordinary application publication. The report does not execute dependency code, inspect dynamic registrations, infer runtime flags or audit stale files in an existing output directory. Trimming, bundling, native loading and custom changes after Publish are outside this contract. Keep a distinct report directory per simultaneous build. Archive only report.md and report.json. Intermediate input.txt contains local paths. Set `-p:ErlangPublishReport=false` to skip generating reports. Existing files remain in place.
+
 ## Boundaries
 
 Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output consists of the participating BEAM images. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.

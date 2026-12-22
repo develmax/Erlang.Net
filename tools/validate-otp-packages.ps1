@@ -66,6 +66,17 @@ if (runtime.LibrarySelection.Modules.Any(m => m.Module == "queue"))
         foreach ($engine in 'Clr','Beam') {
             if ((Test-Path "$output/Erlang.Runtime.$engine.dll") -ne ($engine -in $engines)) { throw "$name unexpected runtime $engine" }
         }
+        $report = Get-Content "$name/obj/Release/net10.0/erlang-publish/report.json" -Raw | ConvertFrom-Json
+        $reported = @($report.Modules | Where-Object Kind -eq OTP)
+        $plan = Get-Content "$name/obj/Release/net10.0/otp/plan.json" -Raw | ConvertFrom-Json
+        if (!$reported.Count -or $reported.Count -ne @($plan.psobject.Properties).Count) { throw "$name module count" }
+        foreach ($m in $reported) {
+            $choice = $plan.($m.Name)
+            if ($m.Selected -ne $choice.Backend -or $m.Reason -ne $choice.RequestedBy -or
+                $m.Providers -notcontains $choice.Package -or $report.Packages.Id -notcontains $choice.Package) {
+                throw "$name OTP report mismatch for $($m.Name)"
+            }
+        }
         $actual = (dotnet "$output/App.dll") -join ' '
         if ($LASTEXITCODE -or $actual -cne $expected) { throw "$name got $actual expected $expected" }
         Write-Host "PASS $name $actual"

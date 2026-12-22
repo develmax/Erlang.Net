@@ -5,6 +5,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Erlang.Compiler;
 
+if (args is ["publish-report", var request])
+    return PublishReport.Run(request);
+
 if (args is ["variants", var variantAssets, var variantFramework, var variantInput])
     return VariantResolver.Run(variantAssets, variantFramework, variantInput);
 
@@ -17,6 +20,7 @@ bool publishOtp = settings[4] is "Otp" or "Both";
 var otp = publishOtp ? new OtpExport(output) : null;
 string entry = settings[2];
 var modules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+var inventory = new List<string>();
 var code = new StringBuilder();
 code.AppendLine("""
     #nullable enable
@@ -49,6 +53,7 @@ try
             throw new InvalidDataException(SdkDiagnostics.Backend + path);
         if (publishOtp && mode == "Clr")
             throw new InvalidDataException(SdkDiagnostics.MissingBeam + name);
+        inventory.Add($"{name}:{mode}:{preferred}");
         string register = "null";
         string[] includes = [Path.GetFullPath("include")];
         if (mode != "Beam")
@@ -91,6 +96,7 @@ try
         code.AppendLine($"    internal const string Entry = {JsonSerializer.Serialize(entry)};");
         code.AppendLine($"    internal static readonly string[] Libraries = {JsonSerializer.Serialize(libraries)};");
     }
+    code.AppendLine($"    internal const string InventoryV1 = {JsonSerializer.Serialize(string.Join(",", inventory))};");
     string family = settings[5] == "" ? "" : settings[5] + "/" + settings[6];
     code.AppendLine($"    public const string Family = {JsonSerializer.Serialize(family)};");
     code.AppendLine("}");

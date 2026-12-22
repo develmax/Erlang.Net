@@ -1,0 +1,222 @@
+[
+  {
+    "Fixture": "beam",
+    "Files": 18,
+    "Modules": 4,
+    "Nodes": 12,
+    "Engines": [
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "both",
+    "Files": 22,
+    "Modules": 4,
+    "Nodes": 16,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "clr",
+    "Files": 18,
+    "Modules": 4,
+    "Nodes": 12,
+    "Engines": [
+      "Clr"
+    ]
+  },
+  {
+    "Fixture": "mixed",
+    "Files": 21,
+    "Modules": 4,
+    "Nodes": 15,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "pinned",
+    "Files": 20,
+    "Modules": 4,
+    "Nodes": 14,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "policy",
+    "Files": 20,
+    "Modules": 4,
+    "Nodes": 14,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "reverse",
+    "Files": 21,
+    "Modules": 4,
+    "Nodes": 15,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "local",
+    "Files": 121,
+    "Modules": 5,
+    "Nodes": 14,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "export",
+    "Files": 2,
+    "Modules": 2,
+    "Nodes": 12,
+    "Engines": []
+  },
+  {
+    "Fixture": "csharp",
+    "Files": 18,
+    "Modules": 3,
+    "Nodes": 12,
+    "Engines": [
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Beam",
+    "Files": 17,
+    "Modules": 2,
+    "Nodes": 9,
+    "Engines": [
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Beam-Clr",
+    "Files": 117,
+    "Modules": 2,
+    "Nodes": 12,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Beam-Managed",
+    "Files": 17,
+    "Modules": 2,
+    "Nodes": 9,
+    "Engines": [
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Clr",
+    "Files": 114,
+    "Modules": 2,
+    "Nodes": 9,
+    "Engines": [
+      "Clr"
+    ]
+  },
+  {
+    "Fixture": "OTP Clr-Beam",
+    "Files": 117,
+    "Modules": 2,
+    "Nodes": 12,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Clr-Managed",
+    "Files": 114,
+    "Modules": 2,
+    "Nodes": 9,
+    "Engines": [
+      "Clr"
+    ]
+  },
+  {
+    "Fixture": "OTP Cycle",
+    "Files": 17,
+    "Modules": 4,
+    "Nodes": 9,
+    "Engines": [
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Erlang",
+    "Files": 19,
+    "Modules": 3,
+    "Nodes": 11,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Managed",
+    "Files": 14,
+    "Modules": 2,
+    "Nodes": 6,
+    "Engines": []
+  },
+  {
+    "Fixture": "OTP Managed-Beam",
+    "Files": 17,
+    "Modules": 2,
+    "Nodes": 9,
+    "Engines": [
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP Managed-Clr",
+    "Files": 114,
+    "Modules": 2,
+    "Nodes": 9,
+    "Engines": [
+      "Clr"
+    ]
+  },
+  {
+    "Fixture": "OTP ManagedGraph",
+    "Files": 14,
+    "Modules": 5,
+    "Nodes": 7,
+    "Engines": []
+  },
+  {
+    "Fixture": "OTP Meta",
+    "Files": 117,
+    "Modules": 1,
+    "Nodes": 13,
+    "Engines": [
+      "Clr",
+      "Beam"
+    ]
+  },
+  {
+    "Fixture": "OTP MixedGraph",
+    "Files": 114,
+    "Modules": 4,
+    "Nodes": 9,
+    "Engines": [
+      "Clr"
+    ]
+  }
+]

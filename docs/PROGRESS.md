@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2654 - Publication report
+
+Both SDKs now emit a [Markdown and JSON publication report](ERLANG_SDK.md#explain-a-publication) explaining startup choices, package dependencies and engine paths. [Evidence](validation/part-2654/README.md)
+
 ## Part 2653 - User library variant selection
 
 The SDK restores exact user package variants for direct and transitive catalogs. Cold-cache tests cover Clr, Beam, Both, mixed execution and C# delivery. [Evidence](validation/part-2653/README.md)

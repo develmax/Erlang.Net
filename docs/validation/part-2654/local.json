@@ -1,0 +1,540 @@
+{
+  "Schema": 1,
+  "Application": "app",
+  "Framework": "net10.0",
+  "RuntimeIdentifier": "",
+  "Host": "DotNet",
+  "LibraryPolicy": "Clr",
+  "Engines": [
+    {
+      "Name": "Clr",
+      "Published": true,
+      "Paths": [
+        "Erlang.Net.Runtime.Clr",
+        "Erlang.Otp.Stdlib.Clr -\u003E Erlang.Net.Runtime.Clr",
+        "Switch.Middle -\u003E Erlang.Net.Runtime.Clr"
+      ]
+    },
+    {
+      "Name": "Beam",
+      "Published": true,
+      "Paths": [
+        "Erlang.Otp.Stdlib.Beam -\u003E Erlang.Net.Runtime -\u003E Erlang.Net.Runtime.Beam",
+        "Switch.Middle -\u003E Switch.Leaf -\u003E Erlang.Net.Runtime -\u003E Erlang.Net.Runtime.Beam"
+      ]
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "lists",
+      "Kind": "OTP",
+      "Selected": "Clr",
+      "Reason": "project",
+      "Providers": [
+        "Erlang.Otp.Stdlib.Clr"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "queue",
+      "Kind": "OTP",
+      "Selected": "Beam",
+      "Reason": "Switch.Leaf/1.0.0",
+      "Providers": [
+        "Erlang.Otp.Stdlib.Beam"
+      ],
+      "Dependencies": [
+        "lists"
+      ]
+    },
+    {
+      "Name": "app",
+      "Kind": "User",
+      "Selected": "Clr",
+      "Reason": "Only implementation",
+      "Providers": [
+        "app.dll (Clr)"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "leaf",
+      "Kind": "User",
+      "Selected": "Beam",
+      "Reason": "ErlangModuleOverride",
+      "Providers": [
+        "leaf.dll (Both)"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "middle",
+      "Kind": "User",
+      "Selected": "Clr",
+      "Reason": "Only implementation",
+      "Providers": [
+        "middle.dll (Clr)"
+      ],
+      "Dependencies": []
+    }
+  ],
+  "Packages": [
+    {
+      "Id": "Erlang.Net.Beam.Format",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Serialization"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Beam.Format.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime.Core"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Runtime.Bundle.dll"
+      ],
+      "Parents": [
+        "Erlang.Otp.Stdlib.Beam",
+        "Switch.Leaf"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Beam",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Runtime.Beam.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Clr",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Otp.Behaviours"
+      ],
+      "Reasons": [
+        "Application source backend"
+      ],
+      "Files": [
+        "Erlang.Runtime.Clr.dll"
+      ],
+      "Parents": [
+        "Erlang.Otp.Stdlib.Clr",
+        "Switch.Leaf",
+        "Switch.Middle"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Core",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.Serialization",
+        "Erlang.Net.Terms"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Runtime.dll",
+        "runtimes/win-arm64/native/Erlang.Nif.WindowsVariadic.dll",
+        "runtimes/win-x64/native/Erlang.Nif.WindowsVariadic.dll",
+        "runtimes/win-x86/native/Erlang.Nif.WindowsVariadic.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Serialization",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Terms"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Serialization.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.Runtime.Core"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Terms",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Terms.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Net.Serialization"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Behaviours",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Otp.Behaviours.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime.Clr"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Kernel.Managed",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Otp.Kernel.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Otp.Behaviours"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Stdlib.Beam",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime"
+      ],
+      "Reasons": [
+        "OTP queue requested by Switch.Leaf/1.0.0"
+      ],
+      "Files": [
+        "Erlang.Otp.Stdlib.Beam.dll"
+      ],
+      "Parents": []
+    },
+    {
+      "Id": "Erlang.Otp.Stdlib.Clr",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Clr"
+      ],
+      "Reasons": [
+        "OTP lists requested by project"
+      ],
+      "Files": [
+        "Erlang.Otp.Generated.argparse.dll",
+        "Erlang.Otp.Generated.array.dll",
+        "Erlang.Otp.Generated.base64.dll",
+        "Erlang.Otp.Generated.beam_lib.dll",
+        "Erlang.Otp.Generated.binary.dll",
+        "Erlang.Otp.Generated.c.dll",
+        "Erlang.Otp.Generated.calendar.dll",
+        "Erlang.Otp.Generated.dets.dll",
+        "Erlang.Otp.Generated.dets_server.dll",
+        "Erlang.Otp.Generated.dets_sup.dll",
+        "Erlang.Otp.Generated.dets_utils.dll",
+        "Erlang.Otp.Generated.dets_v9.dll",
+        "Erlang.Otp.Generated.dict.dll",
+        "Erlang.Otp.Generated.digraph.dll",
+        "Erlang.Otp.Generated.digraph_utils.dll",
+        "Erlang.Otp.Generated.edlin.dll",
+        "Erlang.Otp.Generated.edlin_context.dll",
+        "Erlang.Otp.Generated.edlin_expand.dll",
+        "Erlang.Otp.Generated.edlin_key.dll",
+        "Erlang.Otp.Generated.edlin_type_suggestion.dll",
+        "Erlang.Otp.Generated.epp.dll",
+        "Erlang.Otp.Generated.erl_abstract_code.dll",
+        "Erlang.Otp.Generated.erl_anno.dll",
+        "Erlang.Otp.Generated.erl_bits.dll",
+        "Erlang.Otp.Generated.erl_compile.dll",
+        "Erlang.Otp.Generated.erl_error.dll",
+        "Erlang.Otp.Generated.erl_eval.dll",
+        "Erlang.Otp.Generated.erl_expand_records.dll",
+        "Erlang.Otp.Generated.erl_features.dll",
+        "Erlang.Otp.Generated.erl_internal.dll",
+        "Erlang.Otp.Generated.erl_lint.dll",
+        "Erlang.Otp.Generated.erl_parse.dll",
+        "Erlang.Otp.Generated.erl_posix_msg.dll",
+        "Erlang.Otp.Generated.erl_pp.dll",
+        "Erlang.Otp.Generated.erl_scan.dll",
+        "Erlang.Otp.Generated.erl_stdlib_errors.dll",
+        "Erlang.Otp.Generated.erl_tar.dll",
+        "Erlang.Otp.Generated.error_logger_file_h.dll",
+        "Erlang.Otp.Generated.error_logger_tty_h.dll",
+        "Erlang.Otp.Generated.escript.dll",
+        "Erlang.Otp.Generated.ets.dll",
+        "Erlang.Otp.Generated.eval_bits.dll",
+        "Erlang.Otp.Generated.file_sorter.dll",
+        "Erlang.Otp.Generated.filelib.dll",
+        "Erlang.Otp.Generated.filename.dll",
+        "Erlang.Otp.Generated.gb_sets.dll",
+        "Erlang.Otp.Generated.gb_trees.dll",
+        "Erlang.Otp.Generated.gen.dll",
+        "Erlang.Otp.Generated.gen_event.dll",
+        "Erlang.Otp.Generated.gen_fsm.dll",
+        "Erlang.Otp.Generated.gen_server.dll",
+        "Erlang.Otp.Generated.gen_statem.dll",
+        "Erlang.Otp.Generated.graph.dll",
+        "Erlang.Otp.Generated.io.dll",
+        "Erlang.Otp.Generated.io_ansi.dll",
+        "Erlang.Otp.Generated.io_lib.dll",
+        "Erlang.Otp.Generated.io_lib_format.dll",
+        "Erlang.Otp.Generated.io_lib_fread.dll",
+        "Erlang.Otp.Generated.io_lib_pretty.dll",
+        "Erlang.Otp.Generated.json.dll",
+        "Erlang.Otp.Generated.lists.dll",
+        "Erlang.Otp.Generated.log_mf_h.dll",
+        "Erlang.Otp.Generated.man_docs.dll",
+        "Erlang.Otp.Generated.maps.dll",
+        "Erlang.Otp.Generated.math.dll",
+        "Erlang.Otp.Generated.ms_transform.dll",
+        "Erlang.Otp.Generated.orddict.dll",
+        "Erlang.Otp.Generated.ordsets.dll",
+        "Erlang.Otp.Generated.otp_internal.dll",
+        "Erlang.Otp.Generated.peer.dll",
+        "Erlang.Otp.Generated.pool.dll",
+        "Erlang.Otp.Generated.proc_lib.dll",
+        "Erlang.Otp.Generated.proplists.dll",
+        "Erlang.Otp.Generated.qlc.dll",
+        "Erlang.Otp.Generated.qlc_pt.dll",
+        "Erlang.Otp.Generated.queue.dll",
+        "Erlang.Otp.Generated.rand.dll",
+        "Erlang.Otp.Generated.random.dll",
+        "Erlang.Otp.Generated.re.dll",
+        "Erlang.Otp.Generated.records.dll",
+        "Erlang.Otp.Generated.sets.dll",
+        "Erlang.Otp.Generated.shell.dll",
+        "Erlang.Otp.Generated.shell_default.dll",
+        "Erlang.Otp.Generated.shell_docs.dll",
+        "Erlang.Otp.Generated.shell_docs_markdown.dll",
+        "Erlang.Otp.Generated.slave.dll",
+        "Erlang.Otp.Generated.sofs.dll",
+        "Erlang.Otp.Generated.string.dll",
+        "Erlang.Otp.Generated.supervisor.dll",
+        "Erlang.Otp.Generated.supervisor_bridge.dll",
+        "Erlang.Otp.Generated.sys.dll",
+        "Erlang.Otp.Generated.timer.dll",
+        "Erlang.Otp.Generated.unicode.dll",
+        "Erlang.Otp.Generated.unicode_util.dll",
+        "Erlang.Otp.Generated.uri_string.dll",
+        "Erlang.Otp.Generated.win32reg.dll",
+        "Erlang.Otp.Generated.zip.dll",
+        "Erlang.Otp.Generated.zstd.dll"
+      ],
+      "Parents": []
+    },
+    {
+      "Id": "Erlang.Otp.Stdlib.Managed",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Otp.Stdlib.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed"
+      ]
+    },
+    {
+      "Id": "Switch.Leaf",
+      "Version": "1.0.0",
+      "Kind": "project",
+      "Dependencies": [
+        "Erlang.Net.Runtime",
+        "Erlang.Net.Runtime.Clr"
+      ],
+      "Reasons": [],
+      "Files": [
+        "leaf.dll",
+        "leaf.pdb"
+      ],
+      "Parents": [
+        "Switch.Middle"
+      ]
+    },
+    {
+      "Id": "Switch.Middle",
+      "Version": "1.0.0",
+      "Kind": "project",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Clr",
+        "Switch.Leaf"
+      ],
+      "Reasons": [
+        "ProjectReference"
+      ],
+      "Files": [
+        "middle.dll"
+      ],
+      "Parents": []
+    }
+  ],
+  "UninspectedCatalogs": [],
+  "Files": [
+    "Erlang.Beam.Format.dll",
+    "Erlang.Otp.Behaviours.dll",
+    "Erlang.Otp.Generated.argparse.dll",
+    "Erlang.Otp.Generated.array.dll",
+    "Erlang.Otp.Generated.base64.dll",
+    "Erlang.Otp.Generated.beam_lib.dll",
+    "Erlang.Otp.Generated.binary.dll",
+    "Erlang.Otp.Generated.c.dll",
+    "Erlang.Otp.Generated.calendar.dll",
+    "Erlang.Otp.Generated.dets.dll",
+    "Erlang.Otp.Generated.dets_server.dll",
+    "Erlang.Otp.Generated.dets_sup.dll",
+    "Erlang.Otp.Generated.dets_utils.dll",
+    "Erlang.Otp.Generated.dets_v9.dll",
+    "Erlang.Otp.Generated.dict.dll",
+    "Erlang.Otp.Generated.digraph.dll",
+    "Erlang.Otp.Generated.digraph_utils.dll",
+    "Erlang.Otp.Generated.edlin.dll",
+    "Erlang.Otp.Generated.edlin_context.dll",
+    "Erlang.Otp.Generated.edlin_expand.dll",
+    "Erlang.Otp.Generated.edlin_key.dll",
+    "Erlang.Otp.Generated.edlin_type_suggestion.dll",
+    "Erlang.Otp.Generated.epp.dll",
+    "Erlang.Otp.Generated.erl_abstract_code.dll",
+    "Erlang.Otp.Generated.erl_anno.dll",
+    "Erlang.Otp.Generated.erl_bits.dll",
+    "Erlang.Otp.Generated.erl_compile.dll",
+    "Erlang.Otp.Generated.erl_error.dll",
+    "Erlang.Otp.Generated.erl_eval.dll",
+    "Erlang.Otp.Generated.erl_expand_records.dll",
+    "Erlang.Otp.Generated.erl_features.dll",
+    "Erlang.Otp.Generated.erl_internal.dll",
+    "Erlang.Otp.Generated.erl_lint.dll",
+    "Erlang.Otp.Generated.erl_parse.dll",
+    "Erlang.Otp.Generated.erl_posix_msg.dll",
+    "Erlang.Otp.Generated.erl_pp.dll",
+    "Erlang.Otp.Generated.erl_scan.dll",
+    "Erlang.Otp.Generated.erl_stdlib_errors.dll",
+    "Erlang.Otp.Generated.erl_tar.dll",
+    "Erlang.Otp.Generated.error_logger_file_h.dll",
+    "Erlang.Otp.Generated.error_logger_tty_h.dll",
+    "Erlang.Otp.Generated.escript.dll",
+    "Erlang.Otp.Generated.ets.dll",
+    "Erlang.Otp.Generated.eval_bits.dll",
+    "Erlang.Otp.Generated.file_sorter.dll",
+    "Erlang.Otp.Generated.filelib.dll",
+    "Erlang.Otp.Generated.filename.dll",
+    "Erlang.Otp.Generated.gb_sets.dll",
+    "Erlang.Otp.Generated.gb_trees.dll",
+    "Erlang.Otp.Generated.gen.dll",
+    "Erlang.Otp.Generated.gen_event.dll",
+    "Erlang.Otp.Generated.gen_fsm.dll",
+    "Erlang.Otp.Generated.gen_server.dll",
+    "Erlang.Otp.Generated.gen_statem.dll",
+    "Erlang.Otp.Generated.graph.dll",
+    "Erlang.Otp.Generated.io.dll",
+    "Erlang.Otp.Generated.io_ansi.dll",
+    "Erlang.Otp.Generated.io_lib.dll",
+    "Erlang.Otp.Generated.io_lib_format.dll",
+    "Erlang.Otp.Generated.io_lib_fread.dll",
+    "Erlang.Otp.Generated.io_lib_pretty.dll",
+    "Erlang.Otp.Generated.json.dll",
+    "Erlang.Otp.Generated.lists.dll",
+    "Erlang.Otp.Generated.log_mf_h.dll",
+    "Erlang.Otp.Generated.man_docs.dll",
+    "Erlang.Otp.Generated.maps.dll",
+    "Erlang.Otp.Generated.math.dll",
+    "Erlang.Otp.Generated.ms_transform.dll",
+    "Erlang.Otp.Generated.orddict.dll",
+    "Erlang.Otp.Generated.ordsets.dll",
+    "Erlang.Otp.Generated.otp_internal.dll",
+    "Erlang.Otp.Generated.peer.dll",
+    "Erlang.Otp.Generated.pool.dll",
+    "Erlang.Otp.Generated.proc_lib.dll",
+    "Erlang.Otp.Generated.proplists.dll",
+    "Erlang.Otp.Generated.qlc.dll",
+    "Erlang.Otp.Generated.qlc_pt.dll",
+    "Erlang.Otp.Generated.queue.dll",
+    "Erlang.Otp.Generated.rand.dll",
+    "Erlang.Otp.Generated.random.dll",
+    "Erlang.Otp.Generated.re.dll",
+    "Erlang.Otp.Generated.records.dll",
+    "Erlang.Otp.Generated.sets.dll",
+    "Erlang.Otp.Generated.shell.dll",
+    "Erlang.Otp.Generated.shell_default.dll",
+    "Erlang.Otp.Generated.shell_docs.dll",
+    "Erlang.Otp.Generated.shell_docs_markdown.dll",
+    "Erlang.Otp.Generated.slave.dll",
+    "Erlang.Otp.Generated.sofs.dll",
+    "Erlang.Otp.Generated.string.dll",
+    "Erlang.Otp.Generated.supervisor.dll",
+    "Erlang.Otp.Generated.supervisor_bridge.dll",
+    "Erlang.Otp.Generated.sys.dll",
+    "Erlang.Otp.Generated.timer.dll",
+    "Erlang.Otp.Generated.unicode.dll",
+    "Erlang.Otp.Generated.unicode_util.dll",
+    "Erlang.Otp.Generated.uri_string.dll",
+    "Erlang.Otp.Generated.win32reg.dll",
+    "Erlang.Otp.Generated.zip.dll",
+    "Erlang.Otp.Generated.zstd.dll",
+    "Erlang.Otp.Kernel.dll",
+    "Erlang.Otp.Stdlib.Beam.dll",
+    "Erlang.Otp.Stdlib.dll",
+    "Erlang.Runtime.Beam.dll",
+    "Erlang.Runtime.Bundle.dll",
+    "Erlang.Runtime.Clr.dll",
+    "Erlang.Runtime.dll",
+    "Erlang.Serialization.dll",
+    "Erlang.Terms.dll",
+    "app.deps.json",
+    "app.dll",
+    "app.exe",
+    "app.pdb",
+    "app.runtimeconfig.json",
+    "leaf.dll",
+    "leaf.pdb",
+    "middle.dll",
+    "middle.pdb",
+    "runtimes/win-arm64/native/Erlang.Nif.WindowsVariadic.dll",
+    "runtimes/win-x64/native/Erlang.Nif.WindowsVariadic.dll",
+    "runtimes/win-x86/native/Erlang.Nif.WindowsVariadic.dll"
+  ]
+}
