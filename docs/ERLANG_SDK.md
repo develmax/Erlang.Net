@@ -66,7 +66,9 @@ Each successful run prints 42. The SDK passes arguments to main/1 as Erlang stri
 | OutputType | Library by default. Exe generates a .NET entry point. |
 | ErlangBackend | Clr by default. Beam embeds module images. Both generates both implementations. |
 | ErlangSource | Automatically includes src/**/*.erl. Set Backend or DefaultBackend on individual items with Update. |
-| ErlangDefaultBackend | Chooses Clr or Beam for dual-format modules. A launch option overrides this choice only for modules that have both implementations. |
+| ErlangDefaultBackend | Chooses Clr or Beam for dual-format modules. A launch option overrides this default for modules with both implementations. |
+| ErlangModuleOverride | Executable item with Include set to a user module and Backend set to Clr or Beam. Takes precedence over the launch option. Unavailable choices fail at startup. |
+| ErlangOtp | With Erlang.Otp.Sdk, declare a library requirement or override an inherited OTP backend in the host. See [transitive restore](OTP_PACKAGES.md#pass-requirements-through-nuget). |
 | ErlangHost | DotNet by default. Otp exports standalone ebin files. Both adds otp/ebin alongside the .NET host. Use a fresh output directory. |
 | ErlangPackageLayout | Ordinary pack creates a single library package. Split creates a metapackage and version-matched .Clr and .Beam packages for a Both library. |
 

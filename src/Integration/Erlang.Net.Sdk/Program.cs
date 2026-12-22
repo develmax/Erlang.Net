@@ -66,6 +66,16 @@ try
         code.AppendLine($"        yield return (\"{name}\", {register}, {beam}, {useBeam});");
     }
     code.AppendLine("    }");
+    var overrides = new HashSet<string>(StringComparer.Ordinal);
+    code.AppendLine("    internal static readonly Dictionary<string, bool> Overrides = new(StringComparer.Ordinal) {");
+    foreach (var row in rows.Where(r => r[0] == "Override"))
+    {
+        if (!executable || row.Length != 3 || !Regex.IsMatch(row[1], "^[a-z][a-zA-Z0-9_]*$")
+            || !overrides.Add(row[1]) || row[2] is not ("Clr" or "Beam"))
+            throw new InvalidDataException(SdkDiagnostics.Override + string.Join("|", row));
+        code.AppendLine($"        [\"{row[1]}\"] = {(row[2] == "Beam" ? "true" : "false")},");
+    }
+    code.AppendLine("    };");
     if (executable || publishOtp)
     {
         var libraries = rows.Where(row => row[0] == "Reference")

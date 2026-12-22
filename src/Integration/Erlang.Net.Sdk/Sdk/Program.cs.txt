@@ -41,9 +41,14 @@ try
             var catalog = (Catalog)type.GetMethod("Modules")!.Invoke(null, null)!;
             Collect(assembly, catalog, (string)type.GetField("Family")!.GetRawConstantValue()!);
         }
+        foreach (var (name, beam) in SdkModuleCatalog.Overrides)
+        {
+            if (!modules.TryGetValue(name, out var candidate) || (beam ? candidate.Beam == null : candidate.Clr == null))
+                throw new InvalidOperationException("Unavailable Erlang module override: " + name + " / " + (beam ? "Beam" : "Clr"));
+        }
         foreach (var (name, module) in modules)
         {
-            if (module.Clr != null && (module.Beam == null || !(preferBeam ?? module.PreferBeam)))
+            if (module.Clr != null && (module.Beam == null || !SdkModuleCatalog.Overrides.GetValueOrDefault(name, preferBeam ?? module.PreferBeam)))
             {
                 module.Clr(runtime.Modules);
                 continue;

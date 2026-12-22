@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2651 - Transitive OTP requirements
+
+Use the NuGet-selected graph for transitive declarations. A host pin wins over library requests. Two distinct concrete requests fail without a decision. A separate ErlangModuleOverride chooses a delivered user module implementation before considering the launch flag. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
 ## Part 2650 - OTP application variants
 
 Resolve module edges once in the host project before NuGet collection. Keep graph cycles out of package metadata. Use first-class CLR selections with image-local native bindings, startup ownership checks, old code purge and runtime snapshots. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).

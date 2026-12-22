@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2651 - Transitive OTP requirements
+
+Exercise additional restore modes including solution-wide static graphs, central versions and locked restore. Extend declarative requirements to unpacked ProjectReference libraries. Explicit on_load ordering and native dependencies remain independent work. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
 ## Part 2650 - OTP application variants
 
 Extend cross-application execution tests to include native providers, explicit callback ordering and downstream package consumers. Run the full regression and required platform gates before release. Keep the earlier part 2649 full run associated with its own revision. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).

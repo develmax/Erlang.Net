@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2651 - Transitive OTP requirements
+
+Only packaged requirements for the selected target framework participate. Unpacked project declarations, older packages without manifests and dynamic module calls require explicit host items. Selecting a user implementation cannot synthesize a format absent from the referenced assemblies. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
 ## Part 2650 - OTP application variants
 
 The resolver uses startup requirements and static import data. Dynamic calls may require explicit roots. Automatic on_load staging, external dependencies and whole-application behavior remain separate checks. The host backend switch does not override OTP selections. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).

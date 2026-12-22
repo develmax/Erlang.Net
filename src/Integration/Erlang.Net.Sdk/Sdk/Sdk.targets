@@ -32,6 +32,7 @@
     <ItemGroup>
       <_Plan Include="Output|$(OutputType)|$(ErlangEntryPoint)|$(ErlangDefaultBackend)|$(ErlangHost)|$(ErlangFamily)|$(PackageVersion)" />
       <_Plan Include="@(ErlangSource->'Source|%(FullPath)|%(Backend)|%(DefaultBackend)')" />
+      <_Plan Include="@(ErlangModuleOverride->'Override|%(Identity)|%(Backend)')" />
       <_Plan Include="@(ReferenceCopyLocalPaths->'Reference|%(FullPath)')" />
     </ItemGroup>
     <WriteLinesToFile File="$(_ErlangDir)plan.txt" Lines="@(_Plan)" Overwrite="true" />

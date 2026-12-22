@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2651 - Transitive OTP requirements
+
+Use the existing .NET SDK NuGet restore and System.Text.Json. A private discovery graph in obj supplies manifests before the final host restore. Libraries publish declarative JSON with their package. No new runtime dependency or package feed is required. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
 ## Part 2650 - OTP application variants
 
 The build tool uses NuGet.Packaging and NuGet.Common supplied with the pinned SDK. Generated libraries depend on Erlang.Net.Runtime.Clr. The optional SDK has no application runtime assets. Preserve the shared Managed bootstrap and the OTP license material. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).

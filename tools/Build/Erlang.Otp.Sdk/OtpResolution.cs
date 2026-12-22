@@ -2,7 +2,7 @@ using System.Text.Json;
 
 internal static class OtpResolution
 {
-    internal static void Resolve(string input)
+    internal static void Resolve(string input, string? assets = null, string? framework = null)
     {
         string dir = Path.GetDirectoryName(Path.GetFullPath(input))!;
         string catalog = Path.Combine(AppContext.BaseDirectory, "catalog.json");
@@ -16,17 +16,50 @@ internal static class OtpResolution
             if (parts.Length != 2 || !roots.TryAdd(parts[0], parts[1]))
                 throw new InvalidDataException(OtpDiagnostics.Duplicate + line);
         }
+        var origins = roots.Keys.ToDictionary(name => name, _ => "project", StringComparer.Ordinal);
+        if (assets != null)
+        {
+            var inherited = OtpRequirements.Read(assets, framework!)
+                .Select(r => new { r.Package, r.Name, r.Backend }).ToArray();
+            Write("inherited.json", JsonSerializer.Serialize(inherited, new JsonSerializerOptions { WriteIndented = true }));
+            foreach (var group in inherited.GroupBy(r => r.Name))
+            {
+                if (roots.TryGetValue(group.Key, out var pin) && pin != "")
+                    continue;
+                var choices = group.Where(r => r.Backend is not ("" or "Auto")).Select(r => r.Backend).Distinct().ToArray();
+                if (choices.Length > 1)
+                    throw new InvalidDataException(OtpDiagnostics.Conflict + group.Key + " (" +
+                        string.Join(", ", group.Select(r => r.Package + "=" + r.Backend)) + ")");
+                roots[group.Key] = choices.SingleOrDefault() ?? (group.Any(r => r.Backend == "Auto") ? "Auto" : "");
+                origins[group.Key] = string.Join(", ", group.Select(r => r.Package));
+            }
+        }
         string[] explicitModes = roots.Values.Where(v => v != "").Distinct().ToArray();
+        string declaredPolicy = policy;
         if (policy == "")
             policy = explicitModes is ["Clr" or "Beam"] ? explicitModes[0] : "Auto";
         if (policy is not ("Auto" or "Managed" or "Beam" or "Clr"))
             throw new InvalidDataException(OtpDiagnostics.Policy + policy);
+        if (assets == null)
+        {
+            foreach (string name in roots.Keys.ToArray())
+            {
+                string mode = roots[name] == "" ? declaredPolicy : roots[name];
+                if (!modules.ContainsKey(name) || mode is not ("" or "Auto" or "Managed" or "Clr" or "Beam")
+                    || mode == "Managed" && modules[name].Managed == null)
+                    throw new InvalidDataException(OtpDiagnostics.Variant + name + " / " + mode);
+                roots[name] = mode;
+            }
+            Write("requirements.json", JsonSerializer.Serialize(roots));
+
+            return;
+        }
         var plan = new SortedDictionary<string, OtpChoice>(StringComparer.Ordinal);
         var packages = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var name in roots.Keys)
-            Visit(name, "project");
+            Visit(name, origins[name]);
 
-        if (plan.Values.All(c => c.Backend == "Managed"))
+        if (plan.Count > 0 && plan.Values.All(c => c.Backend == "Managed"))
             packages.Add("Erlang.Otp.Kernel.Managed");
         Write("packages.txt", string.Join('\n', packages));
         Write("plan.json", JsonSerializer.Serialize(plan, new JsonSerializerOptions { WriteIndented = true }));
@@ -55,7 +88,7 @@ internal static class OtpResolution
                 backend,
                 package,
                 dependencies,
-                parent
+                origins.GetValueOrDefault(name, parent)
             ));
             foreach (string dependency in dependencies)
                 Visit(dependency, name);

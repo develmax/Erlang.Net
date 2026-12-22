@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2651 - Transitive OTP requirements
+
+Library packages now carry OTP declarations. The application resolves transitive requirements and can override OTP and user modules individually. Installed checks cover Erlang and C# hosts and conflict handling. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
 ## Part 2650 - OTP application variants
 
 The local feed now has 34 Beam, 34 Clr, four Managed and 34 family packages. The OTP SDK resolves module dependencies at restore and starts the selected implementations. All 18 installed-package checks and 146 focused runtime cases passed on Windows. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).

@@ -13,8 +13,11 @@ try
                 otp
             );
             break;
-        case ["resolve", var input]:
-            OtpResolution.Resolve(input);
+        case ["declare", var declaration]:
+            OtpResolution.Resolve(declaration);
+            break;
+        case ["resolve", var input, var assets, var framework]:
+            OtpResolution.Resolve(input, assets, framework);
             break;
         default:
             throw new ArgumentException(OtpDiagnostics.Usage);
