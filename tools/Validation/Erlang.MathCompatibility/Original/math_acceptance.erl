@@ -3,7 +3,7 @@
 
 write(Path) ->
     {ok, VersionBytes} = file:read_file(filename:join([code:root_dir(),"releases",erlang:system_info(otp_release),"OTP_VERSION"])),
-    "29.1.1" = string:trim(binary_to_list(VersionBytes)),
+    "29.2.1" = string:trim(binary_to_list(VersionBytes)),
     Unary = [acos,acosh,asin,asinh,atan,atanh,ceil,cos,cosh,erf,erfc,exp,floor,log,log2,log10,sin,sinh,sqrt,tan,tanh],
     Binary = [atan2,fmod,pow],
     Edges = [0.0,-0.0,1.0,-1.0,2.0,-2.0,0.5,-0.5,1.0e-300,-1.0e-300,1.0e300,-1.0e300] ++

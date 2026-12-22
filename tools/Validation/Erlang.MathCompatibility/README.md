@@ -1,7 +1,7 @@
 # Pinned math compatibility
 
 This validator compares the actual selected managed and original BEAM backends
-against a freshly executed OTP 29.1.1 oracle. The oracle source is
+against a freshly executed OTP 29.2.1 oracle. The oracle source is
 `Original/math_acceptance.erl`; the full-stack observer remains beside the
 existing library dependency tests.
 

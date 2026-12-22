@@ -43,8 +43,17 @@ try {
     $relative = [IO.Path]::GetRelativePath($repository, $directory).Replace('\', '/')
     if ($relative.Contains('"') -or $relative.Contains("`n")) { throw 'Unsupported capture path.' }
     $compileSuite = if ($Suite) { '{ok,dets_SUITE}=compile:file("' + $fixtureRoot + '/dets_SUITE.erl",[{outdir,"' + $relative + '"}]),' } else { '' }
+    # Preserve repository-relative stack frame names. Remove only the host path from CInf.
+    $portable = if ($Suite -or $Gc -or $Delete) { '' } else {
+        'Beam="' + $relative + '/' + $observer + '.beam",' +
+        '{ok,' + $observer + ',Chunks}=beam_lib:all_chunks(Beam),' +
+        '{"CInf",Info}=lists:keyfind("CInf",1,Chunks),' +
+        'Clean=term_to_binary(proplists:delete(source,binary_to_term(Info))),' +
+        '{ok,Image}=beam_lib:build_module(lists:keyreplace("CInf",1,Chunks,{"CInf",Clean})),' +
+        'ok=file:write_file(Beam,Image),'
+    }
     $expression = $compileSuite + '{ok,' + $observer + '}=compile:file("' + $fixtureRoot + '/' + $observer + '.erl",[{outdir,"' + $relative + '"}]),' +
-        'true=code:add_patha("' + $relative + '"),' +
+        $portable + 'true=code:add_patha("' + $relative + '"),' +
         'RunTag=make_ref(),{RunPid,RunMon}=spawn_monitor(' + $observer + ',run_worker,[self(),RunTag,"' + $relative + '"]),' +
         'Rows=receive {RunTag,RunRows}->RunRows;{''DOWN'',RunMon,process,RunPid,RunReason}->erlang:error({dets_observer_failed,RunReason}) end,' +
         'ok=file:write_file("' + $relative + '/original.etf",term_to_binary(Rows)),' +
