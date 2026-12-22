@@ -3,7 +3,7 @@ namespace Erlang.Tests;
 internal static class OriginalReferenceNames
 {
     internal const string ChildSwitch = "--original-reference563-child";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string OriginalJob = "ordinary-reference563";
     internal const string FixturePath = "tools/Runtime/Erlang.OwnedGuest506Observations/fixtures/ordinary_reference563.erl";
     internal const string WorkerFixturePath = "tools/Runtime/Erlang.OwnedGuest506Observations/fixtures/contract_worker513.erl";

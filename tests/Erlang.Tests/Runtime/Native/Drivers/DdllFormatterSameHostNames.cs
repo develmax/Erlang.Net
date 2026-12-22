@@ -4,7 +4,7 @@ internal static class DdllFormatterSameHostNames
 {
     internal const string ProfileVariable = "ERLANG_DDLL_FORMATTER_ORIGINAL_PROFILE";
     internal const string HashVariable = "ERLANG_DDLL_FORMATTER_ORIGINAL_PROFILE_SHA256";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string Worker = "beam_ddll_error416.beam";
     internal const string Failure = "Authenticated same-host DDLL formatter original capture is absent or invalid";
     internal const string HistoricalProfile = "retained-local-windows-original416";

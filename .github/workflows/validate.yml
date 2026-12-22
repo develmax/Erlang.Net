@@ -727,7 +727,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Retirement502 requires successful original-provider preparation; dependent native execution was not started'
           }
-          python -B tools/Native/Erlang.ProcessRetirement502OriginalObservations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 63171EAC39BEF4AD0DEBE1F4CD09241EA6C4F6967CB8FABBCC638D6F540B7B76 --output artifacts/process-retirement502/ci --check-golden
+          python -B tools/Native/Erlang.ProcessRetirement502OriginalObservations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 1C2642D260456B94B106ED638B52BE966AF1181F04AFF5D8AB182696A2DE927F --output artifacts/process-retirement502/ci --check-golden
           if ($LASTEXITCODE -ne 0) { throw 'Retirement502 controlled original protocol failed; inspect native markers and owned-process receipt' }
       - name: Capture dynamic520 contracts with the shared Windows OTP
         id: dynamic520-original
@@ -975,7 +975,7 @@ jobs:
           $env:DOTNET_PROCESSOR_COUNT = '2'
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/regex613-reuse-plan.json --plan-sha256 CE06D1E67708863B885AD911933B694727DF7446B6BA12A9220CA47254EB62A2 --output artifacts/owned506/regex613-original *> artifacts/owned506/regex613-original.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/regex613-reuse-plan.json --plan-sha256 636EE9A724D808EAB4CF2E6918705591D83631F2D73E9055FE83EDD18014BBB4 --output artifacts/owned506/regex613-original *> artifacts/owned506/regex613-original.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh regex original modes failed; all independent receipts are retained' }
       - name: Capture the three existing managed regex groups in one owned source window
         id: regex613-managed

@@ -78,7 +78,7 @@ def main():
         shutil.copyfile(file_path, output / file_path.name)
 
     odbc = repository / 'tests/Erlang.Tests/Resources/ApplyOriginal477/odbc.beam'
-    require(sha(odbc) == '7830D857641C35AD0491C89212AB124003281C27103D280FD151BA9460EEA8BC', 'Existing genuine477 ODBC image differs')
+    require(sha(odbc) == 'F0573B1171E248DA40C56DB1CCE9AA625061E68FAE1FCF333068974744E173CA', 'Existing genuine477 ODBC image differs')
     shutil.copyfile(odbc, output / 'odbc.beam')
     env = dict(os.environ, ERL_CRASH_DUMP=str(output / 'erl_crash.dump'), ERL_CRASH_DUMP_SECONDS='15')
 

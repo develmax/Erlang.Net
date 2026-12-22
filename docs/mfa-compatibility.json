@@ -2652,7 +2652,7 @@
       "Function": "map_get",
       "Arity": 2,
       "Status": "Verified compatible",
-      "Scope": "Complete supported valid Erlang term contract audited against pinned OTP-29.1.1: map/nonmap branches, exact key relation, returned binding identity, badmap/badkey and full ordinary/direct/guard/error stack metadata. Includes source-defined interior-node map_size rejection with the whole bound-role protocol. Undefined native lookup on an interior HAMT node is outside the original lookup precondition; valid raw cursors over complete maps remain supported. Not a claim of identical physical representation, timing or whole-module compatibility.",
+      "Scope": "Complete supported valid Erlang term contract audited against pinned OTP-29.2.1: map/nonmap branches, exact key relation, returned binding identity, badmap/badkey and full ordinary/direct/guard/error stack metadata. Includes source-defined interior-node map_size rejection with the whole bound-role protocol. Undefined native lookup on an interior HAMT node is outside the original lookup precondition; valid raw cursors over complete maps remain supported. Not a claim of identical physical representation, timing or whole-module compatibility.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -2692,7 +2692,7 @@
       "Function": "is_map_key",
       "Arity": 2,
       "Status": "Verified compatible",
-      "Scope": "Complete supported valid Erlang term contract audited against pinned OTP-29.1.1: map/nonmap branches, exact key relation, returned binding identity, badmap/badkey and full ordinary/direct/guard/error stack metadata. Includes source-defined interior-node map_size rejection with the whole bound-role protocol. Undefined native lookup on an interior HAMT node is outside the original lookup precondition; valid raw cursors over complete maps remain supported. Not a claim of identical physical representation, timing or whole-module compatibility.",
+      "Scope": "Complete supported valid Erlang term contract audited against pinned OTP-29.2.1: map/nonmap branches, exact key relation, returned binding identity, badmap/badkey and full ordinary/direct/guard/error stack metadata. Includes source-defined interior-node map_size rejection with the whole bound-role protocol. Undefined native lookup on an interior HAMT node is outside the original lookup precondition; valid raw cursors over complete maps remain supported. Not a claim of identical physical representation, timing or whole-module compatibility.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -8173,7 +8173,7 @@
       "Function": "is_alive",
       "Arity": 0,
       "Status": "Verified compatible",
-      "Scope": "Follow original erlang.erl and erts_internal.erl predicates instead of using active owned-kernel admission as the API result. Transport admission property remains separately defined. Complete source partition and literal values/full stacks against pinned OTP-29.1.1 on the supported Erlang term model; not VM layout, timing or performance parity.",
+      "Scope": "Follow original erlang.erl and erts_internal.erl predicates instead of using active owned-kernel admission as the API result. Transport admission property remains separately defined. Complete source partition and literal values/full stacks against pinned OTP-29.2.1 on the supported Erlang term model; not VM layout, timing or performance parity.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -8741,7 +8741,7 @@
       "Function": "is_builtin",
       "Arity": 3,
       "Status": "Verified compatible",
-      "Scope": "Complete supported valid-term contract audited against pinned OTP-29.1.1: exact556-entry native catalog (553 declared BIFs plus3 instruction special cases), atom validation,64-bit native-small bounds and signed32-bit arity conversion, all term families and actual interior HAMT nodes, absent/non-BIF identities, direct/dynamic calls, complete reasons/stacks and source-proved independence from ordinary module load/delete/NIF code addresses. Own-state node identity is bound only where required; no whole-module, physical-layout or performance claim.",
+      "Scope": "Complete supported valid-term contract audited against pinned OTP-29.2.1: exact556-entry native catalog (553 declared BIFs plus3 instruction special cases), atom validation,64-bit native-small bounds and signed32-bit arity conversion, all term families and actual interior HAMT nodes, absent/non-BIF identities, direct/dynamic calls, complete reasons/stacks and source-proved independence from ordinary module load/delete/NIF code addresses. Own-state node identity is bound only where required; no whole-module, physical-layout or performance claim.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
