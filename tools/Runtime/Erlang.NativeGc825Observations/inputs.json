@@ -1,7 +1,7 @@
 {
   "Scope": "Finite28 native GC root groups plus fresh complete original820, capacity273 tuple,164-row append206 matched-worker full native-record331 outcomes and explicit additional425/173 CLI comparisons; no API/compatibility promotion",
-  "OtpPin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "OriginalManifestSha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61",
+  "OtpPin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "OriginalManifestSha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646",
   "Modes": [
     "literal800",
     "lifetime801",
@@ -36,7 +36,7 @@
     {
       "Path": ".github/workflows/scheduler-affinity-original.yml",
       "Bytes": 3495,
-      "Sha256": "7AB6C32B1E7E0E95BF077FD0BC08D08AE6E7F194109717BF7248D889175038EB"
+      "Sha256": "D96EAF5D4D2C68729A67F11C03E22FBFA78730DCA375FAC8CEE3AC346B42552E"
     },
     {
       "Path": "Directory.Build.props",
@@ -541,12 +541,12 @@
     {
       "Path": "tools/Runtime/Erlang.NativeGc825Observations/collect.py",
       "Bytes": 36511,
-      "Sha256": "4C5248B69C3BBFCF11F4F90CCB8B2306D09FC556BBC999B76B0E085425F9BF93"
+      "Sha256": "F49763B10B4EB66A9131ECFA1FAA108ADDB23F38DFE3A20E530EAA3D6D438D8E"
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
       "Bytes": 19882,
-      "Sha256": "E0A9019CA029EB53D01247D68A87B1E017C448AF12ABAA3474B80BE8DB7C5DD1"
+      "Sha256": "77CB920F1AE75B22BB25E145403906D185CA1463C60A45C9F4098453F2297347"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/README.md",
@@ -556,7 +556,7 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py",
       "Bytes": 4256,
-      "Sha256": "B7C199B249AFF4C7C7E6ED06C1A26A2A1450991E810CD9388D50F521CCC97A35"
+      "Sha256": "7E4B2D3B57A6FF9F69E39B901D51CB8DCDBFCCB46E98C977F19E228C6587A2DC"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/check-source-controls.py",
@@ -566,7 +566,7 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/collect-profile.py",
       "Bytes": 8774,
-      "Sha256": "E6637A0CE4561AD1E741DBDD6585DEE739FE2EA08C76AA994828B6E6F0B8170A"
+      "Sha256": "25BB239E8940476F620F71BC2407D1BF5BF747319E7D73455DFA02DEC4556286"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/fixtures/scheduler_first_instruction.erl",
@@ -616,12 +616,12 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json",
       "Bytes": 4992,
-      "Sha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61"
+      "Sha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py",
       "Bytes": 3099,
-      "Sha256": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45"
+      "Sha256": "96789E55FBA893F0E2DBD9190C5DC81ADFE22348180D1B4C83CFA49AFF15846A"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/verify-source.py",
@@ -1041,7 +1041,7 @@
     {
       "Path": "tools/Runtime/Erlang.NativeGc825Observations/collect-ack425.py",
       "Bytes": 14588,
-      "Sha256": "1BAEC5A58DB7EF891453DD3FCAF20F97EC2B2736A073C8CF59607214945D89AE"
+      "Sha256": "2D2F8DC26155B8A7770D5B9797B1E7EA48F96B738A8C85E750CF1625D59184DD"
     },
     {
       "Path": "tools/Runtime/Erlang.NativeGc825Observations/fixtures/ack_receive_trace173.erl",
@@ -1070,8 +1070,8 @@
     },
     {
       "Path": "tests/Erlang.Tests/Resources/Beam/beam_fixture_closure.beam",
-      "Bytes": 1232,
-      "Sha256": "99A54BA32C5BD185F23550303E7036F451D52609376D8A738CF19EA3BBDD76F9"
+      "Bytes": 716,
+      "Sha256": "FD49A3886DB38D91D5C65D92C16C03A637E5F12F8BDA5239F9DDAB907111C82C"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Fixtures/Runtime/Modules/Loading/PublicReceiverFunctionChecks.cs",

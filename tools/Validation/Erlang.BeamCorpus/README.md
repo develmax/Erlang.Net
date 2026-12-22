@@ -4,30 +4,15 @@
 
 ## Inputs
 
-- `$otp` is a read-only Windows OTP 29.1.1 installation including source files, headers and BEAM files. A companion source for assembly input provides abstract code.
-- `$publicKey` holds generated ASN.1 inputs from the pinned public_key build. `$headers` contains the supplemental OTP source files used by include lookup and documentation. Keep both directories separate from the installation and from the output. [Input hashes](../../../docs/validation/part-2593-compiler-passes/corpus/inputs.json) identify the measured inputs.
-- `$work` is a new output directory. Use the [12 controls](../../../docs/validation/part-2593-compiler-passes/corpus/original12.txt), the [78-path comparison](../../../docs/validation/part-2593-compiler-passes/corpus/pr150.txt), or the complete list below. The manifest is one path per line relative to the installation. Use a fresh directory for every measurement.
+- `$otp` is a read-only Windows OTP 29.2.1 installation including source files, headers and BEAM files. A companion source for assembly input provides abstract code.
+- `$publicKey` holds generated ASN.1 inputs from the pinned public_key build. `$headers` contains the supplemental OTP source files used by include lookup and documentation. Keep both directories separate from the installation and from the output. [Input hashes](Baseline/inputs.json) identify the measured inputs.
+- `$work` is a new output directory. Use the [current manifest](Baseline/all.txt) with one path per line relative to the installation.
 
 ## Run at the repository root
 
-```powershell
-$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
-$env:ERLANG_BEAM_CORPUS_SAVE_ALL = '1'
-$env:ERLANG_BEAM_CORPUS_PROGRESS = '1'
-$env:ERLANG_BEAM_CORPUS_TIMINGS = '1'
-New-Item -ItemType Directory -Path $work -ErrorAction Stop | Out-Null
-$project = 'tools/Validation/Erlang.BeamCorpus'
-$scope = 'docs/validation/part-2593-compiler-passes/corpus'
-dotnet build $project -c Release -m:1
-if ($LASTEXITCODE) { throw 'Corpus build failed' }
-dotnet exec --fx-version 10.0.11 "$project/bin/Release/net10.0/Erlang.BeamCorpus.dll" `
-    $otp "$work/report.json" $publicKey $headers --modules-file "$scope/all.txt" --jobs 3
-if ($LASTEXITCODE) { throw 'Inspect the corpus report' }
-py -3 "$scope/verify.py" $otp "$work/report.json.generated"
-if ($LASTEXITCODE) { throw 'Independent comparison failed' }
-```
+Run the PowerShell command in the GitHub Actions section below. The local Git repository must contain the [pinned compiler commit](Baseline/windows-profiles.json) or provide a repository containing it via `-CompilerRepository`.
 
-The independent verifier requires exactly the 1,366 release paths. Use it only with the complete list. It checks reference hashes, rejects shared files, and reports exact `Code` and whole-image equality separately. Each invocation compiles its inputs afresh. Output files and the progress journal only record results.
+The target pass compiles every selected source. [165 known differences](../../../docs/validation/part-2641/README.md) have separate SHA-256 regression pins from the repeated target run. All other target outputs must match the release hashes. The reproduction uses the earlier compiler with current recipes for 1,361 files and fresh target output for four platform files and one schema-only input. The [partition](Baseline/windows-profiles.json) is fixed before compilation. The independent verifier compares every assembled output byte for byte with the official installation. Neither path substitutes shipped images for generated output.
 
 ## Build settings
 
@@ -37,7 +22,7 @@ The independent verifier requires exactly the 1,366 release paths. Use it only w
 
 [Windows OTP BEAM SHA-256](../../../.github/workflows/beam-sha256.yml) runs alongside the other workflows. Four independent jobs use longest-first scheduling by recorded compiler time, balancing the least loaded queue first. Each runner uses three workers. The schedule cannot change membership. Each job publishes its exact queue, reference and candidate hashes, progress and timings.
 
-For an uncached local run use PowerShell 7 on Windows with the pinned .NET SDK, Python launcher, official installation and Git objects for OTP-29.1.1. Run ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation $otp -OtpRepository ../otp -Work $work with a new output directory. Use -Shard 1 through -Shard 4 to reproduce one job. Omitting the parameter selects all 1,366 files.
+For an uncached local run use PowerShell 7 on Windows with the pinned .NET SDK, Python launcher, official installation and Git objects for OTP-29.2.1. Run ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation $otp -OtpRepository ../otp -Work $work with a new output directory. Use -Shard 1 through -Shard 4 to reproduce one job. Omitting the parameter selects all 1,366 files.
 
 ## Windows release to C#
 

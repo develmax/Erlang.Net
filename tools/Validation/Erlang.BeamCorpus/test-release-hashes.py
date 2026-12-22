@@ -1,6 +1,8 @@
 """Exercise acceptance failures without performing another compilation."""
 import importlib.util
+import hashlib
 import json
+import runpy
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,6 +13,32 @@ spec.loader.exec_module(release)
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_target_difference_requires_exact_bytes_and_status(self):
+        profiles = runpy.run_path(str(Path(__file__).with_name("windows-profiles.py")))
+        validate = profiles["validate"]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            name = "sample.beam"
+            (root / "queue.txt").write_text(name + "\n")
+            output = root / "report.json.generated" / name
+            output.parent.mkdir()
+            output.write_bytes(b"target")
+            known = {name: hashlib.sha256(b"target").hexdigest()}
+            pins = {name: hashlib.sha256(b"release").hexdigest()}
+            row = dict(Beam=name, Status="Different")
+            report = dict(OtpVersion="29.2.1", Total=1, Counts={"Different": 1}, Modules=[row])
+            (root / "report.json").write_text(json.dumps(report))
+            validate(root, [name], pins, known)
+            with self.assertRaises(ValueError):
+                validate(root, [name], pins, {})
+            output.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                validate(root, [name], pins, known)
+            output.write_bytes(b"target")
+            (root / "queue.txt").write_text("")
+            with self.assertRaises(ValueError):
+                validate(root, [name], pins, known)
+
     def test_complete_balanced_queues(self):
         names = (release.SCOPE / "all.txt").read_text(encoding="utf-8-sig").splitlines()
         timings = json.loads(release.TIMINGS.read_bytes())["Modules"]
