@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2655 - Publication dependency analysis
+
+Simulate removal by following dependencies from surviving roots. Keep shared assets and count each disposable file once. Measure net changes separately with a baseline. [Evidence](validation/part-2655/README.md)
+
 ## Part 2654 - Publication report
 
 Generate publication diagnostics in the build tool from NuGet assets, final publish items and catalog metadata. Read PE metadata without loading user assemblies. Keep reports outside the deployment by default. [Evidence](validation/part-2654/README.md)

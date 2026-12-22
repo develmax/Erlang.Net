@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2655 - Publication dependency analysis
+
+Schema 1 adds Optimization. Sized baselines must match application name, target framework and runtime identifier. Estimates describe ordinary publish items. [Evidence](validation/part-2655/README.md)
+
 ## Part 2654 - Publication report
 
 Reports cover ordinary net10.0 executable publication. New catalogs carry defaults. Legacy dual-format catalogs can have unknown preferences. A C# host determines user module registration. [Evidence](validation/part-2654/README.md)

@@ -80,7 +80,9 @@ try {
 </Project>
 "@ | Set-Content app/app.erlproj
         $dest = "$Work/out-$label"
-        dotnet publish app/app.erlproj -c Release -o $dest -v:q
+        $options = @()
+        if ($label -eq 'optimized') { $options += "-p:ErlangPublishBaseline=$Work/report-both/report.json" }
+        dotnet publish app/app.erlproj -c Release -o $dest -v:q @options
         if ($LASTEXITCODE) { throw "Publish $label" }
         foreach ($family in 'orders','mathlib') {
             $expected = if ($family -eq 'orders') { $orders } else { $mathlib }
@@ -117,6 +119,13 @@ try {
                 throw "$label wrong module selection or retention path"
             }
         }
+        $bytes = (Get-ChildItem $dest -Recurse -File | Measure-Object Length -Sum).Sum
+        if ($report.Optimization.PublishedBytes -ne $bytes) { throw "$label wrong publication size" }
+        if ($label -in 'mixed','reverse') {
+            $choice = $report.Optimization.Options | Where-Object Goal -eq "Remove $other"
+            if ($choice.ChangedModules -notcontains 'price' -or $choice.EstimatedRemovedBytes -le 0 -or
+                $choice.Packages -contains 'Erlang.Net.Runtime.Core') { throw "$label invalid estimate" }
+        }
         Copy-Item $dir "$Work/report-$label" -Recurse
         $result = dotnet "$dest/app.dll"
         if ($LASTEXITCODE -or $result -notmatch '^\{42,(<<[^>]+>>),(<<[^>]+>>)\}$') { throw "$label failed $result" }
@@ -130,6 +139,18 @@ try {
     Test-Delivery pinned Beam '' '<ErlangModuleOverride Include="price" Backend="Clr" /><ErlangModuleOverride Include="fee" Backend="Clr" />' Beam Clr
     Test-Delivery policy Clr Beam '' Beam Beam 'Erlang.Net.Sdk/0.1.0;Erlang.Otp.Sdk/0.1.0'
     Test-Delivery both Both '' '' Both Both
+    Test-Delivery optimized Clr Both '<ErlangModuleOverride Include="price" Backend="Clr"/><ErlangModuleOverride Include="fee" Backend="Clr"/><ErlangModuleOverride Include="orders" Backend="Clr"/>' Clr Clr
+    $before = (Get-Content report-both/report.json -Raw | ConvertFrom-Json).Optimization
+    $after = (Get-Content report-optimized/report.json -Raw | ConvertFrom-Json).Optimization
+    $choice = $before.Options | Where-Object Goal -eq 'Remove Beam'
+    $removed = $after.Comparison.RemovedFiles
+    $delta = ($removed | ForEach-Object { (Get-Item "out-both/$_").Length } | Measure-Object -Sum).Sum
+    if (!$choice.Files.Count -or (Compare-Object $choice.Files $removed) -or
+        $choice.EstimatedRemovedBytes -ne $delta -or $after.Comparison.SavedBytes -ne ($before.PublishedBytes - $after.PublishedBytes) -or
+        $after.Comparison.SavedBytes -le 0 -or ($before.Options | Where-Object Goal -eq 'Keep startup selections').Packages -notcontains 'Sample.orders.Beam') {
+        throw 'Savings comparison failed'
+    }
+    Write-Host "PASS removed package bytes $delta measured net savings $($after.Comparison.SavedBytes)"
     if ($identities.clr[0] -eq $identities.beam[0] -or $identities.clr[1] -eq $identities.beam[1] -or
         $identities.mixed[0] -ne $identities.beam[0] -or $identities.mixed[1] -ne $identities.clr[1] -or
         $identities.reverse[0] -ne $identities.clr[0] -or $identities.reverse[1] -ne $identities.beam[1] -or

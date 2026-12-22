@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2655 - Publication dependency analysis
+
+Check optimization diagnostics for additional runtime identifiers and custom publish transforms. Keep dynamic registration decisions with the application owner. [Evidence](validation/part-2655/README.md)
+
 ## Part 2654 - Publication report
 
 Check report attribution for bundled and trimmed deployments. Keep restore and startup explanations distinct from runtime tracing. [Evidence](validation/part-2654/README.md)

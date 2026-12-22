@@ -77,6 +77,18 @@ if (runtime.LibrarySelection.Modules.Any(m => m.Module == "queue"))
                 throw "$name OTP report mismatch for $($m.Name)"
             }
         }
+        if ($name -eq 'Meta') {
+            $option = $report.Optimization.Options | Where-Object Goal -eq 'Use planned OTP packages'
+            if ($option.Packages -notcontains 'Erlang.Otp.Stdlib' -or
+                $option.Packages -contains 'Erlang.Otp.Stdlib.Managed' -or
+                $option.Files -notcontains 'Erlang.Runtime.Clr.dll' -or $option.Files -notcontains 'Erlang.Runtime.Beam.dll') {
+                throw 'Incorrect metapackage savings'
+            }
+        }
+        if ($name -eq 'Beam') {
+            $option = $report.Optimization.Options | Where-Object Goal -eq 'Remove Beam'
+            if (!$option.Blockers.Count -or $null -ne $option.EstimatedRemovedBytes) { throw 'OTP plan must retain Beam' }
+        }
         $actual = (dotnet "$output/App.dll") -join ' '
         if ($LASTEXITCODE -or $actual -cne $expected) { throw "$name got $actual expected $expected" }
         Write-Host "PASS $name $actual"

@@ -165,3 +165,7 @@ For SDK development against a trusted existing local feed from this same OTP bas
 ## Publication diagnostics
 
 Both SDKs write one [publication report](ERLANG_SDK.md#explain-a-publication) per executable. OTP rows use the same plan as generated startup. RequestedBy identifies the application, an inherited library requirement or the importing module. Dependencies list the selected module edges even when the graph is cyclic. Managed bootstrap, explicit package references and transitive runtime dependencies remain visible independently of the selected module list.
+
+## Review extra OTP variants
+
+The [size analysis](ERLANG_SDK.md#find-removable-dependencies) checks explicit aggregate OTP references against the active OTP plan. In the [aggregate example](validation/part-2655/Meta.md), lists uses Managed while the family reference installs both engines. Keeping the declaration and removing that direct aggregate reference gives [this publication](validation/part-2655/Lean.md). Check host registration and dynamic use before applying the suggestion. A module selected on Beam or Clr requires its engine until its plan changes.

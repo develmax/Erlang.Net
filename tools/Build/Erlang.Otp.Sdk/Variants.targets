@@ -56,6 +56,7 @@
     </PropertyGroup>
     <ItemGroup>
       <_ReportLine Include="App|$(AssemblyName)|$(TargetFramework)|$(RuntimeIdentifier)|$(ErlangHost)|$(_LibraryMode)" />
+      <_ReportLine Include="Delivery|$(PublishDir)|$(ErlangPublishBaseline)" />
       <_ReportLine Include="Assets|$(ProjectAssetsFile)" />
       <_ReportLine Include="Destination|$(_ReportOutput)" />
       <_ReportLine Include="Otp|$(_OtpDir)plan.json" Condition="'$(_OtpDir)' != ''" />

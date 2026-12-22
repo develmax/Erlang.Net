@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2655 - Publication dependency analysis
+
+Startup-equivalent pruning can remove launch-time alternatives. The report cannot infer all dynamic uses. Blocked options have no savings estimate. [Evidence](validation/part-2655/README.md)
+
 ## Part 2654 - Publication report
 
 The report describes the planned startup before command-line changes or dynamic registrations. Exported ERTS modules and .NET startup choices have separate rows. [Evidence](validation/part-2654/README.md)

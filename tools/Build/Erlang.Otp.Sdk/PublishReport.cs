@@ -3,7 +3,7 @@ using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Text.Json;
 
-internal static class PublishReport
+internal static partial class PublishReport
 {
     private static readonly StringComparer Ids = StringComparer.OrdinalIgnoreCase;
 
@@ -194,9 +194,21 @@ internal static class PublishReport
             return new Engine(backend, present, Paths(nodes, "Erlang.Net.Runtime." + backend));
         }).ToArray();
         var ordered = modules.OrderBy(m => m.Kind, StringComparer.Ordinal).ThenBy(m => m.Name, StringComparer.Ordinal).ToArray();
+        var optimization = Analyze(
+            app,
+            Rows("Delivery").Single(),
+            nodes,
+            variants,
+            ordered,
+            images,
+            engines,
+            unknown,
+            files
+        );
         var report = new
         {
             Schema = 1,
+            Optimization = optimization,
             Application = app[1],
             Framework = app[2],
             RuntimeIdentifier = app[3],
@@ -216,6 +228,7 @@ internal static class PublishReport
             engines,
             ordered,
             nodes.Values,
+            optimization,
             unknown
         );
     }
@@ -319,6 +332,7 @@ internal static class PublishReport
         Engine[] engines,
         Module[] modules,
         IEnumerable<Node> packages,
+        Analysis optimization,
         List<string> unknown
     )
     {
@@ -326,6 +340,7 @@ internal static class PublishReport
 
         string Join(IEnumerable<string> values) => Escape(string.Join(", ", values));
         var text = new StringBuilder("# Erlang publish report for " + Escape(app) + "\n\n");
+        WriteOptimization(text, optimization);
         text.AppendLine("## Execution engines").AppendLine();
         foreach (var engine in engines)
         {

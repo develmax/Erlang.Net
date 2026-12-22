@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2655 - Publication dependency analysis
+
+The SDK reports dependency alternatives, blockers and estimated package bytes. A baseline report measures net change across two publications. [Evidence](validation/part-2655/README.md)
+
 ## Part 2654 - Publication report
 
 Both SDKs now emit a [Markdown and JSON publication report](ERLANG_SDK.md#explain-a-publication) explaining startup choices, package dependencies and engine paths. [Evidence](validation/part-2654/README.md)

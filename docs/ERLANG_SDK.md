@@ -161,6 +161,32 @@ For the mixed orders example, price runs on Beam because of ErlangModuleOverride
 
 JSON schema 1 describes ordinary application publication. The report does not execute dependency code, inspect dynamic registrations, infer runtime flags or audit stale files in an existing output directory. Trimming, bundling, native loading and custom changes after Publish are outside this contract. Keep a distinct report directory per simultaneous build. Archive only report.md and report.json. Intermediate input.txt contains local paths. Set `-p:ErlangPublishReport=false` to skip generating reports. Existing files remain in place.
 
+## Find removable dependencies
+
+Open the **Publication size and alternatives** section of report.md. In report.json, `Optimization` contains the measured length of each publish item, total bytes, direct references that also have a transitive path, independent alternatives and an optional comparison. Existing schema 1 fields are unchanged.
+
+* **Keep startup selections** suggests module pins that let NuGet omit unused split siblings. It keeps the startup choices in this report. Review launch flags and dynamic loading before giving up a format.
+* **Use planned OTP packages** considers removing explicit OTP family metapackages when the plan roots the required variants. Keep the ErlangOtp declarations and check any calls or registrations outside that plan.
+* **Remove Clr** and **Remove Beam** show the source settings, library policy and module pins to review. Update existing overrides instead of adding duplicates. Apply source backend changes to the corresponding ErlangSource items. ChangedModules lists startup choices affected by the alternative. Blockers identify requirements that survive or a replacement whose availability needs a fresh restore. A blocked alternative gives no byte estimate.
+* A redundant direct reference still has another route in the current graph. Check version constraints, compile assets, build targets and package metadata before removing it. The analyzer assumes no file savings from this alone.
+
+Each alternative simulates reachability from the other restore roots, including active OTP choices and explicit references. EstimatedRemovedBytes counts only currently published files attributable exclusively to disappearing packages. A file counts once per alternative. Do not add the alternatives together. Changing policy can resize remaining assemblies or change the restore graph. The SDK never rewrites a project or removes a file.
+
+### Measure a proposed change
+
+Use separate, clean output and report directories for the same application, framework and runtime identifier. Keep the configuration and toolchain the same. The example assumes a Both application with dual-format dependencies and no conflicting overrides.
+
+```powershell
+dotnet publish app.erlproj -c Release -o ../out-before -p:ErlangPublishReportDirectory=../reports/before
+$baseline = (Resolve-Path ../reports/before/report.json).Path
+dotnet publish app.erlproj -c Release -o ../out-after -p:ErlangBackend=Clr -p:ErlangLibraryBackend=Clr -p:ErlangPublishReportDirectory=../reports/after "-p:ErlangPublishBaseline=$baseline"
+(Get-Content ../reports/after/report.json -Raw | ConvertFrom-Json).Optimization.Comparison
+```
+
+SavedBytes is the previous total minus the current total, including changes to retained files. A negative value means growth. AddedFiles and RemovedFiles compare relative paths. Totals are uncompressed file lengths of the MSBuild publication, excluding the diagnostic reports. Missing files prevent complete sizing. Use a baseline produced by a sizing-aware SDK. An incompatible baseline fails report generation with ERLRPT001.
+
+See [before](validation/part-2655/both.md), [after](validation/part-2655/optimized.md) and [measured examples](validation/part-2655/measurements.json).
+
 ## Boundaries
 
 Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output consists of the participating BEAM images. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
