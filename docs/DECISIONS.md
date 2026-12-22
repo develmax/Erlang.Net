@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Discover the entry point from effective module exports. Keep compiler processes isolated and share restore, layout and report tasks across SDKs. [Evidence](validation/part-2656/README.md)
+
 ## Part 2655 - Publication dependency analysis
 
 Simulate removal by following dependencies from surviving roots. Keep shared assets and count each disposable file once. Measure net changes separately with a baseline. [Evidence](validation/part-2655/README.md)

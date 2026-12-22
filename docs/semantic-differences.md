@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Console entry discovery is a .NET SDK convention. It does not start an OTP application or supervision tree. A Unified assembly can mix single-format modules. [Evidence](validation/part-2656/README.md)
+
 ## Part 2655 - Publication dependency analysis
 
 Startup-equivalent pruning can remove launch-time alternatives. The report cannot infer all dynamic uses. Blocked options have no savings estimate. [Evidence](validation/part-2655/README.md)

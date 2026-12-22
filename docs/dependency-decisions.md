@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Both SDKs carry Erlang.Build.Tasks from one build project. The MSBuild host supplies the framework and utilities assemblies. Custom builds can reference the standalone private package. [Evidence](validation/part-2656/README.md)
+
 ## Part 2655 - Publication dependency analysis
 
 The reporter uses existing restore metadata, SDK inventories and published file lengths. It introduces no runtime dependency or license change. [Evidence](validation/part-2655/README.md)

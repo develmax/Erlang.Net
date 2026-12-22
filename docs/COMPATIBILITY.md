@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+An explicit ErlangEntryPoint retains priority. Without one, the application must export a unique main/1 or, in its absence, a unique main/0. Unspecified library layouts retain ordinary packing. [Evidence](validation/part-2656/README.md)
+
 ## Part 2655 - Publication dependency analysis
 
 Schema 1 adds Optimization. Sized baselines must match application name, target framework and runtime identifier. Estimates describe ordinary publish items. [Evidence](validation/part-2655/README.md)

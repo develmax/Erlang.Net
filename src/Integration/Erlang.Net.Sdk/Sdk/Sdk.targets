@@ -27,9 +27,6 @@
     <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
-  <PropertyGroup>
-    <_ErlangVariantTool>$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Net.Sdk.dll</_ErlangVariantTool>
-  </PropertyGroup>
   <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
   <Target Name="CompileErlangProject" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
     <Error Condition="'@(ErlangSource)' == ''" Text="Expected ErlangSource items under src/." />
@@ -46,7 +43,7 @@
       <_Plan Include="@(ReferenceCopyLocalPaths->'Reference|%(FullPath)')" />
     </ItemGroup>
     <WriteLinesToFile File="$(_ErlangDir)plan.txt" Lines="@(_Plan)" Overwrite="true" />
-    <Exec Command="dotnet &quot;$(_ErlangTool)&quot; &quot;$(_ErlangDir)plan.txt&quot;" />
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(_ErlangTool)" Arguments="$(_ErlangDir)plan.txt" />
     <ItemGroup>
       <Compile Include="$(_ErlangDir)Project.g.cs" />
       <Compile Include="$(MSBuildThisFileDirectory)Program.cs.txt" Condition="'$(OutputType)' == 'Exe'" />

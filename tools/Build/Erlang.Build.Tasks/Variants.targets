@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="Erlang.Build.Tasks.targets" />
   <PropertyGroup>
     <_ErlangVariantsImported>true</_ErlangVariantsImported>
     <RestoreOutputPath Condition="'$(_OtpDiscovery)' == '$(MSBuildProjectFullPath)'">$(MSBuildProjectExtensionsPath)otp-discovery/</RestoreOutputPath>
@@ -31,7 +32,8 @@
     <MakeDir Directories="$(_VariantDir)" Condition="'$(_SelectVariants)' == 'true'" />
     <WriteLinesToFile File="$(_VariantDir)request.txt" Condition="'$(_SelectVariants)' == 'true'"
                       Lines="mode=$(_LibraryMode);host=$(ErlangHost);@(ErlangModuleOverride->'%(Identity)=%(Backend)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <Exec Condition="'$(_SelectVariants)' == 'true'" Command="dotnet &quot;$(_ErlangVariantTool)&quot; variants &quot;$(_OtpAssets)&quot; &quot;$(TargetFramework)&quot; &quot;$(_VariantDir)request.txt&quot;" />
+    <Erlang.Build.Tasks.ResolveVariants Condition="'$(_SelectVariants)' == 'true'" Assets="$(_OtpAssets)"
+                                        Framework="$(TargetFramework)" Request="$(_VariantDir)request.txt" />
     <ReadLinesFromFile File="$(_VariantDir)references.txt" Condition="'$(_SelectVariants)' == 'true'">
       <Output TaskParameter="Lines" ItemName="_SelectedVariant" />
     </ReadLinesFromFile>
@@ -69,7 +71,7 @@
     </ItemGroup>
     <MakeDir Directories="$(_ReportDir)" />
     <WriteLinesToFile File="$(_ReportDir)input.txt" Lines="@(_ReportLine)" Overwrite="true" />
-    <Exec Command="dotnet &quot;$(_ErlangVariantTool)&quot; publish-report &quot;$(_ReportDir)input.txt&quot;" />
+    <Erlang.Build.Tasks.GeneratePublishReport Request="$(_ReportDir)input.txt" />
     <Message Importance="high" Text="Erlang publish report: $(_ReportOutput)/report.md" />
   </Target>
 </Project>

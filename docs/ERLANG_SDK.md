@@ -47,6 +47,20 @@ erl -noshell -pa delivery/otp/ebin -eval 'io:format("~p~n",[orders:main(["custom
 
 Each successful run prints 42. The SDK passes arguments to main/1 as Erlang strings. main/0 takes no arguments. A two-element error tuple or abnormal process exit returns a nonzero status. The console host prints normal non-ok values. Use -- before a literal application argument that begins with --erlang-backend=.
 
+## Automatic entry point
+
+An executable can leave ErlangEntryPoint unset. The console template does so. For example, use this project with an exported main/1.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+</Project>
+```
+
+The SDK checks the effective exports of the application's own sources. Clr generation returns the preprocessed module exports. Beam generation exposes the image export table. The same candidate in both formats counts once. The SDK picks a unique main/1, falling back to a unique main/0 only when no main/1 exists. Private functions, comments and referenced libraries do not participate. Missing or ambiguous candidates produce ERLSDK001. Set ErlangEntryPoint to an explicit exported function such as orders:start/1 to override discovery. Libraries need no entry point.
+
 ## Project settings
 
 ```xml
@@ -66,13 +80,14 @@ Each successful run prints 42. The SDK passes arguments to main/1 as Erlang stri
 | Setting | Effect |
 | --- | --- |
 | OutputType | Library by default. Exe generates a .NET entry point. |
+| ErlangEntryPoint | Optional module:function/0 or module:function/1. Explicit settings take precedence. |
 | ErlangBackend | Clr by default. Beam embeds module images. Both generates both implementations. |
 | ErlangSource | Automatically includes src/**/*.erl. Set Backend or DefaultBackend on individual items with Update. |
 | ErlangDefaultBackend | Chooses Clr or Beam for dual-format modules. A launch option overrides this default for modules with both implementations. |
 | ErlangModuleOverride | Executable item with Include set to a user module and Backend set to Clr or Beam. Controls split delivery and takes precedence over the launch option. Missing child packages fail restore. Unavailable implementations in ordinary packages fail at startup. |
 | ErlangOtp | With Erlang.Otp.Sdk, declare a library requirement or override an inherited OTP backend in the host. See [transitive restore](OTP_PACKAGES.md#pass-requirements-through-nuget). |
 | ErlangHost | DotNet by default. Otp exports standalone ebin files. Both adds otp/ebin alongside the .NET host. Use a fresh output directory. |
-| ErlangPackageLayout | Ordinary pack creates a single library package. Split creates a catalog and version-matched .Clr and .Beam packages for a Both library. |
+| ErlangPackageLayout | Single, Unified or Split. If omitted, the SDK infers Single or Unified from the effective source backends. |
 | ErlangLibraryBackend | Default delivery policy for user library catalogs. Choose Clr, Beam or Both. Inherits ErlangBackend in Erlang applications. |
 
 The include directory is passed to both compilers. Module filenames must match simple unquoted Erlang names. The SDK inspects managed reference metadata at build time and registers matching catalogs on startup. Duplicate modules are rejected except for complementary implementations of the same split package family and version. Use trusted dependencies. A library records its own module defaults.
@@ -103,6 +118,21 @@ foreach (var import in module.Imports)
 This reads chunk and atom tables, imports, exports and code header information. It does not resolve imports, validate the complete instruction stream, publish code or invoke on_load. The runtime loader still performs its own admission checks.
 
 ## Library distribution
+
+| ErlangPackageLayout | Effective source backends | NuGet artifacts |
+| --- | --- | --- |
+| Single | All Clr or all Beam | One package and one implementation assembly |
+| Unified | Both formats across the library, including a per-module mix | One package and one assembly carrying the configured implementations |
+| Split | ErlangBackend=Both and every source Both | One catalog and independently restorable .Clr and .Beam packages |
+
+Use separate output directories for alternate layouts of the same library. These commands illustrate mutually exclusive versions of one release.
+
+```powershell
+dotnet pack SdkPricing/Pricing.erlproj -c Release -o single -p:ErlangBackend=Clr -p:ErlangPackageLayout=Single
+dotnet pack SdkPricing/Pricing.erlproj -c Release -o unified -p:ErlangBackend=Both -p:ErlangPackageLayout=Unified
+```
+
+Single and Unified keep their ordinary dependency graphs. A Unified package with per-module backends only offers both choices for sources compiled with Both. Incompatible layouts fail with ERLPACK001. Omitting the layout preserves the existing one-package behavior. Choose Split explicitly to let the consuming application omit entire variants.
 
 ```powershell
 dotnet pack SdkPricing/Pricing.erlproj -c Release -o packages -p:ErlangPackageLayout=Split
@@ -140,6 +170,26 @@ NuGet resolves the catalog graph first. The SDK adds exact child versions for ea
 Use the updated SDK for catalog references. Explicit child references such as Example.Pricing.Clr work independently. Existing single packages and local project outputs retain their compiled contents. Selection operates on whole package variants, including transitive catalog references. It does not trim methods or remove explicit dependencies. Run `pwsh -File tools/validate-erlang-variants.ps1 -Feed <feed>` to reproduce the table.
 
 For dynamic compilation reference Erlang.Net.Compiler explicitly. For hybrid projects Erlang.Net brings in Erlang.Net.CSharp. The existing explicit OTP compiler admission workflow for ErlangBeamSource remains separate.
+
+## Shared build tasks
+
+Erlang.Net.Sdk and Erlang.Otp.Sdk each include Erlang.Build.Tasks.dll. The SDK imports register the same MSBuild tasks. The standalone Erlang.Build.Tasks package is for custom build integrations. Use a private build dependency without adding either SDK when only the tasks are needed. The standalone package does not include a compiler.
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Erlang.Build.Tasks" Version="0.1.0" PrivateAssets="all" />
+  <Source Include="math.erl" Backend="Clr" />
+  <Source Include="vat.erl" Backend="Beam" />
+</ItemGroup>
+<Target Name="CheckLayout">
+  <Erlang.Build.Tasks.ValidatePackageLayout Sources="@(Source)">
+    <Output TaskParameter="EffectiveLayout" PropertyName="Layout" />
+  </Erlang.Build.Tasks.ValidatePackageLayout>
+  <Message Importance="high" Text="$(Layout)" />
+</Target>
+```
+
+The example returns Unified. ResolveVariants and GeneratePublishReport use the SDK request files and resolved assets. RunSdkTool launches the compiler and OTP commands through MSBuild ToolTask with separate arguments. The runtime application does not need MSBuild, Erlang.Build.Tasks or the compiler. See [validation](validation/part-2656/README.md).
 
 ## Explain a publication
 

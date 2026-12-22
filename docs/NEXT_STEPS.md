@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Integrate OTP application resource declarations, configuration and priv assets with pure Erlang projects. Treat lifecycle and full ERTS releases as separate follow-up work. [Evidence](validation/part-2656/README.md)
+
 ## Part 2655 - Publication dependency analysis
 
 Check optimization diagnostics for additional runtime identifiers and custom publish transforms. Keep dynamic registration decisions with the application owner. [Evidence](validation/part-2655/README.md)

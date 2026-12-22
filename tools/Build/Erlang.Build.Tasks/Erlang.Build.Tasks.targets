@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <_ErlangTasksAssembly Condition="'$(_ErlangTasksAssembly)' == ''">$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Build.Tasks.dll</_ErlangTasksAssembly>
+  </PropertyGroup>
+  <UsingTask TaskName="Erlang.Build.Tasks.ResolveVariants" AssemblyFile="$(_ErlangTasksAssembly)" />
+  <UsingTask TaskName="Erlang.Build.Tasks.GeneratePublishReport" AssemblyFile="$(_ErlangTasksAssembly)" />
+  <UsingTask TaskName="Erlang.Build.Tasks.ValidatePackageLayout" AssemblyFile="$(_ErlangTasksAssembly)" />
+  <UsingTask TaskName="Erlang.Build.Tasks.RunSdkTool" AssemblyFile="$(_ErlangTasksAssembly)" />
+</Project>

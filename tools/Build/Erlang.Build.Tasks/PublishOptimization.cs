@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.Json;
 
-internal static partial class PublishReport
+public static partial class PublishReport
 {
     private sealed record Option(
         string Goal,

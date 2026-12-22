@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+The console template uses export-based entry discovery. Both SDKs ship the same MSBuild task library. Single, Unified and Split have explicit validation. [Evidence](validation/part-2656/README.md)
+
 ## Part 2655 - Publication dependency analysis
 
 The SDK reports dependency alternatives, blockers and estimated package bytes. A baseline report measures net change across two publications. [Evidence](validation/part-2655/README.md)

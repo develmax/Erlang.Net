@@ -158,7 +158,7 @@ An existing verified release preparation directory containing headers and public
 
 ## User library catalogs
 
-Erlang.Net.Sdk and Erlang.Otp.Sdk share a single discovery restore. A C# executable using Microsoft.NET.Sdk with Erlang.Otp.Sdk defaults to Clr for user libraries. Set ErlangLibraryBackend to Beam or Both as needed. C# hosts still register user modules themselves. ErlangOtp selects OTP implementations independently. Explicit runtime dependencies can retain additional engines.
+Erlang.Net.Sdk and Erlang.Otp.Sdk share a single discovery restore and the [same build tasks](ERLANG_SDK.md#shared-build-tasks). A C# executable using Microsoft.NET.Sdk with Erlang.Otp.Sdk defaults to Clr for user libraries. Set ErlangLibraryBackend to Beam or Both as needed. C# hosts still register user modules themselves. ErlangOtp selects OTP implementations independently. Explicit runtime dependencies can retain additional engines.
 
 For SDK development against a trusted existing local feed from this same OTP baseline, run `dotnet tools/Build/Erlang.Otp.Sdk/bin/Release/net10.0/Erlang.Otp.Sdk.dll pack-sdk . <feed>` after building the tool in Release. This rebuilds only the OTP SDK, indexing reference images and reading generated type metadata from existing CLR packages. Use full pack when changing the corpus or compiler.
 

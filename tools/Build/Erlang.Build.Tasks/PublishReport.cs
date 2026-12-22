@@ -3,7 +3,7 @@ using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Text.Json;
 
-internal static partial class PublishReport
+public static partial class PublishReport
 {
     private static readonly StringComparer Ids = StringComparer.OrdinalIgnoreCase;
 
@@ -35,11 +35,11 @@ internal static partial class PublishReport
         string File
     );
 
-    internal static int Run(string request)
+    public static int Run(string request)
     {
         try
         {
-            Generate(File.ReadAllLines(request).Select(line => line.Split('|')).ToArray());
+            ReadRequest(request);
 
             return 0;
         }
@@ -50,6 +50,9 @@ internal static partial class PublishReport
             return 1;
         }
     }
+
+    internal static void ReadRequest(string request) =>
+        Generate(File.ReadAllLines(request).Select(line => line.Split('|')).ToArray());
 
     private static void Generate(string[][] input)
     {

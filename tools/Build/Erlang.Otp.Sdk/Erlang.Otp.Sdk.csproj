@@ -7,6 +7,8 @@
     <ProjectReference Include="../../../src/Runtime/Erlang.Beam.Format/Erlang.Beam.Format.csproj" />
     <Reference Include="NuGet.Common" HintPath="$(MSBuildBinPath)/NuGet.Common.dll" />
     <Reference Include="NuGet.Packaging" HintPath="$(MSBuildBinPath)/NuGet.Packaging.dll" />
-    <None Update="Sdk.*;Variants.targets" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../Erlang.Build.Tasks/Erlang.Build.Tasks.csproj" PrivateAssets="all" />
+    <None Include="../Erlang.Build.Tasks/*.targets" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Sdk.*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

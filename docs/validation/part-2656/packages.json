@@ -1,0 +1,63 @@
+{
+  "Layout.Mixed.1.0.0.nupkg": {
+    "dependencies": [
+      "Erlang.Net.Runtime",
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "assemblies": [
+      "lib/net10.0/lib.dll"
+    ],
+    "catalog": false
+  },
+  "Layout.Single.Beam.1.0.0.nupkg": {
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "assemblies": [
+      "lib/net10.0/Layout.Single.Beam.dll"
+    ],
+    "catalog": false
+  },
+  "Layout.Single.Clr.1.0.0.nupkg": {
+    "dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "assemblies": [
+      "lib/net10.0/Layout.Single.Clr.dll"
+    ],
+    "catalog": false
+  },
+  "Layout.Split.Both.1.0.0.nupkg": {
+    "dependencies": [],
+    "assemblies": [],
+    "catalog": true
+  },
+  "Layout.Split.Both.Beam.1.0.0.nupkg": {
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "assemblies": [
+      "lib/net10.0/Layout.Split.Both.Beam.dll"
+    ],
+    "catalog": false
+  },
+  "Layout.Split.Both.Clr.1.0.0.nupkg": {
+    "dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "assemblies": [
+      "lib/net10.0/Layout.Split.Both.Clr.dll"
+    ],
+    "catalog": false
+  },
+  "Layout.Unified.Both.1.0.0.nupkg": {
+    "dependencies": [
+      "Erlang.Net.Runtime",
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "assemblies": [
+      "lib/net10.0/Layout.Unified.Both.dll"
+    ],
+    "catalog": false
+  }
+}

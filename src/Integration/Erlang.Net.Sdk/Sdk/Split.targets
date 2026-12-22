@@ -11,11 +11,15 @@
       <TfmSpecificPackageFile Include="$(IntermediateOutputPath)modules.v1.txt" PackagePath="erlang/$(TargetFramework)/modules.v1.txt" />
     </ItemGroup>
   </Target>
+  <Target Name="ValidateErlangPackage" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(OutputType)' != 'Library' And '$(ErlangPackageLayout)' != ''" Text="ERLPACK001: Package layouts require a library." />
+    <Erlang.Build.Tasks.ValidatePackageLayout Layout="$(ErlangPackageLayout)" Backend="$(ErlangBackend)"
+                                               Sources="@(ErlangSource)" Condition="'$(OutputType)' == 'Library'">
+      <Output TaskParameter="EffectiveLayout" PropertyName="ErlangEffectivePackageLayout" />
+    </Erlang.Build.Tasks.ValidatePackageLayout>
+  </Target>
   <!-- Each child gets its own restore graph, intermediates and output assembly. -->
-  <Target Name="PackErlangVariants" BeforeTargets="GenerateNuspec" Condition="'$(ErlangPackageLayout)' == 'Split'">
-    <Error Condition="'$(OutputType)' != 'Library' Or '$(ErlangBackend)' != 'Both'"
-           Text="Split requires a library with ErlangBackend=Both." />
-    <Error Condition="'%(ErlangSource.Backend)' != 'Both'" Text="Split requires both formats for every module." />
+  <Target Name="PackErlangVariants" DependsOnTargets="ValidateErlangPackage" BeforeTargets="GenerateNuspec" Condition="'$(ErlangPackageLayout)' == 'Split'">
     <PropertyGroup>
       <_VariantArgs>ErlangPackageLayout=Single;_ErlangVariantProject=$(MSBuildProjectFullPath);_ErlangVariantFamily=$(PackageId);PackageOutputPath=$(PackageOutputPath);Configuration=$(Configuration)</_VariantArgs>
     </PropertyGroup>

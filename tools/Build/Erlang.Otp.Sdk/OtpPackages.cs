@@ -126,7 +126,8 @@ internal static class OtpPackages
             feed,
             Prefix + "Sdk",
             [],
-            new[] { "Sdk.props", "Sdk.targets", "Variants.targets" }.Select(s => (bin + s, "Sdk/" + s))
+            new[] { "Sdk.props", "Sdk.targets", "Variants.targets", "Erlang.Build.Tasks.targets" }.Select(s => (bin + s, "Sdk/" + s))
+            .Append((bin + "Erlang.Build.Tasks.dll", "tools/Erlang.Build.Tasks.dll"))
             .Append((catalog, "tools/catalog.json"))
             .Concat(new[] { "dll", "deps.json", "runtimeconfig.json" }
                 .Select(ext => (bin + Prefix + "Sdk." + ext, "tools/" + Prefix + "Sdk." + ext))),

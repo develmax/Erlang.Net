@@ -19,6 +19,8 @@ bool executable = settings[1] == "Exe";
 bool publishOtp = settings[4] is "Otp" or "Both";
 var otp = publishOtp ? new OtpExport(output) : null;
 string entry = settings[2];
+var candidates = new SortedSet<string>(StringComparer.Ordinal);
+bool discover = executable && entry.Length == 0;
 var modules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 var inventory = new List<string>();
 var code = new StringBuilder();
@@ -39,7 +41,7 @@ try
 {
     if (settings[1] is not ("Exe" or "Library") || settings[3] is not ("Clr" or "Beam"))
         throw new InvalidDataException(SdkDiagnostics.Settings);
-    if (executable && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
+    if (executable && !discover && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
         throw new InvalidDataException(SdkDiagnostics.Entry);
     foreach (string[] row in rows.Where(row => row[0] == "Source"))
     {
@@ -58,13 +60,20 @@ try
         string[] includes = [Path.GetFullPath("include")];
         if (mode != "Beam")
         {
-            string source = CodeGeneration.CompileModuleFile(path, includeDirectories: includes);
+            string source = CodeGeneration.CompileModuleFile(path, out var exports, includeDirectories: includes);
+            if (discover)
+                CollectMain(name, exports);
             File.WriteAllText(Path.Combine(output, name + ".erl.g.cs"), source);
             register = $"ErlangModule_{name}.Register";
         }
         if (mode != "Clr")
         {
             byte[] image = CodeGeneration.CompileBeamFile(path, includeDirectories: includes);
+            if (discover)
+            {
+                var exports = Erlang.BeamFile.Read(image).Exports.Select(e => (e.Name, e.Arity));
+                CollectMain(name, exports);
+            }
             string file = Path.Combine(output, name + ".beam");
             File.WriteAllBytes(file, image);
             otp?.Add(name, file);
@@ -74,6 +83,18 @@ try
         code.AppendLine($"        yield return (\"{name}\", {register}, {beam}, {useBeam});");
     }
     code.AppendLine("    }");
+    if (discover)
+    {
+        var preferred = candidates.Where(c => c.EndsWith("/1", StringComparison.Ordinal)).ToArray();
+        if (preferred.Length == 0)
+            preferred = candidates.ToArray();
+        entry = preferred.Length switch
+        {
+            0 => throw new InvalidDataException(SdkDiagnostics.NoMain),
+            1 => preferred[0],
+            _ => throw new InvalidDataException(SdkDiagnostics.AmbiguousMain + string.Join(", ", preferred))
+        };
+    }
     var overrides = new HashSet<string>(StringComparer.Ordinal);
     code.AppendLine("    internal static readonly Dictionary<string, bool> Overrides = new(StringComparer.Ordinal) {");
     foreach (var row in rows.Where(r => r[0] == "Override"))
@@ -111,6 +132,13 @@ catch (Exception error)
     Console.Error.WriteLine(SdkDiagnostics.Build + error.Message);
 
     return 1;
+}
+
+void CollectMain(string module, IEnumerable<(string Name, int Arity)> exports)
+{
+    foreach (var export in exports)
+        if (export.Name == "main" && export.Arity is 0 or 1)
+            candidates.Add($"{module}:main/{export.Arity}");
 }
 
 static string? CatalogAssembly(string path, OtpExport? otp)

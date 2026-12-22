@@ -1,14 +1,14 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-internal static class VariantResolver
+public static class VariantResolver
 {
     private const string InvalidMode = "Expected Clr, Beam or Both for ErlangLibraryBackend: ";
     private const string InvalidOverride = "Invalid or duplicate ErlangModuleOverride: ";
     private const string InvalidCatalog = "Invalid or ambiguous Erlang module catalog: ";
     private const string MissingCatalog = "Missing Erlang module catalog: ";
 
-    internal static int Run(string assets, string framework, string input)
+    public static int Run(string assets, string framework, string input)
     {
         try
         {
@@ -24,7 +24,7 @@ internal static class VariantResolver
         }
     }
 
-    private static void Resolve(string assets, string framework, string input)
+    internal static void Resolve(string assets, string framework, string input)
     {
         string dir = Path.GetDirectoryName(Path.GetFullPath(input))!;
         string[] lines = File.ReadAllLines(input);

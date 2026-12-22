@@ -9,10 +9,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../Compiler/Erlang.Compiler/Erlang.Compiler.csproj" PrivateAssets="all" />
-    <Compile Include="../../../tools/Build/Erlang.Otp.Sdk/VariantResolver.cs" Link="VariantResolver.cs" />
-    <Compile Include="../../../tools/Build/Erlang.Otp.Sdk/PublishReport.cs" Link="PublishReport.cs" />
-    <Compile Include="../../../tools/Build/Erlang.Otp.Sdk/PublishOptimization.cs" Link="PublishOptimization.cs" />
-    <None Include="../../../tools/Build/Erlang.Otp.Sdk/Variants.targets" Pack="true" PackagePath="Sdk/" />
+    <ProjectReference Include="../../../tools/Build/Erlang.Build.Tasks/Erlang.Build.Tasks.csproj" PrivateAssets="all" />
+    <None Include="../../../tools/Build/Erlang.Build.Tasks/*.targets" Pack="true" PackagePath="Sdk/" />
     <None Update="Sdk/**/*" Pack="true" PackagePath="Sdk/%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="CollectSdkTools" BeforeTargets="_GetPackageFiles">
