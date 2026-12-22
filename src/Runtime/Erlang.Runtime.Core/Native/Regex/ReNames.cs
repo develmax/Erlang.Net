@@ -9,7 +9,7 @@ internal static class ReNames
     internal const string Pattern = "re_pattern";
     internal const string Unsupported = "Opt-in re facet does not implement this valid option/input capability";
     internal const string Foreign = "Foreign re native owner";
-    internal const string ImageHash = "27E75CEAEB1C33BAA8089071A47DB1F3473B537906353F874D687AE9A0854B05";
+    internal const string ImageHash = "311B45473539E6B6B44471B80B04BC04043C3C138DA67CC4C3436BAB3F6EBD6A";
     internal const uint LoadFlags = 0x100 | 0x800;
     internal const uint Utf = 0x00080000;
     internal const int LoopBudget = 10000;

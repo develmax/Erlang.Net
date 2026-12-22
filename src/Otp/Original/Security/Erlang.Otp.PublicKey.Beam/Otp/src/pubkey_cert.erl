@@ -32,6 +32,9 @@
          validate_signature/6,
          verify_data/1,
          verify_fun/4,
+         sig_algs_match/2,
+         sig_alg_matches_key/3,
+         same_sig_alg/4,
          prepare_for_next_cert/2,
          apply_fun/5]).
 
@@ -111,15 +114,15 @@ init_validation_state(Cert, DefaultPathLen,
 validate_extensions(Cert, ValidationState0, UserState0, VerifyFun) ->
     OtpCert = otp_cert(Cert),
     TBSCert = OtpCert#'OTPCertificate'.tbsCertificate,
-    case TBSCert#'OTPTBSCertificate'.version of
-	N when N >= 3 ->
-	    Extensions = TBSCert#'OTPTBSCertificate'.extensions,
-            validate_extensions(Cert, Extensions,
-                                ValidationState0, no_basic_constraint,
-                                is_self_signed(OtpCert), UserState0, VerifyFun);
-        _ -> %% Extensions not present in versions 1 & 2
-	    {ValidationState0, UserState0}
-    end.
+    %% RFC 5280 section 6.1.4 (k)-(m) (basicConstraints cA, keyCertSign and
+    %% pathLenConstraint) must be enforced regardless of certificate version.
+    %% Certificate versions before v3, do not posses extensions and will
+    %% end up with an empty extension list, making validation function fail
+    %% if such a cert is uses as a CA cert.
+    Extensions = TBSCert#'OTPTBSCertificate'.extensions,
+    validate_extensions(Cert, Extensions,
+                        ValidationState0, no_basic_constraint,
+                        is_self_signed(OtpCert), UserState0, VerifyFun).
 %%--------------------------------------------------------------------
 -spec validate_policy_tree(#cert{}, #path_validation_state{})->
           #path_validation_state{} | no_return().
@@ -219,27 +222,27 @@ validate_issuer(Cert, Issuer, UserState, VerifyFun) ->
 validate_names(Cert, Permit, Exclude, Last, UserState, VerifyFun) ->
     OtpCert = otp_cert(Cert),
     case is_self_signed(OtpCert) andalso (not Last) of
-	true ->
-	    UserState;
-	false ->
-	    TBSCert = OtpCert#'OTPCertificate'.tbsCertificate,
-	    Subject = TBSCert#'OTPTBSCertificate'.subject,
-	    Extensions =
-		extensions_list(TBSCert#'OTPTBSCertificate'.extensions),
-	    AltSubject =
-		select_extension(?'id-ce-subjectAltName', Extensions),
+        true ->
+            UserState;
+        false ->
+            TBSCert = OtpCert#'OTPCertificate'.tbsCertificate,
+            Subject = TBSCert#'OTPTBSCertificate'.subject,
+            Extensions =
+                extensions_list(TBSCert#'OTPTBSCertificate'.extensions),
+            AltSubject =
+                select_extension(?'id-ce-subjectAltName', Extensions),
 
-	    EmailAddress = extract_email(Subject),
-	    Name = [{directoryName, Subject}|EmailAddress],
+            EmailAddress = extract_email(Subject),
+            Name = subject_and_email_names(Subject, EmailAddress),
 
-	    AltNames = case AltSubject of
-			   undefined ->
-			       [];
-			   _ ->
-			       AltSubject#'Extension'.extnValue
-		       end,
+            AltNames = case AltSubject of
+                           undefined ->
+                               [];
+                           _ ->
+                               AltSubject#'Extension'.extnValue
+                       end,
 
-	    case is_permitted_name(Name, Permit, Exclude) of
+            case is_permitted_name(Name, Permit, Exclude) of
                 false ->
                     verify_fun(Cert, {bad_cert, distinguished_name_not_permitted},
                                UserState, VerifyFun);
@@ -251,11 +254,21 @@ validate_names(Cert, Permit, Exclude, Last, UserState, VerifyFun) ->
                         true ->
                             UserState
                     end
-	    end
+            end
     end.
 
 is_permitted_name(Name, Permit, Exclude) ->
     (is_permitted(Name, Permit) andalso (not is_excluded(Name, Exclude))).
+
+%% Build the list of names to check against the name constraints. An
+%% empty subject DN carries no name to constrain (RFC 5280 4.1.2.6: such
+%% a certificate must use subjectAltName), so drop the directoryName
+%% entry and rely on the SAN and any subject email. A non-empty subject
+%% DN is included as a directoryName.
+subject_and_email_names({rdnSequence, []}, EmailAddress) ->
+    EmailAddress;
+subject_and_email_names(Subject, EmailAddress) ->
+    [{directoryName, Subject} | EmailAddress].
 
 %%--------------------------------------------------------------------
 -spec validate_signature(#cert{}, DER::binary(),
@@ -508,7 +521,7 @@ select_extension(Id, [_ | Extensions]) ->
 
 %%--------------------------------------------------------------------
 -spec match_name(Type:: rfc822Name | directoryName | uniformResourceIdentifier |
-                 emailAddress | dNSName | x400Address | ipAdress,
+                 emailAddress | dNSName | x400Address | iPAddress,
                  Name::term(), Names::[term()]) -> boolean().
 %%
 %% Description: Does <Name> match any of name in Names according to
@@ -532,6 +545,9 @@ match_name(uniformResourceIdentifier, URI,  [PermittedName | Rest]) ->
             false
     end;
 
+%% TODO: Dead code — 'emailAddress' is not a GeneralName CHOICE member.
+%% This matching logic is correct per RFC 5280 but should be used by the
+%% rfc822Name clause above instead of is_valid_host_or_domain/2.
 match_name(emailAddress, Name, [PermittedName | Rest]) ->
     Fun = fun(Email, PermittedEmail) ->
                   is_valid_email_address(Email, PermittedEmail,
@@ -560,29 +576,8 @@ match_name(dNSName, Name, [PermittedName | Rest]) ->
 match_name(x400Address, OrAddress, [PermittedAddr | Rest]) ->
     match_name(fun is_or_address/2, OrAddress, PermittedAddr, Rest);
 
-match_name(ipAdress, IP, [PermittedIP | Rest]) ->
-    Fun = fun([IP1, IP2, IP3, IP4],
-	      [IP5, IP6, IP7, IP8, M1, M2, M3, M4]) ->
-		  is_permitted_ip([IP1, IP2, IP3, IP4],
-				  [IP5, IP6, IP7, IP8],
-				  [M1, M2, M3, M4]);
-	     ([IP1, IP2, IP3, IP4, IP5, IP6, IP7, IP8,
-	       IP9, IP10, IP11, IP12, IP13, IP14, IP15, IP16],
-	      [IP17, IP18, IP19, IP20, IP21, IP22, IP23, IP24,
-	       IP25, IP26, IP27, IP28, IP29, IP30, IP31, IP32,
-	       M1, M2, M3, M4, M5, M6, M7, M8,
-	       M9, M10, M11, M12, M13, M14, M15, M16]) ->
-		  is_permitted_ip([IP1, IP2, IP3, IP4, IP5, IP6, IP7, IP8,
-				   IP9, IP10, IP11, IP12, IP13,
-				   IP14, IP15, IP16],
-				  [IP17, IP18, IP19, IP20, IP21, IP22, IP23,
-				   IP24,IP25, IP26, IP27, IP28, IP29, IP30,
-				   IP31, IP32],
-				    [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10,
-				     M11, M12, M13, M14, M15, M16]);
-	     (_,_) ->
-		  false
-	  end,
+match_name(iPAddress, IP, [PermittedIP | Rest]) ->
+    Fun = fun is_permitted_ip/2,
     match_name(Fun, IP, PermittedIP, Rest).
 
 %%====================================================================
@@ -1548,8 +1543,8 @@ is_valid_subject_alt_name({Name, Value}) when Name == rfc822Name;
 	    true
     end;
 
-is_valid_subject_alt_name({iPAdress, Addr}) ->
-    case length(Addr) of
+is_valid_subject_alt_name({iPAddress, Addr}) ->
+    case byte_size(Addr) of
         4 ->  %ipv4
 	    true;
 	16 -> %ipv6
@@ -1577,15 +1572,20 @@ is_valid_uri(AbsURI) ->
             false
     end.
 
-is_rdnSeq({rdnSequence,[]}, {rdnSequence,[none]}) ->
-    true;
 is_rdnSeq({rdnSequence,DirName}, {rdnSequence,Permitted}) ->
     is_dir_name(DirName, Permitted, false).
 
 is_permitted(_, no_constraints) ->
     true;
-is_permitted(Names, Constraints) ->
-    is_valid_name(Names, Constraints, true).
+is_permitted(Names, PermittedPerCA) when is_list(PermittedPerCA) ->
+    %% RFC 5280 6.1.4 (g): the permitted set is the intersection of every
+    %% constraining CA's permittedSubtrees. We keep each CA's subtrees
+    %% separately (per_ca list) and require the names to satisfy every
+    %% CA's set independently. This is a true intersection and matches
+    %% OpenSSL and Go. (Each CA's set keeps "match any within the set"
+    %% semantics, so subtree containment per CA still works.)
+    lists:all(fun(Constraints) -> is_valid_name(Names, Constraints, true) end,
+              PermittedPerCA).
 
 is_excluded([], _) ->
     false;
@@ -1608,88 +1608,49 @@ is_valid_name([{Type, Name} | Rest], Constraints, Default) ->
     end.
 
 add_name_constraints(NewPermittedTrees, NewExcludedTrees,
-		     #path_validation_state{
-					  permitted_subtrees = PermittedTrees,
-					  excluded_subtrees = ExcludedTrees} =
-		     ValidationState) ->
-    NewPermitted = subtree_intersection(NewPermittedTrees, PermittedTrees),
+                     #path_validation_state{
+                        permitted_subtrees = PermittedPerCA,
+                        excluded_subtrees = ExcludedTrees} =
+                         ValidationState) ->
+    %% Per-CA model (RFC 5280 6.1.4 (g)): keep this CA's permitted
+    %% subtrees as a separate set rather than merging them into one
+    %% list. A name must later satisfy every set (see is_permitted/2).
+    %% Excluded subtrees are a union, as before.
+    NewPermitted = case NewPermittedTrees of
+                       asn1_NOVALUE ->
+                           PermittedPerCA;
+                       _ ->
+                           add_permitted_set(NewPermittedTrees, PermittedPerCA)
+                   end,
     NewExcluded = subtree_union(NewExcludedTrees, ExcludedTrees),
     ValidationState#path_validation_state{permitted_subtrees = NewPermitted,
 					  excluded_subtrees = NewExcluded}.
+
+add_permitted_set(Trees, no_constraints) ->
+    [Trees];
+add_permitted_set(Trees, PerCA) when is_list(PerCA) ->
+    [Trees | PerCA].
+
 subtree_union(asn1_NOVALUE, Trees) ->
     Trees;
 subtree_union(Trees1, Trees2) ->
     Trees1 ++ Trees2.
 
-subtree_intersection(asn1_NOVALUE, Trees) ->
-    Trees;
-subtree_intersection(List, no_constraints) ->
-    List;
-subtree_intersection([Tree | Trees1], Trees2) ->
-    Trees = is_in_intersection(Tree, Trees2),
-    subtree_intersection(Trees1, Trees);
-subtree_intersection([], TreesInt) ->
-    TreesInt.
-
-is_in_intersection(#'GeneralSubtree'{base  =
-				     {directoryName, {rdnSequence, Name1}}}
-		   = Name,
-		   [#'GeneralSubtree'{base =
-				      {directoryName, {rdnSequence, Name2}}}
-		    | Trees]) ->
-    case is_dir_name(Name1, Name2, false) of
-	true ->
-	    [Name|Trees];
-	false ->
-	    [Name#'GeneralSubtree'{base =
-				   {directoryName, {rdnSequence,[none]}}}
-	     | Trees]
-    end;
-is_in_intersection(#'GeneralSubtree'{base = {ipAdress, Ip}},
-		   Trees = [#'GeneralSubtree'{base = {ipAdress, Ip}} | _]) ->
-    %% BUGBUG
-    Trees;
-is_in_intersection(#'GeneralSubtree'{base = {x400Address, OrAddr1}} = Addr,
-		   [#'GeneralSubtree'{base = {x400Address, OrAddr2}}
-		    | Trees]) ->
-    case is_or_address(OrAddr1, OrAddr2) of
-	true ->
-	    [Addr|Trees];
-	false ->
-	    [#'GeneralSubtree'{base = {x400Address, ""}} | Trees]
-    end;
-
-is_in_intersection(#'GeneralSubtree'{base = {Type, Name1}} = Name,
-		   [#'GeneralSubtree'{base = {Type, Name2}}
-		    | Trees]) ->
-    case case_insensitive_match(Name1, Name2) of
-	true ->
-	    [Name|Trees];
-	false ->
-	    [#'GeneralSubtree'{base = {Type, ""}} | Trees]
-    end;
-is_in_intersection(New, []) ->
-    [New];
-is_in_intersection(Name, [Other | IntCandidates]) ->
-    [Other|is_in_intersection(Name, IntCandidates)].
-
 type_subtree_names(Type, SubTrees) ->
     [Name || #'GeneralSubtree'{base = {TreeType, Name}} <- SubTrees,
 	     TreeType =:= Type].
 
-is_permitted_ip([], [], []) ->
-    true;
-is_permitted_ip([CandidatIp | CandidatIpRest],
-		[PermittedIp | PermittedIpRest], [Mask | MaskRest] ) ->
-    case mask_cmp(CandidatIp, PermittedIp, Mask) of
-	true ->
-	    is_permitted_ip(CandidatIpRest, PermittedIpRest, MaskRest);
-	false ->
-	    false
-    end.
+is_permitted_ip(<<IP:4/binary>>, <<Permitted:4/binary, Mask:4/binary>>) ->
+    ip_mask_match(IP, Permitted, Mask);
+is_permitted_ip(<<IP:16/binary>>, <<Permitted:16/binary, Mask:16/binary>>) ->
+    ip_mask_match(IP, Permitted, Mask);
+is_permitted_ip(_, _) ->
+    false.
 
-mask_cmp(Canditate, Permitted, Mask) ->
-    (Canditate band Mask) == Permitted.
+ip_mask_match(<<>>, <<>>, <<>>) -> true;
+ip_mask_match(<<A, IPRest/binary>>, <<B, PermRest/binary>>, <<M, MaskRest/binary>>) ->
+    %% Mask both sides to tolerate malformed constraints with host bits set
+    (A band M) == (B band M) andalso ip_mask_match(IPRest, PermRest, MaskRest).
 
 is_valid_host_or_domain([], _) ->
     false; %% Can happen if URI was not a HTTP URI
@@ -1756,6 +1717,91 @@ extract_verify_data(OtpCert, DerCert) ->
     {DigestType, PlainText, Signature}.
 
 verify_signature(OtpCert, DerCert, Key, KeyParams) ->
+    case sig_algs_ok(OtpCert, Key, KeyParams) of
+        true ->
+            do_verify_signature(OtpCert, DerCert, Key, KeyParams);
+        false ->
+            false
+    end.
+
+%%--------------------------------------------------------------------
+%% The outer signatureAlgorithm is not covered by the signature. It must
+%% be the same as the signed inner field (RFC 5280 4.1.1.2) and it must
+%% be compatible with the issuer key, otherwise it could be used to
+%% select the digest, or the parameter set, used for verification.
+%%--------------------------------------------------------------------
+-spec sig_algs_match(DER::binary(), term()) -> boolean().
+sig_algs_match(DerCert, Key) ->
+    {ok, OtpCert} = pubkey_cert_records:decode_cert(DerCert, relaxed),
+    sig_algs_ok(OtpCert, Key, undefined).
+
+sig_algs_ok(#'OTPCertificate'{tbsCertificate = TBS,
+                              signatureAlgorithm = Outer}, Key, KeyParams) ->
+    #'SignatureAlgorithm'{algorithm = Alg, parameters = Params} = Outer,
+    #'SignatureAlgorithm'{algorithm = InnerAlg,
+                          parameters = InnerParams} =
+        TBS#'OTPTBSCertificate'.signature,
+    same_sig_alg(Alg, Params, InnerAlg, InnerParams) andalso
+        sig_alg_matches_key(Alg, Key, KeyParams).
+
+-spec same_sig_alg(term(), term(), term(), term()) -> boolean().
+same_sig_alg(?'id-RSASSA-PSS', Params, ?'id-RSASSA-PSS', Params) ->
+    true;
+same_sig_alg(?'id-RSASSA-PSS', _, _, _) ->
+    false;
+same_sig_alg(Alg, _, Alg, _) ->
+    true;
+same_sig_alg(_, _, _, _) ->
+    false.
+
+%% Check that the signature algorithm identifier can be used with the key.
+-spec sig_alg_matches_key(SigAlgOid::term(), Key::term(), KeyParams::term()) ->
+          boolean().
+sig_alg_matches_key(SigAlg, Key, KeyParams) ->
+    SignType = sign_type(SigAlg),
+    case key_family(Key, KeyParams) of
+        {eddsa, Curve} ->
+            SignType =:= eddsa andalso SigAlg =:= Curve;
+        {pq, Algo} ->
+            SignType =:= Algo;
+        rsa ->
+            SignType =:= rsa orelse SignType =:= rsa_pss_pss;
+        Family when Family =:= dsa; Family =:= ecdsa ->
+            SignType =:= Family;
+        unknown ->
+            true
+    end.
+
+sign_type(?'id-RSASSA-PSS') ->
+    rsa_pss_pss;
+sign_type(SigAlg) ->
+    {_, SignType} = public_key:pkix_sign_types(SigAlg),
+    SignType.
+
+key_family(#'RSAPublicKey'{}, _) -> rsa;
+key_family(#'RSAPrivateKey'{}, _) -> rsa;
+key_family({#'RSAPublicKey'{}, _}, _) -> rsa;
+key_family(#'ML-DSAPublicKey'{algorithm = Algo}, _) -> {pq, Algo};
+key_family(#'ML-DSAPrivateKey'{algorithm = Algo}, _) -> {pq, Algo};
+key_family({#'ML-DSAPublicKey'{algorithm = Algo}, _}, _) -> {pq, Algo};
+key_family(#'SLH-DSAPublicKey'{algorithm = Algo}, _) -> {pq, Algo};
+key_family(#'SLH-DSAPrivateKey'{algorithm = Algo}, _) -> {pq, Algo};
+key_family({#'SLH-DSAPublicKey'{algorithm = Algo}, _}, _) -> {pq, Algo};
+key_family(#'ECPrivateKey'{parameters = Params}, _) -> ec_family(Params);
+key_family(#'ECPoint'{}, Params) -> ec_family(Params);
+key_family({#'ECPoint'{}, Params}, _) -> ec_family(Params);
+key_family(#'DSAPrivateKey'{}, _) -> dsa;
+key_family({Y, #'Dss-Parms'{}}, _) when is_integer(Y) -> dsa;
+key_family(Y, #'Dss-Parms'{}) when is_integer(Y) -> dsa;
+key_family(_, _) -> unknown.
+
+ec_family({namedCurve, Curve})
+  when Curve =:= ?'id-Ed25519'; Curve =:= ?'id-Ed448' ->
+    {eddsa, Curve};
+ec_family(_) ->
+    ecdsa.
+
+do_verify_signature(OtpCert, DerCert, Key, KeyParams) ->
     {DigestType, PlainText, Signature} = extract_verify_data(OtpCert, DerCert),
     case Key of
 	#'RSAPublicKey'{} ->

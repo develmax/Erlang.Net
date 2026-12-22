@@ -167,7 +167,7 @@ File.WriteAllBytes(Path.Combine(directory, args[2] + "-actual.etf"), ExternalTer
 File.WriteAllBytes(Path.Combine(directory, args[2] + "-backing-actual.etf"), ExternalTermFormat.Encode(backingActual!));
 var report = new
 {
-    Baseline = "OTP-29.1.1/ad05823719d77c8faee87348ea39513d4e2f99c5",
+    Baseline = "OTP-29.2.1/6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
     Backend = args[2],
     BacktraceDepth = runtime.BacktraceDepth,
     Selection = runtime.LibrarySelection.Modules.Select(module => new { module.Module, module.Backend, module.InputSha256, module.ManagedAssemblies, module.Dependencies }),

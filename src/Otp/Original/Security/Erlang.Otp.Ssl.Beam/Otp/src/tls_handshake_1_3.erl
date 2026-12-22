@@ -533,10 +533,13 @@ validate_finished(#state{connection_states = ConnectionStates,
 
 
 compare_verify_data(Data1, Data2) ->
-    case crypto:hash_equals(Data1, Data2) of
+    try crypto:hash_equals(Data1, Data2) of
         true ->
             ok;
         false ->
+            {error, ?ALERT_REC(?FATAL, ?DECRYPT_ERROR, decrypt_error)}
+    catch
+        error:badarg ->
             {error, ?ALERT_REC(?FATAL, ?DECRYPT_ERROR, decrypt_error)}
     end.
 
@@ -661,7 +664,7 @@ decode_handshake(?NEW_SESSION_TICKET, <<?UINT32(LifeTime), ?UINT32(Age),
                                         ?BYTE(NonceSize), Nonce:NonceSize/binary,
                                         ?UINT16(TicketSize), Ticket:TicketSize/binary,
                                         ?UINT16(BinExtSize), BinExts:BinExtSize/binary>>) ->
-    Exts = decode_extensions(BinExts, encrypted_extensions),
+    Exts = decode_extensions(BinExts, new_session_ticket),
     #new_session_ticket{ticket_lifetime = LifeTime,
                         ticket_age_add = Age,
                         ticket_nonce = Nonce,
@@ -748,7 +751,7 @@ decode_cert_entries(<<>>, Acc) ->
 decode_cert_entries(<<?UINT24(DSize), Data:DSize/binary,
                       ?UINT16(Esize), BinExts:Esize/binary, Rest/binary>>, Acc) ->
     Entry = #certificate_entry{data = Data,
-                               extensions = decode_extensions(BinExts, certificate_request)},
+                               extensions = decode_extensions(BinExts, certificate)},
     decode_cert_entries(Rest, [Entry | Acc]);
 decode_cert_entries(_Other, _Acc) ->
     throw(?ALERT_REC(?FATAL, ?DECODE_ERROR, truncated_certificate_entry)).
@@ -1178,18 +1181,15 @@ get_pre_shared_key(manual = SessionTickets, UseTicket, _HKDFAlgo, ServerPSK) ->
         {_, PSK, _, _, _} ->
             {ok, PSK}
     end;
-get_pre_shared_key(auto = SessionTickets, UseTicket, _HKDFAlgo, ServerPSK) ->
-    TicketData = get_ticket_data(self(), SessionTickets, UseTicket),
+get_pre_shared_key(auto = SessionTickets, TicketData0, _HKDFAlgo, ServerPSK) ->
+    TicketData = get_ticket_data(self(), SessionTickets, TicketData0),
     case choose_psk(TicketData, ServerPSK) of
         undefined -> %% No PSK was offered that matches the server selection
-            tls_client_ticket_store:unlock_tickets(self(), UseTicket),
-            {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, {unsolicited_pre_shared_key, ServerPSK})};
+            {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER,
+                               {unsolicited_pre_shared_key, ServerPSK})};
         illegal_parameter ->
-            tls_client_ticket_store:unlock_tickets(self(), UseTicket),
             {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER)};
-        {Key, PSK, _, _, _} ->
-            tls_client_ticket_store:remove_tickets([Key]),  %% Remove single-use ticket
-            tls_client_ticket_store:unlock_tickets(self(), UseTicket -- [Key]),
+        {_Key, PSK, _, _, _} ->
             {ok, PSK}
     end.
 %%
@@ -1713,6 +1713,20 @@ validate_key_compatibility(PublicKeyAlgo, RSAKeySize, [CertSignAlg|CertSignAlgs]
         false ->
             select_sign_algo(PublicKeyAlgo, RSAKeySize, CertSignAlgs, OwnSignAlgs, Curve)
     end;
+validate_key_compatibility(PublicKeyAlgo, RSAKeySize, [CertSignAlg|CertSignAlgs], OwnSignAlgs, Curve)
+  when PublicKeyAlgo =:= eddsa ->
+    %% In TLS 1.3 the EdDSA signature scheme is bound to a specific curve
+    %% (RFC 8446 4.2.3 / RFC 8032): eddsa_ed25519 -> ed25519, eddsa_ed448 ->
+    %% ed448. The certificate key's curve MUST match the scheme's curve,
+    %% otherwise the announced CertificateVerify scheme would not match the
+    %% key/signature actually used.
+    {_ , Sign, PeerCurve} = ssl_cipher:scheme_to_components(CertSignAlg),
+    case Sign =:= eddsa andalso Curve =:= PeerCurve of
+        true ->
+            {ok, CertSignAlg};
+        false ->
+            select_sign_algo(PublicKeyAlgo, RSAKeySize, CertSignAlgs, OwnSignAlgs, Curve)
+    end;
 validate_key_compatibility(_, _, [CertSignAlg|_], _, _) ->
     {ok, CertSignAlg}.
 
@@ -1827,7 +1841,8 @@ handle_pre_shared_key(_, undefined, _) ->
 handle_pre_shared_key(#state{ssl_options = #{session_tickets := disabled}}, _, _) ->
     {ok, undefined};
 handle_pre_shared_key(#state{ssl_options = #{session_tickets := Tickets},
-                             handshake_env = #handshake_env{tls_handshake_history =  {HHistory, _}},
+                             handshake_env = #handshake_env{tls_handshake_history =  {HHistory, _},
+                                                            sni_hostname = SNIHostname},
                              static_env = #static_env{trackers = Trackers}},
                       #pre_shared_key_client_hello{offered_psks =
                                                        OfferedPreSharedKeys}, Cipher) when Tickets =/= disabled ->
@@ -1839,7 +1854,7 @@ handle_pre_shared_key(#state{ssl_options = #{session_tickets := Tickets},
       } = OfferedPreSharedKeys,
     case length(Identities) == length(Binders) of
         true ->
-            tls_server_session_ticket:use(Tracker, OfferedPreSharedKeys, CipherHash, HHistory);
+            tls_server_session_ticket:use(Tracker, OfferedPreSharedKeys, CipherHash, HHistory, SNIHostname);
         false ->
             {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, illegal_pre_shared_key)}
     end.
@@ -2002,16 +2017,14 @@ ciphers_for_early_data0(CipherSuite) ->
         false -> false
     end.
 
-
 get_ticket_data(_, undefined, _) ->
     undefined;
 get_ticket_data(_, _, undefined) ->
     undefined;
 get_ticket_data(_, manual, UseTicket) ->
     process_user_tickets(UseTicket);
-get_ticket_data(Pid, auto, UseTicket) ->
-    tls_client_ticket_store:get_tickets(Pid, UseTicket).
-
+get_ticket_data(_, auto, [#ticket_data{}] = AutoTicketData) ->
+    AutoTicketData.
 
 process_user_tickets(UseTicket) ->
     process_user_tickets(UseTicket, [], 0).
@@ -2044,15 +2057,20 @@ process_ticket(#{cipher_suite := CipherSuite,
     Identity = #psk_identity{
                   identity = Ticket,
                   obfuscated_ticket_age = ObfuscatedTicketAge},
-    MaxEarlyData = get_max_early_data(Extensions),
-    #ticket_data{
-       key = undefined,
-       pos = N,
-       identity = Identity,
-       psk = PSK,
-       nonce = Nonce,
-       cipher_suite = CipherSuite,
-       max_size = MaxEarlyData};
+    try get_max_early_data(Extensions) of
+        MaxEarlyData ->
+            #ticket_data{
+               key = undefined,
+               pos = N,
+               identity = Identity,
+               psk = PSK,
+               nonce = Nonce,
+               cipher_suite = CipherSuite,
+               max_size = MaxEarlyData}
+    catch
+        _:_ ->
+            error
+    end;
 process_ticket(_, _) ->
     error.
 

@@ -745,8 +745,12 @@ handle_common_event(internal, {handshake, {Handshake, Raw}}, StateName,
 handle_common_event(internal, {protocol_record, TLSorDTLSRecord}, StateName,
                     #state{static_env = #static_env{protocol_cb = Connection}} = State) ->
     Connection:handle_protocol_record(TLSorDTLSRecord, StateName, State);
-handle_common_event(timeout, hibernate, _, _) ->
-    {keep_state_and_data, [hibernate]};
+handle_common_event(timeout, hibernate, _, #state{connection_states = ConnectionStates} = State) ->
+    %% The AEAD handles are a cache; drop them so that an idle connection
+    %% does not hold one per direction. The next record recreates them.
+    {keep_state, State#state{connection_states =
+                                 ssl_record:drop_aead_handles(ConnectionStates)},
+     [hibernate]};
 handle_common_event({timeout, handshake}, close, _StateName,
                     #state{recv = #recv{from = StartFrom} = Recv} = State) ->
     {stop_and_reply,
@@ -1348,6 +1352,14 @@ handle_sni_hostname(Hostname,
                    cert_key_alts := CertKeyAlts,
                    dh_params := DHParams}} =
                 ssl_config:init(NewOptions, server),
+            %% If an sni_fun/sni_hosts-returned config tightens
+            %% client-auth (verify_none -> verify_peer, or
+            %% fail_if_no_peer_cert false -> true), mark the resolved
+            %% options so a lax-origin TLS-1.2 session / TLS-1.3 ticket is
+            %% not resumed under the stricter policy (full handshake re-runs
+            %% the client-cert check). Per-connection, non-destructive.
+            MarkedOptions = tls_dtls_gen_connection:mark_auth_tightened(
+                              Opts, NewOptions, State0),
             State0#state{
               static_env = InitStatEnv0#static_env{
                              file_ref_db = FileRefHandle,
@@ -1357,7 +1369,7 @@ handle_sni_hostname(Hostname,
                              session_cache = CacheHandle
                             },
               connection_env = CEnv#connection_env{cert_key_alts = CertKeyAlts},
-              ssl_options = NewOptions,
+              ssl_options = MarkedOptions,
               handshake_env = HsEnv#handshake_env{sni_hostname = Hostname,
                                                   sni_guided_cert_selection = true,
                                                   diffie_hellman_params = DHParams}
@@ -1372,7 +1384,9 @@ update_ssl_options_from_sni(#{sni_fun := SNIFun} = OrigSSLOptions, SNIHostname) 
             ?ALERT_REC(?FATAL, ?UNRECOGNIZED_NAME, {sni, SNIHostname});
         SSLOptions ->
             try
-                FallBackOptions = fallback_options(SSLOptions, OrigSSLOptions),
+                FallBackOptions0 = fallback_options(SSLOptions, OrigSSLOptions),
+                FallBackOptions = sni_session_reuse_options(SSLOptions,
+                                                            FallBackOptions0),
                 ssl_config:update_options(SSLOptions, server, FallBackOptions)
             catch
                 throw:#alert{} = Alert ->
@@ -1385,6 +1399,20 @@ update_ssl_options_from_sni(#{sni_fun := SNIFun} = OrigSSLOptions, SNIHostname) 
         Error:Reason:ST ->
             ?LOG_ERROR("sni_fun crashed ~p ~p~n ~p~n", [Error, Reason, {stacktrace, ST}]),
             ?ALERT_REC(?FATAL, ?HANDSHAKE_FAILURE, sni_fun_crashed)
+    end.
+
+sni_session_reuse_options(SSLOptions, FallBackOptions) ->
+    case {proplists:get_value(verify, SSLOptions),
+          maps:get(verify, FallBackOptions),
+          proplists:is_defined(reuse_sessions, SSLOptions)} of
+        {verify_peer, verify_none, false} ->
+            %% Default shall be not to reuse sessions when client
+            %% certs are requested. If `FallBackOptions` is changed
+            %% from `verify_none` the `reuse_sessions` default will be
+            %% true. Remove it so the false default will be used.
+            maps:remove(reuse_sessions, FallBackOptions);
+        _ ->
+            FallBackOptions
     end.
 
 fallback_options(SSLOptions, OrigSSLOptions) ->

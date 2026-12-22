@@ -2,7 +2,7 @@
 import argparse, ast, hashlib, importlib.util, json, os, re, secrets, signal, socket, subprocess, sys, time, traceback
 from pathlib import Path, PurePosixPath
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL = 'tools/Distribution/Erlang.ProcLibRealPeerObservations'
 CASES = ('mfa_spawn','mfa_spawn_link','mfa_spawn_opt','fun_spawn','fun_spawn_link','fun_spawn_opt','labels_visible','labels_hidden')
 STOP = False

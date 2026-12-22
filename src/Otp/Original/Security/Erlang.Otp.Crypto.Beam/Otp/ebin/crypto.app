@@ -21,7 +21,7 @@
 %%
 {application, crypto,
    [{description, "CRYPTO"},
-    {vsn, "5.10"},
+    {vsn, "5.11"},
     {modules, [crypto,
 	       crypto_ec_curves]},
     {registered, []},

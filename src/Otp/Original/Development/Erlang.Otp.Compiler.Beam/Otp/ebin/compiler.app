@@ -21,7 +21,7 @@
 
 {application, compiler,
  [{description, "ERTS  CXC 138 10"},
-  {vsn, "10.0.6"},
+  {vsn, "10.0.10"},
   {modules, [
 	     beam_a,
 	     beam_asm,

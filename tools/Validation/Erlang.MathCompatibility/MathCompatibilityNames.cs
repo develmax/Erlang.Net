@@ -12,7 +12,7 @@ internal static class MathCompatibilityNames
     internal const string OriginalExports = "exports.etf";
     internal const string OriginalMetadata = "metadata.etf";
     internal const string OracleIdentity = "oracle-identity.json";
-    internal const string Version = "29.1.1";
+    internal const string Version = "29.2.1";
     internal const string OriginalImage = "math.beam";
     internal const string ObserverImage = Observer + ".beam";
     internal const string OriginalValues = "values.etf";

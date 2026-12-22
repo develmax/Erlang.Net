@@ -19,7 +19,7 @@ internal sealed class DetsPlatformCorpus
         this.output = output;
         capture = Path.Combine(repository, "tests/Erlang.Tests/Resources/DetsBackend");
         using JsonDocument provenance = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(capture, "provenance.json")));
-        if (provenance.RootElement.GetProperty("Commit").GetString() != "ad05823719d77c8faee87348ea39513d4e2f99c5")
+        if (provenance.RootElement.GetProperty("Commit").GetString() != "6c3c93a67d57d665c2fe204fcf587cb22eaf328f")
             throw new InvalidDataException(WrongPin);
         foreach (var (property, name) in new[] { ("ObserverSourceSha256", Module + ".erl"), ("ObserverBeamSha256", Module + ".beam"), ("CorpusSha256", "original.etf"), ("ErrorsSha256", "errors.etf") })
             if (Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(capture, name)))) != provenance.RootElement.GetProperty(property).GetString())

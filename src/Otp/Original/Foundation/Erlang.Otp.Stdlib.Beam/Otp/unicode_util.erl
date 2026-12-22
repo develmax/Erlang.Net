@@ -254,21 +254,6 @@ decompose_compat_1([CP|CPs]) ->
 decompose_compat_1([]) -> [].
 
 compose(CP) when is_integer(CP) -> CP;
-compose([Lead,Vowel|Trail]) %% Hangul
-  when is_integer(Lead, 16#1100, 16#1112), is_integer(Vowel) ->
-    if 16#1161 =< Vowel, Vowel =< 16#1175 ->
-            CP = 16#AC00 + ((Lead - 16#1100) * 588) + ((Vowel - 16#1161) * 28),
-            case Trail of
-                [T|Acc] when is_integer(T, 16#11A7, 16#11C2) ->
-                     nolist(CP+T-16#11A7,Acc);
-                Acc -> nolist(CP,Acc)
-            end;
-       true ->
-            case compose([Vowel|Trail]) of
-                [_|_] = CPs -> [Lead|CPs];
-                CP -> [Lead,CP]
-            end
-    end;
 compose([Base,Accent]=GC0) ->
     case compose_pair(Base,Accent) of
         false -> GC0;
@@ -311,21 +296,6 @@ compose_compat_0(L) ->
     end.
 
 compose_compat(CP) when is_integer(CP) -> CP;
-compose_compat([Lead,Vowel|Trail]) %% Hangul
-  when is_integer(Lead, 16#1100, 16#1112), is_integer(Vowel) ->
-    if 16#1161 =< Vowel, Vowel =< 16#1175 ->
-            CP = 16#AC00 + ((Lead - 16#1100) * 588) + ((Vowel - 16#1161) * 28),
-            case Trail of
-                [T|Acc] when is_integer(T, 16#11A7, 16#11C2) ->
-                    nolist(CP+T-16#11A7,Acc);
-                Acc -> nolist(CP,Acc)
-            end;
-       true ->
-            case compose_compat([Vowel|Trail]) of
-                [_|_] = CPs -> [Lead|CPs];
-                CP -> [Lead,CP]
-            end
-    end;
 compose_compat([Base,Accent]=GC0) ->
     case compose_pair(Base,Accent) of
         false -> GC0;
@@ -1116,29 +1086,98 @@ is_extend(CP) when is_integer(CP, 917536, 917631) -> true;
 is_extend(CP) when is_integer(CP, 917760, 917999) -> true;
 is_extend(_) -> false.
 
+%% Only valid when is_extend(CP) =:= true
+is_spacing_mark(3635) -> true;
+is_spacing_mark(3763) -> true;
+is_spacing_mark(2494) -> false;
+is_spacing_mark(2519) -> false;
+is_spacing_mark(2878) -> false;
+is_spacing_mark(2903) -> false;
+is_spacing_mark(3006) -> false;
+is_spacing_mark(3031) -> false;
+is_spacing_mark(3264) -> false;
+is_spacing_mark(3266) -> false;
+is_spacing_mark(3271) -> false;
+is_spacing_mark(3272) -> false;
+is_spacing_mark(3274) -> false;
+is_spacing_mark(3275) -> false;
+is_spacing_mark(3285) -> false;
+is_spacing_mark(3286) -> false;
+is_spacing_mark(3390) -> false;
+is_spacing_mark(3415) -> false;
+is_spacing_mark(3535) -> false;
+is_spacing_mark(3551) -> false;
+is_spacing_mark(5909) -> false;
+is_spacing_mark(5940) -> false;
+is_spacing_mark(6965) -> false;
+is_spacing_mark(6971) -> false;
+is_spacing_mark(6973) -> false;
+is_spacing_mark(6979) -> false;
+is_spacing_mark(6980) -> false;
+is_spacing_mark(7082) -> false;
+is_spacing_mark(7154) -> false;
+is_spacing_mark(7155) -> false;
+is_spacing_mark(12334) -> false;
+is_spacing_mark(12335) -> false;
+is_spacing_mark(43347) -> false;
+is_spacing_mark(43456) -> false;
+is_spacing_mark(70080) -> false;
+is_spacing_mark(70197) -> false;
+is_spacing_mark(70462) -> false;
+is_spacing_mark(70477) -> false;
+is_spacing_mark(70487) -> false;
+is_spacing_mark(70584) -> false;
+is_spacing_mark(70594) -> false;
+is_spacing_mark(70597) -> false;
+is_spacing_mark(70607) -> false;
+is_spacing_mark(70832) -> false;
+is_spacing_mark(70845) -> false;
+is_spacing_mark(71087) -> false;
+is_spacing_mark(71350) -> false;
+is_spacing_mark(71984) -> false;
+is_spacing_mark(71997) -> false;
+is_spacing_mark(73537) -> false;
+is_spacing_mark(94192) -> false;
+is_spacing_mark(94193) -> false;
+is_spacing_mark(119141) -> false;
+is_spacing_mark(119142) -> false;
+is_spacing_mark(CP) when is_integer(CP, 70599, 70601) -> false;
+is_spacing_mark(CP) when is_integer(CP, 119149, 119154) -> false;
+is_spacing_mark(CP) ->
+    #{category := Cat} = lookup(CP),
+    Cat =:= {mark,spacing_combining}.
+
 gc_ext_pict(T, Acc) ->
     gc_ext_pict(cp(T), T, Acc).
 
 gc_ext_pict([CP|R1], T0, Acc) ->
     case is_extend(CP) of
         zwj -> gc_ext_pict_zwj(cp(R1), R1, [CP|Acc]);
-        true -> gc_ext_pict(R1, [CP|Acc]);
+        true ->
+            case is_spacing_mark(CP) of
+                true -> gc_extend2(cp(R1), R1, [CP|Acc]); % GB9a, not GB11
+                false -> gc_ext_pict(R1, [CP|Acc])
+            end;
         false -> add_acc(Acc, T0)
     end;
 gc_ext_pict([], T0, Acc) ->
     add_acc(Acc, T0);
-gc_ext_pict({error,R}, T, Acc) ->
-    gc_ext_pict([], T, Acc) ++ [R].
+gc_ext_pict({error,R}, _, Acc) ->
+    add_acc(Acc, R).
 
 gc_ext_pict_zwj([CP|R1], T0, Acc) ->
     case is_ext_pict(CP) of
         true -> gc_ext_pict(R1, [CP|Acc]);
-        false -> add_acc(Acc, T0)
+        false ->
+            case is_extend(CP) of
+                false -> add_acc(Acc, T0);
+                _ -> gc_extend2(cp(R1), R1, [CP|Acc]) % GB9, GB9a
+            end
     end;
 gc_ext_pict_zwj([], T0, Acc) ->
     add_acc(Acc, T0);
-gc_ext_pict_zwj({error,R}, T, Acc) ->
-    gc_ext_pict_zwj([], T, Acc) ++ [R].
+gc_ext_pict_zwj({error,R}, _, Acc) ->
+    add_acc(Acc, R).
 
 is_ext_pict(169) -> true;
 is_ext_pict(174) -> true;
@@ -2474,8 +2513,16 @@ gc_indic([CP|R1], R0, FetchedLinker, CPs) ->
                     end;
                 false ->
                     add_acc(CPs, R0);
-                _ ->
-                    gc_indic(cp(R1), R1, FetchedLinker, [CP|CPs])
+                zwj ->
+                    gc_indic(cp(R1), R1, FetchedLinker, [CP|CPs]);
+                true ->
+                    %% SpacingMark and ZWNJ are InCB=None, GB9c not possible
+                    case CP =:= 16#200C orelse is_spacing_mark(CP) of
+                        false ->
+                            gc_indic(cp(R1), R1, FetchedLinker, [CP|CPs]);
+                        true ->
+                            gc_extend2(cp(R1), R1, [CP|CPs])
+                    end
             end
     end;
 gc_indic([], R0, _, CPs) ->
@@ -3447,10 +3494,16 @@ compose_pair(90409,90399) -> 90404;
 compose_pair(93539,93543) -> 93545;
 compose_pair(93543,93543) -> 93544;
 compose_pair(93545,93543) -> 93546;
+compose_pair(Lead, Vowel)
+  when is_integer(Lead, 16#1100, 16#1112),
+       is_integer(Vowel, 16#1161, 16#1175) ->
+    16#AC00 + ((Lead - 16#1100) * 588) + ((Vowel - 16#1161) * 28);
+compose_pair(LV, Trail)
+  when is_integer(LV, 16#AC00, 16#D7A3),
+       (LV - 16#AC00) rem 28 =:= 0,
+       is_integer(Trail, 16#11A8, 16#11C2) ->
+    LV + (Trail - 16#11A7);
 compose_pair(_,_) -> false.
-
-nolist(CP, []) when ?IS_CP(CP) -> CP;
-nolist(CP, L) when ?IS_CP(CP) -> [CP|L].
 
 case_table(65) -> {65,97};
 case_table(66) -> {66,98};

@@ -2,7 +2,7 @@
 import argparse, ctypes, hashlib, importlib.util, json, os, shutil
 from pathlib import Path
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 REMOVED = ['ERL_FLAGS','ERL_AFLAGS','ERL_ZFLAGS','ERL_LIBS','ERL_COMPILER_OPTIONS','ERLC_EMULATOR','ERLC_USE_SERVER','ERLC_SERVER_ID','ERLC_CONFIGURATION']
 
 def load(name, path):
@@ -21,7 +21,7 @@ def main():
     fixture=root/'tests/Erlang.Tests/Fixtures/DdllErrorOriginal416'
     bindings=json.loads((packet/'source-bindings.json').read_bytes())
     for name,expected in bindings.items(): assert sha(fixture/name)==expected,name
-    admission=json.loads(a.admission.read_bytes()); assert admission['SourceCommit']==PIN and admission['ReleaseTag']=='OTP-29.1.1'
+    admission=json.loads(a.admission.read_bytes()); assert admission['SourceCommit']==PIN and admission['ReleaseTag']=='OTP-29.2.1'
     installed=Path(admission['InstalledOtpRoot']).resolve(); execution=Path(admission['ExecutionManifestPath'])
     assert sha(execution)==admission['ExecutionManifestSha256']
     expected={row['Path'].replace('\\','/'):row['Sha256'] for row in json.loads(execution.read_bytes())}

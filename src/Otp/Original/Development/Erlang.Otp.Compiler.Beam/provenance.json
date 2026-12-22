@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "compiler",
-  "Version": "10.0.6",
+  "Version": "10.0.10",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "beam_a",
@@ -115,7 +114,7 @@
     },
     {
       "Path": "src/beam_doc.erl",
-      "Sha256": "012E8D5E2FE944A865C278D2747672EAF4B0B25E8CDB0C22A80BFF23D3BD0B57"
+      "Sha256": "034CE28BCC1F72D7433F4E4BD8DE8683CB5195EED5FA419E850D358C6EE97C45"
     },
     {
       "Path": "src/beam_flatten.erl",
@@ -123,7 +122,7 @@
     },
     {
       "Path": "src/beam_jump.erl",
-      "Sha256": "E18879776A0211BA208D5CEE6B5B05AAD28B80B2F2678AB5039E34A7CF733BA7"
+      "Sha256": "65BCFF504B02089AC55DCC9B43FA4D1C8C3E4F481C7E9238FDE0456C86D9AE03"
     },
     {
       "Path": "src/beam_listing.erl",
@@ -139,7 +138,7 @@
     },
     {
       "Path": "src/beam_ssa.erl",
-      "Sha256": "5805424436760158325933359FE427441783E61F106CB76CC5A642E2DC070D06"
+      "Sha256": "37DB1F87366E88D1FDA7C41B4CC9F25C8D1AB905FC292E977F2C3D237D9F1117"
     },
     {
       "Path": "src/beam_ssa.hrl",
@@ -159,7 +158,7 @@
     },
     {
       "Path": "src/beam_ssa_bool.erl",
-      "Sha256": "F8A868BC6FA5E5D7EE25877E69057699292C77DA1DEAA70712BE65C6B1F9D702"
+      "Sha256": "74C99BE0D3E4778E291DD568DB8BF706AB2C328200B1DDECA60FF1CADB0FA1B6"
     },
     {
       "Path": "src/beam_ssa_bsm.erl",
@@ -187,7 +186,7 @@
     },
     {
       "Path": "src/beam_ssa_opt.erl",
-      "Sha256": "DA7642F074EADB1529EF2B1188289D2E7D3703ED20FDECE9B047029D6F9447B2"
+      "Sha256": "DEAD208295C1F1765F64642A704782986E64DE3DD2CFCD27E66BE0ED6FD66F16"
     },
     {
       "Path": "src/beam_ssa_opt.hrl",
@@ -219,7 +218,7 @@
     },
     {
       "Path": "src/beam_ssa_type.erl",
-      "Sha256": "0CDC11A524B0BA5BC884B7DCF768D6127D057C0942E1663ACEC971F5D0BE015C"
+      "Sha256": "E8E88754DA69AA9DAC8740697984552B5442AAB4FEE1AE712DE8F89011E84021"
     },
     {
       "Path": "src/beam_trim.erl",
@@ -227,7 +226,7 @@
     },
     {
       "Path": "src/beam_types.erl",
-      "Sha256": "B9386F53DD990C2923107B263F379BB8B917DA48CA429E9B0593A7AA6A6B17D3"
+      "Sha256": "68F0C4A54BB01C324BB6525DA3065125AB37D7ACFFB9AD13AAE0493FDC1588A7"
     },
     {
       "Path": "src/beam_types.hrl",
@@ -235,7 +234,7 @@
     },
     {
       "Path": "src/beam_utils.erl",
-      "Sha256": "EDCB008120FADEB142FAFE3866D7C8E2258F680F5D25B159B9FDD9D51B497B2C"
+      "Sha256": "7B9C30991085A433C29442419EEE165FA8B97DBCC6884DF142E2AC46FFF06414"
     },
     {
       "Path": "src/beam_validator.erl",
@@ -263,7 +262,7 @@
     },
     {
       "Path": "src/compile.erl",
-      "Sha256": "C386A2B42181D7E1EF8964893E415FC723B374D697400D678BC15D70C4722541"
+      "Sha256": "21358709C47050FE330F553F34D0E733B9D37A7A2DE2149602A68584D32DA149"
     },
     {
       "Path": "src/core_lib.erl",
@@ -311,7 +310,7 @@
     },
     {
       "Path": "src/sys_core_fold.erl",
-      "Sha256": "8B29294DC2019A0FD858AFEF1E9AEF60BF42BB94FB0889763F1BD8B423FD0775"
+      "Sha256": "195B0C5C661EF3F7F4FF63B32CEF338067FDDF2B45539AA800AA0C2F35B93844"
     },
     {
       "Path": "src/sys_core_fold_lists.erl",
@@ -339,7 +338,7 @@
     },
     {
       "Path": "src/v3_core.erl",
-      "Sha256": "B406F7F4C6F7B58DC9AA4608703C82EAF302714C874F38DD1C7FEC62D4017637"
+      "Sha256": "237A7C9EEB539D92F21C39802521639592D72C489926C4C41584D548897109A0"
     },
     {
       "Path": "ebin/beam_a.beam",
@@ -347,7 +346,7 @@
     },
     {
       "Path": "ebin/beam_asm.beam",
-      "Sha256": "88871A9C8E47AE6DE75C8EAEB05A24150CC83ABB62DD47BC2C59B75B7CEA5879"
+      "Sha256": "228ECD20562AE058C763324D17EBB7D7DFBC14E9EDF53A81A33A0445F17F8D89"
     },
     {
       "Path": "ebin/beam_block.beam",
@@ -379,7 +378,7 @@
     },
     {
       "Path": "ebin/beam_doc.beam",
-      "Sha256": "02480EB89F9DBA82F6E2877B5A2CC9268A8C11F7A2A9E97EA4A78B4E9285DFC5"
+      "Sha256": "CD1B5A2DB9C235282570B99DE2C94A9B8F045D72B71BF505890310C199134DF4"
     },
     {
       "Path": "ebin/beam_flatten.beam",
@@ -387,7 +386,7 @@
     },
     {
       "Path": "ebin/beam_jump.beam",
-      "Sha256": "4E15AF451AF1DE6713B2C1FCAF2CA4A96F80F8C81DE8C7C38B552C027AE2157A"
+      "Sha256": "085B79ECBACEFE57DF5648E7DFE2EA713475A24272DDB10A07C3423C33DD025C"
     },
     {
       "Path": "ebin/beam_listing.beam",
@@ -399,7 +398,7 @@
     },
     {
       "Path": "ebin/beam_ssa.beam",
-      "Sha256": "28B67113DE7FDA59E808AF52430900B4A8F3E0BC82D5955C2F04A1FBED4A67B6"
+      "Sha256": "5BB9688A3F3DB1B2047200E6F60E963170F3A637EEFA252F0D37AEA8C7D32652"
     },
     {
       "Path": "ebin/beam_ssa_alias.beam",
@@ -411,7 +410,7 @@
     },
     {
       "Path": "ebin/beam_ssa_bool.beam",
-      "Sha256": "09BABD624BD7C32BA3C3822CA74EB64870B6C5790EDDB093980DB4E9C66BB729"
+      "Sha256": "73DFEA524ED5001C13B26CE87EB0D439DD7DDEED67CA21917A844BE13B904848"
     },
     {
       "Path": "ebin/beam_ssa_bsm.beam",
@@ -439,7 +438,7 @@
     },
     {
       "Path": "ebin/beam_ssa_opt.beam",
-      "Sha256": "C293ABE739A514A78BCD7C904FD4D53E61957099C413CDAD04EF013D9D5D3721"
+      "Sha256": "CA64E62BA6D8690CAC2C0D5D095E75535575BF8FE87CEAAC81EBAE5FDEA75908"
     },
     {
       "Path": "ebin/beam_ssa_pp.beam",
@@ -467,7 +466,7 @@
     },
     {
       "Path": "ebin/beam_ssa_type.beam",
-      "Sha256": "E23471C0D7EB3BB114C2B077C0D77DEA56749129420BB44D3122F6F8E59001DC"
+      "Sha256": "1D8EAD9C40D70ADF0C6C01046753F271E7AB145D22152C355C356AD7E23E5F25"
     },
     {
       "Path": "ebin/beam_trim.beam",
@@ -475,11 +474,11 @@
     },
     {
       "Path": "ebin/beam_types.beam",
-      "Sha256": "5425632DBA60A320B37FB15A1039D692BD267DCAA21B5030250FBD31E2690F19"
+      "Sha256": "407428B130E6C174C82B1D6F183EA499B5DC6BD7552FC8A4A8B9A6ED4D8FE559"
     },
     {
       "Path": "ebin/beam_utils.beam",
-      "Sha256": "F2EC9543D1224A49CB323C7E91675BF81619992B98FB1ACBCC4238B88BB6B80A"
+      "Sha256": "EDD6C768475C4BC22084AB3FB2AD0FADFA65EB4BEF4F550B3B489DFA50C0114C"
     },
     {
       "Path": "ebin/beam_validator.beam",
@@ -507,15 +506,15 @@
     },
     {
       "Path": "ebin/compile.beam",
-      "Sha256": "142D29BF0A3C0395B432F20F2568AEC3C9ED749213D6957FDE7AE132F14B3A3B"
+      "Sha256": "6CFC4D7A284E0BAB87D0C6EB1B239DCB07CDA6AFA46B428FB94C6264FD8B1D12"
     },
     {
       "Path": "ebin/compiler.app",
-      "Sha256": "E2BF20E7D381498C9F67371A1BCF2A0972C5A633AFDE1AEAF2BFB329B1696291"
+      "Sha256": "54A006009D5F25436CA0F54454222D0739CE7C7DD27F33EDD2149F1D565D2D0A"
     },
     {
       "Path": "ebin/compiler.appup",
-      "Sha256": "1064367C1B23A9EA68E7CAE8331E6DFD7AC98AF36F25872165420746350CC024"
+      "Sha256": "1237A6A6E92C881BFB630AE8EA34EF8A48D0CA3C9C14C7FAB3F2607BE35D4D1A"
     },
     {
       "Path": "ebin/core_lib.beam",
@@ -555,7 +554,7 @@
     },
     {
       "Path": "ebin/sys_core_fold.beam",
-      "Sha256": "06768AB2549C709B12DDC9A7D38C688886BAFE9F89DCD67591D8A083437B62BA"
+      "Sha256": "25A592001FB6C5C7B2D939FA3E060A6B310EFCABA4219AF6ED8F984E0695C537"
     },
     {
       "Path": "ebin/sys_core_fold_lists.beam",
@@ -583,7 +582,7 @@
     },
     {
       "Path": "ebin/v3_core.beam",
-      "Sha256": "868DEFDBED8248054C43CBD1AB213EF8B1B0E6FB7845398E374CB4CF06B837CB"
+      "Sha256": "5DF57116696EE06DBE53768228CB05E85A411074ED1076FB83EC27D4E620EDFB"
     }
   ],
   "PinnedSourceMatches": [
@@ -657,5 +656,6 @@
     "src/beam_opcodes.erl",
     "src/beam_opcodes.hrl",
     "src/core_parse.erl"
-  ]
+  ],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

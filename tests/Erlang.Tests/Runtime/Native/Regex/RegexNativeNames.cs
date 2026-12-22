@@ -18,7 +18,7 @@ internal static class RegexNativeNames
     internal const string NonMatchSubject = "123";
     internal const string InvalidPattern = "[";
     internal const string ErrorAtom = "error";
-    internal const string ExpectedVersion = "10.47 2025-10-21";
+    internal const string ExpectedVersion = "10.48 2026-08-31";
     internal const string InvalidAtom = "invalid";
     internal const string SingleValue = "x";
     internal const string OffsetSubject = "ax";

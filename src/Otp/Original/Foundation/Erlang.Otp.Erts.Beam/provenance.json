@@ -1,12 +1,11 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Application": "erts",
-  "Version": "17.1",
+  "Version": "17.1.4",
   "ProducerPlatform": "Windows x64 official release",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "DescriptorModules": [
     "atomics",
     "counters",
@@ -56,7 +55,7 @@
     },
     {
       "Path": "src/erlang.erl",
-      "Sha256": "00D7672A16325E43CA221C6D6CEB4200390E2A961A243C2E31DDC141AC145047"
+      "Sha256": "F9B87350A48D5E0BDDAFC9802C0385F59AC505586008B0CC0045A0CE2480F339"
     },
     {
       "Path": "src/erts_code_purger.erl",
@@ -68,7 +67,7 @@
     },
     {
       "Path": "src/erts_internal.erl",
-      "Sha256": "22B6A291C32778EDB84DC1E9BB2CFD5AF44CA7E9F0AE53CB01F3A674218BC260"
+      "Sha256": "F63756D5856D3F302B17DDC0994FF3F4B655A9E1BD721D7D23E60F249EC0304E"
     },
     {
       "Path": "src/erts_literal_area_collector.erl",
@@ -148,11 +147,11 @@
     },
     {
       "Path": "ebin/erlang.beam",
-      "Sha256": "F7CF9DAA675DA37CFEB5D03F685B3127A4B5D9B09350376D3FDFB55948B875BC"
+      "Sha256": "42C062D3B7C490DCF06C368384174B0B41731CB4BE43367F80C15302B9FAA757"
     },
     {
       "Path": "ebin/erts.app",
-      "Sha256": "E43640238871AD926053B29522E69A93644352541098F00C8389F256DB10C5AA"
+      "Sha256": "6691F17F5F1C21D291386445C61D4B285B6162E44CFC2A7A30ED681859613BAE"
     },
     {
       "Path": "ebin/erts_code_purger.beam",
@@ -164,7 +163,7 @@
     },
     {
       "Path": "ebin/erts_internal.beam",
-      "Sha256": "6740F088697BCF6285227B95D3B91ECFF38AE89ADF9A1B6976413CEC2AF7B806"
+      "Sha256": "BD92CC2DBE57A279E14777FAF72EE1D92582E5C5F9C05F8B55265EE9D7F180DB"
     },
     {
       "Path": "ebin/erts_literal_area_collector.beam",
@@ -188,7 +187,7 @@
     },
     {
       "Path": "ebin/prim_eval.beam",
-      "Sha256": "98D6E55B825361A4E2316BED02B97FD7506D57C34021BA95F4419FEA8ACC0936"
+      "Sha256": "3D39EC4E6A72EC31D5CD6F5953A0CF1D2069015037657E0EB92654B35C846E37"
     },
     {
       "Path": "ebin/prim_file.beam",
@@ -218,5 +217,6 @@
       "Path": "ebin/zlib.beam",
       "Sha256": "9DF615E762363A839DB387A4B8652FCF52985EC13C8F2C0A52D3DDB84EECEFA5"
     }
-  ]
+  ],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

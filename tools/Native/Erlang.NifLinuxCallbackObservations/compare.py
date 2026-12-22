@@ -21,7 +21,7 @@ def main():
  originals={}
  for family,approved in [('size',a.approved_size_completion_sha256),('reference',a.approved_reference_completion_sha256)]:
   original=root/(family+'-original');assert H(original/'completion.json')==approved.upper();oc=J(original/'completion.json');image=next(i for i in ad['Images'] if ('map_size' in i['Module'])==(family=='size'))
-  assert oc['Status'].startswith('PASS_ORIGINAL_') and oc['PinnedOtpCommit']=='ad05823719d77c8faee87348ea39513d4e2f99c5'
+  assert oc['Status'].startswith('PASS_ORIGINAL_') and oc['PinnedOtpCommit']=='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
   assert H(original/'native-build-receipt.json')==oc['NativeBuildReceiptSha256']==image['BuildReceiptSha256']
   assert oc['SubjectHead']==ad['SubjectHead'] and oc['SourceManifestSha256']==image['ManifestSha256'] and oc['NativeSourceSha256']==image['NativeSourceSha256'] and oc['ErlangSourceSha256']==image['ErlangSourceSha256']
   assert H(original/'returned.etf')==oc['ReturnedSha256'] and H(original/'source-manifest.json')==oc['SourceManifestSha256']

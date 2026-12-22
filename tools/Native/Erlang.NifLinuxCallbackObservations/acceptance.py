@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,importlib.util,json,os,shutil,subprocess,sys,time
 R=Path(__file__).resolve().parents[3]
 T=Path(__file__).resolve().parent
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 ORIGINAL_PLAN='AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61'
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
 J=lambda p:json.loads(Path(p).read_bytes())

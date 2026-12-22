@@ -2,7 +2,7 @@
 import argparse, hashlib, importlib.util, json, os, re, shutil, sys, time
 from pathlib import Path
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 GROUPS = [
     dict(Id='419', Fixture='EtsCompiledOriginal419', Modules=['beam_ets_compiled_subject419', 'beam_ets_compiled_observer419'], Observer='beam_ets_compiled_observer419', Case='oracle/compiled-module/ets-compiled419-252-full-typed-raw', Base='artifacts/library419-ets-matchspec-permanent', Count=252),
     dict(Id='420', Fixture='EtsCursorsOriginal420', Modules=['beam_ets_cursors420'], Observer='beam_ets_cursors420', Case='oracle/compiled-module/ets-source-cursors420-all246-full-typed-raw', Base='artifacts/library420-ets-cursors-permanent', Count=246),

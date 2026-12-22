@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 60
     env:
       EXPECTED_HEAD: ${{ inputs.expected_head || github.event.pull_request.head.sha || github.sha }}
-      OTP_PIN: ad05823719d77c8faee87348ea39513d4e2f99c5
+      OTP_PIN: 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
       ORIGINAL_PLAN: AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61
       NATIVE_PLAN: 366969AF71AEC6BB1C2989EDCDE00185C3B4C20765CD93E6CECA93D7821E205B
       CAPTURE_PLAN: B8E1F94BF36A08749EA595F1D1190AE2D1407BB6C4152F22A4C6AD78461AE4A9
@@ -131,7 +131,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --single-branch --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/nif-version651/otp-source > artifacts/nif-version651/ci/clone.log 2>&1
+          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/nif-version651/otp-source > artifacts/nif-version651/ci/clone.log 2>&1
           test "$(git -C artifacts/nif-version651/otp-source rev-parse HEAD)" = "$OTP_PIN"
       - name: Build one source-bound original runtime
         id: original-build

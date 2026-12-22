@@ -11,7 +11,7 @@ import threading
 import time
 from source_inputs import require_normal_receipt, sanitized_environment, source_identity, verify
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 PROFILE = bytes.fromhex('83680377117363686564756c65725f70726f66696c6561026102')
 DONE = bytes.fromhex('837704646f6e65')
 COMPILED = bytes.fromhex('83680277026f6b7704646f6e65')
@@ -38,7 +38,7 @@ def main():
     assert subprocess.check_output(['git', '-C', str(otp_source), 'rev-parse', 'HEAD'], text=True, timeout=10).strip() == PIN
     install = Path(args.otp_install).resolve()
     versions = list((install / 'releases').glob('*/OTP_VERSION'))
-    assert any(p.read_text().strip() == '29.1.1' for p in versions)
+    assert any(p.read_text().strip() == '29.2.1' for p in versions)
     erl = (install / 'bin/erl').resolve()
     beam = list(install.glob('erts-*/bin/beam.smp'))
     assert erl.is_file() and len(beam) == 1 and beam[0].is_file()

@@ -9,7 +9,7 @@
 
 {application, ssh,
  [{description, "SSH-2 for Erlang/OTP"},
-  {vsn, "6.0.6"},
+  {vsn, "6.1.1"},
   {modules, [ssh,
 	     ssh_app,
 	     ssh_acceptor,

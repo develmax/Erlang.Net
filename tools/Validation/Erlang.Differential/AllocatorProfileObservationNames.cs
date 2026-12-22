@@ -3,8 +3,8 @@ namespace Erlang.Differential;
 internal static class AllocatorProfileObservationNames
 {
     internal const string Command = "--allocator-profile";
-    internal const string BaselineVersion = "29.1.1";
-    internal const string PinnedCommit = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string BaselineVersion = "29.2.1";
+    internal const string PinnedCommit = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string NoShell = "-noshell";
     internal const string NoInput = "-noinput";
     internal const string Evaluate = "-eval";

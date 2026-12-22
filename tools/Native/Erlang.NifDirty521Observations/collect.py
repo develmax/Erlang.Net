@@ -9,7 +9,7 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
-PIN = "ad05823719d77c8faee87348ea39513d4e2f99c5"
+PIN = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 ROOT = Path(__file__).resolve().parents[3]
 TOOL = Path(__file__).resolve().parent
 
@@ -95,13 +95,13 @@ def main():
         raise RuntimeError("Unapproved source-plan bytes")
     plan = json.loads(plan_path.read_bytes())
     if plan["PinnedCommit"] != PIN or os.name != "nt" or sys.maxsize <= 2**32:
-        raise RuntimeError("This packet requires admitted Windows x64 OTP29.1.1")
+        raise RuntimeError("This packet requires admitted Windows x64 OTP29.2.1")
     proof = source_proof(plan)
     admission_path = args.provider_admission.resolve()
     if sha(admission_path) != args.provider_sha256.upper():
         raise RuntimeError("Provider admission bytes changed")
     admission = json.loads(admission_path.read_bytes())
-    if admission["SourceCommit"] != PIN or admission["ReleaseTag"] != "OTP-29.1.1":
+    if admission["SourceCommit"] != PIN or admission["ReleaseTag"] != "OTP-29.2.1":
         raise RuntimeError("Wrong original provider")
     helpers = ROOT / "tools/Native/Erlang.DdllFormatterOriginalObservations/scripts"
     owned = load("owned_dirty521", helpers / "owned.py")

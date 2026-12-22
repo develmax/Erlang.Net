@@ -1195,11 +1195,13 @@ annotation contains the location given by option `location` or by option `line`.
 Option `location` overrides option `line`. If neither option `location` nor
 option `line` is given, `0` is used as location.
 
-Option `Encoding` is used for selecting which integer lists to be considered as
-strings. The default is to use the encoding returned by function
-`epp:default_encoding/0`. Value `none` means that no integer lists are
-considered as strings. `encoding_func()` is called with one integer of a list at
-a time; if it returns `true` for every integer, the list is considered a string.
+Option `Encoding` is used for selecting which integer lists or binaries to
+be considered as strings. The default is to use the encoding returned by function
+`epp:default_encoding/0`. Value `none` means that nothing is considered a string.
+`encoding_func()` is called with one character of a list or binary at
+a time; if it returns `true` for every character, the list or binary is considered
+a string. For binaries it is the decoded utf-8 character that is passed to `encoding_func()`.
+If the binary is not valid utf-8, it is not considered a string.
 """.
 -doc(#{since => <<"OTP R16B01">>}).
 -spec abstract(Data, Options) -> AbsTerm when
@@ -1229,14 +1231,9 @@ abstract(T, Location) ->
     Anno = erl_anno:new(Location),
     abstract(T, Anno, enc_func(epp:default_encoding())).
 
--define(UNICODE(C),
-         (C < 16#D800 orelse
-          C > 16#DFFF andalso C < 16#FFFE orelse
-          C > 16#FFFF andalso C =< 16#10FFFF)).
-
-enc_func(latin1) -> fun(C) -> C < 256 end;
-enc_func(unicode) -> fun(C) -> ?UNICODE(C) end;
-enc_func(utf8) -> fun(C) -> ?UNICODE(C) end;
+enc_func(latin1) -> fun(C) -> io_lib:printable_latin1_list([C]) end;
+enc_func(unicode) -> fun(C) -> io_lib:printable_unicode_list([C]) end;
+enc_func(utf8) -> enc_func(unicode);
 enc_func(none) -> none;
 enc_func(Fun) when is_function(Fun, 1) -> Fun;
 enc_func(Term) -> erlang:error({badarg, Term}).
@@ -1245,6 +1242,23 @@ abstract(T, A, _E) when is_integer(T) -> {integer,A,T};
 abstract(T, A, _E) when is_float(T) -> {float,A,T};
 abstract(T, A, _E) when is_atom(T) -> {atom,A,T};
 abstract([], A, _E) -> {nil,A};
+abstract(B, A, E) when is_binary(B), is_function(E) ->
+    maybe
+        List = unicode:characters_to_list(B, utf8),
+        true ?= is_list(List),
+        {string, _, String} ?= abstract_list(List, [], A, E),
+        Encoding =
+            case is_ascii_string(String) of
+                true ->
+                    default;
+                false ->
+                    [utf8]
+            end,
+        {bin, A, [{bin_element, A, {string, A, String}, default, Encoding}]}
+    else
+        _ ->
+            {bin, A, [abstract_byte(Byte, A) || Byte <- binary_to_list(B)]}
+    end;
 abstract(B, A, _E) when is_bitstring(B) ->
     {bin, A, [abstract_byte(Byte, A) || Byte <- bitstring_to_list(B)]};
 abstract([H|T], A, none=E) ->
@@ -1267,6 +1281,9 @@ abstract(Fun, A, E) when is_function(Fun) ->
                         abstract(F, A, E),
                         abstract(Arity, A, E)}}
     end.
+
+is_ascii_string(L) ->
+    lists:all(fun(C) -> C >= 0 andalso C < 128 end, L).
 
 abstract_list([H|T], String, A, E) ->
     case is_integer(H) andalso H >= 0 andalso E(H) of
@@ -1869,7 +1886,7 @@ yecctoken2string1(Other) ->
 
 
 
--file("erl_parse.erl", 1872).
+-file("erl_parse.erl", 1889).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
 -compile({nowarn_unused_function,  yeccpars2/7}).
@@ -17586,7 +17603,7 @@ yeccpars2_22_(__Stack0) ->
                          ___1
   end | __Stack].
 
--file("erl_parse.erl", 17589).
+-file("erl_parse.erl", 17606).
 -compile({inline,yeccpars2_26_/1}).
 -dialyzer({nowarn_function, yeccpars2_26_/1}).
 -compile({nowarn_unused_function,  yeccpars2_26_/1}).
@@ -17907,7 +17924,7 @@ yeccpars2_76_(__Stack0) ->
                   ___1
   end | __Stack].
 
--file("erl_parse.erl", 17910).
+-file("erl_parse.erl", 17927).
 -compile({inline,yeccpars2_77_/1}).
 -dialyzer({nowarn_function, yeccpars2_77_/1}).
 -compile({nowarn_unused_function,  yeccpars2_77_/1}).
@@ -17918,7 +17935,7 @@ yeccpars2_77_(__Stack0) ->
                    {tuple,?anno(___1),[]}
   end | __Stack].
 
--file("erl_parse.erl", 17921).
+-file("erl_parse.erl", 17938).
 -compile({inline,yeccpars2_79_/1}).
 -dialyzer({nowarn_function, yeccpars2_79_/1}).
 -compile({nowarn_unused_function,  yeccpars2_79_/1}).
@@ -17959,7 +17976,7 @@ yeccpars2_87_(__Stack0) ->
                                          [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 17962).
+-file("erl_parse.erl", 17979).
 -compile({inline,yeccpars2_88_/1}).
 -dialyzer({nowarn_function, yeccpars2_88_/1}).
 -compile({nowarn_unused_function,  yeccpars2_88_/1}).
@@ -18252,7 +18269,7 @@ yeccpars2_129_(__Stack0) ->
                            [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 18255).
+-file("erl_parse.erl", 18272).
 -compile({inline,yeccpars2_130_/1}).
 -dialyzer({nowarn_function, yeccpars2_130_/1}).
 -compile({nowarn_unused_function,  yeccpars2_130_/1}).
@@ -18263,7 +18280,7 @@ yeccpars2_130_(__Stack0) ->
                              ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 18266).
+-file("erl_parse.erl", 18283).
 -compile({inline,yeccpars2_131_/1}).
 -dialyzer({nowarn_function, yeccpars2_131_/1}).
 -compile({nowarn_unused_function,  yeccpars2_131_/1}).
@@ -18284,7 +18301,7 @@ yeccpars2_132_(__Stack0) ->
                         {match,first_anno(___1),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18287).
+-file("erl_parse.erl", 18304).
 -compile({inline,'yeccpars2_133_!'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_!'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_!'/1}).
@@ -18295,7 +18312,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18298).
+-file("erl_parse.erl", 18315).
 -compile({inline,'yeccpars2_133_&&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_&&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_&&'/1}).
@@ -18306,7 +18323,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18309).
+-file("erl_parse.erl", 18326).
 -compile({inline,'yeccpars2_133_('/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_('/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_('/1}).
@@ -18317,7 +18334,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18320).
+-file("erl_parse.erl", 18337).
 -compile({inline,'yeccpars2_133_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_)'/1}).
@@ -18328,7 +18345,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18331).
+-file("erl_parse.erl", 18348).
 -compile({inline,'yeccpars2_133_*'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_*'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_*'/1}).
@@ -18339,7 +18356,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18342).
+-file("erl_parse.erl", 18359).
 -compile({inline,'yeccpars2_133_+'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_+'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_+'/1}).
@@ -18350,7 +18367,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18353).
+-file("erl_parse.erl", 18370).
 -compile({inline,'yeccpars2_133_++'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_++'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_++'/1}).
@@ -18361,7 +18378,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18364).
+-file("erl_parse.erl", 18381).
 -compile({inline,'yeccpars2_133_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_,'/1}).
@@ -18372,7 +18389,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18375).
+-file("erl_parse.erl", 18392).
 -compile({inline,'yeccpars2_133_-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_-'/1}).
@@ -18383,7 +18400,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18386).
+-file("erl_parse.erl", 18403).
 -compile({inline,'yeccpars2_133_--'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_--'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_--'/1}).
@@ -18394,7 +18411,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18397).
+-file("erl_parse.erl", 18414).
 -compile({inline,'yeccpars2_133_->'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_->'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_->'/1}).
@@ -18405,7 +18422,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18408).
+-file("erl_parse.erl", 18425).
 -compile({inline,'yeccpars2_133_/'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_/'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_/'/1}).
@@ -18416,7 +18433,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18419).
+-file("erl_parse.erl", 18436).
 -compile({inline,'yeccpars2_133_/='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_/='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_/='/1}).
@@ -18427,7 +18444,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18430).
+-file("erl_parse.erl", 18447).
 -compile({inline,'yeccpars2_133_::'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_::'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_::'/1}).
@@ -18438,7 +18455,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18441).
+-file("erl_parse.erl", 18458).
 -compile({inline,'yeccpars2_133_:='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_:='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_:='/1}).
@@ -18449,7 +18466,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18452).
+-file("erl_parse.erl", 18469).
 -compile({inline,'yeccpars2_133_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_;'/1}).
@@ -18460,7 +18477,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18463).
+-file("erl_parse.erl", 18480).
 -compile({inline,'yeccpars2_133_<'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_<'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_<'/1}).
@@ -18471,7 +18488,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18474).
+-file("erl_parse.erl", 18491).
 -compile({inline,'yeccpars2_133_<-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_<-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_<-'/1}).
@@ -18482,7 +18499,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18485).
+-file("erl_parse.erl", 18502).
 -compile({inline,'yeccpars2_133_<:-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_<:-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_<:-'/1}).
@@ -18493,7 +18510,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18496).
+-file("erl_parse.erl", 18513).
 -compile({inline,'yeccpars2_133_='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_='/1}).
@@ -18504,7 +18521,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18507).
+-file("erl_parse.erl", 18524).
 -compile({inline,'yeccpars2_133_=/='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_=/='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_=/='/1}).
@@ -18515,7 +18532,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18518).
+-file("erl_parse.erl", 18535).
 -compile({inline,'yeccpars2_133_=:='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_=:='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_=:='/1}).
@@ -18526,7 +18543,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18529).
+-file("erl_parse.erl", 18546).
 -compile({inline,'yeccpars2_133_=<'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_=<'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_=<'/1}).
@@ -18537,7 +18554,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18540).
+-file("erl_parse.erl", 18557).
 -compile({inline,'yeccpars2_133_=='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_=='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_=='/1}).
@@ -18548,7 +18565,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18551).
+-file("erl_parse.erl", 18568).
 -compile({inline,'yeccpars2_133_=>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_=>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_=>'/1}).
@@ -18559,7 +18576,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18562).
+-file("erl_parse.erl", 18579).
 -compile({inline,'yeccpars2_133_>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_>'/1}).
@@ -18570,7 +18587,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18573).
+-file("erl_parse.erl", 18590).
 -compile({inline,'yeccpars2_133_>='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_>='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_>='/1}).
@@ -18581,7 +18598,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18584).
+-file("erl_parse.erl", 18601).
 -compile({inline,'yeccpars2_133_>>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_>>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_>>'/1}).
@@ -18592,7 +18609,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18595).
+-file("erl_parse.erl", 18612).
 -compile({inline,'yeccpars2_133_?='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_?='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_?='/1}).
@@ -18603,7 +18620,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18606).
+-file("erl_parse.erl", 18623).
 -compile({inline,'yeccpars2_133_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_]'/1}).
@@ -18614,7 +18631,7 @@ yeccpars2_132_(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18617).
+-file("erl_parse.erl", 18634).
 -compile({inline,yeccpars2_133_after/1}).
 -dialyzer({nowarn_function, yeccpars2_133_after/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_after/1}).
@@ -18625,7 +18642,7 @@ yeccpars2_133_after(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18628).
+-file("erl_parse.erl", 18645).
 -compile({inline,yeccpars2_133_and/1}).
 -dialyzer({nowarn_function, yeccpars2_133_and/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_and/1}).
@@ -18636,7 +18653,7 @@ yeccpars2_133_and(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18639).
+-file("erl_parse.erl", 18656).
 -compile({inline,yeccpars2_133_andalso/1}).
 -dialyzer({nowarn_function, yeccpars2_133_andalso/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_andalso/1}).
@@ -18647,7 +18664,7 @@ yeccpars2_133_andalso(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18650).
+-file("erl_parse.erl", 18667).
 -compile({inline,yeccpars2_133_band/1}).
 -dialyzer({nowarn_function, yeccpars2_133_band/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_band/1}).
@@ -18658,7 +18675,7 @@ yeccpars2_133_band(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18661).
+-file("erl_parse.erl", 18678).
 -compile({inline,yeccpars2_133_bor/1}).
 -dialyzer({nowarn_function, yeccpars2_133_bor/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_bor/1}).
@@ -18669,7 +18686,7 @@ yeccpars2_133_bor(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18672).
+-file("erl_parse.erl", 18689).
 -compile({inline,yeccpars2_133_bsl/1}).
 -dialyzer({nowarn_function, yeccpars2_133_bsl/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_bsl/1}).
@@ -18680,7 +18697,7 @@ yeccpars2_133_bsl(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18683).
+-file("erl_parse.erl", 18700).
 -compile({inline,yeccpars2_133_bsr/1}).
 -dialyzer({nowarn_function, yeccpars2_133_bsr/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_bsr/1}).
@@ -18691,7 +18708,7 @@ yeccpars2_133_bsr(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18694).
+-file("erl_parse.erl", 18711).
 -compile({inline,yeccpars2_133_bxor/1}).
 -dialyzer({nowarn_function, yeccpars2_133_bxor/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_bxor/1}).
@@ -18702,7 +18719,7 @@ yeccpars2_133_bxor(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18705).
+-file("erl_parse.erl", 18722).
 -compile({inline,yeccpars2_133_catch/1}).
 -dialyzer({nowarn_function, yeccpars2_133_catch/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_catch/1}).
@@ -18713,7 +18730,7 @@ yeccpars2_133_catch(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18716).
+-file("erl_parse.erl", 18733).
 -compile({inline,yeccpars2_133_div/1}).
 -dialyzer({nowarn_function, yeccpars2_133_div/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_div/1}).
@@ -18724,7 +18741,7 @@ yeccpars2_133_div(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18727).
+-file("erl_parse.erl", 18744).
 -compile({inline,yeccpars2_133_dot/1}).
 -dialyzer({nowarn_function, yeccpars2_133_dot/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_dot/1}).
@@ -18735,7 +18752,7 @@ yeccpars2_133_dot(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18738).
+-file("erl_parse.erl", 18755).
 -compile({inline,yeccpars2_133_else/1}).
 -dialyzer({nowarn_function, yeccpars2_133_else/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_else/1}).
@@ -18746,7 +18763,7 @@ yeccpars2_133_else(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18749).
+-file("erl_parse.erl", 18766).
 -compile({inline,yeccpars2_133_end/1}).
 -dialyzer({nowarn_function, yeccpars2_133_end/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_end/1}).
@@ -18757,7 +18774,7 @@ yeccpars2_133_end(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18760).
+-file("erl_parse.erl", 18777).
 -compile({inline,yeccpars2_133_of/1}).
 -dialyzer({nowarn_function, yeccpars2_133_of/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_of/1}).
@@ -18768,7 +18785,7 @@ yeccpars2_133_of(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18771).
+-file("erl_parse.erl", 18788).
 -compile({inline,yeccpars2_133_or/1}).
 -dialyzer({nowarn_function, yeccpars2_133_or/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_or/1}).
@@ -18779,7 +18796,7 @@ yeccpars2_133_or(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18782).
+-file("erl_parse.erl", 18799).
 -compile({inline,yeccpars2_133_orelse/1}).
 -dialyzer({nowarn_function, yeccpars2_133_orelse/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_orelse/1}).
@@ -18790,7 +18807,7 @@ yeccpars2_133_orelse(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18793).
+-file("erl_parse.erl", 18810).
 -compile({inline,yeccpars2_133_rem/1}).
 -dialyzer({nowarn_function, yeccpars2_133_rem/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_rem/1}).
@@ -18801,7 +18818,7 @@ yeccpars2_133_rem(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18804).
+-file("erl_parse.erl", 18821).
 -compile({inline,yeccpars2_133_when/1}).
 -dialyzer({nowarn_function, yeccpars2_133_when/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_when/1}).
@@ -18812,7 +18829,7 @@ yeccpars2_133_when(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18815).
+-file("erl_parse.erl", 18832).
 -compile({inline,yeccpars2_133_xor/1}).
 -dialyzer({nowarn_function, yeccpars2_133_xor/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_xor/1}).
@@ -18823,7 +18840,7 @@ yeccpars2_133_xor(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18826).
+-file("erl_parse.erl", 18843).
 -compile({inline,'yeccpars2_133_|'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_|'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_|'/1}).
@@ -18834,7 +18851,7 @@ yeccpars2_133_xor(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18837).
+-file("erl_parse.erl", 18854).
 -compile({inline,'yeccpars2_133_||'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_||'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_||'/1}).
@@ -18845,7 +18862,7 @@ yeccpars2_133_xor(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18848).
+-file("erl_parse.erl", 18865).
 -compile({inline,'yeccpars2_133_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_133_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_133_}'/1}).
@@ -18856,7 +18873,7 @@ yeccpars2_133_xor(__Stack0) ->
                                {remote,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 18859).
+-file("erl_parse.erl", 18876).
 -compile({inline,yeccpars2_135_/1}).
 -dialyzer({nowarn_function, yeccpars2_135_/1}).
 -compile({nowarn_unused_function,  yeccpars2_135_/1}).
@@ -18867,7 +18884,7 @@ yeccpars2_135_(__Stack0) ->
                            {[],?anno(___1)}
   end | __Stack].
 
--file("erl_parse.erl", 18870).
+-file("erl_parse.erl", 18887).
 -compile({inline,yeccpars2_136_/1}).
 -dialyzer({nowarn_function, yeccpars2_136_/1}).
 -compile({nowarn_unused_function,  yeccpars2_136_/1}).
@@ -18878,7 +18895,7 @@ yeccpars2_136_(__Stack0) ->
                                  {___2,?anno(___1)}
   end | __Stack].
 
--file("erl_parse.erl", 18881).
+-file("erl_parse.erl", 18898).
 -compile({inline,yeccpars2_137_/1}).
 -dialyzer({nowarn_function, yeccpars2_137_/1}).
 -compile({nowarn_unused_function,  yeccpars2_137_/1}).
@@ -18889,7 +18906,7 @@ yeccpars2_137_(__Stack0) ->
                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 18892).
+-file("erl_parse.erl", 18909).
 -compile({inline,yeccpars2_138_/1}).
 -dialyzer({nowarn_function, yeccpars2_138_/1}).
 -compile({nowarn_unused_function,  yeccpars2_138_/1}).
@@ -19041,7 +19058,7 @@ yeccpars2_171_(__Stack0) ->
                                   [___1]
   end | __Stack].
 
--file("erl_parse.erl", 19044).
+-file("erl_parse.erl", 19061).
 -compile({inline,yeccpars2_173_/1}).
 -dialyzer({nowarn_function, yeccpars2_173_/1}).
 -compile({nowarn_unused_function,  yeccpars2_173_/1}).
@@ -19052,7 +19069,7 @@ yeccpars2_173_(__Stack0) ->
                            {tuple, ?anno(___1), []}
   end | __Stack].
 
--file("erl_parse.erl", 19055).
+-file("erl_parse.erl", 19072).
 -compile({inline,yeccpars2_174_/1}).
 -dialyzer({nowarn_function, yeccpars2_174_/1}).
 -compile({nowarn_unused_function,  yeccpars2_174_/1}).
@@ -19083,7 +19100,7 @@ yeccpars2_177_(__Stack0) ->
                                             [___1, ___3]
   end | __Stack].
 
--file("erl_parse.erl", 19086).
+-file("erl_parse.erl", 19103).
 -compile({inline,yeccpars2_178_/1}).
 -dialyzer({nowarn_function, yeccpars2_178_/1}).
 -compile({nowarn_unused_function,  yeccpars2_178_/1}).
@@ -19134,7 +19151,7 @@ yeccpars2_189_(__Stack0) ->
                                          [___1]
   end | __Stack].
 
--file("erl_parse.erl", 19137).
+-file("erl_parse.erl", 19154).
 -compile({inline,yeccpars2_191_/1}).
 -dialyzer({nowarn_function, yeccpars2_191_/1}).
 -compile({nowarn_unused_function,  yeccpars2_191_/1}).
@@ -19145,7 +19162,7 @@ yeccpars2_191_(__Stack0) ->
                                 {list, ?anno(___1), []}
   end | __Stack].
 
--file("erl_parse.erl", 19148).
+-file("erl_parse.erl", 19165).
 -compile({inline,yeccpars2_192_/1}).
 -dialyzer({nowarn_function, yeccpars2_192_/1}).
 -compile({nowarn_unused_function,  yeccpars2_192_/1}).
@@ -19187,7 +19204,7 @@ yeccpars2_197_(__Stack0) ->
                                                    [___1, ___3]
   end | __Stack].
 
--file("erl_parse.erl", 19190).
+-file("erl_parse.erl", 19207).
 -compile({inline,yeccpars2_200_/1}).
 -dialyzer({nowarn_function, yeccpars2_200_/1}).
 -compile({nowarn_unused_function,  yeccpars2_200_/1}).
@@ -19240,7 +19257,7 @@ yeccpars2_206_(__Stack0) ->
     [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 19243).
+-file("erl_parse.erl", 19260).
 -compile({inline,yeccpars2_207_/1}).
 -dialyzer({nowarn_function, yeccpars2_207_/1}).
 -compile({nowarn_unused_function,  yeccpars2_207_/1}).
@@ -19252,7 +19269,7 @@ yeccpars2_207_(__Stack0) ->
     {binary, ?anno(___1), ___2}
   end | __Stack].
 
--file("erl_parse.erl", 19255).
+-file("erl_parse.erl", 19272).
 -compile({inline,yeccpars2_208_/1}).
 -dialyzer({nowarn_function, yeccpars2_208_/1}).
 -compile({nowarn_unused_function,  yeccpars2_208_/1}).
@@ -19324,7 +19341,7 @@ yeccpars2_219_(__Stack0) ->
                            ___1
   end | __Stack].
 
--file("erl_parse.erl", 19327).
+-file("erl_parse.erl", 19344).
 -compile({inline,yeccpars2_221_/1}).
 -dialyzer({nowarn_function, yeccpars2_221_/1}).
 -compile({nowarn_unused_function,  yeccpars2_221_/1}).
@@ -19345,7 +19362,7 @@ yeccpars2_223_(__Stack0) ->
                                                         [___1]
   end | __Stack].
 
--file("erl_parse.erl", 19348).
+-file("erl_parse.erl", 19365).
 -compile({inline,yeccpars2_224_/1}).
 -dialyzer({nowarn_function, yeccpars2_224_/1}).
 -compile({nowarn_unused_function,  yeccpars2_224_/1}).
@@ -19367,7 +19384,7 @@ yeccpars2_226_(__Stack0) ->
     [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 19370).
+-file("erl_parse.erl", 19387).
 -compile({inline,yeccpars2_227_/1}).
 -dialyzer({nowarn_function, yeccpars2_227_/1}).
 -compile({nowarn_unused_function,  yeccpars2_227_/1}).
@@ -19389,7 +19406,7 @@ yeccpars2_229_(__Stack0) ->
                                               [___1]
   end | __Stack].
 
--file("erl_parse.erl", 19392).
+-file("erl_parse.erl", 19409).
 -compile({inline,yeccpars2_230_/1}).
 -dialyzer({nowarn_function, yeccpars2_230_/1}).
 -compile({nowarn_unused_function,  yeccpars2_230_/1}).
@@ -19422,7 +19439,7 @@ yeccpars2_234_(__Stack0) ->
     [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 19425).
+-file("erl_parse.erl", 19442).
 -compile({inline,yeccpars2_235_/1}).
 -dialyzer({nowarn_function, yeccpars2_235_/1}).
 -compile({nowarn_unused_function,  yeccpars2_235_/1}).
@@ -19434,7 +19451,7 @@ yeccpars2_235_(__Stack0) ->
     {list, ?anno(___1), ___2}
   end | __Stack].
 
--file("erl_parse.erl", 19437).
+-file("erl_parse.erl", 19454).
 -compile({inline,yeccpars2_238_/1}).
 -dialyzer({nowarn_function, yeccpars2_238_/1}).
 -compile({nowarn_unused_function,  yeccpars2_238_/1}).
@@ -19477,7 +19494,7 @@ yeccpars2_243_(__Stack0) ->
     [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 19480).
+-file("erl_parse.erl", 19497).
 -compile({inline,yeccpars2_244_/1}).
 -dialyzer({nowarn_function, yeccpars2_244_/1}).
 -compile({nowarn_unused_function,  yeccpars2_244_/1}).
@@ -19519,7 +19536,7 @@ yeccpars2_251_(__Stack0) ->
                                     [add_anno_check(___1, [])]
   end | __Stack].
 
--file("erl_parse.erl", 19522).
+-file("erl_parse.erl", 19539).
 -compile({inline,yeccpars2_256_/1}).
 -dialyzer({nowarn_function, yeccpars2_256_/1}).
 -compile({nowarn_unused_function,  yeccpars2_256_/1}).
@@ -19531,7 +19548,7 @@ yeccpars2_256_(__Stack0) ->
    {check_expr, ?anno(___1), [set, ___1, ___3|___4]}
   end | __Stack].
 
--file("erl_parse.erl", 19534).
+-file("erl_parse.erl", 19551).
 -compile({inline,yeccpars2_260_/1}).
 -dialyzer({nowarn_function, yeccpars2_260_/1}).
 -compile({nowarn_unused_function,  yeccpars2_260_/1}).
@@ -19543,7 +19560,7 @@ yeccpars2_260_(__Stack0) ->
    {check_expr, ?anno(___1), [set, ___1, {___3, ___5}|___6]}
   end | __Stack].
 
--file("erl_parse.erl", 19546).
+-file("erl_parse.erl", 19563).
 -compile({inline,yeccpars2_262_/1}).
 -dialyzer({nowarn_function, yeccpars2_262_/1}).
 -compile({nowarn_unused_function,  yeccpars2_262_/1}).
@@ -19574,7 +19591,7 @@ yeccpars2_265_(__Stack0) ->
                                            ___2
   end | __Stack].
 
--file("erl_parse.erl", 19577).
+-file("erl_parse.erl", 19594).
 -compile({inline,yeccpars2_266_/1}).
 -dialyzer({nowarn_function, yeccpars2_266_/1}).
 -compile({nowarn_unused_function,  yeccpars2_266_/1}).
@@ -19586,7 +19603,7 @@ yeccpars2_266_(__Stack0) ->
     {check_expr, ?anno(___1), [none, ___1|___2]}
   end | __Stack].
 
--file("erl_parse.erl", 19589).
+-file("erl_parse.erl", 19606).
 -compile({inline,yeccpars2_267_/1}).
 -dialyzer({nowarn_function, yeccpars2_267_/1}).
 -compile({nowarn_unused_function,  yeccpars2_267_/1}).
@@ -19598,7 +19615,7 @@ yeccpars2_267_(__Stack0) ->
    {check_expr, ?anno(___1), build_ssa_check_label(___1, ___2)}
   end | __Stack].
 
--file("erl_parse.erl", 19601).
+-file("erl_parse.erl", 19618).
 -compile({inline,yeccpars2_268_/1}).
 -dialyzer({nowarn_function, yeccpars2_268_/1}).
 -compile({nowarn_unused_function,  yeccpars2_268_/1}).
@@ -19642,7 +19659,7 @@ yeccpars2_273_(__Stack0) ->
     [add_anno_check(___1, ___2)|___4]
   end | __Stack].
 
--file("erl_parse.erl", 19645).
+-file("erl_parse.erl", 19662).
 -compile({inline,yeccpars2_274_/1}).
 -dialyzer({nowarn_function, yeccpars2_274_/1}).
 -compile({nowarn_unused_function,  yeccpars2_274_/1}).
@@ -19654,7 +19671,7 @@ yeccpars2_274_(__Stack0) ->
    {ssa_check_when, ?anno(___1), ___2, ___3, [], ___5, ___7}
   end | __Stack].
 
--file("erl_parse.erl", 19657).
+-file("erl_parse.erl", 19674).
 -compile({inline,yeccpars2_279_/1}).
 -dialyzer({nowarn_function, yeccpars2_279_/1}).
 -compile({nowarn_unused_function,  yeccpars2_279_/1}).
@@ -19726,7 +19743,7 @@ yeccpars2_288_(__Stack0) ->
                                                             ___2
   end | __Stack].
 
--file("erl_parse.erl", 19729).
+-file("erl_parse.erl", 19746).
 -compile({inline,yeccpars2_294_/1}).
 -dialyzer({nowarn_function, yeccpars2_294_/1}).
 -compile({nowarn_unused_function,  yeccpars2_294_/1}).
@@ -19738,7 +19755,7 @@ yeccpars2_294_(__Stack0) ->
    {ssa_check_when, ?anno(___1), {atom,?anno(___1),pass}, ___2, [], ___4, ___6}
   end | __Stack].
 
--file("erl_parse.erl", 19741).
+-file("erl_parse.erl", 19758).
 -compile({inline,yeccpars2_299_/1}).
 -dialyzer({nowarn_function, yeccpars2_299_/1}).
 -compile({nowarn_unused_function,  yeccpars2_299_/1}).
@@ -19771,7 +19788,7 @@ yeccpars2_301_(__Stack0) ->
                                                     ___1 ++ ___2
   end | __Stack].
 
--file("erl_parse.erl", 19774).
+-file("erl_parse.erl", 19791).
 -compile({inline,'yeccpars2_302_!'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_!'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_!'/1}).
@@ -19782,7 +19799,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19785).
+-file("erl_parse.erl", 19802).
 -compile({inline,'yeccpars2_302_&&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_&&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_&&'/1}).
@@ -19793,7 +19810,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19796).
+-file("erl_parse.erl", 19813).
 -compile({inline,'yeccpars2_302_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_)'/1}).
@@ -19804,7 +19821,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19807).
+-file("erl_parse.erl", 19824).
 -compile({inline,'yeccpars2_302_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_,'/1}).
@@ -19815,7 +19832,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19818).
+-file("erl_parse.erl", 19835).
 -compile({inline,'yeccpars2_302_->'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_->'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_->'/1}).
@@ -19826,7 +19843,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19829).
+-file("erl_parse.erl", 19846).
 -compile({inline,'yeccpars2_302_::'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_::'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_::'/1}).
@@ -19837,7 +19854,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19840).
+-file("erl_parse.erl", 19857).
 -compile({inline,'yeccpars2_302_:='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_:='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_:='/1}).
@@ -19848,7 +19865,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19851).
+-file("erl_parse.erl", 19868).
 -compile({inline,'yeccpars2_302_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_;'/1}).
@@ -19859,7 +19876,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19862).
+-file("erl_parse.erl", 19879).
 -compile({inline,'yeccpars2_302_<-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_<-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_<-'/1}).
@@ -19870,7 +19887,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19873).
+-file("erl_parse.erl", 19890).
 -compile({inline,'yeccpars2_302_<:-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_<:-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_<:-'/1}).
@@ -19881,7 +19898,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19884).
+-file("erl_parse.erl", 19901).
 -compile({inline,'yeccpars2_302_='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_='/1}).
@@ -19892,7 +19909,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19895).
+-file("erl_parse.erl", 19912).
 -compile({inline,'yeccpars2_302_=>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_=>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_=>'/1}).
@@ -19903,7 +19920,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19906).
+-file("erl_parse.erl", 19923).
 -compile({inline,'yeccpars2_302_>>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_>>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_>>'/1}).
@@ -19914,7 +19931,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19917).
+-file("erl_parse.erl", 19934).
 -compile({inline,'yeccpars2_302_?='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_?='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_?='/1}).
@@ -19925,7 +19942,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19928).
+-file("erl_parse.erl", 19945).
 -compile({inline,'yeccpars2_302_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_]'/1}).
@@ -19936,7 +19953,7 @@ yeccpars2_301_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19939).
+-file("erl_parse.erl", 19956).
 -compile({inline,yeccpars2_302_after/1}).
 -dialyzer({nowarn_function, yeccpars2_302_after/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_after/1}).
@@ -19947,7 +19964,7 @@ yeccpars2_302_after(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19950).
+-file("erl_parse.erl", 19967).
 -compile({inline,yeccpars2_302_andalso/1}).
 -dialyzer({nowarn_function, yeccpars2_302_andalso/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_andalso/1}).
@@ -19958,7 +19975,7 @@ yeccpars2_302_andalso(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19961).
+-file("erl_parse.erl", 19978).
 -compile({inline,yeccpars2_302_catch/1}).
 -dialyzer({nowarn_function, yeccpars2_302_catch/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_catch/1}).
@@ -19969,7 +19986,7 @@ yeccpars2_302_catch(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19972).
+-file("erl_parse.erl", 19989).
 -compile({inline,yeccpars2_302_dot/1}).
 -dialyzer({nowarn_function, yeccpars2_302_dot/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_dot/1}).
@@ -19980,7 +19997,7 @@ yeccpars2_302_dot(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19983).
+-file("erl_parse.erl", 20000).
 -compile({inline,yeccpars2_302_else/1}).
 -dialyzer({nowarn_function, yeccpars2_302_else/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_else/1}).
@@ -19991,7 +20008,7 @@ yeccpars2_302_else(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 19994).
+-file("erl_parse.erl", 20011).
 -compile({inline,yeccpars2_302_end/1}).
 -dialyzer({nowarn_function, yeccpars2_302_end/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_end/1}).
@@ -20002,7 +20019,7 @@ yeccpars2_302_end(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20005).
+-file("erl_parse.erl", 20022).
 -compile({inline,yeccpars2_302_of/1}).
 -dialyzer({nowarn_function, yeccpars2_302_of/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_of/1}).
@@ -20013,7 +20030,7 @@ yeccpars2_302_of(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20016).
+-file("erl_parse.erl", 20033).
 -compile({inline,yeccpars2_302_orelse/1}).
 -dialyzer({nowarn_function, yeccpars2_302_orelse/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_orelse/1}).
@@ -20024,7 +20041,7 @@ yeccpars2_302_orelse(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20027).
+-file("erl_parse.erl", 20044).
 -compile({inline,yeccpars2_302_when/1}).
 -dialyzer({nowarn_function, yeccpars2_302_when/1}).
 -compile({nowarn_unused_function,  yeccpars2_302_when/1}).
@@ -20035,7 +20052,7 @@ yeccpars2_302_when(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20038).
+-file("erl_parse.erl", 20055).
 -compile({inline,'yeccpars2_302_|'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_|'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_|'/1}).
@@ -20046,7 +20063,7 @@ yeccpars2_302_when(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20049).
+-file("erl_parse.erl", 20066).
 -compile({inline,'yeccpars2_302_||'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_||'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_||'/1}).
@@ -20057,7 +20074,7 @@ yeccpars2_302_when(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20060).
+-file("erl_parse.erl", 20077).
 -compile({inline,'yeccpars2_302_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_302_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_302_}'/1}).
@@ -20068,7 +20085,7 @@ yeccpars2_302_when(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20071).
+-file("erl_parse.erl", 20088).
 -compile({inline,yeccpars2_303_/1}).
 -dialyzer({nowarn_function, yeccpars2_303_/1}).
 -compile({nowarn_unused_function,  yeccpars2_303_/1}).
@@ -20079,7 +20096,7 @@ yeccpars2_303_(__Stack0) ->
                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20082).
+-file("erl_parse.erl", 20099).
 -compile({inline,yeccpars2_304_/1}).
 -dialyzer({nowarn_function, yeccpars2_304_/1}).
 -compile({nowarn_unused_function,  yeccpars2_304_/1}).
@@ -20167,7 +20184,7 @@ yeccpars2_320_(__Stack0) ->
                                 ___2
   end | __Stack].
 
--file("erl_parse.erl", 20170).
+-file("erl_parse.erl", 20187).
 -compile({inline,yeccpars2_321_/1}).
 -dialyzer({nowarn_function, yeccpars2_321_/1}).
 -compile({nowarn_unused_function,  yeccpars2_321_/1}).
@@ -20178,7 +20195,7 @@ yeccpars2_321_(__Stack0) ->
                                        ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20181).
+-file("erl_parse.erl", 20198).
 -compile({inline,'yeccpars2_322_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_322_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_322_)'/1}).
@@ -20189,7 +20206,7 @@ yeccpars2_321_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20192).
+-file("erl_parse.erl", 20209).
 -compile({inline,'yeccpars2_322_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_322_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_322_,'/1}).
@@ -20200,7 +20217,7 @@ yeccpars2_321_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20203).
+-file("erl_parse.erl", 20220).
 -compile({inline,'yeccpars2_322_->'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_322_->'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_322_->'/1}).
@@ -20211,7 +20228,7 @@ yeccpars2_321_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20214).
+-file("erl_parse.erl", 20231).
 -compile({inline,'yeccpars2_322_:'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_322_:'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_322_:'/1}).
@@ -20222,7 +20239,7 @@ yeccpars2_321_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20225).
+-file("erl_parse.erl", 20242).
 -compile({inline,'yeccpars2_322_='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_322_='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_322_='/1}).
@@ -20233,7 +20250,7 @@ yeccpars2_321_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20236).
+-file("erl_parse.erl", 20253).
 -compile({inline,yeccpars2_322_when/1}).
 -dialyzer({nowarn_function, yeccpars2_322_when/1}).
 -compile({nowarn_unused_function,  yeccpars2_322_when/1}).
@@ -20244,7 +20261,7 @@ yeccpars2_322_when(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20247).
+-file("erl_parse.erl", 20264).
 -compile({inline,yeccpars2_323_/1}).
 -dialyzer({nowarn_function, yeccpars2_323_/1}).
 -compile({nowarn_unused_function,  yeccpars2_323_/1}).
@@ -20255,7 +20272,7 @@ yeccpars2_323_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20258).
+-file("erl_parse.erl", 20275).
 -compile({inline,yeccpars2_324_/1}).
 -dialyzer({nowarn_function, yeccpars2_324_/1}).
 -compile({nowarn_unused_function,  yeccpars2_324_/1}).
@@ -20266,7 +20283,7 @@ yeccpars2_324_(__Stack0) ->
                                         ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 20269).
+-file("erl_parse.erl", 20286).
 -compile({inline,yeccpars2_326_/1}).
 -dialyzer({nowarn_function, yeccpars2_326_/1}).
 -compile({nowarn_unused_function,  yeccpars2_326_/1}).
@@ -20298,7 +20315,7 @@ yeccpars2_329_(__Stack0) ->
                            []
   end | __Stack0].
 
--file("erl_parse.erl", 20301).
+-file("erl_parse.erl", 20318).
 -compile({inline,yeccpars2_331_/1}).
 -dialyzer({nowarn_function, yeccpars2_331_/1}).
 -compile({nowarn_unused_function,  yeccpars2_331_/1}).
@@ -20368,7 +20385,7 @@ yeccpars2_341_(__Stack0) ->
 	{[],___2}
   end | __Stack].
 
--file("erl_parse.erl", 20371).
+-file("erl_parse.erl", 20388).
 -compile({inline,yeccpars2_346_/1}).
 -dialyzer({nowarn_function, yeccpars2_346_/1}).
 -compile({nowarn_unused_function,  yeccpars2_346_/1}).
@@ -20380,7 +20397,7 @@ yeccpars2_346_(__Stack0) ->
 	{'receive',?anno(___1),[],___3,___4}
   end | __Stack].
 
--file("erl_parse.erl", 20383).
+-file("erl_parse.erl", 20400).
 -compile({inline,yeccpars2_348_/1}).
 -dialyzer({nowarn_function, yeccpars2_348_/1}).
 -compile({nowarn_unused_function,  yeccpars2_348_/1}).
@@ -20392,7 +20409,7 @@ yeccpars2_348_(__Stack0) ->
 	{'receive',?anno(___1),___2}
   end | __Stack].
 
--file("erl_parse.erl", 20395).
+-file("erl_parse.erl", 20412).
 -compile({inline,yeccpars2_351_/1}).
 -dialyzer({nowarn_function, yeccpars2_351_/1}).
 -compile({nowarn_unused_function,  yeccpars2_351_/1}).
@@ -20424,7 +20441,7 @@ yeccpars2_354_(__Stack0) ->
                             [___1]
   end | __Stack].
 
--file("erl_parse.erl", 20427).
+-file("erl_parse.erl", 20444).
 -compile({inline,yeccpars2_357_/1}).
 -dialyzer({nowarn_function, yeccpars2_357_/1}).
 -compile({nowarn_unused_function,  yeccpars2_357_/1}).
@@ -20455,7 +20472,7 @@ yeccpars2_360_(__Stack0) ->
                                                          [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 20458).
+-file("erl_parse.erl", 20475).
 -compile({inline,yeccpars2_362_/1}).
 -dialyzer({nowarn_function, yeccpars2_362_/1}).
 -compile({nowarn_unused_function,  yeccpars2_362_/1}).
@@ -20467,7 +20484,7 @@ yeccpars2_362_(__Stack0) ->
 	{'maybe',?anno(___1),___2}
   end | __Stack].
 
--file("erl_parse.erl", 20470).
+-file("erl_parse.erl", 20487).
 -compile({inline,yeccpars2_364_/1}).
 -dialyzer({nowarn_function, yeccpars2_364_/1}).
 -compile({nowarn_unused_function,  yeccpars2_364_/1}).
@@ -20512,7 +20529,7 @@ yeccpars2_370_(__Stack0) ->
                                          [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 20515).
+-file("erl_parse.erl", 20532).
 -compile({inline,yeccpars2_371_/1}).
 -dialyzer({nowarn_function, yeccpars2_371_/1}).
 -compile({nowarn_unused_function,  yeccpars2_371_/1}).
@@ -20571,7 +20588,7 @@ yeccpars2_378_(__Stack0) ->
                            []
   end | __Stack0].
 
--file("erl_parse.erl", 20574).
+-file("erl_parse.erl", 20591).
 -compile({inline,yeccpars2_380_/1}).
 -dialyzer({nowarn_function, yeccpars2_380_/1}).
 -compile({nowarn_unused_function,  yeccpars2_380_/1}).
@@ -20583,7 +20600,7 @@ yeccpars2_380_(__Stack0) ->
 	{clause,?anno(___1),element(3, ___1),element(1, ___2),___3,___4}
   end | __Stack].
 
--file("erl_parse.erl", 20586).
+-file("erl_parse.erl", 20603).
 -compile({inline,yeccpars2_382_/1}).
 -dialyzer({nowarn_function, yeccpars2_382_/1}).
 -compile({nowarn_unused_function,  yeccpars2_382_/1}).
@@ -20615,7 +20632,7 @@ yeccpars2_386_(__Stack0) ->
                      ___1
   end | __Stack].
 
--file("erl_parse.erl", 20618).
+-file("erl_parse.erl", 20635).
 -compile({inline,yeccpars2_388_/1}).
 -dialyzer({nowarn_function, yeccpars2_388_/1}).
 -compile({nowarn_unused_function,  yeccpars2_388_/1}).
@@ -20657,7 +20674,7 @@ yeccpars2_392_(__Stack0) ->
                                             [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 20660).
+-file("erl_parse.erl", 20677).
 -compile({inline,yeccpars2_394_/1}).
 -dialyzer({nowarn_function, yeccpars2_394_/1}).
 -compile({nowarn_unused_function,  yeccpars2_394_/1}).
@@ -20681,7 +20698,7 @@ yeccpars2_396_(__Stack0) ->
 	{clause,Anno,'fun',Args,___2,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20684).
+-file("erl_parse.erl", 20701).
 -compile({inline,yeccpars2_397_/1}).
 -dialyzer({nowarn_function, yeccpars2_397_/1}).
 -compile({nowarn_unused_function,  yeccpars2_397_/1}).
@@ -20692,7 +20709,7 @@ yeccpars2_397_(__Stack0) ->
                        {'catch',?anno(___1),___2}
   end | __Stack].
 
--file("erl_parse.erl", 20695).
+-file("erl_parse.erl", 20712).
 -compile({inline,yeccpars2_401_/1}).
 -dialyzer({nowarn_function, yeccpars2_401_/1}).
 -compile({nowarn_unused_function,  yeccpars2_401_/1}).
@@ -20704,7 +20721,7 @@ yeccpars2_401_(__Stack0) ->
 	{'case',?anno(___1),___2,___4}
   end | __Stack].
 
--file("erl_parse.erl", 20707).
+-file("erl_parse.erl", 20724).
 -compile({inline,yeccpars2_403_/1}).
 -dialyzer({nowarn_function, yeccpars2_403_/1}).
 -compile({nowarn_unused_function,  yeccpars2_403_/1}).
@@ -20715,7 +20732,7 @@ yeccpars2_403_(__Stack0) ->
                                   {block,?anno(___1),___2}
   end | __Stack].
 
--file("erl_parse.erl", 20718).
+-file("erl_parse.erl", 20735).
 -compile({inline,yeccpars2_405_/1}).
 -dialyzer({nowarn_function, yeccpars2_405_/1}).
 -compile({nowarn_unused_function,  yeccpars2_405_/1}).
@@ -20726,7 +20743,7 @@ yeccpars2_405_(__Stack0) ->
                   {nil,?anno(___1)}
   end | __Stack].
 
--file("erl_parse.erl", 20729).
+-file("erl_parse.erl", 20746).
 -compile({inline,yeccpars2_406_/1}).
 -dialyzer({nowarn_function, yeccpars2_406_/1}).
 -compile({nowarn_unused_function,  yeccpars2_406_/1}).
@@ -20737,7 +20754,7 @@ yeccpars2_406_(__Stack0) ->
                         {cons,?anno(___1),___2,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20740).
+-file("erl_parse.erl", 20757).
 -compile({inline,yeccpars2_408_/1}).
 -dialyzer({nowarn_function, yeccpars2_408_/1}).
 -compile({nowarn_unused_function,  yeccpars2_408_/1}).
@@ -20748,7 +20765,7 @@ yeccpars2_408_(__Stack0) ->
               {nil,?anno(___1)}
   end | __Stack].
 
--file("erl_parse.erl", 20751).
+-file("erl_parse.erl", 20768).
 -compile({inline,yeccpars2_411_/1}).
 -dialyzer({nowarn_function, yeccpars2_411_/1}).
 -compile({nowarn_unused_function,  yeccpars2_411_/1}).
@@ -20839,7 +20856,7 @@ yeccpars2_417_(__Stack0) ->
                      ___1
   end | __Stack].
 
--file("erl_parse.erl", 20842).
+-file("erl_parse.erl", 20859).
 -compile({inline,yeccpars2_420_/1}).
 -dialyzer({nowarn_function, yeccpars2_420_/1}).
 -compile({nowarn_unused_function,  yeccpars2_420_/1}).
@@ -20850,7 +20867,7 @@ yeccpars2_420_(__Stack0) ->
                               {b_generate,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20853).
+-file("erl_parse.erl", 20870).
 -compile({inline,yeccpars2_421_/1}).
 -dialyzer({nowarn_function, yeccpars2_421_/1}).
 -compile({nowarn_unused_function,  yeccpars2_421_/1}).
@@ -20861,7 +20878,7 @@ yeccpars2_421_(__Stack0) ->
                                {b_generate_strict,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20864).
+-file("erl_parse.erl", 20881).
 -compile({inline,yeccpars2_424_/1}).
 -dialyzer({nowarn_function, yeccpars2_424_/1}).
 -compile({nowarn_unused_function,  yeccpars2_424_/1}).
@@ -20872,7 +20889,7 @@ yeccpars2_424_(__Stack0) ->
                              {generate_strict,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20875).
+-file("erl_parse.erl", 20892).
 -compile({inline,yeccpars2_425_/1}).
 -dialyzer({nowarn_function, yeccpars2_425_/1}).
 -compile({nowarn_unused_function,  yeccpars2_425_/1}).
@@ -20913,7 +20930,7 @@ yeccpars2_430_(__Stack0) ->
                                    [___1,___3]
   end | __Stack].
 
--file("erl_parse.erl", 20916).
+-file("erl_parse.erl", 20933).
 -compile({inline,yeccpars2_431_/1}).
 -dialyzer({nowarn_function, yeccpars2_431_/1}).
 -compile({nowarn_unused_function,  yeccpars2_431_/1}).
@@ -20925,7 +20942,7 @@ yeccpars2_431_(__Stack0) ->
 	{lc,?anno(___1),___2,___4}
   end | __Stack].
 
--file("erl_parse.erl", 20928).
+-file("erl_parse.erl", 20945).
 -compile({inline,yeccpars2_434_/1}).
 -dialyzer({nowarn_function, yeccpars2_434_/1}).
 -compile({nowarn_unused_function,  yeccpars2_434_/1}).
@@ -20936,7 +20953,7 @@ yeccpars2_434_(__Stack0) ->
                                         {m_generate_strict,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20939).
+-file("erl_parse.erl", 20956).
 -compile({inline,yeccpars2_435_/1}).
 -dialyzer({nowarn_function, yeccpars2_435_/1}).
 -compile({nowarn_unused_function,  yeccpars2_435_/1}).
@@ -20947,7 +20964,7 @@ yeccpars2_435_(__Stack0) ->
                                        {m_generate,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20950).
+-file("erl_parse.erl", 20967).
 -compile({inline,yeccpars2_437_/1}).
 -dialyzer({nowarn_function, yeccpars2_437_/1}).
 -compile({nowarn_unused_function,  yeccpars2_437_/1}).
@@ -20959,7 +20976,7 @@ yeccpars2_437_(__Stack0) ->
 	{map_field_exact,?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 20962).
+-file("erl_parse.erl", 20979).
 -compile({inline,yeccpars2_439_/1}).
 -dialyzer({nowarn_function, yeccpars2_439_/1}).
 -compile({nowarn_unused_function,  yeccpars2_439_/1}).
@@ -21010,7 +21027,7 @@ yeccpars2_446_(__Stack0) ->
                           [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 21013).
+-file("erl_parse.erl", 21030).
 -compile({inline,yeccpars2_449_/1}).
 -dialyzer({nowarn_function, yeccpars2_449_/1}).
 -compile({nowarn_unused_function,  yeccpars2_449_/1}).
@@ -21051,7 +21068,7 @@ yeccpars2_454_(__Stack0) ->
                               [___1]
   end | __Stack].
 
--file("erl_parse.erl", 21054).
+-file("erl_parse.erl", 21071).
 -compile({inline,yeccpars2_456_/1}).
 -dialyzer({nowarn_function, yeccpars2_456_/1}).
 -compile({nowarn_unused_function,  yeccpars2_456_/1}).
@@ -21092,7 +21109,7 @@ yeccpars2_462_(__Stack0) ->
                   ___1
   end | __Stack].
 
--file("erl_parse.erl", 21095).
+-file("erl_parse.erl", 21112).
 -compile({inline,yeccpars2_466_/1}).
 -dialyzer({nowarn_function, yeccpars2_466_/1}).
 -compile({nowarn_unused_function,  yeccpars2_466_/1}).
@@ -21124,7 +21141,7 @@ yeccpars2_470_(__Stack0) ->
                                          [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 21127).
+-file("erl_parse.erl", 21144).
 -compile({inline,yeccpars2_473_/1}).
 -dialyzer({nowarn_function, yeccpars2_473_/1}).
 -compile({nowarn_unused_function,  yeccpars2_473_/1}).
@@ -21136,7 +21153,7 @@ yeccpars2_473_(__Stack0) ->
     {mc,?anno(___1),[___3|___5],___7}
   end | __Stack].
 
--file("erl_parse.erl", 21139).
+-file("erl_parse.erl", 21156).
 -compile({inline,yeccpars2_475_/1}).
 -dialyzer({nowarn_function, yeccpars2_475_/1}).
 -compile({nowarn_unused_function,  yeccpars2_475_/1}).
@@ -21168,7 +21185,7 @@ yeccpars2_478_(__Stack0) ->
                                                [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 21171).
+-file("erl_parse.erl", 21188).
 -compile({inline,yeccpars2_479_/1}).
 -dialyzer({nowarn_function, yeccpars2_479_/1}).
 -compile({nowarn_unused_function,  yeccpars2_479_/1}).
@@ -21269,7 +21286,7 @@ yeccpars2_492_(__Stack0) ->
                                               [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 21272).
+-file("erl_parse.erl", 21289).
 -compile({inline,yeccpars2_495_/1}).
 -dialyzer({nowarn_function, yeccpars2_495_/1}).
 -compile({nowarn_unused_function,  yeccpars2_495_/1}).
@@ -21281,7 +21298,7 @@ yeccpars2_495_(__Stack0) ->
 	{bc,?anno(___1),___2,___4}
   end | __Stack].
 
--file("erl_parse.erl", 21284).
+-file("erl_parse.erl", 21301).
 -compile({inline,yeccpars2_496_/1}).
 -dialyzer({nowarn_function, yeccpars2_496_/1}).
 -compile({nowarn_unused_function,  yeccpars2_496_/1}).
@@ -21302,7 +21319,7 @@ yeccpars2_498_(__Stack0) ->
                            ___2
   end | __Stack].
 
--file("erl_parse.erl", 21305).
+-file("erl_parse.erl", 21322).
 -compile({inline,yeccpars2_499_/1}).
 -dialyzer({nowarn_function, yeccpars2_499_/1}).
 -compile({nowarn_unused_function,  yeccpars2_499_/1}).
@@ -21335,7 +21352,7 @@ yeccpars2_505_(__Stack0) ->
                           []
   end | __Stack].
 
--file("erl_parse.erl", 21338).
+-file("erl_parse.erl", 21355).
 -compile({inline,yeccpars2_507_/1}).
 -dialyzer({nowarn_function, yeccpars2_507_/1}).
 -compile({nowarn_unused_function,  yeccpars2_507_/1}).
@@ -21346,7 +21363,7 @@ yeccpars2_507_(__Stack0) ->
                                {record_field,?anno(___1),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 21349).
+-file("erl_parse.erl", 21366).
 -compile({inline,yeccpars2_509_/1}).
 -dialyzer({nowarn_function, yeccpars2_509_/1}).
 -compile({nowarn_unused_function,  yeccpars2_509_/1}).
@@ -21377,7 +21394,7 @@ yeccpars2_512_(__Stack0) ->
                                         ___2
   end | __Stack].
 
--file("erl_parse.erl", 21380).
+-file("erl_parse.erl", 21397).
 -compile({inline,yeccpars2_513_/1}).
 -dialyzer({nowarn_function, yeccpars2_513_/1}).
 -compile({nowarn_unused_function,  yeccpars2_513_/1}).
@@ -21388,7 +21405,7 @@ yeccpars2_513_(__Stack0) ->
                                {atom,?anno(___1),element(1, ___1)}
   end | __Stack].
 
--file("erl_parse.erl", 21391).
+-file("erl_parse.erl", 21408).
 -compile({inline,yeccpars2_515_/1}).
 -dialyzer({nowarn_function, yeccpars2_515_/1}).
 -compile({nowarn_unused_function,  yeccpars2_515_/1}).
@@ -21680,7 +21697,7 @@ yeccpars2_543_(__Stack0) ->
                          ___1
   end | __Stack].
 
--file("erl_parse.erl", 21683).
+-file("erl_parse.erl", 21700).
 -compile({inline,yeccpars2_544_/1}).
 -dialyzer({nowarn_function, yeccpars2_544_/1}).
 -compile({nowarn_unused_function,  yeccpars2_544_/1}).
@@ -21761,7 +21778,7 @@ yeccpars2_557_(__Stack0) ->
                       ___1
   end | __Stack].
 
--file("erl_parse.erl", 21764).
+-file("erl_parse.erl", 21781).
 -compile({inline,yeccpars2_558_/1}).
 -dialyzer({nowarn_function, yeccpars2_558_/1}).
 -compile({nowarn_unused_function,  yeccpars2_558_/1}).
@@ -21774,7 +21791,7 @@ yeccpars2_558_(__Stack0) ->
         {record,?anno(___1), Id, ___5}
   end | __Stack].
 
--file("erl_parse.erl", 21777).
+-file("erl_parse.erl", 21794).
 -compile({inline,yeccpars2_559_/1}).
 -dialyzer({nowarn_function, yeccpars2_559_/1}).
 -compile({nowarn_unused_function,  yeccpars2_559_/1}).
@@ -21786,7 +21803,7 @@ yeccpars2_559_(__Stack0) ->
 	{record_index,?anno(___1),element(3, ___2),___4}
   end | __Stack].
 
--file("erl_parse.erl", 21789).
+-file("erl_parse.erl", 21806).
 -compile({inline,yeccpars2_560_/1}).
 -dialyzer({nowarn_function, yeccpars2_560_/1}).
 -compile({nowarn_unused_function,  yeccpars2_560_/1}).
@@ -21798,7 +21815,7 @@ yeccpars2_560_(__Stack0) ->
 	{record,?anno(___1),element(3, ___2),___3}
   end | __Stack].
 
--file("erl_parse.erl", 21801).
+-file("erl_parse.erl", 21818).
 -compile({inline,yeccpars2_564_/1}).
 -dialyzer({nowarn_function, yeccpars2_564_/1}).
 -compile({nowarn_unused_function,  yeccpars2_564_/1}).
@@ -21811,7 +21828,7 @@ yeccpars2_564_(__Stack0) ->
 	{record,?anno(___2),___1,Id,___3}
   end | __Stack].
 
--file("erl_parse.erl", 21814).
+-file("erl_parse.erl", 21831).
 -compile({inline,yeccpars2_566_/1}).
 -dialyzer({nowarn_function, yeccpars2_566_/1}).
 -compile({nowarn_unused_function,  yeccpars2_566_/1}).
@@ -21824,7 +21841,7 @@ yeccpars2_566_(__Stack0) ->
 	{record_field,?anno(___2),___1,Id,___4}
   end | __Stack].
 
--file("erl_parse.erl", 21827).
+-file("erl_parse.erl", 21844).
 -compile({inline,yeccpars2_568_/1}).
 -dialyzer({nowarn_function, yeccpars2_568_/1}).
 -compile({nowarn_unused_function,  yeccpars2_568_/1}).
@@ -21846,7 +21863,7 @@ yeccpars2_569_(__Stack0) ->
                       ___1
   end | __Stack].
 
--file("erl_parse.erl", 21849).
+-file("erl_parse.erl", 21866).
 -compile({inline,yeccpars2_573_/1}).
 -dialyzer({nowarn_function, yeccpars2_573_/1}).
 -compile({nowarn_unused_function,  yeccpars2_573_/1}).
@@ -21859,7 +21876,7 @@ yeccpars2_573_(__Stack0) ->
 	{record,?anno(___2),___1,Id,___6}
   end | __Stack].
 
--file("erl_parse.erl", 21862).
+-file("erl_parse.erl", 21879).
 -compile({inline,yeccpars2_575_/1}).
 -dialyzer({nowarn_function, yeccpars2_575_/1}).
 -compile({nowarn_unused_function,  yeccpars2_575_/1}).
@@ -21872,7 +21889,7 @@ yeccpars2_575_(__Stack0) ->
         {record_field,?anno(___2),___1,Id,___7}
   end | __Stack].
 
--file("erl_parse.erl", 21875).
+-file("erl_parse.erl", 21892).
 -compile({inline,yeccpars2_576_/1}).
 -dialyzer({nowarn_function, yeccpars2_576_/1}).
 -compile({nowarn_unused_function,  yeccpars2_576_/1}).
@@ -21884,7 +21901,7 @@ yeccpars2_576_(__Stack0) ->
 	{record,?anno(___2),___1,element(3, ___3),___4}
   end | __Stack].
 
--file("erl_parse.erl", 21887).
+-file("erl_parse.erl", 21904).
 -compile({inline,yeccpars2_578_/1}).
 -dialyzer({nowarn_function, yeccpars2_578_/1}).
 -compile({nowarn_unused_function,  yeccpars2_578_/1}).
@@ -21896,7 +21913,7 @@ yeccpars2_578_(__Stack0) ->
 	{record_field,?anno(___2),___1,element(3, ___3),___5}
   end | __Stack].
 
--file("erl_parse.erl", 21899).
+-file("erl_parse.erl", 21916).
 -compile({inline,yeccpars2_579_/1}).
 -dialyzer({nowarn_function, yeccpars2_579_/1}).
 -compile({nowarn_unused_function,  yeccpars2_579_/1}).
@@ -21907,7 +21924,7 @@ yeccpars2_579_(__Stack0) ->
                          {tuple,?anno(___1),___2}
   end | __Stack].
 
--file("erl_parse.erl", 21910).
+-file("erl_parse.erl", 21927).
 -compile({inline,yeccpars2_581_/1}).
 -dialyzer({nowarn_function, yeccpars2_581_/1}).
 -compile({nowarn_unused_function,  yeccpars2_581_/1}).
@@ -21919,7 +21936,7 @@ yeccpars2_581_(__Stack0) ->
 	{map, ?anno(___2),___1,___3}
   end | __Stack].
 
--file("erl_parse.erl", 21922).
+-file("erl_parse.erl", 21939).
 -compile({inline,yeccpars2_582_/1}).
 -dialyzer({nowarn_function, yeccpars2_582_/1}).
 -compile({nowarn_unused_function,  yeccpars2_582_/1}).
@@ -21930,7 +21947,7 @@ yeccpars2_582_(__Stack0) ->
                          ?mkop1(___1, ___2)
   end | __Stack].
 
--file("erl_parse.erl", 21933).
+-file("erl_parse.erl", 21950).
 -compile({inline,yeccpars2_585_/1}).
 -dialyzer({nowarn_function, yeccpars2_585_/1}).
 -compile({nowarn_unused_function,  yeccpars2_585_/1}).
@@ -21942,7 +21959,7 @@ yeccpars2_585_(__Stack0) ->
 	{record,?anno(___2),___1,element(3, ___3),___4}
   end | __Stack].
 
--file("erl_parse.erl", 21945).
+-file("erl_parse.erl", 21962).
 -compile({inline,yeccpars2_587_/1}).
 -dialyzer({nowarn_function, yeccpars2_587_/1}).
 -compile({nowarn_unused_function,  yeccpars2_587_/1}).
@@ -21954,7 +21971,7 @@ yeccpars2_587_(__Stack0) ->
 	{record_field,?anno(___2),___1,element(3, ___3),___5}
   end | __Stack].
 
--file("erl_parse.erl", 21957).
+-file("erl_parse.erl", 21974).
 -compile({inline,yeccpars2_588_/1}).
 -dialyzer({nowarn_function, yeccpars2_588_/1}).
 -compile({nowarn_unused_function,  yeccpars2_588_/1}).
@@ -21986,7 +22003,7 @@ yeccpars2_595_(__Stack0) ->
                                    ___2
   end | __Stack].
 
--file("erl_parse.erl", 21989).
+-file("erl_parse.erl", 22006).
 -compile({inline,yeccpars2_596_/1}).
 -dialyzer({nowarn_function, yeccpars2_596_/1}).
 -compile({nowarn_unused_function,  yeccpars2_596_/1}).
@@ -21999,7 +22016,7 @@ yeccpars2_596_(__Stack0) ->
                        {record,?anno(___1), Id, ___2}
   end | __Stack].
 
--file("erl_parse.erl", 22002).
+-file("erl_parse.erl", 22019).
 -compile({inline,yeccpars2_598_/1}).
 -dialyzer({nowarn_function, yeccpars2_598_/1}).
 -compile({nowarn_unused_function,  yeccpars2_598_/1}).
@@ -22021,7 +22038,7 @@ yeccpars2_599_(__Stack0) ->
                       ___1
   end | __Stack].
 
--file("erl_parse.erl", 22024).
+-file("erl_parse.erl", 22041).
 -compile({inline,yeccpars2_603_/1}).
 -dialyzer({nowarn_function, yeccpars2_603_/1}).
 -compile({nowarn_unused_function,  yeccpars2_603_/1}).
@@ -22034,7 +22051,7 @@ yeccpars2_603_(__Stack0) ->
                        {record,?anno(___1),Id,___5}
   end | __Stack].
 
--file("erl_parse.erl", 22037).
+-file("erl_parse.erl", 22054).
 -compile({inline,yeccpars2_604_/1}).
 -dialyzer({nowarn_function, yeccpars2_604_/1}).
 -compile({nowarn_unused_function,  yeccpars2_604_/1}).
@@ -22046,7 +22063,7 @@ yeccpars2_604_(__Stack0) ->
                        {record_index,?anno(___1),element(3, ___2),___4}
   end | __Stack].
 
--file("erl_parse.erl", 22049).
+-file("erl_parse.erl", 22066).
 -compile({inline,yeccpars2_605_/1}).
 -dialyzer({nowarn_function, yeccpars2_605_/1}).
 -compile({nowarn_unused_function,  yeccpars2_605_/1}).
@@ -22068,7 +22085,7 @@ yeccpars2_607_(__Stack0) ->
                                       [___1 | ___3]
   end | __Stack].
 
--file("erl_parse.erl", 22071).
+-file("erl_parse.erl", 22088).
 -compile({inline,yeccpars2_608_/1}).
 -dialyzer({nowarn_function, yeccpars2_608_/1}).
 -compile({nowarn_unused_function,  yeccpars2_608_/1}).
@@ -22079,7 +22096,7 @@ yeccpars2_608_(__Stack0) ->
                                          {___2,?anno(___1)}
   end | __Stack].
 
--file("erl_parse.erl", 22082).
+-file("erl_parse.erl", 22099).
 -compile({inline,yeccpars2_609_/1}).
 -dialyzer({nowarn_function, yeccpars2_609_/1}).
 -compile({nowarn_unused_function,  yeccpars2_609_/1}).
@@ -22090,7 +22107,7 @@ yeccpars2_609_(__Stack0) ->
                                  ?mkop1(___1, ___2)
   end | __Stack].
 
--file("erl_parse.erl", 22093).
+-file("erl_parse.erl", 22110).
 -compile({inline,yeccpars2_611_/1}).
 -dialyzer({nowarn_function, yeccpars2_611_/1}).
 -compile({nowarn_unused_function,  yeccpars2_611_/1}).
@@ -22222,7 +22239,7 @@ yeccpars2_642_(__Stack0) ->
                                             ___1
   end | __Stack].
 
--file("erl_parse.erl", 22225).
+-file("erl_parse.erl", 22242).
 -compile({inline,yeccpars2_645_/1}).
 -dialyzer({nowarn_function, yeccpars2_645_/1}).
 -compile({nowarn_unused_function,  yeccpars2_645_/1}).
@@ -22233,7 +22250,7 @@ yeccpars2_645_(__Stack0) ->
                                             {type, ?anno(___1), tuple, []}
   end | __Stack].
 
--file("erl_parse.erl", 22236).
+-file("erl_parse.erl", 22253).
 -compile({inline,yeccpars2_646_/1}).
 -dialyzer({nowarn_function, yeccpars2_646_/1}).
 -compile({nowarn_unused_function,  yeccpars2_646_/1}).
@@ -22244,7 +22261,7 @@ yeccpars2_646_(__Stack0) ->
                                             {type, ?anno(___1), tuple, ___2}
   end | __Stack].
 
--file("erl_parse.erl", 22247).
+-file("erl_parse.erl", 22264).
 -compile({inline,yeccpars2_648_/1}).
 -dialyzer({nowarn_function, yeccpars2_648_/1}).
 -compile({nowarn_unused_function,  yeccpars2_648_/1}).
@@ -22255,7 +22272,7 @@ yeccpars2_648_(__Stack0) ->
                                             {ann_type, ?anno(___1), [___1,___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22258).
+-file("erl_parse.erl", 22275).
 -compile({inline,yeccpars2_651_/1}).
 -dialyzer({nowarn_function, yeccpars2_651_/1}).
 -compile({nowarn_unused_function,  yeccpars2_651_/1}).
@@ -22276,7 +22293,7 @@ yeccpars2_652_(__Stack0) ->
                                             ___3
   end | __Stack].
 
--file("erl_parse.erl", 22279).
+-file("erl_parse.erl", 22296).
 -compile({inline,yeccpars2_658_/1}).
 -dialyzer({nowarn_function, yeccpars2_658_/1}).
 -compile({nowarn_unused_function,  yeccpars2_658_/1}).
@@ -22288,7 +22305,7 @@ yeccpars2_658_(__Stack0) ->
                                              [___1, ___3, []]}
   end | __Stack].
 
--file("erl_parse.erl", 22291).
+-file("erl_parse.erl", 22308).
 -compile({inline,yeccpars2_659_/1}).
 -dialyzer({nowarn_function, yeccpars2_659_/1}).
 -compile({nowarn_unused_function,  yeccpars2_659_/1}).
@@ -22320,7 +22337,7 @@ yeccpars2_662_(__Stack0) ->
                                             build_type(___1, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 22323).
+-file("erl_parse.erl", 22340).
 -compile({inline,yeccpars2_664_/1}).
 -dialyzer({nowarn_function, yeccpars2_664_/1}).
 -compile({nowarn_unused_function,  yeccpars2_664_/1}).
@@ -22331,7 +22348,7 @@ yeccpars2_664_(__Stack0) ->
                                             {type, ?anno(___1), nil, []}
   end | __Stack].
 
--file("erl_parse.erl", 22334).
+-file("erl_parse.erl", 22351).
 -compile({inline,yeccpars2_666_/1}).
 -dialyzer({nowarn_function, yeccpars2_666_/1}).
 -compile({nowarn_unused_function,  yeccpars2_666_/1}).
@@ -22342,7 +22359,7 @@ yeccpars2_666_(__Stack0) ->
                                             {type, ?anno(___1), list, [___2]}
   end | __Stack].
 
--file("erl_parse.erl", 22345).
+-file("erl_parse.erl", 22362).
 -compile({inline,yeccpars2_668_/1}).
 -dialyzer({nowarn_function, yeccpars2_668_/1}).
 -compile({nowarn_unused_function,  yeccpars2_668_/1}).
@@ -22354,7 +22371,7 @@ yeccpars2_668_(__Stack0) ->
                                              nonempty_list, [___2]}
   end | __Stack].
 
--file("erl_parse.erl", 22357).
+-file("erl_parse.erl", 22374).
 -compile({inline,yeccpars2_671_/1}).
 -dialyzer({nowarn_function, yeccpars2_671_/1}).
 -compile({nowarn_unused_function,  yeccpars2_671_/1}).
@@ -22407,7 +22424,7 @@ yeccpars2_678_(__Stack0) ->
                                             ___1
   end | __Stack].
 
--file("erl_parse.erl", 22410).
+-file("erl_parse.erl", 22427).
 -compile({inline,'yeccpars2_682_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_)'/1}).
@@ -22418,7 +22435,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22421).
+-file("erl_parse.erl", 22438).
 -compile({inline,'yeccpars2_682_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_,'/1}).
@@ -22429,7 +22446,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22432).
+-file("erl_parse.erl", 22449).
 -compile({inline,'yeccpars2_682_:='/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_:='/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_:='/1}).
@@ -22440,7 +22457,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22443).
+-file("erl_parse.erl", 22460).
 -compile({inline,'yeccpars2_682_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_;'/1}).
@@ -22451,7 +22468,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22454).
+-file("erl_parse.erl", 22471).
 -compile({inline,'yeccpars2_682_=>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_=>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_=>'/1}).
@@ -22462,7 +22479,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22465).
+-file("erl_parse.erl", 22482).
 -compile({inline,'yeccpars2_682_>>'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_>>'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_>>'/1}).
@@ -22473,7 +22490,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22476).
+-file("erl_parse.erl", 22493).
 -compile({inline,'yeccpars2_682_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_]'/1}).
@@ -22484,7 +22501,7 @@ yeccpars2_678_(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22487).
+-file("erl_parse.erl", 22504).
 -compile({inline,yeccpars2_682_dot/1}).
 -dialyzer({nowarn_function, yeccpars2_682_dot/1}).
 -compile({nowarn_unused_function,  yeccpars2_682_dot/1}).
@@ -22495,7 +22512,7 @@ yeccpars2_682_dot(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22498).
+-file("erl_parse.erl", 22515).
 -compile({inline,yeccpars2_682_when/1}).
 -dialyzer({nowarn_function, yeccpars2_682_when/1}).
 -compile({nowarn_unused_function,  yeccpars2_682_when/1}).
@@ -22506,7 +22523,7 @@ yeccpars2_682_when(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22509).
+-file("erl_parse.erl", 22526).
 -compile({inline,'yeccpars2_682_|'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_|'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_|'/1}).
@@ -22517,7 +22534,7 @@ yeccpars2_682_when(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22520).
+-file("erl_parse.erl", 22537).
 -compile({inline,'yeccpars2_682_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_682_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_682_}'/1}).
@@ -22528,7 +22545,7 @@ yeccpars2_682_when(__Stack0) ->
                                             {type, ?anno(___1), range, [___1, ___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22531).
+-file("erl_parse.erl", 22548).
 -compile({inline,yeccpars2_683_/1}).
 -dialyzer({nowarn_function, yeccpars2_683_/1}).
 -compile({nowarn_unused_function,  yeccpars2_683_/1}).
@@ -22539,7 +22556,7 @@ yeccpars2_683_(__Stack0) ->
                                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 22542).
+-file("erl_parse.erl", 22559).
 -compile({inline,yeccpars2_684_/1}).
 -dialyzer({nowarn_function, yeccpars2_684_/1}).
 -compile({nowarn_unused_function,  yeccpars2_684_/1}).
@@ -22550,7 +22567,7 @@ yeccpars2_684_(__Stack0) ->
                                             ?mkop2(___1, ___2, ___3)
   end | __Stack].
 
--file("erl_parse.erl", 22553).
+-file("erl_parse.erl", 22570).
 -compile({inline,yeccpars2_686_/1}).
 -dialyzer({nowarn_function, yeccpars2_686_/1}).
 -compile({nowarn_unused_function,  yeccpars2_686_/1}).
@@ -22562,7 +22579,7 @@ yeccpars2_686_(__Stack0) ->
 					     [___2, abstract2(0, ?anno(___1))]}
   end | __Stack].
 
--file("erl_parse.erl", 22565).
+-file("erl_parse.erl", 22582).
 -compile({inline,yeccpars2_691_/1}).
 -dialyzer({nowarn_function, yeccpars2_691_/1}).
 -compile({nowarn_unused_function,  yeccpars2_691_/1}).
@@ -22573,7 +22590,7 @@ yeccpars2_691_(__Stack0) ->
                                       {type, ?anno(___1), binary, [___2, ___4]}
   end | __Stack].
 
--file("erl_parse.erl", 22576).
+-file("erl_parse.erl", 22593).
 -compile({inline,yeccpars2_692_/1}).
 -dialyzer({nowarn_function, yeccpars2_692_/1}).
 -compile({nowarn_unused_function,  yeccpars2_692_/1}).
@@ -22585,7 +22602,7 @@ yeccpars2_692_(__Stack0) ->
                                              [abstract2(0, ?anno(___1)), ___2]}
   end | __Stack].
 
--file("erl_parse.erl", 22588).
+-file("erl_parse.erl", 22605).
 -compile({inline,yeccpars2_695_/1}).
 -dialyzer({nowarn_function, yeccpars2_695_/1}).
 -compile({nowarn_unused_function,  yeccpars2_695_/1}).
@@ -22597,7 +22614,7 @@ yeccpars2_695_(__Stack0) ->
                                              [{type, ?anno(___1), any}, ___5]}
   end | __Stack].
 
--file("erl_parse.erl", 22600).
+-file("erl_parse.erl", 22617).
 -compile({inline,yeccpars2_697_/1}).
 -dialyzer({nowarn_function, yeccpars2_697_/1}).
 -compile({nowarn_unused_function,  yeccpars2_697_/1}).
@@ -22629,7 +22646,7 @@ yeccpars2_704_(__Stack0) ->
                                                      [___1]
   end | __Stack].
 
--file("erl_parse.erl", 22632).
+-file("erl_parse.erl", 22649).
 -compile({inline,yeccpars2_705_/1}).
 -dialyzer({nowarn_function, yeccpars2_705_/1}).
 -compile({nowarn_unused_function,  yeccpars2_705_/1}).
@@ -22650,7 +22667,7 @@ yeccpars2_707_(__Stack0) ->
                                                      [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 22653).
+-file("erl_parse.erl", 22670).
 -compile({inline,yeccpars2_708_/1}).
 -dialyzer({nowarn_function, yeccpars2_708_/1}).
 -compile({nowarn_unused_function,  yeccpars2_708_/1}).
@@ -22661,7 +22678,7 @@ yeccpars2_708_(__Stack0) ->
                                             {type, ?anno(___1), map, ___3}
   end | __Stack].
 
--file("erl_parse.erl", 22664).
+-file("erl_parse.erl", 22681).
 -compile({inline,yeccpars2_711_/1}).
 -dialyzer({nowarn_function, yeccpars2_711_/1}).
 -compile({nowarn_unused_function,  yeccpars2_711_/1}).
@@ -22673,7 +22690,7 @@ yeccpars2_711_(__Stack0) ->
                                              map_field_assoc,[___1,___3]}
   end | __Stack].
 
--file("erl_parse.erl", 22676).
+-file("erl_parse.erl", 22693).
 -compile({inline,yeccpars2_712_/1}).
 -dialyzer({nowarn_function, yeccpars2_712_/1}).
 -compile({nowarn_unused_function,  yeccpars2_712_/1}).
@@ -22695,7 +22712,7 @@ yeccpars2_716_(__Stack0) ->
                                             [___1]
   end | __Stack].
 
--file("erl_parse.erl", 22698).
+-file("erl_parse.erl", 22715).
 -compile({inline,yeccpars2_718_/1}).
 -dialyzer({nowarn_function, yeccpars2_718_/1}).
 -compile({nowarn_unused_function,  yeccpars2_718_/1}).
@@ -22706,7 +22723,7 @@ yeccpars2_718_(__Stack0) ->
                                             {type, ?anno(___1), record, [___2]}
   end | __Stack].
 
--file("erl_parse.erl", 22709).
+-file("erl_parse.erl", 22726).
 -compile({inline,yeccpars2_720_/1}).
 -dialyzer({nowarn_function, yeccpars2_720_/1}).
 -compile({nowarn_unused_function,  yeccpars2_720_/1}).
@@ -22728,7 +22745,7 @@ yeccpars2_722_(__Stack0) ->
                                             [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 22731).
+-file("erl_parse.erl", 22748).
 -compile({inline,yeccpars2_723_/1}).
 -dialyzer({nowarn_function, yeccpars2_723_/1}).
 -compile({nowarn_unused_function,  yeccpars2_723_/1}).
@@ -22740,7 +22757,7 @@ yeccpars2_723_(__Stack0) ->
                                              record, [___2|___4]}
   end | __Stack].
 
--file("erl_parse.erl", 22743).
+-file("erl_parse.erl", 22760).
 -compile({inline,yeccpars2_727_/1}).
 -dialyzer({nowarn_function, yeccpars2_727_/1}).
 -compile({nowarn_unused_function,  yeccpars2_727_/1}).
@@ -22753,7 +22770,7 @@ yeccpars2_727_(__Stack0) ->
         {type, ?anno(___1), record, [Id]}
   end | __Stack].
 
--file("erl_parse.erl", 22756).
+-file("erl_parse.erl", 22773).
 -compile({inline,yeccpars2_728_/1}).
 -dialyzer({nowarn_function, yeccpars2_728_/1}).
 -compile({nowarn_unused_function,  yeccpars2_728_/1}).
@@ -22766,7 +22783,7 @@ yeccpars2_728_(__Stack0) ->
         {type, ?anno(___1), record, [Id|___6]}
   end | __Stack].
 
--file("erl_parse.erl", 22769).
+-file("erl_parse.erl", 22786).
 -compile({inline,yeccpars2_729_/1}).
 -dialyzer({nowarn_function, yeccpars2_729_/1}).
 -compile({nowarn_unused_function,  yeccpars2_729_/1}).
@@ -22787,7 +22804,7 @@ yeccpars2_731_(__Stack0) ->
                                             [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 22790).
+-file("erl_parse.erl", 22807).
 -compile({inline,yeccpars2_734_/1}).
 -dialyzer({nowarn_function, yeccpars2_734_/1}).
 -compile({nowarn_unused_function,  yeccpars2_734_/1}).
@@ -22809,7 +22826,7 @@ yeccpars2_736_(__Stack0) ->
                                             lift_unions(___1,___3)
   end | __Stack].
 
--file("erl_parse.erl", 22812).
+-file("erl_parse.erl", 22829).
 -compile({inline,yeccpars2_738_/1}).
 -dialyzer({nowarn_function, yeccpars2_738_/1}).
 -compile({nowarn_unused_function,  yeccpars2_738_/1}).
@@ -23021,7 +23038,7 @@ yeccpars2_772_(__Stack0) ->
                                             [___1|___3]
   end | __Stack].
 
--file("erl_parse.erl", 23024).
+-file("erl_parse.erl", 23041).
 -compile({inline,yeccpars2_773_/1}).
 -dialyzer({nowarn_function, yeccpars2_773_/1}).
 -compile({nowarn_unused_function,  yeccpars2_773_/1}).
@@ -23223,4 +23240,4 @@ yeccpars2_806_(__Stack0) ->
   end | __Stack].
 
 
--file("erl_parse.yrl", 2501).
+-file("erl_parse.yrl", 2518).

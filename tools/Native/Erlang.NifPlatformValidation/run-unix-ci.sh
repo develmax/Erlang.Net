@@ -2,8 +2,8 @@
 set -eu
 task_root=$(pwd)
 mkdir -p artifacts/nif-platform-ci
-git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/nif-platform-ci/otp
-test "$(git -C artifacts/nif-platform-ci/otp rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/nif-platform-ci/otp
+test "$(git -C artifacts/nif-platform-ci/otp rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
 cd artifacts/nif-platform-ci/otp
 ./configure --prefix="$task_root/artifacts/nif-platform-ci/installed" --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et --without-ssl --without-termcap --disable-jit
 cd "$task_root"

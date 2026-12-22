@@ -19,7 +19,7 @@ internal static class ErtsInternalCompatibilityNames
     internal const string Lists = "lists";
     internal const string Debug = "erts_debug";
     internal const string ModuleInfo = "module_info";
-    internal const string Baseline = "OTP-29.1.1/ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Baseline = "OTP-29.2.1/6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string Usage = "Usage: <repository> <oracle-directory> Managed|Beam";
     internal const string Publication = "The real observer or original library publication failed";
     internal const string Ownership = "The selected library export inventory or source ownership differs";

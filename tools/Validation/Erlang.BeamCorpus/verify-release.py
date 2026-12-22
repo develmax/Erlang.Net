@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 import sys
 
-SCOPE = Path(__file__).resolve().parents[3] / "docs/validation/part-2593-compiler-passes/corpus"
+SCOPE = Path(__file__).resolve().parents[3] / "tools/Validation/Erlang.BeamCorpus/Baseline"
 SIZE = 1366
 
 
@@ -26,7 +26,7 @@ def sha(data):
 
 
 SHARDS = 4
-TIMINGS = SCOPE.parents[1] / "part-2595-otp-inputs/corpus/report.json.timings.json"
+TIMINGS = SCOPE / 'schedule.json'
 
 
 def queues(names, history):
@@ -99,7 +99,7 @@ def verify(reference, work, before, shard=None):
     require(not failed, "Missing, extra or different BEAM files: " + str(failed[:20]))
     result = json.loads(report.read_bytes())
     items = result["Modules"]
-    require(result["OtpVersion"] == "29.1.1" and result["Total"] == len(items) == len(names)
+    require(result["OtpVersion"] == "29.2.1" and result["Total"] == len(items) == len(names)
             and result["Counts"] == {"Equal": len(names)}
             and {row["Beam"].replace(chr(92), "/") for row in items} == set(names)
             and all(row["Status"] == "Equal" for row in items), "Compiler report disagrees")

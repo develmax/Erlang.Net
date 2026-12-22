@@ -24,7 +24,7 @@
 {application, kernel,
  [
   {description, "ERTS  CXC 138 10"},
-  {vsn, "11.0.4"},
+  {vsn, "11.0.6"},
   {modules, [application,
 	     application_controller,
 	     application_master,

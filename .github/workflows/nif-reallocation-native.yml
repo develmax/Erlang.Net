@@ -38,8 +38,8 @@ jobs:
           export PLAN="$TOOL/SOURCE-PLAN.json"
           test ! -e "$BASE"
           mkdir -p "$BASE/control"
-          git clone --depth 1 --single-branch --branch OTP-29.1.1 https://github.com/erlang/otp.git "$SOURCE" >"$BASE/control/clone.stdout" 2>"$BASE/control/clone.stderr"
-          test "$(git --no-optional-locks -C "$SOURCE" rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git "$SOURCE" >"$BASE/control/clone.stdout" 2>"$BASE/control/clone.stderr"
+          test "$(git --no-optional-locks -C "$SOURCE" rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
           common=(--repository "$ROOT" --otp-source "$SOURCE" --plan "$PLAN" --expected-head "$GITHUB_SHA" --approved-plan-sha256 "$REVIEWED_REALLOCATION_PLAN_SHA256")
           source_common=("${common[@]}" --source-build "$BASE/source-build")
           python3 -B "$TOOL/controlled_source_build.py" "${common[@]}" --output "$BASE/source-build"

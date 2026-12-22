@@ -21,7 +21,7 @@
 %%
 {application, erts, [
 	{description, "ERTS  CXC 138 10"},
-	{vsn, "17.1"},
+	{vsn, "17.1.4"},
 	{modules, [
 		%% preloaded
 		erlang,

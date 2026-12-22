@@ -179,38 +179,12 @@ internal static class UnicodeUtilGraphemes
                 if (next is Nil) return Pack(cluster, rest);
                 if (next is TupleTerm error)
                 {
-                    if (state == State.Indic) return Pack(cluster, error.Items[1]);
-                    if (state is State.Pictograph or State.PictographZwj)
-                    {
-                        // OTP appends the residual to the original source tail here,
-                        // including the badarg from ++ when that tail is improper.
-                        Term result = Pack(cluster.Skip(prepends.Count).ToList(), rest);
-                        using (UnicodeUtilSource.Scope(
-                            context,
-                            state == State.Pictograph ? UnicodeUtilNames.FunctionGcExtPict : UnicodeUtilNames.FunctionGcExtPictZwj,
-                            3,
-                            state == State.Pictograph ? UnicodeUtilSourceLines.PictographAppend : UnicodeUtilSourceLines.PictographZwjAppend
-                        ))
-                            result = await context.Runtime.Modules.Call(
-                                context,
-                                "erlang",
-                                "++",
-                                result,
-                                Term.List(error.Items[1])
-                            );
-                        if (prepends.Count == 0) return result;
-                        var head = (Cons)result;
-                        var combined = new List<Term>(prepends);
-                        if (head.Head is Integer) combined.Add(head.Head);
-                        else combined.AddRange(Cons.Items(head.Head));
-
-                        return Pack(combined, head.Tail);
-                    }
-
+                    if (state is State.Indic or State.Pictograph or State.PictographZwj) return Pack(cluster, error.Items[1]);
                     return cluster.Count - prepends.Count == 1 ? Pack(cluster, error.Items[1]) : Pack(cluster, Term.List(error.Items[1]));
                 }
                 var cell = (Cons)next;
                 bool valid = UnicodeUtilTraversal.Codepoint(cell.Head, out int cp);
+                State before = state;
                 bool consume = false;
                 switch (state)
                 {
@@ -259,11 +233,20 @@ internal static class UnicodeUtilGraphemes
                             state = State.PictographZwj;
                             consume = true;
                         }
-                        else consume = valid && Data.Contains(UnicodeUtilNames.ExtendProperty, cp);
+                        else if (valid && Data.Contains(UnicodeUtilNames.ExtendProperty, cp))
+                        {
+                            consume = true;
+                            if (IsSpacingMark(cp)) state = State.Extend;
+                        }
                         break;
                     case State.PictographZwj:
                         consume = valid && Data.Contains(UnicodeUtilNames.PictographProperty, cp);
                         if (consume) state = State.Pictograph;
+                        else if (valid && (cp == UnicodeUtilNames.Zwj || Data.Contains(UnicodeUtilNames.ExtendProperty, cp)))
+                        {
+                            state = State.Extend;
+                            consume = true;
+                        }
                         break;
                     case State.Indic:
                         if (valid && Data.Contains(UnicodeUtilNames.IndicLinkerProperty, cp))
@@ -271,7 +254,11 @@ internal static class UnicodeUtilGraphemes
                             fetchedLinker = true;
                             consume = true;
                         }
-                        else if (valid && (cp == UnicodeUtilNames.Zwj || Data.Contains(UnicodeUtilNames.ExtendProperty, cp))) consume = true;
+                        else if (valid && (cp == UnicodeUtilNames.Zwj || Data.Contains(UnicodeUtilNames.ExtendProperty, cp)))
+                        {
+                            consume = true;
+                            if (cp != UnicodeUtilNames.Zwj && (cp == 0x200C || IsSpacingMark(cp))) state = State.Extend;
+                        }
                         else if (fetchedLinker && valid && Data.Contains(UnicodeUtilNames.IndicConsonantProperty, cp))
                         {
                             fetchedLinker = false;
@@ -287,7 +274,13 @@ internal static class UnicodeUtilGraphemes
                 int previousCount = cluster.Count - prepends.Count;
                 cluster.Add(cell.Head);
                 rest = cell.Tail;
-                if (state is State.HangulL or State.HangulV or State.HangulT)
+                if (state == State.Extend && before is State.Pictograph or State.PictographZwj or State.Indic)
+                {
+                    cpArity = before == State.Indic ? 4 : 3;
+                    cpFunction = before == State.Indic ? UnicodeUtilNames.FunctionGcIndic : before == State.Pictograph ? UnicodeUtilNames.FunctionGcExtPict : UnicodeUtilNames.FunctionGcExtPictZwj;
+                    cpLine = before == State.Indic ? 2524 : before == State.Pictograph ? 1158 : 1174;
+                }
+                else if (state is State.HangulL or State.HangulV or State.HangulT)
                 {
                     cpFunction = state == State.HangulL ? UnicodeUtilNames.FunctionGcHL : state == State.HangulV ? UnicodeUtilNames.FunctionGcHV : UnicodeUtilNames.FunctionGcHT;
                     cpArity = 2;
@@ -297,7 +290,7 @@ internal static class UnicodeUtilGraphemes
                 {
                     cpFunction = UnicodeUtilNames.FunctionGcIndic;
                     cpArity = 4;
-                    cpLine = Data.Contains(UnicodeUtilNames.IndicLinkerProperty, cp) ? UnicodeUtilSourceLines.IndicLinkerRead : cp == UnicodeUtilNames.Zwj || Data.Contains(UnicodeUtilNames.ExtendProperty, cp) ? UnicodeUtilSourceLines.IndicExtendRead : UnicodeUtilSourceLines.IndicConsonantRead;
+                    cpLine = Data.Contains(UnicodeUtilNames.IndicLinkerProperty, cp) ? UnicodeUtilSourceLines.IndicLinkerRead : cp == UnicodeUtilNames.Zwj ? 2517 : Data.Contains(UnicodeUtilNames.ExtendProperty, cp) ? UnicodeUtilSourceLines.IndicExtendRead : UnicodeUtilSourceLines.IndicConsonantRead;
                 }
                 else if (state == State.PictographZwj)
                 {
@@ -324,6 +317,68 @@ internal static class UnicodeUtilGraphemes
             while (sources.TryPop(out var source)) source.Dispose();
         }
     }
+
+    // OTP unicode_util.erl, GB9a exceptions to the Mc category.
+    private static bool IsSpacingMark(int cp) => cp switch
+    {
+        3635 => true,
+        3763 => true,
+        2494 => false,
+        2519 => false,
+        2878 => false,
+        2903 => false,
+        3006 => false,
+        3031 => false,
+        3264 => false,
+        3266 => false,
+        3271 => false,
+        3272 => false,
+        3274 => false,
+        3275 => false,
+        3285 => false,
+        3286 => false,
+        3390 => false,
+        3415 => false,
+        3535 => false,
+        3551 => false,
+        5909 => false,
+        5940 => false,
+        6965 => false,
+        6971 => false,
+        6973 => false,
+        6979 => false,
+        6980 => false,
+        7082 => false,
+        7154 => false,
+        7155 => false,
+        12334 => false,
+        12335 => false,
+        43347 => false,
+        43456 => false,
+        70080 => false,
+        70197 => false,
+        70462 => false,
+        70477 => false,
+        70487 => false,
+        70584 => false,
+        70594 => false,
+        70597 => false,
+        70607 => false,
+        70832 => false,
+        70845 => false,
+        71087 => false,
+        71350 => false,
+        71984 => false,
+        71997 => false,
+        73537 => false,
+        94192 => false,
+        94193 => false,
+        119141 => false,
+        119142 => false,
+        >= 70599 and <= 70601 => false,
+        >= 119149 and <= 119154 => false,
+        _ => Data.Category(cp).Equals(Term.Tuple(Term.A("mark"), Term.A("spacing_combining")))
+    };
 
     private static bool Latin1(Term value) => UnicodeUtilTraversal.Codepoint(value, out int cp) && cp <= UnicodeUtilNames.Latin1Maximum;
 

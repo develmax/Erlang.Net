@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "os_mon",
-  "Version": "2.12",
+  "Version": "2.12.2",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "cpu_sup",
@@ -20,7 +19,7 @@
   "Files": [
     {
       "Path": "ebin/cpu_sup.beam",
-      "Sha256": "787879B94E937F9AC508C25EC60722A1EC0615BB9C8FB899B15872F6419050BC"
+      "Sha256": "7C9F79261FAADD144808E36BBCE70EB6CA310988CD8285832C99DAB92B4A09B3"
     },
     {
       "Path": "ebin/disksup.beam",
@@ -36,11 +35,11 @@
     },
     {
       "Path": "ebin/os_mon.app",
-      "Sha256": "C32E153C5F59590492CF5555D641FD8F02CFB2CB66F501458B73D06A60058070"
+      "Sha256": "248EB56667BAFE55C750553A44417DD492D8005280B32A16ED1E3357EBCC020A"
     },
     {
       "Path": "ebin/os_mon.appup",
-      "Sha256": "A7C86842BDE523D1E81974ED25E7A47BA734154C1A758C1A2F63D66A223654B9"
+      "Sha256": "13BBA095C9B827340A59BA0C204C62149DA2948D9414C175EE983477DEAB9255"
     },
     {
       "Path": "ebin/os_mon.beam",
@@ -60,7 +59,7 @@
     },
     {
       "Path": "src/cpu_sup.erl",
-      "Sha256": "B9861C6B0373752ADD2904F60A2292AE0EF24776C02285FB36128E40DC8F0DDF"
+      "Sha256": "1AE2E901AEB62E675C1E1D5794C67D37D0884794865F041138A0871998269268"
     },
     {
       "Path": "src/disksup.erl",
@@ -166,11 +165,12 @@
   "ExcludedNativeProducerFiles": [
     {
       "Path": "priv/bin/nteventlog.exe",
-      "Sha256": "2F663A9E2109756AD6C9377C89B2BDEECEF4F2086B9638165529C948D5F70F8F"
+      "Sha256": "F01700688495FD0DBD549D99CD897B4D1C4592081036193BC9F846A520633FAB"
     },
     {
       "Path": "priv/bin/win32sysinfo.exe",
-      "Sha256": "1864F92471CF1EB521F0A2E01A442D4830955BCFFA285B1789B1F62545695709"
+      "Sha256": "81C3B7732229913DD125FD09F71165ACB8AA0830BDDFBB8019F0E48BD4BE12DC"
     }
-  ]
+  ],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

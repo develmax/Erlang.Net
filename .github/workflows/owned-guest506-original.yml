@@ -52,9 +52,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --single-branch --branch OTP-29.1.1 https://github.com/erlang/otp.git \
+          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git \
             artifacts/owned-guest506-otp-source > artifacts/owned-guest506-ci/clone.log 2>&1
-          test "$(git -C artifacts/owned-guest506-otp-source rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+          test "$(git -C artifacts/owned-guest506-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
           manifest_sha=$(sha256sum tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json | cut -d ' ' -f 1)
           python -B tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py \
             --repository "$GITHUB_WORKSPACE" --manifest-sha256 "$manifest_sha" --expected-head "$EXPECTED_HEAD" \

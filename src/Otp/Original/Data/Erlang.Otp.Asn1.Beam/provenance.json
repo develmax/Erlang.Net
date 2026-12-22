@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "asn1",
-  "Version": "5.5.2",
+  "Version": "5.5.3",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "asn1rt_nif"
@@ -113,11 +112,11 @@
     },
     {
       "Path": "ebin/asn1.app",
-      "Sha256": "05E825CC71A1D902AD296CFE173987C423DBD56AAA11DA8A684D26B0B0FED128"
+      "Sha256": "D15978E4B21CD460BB6D0CEEA9608DC736DFE3BAF38E17B0893D7CB86FF5B154"
     },
     {
       "Path": "ebin/asn1.appup",
-      "Sha256": "10AC4872C179E021BADC89D44F97CDEEF22268331897BF25CFB93ADE117BE80C"
+      "Sha256": "249C9D0F788338E759E1E20E833B3FCBD7ADF9C3BC683E7279C70B1FB3AC2503"
     },
     {
       "Path": "ebin/asn1_db.beam",
@@ -125,7 +124,7 @@
     },
     {
       "Path": "ebin/asn1ct.beam",
-      "Sha256": "5F769BD1605F0A2F19EFC74FB93276C90E933340CD5CCB67516024589503F50F"
+      "Sha256": "EE9A31B6A5979D19FE3597209AF3BCDB95FAF51F0BDFC8C39FF737FD98EE5A70"
     },
     {
       "Path": "ebin/asn1ct_check.beam",
@@ -236,5 +235,6 @@
   "GeneratedReleaseSources": [
     "src/asn1ct_eval_ext.erl",
     "src/asn1ct_rtt.erl"
-  ]
+  ],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

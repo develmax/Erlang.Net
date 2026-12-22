@@ -5,7 +5,7 @@ internal static class NifVersionDriverNames
     internal const string Mode = "--version651-case";
     internal const string Admission = "APPROVED_VERSION651_EXECUTION";
     internal const string BuildStatus = "VERSION651_WINDOWS_BUILD";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string Reviewed = "reviewed";
     internal const string Ordinary = "ordinary";
     internal const string Module = "nif_version651";

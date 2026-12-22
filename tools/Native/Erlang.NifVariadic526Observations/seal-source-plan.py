@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 TOOL = Path(__file__).resolve().parent
-PIN = "ad05823719d77c8faee87348ea39513d4e2f99c5"
+PIN = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 CORE = "src/Runtime/Erlang.Runtime.Core"
 NATIVE_ASSET = CORE + "/runtimes/win-x64/native/Erlang.Nif.WindowsVariadic.dll"
 WINDOWS_ADAPTER_SOURCE = CORE + "/Native/Nif/native/windows_varargs526.c"

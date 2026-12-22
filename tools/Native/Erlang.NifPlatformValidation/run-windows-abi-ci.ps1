@@ -8,7 +8,7 @@ New-Item -ItemType Directory $area -Force | Out-Null
 $digest = (Get-FileHash src/Runtime/Erlang.Runtime.Core/Native/Nif/native/windows_varargs526.c).Hash
 python tools/Native/Erlang.NifNativeBackend/build-windows-varargs526.py --repository . --source-sha256 $digest --output "$area/native" --architecture $Architecture --run-smoke
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git "$area/otp"
+git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git "$area/otp"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 python tools/Native/Erlang.NifPlatformValidation/build-windows-fixture.py --repository . --otp-source "$area/otp" --output "$area/image" --architecture $Architecture
 if ($LASTEXITCODE) { exit $LASTEXITCODE }

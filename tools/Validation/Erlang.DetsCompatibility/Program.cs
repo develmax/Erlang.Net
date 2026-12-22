@@ -62,8 +62,8 @@ using JsonDocument admission = JsonDocument.Parse(File.ReadAllBytes(Path.Combine
 string installed = admission.RootElement.GetProperty("InstalledOtpRoot").GetString()!;
 string manifest = admission.RootElement.GetProperty("ExecutionManifestPath").GetString()!;
 string manifestHash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(manifest)));
-if (admission.RootElement.GetProperty("ReleaseVersion").GetString() != "29.1.1"
-    || admission.RootElement.GetProperty("SourceCommit").GetString() != "ad05823719d77c8faee87348ea39513d4e2f99c5"
+if (admission.RootElement.GetProperty("ReleaseVersion").GetString() != "29.2.1"
+    || admission.RootElement.GetProperty("SourceCommit").GetString() != "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
     || manifestHash != admission.RootElement.GetProperty("ExecutionManifestSha256").GetString())
 {
     throw new InvalidDataException(DetsCompatibilityDiagnostics.Admission);

@@ -1,7 +1,7 @@
 """Shared byte-exact evidence operations. No VM is started by this module."""
 import hashlib, importlib.util, json, os
 from pathlib import Path
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 OWNED = 'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/owned.py'
 INVENTORY = 'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/bounded_inventory.py'
 def require(condition, message):

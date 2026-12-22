@@ -17,8 +17,8 @@ internal static class StringBackendNames
     internal static readonly string[] Dependencies = ["erlang", "lists", "unicode", "unicode_util"];
     internal static readonly IReadOnlyDictionary<string, string> Digests = new Dictionary<string, string>
     {
-        ["string"] = "37C66C6A5DF38AE239CA1EEDEDBD2CE2FBC4B8B4F3EB7605E115D0AB73FDA697",
+        ["string"] = "63E9CD6C4C8C0C56E79EAA95944A6AD4FB57D907836CB9670BD404E5CC9FC4D2",
         ["unicode"] = "2495812294976A34AE904E7709B75348F3DDDF3B950413199867A78E093A4379",
-        ["unicode_util"] = "5CDC886E30216B5DE33B6F4BDC1DEA006EAA3392EC4A83EC90CD7B946B5759FF"
+        ["unicode_util"] = "76DE12FF7457847D5236C954254359B0F421469FC88AF1BF2817E4B2FAD76F13"
     };
 }

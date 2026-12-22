@@ -1,6 +1,6 @@
 """Pinned input identity and expected dimensions of the focused gen_statem corpus."""
-BASELINE = "OTP-29.1.1"
-COMMIT = "ad05823719d77c8faee87348ea39513d4e2f99c5"
+BASELINE = "OTP-29.2.1"
+COMMIT = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 EXPORT_COUNT = 40
 API_CASE_COUNT = 74
 ENGINE_SCENARIO_COUNT = 311

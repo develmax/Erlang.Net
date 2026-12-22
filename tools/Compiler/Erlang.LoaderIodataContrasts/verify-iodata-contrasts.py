@@ -77,7 +77,7 @@ def declarations(source):
 def verify(source,directory):
     raw,declraw,decl,wanted=declarations(source);report=json.loads((directory/"loader-iodata-contrasts.json").read_text())
     require(report["Complete"] and report["CaseCount"]==report["FreshVmExecutions"]==report["ExpectedFreshVmExecutions"]==report["Passed"]==16,"Complete16 native successes")
-    require(report["SourceCommit"]=="ad05823719d77c8faee87348ea39513d4e2f99c5" and report["SourceTag"]=="OTP-29.1.1" and report["MfaRegistrations"]==0 and not report["SdkExecuted"],"Independent pinned scope")
+    require(report["SourceCommit"]=="6c3c93a67d57d665c2fe204fcf587cb22eaf328f" and report["SourceTag"]=="OTP-29.2.1" and report["MfaRegistrations"]==0 and not report["SdkExecuted"],"Independent pinned scope")
     require(report["PredeclaredSha256"]==sha(declraw) and report["WrapperSourceSha256"]==sha(raw),"Static source hashes")
     require((directory/"loader_iodata_wrapper.erl").read_bytes()==raw and (directory/"predeclared-contracts.json").read_bytes()==declraw,"Captured source exact")
     require(report["WrapperBeamSha256"]==sha((directory/"loader_iodata_wrapper.beam").read_bytes()),"Actual compiled wrapper bytes")

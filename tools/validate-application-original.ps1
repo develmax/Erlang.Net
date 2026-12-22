@@ -32,7 +32,7 @@ try {
     }
     Test-Closure
     foreach ($name in @('application_SUITE.erl','appinc1.app','appinc2.app')) {
-        $expectedBlob = git -C ../otp rev-parse "OTP-29.1.1:lib/kernel/test/$name"
+        $expectedBlob = git -C ../otp rev-parse "OTP-29.2.1:lib/kernel/test/$name"
         $actualBlob = git hash-object --no-filters "tools/Validation/Erlang.ApplicationCompatibility/Upstream/$name"
         if ($LASTEXITCODE -ne 0 -or $expectedBlob -cne $actualBlob) { throw 'Changed pinned application test fixture.' }
     }

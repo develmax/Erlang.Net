@@ -3,7 +3,7 @@ import argparse,hashlib,importlib.util,json,os,shutil,sys
 from pathlib import Path
 from types import SimpleNamespace
 from windows_process import run
-PIN="ad05823719d77c8faee87348ea39513d4e2f99c5"
+PIN="6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 LEGACY_CASE_ROSTER = ('original-driver-A1', 'original-driver-A2', 'public-queued-ack-cancel', 'public-queued-ack-close', 'component-child-exit', 'component-wrong-epoch', 'original-queued-port-close-A1', 'component-child-reservation-rollback')
 PENDING_CASE_ROSTER = ('public-pending-rpc-capture-kill', 'public-pending-rpc-capture-close', 'public-pending-rpc-apply-kill', 'public-pending-rpc-apply-close', 'public-pending-rpc-finish-kill', 'public-pending-rpc-finish-close', 'public-pending-rpc-release-kill', 'public-pending-rpc-release-close', 'component-pending-rpc-gate-unarmed', 'component-pending-rpc-gate-wrong-operation', 'component-pending-rpc-gate-dispose-before', 'component-pending-rpc-gate-duplicate-release', 'component-pending-rpc-gate-child-death', 'public-pending-rpc-noop-release-kill', 'public-pending-rpc-noop-release-close')
 EXPECTED_CASE_ROSTER = LEGACY_CASE_ROSTER + PENDING_CASE_ROSTER
@@ -78,7 +78,7 @@ def main():
         cmd=bound_tool("cmd",Path(os.environ["SystemRoot"])/"System32/cmd.exe")
         fixtures=out/"fixtures";fixtures.mkdir()
         for name in ["async_msacc1127_drv.c","async_msacc1127.erl","async_cross_port1307.erl"]:shutil.copyfile(tool/"fixtures"/name,fixtures/name)
-        header=next((installed/x for x in ["erts-17.1/include","usr/include"]if(installed/x/"erl_driver.h").is_file()),None);need(header is not None,"Admitted driver header missing")
+        header=next((installed/x for x in ["erts-17.1.4/include","usr/include"]if(installed/x/"erl_driver.h").is_file()),None);need(header is not None,"Admitted driver header missing")
         native_ready=False
         try:
             vs=bound_tool("vswhere",Path(os.environ["ProgramFiles(x86)"])/"Microsoft Visual Studio/Installer/vswhere.exe")

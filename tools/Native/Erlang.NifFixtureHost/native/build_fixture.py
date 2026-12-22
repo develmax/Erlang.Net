@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 
 
@@ -50,7 +50,7 @@ def main():
             raise RuntimeError('Reviewed source SHA256 mismatch: ' + source['Path'])
         approved_sources[source['OutputName']] = data
     otp = ROOT.parent / 'otp'
-    actual_pin = subprocess.check_output(['git', '-C', str(otp), 'rev-parse', 'OTP-29.1.1^{commit}'], text=True).strip()
+    actual_pin = subprocess.check_output(['git', '-C', str(otp), 'rev-parse', 'OTP-29.2.1^{commit}'], text=True).strip()
     if actual_pin != PIN:
         raise RuntimeError('Pinned OTP tag commit mismatch.')
     headers = {}

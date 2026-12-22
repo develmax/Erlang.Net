@@ -13,8 +13,8 @@ import traceback
 import uuid
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-VERSION = '29.1.1'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+VERSION = '29.2.1'
 MODULES = ('distribution_control_wait323', 'distribution_control_wait323_driver')
 CASES = ('send', 'link')
 ACTIVE_SECONDS = 180
@@ -284,7 +284,7 @@ def main():
             require(sha(execute(['git', '-C', str(source_root), 'show', PIN + ':' + row['Path']], 'pin-' + str(index)).stdout) == row['Sha256'], 'Exact original reference blob')
         receipt_raw = args.build_evidence.read_bytes()
         receipt = json.loads(receipt_raw)
-        require(receipt['SourceCommit'] == PIN and receipt['SourceTag'] == 'OTP-29.1.1' and receipt['SourceBuildCompleted'] is True, 'Actual completed exact source build')
+        require(receipt['SourceCommit'] == PIN and receipt['SourceTag'] == 'OTP-29.2.1' and receipt['SourceBuildCompleted'] is True, 'Actual completed exact source build')
         require(Path(receipt['InstalledOtpRoot']).resolve() == otp_root, 'Exact source-built installed root')
         require(sha(Path(receipt['SourceBuildLog']).read_bytes()) == receipt['SourceBuildLogSha256'], 'Actual source build log binding')
         require((otp_root / 'releases/29/OTP_VERSION').read_text().strip() == VERSION, 'Exact installed patch version')

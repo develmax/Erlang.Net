@@ -23,11 +23,11 @@ compiler=Path(shutil.which('gcc')).resolve();dotnet=Path(shutil.which('dotnet'))
 (out/'provenance.json').write_bytes(B(dict(PinnedCommit=runtime_build['Commit'],SubjectHead=a.expected_head,RuntimeBuildReceiptSha256=H(a.build_receipt),SourceManifestSha256=H(Path(__file__).parent/'manifest.json'),InstalledRuntimeFiles=runtime_build['InstalledFiles'],Headers=headers,CompilerPath=str(compiler),CompilerSha256=H(compiler),DotnetPath=str(dotnet),DotnetSha256=H(dotnet),SdkAssemblies=[dict(Path=str(p),Sha256=H(p)) for p in sorted(driver.parent.glob('*.dll'))])))
 execute('compiler-version',[str(compiler),'--version'])
 execute('otp-version',[str(otp/'bin/erl'),'+S','2:2','-noshell','-eval','io:format("~s",[erlang:system_info(otp_release)]),halt().'])
-assert (otp/'lib/erlang/releases/29/OTP_VERSION').read_text().strip()=='29.1.1'
+assert (otp/'lib/erlang/releases/29/OTP_VERSION').read_text().strip()=='29.2.1'
 flags=['-shared','-fPIC','-O2','-std=c11','-Wall','-Wextra','-Werror','-I',str(include)]
 execute('build-image',[str(compiler),*flags,str(native),'-o',str(out/'echo.so')])
 execute('build-bridge',[str(compiler),*flags,str(bridge/'nif_bridge_exports.c'),str(bridge/'nif_bridge_varargs.c'),'-o',str(out/'bridge.so')])
-receipt=out/'build.json';receipt.write_bytes(B(dict(Status='OWN_BUILD_NOT_INDEPENDENT_SOURCE_REVIEW',NativeSourceSha256=H(native),ImageSha256=H(out/'echo.so'),BridgeSha256=H(out/'bridge.so'),OtpVersion='29.1.1')))
+receipt=out/'build.json';receipt.write_bytes(B(dict(Status='OWN_BUILD_NOT_INDEPENDENT_SOURCE_REVIEW',NativeSourceSha256=H(native),ImageSha256=H(out/'echo.so'),BridgeSha256=H(out/'bridge.so'),OtpVersion='29.2.1')))
 execute('compile-original',[str(otp/'bin/erlc'),'-o',str(out),str(source)])
 rawroot=os.fsencode(out);rawdir=rawroot+b'/cwd-\xfe';os.mkdir(rawdir);rawfile=rawroot+b'/raw-\xff.so';shutil.copyfile(os.fsencode(out/'echo.so'),rawfile);shutil.copyfile(rawfile,rawdir+b'/raw-\xff.so')
 os.mkdir(rawroot+b'/target');os.mkdir(rawroot+b'/target/inner');os.symlink(b'target/inner',rawroot+b'/symlink');shutil.copyfile(rawfile,rawroot+b'/target/raw-\xff.so')

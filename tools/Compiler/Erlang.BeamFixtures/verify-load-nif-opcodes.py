@@ -49,7 +49,7 @@ def verify(output, expected_head, expected_run, expected_attempt):
     observed = read_json(root / 'load-nif-opcode-manifest.json')
     require(len(parent['Fixtures']) == 6 and parent['OriginalFixturesExecuted'] == 5, 'Retained baseline six/five contract')
     for value in (parent, observed):
-        require(value['SourcePin'] == contract['SourcePin'] and value['SourceTag'] == contract['SourceTag'] and value['InstalledVersion'] == '29.1.1', 'Pinned compiler identity')
+        require(value['SourcePin'] == contract['SourcePin'] and value['SourceTag'] == contract['SourceTag'] and value['InstalledVersion'] == '29.2.1', 'Pinned compiler identity')
     require(proof['SourceCommit'] == contract['SourcePin'] and proof['SourceTag'] == contract['SourceTag'] and proof['SourceBuildCompleted'] is True, 'Completed pinned source build')
     require(proof['HarnessCommit'] == expected_head and str(proof['RunId']) == str(expected_run) and str(proof['RunAttempt']) == str(expected_attempt), 'Original head/run/attempt binding')
     require(observed['InstalledOtpRoot'] == parent['InstalledOtpRoot'] == proof['InstalledOtpRoot'], 'Same installed compiler root')

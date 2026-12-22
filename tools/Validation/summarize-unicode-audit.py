@@ -23,8 +23,8 @@ assert catalog["ExportCount"] == 22
 for name, expected in catalog["Sources"].items():
     assert digest(root / name) == expected, f"Implementation source changed: {name}"
 provenance = read("provenance.json")
-assert provenance["Baseline"] == "OTP-29.1.1"
-assert provenance["Commit"] == "ad05823719d77c8faee87348ea39513d4e2f99c5"
+assert provenance["Baseline"] == "OTP-29.2.1"
+assert provenance["Commit"] == "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 assert provenance["ObserverSourceSha256"] == digest(root / "tools/Validation/Erlang.UnicodeCompatibility/unicode_port_cases.erl")
 assert provenance["ObserverBeamSha256"] == digest(directory / "unicode_port_cases.beam")
 assert provenance["CorpusSha256"] == digest(directory / "original.etf")
@@ -57,7 +57,7 @@ for backend in ("Managed", "Beam"):
         assert report["CompleteCorpus"] and report["Cases"] == report["Passed"]
         assert report["BackingMatched"] and report["BackingProbes"] == 29
         assert report["Failures"] == []
-        assert report["Backend"] == backend and report["Baseline"] == "OTP-29.1.1"
+        assert report["Backend"] == backend and report["Baseline"] == "OTP-29.2.1"
         assert report["Exports"] == 22
         assert report["CorpusSha256"] == digest(directory / corpus)
         assert report["ManagedAssemblySha256"] == stdlib_hash

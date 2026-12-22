@@ -25,6 +25,9 @@ public sealed class RuntimeLibraryModuleSnapshot
         Dependencies = Array.AsReadOnly(dependencies.OrderBy(value => value.Module, StringComparer.Ordinal).ToArray());
     }
 
+    /// <summary>External modules resolved through the registry outside this startup selection.</summary>
+    public IReadOnlyList<string> RegistryImports { get; internal init; } = Array.Empty<string>();
+
     public string Module { get; }
     public RuntimeModuleBackend Backend { get; }
     public ModuleCodeImage Image { get; }

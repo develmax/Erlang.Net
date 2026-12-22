@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 
 
 def load(name, path):
@@ -129,7 +129,7 @@ def main():
     owned, inventory = load('owned_family504', helpers/'owned.py'), load('inventory_family504', helpers/'bounded_inventory.py')
     decoder = load('decoder_family504', tool/'diagnostic_etf.py')
     provider = json.loads(args.provider_admission.read_bytes())
-    assert provider['SourceCommit'] == PIN and provider['ReleaseTag'] == 'OTP-29.1.1'
+    assert provider['SourceCommit'] == PIN and provider['ReleaseTag'] == 'OTP-29.2.1'
     installed = Path(provider['InstalledOtpRoot']).resolve()
     manifest = Path(provider['ExecutionManifestPath'])
     assert sha(manifest) == provider['ExecutionManifestSha256']

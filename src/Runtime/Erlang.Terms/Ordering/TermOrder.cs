@@ -40,6 +40,26 @@ public static class TermOrder
         );
     }
 
+    // erts_cmp returns the first inequality even when callers only need equality.
+    // Keep the sign and propagate the mode through the iterative comparison stack.
+    internal static int CompareInternal(
+        Term a,
+        Term b,
+        bool exact,
+        bool equalityOnly
+    )
+    {
+        NodeComparisonContext context = default;
+
+        return Math.Sign(ComparePurposeSnapshot(
+            a,
+            b,
+            exact,
+            ref context,
+            equalityOnly ? TermComparisonPurpose.NumericEquality : TermComparisonPurpose.Ordering
+        ));
+    }
+
     private static int CompareCurrent(
         Term a,
         Term b,
@@ -246,6 +266,9 @@ public static class TermOrder
 
                 return 0;
             case (BitString x, BitString y):
+                if (purpose == TermComparisonPurpose.NumericEquality && x.BitLength != y.BitLength)
+                    return x.BitLength.CompareTo(y.BitLength);
+
                 return x.CompareBits139(y);
             default:
                 throw new NotSupportedException();

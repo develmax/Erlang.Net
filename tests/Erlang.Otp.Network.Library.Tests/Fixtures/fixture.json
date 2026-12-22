@@ -1,6 +1,6 @@
 {
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "Compiler": "admitted official OTP29.1.1 erlc",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Compiler": "admitted official OTP29.2.1 erlc",
   "CompilerOptions": [
     "debug_info",
     "deterministic"
@@ -10,22 +10,22 @@
   "Caught": 55,
   "Serialization": "term_to_binary/2 with deterministic option; whole term",
   "Files": {
-    "original-values.etf": "CA9578D0D610E21090769B005B1F486588F3E9083F9ED07EF2336224A07398C2",
-    "otp_network472_observer.beam": "5DD97B26499C2DE7DD54A62AE5C2DECAD1AC9941E332AB4840D58CC1188B9574",
+    "original-values.etf": "997823D33E795D83E0E52F3D21A45C6E7CF968D867BDFAB60A8003588538E1FB",
+    "otp_network472_observer.beam": "4EE59F14274B04777C743B03E9E4CA283D8CAEDD3726D1E7BBDF9BD6A486CD3A",
     "otp_network472_observer.erl": "A02CACB1038E9C48B45EC2201B8B97D52A35767A26D5B6E003AB8DFCCA2BA9C2"
   },
   "CompilerBindings": [
     {
       "Path": "bin/erlc.exe",
-      "Sha256": "8F1CD8036F83AC45C4A3173DF965F6503059EB99E0C14322A5D376EDC8CF7769"
+      "Sha256": "9FBE9F7FE94654665AE3B20DC3108D7A0E91E40EE0CFB6B35459B89929232D4D"
     },
     {
-      "Path": "erts-17.1/bin/erlc.exe",
-      "Sha256": "8F1CD8036F83AC45C4A3173DF965F6503059EB99E0C14322A5D376EDC8CF7769"
+      "Path": "erts-17.1.4/bin/erlc.exe",
+      "Sha256": "9FBE9F7FE94654665AE3B20DC3108D7A0E91E40EE0CFB6B35459B89929232D4D"
     },
     {
-      "Path": "lib/compiler-10.0.6/ebin/compile.beam",
-      "Sha256": "142D29BF0A3C0395B432F20F2568AEC3C9ED749213D6957FDE7AE132F14B3A3B"
+      "Path": "lib/compiler-10.0.10/ebin/compile.beam",
+      "Sha256": "6CFC4D7A284E0BAB87D0C6EB1B239DCB07CDA6AFA46B428FB94C6264FD8B1D12"
     }
   ]
 }

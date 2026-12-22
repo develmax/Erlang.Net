@@ -95,7 +95,7 @@ summary = {'Baseline': catalog['Baseline'], 'OtpSourceCommit': catalog['Commit']
            'UniversalAllInputsOrPlatformsClaimed': False, 'MfaStatusesPromoted': 0}
 (out / 'audit-summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
 lines = ['# All 71 string API contracts', '',
-         'Pinned OTP 29.1.1; source commit `' + catalog['Commit'] + '`.', '',
+         'Pinned OTP 29.2.1; source commit `' + catalog['Commit'] + '`.', '',
          'Each row links a source clause review to actual complete outcomes for **each** selected backend.',
          'Counts include repeated smoke rows between bounded chunks. They are observations, not unique inputs',
          'or a proof over every possible term, host or resource limit. Compatibility statuses remain unchanged.', '',

@@ -8,7 +8,7 @@ import signal
 import subprocess
 import sys
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 FIXTURE_SHA = '1A0CD1D7C22C9404E352F3A1034FFC6C33EC660342F03D42E81811F7F1B2A8CB'
 CASES = ['tuple_empty', 'tuple_single', 'tuple_spill', 'list_empty', 'list_single', 'list_spill', 'pending_none', 'pending_raise_twice', 'pending_badarg_ignored', 'pending_detail', 'pending_badarg_then_raise', 'pending_raise_then_badarg', 'load_veto']
 OUTPUT = None

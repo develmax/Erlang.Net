@@ -5,8 +5,8 @@ import json
 import struct
 import zlib
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-TAG = 'OTP-29.1.1'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+TAG = 'OTP-29.2.1'
 AUTHORING_SHA256 = '371DE67C8D27EB2AC6196DEB3CDAA943088A1CD65855D30D5BFB279D39DC400E'
 VERSION = 131
 MAX_BYTES = 16 * 1024 * 1024
@@ -143,7 +143,7 @@ def verify(root, authoring_path, expected_head, expected_run, expected_attempt, 
     authoring = json_file(authoring_path)
     require(len(authoring['Cases']) == 24, 'Static24 declaration count')
     manifest = json_file(root / 'manifest.json')
-    require(manifest['SourcePin'] == PIN and manifest['SourceTag'] == TAG and manifest['InstalledVersion'] == '29.1.1', 'Original pin/version')
+    require(manifest['SourcePin'] == PIN and manifest['SourceTag'] == TAG and manifest['InstalledVersion'] == '29.2.1', 'Original pin/version')
     require(len(manifest['Fixtures']) == 6 and manifest['OriginalFixturesExecuted'] == 5, 'Retained six/five evidence')
     build_bytes = (root / 'source-build-evidence.json').read_bytes()
     build = json.loads(build_bytes)

@@ -21,7 +21,7 @@
 %% %CopyrightEnd%
 %%
 
-{"2.7.2",
+{"2.7.3",
  [
   {<<"0\\..*">>, [{restart_application, diameter}]},
   {<<"1\\..*">>, [{restart_application, diameter}]},

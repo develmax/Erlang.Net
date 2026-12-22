@@ -6,10 +6,10 @@ param(
 . "$PSScriptRoot/project-layout.ps1"
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1/bin/erl.exe','erts-17.1/bin/beam.smp.dll','lib/reltool-1.1/ebin/reltool_fgraph.beam','lib/reltool-1.1/ebin/reltool_fgraph_win.beam','lib/observer-2.19/ebin/observer_perf_wx.beam','lib/common_test-1.31.2/ebin/ct_property_test.beam','lib/stdlib-8.1/ebin/lists.beam','lib/stdlib-8.1/ebin/math.beam','lib/reltool-1.1/src/reltool_fgraph.erl','lib/reltool-1.1/src/reltool_fgraph.hrl') })
+$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1.4/bin/erl.exe','erts-17.1.4/bin/beam.smp.dll','lib/reltool-1.1/ebin/reltool_fgraph.beam','lib/reltool-1.1/ebin/reltool_fgraph_win.beam','lib/observer-2.19/ebin/observer_perf_wx.beam','lib/common_test-1.32/ebin/ct_property_test.beam','lib/stdlib-8.1.3/ebin/lists.beam','lib/stdlib-8.1.3/ebin/math.beam','lib/reltool-1.1/src/reltool_fgraph.erl','lib/reltool-1.1/src/reltool_fgraph.hrl') })
 if ($selected.Count -ne 11) { throw 'Original floating store execution/source bindings are incomplete' }
 foreach ($file in $selected) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $file.Path) -Algorithm SHA256).Hash -cne $file.Sha256) { throw "Original execution file changed: $($file.Path)" }

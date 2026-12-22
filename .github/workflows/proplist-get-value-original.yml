@@ -38,9 +38,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/pure-api-otp-source \
+          git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/pure-api-otp-source \
             2>&1 | tee artifacts/pure-api-original/clone.log
-          test "$(git -C artifacts/pure-api-otp-source rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+          test "$(git -C artifacts/pure-api-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
       - name: Build and seal one original OTP installation
         shell: bash
         run: |

@@ -2,7 +2,7 @@
 import argparse, hashlib, json
 from pathlib import Path
 
-PIN="ad05823719d77c8faee87348ea39513d4e2f99c5"
+PIN="6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 NAMES=["runtime/library412/real-re-core-original-whole-terms-and-stacks","runtime/library413/original-re8-inspect-internal-run-import-full-outcomes","runtime/native/regex485/binary-captures-whole-176"]
 MODES={"core411-values":16,"core411-stacks":80,"three413-values":42,"three413-stacks":210,"captures485-values":176}
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()

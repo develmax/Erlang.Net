@@ -11,7 +11,7 @@ import sys
 import threading
 import time
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL = 'tools/Runtime/Erlang.ResourceControls504Observations'
 FLAGS = ['+S', '1:1', '+SDcpu', '1:1', '+SDio', '1', '+A', '1']
 KEYS = ['run_queue', 'run_queue_lengths', 'run_queue_lengths_all',
@@ -196,7 +196,7 @@ def main():
     for row in build['InstalledFiles']:
         path = (install / row['Path']).resolve()
         require(path.is_relative_to(install) and sha(path) == row['Sha256'], 'installed file seal')
-    require(any(path.read_text().strip() == '29.1.1' for path in (install / 'releases').glob('*/OTP_VERSION')), 'installed OTP version')
+    require(any(path.read_text().strip() == '29.2.1' for path in (install / 'releases').glob('*/OTP_VERSION')), 'installed OTP version')
     headers = install / 'usr/include'
     for name in ['erl_nif.h', 'erl_nif_api_funcs.h']:
         require((headers / name).read_bytes() == (source / 'erts/emulator/beam' / name).read_bytes(), 'installed original header: ' + name)

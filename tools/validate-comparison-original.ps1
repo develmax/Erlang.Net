@@ -5,10 +5,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1/bin/erl.exe','erts-17.1/bin/beam.smp.dll','lib/compiler-10.0.6/ebin/compile.beam','lib/compiler-10.0.6/ebin/erl_bifs.beam','lib/compiler-10.0.6/ebin/beam_validator.beam','lib/compiler-10.0.6/ebin/beam_call_types.beam','lib/compiler-10.0.6/src/erl_bifs.erl','lib/compiler-10.0.6/src/beam_validator.erl','lib/compiler-10.0.6/src/beam_call_types.erl','lib/observer-2.19/ebin/crashdump_viewer.beam','lib/observer-2.19/src/crashdump_viewer.erl','lib/stdlib-8.1/ebin/lists.beam') })
+$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1.4/bin/erl.exe','erts-17.1.4/bin/beam.smp.dll','lib/compiler-10.0.10/ebin/compile.beam','lib/compiler-10.0.10/ebin/erl_bifs.beam','lib/compiler-10.0.10/ebin/beam_validator.beam','lib/compiler-10.0.10/ebin/beam_call_types.beam','lib/compiler-10.0.10/src/erl_bifs.erl','lib/compiler-10.0.10/src/beam_validator.erl','lib/compiler-10.0.10/src/beam_call_types.erl','lib/observer-2.19/ebin/crashdump_viewer.beam','lib/observer-2.19/src/crashdump_viewer.erl','lib/stdlib-8.1.3/ebin/lists.beam') })
 if ($selected.Count -ne 13) { throw 'Original comparison execution/source bindings are incomplete' }
 foreach ($file in $selected) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $file.Path) -Algorithm SHA256).Hash -cne $file.Sha256) { throw "Original execution file changed: $($file.Path)" }

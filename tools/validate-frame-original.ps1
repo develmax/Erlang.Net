@@ -5,10 +5,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1/bin/erl.exe','erts-17.1/bin/beam.smp.dll','lib/ssl-11.7.7/ebin/ssl_handshake.beam','lib/ssl-11.7.7/src/ssl_handshake.erl','lib/ssl-11.7.7/ebin/tls_v1.beam','lib/ssl-11.7.7/src/tls_v1.erl','lib/stdlib-8.1/ebin/lists.beam','lib/parsetools-2.8/ebin/leex.beam','lib/parsetools-2.8/src/leex.erl') })
+$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1.4/bin/erl.exe','erts-17.1.4/bin/beam.smp.dll','lib/ssl-11.8.1/ebin/ssl_handshake.beam','lib/ssl-11.8.1/src/ssl_handshake.erl','lib/ssl-11.8.1/ebin/tls_v1.beam','lib/ssl-11.8.1/src/tls_v1.erl','lib/stdlib-8.1.3/ebin/lists.beam','lib/parsetools-2.8/ebin/leex.beam','lib/parsetools-2.8/src/leex.erl') })
 if ($selected.Count -ne 10) { throw 'Original frame execution/source bindings are incomplete' }
 foreach ($file in $selected) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $file.Path) -Algorithm SHA256).Hash -cne $file.Sha256) { throw "Original execution file changed: $($file.Path)" }

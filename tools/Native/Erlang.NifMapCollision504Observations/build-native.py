@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 ROOT = Path(__file__).resolve().parents[3]
 
 def sha(path):
@@ -31,7 +31,7 @@ def main():
     assert native.is_relative_to(Path(__file__).parent) and erlang.is_relative_to(Path(__file__).parent)
     assert sha(native) == plan['NativeSourceSha256'] and sha(erlang) == plan['ErlangSourceSha256']
     provider = json.loads(Path(args.provider_admission).read_bytes())
-    assert provider['SourceCommit'] == PIN and provider['ReleaseTag'] == 'OTP-29.1.1'
+    assert provider['SourceCommit'] == PIN and provider['ReleaseTag'] == 'OTP-29.2.1'
     installed = Path(provider['InstalledOtpRoot']).resolve()
     headers = {}
     for row in plan['Headers']:

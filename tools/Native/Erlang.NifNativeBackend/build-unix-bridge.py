@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', type=Path, required=True)
     parser.add_argument('--otp-include', type=Path, required=True,
-                        help='Configured headers from pinned OTP-29.1.1, including erl_int_sizes_config.h')
+                        help='Configured headers from pinned OTP-29.2.1, including erl_int_sizes_config.h')
     parser.add_argument('--otp-source', type=Path, required=True,
                         help='Read-only OTP Git checkout containing the pinned reference commit')
     parser.add_argument('--output', type=Path, required=True)

@@ -3,7 +3,7 @@ using System.Reflection;
 internal static class InitProgressNames
 {
     internal const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string Status = "Status", Admission = "APPROVED_MANAGED_INIT582_POSITIVE", PinField = "Pin";
     internal const string JsonPath = "Path", Sha = "Sha256", Inputs = "Inputs", Files = "Files", Id = "Id";
     internal const string Artifacts = "Artifacts", Images = "Images", Library = "Library", Beams = "Beams";

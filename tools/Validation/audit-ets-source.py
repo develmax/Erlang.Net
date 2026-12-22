@@ -8,7 +8,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 source = subprocess.check_output(
-    ["git", "-C", str(root.parent / "otp"), "show", "OTP-29.1.1:lib/stdlib/src/ets.erl"]
+    ["git", "-C", str(root.parent / "otp"), "show", "OTP-29.2.1:lib/stdlib/src/ets.erl"]
 )
 text = source.decode("utf-8")
 exports = sorted({(name, int(arity)) for block in re.findall(r"-export\(\[(.*?)\]\)\.", text, re.S)
@@ -17,8 +17,8 @@ clauses = [{"function": match.group(1), "line": text.count("\n", 0, match.start(
            for match in re.finditer(r"^(\w+)\(.*?\)\s*(?:when[^.]*?)?->", text, re.M)]
 dependencies = sorted(set(re.findall(r"\b([a-z][a-z_0-9]*):[a-z][a-z_0-9]*\(", text)))
 report = {
-    "Baseline": "OTP-29.1.1",
-    "Commit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+    "Baseline": "OTP-29.2.1",
+    "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
     "SourceSha256": hashlib.sha256(source).hexdigest().upper(),
     "Exports": [{"Name": name, "Arity": arity} for name, arity in exports],
     "ExportCount": len(exports), "Clauses": clauses, "MentionedDependencies": dependencies,

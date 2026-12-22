@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 65
     env:
       EXPECTED_HEAD: ${{ inputs.expected_head || github.event.pull_request.head.sha || github.sha }}
-      OTP_PIN: ad05823719d77c8faee87348ea39513d4e2f99c5
+      OTP_PIN: 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
       ORIGINAL_PLAN: AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61
       GC_INPUTS: 16611A668636DB591CD85CE4E77ADE86ABA33152D7726DE8584036DD8F9ABDE9
       ERLC_USE_SERVER: 'false'
@@ -73,7 +73,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --single-branch --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/native-gc825/otp-source > artifacts/native-gc825/ci/clone.log 2>&1
+          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/native-gc825/otp-source > artifacts/native-gc825/ci/clone.log 2>&1
           test "$(git -C artifacts/native-gc825/otp-source rev-parse HEAD)" = "$OTP_PIN"
       - name: Build one source-bound original runtime with existing reviewed helper
         id: original-build
