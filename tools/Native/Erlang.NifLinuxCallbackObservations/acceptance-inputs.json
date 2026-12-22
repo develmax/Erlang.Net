@@ -3,19 +3,19 @@
   "OriginalPlanSha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646",
   "N1BuildPlanSha256": "9A82ADBE5D2EAC9881A3C2205C924596C8ABD4B88410A4311707A775434A5B12",
   "FixtureManifests": {
-    "Erlang.NifMapSizeOriginalObservations": "1461C1FB4C585C9F0343A01ADA5602900D0DE111D699F814CDF2CED558210B84",
-    "Erlang.NifMakeReferenceOriginalObservations": "71D3D73D74898255AE6A12D465556818578EAFB06951268ECFBF91E7FA1132A7"
+    "Erlang.NifMapSizeOriginalObservations": "68364D94860791A46ED33E3644D70F3F5FC2F4AE3A69DF726F12C6440F2B7158",
+    "Erlang.NifMakeReferenceOriginalObservations": "CEC2066117AC54496EF936C47BBF05E8257468313275379CA3C12572F859FC49"
   },
   "Files": [
     {
       "Path": ".github/workflows/nif-make-reference-original.yml",
       "Bytes": 5196,
-      "Sha256": "95FB20C69F8CB5BA14121A42E8C03C4F53DB09B3D7908885EF11ABB7703B1B65"
+      "Sha256": "A75C3F2C6BBB569BA9B504FCAD096948B7983661B9EA5E9EE6B020A3DD10DA56"
     },
     {
       "Path": ".github/workflows/nif-map-size-original.yml",
       "Bytes": 5085,
-      "Sha256": "03F34AD55AB7034871BE761FA9110CCD7FB9F9DB167D393632CD3D0B361A775F"
+      "Sha256": "690A98019B35D45746DD610C30FF426A8D7908A67E743EEC4E90370B3A4C3D97"
     },
     {
       "Path": ".github/workflows/scheduler-affinity-original.yml",
@@ -65,7 +65,7 @@
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/manifest.json",
       "Bytes": 7701,
-      "Sha256": "2F7562A42443DB0663FB2748577F0B03197D60E664A6616AA2BDFF068BBA072F"
+      "Sha256": "BEA553AE68F4DBFE48721F5C02173C25A673A037200D66EDDCC41FD98DE14182"
     },
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/native/entry_alpha.c",
@@ -125,7 +125,7 @@
     {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/acceptance.py",
       "Bytes": 13236,
-      "Sha256": "5A4F7221E81CF82DBED6317BFEBAD07B2D0EB8638C3A419BC81798A582C6A4A5"
+      "Sha256": "C9A5F8C9506AF7FF2EA880646D733DF38735C2A49DD0A43A6322F0BEC563AE2B"
     },
     {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/compare.py",
@@ -175,7 +175,7 @@
     {
       "Path": "tools/Native/Erlang.NifMakeReferenceOriginalObservations/manifest.json",
       "Bytes": 7746,
-      "Sha256": "71D3D73D74898255AE6A12D465556818578EAFB06951268ECFBF91E7FA1132A7"
+      "Sha256": "CEC2066117AC54496EF936C47BBF05E8257468313275379CA3C12572F859FC49"
     },
     {
       "Path": "tools/Native/Erlang.NifMakeReferenceOriginalObservations/native/entry_fixture_names.h",
@@ -230,7 +230,7 @@
     {
       "Path": "tools/Native/Erlang.NifMapSizeOriginalObservations/manifest.json",
       "Bytes": 7767,
-      "Sha256": "1461C1FB4C585C9F0343A01ADA5602900D0DE111D699F814CDF2CED558210B84"
+      "Sha256": "68364D94860791A46ED33E3644D70F3F5FC2F4AE3A69DF726F12C6440F2B7158"
     },
     {
       "Path": "tools/Native/Erlang.NifMapSizeOriginalObservations/native/entry_fixture_names.h",

@@ -26,6 +26,21 @@ Confirm-Rejection apply $changed $Checkout
 Assert-Transfer (!(Test-Path $Checkout)) 'Created checkout after digest mismatch'
 dotnet $Tool apply $Work $Checkout
 Assert-Transfer ($LASTEXITCODE -eq 0 -and (git -C $Checkout write-tree) -eq $bundle.tree) 'Wrong target'
+$examples = git -C "$Work/repo" ls-files -- ':(glob)examples/**/*.csproj'
+Assert-Transfer ($LASTEXITCODE -eq 0 -and $examples.Count -gt 0) 'Missing example projects'
+$verifiedImages = 0
+foreach ($relative in $examples) {
+    $project = Join-Path $Checkout $relative
+    Assert-Transfer ((Get-FileHash $project).Hash -eq (Get-FileHash "$Work/repo/$relative").Hash) $relative
+    [xml]$xml = Get-Content -LiteralPath $project -Raw
+    foreach ($item in $xml.SelectNodes('//ErlangLibrary[@Image and @Sha256]')) {
+        $image = Join-Path (Split-Path -Parent $project) $item.Image
+        Assert-Transfer ((Get-FileHash -LiteralPath $image).Hash -eq $item.Sha256) $image
+        $verifiedImages++
+    }
+}
+Assert-Transfer ($verifiedImages -gt 0) 'No example BEAM bindings checked'
+Write-Output "Checked $verifiedImages BEAM bindings in the applied checkout"
 Confirm-Rejection apply $Work $Checkout
 $pin = "$Checkout/reference-baseline.json"
 $bytes = [IO.File]::ReadAllBytes($pin)

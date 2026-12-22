@@ -100,3 +100,5 @@ dotnet $tool rollback $work C:/work/otp-inspection
 ```
 
 The tool checks the patch digest, dedicated checkout marker, detached HEAD, clean worktree and exact Git trees in both directions. Rollback reverses tracked changes. It does not remove ignored build products. The command never advances a branch or publishes a package. The bundle always records promotionReady=false. A trusted reviewer must address remaining gates before any baseline change.
+
+The bundle includes refreshed example project files. The transfer test compares every applied project with its prepared copy and checks each declared BEAM image digest against the applied tree before rollback. To exercise the consumers, apply the patch in a fresh inspection checkout and run `dotnet run --project examples/HelloOtpLibraries`, `dotnet run --project examples/HelloOtpString` and `dotnet run --project examples/HelloOtpUnicode` from that checkout.
