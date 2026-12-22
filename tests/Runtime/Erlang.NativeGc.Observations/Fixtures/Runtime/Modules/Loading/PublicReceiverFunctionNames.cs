@@ -17,7 +17,7 @@ internal static class PublicReceiverFunctionNames
     internal const string RecordField = "value";
     internal const string BeamModule = "beam_fixture_closure";
     internal const string BeamResource = "Erlang.Tests.PublicReceiver414.beam_fixture_closure.beam";
-    internal const string BeamHash = "99A54BA32C5BD185F23550303E7036F451D52609376D8A738CF19EA3BBDD76F9";
+    internal const string BeamHash = "FD49A3886DB38D91D5C65D92C16C03A637E5F12F8BDA5239F9DDAB907111C82C";
     internal const int BeamArgument = 7;
     internal const int BeamResult = Value + BeamArgument;
     internal const string StoredIdentity = "StoredLocalIdentity";
