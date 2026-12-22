@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2652 - Local and packaged library requirements
+
+Hosts now combine evaluated ProjectReference requirements and NuGet package declarations. Local, installed, mixed and local-again runs agreed on the OTP plan and application result. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
 ## Part 2651 - Transitive OTP requirements
 
 Library packages now carry OTP declarations. The application resolves transitive requirements and can override OTP and user modules individually. Installed checks cover Erlang and C# hosts and conflict handling. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).

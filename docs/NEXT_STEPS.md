@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2652 - Local and packaged library requirements
+
+Extend testing to central versions, locked restore and solution-level static graph restore. Validate framework-specific project selection before supporting additional target frameworks. Explicit on_load ordering and native providers remain separate work. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
 ## Part 2651 - Transitive OTP requirements
 
 Exercise additional restore modes including solution-wide static graphs, central versions and locked restore. Extend declarative requirements to unpacked ProjectReference libraries. Explicit on_load ordering and native dependencies remain independent work. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).

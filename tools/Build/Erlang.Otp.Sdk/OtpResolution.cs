@@ -19,7 +19,7 @@ internal static class OtpResolution
         var origins = roots.Keys.ToDictionary(name => name, _ => "project", StringComparer.Ordinal);
         if (assets != null)
         {
-            var inherited = OtpRequirements.Read(assets, framework!)
+            var inherited = OtpRequirements.Read(assets, framework!, Path.Combine(dir, "project-manifests.txt"))
                 .Select(r => new { r.Package, r.Name, r.Backend }).ToArray();
             Write("inherited.json", JsonSerializer.Serialize(inherited, new JsonSerializerOptions { WriteIndented = true }));
             foreach (var group in inherited.GroupBy(r => r.Name))

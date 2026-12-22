@@ -92,7 +92,33 @@ Here queue runs on Beam, its lists dependency runs on Clr, and the imported user
 * ErlangModuleOverride takes precedence over the runtime --erlang-backend flag and the library default. It chooses among the user module implementations already delivered. To allow either choice ship Both or reference a split family containing both. An unavailable module or representation fails at startup. Duplicate or invalid override declarations fail at build.
 * Per-module execution choices cannot remove an engine explicitly required by a user assembly. When switching an OTP module, the host recomputes dependencies and drops unneeded OTP variants. Use a new publish directory to check the resulting file set.
 
-The SDK runs an isolated NuGet discovery restore for an executable with user packages. It reads the selected package versions in the target framework graph and loads each package manifest once, including packages reached along several paths. The final restore adds the selected OTP dependencies. A normal build reads the final assets file. After changing references or backend pins, restore before using --no-restore. The intermediate discovery files live under obj/otp-discovery. The final host must opt into Erlang.Otp.Sdk. Old packages without manifests and unpacked ProjectReference libraries need explicit host declarations. These examples target net10.0 with standard PackageReference restore.
+The SDK runs an isolated NuGet discovery restore for an executable with project or user package references. It reads the selected versions in the target framework graph and loads each declaration once, including dependencies reached along several paths. The final restore adds the selected OTP dependencies. A normal build reads the final assets file. After changing references or backend pins, restore before using --no-restore. The intermediate discovery files live under obj/otp-discovery. The final host must opt into Erlang.Otp.Sdk. Older packages without manifests and libraries without the declaration target need explicit host items for their own requirements. These examples target net10.0 with standard PackageReference restore.
+
+## Switch between a local project and a package
+
+Use the same OTP SDK version in the application and in each library declaring requirements. A library can use Erlang.Net.Sdk or Microsoft.NET.Sdk. Intermediate projects without requirements can use the ordinary .NET SDK. Put the reference choice in the consuming project.
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="../Middle/Middle.erlproj"
+                    Condition="'$(UseLocalLibraries)' == 'true'" />
+  <PackageReference Include="Demo.Middle" Version="1.0.0"
+                    Condition="'$(UseLocalLibraries)' != 'true'" />
+  <ErlangOtp Include="lists" Backend="Clr" />
+  <ErlangModuleOverride Include="leaf" Backend="Beam" />
+</ItemGroup>
+```
+
+```powershell
+dotnet publish App.erlproj -c Release -p:UseLocalLibraries=true -o ../out/local
+dotnet publish App.erlproj -c Release -p:UseLocalLibraries=false -o ../out/package
+```
+
+The switch is an ordinary MSBuild property defined by these conditions. Pass it to both restore and build if using separate commands. Switching references needs a new restore. The examples use implicit restore and separate publish directories. They do not require deleting obj. Configure the local library with the package's PackageId and Version to keep the same provenance labels. Keep the library's declarations and available user module formats aligned with the package version you are comparing.
+
+The SDK walks the framework graph selected by NuGet. For each local project it asks MSBuild for GetErlangOtpRequirements, the same target used during pack. A project without this target contributes no declarations of its own. Its transitive dependencies are still visited. Local declarations respect evaluated conditions and imports. The host reads only the manifests returned for the active projects. It never scans arbitrary obj folders for old requirements. This supports an all-local chain, packages behind local projects and a mix of local and packaged roots. A shared dependency contributes once. Conflict rules and application pins are identical for both sources.
+
+For diagnostics, the existing Package field in inherited.json identifies each selected NuGet graph node by ID and version, including projects. project-manifests.txt maps active local project files to declaration files under obj. Keep this path index local. The package contains only the library's portable OTP declaration alongside its usual NuGet assets. See [the switching test](../tools/validate-otp-switch.ps1).
 
 ## How restore works
 
@@ -125,6 +151,7 @@ Build and pack the [base feed](ERLANG_SDK.md) with the original OTP packages ena
 ./tools/pack-otp.ps1 -OtpRoot $Installation -OtpRepository $OtpCheckout -Feed artifacts/erlang-feed
 ./tools/validate-otp-packages.ps1 -Feed artifacts/erlang-feed
 ./tools/validate-otp-transitive.ps1 -Feed artifacts/erlang-feed
+./tools/validate-otp-switch.ps1 -Feed artifacts/erlang-feed
 ```
 
-An existing verified release preparation directory containing headers and public-key can be passed via -PreparedRoot instead of -OtpRepository. The pack script verifies the pinned queue, compiles the source corpus, checks generated outputs and validates original image bytes and CLR identities before adding 71 local archives. No upload step is included. See [package evidence](validation/part-2650/README.md) and [transitive restore checks](validation/part-2651/README.md).
+An existing verified release preparation directory containing headers and public-key can be passed via -PreparedRoot instead of -OtpRepository. The pack script verifies the pinned queue, compiles the source corpus, checks generated outputs and validates original image bytes and CLR identities before adding 71 local archives. No upload step is included. See [package evidence](validation/part-2650/README.md), [transitive restore checks](validation/part-2651/README.md) and [project switching checks](validation/part-2652/README.md).

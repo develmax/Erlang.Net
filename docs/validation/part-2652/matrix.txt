@@ -1,0 +1,18 @@
+PASS Managed lists/Managed,queue/Managed 5 [e,d,c,b,a] normal
+PASS Beam lists/Beam,queue/Beam 5 [e,d,c,b,a] normal
+PASS Clr lists/Clr,queue/Clr 5 [e,d,c,b,a] normal
+PASS Clr-Beam lists/Beam,queue/Clr 5 [e,d,c,b,a] normal
+PASS Beam-Clr lists/Clr,queue/Beam 5 [e,d,c,b,a] normal
+PASS Clr-Managed lists/Managed,queue/Clr 5 [e,d,c,b,a] normal
+PASS Beam-Managed lists/Managed,queue/Beam 5 [e,d,c,b,a] normal
+PASS Managed-Clr lists/Clr,queue/Managed 5 [e,d,c,b,a] normal
+PASS Managed-Beam lists/Beam,queue/Managed 5 [e,d,c,b,a] normal
+PASS ManagedGraph erl_comment_scan/Managed,lists/Managed,string/Managed,unicode/Managed,unicode_util/Managed
+PASS Cycle lists/Beam,maps/Beam,proplists/Beam,sets/Beam
+PASS Erlang 3
+PASS Meta lists/Managed
+PASS MixedGraph lists/Clr,string/Managed,unicode/Managed,unicode_util/Managed
+PASS External rejected
+PASS Missing rejected
+PASS Unavailable rejected
+PASS Conflict rejected

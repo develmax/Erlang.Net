@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2652 - Local and packaged library requirements
+
+Projects that do not expose OTP declarations contribute only the requirements of their selected dependencies. The host still needs explicit items for undeclared calls. A local project can differ from a released package if its version, evaluated conditions or available implementations have changed. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
 ## Part 2651 - Transitive OTP requirements
 
 Only packaged requirements for the selected target framework participate. Unpacked project declarations, older packages without manifests and dynamic module calls require explicit host items. Selecting a user implementation cannot synthesize a format absent from the referenced assemblies. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).

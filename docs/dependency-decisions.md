@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2652 - Local and packaged library requirements
+
+Reused MSBuild target outputs, package restore and the existing OTP JSON format. The local path index stays under obj. No new external dependencies or license changes. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
 ## Part 2651 - Transitive OTP requirements
 
 Use the existing .NET SDK NuGet restore and System.Text.Json. A private discovery graph in obj supplies manifests before the final host restore. Libraries publish declarative JSON with their package. No new runtime dependency or package feed is required. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).

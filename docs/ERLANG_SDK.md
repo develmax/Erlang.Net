@@ -4,6 +4,8 @@ The local SDK builds pure Erlang projects with the repository compiler. The refe
 
 For per-module Managed, Clr and Beam dependencies, see [OTP application packages](OTP_PACKAGES.md).
 
+A local ProjectReference and an installed PackageReference use the same OTP requirements. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) for conditional references and commands.
+
 ## Package the solution locally
 
 Run the two commands in order. The pack project consumes the existing configuration outputs. The default path is artifacts/erlang-feed. Pass -p:IncludeOriginalOtp=false on the second command to omit the original OTP application packages.

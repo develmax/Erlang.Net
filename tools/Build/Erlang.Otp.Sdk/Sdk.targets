@@ -4,15 +4,23 @@
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackErlangOtpRequirements</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>
 
-  <!-- Only the host chooses concrete packages. Libraries carry their own declarations. -->
-  <Target Name="PackErlangOtpRequirements" Condition="'$(OutputType)' == 'Library' And '@(ErlangOtp)' != ''" DependsOnTargets="ResolveErlangOtp">
+  <!-- A project reference exposes exactly the declaration that Pack would ship. -->
+  <Target Name="GetErlangOtpRequirements" Returns="@(_OtpManifest)"
+          Condition="'$(OutputType)' == 'Library' And '@(ErlangOtp)' != ''" DependsOnTargets="ResolveErlangOtp">
     <ItemGroup>
-      <TfmSpecificPackageFile Include="$(_OtpDir)requirements.json" PackagePath="erlang/$(TargetFramework)/otp.v1.json" />
+      <_OtpManifest Include="$(_OtpDir)requirements.json" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Only the host chooses concrete packages. Libraries carry their own declarations. -->
+  <Target Name="PackErlangOtpRequirements" DependsOnTargets="GetErlangOtpRequirements">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="@(_OtpManifest)" PackagePath="erlang/$(TargetFramework)/otp.v1.json" />
     </ItemGroup>
   </Target>
 
   <Target Name="ResolveErlangOtp" BeforeTargets="CollectPackageReferences;PrepareForBuild"
-          Condition="'$(_OtpDiscovery)' == '' And '$(TargetFramework)' != '' And ('@(ErlangOtp)' != '' Or ('$(OutputType)' != 'Library' And '@(PackageReference)' != ''))">
+          Condition="'$(_OtpDiscovery)' == '' And '$(TargetFramework)' != '' And ('@(ErlangOtp)' != '' Or ('$(OutputType)' != 'Library' And ('@(PackageReference)' != '' Or '@(ProjectReference)' != '')))">
     <PropertyGroup>
       <_OtpDir>$(IntermediateOutputPath)otp/</_OtpDir>
       <_OtpTool>$(MSBuildThisFileDirectory)../tools/Erlang.Otp.Sdk.dll</_OtpTool>
@@ -27,13 +35,28 @@
     <ItemGroup>
       <_OtpUserPackage Include="@(PackageReference)" Exclude="Erlang.Net.Runtime;Erlang.Net.Runtime.Clr;Erlang.Net.Runtime.Core" />
     </ItemGroup>
-    <PropertyGroup Condition="'$(ExcludeRestorePackageImports)' == 'true'">
+    <PropertyGroup Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true'">
       <_OtpAssets>-</_OtpAssets>
-      <_OtpAssets Condition="'@(_OtpUserPackage)' != ''">$(MSBuildProjectExtensionsPath)otp-discovery/project.assets.json</_OtpAssets>
+      <_OtpAssets Condition="('@(_OtpUserPackage)' != '' Or '@(ProjectReference)' != '')">$(MSBuildProjectExtensionsPath)otp-discovery/project.assets.json</_OtpAssets>
     </PropertyGroup>
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore"
-             Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true' And '@(_OtpUserPackage)' != ''"
+             Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true' And '$(_OtpAssets)' != '-'"
              Properties="_OtpDiscovery=$(MSBuildProjectFullPath);RestoreRecursive=false;RestorePackagesWithLockFile=false;RestoreLockedMode=false;NuGetLockFilePath=$(MSBuildProjectExtensionsPath)otp-discovery/packages.lock.json" />
+    <!-- Use the selected NuGet graph, including projects behind ordinary SDK libraries. -->
+    <PropertyGroup Condition="'$(OutputType)' != 'Library' And '@(ProjectReference)' != ''">
+      <_OtpProjectList>$(_OtpDir)projects.txt</_OtpProjectList>
+    </PropertyGroup>
+    <Exec Condition="'$(_OtpProjectList)' != ''"
+          Command="dotnet &quot;$(_OtpTool)&quot; projects &quot;$(_OtpAssets)&quot; &quot;$(TargetFramework)&quot; &quot;$(_OtpProjectList)&quot;" />
+    <ReadLinesFromFile File="$(_OtpProjectList)" Condition="'$(_OtpProjectList)' != ''">
+      <Output TaskParameter="Lines" ItemName="_OtpProjects" />
+    </ReadLinesFromFile>
+    <MSBuild Projects="@(_OtpProjects)" Targets="GetErlangOtpRequirements" SkipNonexistentTargets="true" RebaseOutputs="true"
+             Condition="'@(_OtpProjects)' != ''" Properties="TargetFramework=$(TargetFramework)">
+      <Output TaskParameter="TargetOutputs" ItemName="_OtpLocal" />
+    </MSBuild>
+    <WriteLinesToFile File="$(_OtpDir)project-manifests.txt" Condition="'$(OutputType)' != 'Library'"
+                      Lines="v1;@(_OtpLocal->'%(MSBuildSourceProjectFile)|%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <Exec Condition="'$(OutputType)' != 'Library'" Command="dotnet &quot;$(_OtpTool)&quot; resolve &quot;$(_OtpDir)requests.txt&quot; &quot;$(_OtpAssets)&quot; &quot;$(TargetFramework)&quot;" />
     <ReadLinesFromFile File="$(_OtpDir)packages.txt" Condition="'$(OutputType)' != 'Library'">
       <Output TaskParameter="Lines" ItemName="_OtpPackages" />

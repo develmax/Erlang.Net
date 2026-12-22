@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2652 - Local and packaged library requirements
+
+Use the NuGet framework graph as the only list of active projects and packages. MSBuild evaluates local declarations via the pack target. Merge both inputs under the selected identity and version before computing implementation dependencies. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
 ## Part 2651 - Transitive OTP requirements
 
 Use the NuGet-selected graph for transitive declarations. A host pin wins over library requests. Two distinct concrete requests fail without a decision. A separate ErlangModuleOverride chooses a delivered user module implementation before considering the launch flag. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).

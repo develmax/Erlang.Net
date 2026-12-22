@@ -16,6 +16,9 @@ try
         case ["declare", var declaration]:
             OtpResolution.Resolve(declaration);
             break;
+        case ["projects", var graph, var target, var list]:
+            OtpRequirements.WriteProjects(graph, target, list);
+            break;
         case ["resolve", var input, var assets, var framework]:
             OtpResolution.Resolve(input, assets, framework);
             break;

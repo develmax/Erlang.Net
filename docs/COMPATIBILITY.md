@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2652 - Local and packaged library requirements
+
+Verified ordinary net10.0 Erlang and C# projects on Windows with the paired OTP SDK. Library projects exposing GetErlangOtpRequirements can be substituted for matching packages. No runtime or OTP compatibility classification changes. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
 ## Part 2651 - Transitive OTP requirements
 
 The .NET 10 SDK consumes versioned OTP requirements from packages in the resolved NuGet graph. Existing libraries without declarations still need explicit OTP items in the host. Runtime APIs and OTP compatibility classifications are unchanged. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
