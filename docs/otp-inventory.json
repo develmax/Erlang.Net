@@ -1,6 +1,6 @@
 {
-  "Tag": "OTP-29.1.1",
-  "Commit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Tag": "OTP-29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Scope": "Production .erl sources under lib/**/src and erts/**/src; explicit exports before Erlang preprocessing",
   "Modules": [
     {
@@ -8081,7 +8081,7 @@
       "Exports": [
         {
           "Name": "opt_start",
-          "Arity": 2,
+          "Arity": 3,
           "Status": "Not started"
         },
         {
@@ -12816,6 +12816,11 @@
         {
           "Name": "start",
           "Arity": 0,
+          "Status": "Not started"
+        },
+        {
+          "Name": "start",
+          "Arity": 1,
           "Status": "Not started"
         }
       ],
@@ -20843,6 +20848,11 @@
           "Status": "Not started"
         },
         {
+          "Name": "cmp_term",
+          "Arity": 4,
+          "Status": "Not started"
+        },
+        {
           "Name": "map_to_tuple_keys",
           "Arity": 1,
           "Status": "Not started"
@@ -24710,6 +24720,11 @@
           "Name": "connection_tokens",
           "Arity": 1,
           "Status": "Not started"
+        },
+        {
+          "Name": "strip_ctl_chars",
+          "Arity": 1,
+          "Status": "Not started"
         }
       ],
       "Behaviours": [],
@@ -26201,6 +26216,11 @@
         {
           "Name": "socket_ownership_transfered",
           "Arity": 3,
+          "Status": "Not started"
+        },
+        {
+          "Name": "get_esi_headers",
+          "Arity": 0,
           "Status": "Not started"
         },
         {
@@ -51164,6 +51184,21 @@
           "Status": "Not started"
         },
         {
+          "Name": "sig_algs_match",
+          "Arity": 2,
+          "Status": "Not started"
+        },
+        {
+          "Name": "sig_alg_matches_key",
+          "Arity": 3,
+          "Status": "Not started"
+        },
+        {
+          "Name": "same_sig_alg",
+          "Arity": 4,
+          "Status": "Not started"
+        },
+        {
           "Name": "prepare_for_next_cert",
           "Arity": 2,
           "Status": "Not started"
@@ -62246,6 +62281,11 @@
           "Status": "Not started"
         },
         {
+          "Name": "process_incoming_msg",
+          "Arity": 6,
+          "Status": "Not started"
+        },
+        {
           "Name": "generate_outgoing_msg",
           "Arity": 5,
           "Status": "Not started"
@@ -69686,7 +69726,7 @@
       "Exports": [
         {
           "Name": "trusted_cert_and_paths",
-          "Arity": 4,
+          "Arity": 5,
           "Status": "Not started"
         },
         {
@@ -70762,6 +70802,11 @@
           "Status": "Not started"
         },
         {
+          "Name": "server_key_signature_algorithm",
+          "Arity": 3,
+          "Status": "Not started"
+        },
+        {
           "Name": "verify_signature",
           "Arity": 5,
           "Status": "Not started"
@@ -70898,7 +70943,7 @@
         },
         {
           "Name": "select_session",
-          "Arity": 8,
+          "Arity": 9,
           "Status": "Not started"
         },
         {
@@ -71560,6 +71605,11 @@
           "Status": "Not started"
         },
         {
+          "Name": "drop_aead_handles",
+          "Arity": 1,
+          "Status": "Not started"
+        },
+        {
           "Name": "cipher",
           "Arity": 4,
           "Status": "Not started"
@@ -71760,7 +71810,7 @@
         },
         {
           "Name": "server_select_session",
-          "Arity": 5,
+          "Arity": 6,
           "Status": "Not started"
         },
         {
@@ -72235,23 +72285,13 @@
       "Source": "lib/ssl/src/tls_client_ticket_store.erl",
       "Exports": [
         {
-          "Name": "find_ticket",
+          "Name": "find_ticket_candidates",
           "Arity": 5,
           "Status": "Not started"
         },
         {
-          "Name": "get_tickets",
+          "Name": "take_ticket",
           "Arity": 2,
-          "Status": "Not started"
-        },
-        {
-          "Name": "lock_tickets",
-          "Arity": 2,
-          "Status": "Not started"
-        },
-        {
-          "Name": "remove_tickets",
-          "Arity": 1,
           "Status": "Not started"
         },
         {
@@ -72262,16 +72302,6 @@
         {
           "Name": "store_ticket",
           "Arity": 4,
-          "Status": "Not started"
-        },
-        {
-          "Name": "unlock_tickets",
-          "Arity": 2,
-          "Status": "Not started"
-        },
-        {
-          "Name": "update_ticket",
-          "Arity": 2,
           "Status": "Not started"
         },
         {
@@ -72554,6 +72584,11 @@
         },
         {
           "Name": "downgrade",
+          "Arity": 3,
+          "Status": "Not started"
+        },
+        {
+          "Name": "mark_auth_tightened",
           "Arity": 3,
           "Status": "Not started"
         }
@@ -72915,7 +72950,12 @@
           "Status": "Not started"
         },
         {
-          "Name": "get_tls_handshakes",
+          "Name": "assemble_tls_handshakes",
+          "Arity": 4,
+          "Status": "Not started"
+        },
+        {
+          "Name": "assemble_server_hello",
           "Arity": 4,
           "Status": "Not started"
         },
@@ -73726,12 +73766,12 @@
         },
         {
           "Name": "new",
-          "Arity": 4,
+          "Arity": 6,
           "Status": "Not started"
         },
         {
           "Name": "use",
-          "Arity": 4,
+          "Arity": 5,
           "Status": "Not started"
         },
         {
@@ -82115,7 +82155,22 @@
         },
         {
           "Name": "print",
+          "Arity": 2,
+          "Status": "Not started"
+        },
+        {
+          "Name": "print",
           "Arity": 4,
+          "Status": "Not started"
+        },
+        {
+          "Name": "bprint",
+          "Arity": 1,
+          "Status": "Not started"
+        },
+        {
+          "Name": "bprint",
+          "Arity": 2,
           "Status": "Not started"
         },
         {
@@ -90493,7 +90548,7 @@
           "Status": "Not started"
         },
         {
-          "Name": "replace_val",
+          "Name": "replace_val_r",
           "Arity": 3,
           "Status": "Not started"
         },
@@ -211523,7 +211578,7 @@
     },
     {
       "Name": "erts_internal:cmp_term",
-      "Arity": 2,
+      "Arity": 4,
       "Status": "Not started"
     },
     {

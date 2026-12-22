@@ -23392,6 +23392,17 @@
     },
     {
       "Module": "erts_internal",
+      "Function": "cmp_term",
+      "Arity": 4,
+      "Status": "Needs verification",
+      "Scope": "OTP 29.2.1 internal comparison with exact and equality-only flags. Tested directly and against ERTS on a finite term matrix.",
+      "Evidence": [],
+      "Limits": [
+        "Full term-domain and scheduler behavior remains unverified."
+      ]
+    },
+    {
+      "Module": "erts_internal",
       "Function": "map_next",
       "Arity": 3,
       "Status": "Needs verification",
