@@ -13,7 +13,7 @@ internal static class NativeMetadataImageNames
     internal const string FileName = "erlang.erl";
     internal const string LineChunk = "Line";
     internal const string Error = "Selected original native metadata mismatch";
-    internal const int HelperLine = 13495;
+    internal const int HelperLine = 13514;
     internal const int FormHeader = 12;
     internal const int ChunkHeader = 8;
     internal const int WordBytes = 4;
