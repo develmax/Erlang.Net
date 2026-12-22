@@ -35,7 +35,8 @@ internal static class BeamExternalImports
             || module == BeamRegisterNames.OsModule && function == BeamRegisterNames.GetEnvironment && arity == 1
             || module == ListModuleNames.Module && (function == ListModuleNames.Reverse || function == ListModuleNames.Member) && arity == 2
             || code.RegistryModuleDependencies.Contains(module);
-        supported |= MapNativeBridge.IsCompilerHelper(module, function, arity);
+        supported |= MapNativeBridge.IsCompilerHelper(module, function, arity)
+            || MapNativeBridge.IsComparisonWrapper(module, function, arity);
         if (!supported)
             throw new NotSupportedException(BeamOnLoadDiagnostics.UnknownImport);
 

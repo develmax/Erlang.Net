@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2642 - OTP candidate checks
+
+Resolve the remaining [candidate gates](validation/part-2642/README.md), reproduce all observer fixtures and review the frozen backend variant before any baseline change. Keep the shipped and recompiled BEAM results separate.
+
 ## Part 2641 - Runtime selection and target compiler differences
 
 Use the [per-file controls](validation/part-2641/README.md) when reviewing the Windows build profile. Retain the target optimizer fixes. Exercise deferred registry imports in larger code, I/O and DETS workloads and review frozen inputs before promotion.

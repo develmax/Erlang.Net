@@ -158,6 +158,8 @@ internal sealed partial class OtpUpdate
             "tools",
             "tests",
             "licenses",
+            "examples",
+            "benchmarks",
             "build"
         );
         Run(

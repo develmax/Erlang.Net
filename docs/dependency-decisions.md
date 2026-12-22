@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2642 - OTP candidate checks
+
+The [candidate](validation/part-2642/README.md) uses the admitted OTP provider and the existing .NET tools. PCRE2 continuation codes and serialization version require explicit review. No dependency or license change accompanies the updater work.
+
 ## Part 2641 - Runtime selection and target compiler differences
 
 Reuse the authenticated erts_internal image, TermOrder comparison stack and existing registry linker. Generic CLR ordering cannot express exact Erlang keys, signed zero or equality-only bitstring comparisons. [Diagnostic controls](validation/part-2641/README.md) use OTP beam_asm, beam_lib, beam_doc and SSA sources in isolated processes. Existing Apache-2.0 notices and dependencies remain unchanged. No replacement compiler or third-party package was added.

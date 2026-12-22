@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2642 - OTP candidate checks
+
+The [candidate checks](validation/part-2642/README.md) distinguish provider stack locations from frozen fixture locations, worker stacks from evaluator stacks and shipped prebuilds from output of the installed compiler.
+
 ## Part 2641 - Runtime selection and target compiler differences
 
 [OTP-29.2.1 differences](validation/part-2641/README.md) include four identical Code chunks with changed atom operands. Trusted BEAM startup can explicitly defer external imports to the registry, where missing calls raise undef. Strict selection remains the default.

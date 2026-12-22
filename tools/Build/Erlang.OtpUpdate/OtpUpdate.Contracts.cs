@@ -163,7 +163,7 @@ internal sealed partial class OtpUpdate
                 }
 
                 byte[] Normalize(byte[] bytes) => row["HashMode"]?.ToString() == "TextLF"
-                    ? Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(bytes).ReplaceLineEndings("\n")) : bytes;
+                    ? Encoding.UTF8.GetBytes(new UTF8Encoding(false, true).GetString(bytes).Replace("\r\n", "\n", StringComparison.Ordinal)) : bytes;
                 byte[] before = Normalize(pair.Before);
                 byte[] after = Normalize(pair.After);
                 if (!Convert.ToHexString(SHA256.HashData(before)).Equals(hashValue.ToString(), StringComparison.OrdinalIgnoreCase)

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2642 - OTP candidate checks
+
+The [upgrade audit](validation/part-2642/README.md) adds provider inventory checks, 16 behavior comparisons and a full Windows harness sweep with targeted retries. The separate CI candidate still requires acceptance.
+
 ## Part 2641 - Runtime selection and target compiler differences
 
 The [runtime audit and compiler analysis](validation/part-2641/README.md) close the four startup and export findings under the tested selections and attribute all 165 target-profile differences. OTP-29.1.1 remains active.

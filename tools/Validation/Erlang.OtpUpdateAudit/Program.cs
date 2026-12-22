@@ -12,7 +12,7 @@ if (args is ["--check-pin", var imagePath, "2" or "4"])
     return await ComparisonPinAudit.Run(imagePath, args[2] == "4");
 }
 
-if (args is not [var admission, var output, ..] || args.Length > 3)
+if (args is not [var admission, var output, ..] || args.Length > 4)
 {
     return 2;
 }
@@ -56,7 +56,11 @@ async Task<ProcessRuntime> Start(IEnumerable<string> requested)
         choices.Add(RuntimeModuleSelection.BeamWithRegistryImports(name, Image(name), names));
     }
 
-    return await ProcessRuntime.CreateAsync(new RuntimeLibrarySelection(choices), RuntimeNativePrimitives.InternalScalars413, CancellationToken.None);
+    return await ProcessRuntime.CreateAsync(
+        new RuntimeLibrarySelection(choices),
+        RuntimeNativePrimitives.InternalScalars413 | RuntimeNativePrimitives.PersistentTermCore,
+        CancellationToken.None
+    );
 }
 
 var libraryRoot = Path.Combine(Path.GetDirectoryName(admission)!, "installed", "lib");
@@ -75,7 +79,7 @@ catch (InvalidOperationException error) when (error.InnerException is NotSupport
 }
 
 var comparisons = new Dictionary<string, int>();
-if (args.Length == 3)
+if (args.Length >= 3)
 {
     var cases = Cons.Items(ExternalTermFormat.Decode(File.ReadAllBytes(args[2]))).Select(row => Cons.Items(row).ToArray()).ToArray();
     foreach (bool original in new[] { false, true })
@@ -140,6 +144,7 @@ foreach (string name in selectable)
 
 await using var runtime = await Start(["string", "queue", "ordsets", "code", "io", "dets", "erts_internal"]);
 var registry = runtime.Modules;
+bool behavior = args.Length != 4 || await BehaviorAudit.Run(runtime, args[3], output + ".behavior.json");
 await using var regex = await RuntimeNativePrimitiveProviders.RegisterRegexAsync411(runtime, registry, admission);
 var comparisonFlags = registry.HasExport("erts_internal", "cmp_term", 4);
 var samples = new Dictionary<string, string>();
@@ -277,4 +282,4 @@ await File.WriteAllTextAsync(
     )
 );
 
-return samples.Count == (comparisonFlags ? 14 : 13) && strictRejected && failures.Count == 0 && reason is Atom { Name: "normal" } ? 0 : 1;
+return behavior && samples.Count == (comparisonFlags ? 14 : 13) && strictRejected && failures.Count == 0 && reason is Atom { Name: "normal" } ? 0 : 1;

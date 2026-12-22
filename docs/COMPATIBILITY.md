@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2642 - OTP candidate checks
+
+The [Windows audit](validation/part-2642/README.md) checks embedded code loading, missing DETS tables and selected text and I/O operations. Startup and direct calls do not certify full application behavior. The default pin remains OTP 29.1.1.
+
 ## Part 2641 - Runtime selection and target compiler differences
 
 On the isolated OTP-29.2.1 candidate all 29 Managed selections started with 1,597 matching exports. The [comparison matrix and call samples](validation/part-2641/README.md) cover selected behavior. The previous pin keeps the two-argument built-in.

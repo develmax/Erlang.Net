@@ -4,12 +4,23 @@ internal static class MapNativeBridge
 {
     internal static void Register(ModuleRegistry registry)
     {
-        registry.Register(
-            MapNativeBridgeNames.Module,
-            MapNativeBridgeNames.Compare,
-            2,
-            (_, arguments) => ValueTask.FromResult<Term>(Term.I(Math.Sign(TermOrder.Compare(arguments[0], arguments[1], true))))
-        );
+        static ValueTask<Term> Compare(ProcessContext _, IReadOnlyList<Term> arguments)
+            => ValueTask.FromResult<Term>(Term.I(Math.Sign(TermOrder.Compare(arguments[0], arguments[1], true))));
+
+        if (StatisticsTrapResource.HasComparisonFlags)
+            registry.RegisterIntrinsic(
+                MapNativeBridgeNames.Module,
+                MapNativeBridgeNames.Compare,
+                2,
+                Compare
+            );
+        else
+            registry.Register(
+                MapNativeBridgeNames.Module,
+                MapNativeBridgeNames.Compare,
+                2,
+                Compare
+            );
         if (StatisticsTrapResource.HasComparisonFlags)
         {
             registry.Register(
@@ -53,6 +64,11 @@ internal static class MapNativeBridge
         Atom { Name: ErlangBooleanAtoms.False } => false,
         _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
     };
+
+    // OTP 29.2 wraps the four-argument BIF. A strict maps image still imports /2.
+    internal static bool IsComparisonWrapper(string module, string function, int arity)
+        => module == MapNativeBridgeNames.Module && function == MapNativeBridgeNames.Compare
+            && arity == 2 && StatisticsTrapResource.HasComparisonFlags;
 
     internal static bool IsCompilerHelper(string module, string function, int arity)
         => module == MapNativeBridgeNames.Module && arity == 1

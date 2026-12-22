@@ -1,0 +1,1031 @@
+{
+  "coverage": "Last observed result per name across Windows Debug and Release test batches, including retries. Not a single build.",
+  "total": 10746,
+  "failed": [],
+  "blocks": {
+    "otp": {
+      "Passed": 1295
+    },
+    "terms": {
+      "Passed": 1696
+    },
+    "tooling": {
+      "Passed": 1189
+    },
+    "compiler": {
+      "Passed": 4823
+    },
+    "processes": {
+      "Passed": 1366
+    },
+    "native": {
+      "Passed": 183
+    },
+    "ports-distribution": {
+      "Passed": 194
+    }
+  },
+  "reports": [
+    {
+      "batch": "focused.json",
+      "sha256": "43a4c25f9c145266642c28f786c37ae4d60de58d94425bb96fc1210217636993",
+      "selected": 2,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/native-0.json",
+      "sha256": "e09fdd91238a82c2e9b996e5cdbf5a1bcc562883e25090d6a0226f2fa122821b",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/native-100.json",
+      "sha256": "711cb1ebb22d8dda419988e7d109f532d5ffe41751891b9eb1dd3dd7d7bb8a9b",
+      "selected": 83,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/ports-distribution-0.json",
+      "sha256": "c1f231825d6b8f2de3f23dd54ce1e118e4f5a7cd9fffa0f8eedd1ca4baa494f1",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/ports-distribution-100.json",
+      "sha256": "a5b4f4d9819e061b5430710d04be8d37d52cc6179d3a35727bbf71ec6cc70105",
+      "selected": 94,
+      "failed": 0,
+      "lastResults": 94
+    },
+    {
+      "batch": "batches3/processes-0.json",
+      "sha256": "6a331b8485d6f12240d084f39241409671452b3f022367b415a45762722f338b",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-100.json",
+      "sha256": "fc7f4310c9b2bd2b85ebf915d53e1cbd8f69e83e427cd89124da9b5921bbc7a8",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/processes-200.json",
+      "sha256": "0930c673e48ca9768e410563ac984de7ba158387a6284f9afe7d162b9c8853a9",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-300.json",
+      "sha256": "32e85643ed94fc2f5509cd143a9fad29bffedd2629ce240e47afc87d0055cfc6",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-400.json",
+      "sha256": "0b9b8764474dcdc46bebad8a101a895966b214c93e58f0ea02e998060b57ddef",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-500.json",
+      "sha256": "d5f3215fd7fd71af1441105e223e39483b436c90713cc66e7cb19a0f90fd8dcf",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-600.json",
+      "sha256": "39a851ec0e48fefbc089d4aeb05e6c2c59cad0f3a7181130ceaf9aa2e906ee71",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-700.json",
+      "sha256": "1f153aa78bba469f9e4628ce17db5be79b5e55b1c24ee3051630376dc01a8463",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-800.json",
+      "sha256": "481d95822cd037831b3954c87e12fe00d73af792df6b82e6a2c6a804ada43bc8",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-900.json",
+      "sha256": "f0adfe4cd117e88f052c89c8c39ee13ee7a51d3504085c76ebbcb9df2d75f73c",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-1000.json",
+      "sha256": "e2a8db38a83e493674ba98ae1b5eb928b67c829602f6dddd9bfa754577510afb",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-1100.json",
+      "sha256": "6f72bf0d4e708a9a7444e6996176f2b8685981137e5171b9510bae4a2b3c173c",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/processes-1200.json",
+      "sha256": "10bcb50129f6dad2e7cd79cb2ccafcd1337440b209c11df0dbcc5f3ec65f9a9b",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/processes-1300.json",
+      "sha256": "825401edbc4f407a435e043bf4ea7e364ddbe4699305210a16a3ef227490cc32",
+      "selected": 66,
+      "failed": 0,
+      "lastResults": 66
+    },
+    {
+      "batch": "retest.json",
+      "sha256": "d779a6bf499c4551f81b3957e4e7b52f80be8aa539ac00b7a33f6affbbfa7870",
+      "selected": 4,
+      "failed": 0,
+      "lastResults": 2
+    },
+    {
+      "batch": "batches3/tooling-0.json",
+      "sha256": "689f3dcfb96f9ba4ae42a8e95bdda9dbf3990556ca84fc47bc77fdd1609b1972",
+      "selected": 100,
+      "failed": 2,
+      "lastResults": 97
+    },
+    {
+      "batch": "batches3/tooling-100.json",
+      "sha256": "a12eb88633d0c47004de41df52349cfc392afdb889a61ba4ad3010faa6d065e4",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/tooling-200.json",
+      "sha256": "5b44fe7fdc15a3749ce7d8efe72a88a021f562ac5fde9cf83fa36df4eea40aa0",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/tooling-300.json",
+      "sha256": "06bcc70f70c8df289c78c3e7de46032f38a6d5516c30fc45c515319d3ffc1acc",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/tooling-400.json",
+      "sha256": "b6fd850e171103fa5e03cd1cd3351abf08ac52929d394e32deece725845eae42",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/tooling-500.json",
+      "sha256": "e2bbfbd15571f52dfdb2ef500f216f89ca22afbdd1e345efc9f36476e32f4369",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/tooling-600.json",
+      "sha256": "a3c6ce77624bc3544bdcd353607fe3ec528b728932e87e768c0a31de135555cf",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/tooling-700.json",
+      "sha256": "4b841ec7684c5ff654c9a71cf740e2ba49b4fd4e83e64932950a28c6214342ff",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/tooling-800.json",
+      "sha256": "5622964be8f386dc58c34ae44e60388913b7c37ba41af9236b20fd76d67a9dad",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "retest2.json",
+      "sha256": "be4841b6beb14cab8826ec48530ac41d4151ee9220f4b50803ba15c54efae48c",
+      "selected": 3,
+      "failed": 2,
+      "lastResults": 1
+    },
+    {
+      "batch": "batches3/tooling-900.json",
+      "sha256": "620227a1346c208e2e4a9b7e493c82779f0cfd480aade92589803cf139e790e3",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 98
+    },
+    {
+      "batch": "batches3/tooling-1000.json",
+      "sha256": "4cc162bc009ccd891d39cf8098e47f229e4d68378557af2f1dbda64b9a58ac51",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 76
+    },
+    {
+      "batch": "batches3/tooling-1100.json",
+      "sha256": "47237d558cf89312263bd12fbb74178ad0451587315189ce803ceb8c4e7de35e",
+      "selected": 89,
+      "failed": 0,
+      "lastResults": 86
+    },
+    {
+      "batch": "batches3/compiler-0.json",
+      "sha256": "4dab0d10ebc416e42a28476d969e8f4f9c7b6e559bf52bb2402999ca2bf44244",
+      "selected": 100,
+      "failed": 3,
+      "lastResults": 95
+    },
+    {
+      "batch": "retest3.json",
+      "sha256": "45b78c03df6379c4962b07f9967cf71b4dbf7691598e381ed3f08c30b95fdbe3",
+      "selected": 3,
+      "failed": 2,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-100.json",
+      "sha256": "1eeb9405717f689708a5b0678a01f096fa479c42fcaed3059652a1e662962977",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-200.json",
+      "sha256": "95ba7b6c13c6a6471ffc794837af06ba1ba15ae367cd1c2f23ec9a1b346d2e7a",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-300.json",
+      "sha256": "a7d68e62cf53672d31847cf3b6f94a915ca9504ed8e1906e8758569874a422d1",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/compiler-400.json",
+      "sha256": "7989e9c29874e5083167763ec71c53a7b014d02b84e6e340890e2e863a073842",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-500.json",
+      "sha256": "9be5cb4b59274d84aa8a461bea6f53c85a03c2362553bd9b7a581bc1267ee6f9",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-600.json",
+      "sha256": "d2aed693b37e940455e795de67a2f8a3a3072ad3893b9ccfb1ab005a87fdc8c0",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-700.json",
+      "sha256": "74bf4b7dfacc1ab9177237524f68728609232b4ac9e330157c64f3093e7c1437",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-800.json",
+      "sha256": "2b851ecd11cf02ebb8a67968270d1a56702b2d5835ae2ab645bdeb76608e06f4",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-900.json",
+      "sha256": "0c4620314646d5a79ebc0d6792796118f78054a1bcd68d13be5cac59f60ba661",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-1000.json",
+      "sha256": "07ae660a5b1d45d8f4b5ffb8a4d588e638529c6f2290450b06ae1576d1a35e0d",
+      "selected": 100,
+      "failed": 26,
+      "lastResults": 58
+    },
+    {
+      "batch": "batches3/compiler-1100.json",
+      "sha256": "732bbfb651c537152d480b731b2f7246df67bad6984be4e4e29a26b884755132",
+      "selected": 100,
+      "failed": 60,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1200.json",
+      "sha256": "e612838f90db641968e696564cd078f2d7c69ce1e30351c52ed5ef3fdb30658d",
+      "selected": 100,
+      "failed": 58,
+      "lastResults": 0
+    },
+    {
+      "batch": "retest4.json",
+      "sha256": "9e6f383ba53ddd818be0aa8d3443c8bb65fd14b655216e1eb40a0aebe5f923ea",
+      "selected": 5,
+      "failed": 2,
+      "lastResults": 2
+    },
+    {
+      "batch": "batches3/compiler-1300.json",
+      "sha256": "04f00f913f3978eba58de10db5739882724bdd4b8416fff7fa928cff704d81fa",
+      "selected": 100,
+      "failed": 24,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1400.json",
+      "sha256": "61d87a07bfcb21ede098edd1c83aac0eda1843b5d7f1d33b837d6f42e2732050",
+      "selected": 100,
+      "failed": 58,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1500.json",
+      "sha256": "afc0831c08af16e3b6d416dfbd5b06acc34271d3feb29bbd040ae2baacdcd827",
+      "selected": 100,
+      "failed": 82,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1600.json",
+      "sha256": "47c61bd8b411ef44db13e592ae9abb15c2ed174ff32dd17391e8c492f315ff06",
+      "selected": 100,
+      "failed": 74,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1700.json",
+      "sha256": "2e3374a283135e0461ae850866538d079ac52aa620263574c80452ebad11e0c5",
+      "selected": 100,
+      "failed": 43,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1800.json",
+      "sha256": "d8e2194d67782cabf4e4e1152129857419d863b45f31d770bed137d6de17d55f",
+      "selected": 100,
+      "failed": 44,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-1900.json",
+      "sha256": "9002f146003993e66ea921abaec75f902bf5e107f4f5a797b5810a5e8b1cc4ad",
+      "selected": 100,
+      "failed": 23,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/compiler-2100.json",
+      "sha256": "c3412de861d9e6967e52e66fd8c186e547ccfca4a47c212ae630e1b38408b005",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2200.json",
+      "sha256": "0f75159a96520aad20be96572266f0740011feda22b05610fe7389cbe13d68bf",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2300.json",
+      "sha256": "afda35f9e1e64cf0cae31b1229588b285fe6050aff9e24af7869d9d31b34ab91",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2400.json",
+      "sha256": "dd7f526a143c2d83dcd3cf600fc7265f1a717a1bc6d3aad4e12703bc2fe94794",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2500.json",
+      "sha256": "c6ccbe3b0f878f29b20cfd1925533d4692c73fde102176cc1c39738fcb4a5c14",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2600.json",
+      "sha256": "301fcd5e5714578cdc494803b4cca7f5d8b3523c8430c288c6e0d14e02105444",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2700.json",
+      "sha256": "9def96aa8ea4c85171047b2e536236f896e5de1815391abd8a73648961a5f9a4",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2800.json",
+      "sha256": "e311a0545df8c9b90428bcc9b3fcf1082821b473e02a7cfd7db57801a54ff338",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-2900.json",
+      "sha256": "e6076f5d63f2fdb9161b296bf6e034ee74c5c70915859f408c40adb15ba1336d",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3000.json",
+      "sha256": "65fd72d4085ad2facc14d0eddee64cb66781d550ec26934f5dea667b3b20ddd9",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "retest5.json",
+      "sha256": "54023d37a1d54d8f708a9b34996c68ab6b3b892835c5a9b9328224cde970136d",
+      "selected": 3,
+      "failed": 0,
+      "lastResults": 2
+    },
+    {
+      "batch": "batches3/compiler-3100.json",
+      "sha256": "e2faf9c2dfc0a4172842b8a79f37e0168b752ca68beb0f85b2f80e6cba6bc9fc",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3200.json",
+      "sha256": "0e994a0760f58ec93bc79a7e305757649cfc85829b94e4b0f3e31a64acb9d407",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3300.json",
+      "sha256": "3437ea807e7eec062db72c2c20172ee250f86444268b5e20dc4af803b1d298d7",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3400.json",
+      "sha256": "2c7a7c1205ee9a6154d049233faf492deb5121f062d1cfc1c5b8b2b3d0a299ba",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3500.json",
+      "sha256": "2ca0c71c6fe47453f5014117eadeaa8f1b84227a5bd9c3d3ed1e2939a3d0c76c",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3600.json",
+      "sha256": "661bfb6765641950ac0e8a08ffee7b0cc7c77205e60f226577ea548e29def658",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/compiler-3700.json",
+      "sha256": "4e297b44b0c7c449f62fdfdb6853c6a37cec050123a50b09222647a5104ecf44",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3800.json",
+      "sha256": "a641260874c2f62669af26096e42c51c0490752bfff5ba427a4655ebabd43444",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-3900.json",
+      "sha256": "1b8c2bcc0d0808bac584855c7e9065c872edc6c5ba36650e7088a7417bcf7017",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4000.json",
+      "sha256": "099e06bd1d109634f73f43908754f378ef00c2d6585df4ec4597ef42f181a065",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4100.json",
+      "sha256": "496889f0cf2413231e9b82b4d0ab858dff805f4322934a522cc9ffaa19324a58",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4200.json",
+      "sha256": "bd3b09f7bc03f278a1398cc1274623eb4695e8c1e169435008cede894c540f4a",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4300.json",
+      "sha256": "55fec98d210ef190d088ebf7c14b4f5a24dd1d61dd7ac4906282b61b024e4c5f",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4400.json",
+      "sha256": "4bde77034f14370bc767280535559163bfe9c046f41a03b6b5475ee3756959fd",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4500.json",
+      "sha256": "5aa8639a129993e79cbabef8d40eb872119611e9e92a7bca06b5c360e5aa260c",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/compiler-4600.json",
+      "sha256": "17d6d8371a9d65c4ad512b43f11a1be581269f41d39dd01266e1d123f5e84f1f",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 98
+    },
+    {
+      "batch": "batches3/compiler-4700.json",
+      "sha256": "c802d2f4ee2d5d7bb284af3f40b47606e3ad36b0b165d14173fb8dc73093d0e3",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 91
+    },
+    {
+      "batch": "batches3/compiler-4800.json",
+      "sha256": "e2cb8acfa70af273946dab47cf00d998296d47a6137425402c0797debd0214f5",
+      "selected": 23,
+      "failed": 0,
+      "lastResults": 23
+    },
+    {
+      "batch": "batches3/terms-0.json",
+      "sha256": "5105fb57706cc0cf6af97317f10fa19fda1ecfb67ee75462b6308a03a37fd903",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/terms-100.json",
+      "sha256": "19b17bea902f1d1cd6d9b87cf31f695627cee8f00b993952e7ded95b76485c8b",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/terms-200.json",
+      "sha256": "93aea611b7845a6b2dcf7a03a9174ad22008c98f426fd1efa5e5a4465030e1fe",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "next.json",
+      "sha256": "26d3fdcc72cfb8ecbc575066181b2a40517133e5467d2b685fef48b7ea77e958",
+      "selected": 75,
+      "failed": 30,
+      "lastResults": 2
+    },
+    {
+      "batch": "batches3/terms-300.json",
+      "sha256": "2d9dd99d8ddad748066c8b1021bbba5aa10e770953cddac7f11b76204c417190",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 99
+    },
+    {
+      "batch": "batches3/terms-400.json",
+      "sha256": "1bf1efa9053501ba74de7e8b1b589c40d688e212baea389729ad6290ec2c10d1",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-500.json",
+      "sha256": "84e090be13d8ab9107205aafd357a70ba7c809ac44810d7f246d490273b52f5b",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-600.json",
+      "sha256": "9c6979ab81a71d6628f42f2435862f6e3fb252b92e16765bfdb1303b33a33c9f",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-700.json",
+      "sha256": "c8e756136555223e16e084bd5fbd7f47aa35e5658fc72fd0f643842b81431c22",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-800.json",
+      "sha256": "25533d4fd734ff038147c503c2b6e8ba4a3c370b18044fa428c7a7669a064341",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-900.json",
+      "sha256": "00200d973942169f322f55ec2534bb6fb495a8596f02f83ee45d0c2fa9dcd3c1",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-1000.json",
+      "sha256": "d39c53b7b8bc074b47cda7f07072206d86a1f9e1b7287fcb50ebadd9b2965436",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-1100.json",
+      "sha256": "54e93dd0c1c4f248678b7e70d20c8409bb4a238fbbc65e1ea9e82ef808ca222b",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-1200.json",
+      "sha256": "973393439400caa9205769bdaca0896a79d0b1a6eaac9fbd0376d9c6ad109260",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/terms-1300.json",
+      "sha256": "978cb30342f2b136fb1306fc1832ddb8e83bf95c0fcc8b472f72f9752c762522",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "stackfixed.json",
+      "sha256": "15d9200aa43aa4d1c69938cc901fd270e58dfebfeed01163e4b1c9e6c5984b1b",
+      "selected": 100,
+      "failed": 2,
+      "lastResults": 47
+    },
+    {
+      "batch": "batches3/terms-1400.json",
+      "sha256": "bee0df840b340bfc562705708023ed760c7a81f62a9c12b0a373c12f2d1017e8",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "beamfull/0.json",
+      "sha256": "74a03761763d98e0b2eb9c1e806ef66adf4114fae8dbb3533e7030b278aa4218",
+      "selected": 100,
+      "failed": 2,
+      "lastResults": 0
+    },
+    {
+      "batch": "beamfull/100.json",
+      "sha256": "d77ad468c60062e9e8ca3f82bfc9673238473829798bf698ce1a7bc09c22e507",
+      "selected": 100,
+      "failed": 3,
+      "lastResults": 0
+    },
+    {
+      "batch": "beamfull/200.json",
+      "sha256": "0deedb4667b57c390225d4a77b45b8b1559e65bdc5730594f69eb5726f3117d0",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/terms-1500.json",
+      "sha256": "cf0514bb64cf1da77f211ab58a22ac40751d8cbac0941367bad6ca01bab074f1",
+      "selected": 100,
+      "failed": 5,
+      "lastResults": 82
+    },
+    {
+      "batch": "beamfull/300.json",
+      "sha256": "e20a2f532a35cecbb7317f021c9ae144fb4077937175503768d96023e897d95d",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "beamfull/400.json",
+      "sha256": "63c78f6c66e6534d0266605b478d348945d9571567e93e69cb58cad1406d9fe7",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/terms-1600.json",
+      "sha256": "9d58e4e7f278736fd246f55eb4a35b703946c102aa737b5b42ae624c4be7ea9f",
+      "selected": 96,
+      "failed": 17,
+      "lastResults": 65
+    },
+    {
+      "batch": "beamfull/500.json",
+      "sha256": "4a16a8ae221d6abf315d9ef487fe8779eca416d43d7c9ccec3b7497239dc4af7",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/otp-0.json",
+      "sha256": "60890f7e9409d35ac2926acda204aa4a499f8357391060a6a97da29e8a102e45",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "beamfull/600.json",
+      "sha256": "4e39699ec5394da9bd132dbcb794ad10d1fafbbcb8f7ab5249dc88212d64cdfc",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/otp-100.json",
+      "sha256": "afced6de7a6c7568d7d2d04b70a1d8412288c7c0afc6e9abc59064c92ad6b32a",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-200.json",
+      "sha256": "1f79a8a388ec97123f7ed56300fdbe112930c9edc2d04545d55fbf48880caa5d",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "beamfull/700.json",
+      "sha256": "9caf07ee0de5eb5e5e320e2197c76e112c70b0ea2595c9b4c6fbed278a610875",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/otp-300.json",
+      "sha256": "a9b0d9dfc7b726e67c238cf7fafd72e481bbab7fac2f9e29d4141f0de0d3ddd4",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-400.json",
+      "sha256": "c0c64df5345cee5745f8c59c446847715a818a68071bd728d224c1b3a68f253c",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "beamfull/800.json",
+      "sha256": "fb7cc0eb94ef077174f58c41000256b2918b41004ea367ef85e493fe9edfd1e8",
+      "selected": 100,
+      "failed": 1,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/otp-500.json",
+      "sha256": "a1f5b8d03e4f250ce94307cc12643778aeb27dfaeb8c4a945b200881f3b98c06",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-600.json",
+      "sha256": "e78511d6e852f518fdb2aede213c7e1dfe78e6bec8e6a75246657b1aab9fcca6",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "beamfull/900.json",
+      "sha256": "8ad6536f32c584d384d6853d6747c943fbf1dc9a2ae81a9001a9f06f94af9f51",
+      "selected": 94,
+      "failed": 1,
+      "lastResults": 0
+    },
+    {
+      "batch": "batches3/otp-700.json",
+      "sha256": "794983b3628b617100e0ba3a9955c7588c23be0b44c40d4bdb85e227d8704239",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-800.json",
+      "sha256": "5a727b941ce6f0a200d8a253aad297cf5e658127549de3ec7d2a5626d5117574",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-900.json",
+      "sha256": "3127eeba4184f889cdc80c1c4624b9629a07125656fd3279fd5c1c11e293ed0c",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-1000.json",
+      "sha256": "a9690a253f72e0d7abf4b111bec3ed4bac78c3fc64441b547dadaa64ec846bf9",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-1100.json",
+      "sha256": "de07caf32d0daf5583fb9a159187ec7c9d4b005b28b3823a028ea1e9e9ed857f",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "batches3/otp-1200.json",
+      "sha256": "5aeeb04024d35c010b8436c116e422a3c5da193ed8d0dfbb9c61ae8dd98c0aee",
+      "selected": 95,
+      "failed": 0,
+      "lastResults": 95
+    },
+    {
+      "batch": "done1.json",
+      "sha256": "a4889d67561da207e83ad8803f186e24f42d2045bbe0b350dd428b9805bff071",
+      "selected": 34,
+      "failed": 5,
+      "lastResults": 6
+    },
+    {
+      "batch": "done2.json",
+      "sha256": "7e55cb98804a7afef1baa0cd8f97c3990fe86f5579f4930fca820dc99e07830d",
+      "selected": 6,
+      "failed": 1,
+      "lastResults": 1
+    },
+    {
+      "batch": "done3.json",
+      "sha256": "daa9bc647e507e5a56999ececd647f25cd30e4df9d6d0f2eb92603739f4b77e2",
+      "selected": 2,
+      "failed": 0,
+      "lastResults": 0
+    },
+    {
+      "batch": "verifiedbeam/0.json",
+      "sha256": "c40430e4ee207aa4682afd28d7e9c37edab914e6cb31e472e33753c1c9164044",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/100.json",
+      "sha256": "69d9a1aa8067a5ad7de41f9b80a3ec1c0b3648201ee1f388eb67d4e7999da274",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/200.json",
+      "sha256": "53d0d3a979539a915209d64e4bbf625873fd79cbd7686f793b2276340e41885e",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/300.json",
+      "sha256": "aa5f57fa81aa9ab14c3c7fe0479216c81a0db3243a19bf521045427d3094e7df",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/400.json",
+      "sha256": "0f6f2a5787e3bd6372582a799d41b380c4bcce41f96283bddd18f11d354f426d",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/500.json",
+      "sha256": "2f743bf857818211142090e1c0616cccff7e7ee62ac9056e64b813331bc57b98",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/600.json",
+      "sha256": "7d46b73e3a3276a4ca81dfb56cb3814b286f7def5ed3be793a12e67f1edff662",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/700.json",
+      "sha256": "373259e59522e22c08271043f6c750f45b71cfdf89d31194dd624756c2977f52",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/800.json",
+      "sha256": "190db4a3cf4725f87e02330ad5d0475689edf13bf7e467f8cce078da9aefdd85",
+      "selected": 100,
+      "failed": 0,
+      "lastResults": 100
+    },
+    {
+      "batch": "verifiedbeam/900.json",
+      "sha256": "e7f66aa24dba62981c4aad207d9d0a9d9a445856158548b34a1ed785eca0db7d",
+      "selected": 94,
+      "failed": 0,
+      "lastResults": 94
+    },
+    {
+      "batch": "done4.json",
+      "sha256": "7aed3455866efa060db0d89a4c80cf591e2c46d8697baee15fb2655d0d74f13f",
+      "selected": 81,
+      "failed": 0,
+      "lastResults": 65
+    },
+    {
+      "batch": "done5.json",
+      "sha256": "a15103f98ceb924cb960edf54c498a4e2e7fc1336436ecf7b1f6df756597eee0",
+      "selected": 209,
+      "failed": 0,
+      "lastResults": 209
+    },
+    {
+      "batch": "done6.json",
+      "sha256": "73b98d69bd28798119fb92c3784855b2e7991c317eaa139f45bcaf32145aee35",
+      "selected": 1,
+      "failed": 0,
+      "lastResults": 1
+    },
+    {
+      "batch": "done7.json",
+      "sha256": "328dd7a7a6f9b97368f20d28ab3e4beb54680f0aee05f49cc81a46cf76e0ab2d",
+      "selected": 1,
+      "failed": 0,
+      "lastResults": 1
+    }
+  ]
+}
