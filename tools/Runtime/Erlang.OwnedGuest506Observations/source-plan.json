@@ -1,6 +1,6 @@
 {
   "State": "SEALED_SOURCE_NOT_EXECUTION_RECEIPT",
-  "PinnedCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "PinnedCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "ToolPath": "tools/Runtime/Erlang.OwnedGuest506Observations",
   "Inputs": [
     {
@@ -21,49 +21,49 @@
       "Scope": "Tool",
       "Path": "adopt-atomics588.py",
       "HashMode": "Raw",
-      "Sha256": "9970EC5B5FBCB337428F92999ADC8D46CC0B3BFE8C78411DDEE17976B5047F91",
+      "Sha256": "ED175C75341088357B17C42DC31A6FE171B864231B1E5D958C5B4884BED06D81",
       "Bytes": 7506
     },
     {
       "Scope": "Tool",
       "Path": "adopt-counters610.py",
       "HashMode": "Raw",
-      "Sha256": "9DC2B5C24208256059262568811022507BB31A80368DF7B9735B3B4D92B319F6",
+      "Sha256": "19A5E1B5BE44716BDF13CECFF7E1768CB736B33889C92D7F64E34C72C66CD899",
       "Bytes": 7530
     },
     {
       "Scope": "Tool",
       "Path": "adopt-float556.py",
       "HashMode": "Raw",
-      "Sha256": "C6A374A9E234F230851F6960472EEDCA945A0CFDD3835DAC3011E47CC4EEE235",
+      "Sha256": "8950C20E76C2C8A0356C2D041D569F98C8C34F3229859913BC89C6D32C24EAD7",
       "Bytes": 5675
     },
     {
       "Scope": "Tool",
       "Path": "adopt-integer559.py",
       "HashMode": "Raw",
-      "Sha256": "64C18EE9743134F9E747FA54A787A56142626CD0E233D0BF9FF225593EEE012F",
+      "Sha256": "D4B9CCCDBE66ACAD9E58A08B36772966B7D6D4AF71FC432CBAAFF324DD030332",
       "Bytes": 5693
     },
     {
       "Scope": "Tool",
       "Path": "adopt-original.py",
       "HashMode": "Raw",
-      "Sha256": "02C5BF22C0525584DDFA7C94B66BD180464ECECA38181BE4CA7D8955193A930B",
+      "Sha256": "004ABC46625D59F8553025B7675F4BAF0D5924ABF5EF95F41671C71004324799",
       "Bytes": 5603
     },
     {
       "Scope": "Tool",
       "Path": "adopt-reference563.py",
       "HashMode": "Raw",
-      "Sha256": "BBC6E28F3344795EE6724926483DE840CEEC8B3C531E913F121A4494C09D4C68",
+      "Sha256": "FA37E570D629BE17170A9103C95D1DC5F08B9BC84F06E5719B2E1638F18F1976",
       "Bytes": 6249
     },
     {
       "Scope": "Tool",
       "Path": "adopt-spawn541.py",
       "HashMode": "Raw",
-      "Sha256": "0A088A41C69D72DB87A640B4D2ABEE63D7B7D0CEF4E2136EF8B8B8E6E610F198",
+      "Sha256": "A21A86CB91ACC0F902DDF4912724EB4E5777E9C06120D0DE2122041EBDB96B5C",
       "Bytes": 6021
     },
     {
@@ -84,21 +84,21 @@
       "Scope": "Tool",
       "Path": "capture-atomics588.py",
       "HashMode": "Raw",
-      "Sha256": "E7B1C3C736EEDDB9703379B28185A5D83BAE22E9FE59230AAFF65543EC0594EC",
+      "Sha256": "1ABF7E4811FC128B7712F9513D65BF1BB86BD456064323A489A443FD0CF22B22",
       "Bytes": 13499
     },
     {
       "Scope": "Tool",
       "Path": "capture-binary619-original.py",
       "HashMode": "Raw",
-      "Sha256": "83FDE2805C8900D992EC3888DF8677F2DBCB91BC61E57E5BB99EE8B88759F9B9",
+      "Sha256": "E26246A2C5BA29B48C06905738E3761DE1C40CCEF56692ADABB261136DCADB2E",
       "Bytes": 8260
     },
     {
       "Scope": "Tool",
       "Path": "capture-counters610.py",
       "HashMode": "Raw",
-      "Sha256": "269850A39EAF9EEAED14B0D64989B9CD02BF1433BD3326C8A32BFD7226AD3932",
+      "Sha256": "2569F749741ED3124C6453AF99252D0B436D808B4FF0BE588C6E78E1183AB0B1",
       "Bytes": 15284
     },
     {
@@ -126,7 +126,7 @@
       "Scope": "Tool",
       "Path": "capture-regex613-original.py",
       "HashMode": "Raw",
-      "Sha256": "1BD8FBACD003F722A307DCA572CC1A5333A3608602F558C47C0FF55D01C92C8C",
+      "Sha256": "6377699FA25144AE3BF3E482D27F757071D7CB635213CE69994218E1E9444057",
       "Bytes": 8119
     },
     {
@@ -140,21 +140,21 @@
       "Scope": "Tool",
       "Path": "collect.py",
       "HashMode": "Raw",
-      "Sha256": "E0A9019CA029EB53D01247D68A87B1E017C448AF12ABAA3474B80BE8DB7C5DD1",
+      "Sha256": "77CB920F1AE75B22BB25E145403906D185CA1463C60A45C9F4098453F2297347",
       "Bytes": 19882
     },
     {
       "Scope": "Tool",
       "Path": "compare-binary619-existing.py",
       "HashMode": "Raw",
-      "Sha256": "FB701E7AF753465E36E6F7DE130ACE0B2D67BA772DA9661675F730601DAF463D",
+      "Sha256": "87383565D60E2F2807FAC8A0C45ED7C9741ECAC36FFB2899BE2591D5C27BEBEE",
       "Bytes": 10400
     },
     {
       "Scope": "Tool",
       "Path": "compare-regex613-existing.py",
       "HashMode": "Raw",
-      "Sha256": "0CB3795C385051D369B8CE405EBC9C8C65A1A1CDD732306106AED61F327E2A1D",
+      "Sha256": "3B32B210ACCFA68700C0E4979770320A2653369F69D65227E7F55ED74D593C1F",
       "Bytes": 10161
     },
     {
@@ -581,7 +581,7 @@
       "Scope": "Tool",
       "Path": "seal.py",
       "HashMode": "Raw",
-      "Sha256": "75702489209CE5AE2A0BA0F51961CB167D786054A526EA14E268F6E7B7CFBC39",
+      "Sha256": "5E9FBFF836592994FB20E607E5EA3CB13A3F968CC976BB3A3BDEBD3B8148102A",
       "Bytes": 73266
     },
     {
@@ -1582,7 +1582,7 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeInitializer.cs",
       "HashMode": "Raw",
-      "Sha256": "0314F676F0F7FB7FC690E965E9EAD92BD173B7680A46EFA58029C9CF1734ACDC",
+      "Sha256": "3F71B1AAB86237545410A44B795A50C143842E86272D73DDFD572BDB680FDAEF",
       "SealedBytes": 6048
     },
     {
@@ -4242,28 +4242,28 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py",
       "HashMode": "TextLF",
-      "Sha256": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45",
+      "Sha256": "96789E55FBA893F0E2DBD9190C5DC81ADFE22348180D1B4C83CFA49AFF15846A",
       "SealedBytes": 3099
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py",
       "HashMode": "TextLF",
-      "Sha256": "B7C199B249AFF4C7C7E6ED06C1A26A2A1450991E810CD9388D50F521CCC97A35",
+      "Sha256": "7E4B2D3B57A6FF9F69E39B901D51CB8DCDBFCCB46E98C977F19E228C6587A2DC",
       "SealedBytes": 4256
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json",
       "HashMode": "TextLF",
-      "Sha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61",
+      "Sha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646",
       "SealedBytes": 4992
     },
     {
       "Scope": "Repository",
       "Path": "tools/prepare-regex-provider.ps1",
       "HashMode": "TextLF",
-      "Sha256": "374D4404C15EF925372B8D5303D1D0FE6EA4F5CF932E6BBDB145C12A2991DDB1",
+      "Sha256": "62EDB07559D59F7E73E7DA493AA75CDB630D24449A15C9341D6C264C68F0A6CF",
       "SealedBytes": 6362
     },
     {
@@ -4487,14 +4487,14 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.Dictionary537Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "E4963AB466057F42C5475273ED6D97143716487AB772843A24C8D8915E81353C",
+      "Sha256": "41FDACF7103CA4E935882889CD665A129443CA580F6942E41B43E34D3929480B",
       "SealedBytes": 1231
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.Dictionary537Observations/run.py",
       "HashMode": "TextLF",
-      "Sha256": "4B880038C5B829E806962B015F4AF850E0D98E74B9036297ADCD577F2617E21F",
+      "Sha256": "C32B8332F380EAD34875DAE5ACC1732D1FAF22EFDB7245DBD427913BCBE70E5A",
       "SealedBytes": 10327
     },
     {
@@ -4669,14 +4669,14 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "E949D8DE665AF15746F548DDE86DA6E0707BB34A83BD71C3B25D0B1BB68D9A99",
+      "Sha256": "450F4221513F55D8F9CBF342AD06181EBD8333C8CF992FDE2A53E2F10E32DD19",
       "SealedBytes": 6226
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MatchSaved634Observations/run.py",
       "HashMode": "TextLF",
-      "Sha256": "99E4B75E9ACD7D390E46129C5C663F9B50209FD1CE5C9AF594DE1EA1998FED89",
+      "Sha256": "D147AADDA8B55D30C06DD0069850A37B551DBFB2C00E4B98696810E2877295DE",
       "SealedBytes": 15006
     },
     {
@@ -4767,14 +4767,14 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "EC0897E8E6CEF7E960A4961F537818D76476C4ABD3322B56C5C24BC968482926",
+      "Sha256": "5362DEB632D4EEDE2607B0FF820341C0B7B1BFC9748A8D28A2E8DFC046DBCA82",
       "SealedBytes": 24756
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.EtsDispatch540Observations/run.py",
       "HashMode": "TextLF",
-      "Sha256": "AAC399C0FCBA8B406859489DBF3630E79791D568878FA60C1D0FDCC50ADC2295",
+      "Sha256": "FC221C2A7438BAB8B5121B156498514AAD35974F620445F7B2549B16FC49C38E",
       "SealedBytes": 11677
     },
     {
@@ -5250,14 +5250,14 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MonitorOriginal645Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "FB3C5EF61C0183B6530FC6AF17A02BD9767A572CF5A6AEA17DDB17704B95DA27",
+      "Sha256": "49BFCA09AA9AB2F9A7F3C9C05D7A02677EB7CE457C8639517F80E39143284CD9",
       "SealedBytes": 2914
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MonitorOriginal645Observations/run.py",
       "HashMode": "TextLF",
-      "Sha256": "1091AAEFF5BAF4DC316B79ADC2BB86D1955A22B13C16F97D6E039F047B2EF3D3",
+      "Sha256": "120337745E616DE266ED30FAF4204C2A253C8B951B74F1B3EBCA6625DF8A68F1",
       "SealedBytes": 10345
     },
     {
@@ -5446,14 +5446,14 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.BeamFunction542Observations/capture-original.py",
       "HashMode": "TextLF",
-      "Sha256": "C672A111DD5278DFA7FF5A7118943791EF6D4D919141E94C32F7E0DB7087CA77",
+      "Sha256": "177541962641A89A069B691D297731B619B5E6CDC4D22147E86308A886CC6F47",
       "SealedBytes": 7241
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "7CE1955DA59D8686225DF8403FB00F8D0BCC8FD95D2CD14694731F88C47386A1",
+      "Sha256": "F47C9FC7D8371F5E83958C274FC60F5E73591650DD9192EC632AF32F14A33D76",
       "SealedBytes": 7337
     },
     {
@@ -5467,7 +5467,7 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.BeamFunction542Observations/run.py",
       "HashMode": "TextLF",
-      "Sha256": "7ACC2427ADC95C5917E0F6EF6AA4361CF54CDBB5E3C7EC64111D001BD983ACDF",
+      "Sha256": "3A5EB494E52A87B9BD23BF4B56BB6C53868780B83AE2DBFCC97B41D82835F898",
       "SealedBytes": 9360
     },
     {
@@ -5551,14 +5551,14 @@
       "Scope": "Repository",
       "Path": ".github/workflows/owned-guest506-original.yml",
       "HashMode": "TextLF",
-      "Sha256": "AD4B645741BF4C7BE34FA5BD7301E89160C0027B5803E797E44ABEDD6FCE7D98",
+      "Sha256": "DEC09C83B238C544BD4EECF46509511009C8347F8D0E105893857A50F40C46F5",
       "SealedBytes": 5353
     },
     {
       "Scope": "Repository",
       "Path": ".github/workflows/validate.yml",
       "HashMode": "TextLF",
-      "Sha256": "49C3169E3465534265001EA28B69B44CD48A46D68C04A0514F4A4DB8AD65A35F",
+      "Sha256": "CEF1D46DFB75120E3EFACCF5FBB4E5FBCD20179EA668F096CB8039FAE58FDD11",
       "SealedBytes": 103939
     },
     {
@@ -6256,7 +6256,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Managed/driver/InitProgressNames.cs",
-      "Sha256": "260DBF1945409F77DB59AA1D0516A0D8C8EAEE86AC6A761389C7EB7B1D0CE904",
+      "Sha256": "A55ED697C711DCBBC6697EDA1D9650F5B584F30CFBED313F862CAC4211667236",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6346,7 +6346,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Observations/run-original.py",
-      "Sha256": "BD9C95D2AC8BF6FA8F898F9363A90950CEC1E473BFEBB43D9E8C80AB85917516",
+      "Sha256": "7429FFCFB29E0AFAA8A50F3CED7F5FBADEE91541C7F38545FF7279C44BE0AE2D",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6358,7 +6358,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/integrated.py",
-      "Sha256": "DE03913150C3DA303702849657DB5B2F9C9C2FE3F2F5E59D4091BC866F1C9A46",
+      "Sha256": "BA64E451C4F4AABC7D648580D5492ECB1B7943C1E0D1081103A77468C8868F2B",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6466,7 +6466,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifNativeBackend/NifVersionDriverNames.cs",
-      "Sha256": "60CC79D4AE9AA75939D67905A584EA8A600827EEC069C8BFD7E059D9B16DFBC9",
+      "Sha256": "A1F08F27152FD5A12F01966526C3C9A0AAB9CC182D2E9C9DCA04C24B2A6F806E",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6496,13 +6496,13 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/run-reviewed.py",
-      "Sha256": "FBF78E6A4187565D12CC9889E39EE001B59FABD318CA239EEDE33E7A44A0B0FF",
+      "Sha256": "1CB7BAC8658044FA62367EA019E1DE60BFC309B8C0AEAA273D62F0B2D9C68F03",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/seal-source-plan.py",
-      "Sha256": "49D754F842A62FD356F0BCA4E6303ED63CAA583B1BA4A420847A2D04E3C6BB1B",
+      "Sha256": "B96254FF4AC17A1D2B0E55C379C46B593EDE5DDA571B2BF5ABABC9FFB67A41B4",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6532,7 +6532,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/collect-managed.py",
-      "Sha256": "5CDB047EA3C9FE8616628322C6D7D321FB21F127BAD81989373FF574852D03BC",
+      "Sha256": "59742AC5E2357B161BDEAF5B013C074CB055AF2DF66D21C2C8EDCD10F9D27861",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6544,7 +6544,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/common.py",
-      "Sha256": "2C18DDF34680DB41267F7C86B6803A94820EC6ADC7608187521609E19658CDC8",
+      "Sha256": "0E348443AE4E2A4B94AA6FE03647760A50CDEC7C849907AEF359C8525D254541",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6556,7 +6556,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/driver/Names.cs",
-      "Sha256": "CDDBC619A6E93742ED966080BC24FD4E7FE638D87A3F2B3D3811D525C4D416E9",
+      "Sha256": "2DB02F15DE2971B6AB39C54EB7822CB7903FE863099D7455D0A0B3EDB1005607",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6628,7 +6628,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/driver/Names.cs",
-      "Sha256": "049F16B408B850F1606878235860B9D566FD19119CE944E40D0730C8D27693C8",
+      "Sha256": "B8243157802B1A0B37B372CA5EC1C96160F374EA0BDD2A548A2B96F3257EDBF9",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6712,7 +6712,7 @@
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/seal.py",
-      "Sha256": "75702489209CE5AE2A0BA0F51961CB167D786054A526EA14E268F6E7B7CFBC39",
+      "Sha256": "5E9FBFF836592994FB20E607E5EA3CB13A3F968CC976BB3A3BDEBD3B8148102A",
       "Scope": "Repository",
       "HashMode": "Raw"
     },

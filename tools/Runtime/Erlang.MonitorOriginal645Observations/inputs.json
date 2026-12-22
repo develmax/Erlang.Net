@@ -1,9 +1,9 @@
 {
-  "Pin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Pin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Count": 10,
   "Names": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
   "ObserverSha256": "A5204669630446B4451BA726EA6A86F186469D9F748EEDDB35922B53061C6745",
-  "RunnerSha256": "1091AAEFF5BAF4DC316B79ADC2BB86D1955A22B13C16F97D6E039F047B2EF3D3",
+  "RunnerSha256": "120337745E616DE266ED30FAF4204C2A253C8B951B74F1B3EBCA6625DF8A68F1",
   "Inputs": [
     {
       "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
@@ -15,7 +15,7 @@
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
-      "Sha256": "E0A9019CA029EB53D01247D68A87B1E017C448AF12ABAA3474B80BE8DB7C5DD1"
+      "Sha256": "77CB920F1AE75B22BB25E145403906D185CA1463C60A45C9F4098453F2297347"
     },
     {
       "Path": "tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/owned.py",
@@ -59,6 +59,6 @@
     }
   ],
   "SourceFreezePath": "docs/validation/part-2636-literals/monitor-current-source.json",
-  "SourceFreezeSha256": "F554D8F6E047A271C23292C163C53B13AE4DC0D8AEFE3A4B36CDA2929504B121",
+  "SourceFreezeSha256": "D0DA537E4FF285528480EB5B453B760702813E384DD10C9338E25B957E81E169",
   "SourceFreezeRows": 488
 }

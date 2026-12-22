@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "Tag": "OTP-29.1.1",
-  "Commit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Tag": "OTP-29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Entries": [
     {
       "Module": "erlang",
@@ -25902,7 +25902,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeInitializer.cs",
-      "Sha256": "0314F676F0F7FB7FC690E965E9EAD92BD173B7680A46EFA58029C9CF1734ACDC"
+      "Sha256": "3F71B1AAB86237545410A44B795A50C143842E86272D73DDFD572BDB680FDAEF"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeNativePrimitiveBinding.cs",
@@ -26518,7 +26518,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
-      "Sha256": "8BB739D12216534C8E81B1E4447F7939B265A588C9668BA7C6350B280FEEC45F"
+      "Sha256": "F1ABA708C821F5B66F123E2E0920F17E2B5351036BE91CC5F704987AB311635E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFloatStringExecution.cs",
@@ -27250,11 +27250,11 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.LibrarySelection.cs",
-      "Sha256": "0F420BBF5FB55CE29249B34815A2BC5828BDA189274E15D1C18ADA6AC3FD15E9"
+      "Sha256": "833AB4A379CF1C33285F76EDF4A67E012FE2AE9A4B99F0FB74AFA3D0F02D2C1D"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.LibrarySelectionOwners.cs",
-      "Sha256": "C78751A0D9CFDCCB4DB33F11ABF9B929FF18878007DD375027E8574B374B73E5"
+      "Sha256": "32E7C109E8CD3876D676BE62C89BD253DDD9B99A108872D28DA0553C85BC9A18"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.LocalFunctionDispatch.cs",
@@ -27382,7 +27382,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibraryModuleSnapshot.cs",
-      "Sha256": "6D2E4A6AA7FE98146CDA0A51DCEA731325ED7EA3EFBBA97D4B035970EDBB750A"
+      "Sha256": "4A8A9EC3443B31EB072B6BFCB0484484B3314BD2FE381BD5FA52ABF9EDA955DD"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibraryPreparedSelection.cs",
@@ -28282,7 +28282,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/PortErrorSourceLocationNames.cs",
-      "Sha256": "1F98B1C5C8B7CB6BE031B6B3851BCDE5456AA4EBABCDC5D50A3A4B04BC5A3E59"
+      "Sha256": "2470BCF8906F06AC7F17BF954D193998E48FC84087C0C54839E49124BAB29E4D"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/PortErrorSourceLocations.cs",
@@ -28986,7 +28986,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Primitives/NativeBuiltinCatalog.cs",
-      "Sha256": "17D47C563EAC30308F96719F5232FDB6FAB84C4F5EF195F4FA146823993BBDBF"
+      "Sha256": "1263BE2939AD1D7BF587A30AB610AB4F3982538DD0A2A6CA8AEAC14674E5DF6A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Primitives/NativeDistChannelRequest.cs",
@@ -29126,7 +29126,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReNames.cs",
-      "Sha256": "79A6267B0B2A1A6C4894570B12FF250C65AAD33AF61C39C25341023A7198B3AD"
+      "Sha256": "139CC470062326E25E64BF52E4B7A261B73DF4F37721F678B133F9ECA99E9B01"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReNative.cs",
@@ -29162,7 +29162,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReProtocolNames.cs",
-      "Sha256": "7B968FBBB92AB483D088C53A82C3B70B23F7605F57B7B51E5E0EABECD6D03712"
+      "Sha256": "153AB5D0D92367D240B0784027E002752145F3900A255829C08256099CB6DE14"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReRelease411.cs",
@@ -29610,7 +29610,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangApplySourceLocation.cs",
-      "Sha256": "A6780FE6C0AFD4F933A5774CDFCFA142064AA68A1FC38C1F3F7FF9A4BF438F5F"
+      "Sha256": "FEF3DC73663D46F8DB772D797EA558BF44D9EA6197369818990764130F83856A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangAtomBifNames.cs",
@@ -29670,7 +29670,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangErrorHelperNames.cs",
-      "Sha256": "6F86A42608CB7FCCB20A0D49577486E1784153E2A9F3EFFC7530F78DF439FFC6"
+      "Sha256": "A2903CDDCB55C6D426BB8DB6DE387087B202DF6ED11011A25E7F398534545300"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangErrorRegistrations.cs",
@@ -29946,7 +29946,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridge.cs",
-      "Sha256": "234064DCB3EA2B6B2897302875581F504BC6433E3BBBA61605CBEFB1BDD3A301"
+      "Sha256": "6C92E1F8659DA3E165D74753C22560F097E753A95556BAB9EF85962085C07709"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridgeNames.cs",
@@ -32274,7 +32274,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeModuleSelection.cs",
-      "Sha256": "807DE9C784664231D12A8025C6D0563ACEB7169330AD7107C371C4DA191AB352"
+      "Sha256": "81C097E3F34A028B10231B177A95C6988269DD56F7359AB8E01A8893C2872B2D"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeNativeProviderMetadataNames.cs",
@@ -33674,7 +33674,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Ordering/TermOrder.cs",
-      "Sha256": "3F48E77610BD82DD7736B3F564D71EC01211A20A314C8D5F7713C9FD871A0E77"
+      "Sha256": "2B68559DD97BA4A404545F38D12C080E0B0DAFDAF31088429D03A133D013E051"
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Protocols/Distribution/NodeComparisonContext.cs",
@@ -33778,7 +33778,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Atoms/ErlangPrimordialAtomNames.cs",
-      "Sha256": "C0E57EC194D16369C56F23692251B1A96C69D084E74930EFFD40C171239A0CA2"
+      "Sha256": "7464572AFAF5E213584F4F77470C66629D3D82E4CE8D9DEC9A37E81AB0DC6F74"
     },
     {
       "Path": "src/Runtime/Erlang.Terms/Values/Binary/BinaryBacking.Native524.cs",

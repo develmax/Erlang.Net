@@ -12,9 +12,9 @@ internal sealed record StringCaseSource(
     int Error
 )
 {
-    internal const int TitleHead = 697;
-    internal const int TitleList = 698;
-    internal const int TitleBinary = 703;
+    internal const int TitleHead = 698;
+    internal const int TitleList = 699;
+    internal const int TitleBinary = 704;
     internal const int ListAsciiChangedOffset = -10;
     internal const int ListAsciiUnchangedOffset = -6;
     internal const int ListUnchangedOffset = 1;

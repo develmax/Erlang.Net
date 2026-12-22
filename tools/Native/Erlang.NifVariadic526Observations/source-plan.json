@@ -1,11 +1,11 @@
 {
-  "PinnedCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "PinnedCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Platform": "windows-x64",
   "NativeSourcePath": "tools/Native/Erlang.NifVariadic526Observations/fixtures/variadic_family526.c",
   "ErlangSourcePath": "tools/Native/Erlang.NifVariadic526Observations/fixtures/variadic_family526.erl",
   "NativeSourceSha256": "64EA4EE3CC4E3DBD6EBD6295E35CE34421E69033468BE13548885D8F8C78D411",
   "ErlangSourceSha256": "64E4A199BCF0779F3968BC131EB60E62A65CEAC159F57C5F167CD11C5BF605A1",
-  "BuildScriptSha256": "48F3C4AA2AA9399E885562B1C7C2F0A941CB113DA314540A62010D5B8DF92328",
+  "BuildScriptSha256": "7387C3030C299023AECD8EA5948957BCB59E18B28C5F4743AD27B66945679504",
   "Headers": [
     {
       "GitPath": "erts/emulator/beam/erl_nif.h",
@@ -45,13 +45,13 @@
       "Scope": "Tool",
       "Path": "build-native.py",
       "HashMode": "Raw",
-      "Sha256": "48F3C4AA2AA9399E885562B1C7C2F0A941CB113DA314540A62010D5B8DF92328"
+      "Sha256": "7387C3030C299023AECD8EA5948957BCB59E18B28C5F4743AD27B66945679504"
     },
     {
       "Scope": "Tool",
       "Path": "collect.py",
       "HashMode": "Raw",
-      "Sha256": "CD192B6DBB657C5787A26080A4D507E6A2B39DEB80B79CE61470825BC9DF6EDF"
+      "Sha256": "89E334FD079472F8083F4568BF69153ED6FC47B0BE4C67B46771E683578015A7"
     },
     {
       "Scope": "Tool",
@@ -75,7 +75,7 @@
       "Scope": "Tool",
       "Path": "seal-source-plan.py",
       "HashMode": "Raw",
-      "Sha256": "5BC626E8883B607288F7C5486D1A7179E55A49E93D10A2B5CB00F3CF13BFEC02"
+      "Sha256": "D772D65E7F1F187C62A952972EE09133ED7B5D6ECB4108D5A0A9A37641224D17"
     },
     {
       "Scope": "Repository",
@@ -411,7 +411,7 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
       "HashMode": "Raw",
-      "Sha256": "8BB739D12216534C8E81B1E4447F7939B265A588C9668BA7C6350B280FEEC45F"
+      "Sha256": "F1ABA708C821F5B66F123E2E0920F17E2B5351036BE91CC5F704987AB311635E"
     },
     {
       "Scope": "Repository",
@@ -1209,7 +1209,7 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamWire.cs",
       "HashMode": "Raw",
-      "Sha256": "08A22C10F6752B8D1D32FAB6C65216FAF240E19650FFB81D2C401FE5D4179CD6"
+      "Sha256": "14F8A678419060D7B9A45912B518FB3A22C06FA46453A12B3918AE5A6AA9FED9"
     },
     {
       "Scope": "Repository",
@@ -4071,7 +4071,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionCallbackNames.cs",
       "HashMode": "Raw",
-      "Sha256": "51568FA6A33AD0E0A6B9937616E315B92AFED5B6CE788ABC50D266999FE89328"
+      "Sha256": "74A5D2AFA0227608FC9CCF2E8F7D87C31E1F9971BEF71503BA94EAA68D203A34"
     },
     {
       "Scope": "Repository",
@@ -4101,7 +4101,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationCallbackNames.cs",
       "HashMode": "Raw",
-      "Sha256": "8FF04359006FFF939A1A71EBEB9D5CAB856CC434462C2F7BFDB0B40FE432344A"
+      "Sha256": "19F29400B67902283CA4696D4694BD58656979489AAAE154517249D7AC86FD96"
     },
     {
       "Scope": "Repository",
@@ -4131,7 +4131,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyCallbackNames.cs",
       "HashMode": "Raw",
-      "Sha256": "B63E064544905B4174641E8E0332AC65A5577B4B0F4E041BF1E2B8D260567100"
+      "Sha256": "75131C5DFD9F347320721C4A34E3F3F5597F5310B4F940075EA8A8519085DBC1"
     },
     {
       "Scope": "Repository",
@@ -4161,7 +4161,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackNames.cs",
       "HashMode": "Raw",
-      "Sha256": "D9A80B73F8131119C8A16718A1446F6AC0797218021974BBF62961FA23440B4E"
+      "Sha256": "C8F7CCF9027D0F14FA4532967969E83D85119397A7F00C73FA1B35072FCC54AE"
     },
     {
       "Scope": "Repository",
@@ -4191,7 +4191,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackNames.cs",
       "HashMode": "Raw",
-      "Sha256": "5AC5B706D84BC3960B53C05604096B5463CEB35E4989BCF3E381CEA7A8080A66"
+      "Sha256": "72D46E56B7CC15259C91F2CA69308B19D6BBF51F94C5FB23D2FADB281C9384D8"
     },
     {
       "Scope": "Repository",
@@ -4221,7 +4221,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/MapValueCallbackNames.cs",
       "HashMode": "Raw",
-      "Sha256": "83681F18263062C58A0EDDC5A0035673415115B7711CF18FA187852F0A981F16"
+      "Sha256": "902E691CB9910B5A8B0682ED9D285BF4074A1CA185F50CB480A0018DB2D9F9A1"
     },
     {
       "Scope": "Repository",
@@ -4251,7 +4251,7 @@
       "Scope": "Repository",
       "Path": "tools/Native/Erlang.NifNativeBackend/NifDirtyNames.cs",
       "HashMode": "Raw",
-      "Sha256": "48DF38FBC24AF1F6EA60945788A1542C613F6851E78AC8D755FDE4D5B8F3F995"
+      "Sha256": "1A1063B94054D69FDF856D35001C1FE373F3AB8E98413086083FD19B421CB2CC"
     },
     {
       "Scope": "Repository",
@@ -5151,25 +5151,25 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/adopt-float556.py",
       "HashMode": "TextLF",
-      "Sha256": "C6A374A9E234F230851F6960472EEDCA945A0CFDD3835DAC3011E47CC4EEE235"
+      "Sha256": "8950C20E76C2C8A0356C2D041D569F98C8C34F3229859913BC89C6D32C24EAD7"
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/adopt-integer559.py",
       "HashMode": "TextLF",
-      "Sha256": "64C18EE9743134F9E747FA54A787A56142626CD0E233D0BF9FF225593EEE012F"
+      "Sha256": "D4B9CCCDBE66ACAD9E58A08B36772966B7D6D4AF71FC432CBAAFF324DD030332"
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/adopt-original.py",
       "HashMode": "TextLF",
-      "Sha256": "02C5BF22C0525584DDFA7C94B66BD180464ECECA38181BE4CA7D8955193A930B"
+      "Sha256": "004ABC46625D59F8553025B7675F4BAF0D5924ABF5EF95F41671C71004324799"
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/adopt-spawn541.py",
       "HashMode": "TextLF",
-      "Sha256": "0A088A41C69D72DB87A640B4D2ABEE63D7B7D0CEF4E2136EF8B8B8E6E610F198"
+      "Sha256": "A21A86CB91ACC0F902DDF4912724EB4E5777E9C06120D0DE2122041EBDB96B5C"
     },
     {
       "Scope": "Repository",
@@ -5193,13 +5193,13 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
       "HashMode": "TextLF",
-      "Sha256": "A3C52193F32D1E597CF7BA32B4150E46590C8D427413C03C568B1605B574BDCD"
+      "Sha256": "E9BD2725B4C148869492AB66A4429E98F237B8328C58B21EBEABC385479709B0"
     },
     {
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/seal.py",
       "HashMode": "TextLF",
-      "Sha256": "75702489209CE5AE2A0BA0F51961CB167D786054A526EA14E268F6E7B7CFBC39"
+      "Sha256": "5E9FBFF836592994FB20E607E5EA3CB13A3F968CC976BB3A3BDEBD3B8148102A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLinkedCode.LoaderMapKeys565.cs",

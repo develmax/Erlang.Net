@@ -69,7 +69,7 @@ jobs:
           git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/resource-controls504-otp-source > artifacts/resource-controls504-original/clone.log 2>&1
           test "$(git -C artifacts/resource-controls504-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
           python3 -B tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py \
-            --repository "$GITHUB_WORKSPACE" --manifest-sha256 AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61 \
+            --repository "$GITHUB_WORKSPACE" --manifest-sha256 A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646 \
             --expected-head "$EXPECTED_HEAD" --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
             --prefix "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp" \
             --output "$GITHUB_WORKSPACE/artifacts/resource-controls504-original/runtime-build" \
@@ -83,7 +83,7 @@ jobs:
           receipt_sha=$(sha256sum "$receipt" | cut -d ' ' -f 1)
           python3 -B tools/Runtime/Erlang.ResourceControls504Observations/collect.py \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" \
-            --plan-sha256 65DFD908AB37416665DEB9BA988B315BAFAB27DC2FEA8F3A7802156D7A62582C \
+            --plan-sha256 86391D4F36E4ABF5EA0C5C5D76C31643D108B4B34904B275EBF21FC42B847766 \
             --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
             --otp-install "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp/lib/erlang" \
             --build-receipt "$receipt" --build-receipt-sha256 "$receipt_sha" \
@@ -647,7 +647,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Map family504 requires successful host/provider preparation; dependent execution was not started'
           }
-          python -B tools/Native/Erlang.NifMapFamily504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 7A3F49AFA2B34B6B9F9EEAFEC2C21941476924DF372BA035F1CAD99BFFDF130D --output artifacts/native-map504/ci --check-golden --both-runtime-profiles516
+          python -B tools/Native/Erlang.NifMapFamily504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 61603558F582E7E9DC1A7099B0F1ED3B6B3A2B4226BBEAAFBA7EB0F2F9FCC3DB --output artifacts/native-map504/ci --check-golden --both-runtime-profiles516
           if ($LASTEXITCODE -ne 0) { throw 'Native map family504 original/ordinary/reviewed comparison failed; all prepared independent route receipts are retained' }
           $comparison516 = Get-Content 'artifacts/native-map504/ci/completion.json' -Raw | ConvertFrom-Json
           if (!$comparison516.Passed -or !$comparison516.BothRuntimeProfiles516 -or $comparison516.ExpectedRawLoaderComparisons -ne 4 -or $comparison516.WholeRawLoaderComparisons -ne 4 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
@@ -668,7 +668,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Materialized505 host/provider preparation missing; dependent execution skipped'
           }
-          python -B tools/Native/Erlang.NifMapMaterialized505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 A31619272E9EE86CFD366F01C01F5C834610E1ED505DCBBF5EC56AE6D18B2555 --output artifacts/native-map505/ci --check-golden --both-runtime-profiles516
+          python -B tools/Native/Erlang.NifMapMaterialized505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 C9C76012E16C7E4BBA5D9E382256188CFA96BE61BEC218E3867033582F717F69 --output artifacts/native-map505/ci --check-golden --both-runtime-profiles516
           if ($LASTEXITCODE -ne 0) { throw 'Materialized505 independent original/ordinary/reviewed comparison failed; inspect retained full results' }
           $comparison516 = Get-Content 'artifacts/native-map505/ci/completion.json' -Raw | ConvertFrom-Json
           if (!$comparison516.Passed -or !$comparison516.BothRuntimeProfiles516 -or $comparison516.ExpectedRawLoaderComparisons -ne 4 -or $comparison516.WholeRawLoaderComparisons -ne 4 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
@@ -682,7 +682,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Reentry505 host/provider preparation missing; dependent execution skipped'
           }
-          python -B tools/Native/Erlang.NifMapReentry505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 772DFDDB13DAB79F28ABBD8C8EB2005D2D999EF9D86C1500F55C20FEEB2BC81B --output artifacts/native-map505/reentry-ci --check-golden --both-runtime-profiles516
+          python -B tools/Native/Erlang.NifMapReentry505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 04E12B34BE2C0067C023993237FED44EE667B015C4D86B64385A90E7F8EAEE72 --output artifacts/native-map505/reentry-ci --check-golden --both-runtime-profiles516
           if ($LASTEXITCODE -ne 0) { throw 'Reentry505 original/ordinary/reviewed comparison failed; independent routes and cleanup retained' }
           $comparison516 = Get-Content 'artifacts/native-map505/reentry-ci/completion.json' -Raw | ConvertFrom-Json
           if (!$comparison516.Passed -or !$comparison516.BothRuntimeProfiles516 -or $comparison516.ExpectedRawLoaderComparisons -ne 4 -or $comparison516.WholeRawLoaderComparisons -ne 4 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }

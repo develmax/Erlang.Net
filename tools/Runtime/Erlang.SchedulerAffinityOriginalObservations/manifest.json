@@ -1,6 +1,6 @@
 {
   "Status": "UNEXECUTED_SOURCE_PROPOSAL",
-  "OriginalCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "OriginalCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Flags": [
     "+S",
     "2:2"
@@ -48,7 +48,7 @@
     {
       "Path": "build-original.py",
       "Bytes": 4256,
-      "Sha256": "B7C199B249AFF4C7C7E6ED06C1A26A2A1450991E810CD9388D50F521CCC97A35"
+      "Sha256": "7E4B2D3B57A6FF9F69E39B901D51CB8DCDBFCCB46E98C977F19E228C6587A2DC"
     },
     {
       "Path": "check-source-controls.py",
@@ -58,7 +58,7 @@
     {
       "Path": "collect-profile.py",
       "Bytes": 8774,
-      "Sha256": "E6637A0CE4561AD1E741DBDD6585DEE739FE2EA08C76AA994828B6E6F0B8170A"
+      "Sha256": "25BB239E8940476F620F71BC2407D1BF5BF747319E7D73455DFA02DEC4556286"
     },
     {
       "Path": "fixtures/scheduler_first_instruction.erl",
@@ -113,7 +113,7 @@
     {
       "Path": "source_inputs.py",
       "Bytes": 3099,
-      "Sha256": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45"
+      "Sha256": "96789E55FBA893F0E2DBD9190C5DC81ADFE22348180D1B4C83CFA49AFF15846A"
     },
     {
       "Path": "verify-source.py",
@@ -137,7 +137,7 @@
   "Workflow": {
     "Path": ".github/workflows/scheduler-affinity-original.yml",
     "Bytes": 3495,
-    "Sha256": "7AB6C32B1E7E0E95BF077FD0BC08D08AE6E7F194109717BF7248D889175038EB"
+    "Sha256": "D96EAF5D4D2C68729A67F11C03E22FBFA78730DCA375FAC8CEE3AC346B42552E"
   },
   "InstalledProvenance": "Mode-aware pinned tracked sourcebefore/after, symlink raw payload never target, ERL_ROOTDIR cleared; actual code:root_dir must equal sealed PREFIX/lib/erlang in everyVM"
 }
