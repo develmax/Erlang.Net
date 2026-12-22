@@ -2,7 +2,7 @@
 
 ## Part 2642 - OTP candidate checks
 
-The [upgrade audit](validation/part-2642/README.md) adds provider inventory checks, 16 behavior comparisons and a full Windows harness sweep with targeted retries. The separate CI candidate still requires acceptance.
+The [upgrade audit](validation/part-2642/README.md) adds provider inventory checks, 16 behavior comparisons and a full Windows harness sweep with targeted retries. All 15 jobs passed on the separate CI candidate including the 10,746-test join.
 
 ## Part 2641 - Runtime selection and target compiler differences
 

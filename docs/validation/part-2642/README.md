@@ -2,6 +2,12 @@
 
 Windows x64, 2026-12-22. The updater worktree keeps OTP 29.1.1. The separate CI branch `tooling/otp-updater-29.2.1-ci` holds the trial import of OTP-29.2.1 at 6c3c93a67d57d665c2fe204fcf587cb22eaf328f. It contains additional target-specific changes. A refresh alone does not reproduce that branch.
 
+## Final hosted validation
+
+[Workflow 51030126047](https://github.com/develmax/Erlang.Net/actions/runs/51030126047) completed successfully on 2026-12-22 for [e91cacf499b653f623d3fe927332958e3804c36b](https://github.com/develmax/Erlang.Net/commit/e91cacf499b653f623d3fe927332958e3804c36b). All 15 jobs passed. The Windows runtime shards passed 7,861 platform, 1,696 terms and 1,189 tooling tests. The exact disjoint join accepted all 10,746 names. The joined readiness and original OTP comparison passed. Linux exercised the original resource controls. It did not run a second copy of the entire Windows suite.
+
+This single-revision run supersedes the intermediate hosted failures below. The package job validated local outputs. No release, pull request or update of the default baseline was performed.
+
 ## Provider and library checks
 
 Run from the updater root against the detached candidate and the extracted official provider. Use a fresh output directory. The candidate and source stage must match the prepared receipt.
@@ -27,7 +33,7 @@ See [part 2641](../part-2641/README.md) for the 1,366-file target-profile compar
 
 Promotion requires a clean CI run on the candidate, a decision on retained historical evidence and revalidation of affected native providers. Neither the experiment nor its reports change the active release.
 
-## Trial revision
+## Intermediate trial revision
 
 [7c934d950](https://github.com/develmax/Erlang.Net/commit/7c934d95017f8ae4c81741205d79af715fb765f7) was pushed only to the CI branch for [Windows and Linux validation](https://github.com/develmax/Erlang.Net/actions/runs/51024803710). The updater itself stays local. No release was promoted.
 

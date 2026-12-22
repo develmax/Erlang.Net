@@ -2,7 +2,7 @@
 
 ## Part 2642 - OTP candidate checks
 
-Resolve the remaining [candidate gates](validation/part-2642/README.md), reproduce all observer fixtures and review the frozen backend variant before any baseline change. Keep the shipped and recompiled BEAM results separate.
+Review the [accepted candidate](validation/part-2642/README.md) and the frozen backend variant before any baseline change. Keep the shipped and recompiled BEAM results separate.
 
 ## Part 2641 - Runtime selection and target compiler differences
 
