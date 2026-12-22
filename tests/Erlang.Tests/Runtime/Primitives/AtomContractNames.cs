@@ -7,7 +7,7 @@ internal static class AtomContractNames
     internal const string Failure = "Atom contract resource is missing or differs";
     internal const string IdentityGroup = "identity";
     internal const string Manifest = "manifest.json";
-    internal const string ManifestSha256 = "5BA3CE7CBCDA68ECD67F90A801E2BAB25184980C93E2934BB66FFD3ED67DA409";
+    internal const string ManifestSha256 = "D5BBA45541D322B52EB4C880E2836724A418ED27E10D9970BAA411CB8A351DBC";
     internal const string BeamExtension = ".beam";
     internal const string ValuesFile = "values.etf";
     internal const string StacksFile = "stacks.etf";

@@ -3,7 +3,7 @@ from pathlib import Path, PurePosixPath
 import argparse, hashlib, importlib.util, json, re, signal, subprocess, sys
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL = 'tools/Distribution/Erlang.RemoteMonitorOrderOriginalObservations'
 CASES = ('spawn_plain_last', 'spawn_custom_last', 'request_plain_last', 'request_custom_last', 'spawn_empty_tuple_last', 'request_empty_tuple_last')
 H = lambda p: hashlib.sha256(p.read_bytes()).hexdigest().upper()

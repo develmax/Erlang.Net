@@ -31,7 +31,7 @@ def main():
     parser.add_argument('--execute',action='store_true');a=parser.parse_args()
     repo=a.repository.resolve();packet=Path(__file__).resolve().parent;out=a.output.resolve()
     need(sha(a.inputs)==a.plan_sha256.upper(),'Reviewed managed baseline plan differs')
-    plan=json.loads(a.inputs.read_bytes());need(plan['Pin']=='ad05823719d77c8faee87348ea39513d4e2f99c5' and plan['ExpectedHeadMode']=='exact-current-argument','Source boundary')
+    plan=json.loads(a.inputs.read_bytes());need(plan['Pin']=='6c3c93a67d57d665c2fe204fcf587cb22eaf328f' and plan['ExpectedHeadMode']=='exact-current-argument','Source boundary')
     need(len(a.expected_head)==40 and all(c in '0123456789abcdef' for c in a.expected_head),'Exact current head')
     need(subprocess.check_output(['git','--no-optional-locks','-C',str(repo),'rev-parse','HEAD'],text=True).strip()==a.expected_head,'Current checkout differs')
     plan['ScopeHead']=a.expected_head

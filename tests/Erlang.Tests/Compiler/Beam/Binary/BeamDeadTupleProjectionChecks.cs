@@ -27,7 +27,7 @@ internal static class BeamDeadTupleProjectionChecks
         await BeamPassProbe.Verify(
             "beam_dead_tuple_projection",
             source,
-            "fe487cfb08ae980f4dae3bb2bf26a7f742134eff8fc1a046e65b3d65a11d811b"
+            "9b044419c48a6162d06f4bed7b4a7ee20cf91d9c175ccf11f1739936f2720463"
         );
     }
 }

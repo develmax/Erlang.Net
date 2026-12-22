@@ -59,6 +59,23 @@ internal static class CodeBackendChecks
             RuntimeOtpBootSession session = await runtime.StartOtpBootAsync(CodeServerOriginalFixture.Create(output), cancellation.Token);
             Require(!session.Completion.IsCompleted);
             await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+            var missing = Term.A("otp_update_missing_table");
+            foreach (var (function, expected) in new (string, Term)[]
+            {
+                ("is_loaded", Term.A("false")),
+                ("which", Term.A("non_existing")),
+                ("ensure_loaded", Term.Tuple(Term.A("error"), Term.A("embedded")))
+            })
+            {
+                var result = await actor.InvokeAsync(async context => await runtime.Modules.Call(
+                    context,
+                    CodeBackendNames.CodeModule,
+                    function,
+                    missing
+                ));
+                Require(result.Equals(expected));
+            }
+
             Term[] rows = Cons.Items(ExternalTermFormat.Decode(Resource(CodeBackendNames.ContractsFile))).ToArray();
             var failures = new List<object>();
             int count = 0;

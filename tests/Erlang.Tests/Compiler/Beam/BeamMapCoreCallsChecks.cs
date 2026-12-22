@@ -52,7 +52,7 @@ internal static class BeamMapCoreCallsChecks
         await BeamPassProbe.Verify(
             "beam_map_core_calls",
             source,
-            "7aea5e956b9e234781844a6a9fdcd0cfdf43a44a9fec89db752a9fb88fce8b1a",
+            "705317a560ceba8d7d9728ae0b07625f085008813ca6b34b18e559dec6308322",
             "other"
         );
     }

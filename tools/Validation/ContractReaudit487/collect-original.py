@@ -8,7 +8,7 @@ import re
 import shutil
 from pathlib import Path
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 
 
 def load(name, path):
@@ -34,7 +34,7 @@ def main():
     inventory = load('inventory487', helpers / 'bounded_inventory.py')
     owned = load('owned487', helpers / 'owned.py')
     admission = json.loads(args.admission.read_bytes())
-    assert admission['SourceCommit'] == PIN and admission['ReleaseTag'] == 'OTP-29.1.1'
+    assert admission['SourceCommit'] == PIN and admission['ReleaseTag'] == 'OTP-29.2.1'
     installed = Path(admission['InstalledOtpRoot']).resolve()
     manifest = Path(admission['ExecutionManifestPath'])
     assert inventory.digest(manifest) == admission['ExecutionManifestSha256']

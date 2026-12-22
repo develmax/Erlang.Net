@@ -29,7 +29,7 @@ internal static class BeamKnownKeyFindReturnChecks
         await BeamPassProbe.Verify(
             "beam_known_key_find_return",
             source,
-            "eae85184f6aa2dfb002ba698e47640cf1c8b0d7d66970e45d900bd5dd99b9ca3"
+            "4f4fddefeaca93d7958d925828f739b39fc04d6fc50b069a18ca9322318a2a0b"
         );
     }
 }

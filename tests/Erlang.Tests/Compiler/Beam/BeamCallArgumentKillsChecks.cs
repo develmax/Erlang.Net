@@ -4922,7 +4922,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongTransferredProducts = "Only fresh outer and inner records may be updated in place. Both tails must resolve to the emitted entry.";
+    private const string WrongTransferredProducts = "OTP 29.2.1 folds the closed cache to a literal and reuses the open cache conditionally. Both tails must resolve to the emitted entry.";
 
     private static void VerifyTransferredProducts()
     {
@@ -4970,13 +4970,14 @@ internal static class BeamCallArgumentKillsChecks
         var target = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "forward");
         int entry = (int)Property(target, "EntryLabel");
 
-        bool UpdatesInPlace(object instruction) => Opcode(instruction) == UpdateRecord
-            && atoms[(int)Value(Items(instruction, "Operands").First())] == "inplace";
+        IEnumerable<string> UpdateHints(string name) => Body(name)
+            .Where(instruction => Opcode(instruction) == UpdateRecord)
+            .Select(instruction => atoms[(int)Value(Items(instruction, "Operands").First())]);
 
         bool Forwards(object instruction) => Opcode(instruction) == TailLocalCallWithFrame
             && Value(Items(instruction, "Operands").ElementAt(1)) == entry;
 
-        if (Body("close").Count(UpdatesInPlace) != 1 || Body("open").Any(UpdatesInPlace)
+        if (!UpdateHints("close").SequenceEqual(["copy"]) || !UpdateHints("open").SequenceEqual(["reuse", "copy"])
             || !Body("close").Any(Forwards) || !Body("open").Any(Forwards))
         {
             throw new InvalidOperationException(WrongTransferredProducts);
@@ -5261,7 +5262,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongProtectedAppend = "Initialize a writable seed only for a private accumulator and keep the empty return after the nil test.";
+    private const string WrongProtectedAppend = "Keep the literal seed across the protected call and the empty return after the nil test.";
 
     private static void VerifyProtectedAppend()
     {
@@ -5295,7 +5296,7 @@ internal static class BeamCallArgumentKillsChecks
         var body = Body("fill");
         var publicInput = source.Replace("-export([pack/1]).", "-export([pack/1,fill/2]).", StringComparison.Ordinal);
 
-        if (Body("pack").Count(op => Opcode(op) == InitializeWritableBinary) != 1
+        if (Body("pack").Count(op => Opcode(op) == InitializeWritableBinary) != 0
             || body.Count(op => Opcode(op) == CreateBinary) != 2
             || body.Count(op => Opcode(op) == Return) != 2
             || body.Count(op => Opcode(op) == IsNil) != 2)
@@ -12981,7 +12982,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongFreshRecordCall = "Materialize the unaliased record before entering a destructive fold. Preserve the guarded lookup and the try join.";
+    private const string WrongFreshRecordCall = "Allocate a frame and update the record before entering the fold. Preserve the guarded lookup and the try join.";
 
     private const string WrongDelayedRecordArguments = "Keep the nonadjacent temporary copy through swap selection and sort stack loads only afterwards.";
 
@@ -14235,7 +14236,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongRecordTransfers = "Copy the incoming update only for private, unaliased record transfers and keep the original alive on shared edges.";
+    private const string WrongRecordTransfers = "Preserve reuse hints for private record transfers and keep the original alive on shared edges.";
 
     private static void VerifyRecordTransfers()
     {
@@ -14274,7 +14275,7 @@ internal static class BeamCallArgumentKillsChecks
             return atoms[(int)Value(Items(update, "Operands").First())];
         }
 
-        if (Hint("consume") != "inplace" || Hint("fresh") != "copy"
+        if (Hint("consume") != "reuse" || Hint("fresh") != "reuse"
             || Hint("reduce") != "reuse" || Hint("run") != "reuse"
             || Hint("shared") == "inplace" || Hint("open") == "inplace"
             || Hint("alias") == "inplace" || Hint("indirect") == "inplace"
@@ -16221,7 +16222,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongFoldBytes = "Keep private writable folds in registers and preserve externally owned accumulators.";
+    private const string WrongFoldBytes = "Keep literal seeds across the protected fold and preserve externally owned accumulators.";
 
     private static void VerifyFoldBytes()
     {
@@ -16249,7 +16250,7 @@ internal static class BeamCallArgumentKillsChecks
         var units = Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries")
             .Select(entry => (byte)Property(entry, "SizeUnit")).ToHashSet();
         if (!units.Contains(8) ||
-            !Body("merge", 2).Any(i => Opcode(i) == InitializeWritableBinary)
+            Body("merge", 2).Any(i => Opcode(i) == InitializeWritableBinary)
             || Body("build", 3).Any(i => Opcode(i) == Allocate)
             || !Body("build", 3).Any(i => Opcode(i) == TailLocalCall)
             || Body("external", 3).Any(i => Opcode(i) == InitializeWritableBinary))
@@ -16261,8 +16262,8 @@ internal static class BeamCallArgumentKillsChecks
             source.Replace("-export([merge", "-export([build/3,merge", StringComparison.Ordinal),
             "fold_bytes.erl"
         ));
-        if (!Items(Property(code, "Structure"), "Atoms").Cast<string>().Contains("private_append")
-            || !Items(Property(exposed, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
+        if (Items(Property(code, "Structure"), "Atoms").Cast<string>().Contains("private_append")
+            || Items(Property(exposed, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
         {
             throw new InvalidOperationException(WrongFoldBytes);
         }
@@ -27101,7 +27102,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
-    private const string WrongReceivedChunks = "Only an unescaped receiver with fresh inputs can own a writable binary.";
+    private const string WrongReceivedChunks = "Preserve literal seeds across message reception and consume each selected message once.";
 
     private static void VerifyReceivedChunks()
     {
@@ -27134,7 +27135,7 @@ internal static class BeamCallArgumentKillsChecks
                 mixed(Key,<<>>).
             """;
         var code = Code(CodeGeneration.CompileBeamModule(source, "received_chunks.erl"));
-        if (Body("read").Count(i => Opcode(i) == InitializeWritableBinary) != 1
+        if (Body("read").Any(i => Opcode(i) == InitializeWritableBinary)
             || Body("other").Any(i => Opcode(i) == InitializeWritableBinary)
             || Value(Items(Body("collect").Single(i => Opcode(i) == Allocate), "Operands").First()) != 2
             || Body("collect").Count(i => Opcode(i) == RemoveMessage) != 3
@@ -28813,7 +28814,7 @@ internal static class BeamCallArgumentKillsChecks
             var create = Body("create");
             var fresh = Body("fresh");
             var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
-            if (Hint(create) != "inplace" || Hint(fresh) != "reuse"
+            if (Hint(create) != "reuse" || Hint(fresh) != "reuse"
                 || lookup.Count(i => Opcode(i) == GetMapElements) != 1
                 || lookup.Count(i => Opcode(i) == IsMap) != 1
                 || !lookup.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1)
@@ -28956,7 +28957,7 @@ internal static class BeamCallArgumentKillsChecks
             var update = Items(fold.Single(i => Opcode(i) == UpdateRecord), "Operands").ToArray();
             var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
             var operand = update.Last();
-            if (atoms[(int)Value(update.First())] != "inplace"
+            if (atoms[(int)Value(update.First())] != "reuse"
                 || operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int
                 || !Body("-add/2-anonymous-0-").Any(i => Opcode(i) == PutMapAssoc)
                 || fold.Count(i => Opcode(i) == Swap) != 2
@@ -33285,7 +33286,7 @@ internal static class BeamCallArgumentKillsChecks
             confirm(_,_) -> ok.
             """;
         object code = Code(CodeGeneration.CompileBeamModule(source, "call_probe.erl"));
-        if (!Body("prepare").Any(op => Opcode(op) == AllocateHeap)
+        if (!Body("prepare").Any(op => Opcode(op) == Allocate) || !Body("prepare").Any(op => Opcode(op) == UpdateRecord)
             || !Body("guarded").Any(op => Opcode(op) == IsPid)
             || Body("fold").Count(op => Opcode(op) == SelectValue) != 2
             || !Body("fold").Any(op => Opcode(op) == UpdateRecord)
@@ -33339,7 +33340,7 @@ internal static class BeamCallArgumentKillsChecks
         await BeamPassProbe.Verify(
             "beam_call_argument_kills_trim",
             source,
-            "87a80f8da1feb2db7b5712648260f8f191597889e0a75e1db63587fb40b84a14"
+            "f7fb033256e7958004b507fdf4a0a472a46a1fe7da8e65142bd90543b3bc1e4b"
         );
     }
 
@@ -33369,7 +33370,7 @@ internal static class BeamCallArgumentKillsChecks
         await BeamPassProbe.Verify(
             "beam_call_argument_kills_failure",
             source,
-            "54e75895413567db02e090b4c4e8e9d71b8d83f6db4db8ed3cdeb74c52a042a1"
+            "9d6005857ab8b018ed653777d27d0e1a644d9e54852a8d1932bbd44709ad1386"
         );
     }
 
@@ -33395,7 +33396,7 @@ internal static class BeamCallArgumentKillsChecks
         await BeamPassProbe.Verify(
             "beam_call_argument_kills_list",
             source,
-            "13037b4c609d678bdb8f71ddd97e3f6d22a59e1bd27771e979b11e1d8685a53b"
+            "65a720379e1a6313796f975c9781aedd6dc073f7ff20bfe42608b6336974c4e2"
         );
     }
 

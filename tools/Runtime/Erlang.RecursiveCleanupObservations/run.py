@@ -8,7 +8,7 @@ import subprocess
 import time
 
 HERE = Path(__file__).resolve().parent
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()
@@ -64,7 +64,7 @@ if a.mode == 'original':
     resolved_oracle = a.oracle.resolve(strict=True)
     installed_root = resolved_oracle.parent.parent
     version_files = list((installed_root / 'releases').glob('*/OTP_VERSION'))
-    assert any(path.read_text().strip() == '29.1.1' for path in version_files)
+    assert any(path.read_text().strip() == '29.2.1' for path in version_files)
     save(a.out / 'original-provenance.json', dict(SourceCommit=actual, Oracle=binding(a.oracle), ResolvedOracle=binding(resolved_oracle), InstalledOtpRoot=str(installed_root), OtpVersionFiles=[binding(path) for path in version_files], Collector=binding(a.collector), SubjectCommit=a.subject_sha))
 binaries = [binding(path) for path in sorted(a.collector.parent.glob('*.dll'))]
 subject_binaries = a.subject_root / 'tools/Validation/Erlang.Differential/bin/Debug/net10.0'

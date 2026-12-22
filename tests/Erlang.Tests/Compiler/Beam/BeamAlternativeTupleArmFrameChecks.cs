@@ -26,7 +26,7 @@ internal static class BeamAlternativeTupleArmFrameChecks
         await BeamPassProbe.Verify(
             "beam_alternative_tuple_arm_frame",
             source,
-            "be1d6e31d4db0c0f43b82354bbd1bfdb22e52c5042927cb986ce1c41f0ebe0ea"
+            "595906e0068bd0ea505be8f78ed086e02870c074b5ad48af79b5746e54952f16"
         );
     }
 }

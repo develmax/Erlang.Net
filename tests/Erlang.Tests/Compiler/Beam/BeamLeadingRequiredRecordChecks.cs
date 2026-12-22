@@ -142,8 +142,8 @@ internal static class BeamLeadingRequiredRecordChecks
             return Nil.Value;
         });
 
-        BeamOtpImageChecks.Require(known, "973d9cdf40e7dd202314f048676619c5d97c7efcfd4a209fbe5066da55c44bd2");
-        BeamOtpImageChecks.Require(unknown, "cae7c585952d81d8c2e7e987984fd5f1411a2c266ffd905c15fcc2818e335dcf");
+        BeamOtpImageChecks.Require(known, "1b0c107da74dcd28f2ffad21adf641a0109c263667507e7a3d290bae4fb9f25a");
+        BeamOtpImageChecks.Require(unknown, "71e7e646300195e06f4fc81ca49ee78d450bcf5639a34e0c46ab826f55d0ae2b");
 
         // OTP reuses the frame in both variants. The extra check for
         // the unconstrained field changes the instruction stream instead.

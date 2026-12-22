@@ -6,7 +6,7 @@ namespace Erlang.Tests;
 internal static class BeamWxReleaseIncludeChecks
 {
     internal const string TestName = "compiler/beam/windows-wx-include-source-precedence";
-    private const string Application = "wx-2.7";
+    private const string Application = "wx-2.7.1";
     private const string SourceName = "beam_wx_include_profile.erl";
     private const string InTreeHeader = "/daily_build/otp_src/lib/wx/include/wx.hrl";
     private const string Mismatch = "The Windows Wx include did not preserve the winning search location.";

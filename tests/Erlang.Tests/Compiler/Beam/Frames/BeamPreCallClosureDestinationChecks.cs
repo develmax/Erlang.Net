@@ -24,7 +24,7 @@ internal static class BeamPreCallClosureDestinationChecks
         await BeamPassProbe.Verify(
             "beam_pre_call_closure_destination",
             source,
-            "3e791b8a811d016a984b202cd7ab4ad2d375a21fd64cd4ec98595465b974d4c1"
+            "e3bcce07bd09d47dab9bfdf5e783f6459dc55da5ba5cdd2ef5bc260169897b5e"
         );
     }
 }

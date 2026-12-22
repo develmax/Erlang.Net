@@ -6,7 +6,7 @@ internal static class MatchSavedTestNames
 {
     internal const string ReceiptFile = "receipt.json";
     internal const string ProtocolSchema = "match634/constant-table-v1";
-    internal const string OriginalPin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string OriginalPin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string OriginalObserverSha256 = "C6F7293D405F2127C002F90956C2049688F3A166A67FA46E618080FD2C1CA3F2";
     internal const int ProtocolEntries = 10;
     internal const string Compiler = "Erlang.MatchSavedCompiler";

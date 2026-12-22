@@ -17,7 +17,7 @@ internal static class DynamicApplyBoundaryNames
     internal const string Target = "dynamic_apply_target520";
     internal const string Worker = "worker";
     internal const string Reply = "dynamic_apply520";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string MissingAdmission = "Dynamic apply520 requires explicit genuine original admission and fresh actual output.";
     internal const string Failure = "Dynamic apply520 whole original contract or image admission differs.";
     internal const string Raw = "observed.etf";

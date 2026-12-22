@@ -31,7 +31,7 @@ internal static class BeamCaughtTailArgumentsChecks
         await BeamPassProbe.Verify(
             "beam_caught_tail_arguments",
             source,
-            "b611a2de2ce67b4b0543e8ca5fe82e7db90ab4fa2da11417f487f5e3d7c5127d"
+            "630c864b555894202b34db3a75c05a62e7bd9409f59a8a31ce8cf17430d2e570"
         );
     }
 }

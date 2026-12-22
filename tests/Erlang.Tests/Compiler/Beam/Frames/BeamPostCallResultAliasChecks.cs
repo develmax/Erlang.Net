@@ -27,7 +27,7 @@ internal static class BeamPostCallResultAliasChecks
         await BeamPassProbe.Verify(
             "beam_post_call_result_alias",
             source,
-            "838fda78cbcdb7394ea95db962a9af148b9219eb8006fe81f284f7592b7546ec"
+            "886ea5aaf1c82621a39c11a0deb7dc7501a7cfa6cd1489ae4de1349807cfb6fa"
         );
     }
 }

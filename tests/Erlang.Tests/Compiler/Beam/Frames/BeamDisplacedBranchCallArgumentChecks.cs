@@ -27,7 +27,7 @@ internal static class BeamDisplacedBranchCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_displaced_branch_call_argument",
             source,
-            "3dceea31a107488386857be9b781aa2a23882c95e167e09a9f3a512c8b294ee6"
+            "8694792f8c04d167c9d566133378fa61fade8f460b7cc11929756e614c8f5715"
         );
     }
 }

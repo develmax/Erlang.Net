@@ -32,7 +32,7 @@
 
 -record(state, 
         {
-	 version = "5.20.5", 
+	 version = "5.20.7", 
          mfv, 
          file, % .mib or .bin depending on which are compiled
          outdir = "./",

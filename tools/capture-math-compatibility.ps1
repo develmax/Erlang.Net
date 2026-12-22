@@ -41,8 +41,8 @@ try {
     $files = Get-ChildItem -LiteralPath $outputPath -File | Where-Object Extension -In '.etf','.beam'
     $identities = @($files | ForEach-Object { [ordered]@{ Name = $_.Name; Sha256 = (Get-FileHash -LiteralPath $_.FullName).Hash; Length = $_.Length } })
     [ordered]@{
-        Version = '29.1.1'
-        ExpectedSourceCommit = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+        Version = '29.2.1'
+        ExpectedSourceCommit = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
         ObserverSha256 = (Get-FileHash -LiteralPath 'tools/Validation/Erlang.MathCompatibility/Original/math_acceptance.erl').Hash
         ExecutableSha256 = (Get-FileHash -LiteralPath $start.FileName).Hash
         Files = $identities

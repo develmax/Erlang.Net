@@ -27,7 +27,7 @@ internal static class BeamCheckedRecordUpdatePairChecks
         await BeamPassProbe.Verify(
             "beam_checked_record_update_pair",
             source,
-            "60df445a04ca6ff0d2b0830aea0870fe33f5a8325790bfcaf99665f7926ed831"
+            "40f78672e8a36ccd29351dac4a60bd5398a669f778d1e68a8b55e5de54f59669"
         );
     }
 }

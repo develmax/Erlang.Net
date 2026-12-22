@@ -1,12 +1,12 @@
 {
-  "PinnedCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "PinnedCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Platform": "windows-x64",
   "OriginalOnly": true,
   "NativeSourcePath": "tools/Native/Erlang.NifDirty521Observations/fixtures/dirty_flags521.c",
   "NativeSourceSha256": "963D6844BB2132558F68D093009464BB99E55DA5714C742F7C8312A630446E8C",
   "ErlangSourcePath": "tools/Native/Erlang.NifDirty521Observations/fixtures/dirty_flags521.erl",
   "ErlangSourceSha256": "4BC70968445D1D2A34869DF40BAE8F3453612BEA46D20CAEBD5AA6D15E6E86D5",
-  "BuildScriptSha256": "0278E87B01843822A3A9221A78119DC719A74AE1F1D9F63C906A0BD1D15E9031",
+  "BuildScriptSha256": "68A0CCC3D9E73562767740EA177DC997DDE741D1E1311BCC6879401DA1D22435",
   "Headers": [
     {
       "GitPath": "erts/emulator/beam/erl_nif.h",
@@ -133,17 +133,17 @@
     },
     {
       "Path": "tools/Native/Erlang.NifDirty521Observations/build-native.py",
-      "Sha256": "0278E87B01843822A3A9221A78119DC719A74AE1F1D9F63C906A0BD1D15E9031",
+      "Sha256": "68A0CCC3D9E73562767740EA177DC997DDE741D1E1311BCC6879401DA1D22435",
       "HashMode": "Raw"
     },
     {
       "Path": "tools/Native/Erlang.NifDirty521Observations/collect.py",
-      "Sha256": "2251C0E28D37739C2232F449F810892353AF0626EC4F3534B0863F14AEB7B04B",
+      "Sha256": "6BF853AB28312402524DB6292DF5B48CB0FEDF4E4A115871EFAB0709853B0797",
       "HashMode": "Raw"
     },
     {
       "Path": "tools/Native/Erlang.NifDirty521Observations/seal.py",
-      "Sha256": "E279D4EB248A8D456B1CCABB01E0685E7444B24B8C5AA85A80D4823597E3F6FE",
+      "Sha256": "D5D3603243EC071A8C3846056276BBC2580AD1B3B40DE7EDCD743E0D40686819",
       "HashMode": "Raw"
     },
     {
@@ -168,7 +168,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifMapFamily504Observations/build-native.py",
-      "Sha256": "E8FADF6884E175EB6A08A7B170E86B31BE31C5342CF2EFC1A23D01593A9D1921",
+      "Sha256": "3E7A43FF9371DFDC349ACD189173ACC56BBF62E0FBE2C9D920485AB724D52FD2",
       "HashMode": "Raw"
     },
     {

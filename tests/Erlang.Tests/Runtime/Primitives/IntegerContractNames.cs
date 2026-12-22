@@ -6,7 +6,7 @@ internal static class IntegerContractNames
     internal const string Prefix = "Erlang.Tests.IntegerContract493.";
     internal const string Failure = "Integer text contract resource is missing or differs";
     internal const string Manifest = "manifest.json";
-    internal const string ManifestSha256 = "24A0EA253CBDAFDCA884297E9E2170EF10B91EDC7DD369539571E9540A21EC13";
+    internal const string ManifestSha256 = "301A796A036D9274542F571705602E7FB3F7F3088EDBB16863F959A5E025EF79";
     internal const string BeamExtension = ".beam";
     internal const string ValuesFile = "values.etf";
     internal const string StacksFile = "stacks.etf";

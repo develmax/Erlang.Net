@@ -88,7 +88,7 @@ internal static class BeamSingleReturningCallFrameChecks
         await BeamPassProbe.Verify(
             "beam_single_returning_call_frame",
             source,
-            "ebce28fc27c29e332c44ce0691892367515e242265a2a753aed24abf26947fc8"
+            "ecb778ca4c8702abd370de2f0c50842486a6d3c9c9720a4e4cd8ede09d8bd96d"
         );
     }
 

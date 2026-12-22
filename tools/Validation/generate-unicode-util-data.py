@@ -1,7 +1,7 @@
 """Extract immutable C# data from the byte-identical pinned OTP-generated module.
 
 No Erlang evaluator or runtime code is emitted. Algorithms live in C#.
-Derived from OTP29.1.1 gen_unicode_mod.escript, Apache-2.0, Ericsson AB 2017-2026.
+Derived from OTP29.2.1 gen_unicode_mod.escript, Apache-2.0, Ericsson AB 2017-2026.
 """
 import argparse,gzip,hashlib,json,re
 from pathlib import Path

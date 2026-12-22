@@ -1,0 +1,29 @@
+{
+  "tag": "OTP-29.2.1",
+  "total": 1366,
+  "exact": 1201,
+  "sameCode": 1213,
+  "changedChunks": {
+    "AtU8": 155,
+    "Attr": 151,
+    "Code": 153,
+    "ExpT": 131,
+    "FunT": 134,
+    "ImpT": 137,
+    "LocT": 137,
+    "LitT": 37,
+    "Docs": 9,
+    "Line": 1
+  },
+  "beamStatuses": {
+    "Equal": 1201,
+    "Different": 165
+  },
+  "managedStatuses": {
+    "Built": 1366
+  },
+  "built": 1366,
+  "initialized": 1366,
+  "invoked": 4,
+  "promotionReady": false
+}

@@ -26,7 +26,7 @@ internal static class BeamSingleLiveBranchTrimChecks
         await BeamPassProbe.Verify(
             "beam_single_live_branch_trim",
             source,
-            "d223e13798a00f7a9be181c6e57fa0180719d6966419d908d1ad28eef36c1ecd"
+            "ac9e377d640edc33c72375172cf49de76353c6bd70a6ada0ba048c7f089d9ab5"
         );
     }
 }

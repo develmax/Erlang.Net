@@ -25,7 +25,7 @@ internal static class BeamCheckedPayloadStackOrderChecks
         await BeamPassProbe.Verify(
             "beam_checked_payload_stack_order",
             source,
-            "692c384f0a2af9f16c8218ac559b3c417945332e997fd58ce961155fd467dd06"
+            "fd0e0f6a956df05ad1eef22d3c3090dce3f2a86c2628df82a8eea42c6f1d0e83"
         );
     }
 }

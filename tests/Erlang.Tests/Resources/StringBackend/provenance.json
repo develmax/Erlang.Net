@@ -1,12 +1,11 @@
 {
-  "Baseline": "OTP-29.1.1",
-  "Commit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Baseline": "OTP-29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Cases": 97,
-  "Exports": 71,
-  "ObserverSource": "tools/Validation/Erlang.StringCompatibility/string_port_cases.erl",
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0",
   "SourceSha256": "7768E506DDA8A57CF58B8A048C6AC2AD1F07E5A4DBF67F179FCAC6E901F634F3",
-  "BeamSha256": "D0D0BDA5F42076E359E4568D3DDB788569740207E39301773EE6146F1A3B81CD",
-  "ExpectedSha256": "C300F1091E0CD37509DC999A8539FF70178D7DE5591CB0C8154CE521CCFA75A1",
-  "Acquisition": "Admitted official Windows OTP29.1.1; immutable rows selected from acceptance3, edges5 and upstream-suite1 captures; outcome/worker source positions unchanged",
-  "FullEvidence": "docs/validation/part-560/string/acceptance5.tar.gz"
+  "BeamSha256": "2CD7CD4712BD08139CBB5CD4BB452D85CA8AF8686BA02470F5CD4708590C1857",
+  "ExpectedSha256": "5F897294783ECB4A885B4AE04DFDD43181D7B97047BD78483CC2441533B18D56",
+  "Acquisition": "Windows official release, compile:file with report_errors, preserve argument set, compare complete results including stack locations",
+  "PreviousEvidence": "a969fecce:StringBackend/provenance.json"
 }

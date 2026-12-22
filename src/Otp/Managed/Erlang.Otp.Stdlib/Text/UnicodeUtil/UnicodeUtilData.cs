@@ -97,7 +97,23 @@ internal sealed class UnicodeUtilData
         return false;
     }
 
-    internal bool Compose(int left, int right, out int composed) => pairs.TryGetValue(PairKey(left, right), out composed);
+    internal bool Compose(int left, int right, out int composed)
+    {
+        if (left is >= 0x1100 and <= 0x1112 && right is >= 0x1161 and <= 0x1175)
+        {
+            composed = 0xAC00 + (left - 0x1100) * 588 + (right - 0x1161) * 28;
+
+            return true;
+        }
+        if (left is >= 0xAC00 and <= 0xD7A3 && (left - 0xAC00) % 28 == 0 && right is >= 0x11A8 and <= 0x11C2)
+        {
+            composed = left + right - 0x11A7;
+
+            return true;
+        }
+
+        return pairs.TryGetValue(PairKey(left, right), out composed);
+    }
 
     private static long PairKey(int left, int right) => ((long)left << PairKeyShift) | (uint)right;
 

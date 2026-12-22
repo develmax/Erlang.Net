@@ -27,7 +27,7 @@ internal static class BeamFinalLineOrderChecks
         await BeamPassProbe.Verify(
             "beam_final_line_order",
             source,
-            "857a3795e310ef3e0483cf3856eb0cd275c65ef8c85405c39067d9c6c92a3a49"
+            "0d2b2a50922ab74e8df5025c48958e1b8bacee947fc85f8f4f272b1b3d9321ed"
         );
     }
 }

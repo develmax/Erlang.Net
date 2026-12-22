@@ -28,7 +28,7 @@ internal static class BeamPositionalArithmeticCallFrameChecks
         await BeamPassProbe.Verify(
             "beam_positional_arithmetic_call_frame",
             source,
-            "c2dbf035c739b5b6ba2981871fc8ef5f3ae0d9b2fe875c46beaf8a0a2f9e2788"
+            "8d446ad24675773799d43a790d5e037fe135ebcff965e9e9e56635c4bddc730f"
         );
     }
 }

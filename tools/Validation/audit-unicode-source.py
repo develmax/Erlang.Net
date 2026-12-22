@@ -12,7 +12,7 @@ destination = pathlib.Path(sys.argv[1])
 destination.mkdir(parents=True, exist_ok=True)
 reference = subprocess.check_output([
     "git", "-C", str(reference_root), "show",
-    "OTP-29.1.1:lib/stdlib/src/unicode.erl"
+    "OTP-29.2.1:lib/stdlib/src/unicode.erl"
 ])
 retained = root / "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/unicode.erl"
 if retained.read_bytes().replace(b"\r\n", b"\n") != reference.replace(b"\r\n", b"\n"):
@@ -62,7 +62,7 @@ for name, arity in exports:
         contract = "Inclusive integer codepoint guards, ASCII fast paths and exact pinned Unicode property/category dispatch"
     apis.append({"Name": name, "Arity": arity, "Native": (name, arity) in native,
                  "Contract": contract, "SourceClausesForName": clauses.get(name, [])})
-report = {"Baseline": "OTP-29.1.1", "Commit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+report = {"Baseline": "OTP-29.2.1", "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
           "ReferenceSha256": hashlib.sha256(reference).hexdigest().upper(),
           "ExportCount": len(exports), "Apis": apis, "Sources": hashes,
           "Acceptance": "Source inventory and finite comparisons do not certify universal compatibility"}

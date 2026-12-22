@@ -27,7 +27,7 @@ internal static class BeamProtectedSendArgumentRootsChecks
         await BeamPassProbe.Verify(
             "beam_protected_send_argument_roots",
             source,
-            "90f9ef019b0a10930b90a6aa9661d43df2091a37f48c01293e7670c5e54b54ad"
+            "a49261bd00ffa6c94d599ef604ec4f89a5f5707baba504a75a5553215f572a2c"
         );
     }
 }

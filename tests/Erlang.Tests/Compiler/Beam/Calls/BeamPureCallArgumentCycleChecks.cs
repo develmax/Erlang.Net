@@ -24,7 +24,7 @@ internal static class BeamPureCallArgumentCycleChecks
         await BeamPassProbe.Verify(
             "beam_pure_call_argument_cycle",
             source,
-            "a86964c0246cfc5dd6d6ee97ca7b521fdf11d11f2bedeeb3a53b194963c64cf4"
+            "2ce9799b2d9a1f645bb1c3d1f3b6694d2fa02c976a2d8dea9b7eee6eff440f56"
         );
     }
 }

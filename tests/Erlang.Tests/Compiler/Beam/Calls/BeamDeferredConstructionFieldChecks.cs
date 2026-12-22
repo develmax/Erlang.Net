@@ -23,7 +23,7 @@ internal static class BeamDeferredConstructionFieldChecks
         await BeamPassProbe.Verify(
             "beam_deferred_construction_field",
             source,
-            "1dfe303056a1db42367d5578b03789005cbec3d4343cc88f08505303bfb1855a"
+            "6d8ecedc49f6ab03bd49c438729930633ba5d19b85656adee2912271cacef857"
         );
     }
 }

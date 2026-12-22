@@ -13,5 +13,5 @@ internal static class TimerCompatibilityNames
     internal const string BacktraceDepth = "backtrace_depth";
     internal const string Ok = "ok";
     internal const string Uncaught = "uncaught";
-    internal const string Baseline = "OTP-29.1.1";
+    internal const string Baseline = "OTP-29.2.1";
 }

@@ -6,8 +6,8 @@ import sys
 root = Path(sys.argv[1]).resolve()
 sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest().upper()
 old = json.loads((root / 'manifest.json').read_text(encoding='utf-8-sig'))
-assert old['SourcePin'] == 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-assert old['InstalledVersion'] == '29.1.1'
+assert old['SourcePin'] == '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+assert old['InstalledVersion'] == '29.2.1'
 assert len(old['Fixtures']) == 6 and old['OriginalFixturesExecuted'] == 5
 names = ['constant', 'add', 'local', 'receive', 'on_load', 'closure']
 expected = ['{ok,42,[alpha,beta]}', '42', '{ok,[1,2,3]}', '{ok,ping}', None, '{ok,12,true}']

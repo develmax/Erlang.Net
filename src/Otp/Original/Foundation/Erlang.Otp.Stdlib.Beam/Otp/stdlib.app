@@ -22,7 +22,7 @@
 %%
 {application, stdlib,
  [{description, "ERTS  CXC 138 10"},
-  {vsn, "8.1"},
+  {vsn, "8.1.3"},
   {modules, [argparse,
 	     array,
 	     base64,

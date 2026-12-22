@@ -7,8 +7,8 @@ internal static class PortErrorStackNames
     internal const string CallerFile = "port_stack_control399.erl";
     internal const int CallerLine = 7;
     internal const string BuiltinFile = "erlang.erl";
-    internal const int GeneralErrorLine = 13495;
-    internal const int BadOptionLine = 13501;
+    internal const int GeneralErrorLine = 13514;
+    internal const int BadOptionLine = 13520;
     internal const string FileKey = "file";
     internal const string LineKey = "line";
     internal const string CaptureMethod = "CaptureErrorStack";

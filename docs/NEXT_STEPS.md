@@ -1,5 +1,25 @@
 # Next steps
 
+## Part 2643 - OTP 29.2.1 baseline
+
+Check the fresh pull request workflow against the promotion commit. Keep the historical backend variant isolated. Extend behavior coverage of the new comparator and maintain the separate [compiler reproduction profiles](validation/part-2643/README.md) when updating the corpus.
+
+## Part 2642 - OTP candidate checks (before promotion)
+
+The [candidate review](validation/part-2642/README.md) covered the frozen backend variant. Keep the shipped and recompiled BEAM results separate.
+
+## Part 2641 - Runtime selection and target compiler differences
+
+Use the [per-file controls](validation/part-2641/README.md) when reviewing the Windows build profile. Retain the target optimizer fixes. Exercise deferred registry imports in larger code, I/O and DETS workloads and review frozen inputs before promotion.
+
+## Part 2640 - Full OTP upgrade rehearsal
+
+Review the [29.2.1 rehearsal](validation/part-2640/README.md) before promotion. Resolve target compiler differences, cmp_term/4 and code, io and dets startup. Revalidate frozen inputs and variant provenance with their owners. Run the pinned SDK and required platform workflows.
+
+## Part 2639 - Isolated OTP update candidate
+
+Review the [staged-update checks](validation/part-2639/README.md), especially cmp_term/4 and put_record/6. Rebuild the execution manifest and boot atoms before considering a pin change.
+
 ## Part 2638 - Isolated package consumers
 
 Check all isolated package consumers and the complete PR matrix before merging [PR 163](https://github.com/develmax/Erlang.Net/pull/163).

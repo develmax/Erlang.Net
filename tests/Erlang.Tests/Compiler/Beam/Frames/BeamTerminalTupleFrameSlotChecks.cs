@@ -81,7 +81,7 @@ internal static class BeamTerminalTupleFrameSlotChecks
         await BeamPassProbe.Verify(
             "beam_terminal_tuple_frame_slot",
             source,
-            "65ca1ae4570ab78b3337e96989f85975057952929214b6922a57f6be14c034d8"
+            "18b5237abcfd456ef13caccd4e6eb641960e98790db07259f0c28e3ffd67f545"
         );
     }
 

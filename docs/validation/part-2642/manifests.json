@@ -1,0 +1,224 @@
+{
+  "tag": "OTP-29.2.1",
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "archive": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "inventory": 6427,
+  "imports": 3051,
+  "testFiles": 1728,
+  "readiness": {
+    "sourceModules": 1289,
+    "directTests": 745
+  },
+  "stdlibAdditions": 175,
+  "processImages": 11,
+  "applications": [
+    {
+      "application": "asn1",
+      "files": 49,
+      "images": 22,
+      "excluded": 0
+    },
+    {
+      "application": "mnesia",
+      "files": 65,
+      "images": 31,
+      "excluded": 0
+    },
+    {
+      "application": "xmerl",
+      "files": 82,
+      "images": 35,
+      "excluded": 0
+    },
+    {
+      "application": "common_test",
+      "files": 110,
+      "images": 49,
+      "excluded": 0
+    },
+    {
+      "application": "compiler",
+      "files": 129,
+      "images": 59,
+      "excluded": 0
+    },
+    {
+      "application": "dialyzer",
+      "files": 61,
+      "images": 29,
+      "excluded": 0
+    },
+    {
+      "application": "eunit",
+      "files": 30,
+      "images": 13,
+      "excluded": 0
+    },
+    {
+      "application": "parsetools",
+      "files": 12,
+      "images": 4,
+      "excluded": 0
+    },
+    {
+      "application": "runtime_tools",
+      "files": 29,
+      "images": 13,
+      "excluded": 0
+    },
+    {
+      "application": "syntax_tools",
+      "files": 21,
+      "images": 9,
+      "excluded": 0
+    },
+    {
+      "application": "tools",
+      "files": 36,
+      "images": 16,
+      "excluded": 0
+    },
+    {
+      "application": "edoc",
+      "files": 52,
+      "images": 21,
+      "excluded": 0
+    },
+    {
+      "application": "erts",
+      "files": 46,
+      "images": 22,
+      "excluded": 0
+    },
+    {
+      "application": "kernel",
+      "files": 231,
+      "images": 104,
+      "excluded": 0
+    },
+    {
+      "application": "sasl",
+      "files": 37,
+      "images": 17,
+      "excluded": 0
+    },
+    {
+      "application": "stdlib",
+      "pin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+      "images": 11
+    },
+    {
+      "application": "stdlib variant",
+      "pin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+      "images": 2
+    },
+    {
+      "application": "debugger",
+      "files": 53,
+      "images": 24,
+      "excluded": 0
+    },
+    {
+      "application": "et",
+      "files": 16,
+      "images": 6,
+      "excluded": 0
+    },
+    {
+      "application": "observer",
+      "files": 100,
+      "images": 44,
+      "excluded": 0
+    },
+    {
+      "application": "reltool",
+      "files": 22,
+      "images": 9,
+      "excluded": 0
+    },
+    {
+      "application": "wx",
+      "files": 492,
+      "images": 241,
+      "excluded": 5
+    },
+    {
+      "application": "diameter",
+      "files": 115,
+      "images": 47,
+      "excluded": 0
+    },
+    {
+      "application": "eldap",
+      "files": 8,
+      "images": 2,
+      "excluded": 0
+    },
+    {
+      "application": "ftp",
+      "files": 14,
+      "images": 6,
+      "excluded": 0
+    },
+    {
+      "application": "inets",
+      "files": 136,
+      "images": 63,
+      "excluded": 0
+    },
+    {
+      "application": "megaco",
+      "files": 162,
+      "images": 65,
+      "excluded": 0
+    },
+    {
+      "application": "snmp",
+      "files": 278,
+      "images": 90,
+      "excluded": 0
+    },
+    {
+      "application": "tftp",
+      "files": 19,
+      "images": 8,
+      "excluded": 0
+    },
+    {
+      "application": "odbc",
+      "files": 10,
+      "images": 3,
+      "excluded": 0
+    },
+    {
+      "application": "os_mon",
+      "files": 25,
+      "images": 8,
+      "excluded": 2
+    },
+    {
+      "application": "crypto",
+      "files": 6,
+      "images": 2,
+      "excluded": 3
+    },
+    {
+      "application": "public_key",
+      "files": 126,
+      "images": 42,
+      "excluded": 1
+    },
+    {
+      "application": "ssh",
+      "files": 95,
+      "images": 43,
+      "excluded": 0
+    },
+    {
+      "application": "ssl",
+      "files": 174,
+      "images": 78,
+      "excluded": 0
+    }
+  ]
+}

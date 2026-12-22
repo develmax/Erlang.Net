@@ -26,7 +26,7 @@ internal static class BeamLiteralRecordLeafChecks
         await BeamPassProbe.Verify(
             "beam_literal_record_leaf",
             source,
-            "119ada82797a8b4badeab6822ca01a8358d8f786496054db019790b78dcaabf7"
+            "bb3fbd18b9afe2c84b3923a57465608802a2a2268eae230cbdd10fd9d4308207"
         );
     }
 }

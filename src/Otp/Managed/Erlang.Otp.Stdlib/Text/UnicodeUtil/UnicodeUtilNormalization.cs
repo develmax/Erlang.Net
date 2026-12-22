@@ -108,41 +108,10 @@ internal static class UnicodeUtilNormalization
         int[] points = values.ToArray();
         if (points.Length == 0) return Nil.Value;
         int start = 0;
-        while (start + 1 < points.Length && points[start] >= UnicodeUtilNames.HangulLeadFirst && points[start] <= UnicodeUtilNames.HangulLeadLast
-            && (points[start + 1] < UnicodeUtilNames.HangulVowelFirst || points[start + 1] > UnicodeUtilNames.HangulVowelLast))
-        {
-            start++;
-            if (start % UnicodeUtilNames.WorkSlice == 0) await context.BumpReductionsAsync(UnicodeUtilNames.WorkSlice);
-        }
-        Term composed = await Compose(context, points, start);
-        if (start != 0 && composed is Integer) composed = Term.List(composed);
-        while (start != 0) composed = new Cons(Term.I(points[--start]), composed);
-
-        return composed;
-    }
-
-    private static async ValueTask<Term> Compose(ProcessContext context, int[] points, int start)
-    {
-        int count = points.Length - start;
-        if (count == 1) return Term.I(points[start]);
-        int first = points[start];
-        int second = points[start + 1];
-        if (first >= UnicodeUtilNames.HangulLeadFirst && first <= UnicodeUtilNames.HangulLeadLast)
-        {
-            if (second >= UnicodeUtilNames.HangulVowelFirst && second <= UnicodeUtilNames.HangulVowelLast)
-            {
-                int composed = UnicodeUtilNames.HangulFirst + (first - UnicodeUtilNames.HangulLeadFirst) * UnicodeUtilNames.HangulLeadStride
-                    + (second - UnicodeUtilNames.HangulVowelFirst) * UnicodeUtilNames.HangulTrailCount;
-                int next = start + 2;
-                if (next < points.Length && points[next] >= UnicodeUtilNames.HangulTrailBase && points[next] <= UnicodeUtilNames.HangulTrailLast)
-                    composed += points[next++] - UnicodeUtilNames.HangulTrailBase;
-
-                return next == points.Length ? Term.I(composed) : new Cons(Term.I(composed), Cons.From(points.Skip(next).Select(cp => (Term)Term.I(cp))));
-            }
-            Term suffix = await Compose(context, points, start + 1);
-
-            return new Cons(Term.I(first), suffix is Integer ? Term.List(suffix) : suffix);
-        }
+        int count = points.Length;
+        if (count == 1) return Term.I(points[0]);
+        int first = points[0];
+        int second = points[1];
         if (count == 2) return Data.Compose(first, second, out int pair) ? Term.I(pair) : Term.List(Term.I(first), Term.I(second));
         int basis = first;
         int previous = Data.Lookup(first).Combining;

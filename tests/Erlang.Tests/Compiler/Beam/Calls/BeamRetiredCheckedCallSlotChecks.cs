@@ -29,7 +29,7 @@ internal static class BeamRetiredCheckedCallSlotChecks
         await BeamPassProbe.Verify(
             "beam_retired_checked_call_slot",
             source,
-            "9cf899a5eae26ae95cc715bab13834b0269df1cd93dae22f06a4cc579e8b5bee"
+            "e9c3e4dd2da8fe8b22e6d85456d9e189a0ab69755a11655fdba64bd96d88d9e5"
         );
     }
 }

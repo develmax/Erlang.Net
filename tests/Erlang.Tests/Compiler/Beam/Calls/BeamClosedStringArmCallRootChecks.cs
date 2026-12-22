@@ -25,7 +25,7 @@ internal static class BeamClosedStringArmCallRootChecks
         await BeamPassProbe.Verify(
             "beam_closed_string_arm_call_root",
             source,
-            "a077fbf1321f9c38b5755a0146f220b81a5520f4b5319508fe6d14c5c01d63bf"
+            "b97035916ed00433eb098fe7e60ef98641083918f8388a182574e911bd50437c"
         );
     }
 }

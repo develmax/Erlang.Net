@@ -22,11 +22,11 @@ internal static class BeamNestedIncludeResolutionChecks
             // [binary,deterministic,{i,"first"}]). The value returned by
             // get/0 identifies which of the three distinct headers won.
             File.WriteAllText(Path.Combine(first, "next.hrl"), "-define(VALUE, explicit).\n");
-            Verify("102c4cf9134583ee8c09d2ad834485f4d22b84f6599ac593d5902ca56d6eabfc");
+            Verify("bebf626f8eb160f5d90585a63f260fa704ac9c8a5dfe8706d1d40a72102fab47");
             File.WriteAllText(Path.Combine(source, "next.hrl"), "-define(VALUE, main).\n");
-            Verify("223a1c2cde92c524750e5061d0dce33d674aad4a69b315dc2b6d18b96bd79598");
+            Verify("1bdcb79598f2284ed44c959a04834afdad739476646198d0b8497bca147a4b1f");
             File.WriteAllText(Path.Combine(headers, "next.hrl"), "-define(VALUE, current).\n");
-            Verify("2173a1945e134f987164ab28c8505ab237934929437659453d0e69e1304aeee3");
+            Verify("e08828ace2db5f77c57d55da9c83472bc10b94b60cd018266dd8a2271f67ef27");
 
             void Verify(string expected) =>
                 BeamOtpImageChecks.Require(CodeGeneration.CompileBeamFile(file, includeDirectories: [first]), expected);

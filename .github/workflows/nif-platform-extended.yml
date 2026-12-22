@@ -72,7 +72,7 @@ jobs:
             set -eu
             task_root=$(pwd)
             mkdir -p artifacts/nif-platform-ci
-            git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/nif-platform-ci/otp
+            git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/nif-platform-ci/otp
             cd artifacts/nif-platform-ci/otp
             MAKE=gmake ./configure --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et --without-ssl --without-termcap --disable-jit
             cd "$task_root"

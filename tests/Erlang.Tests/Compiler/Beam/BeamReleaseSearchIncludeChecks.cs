@@ -36,7 +36,7 @@ internal static class BeamReleaseSearchIncludeChecks
             File.WriteAllText(Path.Combine(nested, "first.hrl"), "-include(\"sibling.hrl\").\n-record(first, {value}).\n");
             File.WriteAllText(Path.Combine(nested, "sibling.hrl"), "-record(sibling, {value}).\n");
             var profile = new BeamReleaseBuildProfile(
-                "10.0.6",
+                "10.0.10",
                 "/release/src/" + FileName,
                 "/release/src",
                 [BuildInclude],

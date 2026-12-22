@@ -22,7 +22,7 @@
 
 {application, wx,
  [{description, "Yet another graphics system"},
-  {vsn, "2.7"},
+  {vsn, "2.7.1"},
   {modules,
    [
     %% Generated modules

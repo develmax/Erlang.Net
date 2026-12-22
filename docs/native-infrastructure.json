@@ -4,8 +4,8 @@
   "Status": "Versioned bounded engineering inventory",
   "SnapshotMainCommit": "372286a86767b4f677d49d9906df489d6d2dec7b",
   "PinnedOtp": {
-    "Tag": "OTP-29.1.1",
-    "Commit": "ad05823719d77c8faee87348ea39513d4e2f99c5"
+    "Tag": "OTP-29.2.1",
+    "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
   },
   "Methodology": "Historical24-row engineering inventory and scoped status counters retain their original authorities and platform limits. Current40 source bindings identify published0ceebcbd, reviewed after the two Part369 changes and six further boot, retirement, allocation-window and HAMT changes. Current binding hashes are not raw equivalence to the historical Part361 tested plan. Actual Windows CI8813 passes; its later readiness failure is retained. No new Linux/original execution, whole-NIF, physical-layout or expanded map contract is inferred. Part501 updates callback/layout bindings after scoped constructor execution; the new map-family row remains partial and outside Main. Historical scoped milestones and the fixed24-unit roster are not promoted. Part503 binds selected Windows map lookup and final native ownership comparisons; fixed24-unit roster, historical milestones, Linux limits and partial family classification are retained. Part504 supplies whole original Windows native-family observations while retaining post-return topology and platform limits; physical guest heap contracts are not promoted. Part505 refresh binds the current map materialization source without promoting any infrastructure unit or MFA. CI40425957213 passed9083 tests and both505 native protocols but failed this stale-binding validation; the metadata correction requires a new exact-head run. Integration20261103 refreshes current raw source identities after reviewed merge deltas; all historical evidence and scoped classifications remain unchanged. Fresh exact-head native execution is required; source sealing does not establish contract compatibility. Coordinated frozen source adds conservative strict-order reuse and retains physical equality plans while ordinary logical map equality uses canonical pairs. Exact tests and identity history are scoped in integration-20261103; final-head CI remains required and no acceptance counter is promoted. Atomic selected native caller scope retains captured body, lease and owned kind; current identities include that helper, without changing historical milestone classifications. Final-head full/CI remains required.",
   "MfaAccounting": {
@@ -1157,7 +1157,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
-          "Sha256": "8BB739D12216534C8E81B1E4447F7939B265A588C9668BA7C6350B280FEEC45F"
+          "Sha256": "F1ABA708C821F5B66F123E2E0920F17E2B5351036BE91CC5F704987AB311635E"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs",
@@ -1341,7 +1341,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridge.cs",
-          "Sha256": "234064DCB3EA2B6B2897302875581F504BC6433E3BBBA61605CBEFB1BDD3A301"
+          "Sha256": "4D6D3D83F9EF9F59C8806A8B188F3D68D2670052ECB52649E0E0B696CFADA184"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/NativeMapCopyNames.cs",
@@ -1725,7 +1725,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Ordering/TermOrder.cs",
-          "Sha256": "3F48E77610BD82DD7736B3F564D71EC01211A20A314C8D5F7713C9FD871A0E77"
+          "Sha256": "2B68559DD97BA4A404545F38D12C080E0B0DAFDAF31088429D03A133D013E051"
         },
         {
           "Path": "src/Runtime/Erlang.Terms/Protocols/Distribution/NodeIdentityTraversal.cs",
@@ -1749,11 +1749,11 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapCollision504Observations/build-native.py",
-          "Sha256": "EAA40F4DD4115BB9CCC72F8899896A1D896B9C887678E754F5F36BEDE7B1C6E6"
+          "Sha256": "F622DFF094351639E4A2D15361FF617FA32DEAD4851D36C5B35A98888189DAB8"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCollision504Observations/collect.py",
-          "Sha256": "17A67E5813CD3FB2F9FD84E63B61AE14838397652C744A3E2459AD4753710E65"
+          "Sha256": "D93CECC01B6451827261CB2B2C1D35578FC2D19DCE0583CDF51B09B76EEFBAB5"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCollision504Observations/map_fun_collision504.c",
@@ -1769,15 +1769,15 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapCollision504Observations/source-plan.json",
-          "Sha256": "39C958D19676F0445AD297053F4460B3AB9F48EC36F4D33FDDA7421FF24A5D2D"
+          "Sha256": "97ABB5C45A8EEF6E901DA67F9C4A96FC816DAF778CE1FCF38A943622CB010184"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCreation501Observations/build-native.py",
-          "Sha256": "469F49760013986AC821E29849ABB1C00B975CA2A5DE6BD8B9EC24658CE7D40E"
+          "Sha256": "21BFA08820F21ADA39D677665FEDD35EE3122D28EDCE8E373615E1401F864835"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCreation501Observations/collect.py",
-          "Sha256": "EE5591C2648E3A3641D7EB86633ED5CF71C2E66B4020C56A78DC6672F8E368F8"
+          "Sha256": "4CEBA6F91AC93E5C614382F75840AB5DD46C4C1E0E3BE154011102D54CD6C840"
         },
         {
           "Path": "tools/Native/Erlang.NifMapCreation501Observations/map_creation501.c",
@@ -1793,7 +1793,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapCreation501Observations/source-plan.json",
-          "Sha256": "079C5F452DAC6362CF0180AD4E6B4FEF3B6159BBF318A135B22D64A64A870E78"
+          "Sha256": "DC5D3565A9BBC1B9D9C8954E7E28C3EA8C4F4E8A181D63494830D3A0E66B77C0"
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/README.md",
@@ -1801,11 +1801,11 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/build-native.py",
-          "Sha256": "E8FADF6884E175EB6A08A7B170E86B31BE31C5342CF2EFC1A23D01593A9D1921"
+          "Sha256": "3E7A43FF9371DFDC349ACD189173ACC56BBF62E0FBE2C9D920485AB724D52FD2"
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/collect.py",
-          "Sha256": "9CE0EB3EA32700A756A647C6B08B6AE5DE8FC456662B0BBCF1AD64E2BF2C435D"
+          "Sha256": "C3E0F28C6F6E2A0DC0670ABD66795B05BACEB2DB01B2518929D3C58B07D3BB32"
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/diagnostic_etf.py",
@@ -1825,15 +1825,15 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
-          "Sha256": "7A3F49AFA2B34B6B9F9EEAFEC2C21941476924DF372BA035F1CAD99BFFDF130D"
+          "Sha256": "61603558F582E7E9DC1A7099B0F1ED3B6B3A2B4226BBEAAFBA7EB0F2F9FCC3DB"
         },
         {
           "Path": "tools/Native/Erlang.NifMapValue503Observations/build-native.py",
-          "Sha256": "722FA9FC57360FEFFF0AC06201F47B75FDDCE7E586A59D8848137D3D5C1F4C81"
+          "Sha256": "0B021B1DB3D31D92A255314A300FBEFCE4C587CB90D0B1140A57657589B66CED"
         },
         {
           "Path": "tools/Native/Erlang.NifMapValue503Observations/collect.py",
-          "Sha256": "9F4CD71453C67AC01B65A58095CC93D9DD9649DD13E1E6A41F1693AE9D0C5F69"
+          "Sha256": "E7A3DF4EE184AD05CEFC485BCEE4DF5A42BC7C29EDAE2D9803C935017FE95B80"
         },
         {
           "Path": "tools/Native/Erlang.NifMapValue503Observations/map_value503.c",
@@ -1849,7 +1849,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapValue503Observations/source-plan.json",
-          "Sha256": "D1A9BE80F21C40E7FD8D84489401BF18F673EA14A5A383FB0170C11766EA204A"
+          "Sha256": "253DEDD43AC4113C641157CFB25D1045B8710650062B5B9BB86FAD800109824F"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionCallbackAdmission.cs",
@@ -1865,7 +1865,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionCallbackNames.cs",
-          "Sha256": "51568FA6A33AD0E0A6B9937616E315B92AFED5B6CE788ABC50D266999FE89328"
+          "Sha256": "74A5D2AFA0227608FC9CCF2E8F7D87C31E1F9971BEF71503BA94EAA68D203A34"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCollisionNativeModuleHandle.cs",
@@ -1885,7 +1885,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationCallbackNames.cs",
-          "Sha256": "8FF04359006FFF939A1A71EBEB9D5CAB856CC434462C2F7BFDB0B40FE432344A"
+          "Sha256": "19F29400B67902283CA4696D4694BD58656979489AAAE154517249D7AC86FD96"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapCreationNativeModuleHandle.cs",
@@ -1905,7 +1905,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyCallbackNames.cs",
-          "Sha256": "B63E064544905B4174641E8E0332AC65A5577B4B0F4E041BF1E2B8D260567100"
+          "Sha256": "75131C5DFD9F347320721C4A34E3F3F5597F5310B4F940075EA8A8519085DBC1"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapFamilyNativeModuleHandle.cs",
@@ -1925,7 +1925,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedCallbackNames.cs",
-          "Sha256": "D9A80B73F8131119C8A16718A1446F6AC0797218021974BBF62961FA23440B4E"
+          "Sha256": "C8F7CCF9027D0F14FA4532967969E83D85119397A7F00C73FA1B35072FCC54AE"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapMaterializedNativeModuleHandle.cs",
@@ -1945,7 +1945,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryCallbackNames.cs",
-          "Sha256": "5AC5B706D84BC3960B53C05604096B5463CEB35E4989BCF3E381CEA7A8080A66"
+          "Sha256": "72D46E56B7CC15259C91F2CA69308B19D6BBF51F94C5FB23D2FADB281C9384D8"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapReentryNativeModuleHandle.cs",
@@ -1965,7 +1965,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapValueCallbackNames.cs",
-          "Sha256": "83681F18263062C58A0EDDC5A0035673415115B7711CF18FA187852F0A981F16"
+          "Sha256": "902E691CB9910B5A8B0682ED9D285BF4074A1CA185F50CB480A0018DB2D9F9A1"
         },
         {
           "Path": "tools/Native/Erlang.NifNativeBackend/MapValueNativeModuleHandle.cs",

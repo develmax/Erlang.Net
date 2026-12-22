@@ -23,7 +23,7 @@ internal static class BeamTerminalClosureCaptureChecks
         await BeamPassProbe.Verify(
             "beam_terminal_closure_capture",
             source,
-            "f5ac20f43e61a60b61234ca092f36d8ba8169a53b28dbf5692775721e59b0d80"
+            "a2d3b737eb725536a4e2fb0fef4d78398ab876ccbc7d90c84db5dcf84c981d12"
         );
     }
 }

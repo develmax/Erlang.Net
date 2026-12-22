@@ -55,7 +55,7 @@ internal static class BeamDirectTupleDestinationChecks
         await BeamPassProbe.Verify(
             "beam_direct_tuple_destination",
             source,
-            "c994c9938e7bf8a23047bb1ad91b6615481e128dcca94ea0415e2ca18e6e9e20"
+            "97429beae68a645c98fbf9ac650825d11023fdcab92cfb996159549b96fdcd38"
         );
     }
 

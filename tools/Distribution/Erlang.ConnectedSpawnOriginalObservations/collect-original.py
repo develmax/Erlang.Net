@@ -12,8 +12,8 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-VERSION = '29.1.1'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+VERSION = '29.2.1'
 TOOL = 'tools/Distribution/Erlang.ConnectedSpawnOriginalObservations'
 MODULE = 'connected_spawn_probe'
 CASES = ('inbound_plain', 'inbound_trace', 'inbound_badopt_trace', 'outbound_plain', 'outbound_trace', 'outbound_monitor_options', 'alias_input_explicit', 'alias_input_demonitor', 'alias_input_reply_demonitor', 'alias_input_trace', 'alias_output_send2', 'alias_output_trace_send3')

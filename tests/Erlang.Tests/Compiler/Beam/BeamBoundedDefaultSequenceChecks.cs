@@ -111,8 +111,8 @@ internal static class BeamBoundedDefaultSequenceChecks
             return Nil.Value;
         });
 
-        BeamOtpImageChecks.Require(known, "e505ea84b37ed1af235e23f75d1de16728d58313e2668d05609797f26909561f");
-        BeamOtpImageChecks.Require(unknown, "29757ae78d48fe001c204968e6b5464faa21e5132409ef1c530704cac1d93e7b");
+        BeamOtpImageChecks.Require(known, "0faa87e235eba9b2a3238529b338819a9811f6b9310d6dc120a8bb1e65eb56b4");
+        BeamOtpImageChecks.Require(unknown, "806d4dcd0eecfaa66704b64c9945619dfe0a6f7c765621b9360ff425dfb862f5");
 
         // OTP reuses the frame in both variants. The extra check for
         // the unconstrained field changes the instruction stream instead.

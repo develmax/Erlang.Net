@@ -72,7 +72,7 @@ internal static class BeamConsumedOutgoingRootsChecks
         await BeamPassProbe.Verify(
             "beam_consumed_outgoing_roots",
             source,
-            "5012c40f3f916bcb7e11459a8d27f37899273771715d690a863c0d75816c2bb8"
+            "279ec7d587b8ce9079804012825bda93fb302f359d55e9d48f5cbbee2444406f"
         );
     }
 

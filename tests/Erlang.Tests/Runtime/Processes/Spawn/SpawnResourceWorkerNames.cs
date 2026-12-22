@@ -8,7 +8,7 @@ internal static class SpawnResourceWorkerNames
     internal const string Worker = "contract_worker513";
     internal const string Run = "run";
     internal const string Failure = "Spawn resource541 original evidence or whole protocol differs.";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string SourceFixture = "tools/Runtime/Erlang.OwnedGuest506Observations/fixtures/spawn_resources_core541.erl";
     internal const string Reply = "spawn_reply";
     internal const string Core = "erlang";

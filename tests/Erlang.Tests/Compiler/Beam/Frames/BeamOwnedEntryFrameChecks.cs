@@ -44,7 +44,7 @@ internal static class BeamOwnedEntryFrameChecks
         await BeamPassProbe.Verify(
             "beam_owned_entry_frame",
             source,
-            "71e787c3d8a7380b63b3cba232d70f7456d50d36a1c57fad34fa4815a2133571"
+            "f7eb3773918fe291c392956beae351f87f4bcfdb74a5a32e4f9c4706ad1edd47"
         );
 
         await CheckExecution();

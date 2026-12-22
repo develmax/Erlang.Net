@@ -26,7 +26,7 @@ internal static class BeamZeroFramePathChecks
         await BeamPassProbe.Verify(
             "beam_zero_frame_path",
             source,
-            "cdb12e439a5e485a2f4413027dc9399d91bd32a532e6a2c668fcb38fcb2f4459"
+            "c0835d6c365b0c7f341d5673975cde9feb18625e5c061fe282dccb8d9faa6747"
         );
     }
 }

@@ -24,7 +24,7 @@ internal static class BeamSavedChoiceFrameChecks
         await BeamPassProbe.Verify(
             "beam_saved_choice_frame",
             source,
-            "02eaa9d93f19aca9c4350dbd4b8eb4065d8ba599625c7e48519e2c2db22088c6"
+            "0a7055936f6bb0869d96d1f91eb44c5a33ff8188ecd3019eb5cfb13329c9b270"
         );
     }
 }

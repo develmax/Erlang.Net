@@ -7,7 +7,7 @@ internal static class BeamInetsIncludeProfileChecks
 {
     internal const string TestName = "compiler/beam/windows-inets-include-profile";
 
-    private const string Application = "inets-9.8";
+    private const string Application = "inets-9.8.3";
     private const string Module = "beam_inets_include_profile";
     private const string SourceFile = Module + ".erl";
     private const string BuildLibrary = "/daily_build/otp_src/lib/inets";
@@ -65,7 +65,7 @@ internal static class BeamInetsIncludeProfileChecks
         Write(Path.Combine(inets, "include", "mod_auth.hrl"), "-define(APP, application).");
         Write(Path.Combine(
             library,
-            "kernel-11.0.4",
+            "kernel-11.0.6",
             "include",
             "logger.hrl"
         ), "-define(BOOT, bootstrap).");

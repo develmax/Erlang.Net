@@ -26,7 +26,7 @@ internal static class BeamReturnedTupleCaptureChecks
         await BeamPassProbe.Verify(
             "beam_returned_tuple_capture",
             source,
-            "374375ea45fe3c50407379175e97d0044c04f4f7d4acc8a03f39ef93406c5a3c"
+            "8104f88df05926609660d928bc241958e98d07e09b34bb2ee6d4865a8a0c4644"
         );
     }
 }

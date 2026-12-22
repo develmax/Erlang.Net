@@ -1,26 +1,26 @@
 {
-  "Pin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "OriginalPlanSha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61",
-  "N1BuildPlanSha256": "366969AF71AEC6BB1C2989EDCDE00185C3B4C20765CD93E6CECA93D7821E205B",
+  "Pin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "OriginalPlanSha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646",
+  "N1BuildPlanSha256": "9A82ADBE5D2EAC9881A3C2205C924596C8ABD4B88410A4311707A775434A5B12",
   "FixtureManifests": {
-    "Erlang.NifMapSizeOriginalObservations": "0145291074F99169AC1ED3DA02E80A00F605067EC63C89523A8C90EE14F1B1FD",
-    "Erlang.NifMakeReferenceOriginalObservations": "E9553A72F473509B16BCDCFA053B09F54ADDDEBC51BFBA7F9B93672FA3409AD5"
+    "Erlang.NifMapSizeOriginalObservations": "68364D94860791A46ED33E3644D70F3F5FC2F4AE3A69DF726F12C6440F2B7158",
+    "Erlang.NifMakeReferenceOriginalObservations": "CEC2066117AC54496EF936C47BBF05E8257468313275379CA3C12572F859FC49"
   },
   "Files": [
     {
       "Path": ".github/workflows/nif-make-reference-original.yml",
       "Bytes": 5196,
-      "Sha256": "0CEB82E6CA0084D03B33B49F2454FE6C295A9EC0B8398952750BA9F5CD9885C5"
+      "Sha256": "A75C3F2C6BBB569BA9B504FCAD096948B7983661B9EA5E9EE6B020A3DD10DA56"
     },
     {
       "Path": ".github/workflows/nif-map-size-original.yml",
       "Bytes": 5085,
-      "Sha256": "F1FC526C39E406372D67EBF2C23D1516742491070615D645C72D0CEA4DD32798"
+      "Sha256": "690A98019B35D45746DD610C30FF426A8D7908A67E743EEC4E90370B3A4C3D97"
     },
     {
       "Path": ".github/workflows/scheduler-affinity-original.yml",
       "Bytes": 3495,
-      "Sha256": "7AB6C32B1E7E0E95BF077FD0BC08D08AE6E7F194109717BF7248D889175038EB"
+      "Sha256": "D96EAF5D4D2C68729A67F11C03E22FBFA78730DCA375FAC8CEE3AC346B42552E"
     },
     {
       "Path": "Directory.Build.props",
@@ -60,12 +60,12 @@
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/common.py",
       "Bytes": 6580,
-      "Sha256": "655DE0072EF0833C34F5FB60497D80BD5ACF098B7A7E19D1D23356D144152CBE"
+      "Sha256": "FF9F4C7E64052C1628DCDD67B59AAAEADAF8DEBF41E0D9D434972F6A110C8884"
     },
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/manifest.json",
-      "Bytes": 7705,
-      "Sha256": "7D31A02E955CB3271F4B49766168DA7EC14CC742DCD173DE546754276AED3A06"
+      "Bytes": 7701,
+      "Sha256": "BEA553AE68F4DBFE48721F5C02173C25A673A037200D66EDDCC41FD98DE14182"
     },
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/native/entry_alpha.c",
@@ -125,17 +125,17 @@
     {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/acceptance.py",
       "Bytes": 13236,
-      "Sha256": "0D817247E161E233BF34FE7AF783ED4A7592B4676970C8539BE727F7746E0B5D"
+      "Sha256": "C9A5F8C9506AF7FF2EA880646D733DF38735C2A49DD0A43A6322F0BEC563AE2B"
     },
     {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/compare.py",
       "Bytes": 6478,
-      "Sha256": "269750B0BE53BF5F0E8D7352B3591AB4557C9FE8EC7BA79ADE6418502963314E"
+      "Sha256": "5287533038656759B090DD3A77B7D25CF63C186586C8400FD2BD28F482A439DB"
     },
     {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/prepare.py",
       "Bytes": 9063,
-      "Sha256": "70775B8A71118BEFD8EAFE3BCEB905245ED2537199377CD429426D39B09F974B"
+      "Sha256": "7D04F22AF97371887022ED5CDBCF6ADB69477D3ABB29F073742BDFE788D5F08D"
     },
     {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/run.py",
@@ -170,12 +170,12 @@
     {
       "Path": "tools/Native/Erlang.NifMakeReferenceOriginalObservations/compare.py",
       "Bytes": 5940,
-      "Sha256": "F0CE05059BCF093C0C7B1AB822AC323CB68BB4D8E5ACC19903624BF5FC07D130"
+      "Sha256": "E7C7510EE2CDB0D8E51983BBF57AAB7CE8BC16E64DA844A9AD961A78969BAE0C"
     },
     {
       "Path": "tools/Native/Erlang.NifMakeReferenceOriginalObservations/manifest.json",
       "Bytes": 7746,
-      "Sha256": "E9553A72F473509B16BCDCFA053B09F54ADDDEBC51BFBA7F9B93672FA3409AD5"
+      "Sha256": "CEC2066117AC54496EF936C47BBF05E8257468313275379CA3C12572F859FC49"
     },
     {
       "Path": "tools/Native/Erlang.NifMakeReferenceOriginalObservations/native/entry_fixture_names.h",
@@ -225,12 +225,12 @@
     {
       "Path": "tools/Native/Erlang.NifMapSizeOriginalObservations/compare.py",
       "Bytes": 5898,
-      "Sha256": "F3B7622033FE22392AE8A66080840E520532D1EEEB4DC260D4485FBCD6AAAE6A"
+      "Sha256": "92C1542839540072D2E63821318A1C254568416A085562AFD39EA0A109AA522D"
     },
     {
       "Path": "tools/Native/Erlang.NifMapSizeOriginalObservations/manifest.json",
       "Bytes": 7767,
-      "Sha256": "0145291074F99169AC1ED3DA02E80A00F605067EC63C89523A8C90EE14F1B1FD"
+      "Sha256": "68364D94860791A46ED33E3644D70F3F5FC2F4AE3A69DF726F12C6440F2B7158"
     },
     {
       "Path": "tools/Native/Erlang.NifMapSizeOriginalObservations/native/entry_fixture_names.h",
@@ -380,7 +380,7 @@
     {
       "Path": "tools/Native/Erlang.NifOrdinaryLoaderObservations/run.py",
       "Bytes": 9936,
-      "Sha256": "955B996D48361E9067E402E68D6A1F6CFB5242ADA6B22916218841CBDAA0DAA9"
+      "Sha256": "DF283880654DA3B7F66F39701543297A486CB09FF702102A14A68BF8DF7E4C43"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/README.md",
@@ -390,7 +390,7 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py",
       "Bytes": 4256,
-      "Sha256": "B7C199B249AFF4C7C7E6ED06C1A26A2A1450991E810CD9388D50F521CCC97A35"
+      "Sha256": "7E4B2D3B57A6FF9F69E39B901D51CB8DCDBFCCB46E98C977F19E228C6587A2DC"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/check-source-controls.py",
@@ -400,7 +400,7 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/collect-profile.py",
       "Bytes": 8774,
-      "Sha256": "E6637A0CE4561AD1E741DBDD6585DEE739FE2EA08C76AA994828B6E6F0B8170A"
+      "Sha256": "25BB239E8940476F620F71BC2407D1BF5BF747319E7D73455DFA02DEC4556286"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/fixtures/scheduler_first_instruction.erl",
@@ -450,12 +450,12 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json",
       "Bytes": 4992,
-      "Sha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61"
+      "Sha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py",
       "Bytes": 3099,
-      "Sha256": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45"
+      "Sha256": "96789E55FBA893F0E2DBD9190C5DC81ADFE22348180D1B4C83CFA49AFF15846A"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/verify-source.py",
@@ -480,7 +480,7 @@
     {
       "Path": "tools/Native/Erlang.NifLinuxMutex795Observations/collect.py",
       "Bytes": 10727,
-      "Sha256": "4EE7D3459AC7255F7ACA93438205E92489C68A24FCDAE28D92CE204C20D71770"
+      "Sha256": "98D6B68E074C3C5369D15B20940A1786B99524A3BC9B94B28C1CA5C2CE7D6F5B"
     },
     {
       "Path": "tools/Native/Erlang.NifLinuxMutex795Observations/fixtures/mutex795.c",
@@ -505,7 +505,7 @@
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
       "Bytes": 19882,
-      "Sha256": "E0A9019CA029EB53D01247D68A87B1E017C448AF12ABAA3474B80BE8DB7C5DD1"
+      "Sha256": "77CB920F1AE75B22BB25E145403906D185CA1463C60A45C9F4098453F2297347"
     }
   ],
   "ExpectedComparisons": 68,

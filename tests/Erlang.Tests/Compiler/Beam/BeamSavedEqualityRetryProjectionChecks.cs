@@ -26,7 +26,7 @@ internal static class BeamSavedEqualityRetryProjectionChecks
         await BeamPassProbe.Verify(
             "beam_saved_equality_retry_projection",
             source,
-            "aae92cd030bba716710db96cd0cedcfe91a8a66860d7f3b6a64da256b54e97b1"
+            "da3ef9222167e5939c677e802e24f18744b952185e863a159e815d7bfb18de90"
         );
     }
 }

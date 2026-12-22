@@ -26,7 +26,7 @@ internal static class BeamCheckedCatchArgumentChecks
         await BeamPassProbe.Verify(
             "beam_checked_catch_argument",
             source,
-            "454530f2e54d91260a4350389ea5307bc3e34259ed245915794dfe0d21757013"
+            "9ac66b6d189bbf4f54dd69b6f39309d337c8ec98a3f3a838dfc742e7f30a7414"
         );
     }
 }

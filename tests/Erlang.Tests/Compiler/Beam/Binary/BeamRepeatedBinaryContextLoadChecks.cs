@@ -26,7 +26,7 @@ internal static class BeamRepeatedBinaryContextLoadChecks
         await BeamPassProbe.Verify(
             "beam_repeated_binary_context_load",
             source,
-            "580dd2b5f5a2e1a30e546035d896432aed9969a5461d223fc5c46c23a1e010c7"
+            "8a15f2bed96c42909bbd6450b4d3d6710f0cd6731d7ee284bdffe26859328c62"
         );
     }
 }

@@ -30,9 +30,14 @@ public sealed partial class ModuleRegistry
                 PreparedBeamImage? prepared = null;
                 try
                 {
-                    prepared = PrepareBeam(choice.OwnedImage, new BeamDependencySelection(choice.Dependencies.Append(choice.Module)));
+                    prepared = choice.RegistryImports
+                        ? PrepareBeamWithRegistryImports(choice.OwnedImage)
+                        : PrepareBeam(choice.OwnedImage, new BeamDependencySelection(choice.Dependencies.Append(choice.Module)));
                     if (prepared.Name != choice.Module || prepared.HasOnLoad && onLoadOrder is null)
                         throw new InvalidDataException(LibrarySelectionNames.Request);
+                    if (choice.Module == InitializationNames.Module && image is not null
+                        && !prepared.Code.Exports.Any(export => export.Name == InitializationNames.Boot && export.Arity == 1))
+                        throw new InvalidDataException(LibrarySelectionNames.MissingExport);
                     lock (gate)
                     {
                         foreach (var signature in bindings802.Keys.Where(key => key.Module == choice.Module))
@@ -108,6 +113,8 @@ public sealed partial class ModuleRegistry
         bool self = caller.Module == module;
         bool declared = self || caller.Dependencies.Contains(module, StringComparer.Ordinal);
         bool chosen = plan.Request.Modules.Any(choice => choice.Module == module);
+        if (caller.RegistryImports && !chosen && !declared)
+            return;
         bool exists = selectedBeam
             ? target!.Code.Exports.Any(export => export.Name == function && export.Arity == import.Arity)
             : functions.ContainsKey((module, function, import.Arity));
@@ -155,6 +162,16 @@ public sealed partial class ModuleRegistry
                         body.Method.Module.Assembly.GetName().FullName ?? body.Method.Module.Assembly.GetName().Name!,
                         body.Method.Module.ModuleVersionId
                     ));
+                IEnumerable<string> dependencies = choice.Dependencies;
+                IReadOnlyList<string> registryImports = Array.Empty<string>();
+                if (choice.RegistryImports)
+                {
+                    var imported = prepared!.RegistryModuleDependencies;
+                    dependencies = dependencies.Where(imported.Contains);
+                    registryImports = Array.AsReadOnly(imported.Except(plan.Request.Modules.Select(m => m.Module))
+                        .Order(StringComparer.Ordinal).ToArray());
+                }
+
                 modules.Add(new(
                     choice.Module,
                     choice.Backend,
@@ -164,8 +181,9 @@ public sealed partial class ModuleRegistry
                     exports.Select(pair => new BeamFunctionSignature(pair.Key.Function, pair.Key.Arity)),
                     exports.Where(pair => IsNativeEntry(pair.Key.Module, pair.Key.Function, pair.Key.Arity)).Select(pair => new BeamFunctionSignature(pair.Key.Function, pair.Key.Arity)),
                     assemblies,
-                    choice.Dependencies.Select(module => new RuntimeLibraryDependencySnapshot(module, plan.Request.Modules.Single(value => value.Module == module).Backend))
-                ));
+                    dependencies.Select(module => new RuntimeLibraryDependencySnapshot(module, plan.Request.Modules.Single(value => value.Module == module).Backend))
+                )
+                { RegistryImports = registryImports });
             }
 
             return new(modules);

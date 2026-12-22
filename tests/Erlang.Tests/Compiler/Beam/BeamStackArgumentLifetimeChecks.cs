@@ -66,7 +66,7 @@ internal static class BeamStackArgumentLifetimeChecks
         await BeamPassProbe.Verify(
             "beam_stack_argument_lifetime",
             source,
-            "48a3dd8cac420ceeb3b0a5c689497db1488a2631ae1105d113f2761886430df1"
+            "ce454fa00fc78c6e9d62f38b95b01a7320031ca0fa7d13db2512d5d1b48c9f0e"
         );
     }
 

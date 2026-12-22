@@ -28,7 +28,7 @@ internal static class BeamEarlyNestedRecordFramesChecks
         await BeamPassProbe.Verify(
             "beam_early_nested_record_frames",
             source,
-            "ab182f82d7c05e2e42a93f6a97d8d85a3b5a2c850b9e2be60e75721a820ae371"
+            "ca0b921f1a72a4beb2298f184a32d003b1091b942b37da07b21542fd4f2581af"
         );
     }
 }

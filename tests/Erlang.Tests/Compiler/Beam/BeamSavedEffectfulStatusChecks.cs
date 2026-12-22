@@ -30,7 +30,7 @@ internal static class BeamSavedEffectfulStatusChecks
         await BeamPassProbe.Verify(
             "beam_saved_effectful_status",
             source,
-            "cca4e3f35b36ec79ead6ba3b52a1ab6088148898bcb12e052c19f5ce4ce1d76b"
+            "5bc3037ed46c4b360892c87c751dad5dae9bcdfe52d1e515c3065c657badc2c7"
         );
     }
 }

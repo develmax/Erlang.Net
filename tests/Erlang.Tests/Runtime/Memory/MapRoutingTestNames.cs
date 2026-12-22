@@ -47,7 +47,7 @@ internal static class MapRoutingTestNames
     internal const string Deterministic = "deterministic";
     internal const string MinorVersion = "minor_version";
     internal const string OriginalChildMode = "--original-map523-child";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string AdmissionMissing = "A genuine completed pinned-OTP fixture acquisition and its reviewed receipt SHA are required; this check must not silently skip.";
     internal const string CheckFailed = "The real map routing, alias, storage or portable escape control failed.";
     internal const string ParentDirectory = "..";

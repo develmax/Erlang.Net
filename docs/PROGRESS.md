@@ -1,5 +1,25 @@
 # Project progress
 
+## Part 2643 - OTP 29.2.1 baseline
+
+The default reference now points to OTP 29.2.1. The [promotion record](validation/part-2643/README.md) connects the compiler, boot image, original libraries, runtime checks and generated readiness reports to the reviewed candidate.
+
+## Part 2642 - OTP candidate checks (before promotion)
+
+The [upgrade audit](validation/part-2642/README.md) adds provider inventory checks, 16 behavior comparisons and a full Windows harness sweep with targeted retries. All 15 jobs passed on the separate CI candidate including the 10,746-test join.
+
+## Part 2641 - Runtime selection and target compiler differences
+
+The [runtime audit and compiler analysis](validation/part-2641/README.md) close the four startup and export findings under the tested selections and attribute all 165 target-profile differences. OTP-29.1.1 remains active.
+
+## Part 2640 - Full OTP upgrade rehearsal
+
+The [upgrade rehearsal](validation/part-2640/README.md) covers release admission, boot regeneration, active workflow pins, fixtures, Managed exports, full-corpus comparisons and reversible transfer. The active release remains OTP-29.1.1.
+
+## Part 2639 - Isolated OTP update candidate
+
+The [OTP updater](../tools/Build/Erlang.OtpUpdate/README.md) stages a disposable target tree. The active release remains OTP-29.1.1.
+
 ## Part 2638 - Isolated package consumers
 
 [Package consumer checks](validation/part-2638/initial-checks.json) cover catalog publication and initial library runs after copying the shared fixture.

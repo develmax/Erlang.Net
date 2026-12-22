@@ -1,10 +1,10 @@
 # API compatibility index
 
-Baseline: **OTP-29.1.1** (`ad05823719d77c8faee87348ea39513d4e2f99c5`).
+Baseline: **OTP-29.2.1** (`6c3c93a67d57d665c2fe204fcf587cb22eaf328f`).
 
 Registration and passing selected tests do not establish full compatibility. This index separates every registered command by its audited status. The [complete ledger report](API_COMPATIBILITY.md) records scope, evidence and remaining checks for each command.
 
-**180 commands 100% compatible; 39 with known differences; 525 needing verification for 100% compatibility.**
+**180 commands 100% compatible; 39 with known differences; 526 needing verification for 100% compatibility.**
 
 100% compatible applies to the complete observable contract on the supported Erlang term model. It does not assert identical VM internals, timing or performance. Known differences require implementation changes and verification before promotion; pending commands require a complete contract audit and original OTP comparisons.
 
@@ -237,7 +237,7 @@ Registration and passing selected tests do not establish full compatibility. Thi
 | `proc_lib:start_monitor/5` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#known-differences) |
 | `proc_lib:wake_up/3` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#known-differences) |
 
-## Needs verification for 100% compatibility (525)
+## Needs verification for 100% compatibility (526)
 
 | Command | Details |
 | --- | --- |
@@ -518,6 +518,7 @@ Registration and passing selected tests do not establish full compatibility. Thi
 | `error_logger:limit_term/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erts_internal:abort_pending_connection/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erts_internal:cmp_term/2` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
+| `erts_internal:cmp_term/4` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erts_internal:get_creation/0` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erts_internal:map_next/3` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |
 | `erts_internal:mc_iterator/1` | [Scope, evidence and remaining checks](API_COMPATIBILITY.md#needs-verification-for-100-compatibility) |

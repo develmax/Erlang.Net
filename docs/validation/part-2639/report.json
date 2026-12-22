@@ -1,0 +1,423 @@
+{
+  "baseline": {
+    "tag": "OTP-29.1.1",
+    "commit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+    "repository": "https://github.com/erlang/otp",
+    "sdk": "10.0.400"
+  },
+  "tag": "OTP-29.2.1",
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "project": "dd992d8ef0a0d7ca25dd19f89492c257cc1280c9",
+  "promotionReady": false,
+  "applications": [
+    {
+      "name": "asn1",
+      "from": "5.5.2",
+      "to": "5.5.3",
+      "path": "src/Otp/Original/Data/Erlang.Otp.Asn1.Beam/Otp/ebin/asn1.app"
+    },
+    {
+      "name": "common_test",
+      "from": "1.31.2",
+      "to": "1.32",
+      "path": "src/Otp/Original/Development/Erlang.Otp.CommonTest.Beam/Otp/ebin/common_test.app"
+    },
+    {
+      "name": "compiler",
+      "from": "10.0.6",
+      "to": "10.0.10",
+      "path": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/compiler.app"
+    },
+    {
+      "name": "crypto",
+      "from": "5.10",
+      "to": "5.11",
+      "path": "src/Otp/Original/Security/Erlang.Otp.Crypto.Beam/Otp/ebin/crypto.app"
+    },
+    {
+      "name": "debugger",
+      "from": "7.0",
+      "to": "7.0",
+      "path": "src/Otp/Original/Gui/Erlang.Otp.Debugger.Beam/Otp/ebin/debugger.app"
+    },
+    {
+      "name": "dialyzer",
+      "from": "6.0.3",
+      "to": "6.1",
+      "path": "src/Otp/Original/Development/Erlang.Otp.Dialyzer.Beam/Otp/ebin/dialyzer.app"
+    },
+    {
+      "name": "diameter",
+      "from": "2.7.2",
+      "to": "2.7.3",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/ebin/diameter.app"
+    },
+    {
+      "name": "edoc",
+      "from": "1.5",
+      "to": "1.5",
+      "path": "src/Otp/Original/Documentation/Erlang.Otp.Edoc.Beam/Otp/ebin/edoc.app"
+    },
+    {
+      "name": "eldap",
+      "from": "1.3.1",
+      "to": "1.4",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Eldap.Beam/Otp/ebin/eldap.app"
+    },
+    {
+      "name": "erl_interface",
+      "from": "5.8.2",
+      "to": "5.8.3",
+      "path": null
+    },
+    {
+      "name": "erts",
+      "from": "17.1",
+      "to": "17.1.4",
+      "path": "src/Otp/Original/Foundation/Erlang.Otp.Erts.Beam/Otp/ebin/erts.app"
+    },
+    {
+      "name": "et",
+      "from": "1.8",
+      "to": "1.8",
+      "path": "src/Otp/Original/Gui/Erlang.Otp.Et.Beam/Otp/ebin/et.app"
+    },
+    {
+      "name": "eunit",
+      "from": "2.11",
+      "to": "2.11",
+      "path": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/ebin/eunit.app"
+    },
+    {
+      "name": "ftp",
+      "from": "1.2.6",
+      "to": "1.2.6",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Ftp.Beam/Otp/ebin/ftp.app"
+    },
+    {
+      "name": "inets",
+      "from": "9.8",
+      "to": "9.8.3",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/ebin/inets.app"
+    },
+    {
+      "name": "jinterface",
+      "from": "1.16",
+      "to": "1.16",
+      "path": null
+    },
+    {
+      "name": "kernel",
+      "from": "11.0.4",
+      "to": "11.0.6",
+      "path": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/kernel.app"
+    },
+    {
+      "name": "megaco",
+      "from": "4.9.2",
+      "to": "4.9.2",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco.app"
+    },
+    {
+      "name": "mnesia",
+      "from": "4.27",
+      "to": "4.28",
+      "path": "src/Otp/Original/Data/Erlang.Otp.Mnesia.Beam/Otp/ebin/mnesia.app"
+    },
+    {
+      "name": "observer",
+      "from": "2.19",
+      "to": "2.19",
+      "path": "src/Otp/Original/Gui/Erlang.Otp.Observer.Beam/Otp/ebin/observer.app"
+    },
+    {
+      "name": "odbc",
+      "from": "2.17.1",
+      "to": "2.17.3",
+      "path": "src/Otp/Original/Platform/Erlang.Otp.Odbc.Beam/Otp/ebin/odbc.app"
+    },
+    {
+      "name": "os_mon",
+      "from": "2.12",
+      "to": "2.12.2",
+      "path": "src/Otp/Original/Platform/Erlang.Otp.OsMon.Beam/Otp/ebin/os_mon.app"
+    },
+    {
+      "name": "parsetools",
+      "from": "2.8",
+      "to": "2.8",
+      "path": "src/Otp/Original/Development/Erlang.Otp.Parsetools.Beam/Otp/ebin/parsetools.app"
+    },
+    {
+      "name": "public_key",
+      "from": "1.21.7",
+      "to": "1.21.10",
+      "path": "src/Otp/Original/Security/Erlang.Otp.PublicKey.Beam/Otp/ebin/public_key.app"
+    },
+    {
+      "name": "reltool",
+      "from": "1.1",
+      "to": "1.1",
+      "path": "src/Otp/Original/Gui/Erlang.Otp.Reltool.Beam/Otp/ebin/reltool.app"
+    },
+    {
+      "name": "runtime_tools",
+      "from": "2.5",
+      "to": "2.5.1",
+      "path": "src/Otp/Original/Development/Erlang.Otp.RuntimeTools.Beam/Otp/ebin/runtime_tools.app"
+    },
+    {
+      "name": "sasl",
+      "from": "4.4",
+      "to": "4.4",
+      "path": "src/Otp/Original/Foundation/Erlang.Otp.Sasl.Beam/Otp/ebin/sasl.app"
+    },
+    {
+      "name": "snmp",
+      "from": "5.20.5",
+      "to": "5.20.7",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmp.app"
+    },
+    {
+      "name": "ssh",
+      "from": "6.0.6",
+      "to": "6.1.1",
+      "path": "src/Otp/Original/Security/Erlang.Otp.Ssh.Beam/Otp/ebin/ssh.app"
+    },
+    {
+      "name": "ssl",
+      "from": "11.7.7",
+      "to": "11.8.1",
+      "path": "src/Otp/Original/Security/Erlang.Otp.Ssl.Beam/Otp/ebin/ssl.app"
+    },
+    {
+      "name": "stdlib",
+      "from": "8.1",
+      "to": "8.1.3",
+      "path": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/stdlib.app"
+    },
+    {
+      "name": "syntax_tools",
+      "from": "4.1.1",
+      "to": "4.1.1",
+      "path": "src/Otp/Original/Development/Erlang.Otp.SyntaxTools.Beam/Otp/ebin/syntax_tools.app"
+    },
+    {
+      "name": "tftp",
+      "from": "1.3",
+      "to": "1.4",
+      "path": "src/Otp/Original/Networking/Erlang.Otp.Tftp.Beam/Otp/ebin/tftp.app"
+    },
+    {
+      "name": "tools",
+      "from": "4.2.3",
+      "to": "4.2.3",
+      "path": "src/Otp/Original/Development/Erlang.Otp.Tools.Beam/Otp/ebin/tools.app"
+    },
+    {
+      "name": "wx",
+      "from": "2.7",
+      "to": "2.7.1",
+      "path": "src/Otp/Original/Gui/Erlang.Otp.Wx.Beam/Otp/ebin/wx.app"
+    },
+    {
+      "name": "xmerl",
+      "from": "2.2",
+      "to": "2.2.1",
+      "path": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl.app"
+    }
+  ],
+  "sdkUsed": "10.0.404",
+  "paths": 488,
+  "steps": [
+    {
+      "tag": "OTP-29.1.2",
+      "commit": "d199a49a01a2079afb6f2c5c9ae047cd4555e68d",
+      "release": "https://github.com/erlang/otp/releases/tag/OTP-29.1.2"
+    },
+    {
+      "tag": "OTP-29.1.3",
+      "commit": "7b8fb15471dbd48099aef8ab676d0784cf6d9291",
+      "release": "https://github.com/erlang/otp/releases/tag/OTP-29.1.3"
+    },
+    {
+      "tag": "OTP-29.2",
+      "commit": "4a11817e5a5d17296c59884a4639e6e81ea56da3",
+      "release": "https://github.com/erlang/otp/releases/tag/OTP-29.2"
+    },
+    {
+      "tag": "OTP-29.2.1",
+      "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+      "release": "https://github.com/erlang/otp/releases/tag/OTP-29.2.1"
+    }
+  ],
+  "archive": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "url": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
+  "imported": 3051,
+  "beams": 1323,
+  "importSha256": "DB637E6CFB6338AAF4FC63DDA8724622D9F73BF34C88E6736A2806B7F57189C9",
+  "recipes": 96,
+  "inputs.sha256": 104,
+  "asn1.sha256": 24,
+  "compilerVersion": "10.0.10",
+  "inputs.sha256.result": "Generated 7143 functions from 84 pinned source modules.",
+  "asn1.sha256.result": "Generated 1551 functions from 21 pinned source modules.",
+  "compilerBuilt": true,
+  "modules": 1289,
+  "added": 25,
+  "removed": 14,
+  "review": [
+    "M\terts/autoconf/vendor.info",
+    "M\terts/configure",
+    "M\terts/configure.ac",
+    "M\terts/doc/guides/erl_dist_protocol.md",
+    "M\terts/doc/guides/erl_ext_dist.md",
+    "M\terts/doc/notes.md",
+    "M\terts/emulator/Makefile.in",
+    "M\terts/emulator/asmjit/vendor.info",
+    "M\terts/emulator/beam/beam_debug.c",
+    "M\terts/emulator/beam/bif.c",
+    "M\terts/emulator/beam/bif.tab",
+    "M\terts/emulator/beam/copy.c",
+    "M\terts/emulator/beam/emu/bif_instrs.tab",
+    "M\terts/emulator/beam/emu/instrs.tab",
+    "M\terts/emulator/beam/emu/ops.tab",
+    "M\terts/emulator/beam/erl_alloc.h",
+    "M\terts/emulator/beam/erl_alloc_util.c",
+    "M\terts/emulator/beam/erl_bif_info.c",
+    "M\terts/emulator/beam/erl_db.c",
+    "M\terts/emulator/beam/erl_db_hash.c",
+    "M\terts/emulator/beam/erl_gc.c",
+    "M\terts/emulator/beam/erl_gc.h",
+    "M\terts/emulator/beam/erl_lock_count.h",
+    "M\terts/emulator/beam/erl_nif.c",
+    "M\terts/emulator/beam/erl_port_task.c",
+    "M\terts/emulator/beam/erl_process.c",
+    "M\terts/emulator/beam/erl_process_lock.c",
+    "M\terts/emulator/beam/erl_sched_spec_pre_alloc.c",
+    "M\terts/emulator/beam/erl_thr_progress.c",
+    "M\terts/emulator/beam/erl_thr_queue.c",
+    "M\terts/emulator/beam/erl_threads.h",
+    "M\terts/emulator/beam/erl_trace.c",
+    "M\terts/emulator/beam/erl_unicode.c",
+    "M\terts/emulator/beam/external.c",
+    "M\terts/emulator/beam/global.h",
+    "M\terts/emulator/beam/jit/arm/instr_arith.cpp",
+    "M\terts/emulator/beam/jit/arm/instr_bif.cpp",
+    "M\terts/emulator/beam/jit/arm/instr_common.cpp",
+    "M\terts/emulator/beam/jit/arm/instr_records.cpp",
+    "M\terts/emulator/beam/jit/arm/ops.tab",
+    "M\terts/emulator/beam/jit/beam_jit_common.cpp",
+    "M\terts/emulator/beam/jit/x86/instr_arith.cpp",
+    "M\terts/emulator/beam/jit/x86/instr_bif.cpp",
+    "M\terts/emulator/beam/jit/x86/instr_bs.cpp",
+    "M\terts/emulator/beam/jit/x86/instr_common.cpp",
+    "M\terts/emulator/beam/jit/x86/instr_records.cpp",
+    "M\terts/emulator/beam/jit/x86/ops.tab",
+    "M\terts/emulator/beam/packet_parser.c",
+    "M\terts/emulator/beam/utils.c",
+    "M\terts/emulator/drivers/common/inet_drv.c",
+    "M\terts/emulator/nifs/common/prim_socket_nif.c",
+    "M\terts/emulator/nifs/common/prim_tty_nif.c",
+    "M\terts/emulator/nifs/win32/win_socket_asyncio.c",
+    "M\terts/emulator/pcre/README.pcre_update.md",
+    "M\terts/emulator/pcre/pcre2.h",
+    "M\terts/emulator/pcre/pcre2_compile.c",
+    "M\terts/emulator/pcre/pcre2_compile_class.c",
+    "M\terts/emulator/pcre/pcre2_error.c",
+    "M\terts/emulator/pcre/pcre2_extuni.c",
+    "M\terts/emulator/pcre/pcre2_internal.h",
+    "M\terts/emulator/pcre/pcre2_intmodedep.h",
+    "M\terts/emulator/pcre/pcre2_match.c",
+    "M\terts/emulator/pcre/pcre2_serialize.c",
+    "M\terts/emulator/pcre/pcre2_substring.c",
+    "M\terts/emulator/pcre/pcre2_ucd.c",
+    "M\terts/emulator/pcre/pcre2_ucp.h",
+    "M\terts/emulator/pcre/pcre2_ucptables_inc.h",
+    "M\terts/emulator/pcre/vendor.info",
+    "M\terts/emulator/ryu/vendor.info",
+    "M\terts/emulator/sys/common/erl_check_io.c",
+    "M\terts/emulator/sys/common/erl_poll.c",
+    "M\terts/emulator/sys/win32/sys.c",
+    "M\terts/emulator/test/binary_SUITE.erl",
+    "M\terts/emulator/test/bs_match_bin_SUITE.erl",
+    "M\terts/emulator/test/busy_port_SUITE.erl",
+    "M\terts/emulator/test/decode_packet_SUITE.erl",
+    "M\terts/emulator/test/dirty_nif_SUITE.erl",
+    "M\terts/emulator/test/dirty_nif_SUITE_data/dirty_nif_SUITE.c",
+    "M\terts/emulator/test/float_SUITE.erl",
+    "M\terts/emulator/test/gc_SUITE.erl",
+    "M\terts/emulator/test/map_SUITE.erl",
+    "M\terts/emulator/test/native_record_SUITE.erl",
+    "M\terts/emulator/test/num_bif_SUITE.erl",
+    "M\terts/emulator/test/op_SUITE.erl",
+    "M\terts/emulator/test/port_SUITE.erl",
+    "M\terts/emulator/test/small_SUITE.erl",
+    "M\terts/emulator/test/trace_session_SUITE.erl",
+    "M\terts/emulator/utils/gen_git_version",
+    "M\terts/etc/common/ct_run.c",
+    "M\terts/etc/common/inet_gethost.c",
+    "M\terts/include/internal/ethr_atomics.h",
+    "M\terts/include/internal/gcc/ethr_membar.h",
+    "M\terts/include/internal/gcc/ethread.h",
+    "M\terts/include/internal/i386/ethr_membar.h",
+    "M\terts/include/internal/ppc32/atomic.h",
+    "M\terts/include/internal/sparc32/ethr_membar.h",
+    "M\terts/include/internal/win/ethr_membar.h",
+    "M\terts/lib_src/common/ethr_atomics.c",
+    "M\terts/lib_src/utils/make_atomics_api",
+    "M\terts/preloaded/ebin/erl_prim_loader.beam",
+    "M\terts/preloaded/ebin/erlang.beam",
+    "M\terts/preloaded/ebin/erts_internal.beam",
+    "M\terts/preloaded/ebin/prim_inet.beam",
+    "M\terts/preloaded/ebin/prim_zip.beam",
+    "M\terts/preloaded/src/erlang.erl",
+    "M\terts/preloaded/src/erts_internal.erl",
+    "M\terts/test/Makefile",
+    "A\terts/test/ct_run_SUITE.erl",
+    "M\terts/test/z_SUITE.erl",
+    "M\terts/vsn.mk",
+    "A\tlib/asn1/test/asn1_SUITE_data/Constraints.py.license",
+    "A\tlib/asn1/test/asn1_SUITE_data/rfcs/Document-Profile-Descriptor.asn1.license",
+    "A\tlib/asn1/test/asn1_SUITE_data/tcapsystem/MAP-LCS-DataTypes.asn.license",
+    "M\tlib/asn1/vsn.mk",
+    "M\tlib/common_test/vsn.mk",
+    "M\tlib/compiler/src/genop.tab",
+    "M\tlib/compiler/vsn.mk",
+    "M\tlib/crypto/vsn.mk",
+    "M\tlib/dialyzer/vsn.mk",
+    "A\tlib/diameter/doc/standard/rfc5447.txt.license",
+    "A\tlib/diameter/doc/standard/rfc6733.txt.license",
+    "A\tlib/diameter/doc/standard/rfc6737.txt.license",
+    "A\tlib/diameter/doc/standard/rfc7068.txt.license",
+    "A\tlib/diameter/doc/standard/rfc7075.txt.license",
+    "A\tlib/diameter/doc/standard/rfc7683.txt.license",
+    "M\tlib/diameter/vsn.mk",
+    "A\tlib/edoc/test/edoc_SUITE_data/overview.edoc.license",
+    "M\tlib/eldap/vsn.mk",
+    "M\tlib/erl_interface/vsn.mk",
+    "A\tlib/inets/doc/archive/rfc1123.txt.license",
+    "M\tlib/inets/vsn.mk",
+    "M\tlib/kernel/src/kernel.appup.src",
+    "M\tlib/kernel/vsn.mk",
+    "M\tlib/mnesia/vsn.mk",
+    "M\tlib/odbc/vsn.mk",
+    "M\tlib/os_mon/vsn.mk",
+    "M\tlib/public_key/vsn.mk",
+    "M\tlib/runtime_tools/vsn.mk",
+    "M\tlib/snmp/vsn.mk",
+    "M\tlib/ssh/vsn.mk",
+    "M\tlib/ssl/src/ssl.app.src",
+    "M\tlib/ssl/vsn.mk",
+    "M\tlib/stdlib/src/stdlib.appup.src",
+    "A\tlib/stdlib/uc_spec/EastAsianWidth.txt.license",
+    "A\tlib/stdlib/uc_spec/UnicodeData.txt.license",
+    "M\tlib/stdlib/vsn.mk",
+    "M\tlib/tftp/vsn.mk",
+    "M\tlib/wx/vsn.mk",
+    "M\tlib/xmerl/vsn.mk",
+    "variant: src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Variants/BackendSelection/provenance.json",
+    "Re-admit execution manifest, stdlib variants, generated-source classifications and dependency lists.",
+    "Re-capture boot atoms and Windows build profile, refresh fixtures, native providers and CI pins."
+  ]
+}

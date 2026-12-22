@@ -39,15 +39,15 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e artifacts/nif-entry-otp-source
-          git clone --depth 1 --single-branch --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/nif-entry-otp-source \
+          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/nif-entry-otp-source \
             2>&1 | tee artifacts/nif-make-reference-original/clone.log
-          test "$(git -C artifacts/nif-entry-otp-source rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+          test "$(git -C artifacts/nif-entry-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
       - name: Reuse owned pinned runtime build and preserve its original manifest identity
         shell: bash
         run: |
           set -euo pipefail
           python3 -B tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py \
-            --repository "$GITHUB_WORKSPACE" --manifest-sha256 AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61 \
+            --repository "$GITHUB_WORKSPACE" --manifest-sha256 A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646 \
             --expected-head "$GITHUB_SHA" --otp-source "$GITHUB_WORKSPACE/artifacts/nif-entry-otp-source" \
             --prefix "$GITHUB_WORKSPACE/artifacts/nif-entry-otp" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-make-reference-original/runtime-build" \

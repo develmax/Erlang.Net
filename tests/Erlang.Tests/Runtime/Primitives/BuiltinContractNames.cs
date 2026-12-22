@@ -6,7 +6,7 @@ internal static class BuiltinContractNames
     internal const string Prefix = "Erlang.Tests.BuiltinContract497.";
     internal const string Failure = "Builtin BIF contract resource is missing or differs";
     internal const string Manifest = "manifest.json";
-    internal const string ManifestSha256 = "4EBF3616E79897A1CC7E9E4172F322DC9599DC3D3D8F307334C146E6FAD1EF70";
+    internal const string ManifestSha256 = "13E221FA67B1F4ADE9BA279563C6A8674AC91FB6A1F57FF962BA7047295027BB";
     internal const string BeamExtension = ".beam";
     internal const string ValuesFile = "values.etf";
     internal const string StacksFile = "stacks.etf";

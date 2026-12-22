@@ -10,7 +10,7 @@ The runtime includes Erlang terms, local processes and selective receive. See [C
 | Load bytecode and call an exported function in .NET | [BEAM host and dependencies](docs/project-guide.md#beam-on-net) |
 | Build generated `.g.cs` into a .NET application | [C# generation and registration](docs/project-guide.md#erlang-to-c) |
 
-**Compatibility target** — [Erlang/OTP 29.1.1](reference-baseline.json). The [Windows release comparison](docs/validation/part-2593-compiler-passes/README.md) matched **1,366/1,366 BEAM files** byte for byte. C# generation and runtime behavior have [separate results and known differences](docs/project-guide.md#validation-scope).
+**Compatibility target** — [Erlang/OTP 29.2.1](reference-baseline.json). In the [Windows release comparison](docs/validation/part-2641/README.md#repeated-image-checks), the target compiler passes matched **1,201/1,366 BEAM files** byte for byte. Reproducing the prebuild with a separate compiler profile and regenerated schemas matched **1,366/1,366**. See [runtime and C# validation](docs/validation/part-2643/README.md) for coverage and limitations.
 
 ## Quick start
 

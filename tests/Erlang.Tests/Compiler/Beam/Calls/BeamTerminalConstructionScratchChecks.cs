@@ -26,7 +26,7 @@ internal static class BeamTerminalConstructionScratchChecks
         await BeamPassProbe.Verify(
             "beam_terminal_construction_scratch",
             source,
-            "f5d1e6bd327167707f7b404502a2c5d8dcf09387540b70bfcdd09ad04fd7346f"
+            "e0f29ecc7f734c75692ecd2fca53b1937ff2b0e711c5de92e1b51b2185d9a54c"
         );
     }
 }

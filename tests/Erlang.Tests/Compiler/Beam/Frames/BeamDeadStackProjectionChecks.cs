@@ -66,7 +66,7 @@ internal static class BeamDeadStackProjectionChecks
         await BeamPassProbe.Verify(
             "beam_dead_stack_projection",
             source,
-            "5c5606678176c46cec9234fd1756ee54f20099cfab857e977667bb287a41e3b0"
+            "78010d6d5b1fd8c5b8d4ff95e3ec9800b20061004c55e439d64c6afe27c68350"
         );
     }
 

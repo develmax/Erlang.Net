@@ -156,7 +156,7 @@ File.WriteAllText(
         new
         {
             Backend = args[2],
-            Baseline = "OTP-29.1.1",
+            Baseline = "OTP-29.2.1",
             Exports = UnicodeModule.Exports.Count,
             Cases = index,
             Values = values,

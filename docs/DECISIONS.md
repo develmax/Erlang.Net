@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2643 - OTP 29.2.1 baseline
+
+Use one [pinned reference](../reference-baseline.json) for OTP 29.2.1 compilation, runtime and library refreshes. Keep the older compiler profile confined to [release reproduction](validation/part-2643/README.md). The updater prepares a reviewable change and leaves promotion to an explicit repository decision.
+
 ## Part 2612 - [Adaptive Pure joins](../examples/Interop/Pure/README.md#choosing-a-plan)
 
 Use both list counts to choose scan or index once. Fit separate build and probe weights for scalar and composite keys against forced timings. Keep both build overrides.

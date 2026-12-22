@@ -50,7 +50,7 @@ internal static class BeamTupleFieldLiteralRetryChecks
         await BeamPassProbe.Verify(
             "beam_tuple_field_literal_retry",
             source,
-            "00bb0c63332168ab050d43254cf9291460ff79815dd54c04e2ab21b8288b4a58"
+            "b631d6dfe1ede5315a356d04a9a478f03d14ae0ba84d4ee02f9a63b044433266"
         );
     }
 

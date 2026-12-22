@@ -78,7 +78,7 @@ internal static class BeamParseTransformRunnerChecks
         string path = Path.Combine(root, "ordinal_probe.erl");
         File.WriteAllText(path, fixture + "\n");
         var profile = new BeamReleaseBuildProfile(
-            "10.0.6",
+            "10.0.10",
             path,
             root,
             [],
@@ -176,7 +176,7 @@ internal static class BeamParseTransformRunnerChecks
                 source, [root, fallback], cancellation: cancellation);
 
             // Pinned erlc +deterministic -pa <providers> on the same subject.
-            BeamOtpImageChecks.Require(actual, "ff449a007bcdd98ed6294439f9ea160f40219fe54e18263073758448a0fb2e75");
+            BeamOtpImageChecks.Require(actual, "a8ac299902e1dd9638369c04abd5230f49296607e259b81bcbe6a7592dc174d6");
             await CheckLazyLoading(
                 root,
                 source,
@@ -269,7 +269,7 @@ internal static class BeamParseTransformRunnerChecks
             """;
         Put("path_first", nestedSource);
         var nestedProfile = new BeamReleaseBuildProfile(
-            "10.0.6",
+            "10.0.10",
             Path.GetFileName(source),
             root,
             [],
@@ -713,7 +713,7 @@ internal static class BeamParseTransformRunnerChecks
             string path = Path.Combine(directory.FullName, Subject + ".erl");
             File.WriteAllText(path, source + "\n");
             var profile = new BeamReleaseBuildProfile(
-                "10.0.6",
+                "10.0.10",
                 path,
                 directory.FullName,
                 [],

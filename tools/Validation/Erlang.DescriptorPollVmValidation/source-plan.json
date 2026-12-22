@@ -1,6 +1,6 @@
 {
   "Base": "381868fee71e09c31bf14a21c7dc401e254c466c",
-  "ExpectedProductionSourceTree": "a84e3067a511c2e253bae8eb9bfa06214068b49a",
+  "ExpectedProductionSourceTree": "f811b7c015673f7f0cccf34731a2b4a7a4baeb08",
   "Inputs": [
     {
       "Path": ".github/workflows/descriptor-poll-validation.yml",
@@ -125,12 +125,12 @@
     {
       "Path": "tools/Validation/Erlang.DescriptorPollFdValidation/run-ci.py",
       "Bytes": 13869,
-      "Sha256": "0CBDD32258A669DFBCA9E8B5B708EAA609B63CCDA8975BCE4727BDDC3A7DE4F6"
+      "Sha256": "4F48F8063616D6F04E427B2F13754C3F13457CA7B5846F70A9C8989B4E57F1CE"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollFdValidation/source-plan.json",
       "Bytes": 6655,
-      "Sha256": "A1064F7BADF667F8B173BA79E623BDA4AA33846E966EF42B20224A9256F3B3E3"
+      "Sha256": "5CDA94348058F10CAAA7D8C55BDD044525CF605851B33B932CE395D3CA88A1C4"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/ADAPTATION.md",
@@ -239,8 +239,8 @@
     },
     {
       "Path": "AGENTS.md",
-      "Bytes": 13152,
-      "Sha256": "967B2C56E03DA5C990FF7014D910CBD3AFF217F89BCDFD7A15C55ED11265DA5C"
+      "Bytes": 13156,
+      "Sha256": "5AC960987CF0A5E704F1CE1A8C38010686E73F51CC73667660FD02B42BA33925"
     },
     {
       "Path": "CHANGELOG.md",
@@ -254,13 +254,13 @@
     },
     {
       "Path": "Erlang.Net.slnx",
-      "Bytes": 8533,
-      "Sha256": "20D1010937AB5270E61032A6A3D2A30A0E4614D454C8C212C7682C250AD348E7"
+      "Bytes": 8609,
+      "Sha256": "47E2F6B3D2C22D656CAFA997D5C271CC6A7A0005FCD793F9E2D57B26BDDFE21E"
     },
     {
       "Path": "README.md",
-      "Bytes": 3126,
-      "Sha256": "7936D97C44BB81316FCF7C811F17EAFE7F5B34934B3E33079E48201DE48F7132",
+      "Bytes": 3247,
+      "Sha256": "45D0A7B3F1170BF3E6106E3BA838AEB78888E1232165CF4519FAEAF63239BBAA",
       "Scope": "Repository"
     },
     {
@@ -270,8 +270,8 @@
     },
     {
       "Path": "reference-baseline.json",
-      "Bytes": 135,
-      "Sha256": "3A676AC4915283B11E240D75E40157D5D2A1CFFAC3F0BFA71B4A4277AC55791A"
+      "Bytes": 157,
+      "Sha256": "5F53A2DD48D18D85B26AA435E2724DC95BE330EF7B87DE5A53139F853E0E5EBE"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Platform/Posix/FileSystemNative/filesystem.c",
@@ -291,7 +291,7 @@
     "IdleCancellation": 1
   },
   "ExpectedTotal": 54,
-  "OriginalPin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "OriginalPin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Scope": "Changed final shutdown custody; real source/compiled image/physical lifecycle and original fd controls. Temporary manual workflow override must not merge. No API/full-contract credits.",
   "HistoricalOrigin": "Hosted54-case original proof at3da2; final integration requires reviewed reseal for actual merged production tree and tool/workflow byte inputs."
 }

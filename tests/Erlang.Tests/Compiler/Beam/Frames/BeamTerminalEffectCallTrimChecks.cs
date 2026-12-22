@@ -68,7 +68,7 @@ internal static class BeamTerminalEffectCallTrimChecks
         await BeamPassProbe.Verify(
             "beam_terminal_effect_call_trim",
             source,
-            "12961882b200622a7425dcd359d100f53ef07ccb37f04f5bd3a5a2e032ab4562"
+            "ecc0c75b6d4d476f9ed2ddbe7424490f6227c9ee8cbb3e5f4f2977b2597dc896"
         );
     }
 

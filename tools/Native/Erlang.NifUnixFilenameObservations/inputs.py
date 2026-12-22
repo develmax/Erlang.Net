@@ -1,7 +1,7 @@
 """Reuse published source identity, installed runtime approval and owned-process checks."""
 from pathlib import Path
 import hashlib,json,importlib.util,subprocess,os
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
 def load(path,name):
  spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m

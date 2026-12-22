@@ -42,8 +42,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/math-otp-source
-          test "$(git -C artifacts/math-otp-source rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+          git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/math-otp-source
+          test "$(git -C artifacts/math-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
           (
             cd artifacts/math-otp-source
             ./configure --prefix="$GITHUB_WORKSPACE/artifacts/math-otp" --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et --without-ssl --without-crypto --without-ssh

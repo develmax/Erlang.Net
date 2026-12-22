@@ -31,7 +31,7 @@ def capture(repository, provider_admission):
         raise ValueError("Hosted runner image/platform identity is incomplete")
     admission_path = Path(provider_admission).resolve()
     admission = json.loads(admission_path.read_bytes())
-    if admission.get("SourceCommit") != "ad05823719d77c8faee87348ea39513d4e2f99c5":
+    if admission.get("SourceCommit") != "6c3c93a67d57d665c2fe204fcf587cb22eaf328f":
         raise ValueError("Provider is not the pinned OTP commit")
     manifest_path = Path(admission["ExecutionManifestPath"])
     if file_sha(manifest_path) != admission["ExecutionManifestSha256"].upper():

@@ -26,7 +26,7 @@ internal static class BeamFunctionClauseEntryFrameChecks
         await BeamPassProbe.Verify(
             "beam_function_clause_entry_frame",
             source,
-            "1fd141fb0c499d8a3197ad683835290f9190b262b39fe431448daff8df15b320"
+            "ef0cfff1a79202edfea111bcd77ecc7d69b7c7dc244bf151a95790ed8fce1501"
         );
     }
 }

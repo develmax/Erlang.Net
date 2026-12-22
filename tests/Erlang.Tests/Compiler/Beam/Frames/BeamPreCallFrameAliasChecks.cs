@@ -27,7 +27,7 @@ internal static class BeamPreCallFrameAliasChecks
         await BeamPassProbe.Verify(
             "beam_pre_call_frame_alias",
             source,
-            "740c98f23cb401521fb9aaa9d2de0016bda01309f9fd82ec74463be4b9e633e9"
+            "571fae5e135a1523a61bca2d4e0c96dd32d3a6c56e33eb0fc870d469080783b5"
         );
         await BeamPreCallClosureDestinationChecks.Run();
     }
@@ -52,7 +52,7 @@ internal static class BeamPreCallFrameAliasChecks
         await BeamPassProbe.Verify(
             "beam_pre_call_frame_alias_gc",
             source,
-            "e7560bafab1d2cc1d49e75506333176a36c554e54f1aea1980300566d2d90dde"
+            "1eb8e506f08949941521aca1c435006d4cc0e3e1a1b07545226ce61b8a51bef1"
         );
     }
 }

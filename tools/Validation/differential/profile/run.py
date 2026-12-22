@@ -46,7 +46,7 @@ report = dict(os=platform.platform(), cpu=platform.processor(), logical=os.cpu_c
               erts=otp('io:format("~s",[erlang:system_info(system_version)])')[1],
               packages={p.name:sha(p) for p in feed.glob("Erlang.Net.*.nupkg")},
               inputs={}, trials=[])
-assert report["otp"] == "29.1.1"
+assert report["otp"] == "29.2.1"
 for name in cases:
     src = (here.parent.parent/"cli-files" if name in cases[:2] else here.parent)/(name+".erl")
     data = src.read_bytes().replace(b"\r\n", b"\n")

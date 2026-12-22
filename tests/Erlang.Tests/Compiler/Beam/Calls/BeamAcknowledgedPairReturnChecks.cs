@@ -26,7 +26,7 @@ internal static class BeamAcknowledgedPairReturnChecks
         await BeamPassProbe.Verify(
             "beam_acknowledged_pair_return",
             source,
-            "15326771639247cb9ffa858e85cbc9042ed4ca3c8217430d36cf71ed7cd32e36"
+            "6e9e51a28f966c8c2742c62ae81cfabbd79a4d1227480e730d366b1bbd900534"
         );
     }
 }

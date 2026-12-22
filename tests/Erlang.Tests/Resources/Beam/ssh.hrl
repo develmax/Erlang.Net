@@ -46,7 +46,13 @@
 %% Hybrid KEX limits
 -define(MLKEM768_PUBLICKEY_SIZE, 1184).
 -define(MLKEM768_CIPHERTEXT_SIZE, 1088).
+-define(MLKEM1024_PUBLICKEY_SIZE, 1568).
+-define(MLKEM1024_CIPHERTEXT_SIZE, 1568).
 -define(X25519_PUBLICKEY_SIZE, 32).
+-define(NISTP256_PUBLICKEY_SIZE, 65).
+-define(NISTP256_COMPRESSED_PUBLICKEY_SIZE, 33).
+-define(NISTP384_PUBLICKEY_SIZE, 97).
+-define(NISTP384_COMPRESSED_PUBLICKEY_SIZE, 49).
 -define(MLKEM768_INIT_SIZE, ?MLKEM768_PUBLICKEY_SIZE + ?X25519_PUBLICKEY_SIZE).   % NIST FIPS 203: 1184 + 32
 -define(MLKEM768_REPLY_SIZE, ?MLKEM768_CIPHERTEXT_SIZE + ?X25519_PUBLICKEY_SIZE). % NIST FIPS 203: 1088 + 32
 
@@ -87,13 +93,13 @@
 
 %% Cryptographic limits
 
-%% Accommodates RSA-8192 keys (~1046 bytes, largest supported key type)
-%% and post-quantum algorithms (Dilithium5: 2592 bytes). Other key
+%% Accommodates RSA-8192 keys (~1046 bytes) and post-quantum
+%% algorithms (ML-DSA-87: 2592 bytes). Other key
 %% types are much smaller: DSA-1024 (~431 bytes), ECDSA P-521 (~172
 %% bytes), Ed25519 (~51 bytes)
 -define(MAX_HOST_KEY_SIZE, 4096).
 %% Accommodates RSA-8192 signatures (~1039 bytes) and post-quantum
-%% algorithms (Dilithium5: 4595 bytes). Provides consistent PQ
+%% algorithms (ML-DSA-87: 4627 bytes). Provides consistent PQ
 %% readiness with MAX_HOST_KEY_SIZE.
 -define(MAX_SIGNATURE_SIZE, 5120).
 
@@ -244,6 +250,8 @@ ssh:daemon(Port, [{subsystems, [ssh_sftpd:subsystem_spec([])]} | Options])
         'ecdh-sha2-nistp384' |
         'ecdh-sha2-nistp521' |
         'mlkem768x25519-sha256' |
+        'mlkem768nistp256-sha256' |
+        'mlkem1024nistp384-sha384' |
         legacy_kex_alg().
 
 -doc(#{group => <<"Legacy Algorithms">>}).
@@ -256,6 +264,9 @@ ssh:daemon(Port, [{subsystems, [ssh_sftpd:subsystem_spec([])]} | Options])
 
 -doc(#{group => <<"Common Options">>}).
 -type pubkey_alg()  ::
+        'ssh-mldsa-87' |
+        'ssh-mldsa-65' |
+        'ssh-mldsa-44' |
         'ecdsa-sha2-nistp256' |
         'ecdsa-sha2-nistp384' |
         'ecdsa-sha2-nistp521' |
@@ -1073,9 +1084,11 @@ supporting ext-info.
 
   > #### Warning {: .warning }
   >
-  > Note that this is very insecure due to the plain-text passwords; it is
-  > intended for test purposes. Use the [`pwdfun`](`m:ssh#option-pwdfun`) option
-  > to handle the password checking instead.
+  > Note that this is very insecure, as the passwords are provided in plain
+  > text in the options; it is intended for test purposes. It also adds
+  > password-hashing work to every daemon start. Use the
+  > [`pwdfun`](`m:ssh#option-pwdfun`) option to handle the password checking
+  > instead.
 
 - **`pk_check_user`{: #option-pk_check_user }** - Enables checking of the
   [client's user name](`t:authentication_client_options/0`) in the server when

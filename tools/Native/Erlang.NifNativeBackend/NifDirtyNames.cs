@@ -70,7 +70,7 @@ internal static class NifDirtyNames
     internal const string PolicyMismatch = "Dirty521 actual reviewed policy invocation count differs.";
     internal const string Mode = "--nif-dirty521-child";
     internal const string Arguments = "Dirty521 needs admission, SHA, loader route, ownership profile and fresh output.";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string Broken = "Dirty521 source/native admission differs.";
     internal const string ExistingImage = "Dirty521 requires genuine fresh image owners; no registered fallback replacement.";
     internal const string MissingDependencies = "Dirty521 control needs admitted native/original dependencies: ";

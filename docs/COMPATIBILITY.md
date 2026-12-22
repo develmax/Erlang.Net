@@ -1,5 +1,25 @@
 # Compatibility overview
 
+## Part 2643 - OTP 29.2.1 baseline
+
+[OTP 29.2.1](validation/part-2643/README.md) is the default reference. The [readiness report](MODULE_READINESS.md) lists 745 registered functions. Registration and selected calls alone cannot establish complete compatibility.
+
+## Part 2642 - OTP candidate checks (before promotion)
+
+The [Windows audit](validation/part-2642/README.md) checks embedded code loading, missing DETS tables and selected text and I/O operations. Startup and direct calls do not certify full application behavior. At this checkpoint the default pin was OTP 29.1.1.
+
+## Part 2641 - Runtime selection and target compiler differences
+
+On the isolated OTP-29.2.1 candidate all 29 Managed selections started with 1,597 matching exports. The [comparison matrix and call samples](validation/part-2641/README.md) cover selected behavior. The previous pin keeps the two-argument built-in.
+
+## Part 2640 - Full OTP upgrade rehearsal
+
+All 1,366 [29.2.1 candidates](validation/part-2640/README.md) generated C#, built and initialized. Four generated calls and six Managed/native samples matched OTP. Full semantic compatibility remains unverified.
+
+## Part 2639 - Isolated OTP update candidate
+
+The update tool prepares a candidate separately from the active runtime. Its export delta is measured before preprocessing. It does not certify the Managed or Original backends.
+
 ## Part 2636 - Domain constants
 
 [All 10,745 cases](validation/part-2636-literals/README.md) passed. No change to OTP contracts or classifications.

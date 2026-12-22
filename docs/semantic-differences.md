@@ -1,5 +1,25 @@
 # Semantic differences
 
+## Part 2643 - OTP 29.2.1 baseline
+
+The target passes retain the OTP optimizer and documentation changes. [165 shipped images](validation/part-2641/README.md) differ from the target output. For the runtime, erts_internal:cmp_term/4 is the built-in and the exact two-argument interface remains callable through the wrapper.
+
+## Part 2642 - OTP candidate checks (before promotion)
+
+The [candidate checks](validation/part-2642/README.md) distinguish provider stack locations from frozen fixture locations, worker stacks from evaluator stacks and shipped prebuilds from output of the installed compiler.
+
+## Part 2641 - Runtime selection and target compiler differences
+
+[OTP-29.2.1 differences](validation/part-2641/README.md) include four identical Code chunks with changed atom operands. Trusted BEAM startup can explicitly defer external imports to the registry, where missing calls raise undef. Strict selection remains the default.
+
+## Part 2640 - Full OTP upgrade rehearsal
+
+The [isolated upgrade audit](validation/part-2640/managed.json) found an absent erts_internal:cmp_term/4 and startup failures for code, io and dets under the tested dependency choices. Export presence alone does not verify behavior.
+
+## Part 2639 - Isolated OTP update candidate
+
+The staged OTP-29.2.1 comparison identifies a new cmp_term/4 primitive and a failure branch on put_record/6. Neither change is applied to the active runtime.
+
 ## Part 2636 - Domain constants
 
 [All 10,745 cases](validation/part-2636-literals/README.md) passed. No change to OTP contracts or classifications.

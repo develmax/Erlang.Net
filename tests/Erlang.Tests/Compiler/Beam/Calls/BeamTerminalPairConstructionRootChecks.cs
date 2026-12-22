@@ -26,7 +26,7 @@ internal static class BeamTerminalPairConstructionRootChecks
         await BeamPassProbe.Verify(
             "beam_terminal_pair_construction_root",
             source,
-            "fac8a1c04c04165d19e039b2af695e6983217335c06717f542734b2711258381"
+            "240d1151b24a729b4942b12a9849d333ba53577e3b5cfbffc3b93615b61a013d"
         );
     }
 }

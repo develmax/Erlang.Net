@@ -27,7 +27,7 @@ internal static class BeamTaggedGuardRetryChecks
         await BeamPassProbe.Verify(
             "beam_tagged_guard_retry",
             source,
-            "6a4a021790a54f3c1d3c37324b4925a45b0f509e189309f0aa1a4c9b3628ede8"
+            "a3aace5e2ea1c2363171fa1c1832654fae579b8c3e6a53c6349193bdd6a9b6a2"
         );
     }
 }

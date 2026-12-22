@@ -102,7 +102,7 @@ internal static class BeamDeferredTupleListArgumentChecks
         await BeamPassProbe.Verify(
             "beam_deferred_tuple_list_argument",
             source,
-            "9e8fd43374b8f7d7465e9788aaa9d92c28b8984332f11a56df002d10f53161a1"
+            "d9ca46eb5ca3eb22a56c7260a5f3f072c3986eb65ef2410ba8883a65fc0b70c9"
         );
     }
 

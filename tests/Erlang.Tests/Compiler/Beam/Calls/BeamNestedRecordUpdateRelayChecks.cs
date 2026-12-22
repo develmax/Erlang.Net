@@ -28,7 +28,7 @@ internal static class BeamNestedRecordUpdateRelayChecks
         await BeamPassProbe.Verify(
             "beam_nested_record_update_relay",
             source,
-            "83e8015b75bc55ebbd0459ed19b2c4d10ea132040b7a0c934968406eb6407129"
+            "37d5b04f7270cb306ef72e4dcbe9f850abe379f1132589f1fc9f74b72c84bfb8"
         );
     }
 }

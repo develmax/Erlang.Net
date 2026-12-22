@@ -11,7 +11,7 @@ internal static class SpawnResourceBackendNames
     internal const string Inventory = "Inventory";
     internal const string SourceCommit = "SourceCommit";
     internal const string ReleaseTag = "ReleaseTag";
-    internal const string Release = "OTP-29.1.1";
+    internal const string Release = "OTP-29.2.1";
     internal const string FullArchive = "EveryExtractedFileMatchesArchive";
     internal const string InstalledRoot = "InstalledOtpRoot";
     internal const string OriginalSuffix = "/ebin/proc_lib.beam";

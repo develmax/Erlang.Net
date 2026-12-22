@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 60
     env:
       ERLC_USE_SERVER: 'false'
-      REVIEWED_SOURCE_PLAN_SHA256: EC09E01A52823F9902127C30CA3677814B34568CC83CAD7B1D1A0E34E4D2177C
+      REVIEWED_SOURCE_PLAN_SHA256: 84C478AE9A1C5559699040CA8CA9ACD1DE52D4784382F666ED31CA876ED2F105
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -23,8 +23,8 @@ jobs:
           mkdir -p artifacts
           (
             set -x
-            git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/nif-pending-otp-source
-            test "$(git -C artifacts/nif-pending-otp-source rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+            git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/nif-pending-otp-source
+            test "$(git -C artifacts/nif-pending-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
             cd artifacts/nif-pending-otp-source
             ./configure --prefix="$PWD/observer-install" --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et
             make -j2
@@ -37,7 +37,7 @@ jobs:
           files = [prefix / 'bin/erl', prefix / 'bin/erlc', *prefix.glob('lib/erlang/erts-*/bin/beam.smp'), *prefix.glob('lib/erlang/erts-*/bin/erlexec')]
           assert len(files) == 4 and all(path.is_file() for path in files)
           head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
-          assert head == 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+          assert head == '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
           receipt = {'SourceHead': head, 'ConfiguredPrefix': str(prefix), 'NativeNifCasesExecuted': False, 'Files': [{'Path': str(path.relative_to(root)), 'Bytes': path.stat().st_size, 'Sha256': hashlib.sha256(path.read_bytes()).hexdigest().upper()} for path in files]}
           pathlib.Path('artifacts/nif-pending-otp-build-provenance.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
           PY_BUILD

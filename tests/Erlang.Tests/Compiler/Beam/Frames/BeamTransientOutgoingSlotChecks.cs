@@ -26,7 +26,7 @@ internal static class BeamTransientOutgoingSlotChecks
         await BeamPassProbe.Verify(
             "beam_transient_outgoing_slot",
             source,
-            "089ff799f2b3f6808d8ffa9f92c5ee66aa19173298b850d78e1d00a638395527"
+            "8bc264b1bdb7b77f069221859f6af3e5f3f069246d129632b0b35761078032a9"
         );
     }
 }

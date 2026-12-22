@@ -1,6 +1,6 @@
 {
-  "PinnedOtpCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "RuntimeBuildManifestSha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61",
+  "PinnedOtpCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "RuntimeBuildManifestSha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646",
   "Headers": [
     {
       "Name": "erl_nif.h",
@@ -43,7 +43,7 @@
     {
       "Path": "compare.py",
       "Bytes": 5940,
-      "Sha256": "F0CE05059BCF093C0C7B1AB822AC323CB68BB4D8E5ACC19903624BF5FC07D130"
+      "Sha256": "E7C7510EE2CDB0D8E51983BBF57AAB7CE8BC16E64DA844A9AD961A78969BAE0C"
     },
     {
       "Path": "native/entry_fixture_names.h",
@@ -75,7 +75,7 @@
     {
       "Path": ".github/workflows/scheduler-affinity-original.yml",
       "Bytes": 3495,
-      "Sha256": "7AB6C32B1E7E0E95BF077FD0BC08D08AE6E7F194109717BF7248D889175038EB"
+      "Sha256": "D96EAF5D4D2C68729A67F11C03E22FBFA78730DCA375FAC8CEE3AC346B42552E"
     },
     {
       "Path": "tools/Distribution/Erlang.GuestConnectedSendObservations/owned_process.py",
@@ -95,7 +95,7 @@
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/common.py",
       "Bytes": 6580,
-      "Sha256": "655DE0072EF0833C34F5FB60497D80BD5ACF098B7A7E19D1D23356D144152CBE"
+      "Sha256": "FF9F4C7E64052C1628DCDD67B59AAAEADAF8DEBF41E0D9D434972F6A110C8884"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/README.md",
@@ -105,7 +105,7 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py",
       "Bytes": 4256,
-      "Sha256": "B7C199B249AFF4C7C7E6ED06C1A26A2A1450991E810CD9388D50F521CCC97A35"
+      "Sha256": "7E4B2D3B57A6FF9F69E39B901D51CB8DCDBFCCB46E98C977F19E228C6587A2DC"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/check-source-controls.py",
@@ -115,7 +115,7 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/collect-profile.py",
       "Bytes": 8774,
-      "Sha256": "E6637A0CE4561AD1E741DBDD6585DEE739FE2EA08C76AA994828B6E6F0B8170A"
+      "Sha256": "25BB239E8940476F620F71BC2407D1BF5BF747319E7D73455DFA02DEC4556286"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/fixtures/scheduler_first_instruction.erl",
@@ -165,12 +165,12 @@
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json",
       "Bytes": 4992,
-      "Sha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61"
+      "Sha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py",
       "Bytes": 3099,
-      "Sha256": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45"
+      "Sha256": "96789E55FBA893F0E2DBD9190C5DC81ADFE22348180D1B4C83CFA49AFF15846A"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/verify-source.py",
@@ -185,7 +185,7 @@
   ],
   "Workflow": {
     "Path": ".github/workflows/nif-make-reference-original.yml",
-    "Sha256": "0CEB82E6CA0084D03B33B49F2454FE6C295A9EC0B8398952750BA9F5CD9885C5"
+    "Sha256": "A75C3F2C6BBB569BA9B504FCAD096948B7983661B9EA5E9EE6B020A3DD10DA56"
   },
   "NativeImageCount": 1,
   "CaseCount": 1,

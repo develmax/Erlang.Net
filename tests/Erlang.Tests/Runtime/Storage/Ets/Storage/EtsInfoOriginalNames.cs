@@ -10,8 +10,8 @@ internal static class EtsInfoOriginalNames
     internal const string Values = "values.etf", StackValues = "stacks.etf", Actual = "actual-", Expected = "expected-", Json = ".json";
     internal const string Output = "artifacts/library420-ets-info-permanent", Guid = "N", Receipt = "comparison.json";
     internal const string Internal = "erts_internal", InternalBeam = "erts_internal.beam";
-    internal const int InternalNatives = 6, InternalExports = 9;
-    internal static readonly (string Function, int Arity)[] InternalSignatures = [("cmp_term", 2), ("map_next", 3), ("ets_super_user", 1), ("ets_raw_first", 1), ("ets_raw_next", 2), ("ets_lookup_binary_info", 2)];
+    internal const int InternalNatives = 6, InternalExports = 10;
+    internal static readonly (string Function, int Arity)[] InternalSignatures = [("cmp_term", 4), ("map_next", 3), ("ets_super_user", 1), ("ets_raw_first", 1), ("ets_raw_next", 2), ("ets_lookup_binary_info", 2)];
     internal const string Failure = "Original ETS source-derived information and internal inspection cohort differs; inspect full raw/typed observations";
     internal const int Rows = 36, WholeRows = 216, CapturedNatives = 51, PublicExports = 57;
     internal static readonly (string Function, int Arity)[] NativeSignatures =

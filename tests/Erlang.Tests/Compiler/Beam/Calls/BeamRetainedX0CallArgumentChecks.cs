@@ -24,7 +24,7 @@ internal static class BeamRetainedX0CallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_retained_x0_call_argument",
             source,
-            "e4f5cefec225881b700cc6de9d1aa9f65e656535d0c16f5ca672cfef84c477aa"
+            "1bab1a58d9828064fa6cda46cfdbe93da38703e9ba7b6eba577d79148db1dfb0"
         );
     }
 }

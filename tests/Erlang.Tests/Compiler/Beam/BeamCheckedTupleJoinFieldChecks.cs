@@ -77,7 +77,7 @@ internal static class BeamCheckedTupleJoinFieldChecks
         await BeamPassProbe.Verify(
             "beam_checked_tuple_join_field",
             source,
-            "b70eba1824f7c2a3274dd6ae273216d6110ca55122f002a44246a2209c1a78b2"
+            "1be1b30c45f29f1896af24808e7fde106eb9708aedb99bfc21e52641ecac1d31"
         );
     }
 

@@ -22,13 +22,13 @@ internal static class BeamEppSourceFileChecks
             File.WriteAllBytes(file, [0x80, .. invalid]);
             RejectFile("{{1,1},epp,cannot_parse}");
             File.WriteAllBytes(file, [.. "% coding: latin-1\n"u8, .. invalid]);
-            Verify("b38eef75c106750ef8fa31461c62f577a7bb639a1e66dd638903cc188260e8e1");
+            Verify("243934d30bb8763e74b9337c6ecc678ea79c9e43b366ede136019571446719ce");
 
             File.WriteAllText(file, "-module(encoding_probe).\n-moduledoc({file,\"docs.md\"}).\n-export([read/0]).\nread() -> ok.\n");
             File.WriteAllText(Path.Combine(imports, "docs.md"), "remote");
-            Verify("3b085568e6ea1d3b66b315b36feeb7b1f886a26575091d9d2e329de4353b956f");
+            Verify("7a6f2bcb3392194e5b47fa16715e9e2c4b7d67505131c8ce0d46e86ad3d432ec");
             File.WriteAllText(Path.Combine(temporary.FullName, "docs.md"), "local");
-            Verify("5c958f79618cda10ac0948d1404a2861ba78246629b61794fa279855c64fe88a");
+            Verify("49b29d1882f99ea38e5af96f829d560c35f96a02b7f878aa4d6460738b2e0e30");
 
             byte[] Compile() => CodeGeneration.CompileBeamFile(file, includeDirectories: [imports]);
 

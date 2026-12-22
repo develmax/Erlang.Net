@@ -28,7 +28,7 @@ internal static class BeamSharedArityPayloadRetryChecks
         await BeamPassProbe.Verify(
             "beam_shared_arity_payload_retry",
             source,
-            "51dca74347a72d97b648d064b7f3d149ad5bc3024781eac9c9f0eb4e81348ed3"
+            "2ac999162c1d206465ef280c537485156b9929d0eb8db64bad50591ade0ca97a"
         );
     }
 }

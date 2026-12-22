@@ -66,7 +66,7 @@ internal static class BeamTupleArityFailureChecks
         await BeamPassProbe.Verify(
             "beam_tuple_arity_failure",
             source,
-            "756f85665367cff38f1751cbb6e7f60c8b7163dc3b1c52fcb053f40f3d093d34"
+            "ebb2173f6f0838ed0797c9fc610faf6858f2199c043fb1ffdc0af14c839c8d08"
         );
     }
 

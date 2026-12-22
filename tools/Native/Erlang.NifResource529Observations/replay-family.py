@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,os,sys
 from pathlib import Path
 sys.dont_write_bytecode=True
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 
@@ -72,7 +72,7 @@ def main():
  assert sha(build/'fixture.c')==built['CompiledSourceSha256']==built['NativeSourceSha256']
  assert sha(build/'fixture.erl')==built['CopiedErlangSourceSha256']==built['ErlangSourceSha256']
  provider_path=admitted(x.provider_admission,selection['ProviderSha256']);provider=json.loads(provider_path.read_bytes())
- assert provider['SourceCommit']==PIN and provider['ReleaseTag']=='OTP-29.1.1'
+ assert provider['SourceCommit']==PIN and provider['ReleaseTag']=='OTP-29.2.1'
  provider_manifest=admitted(provider['ExecutionManifestPath'],provider['ExecutionManifestSha256']);installed=Path(provider['InstalledOtpRoot']).resolve()
  expected={i['Path'].replace('\\','/'):i['Sha256'] for i in json.loads(provider_manifest.read_bytes())};assert len(expected)==6427
  before=json.loads((original/'provider-before.json').read_bytes());after=json.loads((original/'provider-after.json').read_bytes());assert before==after==expected

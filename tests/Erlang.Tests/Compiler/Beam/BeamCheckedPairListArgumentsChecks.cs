@@ -71,7 +71,7 @@ internal static class BeamCheckedPairListArgumentsChecks
         await BeamPassProbe.Verify(
             "beam_checked_pair_list_arguments",
             source,
-            "77b8d52d52fb411731a376b66a738e0498521de7fb122e0d4b19adc4b820ce89"
+            "cf8b8b545b2a8a616c808d4dd60b865feb006f264132991aafb6bdbf42161b45"
         );
     }
 

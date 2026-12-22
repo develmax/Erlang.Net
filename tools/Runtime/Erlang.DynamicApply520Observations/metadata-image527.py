@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 PINNED_PRELOAD_SHA = '824E0B5DC24AD62198B3CC83A8F92E15732F29A8844C36F3D3DA9F5B8496AA64'
 
 def digest(data):

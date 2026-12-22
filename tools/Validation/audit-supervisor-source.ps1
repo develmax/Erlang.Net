@@ -11,7 +11,7 @@ try {
         $checks += [pscustomobject]@{Local=[IO.Path]::GetRelativePath($repository,$file.FullName);Upstream=('lib/stdlib/test/' + $file.Name)}
     }
     foreach ($check in $checks) {
-        $expected = git -C $reference rev-parse ('OTP-29.1.1:' + $check.Upstream)
+        $expected = git -C $reference rev-parse ('OTP-29.2.1:' + $check.Upstream)
         if ($LASTEXITCODE -ne 0) { throw 'Pinned OTP blob unavailable.' }
         $actual = git hash-object -- $check.Local
         if ($LASTEXITCODE -ne 0 -or $expected -cne $actual) { throw ('Pinned source differs: ' + $check.Local) }
@@ -23,7 +23,7 @@ try {
         [ordered]@{Path=[IO.Path]::GetRelativePath($repository,$_.FullName).Replace('\','/');Sha256=(Get-FileHash $_.FullName).Hash}
     })
     [ordered]@{
-        Baseline='OTP-29.1.1';Commit='ad05823719d77c8faee87348ea39513d4e2f99c5'
+        Baseline='OTP-29.2.1';Commit='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
         UnchangedPinnedSources=$rows;ManagedSources=$managed
         Scope='Source identity and implementation inventory only; semantic results are in backend reports.'
     } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Output -Encoding utf8

@@ -1,0 +1,5469 @@
+{
+  "Estimate": "image size (KB)",
+  "Modules": [
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1_db.beam",
+      "Milliseconds": 9.22
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct.beam",
+      "Milliseconds": 89.628
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_check.beam",
+      "Milliseconds": 257.528
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_constructed_ber_bin_v2.beam",
+      "Milliseconds": 74.688
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_constructed_per.beam",
+      "Milliseconds": 109.496
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_eval_ext.beam",
+      "Milliseconds": 3.344
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_func.beam",
+      "Milliseconds": 9.06
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_gen.beam",
+      "Milliseconds": 77.288
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_gen_ber_bin_v2.beam",
+      "Milliseconds": 79.52
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_gen_check.beam",
+      "Milliseconds": 21.812
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_gen_jer.beam",
+      "Milliseconds": 25.008
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_gen_per.beam",
+      "Milliseconds": 23.364
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_imm.beam",
+      "Milliseconds": 141.184
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_name.beam",
+      "Milliseconds": 6.764
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_parser2.beam",
+      "Milliseconds": 92.24
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_partial_decode.beam",
+      "Milliseconds": 20.408
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_pretty_format.beam",
+      "Milliseconds": 6.264
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_rtt.beam",
+      "Milliseconds": 168.012
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_table.beam",
+      "Milliseconds": 2.976
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_tok.beam",
+      "Milliseconds": 15.076
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1ct_value.beam",
+      "Milliseconds": 23.456
+    },
+    {
+      "Beam": "lib/asn1-5.5.3/ebin/asn1rt_nif.beam",
+      "Milliseconds": 5.012
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct.beam",
+      "Milliseconds": 45.124
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_config.beam",
+      "Milliseconds": 37.432
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_config_plain.beam",
+      "Milliseconds": 5.516
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_config_xml.beam",
+      "Milliseconds": 4.788
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_conn_log_h.beam",
+      "Milliseconds": 17.088
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_cover.beam",
+      "Milliseconds": 18.828
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_default_gl.beam",
+      "Milliseconds": 4.16
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_doctest.beam",
+      "Milliseconds": 47.044
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_event.beam",
+      "Milliseconds": 5.888
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_framework.beam",
+      "Milliseconds": 67.28
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_ftp.beam",
+      "Milliseconds": 14.42
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_gen_conn.beam",
+      "Milliseconds": 16.244
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_groups.beam",
+      "Milliseconds": 27.216
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_hooks.beam",
+      "Milliseconds": 35.86
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_hooks_lock.beam",
+      "Milliseconds": 5.804
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_logs.beam",
+      "Milliseconds": 144.596
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_make.beam",
+      "Milliseconds": 15.804
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_master.beam",
+      "Milliseconds": 39.684
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_master_event.beam",
+      "Milliseconds": 6.304
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_master_logs.beam",
+      "Milliseconds": 30.224
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_master_status.beam",
+      "Milliseconds": 2.788
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_netconfc.beam",
+      "Milliseconds": 86.964
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_property_test.beam",
+      "Milliseconds": 28.976
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_release_test.beam",
+      "Milliseconds": 39.004
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_repeat.beam",
+      "Milliseconds": 14.1
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_rpc.beam",
+      "Milliseconds": 6.148
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_run.beam",
+      "Milliseconds": 144.22
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_slave.beam",
+      "Milliseconds": 16.64
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_snmp.beam",
+      "Milliseconds": 37.632
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_ssh.beam",
+      "Milliseconds": 53.22
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_suite.beam",
+      "Milliseconds": 8.192
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_telnet.beam",
+      "Milliseconds": 58.632
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_telnet_client.beam",
+      "Milliseconds": 14.24
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_testspec.beam",
+      "Milliseconds": 77.804
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/ct_util.beam",
+      "Milliseconds": 43.212
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/cte_track.beam",
+      "Milliseconds": 15.692
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/cth_conn_log.beam",
+      "Milliseconds": 8.268
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/cth_log_redirect.beam",
+      "Milliseconds": 13.528
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/cth_surefire.beam",
+      "Milliseconds": 27.428
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/erl2html2.beam",
+      "Milliseconds": 13.52
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/test_server.beam",
+      "Milliseconds": 114.636
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/test_server_ctrl.beam",
+      "Milliseconds": 222.948
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/test_server_gl.beam",
+      "Milliseconds": 14.824
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/test_server_io.beam",
+      "Milliseconds": 19.232
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/test_server_node.beam",
+      "Milliseconds": 28.864
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/test_server_sup.beam",
+      "Milliseconds": 37.72
+    },
+    {
+      "Beam": "lib/common_test-1.32/ebin/unix_telnet.beam",
+      "Milliseconds": 6.764
+    },
+    {
+      "Beam": "lib/common_test-1.32/proper_ext/ct_proper_ext.beam",
+      "Milliseconds": 7.568
+    },
+    {
+      "Beam": "lib/common_test-1.32/proper_ext/ct_quickcheck_ext.beam",
+      "Milliseconds": 6.556
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_a.beam",
+      "Milliseconds": 9.236
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_asm.beam",
+      "Milliseconds": 42.3
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_block.beam",
+      "Milliseconds": 19.084
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_bounds.beam",
+      "Milliseconds": 25.348
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_call_types.beam",
+      "Milliseconds": 66.832
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_clean.beam",
+      "Milliseconds": 10.576
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_core_to_ssa.beam",
+      "Milliseconds": 185.056
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_dict.beam",
+      "Milliseconds": 19.224
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_disasm.beam",
+      "Milliseconds": 73.86
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_doc.beam",
+      "Milliseconds": 55.312
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_flatten.beam",
+      "Milliseconds": 5.48
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_jump.beam",
+      "Milliseconds": 35.22
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_listing.beam",
+      "Milliseconds": 9.876
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_opcodes.beam",
+      "Milliseconds": 19.492
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa.beam",
+      "Milliseconds": 50.696
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_alias.beam",
+      "Milliseconds": 69.468
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_bc_size.beam",
+      "Milliseconds": 29.272
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_bool.beam",
+      "Milliseconds": 64.34
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_bsm.beam",
+      "Milliseconds": 51.28
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_check.beam",
+      "Milliseconds": 20.152
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_codegen.beam",
+      "Milliseconds": 149.388
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_dead.beam",
+      "Milliseconds": 48.38
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_destructive_update.beam",
+      "Milliseconds": 47.636
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_lint.beam",
+      "Milliseconds": 26.18
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_opt.beam",
+      "Milliseconds": 174.712
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_pp.beam",
+      "Milliseconds": 28.988
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_pre_codegen.beam",
+      "Milliseconds": 140.376
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_recv.beam",
+      "Milliseconds": 40.988
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_share.beam",
+      "Milliseconds": 17.464
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_ss.beam",
+      "Milliseconds": 33.176
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_throw.beam",
+      "Milliseconds": 26.364
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_ssa_type.beam",
+      "Milliseconds": 129.76
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_trim.beam",
+      "Milliseconds": 33.288
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_types.beam",
+      "Milliseconds": 78.86
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_utils.beam",
+      "Milliseconds": 9.24
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_validator.beam",
+      "Milliseconds": 151.784
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/beam_z.beam",
+      "Milliseconds": 7.536
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/cerl.beam",
+      "Milliseconds": 98.868
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/cerl_clauses.beam",
+      "Milliseconds": 10.412
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/cerl_inline.beam",
+      "Milliseconds": 81.504
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/cerl_trees.beam",
+      "Milliseconds": 48.868
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/compile.beam",
+      "Milliseconds": 122.352
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/core_lib.beam",
+      "Milliseconds": 11.984
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/core_lint.beam",
+      "Milliseconds": 33.86
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/core_parse.beam",
+      "Milliseconds": 340.904
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/core_pp.beam",
+      "Milliseconds": 31.696
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/core_scan.beam",
+      "Milliseconds": 20.552
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/erl_bifs.beam",
+      "Milliseconds": 6.844
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/rec_env.beam",
+      "Milliseconds": 13.452
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_core_alias.beam",
+      "Milliseconds": 16.472
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_core_bsm.beam",
+      "Milliseconds": 7.04
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_core_fold.beam",
+      "Milliseconds": 111.88
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_core_fold_lists.beam",
+      "Milliseconds": 22.188
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_core_inline.beam",
+      "Milliseconds": 11.364
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_core_prepare.beam",
+      "Milliseconds": 8.572
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_coverage.beam",
+      "Milliseconds": 33.308
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_messages.beam",
+      "Milliseconds": 11.184
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/sys_pre_attributes.beam",
+      "Milliseconds": 7.312
+    },
+    {
+      "Beam": "lib/compiler-10.0.10/ebin/v3_core.beam",
+      "Milliseconds": 228.668
+    },
+    {
+      "Beam": "lib/crypto-5.11/ebin/crypto.beam",
+      "Milliseconds": 127.54
+    },
+    {
+      "Beam": "lib/crypto-5.11/ebin/crypto_ec_curves.beam",
+      "Milliseconds": 45.384
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_debugged.beam",
+      "Milliseconds": 3.724
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_icmd.beam",
+      "Milliseconds": 18.608
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_idb.beam",
+      "Milliseconds": 2.248
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_ieval.beam",
+      "Milliseconds": 121.828
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_iload.beam",
+      "Milliseconds": 72.032
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_iserver.beam",
+      "Milliseconds": 25.8
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_istk.beam",
+      "Milliseconds": 10.28
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_break.beam",
+      "Milliseconds": 4.276
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_break_win.beam",
+      "Milliseconds": 22.16
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_code.beam",
+      "Milliseconds": 17.712
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_filedialog_win.beam",
+      "Milliseconds": 43.244
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_interpret.beam",
+      "Milliseconds": 13.86
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_mon.beam",
+      "Milliseconds": 40.324
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_mon_win.beam",
+      "Milliseconds": 33.696
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_settings.beam",
+      "Milliseconds": 13.088
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_src_view.beam",
+      "Milliseconds": 12.484
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_trace.beam",
+      "Milliseconds": 37.048
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_trace_win.beam",
+      "Milliseconds": 56.488
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_view.beam",
+      "Milliseconds": 11.796
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_win.beam",
+      "Milliseconds": 21.776
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_winman.beam",
+      "Milliseconds": 7.564
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/debugger.beam",
+      "Milliseconds": 3.484
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/i.beam",
+      "Milliseconds": 16.544
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/int.beam",
+      "Milliseconds": 34.62
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/cerl_prettypr.beam",
+      "Milliseconds": 32.652
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer.beam",
+      "Milliseconds": 59.86
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_analysis_callgraph.beam",
+      "Milliseconds": 42.7
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_behaviours.beam",
+      "Milliseconds": 16.176
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_callgraph.beam",
+      "Milliseconds": 35.592
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_cl.beam",
+      "Milliseconds": 46.104
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_cl_parse.beam",
+      "Milliseconds": 34.536
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_clean_core.beam",
+      "Milliseconds": 10.988
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_codeserver.beam",
+      "Milliseconds": 25.912
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_contracts.beam",
+      "Milliseconds": 53.572
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_coordinator.beam",
+      "Milliseconds": 16.392
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_cplt.beam",
+      "Milliseconds": 32.452
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_dataflow.beam",
+      "Milliseconds": 175.448
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_dep.beam",
+      "Milliseconds": 34.612
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_dot.beam",
+      "Milliseconds": 9.44
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_incremental.beam",
+      "Milliseconds": 43.652
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_iplt.beam",
+      "Milliseconds": 35.808
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_options.beam",
+      "Milliseconds": 31.528
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_plt.beam",
+      "Milliseconds": 20.732
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_succ_typings.beam",
+      "Milliseconds": 23.88
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_timing.beam",
+      "Milliseconds": 6.02
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_typegraph.beam",
+      "Milliseconds": 10.88
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_typesig.beam",
+      "Milliseconds": 142.728
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_utils.beam",
+      "Milliseconds": 71.616
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/dialyzer_worker.beam",
+      "Milliseconds": 5.096
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/erl_bif_types.beam",
+      "Milliseconds": 112.536
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/erl_types.beam",
+      "Milliseconds": 269.74
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/typer.beam",
+      "Milliseconds": 12.632
+    },
+    {
+      "Beam": "lib/dialyzer-6.1/ebin/typer_core.beam",
+      "Milliseconds": 52.5
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter.beam",
+      "Milliseconds": 31.572
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_app.beam",
+      "Milliseconds": 10.636
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_callback.beam",
+      "Milliseconds": 6.252
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_capx.beam",
+      "Milliseconds": 15.836
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_codec.beam",
+      "Milliseconds": 23.552
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_codegen.beam",
+      "Milliseconds": 59.42
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_config.beam",
+      "Milliseconds": 34.88
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_config_sup.beam",
+      "Milliseconds": 2.428
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_dbg.beam",
+      "Milliseconds": 20.732
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_dict_parser.beam",
+      "Milliseconds": 76.592
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_dict_scanner.beam",
+      "Milliseconds": 9.76
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_dict_util.beam",
+      "Milliseconds": 67.272
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_dist.beam",
+      "Milliseconds": 14.656
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_etcp.beam",
+      "Milliseconds": 9.7
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_etcp_sup.beam",
+      "Milliseconds": 2.58
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_exprecs.beam",
+      "Milliseconds": 20.708
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen.beam",
+      "Milliseconds": 29.692
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen_acct_rfc6733.beam",
+      "Milliseconds": 46.18
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen_base_accounting.beam",
+      "Milliseconds": 47.312
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen_base_rfc3588.beam",
+      "Milliseconds": 101.952
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen_base_rfc6733.beam",
+      "Milliseconds": 99.88
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen_doic_rfc7683.beam",
+      "Milliseconds": 15.532
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_gen_relay.beam",
+      "Milliseconds": 6.804
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_info.beam",
+      "Milliseconds": 24.964
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_lib.beam",
+      "Milliseconds": 11.7
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_make.beam",
+      "Milliseconds": 13.032
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_misc_sup.beam",
+      "Milliseconds": 2.492
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_peer.beam",
+      "Milliseconds": 12.132
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_peer_fsm.beam",
+      "Milliseconds": 46.452
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_peer_fsm_sup.beam",
+      "Milliseconds": 2.444
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_reg.beam",
+      "Milliseconds": 14.044
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_sctp.beam",
+      "Milliseconds": 38.28
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_sctp_sup.beam",
+      "Milliseconds": 2.872
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_service.beam",
+      "Milliseconds": 86.272
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_service_sup.beam",
+      "Milliseconds": 2.44
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_session.beam",
+      "Milliseconds": 4.188
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_stats.beam",
+      "Milliseconds": 11.92
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_sup.beam",
+      "Milliseconds": 4.116
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_sync.beam",
+      "Milliseconds": 15.86
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_tcp.beam",
+      "Milliseconds": 35.004
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_tcp_sup.beam",
+      "Milliseconds": 2.952
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_traffic.beam",
+      "Milliseconds": 57.664
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_transport.beam",
+      "Milliseconds": 6.28
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_transport_sup.beam",
+      "Milliseconds": 2.384
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_types.beam",
+      "Milliseconds": 14.884
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_watchdog.beam",
+      "Milliseconds": 26.54
+    },
+    {
+      "Beam": "lib/diameter-2.7.3/ebin/diameter_watchdog_sup.beam",
+      "Milliseconds": 2.444
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc.beam",
+      "Milliseconds": 19.928
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_cli.beam",
+      "Milliseconds": 7.548
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_data.beam",
+      "Milliseconds": 25.548
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_doclet.beam",
+      "Milliseconds": 18.504
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_doclet_chunks.beam",
+      "Milliseconds": 7.304
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_doclet_markdown.beam",
+      "Milliseconds": 25.2
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_extract.beam",
+      "Milliseconds": 31.528
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_html_to_markdown.beam",
+      "Milliseconds": 65.1
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_layout.beam",
+      "Milliseconds": 58.772
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_layout_chunks.beam",
+      "Milliseconds": 37.368
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_lib.beam",
+      "Milliseconds": 34.104
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_macros.beam",
+      "Milliseconds": 15.832
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_parser.beam",
+      "Milliseconds": 120.236
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_refs.beam",
+      "Milliseconds": 8.076
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_report.beam",
+      "Milliseconds": 4.392
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_run.beam",
+      "Milliseconds": 6.056
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_scanner.beam",
+      "Milliseconds": 16.296
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_specs.beam",
+      "Milliseconds": 37.22
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_tags.beam",
+      "Milliseconds": 27.736
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_types.beam",
+      "Milliseconds": 18.14
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_wiki.beam",
+      "Milliseconds": 21.944
+    },
+    {
+      "Beam": "lib/eldap-1.4/ebin/ELDAPv3.beam",
+      "Milliseconds": 99.008
+    },
+    {
+      "Beam": "lib/eldap-1.4/ebin/eldap.beam",
+      "Milliseconds": 68.096
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/atomics.beam",
+      "Milliseconds": 6.456
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/counters.beam",
+      "Milliseconds": 6.932
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erl_init.beam",
+      "Milliseconds": 3.248
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erl_prim_loader.beam",
+      "Milliseconds": 64.052
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erl_tracer.beam",
+      "Milliseconds": 10.176
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erlang.beam",
+      "Milliseconds": 249.816
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erts_code_purger.beam",
+      "Milliseconds": 14.808
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erts_dirty_process_signal_handler.beam",
+      "Milliseconds": 3.444
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erts_internal.beam",
+      "Milliseconds": 36.94
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erts_literal_area_collector.beam",
+      "Milliseconds": 6.6
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/erts_trace_cleaner.beam",
+      "Milliseconds": 3.808
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/init.beam",
+      "Milliseconds": 70.224
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/persistent_term.beam",
+      "Milliseconds": 5.568
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_buffer.beam",
+      "Milliseconds": 4.764
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_eval.beam",
+      "Milliseconds": 1.992
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_file.beam",
+      "Milliseconds": 35.368
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_inet.beam",
+      "Milliseconds": 107.148
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_net.beam",
+      "Milliseconds": 15.076
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_socket.beam",
+      "Milliseconds": 42.412
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/prim_zip.beam",
+      "Milliseconds": 26.508
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/socket_registry.beam",
+      "Milliseconds": 20.468
+    },
+    {
+      "Beam": "lib/erts-17.1.4/ebin/zlib.beam",
+      "Milliseconds": 23.948
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et.beam",
+      "Milliseconds": 4.036
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et_collector.beam",
+      "Milliseconds": 47.596
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et_selector.beam",
+      "Milliseconds": 17.696
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et_viewer.beam",
+      "Milliseconds": 5.264
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et_wx_contents_viewer.beam",
+      "Milliseconds": 39.176
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et_wx_viewer.beam",
+      "Milliseconds": 103.016
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit.beam",
+      "Milliseconds": 9.832
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_autoexport.beam",
+      "Milliseconds": 5.168
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_data.beam",
+      "Milliseconds": 45.728
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_lib.beam",
+      "Milliseconds": 49.412
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_listener.beam",
+      "Milliseconds": 8.372
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_proc.beam",
+      "Milliseconds": 24.648
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_serial.beam",
+      "Milliseconds": 6.976
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_server.beam",
+      "Milliseconds": 15.148
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_striptests.beam",
+      "Milliseconds": 3.752
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_surefire.beam",
+      "Milliseconds": 22.264
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_test.beam",
+      "Milliseconds": 28.244
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_tests.beam",
+      "Milliseconds": 6.06
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_tty.beam",
+      "Milliseconds": 12.62
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp.beam",
+      "Milliseconds": 16.452
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp_app.beam",
+      "Milliseconds": 1.504
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp_internal.beam",
+      "Milliseconds": 87.124
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp_progress.beam",
+      "Milliseconds": 4.296
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp_response.beam",
+      "Milliseconds": 7.232
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp_sup.beam",
+      "Milliseconds": 2.332
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/http_chunk.beam",
+      "Milliseconds": 13.968
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/http_request.beam",
+      "Milliseconds": 13.672
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/http_response.beam",
+      "Milliseconds": 12.36
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/http_transport.beam",
+      "Milliseconds": 14.54
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/http_uri.beam",
+      "Milliseconds": 3.488
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/http_util.beam",
+      "Milliseconds": 14.628
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc.beam",
+      "Milliseconds": 67.108
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_cookie.beam",
+      "Milliseconds": 23.068
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_handler.beam",
+      "Milliseconds": 65.656
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_handler_sup.beam",
+      "Milliseconds": 2.584
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_manager.beam",
+      "Milliseconds": 42.212
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_profile_sup.beam",
+      "Milliseconds": 4.62
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_request.beam",
+      "Milliseconds": 13.228
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_response.beam",
+      "Milliseconds": 28.484
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpc_sup.beam",
+      "Milliseconds": 2.96
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd.beam",
+      "Milliseconds": 33.956
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_acceptor.beam",
+      "Milliseconds": 8.508
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_acceptor_sup.beam",
+      "Milliseconds": 4
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_cgi.beam",
+      "Milliseconds": 4.656
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_conf.beam",
+      "Milliseconds": 27.416
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_connection_sup.beam",
+      "Milliseconds": 2.972
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_custom.beam",
+      "Milliseconds": 4.328
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_custom_api.beam",
+      "Milliseconds": 2.42
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_esi.beam",
+      "Milliseconds": 3.544
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_example.beam",
+      "Milliseconds": 14.456
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_file.beam",
+      "Milliseconds": 4.324
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_instance_sup.beam",
+      "Milliseconds": 6.676
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_log.beam",
+      "Milliseconds": 7.64
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_logger.beam",
+      "Milliseconds": 6.228
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_manager.beam",
+      "Milliseconds": 21.584
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_misc_sup.beam",
+      "Milliseconds": 3.884
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_request.beam",
+      "Milliseconds": 26.032
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_request_handler.beam",
+      "Milliseconds": 40.344
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_response.beam",
+      "Milliseconds": 19.936
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_script_env.beam",
+      "Milliseconds": 11.812
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_socket.beam",
+      "Milliseconds": 4.848
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_sup.beam",
+      "Milliseconds": 11.268
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/httpd_util.beam",
+      "Milliseconds": 36.568
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/inets.beam",
+      "Milliseconds": 15.116
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/inets_app.beam",
+      "Milliseconds": 1.584
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/inets_lib.beam",
+      "Milliseconds": 2.716
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/inets_service.beam",
+      "Milliseconds": 2.08
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/inets_sup.beam",
+      "Milliseconds": 4.028
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/inets_trace.beam",
+      "Milliseconds": 10.668
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_actions.beam",
+      "Milliseconds": 5.436
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_alias.beam",
+      "Milliseconds": 14.556
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_auth.beam",
+      "Milliseconds": 32.26
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_auth_dets.beam",
+      "Milliseconds": 11.592
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_auth_mnesia.beam",
+      "Milliseconds": 12.256
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_auth_plain.beam",
+      "Milliseconds": 13.124
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_auth_server.beam",
+      "Milliseconds": 14.064
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_cgi.beam",
+      "Milliseconds": 15.272
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_dir.beam",
+      "Milliseconds": 17.408
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_disk_log.beam",
+      "Milliseconds": 13.388
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_esi.beam",
+      "Milliseconds": 21.024
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_get.beam",
+      "Milliseconds": 6.26
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_head.beam",
+      "Milliseconds": 4.864
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_log.beam",
+      "Milliseconds": 11.46
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_range.beam",
+      "Milliseconds": 16.22
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_responsecontrol.beam",
+      "Milliseconds": 9.292
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_security.beam",
+      "Milliseconds": 16.2
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_security_server.beam",
+      "Milliseconds": 26.52
+    },
+    {
+      "Beam": "lib/inets-9.8.3/ebin/mod_trace.beam",
+      "Milliseconds": 4.564
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/application.beam",
+      "Milliseconds": 27.696
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/application_controller.beam",
+      "Milliseconds": 93.728
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/application_master.beam",
+      "Milliseconds": 15.832
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/application_starter.beam",
+      "Milliseconds": 3.564
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/auth.beam",
+      "Milliseconds": 20.74
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/code.beam",
+      "Milliseconds": 64.864
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/code_server.beam",
+      "Milliseconds": 61.6
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/data_publisher.beam",
+      "Milliseconds": 16.5
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/disk_log.beam",
+      "Milliseconds": 101.52
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/disk_log_1.beam",
+      "Milliseconds": 77.288
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/disk_log_server.beam",
+      "Milliseconds": 13.34
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/disk_log_sup.beam",
+      "Milliseconds": 1.904
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/dist_ac.beam",
+      "Milliseconds": 56.672
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/dist_util.beam",
+      "Milliseconds": 45.504
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_boot_server.beam",
+      "Milliseconds": 18.388
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_compile_server.beam",
+      "Milliseconds": 13.824
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_ddll.beam",
+      "Milliseconds": 20.28
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_debugger.beam",
+      "Milliseconds": 7.18
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_distribution.beam",
+      "Milliseconds": 5.928
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_epmd.beam",
+      "Milliseconds": 24.48
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_erts_errors.beam",
+      "Milliseconds": 65.416
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_kernel_errors.beam",
+      "Milliseconds": 16.612
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_reply.beam",
+      "Milliseconds": 2.504
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erl_signal_handler.beam",
+      "Milliseconds": 2.82
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erpc.beam",
+      "Milliseconds": 42.648
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/error_handler.beam",
+      "Milliseconds": 6.028
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/error_logger.beam",
+      "Milliseconds": 23.008
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/erts_debug.beam",
+      "Milliseconds": 27.62
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/file.beam",
+      "Milliseconds": 68.108
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/file_io_server.beam",
+      "Milliseconds": 41.156
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/file_server.beam",
+      "Milliseconds": 11.764
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/gen_sctp.beam",
+      "Milliseconds": 35.248
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/gen_tcp.beam",
+      "Milliseconds": 22.288
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/gen_tcp_socket.beam",
+      "Milliseconds": 102.872
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/gen_udp.beam",
+      "Milliseconds": 16.288
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/gen_udp_socket.beam",
+      "Milliseconds": 73.304
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/global.beam",
+      "Milliseconds": 104.484
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/global_group.beam",
+      "Milliseconds": 53.836
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/global_search.beam",
+      "Milliseconds": 7.572
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/group.beam",
+      "Milliseconds": 62.952
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/group_history.beam",
+      "Milliseconds": 18.068
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/heart.beam",
+      "Milliseconds": 16.204
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet.beam",
+      "Milliseconds": 132.396
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet6_sctp.beam",
+      "Milliseconds": 7.424
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet6_tcp.beam",
+      "Milliseconds": 11.056
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet6_tcp_dist.beam",
+      "Milliseconds": 2.896
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet6_udp.beam",
+      "Milliseconds": 7.812
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_config.beam",
+      "Milliseconds": 19.228
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_db.beam",
+      "Milliseconds": 72.648
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_dns.beam",
+      "Milliseconds": 67.224
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_dns_tsig.beam",
+      "Milliseconds": 15.9
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_epmd_dist.beam",
+      "Milliseconds": 28.16
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_epmd_socket.beam",
+      "Milliseconds": 25.936
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_gethost_native.beam",
+      "Milliseconds": 27.636
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_hosts.beam",
+      "Milliseconds": 5.356
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_parse.beam",
+      "Milliseconds": 35.848
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_res.beam",
+      "Milliseconds": 55.86
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_sctp.beam",
+      "Milliseconds": 10.048
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_tcp.beam",
+      "Milliseconds": 10.396
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_tcp_dist.beam",
+      "Milliseconds": 23.684
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/inet_udp.beam",
+      "Milliseconds": 8.096
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/kernel.beam",
+      "Milliseconds": 15.296
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/kernel_config.beam",
+      "Milliseconds": 6.976
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/kernel_refc.beam",
+      "Milliseconds": 5.948
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/local_tcp.beam",
+      "Milliseconds": 6.928
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/local_udp.beam",
+      "Milliseconds": 4.808
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger.beam",
+      "Milliseconds": 59.888
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_backend.beam",
+      "Milliseconds": 6.824
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_config.beam",
+      "Milliseconds": 9.024
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_disk_log_h.beam",
+      "Milliseconds": 11.284
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_filters.beam",
+      "Milliseconds": 7.544
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_formatter.beam",
+      "Milliseconds": 29.696
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_h_common.beam",
+      "Milliseconds": 21.584
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_handler.beam",
+      "Milliseconds": 4.492
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_handler_watcher.beam",
+      "Milliseconds": 4.452
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_olp.beam",
+      "Milliseconds": 24.504
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_proxy.beam",
+      "Milliseconds": 8.032
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_server.beam",
+      "Milliseconds": 28.82
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_simple_h.beam",
+      "Milliseconds": 12.812
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_std_h.beam",
+      "Milliseconds": 30.208
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/logger_sup.beam",
+      "Milliseconds": 2.12
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/net.beam",
+      "Milliseconds": 37.584
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/net_adm.beam",
+      "Milliseconds": 9.84
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/net_kernel.beam",
+      "Milliseconds": 100.544
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/os.beam",
+      "Milliseconds": 23.18
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/pg.beam",
+      "Milliseconds": 21.5
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/pg2.beam",
+      "Milliseconds": 1.224
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/prim_tty.beam",
+      "Milliseconds": 65.004
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/prim_tty_sighandler.beam",
+      "Milliseconds": 2.32
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/ram_file.beam",
+      "Milliseconds": 15.716
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/raw_file_io.beam",
+      "Milliseconds": 3.656
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/raw_file_io_compressed.beam",
+      "Milliseconds": 7.396
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/raw_file_io_deflate.beam",
+      "Milliseconds": 9.212
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/raw_file_io_delayed.beam",
+      "Milliseconds": 14.916
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/raw_file_io_inflate.beam",
+      "Milliseconds": 14.172
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/raw_file_io_list.beam",
+      "Milliseconds": 7.272
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/rpc.beam",
+      "Milliseconds": 37.176
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/seq_trace.beam",
+      "Milliseconds": 11.568
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/socket.beam",
+      "Milliseconds": 157.648
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/standard_error.beam",
+      "Milliseconds": 11.536
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/trace.beam",
+      "Milliseconds": 24.792
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/user_drv.beam",
+      "Milliseconds": 56.972
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/user_sup.beam",
+      "Milliseconds": 5.624
+    },
+    {
+      "Beam": "lib/kernel-11.0.6/ebin/wrap_log_reader.beam",
+      "Milliseconds": 14.184
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_meas.beam",
+      "Milliseconds": 33.612
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_mstone1.beam",
+      "Milliseconds": 19.852
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_mstone2.beam",
+      "Milliseconds": 19.072
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_mstone_lib.beam",
+      "Milliseconds": 21.656
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_transform.beam",
+      "Milliseconds": 10.956
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco.beam",
+      "Milliseconds": 55.228
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_ber_encoder.beam",
+      "Milliseconds": 7.004
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v1.beam",
+      "Milliseconds": 242.36
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v2.beam",
+      "Milliseconds": 276.424
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v3.beam",
+      "Milliseconds": 303.788
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_encoder.beam",
+      "Milliseconds": 9.408
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_encoder_lib.beam",
+      "Milliseconds": 10.692
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_name_resolver_v1.beam",
+      "Milliseconds": 37.976
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_name_resolver_v2.beam",
+      "Milliseconds": 40.356
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_name_resolver_v3.beam",
+      "Milliseconds": 46.408
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_term_id.beam",
+      "Milliseconds": 6.236
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_term_id_gen.beam",
+      "Milliseconds": 16.72
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_transformer_v1.beam",
+      "Milliseconds": 56.312
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_transformer_v2.beam",
+      "Milliseconds": 65.736
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_transformer_v3.beam",
+      "Milliseconds": 74.196
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_compact_text_encoder.beam",
+      "Milliseconds": 12.768
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_compact_text_encoder_v1.beam",
+      "Milliseconds": 84.7
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_compact_text_encoder_v2.beam",
+      "Milliseconds": 93.264
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_compact_text_encoder_v3.beam",
+      "Milliseconds": 113.112
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_config.beam",
+      "Milliseconds": 68.408
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_config_misc.beam",
+      "Milliseconds": 3.444
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_digit_map.beam",
+      "Milliseconds": 25.552
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_edist_compress.beam",
+      "Milliseconds": 2.212
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_encoder.beam",
+      "Milliseconds": 6.824
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_erl_dist_encoder.beam",
+      "Milliseconds": 11.72
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_erl_dist_encoder_mc.beam",
+      "Milliseconds": 101.536
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_filter.beam",
+      "Milliseconds": 24.116
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_flex_scanner.beam",
+      "Milliseconds": 9.66
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam",
+      "Milliseconds": 7.336
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_messenger.beam",
+      "Milliseconds": 169.604
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_messenger_misc.beam",
+      "Milliseconds": 16.672
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_misc_sup.beam",
+      "Milliseconds": 3
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_monitor.beam",
+      "Milliseconds": 12.504
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_per_encoder.beam",
+      "Milliseconds": 6.1
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v1.beam",
+      "Milliseconds": 344.968
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v2.beam",
+      "Milliseconds": 405.588
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v3.beam",
+      "Milliseconds": 480.352
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_pretty_text_encoder.beam",
+      "Milliseconds": 14.9
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_pretty_text_encoder_v1.beam",
+      "Milliseconds": 90.244
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_pretty_text_encoder_v2.beam",
+      "Milliseconds": 100.36
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_pretty_text_encoder_v3.beam",
+      "Milliseconds": 122.7
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_sdp.beam",
+      "Milliseconds": 51.984
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_stats.beam",
+      "Milliseconds": 7.768
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_sup.beam",
+      "Milliseconds": 3.956
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp.beam",
+      "Milliseconds": 27.456
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp_accept.beam",
+      "Milliseconds": 4.12
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp_accept_sup.beam",
+      "Milliseconds": 2.488
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp_connection.beam",
+      "Milliseconds": 10.96
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp_connection_sup.beam",
+      "Milliseconds": 2.988
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp_sup.beam",
+      "Milliseconds": 4.012
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_mini_decoder.beam",
+      "Milliseconds": 4.304
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_mini_parser.beam",
+      "Milliseconds": 102.652
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_parser_v1.beam",
+      "Milliseconds": 578.224
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_parser_v2.beam",
+      "Milliseconds": 596.6
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_parser_v3.beam",
+      "Milliseconds": 646.872
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_scanner.beam",
+      "Milliseconds": 39.624
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_timer.beam",
+      "Milliseconds": 4.28
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_trans_sender.beam",
+      "Milliseconds": 24.292
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_trans_sup.beam",
+      "Milliseconds": 3.076
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_transport.beam",
+      "Milliseconds": 3.012
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_udp.beam",
+      "Milliseconds": 17.76
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_udp_server.beam",
+      "Milliseconds": 9.1
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_udp_sup.beam",
+      "Milliseconds": 2.928
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_user.beam",
+      "Milliseconds": 13.7
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_user_default.beam",
+      "Milliseconds": 8.812
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia.beam",
+      "Milliseconds": 180.544
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_app.beam",
+      "Milliseconds": 1.78
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_backend_type.beam",
+      "Milliseconds": 2.732
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_backup.beam",
+      "Milliseconds": 6.004
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_bup.beam",
+      "Milliseconds": 55.908
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_checkpoint.beam",
+      "Milliseconds": 56.508
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_checkpoint_sup.beam",
+      "Milliseconds": 2.3
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_controller.beam",
+      "Milliseconds": 91.24
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_dumper.beam",
+      "Milliseconds": 61.672
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_event.beam",
+      "Milliseconds": 11.724
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_ext_sup.beam",
+      "Milliseconds": 3.044
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_frag.beam",
+      "Milliseconds": 63.072
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_frag_hash.beam",
+      "Milliseconds": 6.776
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_index.beam",
+      "Milliseconds": 32.052
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_kernel_sup.beam",
+      "Milliseconds": 3.528
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_late_loader.beam",
+      "Milliseconds": 5.892
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_lib.beam",
+      "Milliseconds": 69.432
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_loader.beam",
+      "Milliseconds": 51.324
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_locker.beam",
+      "Milliseconds": 51.328
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_log.beam",
+      "Milliseconds": 39.888
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_monitor.beam",
+      "Milliseconds": 36.872
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_recover.beam",
+      "Milliseconds": 45.34
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_registry.beam",
+      "Milliseconds": 1.1
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_rpc.beam",
+      "Milliseconds": 6.496
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_schema.beam",
+      "Milliseconds": 169.692
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_snmp_hook.beam",
+      "Milliseconds": 10.324
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_sp.beam",
+      "Milliseconds": 2.1
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_subscr.beam",
+      "Milliseconds": 22.344
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_sup.beam",
+      "Milliseconds": 5.492
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_text.beam",
+      "Milliseconds": 9.98
+    },
+    {
+      "Beam": "lib/mnesia-4.28/ebin/mnesia_tm.beam",
+      "Milliseconds": 103.944
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_atom_cb.beam",
+      "Milliseconds": 10.64
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_bin_cb.beam",
+      "Milliseconds": 6.12
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_detail_wx.beam",
+      "Milliseconds": 19.908
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_dist_cb.beam",
+      "Milliseconds": 15.156
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_ets_cb.beam",
+      "Milliseconds": 15
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_fun_cb.beam",
+      "Milliseconds": 12.424
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_gen_cb.beam",
+      "Milliseconds": 4.58
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_html_wx.beam",
+      "Milliseconds": 18.184
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_info_wx.beam",
+      "Milliseconds": 15.548
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_int_tab_cb.beam",
+      "Milliseconds": 14.356
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_mem_cb.beam",
+      "Milliseconds": 15.324
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_mod_cb.beam",
+      "Milliseconds": 15.436
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_multi_wx.beam",
+      "Milliseconds": 18.304
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_persistent_cb.beam",
+      "Milliseconds": 10.024
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_port_cb.beam",
+      "Milliseconds": 15.456
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_proc_cb.beam",
+      "Milliseconds": 19.124
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_sched_cb.beam",
+      "Milliseconds": 16.072
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_table_wx.beam",
+      "Milliseconds": 14.82
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_term_cb.beam",
+      "Milliseconds": 5.564
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_timer_cb.beam",
+      "Milliseconds": 12.376
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_virtual_list_wx.beam",
+      "Milliseconds": 29.736
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/cdv_wx.beam",
+      "Milliseconds": 31.396
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/crashdump_viewer.beam",
+      "Milliseconds": 148.252
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/etop.beam",
+      "Milliseconds": 23.924
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/etop_tr.beam",
+      "Milliseconds": 7.42
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/etop_txt.beam",
+      "Milliseconds": 14.216
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer.beam",
+      "Milliseconds": 3.732
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_alloc_wx.beam",
+      "Milliseconds": 27.38
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_app_wx.beam",
+      "Milliseconds": 43.484
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_html_lib.beam",
+      "Milliseconds": 26.5
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_lib.beam",
+      "Milliseconds": 61.16
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_perf_wx.beam",
+      "Milliseconds": 65.272
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_port_wx.beam",
+      "Milliseconds": 40.544
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_pro_wx.beam",
+      "Milliseconds": 48.168
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_procinfo.beam",
+      "Milliseconds": 39.956
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_sock_wx.beam",
+      "Milliseconds": 40.832
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_sys_wx.beam",
+      "Milliseconds": 22.216
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_trace_wx.beam",
+      "Milliseconds": 78.524
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_traceoptions_wx.beam",
+      "Milliseconds": 58.492
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_tv_table.beam",
+      "Milliseconds": 53.112
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_tv_wx.beam",
+      "Milliseconds": 37.996
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/observer_wx.beam",
+      "Milliseconds": 54.484
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/ttb.beam",
+      "Milliseconds": 79.828
+    },
+    {
+      "Beam": "lib/observer-2.19/ebin/ttb_et.beam",
+      "Milliseconds": 14.932
+    },
+    {
+      "Beam": "lib/odbc-2.17.3/ebin/odbc.beam",
+      "Milliseconds": 46.184
+    },
+    {
+      "Beam": "lib/odbc-2.17.3/ebin/odbc_app.beam",
+      "Milliseconds": 1.7
+    },
+    {
+      "Beam": "lib/odbc-2.17.3/ebin/odbc_sup.beam",
+      "Milliseconds": 1.968
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/cpu_sup.beam",
+      "Milliseconds": 30.784
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/disksup.beam",
+      "Milliseconds": 27.78
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/memsup.beam",
+      "Milliseconds": 33.724
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/nteventlog.beam",
+      "Milliseconds": 7.98
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/os_mon.beam",
+      "Milliseconds": 8.052
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/os_mon_mib.beam",
+      "Milliseconds": 1.144
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/os_mon_sysinfo.beam",
+      "Milliseconds": 5.364
+    },
+    {
+      "Beam": "lib/os_mon-2.12.2/ebin/os_sup.beam",
+      "Milliseconds": 11.332
+    },
+    {
+      "Beam": "lib/parsetools-2.8/ebin/leex.beam",
+      "Milliseconds": 92.148
+    },
+    {
+      "Beam": "lib/parsetools-2.8/ebin/yecc.beam",
+      "Milliseconds": 141.416
+    },
+    {
+      "Beam": "lib/parsetools-2.8/ebin/yeccparser.beam",
+      "Milliseconds": 30.42
+    },
+    {
+      "Beam": "lib/parsetools-2.8/ebin/yeccscan.beam",
+      "Milliseconds": 3.748
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/AlgorithmInformation-2009.beam",
+      "Milliseconds": 8.24
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/AttributeCertificateVersion1-2009.beam",
+      "Milliseconds": 38.02
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/CMSAesRsaesOaep-2009.beam",
+      "Milliseconds": 21.792
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/CryptographicMessageSyntax-2009.beam",
+      "Milliseconds": 170.348
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/CryptographicMessageSyntaxAlgorithms-2009.beam",
+      "Milliseconds": 56.476
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/DSS.beam",
+      "Milliseconds": 10.048
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/ECPrivateKey.beam",
+      "Milliseconds": 18.452
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/EnrollmentMessageSyntax-2009.beam",
+      "Milliseconds": 206.7
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/KEMAlgorithmInformation-2023.beam",
+      "Milliseconds": 2.78
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/OCSP-2024-08.beam",
+      "Milliseconds": 98.604
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/OTP-PKIX-Relaxed.beam",
+      "Milliseconds": 129.288
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/OTP-PKIX.beam",
+      "Milliseconds": 139.332
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKCS-1.beam",
+      "Milliseconds": 84.616
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKCS-10.beam",
+      "Milliseconds": 31.736
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKCS-3.beam",
+      "Milliseconds": 9.924
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKCS-FRAME.beam",
+      "Milliseconds": 80.948
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIX-CommonTypes-2009.beam",
+      "Milliseconds": 2.948
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIX-X400Address-2009.beam",
+      "Milliseconds": 77.616
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIX1-PSS-OAEP-Algorithms-2009.beam",
+      "Milliseconds": 56.596
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIX1Explicit-2009.beam",
+      "Milliseconds": 182.124
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIX1Implicit-2009.beam",
+      "Milliseconds": 119.76
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIXAlgs-2009.beam",
+      "Milliseconds": 59.64
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIXAttributeCertificate-2009.beam",
+      "Milliseconds": 115.404
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIXCMP-2023.beam",
+      "Milliseconds": 159.512
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/PKIXCRMF-2009.beam",
+      "Milliseconds": 141.744
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/RFC5639.beam",
+      "Milliseconds": 5.06
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/SLH-DSA-Module-2024.beam",
+      "Milliseconds": 35.56
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/Safecurves-pkix-18.beam",
+      "Milliseconds": 26.448
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/SecureMimeMessageV3dot1-2009.beam",
+      "Milliseconds": 66.108
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/X509-ML-DSA-2025.beam",
+      "Milliseconds": 26.128
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/X509-ML-KEM-2025.beam",
+      "Milliseconds": 23.008
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_cert.beam",
+      "Milliseconds": 91.004
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_cert_records.beam",
+      "Milliseconds": 40.54
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_crl.beam",
+      "Milliseconds": 35.612
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_ocsp.beam",
+      "Milliseconds": 21.28
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_os_cacerts.beam",
+      "Milliseconds": 23.376
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_pbe.beam",
+      "Milliseconds": 18.612
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_pem.beam",
+      "Milliseconds": 14.708
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_policy_tree.beam",
+      "Milliseconds": 21.348
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_ssh.beam",
+      "Milliseconds": 323.308
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/pubkey_translation.beam",
+      "Milliseconds": 11.22
+    },
+    {
+      "Beam": "lib/public_key-1.21.10/ebin/public_key.beam",
+      "Milliseconds": 121.244
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool.beam",
+      "Milliseconds": 18.42
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_app_win.beam",
+      "Milliseconds": 54.396
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_fgraph.beam",
+      "Milliseconds": 9.588
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_fgraph_win.beam",
+      "Milliseconds": 46.096
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_mod_win.beam",
+      "Milliseconds": 52.672
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_server.beam",
+      "Milliseconds": 95.7
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_sys_win.beam",
+      "Milliseconds": 92.66
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_target.beam",
+      "Milliseconds": 66.948
+    },
+    {
+      "Beam": "lib/reltool-1.1/ebin/reltool_utils.beam",
+      "Milliseconds": 42.348
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/appmon_info.beam",
+      "Milliseconds": 28.036
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/dbg.beam",
+      "Milliseconds": 105.064
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/dyntrace.beam",
+      "Milliseconds": 19.976
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/erts_alloc_config.beam",
+      "Milliseconds": 1.42
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/instrument.beam",
+      "Milliseconds": 11.804
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/msacc.beam",
+      "Milliseconds": 22.072
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/observer_backend.beam",
+      "Milliseconds": 54.04
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/runtime_tools.beam",
+      "Milliseconds": 1.908
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/runtime_tools_sup.beam",
+      "Milliseconds": 1.884
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/scheduler.beam",
+      "Milliseconds": 9.892
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/system_information.beam",
+      "Milliseconds": 36.376
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/ttb_autostart.beam",
+      "Milliseconds": 3.544
+    },
+    {
+      "Beam": "lib/runtime_tools-2.5.1/ebin/versions.beam",
+      "Milliseconds": 11.344
+    },
+    {
+      "Beam": "lib/sasl-4.4/doc/examples/ebin/target_system.beam",
+      "Milliseconds": 14.46
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/alarm_handler.beam",
+      "Milliseconds": 4.92
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/erlsrv.beam",
+      "Milliseconds": 18.292
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/format_lib_supp.beam",
+      "Milliseconds": 6.152
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/misc_supp.beam",
+      "Milliseconds": 4.236
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/rb.beam",
+      "Milliseconds": 47.544
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/rb_format_supp.beam",
+      "Milliseconds": 7.18
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/release_handler.beam",
+      "Milliseconds": 94.36
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/release_handler_1.beam",
+      "Milliseconds": 27.04
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/sasl.beam",
+      "Milliseconds": 8.96
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/sasl_report.beam",
+      "Milliseconds": 10.164
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/sasl_report_file_h.beam",
+      "Milliseconds": 3.572
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/sasl_report_tty_h.beam",
+      "Milliseconds": 2.3
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/systools.beam",
+      "Milliseconds": 9.992
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/systools_lib.beam",
+      "Milliseconds": 9.352
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/systools_make.beam",
+      "Milliseconds": 97.82
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/systools_rc.beam",
+      "Milliseconds": 43.056
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/systools_relup.beam",
+      "Milliseconds": 20.404
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/doc/examples/ex1/ex1.beam",
+      "Milliseconds": 8.416
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/doc/examples/ex2/snmp_ex2_manager.beam",
+      "Milliseconds": 14.76
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/doc/examples/ex2/snmp_ex2_simple_standard_test.beam",
+      "Milliseconds": 14.336
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp.beam",
+      "Milliseconds": 48.636
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_app.beam",
+      "Milliseconds": 5.548
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_app_sup.beam",
+      "Milliseconds": 3.92
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_community_mib.beam",
+      "Milliseconds": 28
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_conf.beam",
+      "Milliseconds": 42.952
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_config.beam",
+      "Milliseconds": 132.976
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_framework_mib.beam",
+      "Milliseconds": 33.136
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_generic.beam",
+      "Milliseconds": 37.868
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_generic_mnesia.beam",
+      "Milliseconds": 15.292
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_index.beam",
+      "Milliseconds": 10.38
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_log.beam",
+      "Milliseconds": 43.632
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_mini_mib.beam",
+      "Milliseconds": 7.6
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_misc.beam",
+      "Milliseconds": 25.744
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_note_store.beam",
+      "Milliseconds": 17.132
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_notification_mib.beam",
+      "Milliseconds": 21.716
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_pdus.beam",
+      "Milliseconds": 41.572
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_pdus_basic.beam",
+      "Milliseconds": 10.724
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_shadow_table.beam",
+      "Milliseconds": 7.384
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_standard_mib.beam",
+      "Milliseconds": 22.504
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_target_mib.beam",
+      "Milliseconds": 43.784
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_user_based_sm_mib.beam",
+      "Milliseconds": 55.68
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_usm.beam",
+      "Milliseconds": 22.868
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_verbosity.beam",
+      "Milliseconds": 8.712
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmp_view_based_acm_mib.beam",
+      "Milliseconds": 47.272
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa.beam",
+      "Milliseconds": 62.688
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_acm.beam",
+      "Milliseconds": 12.924
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_agent.beam",
+      "Milliseconds": 122.668
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_agent_sup.beam",
+      "Milliseconds": 4.836
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_app.beam",
+      "Milliseconds": 12.748
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_authentication_service.beam",
+      "Milliseconds": 2.688
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_conf.beam",
+      "Milliseconds": 54.264
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_discovery_handler.beam",
+      "Milliseconds": 3.264
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_discovery_handler_default.beam",
+      "Milliseconds": 1.956
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_error.beam",
+      "Milliseconds": 3.2
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_error_io.beam",
+      "Milliseconds": 2.972
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_error_logger.beam",
+      "Milliseconds": 3.208
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_error_report.beam",
+      "Milliseconds": 2.44
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_get.beam",
+      "Milliseconds": 43.296
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_get_lib.beam",
+      "Milliseconds": 9.048
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_get_mechanism.beam",
+      "Milliseconds": 2.896
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_local_db.beam",
+      "Milliseconds": 56.636
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib.beam",
+      "Milliseconds": 40.964
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_data.beam",
+      "Milliseconds": 7.924
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_data_tttn.beam",
+      "Milliseconds": 57.648
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_lib.beam",
+      "Milliseconds": 13.836
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_storage.beam",
+      "Milliseconds": 4.296
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_storage_dets.beam",
+      "Milliseconds": 11.176
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_storage_ets.beam",
+      "Milliseconds": 12.344
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mib_storage_mnesia.beam",
+      "Milliseconds": 9.876
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_misc_sup.beam",
+      "Milliseconds": 5.524
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_mpd.beam",
+      "Milliseconds": 61.12
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_net_if.beam",
+      "Milliseconds": 77.992
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_net_if_filter.beam",
+      "Milliseconds": 2.34
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_network_interface.beam",
+      "Milliseconds": 4.08
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_network_interface_filter.beam",
+      "Milliseconds": 3.992
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_notification_delivery_info_receiver.beam",
+      "Milliseconds": 5.508
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_notification_filter.beam",
+      "Milliseconds": 2.54
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_set.beam",
+      "Milliseconds": 9.016
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_set_lib.beam",
+      "Milliseconds": 18.348
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_set_mechanism.beam",
+      "Milliseconds": 2.368
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_supervisor.beam",
+      "Milliseconds": 31.128
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_svbl.beam",
+      "Milliseconds": 8.932
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_symbolic_store.beam",
+      "Milliseconds": 33.132
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_target_cache.beam",
+      "Milliseconds": 27.472
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_trap.beam",
+      "Milliseconds": 53.828
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_usm.beam",
+      "Milliseconds": 34.84
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpa_vacm.beam",
+      "Milliseconds": 19.116
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpc.beam",
+      "Milliseconds": 66.472
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpc_lib.beam",
+      "Milliseconds": 88.108
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpc_mib_gram.beam",
+      "Milliseconds": 257.464
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpc_mib_to_hrl.beam",
+      "Milliseconds": 18.468
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpc_misc.beam",
+      "Milliseconds": 10.372
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpc_tok.beam",
+      "Milliseconds": 14.28
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm.beam",
+      "Milliseconds": 57.68
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_conf.beam",
+      "Milliseconds": 21.52
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_config.beam",
+      "Milliseconds": 126.08
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_misc_sup.beam",
+      "Milliseconds": 3.832
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_mpd.beam",
+      "Milliseconds": 43.996
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_net_if.beam",
+      "Milliseconds": 50.628
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_net_if_filter.beam",
+      "Milliseconds": 2.256
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_net_if_mt.beam",
+      "Milliseconds": 54.564
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_network_interface.beam",
+      "Milliseconds": 4.472
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_network_interface_filter.beam",
+      "Milliseconds": 3.576
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_server.beam",
+      "Milliseconds": 127.92
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_server_sup.beam",
+      "Milliseconds": 3.212
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_supervisor.beam",
+      "Milliseconds": 4.476
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_user.beam",
+      "Milliseconds": 5.944
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_user_default.beam",
+      "Milliseconds": 3.84
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_user_old.beam",
+      "Milliseconds": 1.968
+    },
+    {
+      "Beam": "lib/snmp-5.20.7/ebin/snmpm_usm.beam",
+      "Milliseconds": 25.96
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh.beam",
+      "Milliseconds": 72.284
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_acceptor.beam",
+      "Milliseconds": 23.248
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_acceptor_sup.beam",
+      "Milliseconds": 13.784
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_agent.beam",
+      "Milliseconds": 18.964
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_app.beam",
+      "Milliseconds": 6.22
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_auth.beam",
+      "Milliseconds": 52.344
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_bits.beam",
+      "Milliseconds": 11.404
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_channel.beam",
+      "Milliseconds": 13.156
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_channel_sup.beam",
+      "Milliseconds": 3.108
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_cli.beam",
+      "Milliseconds": 42.88
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_client_channel.beam",
+      "Milliseconds": 33.432
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_client_key_api.beam",
+      "Milliseconds": 19.26
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_connection.beam",
+      "Milliseconds": 74.504
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_connection_handler.beam",
+      "Milliseconds": 130.524
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_connection_sup.beam",
+      "Milliseconds": 12.556
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_daemon_channel.beam",
+      "Milliseconds": 2.644
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_dbg.beam",
+      "Milliseconds": 36.728
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_file.beam",
+      "Milliseconds": 70.32
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_fsm_kexinit.beam",
+      "Milliseconds": 29.86
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_fsm_userauth_client.beam",
+      "Milliseconds": 18.732
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_fsm_userauth_server.beam",
+      "Milliseconds": 21.148
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_info.beam",
+      "Milliseconds": 26.728
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_io.beam",
+      "Milliseconds": 11.324
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_lib.beam",
+      "Milliseconds": 11.868
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_lsocket.beam",
+      "Milliseconds": 17.756
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_lsocket_sup.beam",
+      "Milliseconds": 2.616
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_message.beam",
+      "Milliseconds": 80.544
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_no_io.beam",
+      "Milliseconds": 2.94
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_options.beam",
+      "Milliseconds": 76.78
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_server_channel.beam",
+      "Milliseconds": 3.956
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_server_key_api.beam",
+      "Milliseconds": 17.908
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_sftp.beam",
+      "Milliseconds": 83.652
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_sftpd.beam",
+      "Milliseconds": 69.252
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_sftpd_file.beam",
+      "Milliseconds": 4.016
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_sftpd_file_api.beam",
+      "Milliseconds": 3.924
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_shell.beam",
+      "Milliseconds": 19.876
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_system_sup.beam",
+      "Milliseconds": 20.344
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_tcpip_forward_acceptor.beam",
+      "Milliseconds": 14.192
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_tcpip_forward_acceptor_sup.beam",
+      "Milliseconds": 10.52
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_tcpip_forward_client.beam",
+      "Milliseconds": 3.932
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_tcpip_forward_srv.beam",
+      "Milliseconds": 3.516
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_transport.beam",
+      "Milliseconds": 142.1
+    },
+    {
+      "Beam": "lib/ssh-6.1.1/ebin/ssh_xfer.beam",
+      "Milliseconds": 49.764
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/doc/examples/ebin/client_server.beam",
+      "Milliseconds": 4.896
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_client_connection.beam",
+      "Milliseconds": 40.812
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_connection_sup.beam",
+      "Milliseconds": 3.548
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_gen_connection.beam",
+      "Milliseconds": 58.364
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_handshake.beam",
+      "Milliseconds": 39.592
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_listener_sup.beam",
+      "Milliseconds": 3.696
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_packet_demux.beam",
+      "Milliseconds": 29.872
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_record.beam",
+      "Milliseconds": 36.26
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_server_connection.beam",
+      "Milliseconds": 40.56
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_server_session_cache_sup.beam",
+      "Milliseconds": 10.94
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_server_sup.beam",
+      "Milliseconds": 2.832
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_socket.beam",
+      "Milliseconds": 23.548
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_sup.beam",
+      "Milliseconds": 2.756
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/dtls_v1.beam",
+      "Milliseconds": 4.992
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/inet6_tls_dist.beam",
+      "Milliseconds": 2.656
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/inet_epmd_tls_socket.beam",
+      "Milliseconds": 24.068
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/inet_tls_dist.beam",
+      "Milliseconds": 55.408
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl.beam",
+      "Milliseconds": 95.116
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_admin_sup.beam",
+      "Milliseconds": 4.516
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_alert.beam",
+      "Milliseconds": 20.604
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_app.beam",
+      "Milliseconds": 2.632
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_certificate.beam",
+      "Milliseconds": 54.884
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_cipher.beam",
+      "Milliseconds": 72.02
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_cipher_format.beam",
+      "Milliseconds": 74.164
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_client_session_cache_db.beam",
+      "Milliseconds": 13.628
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_config.beam",
+      "Milliseconds": 124.304
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_connection_sup.beam",
+      "Milliseconds": 2.716
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_crl.beam",
+      "Milliseconds": 14.416
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_crl_cache.beam",
+      "Milliseconds": 23.792
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_crl_cache_api.beam",
+      "Milliseconds": 11.348
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_crl_hash_dir.beam",
+      "Milliseconds": 13.308
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_dh_groups.beam",
+      "Milliseconds": 18.58
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_dist_admin_sup.beam",
+      "Milliseconds": 2.96
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_dist_connection_sup.beam",
+      "Milliseconds": 2.424
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_dist_sup.beam",
+      "Milliseconds": 5.068
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_gen_statem.beam",
+      "Milliseconds": 122.704
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_handshake.beam",
+      "Milliseconds": 208.048
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_listen_tracker_sup.beam",
+      "Milliseconds": 2.964
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_logger.beam",
+      "Milliseconds": 42.02
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_manager.beam",
+      "Milliseconds": 33.816
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_pem_cache.beam",
+      "Milliseconds": 19.196
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_pkix_db.beam",
+      "Milliseconds": 27.22
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_record.beam",
+      "Milliseconds": 35.74
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_server_session_cache.beam",
+      "Milliseconds": 20.9
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_server_session_cache_db.beam",
+      "Milliseconds": 2.316
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_server_session_cache_sup.beam",
+      "Milliseconds": 10.848
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_session.beam",
+      "Milliseconds": 20.12
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_session_cache_api.beam",
+      "Milliseconds": 14.436
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_srp_primes.beam",
+      "Milliseconds": 24.14
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_sup.beam",
+      "Milliseconds": 2.744
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_trace.beam",
+      "Milliseconds": 29.9
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/ssl_upgrade_server_session_cache_sup.beam",
+      "Milliseconds": 12.168
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_bloom_filter.beam",
+      "Milliseconds": 4.92
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_client_connection.beam",
+      "Milliseconds": 36.316
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_client_connection_1_3.beam",
+      "Milliseconds": 62.68
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_client_ticket_store.beam",
+      "Milliseconds": 24.112
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_connection_sup.beam",
+      "Milliseconds": 2.612
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_dist_server_sup.beam",
+      "Milliseconds": 3.368
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_dist_sup.beam",
+      "Milliseconds": 2.816
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_dtls_client_connection.beam",
+      "Milliseconds": 54.624
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_dtls_gen_connection.beam",
+      "Milliseconds": 38.184
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_dtls_server_connection.beam",
+      "Milliseconds": 51.564
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_dyn_connection_sup.beam",
+      "Milliseconds": 3.78
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_gen_connection.beam",
+      "Milliseconds": 54.252
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_gen_connection_1_3.beam",
+      "Milliseconds": 37.9
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_handshake.beam",
+      "Milliseconds": 34.204
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_handshake_1_3.beam",
+      "Milliseconds": 102.608
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_record.beam",
+      "Milliseconds": 42.116
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_record_1_3.beam",
+      "Milliseconds": 29.236
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_sender.beam",
+      "Milliseconds": 51.36
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_server_connection.beam",
+      "Milliseconds": 36.416
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_server_connection_1_3.beam",
+      "Milliseconds": 63.676
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_server_session_ticket.beam",
+      "Milliseconds": 37.236
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_server_session_ticket_sup.beam",
+      "Milliseconds": 2.996
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_server_sup.beam",
+      "Milliseconds": 3.688
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_socket.beam",
+      "Milliseconds": 36.472
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_socket_tcp.beam",
+      "Milliseconds": 19.408
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_sup.beam",
+      "Milliseconds": 2.736
+    },
+    {
+      "Beam": "lib/ssl-11.8.1/ebin/tls_v1.beam",
+      "Milliseconds": 59.932
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/argparse.beam",
+      "Milliseconds": 72.24
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/array.beam",
+      "Milliseconds": 76.212
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/base64.beam",
+      "Milliseconds": 35.408
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/beam_lib.beam",
+      "Milliseconds": 62.78
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/binary.beam",
+      "Milliseconds": 29.832
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/c.beam",
+      "Milliseconds": 56.188
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/calendar.beam",
+      "Milliseconds": 33.784
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/dets.beam",
+      "Milliseconds": 142.628
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/dets_server.beam",
+      "Milliseconds": 18.244
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/dets_sup.beam",
+      "Milliseconds": 2.168
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/dets_utils.beam",
+      "Milliseconds": 68.448
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/dets_v9.beam",
+      "Milliseconds": 129.668
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/dict.beam",
+      "Milliseconds": 27.328
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/digraph.beam",
+      "Milliseconds": 26.492
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/digraph_utils.beam",
+      "Milliseconds": 20.848
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/edlin.beam",
+      "Milliseconds": 44.02
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/edlin_context.beam",
+      "Milliseconds": 32.116
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/edlin_expand.beam",
+      "Milliseconds": 72.304
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/edlin_key.beam",
+      "Milliseconds": 13.552
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/edlin_type_suggestion.beam",
+      "Milliseconds": 36.836
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/epp.beam",
+      "Milliseconds": 100.856
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_abstract_code.beam",
+      "Milliseconds": 2.94
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_anno.beam",
+      "Milliseconds": 14.74
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_bits.beam",
+      "Milliseconds": 8.556
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_compile.beam",
+      "Milliseconds": 24.548
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_error.beam",
+      "Milliseconds": 33.784
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_eval.beam",
+      "Milliseconds": 125.56
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_expand_records.beam",
+      "Milliseconds": 63.492
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_features.beam",
+      "Milliseconds": 26.312
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_internal.beam",
+      "Milliseconds": 18.32
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_lint.beam",
+      "Milliseconds": 289.748
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_parse.beam",
+      "Milliseconds": 708.292
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_posix_msg.beam",
+      "Milliseconds": 14.084
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_pp.beam",
+      "Milliseconds": 77.464
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_scan.beam",
+      "Milliseconds": 112.124
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_stdlib_errors.beam",
+      "Milliseconds": 51.964
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/erl_tar.beam",
+      "Milliseconds": 105.736
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/error_logger_file_h.beam",
+      "Milliseconds": 10.472
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/error_logger_tty_h.beam",
+      "Milliseconds": 12.332
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/escript.beam",
+      "Milliseconds": 44.048
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/ets.beam",
+      "Milliseconds": 88.816
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/eval_bits.beam",
+      "Milliseconds": 22.088
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/file_sorter.beam",
+      "Milliseconds": 80.792
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/filelib.beam",
+      "Milliseconds": 36.164
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/filename.beam",
+      "Milliseconds": 45.372
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gb_sets.beam",
+      "Milliseconds": 34.992
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gb_trees.beam",
+      "Milliseconds": 24.192
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gen.beam",
+      "Milliseconds": 28.496
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gen_event.beam",
+      "Milliseconds": 62.26
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gen_fsm.beam",
+      "Milliseconds": 51.196
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gen_server.beam",
+      "Milliseconds": 75.428
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/gen_statem.beam",
+      "Milliseconds": 105.82
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/graph.beam",
+      "Milliseconds": 40.912
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/io.beam",
+      "Milliseconds": 37.272
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/io_ansi.beam",
+      "Milliseconds": 77.96
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/io_lib.beam",
+      "Milliseconds": 67.568
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/io_lib_format.beam",
+      "Milliseconds": 52.98
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/io_lib_fread.beam",
+      "Milliseconds": 19.412
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/io_lib_pretty.beam",
+      "Milliseconds": 97.808
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/json.beam",
+      "Milliseconds": 70.96
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/lists.beam",
+      "Milliseconds": 124.18
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/log_mf_h.beam",
+      "Milliseconds": 8.592
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/man_docs.beam",
+      "Milliseconds": 27.62
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/maps.beam",
+      "Milliseconds": 29.016
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/math.beam",
+      "Milliseconds": 5.952
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/ms_transform.beam",
+      "Milliseconds": 59.028
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/orddict.beam",
+      "Milliseconds": 13.272
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/ordsets.beam",
+      "Milliseconds": 10.572
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/otp_internal.beam",
+      "Milliseconds": 21.624
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/peer.beam",
+      "Milliseconds": 59.424
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/pool.beam",
+      "Milliseconds": 10.884
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/proc_lib.beam",
+      "Milliseconds": 53.08
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/proplists.beam",
+      "Milliseconds": 18.708
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/qlc.beam",
+      "Milliseconds": 187.12
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/qlc_pt.beam",
+      "Milliseconds": 156.748
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/queue.beam",
+      "Milliseconds": 27.32
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/rand.beam",
+      "Milliseconds": 100.096
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/random.beam",
+      "Milliseconds": 6.724
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/re.beam",
+      "Milliseconds": 102.548
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/records.beam",
+      "Milliseconds": 4.556
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/sets.beam",
+      "Milliseconds": 31.356
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/shell.beam",
+      "Milliseconds": 121.368
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/shell_default.beam",
+      "Milliseconds": 10.68
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/shell_docs.beam",
+      "Milliseconds": 61.916
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/shell_docs_markdown.beam",
+      "Milliseconds": 45.272
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/slave.beam",
+      "Milliseconds": 16.22
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/sofs.beam",
+      "Milliseconds": 123.692
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/string.beam",
+      "Milliseconds": 106.752
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/supervisor.beam",
+      "Milliseconds": 89.428
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/supervisor_bridge.beam",
+      "Milliseconds": 16.876
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/sys.beam",
+      "Milliseconds": 37.224
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/timer.beam",
+      "Milliseconds": 28.372
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/unicode.beam",
+      "Milliseconds": 43.348
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/unicode_util.beam",
+      "Milliseconds": 1178.376
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/uri_string.beam",
+      "Milliseconds": 79.036
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/win32reg.beam",
+      "Milliseconds": 18.708
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/zip.beam",
+      "Milliseconds": 106.408
+    },
+    {
+      "Beam": "lib/stdlib-8.1.3/ebin/zstd.beam",
+      "Milliseconds": 19.056
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/epp_dodger.beam",
+      "Milliseconds": 32.092
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/erl_comment_scan.beam",
+      "Milliseconds": 10.008
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/erl_prettypr.beam",
+      "Milliseconds": 66.568
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/erl_recomment.beam",
+      "Milliseconds": 20.128
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/erl_syntax.beam",
+      "Milliseconds": 170.688
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/erl_syntax_lib.beam",
+      "Milliseconds": 70.296
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/merl.beam",
+      "Milliseconds": 45.788
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/merl_transform.beam",
+      "Milliseconds": 17.592
+    },
+    {
+      "Beam": "lib/syntax_tools-4.1.1/ebin/prettypr.beam",
+      "Milliseconds": 33.996
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp.beam",
+      "Milliseconds": 9.58
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_app.beam",
+      "Milliseconds": 1.848
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_binary.beam",
+      "Milliseconds": 9.224
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_engine.beam",
+      "Milliseconds": 66.216
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_file.beam",
+      "Milliseconds": 13.368
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_lib.beam",
+      "Milliseconds": 18.2
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_logger.beam",
+      "Milliseconds": 3.552
+    },
+    {
+      "Beam": "lib/tftp-1.4/ebin/tftp_sup.beam",
+      "Milliseconds": 4.644
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/cover.beam",
+      "Milliseconds": 111.28
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/cprof.beam",
+      "Milliseconds": 10.32
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/crashdump.beam",
+      "Milliseconds": 16.632
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/eprof.beam",
+      "Milliseconds": 29.724
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/fprof.beam",
+      "Milliseconds": 105.832
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/lcnt.beam",
+      "Milliseconds": 58.14
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/make.beam",
+      "Milliseconds": 17.06
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/tags.beam",
+      "Milliseconds": 13.096
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/tprof.beam",
+      "Milliseconds": 54.124
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref.beam",
+      "Milliseconds": 48.756
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_base.beam",
+      "Milliseconds": 101.996
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_compiler.beam",
+      "Milliseconds": 46.596
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_parser.beam",
+      "Milliseconds": 79.336
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_reader.beam",
+      "Milliseconds": 17.3
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_scanner.beam",
+      "Milliseconds": 6.324
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_utils.beam",
+      "Milliseconds": 27.756
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/demo.beam",
+      "Milliseconds": 29.02
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/demo_html_tagger.beam",
+      "Milliseconds": 22.952
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_aui.beam",
+      "Milliseconds": 19.064
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_button.beam",
+      "Milliseconds": 19.528
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_canvas.beam",
+      "Milliseconds": 20.84
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_canvas_paint.beam",
+      "Milliseconds": 21.984
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_choices.beam",
+      "Milliseconds": 16.172
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_cursor.beam",
+      "Milliseconds": 16.736
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_dialogs.beam",
+      "Milliseconds": 18.2
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_frame_utils.beam",
+      "Milliseconds": 18.596
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_gauge.beam",
+      "Milliseconds": 17.008
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_gl.beam",
+      "Milliseconds": 31.472
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_graphicsContext.beam",
+      "Milliseconds": 15.152
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_grid.beam",
+      "Milliseconds": 15.192
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_htmlWindow.beam",
+      "Milliseconds": 12.48
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_listCtrl.beam",
+      "Milliseconds": 18.284
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_notebook.beam",
+      "Milliseconds": 15.448
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_notificationMessage.beam",
+      "Milliseconds": 17.184
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_pickers.beam",
+      "Milliseconds": 15.164
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_popupMenu.beam",
+      "Milliseconds": 16.5
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_radioBox.beam",
+      "Milliseconds": 16.384
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_sashWindow.beam",
+      "Milliseconds": 14.496
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_sizers.beam",
+      "Milliseconds": 32.592
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_slider.beam",
+      "Milliseconds": 13.408
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_splitterWindow.beam",
+      "Milliseconds": 13.048
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_static.beam",
+      "Milliseconds": 14.528
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_textCtrl.beam",
+      "Milliseconds": 13.24
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_treeCtrl.beam",
+      "Milliseconds": 14.296
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/demo/ex_webview.beam",
+      "Milliseconds": 27.732
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/sudoku/sudoku.beam",
+      "Milliseconds": 10.668
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/sudoku/sudoku_board.beam",
+      "Milliseconds": 29.684
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/sudoku/sudoku_game.beam",
+      "Milliseconds": 38.444
+    },
+    {
+      "Beam": "lib/wx-2.7.1/doc/examples/sudoku/sudoku_gui.beam",
+      "Milliseconds": 29.716
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/gl.beam",
+      "Milliseconds": 373.712
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/glu.beam",
+      "Milliseconds": 19.96
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wx.beam",
+      "Milliseconds": 23.516
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAcceleratorEntry.beam",
+      "Milliseconds": 6.976
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAcceleratorTable.beam",
+      "Milliseconds": 4.696
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxActivateEvent.beam",
+      "Milliseconds": 12.424
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxArtProvider.beam",
+      "Milliseconds": 6.38
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiDockArt.beam",
+      "Milliseconds": 5.792
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiManager.beam",
+      "Milliseconds": 23.688
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiManagerEvent.beam",
+      "Milliseconds": 18.168
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiNotebook.beam",
+      "Milliseconds": 45.984
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiNotebookEvent.beam",
+      "Milliseconds": 16.512
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiPaneInfo.beam",
+      "Milliseconds": 48.456
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiSimpleTabArt.beam",
+      "Milliseconds": 4.052
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxAuiTabArt.beam",
+      "Milliseconds": 5.68
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBitmap.beam",
+      "Milliseconds": 22.912
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBitmapButton.beam",
+      "Milliseconds": 32.572
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBitmapDataObject.beam",
+      "Milliseconds": 5.556
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBookCtrlBase.beam",
+      "Milliseconds": 37.448
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBookCtrlEvent.beam",
+      "Milliseconds": 15.736
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBoxSizer.beam",
+      "Milliseconds": 10.036
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBrush.beam",
+      "Milliseconds": 10.448
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBufferedDC.beam",
+      "Milliseconds": 21.72
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxBufferedPaintDC.beam",
+      "Milliseconds": 18.768
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxButton.beam",
+      "Milliseconds": 37.724
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCalendarCtrl.beam",
+      "Milliseconds": 43.812
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCalendarDateAttr.beam",
+      "Milliseconds": 12.852
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCalendarEvent.beam",
+      "Milliseconds": 14.124
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCaret.beam",
+      "Milliseconds": 11.82
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCheckBox.beam",
+      "Milliseconds": 34.316
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCheckListBox.beam",
+      "Milliseconds": 34.556
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxChildFocusEvent.beam",
+      "Milliseconds": 13.784
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxChoice.beam",
+      "Milliseconds": 36.372
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxChoicebook.beam",
+      "Milliseconds": 43.564
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxClientDC.beam",
+      "Milliseconds": 16.344
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxClipboard.beam",
+      "Milliseconds": 9.892
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxClipboardTextEvent.beam",
+      "Milliseconds": 13.38
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCloseEvent.beam",
+      "Milliseconds": 15.8
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxColourData.beam",
+      "Milliseconds": 6.344
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxColourDialog.beam",
+      "Milliseconds": 34.112
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxColourPickerCtrl.beam",
+      "Milliseconds": 34.324
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxColourPickerEvent.beam",
+      "Milliseconds": 13.58
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxComboBox.beam",
+      "Milliseconds": 44.992
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCommandEvent.beam",
+      "Milliseconds": 17.068
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxContextMenuEvent.beam",
+      "Milliseconds": 14.772
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxControl.beam",
+      "Milliseconds": 27.14
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxControlWithItems.beam",
+      "Milliseconds": 40.32
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxCursor.beam",
+      "Milliseconds": 9.22
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDC.beam",
+      "Milliseconds": 60.388
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDCOverlay.beam",
+      "Milliseconds": 4.604
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDataObject.beam",
+      "Milliseconds": 3.764
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDateEvent.beam",
+      "Milliseconds": 13.504
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDatePickerCtrl.beam",
+      "Milliseconds": 35.052
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDialog.beam",
+      "Milliseconds": 40.632
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDirDialog.beam",
+      "Milliseconds": 35.048
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDirPickerCtrl.beam",
+      "Milliseconds": 34.44
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDisplay.beam",
+      "Milliseconds": 8.168
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDisplayChangedEvent.beam",
+      "Milliseconds": 11.736
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxDropFilesEvent.beam",
+      "Milliseconds": 13.504
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxEraseEvent.beam",
+      "Milliseconds": 12.692
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxEvent.beam",
+      "Milliseconds": 7.152
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxEvtHandler.beam",
+      "Milliseconds": 16.104
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFileDataObject.beam",
+      "Milliseconds": 4.416
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFileDialog.beam",
+      "Milliseconds": 41.304
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFileDirPickerEvent.beam",
+      "Milliseconds": 13.66
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFilePickerCtrl.beam",
+      "Milliseconds": 34.908
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFindReplaceData.beam",
+      "Milliseconds": 6.696
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFindReplaceDialog.beam",
+      "Milliseconds": 34.76
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFlexGridSizer.beam",
+      "Milliseconds": 18.484
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFocusEvent.beam",
+      "Milliseconds": 12.88
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFont.beam",
+      "Milliseconds": 16.78
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFontData.beam",
+      "Milliseconds": 10.032
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFontDialog.beam",
+      "Milliseconds": 32.592
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFontPickerCtrl.beam",
+      "Milliseconds": 35.004
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFontPickerEvent.beam",
+      "Milliseconds": 13.576
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxFrame.beam",
+      "Milliseconds": 45.9
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGBSizerItem.beam",
+      "Milliseconds": 6.344
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGCDC.beam",
+      "Milliseconds": 18.488
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGLCanvas.beam",
+      "Milliseconds": 31.796
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGLContext.beam",
+      "Milliseconds": 6.184
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGauge.beam",
+      "Milliseconds": 33.708
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGenericDirCtrl.beam",
+      "Milliseconds": 38.116
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsBrush.beam",
+      "Milliseconds": 2.604
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsContext.beam",
+      "Milliseconds": 35.748
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsFont.beam",
+      "Milliseconds": 2.6
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsGradientStops.beam",
+      "Milliseconds": 7.684
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsMatrix.beam",
+      "Milliseconds": 9.072
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsObject.beam",
+      "Milliseconds": 3.72
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsPath.beam",
+      "Milliseconds": 17.336
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsPen.beam",
+      "Milliseconds": 2.616
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGraphicsRenderer.beam",
+      "Milliseconds": 11.72
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGrid.beam",
+      "Milliseconds": 137.22
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridBagSizer.beam",
+      "Milliseconds": 30.808
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellAttr.beam",
+      "Milliseconds": 13.696
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellBoolEditor.beam",
+      "Milliseconds": 6.08
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellBoolRenderer.beam",
+      "Milliseconds": 3.588
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellChoiceEditor.beam",
+      "Milliseconds": 6.024
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellEditor.beam",
+      "Milliseconds": 8.008
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellFloatEditor.beam",
+      "Milliseconds": 5.724
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellFloatRenderer.beam",
+      "Milliseconds": 6.88
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellNumberEditor.beam",
+      "Milliseconds": 6.2
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellNumberRenderer.beam",
+      "Milliseconds": 3.676
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellRenderer.beam",
+      "Milliseconds": 5.076
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellStringRenderer.beam",
+      "Milliseconds": 3.616
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridCellTextEditor.beam",
+      "Milliseconds": 5.512
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridEvent.beam",
+      "Milliseconds": 17.392
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxGridSizer.beam",
+      "Milliseconds": 14.964
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxHelpEvent.beam",
+      "Milliseconds": 14.48
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxHtmlEasyPrinting.beam",
+      "Milliseconds": 13.06
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxHtmlLinkEvent.beam",
+      "Milliseconds": 13.628
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxHtmlWindow.beam",
+      "Milliseconds": 44.944
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxIcon.beam",
+      "Milliseconds": 8.656
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxIconBundle.beam",
+      "Milliseconds": 9.184
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxIconizeEvent.beam",
+      "Milliseconds": 12.42
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxIdleEvent.beam",
+      "Milliseconds": 15.64
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxImage.beam",
+      "Milliseconds": 62.468
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxImageList.beam",
+      "Milliseconds": 14.724
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxInitDialogEvent.beam",
+      "Milliseconds": 11.752
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxJoystickEvent.beam",
+      "Milliseconds": 18.564
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxKeyEvent.beam",
+      "Milliseconds": 21.756
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxLayoutAlgorithm.beam",
+      "Milliseconds": 8.808
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListBox.beam",
+      "Milliseconds": 40.504
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListCtrl.beam",
+      "Milliseconds": 73.256
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListEvent.beam",
+      "Milliseconds": 19.48
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListItem.beam",
+      "Milliseconds": 15.072
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListItemAttr.beam",
+      "Milliseconds": 7.812
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListView.beam",
+      "Milliseconds": 31.064
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxListbook.beam",
+      "Milliseconds": 43.516
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxLocale.beam",
+      "Milliseconds": 19.688
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxLogNull.beam",
+      "Milliseconds": 3.232
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMDIChildFrame.beam",
+      "Milliseconds": 37.432
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMDIClientWindow.beam",
+      "Milliseconds": 28.496
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMDIParentFrame.beam",
+      "Milliseconds": 40.484
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMask.beam",
+      "Milliseconds": 6.38
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMaximizeEvent.beam",
+      "Milliseconds": 11.872
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMemoryDC.beam",
+      "Milliseconds": 18.596
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMenu.beam",
+      "Milliseconds": 37.86
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMenuBar.beam",
+      "Milliseconds": 41.912
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMenuEvent.beam",
+      "Milliseconds": 13.928
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMenuItem.beam",
+      "Milliseconds": 18.396
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMessageDialog.beam",
+      "Milliseconds": 33.752
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMiniFrame.beam",
+      "Milliseconds": 35.876
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMirrorDC.beam",
+      "Milliseconds": 16.104
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMouseCaptureChangedEvent.beam",
+      "Milliseconds": 12.672
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMouseCaptureLostEvent.beam",
+      "Milliseconds": 11.972
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMouseEvent.beam",
+      "Milliseconds": 32.728
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMoveEvent.beam",
+      "Milliseconds": 12.952
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxMultiChoiceDialog.beam",
+      "Milliseconds": 33.792
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxNavigationKeyEvent.beam",
+      "Milliseconds": 15.88
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxNotebook.beam",
+      "Milliseconds": 38.06
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxNotificationMessage.beam",
+      "Milliseconds": 13.804
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxNotifyEvent.beam",
+      "Milliseconds": 6.348
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxOverlay.beam",
+      "Milliseconds": 3.528
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPageSetupDialog.beam",
+      "Milliseconds": 5.372
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPageSetupDialogData.beam",
+      "Milliseconds": 17.372
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPaintDC.beam",
+      "Milliseconds": 16.132
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPaintEvent.beam",
+      "Milliseconds": 12.144
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPalette.beam",
+      "Milliseconds": 7.34
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPaletteChangedEvent.beam",
+      "Milliseconds": 12.876
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPanel.beam",
+      "Milliseconds": 29.248
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPasswordEntryDialog.beam",
+      "Milliseconds": 32.704
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPen.beam",
+      "Milliseconds": 11.228
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPickerBase.beam",
+      "Milliseconds": 32.972
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPopupTransientWindow.beam",
+      "Milliseconds": 29.584
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPopupWindow.beam",
+      "Milliseconds": 30.088
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPostScriptDC.beam",
+      "Milliseconds": 16.228
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPreviewCanvas.beam",
+      "Milliseconds": 27.868
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPreviewControlBar.beam",
+      "Milliseconds": 30.428
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPreviewFrame.beam",
+      "Milliseconds": 35.644
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPrintData.beam",
+      "Milliseconds": 12.412
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPrintDialog.beam",
+      "Milliseconds": 33.2
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPrintDialogData.beam",
+      "Milliseconds": 14.436
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPrintPreview.beam",
+      "Milliseconds": 13.78
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPrinter.beam",
+      "Milliseconds": 9.888
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxPrintout.beam",
+      "Milliseconds": 17.636
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxProgressDialog.beam",
+      "Milliseconds": 34.38
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxQueryNewPaletteEvent.beam",
+      "Milliseconds": 12.8
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxRadioBox.beam",
+      "Milliseconds": 41.36
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxRadioButton.beam",
+      "Milliseconds": 32.216
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxRegion.beam",
+      "Milliseconds": 19.28
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSashEvent.beam",
+      "Milliseconds": 15.024
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSashLayoutWindow.beam",
+      "Milliseconds": 33.704
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSashWindow.beam",
+      "Milliseconds": 32.752
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxScreenDC.beam",
+      "Milliseconds": 15.756
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxScrollBar.beam",
+      "Milliseconds": 34.892
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxScrollEvent.beam",
+      "Milliseconds": 14.716
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxScrollWinEvent.beam",
+      "Milliseconds": 13.096
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxScrolledWindow.beam",
+      "Milliseconds": 40.568
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSetCursorEvent.beam",
+      "Milliseconds": 14.336
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxShowEvent.beam",
+      "Milliseconds": 13.012
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSingleChoiceDialog.beam",
+      "Milliseconds": 34.292
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSizeEvent.beam",
+      "Milliseconds": 13.4
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSizer.beam",
+      "Milliseconds": 49.592
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSizerFlags.beam",
+      "Milliseconds": 8.516
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSizerItem.beam",
+      "Milliseconds": 22.952
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSlider.beam",
+      "Milliseconds": 36.788
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSpinButton.beam",
+      "Milliseconds": 32.46
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSpinCtrl.beam",
+      "Milliseconds": 34.348
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSpinEvent.beam",
+      "Milliseconds": 14.456
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSplashScreen.beam",
+      "Milliseconds": 34.616
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSplitterEvent.beam",
+      "Milliseconds": 16.236
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSplitterWindow.beam",
+      "Milliseconds": 42.724
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStaticBitmap.beam",
+      "Milliseconds": 31.532
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStaticBox.beam",
+      "Milliseconds": 30.556
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStaticBoxSizer.beam",
+      "Milliseconds": 11.86
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStaticLine.beam",
+      "Milliseconds": 30.584
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStaticText.beam",
+      "Milliseconds": 32.524
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStatusBar.beam",
+      "Milliseconds": 38.7
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStdDialogButtonSizer.beam",
+      "Milliseconds": 12.8
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStyledTextCtrl.beam",
+      "Milliseconds": 236.152
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxStyledTextEvent.beam",
+      "Milliseconds": 24.024
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSysColourChangedEvent.beam",
+      "Milliseconds": 11.924
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSystemOptions.beam",
+      "Milliseconds": 7.46
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxSystemSettings.beam",
+      "Milliseconds": 5.064
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTaskBarIcon.beam",
+      "Milliseconds": 7.8
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTaskBarIconEvent.beam",
+      "Milliseconds": 11.72
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTextAttr.beam",
+      "Milliseconds": 22.972
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTextCtrl.beam",
+      "Milliseconds": 60.268
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTextDataObject.beam",
+      "Milliseconds": 5.992
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTextEntryDialog.beam",
+      "Milliseconds": 33.78
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxToggleButton.beam",
+      "Milliseconds": 31.768
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxToolBar.beam",
+      "Milliseconds": 57.988
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxToolTip.beam",
+      "Milliseconds": 5.332
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxToolbook.beam",
+      "Milliseconds": 43.616
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTopLevelWindow.beam",
+      "Milliseconds": 38.716
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTreeCtrl.beam",
+      "Milliseconds": 74.256
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTreeEvent.beam",
+      "Milliseconds": 17.784
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxTreebook.beam",
+      "Milliseconds": 46.568
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxUpdateUIEvent.beam",
+      "Milliseconds": 21.932
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxWebView.beam",
+      "Milliseconds": 54.22
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxWebViewEvent.beam",
+      "Milliseconds": 15.336
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxWindow.beam",
+      "Milliseconds": 119.184
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxWindowCreateEvent.beam",
+      "Milliseconds": 12.944
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxWindowDC.beam",
+      "Milliseconds": 16.008
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxWindowDestroyEvent.beam",
+      "Milliseconds": 13.26
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxXmlResource.beam",
+      "Milliseconds": 21.916
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wx_misc.beam",
+      "Milliseconds": 16.3
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wx_object.beam",
+      "Milliseconds": 37.964
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxe_master.beam",
+      "Milliseconds": 9.16
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxe_server.beam",
+      "Milliseconds": 28.36
+    },
+    {
+      "Beam": "lib/wx-2.7.1/ebin/wxe_util.beam",
+      "Milliseconds": 13.948
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl.beam",
+      "Milliseconds": 14.104
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_b64Bin.beam",
+      "Milliseconds": 18.908
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_b64Bin_scan.beam",
+      "Milliseconds": 3.284
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_eventp.beam",
+      "Milliseconds": 17.736
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_html.beam",
+      "Milliseconds": 5.62
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_lib.beam",
+      "Milliseconds": 51.264
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_otpsgml.beam",
+      "Milliseconds": 6.828
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_old_dom.beam",
+      "Milliseconds": 10.512
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_parser.beam",
+      "Milliseconds": 23.212
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_parser_latin1.beam",
+      "Milliseconds": 204.676
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_parser_list.beam",
+      "Milliseconds": 183.284
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_parser_utf16be.beam",
+      "Milliseconds": 206.512
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_parser_utf16le.beam",
+      "Milliseconds": 206.54
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_parser_utf8.beam",
+      "Milliseconds": 206.26
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sax_simple_dom.beam",
+      "Milliseconds": 8.712
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_scan.beam",
+      "Milliseconds": 218.296
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_sgml.beam",
+      "Milliseconds": 3.876
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_simple.beam",
+      "Milliseconds": 6.608
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_text.beam",
+      "Milliseconds": 3.576
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_ucs.beam",
+      "Milliseconds": 22.672
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_uri.beam",
+      "Milliseconds": 15.672
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_validate.beam",
+      "Milliseconds": 27.452
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xlate.beam",
+      "Milliseconds": 4.076
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xml.beam",
+      "Milliseconds": 4.184
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xml_indent.beam",
+      "Milliseconds": 5.144
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xpath.beam",
+      "Milliseconds": 29.808
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xpath_lib.beam",
+      "Milliseconds": 4.072
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xpath_parse.beam",
+      "Milliseconds": 89.944
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xpath_pred.beam",
+      "Milliseconds": 33.688
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xpath_scan.beam",
+      "Milliseconds": 15.464
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xs.beam",
+      "Milliseconds": 6.2
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xsd.beam",
+      "Milliseconds": 244.44
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xsd_re.beam",
+      "Milliseconds": 4.108
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xsd_re_parse.beam",
+      "Milliseconds": 81.84
+    },
+    {
+      "Beam": "lib/xmerl-2.2.1/ebin/xmerl_xsd_type.beam",
+      "Milliseconds": 73.2
+    }
+  ]
+}

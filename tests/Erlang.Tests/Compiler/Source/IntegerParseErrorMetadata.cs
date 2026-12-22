@@ -5,8 +5,8 @@ internal static class IntegerParseErrorMetadata
     private const string File = "file";
     private const string Line = "line";
     private const string Source = "erlang.erl";
-    private const int BadArgumentWithInfoLine = 13498;
-    private const int ErrorWithInfoLine = 13495;
+    private const int BadArgumentWithInfoLine = 13517;
+    private const int ErrorWithInfoLine = 13514;
 
     internal static Term WithLocation(Term info, bool big = false) => Cons.From(new[]
     {

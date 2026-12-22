@@ -127,7 +127,7 @@ internal static class BeamPositionedBinaryCasePlanChecks
         await BeamPassProbe.Verify(
             "beam_positioned_binary_case_plan",
             source,
-            "809b6c37e9509963b5a1eb85d2d08e92e25afe5ef204d56b9d1d443a98440cf7"
+            "a27e26dc2b781a87e86192934154f401177f6859c3fd23efd86117ccb17ae651"
         );
     }
 

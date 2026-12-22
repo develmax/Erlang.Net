@@ -24,7 +24,7 @@ internal static class BeamLateCallKillOrderChecks
         await BeamPassProbe.Verify(
             "beam_late_call_kill_order",
             source,
-            "46fa38dbc388808210f6a0831036a831910536239d612f2d3d5f110af990d8aa"
+            "45192c590ea415c5780f842ba6187f299258e1c5a1142c8b8ec11ee51c15eaff"
         );
     }
 }

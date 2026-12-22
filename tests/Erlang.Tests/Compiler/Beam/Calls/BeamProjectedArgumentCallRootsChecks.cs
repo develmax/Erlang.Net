@@ -24,7 +24,7 @@ internal static class BeamProjectedArgumentCallRootsChecks
         await BeamPassProbe.Verify(
             "beam_projected_argument_call_roots",
             source,
-            "610d5318033bb80044556097f5934738bdb30937a315792d84e068cb7211c18e"
+            "b57b08bbdf5ffca40b401e6d65b3fa5c85a22ada078f2fcd84b5c89097a7e09a"
         );
     }
 }

@@ -65,7 +65,7 @@ def main():
     runtime = prefix / 'lib/erlang'
     assert runtime.is_dir()
     versions = list((runtime / 'releases').glob('*/OTP_VERSION'))
-    assert any(path.read_text().strip() == '29.1.1' for path in versions)
+    assert any(path.read_text().strip() == '29.2.1' for path in versions)
     binaries = [runtime / 'bin/erl', runtime / 'bin/erlc']
     for name in ['beam.smp', 'erlexec']:
         matches = list(runtime.glob('erts-*/bin/' + name))

@@ -12,8 +12,8 @@ import time
 import uuid
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-VERSION = '29.1.1'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+VERSION = '29.2.1'
 MODULE = 'guest_connected_exit322'
 DRIVER = MODULE + '_driver'
 SESSION_SECONDS = 35
@@ -200,7 +200,7 @@ def main():
             require(sha(raw) == row['Sha256'], 'Exact pinned original reference blob')
         evidence_bytes = args.build_evidence.read_bytes()
         evidence = json.loads(evidence_bytes)
-        require(evidence['SourceCommit'] == PIN and evidence['SourceTag'] == 'OTP-29.1.1' and evidence['SourceBuildCompleted'] is True, 'Pinned source-build evidence')
+        require(evidence['SourceCommit'] == PIN and evidence['SourceTag'] == 'OTP-29.2.1' and evidence['SourceBuildCompleted'] is True, 'Pinned source-build evidence')
         require(Path(evidence['InstalledOtpRoot']).resolve() == otp_root, 'Source-built exact installed root')
         build_log = Path(evidence['SourceBuildLog']).read_bytes()
         require(sha(build_log) == evidence['SourceBuildLogSha256'], 'Actual pinned source-build log')

@@ -25,7 +25,7 @@ internal static class BeamCoveredCallFrameInitializationChecks
         await BeamPassProbe.Verify(
             "beam_covered_call_frame_initialization",
             source,
-            "8a8d5d3e1b8473ea69003b6186be445758527df44e90214259e055a0dfba0718"
+            "c3006aeec1be90c5cf911e5dd32d65095e5c766de6af4aa7e7d7282f0a7c6a72"
         );
     }
 }

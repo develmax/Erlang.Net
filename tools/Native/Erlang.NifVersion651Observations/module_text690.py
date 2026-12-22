@@ -146,7 +146,7 @@ def collect(
                     for beam in selected_beams:
                         checked(beam['Path'], beam['Sha256'])
                     admission = route_dir / 'execution-admission.json'
-                    save(admission, dict(Status=ADMISSION, Pin='ad05823719d77c8faee87348ea39513d4e2f99c5',
+                    save(admission, dict(Status=ADMISSION, Pin='6c3c93a67d57d665c2fe204fcf587cb22eaf328f',
                          Id=NATIVE_CASE, ModuleTextCase690=case['Id'], CallingModule690=case['Module'], Route=route,
                          LibraryPath=str(library), LibrarySha256=image['Library']['Sha256'],
                          BuildReceiptPath=str(native_receipt), BuildReceiptSha256=sha(native_receipt),

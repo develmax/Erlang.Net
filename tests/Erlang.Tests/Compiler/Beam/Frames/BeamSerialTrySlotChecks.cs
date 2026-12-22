@@ -33,7 +33,7 @@ internal static class BeamSerialTrySlotChecks
         await BeamPassProbe.Verify(
             "beam_serial_try_slot",
             source,
-            "b4c910cc29bd3acfb2deaba17d9c60e6b27f870ef96d6a89112982086425c897"
+            "5f77092728e76fc0c3925a9f7785a5ae4603e7793cec08f1dfb31d943e62be86"
         );
     }
 }

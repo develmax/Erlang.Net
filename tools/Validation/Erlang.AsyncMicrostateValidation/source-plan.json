@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "OtpPin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "OtpPin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Inputs": [
     {
       "Path": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/erl_ddll.beam",
@@ -293,7 +293,7 @@
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
       "HashMode": "Raw",
-      "Sha256": "E0A9019CA029EB53D01247D68A87B1E017C448AF12ABAA3474B80BE8DB7C5DD1",
+      "Sha256": "77CB920F1AE75B22BB25E145403906D185CA1463C60A45C9F4098453F2297347",
       "Bytes": 19882
     },
     {
@@ -407,8 +407,8 @@
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/collect.py",
       "HashMode": "Raw",
-      "Sha256": "E1A4A8C7348E48492E1A2E5D0F12D6FD4D94FD207F3A9918BE3051F43B829566",
-      "Bytes": 19557
+      "Sha256": "906E154A9B7A8043E7C36A5E1EF6EC01DFDF1CCCDF21EDB805ECBB4575051A2E",
+      "Bytes": 19559
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/fixtures/async_cross_port1307.erl",
@@ -485,8 +485,8 @@
     {
       "Path": "tools/validate-otp-catalog.ps1",
       "HashMode": "TextLF",
-      "Sha256": "29652E182F9DDDC42706D49CB9B26B161F5A79C3C753F52DFCB47F277AF9402F",
-      "Bytes": 4234
+      "Sha256": "FCF5F20D0FC19F1BDFD57B4D42A853BCCFF506FD9AD0E03C54B1F3248E13C752",
+      "Bytes": 4238
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeBootstrapDriverFrontend.cs",

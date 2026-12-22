@@ -42,7 +42,7 @@ internal static class BeamCheckedCallResultConsChecks
         await BeamPassProbe.Verify(
             "beam_checked_call_result_cons",
             source,
-            "bb28604215a95c0eaeb7d50f120442dda3d92eb48b00ae6b60845b03a928971c"
+            "668d1b2cf4ef378202c9e1e7d7fdd51dc769eb564e26f6919d4e81fdc2b227cd"
         );
 
         await CheckExecution();

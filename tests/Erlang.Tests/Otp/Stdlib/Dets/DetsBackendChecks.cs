@@ -179,6 +179,15 @@ internal static class DetsBackendChecks
         }
         _ = await Execute(runtime, context => runtime.Modules.Call(context, "prim_buffer", "on_load"));
         Progress("Kernel boot completed; starting observer");
+        Term tables = await Execute(runtime, context => runtime.Modules.Call(context, "dets", "all"));
+        Term missing = await Execute(runtime, context => runtime.Modules.Call(
+            context,
+            "dets",
+            "close",
+            Term.A("otp_update_missing_table")
+        ));
+        if (!tables.Equals(Nil.Value) || !missing.Equals(Term.Tuple(Term.A("error"), Term.A("not_owner"))))
+            throw new InvalidOperationException("Unexpected DETS startup state");
         Term actual;
         try
         {

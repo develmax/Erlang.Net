@@ -28,7 +28,7 @@ $report = Get-Content "$artifactRoot/managed-checks.json" -Raw | ConvertFrom-Jso
 if ($report.Architecture -ine $Architecture) { throw 'The checks did not execute in the requested native .NET architecture' }
 python -c "import hashlib,json,pathlib; p=pathlib.Path('tools/Native/Erlang.NifPlatformValidation'); v=json.loads((p/'beam/provenance.json').read_text()); h=lambda q:hashlib.sha256(q.read_bytes()).hexdigest().upper(); assert h(p/'beam/nif_platform_fixture.beam')==v['BeamSha256']; assert h(p/'nif_platform_fixture.erl')==v['ErlangSourceSha256']; assert h(p/'nif_platform_fixture.c')==v['CSourceSha256']; assert h(p/'beam/original.etf')==v['OriginalEtfSha256']"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git "$artifactRoot/otp"
+git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git "$artifactRoot/otp"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 python tools/Native/Erlang.NifPlatformValidation/build-windows-fixture.py --repository . --otp-source "$artifactRoot/otp" --output "$artifactRoot/image" --architecture $Architecture
 if ($LASTEXITCODE) { exit $LASTEXITCODE }

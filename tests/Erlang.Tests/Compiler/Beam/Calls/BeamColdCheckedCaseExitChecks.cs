@@ -30,7 +30,7 @@ internal static class BeamColdCheckedCaseExitChecks
         await BeamPassProbe.Verify(
             "beam_cold_checked_case_exit",
             source,
-            "96d4ec42d182acfca9bee8b168257415dd22094ce92859e106200ffbc419fa99"
+            "105cf9f4bf7bebd54447bbf52698c879b18fdf8bf307498d360db552d12e7ee5"
         );
     }
 }

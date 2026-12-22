@@ -9,7 +9,7 @@ diagnostics = json.loads(Path(__file__).with_name("ManagedCorpusDiagnostics.json
 root = Path(sys.argv[1])
 queue = (root / 'queue.txt').read_text().splitlines()
 rows = json.loads((root / 'report.json').read_text())['Modules']
-manifest = Path(__file__).resolve().parents[3] / 'docs/validation/part-2593-compiler-passes/corpus/all.txt'
+manifest = Path(__file__).resolve().parents[3] / 'tools/Validation/Erlang.BeamCorpus/Baseline/all.txt'
 if sorted(queue) != sorted(manifest.read_text(encoding='utf-8-sig').splitlines()):
     sys.exit(diagnostics["QueueMismatch"])
 if len(set(queue)) != 1366 or sorted(queue) != sorted(r['Beam'].replace(chr(92), '/') for r in rows):

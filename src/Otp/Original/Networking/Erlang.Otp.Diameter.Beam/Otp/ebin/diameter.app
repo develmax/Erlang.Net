@@ -22,7 +22,7 @@
 
 {application, diameter,
  [{description, "Diameter protocol"},
-  {vsn, "2.7.2"},
+  {vsn, "2.7.3"},
   {modules, [
       diameter,diameter_app,diameter_callback,diameter_capx,diameter_config,diameter_config_sup,diameter_codec,diameter_dist,diameter_gen,diameter_lib,diameter_misc_sup,diameter_peer,diameter_peer_fsm,diameter_peer_fsm_sup,diameter_reg,diameter_service,diameter_service_sup,diameter_session,diameter_stats,diameter_sup,diameter_sync,diameter_traffic,diameter_types,diameter_watchdog,diameter_watchdog_sup,diameter_etcp,diameter_etcp_sup,diameter_tcp,diameter_tcp_sup,diameter_sctp,diameter_sctp_sup,diameter_transport,diameter_transport_sup,diameter_gen_base_rfc3588,diameter_gen_base_rfc6733,diameter_gen_base_accounting,diameter_gen_acct_rfc6733,diameter_gen_doic_rfc7683,diameter_gen_relay
       %,diameter_codegen,diameter_exprecs,diameter_dict_scanner,diameter_dict_util,diameter_make,diameter_dict_parser

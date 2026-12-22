@@ -30,7 +30,7 @@ internal static class BeamLiteralJoinCopyOrderChecks
         await BeamPassProbe.Verify(
             "beam_literal_join_copy_order",
             source,
-            "80d6b7b610b95abf960d1842c74c05362f6187307784366798b546016f21451c"
+            "e94f5be26fccfd427e32f6d093fc5cae92ab3c6f60479c4549e159cbfbe321eb"
         );
     }
 }

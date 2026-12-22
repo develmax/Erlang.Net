@@ -24,7 +24,7 @@ internal static class BeamReplacedUnaryCallRootChecks
         await BeamPassProbe.Verify(
             "beam_replaced_unary_call_root",
             source,
-            "54949779d8818c81cb7d3cad3bd926df8c8eb4a9b3f10a3d97ca5185d1438154"
+            "d808bc53ccb79e74ecc936ee33acce0510928db30f32dac11ae856b0e12e563d"
         );
     }
 }

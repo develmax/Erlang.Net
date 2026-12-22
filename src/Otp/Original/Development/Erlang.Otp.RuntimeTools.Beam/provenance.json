@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "runtime_tools",
-  "Version": "2.5",
+  "Version": "2.5.1",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "appmon_info",
@@ -61,7 +60,7 @@
     },
     {
       "Path": "src/scheduler.erl",
-      "Sha256": "1CE2FE155556A2F853A67355F45104B7B228ED708AE8FAD5F9ADAB0F5D55B8C0"
+      "Sha256": "C496CB3088CED52F2EBAC586BD966617AD27DAB8CD6622AE6FFE9D8189CF1482"
     },
     {
       "Path": "src/system_information.erl",
@@ -109,11 +108,11 @@
     },
     {
       "Path": "ebin/runtime_tools.app",
-      "Sha256": "05CC3F1529D441FC49466C8CB15339E8D437C85BC1E86F01509F65351D87D311"
+      "Sha256": "155EE8DA9CA57DED958BA66463D7400A839E5B37732CEC3483F6A8625DA53F65"
     },
     {
       "Path": "ebin/runtime_tools.appup",
-      "Sha256": "DC8506C406358E96069EC61B506A83D75A9424B5465F5BF7928DD03367EECD99"
+      "Sha256": "6AA96C8BA4A407321039CD61D6F6D36DDEB0DF97CFA3C46BEE295DF157A6E4BA"
     },
     {
       "Path": "ebin/runtime_tools.beam",
@@ -125,7 +124,7 @@
     },
     {
       "Path": "ebin/scheduler.beam",
-      "Sha256": "FF7C2AAD938E6FEF33B6B3A0EB93F090510D833A7B22A5F304BFF4C72DFBDEBE"
+      "Sha256": "197C63699CEA70C3956311A7C5AC2457D146A97826985F9A99AAE017B988FACF"
     },
     {
       "Path": "ebin/system_information.beam",
@@ -156,5 +155,6 @@
     "lib/runtime_tools/src/versions.erl",
     "lib/runtime_tools/include/observer_backend.hrl"
   ],
-  "GeneratedReleaseSources": []
+  "GeneratedReleaseSources": [],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

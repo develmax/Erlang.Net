@@ -51,7 +51,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "diam_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "910d9a1d91f3be481d70cb4ac2da83e99396b33d44218a7671a413b7f82d28ce");
+            BeamOtpImageChecks.Require(image, "68e98953d6eff20a82937cb6c0850f15590551cf657a32d0520a6cc169bf1d4a");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,
@@ -82,7 +82,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "ms_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "9c2160a48b00d9ef0192a329a200fed6ab07c07416667527958964add71047c7");
+            BeamOtpImageChecks.Require(image, "39622c5359612ff57de1bb266d8ac0b6a411af7290bb89849ec44f7ae8431c06");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,
@@ -101,7 +101,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "eu_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "c4d60fab15a1e96bf51d79e893c16ff61b3aae15a23f71f5744c96b3159a6f0d");
+            BeamOtpImageChecks.Require(image, "b2d582fd144d0d1912a0e185d4467148385c0fd2748aaf6849c0fbe60915f838");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,
@@ -126,7 +126,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "merl_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "ac757d6a30d6ba0b8a9dd98e58e9b8295c845a7f1bc8c168adf43e12515922a2");
+            BeamOtpImageChecks.Require(image, "05f16f56c6873e655edc794250c6d5e5f916fc5f57ee7a860dfa8b3e8ab7804c");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,
@@ -144,7 +144,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "plain_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "d6732abb5b879ae806f164e754c3223e764c1f7e2a3867d1a991a38f49075d95");
+            BeamOtpImageChecks.Require(image, "9ad3b34751e4d453b8ea53d379a199a11dc0a6fb3323e2a82dfc53dfee326e7c");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,
@@ -162,7 +162,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "ms_many_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "7e9c4ed1dabe41477725ad0af9bcd1fa95269ee012d34877a7949676e53d9785");
+            BeamOtpImageChecks.Require(image, "3e3d53d86b3b4096a25d9ffb3719cbd1b273faa4f45ff975612e58b03cd303a7");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,
@@ -182,7 +182,7 @@ internal static class BeamManagedTransformChecks
                 """;
             const string name = "with_record_probe";
             byte[] image = CodeGeneration.CompileBeamModule(source + "\n", name + ".erl");
-            BeamOtpImageChecks.Require(image, "30ffcaab716529f014d695081113034bf1c22e5dac2b2991f18afee604a3e3e4");
+            BeamOtpImageChecks.Require(image, "f8713d1405d06d9741eab91c783737c8218675fb8424f74077dede115e2dbe14");
             new Parser(source).ParseModule().Register(runtime.Modules);
             await Check(
                 name,

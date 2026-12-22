@@ -27,7 +27,7 @@ internal static class BeamSiblingListProjectionsChecks
         await BeamPassProbe.Verify(
             "beam_sibling_list_projections",
             source,
-            "04a61d8e248807769749f4b8702a25b3c64f657dd295df80e764b8017a0242e0"
+            "8d081cf7106e0d996d70f46e15999a2e0c5b4833df381676db7a9246ce8b0d0a"
         );
     }
 }

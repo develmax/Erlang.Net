@@ -30,7 +30,7 @@ internal static class BeamClosedSelectReturnChecks
         await BeamPassProbe.Verify(
             "beam_closed_select_return",
             source,
-            "7a419d44170e4ee625ccc965fb4bf630d98a89555b35d3924ebf09eac54fa0d0"
+            "6bf4dba4732d10d4a6cc7caaedb2b03103a85ecac526daf4207341423e675492"
         );
     }
 }

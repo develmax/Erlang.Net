@@ -27,7 +27,7 @@ internal static class BeamMapIteratorBranchFrameChecks
         await BeamPassProbe.Verify(
             "beam_map_iterator_branch_frame",
             source,
-            "fb8349d91f926c76d2a418c77d05a02eb7cc4c1bc0d8fa138f4080eac7e4efb6"
+            "6d3cc07201285f3748044b5bfa27474e86f40511e4a4b28ed15e7b7304a53208"
         );
     }
 }

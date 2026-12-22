@@ -29,6 +29,16 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Fetch the pinned Windows prebuild compiler
+        uses: actions/checkout@v7
+        with:
+          ref: dd992d8ef0a0d7ca25dd19f89492c257cc1280c9
+          path: artifacts/prebuild-source
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tools/Validation/Erlang.BeamCorpus
+            licenses
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
@@ -46,7 +56,7 @@ jobs:
       - name: Rebuild assigned modules and compare SHA-256 and complete bytes
         shell: pwsh
         run: |
-          ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation artifacts/library376-official-compiler/installed -OtpRepository artifacts/otp-source -Work artifacts/beam-regression -Shard ${{ matrix.shard }}
+          ./tools/Validation/Erlang.BeamCorpus/Test-Release.ps1 -Installation artifacts/library376-official-compiler/installed -OtpRepository artifacts/otp-source -CompilerRepository artifacts/prebuild-source -Work artifacts/beam-regression -Shard ${{ matrix.shard }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -55,4 +65,8 @@ jobs:
             artifacts/beam-regression/*.json
             artifacts/beam-regression/*.jsonl
             artifacts/beam-regression/queue.txt
+            artifacts/beam-regression/target/*.json*
+            artifacts/beam-regression/target/queue.txt
+            artifacts/beam-regression/prebuilt/*.json*
+            artifacts/beam-regression/prebuilt/queue.txt
           retention-days: 14

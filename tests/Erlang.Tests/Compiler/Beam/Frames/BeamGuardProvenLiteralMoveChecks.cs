@@ -25,7 +25,7 @@ internal static class BeamGuardProvenLiteralMoveChecks
         await BeamPassProbe.Verify(
             "beam_guard_proven_literal_move",
             source,
-            "b51d92b406f2d16cd2d9edff6e4b6aa5157ce5e01380a0cd66e083a85a361f47"
+            "9d7858a9f0f66004972fc96365f5ba04df135bdd6549450d0a8136d9393d2e9d"
         );
     }
 }

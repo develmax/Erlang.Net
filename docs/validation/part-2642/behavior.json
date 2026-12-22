@@ -1,0 +1,135 @@
+{
+  "matched": 16,
+  "total": 16,
+  "results": [
+    {
+      "module": "io",
+      "function": "printable_range",
+      "arity": 0,
+      "equal": true,
+      "expected": "{ok,latin1}",
+      "observed": "{ok,latin1}"
+    },
+    {
+      "module": "io_lib",
+      "function": "format",
+      "arity": 2,
+      "equal": true,
+      "expected": "{ok,[48,48,48,49,55,32,[111,107]]}",
+      "observed": "{ok,[48,48,48,49,55,32,[111,107]]}"
+    },
+    {
+      "module": "io_lib",
+      "function": "format",
+      "arity": 2,
+      "equal": true,
+      "expected": "{ok,[[123,[[111,107],44,[91,[[49],44,[50]],93]],125]]}",
+      "observed": "{ok,[[123,[[111,107],44,[91,[[49],44,[50]],93]],125]]}"
+    },
+    {
+      "module": "io_lib",
+      "function": "format",
+      "arity": 2,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    },
+    {
+      "module": "erl_scan",
+      "function": "string",
+      "arity": 1,
+      "equal": true,
+      "expected": "{ok,{ok,[{\u0027{\u0027,1},{atom,1,ok},{\u0027,\u0027,1},{integer,1,42},{\u0027}\u0027,1},{dot,1}],1}}",
+      "observed": "{ok,{ok,[{\u0027{\u0027,1},{atom,1,ok},{\u0027,\u0027,1},{integer,1,42},{\u0027}\u0027,1},{dot,1}],1}}"
+    },
+    {
+      "module": "erl_scan",
+      "function": "string",
+      "arity": 1,
+      "equal": true,
+      "expected": "{ok,{ok,[{integer,1,1},{\u0027\u002B\u0027,1},{integer,1,2},{dot,1}],1}}",
+      "observed": "{ok,{ok,[{integer,1,1},{\u0027\u002B\u0027,1},{integer,1,2},{dot,1}],1}}"
+    },
+    {
+      "module": "erl_parse",
+      "function": "abstract",
+      "arity": 1,
+      "equal": true,
+      "expected": "{ok,{map,0,[{map_field_assoc,0,{atom,0,a},{integer,0,1}}]}}",
+      "observed": "{ok,{map,0,[{map_field_assoc,0,{atom,0,a},{integer,0,1}}]}}"
+    },
+    {
+      "module": "erl_parse",
+      "function": "abstract",
+      "arity": 1,
+      "equal": true,
+      "expected": "{ok,{bin,0,[{bin_element,0,{integer,0,1},default,default},{bin_element,0,{integer,0,2},default,default},{bin_element,0,{integer,0,3},default,default}]}}",
+      "observed": "{ok,{bin,0,[{bin_element,0,{integer,0,1},default,default},{bin_element,0,{integer,0,2},default,default},{bin_element,0,{integer,0,3},default,default}]}}"
+    },
+    {
+      "module": "erl_parse",
+      "function": "parse_term",
+      "arity": 1,
+      "equal": true,
+      "expected": "{ok,{ok,{ok}}}",
+      "observed": "{ok,{ok,{ok}}}"
+    },
+    {
+      "module": "dets",
+      "function": "info",
+      "arity": 2,
+      "equal": true,
+      "expected": "{ok,undefined}",
+      "observed": "{ok,undefined}"
+    },
+    {
+      "module": "dets",
+      "function": "lookup",
+      "arity": 2,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    },
+    {
+      "module": "dets",
+      "function": "member",
+      "arity": 2,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    },
+    {
+      "module": "dets",
+      "function": "insert",
+      "arity": 2,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    },
+    {
+      "module": "dets",
+      "function": "delete",
+      "arity": 2,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    },
+    {
+      "module": "dets",
+      "function": "first",
+      "arity": 1,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    },
+    {
+      "module": "dets",
+      "function": "sync",
+      "arity": 1,
+      "equal": true,
+      "expected": "{error,badarg}",
+      "observed": "{error,badarg}"
+    }
+  ],
+  "exit": "normal"
+}

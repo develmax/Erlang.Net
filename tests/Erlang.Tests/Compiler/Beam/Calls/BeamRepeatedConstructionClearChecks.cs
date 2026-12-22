@@ -23,7 +23,7 @@ internal static class BeamRepeatedConstructionClearChecks
         await BeamPassProbe.Verify(
             "beam_repeated_construction_clear",
             source,
-            "c6235454344f07217dab5bd625fe1947e2e51258cd7b887bf9c3b1cdaad8d2d8"
+            "9a1ebd4799a6cf267fe98183b02857095c6537748193fc9e84775743196898c5"
         );
     }
 }

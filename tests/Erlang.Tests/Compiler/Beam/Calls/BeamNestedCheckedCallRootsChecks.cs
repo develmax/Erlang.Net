@@ -29,7 +29,7 @@ internal static class BeamNestedCheckedCallRootsChecks
         await BeamPassProbe.Verify(
             "beam_nested_checked_call_roots",
             source,
-            "44d14bce263ffa518afe92bd5ddd085571f754f32934b63fef1df0bb132a5ab6"
+            "77001e1b8fc5d8fbc78206d494a4f9165d56187f0b899a2f96d38abde5947fa7"
         );
     }
 }

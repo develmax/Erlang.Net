@@ -27,7 +27,7 @@ internal static class BeamClosureResultCheckedArgumentChecks
         await BeamPassProbe.Verify(
             "beam_closure_result_checked_argument",
             source,
-            "0c6dad05fd9098c19c2a027a142107ec4186d403e1bb1232660f1ecb5b2cfb90"
+            "9812632b8b6018e47239b074d4fe2c4e126adb28d045c2c46767d8613f792ecc"
         );
     }
 }

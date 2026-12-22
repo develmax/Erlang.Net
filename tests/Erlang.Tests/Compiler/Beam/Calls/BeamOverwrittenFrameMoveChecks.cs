@@ -23,7 +23,7 @@ internal static class BeamOverwrittenFrameMoveChecks
         await BeamPassProbe.Verify(
             "beam_overwritten_frame_move",
             source,
-            "29898e14404383f561f9016a61e0d2479f382f4f46662b2bf39931166caa6ea5"
+            "c4b491d5579faa306ade90ef82702410ea34f41abc650f959652ba0f1568c66d"
         );
     }
 }

@@ -24,7 +24,7 @@ internal static class BeamSharedSavedReturnRootChecks
         await BeamPassProbe.Verify(
             "beam_shared_saved_return_root",
             source,
-            "58cb8c891c569167f174bac13dea19cfa077ec4629bdeeddd305e4233594445e"
+            "f976a046d983d3bbb0c560fc1a66a5bb53f2d766d89325e3f33401736bf603be"
         );
     }
 }

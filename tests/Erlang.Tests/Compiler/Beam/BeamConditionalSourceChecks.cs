@@ -24,22 +24,22 @@ internal static class BeamConditionalSourceChecks
         Reject("-define(X,true). -ifdef(X). -endif(extra).", 63, "{bad,endif}");
 
         // skip_toks/3 only matches the directive prefix while the branch is skipped.
-        Accept("-ifdef(X). -endif(extra).", "60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1");
+        Accept("-ifdef(X). -endif(extra).", "2ce962341a0ab003585745810c191e73f5ada51e829da7556154662b2f10b252");
         Accept(
             "-ifdef(X). -endif(extra). -export([f/0]). f() -> included.",
-            "701933ef8cc3acef7a34f10f1b76f90e15d54ba66ff53bd5b5a9d677efa72335"
+            "07a560d09e12c71969d1550aae7878d3d9141482e22befa57e73e6c3dc9d9533"
         );
 
-        Accept("-define(M(A), A). f() -> ?M(1).", "60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1");
+        Accept("-define(M(A), A). f() -> ?M(1).", "2ce962341a0ab003585745810c191e73f5ada51e829da7556154662b2f10b252");
         Accept(
             "-if(true). f() -> ok. -else. -error(unreachable). -endif.",
-            "60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1"
+            "2ce962341a0ab003585745810c191e73f5ada51e829da7556154662b2f10b252"
         );
-        Accept("-ifdef(NONE). -if(unsupported()). -endif. -endif.", "60a517b0db0fcbcbf7594c51e9b5562b6ac910955e4fbb4b74de9ba83a5643d1");
-        Accept("-define(M(A), A). -export([f/0]). f() -> ?M(1).", "41f2f61c4e3605cce436b73520b975f0324b40828433f403319a54f27f1958e4");
+        Accept("-ifdef(NONE). -if(unsupported()). -endif. -endif.", "2ce962341a0ab003585745810c191e73f5ada51e829da7556154662b2f10b252");
+        Accept("-define(M(A), A). -export([f/0]). f() -> ?M(1).", "be27ba90f7155f35ecc1bac5f69f81d050ed1b9e7171a7b72354bc8560af78a4");
         Accept(
             "-if(true). -export([f/0]). f() -> ok. -else. -error(unreachable). -endif.",
-            "0530ad351a859c4d2a529125982ae8e3b0a9a274d99cc823a7f0e4bccd01b4c2"
+            "6bc6df8984f4dca98630812595cd46b21c21c1ef3aebda64e334db8069a84b3d"
         );
 
         return Task.CompletedTask;

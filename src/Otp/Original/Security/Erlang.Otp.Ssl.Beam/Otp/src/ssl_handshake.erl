@@ -68,6 +68,7 @@
 -export([certify/9,
          certificate_verify/6,
          certificate_verify_signature_algorithm/3,
+         server_key_signature_algorithm/3,
          verify_signature/5,
 	 master_secret/4,
          server_key_exchange_hash/2,
@@ -102,7 +103,7 @@
          available_signature_algs/2,
          available_signature_algs/3,
          cipher_suites/3,
-         select_session/8,
+         select_session/9,
          premaster_secret/2,
          premaster_secret/3,
          premaster_secret/4]).
@@ -395,8 +396,9 @@ certify(Certs, CertDbHandle, CertDbRef,
     ServerName = server_name(SSlOptions, Host, Role),
     [PeerCert | _ChainCerts ] = Certs,
     try
-	PathsAndAnchors  =
-	    ssl_certificate:trusted_cert_and_paths(Certs, CertDbHandle, CertDbRef, PartialChain),
+        PathsAndAnchors  =
+            ssl_certificate:trusted_cert_and_paths(Certs, CertDbHandle, CertDbRef, PartialChain,
+                                                   maps:get(depth, SSlOptions, ?DEFAULT_DEPTH)),
 
 	case path_validate(PathsAndAnchors, ServerName, Role, CertDbHandle, CertDbRef, CRLDbHandle,
                            Version, SSlOptions, ExtInfo) of
@@ -442,24 +444,44 @@ certificate_verify(Signature, PublicKeyInfo, Version,
 %% default signature_algs). Mirrors the TLS-1.3 check in
 %% tls_handshake_1_3:verify_signature_algorithm/2.
 %%--------------------------------------------------------------------
-certificate_verify_signature_algorithm(_HashSign, undefined, _Version) ->
+certificate_verify_signature_algorithm(HashSign, SupportedHashSigns, Version) ->
+    offered_signature_algorithm(HashSign, SupportedHashSigns, Version,
+                                certificate_verify_bad_signature_algorithm).
+
+%%--------------------------------------------------------------------
+-spec server_key_signature_algorithm({atom(), atom()},
+                                     [ssl:sign_scheme() | {atom(), atom()}] | undefined,
+                                     ssl_record:ssl_version()) ->
+          valid | #alert{}.
+%%
+%% Description: RFC 5246 sec 7.4.1.4.1 and RFC 9155 sec 5 - the client
+%% receiving a ServerKeyExchange in (D)TLS 1.2 must abort with
+%% illegal_parameter if the signature uses a hash/signature algorithm that
+%% was not offered in its signature_algs (in particular MD5 or SHA-1, which
+%% are excluded from the default signature_algs). The check is made
+%% before the signature is verified.
+%%--------------------------------------------------------------------
+server_key_signature_algorithm(HashSign, SupportedHashSigns, Version) ->
+    offered_signature_algorithm(HashSign, SupportedHashSigns, Version,
+                                server_key_exchange_bad_signature_algorithm).
+
+offered_signature_algorithm(_HashSign, undefined, _Version, _Reason) ->
     %% No signature_algs configured/advertised (e.g. only pre-TLS-1.2
     %% negotiated) - the peer had no list to violate.
     valid;
-certificate_verify_signature_algorithm(HashSign, SupportedHashSigns, Version)
+offered_signature_algorithm(HashSign, SupportedHashSigns, Version, Reason)
   when ?TLS_GTE(Version, ?TLS_1_2) ->
-    %% Compare against the algorithms advertised in the CertificateRequest,
-    %% i.e. the TLS-1.2 tuple form ({Hash, Sign}, e.g. {sha512, rsa_pss_rsae})
-    %% produced by signature_schemes_1_2/1 - which matches the negotiated
-    %% CertHashSign representation.
+    %% Compare against the algorithms advertised, in the TLS-1.2 tuple
+    %% form ({Hash, Sign}, e.g. {sha512, rsa_pss_rsae}) produced by
+    %% signature_schemes_1_2/1 - which matches the negotiated
+    %% HashSign representation.
     case lists:member(HashSign, ssl_cipher:signature_schemes_1_2(SupportedHashSigns)) of
         true ->
             valid;
         false ->
-            ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER,
-                       {certificate_verify_bad_signature_algorithm, HashSign})
+            ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, {Reason, HashSign})
     end;
-certificate_verify_signature_algorithm(_HashSign, _SupportedHashSigns, _Version) ->
+offered_signature_algorithm(_HashSign, _SupportedHashSigns, _Version, _Reason) ->
     %% Pre-TLS-1.2 uses the fixed md5sha construct, not negotiated schemes.
     valid.
 %%--------------------------------------------------------------------
@@ -1161,11 +1183,13 @@ cipher_suites(Suites, false) ->
 cipher_suites(Suites, true) ->
     Suites.
 
-select_session(SuggestedSessionId, CipherSuites, HashSigns, SessIdTracker, Session0,
+select_session(SuggestedSessionId, CipherSuites, HashSigns, HelloExt,
+               SessIdTracker, Session0,
                Version, SslOpts, CertKeyAlts) ->
     CertKeyPairs = ssl_certificate:available_cert_key_pairs(CertKeyAlts, Version),
-    {SessionId, Resumed} = ssl_session:server_select_session(Version, SessIdTracker, SuggestedSessionId,
-                                                             SslOpts, CertKeyPairs),
+    {SessionId, Resumed} =
+        ssl_session:server_select_session(Version, SessIdTracker, SuggestedSessionId,
+                                          HelloExt, SslOpts, CertKeyPairs),
     case Resumed of
         undefined ->
             %% Select Cert
@@ -1486,7 +1510,7 @@ maybe_add_pre_shared_key(HelloExtensions, TicketData) ->
                                    binders = Binders}},
                      psk_key_exchange_modes =>
                          #psk_key_exchange_modes{
-                            ke_modes = [psk_ke, psk_dhe_ke]}}.
+                            ke_modes = [psk_dhe_ke]}}.
 
 maybe_add_certificate_auths(HelloExtensions,_,_,false) ->
     HelloExtensions;
@@ -1499,14 +1523,16 @@ get_identities_binders(TicketData) ->
 %%
 get_identities_binders([], {Identities, Binders}, _) ->
     {lists:reverse(Identities), lists:reverse(Binders)};
-get_identities_binders([#ticket_data{key = Key,
-                                     identity = Identity,
+get_identities_binders([#ticket_data{identity = Identity,
                                      cipher_suite = {_, HKDF}}|T], {I0, B0}, N) ->
     %% Use dummy binder for proper calculation of packet size when creating
     %% the real binder value.
     Binder = dummy_binder(HKDF),
-    %% Store ticket position in identities
-    tls_client_ticket_store:update_ticket(Key, N),
+    %% Ticket position (N) in the offered identities is carried on the
+    %% #ticket_data{} record itself (pos): manual mode sets it in
+    %% process_user_tickets/3, auto mode sets it when the ticket is taken from
+    %% the store. The server's selected_identity is matched against that pos in
+    %% choose_psk/2, so no shared-store write-back is needed here.
     get_identities_binders(T, {[Identity|I0], [Binder|B0]}, N + 1).
 
 
@@ -1951,6 +1977,12 @@ get_ec_curve(#'OTPSubjectPublicKeyInfo'{
                                                              order = Order,
                                                              cofactor = Cofactor}}}}) ->
     curve_to_atom(Curve, Base, Order, Cofactor);
+get_ec_curve(#'OTPSubjectPublicKeyInfo'{
+                algorithm = #'PublicKeyAlgorithm'{algorithm = ?'id-Ed25519'}}) ->
+    ed25519;
+get_ec_curve(#'OTPSubjectPublicKeyInfo'{
+                algorithm = #'PublicKeyAlgorithm'{algorithm = ?'id-Ed448'}}) ->
+    ed448;
 get_ec_curve(_) ->
     unsupported.
 
@@ -2118,7 +2150,9 @@ extension_value(#psk_key_exchange_modes{ke_modes = Modes}) ->
 extension_value(#certificate_authorities{authorities = Auths}) ->
     Auths;
 extension_value(#cookie{cookie = Cookie}) ->
-    Cookie.
+    Cookie;
+extension_value(#certificate_status{response = Response}) ->
+    Response.
 
 %% Extension value mapping (from decode_extensions/4):
 %%   'false'     - extension absent from ServerHello (maps:get default)
@@ -3042,17 +3076,22 @@ decode_extensions(<<>>, _Version, _MessageType, Acc) ->
     Acc;
 decode_extensions(<<?UINT16(?ALPN_EXT), ?UINT16(ExtLen), ?UINT16(Len),
                     ExtensionData:Len/binary, Rest/binary>>, Version, MessageType, Acc)
-  when Len + 2 =:= ExtLen ->
+  when Len + 2 =:= ExtLen,
+       (MessageType == client_hello orelse
+        MessageType == server_hello orelse
+        MessageType == encrypted_extensions) ->
     ALPN = #alpn{extension_data = ExtensionData},
     assert_unique_extension(alpn, Acc),
     decode_extensions(Rest, Version, MessageType, Acc#{alpn => ALPN});
 decode_extensions(<<?UINT16(?NEXTPROTONEG_EXT), ?UINT16(Len),
-                    ExtensionData:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    ExtensionData:Len/binary, Rest/binary>>, Version, MessageType, Acc)
+  when MessageType == client_hello; MessageType == server_hello ->
     NextP = #next_protocol_negotiation{extension_data = ExtensionData},
     assert_unique_extension(next_protocol_negotiation, Acc),
     decode_extensions(Rest, Version, MessageType, Acc#{next_protocol_negotiation => NextP});
 decode_extensions(<<?UINT16(?RENEGOTIATION_EXT), ?UINT16(Len),
-                    Info:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    Info:Len/binary, Rest/binary>>, Version, MessageType, Acc)
+  when MessageType == client_hello; MessageType == server_hello ->
     RenegotiateInfo = case Len of
 			  1 ->  % Initial handshake
 			      Info; % should be <<0>> will be matched in handle_renegotiation_info
@@ -3069,13 +3108,15 @@ decode_extensions(<<?UINT16(?RENEGOTIATION_EXT), ?UINT16(Len),
 
 decode_extensions(<<?UINT16(?SRP_EXT), ?UINT16(Len), ?BYTE(SRPLen),
                     SRP:SRPLen/binary, Rest/binary>>, Version, MessageType, Acc)
-  when Len == SRPLen + 1 ->
+  when Len == SRPLen + 1, MessageType == client_hello ->
     assert_unique_extension(srp, Acc),
     decode_extensions(Rest, Version, MessageType, Acc#{srp => #srp{username = SRP}});
 
 decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc)
-  when ?TLS_LT(Version, ?TLS_1_2) ->
+                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc)
+  when ?TLS_LT(Version, ?TLS_1_2),
+       (MessageType == client_hello orelse
+        MessageType == certificate_request) ->
     SignAlgoListLen = Len - 2,
     <<?UINT16(SignAlgoListLen), SignAlgoList/binary>> = ExtData,
     HashSignAlgos = [{ssl_cipher:hash_algorithm(Hash), ssl_cipher:sign_algorithm(Sign)} ||
@@ -3086,7 +3127,8 @@ decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_EXT), ?UINT16(Len),
                                #hash_sign_algos{hash_sign_algos =
                                                     HashSignAlgos}});
 decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, ?TLS_1_2=Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, ?TLS_1_2 = Version, MessageType, Acc) when
+      MessageType == client_hello; MessageType == certificate_request->
     SignSchemeListLen = Len - 2,
     <<?UINT16(SignSchemeListLen), SignSchemeList/binary>> = ExtData,
     HashSigns = decode_sign_alg(Version, SignSchemeList),
@@ -3096,7 +3138,8 @@ decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_EXT), ?UINT16(Len),
                                #hash_sign_algos{
                                   hash_sign_algos = HashSigns}});
 decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, ?TLS_1_3=Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, ?TLS_1_3 = Version, MessageType, Acc) when
+      MessageType == client_hello; MessageType == certificate_request ->
     SignSchemeListLen = Len - 2,
     <<?UINT16(SignSchemeListLen), SignSchemeList/binary>> = ExtData,
     SignSchemes = decode_sign_alg(Version, SignSchemeList),
@@ -3106,7 +3149,8 @@ decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_EXT), ?UINT16(Len),
                                #signature_algorithms{
                                   signature_scheme_list = SignSchemes}});
 decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_CERT_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) when
+      MessageType == client_hello; MessageType == certificate_request ->
     SignSchemeListLen = Len - 2,
     <<?UINT16(SignSchemeListLen), SignSchemeList/binary>> = ExtData,
     %% Ignore unknown signature algorithms
@@ -3125,22 +3169,24 @@ decode_extensions(<<?UINT16(?SIGNATURE_ALGORITHMS_CERT_EXT), ?UINT16(Len),
                       Acc#{signature_algs_cert =>
                                #signature_algorithms_cert{
                                   signature_scheme_list = SignSchemes}});
-
 decode_extensions(<<?UINT16(?USE_SRTP_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) when
+      MessageType == client_hello; MessageType == server_hello;
+      MessageType == encrypted_extensions->
     <<?UINT16(ProfilesLen), ProfilesBin:ProfilesLen/binary,
       ?BYTE(MKILen), MKI:MKILen/binary>> = ExtData,
     Profiles = [P || <<P:2/binary>> <= ProfilesBin],
     assert_unique_extension(use_srtp, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{use_srtp =>
-                              #use_srtp{
-                                 protection_profiles = Profiles,
-                                 mki = MKI}});
-
+                               #use_srtp{
+                                  protection_profiles = Profiles,
+                                  mki = MKI}});
 decode_extensions(<<?UINT16(?ELLIPTIC_CURVES_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc)
-  when ?TLS_LT(Version, ?TLS_1_3) ->
+                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc)
+  when ?TLS_LT(Version, ?TLS_1_3),
+       (MessageType == client_hello orelse
+        MessageType == server_hello) ->
     <<?UINT16(_), EllipticCurveList/binary>> = ExtData,
     %% Ignore unknown curves
     Pick = fun(Enum) ->
@@ -3157,9 +3203,10 @@ decode_extensions(<<?UINT16(?ELLIPTIC_CURVES_EXT), ?UINT16(Len),
                       Acc#{elliptic_curves =>
                                #elliptic_curves{elliptic_curve_list =
                                                     EllipticCurves}});
-
 decode_extensions(<<?UINT16(?ELLIPTIC_CURVES_EXT), ?UINT16(Len),
-		       ExtData:Len/binary, Rest/binary>>, ?TLS_1_3=Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, ?TLS_1_3 = Version, MessageType, Acc) when
+      MessageType == client_hello;
+      MessageType == encrypted_extensions->
     <<?UINT16(_), GroupList/binary>> = ExtData,
     %% Ignore unknown curves
     Pick = fun(Enum) ->
@@ -3176,9 +3223,9 @@ decode_extensions(<<?UINT16(?ELLIPTIC_CURVES_EXT), ?UINT16(Len),
                       Acc#{elliptic_curves =>
                                #supported_groups{supported_groups =
                                                      SupportedGroups}});
-
 decode_extensions(<<?UINT16(?EC_POINT_FORMATS_EXT), ?UINT16(Len),
-                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) when
+      MessageType == client_hello; MessageType == server_hello ->
     <<?BYTE(_), ECPointFormatList/binary>> = ExtData,
     ECPointFormats = binary_to_list(ECPointFormatList),
     assert_unique_extension(ec_point_formats, Acc),
@@ -3186,28 +3233,40 @@ decode_extensions(<<?UINT16(?EC_POINT_FORMATS_EXT), ?UINT16(Len),
                       Acc#{ec_point_formats =>
                                #ec_point_formats{ec_point_format_list =
                                                      ECPointFormats}});
-
 decode_extensions(<<?UINT16(?SNI_EXT), ?UINT16(Len),
-                    Rest/binary>>, Version, MessageType, Acc) when Len == 0 ->
+                    Rest/binary>>, Version, MessageType, Acc) when
+      Len == 0,
+      (MessageType == server_hello orelse
+       MessageType == encrypted_extensions) ->
     assert_unique_extension(sni, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{sni => #sni{hostname = ""}}); %% Server may send an empty SNI
 
 decode_extensions(<<?UINT16(?SNI_EXT), ?UINT16(Len),
-                ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) when
+      MessageType == client_hello;
+      MessageType == server_hello;
+      MessageType == encrypted_extensions ->
     <<?UINT16(_), NameList/binary>> = ExtData,
     assert_unique_extension(sni, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{sni => dec_sni(NameList)});
 
-decode_extensions(<<?UINT16(?MAX_FRAGMENT_LENGTH_EXT), ?UINT16(1), ?BYTE(MaxFragEnum), Rest/binary>>,
-                  Version, MessageType, Acc) ->
+decode_extensions(<<?UINT16(?MAX_FRAGMENT_LENGTH_EXT), ?UINT16(1),
+                    ?BYTE(MaxFragEnum), Rest/binary>>,
+                  Version, MessageType, Acc) when MessageType == client_hello;
+                                                  MessageType == server_hello;
+                                                  MessageType == encrypted_extensions ->
     %% RFC 6066 Section 4
     assert_unique_extension(max_frag_enum, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{max_frag_enum => #max_frag_enum{enum = MaxFragEnum}});
 decode_extensions(<<?UINT16(?SUPPORTED_VERSIONS_EXT), ?UINT16(Len),
-                       ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) when Len > 2 ->
+                    ExtData:Len/binary, Rest/binary>>, Version,
+                  MessageType, Acc) when Len > 2,
+                                         (MessageType == client_hello orelse
+                                          MessageType == server_hello orelse
+                                          MessageType == hello_retry_request) ->
     <<?BYTE(_),Versions/binary>> = ExtData,
     assert_unique_extension(client_hello_versions, Acc),
     decode_extensions(Rest, Version, MessageType,
@@ -3216,8 +3275,11 @@ decode_extensions(<<?UINT16(?SUPPORTED_VERSIONS_EXT), ?UINT16(Len),
                                   versions = decode_versions(Versions)}});
 
 decode_extensions(<<?UINT16(?SUPPORTED_VERSIONS_EXT), ?UINT16(Len),
-                       ?BYTE(Major), ?BYTE(Minor), Rest/binary>>, Version, MessageType, Acc)
-  when Len =:= 2 ->
+                    ?BYTE(Major), ?BYTE(Minor), Rest/binary>>, Version, MessageType, Acc)
+  when Len =:= 2,
+       (MessageType == client_hello orelse
+        MessageType == server_hello orelse
+        MessageType == hello_retry_request) ->
     assert_unique_extension(server_hello_selected_version, Acc),
     %% Decode any version — RFC 8446 §4.2.1 requires the client to
     %% abort with illegal_parameter if this is not TLS 1.3; that check
@@ -3227,7 +3289,7 @@ decode_extensions(<<?UINT16(?SUPPORTED_VERSIONS_EXT), ?UINT16(Len),
                                #server_hello_selected_version{selected_version = {Major, Minor}}});
 
 decode_extensions(<<?UINT16(?KEY_SHARE_EXT), ?UINT16(Len),
-                       ExtData:Len/binary, Rest/binary>>,
+                    ExtData:Len/binary, Rest/binary>>,
                   Version, MessageType = client_hello, Acc) ->
     <<?UINT16(_),ClientShares/binary>> = ExtData,
     assert_unique_extension(key_share, Acc),
@@ -3262,7 +3324,8 @@ decode_extensions(<<?UINT16(?KEY_SHARE_EXT), ?UINT16(Len),
                                   selected_group = tls_v1:enum_to_group(Group)}});
 
 decode_extensions(<<?UINT16(?PSK_KEY_EXCHANGE_MODES_EXT), ?UINT16(Len),
-                       ExtData:Len/binary, Rest/binary>>, Version, MessageType, Acc) ->
+                    ExtData:Len/binary, Rest/binary>>,
+                  Version, MessageType, Acc) when MessageType == client_hello ->
     <<?BYTE(PLen),KEModes:PLen/binary>> = ExtData,
     assert_unique_extension(psk_key_exchange_modes, Acc),
     decode_extensions(Rest, Version, MessageType,
@@ -3271,7 +3334,7 @@ decode_extensions(<<?UINT16(?PSK_KEY_EXCHANGE_MODES_EXT), ?UINT16(Len),
                                   ke_modes = decode_psk_key_exchange_modes(KEModes)}});
 
 decode_extensions(<<?UINT16(?PRE_SHARED_KEY_EXT), ?UINT16(Len),
-                       ExtData:Len/binary, Rest/binary>>,
+                    ExtData:Len/binary, Rest/binary>>,
                   Version, MessageType = client_hello, Acc) ->
     <<?UINT16(IdLen),Identities:IdLen/binary,?UINT16(BLen),Binders:BLen/binary>> = ExtData,
     assert_unique_extension(pre_shared_key, Acc),
@@ -3293,7 +3356,7 @@ decode_extensions(<<?UINT16(?PRE_SHARED_KEY_EXT), ?UINT16(Len),
                                   binder_length = BLen + 2}}
                      );
 decode_extensions(<<?UINT16(?PRE_SHARED_KEY_EXT), ?UINT16(Len),
-                       ExtData:Len/binary, Rest/binary>>,
+                    ExtData:Len/binary, Rest/binary>>,
                   Version, MessageType = server_hello, Acc) ->
     <<?UINT16(Identity)>> = ExtData,
     assert_unique_extension(pre_shared_key, Acc),
@@ -3305,7 +3368,9 @@ decode_extensions(<<?UINT16(?PRE_SHARED_KEY_EXT), ?UINT16(Len),
 decode_extensions(<<?UINT16(?COOKIE_EXT), ?UINT16(Len), ?UINT16(CookieLen),
                     Cookie:CookieLen/binary, Rest/binary>>,
                   Version, MessageType, Acc)
-  when Len == CookieLen + 2 ->
+  when Len == CookieLen + 2,
+       (MessageType == client_hello orelse
+        MessageType == hello_retry_request) ->
     assert_unique_extension(cookie, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{cookie => #cookie{cookie = Cookie}});
@@ -3315,8 +3380,12 @@ decode_extensions(<<?UINT16(?COOKIE_EXT), ?UINT16(Len), ?UINT16(CookieLen),
 %% with empty "extension_data" in the extended server hello.
 decode_extensions(<<?UINT16(?STATUS_REQUEST), ?UINT16(Len),
                     _ExtensionData:Len/binary, Rest/binary>>, Version,
-                    MessageType = server_hello, Acc)
-  when Len =:= 0 ->
+                  MessageType, Acc)
+  when Len =:= 0,
+       (MessageType == client_hello orelse
+        MessageType == server_hello orelse
+        MessageType == certificate_request orelse
+        MessageType == certificate) ->
     assert_unique_extension(status_request, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{status_request => undefined});
@@ -3325,34 +3394,36 @@ decode_extensions(<<?UINT16(?STATUS_REQUEST), ?UINT16(Len),
 %% RFC6066.
 decode_extensions(<<?UINT16(?STATUS_REQUEST), ?UINT16(Len),
                     CertStatus:Len/binary, Rest/binary>>, Version,
-                    MessageType, Acc) ->
+                  MessageType, Acc) ->
     case CertStatus of
         <<?BYTE(?CERTIFICATE_STATUS_TYPE_OCSP),
           ?UINT24(OCSPLen),
           ASN1OCSPResponse:OCSPLen/binary>> ->
             assert_unique_extension(status_request, Acc),
             decode_extensions(Rest, Version, MessageType,
-                      Acc#{status_request => #certificate_status{response = ASN1OCSPResponse}});
+                              Acc#{status_request => #certificate_status{response = ASN1OCSPResponse}});
         _Other ->
             decode_extensions(Rest, Version, MessageType, Acc)
     end;
 
 decode_extensions(<<?UINT16(?EARLY_DATA_EXT), ?UINT16(0), Rest/binary>>,
-                  Version, MessageType, Acc) ->
+                  Version, MessageType, Acc) when MessageType == client_hello;
+                                                  MessageType == encrypted_extensions ->
     assert_unique_extension(early_data, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{early_data => #early_data_indication{}});
 
 decode_extensions(<<?UINT16(?EARLY_DATA_EXT), ?UINT16(4), ?UINT32(MaxSize),
                     Rest/binary>>,
-                  Version, MessageType, Acc) ->
+                  Version, new_session_ticket = MessageType, Acc) ->
     assert_unique_extension(early_data, Acc),
     decode_extensions(Rest, Version, MessageType,
                       Acc#{early_data =>
                                #early_data_indication_nst{indication = MaxSize}});
 decode_extensions(<<?UINT16(?CERTIFICATE_AUTHORITIES_EXT), ?UINT16(Len),
                     CertAutsExt:Len/binary, Rest/binary>>,
-                  Version, MessageType, Acc) ->
+                  Version, MessageType, Acc) when MessageType == client_hello;
+                                                  MessageType == certificate_request ->
     CertAutsLen = Len - 2,
     <<?UINT16(CertAutsLen), EncCertAuts/binary>> = CertAutsExt,
     assert_unique_extension(certificate_authorities, Acc),
@@ -3738,8 +3809,10 @@ validate_cipher_suite(CipherSuite, ClientCipherSuites) ->
     end.
 
 validate_application_protocol(_, undefined) ->
-    %% Server sent ALPN protocol not requested by client
-    throw(?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, unexpected_alpn));
+    %% Server sent an ALPN extension the client did not request at all.
+    %% RFC 5246 7.4.1.4: an unrequested extension MUST be rejected with
+    %% unsupported_extension (matches the TLS-1.3 client, RFC 8446 4.2).
+    throw(?ALERT_REC(?FATAL, ?UNSUPPORTED_EXTENSION, unexpected_alpn));
 validate_application_protocol(Alpn, ClientAlpn) ->
     case lists:member(Alpn, ClientAlpn) of
         true -> ok;

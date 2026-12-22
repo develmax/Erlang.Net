@@ -29,7 +29,7 @@ internal static class BeamProjectedListAfterCallChecks
         await BeamPassProbe.Verify(
             "beam_projected_list_after_call",
             source,
-            "3cf9f77d33e6b68a07cd0b3a44d85a3160d75423b81ca8f138095e87bf5e696d"
+            "4d6014fad1ae505e55a3701318fe53efde43cd67671227a91e5940745fcba9b0"
         );
     }
 }

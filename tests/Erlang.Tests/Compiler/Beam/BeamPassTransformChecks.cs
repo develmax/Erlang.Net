@@ -20,7 +20,7 @@ internal static class BeamPassTransformChecks
                 """;
             BeamOtpImageChecks.Require(
                 CodeGeneration.CompileBeamModule(source + "\n", "core_selected.erl"),
-                "fd8d0be0989b1ab1c3bc2b661b9727f80d5268896e238148783dbb7c48c259de"
+                "dcee3a87196247addda8501dada7422a2906f27de78c8ec3e7fd5fa3cfee7021"
             );
         }
 
@@ -34,7 +34,7 @@ internal static class BeamPassTransformChecks
                 """;
             BeamOtpImageChecks.Require(
                 CodeGeneration.CompileBeamModule(source + "\n", "core_twice.erl"),
-                "28ab2c6de975e3d75bed7aebcfac07fb7f5cd00dbed795c70ff1985de86a0936"
+                "cb7fae13ff258ef68925871f7266d5d609e83627fdf8d802c0acf95e99063a74"
             );
         }
 
@@ -47,7 +47,7 @@ internal static class BeamPassTransformChecks
                 """;
             BeamOtpImageChecks.Require(
                 CodeGeneration.CompileBeamModule(source + "\n", "core_disabled.erl"),
-                "8f79ad59450275002d74568ea4a318571d188ee7078b4cbe9649e3f13f482f5d"
+                "a160bbb1bef207648085dc6df222b99be1c2c263898aed148f6c05ce47babec2"
             );
         }
 
@@ -70,7 +70,7 @@ internal static class BeamPassTransformChecks
                 """;
             BeamOtpImageChecks.Require(
                 CodeGeneration.CompileBeamModule(source + "\n", "probe_merl.erl"),
-                "f91ef94390d975fd64ca4da6b74461e1ab55870a8750848cf5b1a3e2cdaa1307"
+                "1736a1b983f5ec0e67778a0c5200eafe9f6f548bf95dedbd24b95c9829451ff5"
             );
         }
 
@@ -93,7 +93,7 @@ internal static class BeamPassTransformChecks
                 """;
             BeamOtpImageChecks.Require(
                 CodeGeneration.CompileBeamModule(source + "\n", "probe_columns.erl"),
-                "4d36da5d03f738647bb00194b09106c38b27740e3e0278c29ff91ff9a6b566f1"
+                "ceac1a0f9ad9449de3d7aca556a0b41d95ea7d7738f6e3558160e2b69e927c90"
             );
         }
 
@@ -106,7 +106,7 @@ internal static class BeamPassTransformChecks
                 """;
             BeamOtpImageChecks.Require(
                 CodeGeneration.CompileBeamModule(source + "\n", "probe_no_columns.erl"),
-                "c8e9e95d23460f512cd962e5df3a83c25988067b7d3fff5e218e8855a055991b"
+                "31710053b2c65b114c4a49addd90334fb4109fc5827c3f14eca257ac01a38be7"
             );
         }
 

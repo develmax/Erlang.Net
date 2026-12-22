@@ -39,7 +39,7 @@ internal static class BeamTaggedEntryTryFrameChecks
         await BeamPassProbe.Verify(
             "beam_tagged_entry_try_frame",
             source,
-            "8f5d916eef34e0a13781386456d72c211f221438d238ffdf00252d26a93dfdef"
+            "8be58d10834795febefb5e83d387b067d351f86bade26abbb12e62a78e17c09f"
         );
 
         await CheckExecution();

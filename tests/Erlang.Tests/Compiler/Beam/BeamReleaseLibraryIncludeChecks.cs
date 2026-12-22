@@ -34,7 +34,7 @@ internal static class BeamReleaseLibraryIncludeChecks
             WriteHeader("beam_library", "special");
             WriteHeader("other_library", "other");
             var profile = new BeamReleaseBuildProfile(
-                "10.0.6",
+                "10.0.10",
                 "/release/" + FileName,
                 "/release",
                 [],

@@ -13,7 +13,7 @@ args=parser.parse_args();r=Path(args.repository).resolve();tool=r/'tools/Native/
 assert Path(__file__).resolve().parent==tool and os.name=='nt'
 assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()==args.expected_head
 planpath=tool/'source-plan.json';assert hashlib.sha256(planpath.read_bytes()).hexdigest().upper()==args.source_plan_sha256.upper()
-plan=json.loads(planpath.read_bytes());assert plan['PinnedCommit']=='ad05823719d77c8faee87348ea39513d4e2f99c5' and plan['SealState']=='FINAL_SOURCE_BOUND_NOT_EXECUTED'
+plan=json.loads(planpath.read_bytes());assert plan['PinnedCommit']=='6c3c93a67d57d665c2fe204fcf587cb22eaf328f' and plan['SealState']=='FINAL_SOURCE_BOUND_NOT_EXECUTED'
 assert plan['OptionalProtocols']['queue593']['Observer']=='resource_queue593'
 assert plan['OptionalProtocols']['queue593']['StockModules']==['timer']
 def check_source593():
@@ -32,7 +32,7 @@ def save(p,d):p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
 def load(n,p):
  s=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 helpers=r/'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts';inv=load('queue533inventory',helpers/'bounded_inventory.py');owner=load('queue533owner',helpers/'owned.py')
-provider=Path(args.provider_admission).resolve();assert sha(provider)==args.provider_sha256.upper();p=json.loads(provider.read_bytes());assert p['SourceCommit']=='ad05823719d77c8faee87348ea39513d4e2f99c5';installed=Path(p['InstalledOtpRoot']);manifest=Path(p['ExecutionManifestPath']);assert sha(manifest)==p['ExecutionManifestSha256'];expected={x['Path'].replace('\\','/'):x['Sha256'] for x in json.loads(manifest.read_bytes())};before=inv.inventory(installed);assert before==expected and len(before)==6427;save(out/'provider-before.json',before)
+provider=Path(args.provider_admission).resolve();assert sha(provider)==args.provider_sha256.upper();p=json.loads(provider.read_bytes());assert p['SourceCommit']=='6c3c93a67d57d665c2fe204fcf587cb22eaf328f';installed=Path(p['InstalledOtpRoot']);manifest=Path(p['ExecutionManifestPath']);assert sha(manifest)==p['ExecutionManifestSha256'];expected={x['Path'].replace('\\','/'):x['Sha256'] for x in json.loads(manifest.read_bytes())};before=inv.inventory(installed);assert before==expected and len(before)==6427;save(out/'provider-before.json',before)
 base=Path(args.retained_original).resolve();assert sha(base/'completion.json')==args.retained_completion_sha256.upper();completion=json.loads((base/'completion.json').read_bytes());assert completion['AllSelectedPassed'] and completion['OriginalExecuted'] and not completion['ManagedExecuted'];br=base/'build-family1/build-receipt.json';build=json.loads(br.read_bytes());dso=base/'build-family1/resource529.dll';assert sha(dso)==build['LibrarySha256'] and build['CompileExitCode']==build['LinkExitCode']==0
 assert build['Status']=='RESOURCE529_WINDOWS_BUILD_COMPLETE' and build['Variant']=='family1' and build['PinnedCommit']==plan['PinnedCommit']
 assert sha(br.parent/'fixture.c')==build['CompiledSourceSha256']==build['NativeSourceSha256']==plan['Variants']['family1']['NativeSourceSha256']

@@ -25,7 +25,7 @@ internal static class BeamClearedCallProjectionCopyChecks
         await BeamPassProbe.Verify(
             "beam_cleared_call_projection_copy",
             source,
-            "67944e602235828299d602fe59fc9b0b501c4c4cd671edf9ddc76e2a2db7ab9b"
+            "82b65082513be9fd716def011a511e650e2a675760d6d9e7dab906a91b866415"
         );
     }
 }

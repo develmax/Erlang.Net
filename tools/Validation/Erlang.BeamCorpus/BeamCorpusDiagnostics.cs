@@ -1,7 +1,7 @@
 internal static class BeamCorpusDiagnostics
 {
     internal const string Usage =
-        "Usage: Erlang.BeamCorpus <OTP-29.1.1 installation> <report.json> [public-key-asn1-headers [otp-source-headers]] [--modules-file <path>] [--jobs <count>]";
+        "Usage: Erlang.BeamCorpus <OTP-29.2.1 installation> <report.json> [public-key-asn1-headers [otp-source-headers]] [--modules-file <path>] [--jobs <count>]";
     internal const string GenerateAsn1Usage =
         "       Erlang.BeamCorpus --generate-asn1 <schema> <output-directory> [ber|per|uper|jer] [option ...] [-I directory ...]";
     internal const string GeneratePassSourcesUsage =

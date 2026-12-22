@@ -24,7 +24,7 @@ internal static class BeamCheckedConsResultOrderChecks
         await BeamPassProbe.Verify(
             "beam_checked_cons_result_order",
             source,
-            "a5beb6a4508391697d0609dcf5e7b37f1149ec747eb64dcddc8161b28ea0eef7"
+            "fc09e17357324383ed7a45231cc7246bdfd6fa1276bb07983a8ad37545416bd1"
         );
     }
 }

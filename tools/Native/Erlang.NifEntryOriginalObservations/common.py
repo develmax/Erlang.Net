@@ -1,7 +1,7 @@
 """Hash-bound original native-entry stages; no managed runtime execution."""
 import argparse,hashlib,importlib.util,json,os,subprocess,sys,threading,time
 from pathlib import Path
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL='tools/Native/Erlang.NifEntryOriginalObservations'
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest().upper()
 def read(path):return json.loads(Path(path).read_bytes())

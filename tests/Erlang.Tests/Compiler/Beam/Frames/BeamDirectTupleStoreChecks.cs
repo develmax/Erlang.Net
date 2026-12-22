@@ -23,7 +23,7 @@ internal static class BeamDirectTupleStoreChecks
         await BeamPassProbe.Verify(
             "beam_direct_tuple_store",
             source,
-            "df6ccdd9684818bc9872ecd1cb95e319ce416a17a8e4665a081bc88354902536"
+            "bf34e98c170bf3084ce08f92bafcda13bd64f3c48db573b9fa7cf3f9217e4b68"
         );
     }
 }

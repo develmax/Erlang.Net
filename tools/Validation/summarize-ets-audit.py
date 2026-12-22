@@ -15,7 +15,7 @@ def require(condition, message):
         raise SystemExit(message)
 
 provenance = json.loads((directory / "provenance.json").read_text(encoding="utf-8-sig"))
-require(provenance["Baseline"] == "OTP-29.1.1" and provenance["Commit"] == "ad05823719d77c8faee87348ea39513d4e2f99c5", "Wrong OTP baseline")
+require(provenance["Baseline"] == "OTP-29.2.1" and provenance["Commit"] == "6c3c93a67d57d665c2fe204fcf587cb22eaf328f", "Wrong OTP baseline")
 ets_sha = next(row["Sha256"] for row in provenance["Inputs"] if row["Path"].endswith("/ebin/ets.beam"))
 library_sha = digest(runner.parent / "Erlang.Otp.Stdlib.dll")
 runtime_sha = digest(runner.parent / "Erlang.Runtime.dll")

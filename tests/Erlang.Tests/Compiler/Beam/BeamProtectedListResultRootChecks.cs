@@ -50,7 +50,7 @@ internal static class BeamProtectedListResultRootChecks
         await BeamPassProbe.Verify(
             "beam_protected_list_result_root",
             source,
-            "11a9a2cb450dc2e868e1a6aef6d98252a11e4c3320f67806b94bb57267a82a5d"
+            "b44a0b2d586be63cfd2066797a873c11de8f8254ebbf6379f655e3d576a9cb8a"
         );
 
         await CheckExecution();

@@ -15,7 +15,7 @@ args=parser.parse_args();r=Path(args.repository).resolve();tool=r/'tools/Native/
 assert Path(__file__).resolve().parent==tool and os.name=='nt'
 assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()==args.expected_head
 planpath=tool/'source-plan.json';assert hashlib.sha256(planpath.read_bytes()).hexdigest().upper()==args.source_plan_sha256.upper()
-plan=json.loads(planpath.read_bytes());assert plan['PinnedCommit']=='ad05823719d77c8faee87348ea39513d4e2f99c5' and plan['SealState']=='FINAL_SOURCE_BOUND_NOT_EXECUTED'
+plan=json.loads(planpath.read_bytes());assert plan['PinnedCommit']=='6c3c93a67d57d665c2fe204fcf587cb22eaf328f' and plan['SealState']=='FINAL_SOURCE_BOUND_NOT_EXECUTED'
 assert plan['OptionalProtocols']['queue593']['Observer']=='resource_queue593'
 assert plan['OptionalProtocols']['queue593']['StockModules']==['timer']
 def check_source593():

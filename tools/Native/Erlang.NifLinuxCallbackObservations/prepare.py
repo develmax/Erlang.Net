@@ -48,7 +48,7 @@ def main():
  project_header_rows=project_headers552(R,H)
  if a.reuse_n1_bridge_receipt:
   parent=Path(a.reuse_n1_bridge_receipt).resolve();assert H(parent)==a.approved_n1_bridge_receipt_sha256.upper()
-  proof=J(parent);assert proof['Status']=='VERSION651_LINUX_BRIDGE_BUILD' and proof['Pin']=='ad05823719d77c8faee87348ea39513d4e2f99c5' and proof['SubjectHead']==a.expected_head and proof['NativeLoaded'] is False
+  proof=J(parent);assert proof['Status']=='VERSION651_LINUX_BRIDGE_BUILD' and proof['Pin']=='6c3c93a67d57d665c2fe204fcf587cb22eaf328f' and proof['SubjectHead']==a.expected_head and proof['NativeLoaded'] is False
   bridge=Path(proof['BridgePath']).resolve();assert bridge.is_relative_to(parent.parent) and H(bridge)==proof['BridgeSha256']
   sources=[R/'tools/Native/Erlang.NifNativeBackend/native'/x for x in ['nif_bridge_exports.c','nif_bridge_varargs.c','nif_bridge_pthread_control.c']]
   assert {Path(x['Path']).resolve() for x in proof['Sources']}=={x.resolve() for x in sources}

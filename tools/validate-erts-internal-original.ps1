@@ -9,10 +9,10 @@ $repository = Split-Path $PSScriptRoot -Parent
 Push-Location $repository
 try {
     $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-    if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or
-        $profile.ReleaseVersion -cne '29.1.1' -or -not $profile.EveryExtractedFileMatchesArchive -or
+    if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or
+        $profile.ReleaseVersion -cne '29.2.1' -or -not $profile.EveryExtractedFileMatchesArchive -or
         (Get-FileHash -LiteralPath $profile.ExecutionManifestPath).Hash -cne $profile.ExecutionManifestSha256) {
-        throw 'The OTP 29.1.1 provider is not admitted'
+        throw 'The OTP 29.2.1 provider is not admitted'
     }
     $inventory = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
     $closure = @($inventory | Where-Object {

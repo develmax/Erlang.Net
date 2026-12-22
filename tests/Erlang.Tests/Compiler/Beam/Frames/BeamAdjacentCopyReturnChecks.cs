@@ -21,7 +21,7 @@ internal static class BeamAdjacentCopyReturnChecks
         await BeamPassProbe.Verify(
             "beam_adjacent_copy_return",
             source,
-            "1c8f1a017a865ba1133cc18742dca6e3417a28b86ec5f9222374039c03d8e096"
+            "b874a0561c1ca7873c59a4ebcca2791a171feba87fca15b52fd5a60c3fa69889"
         );
     }
 }

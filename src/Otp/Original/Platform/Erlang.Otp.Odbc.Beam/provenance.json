@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "odbc",
-  "Version": "2.17.1",
+  "Version": "2.17.3",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "odbc",
@@ -15,27 +14,27 @@
   "Files": [
     {
       "Path": "ebin/odbc.app",
-      "Sha256": "97584743B387A86D91E684E14E2311830BB2B34B6A86D9C4309AD18AE9A82E73"
+      "Sha256": "DC2C392B398A71114EC7FBD77EAF8035CEC174C5229440DCEEAA305252893CAA"
     },
     {
       "Path": "ebin/odbc.appup",
-      "Sha256": "2A7BB95E385169E7C6645C5C5B46E3542C30ECA858CCD3D9796013DDC8393EDE"
+      "Sha256": "0B2D7AB99C7ABB0C566BFA98936844B3F4324F407C0F526DF419581A68176B09"
     },
     {
       "Path": "ebin/odbc.beam",
-      "Sha256": "7830D857641C35AD0491C89212AB124003281C27103D280FD151BA9460EEA8BC"
+      "Sha256": "F0573B1171E248DA40C56DB1CCE9AA625061E68FAE1FCF333068974744E173CA"
     },
     {
       "Path": "ebin/odbc_app.beam",
-      "Sha256": "6B723C0D68D19037FA216599B9AE950F96A8F5000FAE7E54D657FC11CC4B9844"
+      "Sha256": "CA62E230F872E020828E64FDF1EA91C30D9C9FDE75336E1C0911B9725B0877F4"
     },
     {
       "Path": "ebin/odbc_sup.beam",
-      "Sha256": "A94A5933132C17C600EA1C79DC40799133D72E9DC816806003295706CAEF0911"
+      "Sha256": "C68519BCB9C696E6BEAB556D919B4D74F904B0907C7C93CA33138F638A4F8E8D"
     },
     {
       "Path": "src/odbc.erl",
-      "Sha256": "58BEDCEDFC8667BCC0DFADF82236BD04B5A366DC82C0D9C0DFDD356CD0176C80"
+      "Sha256": "06DD84371459DE1818DA3A5597400E5FFE63D098573A3B4968EC2F81A26FBCE8"
     },
     {
       "Path": "src/odbc_app.erl",
@@ -43,7 +42,7 @@
     },
     {
       "Path": "src/odbc_internal.hrl",
-      "Sha256": "825A10E6FA1FA4DB108301FA99B5AEAB42F45F885C9AF62415F8D9A0801D2D46"
+      "Sha256": "69D756FB9269CA10094DBFA9B86FB686FB7C3314C6E3B15102AB80CA8621D8AD"
     },
     {
       "Path": "src/odbc_sup.erl",
@@ -66,5 +65,6 @@
   "PinnedSupportMatches": [],
   "GeneratedSupportFiles": [],
   "AdditionalInstalledImages": [],
-  "ExcludedNativeProducerFiles": []
+  "ExcludedNativeProducerFiles": [],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

@@ -3,7 +3,7 @@ import argparse, hashlib, importlib.util, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 sys.dont_write_bytecode=True
 TOOL=Path(__file__).resolve().parent
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
 def save(p,v):Path(p).write_text(json.dumps(v,indent=2)+'\n',encoding='utf-8')
 def need(v,m):

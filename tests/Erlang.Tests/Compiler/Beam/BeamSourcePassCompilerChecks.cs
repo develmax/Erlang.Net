@@ -24,7 +24,7 @@ internal static class BeamSourcePassCompilerChecks
         string large = "-module(large_tokens).\n-export([size/0]).\nsize() -> tuple_size({" + fields + "}).\n";
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamModule(large, "large_tokens.erl"),
-            "39410cd6c2433d7b099e54f29cf90939de5269574e38ddcabf97ca1b21e2eff6"
+            "fadf96cfeb6e77bf45d2ff7193f4adda03accd18cb4257d1222c6307e7f2a5a3"
         );
 
         DirectoryInfo directory = Directory.CreateTempSubdirectory("erlang-source-pass-");
