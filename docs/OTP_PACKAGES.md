@@ -1,5 +1,7 @@
 # OTP application packages
 
+For user applications see [OTP applications in .erlproj](ERLANG_SDK.md#otp-applications-in-erlproj). ErlangOtp selects implementations of OTP modules. ErlangApplicationDependency declares requirements in an application descriptor. ProjectReference and PackageReference deliver user application assets.
+
 The local feed targets .NET 10 and OTP 29.2.1. All examples use version 0.1.0. Configure the feed in NuGet.Config before opening the project. Use a fresh NUGET_PACKAGES directory when replacing a local build with the same version.
 
 ## Select modules in the application

@@ -17,12 +17,13 @@ internal sealed class OtpExport(string output)
         files.Add(module, path);
     }
 
-    internal void Save()
+    internal IReadOnlyDictionary<string, string> Images()
     {
         foreach (var key in requiredImages)
             if (!availableImages.Contains(key))
                 throw new InvalidDataException(SdkDiagnostics.MissingBeam + key.Name);
-        File.WriteAllLines(Path.Combine(output, "otp-files.txt"), files.Values);
+
+        return files;
     }
 
     private static string Family(MetadataReader metadata, TypeDefinition catalog)

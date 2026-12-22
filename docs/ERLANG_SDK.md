@@ -25,6 +25,69 @@ dotnet run --project Demo/Demo.erlproj
 dotnet pack Maths/Maths.erlproj -c Release -o packages
 ```
 
+## OTP applications in .erlproj
+
+Copy [SdkApplications](../examples/SdkApplications) into a workspace configured with the local feed. A project owns one OTP application. The price library supplies [src/pricing.app.src](../examples/SdkApplications/price/src/pricing.app.src). The shop executable opts in by name alone.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangBackend>Both</ErlangBackend>
+    <ErlangApplicationName>shop</ErlangApplicationName>
+    <Version>3.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../price/price.erlproj" />
+  </ItemGroup>
+</Project>
+```
+
+Run from the copied directory. Use a fresh output path. Only the last command needs an OTP installation.
+
+```powershell
+dotnet publish shop/shop.erlproj -c Release -p:ErlangHost=Both -o out
+dotnet out/shop.dll --erlang-backend=clr
+dotnet out/shop.dll --erlang-backend=beam
+erl -noshell -pa out/otp/lib/pricing-1.2.3/ebin out/otp/lib/shop-3.0.0/ebin -config out/otp/sys -eval 'ok=application:load(pricing),ok=application:load(shop),{ok,customer}=application:get_env(pricing,mode),42=shop:main(),halt().'
+```
+
+### Inputs and generated files
+
+| Project input | SDK item | Destination below lib/&lt;app&gt;-&lt;vsn&gt; |
+|---|---|---|
+| src/*.app.src | ErlangAppSource | ebin/&lt;app&gt;.app |
+| include/** | ErlangHeader | include/**, usable with -include_lib("pricing/include/price.hrl"). |
+| priv/** | ErlangPriv | priv/**, including nested arbitrary data |
+| ebin/** | ErlangEbin | ebin/**, with .app reserved for generation |
+| config/** | ErlangConfig | config/**, with *.config also merged into the host sys.config |
+
+One UTF-8 descriptor may supply a literal `{application,pricing,[{vsn,"1.2.3"},{env,[{limit,7}]}]}.`. The file stem supplies the default name. An explicit name must match the application atom. Use simple lowercase-initial module and application identifiers. ErlangApplicationVersion takes precedence over a literal vsn, then project Version supplies the fallback. The NuGet PackageVersion is independent. The SDK regenerates modules from project sources and named ebin BEAM files, retains other metadata including registered, env and mod, and checks callback ownership. Prebuilt images are resources for OTP. Supply ErlangSource for automatic .NET module registration.
+
+Use standard MSBuild Remove, Update or Include operations to customize resources. Relative LogicalPath is rooted inside the selected resource directory. An extra Include without LogicalPath uses its filename.
+
+```xml
+<ItemGroup>
+  <ErlangPriv Remove="priv/local/**" />
+  <ErlangPriv Include="../shared/prices.csv" LogicalPath="data/prices.csv" />
+  <ErlangApplicationDependency Include="pricing" Version="1.2.3" />
+  <ErlangApplicationDependency Include="crypto" External="true" />
+  <ErlangApplicationDependency Include="metrics" Optional="true" />
+</ItemGroup>
+```
+
+### Dependencies and configuration
+
+ProjectReference or PackageReference delivers code and resources. Direct application providers extend applications, which defaults to kernel and stdlib when omitted. A library can defer missing requirements to its executable. ErlangApplicationDependency adds a requirement or constrains an existing one by exact OTP version. It does not install packages. External allows a host-provided application, as assumed for kernel and stdlib. Optional records optional_applications. Included applications keep their distinct role. The SDK rejects cycles, conflicting providers, mismatched versions, duplicate ownership and missing required applications in executables.
+
+Single and Unified carry the application index and resources under erlang/net10.0. Split stores them with each implementation. Identical sibling resources are combined once. For the example, pack price and replace its ProjectReference with `<PackageReference Include="Demo.Price" Version="[2.0.0]" />` after adding the package directory to the feed.
+
+The build and .NET publish directories contain lib, a dependency-ordered applications.json and, when configured, sys.config. Otp places generated BEAM images in each owner's ebin. Both repeats the application tree with those images below otp. Unowned images keep the flat ebin layout. Projects without a descriptor or application name can consume dependencies without generating their own .app.
+
+Each *.config contains one literal list such as `[{pricing,[{mode,customer}]}].`. Files apply in dependency order and then by case-insensitive relative path within each application. Later keys override earlier values. The example keeps limit 8 from the library and replaces mode with customer. The original files ship too. Keep secrets outside these inputs.
+
+The .NET host installs a build-time snapshot of local application metadata and merged settings before main. Rebuild for changes. It uses available controller or environment exports, supplying missing application:get_env/2,3, application:get_key/2, code:lib_dir/1 and code:priv_dir/1 lookups. Configuration for external applications travels in sys.config for OTP. Loading metadata does not start callbacks or supervision trees. There is no general rebar preprocessing, config script execution or bundled ERTS release.
+
 ## Validate a private feed
 
 From the repository root with the SDK pinned in global.json, run
@@ -86,7 +149,7 @@ The SDK checks the effective exports of the application's own sources. Clr gener
 | ErlangDefaultBackend | Chooses Clr or Beam for dual-format modules. A launch option overrides this default for modules with both implementations. |
 | ErlangModuleOverride | Executable item with Include set to a user module and Backend set to Clr or Beam. Controls split delivery and takes precedence over the launch option. Missing child packages fail restore. Unavailable implementations in ordinary packages fail at startup. |
 | ErlangOtp | With Erlang.Otp.Sdk, declare a library requirement or override an inherited OTP backend in the host. See [transitive restore](OTP_PACKAGES.md#pass-requirements-through-nuget). |
-| ErlangHost | DotNet by default. Otp exports standalone ebin files. Both adds otp/ebin alongside the .NET host. Use a fresh output directory. |
+| ErlangHost | DotNet by default. Otp exports BEAM files in ebin or application-specific lib directories. Both adds an otp subtree alongside the .NET host. Use a fresh output directory. |
 | ErlangPackageLayout | Single, Unified or Split. If omitted, the SDK infers Single or Unified from the effective source backends. |
 | ErlangLibraryBackend | Default delivery policy for user library catalogs. Choose Clr, Beam or Both. Inherits ErlangBackend in Erlang applications. |
 
@@ -239,6 +302,6 @@ See [before](validation/part-2655/both.md), [after](validation/part-2655/optimiz
 
 ## Boundaries
 
-Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output consists of the participating BEAM images. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
+Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output includes participating BEAM images and declared application resources. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
 
 The compiler and CLR assembly share the existing Erlang.Compiler namespace. Recompile consumers that referenced moved types directly in an earlier Erlang.Compiler.dll. Source definitions, local functions and module fingerprints retain the canonical representation. The parser, compiler passes, CLI and Roslyn stay outside ordinary SDK application output.

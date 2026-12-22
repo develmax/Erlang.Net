@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2657 - OTP application resources in .erlproj
+
+The language SDK builds an application tree from one descriptor or an explicit application name per project. Project and package references carry resources, application dependencies and headers. A two-project example runs on CLR, BEAM on .NET and installed ERTS. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
 ## Part 2656 - SDK entry discovery, build tasks and package layouts
 
 The console template uses export-based entry discovery. Both SDKs ship the same MSBuild task library. Single, Unified and Split have explicit validation. [Evidence](validation/part-2656/README.md)

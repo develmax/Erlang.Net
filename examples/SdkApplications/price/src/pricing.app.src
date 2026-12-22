@@ -1,0 +1,7 @@
+{application, pricing, [
+  {vsn,"1.2.3"},
+  {description,"Catalog"},
+  {modules,[]},
+  {applications,[kernel,stdlib]},
+  {env,[{limit,7}, {options,#{currency => usd}}]}
+]}.

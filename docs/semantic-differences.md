@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2657 - OTP application resources in .erlproj
+
+The SDK accepts a literal descriptor and literal configuration lists. It rebuilds the module list and validates dependency versions. The .NET host reads a build-time configuration snapshot for delivered applications. It supplies a limited set of missing lookups without starting callbacks. ERTS reads the exported files and handles its own application lifecycle. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
 ## Part 2656 - SDK entry discovery, build tasks and package layouts
 
 Console entry discovery is a .NET SDK convention. It does not start an OTP application or supervision tree. A Unified assembly can mix single-format modules. [Evidence](validation/part-2656/README.md)

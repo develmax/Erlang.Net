@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2657 - OTP application resources in .erlproj
+
+The compiler parses literal application terms at build time. The generated host decodes ETF through the runtime. The task assembly maps the resulting manifest into MSBuild items. No new package or installed OTP dependency is required to build. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
 ## Part 2656 - SDK entry discovery, build tasks and package layouts
 
 Both SDKs carry Erlang.Build.Tasks from one build project. The MSBuild host supplies the framework and utilities assemblies. Custom builds can reference the standalone private package. [Evidence](validation/part-2656/README.md)

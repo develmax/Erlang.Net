@@ -6,4 +6,5 @@
   <UsingTask TaskName="Erlang.Build.Tasks.GeneratePublishReport" AssemblyFile="$(_ErlangTasksAssembly)" />
   <UsingTask TaskName="Erlang.Build.Tasks.ValidatePackageLayout" AssemblyFile="$(_ErlangTasksAssembly)" />
   <UsingTask TaskName="Erlang.Build.Tasks.RunSdkTool" AssemblyFile="$(_ErlangTasksAssembly)" />
+  <UsingTask TaskName="Erlang.Build.Tasks.ReadApplicationFiles" AssemblyFile="$(_ErlangTasksAssembly)" />
 </Project>

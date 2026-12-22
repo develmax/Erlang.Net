@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2657 - OTP application resources in .erlproj
+
+Exercise application start, stop, restart and included application ownership against the OTP controller. Keep boot scripts, ERTS release packaging and test and IDE integration as separate work. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
 ## Part 2656 - SDK entry discovery, build tasks and package layouts
 
 Integrate OTP application resource declarations, configuration and priv assets with pure Erlang projects. Treat lifecycle and full ERTS releases as separate follow-up work. [Evidence](validation/part-2656/README.md)

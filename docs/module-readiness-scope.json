@@ -302,6 +302,7 @@
         "The Windows corpus exercises a finite set of inputs. Independent source programs, unselected external transforms, build options outside this set and other targets need further comparison."
       ],
       "Implemented": [
+        "Part 2657 reads one terminated literal term for SDK application descriptors and configuration. No OTP export change.",
         "Windows OTP 29.1.1 produced 1,366 individually compiled and initialized C# modules on the default stack. Four direct sample calls and 30 P1 observations matched. Full execution parity is unverified.",
         "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
         "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",

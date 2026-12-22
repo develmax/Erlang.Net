@@ -92,6 +92,17 @@ public sealed partial class Parser
         return e;
     }
 
+    /// <summary>Read one dot-terminated data term without executing Erlang code.</summary>
+    public Term ParseLiteralTerm()
+    {
+        var expression = ParseExpression(false);
+        ExpectFormTerminator();
+        if (Current.Kind != LexerTokenKinds.EndOfInput)
+            throw Error(ParserDiagnostics.UnexpectedTrailingToken);
+
+        return AttributeLiteral.Normalize(expression, 0);
+    }
+
     public ModuleDefinition ParseModule()
     {
         string? module = null;

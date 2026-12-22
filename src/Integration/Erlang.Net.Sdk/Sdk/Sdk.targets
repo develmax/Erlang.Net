@@ -37,6 +37,16 @@
     </PropertyGroup>
     <MakeDir Directories="$(_ErlangDir)" />
     <ItemGroup>
+      <_Plan Include="Application|$(ErlangApplicationName)|$(ErlangApplicationVersion)|$(Version)|$(ProjectAssetsFile)|$(TargetFramework)" />
+      <_Plan Include="@(ErlangAppSource->'Descriptor|%(FullPath)')" />
+      <_Plan Include="@(ErlangApplicationDependency->'Dependency|%(Identity)|%(Version)|%(External)|%(Optional)')" />
+      <_Plan Include="@(_AppProjects->'Local|%(FullPath)')" />
+      <_Plan Include="@(_ResolvedProjectReferencePaths->'Project|%(FullPath)|%(MSBuildSourceProjectFile)')" />
+      <_Plan Include="@(_AppPackages->'Package|%(Identity)')" />
+      <_Plan Include="@(ErlangPriv->'Asset|%(FullPath)|priv|%(LogicalPath)')" />
+      <_Plan Include="@(ErlangHeader->'Asset|%(FullPath)|include|%(LogicalPath)')" />
+      <_Plan Include="@(ErlangConfig->'Asset|%(FullPath)|config|%(LogicalPath)')" />
+      <_Plan Include="@(ErlangEbin->'Asset|%(FullPath)|ebin|%(LogicalPath)')" />
       <_Plan Include="Output|$(OutputType)|$(ErlangEntryPoint)|$(ErlangDefaultBackend)|$(ErlangHost)|$(ErlangFamily)|$(PackageVersion)" />
       <_Plan Include="@(ErlangSource->'Source|%(FullPath)|%(Backend)|%(DefaultBackend)')" />
       <_Plan Include="@(ErlangModuleOverride->'Override|%(Identity)|%(Backend)')" />
@@ -46,7 +56,7 @@
     <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(_ErlangTool)" Arguments="$(_ErlangDir)plan.txt" />
     <ItemGroup>
       <Compile Include="$(_ErlangDir)Project.g.cs" />
-      <Compile Include="$(MSBuildThisFileDirectory)Program.cs.txt" Condition="'$(OutputType)' == 'Exe'" />
+      <Compile Include="$(MSBuildThisFileDirectory)Program.cs.txt;$(MSBuildThisFileDirectory)ApplicationResources.cs.txt" Condition="'$(OutputType)' == 'Exe'" />
       <Compile Include="@(_ErlangClr->'$(_ErlangDir)%(Filename).erl.g.cs')" />
       <EmbeddedResource Include="@(_ErlangBeam->'$(_ErlangDir)%(Filename).beam')">
         <LogicalName>erlang.%(Filename).beam</LogicalName>
@@ -56,21 +66,6 @@
       <FileWrites Include="$(_ErlangDir)*" />
     </ItemGroup>
   </Target>
-  <Target Name="PublishErlangImages" AfterTargets="ComputeFilesToPublish" Condition="'$(ErlangHost)' != 'DotNet'">
-    <ReadLinesFromFile File="$(IntermediateOutputPath)erlang/otp-files.txt">
-      <Output TaskParameter="Lines" ItemName="_OtpFiles" />
-    </ReadLinesFromFile>
-    <PropertyGroup>
-      <_OtpRoot Condition="'$(ErlangHost)' == 'Both'">otp/</_OtpRoot>
-    </PropertyGroup>
-    <ItemGroup>
-      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'$(ErlangHost)' == 'Otp'" />
-      <ResolvedFileToPublish Include="@(_OtpFiles)">
-        <RelativePath>$(_OtpRoot)ebin/%(Filename)%(Extension)</RelativePath>
-        <CopyToPublishDirectory>Always</CopyToPublishDirectory>
-        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-      </ResolvedFileToPublish>
-    </ItemGroup>
-  </Target>
+  <Import Project="Application.targets" />
   <Import Project="Split.targets" />
 </Project>

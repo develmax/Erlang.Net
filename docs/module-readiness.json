@@ -359,7 +359,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
-      "Sha256": "D484EB40CF5D9CFD5C7A2A207B027B18A79AB99A58BAC285AC6E1F1459F06159"
+      "Sha256": "3A8EC10A46499C8CE2BCC279D8C55539E0A63606BC4206BABF2EC629EC58B10B"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Records/NativeRecordPattern.cs",
@@ -35147,6 +35147,7 @@
       "Project": "src/Compiler/Erlang.Compiler",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2657 reads one terminated literal term for SDK application descriptors and configuration. No OTP export change.",
         "Windows OTP 29.1.1 produced 1,366 individually compiled and initialized C# modules on the default stack. Four direct sample calls and 30 P1 observations matched. Full execution parity is unverified.",
         "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
         "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",

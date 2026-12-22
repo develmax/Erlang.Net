@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2657 - OTP application resources in .erlproj
+
+Partially compatible with OTP 29.2.1. The focused ERTS check loads generated application specs, reads modules, dependencies, map and binary configuration values, reads a nested private file and executes the example. The .NET host checks application metadata and environment lookups on both backends. No controller lifecycle equivalence is claimed. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
 ## Part 2656 - SDK entry discovery, build tasks and package layouts
 
 An explicit ErlangEntryPoint retains priority. Without one, the application must export a unique main/1 or, in its absence, a unique main/0. Unspecified library layouts retain ordinary packing. [Evidence](validation/part-2656/README.md)

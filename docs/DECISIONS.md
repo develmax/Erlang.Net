@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2657 - OTP application resources in .erlproj
+
+Store relative application metadata next to local outputs and in each implementation package. Preserve original resource files. Resolve the application graph before compilation for include_lib and emit the same dependency order for host data and OTP publication. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
 ## Part 2656 - SDK entry discovery, build tasks and package layouts
 
 Discover the entry point from effective module exports. Keep compiler processes isolated and share restore, layout and report tasks across SDKs. [Evidence](validation/part-2656/README.md)

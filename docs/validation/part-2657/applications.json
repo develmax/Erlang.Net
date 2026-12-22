@@ -1,0 +1,63 @@
+[
+  {
+    "Name": "pricing",
+    "Version": "1.2.3",
+    "Modules": [
+      "price"
+    ],
+    "Files": [
+      "config/base.config",
+      "ebin/pricing.app",
+      "include/price.hrl",
+      "priv/data/info.txt"
+    ],
+    "Dependencies": [
+      {
+        "Name": "kernel",
+        "Version": "",
+        "External": false,
+        "Optional": false
+      },
+      {
+        "Name": "stdlib",
+        "Version": "",
+        "External": false,
+        "Optional": false
+      }
+    ],
+    "DirectoryName": "lib/pricing-1.2.3"
+  },
+  {
+    "Name": "shop",
+    "Version": "3.0.0",
+    "Modules": [
+      "shop"
+    ],
+    "Files": [
+      "config/sys.config",
+      "ebin/shop.app",
+      "priv/info.txt"
+    ],
+    "Dependencies": [
+      {
+        "Name": "kernel",
+        "Version": "",
+        "External": false,
+        "Optional": false
+      },
+      {
+        "Name": "stdlib",
+        "Version": "",
+        "External": false,
+        "Optional": false
+      },
+      {
+        "Name": "pricing",
+        "Version": "",
+        "External": false,
+        "Optional": false
+      }
+    ],
+    "DirectoryName": "lib/shop-3.0.0"
+  }
+]

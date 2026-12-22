@@ -43,6 +43,7 @@ try
         throw new InvalidDataException(SdkDiagnostics.Settings);
     if (executable && !discover && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
         throw new InvalidDataException(SdkDiagnostics.Entry);
+    var applications = new Applications(rows, output, executable);
     foreach (string[] row in rows.Where(row => row[0] == "Source"))
     {
         string path = row[1];
@@ -60,7 +61,12 @@ try
         string[] includes = [Path.GetFullPath("include")];
         if (mode != "Beam")
         {
-            string source = CodeGeneration.CompileModuleFile(path, out var exports, includeDirectories: includes);
+            string source = CodeGeneration.CompileModuleFile(
+                path,
+                out var exports,
+                otpLibraryDirectory: applications.LibraryPath,
+                includeDirectories: includes
+            );
             if (discover)
                 CollectMain(name, exports);
             File.WriteAllText(Path.Combine(output, name + ".erl.g.cs"), source);
@@ -68,7 +74,7 @@ try
         }
         if (mode != "Clr")
         {
-            byte[] image = CodeGeneration.CompileBeamFile(path, includeDirectories: includes);
+            byte[] image = CodeGeneration.CompileBeamFile(path, otpLibraryDirectory: applications.LibraryPath, includeDirectories: includes);
             if (discover)
             {
                 var exports = Erlang.BeamFile.Read(image).Exports.Select(e => (e.Name, e.Arity));
@@ -114,6 +120,7 @@ try
             .OfType<string>()
             .Distinct(StringComparer.Ordinal)
             .Order(StringComparer.Ordinal);
+        code.AppendLine($"    internal static readonly string ApplicationData = {JsonSerializer.Serialize(applications.StartupData)};");
         code.AppendLine($"    internal const string Entry = {JsonSerializer.Serialize(entry)};");
         code.AppendLine($"    internal static readonly string[] Libraries = {JsonSerializer.Serialize(libraries)};");
     }
@@ -123,7 +130,7 @@ try
     code.AppendLine("}");
     File.WriteAllText(Path.Combine(output, "Project.g.cs"), code.ToString());
 
-    otp?.Save();
+    applications.Save(otp?.Images());
 
     return 0;
 }

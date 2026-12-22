@@ -10,5 +10,10 @@
           Condition="'$(MSBuildProjectExtension)' != '.csproj'" />
   <ItemGroup>
     <ErlangSource Include="src/**/*.erl" />
+    <ErlangAppSource Include="src/*.app.src" />
+    <ErlangPriv Include="priv/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+    <ErlangHeader Include="include/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+    <ErlangConfig Include="config/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+    <ErlangEbin Include="ebin/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

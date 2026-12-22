@@ -78,6 +78,8 @@ try
     Term? result = null;
     var worker = runtime.Spawn(async context =>
     {
+        if (SdkModuleCatalog.ApplicationData.Length != 0)
+            await SdkApplicationResources.Install(runtime, context, SdkModuleCatalog.ApplicationData);
         result = await runtime.Modules.Call(context, entry[0], entry[1], parameters);
 
         return Nil.Value;
