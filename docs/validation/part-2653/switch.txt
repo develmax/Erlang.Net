@@ -1,0 +1,9 @@
+PASS first Local 3
+PASS identical packed dependencies
+PASS second Package 3
+PASS third Mixed 3
+PASS fourth Local 3
+PASS indirect lists/Beam,queue/Beam
+PASS diamond queue/Managed
+PASS local/package conflict rejected
+PASS pinned lists/Clr,queue/Clr

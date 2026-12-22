@@ -36,14 +36,8 @@ internal static class OtpPackages
         foreach (var name in modules.Keys.ToArray())
         {
             string path = paths[name];
-            using var reader = new PEReader(File.OpenRead(path));
-            MetadataReader metadata = reader.GetMetadataReader();
-            if (metadata.GetString(metadata.GetAssemblyDefinition().Name) != Generated + name)
-                throw new InvalidDataException(path);
-            var type = metadata.TypeDefinitions.Select(metadata.GetTypeDefinition)
-                .Single(t => metadata.GetString(t.Namespace) == "Erlang.Generated"
-                    && t.Attributes.HasFlag(TypeAttributes.Public));
-            modules[name] = modules[name] with { ClrType = metadata.GetString(type.Name) };
+            using var stream = File.OpenRead(path);
+            modules[name] = modules[name] with { ClrType = ReadType(name, stream) };
         }
         File.WriteAllText(catalog, JsonSerializer.Serialize(modules));
         foreach (var group in modules.GroupBy(p => p.Value.App))
@@ -54,58 +48,129 @@ internal static class OtpPackages
             {
                 variants.Add(family + ".Managed");
                 if (group.Key is not ("Stdlib" or "Kernel"))
-                    Save(family + ".Managed", [Prefix + "Kernel.Managed"], []);
+                    Save(
+                        root,
+                        feed,
+                        family + ".Managed",
+                        [Prefix + "Kernel.Managed"],
+                        []
+                    );
             }
-            Save(family + ".Clr", ["Erlang.Net.Runtime.Clr"],
-                group.Select(p => (paths[p.Key], "lib/net10.0/" + Generated + p.Key + ".dll")));
-            Save(family, variants, []);
+            Save(
+                root,
+                feed,
+                family + ".Clr",
+                ["Erlang.Net.Runtime.Clr"],
+                group.Select(p => (paths[p.Key], "lib/net10.0/" + Generated + p.Key + ".dll"))
+            );
+            Save(
+                root,
+                feed,
+                family,
+                variants,
+                []
+            );
         }
+        SaveSdk(root, feed, catalog);
+    }
+
+    private static string ReadType(string name, Stream stream)
+    {
+        using var reader = new PEReader(stream);
+        MetadataReader metadata = reader.GetMetadataReader();
+        if (metadata.GetString(metadata.GetAssemblyDefinition().Name) != Generated + name)
+            throw new InvalidDataException(name);
+        var type = metadata.TypeDefinitions.Select(metadata.GetTypeDefinition)
+            .Single(t => metadata.GetString(t.Namespace) == "Erlang.Generated"
+                && t.Attributes.HasFlag(TypeAttributes.Public));
+
+        return metadata.GetString(type.Name);
+    }
+
+    // SDK-only rebuild for a trusted local feed from the same OTP baseline.
+    internal static void PackSdk(string root, string feed)
+    {
+        string catalog = Path.GetTempFileName();
+        try
+        {
+            OtpCatalog.Index(root, catalog);
+            var modules = JsonSerializer.Deserialize<Dictionary<string, OtpModule>>(File.ReadAllText(catalog))!;
+            foreach (var group in modules.GroupBy(p => p.Value.App).ToArray())
+            {
+                string package = Path.Combine(feed, $"{Prefix}{group.Key}.Clr.{Version}.nupkg");
+                using var archive = System.IO.Compression.ZipFile.OpenRead(package);
+                foreach (var (name, module) in group)
+                {
+                    string path = $"lib/net10.0/{Generated}{name}.dll";
+                    using var input = (archive.GetEntry(path) ?? throw new InvalidDataException(path)).Open();
+                    using var image = new MemoryStream();
+                    input.CopyTo(image);
+                    image.Position = 0;
+                    modules[name] = module with { ClrType = ReadType(name, image) };
+                }
+            }
+            File.WriteAllText(catalog, JsonSerializer.Serialize(modules));
+            SaveSdk(root, feed, catalog);
+        }
+        finally
+        {
+            File.Delete(catalog);
+        }
+    }
+
+    private static void SaveSdk(string root, string feed, string catalog)
+    {
         string bin = AppContext.BaseDirectory;
         Save(
+            root,
+            feed,
             Prefix + "Sdk",
             [],
-            new[] { "Sdk.props", "Sdk.targets" }.Select(s => (bin + s, "Sdk/" + s))
+            new[] { "Sdk.props", "Sdk.targets", "Variants.targets" }.Select(s => (bin + s, "Sdk/" + s))
             .Append((catalog, "tools/catalog.json"))
             .Concat(new[] { "dll", "deps.json", "runtimeconfig.json" }
                 .Select(ext => (bin + Prefix + "Sdk." + ext, "tools/" + Prefix + "Sdk." + ext))),
             true
         );
 
-        void Save(
-            string id,
-            IEnumerable<string> dependencies,
-            IEnumerable<(string Source, string Target)> assets,
-            bool sdk = false
-        )
-        {
-            var metadata = new XElement(
-                "metadata",
-                new XElement("id", id),
-                new XElement("version", Version),
-                new XElement("authors", "Erlang.Net"),
-                new XElement("description", id + " for Erlang/OTP 29.2.1"),
-                new XElement("license", new XAttribute("type", "expression"), "Apache-2.0"),
-                sdk ? new XElement("packageTypes", new XElement("packageType", new XAttribute("name", "MSBuildSdk"))) : null,
+    }
+
+    private static void Save(
+        string root,
+        string feed,
+        string id,
+        IEnumerable<string> dependencies,
+        IEnumerable<(string Source, string Target)> assets,
+        bool sdk = false
+    )
+    {
+        var metadata = new XElement(
+            "metadata",
+            new XElement("id", id),
+            new XElement("version", Version),
+            new XElement("authors", "Erlang.Net"),
+            new XElement("description", id + " for Erlang/OTP 29.2.1"),
+            new XElement("license", new XAttribute("type", "expression"), "Apache-2.0"),
+            sdk ? new XElement("packageTypes", new XElement("packageType", new XAttribute("name", "MSBuildSdk"))) : null,
+            new XElement(
+                "dependencies",
                 new XElement(
-                    "dependencies",
-                    new XElement(
-                        "group",
-                        new XAttribute("targetFramework", "net10.0"),
-                        dependencies.Select(d => new XElement("dependency", new XAttribute("id", d), new XAttribute("version", "[" + Version + "]")))
-                    )
+                    "group",
+                    new XAttribute("targetFramework", "net10.0"),
+                    dependencies.Select(d => new XElement("dependency", new XAttribute("id", d), new XAttribute("version", "[" + Version + "]")))
                 )
-            );
-            var manifest = new XElement("package", metadata, new XElement("files"));
-            using var input = new MemoryStream();
-            manifest.Save(input);
-            input.Position = 0;
-            var builder = new PackageBuilder(input, null!);
-            foreach (var (source, target) in assets.Append((Path.Combine(root, "docs/OTP-PORTS.md"), "licenses/OTP-PORTS.md"))
-                .Concat(Directory.GetFiles(Path.Combine(root, "licenses"), "*.txt")
-                    .Where(f => Path.GetFileName(f) != "LICENSE.local.txt").Select(f => (f, "licenses/" + Path.GetFileName(f)))))
-                builder.Files.Add(new PhysicalPackageFile { SourcePath = Path.GetFullPath(source), TargetPath = target });
-            using var output = File.Create(Path.Combine(feed, id + "." + Version + ".nupkg"));
-            builder.Save(output);
-        }
+            )
+        );
+        var manifest = new XElement("package", metadata, new XElement("files"));
+        using var input = new MemoryStream();
+        manifest.Save(input);
+        input.Position = 0;
+        var builder = new PackageBuilder(input, null!);
+        foreach (var (source, target) in assets.Append((Path.Combine(root, "docs/OTP-PORTS.md"), "licenses/OTP-PORTS.md"))
+            .Concat(Directory.GetFiles(Path.Combine(root, "licenses"), "*.txt")
+                .Where(f => Path.GetFileName(f) != "LICENSE.local.txt").Select(f => (f, "licenses/" + Path.GetFileName(f)))))
+            builder.Files.Add(new PhysicalPackageFile { SourcePath = Path.GetFullPath(source), TargetPath = target });
+        using var output = File.Create(Path.Combine(feed, id + "." + Version + ".nupkg"));
+        builder.Save(output);
     }
 }

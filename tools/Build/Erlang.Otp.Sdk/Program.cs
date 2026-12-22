@@ -1,9 +1,15 @@
+if (args is ["variants", var variantAssets, var variantFramework, var variantInput])
+    return VariantResolver.Run(variantAssets, variantFramework, variantInput);
+
 try
 {
     switch (args)
     {
         case ["index", var repository, var output]:
             OtpCatalog.Index(repository, output);
+            break;
+        case ["pack-sdk", var sdkRoot, var sdkFeed]:
+            OtpPackages.PackSdk(sdkRoot, sdkFeed);
             break;
         case ["pack", var root, var report, var feed, var otp]:
             OtpPackages.Pack(

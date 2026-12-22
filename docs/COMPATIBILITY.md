@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2653 - User library variant selection
+
+Use the updated SDK and repack old split roots at a new version for automatic selection. Existing unconditional dependencies continue to restore both implementations. [Evidence](validation/part-2653/README.md)
+
 ## Part 2652 - Local and packaged library requirements
 
 Verified ordinary net10.0 Erlang and C# projects on Windows with the paired OTP SDK. Library projects exposing GetErlangOtpRequirements can be substituted for matching packages. No runtime or OTP compatibility classification changes. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).

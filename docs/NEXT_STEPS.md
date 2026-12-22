@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2653 - User library variant selection
+
+Exercise split catalogs under locked restore, central package management and static graph builds. Compare local and packaged outputs when a local project compiles both formats. [Evidence](validation/part-2653/README.md)
+
 ## Part 2652 - Local and packaged library requirements
 
 Extend testing to central versions, locked restore and solution-level static graph restore. Validate framework-specific project selection before supporting additional target frameworks. Explicit on_load ordering and native providers remain separate work. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).

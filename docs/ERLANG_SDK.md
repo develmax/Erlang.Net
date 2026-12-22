@@ -69,10 +69,11 @@ Each successful run prints 42. The SDK passes arguments to main/1 as Erlang stri
 | ErlangBackend | Clr by default. Beam embeds module images. Both generates both implementations. |
 | ErlangSource | Automatically includes src/**/*.erl. Set Backend or DefaultBackend on individual items with Update. |
 | ErlangDefaultBackend | Chooses Clr or Beam for dual-format modules. A launch option overrides this default for modules with both implementations. |
-| ErlangModuleOverride | Executable item with Include set to a user module and Backend set to Clr or Beam. Takes precedence over the launch option. Unavailable choices fail at startup. |
+| ErlangModuleOverride | Executable item with Include set to a user module and Backend set to Clr or Beam. Controls split delivery and takes precedence over the launch option. Missing child packages fail restore. Unavailable implementations in ordinary packages fail at startup. |
 | ErlangOtp | With Erlang.Otp.Sdk, declare a library requirement or override an inherited OTP backend in the host. See [transitive restore](OTP_PACKAGES.md#pass-requirements-through-nuget). |
 | ErlangHost | DotNet by default. Otp exports standalone ebin files. Both adds otp/ebin alongside the .NET host. Use a fresh output directory. |
-| ErlangPackageLayout | Ordinary pack creates a single library package. Split creates a metapackage and version-matched .Clr and .Beam packages for a Both library. |
+| ErlangPackageLayout | Ordinary pack creates a single library package. Split creates a catalog and version-matched .Clr and .Beam packages for a Both library. |
+| ErlangLibraryBackend | Default delivery policy for user library catalogs. Choose Clr, Beam or Both. Inherits ErlangBackend in Erlang applications. |
 
 The include directory is passed to both compilers. Module filenames must match simple unquoted Erlang names. The SDK inspects managed reference metadata at build time and registers matching catalogs on startup. Duplicate modules are rejected except for complementary implementations of the same split package family and version. Use trusted dependencies. A library records its own module defaults.
 
@@ -107,7 +108,36 @@ This reads chunk and atom tables, imports, exports and code header information. 
 dotnet pack SdkPricing/Pricing.erlproj -c Release -o packages -p:ErlangPackageLayout=Split
 ```
 
-Use a fresh feed and cache for each rebuild of an unchanged package version. Install Example.Pricing.Clr or Example.Pricing.Beam for one representation, or Example.Pricing for the pair. Each variant has its own assembly and intermediate output. Split targets a single library at a time. Package dependent libraries separately.
+Pack each library with every module set to Both. A ProjectReference to a second split library becomes a dependency on its catalog. Pack that dependency separately. Publish all three packages at one version. The root carries the module list in `erlang/net10.0/modules.v1.txt` and ordinary dependency edges. Each child carries its own assembly and engine requirements. Use a new version when migrating an old split family. Old roots still depend on both children. Use fresh caches and feeds when testing local rebuilds of the same version.
+
+For example, Sample.orders depends on Sample.mathlib, which contains price and fee. Reference just the orders catalog in the executable.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangEntryPoint>app:main/0</ErlangEntryPoint>
+    <ErlangBackend>Clr</ErlangBackend>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Sample.orders" Version="[1.2.3]" />
+    <ErlangModuleOverride Include="price" Backend="Beam" />
+  </ItemGroup>
+</Project>
+```
+
+| Application policy | Sample.orders | Sample.mathlib |
+| --- | --- | --- |
+| Clr without overrides | .Clr | .Clr |
+| Beam without overrides | .Beam | .Beam |
+| Clr with price on Beam | .Clr | .Clr and .Beam |
+| Beam with price on Clr | .Beam | .Clr and .Beam |
+| Beam with price and fee on Clr | .Beam | .Clr |
+| Both without overrides | .Clr and .Beam | .Clr and .Beam |
+
+NuGet resolves the catalog graph first. The SDK adds exact child versions for each family during restore. Both catalogs stay in the cache. The publish directory receives the selected assemblies. In a mixed family the SDK pins unassigned modules to the single delivery policy. Choose Both for runtime switching of unpinned modules. ErlangHost=Otp needs Beam and ErlangHost=Both adds Beam for export. Use a fresh publish directory after changing policy and allow restore to run.
+
+Use the updated SDK for catalog references. Explicit child references such as Example.Pricing.Clr work independently. Existing single packages and local project outputs retain their compiled contents. Selection operates on whole package variants, including transitive catalog references. It does not trim methods or remove explicit dependencies. Run `pwsh -File tools/validate-erlang-variants.ps1 -Feed <feed>` to reproduce the table.
 
 For dynamic compilation reference Erlang.Net.Compiler explicitly. For hybrid projects Erlang.Net brings in Erlang.Net.CSharp. The existing explicit OTP compiler admission workflow for ErlangBeamSource remains separate.
 

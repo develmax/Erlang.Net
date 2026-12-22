@@ -1,0 +1,61 @@
+{
+  "otpCatalogMatches2652": true,
+  "otpModules": 1323,
+  "packages": {
+    "Sample.mathlib.1.2.3.nupkg": {
+      "dependencies": {},
+      "modules": [
+        "fee",
+        "price"
+      ],
+      "assemblies": []
+    },
+    "Sample.mathlib.Beam.1.2.3.nupkg": {
+      "dependencies": {
+        "Erlang.Net.Runtime": "[0.1.0]"
+      },
+      "modules": [],
+      "assemblies": [
+        "lib/net10.0/Sample.mathlib.Beam.dll"
+      ]
+    },
+    "Sample.mathlib.Clr.1.2.3.nupkg": {
+      "dependencies": {
+        "Erlang.Net.Runtime.Clr": "[0.1.0]"
+      },
+      "modules": [],
+      "assemblies": [
+        "lib/net10.0/Sample.mathlib.Clr.dll"
+      ]
+    },
+    "Sample.orders.1.2.3.nupkg": {
+      "dependencies": {
+        "Sample.mathlib": "[1.2.3]"
+      },
+      "modules": [
+        "orders"
+      ],
+      "assemblies": []
+    },
+    "Sample.orders.Beam.1.2.3.nupkg": {
+      "dependencies": {
+        "Erlang.Net.Runtime": "[0.1.0]",
+        "Sample.mathlib": "[1.2.3]"
+      },
+      "modules": [],
+      "assemblies": [
+        "lib/net10.0/Sample.orders.Beam.dll"
+      ]
+    },
+    "Sample.orders.Clr.1.2.3.nupkg": {
+      "dependencies": {
+        "Erlang.Net.Runtime.Clr": "[0.1.0]",
+        "Sample.mathlib": "[1.2.3]"
+      },
+      "modules": [],
+      "assemblies": [
+        "lib/net10.0/Sample.orders.Clr.dll"
+      ]
+    }
+  }
+}

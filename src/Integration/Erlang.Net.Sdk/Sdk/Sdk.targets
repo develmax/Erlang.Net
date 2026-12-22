@@ -3,7 +3,10 @@
     <ErlangDefaultBackend Condition="'$(ErlangDefaultBackend)' == ''">Clr</ErlangDefaultBackend>
     <ErlangHost Condition="'$(ErlangHost)' == ''">DotNet</ErlangHost>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(_ErlangPart)' != ''">
+  <!-- Restore passes global properties to referenced projects as well. -->
+  <PropertyGroup Condition="'$(_ErlangVariantProject)' == '$(MSBuildProjectFullPath)'">
+    <_ErlangPart>$(_ErlangVariantPart)</_ErlangPart>
+    <ErlangFamily>$(_ErlangVariantFamily)</ErlangFamily>
     <PackageId>$(ErlangFamily).$(_ErlangPart)</PackageId>
     <AssemblyName>$(PackageId)</AssemblyName>
   </PropertyGroup>
@@ -13,14 +16,21 @@
     </ErlangSource>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ErlangSource Update="@(ErlangSource)" Backend="$(_ErlangPart)" Condition="'$(_ErlangPart)' != ''" />
     <_ErlangClr Include="@(ErlangSource)" />
     <_ErlangClr Remove="@(ErlangSource->WithMetadataValue('Backend', 'Beam'))" />
     <_ErlangBeam Include="@(ErlangSource)" />
     <_ErlangBeam Remove="@(ErlangSource->WithMetadataValue('Backend', 'Clr'))" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_ErlangCatalogOnly)' != 'true'">
     <PackageReference Include="@(_ErlangClr->'Erlang.Net.Runtime.Clr'->Distinct())" Version="[0.1.0]" />
     <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" Version="[0.1.0]" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <_ErlangVariantTool>$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Net.Sdk.dll</_ErlangVariantTool>
+  </PropertyGroup>
+  <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
   <Target Name="CompileErlangProject" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
     <Error Condition="'@(ErlangSource)' == ''" Text="Expected ErlangSource items under src/." />
     <Error Condition="'$(ErlangHost)' != 'DotNet' And '$(ErlangHost)' != 'Otp' And '$(ErlangHost)' != 'Both'" Text="Expected DotNet, Otp or Both." />

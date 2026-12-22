@@ -5,6 +5,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Erlang.Compiler;
 
+if (args is ["variants", var variantAssets, var variantFramework, var variantInput])
+    return VariantResolver.Run(variantAssets, variantFramework, variantInput);
+
 string plan = Path.GetFullPath(args.Single());
 string output = Path.GetDirectoryName(plan)!;
 string[][] rows = File.ReadAllLines(plan).Select(line => line.Split('|')).ToArray();

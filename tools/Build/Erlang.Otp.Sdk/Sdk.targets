@@ -1,8 +1,10 @@
 <Project>
   <PropertyGroup>
-    <RestoreOutputPath Condition="'$(_OtpDiscovery)' == '$(MSBuildProjectFullPath)'">$(MSBuildProjectExtensionsPath)otp-discovery/</RestoreOutputPath>
+    <_ErlangVariantTool Condition="'$(_ErlangVariantTool)' == ''">$(MSBuildThisFileDirectory)../tools/Erlang.Otp.Sdk.dll</_ErlangVariantTool>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackErlangOtpRequirements</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>
+
+  <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
 
   <!-- A project reference exposes exactly the declaration that Pack would ship. -->
   <Target Name="GetErlangOtpRequirements" Returns="@(_OtpManifest)"
@@ -19,29 +21,16 @@
     </ItemGroup>
   </Target>
 
-  <Target Name="ResolveErlangOtp" BeforeTargets="CollectPackageReferences;PrepareForBuild"
+  <Target Name="ResolveErlangOtp" DependsOnTargets="ResolveErlangVariants" BeforeTargets="CollectPackageReferences;PrepareForBuild"
           Condition="'$(_OtpDiscovery)' == '' And '$(TargetFramework)' != '' And ('@(ErlangOtp)' != '' Or ('$(OutputType)' != 'Library' And ('@(PackageReference)' != '' Or '@(ProjectReference)' != '')))">
     <PropertyGroup>
       <_OtpDir>$(IntermediateOutputPath)otp/</_OtpDir>
       <_OtpTool>$(MSBuildThisFileDirectory)../tools/Erlang.Otp.Sdk.dll</_OtpTool>
-      <_OtpAssets>$(ProjectAssetsFile)</_OtpAssets>
-      <_OtpAssets Condition="'$(_OtpAssets)' == ''">$(MSBuildProjectExtensionsPath)project.assets.json</_OtpAssets>
     </PropertyGroup>
     <MakeDir Directories="$(_OtpDir)" />
     <WriteLinesToFile File="$(_OtpDir)requests.txt" Lines="default=$(ErlangOtpDefaultBackend);@(ErlangOtp->'%(Identity)=%(Backend)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <Exec Condition="'$(OutputType)' == 'Library'" Command="dotnet &quot;$(_OtpTool)&quot; declare &quot;$(_OtpDir)requests.txt&quot;" />
 
-    <!-- Ask NuGet for the exact user graph before adding any OTP implementation. -->
-    <ItemGroup>
-      <_OtpUserPackage Include="@(PackageReference)" Exclude="Erlang.Net.Runtime;Erlang.Net.Runtime.Clr;Erlang.Net.Runtime.Core" />
-    </ItemGroup>
-    <PropertyGroup Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true'">
-      <_OtpAssets>-</_OtpAssets>
-      <_OtpAssets Condition="('@(_OtpUserPackage)' != '' Or '@(ProjectReference)' != '')">$(MSBuildProjectExtensionsPath)otp-discovery/project.assets.json</_OtpAssets>
-    </PropertyGroup>
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore"
-             Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true' And '$(_OtpAssets)' != '-'"
-             Properties="_OtpDiscovery=$(MSBuildProjectFullPath);RestoreRecursive=false;RestorePackagesWithLockFile=false;RestoreLockedMode=false;NuGetLockFilePath=$(MSBuildProjectExtensionsPath)otp-discovery/packages.lock.json" />
     <!-- Use the selected NuGet graph, including projects behind ordinary SDK libraries. -->
     <PropertyGroup Condition="'$(OutputType)' != 'Library' And '@(ProjectReference)' != ''">
       <_OtpProjectList>$(_OtpDir)projects.txt</_OtpProjectList>

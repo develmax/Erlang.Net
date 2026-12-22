@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2653 - User library variant selection
+
+The SDK restores exact user package variants for direct and transitive catalogs. Cold-cache tests cover Clr, Beam, Both, mixed execution and C# delivery. [Evidence](validation/part-2653/README.md)
+
 ## Part 2652 - Local and packaged library requirements
 
 Hosts now combine evaluated ProjectReference requirements and NuGet package declarations. Local, installed, mixed and local-again runs agreed on the OTP plan and application result. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).

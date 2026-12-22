@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2653 - User library variant selection
+
+Keep the user dependency graph on each catalog root. Select whole sibling packages at executable restore using the resolved root version and per-module choices. [Evidence](validation/part-2653/README.md)
+
 ## Part 2652 - Local and packaged library requirements
 
 Use the NuGet framework graph as the only list of active projects and packages. MSBuild evaluates local declarations via the pack target. Merge both inputs under the selected identity and version before computing implementation dependencies. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).

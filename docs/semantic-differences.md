@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2653 - User library variant selection
+
+Delivery operates on whole assemblies. A mixed family includes both assemblies even when each module runs in just one format. A local project still supplies the formats it compiled. [Evidence](validation/part-2653/README.md)
+
 ## Part 2652 - Local and packaged library requirements
 
 Projects that do not expose OTP declarations contribute only the requirements of their selected dependencies. The host still needs explicit items for undeclared calls. A local project can differ from a released package if its version, evaluated conditions or available implementations have changed. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).

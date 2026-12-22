@@ -1,6 +1,6 @@
 internal static class OtpDiagnostics
 {
-    internal const string Usage = "Expected index, pack, declare, projects or resolve.";
+    internal const string Usage = "Expected index, pack, pack-sdk, declare, projects or resolve.";
     internal const string Duplicate = "Invalid or duplicate ErlangOtp item: ";
     internal const string Policy = "Unknown ErlangOtpDefaultBackend: ";
     internal const string Missing = "Unavailable OTP dependency: ";

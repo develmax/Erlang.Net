@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2653 - User library variant selection
+
+Both SDKs share the catalog resolver. It reads NuGet assets and text manifests with the .NET libraries already in use. No additional dependency or change to OTP licensing. [Evidence](validation/part-2653/README.md)
+
 ## Part 2652 - Local and packaged library requirements
 
 Reused MSBuild target outputs, package restore and the existing OTP JSON format. The local path index stays under obj. No new external dependencies or license changes. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
