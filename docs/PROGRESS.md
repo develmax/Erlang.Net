@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2649 - Independent BEAM execution and structural format
+
+Windows Release builds the standalone BEAM reader and optional VM. The SDK matrix passes all 17 checks, including real OTP 29.2.1 execution and a format-only consumer. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
 ## Part 2648 - Modular SDK checkpoint
 
 Pure Erlang apps and libraries build, pack and publish locally. The full regression gate remains open. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).

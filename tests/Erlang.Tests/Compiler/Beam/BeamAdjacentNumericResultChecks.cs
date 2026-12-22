@@ -239,7 +239,7 @@ internal static class BeamAdjacentNumericResultChecks
         bool required = true
     )
     {
-        Assembly assembly = typeof(BeamModule).Assembly;
+        Assembly assembly = typeof(BeamFile).Assembly;
         const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
         Type reader = assembly.GetType(BeamOnLoadMutationParameters.StructureType)!;
         object structure = reader.GetMethod(BeamOnLoadMutationParameters.Read, flags)!

@@ -120,6 +120,8 @@ def main():
         CORE + "/Processes/Context",
         CORE + "/Scheduling",
         CORE + "/Execution/Beam",
+        "src/Runtime/Erlang.Beam.Format",
+        "src/Runtime/Erlang.Runtime.Beam",
     )
     for name in source_groups:
         for path in sorted((ROOT / name).rglob("*")):

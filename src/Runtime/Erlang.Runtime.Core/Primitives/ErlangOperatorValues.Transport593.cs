@@ -25,7 +25,7 @@ public static partial class ErlangOperatorValues
 
     internal static async ValueTask<bool> TrySendBeam593Async(
         ProcessContext context,
-        BeamRegisterState registers,
+        IMessageSendSource registers,
         Term target,
         Term message
     )
@@ -48,7 +48,7 @@ public static partial class ErlangOperatorValues
 
     private static ValueTask<bool> TrySendLegacyBeam593Async(
         ProcessContext context,
-        BeamRegisterState registers,
+        IMessageSendSource registers,
         Term target,
         Term message
     )
@@ -89,7 +89,7 @@ public static partial class ErlangOperatorValues
     internal static ValueTask<bool> TrySendPrepared593Async(ProcessContext context, PreparedSendArguments outgoing)
         => TrySendPreparedCore593Async(context, outgoing, null);
 
-    private static async ValueTask<bool> TrySendPreparedCore593Async(ProcessContext context, PreparedSendArguments outgoing, BeamRegisterState? legacyBeam)
+    private static async ValueTask<bool> TrySendPreparedCore593Async(ProcessContext context, PreparedSendArguments outgoing, IMessageSendSource? legacyBeam)
     {
         bool sent;
         Exception? primary = null;

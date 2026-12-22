@@ -26,7 +26,7 @@ internal static class BeamOnLoadModeledBytes
         int encoded
     )
     {
-        Assembly assembly = typeof(BeamModule).Assembly;
+        Assembly assembly = typeof(BeamFile).Assembly;
         Type reader = assembly.GetType(BeamOnLoadMutationParameters.StructureType)!;
         object structure = reader.GetMethod(BeamOnLoadMutationParameters.Read, BindingFlags.Public | BindingFlags.Static)!.Invoke(null, [new ReadOnlyMemory<byte>(original), null])!;
         object header = structure.GetType().GetProperty(BeamOnLoadMutationParameters.Code)!.GetValue(structure)!;

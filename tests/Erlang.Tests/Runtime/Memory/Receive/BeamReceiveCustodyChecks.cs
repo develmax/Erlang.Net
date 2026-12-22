@@ -366,7 +366,7 @@ internal static class BeamReceiveCustodyChecks
 
     private static object CreateXOperand()
         => Activator.CreateInstance(
-            typeof(ProcessRuntime).Assembly.GetType(BeamOwnedRootsNames.OperandType, true)!,
+            Erlang.Tests.BeamTestTypes.Resolve(BeamOwnedRootsNames.OperandType),
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic,
             null,
             new object?[] { BeamOwnedRootsNames.X, System.Numerics.BigInteger.Zero, null },

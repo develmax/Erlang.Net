@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2649 - Independent BEAM execution and structural format
+
+Erlang.Net.Beam.Format depends on Serialization and Terms. The core uses format services for loader operations. The optional VM depends on Core. No new third-party dependency was introduced. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
 ## Part 2648 - Modular SDK checkpoint
 
 SDK build tools stay private. Dynamic compiler consumers opt into Erlang.Net.Compiler. Existing notices apply. The local package catalog lists dependencies. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).

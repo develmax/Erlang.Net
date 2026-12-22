@@ -404,15 +404,15 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLoaderMapKeys.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 2690,
-      "Sha256": "125564DBBC1A6B98CA584479F18E0ACC053242323F894F2DDC4865AEC62E6950"
+      "Bytes": 2672,
+      "Sha256": "3EB2B85FAF161F275F743BF9EF0133C4C76FA0A97BB0B20C6B25673F194F99A2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 88181,
-      "Sha256": "94117AFE2255895DD28A70AC0737F28A6A5A0344095DA633FC7E694C842D6AEC"
+      "Bytes": 3085,
+      "Sha256": "7F03B3F0A01A219D44B10A04A9DE846DA67B845D0D91B444A740A4F8ED850233"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.PreparedBeam.cs",
@@ -1850,39 +1850,39 @@
       "Sha256": "2A369CC11E293257AB67D2AAE81385F211767BA1A066533ADEFC79ADD3D70C1A"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamOwnedRoots.Receive593.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamOwnedRoots.Receive593.cs",
       "HashMode": "TextLF",
       "When": "managed",
       "Bytes": 500,
       "Sha256": "6C11291DE3FD708886318D516E6A32B172E1FC539CF36EF4532AB73770C8FB47"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamOwnedRoots.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamOwnedRoots.cs",
       "HashMode": "TextLF",
       "When": "managed",
       "Bytes": 14466,
       "Sha256": "FD18E2631358BD926C654A5027F66B9DEA9EA107271491E808F861368A387D2D"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamReceiveSelection.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamReceiveSelection.cs",
       "HashMode": "TextLF",
       "When": "managed",
       "Bytes": 1853,
       "Sha256": "46A7CC2F56DF38A7FED0AAB60043674588706F9F6CF6A4C39531A4A33F7AD4A9"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterState.Receive593.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.Receive593.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 325,
-      "Sha256": "D1D147EACD7588733FD770A60C353F54FFD6B482930571C5E89958A00554787C"
+      "Bytes": 323,
+      "Sha256": "D3CDFEFD1BC5A370355C56B0ACD87FB8C90DFA70397A9160955CBF7ADE511B90"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangOperatorValues.Transport593.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 5060,
-      "Sha256": "90CC7D6FC2A52B944CD26C80F2CA14F9C3EF35A2A66950DDE3EB995AC6490407"
+      "Bytes": 5063,
+      "Sha256": "6BF77A73BDB746278E570FE89434C96A029232E492581BDC20C3E6386C885E09"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangOperatorValues.cs",
@@ -1902,8 +1902,8 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.BeamReceive.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 1993,
-      "Sha256": "7862543AC192A3EBEBA04EAE70253B64ECBB739D94647197DA8FA6F59BAEED38"
+      "Bytes": 1995,
+      "Sha256": "1EA7DA095ADB8BDBECC76540488656ED397F0EF79440483E90BFBA77C9BCD7AB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.ProcessInfo601.cs",
@@ -1923,8 +1923,8 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 21225,
-      "Sha256": "343B44DB84F25CDC572F83FC819F17491560C33EE94A37E940F4D741AFB8B1F6"
+      "Bytes": 21227,
+      "Sha256": "8599DF6AC95B7F6B2D03BD068BA6B104DE56C3ED84A74307E5982F492574E7B2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.MailboxRoots593.cs",
@@ -3379,8 +3379,8 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch432.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 1398,
-      "Sha256": "19C47230759D65B242252215495F418A16F4F831AA0B7EDC26BE498F2701277A"
+      "Bytes": 1899,
+      "Sha256": "028628C704277EA7446F19E90BBB699E741E7069BC0282A23278A10AA7A61556"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.cs",
@@ -3411,25 +3411,25 @@
       "Sha256": "7B52716B50E15CB5A58FF6D3FD320DD109E1B802F4F21189A6A5084D69B2D857"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFunctionScope.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamFunctionScope.cs",
       "HashMode": "TextLF",
       "When": "managed",
       "Bytes": 5423,
       "Sha256": "ED6584DC95458DFC6E2E67DDC1C385DC767E77CB31293B30BCF944949944E4AB"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLocalFrame.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamLocalFrame.cs",
       "HashMode": "TextLF",
       "When": "managed",
       "Bytes": 8391,
       "Sha256": "EB8FD9B02611CF04AE7975B1953549FED1A2F5BAD566028D26719DA941533A68"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterState.cs",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 14739,
-      "Sha256": "3AC0C8469712EDCB6382F9B8F206B4EC41F15B35A5DB3C51F8963E7BE5680F57"
+      "Bytes": 14759,
+      "Sha256": "CA986AB9CBBF88DF6E002DB1E8B5B5BBD293BBED73C81B6A19B64D8853D6AE7A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Patterns/Pattern.Owned507.cs",
@@ -3912,6 +3912,62 @@
       "Sha256": "D4BF91ACF361456F39CD0303300D1AAF72A121B77F0B30BD84297F02A5E4D25F",
       "HashMode": "TextLF",
       "Bytes": 1461
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamEngineProvider.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 190,
+      "Sha256": "F6953DB341A4A243A1C65E5497AF340D8DCBEA7BEE0B3F742409F403465DE55F"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 84531,
+      "Sha256": "434810769A9AAA5B6541FF0F1E0C9EA4DDCF60D97D9268F38E663A909E5D882C"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.Owned507.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 1140,
+      "Sha256": "B25AE8D09D7834BE2A37F38E898E84B4C2AF8B7E63C05DF1CAC3012F6BCC76AD"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterAccess.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 390,
+      "Sha256": "7C1E06446C34BD28C71B764FC6353C1C87CACFF37350FEAD6432978F769431D1"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamConstant.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 548,
+      "Sha256": "09ADEEBD9EC19526A891A115B90D987A6730A3280AD0EE89CC200F063CF82427"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamEngineBinding.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 113,
+      "Sha256": "F355B2E64F9C5A86B4348E34F42AAD9F69F94BB5ACB059945E2403CA11E4452D"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/IBeamEngineProvider.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 92,
+      "Sha256": "EAFA16B7CE77BF9F70831C5D954FCA552BC9164FD2990462836E8CCBADC11E40"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/IMessageSendSource.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 199,
+      "Sha256": "39C1AA4A09DEDF0186588EA3EDDD982A58DA79E1D9EFC475C9C9CC144046CAEB"
     }
   ],
   "NativeSourcePath": "tools/Native/Erlang.NifMapReentry505Observations/map_reentry505.c",

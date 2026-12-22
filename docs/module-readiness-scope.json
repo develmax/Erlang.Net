@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2595-otp-inputs/regression/full-managed.json",
+  "ComparisonTestReport": "validation/part-2636-literals/full.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -261,7 +261,8 @@
         "Part378: seven measured BEAM try/re-raise roles with private typed handlers/raw traces, source capture before coherent unwind and pinned tail-FUN dispatch. Actual original17wholeETF and exact previous377guest match;24 new permanent controls include async/CLR/cancellation physical cleanup. Final8080tests/11integration outcomes/two local packages;569guards. API/full-contract delta0/0. Source27partitions16FULL/9PARTIAL/2NOTEXECUTED are bounded layers, not whole role/module compatibility.",
         "Part379: source-backed first-terminal halt election latch fixes a latent initializer race while preserving immediate takeover of pending flush and physical completion timing. Deterministic old-runtime witness fails; final focused lifecycle/port checks and fresh8081full pass. Source guards570; no API/full-contract promotion.",
         "Part457: actual native port distribution owner through shared codec/queue, original net_kernel cookie authentication, two-way data and same-peer reconnect; finite Windows proof, not full module acceptance",
-        "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359."
+        "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359.",
+        "Part 2649. The BEAM interpreter, register file, call frames, binary execution and receive execution ship in Erlang.Runtime.Beam. A typed provider binds them to core services. Erlang.Beam.Format supplies structural readers without a runtime dependency."
       ],
       "Id": "Runtime",
       "TestPrefixes": [
@@ -625,7 +626,8 @@
       ],
       "Implemented": [
         "local CLI/compiler/preprocessor/inventory",
-        "regenerated module readiness report"
+        "regenerated module readiness report",
+        "Parts 2648 and 2649. Local .erlproj SDK and templates, split CLR and BEAM application and library packages, OTP image export, and a standalone BEAM format consumer. Windows x64 delivery checks cover mixed calls and compiler exclusion."
       ],
       "Id": "Tooling and packages",
       "TestPrefixes": [

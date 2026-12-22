@@ -34,7 +34,7 @@ internal static class BeamLoaderMapKeys
                     literal = false;
                     break;
                 }
-                entries.Add(new(BeamRegisterInterpreter.Read(code, null!, key), Nil.Value));
+                entries.Add(new(BeamConstant.Read(code, key), Nil.Value));
             }
             if (!literal)
                 continue;

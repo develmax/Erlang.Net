@@ -7,7 +7,7 @@ internal static class BeamFloatStringExecution
     internal static bool Float(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
         BeamBinaryMatchContext match = registers.ReadBinaryMatchContext(operands[1]);
-        Term size = BeamRegisterInterpreter.Read(code, registers, operands[3]);
+        Term size = BeamRegisterAccess.Read(code, registers, operands[3]);
         if (size is not Integer integer || integer.Value < 0 || integer.Value > BeamFloatStringNames.DoubleBits)
             return false;
         BigInteger length = integer.Value * operands[4].Value;

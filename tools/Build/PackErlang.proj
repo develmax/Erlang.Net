@@ -6,6 +6,7 @@
   <ItemGroup>
     <PackageProject Include="../../src/Runtime/Erlang.Terms/Erlang.Terms.csproj" />
     <PackageProject Include="../../src/Runtime/Erlang.Serialization/Erlang.Serialization.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Beam.Format/Erlang.Beam.Format.csproj" />
     <PackageProject Include="../../src/Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
     <PackageProject Include="../../src/Otp/Managed/Erlang.Otp.Stdlib/Erlang.Otp.Stdlib.csproj" />
     <PackageProject Include="../../src/Otp/Managed/Erlang.Otp.Kernel/Erlang.Otp.Kernel.csproj" />

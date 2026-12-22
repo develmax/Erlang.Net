@@ -154,7 +154,7 @@ internal static class BeamReceiveCustodyAccess
 
     private static object Construct(string name, params object?[] arguments)
         => Activator.CreateInstance(
-            typeof(ProcessRuntime).Assembly.GetType(name, true)!,
+            Erlang.Tests.BeamTestTypes.Resolve(name),
             Members,
             null,
             arguments,

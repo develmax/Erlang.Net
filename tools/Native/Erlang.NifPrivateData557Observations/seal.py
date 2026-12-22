@@ -25,7 +25,7 @@ def main():
         if path.is_file() and path.name!='source-plan.json' and '__pycache__' not in path.parts:
             rows.append({'Scope':'Tool','Path':path.relative_to(tool).as_posix(),'HashMode':'Raw','Sha256':sha(path)})
     inputs=set()
-    groups=['src/Runtime/Erlang.Runtime.Core','src/Runtime/Erlang.Terms','src/Runtime/Erlang.Runtime','src/Compiler/Erlang.Compiler','tools/Native/Erlang.NifNativeBackend','tools/Native/Erlang.DdllFormatterOriginalObservations/scripts','tools/Runtime/Erlang.OwnedGuest506Observations']
+    groups=['src/Runtime/Erlang.Beam.Format','src/Runtime/Erlang.Runtime.Beam','src/Runtime/Erlang.Runtime.Clr','src/Runtime/Erlang.Runtime.Core','src/Runtime/Erlang.Terms','src/Runtime/Erlang.Runtime','src/Compiler/Erlang.Compiler','tools/Native/Erlang.NifNativeBackend','tools/Native/Erlang.DdllFormatterOriginalObservations/scripts','tools/Runtime/Erlang.OwnedGuest506Observations']
     for group in groups:
         for path in (root/group).rglob('*'):
             if path.is_file() and path.suffix in SUFFIX and not any(x in EXCLUDE for x in path.parts):inputs.add(path.relative_to(root).as_posix())

@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2649 - Independent BEAM execution and structural format
+
+The interpreter owns the register file, calls, binary operations and receive execution. Runtime.Core exposes a typed provider contract and discovers the optional engine once. The scheduler, process state, shared loader and execution admission stay in Core. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
 ## Part 2648 - Modular SDK checkpoint
 
 Keep source compilation separate from expression execution. Generate module catalogs per project. Libraries may ship both implementations together or as version-matched siblings. The register dispatch loop ships independently. Core retains image preparation and execution helpers. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).

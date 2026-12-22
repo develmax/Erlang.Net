@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal sealed partial class BeamRegisterState : IDisposable
+internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSource
 {
     private readonly BeamRegisterSlot[] values;
     private readonly Stack<BeamLocalFrame> frames = new();

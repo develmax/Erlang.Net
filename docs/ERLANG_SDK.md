@@ -80,6 +80,21 @@ The include directory is passed to both compilers. Module filenames must match s
 
 Dependencies contribute their own requirements. A CLR application referencing a BEAM-only library needs both engines. The aggregate Erlang.Net.Runtime brings in Erlang.Net.Runtime.Beam, the core, managed kernel and standard library. The CLR package uses the core through the managed libraries. A host can take Erlang.Net.Runtime.Beam directly for the register interpreter and core. Hybrid Erlang.Net.CSharp retains both engines for compatibility. Dynamic invocation of code supplied later requires shipping its engine up front.
 
+## Inspect a BEAM file without executing it
+
+Reference `Erlang.Net.Beam.Format` to read a module's structural metadata. Its only Erlang dependencies are Terms and Serialization. For example, inspect the OTP export from the sample.
+
+```csharp
+using Erlang;
+
+var module = BeamFile.Read(File.ReadAllBytes("delivery/otp/ebin/orders.beam"));
+Console.WriteLine(module.Module);
+foreach (var import in module.Imports)
+    Console.WriteLine($"{import.Module}:{import.Name}/{import.Arity}");
+```
+
+This reads chunk and atom tables, imports, exports and code header information. It does not resolve imports, validate the complete instruction stream, publish code or invoke on_load. The runtime loader still performs its own admission checks.
+
 ## Library distribution
 
 ```powershell
@@ -92,6 +107,6 @@ For dynamic compilation reference Erlang.Net.Compiler explicitly. For hybrid pro
 
 ## Boundaries
 
-The interpreter entry and dispatch loop are in Erlang.Runtime.Beam.dll. The core binds the entry once through the .NET assembly resolver. A missing engine produces a diagnostic when execution is requested. Loading an engine after the first binding attempt is unsupported. The common runtime retains BEAM decoding, linking, register data structures, instruction helpers and module lifecycle. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output consists of the participating BEAM images. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
+Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output consists of the participating BEAM images. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
 
 The compiler and CLR assembly share the existing Erlang.Compiler namespace. Recompile consumers that referenced moved types directly in an earlier Erlang.Compiler.dll. Source definitions, local functions and module fingerprints retain the canonical representation. The parser, compiler passes, CLI and Roslyn stay outside ordinary SDK application output.

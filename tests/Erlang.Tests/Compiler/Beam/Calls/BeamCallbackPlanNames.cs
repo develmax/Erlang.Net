@@ -12,7 +12,7 @@ internal static class BeamCallbackPlanNames
     internal const string BuildMethod = "Build";
     internal const string RegisterValidationType = "BeamRegisterValidation";
     internal const string ValidateMethod = "Validate";
-    internal const string EntryProtocolType = "BeamBinaryEntryProtocol";
+    internal const string EntryProtocolType = nameof(BeamBinaryEntry);
     internal const string RequireEntryMethod = "RequireEntry";
     internal const string WritePositionMethod = "WriteBinaryPosition";
     internal const string PositionType = "BeamBinaryMatchPosition";

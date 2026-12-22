@@ -7,7 +7,7 @@ internal static class BeamBinaryFieldExecution
     internal static bool GetInteger(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
         BeamBinaryMatchContext match = registers.ReadBinaryMatchContext(operands[1]);
-        Term size = BeamRegisterInterpreter.Read(code, registers, operands[3]);
+        Term size = BeamRegisterAccess.Read(code, registers, operands[3]);
         if (!TryLength(
             match,
             size,
@@ -37,7 +37,7 @@ internal static class BeamBinaryFieldExecution
     internal static bool Skip(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
         BeamBinaryMatchContext match = registers.ReadBinaryMatchContext(operands[1]);
-        Term size = BeamRegisterInterpreter.Read(code, registers, operands[2]);
+        Term size = BeamRegisterAccess.Read(code, registers, operands[2]);
         if (!TryLength(
             match,
             size,

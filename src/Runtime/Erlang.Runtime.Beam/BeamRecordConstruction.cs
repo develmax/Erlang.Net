@@ -12,18 +12,18 @@ internal static class BeamRecordConstruction
     {
         registers.CheckLive((int)operands[BeamRecordConstructionNames.Live].Value);
         string module = code.Structure.Atoms[1]!;
-        Term identity = BeamRegisterInterpreter.Read(code, registers, operands[BeamRecordConstructionNames.Name]);
+        Term identity = BeamRegisterAccess.Read(code, registers, operands[BeamRecordConstructionNames.Name]);
         string name = identity is Atom local ? local.Name : ((Atom)((TupleTerm)identity).Items[1]).Name;
         var fields = new List<KeyValuePair<Atom, Term>>();
         for (int index = BeamRecordConstructionNames.FirstField; index < operands.Count; index += BeamRecordConstructionNames.FieldWidth)
             fields.Add(new(
                 Term.A(code.Structure.Atoms[(int)operands[index].Value]!),
-                BeamRegisterInterpreter.Read(code, registers, operands[index + 1])
+                BeamRegisterAccess.Read(code, registers, operands[index + 1])
             ));
 
         if (operands[BeamRecordConstructionNames.Source].Kind != BeamOperandParameters.Nil)
         {
-            Term source = BeamRegisterInterpreter.Read(code, registers, operands[BeamRecordConstructionNames.Source]);
+            Term source = BeamRegisterAccess.Read(code, registers, operands[BeamRecordConstructionNames.Source]);
 
             // Original source-register updates preserve the source definition;
             // imported/local construction and actual literal defaults stay below.
@@ -57,9 +57,9 @@ internal static class BeamRecordConstruction
 
     internal static Term ReadField(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
-        Term source = BeamRegisterInterpreter.Read(code, registers, operands[BeamRecordConstructionNames.FieldSource]);
-        Term identity = BeamRegisterInterpreter.Read(code, registers, operands[BeamRecordConstructionNames.FieldIdentity]);
-        var field = (Atom)BeamRegisterInterpreter.Read(code, registers, operands[BeamRecordConstructionNames.FieldName]);
+        Term source = BeamRegisterAccess.Read(code, registers, operands[BeamRecordConstructionNames.FieldSource]);
+        Term identity = BeamRegisterAccess.Read(code, registers, operands[BeamRecordConstructionNames.FieldIdentity]);
+        var field = (Atom)BeamRegisterAccess.Read(code, registers, operands[BeamRecordConstructionNames.FieldName]);
         string caller = code.Structure.Atoms[1]!;
         if (identity is Atom local)
             return NativeRecordLanguage.Access(

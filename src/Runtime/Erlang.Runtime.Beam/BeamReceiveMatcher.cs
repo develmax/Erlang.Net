@@ -130,7 +130,7 @@ internal static class BeamReceiveMatcher
                             pc = code.Labels[(int)operands[0].Value];
                         break;
                     case BeamBinaryNames.StartLegacy:
-                        if (!BeamReceiveBinaryPairs.Execute(code, registers, pc - 1))
+                        if (!BeamReceiveBinaryExecution.Execute(code, registers, pc - 1))
                             pc = code.Labels[(int)operands[0].Value];
                         else
                             pc++;

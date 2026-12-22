@@ -11,7 +11,7 @@ internal static class DynamicApplyBoundaryImports
 
     internal static string[] Read(byte[] image, EtfDecodeOptions? decoding = null)
     {
-        Type reader = typeof(ProcessRuntime).Assembly.GetType(ReaderType, true)!;
+        Type reader = Erlang.Tests.BeamTestTypes.Resolve(ReaderType);
         object structure;
         try
         {

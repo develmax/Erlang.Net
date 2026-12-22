@@ -4,7 +4,7 @@ internal static class BeamNativeRecordAccess
 {
     internal static bool GetElements(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
-        if (BeamRegisterInterpreter.Read(code, registers, operands[BeamNativeRecordAccessNames.Source]) is not NativeRecordTerm record)
+        if (BeamRegisterAccess.Read(code, registers, operands[BeamNativeRecordAccessNames.Source]) is not NativeRecordTerm record)
             throw new InvalidDataException(BeamLinkDiagnostics.OperandRole);
         // A destination can overwrite the source register. Preserve the actual
         // record graph until all reads/writes complete, including partial writes

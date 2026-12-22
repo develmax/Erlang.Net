@@ -14,7 +14,7 @@ internal static class BeamReceiveCallbackExecution
     {
         using var wordOperation504 = before.EnterWordOperation504();
         await before.ReceiveCheckpoint507(BeamOwnedReceiveNames.CallbackEntered);
-        Term callee = BeamRegisterInterpreter.Read(code, before, callback.Callee);
+        Term callee = BeamRegisterAccess.Read(code, before, callback.Callee);
         if (callee is not FunctionTerm callable || callable.Arity != 1)
         {
             Term reason = callee is FunctionTerm

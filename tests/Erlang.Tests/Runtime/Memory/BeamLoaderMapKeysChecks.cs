@@ -395,7 +395,7 @@ internal static class BeamLoaderMapKeysChecks
         return result;
     }
 
-    private static Type Type(string name) => typeof(ProcessRuntime).Assembly.GetType(Prefix + name, true)!;
+    private static Type Type(string name) => Erlang.Tests.BeamTestTypes.Resolve(Prefix + name);
 
     private static object New(string type, params object?[] arguments) => Activator.CreateInstance(
         Type(type),

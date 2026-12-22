@@ -10,8 +10,8 @@ namespace Erlang.Tests;
 
 internal static class RegisterCapacityChecks
 {
-    private static readonly Type State = typeof(ProcessRuntime).Assembly.GetType(StateType, true)!;
-    private static readonly Type Capacity = typeof(ProcessRuntime).Assembly.GetType(CapacityType, true)!;
+    private static readonly Type State = typeof(BeamRegisterState).Assembly.GetType(StateType, true)!;
+    private static readonly Type Capacity = typeof(BeamRegisterState).Assembly.GetType(CapacityType, true)!;
 
     internal static async Task Run()
     {
@@ -132,7 +132,7 @@ internal static class RegisterCapacityChecks
         // Calculator negatives only: these raw clones are NEVER published,
         // admitted, validated or executed as runtime images/capabilities.
         object first = ((IEnumerable)Get(source, "Instructions")).Cast<object>().First();
-        Type operandType = typeof(ProcessRuntime).Assembly.GetType("Erlang.BeamOperand", true)!;
+        Type operandType = typeof(BeamFile).Assembly.GetType("Erlang.BeamOperand", true)!;
         foreach (var (kind, value) in new[] { ("unknown273", BigInteger.Zero), ("unsigned", BigInteger.MinusOne), ("x", new BigInteger(Full)) })
         {
             object operand = Activator.CreateInstance(

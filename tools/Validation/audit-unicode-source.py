@@ -43,7 +43,8 @@ owned += [root / name for name in [
     "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraryStage456.cs",
     "src/Runtime/Erlang.Runtime.Core/Services/RuntimeModuleSelection.cs",
     "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelection.cs",
-    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamBinaryExecution.cs",
+    "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs",
+    "src/Runtime/Erlang.Runtime.Beam/BeamBinaryExecution.cs",
     "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
     "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs"
 ]]

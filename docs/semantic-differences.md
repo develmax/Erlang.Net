@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2649 - Independent BEAM execution and structural format
+
+BeamFile.Read returns structural declarations. A successful read does not establish that the loader can admit the instructions or that the module executes identically to ERTS. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
 ## Part 2648 - Modular SDK checkpoint
 
 The console host invokes main/0 or main/1. OTP export produces ebin files and requires an external installation with dependencies. Moved CLR types require rebuilding existing binary consumers. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).

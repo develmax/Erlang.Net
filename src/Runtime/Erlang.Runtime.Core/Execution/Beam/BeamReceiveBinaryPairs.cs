@@ -31,20 +31,6 @@ internal static class BeamReceiveBinaryPairs
         return match;
     }
 
-    internal static bool Execute(BeamLinkedCode code, BeamRegisterState registers, int start)
-    {
-        BeamInstruction match = Match(code, start);
-        var operands = code.Instructions[start].Operands;
-        // Ordinary Read deliberately refuses incoming opaque contexts/positions.
-        // Never reuse a mutable context retained in the before-receive snapshot.
-        if (BeamRegisterInterpreter.Read(code, registers, operands[1]) is not BitString binary)
-            return false;
-        registers.CheckLive((int)operands[2].Value);
-        registers.WriteBinaryMatchContext(operands[3], new(binary));
-
-        return BeamBinaryExecution.Match(code, registers, match.Operands);
-    }
-
     internal static void ValidateFunction(
         BeamLinkedCode code,
         BeamLinkedFunction function,

@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2649 - Independent BEAM execution and structural format
+
+The loader retains its existing validation and lifecycle rules. No module exports were added. Rebuild binary consumers of BeamFunctionSignature after the move to Erlang.Beam.Format. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
 ## Part 2648 - Modular SDK checkpoint
 
 The SDK example returned 42 on CLR, interpreted BEAM and external OTP 29.2.1. No MFA coverage change is claimed. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).

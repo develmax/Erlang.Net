@@ -29,7 +29,7 @@ try {
         }
     }
     foreach ($project in @(
-        'Runtime/Erlang.Terms', 'Runtime/Erlang.Serialization', 'Runtime/Erlang.Runtime.Core',
+        'Runtime/Erlang.Terms', 'Runtime/Erlang.Serialization', 'Runtime/Erlang.Beam.Format', 'Runtime/Erlang.Runtime.Core',
         'Otp/Managed/Erlang.Otp.Stdlib', 'Otp/Managed/Erlang.Otp.Kernel',
         'Runtime/Erlang.Runtime.Beam', 'Runtime/Erlang.Runtime', 'Otp/Managed/Erlang.Otp.Behaviours',
         'Runtime/Erlang.Runtime.Clr', 'Integration/Erlang.Net.Sdk',
@@ -70,6 +70,40 @@ try {
     Invoke-SdkDotnet publish $app -c Release '-m:1' '-p:Installed=true' '-p:ErlangHost=Otp' -o original '-v:q'
     $images = @(Get-ChildItem original -Recurse -File | ForEach-Object Name | Sort-Object)
     if (($images -join ',') -ne 'orders.beam,pricing.beam') { throw "Unexpected OTP export: $images" }
+    New-Item -Type Directory Inspect | Out-Null
+    @'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Erlang.Net.Beam.Format" Version="[0.1.0]" />
+  </ItemGroup>
+</Project>
+'@ | Set-Content Inspect/Inspect.csproj
+    @'
+using Erlang;
+
+var bytes = File.ReadAllBytes(args.Single());
+var image = BeamFile.Read(bytes);
+if (image.Module != "orders" || !image.Exports.Contains(new BeamFunctionSignature("main", 1))
+    || !image.Imports.Contains(new BeamFunctionImport("pricing", "total", 2)))
+    throw new InvalidDataException("Unexpected BEAM declarations.");
+try
+{
+    BeamFile.Read(bytes.AsMemory(0, 4));
+    throw new InvalidOperationException("Truncated BEAM accepted.");
+}
+catch (InvalidDataException)
+{
+    Console.WriteLine("PASS standalone BEAM format");
+}
+'@ | Set-Content Inspect/Program.cs
+    Invoke-SdkDotnet publish Inspect/Inspect.csproj -c Release '-m:1' -o format '-v:q'
+    if (Get-ChildItem format -Filter 'Erlang.Runtime*.dll') { throw 'Runtime leaked into format consumer' }
+    Invoke-SdkDotnet format/Inspect.dll original/ebin/orders.beam
     if ($Oracle) {
         $value = & $Oracle +S 2 -noshell -pa original/ebin -eval 'io:format("~p~n",[orders:main(["abc"])]), halt().'
         if ($LASTEXITCODE -or "$value" -ne '42') { throw "ERTS returned $value" }

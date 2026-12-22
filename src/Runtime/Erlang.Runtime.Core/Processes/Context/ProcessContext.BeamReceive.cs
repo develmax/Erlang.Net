@@ -50,7 +50,7 @@ public sealed partial class ProcessContext
             }
             catch
             {
-                if (result is BeamReceiveSelection abandoned507)
+                if (result is IGuestMailboxSelection abandoned507)
                     abandoned507.Dispose();
                 throw;
             }

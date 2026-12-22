@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class BeamRegisterState
 {
-    internal bool HasOwnedRoots507 => roots507 is not null;
+    public bool HasOwnedRoots507 => roots507 is not null;
 
     internal ValueTask ReceiveCheckpoint507(string phase)
         => roots507?.ReceiveCheckpoint507(phase) ?? ValueTask.CompletedTask;
@@ -53,7 +53,7 @@ internal sealed partial class BeamRegisterState
 
     internal Term CompleteGuestReturn507(Term value) => roots507?.CompleteGuestReturn507(value) ?? value;
 
-    internal Term Export507(Term value) => roots507?.Export(value) ?? value;
+    public Term Export507(Term value) => roots507?.Export(value) ?? value;
 
     internal Term[] ExportArguments507(Term[] arguments) => roots507?.ExportArguments(arguments) ?? arguments;
 

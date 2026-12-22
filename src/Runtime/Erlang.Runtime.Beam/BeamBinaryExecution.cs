@@ -43,8 +43,8 @@ internal static class BeamBinaryExecution
             }
             else
             {
-                value = BeamRegisterInterpreter.Read(code, registers, operands[index + 4]);
-                Term size = BeamRegisterInterpreter.Read(code, registers, operands[index + 5]);
+                value = BeamRegisterAccess.Read(code, registers, operands[index + 4]);
+                Term size = BeamRegisterAccess.Read(code, registers, operands[index + 5]);
                 if (kind is BeamBinaryNames.Utf8Segment or BeamBinaryNames.Utf32Segment)
                 {
                     // Pinned x86 JIT validates UTF8 and UTF32 during its size pass.
@@ -209,7 +209,7 @@ internal static class BeamBinaryExecution
         if (source.Kind is BeamOperandParameters.X or BeamOperandParameters.Y
             && registers.ReadSlot(source).Kind == BeamRegisterSlotKind.BinaryMatchContext)
             match = registers.ReadBinaryMatchContext(source);
-        else if (mode == BeamBinaryNames.NoFail && BeamRegisterInterpreter.Read(code, registers, source) is BitString binary)
+        else if (mode == BeamBinaryNames.NoFail && BeamRegisterAccess.Read(code, registers, source) is BitString binary)
             match = new(binary);
         else
             throw new InvalidDataException(BeamBinaryNames.InvalidContext);
@@ -224,7 +224,7 @@ internal static class BeamBinaryExecution
         if (source.Kind is BeamOperandParameters.X or BeamOperandParameters.Y
             && registers.ReadSlot(source).Kind == BeamRegisterSlotKind.BinaryMatchContext)
             match = registers.ReadBinaryMatchContext(source);
-        else if (BeamRegisterInterpreter.Read(code, registers, source) is BitString binary)
+        else if (BeamRegisterAccess.Read(code, registers, source) is BitString binary)
             match = new(binary);
         else
             return false;
@@ -237,7 +237,7 @@ internal static class BeamBinaryExecution
     internal static bool ExtractBinary(BeamLinkedCode code, BeamRegisterState registers, IReadOnlyList<BeamOperand> operands)
     {
         BeamBinaryMatchContext match = registers.ReadBinaryMatchContext(operands[1]);
-        Term size = BeamRegisterInterpreter.Read(code, registers, operands[3]);
+        Term size = BeamRegisterAccess.Read(code, registers, operands[3]);
         int remaining = match.Source.BitLength - match.Position;
         int unit = (int)operands[4].Value;
         BigInteger bits;

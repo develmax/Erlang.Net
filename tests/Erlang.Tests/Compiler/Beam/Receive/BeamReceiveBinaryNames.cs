@@ -4,7 +4,7 @@ internal static class BeamReceiveBinaryNames
 {
     internal const string Planner = "BeamReceivePlanner";
     internal const string Matcher = "BeamReceiveMatcher";
-    internal const string Pairs = "BeamReceiveBinaryPairs";
+    internal const string Pairs = nameof(BeamReceiveBinaryExecution);
     internal const string Build = "Build";
     internal const string Select = "Select";
     internal const string Execute = "Execute";

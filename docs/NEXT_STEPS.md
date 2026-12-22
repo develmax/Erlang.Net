@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2649 - Independent BEAM execution and structural format
+
+Check Linux and the remaining CI lanes for the new dependency graph. Keep engine delivery independent of the shared loader and exercise additional consumer environments before any public package release. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
 ## Part 2648 - Modular SDK checkpoint
 
 Complete a clean full regression run with native probes and the reference provider prepared. Refresh readiness from a passing report. Continue separating image decoding and execution helpers from shared module lifecycle. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).

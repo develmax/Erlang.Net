@@ -1,4 +1,4 @@
-using static Erlang.BeamRegisterInterpreter;
+using static Erlang.BeamRegisterAccess;
 
 namespace Erlang;
 
@@ -21,7 +21,7 @@ internal static partial class BeamExecutionEngine
         throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
     }
 
-    private static async ValueTask<Term> ExecuteCore(
+    internal static async ValueTask<Term> ExecuteCore(
         ProcessContext context,
         BeamLinkedCode code,
         BeamLinkedFunction function,
@@ -137,7 +137,7 @@ internal static partial class BeamExecutionEngine
                 {
                     if (entering)
                     {
-                        BeamBinaryEntryProtocol.RequireEntry(code, function, registers);
+                        BeamBinaryEntry.RequireEntry(code, function, registers);
                         if (execution.NativePrimitives.TryGetValue((function.Name, function.Arity), out ErlangFunction? primitive))
                         {
                             Term[] primitiveArguments = Enumerable.Range(0, function.Arity).Select(registers.Read).ToArray();
@@ -501,7 +501,7 @@ internal static partial class BeamExecutionEngine
                             BeamExternalImport unaryImport = BeamRegisterValidation.UnaryImport(code, (int)operands[unaryIndex].Value);
                             try
                             {
-                                Term[] unaryArguments = [BeamBinaryEntryProtocol.SizeArgument(
+                                Term[] unaryArguments = [BeamBinaryEntry.SizeArgument(
                                     code,
                                     registers,
                                     unaryImport,
